@@ -1,9 +1,9 @@
 """Unit tests for orthonym.validation.opsin_grammar.
 
 a phase Plan-03 Task 1 — LOCKED test pyramid floor:
-    validate >= 30 tests across 4 classes (10/10/8/2)
-    suggest_fix >= 17 tests across 4 classes (5/5/4/3)
-    Total >= 47 tests, all passing green, zero xfail markers .
+    validate()    >= 30 tests across 4 classes (10/10/8/2)
+    suggest_fix() >= 17 tests across 4 classes (5/5/4/3)
+    Total >= 47 tests, all passing green, zero xfail markers.
 
 Every `_suggest_*` test cites its internal notes row in a comment per.
 Every `suggest_fix` call uses LOCKED signature: name FIRST, source_smiles
@@ -32,12 +32,12 @@ from orthonym.validation.opsin_grammar import (
 
 
 # ---------------------------------------------------------------------------
-# Validate — Surface A: bracket nesting
+# Validate() — Surface A: bracket nesting
 # ---------------------------------------------------------------------------
 
 
 class TestValidateBracket:
-    """Bracket nesting hierarchy strict checks (Surface A —.
+    """Bracket nesting hierarchy strict checks (Surface A —).
 
     Floor: >= 10 tests per. Covers.. from internal notes A
     plus distinct heuristic-pre-screen pass-throughs (empty paren / unbalanced
@@ -53,7 +53,7 @@ class TestValidateBracket:
         assert msg == "ok"
 
     def test_BR_valid_indol_3_yl_propanoic_acid(self):
-        # Real-world PIN-style name with nested  + indicated-H passes.
+        # Real-world PIN-style name with nested () + indicated-H passes.
         g = OpsinGrammar()
         ok, msg = g._validate_detailed(
             "(2S)-2-amino-3-(1H-indol-3-yl)propanoic acid"
@@ -107,7 +107,7 @@ class TestValidateBracket:
         assert ok is True
 
     def test_BR_ring_assembly_with_component_parens_is_non_nesting(self):
-        # (BB 7469) + (BB 7446): a ring-assembly
+        # (the Blue Book) + (the Blue Book): a ring-assembly
         # enclosure -- including the component parentheses of
         # 'bi(cyclohexan)' -- is not a nesting mark, so the '[[' of the BB
         # '10,10'-[[1,1'-biphenyl]-4,4'-diylbis(oxy)]di(decanoic acid)' shape
@@ -130,7 +130,7 @@ class TestValidateBracket:
         assert "bracket" in msg
 
     def test_BR_pre_screen_empty_paren_caught_by_format_validator(self):
-        # Empty  is caught by format_validator pre-screen (layer-cake,
+        # Empty () is caught by format_validator pre-screen (layer-cake,
         # internal notes). The OPSIN-XML strict layer never sees it.
         g = OpsinGrammar()
         ok, msg = g._validate_detailed("methyl()ethane")
@@ -147,12 +147,12 @@ class TestValidateBracket:
 
 
 # ---------------------------------------------------------------------------
-# Validate — Surface B: stereo descriptor position /
+# Validate() — Surface B: stereo descriptor position (/)
 # ---------------------------------------------------------------------------
 
 
 class TestValidateStereoPosition:
-    """Stereo descriptor position checks (Surface B — /.
+    """Stereo descriptor position checks (Surface B — /).
 
     Floor: >= 10 tests per. Covers.fix...fix from
     internal notes B. Note: (space-in-bracket) and
@@ -234,14 +234,14 @@ class TestValidateStereoPosition:
 
 
 # ---------------------------------------------------------------------------
-# Validate — Surface C: hyphen placement /
+# Validate() — Surface C: hyphen placement (/)
 # ---------------------------------------------------------------------------
 
 
 class TestValidateHyphenPlacement:
-    """Hyphen-around-locant strict checks (Surface C — /.
+    """Hyphen-around-locant strict checks (Surface C — /).
 
-    Floor: >= 8 tests per. Covers,, from
+    Floor: >= 8 tests per. Covers, from
     internal notes C. is RETAINED in `_suggest_*` only (Plan-02
     deferred-items H-156-01) so it is NOT exercised in the validate
     suite — only the suggest_fix suite. may also be caught by the
@@ -270,7 +270,7 @@ class TestValidateHyphenPlacement:
     @pytest.mark.parametrize("name", [
         # (the Blue Book): a fusion carbon locant is a number
         # with one Roman letter; the Blue Book's own PINs carry them mid-list.
-        "1,2,3,4,4a,9,9a,10-octahydro-9,10-ethanoanthracene",   #:19964 (PIN)
+        "1,2,3,4,4a,9,9a,10-octahydro-9,10-ethanoanthracene",   # (PIN)
         "3a,4,5,6,7,7a-hexahydro-1H-4,7-methanoindene",
         "1,2,3,4,4a,5,8,8a-octahydronaphthalene",
         "5,6,6a,7-tetrahydro-4H-dibenzo[de,g]quinoline",
@@ -376,7 +376,7 @@ class TestModuleLoad:
 
 
 # ---------------------------------------------------------------------------
-# suggest_fix — bracket re-nesting (LOCKED tuple return)
+# suggest_fix() — bracket re-nesting (LOCKED tuple return)
 # ---------------------------------------------------------------------------
 
 
@@ -440,7 +440,7 @@ class TestSuggestFixBracketRenest:
 
     def test_suggest_fix_BR_4_already_canonical_returns_none(self):
         # internal notes A sanity: already-canonical name.
-        # Plan-02 returns (None, None) when no repair fires .
+        # Plan-02 returns (None, None) when no repair fires.
         g = OpsinGrammar()
         repaired, repair_class = g.suggest_fix(
             "(2R)-butan-2-ol", source_smiles=None
@@ -463,7 +463,7 @@ class TestSuggestFixBracketRenest:
 
 
 # ---------------------------------------------------------------------------
-# suggest_fix — stereo descriptor relocation
+# suggest_fix() — stereo descriptor relocation
 # ---------------------------------------------------------------------------
 
 
@@ -524,7 +524,7 @@ class TestSuggestFixStereoRelocation:
 
 
 # ---------------------------------------------------------------------------
-# suggest_fix — hyphen normalization
+# suggest_fix() — hyphen normalization
 # ---------------------------------------------------------------------------
 
 
@@ -578,7 +578,7 @@ class TestSuggestFixHyphenNormalization:
 
 
 # ---------------------------------------------------------------------------
-# suggest_fix — semantic preservation (no-band-aid contract)
+# suggest_fix() — semantic preservation (no-band-aid contract)
 # ---------------------------------------------------------------------------
 
 

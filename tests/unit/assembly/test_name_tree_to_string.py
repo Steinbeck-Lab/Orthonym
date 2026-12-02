@@ -14,11 +14,11 @@ Note on internal notes first-wave migration:
   the name from the 12-field schema directly.
 
 Test classes:
-- TestSerializerContract - top-level dispatch (legacy vs explicit)
-- TestExplicitFieldAssembly - explicit-field branch (parent + locants
+- TestSerializerContract           - top-level dispatch (legacy vs explicit)
+- TestExplicitFieldAssembly        - explicit-field branch (parent + locants
                                      + suffix + stereo + prefixes)
 - TestUnsaturationInfix - en / yn / enyn infix rules per
-- TestSerializerErrorHandling - DECOMP-02 honest-fail behavior
+- TestSerializerErrorHandling      - DECOMP-02 honest-fail behavior
 - TestNormalizeAndAlphaIntegration - integration with name_tree helpers
 """
 from __future__ import annotations
@@ -38,7 +38,7 @@ from orthonym.assembly.name_tree_to_string import (
 
 
 class TestSerializerContract:
-    """160-AUDIT-DECOMP.md § 5.4: top-level dispatch between legacy + explicit."""
+    """internal notes-DECOMP.md: top-level dispatch between legacy + explicit."""
 
     def test_explicit_field_simple_parent_only(self):
         """Minimal explicit-field call: a bare hydride stem -> the saturated
@@ -60,7 +60,7 @@ class TestSerializerContract:
         """Parent + unsaturation bond locant (a phase: on a chain, bond
         locants live in `unsaturation_locants`, NOT the generic `locants`
         field, which carries SUFFIX locants — byte-identical to the legacy
-        assembler). Wave2 (d)): an unsubstituted prop node
+        assembler). Wave2: an unsubstituted prop node
         omits the bond locant -> propene."""
         n = NameTreeNode(parent_stem="prop", class_id="general_acyclic",
                          unsaturation_locants=((1,), ()))
@@ -96,7 +96,7 @@ class TestSerializerContract:
 
 
 class TestExplicitFieldAssembly:
-    """160-AUDIT-DECOMP.md § 5.4 + IUPAC P-14.5: explicit-field branch."""
+    """internal notes-DECOMP.md + IUPAC explicit-field branch."""
 
     def test_stereo_prepended(self):
         """stereo is prepended before everything, with NO extra hyphen — the
@@ -200,15 +200,15 @@ class TestUnsaturationInfix:
     the shared composition_primitives._build_hydrocarbon_name)."""
 
     def test_no_unsaturation_passthrough(self):
-        """eth + (, ) -> ethane (saturated)."""
+        """eth + ((), ()) -> ethane (saturated)."""
         n = NameTreeNode(parent_stem="eth", class_id="general_acyclic",
                          unsaturation_locants=((), ()))
         out = name_tree_to_string(n)
         assert out == "ethane"
 
     def test_single_double_bond(self):
-        """prop + ((1,), ) unsubstituted -> propene (d));
-        but + ((1,), ) keeps the locant."""
+        """prop + ((1,), ()) unsubstituted -> propene;
+        but + ((1,), ()) keeps the locant."""
         n = NameTreeNode(parent_stem="prop", class_id="general_acyclic",
                          unsaturation_locants=((1,), ()))
         out = name_tree_to_string(n)
@@ -218,14 +218,14 @@ class TestUnsaturationInfix:
         assert name_tree_to_string(n4) == "but-1-ene"
 
     def test_single_triple_bond(self):
-        """prop + (, (1,)) unsubstituted -> propyne (d))."""
+        """prop + ((), (1,)) unsubstituted -> propyne."""
         n = NameTreeNode(parent_stem="prop", class_id="general_acyclic",
                          unsaturation_locants=((), (1,)))
         out = name_tree_to_string(n)
         assert out == "propyne"
 
     def test_two_double_bonds_dien(self):
-        """prop + ((1, 2), ) -> propa-1,2-diene."""
+        """prop + ((1, 2), ()) -> propa-1,2-diene."""
         n = NameTreeNode(parent_stem="prop", class_id="general_acyclic",
                          unsaturation_locants=((1, 2), ()))
         out = name_tree_to_string(n)
@@ -239,7 +239,7 @@ class TestUnsaturationInfix:
         assert out == "prop-1-en-3-yne"
 
     def test_three_double_bonds_trien(self):
-        """hex + ((1, 3, 5), ) -> hexa-1,3,5-triene."""
+        """hex + ((1, 3, 5), ()) -> hexa-1,3,5-triene."""
         n = NameTreeNode(parent_stem="hex", class_id="general_acyclic",
                          unsaturation_locants=((1, 3, 5), ()))
         out = name_tree_to_string(n)

@@ -1,6 +1,6 @@
 """A charge-separated sulfoxide that gets no name as drawn is named through its S=O drawing (program 22, 2026-11-10).
 
- SULFOXIDES AND SULFONES (the Blue Book): 'R-SO-R′'. The drawing 'C[S@+]([O-])...' and 'C[S@](=O)...'
+SULFOXIDES AND SULFONES (the Blue Book): 'R-SO-R′'. The drawing 'C[S@+]([O-])...' and 'C[S@](=O)...'
 are one compound. ``assembly/sulfoxide_drawing.py`` names the S=O drawing only when the drawing as written gets no name,
 builds it from the standard reading of the lone-pair centre (the lone pair an implicit hydrogen, as CDK and OPSIN read
 it; RDKit reads '[O-][S@@+]1CCC...' the other way), and labels the name systematic_verified.

@@ -48,8 +48,8 @@ def test_simple_perchlorate_salts_name(smi, expected):
 
 @pytest.mark.parametrize("smi", [
     "[O-]Cl(=O)(=O)=O.C[N+](C)(C)C",   # tetramethylammonium perchlorate
-    "F[P-](F)(F)(F)(F)F.C[N+](C)(C)C",  #...hexafluoro-λ5-phosphanuide
-    "[B-](F)(F)(F)F.C[N+](C)(C)C",      #...tetrafluoroboranuide
+    "F[P-](F)(F)(F)(F)F.C[N+](C)(C)C",  # ...hexafluoro-λ5-phosphanuide
+    "[B-](F)(F)(F)F.C[N+](C)(C)C",      # ...tetrafluoroboranuide
 ])
 def test_onium_inorganic_salts_round_trip(smi):
     """The onium salt now names AND round-trips to the full multi-fragment InChIKey."""

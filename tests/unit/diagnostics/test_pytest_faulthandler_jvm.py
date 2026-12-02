@@ -1,10 +1,10 @@
 """The test session must not take SIGSEGV away from the in-process JVM.
 
 Audit 2026-10-13 (internal notes section 1, "Related"):
-pytest's own ``faulthandler`` plugin calls ``faulthandler.enable`` at ``pytest_configure``,
-before the first test starts the JPype JVM, and ``faulthandler.disable`` at
-``pytest_unconfigure``, while the JVM still runs. ``disable`` restores the disposition saved
-at ``enable``, SIG_DFL, over HotSpot's SIGSEGV handler. The JVM raises SIGSEGV itself in normal
+pytest's own ``faulthandler`` plugin calls ``faulthandler.enable()`` at ``pytest_configure``,
+before the first test starts the JPype JVM, and ``faulthandler.disable()`` at
+``pytest_unconfigure``, while the JVM still runs. ``disable()`` restores the disposition saved
+at ``enable()``, SIG_DFL, over HotSpot's SIGSEGV handler. The JVM raises SIGSEGV itself in normal
 operation (an implicit null check, a safepoint poll), so the next such fault during worker
 teardown kills the worker (death by signal 11, no hs_err, no traceback), and ``pytest-xdist``
 does not see it because no test is running. ``tests/conftest.py`` removes the plugin's

@@ -3,9 +3,9 @@ must leave a Python traceback, not only a JVM hs_err file. The 72 hs_err logs of
 Aug 30 - Sep 2 named no Python line because nothing had enabled faulthandler.
 
 Audit 2026-10-13 (internal notes): faulthandler and the
-in-process JVM compete for the SIGSEGV handler. ``faulthandler.disable`` restores the
+in-process JVM compete for the SIGSEGV handler. ``faulthandler.disable()`` restores the
 handler saved before the JVM started, which removes HotSpot's; a later
-``faulthandler.enable`` then puts faulthandler's there, and the JVM's next ordinary
+``faulthandler.enable()`` then puts faulthandler's there, and the JVM's next ordinary
 SIGSEGV (an implicit null check, a safepoint poll) kills the process with no traceback.
 So every check that touches faulthandler's state runs in a subprocess, never in the
 shared test worker.
@@ -48,7 +48,7 @@ def test_cli_enables_faulthandler_before_naming():
 
 
 # A Java NullPointerException raised from compiled code is a JVM-internal SIGSEGV, which
-# HotSpot handles itself. Half of these calls pass null (String.valueOf(char) throws).
+# HotSpot handles itself. Half of these calls pass null (String.valueOf(char[]) throws).
 _NPE_AFTER_ENABLE = r"""
 import jpype
 from orthonym import jvm_bridge
@@ -68,7 +68,7 @@ print("SURVIVED", npes, flush=True)
 
 
 def test_enable_crash_traceback_after_jvm_start_does_not_take_over_sigsegv():
-    """Called after the first naming call, enable_crash_traceback must not replace
+    """Called after the first naming call, enable_crash_traceback() must not replace
     HotSpot's SIGSEGV handler: the JVM's own faults would then kill the process."""
     jar_or_skip()  # the probe needs the in-process JVM
     out = _run(_NPE_AFTER_ENABLE)

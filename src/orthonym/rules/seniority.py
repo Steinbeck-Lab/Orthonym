@@ -24,7 +24,7 @@ from .amide_parent import senior_carboxamide_group
 # atom 0 is a flanking carbon, but IUPAC says the locant set for a
 # multi-atom PG uses the heteroatoms (S, S). When a disulfide lives in a ring,
 # using the flanking C's locant produces a wrong ring-vs-chain decision in
-# the (f) cascade, silently dropping the ring sulfurs from the name.
+# the cascade, silently dropping the ring sulfurs from the name.
 #
 # Each entry maps FG name -> list of SMARTS-match indices to use as
 # locant-bearing atoms. When the helper sees multiple indices, downstream
@@ -65,38 +65,38 @@ PG_ATTACHMENT_INDICES: Dict[str, List[int]] = {
     # C2: the aromatic/enolic members of the same -ol/-amine family were
     # left out of the Wave2 block above, so they fell through to the
     # default index 0 -- which for all three SMARTS is the HETEROATOM:
-    # phenol [OX2H][cX3] -> 0 is O, the aromatic C is 1
-    # aromatic_amine [NX3H2][cX3] -> 0 is N, the aromatic C is 1
-    # enol [OX2H][CX3]=[CX3] -> 0 is O, the hydroxy C is 1
+    #   phenol         [OX2H][cX3]          -> 0 is O, the aromatic C is 1
+    #   aromatic_amine [NX3H2][cX3]         -> 0 is N, the aromatic C is 1
+    #   enol           [OX2H][CX3]=[CX3]    -> 0 is O, the hydroxy C is 1
     # A heteroatom is never a parent-hydride skeletal atom, so every consumer
     # asking "is the PG on this ring/chain, and at which locant?" got 'no'.
     # After general_engine._inline_suffix_locant began refusing on an empty
     # anchor set (Task 5, 5f46d505) that silently destroyed correct names.
     #
-    # (the Blue Book Blue Book) -- "Primary amines, R-NH2,
+    # (the Blue Book) -- "Primary amines, R-NH2,
     # are systematically named in the following ways: (1) by adding the suffix
-    # 'amine' to the name of the parent hydride". The suffix attaches to the
+    # 'amine' to the name of the parent hydride".  The suffix attaches to the
     # PARENT HYDRIDE; its examples are `quinolin-4-amine (PIN)` and
     # `1-benzofuran-2-amine (PIN)` -- the locant is the ring carbon.
     # "Systematic names of alcohols, phenols, enols, and ynols"
-    # (:26826) -- "(1) substitutively, using the suffix 'ol'... the starting
-    # point and the direction of numbering... are chosen so as to give lowest
-    # locants to the 'ol' suffixes"; `naphthalen-1-ol (PIN)` (:26820) and
+    # -- "(1) substitutively, using the suffix 'ol' ... the starting
+    # point and the direction of numbering ... are chosen so as to give lowest
+    # locants to the 'ol' suffixes"; `naphthalen-1-ol (PIN)` and
     # `2-nitrobenzene-1,3-diol (PIN)` cite ring carbons -- the hydroxy oxygen
     # has no skeletal locant at all.
-    # "Citation of locants" (:2869) -- "the name 2-chloroethan-1-ol is
+    # "Citation of locants" -- "the name 2-chloroethan-1-ol is
     # the PIN": the '1' is the carbon bearing the -OH, not the oxygen.
     "phenol": [1],
     "aromatic_amine": [1],
     "enol": [1],
     # imine `[CX3]=[NX2;...]` ALREADY leads with the carbon, so [0] is exactly
-    # the default and this entry changes no behaviour today. Pinned anyway:
+    # the default and this entry changes no behaviour today.  Pinned anyway:
     # parent_selection.py:52 and general_engine.py:66 both assert "imine
     # already leads with C" in prose, and that is an unenforced dependency on
     # SMARTS atom order -- reordering the pattern would move every imine locant
     # onto the nitrogen with no test to catch it.
     "imine": [0],
-    #: '[OX2H][OX2][#6]' leads with the hydroxy oxygen; the locant-bearing atom is the carbon (index 2)
+    # '[OX2H][OX2][#6]' leads with the hydroxy oxygen; the locant-bearing atom is the carbon (index 2)
     "hydroperoxide": [2],
 }
 
@@ -105,10 +105,10 @@ PG_ATTACHMENT_INDICES: Dict[str, List[int]] = {
 SENIORITY_ORDER = [
     # Acids (highest priority)
     "carboxylic_acid",
-    # Peroxy acid / Table 4.3) -- directly below its parent acid,
+    # Peroxy acid (/ Table 4.3) -- directly below its parent acid,
     # above the chalcogen replacements
     "peroxy_acid",
-    # Thiocarboxylic acids (IUPAC -- just below carboxylic acid
+    # Thiocarboxylic acids (IUPAC) -- just below carboxylic acid
     "thioic_S_acid",
     "thioic_O_acid",
     "dithioic_acid",
@@ -123,19 +123,19 @@ SENIORITY_ORDER = [
     # Imidic acid -- N-replacement ranks after the O/S/Se/Te
     # chalcogen-replacement block
     "imidic_acid",
-    # Hydroximic acid, the Blue Book): the N-hydroxy derivative of the imidic
-    # acid, so it has the imidic acid's rank class 7a,:18172: acids "each followed
+    # Hydroximic acid (the Blue Book): the N-hydroxy derivative of the imidic
+    # acid, so it has the imidic acid's rank (class 7a,: acids "each followed
     # in turn by the corresponding peroxy, imidic, and hydrazonic acids. Chalcogen analogues follow
     # each of the corresponding oxygen acids"). The rank of one with an S, Se or Te acid group is that
     # of the imidothioic, imidoselenoic or imidotelluroic acid: ``_head_principal_group`` ranks the
     # group by the chalcogen, this entry is the O acid's place and the one the rankers that read the
     # index see. (It stood below the hydrazonic acids, a place the group has no claim to.)
     "hydroximic_acid",
-    # The N-substituted imidic acid, the Blue Book; 'N-sulfanylcyclopentanecarboximidic acid
-    # (PIN)',:30271) has the rank of its imidic acid, as the hydroximic acid does: the O acid's place here,
+    # The N-substituted imidic acid (the Blue Book; 'N-sulfanylcyclopentanecarboximidic acid
+    # (PIN)') has the rank of its imidic acid, as the hydroximic acid does: the O acid's place here,
     # ``_head_principal_group`` ranks it by its chalcogen.
     "n_substituted_imidic_acid",
-    # (the Blue Book-:18540): the carboximidic acids
+    # (the Blue Book): the carboximidic acids
     # modified by S, Se, Te follow the imidic acid, in that order, and come before
     # the hydrazonic acid; the hydrazonic acids modified by S, Se, Te follow it.
     "imidothioic_acid",
@@ -147,31 +147,31 @@ SENIORITY_ORDER = [
     "hydrazonothioic_acid",
     "hydrazonoselenoic_acid",
     "hydrazonotelluroic_acid",
-    # Carbamic acid (IUPAC -- retained acid name, rank with carboxylic acids
+    # Carbamic acid (IUPAC) -- retained acid name, rank with carboxylic acids
     "carbamic_acid",
     "sulfonic_acid",
-    # W3-P04): FRN -OO- modification of the sulfonic acid
+    # W3-P04: FRN -OO- modification of the sulfonic acid
     # suffix. BB orders replacements 'unmodified acids followed by
     # -OO- > S > Se > Te', so it ranks DIRECTLY BELOW unmodified sulfonic_acid —
     # exactly as peroxy_acid sits directly below carboxylic_acid. (Governs only
     # near-zero-corpus S-vs-S polyfunctional ties; additive insert.)
     "sulfonoperoxoic_acid",
-    # W3-P04): FRN -S- (=S/-SH) modification of the sulfonic
+    # W3-P04: FRN -S- (=S/-SH) modification of the sulfonic
     # acid suffix. BB orders 'unmodified > -OO- > S > Se > Te', so it
     # ranks below sulfonoperoxoic_acid (-OO-) and above the =NH imidic block.
     "sulfonothioic_S_acid",
-    # W3-P04): FRN =NH (imidic) modification of the sulfonic
+    # W3-P04: FRN =NH (imidic) modification of the sulfonic
     # acid suffix (-S(=O)(=NH)-OH). =NH ranks below the chalcogen modifications
     # (BB lists =NH after -OO-/S/Se/Te); grouped with its sulfonic parent,
     # above the sulfinic block (sulfonic > sulfinic).
     "sulfonimidic_acid",
     "sulfinic_acid",
-    # W3-P04): FRN =NH (imidic) modification of the sulfinic
+    # W3-P04: FRN =NH (imidic) modification of the sulfinic
     # acid suffix (-S(=NH)-OH). Imidic (=NH) replacement ranks below the
     # unmodified acid (parallel to imidic_acid below the carboxylic chalcogen
     # block); grouped with its sulfinic parent.
     "sulfinimidic_acid",
-    "sulfenic_acid",   # IUPAC: between sulfinic and phosphonic
+    "sulfenic_acid",   # IUPAC between sulfinic and phosphonic
     # a phase: Se/Te chalcogen-suffix acids, parallel to
     # sulfonic/sulfinic. Standalone naming is rank-independent; this relative
     # position only governs polyfunctional Se/Te-vs-S ties (S>Se>Te, -onic>-inic;
@@ -212,13 +212,13 @@ SENIORITY_ORDER = [
     "anhydride",
     "ester",
     # a phase Tier FRN-D: iminoester at ester-tier per AUDIT-FRN LOCK
-    # ("alkyl alkanimidate" functional-class parallel to "alkyl alkanoate" per
+    # ("alkyl alkanimidate" functional-class parallel to "alkyl alkanoate" per)
     "iminoester",
     "thioester",
-    # a phase Tier FRN-E: chalcogen-esters extension) — additive per internal notes
+    # a phase Tier FRN-E: chalcogen-esters (extension) — additive per internal notes
     "selenoester",
     "telluroester",
-    # W3-P07 /: pseudoester (R-CO-O-Z, Z a Group-13/14/15
+    # W3-P07 (/): pseudoester (R-CO-O-Z, Z a Group-13/14/15
     # organyl) at the ester tier. Below the carboxylic 'ester' block; only governs
     # the near-zero-corpus pseudoester-vs-other-ester tie. Functional-class only.
     "pseudoester",
@@ -238,15 +238,15 @@ SENIORITY_ORDER = [
     "acyl_cyanide",
     "acyl_isocyanate",
     "acyl_isothiocyanate",
-    # W3-P11 / /: acid halides of sulfonic /
-    # sulfinic acids. Acid-halide tier class 8), below the carbon acyl
+    # W3-P11 (/ /): acid halides of sulfonic /
+    # sulfinic acids. Acid-halide tier (class 8), below the carbon acyl
     # halides (S oxoacid-derivatives named after their C analogues) and above
     # amides. Functional-class handler-emitted ('ethanesulfonyl chloride').
     #
     # "Seniority order for classes" class 10 (the Blue Book): "Acid halides and
     # pseudohalides [first in the order of the corresponding acid given above, then in the order of
-    # the halogen atoms...; then in the following order of pseudohalogen groups". The order of the
-    # acids is class 7a (:18172): "carboxylic..., sulfonic, sulfinic, selenonic, seleninic,
+    # the halogen atoms ...; then in the following order of pseudohalogen groups". The order of the
+    # acids is class 7a: "carboxylic ..., sulfonic, sulfinic, selenonic, seleninic,
     # telluronic, tellurinic". So the halide and the cyanide of one acid are adjacent (halide first)
     # and the acids follow in that order: sulfonic, sulfinic, selenonic, seleninic, telluronic,
     # tellurinic.
@@ -258,7 +258,7 @@ SENIORITY_ORDER = [
     "sulfonyl_cyanide",
     "sulfinyl_halide",
     # (the Blue Book): the same functional-class cyanide for the sulfinic,
-    # selenonic, seleninic, telluronic and tellurinic acids ('benzeneseleninyl cyanide',:34813).
+    # selenonic, seleninic, telluronic and tellurinic acids ('benzeneseleninyl cyanide').
     "sulfinyl_cyanide",
     "selenonyl_cyanide",
     "seleninyl_cyanide",
@@ -266,7 +266,7 @@ SENIORITY_ORDER = [
     "tellurinyl_cyanide",
     # a phase: acyl halides of the imido / chalcogeno analogues of
     # carboxylic acid — R-C(=NH)-X / R-C(=S)-X / R-C(=Se)-X. Acid-halide tier
-    # class 8), functional-class handler-emitted ('cyclohexanecarboximidoyl
+    # (class 8), functional-class handler-emitted ('cyclohexanecarboximidoyl
     # chloride' / 'cyclohexanecarbothioyl chloride').
     "imidoyl_halide",
     "carbothioyl_halide",
@@ -276,7 +276,7 @@ SENIORITY_ORDER = [
     "primary_amide",
     "secondary_amide",
     "tertiary_amide",
-    # a phase Tier FRN-B: chalcogen amides + — additive per internal notes
+    # a phase Tier FRN-B: chalcogen amides (+) — additive per internal notes
     # thioamide ranks below amide and above sulfonamide; selenoamide/telluroamide parallel
     "thioamide",
     "selenoamide",
@@ -284,12 +284,12 @@ SENIORITY_ORDER = [
     "primary_sulfonamide",
     "secondary_sulfonamide",
     "tertiary_sulfonamide",
-    # Wave2 item 20): sulfonimidamide ranks just below
+    # Wave2 (item 20): sulfonimidamide ranks just below
     # sulfonamide (item 19).
     "sulfonimidamide",
     # Wave-2 P1AM: Se analogue of sulfonimidamide, ranks with it.
     "selenonimidamide",
-    # Task Y item 24): sulfinamide -SO-NH2. Table 6.1
+    # Task Y (item 24): sulfinamide -SO-NH2. Table 6.1
     # orders 19 sulfonamide > 20 sulfonimidamide > 21 sulfonodiimidamide >
     # 22 sulfonohydrazonamide > 23 sulfonodihydrazonamide > 24 SULFINAMIDE >
     # 25 sulfinimidamide, so it sits BELOW sulfonimidamide and ABOVE
@@ -297,7 +297,7 @@ SENIORITY_ORDER = [
     "primary_sulfinamide",
     "secondary_sulfinamide",
     "tertiary_sulfinamide",
-    # Wave2 item 25): sulfinimidamide -S(=NH)-NH2 ranks
+    # Wave2 (item 25): sulfinimidamide -S(=NH)-NH2 ranks
     # just below sulfinamide (item 24).
     "sulfinimidamide",
     # Wave-2 P1AM: Se analogue of sulfinimidamide, ranks with it.
@@ -313,13 +313,13 @@ SENIORITY_ORDER = [
     # Wave2: thiohydrazide = chalcogen analogue of hydrazide, same
     # rank region (just below the oxo hydrazide).
     "thiohydrazide",
-    "hydroxamic_acid",  # IUPAC: between hydrazides and imides
+    "hydroxamic_acid",  # IUPAC between hydrazides and imides
     "imide",
-    "amidine",     # IUPAC: between imide and nitrile
-    # Wave2, BB Table 6.1 item 18): amidrazone / hydrazonamide ranks
+    "amidine",     # IUPAC between imide and nitrile
+    # Wave2 (BB Table 6.1 item 18): amidrazone / hydrazonamide ranks
     # immediately below amidine (item 17).
     "hydrazonamide",
-    # Wave-2 P1AM Task 7, BB 34460): the imidohydrazide amidrazone
+    # Wave-2 P1AM Task 7 (the Blue Book): the imidohydrazide amidrazone
     # tautomer — an imidamide (amidine) is senior to an imidohydrazide; keep it
     # adjacent to hydrazonamide (same amidrazone class, tautomer pair).
     "imidohydrazide",
@@ -333,7 +333,7 @@ SENIORITY_ORDER = [
     "phosphonate_diester",
 
     # a review: the ester of a phosphinic/arsinic/stibinic acid
-    # R2E(=O)(OR') class 9, senior to a ring's hydroxy/amine).
+    # R2E(=O)(OR') (class 9, senior to a ring's hydroxy/amine).
     # Functional-class named via name_pnictogen_inate_ester ('methyl
     # diphenylphosphinate' / 'methyl diphenylarsinate'). Kept beside the other
     # pnictogen esters so the whole ester class ranks together.
@@ -373,13 +373,13 @@ SENIORITY_ORDER = [
     "selenol",
     "tellurol",        # functional-group perception fix (169.7): Te analogue of -ol/-selenol
     "hydroperoxide",   # class 18 (peroxol -OOH); junior to class-17 hydroxy/thiol
-    # DD2 Fix C (Phase D): chalcogen hydroperoxol analogues / (3)),
+    # DD2 Fix C (Phase D): chalcogen hydroperoxol analogues (/),
     # same class-18 tier as hydroperoxide, in the chalcogen sub-order
     # -OOH (peroxol) > -SOH > -OSH > -SSH.
     "so_thioperoxol",  # R-S-OH -> -SO-thioperoxol (replaces retired sulfenic acid)
     "os_thioperoxol",  # R-O-SH -> -OS-thioperoxol
     "dithioperoxol",   # R-S-SH -> dithioperoxol (suffix) / disulfanyl (prefix)
-    "diselenoperoxol",   # R-Se-SeH (Table 6.1,:27972)
+    "diselenoperoxol",   # R-Se-SeH (Table 6.1)
     "ditelluroperoxol",  # R-Te-TeH
 
     # Hydroxylamines (functional-group perception fix, 169.7: class 21; ranked just above amines)
@@ -398,20 +398,20 @@ SENIORITY_ORDER = [
 
     # Pseudohalides and special groups (prefix-only in IUPAC 2013)
     # Placed here so they are recognized but always junior to suffix-capable groups
-    "azido",        #: prefix-only
-    "azo",          #: prefix-only
-    "cyanate",      #: prefix-only (pseudohalide)
-    "thiocyanate",  #: prefix-only (pseudohalide)
-    "diazo",           #: prefix-only
-    "disulfide",       #: prefix-only
-    "peroxide",        # DD2 Fix B (Phase D): R-OO-R' substitutive (R)peroxy prefix (1))
-    "hydrazine_fg",    #: prefix-only
-    # Wave2 T2b: terminal N-heteroatom preselected prefixes /
-    # / — prefix-only, junior to all suffix groups
-    "aminooxy",        # -O-NH2 aminooxy; no o-elision)
-    "nitrooxy",        # -O-NO2 nitrooxy preselected; nitric-acid ester)
-    "diazenyl",        # HN=N- diazenyl preselected)
-    "n_fluoroamine",   # -NH-F fluoroamino compound prefix)
+    "azido",        # prefix-only
+    "azo",          # prefix-only
+    "cyanate",      # prefix-only (pseudohalide)
+    "thiocyanate",  # prefix-only (pseudohalide)
+    "diazo",           # prefix-only
+    "disulfide",       # prefix-only
+    "peroxide",        # DD2 Fix B (Phase D): R-OO-R' substitutive (R)peroxy prefix
+    "hydrazine_fg",    # prefix-only
+    # Wave2 T2b: terminal N-heteroatom preselected prefixes (/
+    # /) — prefix-only, junior to all suffix groups
+    "aminooxy",        # -O-NH2 aminooxy (no o-elision)
+    "nitrooxy",        # -O-NO2 nitrooxy (preselected; nitric-acid ester)
+    "diazenyl",        # HN=N- diazenyl (preselected)
+    "n_fluoroamine",   # -NH-F fluoroamino (compound prefix)
     "n_chloroamine",   # -NH-Cl chloroamino
     "n_bromoamine",    # -NH-Br bromoamino
     "n_iodoamine",     # -NH-I iodoamino
@@ -419,7 +419,7 @@ SENIORITY_ORDER = [
     # Sulfur oxidation states (functional class naming, lower seniority than amines)
     "sulfoxide",
     "sulfone",
-    # -6I, the Blue Book): Se/Te analogues, same tier as sulfoxide/sulfone.
+    # -6I (the Blue Book): Se/Te analogues, same tier as sulfoxide/sulfone.
     "selenoxide",
     "selenone",
     "telluroxide",
@@ -469,13 +469,13 @@ _PREFIX_ONLY_PRINCIPAL = frozenset({
     # Wave2: sulfoxides/sulfones have NO suffix form
     # (SUFFIX_FORMS None) — the PIN is substitutive with sulfinyl/sulfonyl
     # PREFIXES on the senior parent (1-(methanesulfinyl)-2-(methylsulfanyl)-
-    # ethane, BB 18284). Claiming PG starved the polyfunctional path
+    # ethane, the Blue Book). Claiming PG starved the polyfunctional path
     # (functional-class 'ethyl methyl sulfoxide' dropped the -S-CH3).
     # Single-group molecules are named by the dedicated handler, whose
     # predicate now keys on FG presence with no PCG.
     "sulfoxide",
     "sulfone",
-    # -6I, the Blue Book): Se/Te oxides are prefix-only exactly like
+    # -6I (the Blue Book): Se/Te oxides are prefix-only exactly like
     # their S kin — the PIN is substitutive (seleninyl/selenonyl prefix on the
     # senior parent), never a suffix. Keeping them out would let
     # get_principal_group claim the FG as PCG and starve the dedicated handler.
@@ -483,7 +483,7 @@ _PREFIX_ONLY_PRINCIPAL = frozenset({
     "selenone",
     "telluroxide",
     "tellurone",
-    # Wave2 D7c /: thioether/selenoether/telluroether have NO
+    # Wave2 D7c (/): thioether/selenoether/telluroether have NO
     # suffix form (SUFFIX_FORMS None) — the PIN is substitutive (sulfanyl/
     # selanyl/tellanyl PREFIXES) or functional-class (dialkyl sulfide), never a
     # suffix. Keeping them out of _PREFIX_ONLY_PRINCIPAL let get_principal_group
@@ -498,8 +498,8 @@ _PREFIX_ONLY_PRINCIPAL = frozenset({
     "thioether",
     "selenoether",
     "telluroether",
-    # Wave2 T2b: terminal N-heteroatom preselected prefixes /
-    # /
+    # Wave2 T2b: terminal N-heteroatom preselected prefixes (/
+    # /)
     "aminooxy",
     "nitrooxy",
     "diazenyl",
@@ -510,8 +510,8 @@ _PREFIX_ONLY_PRINCIPAL = frozenset({
 })
 
 # /: Map subtypes to canonical parent for seniority comparison.
-# IUPAC: All alcohol types have equal seniority; all amine types have equal seniority.
-# Used only in get_principal_group for equalization; SENIORITY_ORDER stays intact per.
+# IUPAC All alcohol types have equal seniority; all amine types have equal seniority.
+# Used only in get_principal_group() for equalization; SENIORITY_ORDER stays intact per.
 _SENIORITY_PARENT = {
     "primary_alcohol": "alcohol",
     "secondary_alcohol": "alcohol",
@@ -535,7 +535,7 @@ _SENIORITY_PARENT = {
 # DD5: reverse index class -> subtypes, in SENIORITY_ORDER order.
 # get_principal_group returns the UNION of match tuples over EVERY present subtype
 # of the chosen group's equal-seniority class, so the whole class is expressed in
-# ONE multiplied suffix (a primary + a secondary OH on the chain ->...-1,n-diol,
+# ONE multiplied suffix (a primary + a secondary OH on the chain -> ...-1,n-diol,
 # not n-hydroxy-...-1-ol). Classes NOT in _SENIORITY_PARENT (acids, carbonyls, …)
 # are their own singleton class -> the union is byte-identical for them.
 _SENIORITY_CLASS_MEMBERS: Dict[str, List[str]] = {}
@@ -547,7 +547,7 @@ del _sub, _cls
 
 # Characteristic heteroatom (atomic number) of each equalized PCG class, used to
 # normalize the union's heterogeneous subtype match tuples to the senior subtype's
-# (heteroatom, bearing-carbon) 2-tuple shape .
+# (heteroatom, bearing-carbon) 2-tuple shape.
 _CLASS_CHARACTERISTIC_Z: Dict[str, int] = {"alcohol": 8, "amine": 7}
 
 # DD5 scope: classes for which get_principal_group unions across subtypes
@@ -614,20 +614,20 @@ SUFFIX_FORMS = {
     "telluroic_O_acid": ("telluroic O-acid", "carbotelluroic O-acid"),
     "ditelluroic_acid": ("ditelluroic acid", "carboditelluroic acid"),
     "imidic_acid": ("imidic acid", "carboximidic acid"),  # / Table 4.3
-    # W3-P02-3 / Table 4.3): hydrazonic acid, the =N-NH2 analogue of
+    # W3-P02-3 (/ Table 4.3): hydrazonic acid, the =N-NH2 analogue of
     # imidic acid. Chain 'hydrazonic acid' (methanehydrazonic acid); ring/appended-C
     # 'carbohydrazonic acid'. The C is always chain-terminal (see TERMINAL_FG_TYPES).
     "hydrazonic_acid": ("hydrazonic acid", "carbohydrazonic acid"),
-    # (the Blue Book): 'propanimidothioic acid (PIN)' (:30267),
-    # 'butanehydrazonoselenoic acid (PIN)' (:30269), 'N-hydroxycyclohexane-
-    # carboximidoselenoic acid (PIN)' (:30273); Table 4.3 (:18537-:18538).
+    # (the Blue Book): 'propanimidothioic acid (PIN)',
+    # 'butanehydrazonoselenoic acid (PIN)', 'N-hydroxycyclohexane-
+    # carboximidoselenoic acid (PIN)'; Table 4.3.
     "imidothioic_acid": ("imidothioic acid", "carboximidothioic acid"),
     "imidoselenoic_acid": ("imidoselenoic acid", "carboximidoselenoic acid"),
     "imidotelluroic_acid": ("imidotelluroic acid", "carboximidotelluroic acid"),
     "hydrazonothioic_acid": ("hydrazonothioic acid", "carbohydrazonothioic acid"),
     "hydrazonoselenoic_acid": ("hydrazonoselenoic acid", "carbohydrazonoselenoic acid"),
     "hydrazonotelluroic_acid": ("hydrazonotelluroic acid", "carbohydrazonotelluroic acid"),
-    # W3-P02-5 Note): the '-hydroximic acid' suffix is general-only.
+    # W3-P02-5 (Note): the '-hydroximic acid' suffix is general-only.
     # The PIN is the N-hydroxy derivative of the imidic acid (N-hydroxyethanimidic
     # acid), built by the dedicated hydroximic_acid handler — so NO substitutive
     # suffix here (None, exactly like hydroxamic_acid).
@@ -635,19 +635,19 @@ SUFFIX_FORMS = {
     "n_substituted_imidic_acid": None,    # written with the suffix of its imidic acid (n_substituted_acids.suffix_group)
     "carbamic_acid": ("carbamic acid", "carbamic acid"),  # Retained name, same for chain/ring
     "sulfonic_acid": ("sulfonic acid", "sulfonic acid"),
-    # W3-P04): FRN peroxy-modified sulfonic acid suffix; chain
+    # W3-P04: FRN peroxy-modified sulfonic acid suffix; chain
     # stem + 'sulfonoperoxoic acid' (methanesulfonoperoxoic acid, PIN).
     "sulfonoperoxoic_acid": ("sulfonoperoxoic acid", "sulfonoperoxoic acid"),
-    # W3-P04): FRN -SH modified sulfonic acid. The tautomer
+    # W3-P04: FRN -SH modified sulfonic acid. The tautomer
     # symbol italic 'S' sits before 'acid' in the suffix (BB '-SO2-SH
     # sulfonothioic S-acid'); chain stem + 'sulfonothioic S-acid'
     # (ethanesulfonothioic S-acid, PIN).
     "sulfonothioic_S_acid": ("sulfonothioic S-acid", "sulfonothioic S-acid"),
-    # W3-P04): FRN =NH modified sulfonic acid; chain stem +
+    # W3-P04: FRN =NH modified sulfonic acid; chain stem +
     # 'sulfonimidic acid' (methanesulfonimidic acid). The N-hydroxy derivative
     # prepends 'N-hydroxy' via the dedicated handler.
     "sulfonimidic_acid": ("sulfonimidic acid", "sulfonimidic acid"),
-    # W3-P04): FRN =NH modified sulfinic acid; chain stem +
+    # W3-P04: FRN =NH modified sulfinic acid; chain stem +
     # 'sulfinimidic acid' (methanesulfinimidic acid, PIN).
     "sulfinimidic_acid": ("sulfinimidic acid", "sulfinimidic acid"),
     "sulfinic_acid": ("sulfinic acid", "sulfinic acid"),
@@ -676,7 +676,7 @@ SUFFIX_FORMS = {
     "acid_chloride": ("oyl chloride", "carbonyl chloride"),
     "acid_bromide": ("oyl bromide", "carbonyl bromide"),
     "acid_fluoride": ("oyl fluoride", "carbonyl fluoride"),
-    # Wave2 T6c: acyl pseudohalides functional-class PINs)
+    # Wave2 T6c: acyl pseudohalides (functional-class PINs)
     # W3-P11: sulfonyl/sulfinyl halide are functional-class handler-emitted
     # (name_sulfonyl_halide builds the two-word name directly); the generic
     # get_suffix path is never reached, so SUFFIX_FORMS is None (like the FRN
@@ -687,7 +687,7 @@ SUFFIX_FORMS = {
     # -3: sulfonyl cyanide is functional-class handler-emitted
     # ('methanesulfonyl cyanide'); the generic get_suffix path is never reached.
     "sulfonyl_cyanide": None,
-    #: the cyanides of the other S / Se / Te oxoacids, handler-emitted the same way.
+    # the cyanides of the other S / Se / Te oxoacids, handler-emitted the same way.
     "sulfinyl_cyanide": None,
     "seleninyl_cyanide": None,
     "selenonyl_cyanide": None,
@@ -707,21 +707,21 @@ SUFFIX_FORMS = {
     "primary_amide": ("amide", "carboxamide"),
     "secondary_amide": ("amide", "carboxamide"),
     "tertiary_amide": ("amide", "carboxamide"),
-    # a phase Tier FRN-B: chalcogen-amide SUFFIX_FORMS + PIN)
+    # a phase Tier FRN-B: chalcogen-amide SUFFIX_FORMS (+ PIN)
     "thioamide": ("thioamide", "carbothioamide"),
     "selenoamide": ("selenoamide", "carboselenoamide"),
     "telluroamide": ("telluroamide", "carbotelluroamide"),
     "primary_sulfonamide": ("sulfonamide", "sulfonamide"),
     "secondary_sulfonamide": ("sulfonamide", "sulfonamide"),
     "tertiary_sulfonamide": ("sulfonamide", "sulfonamide"),
-    # Task Y, Table 6.1 item 24): same word for chain and ring,
+    # Task Y (Table 6.1 item 24): same word for chain and ring,
     # exactly like sulfonamide -- 'methane' + 'sulfinamide' = methanesulfinamide,
     # 'benzene' + 'sulfinamide' = benzenesulfinamide. Worked PINs:
-    # `butane-2-sulfinamide` , `N-hydroxypropane-1-sulfinamide` .
+    # `butane-2-sulfinamide`, `N-hydroxypropane-1-sulfinamide`.
     "primary_sulfinamide": ("sulfinamide", "sulfinamide"),
     "secondary_sulfinamide": ("sulfinamide", "sulfinamide"),
     "tertiary_sulfinamide": ("sulfinamide", "sulfinamide"),
-    # Wave2 item 20): same word for chain/ring (like sulfonamide);
+    # Wave2 (item 20): same word for chain/ring (like sulfonamide);
     # methanesulfonimidamide / benzenesulfonimidamide.
     "sulfonimidamide": ("sulfonimidamide", "sulfonimidamide"),
     "selenonimidamide": ("selenonimidamide", "selenonimidamide"),  # (Se analogue of sulfonimidamide)
@@ -737,7 +737,7 @@ SUFFIX_FORMS = {
     "thioaldehyde": ("thial", "carbothialdehyde"),
     "thioketone": ("thione", "thione"),
     # a phase Tier FRN-C: chalcogen-aldehyde/ketone SUFFIX_FORMS per AUDIT-FRN LOCK
-    # PIN short form -selenal / -tellural (parallel to -thial per
+    # PIN short form -selenal / -tellural (parallel to -thial per)
     # C- (V-2): the added-carbon ("carbo*") forms are carboselenaldehyde /
     # carbotelluraldehyde (Blue Book Table 28, BB ~line 18827/18829) — NOT the
     # "carboseleno-/carbotelluro-aldehyde" (extra 'o') typo, which mirrored the
@@ -757,7 +757,7 @@ SUFFIX_FORMS = {
     "selenol": ("selenol", "selenol"),
     "tellurol": ("tellurol", "tellurol"),  # functional-group perception fix (169.7): Te -ol analogue
     "hydroperoxide": ("peroxol", "peroxol"),
-    # DD2 Fix C (Phase D, / (3)): chalcogen peroxol analogues.
+    # DD2 Fix C (Phase D, /): chalcogen peroxol analogues.
     # The italic chalcogen-pair descriptor ('SO'/'OS') is carried in the suffix
     # string; the emission layer inserts the carbon locant before it
     # (methane-SO-thioperoxol; propane-1-SO-thioperoxol).
@@ -767,7 +767,7 @@ SUFFIX_FORMS = {
     "diselenoperoxol": ("diselenoperoxol", "diselenoperoxol"),
     "ditelluroperoxol": ("ditelluroperoxol", "ditelluroperoxol"),
     # functional-group perception fix (169.7): hydroxylamine + free oxoacids + Se/Te ethers are named via
-    # their handler / functional-parent / / functional-class paths,
+    # their handler / functional-parent (/) / functional-class paths,
     # NOT as a chain suffix — None per the SUFFIX_FORMS contract (like thioether).
     "hydroxylamine": None,
     "phosphoric_acid": None,
@@ -784,13 +784,13 @@ SUFFIX_FORMS = {
     "oxime": ("oxime", "oxime"),           # functional class suffix
     "hydrazone": ("hydrazone", "hydrazone"),  # functional class suffix
     "boronic_acid": ("boronic acid", "boronic acid"),  # retained acid form
-    # R8c /: hydroxamic acid is an amide with N-hydroxy;
+    # R8c (/): hydroxamic acid is an amide with N-hydroxy;
     # PIN is 'N-hydroxy<stem>amide', not the retained 'hydroxamic acid' suffix.
-    # Suffix path suppressed (None) — composer dispatches via _assemble_hydroxamic_name.
+    # Suffix path suppressed (None) — composer dispatches via _assemble_hydroxamic_name().
     "hydroxamic_acid": None,
     # --- a phase-01: close SENIORITY_ORDER suffix gaps ---
     # FGs with real suffix forms
-    #: acyclic hydrazide suffix is stem + 'hydrazide' (no '-o-' infix);
+    # acyclic hydrazide suffix is stem + 'hydrazide' (no '-o-' infix);
     # 'pentanoic acid' -> 'pentanehydrazide' (h is consonant, no vowel elision).
     # Ring form is 'carbohydrazide' (appended-carbon nomenclature, e.g. cyclopentane-
     # carbohydrazide). The characteristic C is always terminal (chain-end), so
@@ -803,29 +803,29 @@ SUFFIX_FORMS = {
     "hydrazidine": ("hydrazonohydrazide", "carbohydrazonohydrazide"),
     "imide": ("imide", "dicarboximide"),  # IUPAC
     # FGs with functional class naming only (no substitutive suffix)
-    "thioester": None,           # IUPAC: functional class naming (S-alkyl alkanethioate)
+    "thioester": None,           # IUPAC functional class naming (S-alkyl alkanethioate)
     # a phase Tier FRN-D + FRN-E: functional-class (handler-emitted) — SUFFIX_FORMS = None
-    "iminoester": None,          #: emitted via handlers/imidate.py per internal notes
-    "selenoester": None,         #: functional-class "Se-alkyl alkaneselenoate"
-    "telluroester": None,        #: functional-class "Te-alkyl alkanetelluroate"
-    "pseudoester": None,         # W3-P07: functional-class "Zyl acylate" (handler-emitted)
-    "sulfonic_ester": None,      # W3-P07: functional-class "alkyl alkanesulfonate"
-    "sulfinic_ester": None,      # W3-P07: functional-class "alkyl alkanesulfinate"
-    "isocyanide": None,          # IUPAC 2013: prefix-only (isocyano)
-    "sulfoxide": None,           # IUPAC: functional class naming (dialkyl sulfoxide)
-    "sulfone": None,             # IUPAC: functional class naming (dialkyl sulfone)
-    # -6I, the Blue Book): Se/Te oxides have no suffix form (parallel to S)
+    "iminoester": None,          # emitted via handlers/imidate.py per internal notes
+    "selenoester": None,         # functional-class "Se-alkyl alkaneselenoate"
+    "telluroester": None,        # functional-class "Te-alkyl alkanetelluroate"
+    "pseudoester": None,         # W3-P07 functional-class "Zyl acylate" (handler-emitted)
+    "sulfonic_ester": None,      # W3-P07 functional-class "alkyl alkanesulfonate"
+    "sulfinic_ester": None,      # W3-P07 functional-class "alkyl alkanesulfinate"
+    "isocyanide": None,          # IUPAC 2013 prefix-only (isocyano)
+    "sulfoxide": None,           # IUPAC functional class naming (dialkyl sulfoxide)
+    "sulfone": None,             # IUPAC functional class naming (dialkyl sulfone)
+    # -6I (the Blue Book): Se/Te oxides have no suffix form (parallel to S)
     "selenoxide": None,
     "selenone": None,
     "telluroxide": None,
     "tellurone": None,
-    "thioether": None,           # IUPAC: functional class naming (dialkyl sulfide)
-    "phosphine_oxide": None,     # IUPAC: functional class naming
-    "phosphate_triester": None,  # IUPAC: functional class naming
-    "phosphate_diester": None,   # IUPAC: functional class naming
-    "phosphate_monoester": None, # IUPAC: substitutive prefix only (phosphonooxy)
-    "phosphite_triester": None,  # IUPAC: functional class naming (... phosphite)
-    "phosphonate_diester": None, # IUPAC: functional class naming (... phosphonate)
+    "thioether": None,           # IUPAC functional class naming (dialkyl sulfide)
+    "phosphine_oxide": None,     # IUPAC functional class naming
+    "phosphate_triester": None,  # IUPAC functional class naming
+    "phosphate_diester": None,   # IUPAC functional class naming
+    "phosphate_monoester": None, # IUPAC substitutive prefix only (phosphonooxy)
+    "phosphite_triester": None,  # IUPAC functional class naming (... phosphite)
+    "phosphonate_diester": None, # IUPAC functional class naming (... phosphonate)
     # v50 B2: sulfuric-acid esters -> functional-class naming (no chain suffix)
     "sulfate_diester": None,     # IUPAC ('dialkyl sulfate')
     "sulfate_monoester": None,   # IUPAC ('alkyl hydrogen sulfate')
@@ -833,36 +833,36 @@ SUFFIX_FORMS = {
     "phosphinate_ester": None,   # IUPAC (... phosphinate)
     "arsinate_ester": None,      # IUPAC (... arsinate)
     "stibinate_ester": None,     # IUPAC (... stibinate)
-    "tertiary_phosphine": None,  # IUPAC: parent hydride naming (phosphane)
-    "secondary_phosphine": None, # IUPAC: parent hydride naming
-    "primary_phosphine": None,   # IUPAC: parent hydride naming
+    "tertiary_phosphine": None,  # IUPAC parent hydride naming (phosphane)
+    "secondary_phosphine": None, # IUPAC parent hydride naming
+    "primary_phosphine": None,   # IUPAC parent hydride naming
     # Prefix-only FGs added to SENIORITY_ORDER (no suffix form)
-    "azido": None,               # IUPAC: prefix-only
-    "azo": None,                 # IUPAC: prefix-only
-    "cyanate": None,             # IUPAC: prefix-only (pseudohalide)
-    "thiocyanate": None,         # IUPAC: prefix-only (pseudohalide)
+    "azido": None,               # IUPAC prefix-only
+    "azo": None,                 # IUPAC prefix-only
+    "cyanate": None,             # IUPAC prefix-only (pseudohalide)
+    "thiocyanate": None,         # IUPAC prefix-only (pseudohalide)
     # a phase: 6 new FG classes
     "acid_iodide": ("oyl iodide", "carbonyl iodide"),  # IUPAC
     "amidine": ("imidamide", "carboximidamide"),        # IUPAC
-    # Wave2, BB Table 6.1 item 18): amidrazone — chain
+    # Wave2 (BB Table 6.1 item 18): amidrazone — chain
     # 'hydrazonamide' (ethanehydrazonamide), ring/appended-C 'carbohydrazonamide'
     # (benzenecarbohydrazonamide).
     "hydrazonamide": ("hydrazonamide", "carbohydrazonamide"),
     # Wave-2 P1AM Task 7: amidrazone =NH tautomer — chain
     # 'imidohydrazide', ring/appended-C 'carboximidohydrazide'.
     "imidohydrazide": ("imidohydrazide", "carboximidohydrazide"),
-    # Wave2 item 25): sulfinimidamide, same word chain/ring
+    # Wave2 (item 25): sulfinimidamide, same word chain/ring
     # (like sulfonamide/sulfonimidamide).
     "sulfinimidamide": ("sulfinimidamide", "sulfinimidamide"),
     # DD2 Fix C (Phase D): R-S-OH is now perceived as `so_thioperoxol` and emitted
-    # as `-SO-thioperoxol` PIN). `sulfenic_acid` is retired from the PIN path
+    # as `-SO-thioperoxol` (PIN). `sulfenic_acid` is retired from the PIN path
     # (perception suppresses it on overlap) — this legacy suffix is unreachable for
     # R-S-OH and kept only as a defensive label.
     "sulfenic_acid": ("sulfenic acid", "sulfenic acid"),  # IUPAC (retired PIN; see so_thioperoxol)
-    "diazo": None,               #: prefix-only
-    "disulfide": None,           #: prefix-only
+    "diazo": None,               # prefix-only
+    "disulfide": None,           # prefix-only
     "peroxide": None,            # DD2 Fix B (Phase D): prefix-only ((R)peroxy)
-    "hydrazine_fg": None,        #: prefix-only
+    "hydrazine_fg": None,        # prefix-only
     # Wave2 T2b: terminal N-heteroatom preselected prefixes — prefix-only
     "aminooxy": None,            #
     "nitrooxy": None,            # (prefix-only)
@@ -878,9 +878,9 @@ SUFFIX_FORMS = {
 # key. None entries are genuinely functional-class-only (no IUPAC prefix form).
 PREFIX_FORMS = {
     "carboxylic_acid": "carboxy",
-    "thioic_S_acid": "sulfanylcarbonyl",  # IUPAC: S-acid prefix (-C(=O)SH)
-    "thioic_O_acid": "carbothioyl",      # IUPAC: O-acid prefix (-C(=S)OH)
-    "dithioic_acid": "dithiocarboxy",     # IUPAC: dithioic acid prefix (-C(=S)SH)
+    "thioic_S_acid": "sulfanylcarbonyl",  # IUPAC S-acid prefix (-C(=O)SH)
+    "thioic_O_acid": "carbothioyl",      # IUPAC O-acid prefix (-C(=S)OH)
+    "dithioic_acid": "dithiocarboxy",     # IUPAC dithioic acid prefix (-C(=S)SH)
     # a phase Tier FRN-A: chalcogen-acid PREFIX_FORMS (parallel to thioic_*_acid) per AUDIT-FRN
     "selenoic_Se_acid": "selanylcarbonyl",
     "selenoic_O_acid": "carboselenoyl",
@@ -905,7 +905,7 @@ PREFIX_FORMS = {
     "tellurinic_acid": "tellurino",
     "aldehyde": "oxo",  # or "formyl" for terminal
     "ketone": "oxo",
-    "thioketone": "sulfanylidene",  #: =S as non-principal prefix
+    "thioketone": "sulfanylidene",  # =S as non-principal prefix
     # a phase Tier FRN-C: =Se / =Te ketone non-principal prefix (parallel to sulfanylidene) per AUDIT-FRN
     "selenoketone": "selanylidene",
     "telluroketone": "tellanylidene",
@@ -920,15 +920,15 @@ PREFIX_FORMS = {
     "tellurol": "tellanyl",   # functional-group perception fix (169.7): Te analogue of sulfanyl/selanyl
     "hydroperoxide": "hydroperoxy",
     # DD2 Fix C (Phase D): demoted-prefix forms of the chalcogen peroxol analogues
-    # /. -S-OH -> hydroxysulfanyl; -O-SH -> sulfanyloxy;
-    # -S-SH -> disulfanyl (terminal disulfide,.
+    # (/). -S-OH -> hydroxysulfanyl; -O-SH -> sulfanyloxy;
+    # -S-SH -> disulfanyl (terminal disulfide).
     "so_thioperoxol": "hydroxysulfanyl",
     "os_thioperoxol": "sulfanyloxy",
     "dithioperoxol": "disulfanyl",
     "diselenoperoxol": "diselanyl",
     "ditelluroperoxol": "ditellanyl",
     # functional-group perception fix (169.7): hydroxylamine + free oxoacids are functional parents
-    # /; not expressed as detachable prefixes (None, like thioether).
+    # (/); not expressed as detachable prefixes (None, like thioether).
     "hydroxylamine": None,
     "phosphoric_acid": None,
     "sulfuric_acid": None,
@@ -945,17 +945,17 @@ PREFIX_FORMS = {
     "isothiocyanate": "isothiocyanato",
     "urea": "carbamoylamino",
     "thiourea": "carbamothioylamino",  # Wave-2 completion (thio-urea prefix)
-    # (the Blue Book-34268): "the following prefixes are used. The
+    # (the Blue Book): "the following prefixes are used. The
     # prefix guanidino may be used in general nomenclature." -- 'carbamimidoylamino
-    # (preferred prefix)' for H2N-C(=NH)-NH-; 7. Prefixes (g) (:1700) "The prefix
+    # (preferred prefix)' for H2N-C(=NH)-NH-; 7. Prefixes (g) "The prefix
     # 'guanidino' is no longer acceptable in preferred IUPAC names". The (H2N)2C=N-
-    # tautomer takes '(diaminomethylidene)amino' (:34270-34272); the atom-aware choice is
+    # tautomer takes '(diaminomethylidene)amino'; the atom-aware choice is
     # substituent_prefix_forms.get_guanidine_prefix.
     "guanidine": "carbamimidoylamino",
     # Wave2 T2b: terminal N-heteroatom preselected prefixes. BB verbatim:
     # 'aminooxy (preselected prefix) (note that there is no elision of the
     # final letter o of amino)' + '2-(aminooxy)ethan-1-amine (PIN)'
-    #; 'diazenyl (preselected prefix; see '
+    #; 'diazenyl (preselected prefix; see)'
     #; '-NH-Cl chloroamino (preselected prefix)'.
     "aminooxy": "aminooxy",
     # W3-P11: -O-NO2 preselected prefix 'nitrooxy' (BB verbatim);
@@ -967,7 +967,7 @@ PREFIX_FORMS = {
     "n_bromoamine": "bromoamino",
     "n_iodoamine": "iodoamino",
     "carbamate": None,                  # functional class only
-    "boronic_acid": "borono",           #: -B(OH)2 preselected prefix (not 'dihydroxyboranyl')
+    "boronic_acid": "borono",           # -B(OH)2 preselected prefix (not 'dihydroxyboranyl')
     "n_oxide_aromatic": None,           # functional class only
     "n_oxide_aliphatic": None,          # functional class only
     "primary_sulfonamide": "sulfamoyl",
@@ -987,7 +987,7 @@ PREFIX_FORMS = {
     # C1: -SO2-NH-NH2 as a substituent prefix (defensive; target
     # compounds are mono-functional so it is normally the principal suffix).
     "sulfonohydrazide": "hydrazinesulfonyl",
-    # (BB 34346/55487, W2E-P1FG Task 13): the PRESELECTED prefix
+    # (the Blue Book, W2E-P1FG Task 13): the PRESELECTED prefix
     # for -S(O)(=NH)-NH2 is 'S-aminosulfonimidoyl' (the italic 'S' locant
     # disambiguates substitution on the imido N); bare 'sulfonimidoyl' is the
     # divalent connector, so it must NOT be the FG prefix here. Mirrors the
@@ -1013,9 +1013,9 @@ PREFIX_FORMS = {
     "nitro": "nitro",
     "nitroso": "nitroso",
     "azido": "azido",
-    # Acid halides as non-principal group prefix (IUPAC
+    # Acid halides as non-principal group prefix (IUPAC)
     "acid_chloride": "carbonochloridoyl",
-    # (1) (the Blue Book) for every halide: '3-(carbonobromidoyloxy)-3-oxopropanoic acid (PIN)' (:31547)
+    # (the Blue Book) for every halide: '3-(carbonobromidoyloxy)-3-oxopropanoic acid (PIN)'
     "acid_bromide": "carbonobromidoyl",
     "acid_fluoride": "carbonofluoridoyl",
     # W3-P11: demoted sulfonyl/sulfinyl halide prefix fails closed (None) — the
@@ -1026,7 +1026,7 @@ PREFIX_FORMS = {
     # -3: demoted sulfonyl cyanide prefix fails closed (None) — the target
     # compounds are mono-functional (always the principal group).
     "sulfonyl_cyanide": None,
-    #: the demoted prefix of the other S / Se / Te oxoacid cyanides fails closed too.
+    # the demoted prefix of the other S / Se / Te oxoacid cyanides fails closed too.
     "sulfinyl_cyanide": None,
     "seleninyl_cyanide": None,
     "selenonyl_cyanide": None,
@@ -1039,25 +1039,25 @@ PREFIX_FORMS = {
     "carbothioyl_halide": None,
     "carboselenoyl_halide": None,
     "acyl_azide": "azidocarbonyl",
-    "acyl_cyanide": "carbonocyanidoyl",  # (1), '2-carbonocyanidoyl-5-methylbenzoyl chloride (PIN)':31543
+    "acyl_cyanide": "carbonocyanidoyl",  # '2-carbonocyanidoyl-5-methylbenzoyl chloride (PIN)'
     "acyl_isocyanate": "isocyanatocarbonyl",
     "acyl_isothiocyanate": "isothiocyanatocarbonyl",
     # Esters (handled specially in polyfunctional.py as acyloxy prefixes)
     "ester": None,  # Esters use alkoxycarbonyl prefix (generated in polyfunctional.py get_fg_prefix_form)
-    "pseudoester": None,  # W3-P07: functional-class only (no principal-group prefix)
-    "sulfonic_ester": None,  # W3-P07: functional-class only
-    "sulfinic_ester": None,  # W3-P07: functional-class only
+    "pseudoester": None,  # W3-P07 functional-class only (no principal-group prefix)
+    "sulfonic_ester": None,  # W3-P07 functional-class only
+    "sulfinic_ester": None,  # W3-P07 functional-class only
     # Ethers and thioethers
     "ether": None,  # Named by substitution: methoxy, ethoxy, etc.
-    "thioether": None,  # IUPAC: functional class naming (dialkyl sulfide)
+    "thioether": None,  # IUPAC functional class naming (dialkyl sulfide)
     # functional-group perception fix (169.7): Se/Te ethers use the dynamic (alkyl)selanyl/tellanyl generator
     # in substituent_prefix_forms.get_substituent_prefix_form (parallel to thioether).
-    "selenoether": None,  # IUPAC: (alkyl)selanyl substitutive prefix
-    "telluroether": None,  # IUPAC: (alkyl)tellanyl substitutive prefix
-    # Sulfur oxidation states (IUPAC
-    "sulfoxide": "sulfinyl",  # IUPAC: bivalent prefix for -S(=O)-
-    "sulfone": "sulfonyl",    # IUPAC: bivalent prefix for -S(=O)2-
-    # -6I, the Blue Book): Se/Te bivalent prefixes, from the
+    "selenoether": None,  # IUPAC (alkyl)selanyl substitutive prefix
+    "telluroether": None,  # IUPAC (alkyl)tellanyl substitutive prefix
+    # Sulfur oxidation states (IUPAC)
+    "sulfoxide": "sulfinyl",  # IUPAC bivalent prefix for -S(=O)-
+    "sulfone": "sulfonyl",    # IUPAC bivalent prefix for -S(=O)2-
+    # -6I (the Blue Book): Se/Te bivalent prefixes, from the
     # seleninic/selenonic (tellurinic/telluronic) acid stems.
     "selenoxide": "seleninyl",   # -Se(=O)-
     "selenone": "selenonyl",     # -Se(=O)2-
@@ -1066,8 +1066,8 @@ PREFIX_FORMS = {
     # Phosphorus compounds
     "phosphonic_acid": "phosphono",
     "phosphinic_acid": "phosphino",
-    # heavier-pnictogen analogues. BB L36030-36031 gives -As(O)(OH)2 ->
-    # 'arsono' and -Sb(O)(OH)2 -> 'stibono' as PRESELECTED prefixes; BB L15858
+    # heavier-pnictogen analogues. the Blue Book gives -As(O)(OH)2 ->
+    # 'arsono' and -Sb(O)(OH)2 -> 'stibono' as PRESELECTED prefixes; the Blue Book
     # admits 'arsino'/'stibino' alongside 'phosphino'.
     "arsonic_acid": "arsono",
     "arsinic_acid": "arsino",
@@ -1088,16 +1088,16 @@ PREFIX_FORMS = {
     "phosphate_triester": None,
     "phosphate_diester": None,
     "phosphate_monoester": "phosphonooxy",  # IUPAC
-    "phosphite_triester": None,  # IUPAC: functional class naming
-    "phosphonate_diester": None,  # IUPAC: functional class naming
+    "phosphite_triester": None,  # IUPAC functional class naming
+    "phosphonate_diester": None,  # IUPAC functional class naming
     # v50 B2: sulfuric-acid esters. Functional-class named as a whole molecule;
     # a demoted DIESTER on a senior parent needs its second organyl in the prefix
     # ('[(methoxysulfonyl)oxy]'), which a per-FG string cannot carry: kept None.
     # A demoted MONOESTER has no second organyl -- the parent is its only one --
     # so it is the fixed preselected prefix 'sulfooxy', as the phosphate
     # monoester is 'phosphonooxy' below: (the Blue Book)
-    # "3-(sulfooxy)propanoic acid (PIN)" (:36488); 'HO-SO2-O- sulfooxy
-    # (preselected prefix)' (:31342). The PIN-vocabulary guard keeps it off the
+    # "3-(sulfooxy)propanoic acid (PIN)"; 'HO-SO2-O- sulfooxy
+    # (preselected prefix)'. The PIN-vocabulary guard keeps it off the
     # PIN label under a junior parent (pin_vocabulary._oxoacid_ester_prefix_re).
     "sulfate_diester": None,      # IUPAC functional class naming
     "sulfate_monoester": "sulfooxy",  # IUPAC
@@ -1115,17 +1115,17 @@ PREFIX_FORMS = {
     "thiocyanate": "thiocyanato",         # IUPAC
     "azo": "diazenyl",                    # IUPAC
     # --- a phase-01: close SENIORITY_ORDER prefix gaps ---
-    "anhydride": None,            # IUPAC: functional class naming only
+    "anhydride": None,            # IUPAC functional class naming only
     "secondary_amide": None,      # Named via acylamino pathway in universal pipeline
     "tertiary_amide": None,       # Named via acylamino pathway in universal pipeline
     "hydrazide": "hydrazinecarbonyl",  # IUPAC
     # Wave2 defensive non-principal prefixes (target compounds are
     # mono-functional -> the suffix path is used; these guard the demoted case).
     "thiohydrazide": "hydrazinecarbothioyl",       # / Table 4.4
-    "hydrazidine": "hydrazinecarbohydrazonoyl",    # (BB 56105)
-    "hydrazonamide": "carbamohydrazonoyl",         # (BB 34498)
+    "hydrazidine": "hydrazinecarbohydrazonoyl",    # (the Blue Book)
+    "hydrazonamide": "carbamohydrazonoyl",         # (the Blue Book)
     "imidohydrazide": None,  # demoted case: Task 6 owns the chain-end split; ring prefix not yet built -- fail closed
-    # (BB 34352/55484): the preselected prefix for the WHOLE
+    # (the Blue Book): the preselected prefix for the WHOLE
     # H2N-S(=NH)- group is 'S-aminosulfinimidoyl' -- the old bare
     # 'sulfinimidoyl' is the divalent -S(=NH)- connector and
     # silently dropped the amino N (wrong name, RT-gate suppressed).
@@ -1143,8 +1143,8 @@ PREFIX_FORMS = {
     "hydroximic_acid": None,
     # The demoted N-substituted imidic acid has no prefix the book prints for a carbon group on the N: fails closed.
     "n_substituted_imidic_acid": None,
-    #: a demoted chalcogen imidic / hydrazonic acid ending a chain
-    # splits into its simple prefix pair ('imino' + 'sulfanyl',...) in
+    # a demoted chalcogen imidic / hydrazonic acid ending a chain
+    # splits into its simple prefix pair ('imino' + 'sulfanyl', ...) in
     # name_polyfunctional's chain-end block; no single static prefix.
     "imidothioic_acid": None,
     "imidoselenoic_acid": None,
@@ -1156,7 +1156,7 @@ PREFIX_FORMS = {
     "selenonimidamide": None,   # demoted case fails closed
     "seleninimidamide": None,   # demoted case fails closed
     "imide": None,                # Named as heterocyclic ring substituent
-    "thioaldehyde": "thioxo",     # IUPAC: =S as non-principal prefix (parallel to "oxo")
+    "thioaldehyde": "thioxo",     # IUPAC =S as non-principal prefix (parallel to "oxo")
     # a phase Tier FRN-C: =Se / =Te non-principal prefix (parallel to thioxo) per AUDIT-FRN
     "selenoaldehyde": "selenoxo",
     "telluroaldehyde": "telluroxo",
@@ -1166,14 +1166,14 @@ PREFIX_FORMS = {
     "selenoester": None,
     "telluroester": None,
     # a phase: 6 new FG classes
-    "acid_iodide": "carbonoiodidoyl",  # (1), as acid_bromide
-    "amidine": "carbamimidoyl",         # IUPAC (was "amidino" — wrong per BB
+    "acid_iodide": "carbonoiodidoyl",  # as acid_bromide
+    "amidine": "carbamimidoyl",         # IUPAC (was "amidino" — wrong per BB)
     "sulfenic_acid": "sulfeno",        # IUPAC
     "diazo": "diazo",                  #
     "disulfide": "disulfanediyl",      # (divalent bridge; substitutive (R)disulfanyl via get_disulfanyl_prefix)
     # DD2 Fix B (Phase D): R-OO-R' substituent prefix is (R)peroxy, generated
     # dynamically by substituent_prefix_forms.get_peroxy_prefix (None here, like ether/ester).
-    "peroxide": None,                  # (1): (R)peroxy via get_peroxy_prefix
+    "peroxide": None,                  # (R)peroxy via get_peroxy_prefix
     "hydrazine_fg": "hydrazinyl",      #
 }
 
@@ -1222,29 +1222,29 @@ def _oxoacid_ester_offered(mol, fg_name, matches) -> bool:
 def _promoted_oxoacid_ester(mol, functional_groups, head_name, head_matches=()):
     """The acyclic ester of a phosphorus or sulfur oxoacid to rank as the principal group, or None.
 
-     "SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1: "9 Esters
+    "SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1: "9 Esters
     (functional class names are given to noncyclic esters; lactones and other cyclic esters
-    are named as heterocycles; see 16 below)" (:18182) ranks above "10 Acid halides and pseudohalides",
-    "11 Amides" (:18183), "12 Hydrazides", "13 Imides", "14 Nitriles", "15 Aldehydes", "16 Ketones" (:18189),
-    "17 Hydroxy compounds" (:18190) and "19 Amines" (:18192); the esters rank among themselves by their acid
-    (:data:`ESTER_ACID_ORDER`, "Esters cited as prefixes",:31696), so the esters of the acids of classes 7c
+    are named as heterocycles; see 16 below)" ranks above "10 Acid halides and pseudohalides",
+    "11 Amides", "12 Hydrazides", "13 Imides", "14 Nitriles", "15 Aldehydes", "16 Ketones",
+    "17 Hydroxy compounds" and "19 Amines"; the esters rank among themselves by their acid
+    (:data:`ESTER_ACID_ORDER`, "Esters cited as prefixes"), so the esters of the acids of classes 7c
     and 7d rank below the carboxylic and sulfonic esters (7a) and the carbamates (7b). "Esters of mononuclear
-    noncarbon oxoacids" (:35916) names 'trimethyl phosphate (PIN)' (:35936), 'methyl dihydrogen phosphate (PIN)'
-    (:35940) and 'methyl hydrogen sulfate (PIN)' as functional-class esters; a partial ester keeps the ranks of its
+    noncarbon oxoacids" names 'trimethyl phosphate (PIN)', 'methyl dihydrogen phosphate (PIN)'
+    and 'methyl hydrogen sulfate (PIN)' as functional-class esters; a partial ester keeps the ranks of its
     acid ('hydrogen'/'dihydrogen' of the name are the acid hydrogens), and every group below the class 9 esters is
     cited as a prefix of its organyl group ('2-acetamidoethyl hydrogen sulfate', not 'N-[2-(sulfooxy)ethyl]acetamide').
 
     Decided in the final round of lane/l17: a PARTIAL ester ('dihydrogen phosphate', 'hydrogen sulfate') is an ESTER of
     class 9 ranked by its acid, not an acid of class 7 above the carbamate and the carboxylic esters (the reading that the
     free hydrogen is a free acid group). "When anions are different, two methods are used" (the Blue Book:
-    31831): "The seniority order of anions is corresponding to that of acids (see seniority order of acids in ", the
+    31831): "The seniority order of anions is corresponding to that of acids (see seniority order of acids in)", the
     anion of a partial ester ('hydrogen sulfate') being one of the anions; "Esters of mononuclear noncarbon
-    oxoacids" (:35916): "Partial acid esters of polybasic acids are named by citing alkyl groups... followed by the word
-    'hydrogen'", an ester name; and the Blue Book's own phosphatidylethanolamine, (:55180), a partial phosphate
+    oxoacids": "Partial acid esters of polybasic acids are named by citing alkyl groups ... followed by the word
+    'hydrogen'", an ester name; and the Blue Book's own phosphatidylethanolamine, a partial phosphate
     ester beside two carboxylic esters, is named on the carboxylic esters with the phosphate as a prefix
     ('(2R)-3-{[(2-aminoethoxy)hydroxyphosphoryl]oxy}propane-1,2-diyl dihexadecanoate'). The free acid group that outranks
     an ester is the one of a carboxylic or sulfonic acid, a suffix ('5-butoxy-2-methyl-5-oxopentanoic acid (PIN)',
-    ,:31935), which the free hydrogen of a phosphorus or sulfur oxoacid ester is not. So the carbamate (7b) is the
+    ), which the free hydrogen of a phosphorus or sulfur oxoacid ester is not. So the carbamate (7b) is the
     parent beside a partial phosphate or sulfate ester (7d) and the carboxylic ester (7a) too: 'methyl [4-(phosphonooxy)
     phenyl]carbamate', 'methyl 3-(sulfooxy)propanoate'; the order of the acids is the ``ESTER_ACID_ORDER`` of this module.
 
@@ -1256,8 +1256,8 @@ def _promoted_oxoacid_ester(mol, functional_groups, head_name, head_matches=()):
     ranked here. Only a head group below the esters of the carboxylic and sulfonic acids (the last of them,
     ``sulfinic_ester``) is outranked: the acids, the carboxylic and sulfonic esters and the anhydrides keep their head
     rank, as does a molecule that has a carbamate (carbamic acid is a carbonic acid, class 7b, senior to these). A head
-    group that is only a cyclic ester (``head_matches``: a lactone, a sultone) is a pseudoketone, class 16
-    "Cyclic anhydrides, esters and amides are named as pseudoketones",:29314), and is outranked like a ketone:
+    group that is only a cyclic ester (``head_matches``: a lactone, a sultone) is a pseudoketone, class 16 (
+    "Cyclic anhydrides, esters and amides are named as pseudoketones"), and is outranked like a ketone:
     '2-(2-oxooxolan-3-yl)ethyl hydrogen sulfate'.
 
     A molecule whose ester outranks the head but cannot be offered is named on the head group; that name is not the
@@ -1293,7 +1293,7 @@ def _promoted_oxoacid_ester(mol, functional_groups, head_name, head_matches=()):
     except ValueError:
         return None
     # Re-entry is keyed on the structure, not on the Mol object: the offer names the owners through the
-    # substituent and ring namers, which ask again on a fresh copy of the same molecule; an id key never
+    # substituent and ring namers, which ask again on a fresh copy of the same molecule; an id() key never
     # matched it, and the loop ran until Python's recursion limit (a steroid phosphate: 2.9-4.7 s, ending in a
     # swallowed RecursionError).
     from rdkit import Chem
@@ -1325,11 +1325,11 @@ def get_principal_group(
 
     Args:
         mol: RDKit Mol object
-        functional_groups: Dict from detect_functional_groups
+        functional_groups: Dict from detect_functional_groups()
 
     Returns:
         Tuple of (group_name, list_of_atom_index_tuples)
-        Returns (None, ) if no suffix-capable group found
+        Returns (None, []) if no suffix-capable group found
     """
     head = _head_principal_group(mol, functional_groups)
     head = senior_carboxamide_group(mol, functional_groups, head)   # one class of amides, the parent by /
@@ -1350,16 +1350,16 @@ _PSEUDOESTER_OFFER_ACTIVE: set = set()
 def _senior_pseudoester_group(mol, functional_groups, head):
     """``head``, or the pseudoester group when the pseudoester is the senior ester of the molecule.
 
-     "Definitions" (the Blue Book): "Pseudoesters are compounds having the generic formula R-E(=O)x(OZ)...
+    "Definitions" (the Blue Book): "Pseudoesters are compounds having the generic formula R-E(=O)x(OZ) ...
     Z is not a carbon atom but an element from the following list: B, Al, In, Ga, Tl, Si, Ge, Sn, Pb, N(cyclic), P, As, Sb,
-    Bi. Pseudoesters are ranked as esters in the seniority order of classes (see." Class 9 of Table 4.1 (:18182)
-    ranks the esters among themselves by their acid, and "Esters cited as prefixes" (:31696) cites the ester of
+    Bi. Pseudoesters are ranked as esters in the seniority order of classes." Class 9 of Table 4.1
+    ranks the esters among themselves by their acid, and "Esters cited as prefixes" cites the ester of
     the junior acid as a prefix of the name of the senior one. The pseudoester ranked after every other ester of the order
     of ``SENIORITY_ORDER`` (a convention for the groups that stand alone), so the acetate of a molecule that also holds the
     trimethylsilyl ester of a benzoic acid was its principal group, and the silyl ester a prefix, spelled
     '4-{oxo[(trimethylsilyl)oxy]methyl}phenyl acetate'. The two compare as the esters of ``rules.ester_seniority`` do, the
     acid component (the senior acid is the ring acid, the longer chain, the more substituted); the esters of the
-    analogues of the carboxylic acid (the imidic and chalcogen ones,:18172) are junior to the ester of the acid itself.
+    analogues of the carboxylic acid (the imidic and chalcogen ones) are junior to the ester of the acid itself.
     The ester of ``head`` keeps its place on a tie. The pseudoester is OFFERED, as the oxoacid esters are
     (:func:`_promoted_oxoacid_ester`): a functional-class name that cannot be built would demote the next group to a prefix.
     Only for a whole molecule, as there."""
@@ -1386,7 +1386,7 @@ def _pseudoester_offered(mol, matches) -> bool:
     """True when the functional-class name of the pseudoester of ``matches`` can be built
     (:func:`orthonym.rules.esters.name_noncarbon_ester`, the producer of its handler). Memoised for the naming call
     (``assembly.memo``), keyed on the atom order of the molecule, the matches and the tier flags
-    (``metrics.provenance.tier_flags``, as for:func:`_acyclic_ester_offered`)."""
+    (``metrics.provenance.tier_flags``, as for :func:`_acyclic_ester_offered`)."""
     from ..assembly.memo import cache_or_compute
     from rdkit import Chem
 
@@ -1416,12 +1416,12 @@ def _head_principal_group(
     before the phosphate esters are offered; see ``get_principal_group``).
 
     A ring amide (a lactam) is a pseudoketone, class 16 of Table 4.1 (the Blue Book), and "Cyclic
-    anhydrides, esters and amides are named as pseudoketones" (:29314): a thioamide, a hydrazide, an amidine, a
-    nitrile, an aldehyde or an amide of the chain (classes 11 to 15,:18162-18188) is senior to it. The order of
+    anhydrides, esters and amides are named as pseudoketones": a thioamide, a hydrazide, an amidine, a
+    nitrile, an aldehyde or an amide of the chain (classes 11 to 15) is senior to it. The order of
     ``SENIORITY_ORDER`` ranks the ring amide among the amides, so those groups were demoted to prefixes
     ('1-(2-hydrazinyl-2-oxoethyl)pyrrolidin-2-one'). The ring amides step aside, and a group senior to the ketone
     that remains is the principal group; with none the ring amide keeps its place. A cyclic ester (a lactone, a sultone,
-    a cyclic phosphate) is a heterocycle (:func:`_is_ring_ester`, Table 4.1 class 9 note,:18182) and steps aside in the
+    a cyclic phosphate) is a heterocycle (:func:`_is_ring_ester`, Table 4.1 class 9 note) and steps aside in the
     same way."""
     ring = {cls: [m for m in functional_groups.get(cls) or [] if _is_ring_amide(mol, m)]
             for cls in _RING_AMIDE_CLASSES}
@@ -1456,7 +1456,7 @@ def _acyclic_ester_offered(mol, matches) -> bool:
     (``metrics.provenance.tier_flags``; ``ORTHONYM_MEMO=verify`` found an offer that a best-effort naming could build
     and the PIN-tier naming of the same ester could not; the memo's own run context separates the PIN promotion
     re-run). The offer of the
-    outermost molecule is made once per ``name`` (``fragment_naming.first_whole_molecule_offer``), so a recompute of
+    outermost molecule is made once per ``name()`` (``fragment_naming.first_whole_molecule_offer``), so a recompute of
     that key in the same naming can differ from the stored value; the stored value is the offer that was made."""
     if not matches:
         return False
@@ -1483,7 +1483,7 @@ def _is_ring_ester(mol, match) -> bool:
     """An ester match whose acid atom (``match[0]``) is bonded to an ester oxygen -O-C by a ring bond: a cyclic ester
     (a lactone, a sultone, a cyclic phosphate), named as a heterocycle. class 9 "Esters" (the Blue Book):
     "functional class names are given to noncyclic esters; lactones and other cyclic esters are named as heterocycles; see
-    16 below", and class 16 (:18189): "See Classes 8, 9, 11 and 13, on lactones, lactams, anhydrides, imides"."""
+    16 below", and class 16: "See Classes 8, 9, 11 and 13, on lactones, lactams, anhydrides, imides"."""
     centre = mol.GetAtomWithIdx(match[0])
     for bond in centre.GetBonds():
         o = bond.GetOtherAtom(centre)
@@ -1494,7 +1494,7 @@ def _is_ring_ester(mol, match) -> bool:
 
 
 def _is_ring_amide(mol, match) -> bool:
-    """An amide match ``(C, O, N,...)`` whose C-N bond is in a ring: a cyclic amide."""
+    """An amide match ``(C, O, N, ...)`` whose C-N bond is in a ring: a cyclic amide."""
     bond = mol.GetBondBetweenAtoms(match[0], match[2]) if len(match) > 2 else None
     return bond is not None and bond.IsInRing()
 
@@ -1509,15 +1509,15 @@ def _first_principal_group(
             continue                  # ranked by its chalcogen, with the imidic acids (below)
         _n_group, _n_matches = group_at_rank(mol, functional_groups, fg_name)
         if _n_matches and not functional_groups.get(fg_name):
-            return _n_group, _n_matches    # the rank of its imidic acid, class 7a (:18172)
+            return _n_group, _n_matches    # the rank of its imidic acid, class 7a
         if fg_name in functional_groups and functional_groups[fg_name]:
             # functional-group perception fix/ (169.7): a principal characteristic group MUST be
             # suffix-capable. The pseudohalide / special prefix-only groups
             # (azido/azo/cyanate/thiocyanate/diazo/disulfide/hydrazine) are kept in
             # SENIORITY_ORDER for RANKING but can never be the principal group — they
-            # are always detachable prefixes /////.
+            # are always detachable prefixes (/////).
             # Skipping them here makes a molecule whose ONLY group is prefix-only return
-            # (None, ), so the FG is emitted as a prefix (e.g. azidomethane) instead
+            # (None, []), so the FG is emitted as a prefix (e.g. azidomethane) instead
             # of being consumed-as-principal-then-dropped (-> bare 'methane'). Matches
             # this function's contract: "the group that will be expressed as a suffix".
             if fg_name in _PREFIX_ONLY_PRINCIPAL:
@@ -1564,8 +1564,8 @@ def without_ring_skeleton_amidine(
     has its carbon and both nitrogens among ``ring_atoms`` (a ring or ring system), else the
     dict unchanged.
 
-     "Suffixes for amidines" (the Blue Book): the amidine group is the
-    characteristic group "-C(=NH)-NH2" "attached to a cyclic parent hydride" (:34200); a
+    "Suffixes for amidines" (the Blue Book): the amidine group is the
+    characteristic group "-C(=NH)-NH2" "attached to a cyclic parent hydride"; a
     ring that holds the whole N=C-N unit has those three atoms as skeletal atoms of the
     heterocycle (a tetrahydropyrimidine, the octahydropyrimido[1,2-a]azepine of
     1,8-diazabicyclo[5.4.0]undec-7-ene), so no '-imidamide' suffix stands on it and the ring
@@ -1583,14 +1583,14 @@ def guanidine_parent_matches(mol, matches) -> List[tuple]:
     """The guanidine matches (N, C, =N, N) of ``matches`` whose carbon is not a ring atom: the
     ones the retained parent 'guanidine' can name.
 
-     "Guanidine and its derivatives" (the Blue Book): "The preferred IUPAC
+    "Guanidine and its derivatives" (the Blue Book): "The preferred IUPAC
     name for the 'amidine' related to carbonic acid, H2N-C(=NH)-NH2, is the retained name
     'guanidine'", an acyclic parent hydride with the locants N, N' and N''. The carbon of a
     guanidine has three nitrogen neighbours and no other, so a ring that runs through it holds two
     of those nitrogens as skeletal atoms: the unit is part of a heterocycle (the ring system of
     1,3,4,6,7,8-hexahydro-2H-pyrimido[1,2-a]pyrimidine, the 4,5-dihydro-1H-imidazole of 2-amino-
-    imidazoline), the ring system is the parent "Systems composed of rings and chains",
-    the Blue Book,:19340 "Within the same class, a ring or ring system has seniority over a
+    imidazoline), the ring system is the parent ("Systems composed of rings and chains",
+    the Blue Book, "Within the same class, a ring or ring system has seniority over a
     chain"), and no guanidine stands on it."""
     return [m for m in matches if not mol.GetAtomWithIdx(m[1]).IsInRing()]
 
@@ -1608,7 +1608,7 @@ def ring_skeleton_units_resolved(
     nitrogen is a terminal single-bonded -NH2 has its other nitrogens in the ring and that -NH2
     is the amino group of an amine: "Primary amines, R-NH2, are systematically named in
     the following ways" (the Blue Book), substitutive '-amine' (1-benzofuran-2-amine (PIN),
-    :26193; quinolin-4-amine (PIN),:26199), so the unit is replaced by a 'primary_amine' match
+    ; quinolin-4-amine (PIN)), so the unit is replaced by a 'primary_amine' match
     (N, C) and ranks as one. A unit with any other exocyclic part (a substituted amino, the =NH of an
     imine, an acylated nitrogen) is kept unchanged: it is not the plain amine this function can
     name. Groups of other kinds are untouched."""
@@ -1682,7 +1682,7 @@ def seniority_index(fg_name: str, mol=None, matches=None) -> int:
     """The place of ``fg_name`` in ``SENIORITY_ORDER`` (ValueError for a name that is not in it).
 
     THE one reader of the order for a group's rank: a hydroximic or N-substituted imidic acid has the rank of
-    the imidic acid of its acid chalcogen class 7a, the Blue Book; ``hydroximic_acid`` in
+    the imidic acid of its acid chalcogen (class 7a, the Blue Book``hydroximic_acid`` in
     the order is the O acid's place), so ``mol`` and the group's ``matches`` give it the place of its
     imidic, imidothioic, imidoselenoic or imidotelluroic acid, and two groups of one rank share an
     index. Without them the group is the O acid's. Every other name is its own place."""
@@ -1690,14 +1690,14 @@ def seniority_index(fg_name: str, mol=None, matches=None) -> int:
 
 
 #: class 9 "Esters" (the Blue Book) rank by the acid they are esters of: "Esters cited as
-#: prefixes" (:31696) keeps the ester of the senior acid as the parent and cites the other as a prefix ('ethyl 2-[(ethoxy-
+#: prefixes" keeps the ester of the senior acid as the parent and cites the other as a prefix ('ethyl 2-[(ethoxy-
 #: carbonyl)oxy]-4,4-dimethyl-3-oxopentanoate (PIN)', the carbonic ester in the prefix of the carboxylic one; 'methyl 4-
 #: (phenoxysulfinothioyl)naphthalene-1-carboxylate (PIN)', that of a sulfur acid), "Seniority for numbering follows that
-#: for acids". The order of the acids is class 7 of Table 4.1 (:18170ff) and: class 7a "CLASS 7a.
-#: ACIDS EXPRESSED BY SUFFIXES", carboxylic with its imidic and chalcogen analogues, sulfonic, sulfinic...) > class 7b
-#: "CLASS 7b. CARBON ACIDS WITH NO SUBSTITUTABLE HYDROGEN ATOMS": carbonic acid, to which carbamic acid belongs,
-#: > class 7c, phosphonic, phosphinic, arsonic...) > class 7d, phosphoric, sulfuric,...). The
-#: functional-group keys of the esters of each class, senior class first; the one reader is:func:`ester_acid_rank`.
+#: for acids". The order of the acids is class 7 of Table 4.1 (:18170ff) and class 7a ("CLASS 7a.
+#: ACIDS EXPRESSED BY SUFFIXES", carboxylic with its imidic and chalcogen analogues, sulfonic, sulfinic ...) > class 7b (
+#: "CLASS 7b. CARBON ACIDS WITH NO SUBSTITUTABLE HYDROGEN ATOMS": carbonic acid, to which carbamic acid belongs)
+#: > class 7c (phosphonic, phosphinic, arsonic ...) > class 7d (phosphoric, sulfuric, ...). The
+#: functional-group keys of the esters of each class, senior class first; the one reader is :func:`ester_acid_rank`.
 ESTER_ACID_ORDER = (
     ("7a", frozenset({"ester", "iminoester", "thioester", "selenoester", "telluroester", "pseudoester",
                       "sulfonic_ester", "sulfinic_ester"})),
@@ -1713,7 +1713,7 @@ _RING_ESTER_CLASSES = tuple(sorted({g for _, groups in ESTER_ACID_ORDER for g in
 
 
 def ester_acid_rank(fg_name: str) -> Optional[int]:
-    """The place of the acid of the class-9 ester group ``fg_name`` in:data:`ESTER_ACID_ORDER` (0 is the senior class);
+    """The place of the acid of the class-9 ester group ``fg_name`` in :data:`ESTER_ACID_ORDER` (0 is the senior class);
     None for a group that is not an ester there."""
     for rank, (_, groups) in enumerate(ESTER_ACID_ORDER):
         if fg_name in groups:

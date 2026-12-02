@@ -1,4 +1,4 @@
-"""Tests for Tier B handler enrichment via _enrich_handler_name.
+"""Tests for Tier B handler enrichment via _enrich_handler_name().
 
 a phase Plan 02 /04: Verify that Tier B handlers enrich their
 base names with non-principal substituents via the universal pipeline.
@@ -17,7 +17,7 @@ class TestOximeEnrichment:
     def test_oxime_name_unchanged_for_simple_case(self):
         """Simple oxime naming is not regressed."""
         from orthonym import name_compound
-        # Acetone oxime: the substitutive PIN, 'N-hydroxypropan-2-imine',
+        # Acetone oxime: the substitutive PIN, 'N-hydroxypropan-2-imine' (
         # the Blue Book; see the sibling test above).
         result = name_compound("CC(=NO)C")
         assert result == "N-hydroxypropan-2-imine"
@@ -32,10 +32,10 @@ class TestIsocyanateEnrichment:
     def test_phenyl_isocyanate_unchanged(self):
         """Phenyl isocyanate: the PIN is the substitutive name (leads L7 / 43c)."""
         from orthonym import name_compound
-        # O=C=Nc1ccccc1. ISOCYANATES (the Blue Book),:26001:
+        # O=C=Nc1ccccc1. ISOCYANATES (the Blue Book),:
         # "Preferred IUPAC names are generated substitutively using the prefix
         # 'isocyanato' attached directly to a parent hydride. Previously, functional
-        # class names were recommended for this class.";:26009 'C6H5-NCS
+        # class names were recommended for this class."; 'C6H5-NCS
         # isothiocyanatobenzene (PIN) phenyl isothiocyanate'. The functional-class
         # 'phenyl isocyanate' this test used to accept is the non-PIN synonym.
         # Independent check: OPSIN 2.9.0 reads 'isocyanatobenzene' back to the input's
@@ -114,7 +114,7 @@ class TestBoronicAcidEnrichment:
 # Test 5: _enrich_handler_name helper function unit tests
 # ---------------------------------------------------------------------------
 class TestEnrichHandlerNameFunction:
-    """Unit tests for the _enrich_handler_name helper function."""
+    """Unit tests for the _enrich_handler_name() helper function."""
 
     def test_enrich_handler_name_exists(self):
         """_enrich_handler_name function is importable."""

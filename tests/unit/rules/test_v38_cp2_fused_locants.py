@@ -7,7 +7,7 @@ Any decoration whose numbering direction forces a citation onto a fusion atom
 then produced an OPSIN-unparseable name and the molecule abstained at every
 tier.
 
-The fix numbers the component per /: peripheral atoms get
+The fix numbers the component per / peripheral atoms get
 integers, each fusion atom gets a letter locant ``"{preceding-peripheral}a"``
 (decalin -> ``4a``/``8a``), and the numbering orientation is chosen by lowest
 locants to the cited positions (spiro atom + substituents), deterministically
@@ -16,9 +16,9 @@ position (OPSIN rejects a lettered locant there); a spiro atom that can only lan
 on a fusion carbon is VOIDed (fail closed), never emitted with a faked integer.
 
 Governing rules: (von Baeyer / fused parent hydride numbering),
- (lowest-locants orientation), (spiro-component citation +
+(lowest-locants orientation), (spiro-component citation +
 low locants to the spiro atoms), the Blue Book (fusion-position letter
-locants),:3755 (``naphthalene-4a,8a-diol (PIN)``). OPSIN-verified targets in
+locants), (``naphthalene-4a,8a-diol (PIN)``). OPSIN-verified targets in
 the CP2 build-grounding doc.
 
 All emissions are round-trip gated (``general_fallback_unverified=False``), so an
@@ -77,7 +77,7 @@ def _rt_ok(smiles: str, name: str) -> bool:
 # (the Blue Book): the decalin component is cited as its mancude
 # parent (naphthalene) with its indicated hydrogen and hydro prefixes in front of
 # the spiro name ('4'a,5',6',7',8',8'a-hexahydro-1'H-spiro[imidazolidine-4,2'-
-# quinoxaline] (PIN)',:17050). Were "4a-methylspiro[decahydronaphthalene-2,2'-
+# quinoxaline] (PIN)'). Were "4a-methylspiro[decahydronaphthalene-2,2'-
 # oxirane]" and "8a-methylspiro[decahydronaphthalene-2,2'-oxirane]".
 REPRO1_SMILES = "CC12CCC3(OC3)CC2CCCC1"
 REPRO1_TARGET = "4a-methyl-3,4,4a,5,6,7,8,8a-octahydro-1H-spiro[naphthalene-2,2'-oxirane]"
@@ -110,7 +110,7 @@ def test_repro2_names_8a_methyl():
 def test_reproducers_deterministic_across_atom_orders(smiles, target):
     """Numbering must be canonical-rank driven, not atom-input-order driven.
 
-     hit atom-order bugs 3x; the fix must yield the identical name from
+    hit atom-order bugs 3x; the fix must yield the identical name from
     several randomized SMILES writings of the same molecule.
     """
     m = Chem.MolFromSmiles(smiles)
@@ -130,7 +130,7 @@ def test_reproducers_deterministic_across_atom_orders(smiles, target):
 # fused-locant path but carries no decoration, so it must stay byte-identical.
 
 PIN_CONTROLS = {
-    # was "spiro[decahydronaphthalene-2,2'-oxirane]", the Blue Book)
+    # was "spiro[decahydronaphthalene-2,2'-oxirane]" (the Blue Book)
     "C1C2(CO2)CCC3CCCCC13": "3,4,4a,5,6,7,8,8a-octahydro-1H-spiro[naphthalene-2,2'-oxirane]",
     "C1CCC2(CC1)CCCC2": "spiro[4.5]decane",
     "C1CCC2CCCCC2C1": "decahydronaphthalene",

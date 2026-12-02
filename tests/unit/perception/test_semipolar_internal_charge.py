@@ -1,13 +1,13 @@
-""" semipolar (dative) charges are INTERNAL, not ionic centres.
+"""semipolar (dative) charges are INTERNAL, not ionic centres.
 
-Blue Book, ** "DIPOLAR COMPOUNDS"** (heading; ``the Blue Book``):
+Blue Book, "DIPOLAR COMPOUNDS"** (heading; the Blue Book):
 
     "Dipolar compounds are electrically neutral molecules carrying a negative
     and a positive charge in at least one of their major canonical resonance
-    structures.... 1,2-Dipolar compounds have the opposite charges on adjacent
+    structures. ... 1,2-Dipolar compounds have the opposite charges on adjacent
     atoms."
 
-** "'Ylides'"** (heading, ``:42509``) states the depiction rule that
+"'Ylides'"** (heading) states the depiction rule that
 is the whole origin of this defect -- note the *last* clause, which is the
 decisive one:
 
@@ -18,33 +18,33 @@ decisive one:
 
 So a second-row cation (N) is *always* drawn charge-separated -- and the module's
 hard-coded SMARTS cover exactly that case (nitro, N-oxide, azide, diazo).
-A third/fourth-row cation (P, S, As, Se, Sb, Te, I...) is *usually* drawn
+A third/fourth-row cation (P, S, As, Se, Sb, Te, I ...) is *usually* drawn
 uncharged, which is precisely why nobody wrote a SMARTS for it -- but nothing
 stops an input from being drawn charge-separated, and when it is, the pair used
 to read as a genuine ionic centre.
 
-** "Phosphine oxides and chalcogen analogues"** (heading, ``:43041``)
+"Phosphine oxides and chalcogen analogues"** (heading)
 settles what such a pair means:
 
     "Phosphine oxides have the generic formula R3P+ -O- <-> R3P=O. Chalcogen
     analogues are phosphine sulfides, phosphine selenides, and phosphine
     telluride (where O is replaced by S, Se, and Te, respectively)."
-    "Method (3) leads to preferred IUPAC names." [(3) = l5-phosphanone]
+    "Method (3) leads to preferred IUPAC names."   [(3) = l5-phosphanone]
 
 The Blue Book's own double-headed arrow says the two depictions are one
 compound, and it makes the NEUTRAL name (a l5-heterone) the PIN. Same verdict
-for amine/imine oxides, **** (heading, ``:43008``): "Method (2) leads
-to preferred IUPAC names when one amine oxide is present.... Hence,
+for amine/imine oxides, (heading): "Method (2) leads
+to preferred IUPAC names when one amine oxide is present. ... Hence,
 zwitterionic compounds are never PINs".
 
 THE BOUNDARY -- the Blue Book draws it by the ANION, and both sides matter:
 
-  * anion on CARBON = an ylide. **** ``:42513``: "Method (1) is
+  * anion on CARBON = an ylide. "Method (1) is
     applicable to all 'ylides' and leads to preferred IUPAC names", where
     method (1) is "as zwitterionic compounds". So an ylide's PIN *is* the
     zwitterion name and its charges must stay VISIBLE.
-  * anion on NITROGEN with a nitrogen cation = an amine imide. ****
-    (heading, ``:43022``): "Method (1) leads to preferred IUPAC names", method
+  * anion on NITROGEN with a nitrogen cation = an amine imide.
+    (heading): "Method (1) leads to preferred IUPAC names", method
     (1) being "as a zwitterion based on hydrazine". Again: stay visible.
   * anion on a CHALCOGEN (O/S/Se/Te) = the oxide / chalcogenide class above.
     Neutral PIN, so the charges are internal.
@@ -114,7 +114,7 @@ def test_semipolar_chalcogenide_atoms_are_marked_internal(smiles, neutral, label
 def test_semipolar_chalcogenide_is_the_same_species_as_its_uncharged_form(
     smiles, neutral, label
 ):
-    """The premise of the mask, stated as an executable claim '<->').
+    """The premise of the mask, stated as an executable claim ('<->').
 
     If this ever fails, the mask is unsound for that row and must not fire.
     """

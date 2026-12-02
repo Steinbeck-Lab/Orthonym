@@ -1,6 +1,6 @@
 """-NH-CO-S-R on a benzene ring is the carbamate prefix '[(alkylsulfanyl)carbonyl]amino' (program 14 lead, 2026-11-09).
 
- "Esters cited as prefixes" (the Blue Book): the ester of a carbamic or carbamothioic acid beside a
+"Esters cited as prefixes" (the Blue Book): the ester of a carbamic or carbamothioic acid beside a
 senior acid is cited as '(alkoxycarbonyl)amino', and its S-ester as '[(alkylsulfanyl)carbonyl]amino', as the chain
 parents already give ('3-{[(methylsulfanyl)carbonyl]amino}propanoic acid'). The benzene writer read the S-ester as an
 amido prefix ('2-[(methylsulfanyl)methanamido]benzoic acid', labelled below the PIN; the PIN tier declined).

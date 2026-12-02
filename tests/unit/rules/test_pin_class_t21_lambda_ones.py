@@ -1,21 +1,21 @@
 """PIN class program, Task 21: ring chalcogens with exocyclic =O or =S named as heterones (LAMBDA_ONE).
 
- "Thioketone and thioaldehyde oxides" (the Blue Book): "When a group -SO- or -SO2- is part of a
+"Thioketone and thioaldehyde oxides" (the Blue Book): "When a group -SO- or -SO2- is part of a
 ring system, oxygen atom(s) are expressed substitutively by the suffix '-one' added to the name of the
-heterocycle in which the sulfur atoms are designated as lambda4 or lambda6 atoms (see. This method
+heterocycle in which the sulfur atoms are designated as lambda4 or lambda6 atoms. This method
 generates preferred IUPAC names rather than those based on functional class nomenclature, in which the class
 name 'oxide' follows the name of the heterocycle". The same suffix names the sultam, the sultone and the sultine:
- "Sultams, sultims, and intramolecular amides of sulfinic acids" (:33248), '1λ6,2-thiazinane-1,1-dione
-(PIN)' (:33260, 'method (1) leads to preferred IUPAC names'); (:33282), '1λ4,2-thiazinan-1-one
-(PIN)' against '1,2-thiazinane 1-oxide' (:33290); (:32150), '3-methyl-1,2λ6-oxathiane-2,2-dione
-(PIN)' and '1,2λ4-oxathiolane-2-thione (PIN)' (:32162 ff.). The parent is the Hantzsch-Widman name of the saturated
+"Sultams, sultims, and intramolecular amides of sulfinic acids", '1λ6,2-thiazinane-1,1-dione
+(PIN)' ('method (1) leads to preferred IUPAC names');, '1λ4,2-thiazinan-1-one
+(PIN)' against '1,2-thiazinane 1-oxide';, '3-methyl-1,2λ6-oxathiane-2,2-dione
+(PIN)' and '1,2λ4-oxathiolane-2-thione (PIN)'. The parent is the Hantzsch-Widman name of the saturated
 heteromonocycle with the lambda of the chalcogen cited with its locant; 'one', 'dione' and 'thione' stand at that
-locant ('dione' and 'thione' keep the final 'e' of the parent, 'one' elides it, (a),:7595).
+locant ('dione' and 'thione' keep the final 'e' of the parent, 'one' elides it).
 
-The additive name ('thiolane 1,1-dioxide') is recorded as not the PIN (rule: the PIN tier declines it
+The additive name ('thiolane 1,1-dioxide') is recorded as not the PIN (rule): the PIN tier declines it
 where no heterone is built (fused rings, unsaturated rings) and the default tier keeps it.
 
-Not built here: the fused rings and the substituted mancude rings ('5H-λ6-thianthrene-5,5-dione',:29444: the
+Not built here: the fused rings and the substituted mancude rings ('5H-λ6-thianthrene-5,5-dione',: the
 indicated hydrogen of the lambda parent; the bare '1H-1λ4-thiophen-1-one' is built), rings with a stereocentre,
 and a ring beside a group of the class of the ketone or a senior one.
 """
@@ -26,10 +26,10 @@ from tests.support.pin_tiers import assert_declined_at_default, assert_pin_at_bo
 pytestmark = pytest.mark.opsin_gate
 
 PIN_ROWS = [
-    ("O=S1C=CC=C1", "1H-1λ4-thiophen-1-one"),             #,:29440 (the bare mancude ring)
-    ("S=S1CCCO1", "1,2λ4-oxathiolane-2-thione"),          #,:32162 ff.
-    ("O=S1CCCCN1", "1λ4,2-thiazinan-1-one"),              #,:33290
-    ("O=S1(=O)CCCCN1", "1λ6,2-thiazinane-1,1-dione"),     #,:33260
+    ("O=S1C=CC=C1", "1H-1λ4-thiophen-1-one"),             # (the bare mancude ring)
+    ("S=S1CCCO1", "1,2λ4-oxathiolane-2-thione"),          #
+    ("O=S1CCCCN1", "1λ4,2-thiazinan-1-one"),              #
+    ("O=S1(=O)CCCCN1", "1λ6,2-thiazinane-1,1-dione"),     #
     ("O=S1(=O)CCCO1", "1,2λ6-oxathiolane-2,2-dione"),     # the sultone that held before
 ]
 
@@ -50,7 +50,7 @@ PIN_ROWS_MORE = [
     ("OCCN1CCS(=O)(=O)CC1", "4-(2-hydroxyethyl)-1λ6-thiomorpholine-1,1-dione"),
     ("O=S1(=O)CCN(c2ccccc2)CC1", "4-phenyl-1λ6-thiomorpholine-1,1-dione"),
     ("CC1CS(=O)(=O)CC(C)N1", "3,5-dimethyl-1λ6-thiomorpholine-1,1-dione"),
-    # the prefix cited first ('d' of 'dimethylthiomorpholinyl',,:3477) takes the lower locant (g),:3307)
+    # the prefix cited first ('d' of 'dimethylthiomorpholinyl') takes the lower locant
     ("CC1C(SCCN1C2CS(=O)(=O)CC2O)C", "3-(2,3-dimethylthiomorpholin-4-yl)-4-hydroxy-1λ6-thiolane-1,1-dione"),
     ("O=S1(=O)CCOCC1", "1,4λ6-oxathiane-4,4-dione"),
     ("O=S1(=O)CCSCC1", "1λ6,4-dithiane-1,1-dione"),
@@ -64,8 +64,8 @@ PIN_ROWS_MORE = [
 # Not built: the additive name is recorded as not the PIN, so the PIN tier declines it and best-effort keeps it.
 DECLINED_ROWS = [
     "O=S1(=O)C=Cc2ccccc12",              # 1-benzothiophene 1,1-dioxide
-    # selenium and tellurium: words the ring heterone for -SO- and -SO2- (:29436,:29444); the heterones of Se and
-    # Te are named by analogy gives them for acyclic heterones), so the name is no PIN
+    # selenium and tellurium: words the ring heterone for -SO- and -SO2-; the heterones of Se and
+    # Te are named by analogy (gives them for acyclic heterones), so the name is no PIN
     "O=[Se]1CCNCC1",                     # 1λ4-selenomorpholin-1-one at best-effort
     "O=[Se]1(=O)CCNCC1",
     "O=[Te]1CCNCC1",
@@ -87,8 +87,8 @@ SENIOR_CLASS_ROWS = [
 ]
 
 
-# the heterone on the catalogue parent, as '5H-λ6-thianthrene-5,5-dione (PIN) thianthrene 5,5-dioxide',
-# the Blue Book); ``rules/catalogue_heterones``
+# the heterone on the catalogue parent, as '5H-λ6-thianthrene-5,5-dione (PIN) thianthrene 5,5-dioxide' (
+# the Blue Book)``rules/catalogue_heterones``
 CATALOGUE_HETERONE_ROWS = [
     ("O=S1(=O)c2ccccc2-c2ccccc21", "5H-5λ6-dibenzo[b,d]thiophene-5,5-dione"),
     ("O=S1c2ccccc2-c2ccccc21", "5H-5λ4-dibenzo[b,d]thiophen-5-one"),
@@ -115,8 +115,8 @@ def test_a_senior_class_cites_the_heterone_as_oxo_on_the_lambda_parent(smiles, p
     assert_pin_at_both_tiers(smiles, pin)
 
 
-# The amine of a ring heterone is cited as the prefix 'amino' of the heterone, the Blue Book: the ketone class
-# is senior to the amines;,:29417): its N is no suffix nitrogen, so the 'N-<acyl>' float of the fragment
+# The amine of a ring heterone is cited as the prefix 'amino' of the heterone (the Blue Book: the ketone class
+# is senior to the amines): its N is no suffix nitrogen, so the 'N-<acyl>' float of the fragment
 # assembler names an N that belongs to no parent ('N-(acetylcarbamoyl)-3-amino-1λ6-thiolane-1,1-dione'). The fragment
 # leaves it to the producers that cite the acylated amine as a prefix. Mutation check: ``amine_is_on_ring_heterone``
 # returning False brings the float back and fails the first row (VERIFIED, 2026-10-26).

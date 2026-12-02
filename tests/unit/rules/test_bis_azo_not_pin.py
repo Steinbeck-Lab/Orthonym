@@ -1,7 +1,7 @@
 """A bis(azo) compound without a suffix group has a 'diazene' PIN, which Orthonym does not build yet.
 
- (the Blue Book), method (1) generates PINs: '{7-[(anthracen-2-yl)diazenyl]naphthalen-2-yl}
-(phenyl)diazene (PIN)' (:38829). The ring parent name is below the PIN (rules.bis_azo.note_bis_azo); a monoazo compound
+(the Blue Book), method (1) generates PINs: '{7-[(anthracen-2-yl)diazenyl]naphthalen-2-yl}
+(phenyl)diazene (PIN)'. The ring parent name is below the PIN (rules.bis_azo.note_bis_azo); a monoazo compound
 keeps its diazene PIN and a bis(azo) compound with a suffix group keeps its ring parent PIN.
 """
 import pytest

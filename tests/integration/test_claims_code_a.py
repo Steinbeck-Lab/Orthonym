@@ -51,7 +51,7 @@ DEFAULT_TIER_DECLINES = frozenset({
     "N=C=O",
     "N=C=S",
 })
-#... whose best-effort name is another one (it reads back exactly)
+# ... whose best-effort name is another one (it reads back exactly)
 BEST_EFFORT_NAMES_IT_OTHERWISE = frozenset({
     "C[C@]12CC[C@H]3[C@@H](CCC4=CC(=O)CC[C@@H]43)[C@@H]1CC[C@@H]2OC(=O)CCc1ccccc1",
     "N=C=O",
@@ -105,7 +105,7 @@ def test_wrong_locants_are_recomposed_to_the_round_tripping_name():
     row = _pin_row(CHLORO)
     assert row["name"] == CHLORO_RIGHT, row
     assert _independent_full_key(row["name"]) == _key(CHLORO)
-    # The ester producer now numbers the alkyl's descriptors on the chain of its prefix;
+    # The ester producer now numbers the alkyl's descriptors on the chain of its prefix (
     # ``rules.esters._acyclic_chain_through``), so it builds CHLORO_RIGHT itself and the gate has nothing to
     # recompose here; the gate's repair of a producer's wrong descriptors is the subject of the tests below.
     assert row["gate_outcome"] == pv.GATE_OUTCOME_SELF01, row
@@ -113,7 +113,7 @@ def test_wrong_locants_are_recomposed_to_the_round_tripping_name():
 
 
 # NPL 2026-11-01: the subject is the gate's repair of the producer's wrong descriptors, so the route's systematic offer
-# is off INTRODUCTION, the Blue Book; with it the nandrolone ester takes a systematic, pin_verified name).
+# is off (INTRODUCTION, the Blue Book; with it the nandrolone ester takes a systematic, pin_verified name).
 @pytest.mark.usefixtures("np_producer_only")
 def test_wrong_descriptors_on_a_stereoparent_fall_back_to_its_full_key_name():
     assert _independent_full_key(NANDROLONE_PP_WRONG) == ""
@@ -208,7 +208,7 @@ def test_inconclusive_self01_ships_only_after_a_full_key_round_trip(monkeypatch)
 @pytest.mark.parametrize("smiles,name", [
     ("N=C=S", "isothiocyanic acid"),
     # [SH-] was the second example ('bisulfide'); breadth job 3 names it by the
-    # parent-hydride rule ('sulfanide', the Blue Book-40902), which
+    # parent-hydride rule ('sulfanide', the Blue Book), which
     # is not a trivial name, so another trivial one stands in for it
     ("N=C=O", "isocyanic acid"),
 ])
@@ -233,7 +233,7 @@ def test_unverified_trivial_name_is_not_labelled_systematic_verified():
 # ---------------------------------------------------------------------------
 
 def test_grammar_carveout_ships_at_best_effort_with_its_gate_string():
-    #:50943 (relabel 2026-10-31): an inositol is no PIN, so the PIN tier declines it (it shipped there
+    # (relabel 2026-10-31): an inositol is no PIN, so the PIN tier declines it (it shipped there
     # pin_unverified: changed asserted value) and the best-effort tier ships it on its exact InChIKey
     smiles = "O[C@H]1[C@H](O)[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O"
     assert _pin_row(smiles)["limit_code"] == "NO_VERIFIED_PIN"

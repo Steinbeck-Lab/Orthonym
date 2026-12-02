@@ -2,24 +2,24 @@
 
 the Blue Book, each line read with ``sed -n``:
 
-* (:14892): the amplification prefix is the name of the allowed ring or ring system with
+* the amplification prefix is the name of the allowed ring or ring system with
   the final letter 'e' changed to 'a', or an 'a' added when there is no final 'e'.
-* "Allowed parent hydrides" (:14902): "An amplification prefix can be derived from
+* "Allowed parent hydrides": "An amplification prefix can be derived from
   monocyclic rings and polycyclic ring systems having the maximum number of noncumulative double
   bonds (mancude), bridged fused ring systems, saturated monocyclic rings, saturated bicycloalkanes
   and polycycloalkanes (von Baeyer hydrocarbons), and spiro alkanes."
-* (a) "Disallowed names of parent hydrides" (:14910): spirobi names, "spiro ring systems
+* "Disallowed names of parent hydrides": spirobi names, "spiro ring systems
   with at least one fused ring system or polycycloalkane ring system", ring assembly names.
-* (:14967): "Numbering of an amplificant is determined primarily by the numbering rules
+* "Numbering of an amplificant is determined primarily by the numbering rules
   that apply to the parent name from which the amplification prefix is derived. When there is a
   choice, the general rule of lowest locants is used."
-* (:14794): a heterocyclic amplificant with locants takes brackets (``[1,2]oxazola``).
-* (:15173): "Indicated hydrogen, when present in amplificants, is placed before the phane parent hydride
-  name and preceded by the appropriate composite locant(s)" (``1^4H-1(3,5)-pyrana-...``,:15181). A ring system that is
+* a heterocyclic amplificant with locants takes brackets (``[1,2]oxazola``).
+* "Indicated hydrogen, when present in amplificants, is placed before the phane parent hydride
+  name and preceded by the appropriate composite locant(s)" (``1^4H-1(3,5)-pyrana-...``). A ring system that is
   a hydro derivative or needs indicated hydrogen is the amplificant of its mancude parent, and the added hydrogen atoms are
-  cited as hydro prefixes (``1^1,1^2-dihydro-1(2)-quinolina-...``,:21442; ``decahydro-1(2,7)-naphthalena-...``,:17063),
-  directly before the parent hydride name,:16872 and:16874: hydro prefixes are detachable but not alphabetized). (b)
-  (:3246) gives indicated hydrogen the lowest locants, before the principal characteristic groups; (e)(i) puts the hydro
+  cited as hydro prefixes (``1^1,1^2-dihydro-1(2)-quinolina-...``; ``decahydro-1(2,7)-naphthalena-...``),
+  directly before the parent hydride name (and: hydro prefixes are detachable but not alphabetized).
+  gives indicated hydrogen the lowest locants, before the principal characteristic groups; (e)(i) puts the hydro
   prefixes with the 'ene' and 'yne' endings.
 """
 from __future__ import annotations
@@ -35,7 +35,7 @@ from ...validation.spelling.cyclophane import _DIVALENT, is_mancude_system, maxi
 from ...validation.spelling.linear_phane import _CHAIN_ELEMENTS, ring_system_hydride
 from ..skeletal_replacement import _A_CITATION_ORDER
 
-#: (:15246) "Lowest locants are assigned to heteroatoms considered in the order of their
+#: "Lowest locants are assigned to heteroatoms considered in the order of their
 #: seniority: O > S > Se > Te > N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl"
 HETERO_ORDER: Tuple[str, ...] = tuple(e for e in _A_CITATION_ORDER if e in _CHAIN_ELEMENTS and e != "C")
 
@@ -51,7 +51,7 @@ class AmplificantHydride:
     name: str                    # engine PIN of the isolated hydride: "pyridine", "1,3-oxazole", "naphthalene"
     prefix: str                  # amplification prefix: "pyridina", "[1,3]oxazola"
     key: str                     # canonical SMILES of the hydride (the identity of the amplificant type)
-    score: tuple                 # rules.ring_selection.ring_system_score of the hydride; lower = senior)
+    score: tuple                 # rules.ring_selection.ring_system_score of the hydride (lower = senior)
     numberings: Tuple[Mapping[int, _Locant], ...]   # every valid numbering: atom index IN THE INPUT MOLECULE -> (number, letter)
     #: a hydro derivative or a ring that needs indicated hydrogen, read as its mancude parent (``name``, ``key`` and
     #: ``score`` are the parent's): the atoms of the ring system, in the input molecule, that carry an added hydrogen
@@ -64,7 +64,7 @@ class AmplificantHydride:
 
 
 def amplification_prefix(name: str) -> str:
-    """ and: the amplification prefix of the parent hydride ``name``."""
+    """and the amplification prefix of the parent hydride ``name``."""
     from ..phane import _amplification_prefix
     return _amplification_prefix(_LEADING_LOCANTS.sub(r"[\1]", name))
 
@@ -82,7 +82,7 @@ def _plain_allowed_atoms(mol: Chem.Mol, atoms: FrozenSet[int]) -> bool:
 
 
 def _allowed_parent(hydride: Chem.Mol) -> bool:
-    """: a mancude ring or ring system, or a saturated monocycle."""
+    """a mancude ring or ring system, or a saturated monocycle."""
     everything = frozenset(range(hydride.GetNumAtoms()))
     if is_mancude_system(hydride, everything):
         return True
@@ -92,7 +92,7 @@ def _allowed_parent(hydride: Chem.Mol) -> bool:
 
 
 def _needs_indicated_hydrogen(hydride: Chem.Mol) -> bool:
-    """ (:3557): a mancude hydride that has a saturated ring atom (a pyrrole-type NH, a CH2 of 2H-pyran)
+    """(): a mancude hydride that has a saturated ring atom (a pyrrole-type NH, a CH2 of 2H-pyran)
     needs indicated hydrogen. Read from the structure, because the engine's name of a fused hydride of this
     kind can come without it (``pyrido[3,4-b]pyrrolo[2,3-d]pyridine`` for a hydride that OPSIN reads otherwise)."""
     unsaturated = any(b.GetBondType() != Chem.BondType.SINGLE for b in hydride.GetBonds())
@@ -112,15 +112,15 @@ def _needs_indicated_hydrogen(hydride: Chem.Mol) -> bool:
 
 
 def _hetero_key(symbols: List[str]) -> tuple:
-    """(locants of all heteroatoms, locants per element in the order of of a numbered ring."""
+    """(locants of all heteroatoms, locants per element in the order of) of a numbered ring."""
     hetero = tuple(i + 1 for i, s in enumerate(symbols) if s != "C")
     per_element = tuple(tuple(i + 1 for i, s in enumerate(symbols) if s == e) for e in HETERO_ORDER)
     return hetero, per_element
 
 
 def _monocycle_numberings(hydride: Chem.Mol) -> List[Dict[int, _Locant]]:
-    """Every numbering of a monocycle that gives its heteroatoms the lowest locants, then the
-    general rule: heteroatoms as a set, then in the order of; a ring without heteroatom keeps
+    """Every numbering of a monocycle that gives its heteroatoms the lowest locants (then the
+    general rule: heteroatoms as a set, then in the order of); a ring without heteroatom keeps
     all 2n of them."""
     ring = list(hydride.GetRingInfo().AtomRings()[0])
     n = len(ring)
@@ -198,7 +198,7 @@ def _skeleton(hydride: Chem.Mol) -> Chem.Mol:
 
 def _skeleton_numberings(parent: Chem.Mol) -> Optional[List[Dict[int, _Locant]]]:
     """Every numbering of the skeleton of the mancude ``parent`` (the numbering of a hydro derivative is that of its
-    parent,: a monocycle as ``_numberings``, a cata-fused system by the fusion numbering composed with every
+    parent): a monocycle as ``_numberings``, a cata-fused system by the fusion numbering composed with every
     automorphism of the skeleton."""
     if parent.GetRingInfo().NumRings() == 1:
         return _monocycle_numberings(parent)
@@ -216,7 +216,7 @@ def _skeleton_numberings(parent: Chem.Mol) -> Optional[List[Dict[int, _Locant]]]
 
 def _hydro_form(hydride: Chem.Mol, atom_map: Mapping[int, int]) -> Optional[AmplificantHydride]:
     """The ring system as a hydro derivative of its mancude parent, with indicated hydrogen where the parent needs it
-    ,:15173; (b):3246 and (e)(i):3289): None when the ring system has no mancude parent, the engine's names of the
+    (and (e)(i)): None when the ring system has no mancude parent, the engine's names of the
     hydride and of the parent do not tell the same hydrogen atoms, or it is a ring the engine names without hydro
     prefixes (the 'ene' of a cycloalkene)."""
     from ...assembly.fragment_naming import name_fragment_recursively
@@ -291,7 +291,7 @@ def _hydro_form(hydride: Chem.Mol, atom_map: Mapping[int, int]) -> Optional[Ampl
 def hydro_split(hydride: AmplificantHydride, numbering: Mapping[int, _Locant]
                 ) -> Tuple[Tuple[int, ...], Tuple[int, ...]]:
     """The atoms of the amplificant that its name cites as indicated hydrogen and as hydro prefixes under
-    ``numbering`` (b): the indicated hydrogen atoms have the lowest locants that leave a mancude parent; the
+    ``numbering`` (the indicated hydrogen atoms have the lowest locants that leave a mancude parent; the
     others are the added hydrogen atoms of the hydro prefixes). Both ordered by locant; empty for a mancude or a
     saturated ring."""
     if not hydride.saturated:
@@ -309,10 +309,10 @@ def hydro_split(hydride: AmplificantHydride, numbering: Mapping[int, _Locant]
 
 
 def indicated_numberings(hydride: AmplificantHydride) -> Tuple[Mapping[int, _Locant], ...]:
-    """The numberings of the amplificant that its parent name allows,:14967: "Numbering of an amplificant is
+    """The numberings of the amplificant that its parent name allows (: "Numbering of an amplificant is
     determined primarily by the numbering rules that apply to the parent name from which the amplification prefix is
     derived. When there is a choice, the general rule of lowest locants is used"): of the valid numberings those that
-    give the indicated hydrogen the lowest locants (b),:3246), because the indicated hydrogen belongs to the parent
+    give the indicated hydrogen the lowest locants, because the indicated hydrogen belongs to the parent
     name and the attachment locants are compared among the numberings that remain. The book's `:19325` is
     ``1^2H-1(6)-pyrana-...``, not ``1^6H-1(2)-pyrana-...``. All valid numberings for a ring with no indicated hydrogen."""
     cached = hydride.__dict__.get("_indicated_numberings")

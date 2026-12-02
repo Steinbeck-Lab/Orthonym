@@ -1,6 +1,6 @@
 """The configuration of the C=N double bond of an acyclic amidine, cited in front of its name.
 
- (the Blue Book): a PIN cites each stereogenic unit, and the C=N of an amidine is one, though
+(the Blue Book): a PIN cites each stereogenic unit, and the C=N of an amidine is one, though
 the standard InChIKey does not encode it (its hydrogen is mobile): '(1Z)-N'-methylethanimidamide'. The descriptor
 takes the locant of the amidine carbon, C-1 of the '-imidamide' chain, as '(1E)-N-methylethanimine' does.
 """
@@ -30,7 +30,7 @@ def amidine_cn_descriptor(mol, c_idx: int) -> str:
 def amidine_prefix_descriptor(mol) -> str:
     """'(Z)-' or '(E)-' for the configured C=N of a demoted ring amidine ('carbamimidoyl') when that bond is the only
     stereogenic unit of ``mol`` and the molecule has only that one ring amidine; '' otherwise. The prefix cites its own
-    descriptor at its front (b) for a substituent group,:48277): '4-[(Z)-N'-methylcarbamimidoyl]benzoic
+    descriptor at its front (for a substituent group): '4-[(Z)-N'-methylcarbamimidoyl]benzoic
     acid'. The caller gives every carbamimidoyl prefix the same form, so with two amidines (or a configured oxime or
     imine instead) no descriptor is given."""
     from ..perception.stereo import assign_stereochemistry

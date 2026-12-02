@@ -102,7 +102,7 @@ class TestCompositionalPrefixes:
     @pytest.mark.parametrize("n,expected", [
         # Hundreds + tens
         (110, "decahect"),
-        (120, "icosahect"),  #: 'icosa' keeps its 'i' (no vowel before it)
+        (120, "icosahect"),  # 'icosa' keeps its 'i' (no vowel before it)
         (130, "triacontahect"),
         (140, "tetracontahect"),
         (150, "pentacontahect"),
@@ -124,20 +124,20 @@ class TestCompositionalPrefixes:
 class TestBlueBookNumericalTerms:
     """The numerical terms the Blue Book spells out (TRIAGE j3-long-alkanes, g1 C3).
 
-     (the Blue Book), 'Derivation of basic numerical terms': "The
+    (the Blue Book), 'Derivation of basic numerical terms': "The
     composite terms are formed by direct joining of the basic terms, without
-    hyphen(s). The letter 'i' in 'icosa' is elided after a vowel." Table 1.4 (:2794)
-    and (:2807: '1' is 'hen' and '2' is 'do' in association). There is
+    hyphen(s). The letter 'i' in 'icosa' is elided after a vowel." Table 1.4
+    and (: '1' is 'hen' and '2' is 'do' in association). There is
     no linking 'a' ('henahecta' was the old spelling of 101) and 'icosa' keeps its
     'i' when no vowel precedes it ('cosahecta' was the old spelling of 120).
     """
 
     @pytest.mark.parametrize("n,expected", [
-        # examples (:2815-2822)
+        # examples
         (21, "henicosa"), (22, "docosa"), (23, "tricosa"), (24, "tetracosa"),
         (41, "hentetraconta"), (52, "dopentaconta"), (111, "undecahecta"),
         (363, "trihexacontatricta"), (486, "hexaoctacontatetracta"),
-        # Table 1.4 (:2794)
+        # Table 1.4
         (30, "triaconta"), (100, "hecta"), (101, "henhecta"), (200, "dicta"),
         (1000, "kilia"), (1001, "henkilia"), (2000, "dilia"),
     ])
@@ -151,7 +151,7 @@ class TestBlueBookNumericalTerms:
         (1003, "trikiliane"), (1120, "icosahectakiliane"),
     ])
     def test_alkane_is_the_term_with_its_final_a_elided(self, n, expected):
-        # (:7984): numerical term + 'ane', terminal 'a' of the term elided.
+        #: numerical term + 'ane', terminal 'a' of the term elided.
         assert get_chain_name(n) == expected
 
     def test_no_linking_letter_anywhere(self):
@@ -187,7 +187,7 @@ class TestThousandsPrefixes:
         (8000, "octali"),
         (9000, "nonali"),
         # Thousands + units (1-9)
-        (1001, "henkili"),  # Table 1.4: 1001 henkilia (direct joining,
+        (1001, "henkili"),  # Table 1.4: 1001 henkilia (direct joining)
         (1002, "dokili"),
         (1005, "pentakili"),
         (1009, "nonakili"),

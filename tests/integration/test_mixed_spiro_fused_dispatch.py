@@ -11,7 +11,7 @@ from rdkit import Chem
 
 
 class TestMixedSpiroFusedDispatch:
-    """Phase 151-04 BLK-01 closure — name_compound integration."""
+    """a phase-04 closure — name_compound integration."""
 
     @pytest.mark.integration
     def test_dispatch_does_not_return_none_on_known_mixed_smiles(self):

@@ -1,5 +1,5 @@
 """ — a phase Item 3 Case B: multiplicative LINKER for >= 2 identical
-parent-ion units on ONE di/polyvalent linker /.
+parent-ion units on ONE di/polyvalent linker (/).
 
 Case B is a MULTIPLICATIVE parent (a different mechanism from Case A's suffix
 multiplication): the charged unit hangs off a shared di/polyvalent LINKER ->
@@ -134,7 +134,7 @@ UNCHANGED = {
     "C[Si-](C)C": "trimethylsilanide",
     "CC(=O)[NH-]": "acetylazanide",                  # single acyl azanide
     "C[N+](C)(C)CCCCCC[N+](C)(C)C":                 # emit_bis_quaternary_aminium:
-        "N1,N1,N1,N6,N6,N6-hexamethylhexane-1,6-bis(aminium)",  # PIN (:42154)
+        "N1,N1,N1,N6,N6,N6-hexamethylhexane-1,6-bis(aminium)",  # PIN
     "[NH3+]CC[NH3+]": "ethane-1,2-bis(aminium)",     # poly-aminium suffix path
     "[NH-]CC[NH-]": "ethane-1,2-bis(aminide)",       # poly-aminide suffix path
     "[O-]CC[O-]": "ethane-1,2-bis(olate)",           # poly-olate suffix path

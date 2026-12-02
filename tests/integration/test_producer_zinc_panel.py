@@ -1,11 +1,11 @@
 """Every named row of the zinc panel reports a producer.
 
 The zinc lane added producers (the metal atom class, the other drawing of a metal drawing, the dative
-split, the macrocycle and ammine components, the organozinc handlers). They report through the seams
+split, the macrocycle and ammine components, the organozinc handlers).  They report through the seams
 of the outer classes and the recoveries that call them, and ``tests/support/producer_pairs.py::ZINC``
-pins one id per kind. This file is the measurement that no row of the panel falls between the seams:
+pins one id per kind.  This file is the measurement that no row of the panel falls between the seams:
 a row the panel names at the best-effort tier has a ``producer``, and a row that is declined has none
-(``guide/use/provenance.md``, "Which code built the name"). A named row with ``producer`` null is a
+(``guide/use/provenance.md``, "Which code built the name").  A named row with ``producer`` null is a
 producer that builds a name and reports nowhere; ``scripts/producer_census.py`` counts the same thing
 over a run file.
 """

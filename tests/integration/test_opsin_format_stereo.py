@@ -50,9 +50,9 @@ from tests.support.pin_tiers import tier_row
 # RT-exact name or fails closed. Each value says why the PIN is out of reach.
 _TIER_CONTRACT = {
     # glycoluril (rows 34, 36): an ortho-fused bicycle of two 5-rings, so its PIN
-    # is a hydro-fusion name, the Blue Book, "Fusion
+    # is a hydro-fusion name (the Blue Book, "Fusion
     # nomenclature gives preferred IUPAC names only to compounds having at least
-    # two rings of at least five or more members";,:24221, 'hydro'
+    # two rings of at least five or more members";, 'hydro'
     # prefixes), an imidazo[4,5-d]imidazole-2,5-dione the PIN tier cannot build.
     # Best-effort: 'cis-3,7-dioxo-2,4,6,8-tetraazabicyclo[3.3.0]octane'.
     "O=C1N[C@H]2NC(=O)N[C@H]2N1":
@@ -65,17 +65,17 @@ _TIER_CONTRACT = {
         "fused 5-5 bicycles: PIN needs hydro-fusion names (P-54.4.3.1)",
     # 2-{[(2R)-3-oxobutan-2-yl]amino}benzoic acid (row 37): the PIN tier
     # abstains; best-effort gives '2-[((2R)-3-oxobutan-2-yl)amino]benzoic acid',
-    # RT-exact but not the PIN spelling, the Blue Book, nests
-    # enclosing marks {}).
+    # RT-exact but not the PIN spelling (the Blue Book, nests
+    # enclosing marks {[( )]}).
     "CC(=O)[C@@H](C)Nc1ccccc1C(=O)O":
         "PIN tier abstains; best-effort spelling breaks P-16.5.4 nesting",
     # the 20,24-epoxydammarane ketone (medium-stereo m11; Task 4 continuation,
     # 2026-09-25). With the gate off the PIN tier used to ship the natural-
     # product name '(5R,8R,9R,10R,13R,14R,17S)-4,4,8,10,14-pentamethylgonan-3-one',
     # which silently dropped the 2-(2-hydroxypropan-2-yl)-5-methyloxolan-5-yl side
-    # chain, the Blue Book: every substituent is cited as a prefix
-    # or suffix). The NP producer now declines; no NP-parent name is a PIN,
-    #:50943, "Preferred IUPAC names (PINs) are not identified for the compounds
+    # chain (the Blue Book: every substituent is cited as a prefix
+    # or suffix). The NP producer now declines; no NP-parent name is a PIN (
+    #, "Preferred IUPAC names (PINs) are not identified for the compounds
     # in this Chapter"), and the PIN tier has no other producer, so it fails
     # closed (it already did in production). Best-effort, RT-exact:
     # '(2S,5S)-2-(2-hydroxypropan-2-yl)-5-methyl-5-{(1R,2R,7R,10R,11R,14S,15R)-
@@ -88,9 +88,9 @@ _TIER_CONTRACT = {
 
 # germacrane (TRIAGE rows 33, 36, 92; controller ruling 2026-09-25). The PIN tier
 # ships 'germacrane', a gold-validated np_stereoparent name (gold row
-# P14C-, "(c)"; BB:51413 lists it), by design although
+# P14C-, "(c)"; the Blue Book lists it), by design although
 # OPSIN cannot parse it (the np_stereoparent carve-out of the validity gate).
-# Applying 's "PINs are not identified" (:50943) to the class would cost
+# Applying 's "PINs are not identified" to the class would cost
 # up to 53 gold passes, so the PIN tier keeps it and these OPSIN-format checks of
 # the PIN name are strict xfails. The best-effort tier gives the verified
 # systematic name instead (TestStereoFormatGermacrane below).
@@ -150,7 +150,7 @@ def strip_stereo(name: str) -> str:
 @pytest.mark.skipif(not CAN_RUN, reason=SKIP_REASON)
 @pytest.mark.integration
 class TestStereoFormatPseudoasymmetric:
-    """OPSIN limitation: lowercase r/s (pseudoasymmetric, IUPAC
+    """OPSIN limitation: lowercase r/s (pseudoasymmetric, IUPAC)
     are not supported by OPSIN's parser.
 
     These are IUPAC-correct descriptors that OPSIN cannot parse.
@@ -629,15 +629,15 @@ class TestStereoFormatTierContract:
 class TestStereoFormatGermacrane:
     """germacrane: the PIN-tier name stays OPSIN-unparseable by design (strict
     xfail). Its systematic name '(1R,4s,7S)-1,7-dimethyl-4-(propan-2-yl)
-    cyclodecane' (j), the Blue Book, gives R the lower locant, as in
-    '13-norgermacrane (1R,4s,7S)-4-ethyl-1,7-dimethylcyclodecane',:51471) cannot
+    cyclodecane' (the Blue Book, gives R the lower locant, as in
+    '13-norgermacrane (1R,4s,7S)-4-ethyl-1,7-dimethylcyclodecane') cannot
     round-trip: OPSIN 2.9.0 parses no lowercase pseudoasymmetric descriptor.
     'germacrane' is a name of the natural-product list, matched by the exact
-    structure, Table 10.1 (c) terpenes, the Blue Book); the
+    structure (Table 10.1 (c) terpenes, the Blue Book); the
     paper's run emitted it at best-effort, labelled pin_verified. User
     decision 2026-09-30: the list names OPSIN cannot read are emitted at the wider
     tiers again, labelled pin_verified (verified 'identity'), with the deviation from
-     (:50943) recorded in TRIAGE."""
+    recorded in TRIAGE."""
 
     @pytest.mark.xfail(strict=True, reason=_GERMACRANE_XFAIL)
     def test_germacrane_pin_name_stripped_parses(self):
@@ -650,7 +650,7 @@ class TestStereoFormatGermacrane:
         assert opsin_parse(systematic) is None  # the systematic name is no way out
         assert opsin_parse("germacrane") is None  # nor is the list name read back
         be = tier_row(GERMACRANE, "best-effort")
-        # 2026-11-01 (changed asserted value; advisor ruling, internal notes): was 'germacrane' at best-effort. The default tier ships the systematic name through its stereo-layer carve-out, and a name of the PIN path outranks a list name OPSIN cannot read INTRODUCTION, the Blue Book; user decision 2026-10-31, systematic name first). A name still ships at every tier (user decision 2026-09-30).
+        # 2026-11-01 (changed asserted value; advisor ruling, internal notes): was 'germacrane' at best-effort. The default tier ships the systematic name through its stereo-layer carve-out, and a name of the PIN path outranks a list name OPSIN cannot read (INTRODUCTION, the Blue Book; user decision 2026-10-31, systematic name first). A name still ships at every tier (user decision 2026-09-30).
         assert be["name"] == systematic, be
         assert be["tier"] == "pin_unverified", be
         assert be["is_pin"] is False, be

@@ -27,7 +27,7 @@ DEFAULT_TIER_DECLINES = frozenset({
     "Clc1ccc(C(c2ccc(Cl)cc2)C(Cl)(Cl)Cl)cc1",
     "O=c1[nH]c(=O)c2ncn([C@@H]3O[C@H](COP(=O)(O)OP(=O)(O)O)[C@@H](O)[C@H]3O)c2[nH]1",
 })
-#... whose best-effort name is another one (it reads back exactly)
+# ... whose best-effort name is another one (it reads back exactly)
 BEST_EFFORT_NAMES_IT_OTHERWISE = frozenset({
     "Clc1ccc(C(c2ccc(Cl)cc2)C(Cl)(Cl)Cl)cc1",
 })
@@ -56,11 +56,11 @@ def _tiered(smiles):
     ("CC(C)CCCC(C)CCCC(C)CCCC(C)C", "2,6,10,14-tetramethylpentadecane"),     # 'pristane'
     # was 'bisphenol a', the trivial last resort, until the multiplicative names of
     # PIN class program batch 2 (Task 10): two identical phenol parents on identical
-    # locants, linked by one group, take the multiplicative PIN,
-    # the Blue Book), as '4,4′-methylenediphenol (PIN)' (:26874)
+    # locants, linked by one group, take the multiplicative PIN (
+    # the Blue Book), as '4,4′-methylenediphenol (PIN)'
     ("CC(C)(c1ccc(O)cc1)c1ccc(O)cc1", "4,4'-(propane-2,2-diyl)diphenol"),
     # was 'diethylstilbestrol', the trivial last resort, until the central group of a multiplicative
-    # name could carry the configuration of its double bond,:23178;,
+    # name could carry the configuration of its double bond (
     # the Blue Book '1,1'-[(1E)-1-(4-chlorophenyl)ethene-1,2-diyl]dibenzene (PIN)'):
     # two identical phenol parents on 'hex-3-ene-3,4-diyl'
     ("CC/C(=C(/CC)c1ccc(O)cc1)c1ccc(O)cc1", "4,4'-[(3E)-hex-3-ene-3,4-diyl]diphenol"),
@@ -102,7 +102,7 @@ def test_component_trivial_name_is_labelled_non_pin():
 
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,name", [
-    ("C[O-]", "methoxide"),          #:41017
+    ("C[O-]", "methoxide"),          #
     ("CC[O-]", "ethoxide"),
     ("c1ccc2nc3ccccc3nc2c1", "phenazine"),   # printed '(PIN)'
 ])

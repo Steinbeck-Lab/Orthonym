@@ -71,7 +71,7 @@ class TestPenicillinG:
         different molecule -- 0-wrong held, but the molecule abstained).
 
         Per the task's own instruction, the EXACT substituent spelling is not
-        forced here -- '(2-phenylacetamido)' method (1),
+        forced here -- '(2-phenylacetamido)' (method (1),
         the Blue Book contracted amido form, already verified elsewhere in
         this codebase) is accepted as well as the method-(2)
         '[(2-phenylacetyl)amino]' form; only round-trip-exactness to the
@@ -138,7 +138,7 @@ class TestPureHydrocarbonSubstituentUnchanged:
 
     def test_norbornane_unchanged(self):
         smiles = "C1CC2CCC1C2"
-        # R11 (2026-09-25, pre-existing-failures plan, Task 5)::9881, only adamantane/cubane are retained; "bicyclo[2.2.1]heptane (PIN)":2038
+        # R11 (2026-09-25, pre-existing-failures plan, Task 5): only adamantane/cubane are retained; "bicyclo[2.2.1]heptane (PIN)"
         assert name_compound(smiles) == "bicyclo[2.2.1]heptane"
 
 

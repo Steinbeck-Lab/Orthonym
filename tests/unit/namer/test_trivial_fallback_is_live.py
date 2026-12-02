@@ -1,6 +1,6 @@
 """``--trivial`` is a LIVE flag, not an inert one — and it can only ever ADD.
 
- residue Task K. The residue item recorded "``--trivial`` unreachable".
+residue Task K. The residue item recorded "``--trivial`` unreachable".
 **The premise is refuted twice over**: the flag is registered in the CLI
 (``cli.py:159``), threaded through to ``Orthonym(trivial_fallback=...)``
 (``cli.py:388``), and it demonstrably changes the emitted name. Enumerating the
@@ -70,7 +70,7 @@ MEASURED_LIVE = [
 NOW_DERIVED = {
     "CC(=O)Nc1ccc(O)cc1": "N-(4-hydroxyphenyl)acetamide",
     "O=C(O)CC(O)(CC(=O)O)C(=O)O": "2-hydroxypropane-1,2,3-tricarboxylic acid",
-    # thiuram disulfide: the dithioperoxyanhydride of carbamothioic acid:32346,:30768)
+    # thiuram disulfide: the dithioperoxyanhydride of carbamothioic acid
     "NC(=S)SSC(N)=S": "carbamothioic dithioperoxyanhydride",
 }
 

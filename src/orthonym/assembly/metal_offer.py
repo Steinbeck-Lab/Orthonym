@@ -2,20 +2,20 @@
 
 Standard InChI ignores metal-ligand bonds, so ``Cl[Zn]Cl`` and ``[Cl-].[Cl-].[Zn+2]`` are one
 compound with one standard InChIKey, and the producers name the second where they cannot name the
-first.:func:`metal_disconnected_spelling_and_order` writes the ionic drawing of an input when the
+first. :func:`metal_disconnected_spelling_and_order` writes the ionic drawing of an input when the
 scope table (``data/metal_scope.py``, mechanism ``DISCONNECT``) admits the metal, and
 :func:`metal_connected_spelling_and_order` writes the bonded drawing of an organometallic cation
 drawn beside its anion (``[Cl-].[Zn+]c1ccccc1`` gives ``Cl[Zn]c1ccccc1``; mechanism
 ``CONNECT_ANION``), the one the producers of organometallic names read.
 :func:`make_metal_offer_scope` builds the decorator of ``Orthonym.name`` that names the drawing as
 written and the other drawing (:func:`metal_rewrite_spelling_and_order`), each as an outermost
-``name`` call of its own, and keeps the better result (:func:`name_with_metal_offer`). The name of
+``name()`` call of its own, and keeps the better result (:func:`name_with_metal_offer`). The name of
 the other drawing is recorded as a non-PIN label (:func:`record_metal_rewrite_non_pin`).
 
 RDKit gives a drawing with dative bonds no standard InChIKey, so no name can be read back against
-it.:func:`metal_dative_split_spelling_and_order` writes the same drawing without those bonds
+it. :func:`metal_dative_split_spelling_and_order` writes the same drawing without those bonds
 (mechanism ``DATIVE``); the key of that drawing is the reference key, an independent count of atoms
-and charges ties it to the drawing given, and:func:`metal_offer_for` offers it, followed by its
+and charges ties it to the drawing given, and :func:`metal_offer_for` offers it, followed by its
 own ionic drawing when ``DISCONNECT`` applies to it.
 
 Kept out of ``namer.py`` so that file stays within its size budget; the namer imports these
@@ -29,25 +29,25 @@ from rdkit import Chem
 from .. import input_mol as _input_mol
 from ..errors import OrthonymLimitError, is_failure_name
 
-#: Set while:func:`name_with_metal_offer` names the other drawing of a metal drawing; read by
-#::func:`record_metal_rewrite_non_pin`.
+#: Set while :func:`name_with_metal_offer` names the other drawing of a metal drawing; read by
+#: :func:`record_metal_rewrite_non_pin`.
 METAL_REWRITE_RUN = contextvars.ContextVar("orthonym_metal_rewrite_run", default=False)
 
-#: Set while:func:`name_with_metal_offer` names another drawing, and kept through every naming nested in that run
-#: (a component named as an input of its own resets:data:`METAL_REWRITE_RUN`); read by ``rules.ylidene_azanide``.
+#: Set while :func:`name_with_metal_offer` names another drawing, and kept through every naming nested in that run
+#: (a component named as an input of its own resets :data:`METAL_REWRITE_RUN`); read by ``rules.ylidene_azanide``.
 INSIDE_METAL_REWRITE = contextvars.ContextVar("orthonym_inside_metal_rewrite", default=False)
 
-#: Set for the whole of:func:`name_with_metal_offer`, so that the calls it makes name the strings
+#: Set for the whole of :func:`name_with_metal_offer`, so that the calls it makes name the strings
 #: they are given and offer nothing of their own.
 METAL_OFFER_OWNED = contextvars.ContextVar("orthonym_metal_offer_owned", default=False)
 
-#: Set, with:data:`METAL_REWRITE_RUN`, while:func:`name_with_metal_offer` names a drawing that
+#: Set, with :data:`METAL_REWRITE_RUN`, while :func:`name_with_metal_offer` names a drawing that
 #: derives from the dative split of the caller's drawing; read by
-#::func:`record_metal_rewrite_non_pin`.
+#: :func:`record_metal_rewrite_non_pin`.
 METAL_DATIVE_SPLIT_RUN = contextvars.ContextVar("orthonym_metal_dative_split_run", default=False)
 
 #: The Blue Book rule a name reached through another drawing of a metal drawing breaks:
-#: 'Structures for Lewis 'adducts'' (the Blue Book), sentence:37540 'One of the
+#: 'Structures for Lewis 'adducts'' (the Blue Book), sentence 'One of the
 #: fundamental principles of organic chemical nomenclature is to name the structure that is drawn'.
 METAL_REWRITE_RULE = "P-68.1.6.1"
 
@@ -121,14 +121,14 @@ def metal_connected_spelling_and_order(
 
     The bonded drawing joins the donor atom of the anion to the metal by a single bond; the metal
     and the donor each lose one charge (``[Cl-].[Zn+]c1ccccc1`` gives ``Cl[Zn]c1ccccc1``) and the
-    atoms keep their hydrogens. It is the reverse of:func:`metal_disconnected_spelling_and_order`
+    atoms keep their hydrogens. It is the reverse of :func:`metal_disconnected_spelling_and_order`
     for the bond to the anion, and the bond to carbon stays: the standard InChIKey of the two
     drawings is equal (VERIFIED for an alkyl, an aryl and a benzyl cation), which is what lets the
     producers of organometallic names, which read a bonded drawing, name the drawing as written.
     The rewrite is accepted only under the conditions of
     :func:`perception.metals.connect_anion_to_organometal_cation_sites` (one cation, as many free
     anions as it has charges, no choice of pairing, an allowed metal valence), the equal key, the
-    count of atoms and charges of:func:`perception.metals.atom_and_charge_ledger_ok` read the other
+    count of atoms and charges of :func:`perception.metals.atom_and_charge_ledger_ok` read the other
     way (the bonded drawing with its new bonds broken is the molecule), on the molecule and again on
     the written string read back, and the equal canonical isomeric SMILES of that read-back.
 
@@ -163,7 +163,7 @@ def metal_dative_split_spelling_and_order(
     InChIKey, so the key of the split drawing is the reference key of the read-back of a name, and
     the rewrite is accepted only when it has one and when, beside it,
 
-    * the sites are those of:func:`perception.metals.dative_bond_split_sites` (a metal admitted
+    * the sites are those of :func:`perception.metals.dative_bond_split_sites` (a metal admitted
       to ``DATIVE``, no stereo information at the bonds);
     * an independent count of atoms and charges holds
       (:func:`perception.metals.atom_and_charge_ledger_ok` with no charge moved: element, isotope,
@@ -194,7 +194,7 @@ def metal_radical_joined_spelling_and_order(
     ``[CH]1CC1.[Br-].[Mg+]`` gives ``[Mg+]C1CC1.[Br-]``). Standard InChI ignores metal-ligand bonds and radicals, so
     the two drawings have one standard InChIKey, and the rewrite is accepted only when, beside the equal key,
 
-    * the sites are those of:func:`perception.metals.radical_join_sites` (carbons with one radical electron
+    * the sites are those of :func:`perception.metals.radical_join_sites` (carbons with one radical electron
       each, the metal's charge plus its new bonds one of its ``valences``);
     * an independent count of atoms, charges and radical electrons holds
       (:func:`perception.metals.atom_and_charge_ledger_ok` with ``moved_radical``: each new bond takes one radical
@@ -202,7 +202,7 @@ def metal_radical_joined_spelling_and_order(
     * the string reads back as the molecule (equal canonical isomeric SMILES).
 
     A bonded drawing has no radical carbon beside a bond-free metal, so a second application finds nothing.
-     Structures for Lewis 'adducts', "One of the fundamental principles of organic chemical nomenclature
+    Structures for Lewis 'adducts', "One of the fundamental principles of organic chemical nomenclature
     is to name the structure that is drawn": the caller offers the drawing as written as well
     (:func:`name_with_metal_offer`), and the name of the bonded drawing is labelled below the PIN
     (:func:`record_metal_rewrite_non_pin`)."""
@@ -219,7 +219,7 @@ class MetalOffer(NamedTuple):
 
 
 def metal_offer_for(smiles: Optional[str]) -> Optional[MetalOffer]:
-    """The drawings:func:`name_with_metal_offer` names beside the drawing ``smiles`` as written,
+    """The drawings :func:`name_with_metal_offer` names beside the drawing ``smiles`` as written,
     or None when there is none.
 
     A dative drawing is offered as its split drawing
@@ -449,7 +449,7 @@ def _metal_spelling_checked(mol, sites, kind) -> Optional[Tuple[str, Tuple[int, 
 
 
 def form_result_rank(namer, string, result):
-    """The rank of the result of an outermost ``name`` run of ``string`` by ``namer``, read right
+    """The rank of the result of an outermost ``name()`` run of ``string`` by ``namer``, read right
     after the run (its provenance and its default-tier row are this run's): ``(the label rank, 0)``
     for a name (``namer._LABEL_RANK``; a name whose row cannot be derived ranks 1), ``(0, 1)`` for
     a decline of the default tier that says a name exists below the PIN, ``(0, 0)`` for any
@@ -472,10 +472,10 @@ def form_result_rank(namer, string, result):
 
 def name_with_metal_offer(namer, fn, offer, args, kwargs) -> str:
     """The drawing of the caller's input as written and the other drawings of ``offer``
-    (:class:`MetalOffer`: the ionic drawing of:func:`metal_disconnected_spelling_and_order`, the
-    bonded drawing of an organometallic cation of:func:`metal_connected_spelling_and_order`, or
+    (:class:`MetalOffer`: the ionic drawing of :func:`metal_disconnected_spelling_and_order`, the
+    bonded drawing of an organometallic cation of :func:`metal_connected_spelling_and_order`, or
     the split drawing of a dative drawing and its ionic drawing), each named as an outermost
-    ``name`` call of its own by ``fn(namer,...)``; the call returns the best result, with the
+    ``name()`` call of its own by ``fn(namer, ...)``; the call returns the best result, with the
     provenance and records of the run that gave it (the run that gave it is run again last when it
     was not the last run).
 
@@ -585,7 +585,7 @@ def make_metal_offer_scope(owned_elsewhere):
     ``owned_elsewhere`` are the context variables of the other scopes that name strings of their
     own (the charge-form run and the strict PIN twin of ``namer``): while one is set, a call names
     the string it is given. The decorator is outside ``_form_choice_scope`` (each drawing gets its
-    own charge-form choice), for the caller's own ``name`` call only: a nested call, a call
+    own charge-form choice), for the caller's own ``name()`` call only: a nested call, a call
     inside a form's run or inside the offer itself call ``fn`` directly. An input without a metal
     drawing to rewrite is named as it always was."""
     def _scope(fn):

@@ -1,12 +1,12 @@
-"""W3-P07 non-carbon ester handler / /.
+"""W3-P07 non-carbon ester handler (/ /).
 
 Dispatches the three ester classes whose acid or alcohol component is not the
 ordinary carbon-on-oxygen carboxylic ester, and which therefore never match the
 generic ``[CX3](=O)[OX2][#6]`` 'ester' perception:
 
-  * pseudoester R-CO-O-Z (Z a Group-13/14/15 organyl) -> 'trimethylsilyl acetate'
-  * sulfonic ester R-SO2-O-R' -> 'methyl methanesulfonate'
-  * sulfinic ester R-S(=O)-O-R' -> 'methyl methanesulfinate'
+  * pseudoester    R-CO-O-Z  (Z a Group-13/14/15 organyl) -> 'trimethylsilyl acetate'
+  * sulfonic ester R-SO2-O-R'                            -> 'methyl methanesulfonate'
+  * sulfinic ester R-S(=O)-O-R'                          -> 'methyl methanesulfinate'
 
 The body is the single shared ``rules.esters.name_noncarbon_ester`` mechanism
 (build the neutral free acid -> '-ate' + O-side organyl). Fail-closed: returns
@@ -49,7 +49,7 @@ def name_noncarbon_ester_handler(
     cand = pool.add(name, "noncarbon_ester", features)
     if cand is None:
         return None
-    # the ester of a ring-nitrogen carboxylic acid is senior to a sulfonic or sulfinic ester class 7a, carboxylic
+    # the ester of a ring-nitrogen carboxylic acid is senior to a sulfonic or sulfinic ester (class 7a, carboxylic
     # first): the name built on the sulfur acid ester is no PIN when the carbamate handler could not spell that one
     from .carbamate import demote_below_carbamate_parent
     from ...rules.polyol_mixed_anion import record_mixed_anion_polyol_non_pin
@@ -66,8 +66,8 @@ def name_noncarbon_ester_handler(
 
 
 def _is_ring_n_pseudoester(features: Any) -> bool:
-    """Predicate: an ester of a carboxylic acid on a ring N "N(cyclic)", the Blue Book) and no group
-    of a class senior to the esters: "salts > acids > anhydrides > esters"; another ester declines)."""
+    """Predicate: an ester of a carboxylic acid on a ring N ("N(cyclic)", the Blue Book) and no group
+    of a class senior to the esters ("salts > acids > anhydrides > esters"; another ester declines)."""
     if not (getattr(features, "functional_groups", None) or {}).get("ring_n_pseudoester"):
         return False
     from .nitrite_ester import principal_group_is_junior_to_esters
@@ -80,7 +80,7 @@ def _is_ring_n_pseudoester(features: Any) -> bool:
     if any(a.GetNumRadicalElectrons() or (a.GetFormalCharge() and a.GetIdx() not in paired) for a in mol.GetAtoms()):
         return False
     # another ester (a carbamate or carbonate too: 'tert-butyl {2-[...]-2-oxoethyl}carbamate') or a salt, acid or
-    # anhydride: which ester names the molecule is not decided here "salts > acids > anhydrides > esters")
+    # anhydride: which ester names the molecule is not decided here ("salts > acids > anhydrides > esters")
     from ...validation.spelling.checks_ring_n_pseudoester import _SENIOR_OR_OTHER_ESTER
     return not any(mol.HasSubstructMatch(p) for p in _SENIOR_OR_OTHER_ESTER)
 

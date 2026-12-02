@@ -3,10 +3,10 @@
 Three shipped fixes (the batch's other six items were deferred as separate defect
 classes / a likely gold-integrity issue — see task-11C2-report.md):
 
-#6 demote non-PIN trivial names to the systematic PIN (deny in
+#6  demote non-PIN trivial names to the systematic PIN (deny in
     ``iupac_2013_pin_list.json``):
       * 2,4,6-trinitrotoluene -> 2-methyl-1,3,5-trinitrobenzene
-         (the Blue Book) "toluene (PIN) (no substitution...)": toluene is not
+        (the Blue Book) "toluene (PIN) (no substitution...)": toluene is not
         substitutable in a PIN, so a ring-substituted toluene is named on benzene.
         BOTH the hand-curated '2,4,6-trinitrotoluene' AND the OPSIN alias
         'trinitrotoluene' are denied (denying only the first UNMASKS the second,
@@ -16,7 +16,7 @@ classes / a likely gold-integrity issue — see task-11C2-report.md):
         the Blue Book "anthracene-1,2-dione (PIN) 1,2-anthraquinone".
 
 #31 retained ``piperidine``, not the Hantzsch-Widman systematic
-    ``azinane``, for a saturated heteromonocyclic SPIRO component names
+    ``azinane``, for a saturated heteromonocyclic SPIRO component (names
     each component by its own PIN). Real site: ``spiro.py::
     _name_hw_monocycle_component`` saturated branch (the brief's ``name_heterocycle``
     at spiro.py:2262 was OFF-PATH — it already returns 'piperidine'). Numbering is
@@ -71,7 +71,7 @@ def _name_general_fallback(smiles: str) -> str:
     # (the Blue Book): toluene not substitutable in a PIN.
     ("Cc1c([N+](=O)[O-])cc([N+](=O)[O-])cc1[N+](=O)[O-]",
      "2-methyl-1,3,5-trinitrobenzene"),
-    # the Blue Book / the Blue Book: no retained quinone name is a PIN.
+    # the Blue Book: no retained quinone name is a PIN.
     ("O=C1C=Cc2cc3ccccc3cc2C1=O", "anthracene-1,2-dione"),
 ])
 def test_demote_trivial_to_systematic_pin(smiles, expected):

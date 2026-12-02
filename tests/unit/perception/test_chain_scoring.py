@@ -1,5 +1,5 @@
 """
-Tests for chain_score 9-criterion selection in find_principal_chain.
+Tests for chain_score() 9-criterion selection in find_principal_chain().
 
 Tests all IUPAC 2013 criteria for principal chain selection:
 1. Contains principal group
@@ -265,9 +265,9 @@ class TestRegressionExistingBehavior:
 
 
 class TestFGInstanceCounting:
-    """Tests for FG instance counting fix .
+    """Tests for FG instance counting fix.
 
-    chain_score criterion 2 must count distinct FG instances (SMARTS match
+    chain_score() criterion 2 must count distinct FG instances (SMARTS match
     tuples with any atom on chain), NOT the number of FG atoms on the chain.
     """
 
@@ -342,7 +342,7 @@ class TestFGInstanceCounting:
 
 
 class TestSkeletalChainFinding:
-    """Tests for find_longest_skeletal_chain .
+    """Tests for find_longest_skeletal_chain() ().
 
     Skeletal chains follow C, O, N, S atoms per IUPAC /.
     """

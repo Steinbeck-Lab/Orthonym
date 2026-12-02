@@ -2,19 +2,19 @@
 
 One home for the element names of the metals. A metal atom takes its element name; a metal cation
 adds its charge number in parentheses, the notation of 'pentaammine(ethanido)osmium(1+) chloride'
-, the Blue Book); a nuclide goes in parentheses before the element name, "enclosed in
-parentheses... before the part of the compound that is isotopically substituted",
-:43718). Two callers read the names:
+(the Blue Book); a nuclide goes in parentheses before the element name, "enclosed in
+parentheses ... before the part of the compound that is isotopically substituted" (
+). Two callers read the names:
 
 * the adduct of ``rules/adducts.py``, which cites a one-atom metal component by them at the
   best-effort tier (``metal_atom_name``): "preferred IUPAC names cannot be assigned to mixed adducts"
-  (:4667), so such a name is never a PIN;
+  , so such a name is never a PIN;
 * the class ``ELEMENT_ATOM`` of the dispatch table, for a molecule that is one atom without hydrogen
   of any element (``lone_atom_name``): a metal admitted to the mechanism ``ELEMENT`` of
   ``data/metal_scope.py``, a metalloid, a non-metal or a noble gas, as an atom, an ion or an isotope.
-  The name is a verified systematic name and no PIN: PREFERRED IUPAC NAMES (:2056) labels
+  The name is a verified systematic name and no PIN: PREFERRED IUPAC NAMES labels
   "the names of compounds whose parent hydride contains at least one of the following elements: B,
-  Si,... At, and that also contain at least one carbon atom in their structure", and a lone atom
+  Si, ... At, and that also contain at least one carbon atom in their structure", and a lone atom
   holds no such pair (``rules/metal_labels.is_lone_atom_name_without_pin`` sets the label).
 
 ``inorganic_anion_word`` gives the word of a one-atom or oxo anion in a salt: the table of retained
@@ -29,13 +29,13 @@ from ..data.metal_scope import AMMINE, CARBANION_SALTS, ELEMENT, METAL_SCOPE, ha
 
 # The monoatomic metal components of a disconnected depiction -- 'CC(N)C(=O)O.CC(N)C(=O)O.[Ni]', six
 # '[C-]#N' with '[Fe+2]'. "Mixed organic - inorganic adducts" (the Blue Book):
-# "organic components in order as described in, inorganic components in order as described
-# in Ref 12"; and (:4667) "preferred IUPAC names cannot be assigned to mixed adducts because
-# preferred IUPAC names have not yet been determined for inorganic components". (:39735)
+# "organic components in order as described in inorganic components in order as described
+# in Ref 12"; and "preferred IUPAC names cannot be assigned to mixed adducts because
+# preferred IUPAC names have not yet been determined for inorganic components".
 # notes no PIN for the Group 1-12 metals either. Such a name is therefore never a PIN.
 #
 # A metal atom takes its element name; a metal cation adds its charge number in parentheses, the
-# notation of 'pentaammine(ethanido)osmium(1+) chloride',:39793). The element set is
+# notation of 'pentaammine(ethanido)osmium(1+) chloride'. The element set is
 # perception.metals.METAL_ELEMENT_SYMBOLS; every spelling below was read back by OPSIN 2.9.0 to the
 # bare atom and to its 1+ and 2+ ions (all 94).
 METAL_ELEMENT_NAMES: Dict[str, str] = {
@@ -76,23 +76,23 @@ NONMETAL_ELEMENT_NAMES: Dict[str, str] = {
     'Og': 'oganesson',
 }
 
-#: the mononuclear parent hydrides of Table 2.1, the Blue Book-7932) on which a bare atom or a bare
+#: the mononuclear parent hydrides of Table 2.1 (the Blue Book) on which a bare atom or a bare
 #: monoatomic ion of the element is named, with the standard bonding number of the element. The neutral atom is
-#: the radical, (:40426) "named by adding the suffix 'yl' to the name of the parent hydride, eliding
-#: the final letter 'e'", 'ylidene' and 'ylidyne' for two and three hydrogen atoms (:40448): 'chloranyl',
-#: 'oxidanylidene', 'azanylidyne'; an ion combines the cumulative suffixes 'ide', 'ium', 'ylium' and 'yl'
-#: Suffixes,:4777: "Cumulative suffixes are used to designate radicals, ions, radical ions... They can be combined
+#: the radical, "named by adding the suffix 'yl' to the name of the parent hydride, eliding
+#: the final letter 'e'", 'ylidene' and 'ylidyne' for two and three hydrogen atoms: 'chloranyl',
+#: 'oxidanylidene', 'azanylidyne'; an ion combines the cumulative suffixes 'ide', 'ium', 'ylium' and 'yl' (
+#: Suffixes,: "Cumulative suffixes are used to designate radicals, ions, radical ions ... They can be combined
 #: with each other"): 'phosphanetriide', 'azanidylidene', 'tellaniumylidyne', 'silyliumylidyne'. Silicon and germanium
 #: are here for their ions only (a neutral atom with four radical electrons takes the element name). Astatine is
 #: not here: OPSIN 2.9.0 reads no 'astanyl', so the atom takes the element name 'astatine'. The metals of Groups
-#: 13 and 14 (alumane... plumbane) take the element name of the coordination nomenclature.
+#: 13 and 14 (alumane ... plumbane) take the element name of the coordination nomenclature.
 RADICAL_PARENT_HYDRIDES: Dict[str, tuple] = {
     'B': ('borane', 3), 'Si': ('silane', 4), 'Ge': ('germane', 4), 'N': ('azane', 3), 'P': ('phosphane', 3),
     'As': ('arsane', 3), 'Sb': ('stibane', 3), 'Bi': ('bismuthane', 3), 'O': ('oxidane', 2), 'S': ('sulfane', 2),
     'Se': ('selane', 2), 'Te': ('tellane', 2), 'Po': ('polane', 2), 'F': ('fluorane', 1), 'Cl': ('chlorane', 1),
     'Br': ('bromane', 1), 'I': ('iodane', 1),
 }
-#: the Group 14 hydrides whose single 'yl' replaces the ending 'ane',:40414: 'silyl', not 'silanyl')
+#: the Group 14 hydrides whose single 'yl' replaces the ending 'ane' (: 'silyl', not 'silanyl')
 _GROUP_14_HYDRIDES = frozenset({'silane', 'germane'})
 _RADICAL_SUFFIX = {0: '', 1: 'yl', 2: 'ylidene', 3: 'ylidyne', 4: 'tetrayl'}
 _MULTIPLIER = {1: '', 2: 'di', 3: 'tri', 4: 'tetra'}
@@ -109,8 +109,8 @@ def _hydride_ion_name(hydride: str, bonding: int, charge: int, radicals: int) ->
     the charge and the radical electrons do not account for them.
 
     An anion loses ``-charge`` hydrons ('ide') and the rest of its hydrogen atoms as radicals: 'phosphanetriide',
-    'azanidylidene', 'oxidanidyl',:40900). A cation adds hydrons ('ium',, and then loses
-    every hydrogen atom as radicals: 'tellaniumylidyne') or loses hydride ions ('ylium',,:41553,
+    'azanidylidene', 'oxidanidyl'. A cation adds hydrons ('ium', and then loses
+    every hydrogen atom as radicals: 'tellaniumylidyne') or loses hydride ions ('ylium',
     and then the rest as radicals: 'silyliumylidyne', 'silanetetraylium'); the radical electrons decide which."""
     if radicals not in _RADICAL_SUFFIX:
         return None
@@ -129,7 +129,7 @@ def _hydride_ion_name(hydride: str, bonding: int, charge: int, radicals: int) ->
     return None
 
 
-#: Table 8.1 Names of the hydrogen atoms and ions, the Blue Book), by (mass number, charge); the
+#: Table 8.1 Names of the hydrogen atoms and ions (the Blue Book), by (mass number, charge); the
 #: mass number 0 is the natural composition
 HYDROGEN_NAMES: Dict[tuple, str] = {
     (0, 0): 'hydrogen', (1, 0): 'protium', (2, 0): 'deuterium', (3, 0): 'tritium',
@@ -142,7 +142,7 @@ HYDRIDE_ION = '[H-]'
 
 #: the neutral one-atom components that an adduct of an ammine complex cites besides the table of
 #: ``rules/adducts.SINGLE_ATOM_COMPONENT_NAMES``, by the canonical SMILES of the fragment.
-#: Retained names (the Blue Book): "The common names water, ammonia,... are used in these
+#: Retained names (the Blue Book): "The common names water, ammonia, ... are used in these
 #: recommendations"; the table of the other components cites 'water' and 'hydrogen chloride' alike.
 AMMINE_COMPONENT_NAMES: Dict[str, str] = {'N': 'ammonia'}
 
@@ -205,7 +205,7 @@ def lone_atom_name_and_basis(mol) -> tuple:
       radical electrons account for every hydrogen atom of the hydride (``_hydride_ion_name``): 'phosphanetriide',
       'oxidanidyl', 'chloraniumylidene', 'silanetetraylium', '(36Cl)chloranide';
     * any other ion: the element name with the charge number ('sodium(1+)', 'selenium(6+)'), the notation of
-      'pentaammine(ethyl)osmium(1+)', the Blue Book).
+      'pentaammine(ethyl)osmium(1+)' (the Blue Book).
 
     None for an ion of the table of retained cations whose name carries an oxidation number ('iron(II)': the class
     CATION_RETAINED, and the isotope decorator for '(59Fe)iron(II)'); a bare cation word of that table ('sodium',
@@ -215,8 +215,8 @@ def lone_atom_name_and_basis(mol) -> tuple:
 
     An element of ``data/metal_scope.py`` (every true metal is there) takes a name only when the table admits it
     to ``ELEMENT``; the metalloids and the non-metals are not in that table. The nuclide symbol goes in
-    parentheses in front of the name, the Blue Book). The name is never a PIN: PREFERRED
-    IUPAC NAMES (:2056) gives the label to names "that also contain at least one carbon atom", and a lone atom is
+    parentheses in front of the name (the Blue Book). The name is never a PIN: PREFERRED
+    IUPAC NAMES gives the label to names "that also contain at least one carbon atom", and a lone atom is
     no salt (``rules/metal_labels.is_lone_atom_name_without_pin``). A pure function of the structure: the predicate
     and the handler of the dispatch class ``ELEMENT_ATOM`` both call it; the namer's gate reads the name back."""
     if mol is None or mol.GetNumAtoms() != 1:
@@ -228,7 +228,7 @@ def lone_atom_name_and_basis(mol) -> tuple:
     if symbol == 'H':
         return HYDROGEN_NAMES.get((isotope, charge)), False
     if symbol == 'C' and charge:
-        return None, False          # 'methanide', 'methylium' (PINs,: the ion classes and the isotope decorator
+        return None, False          # 'methanide', 'methylium' (PINs): the ion classes and the isotope decorator
     if symbol in METAL_SCOPE and not has_mechanism(symbol, ELEMENT):
         return None, False
     element = METAL_ELEMENT_NAMES.get(symbol) or NONMETAL_ELEMENT_NAMES.get(symbol)
@@ -256,7 +256,7 @@ def inorganic_anion_word(smiles: str, cation_frags) -> Optional[str]:
     """The word of the anion fragment ``smiles`` (canonical SMILES) in a salt, or None.
 
     The table of retained inorganic anions (``data/ion_retained_names.INORGANIC_ANIONS``: chloride,
-    sulfate,...), and 'hydride' for the hydride ion when every cation of the salt is one atom of a
+    sulfate, ...), and 'hydride' for the hydride ion when every cation of the salt is one atom of a
     metal admitted to ``CARBANION_SALTS`` ('zinc dihydride'): (the Blue Book),
     "binary names formed by citing the name of the cation followed by that of the anion". A hydride
     beside any other cation has no word here, so the salts of the other metals keep their names."""

@@ -1,7 +1,7 @@
 """A salt drawn beside a neutral hydrogen halide is named with the word 'hydrochloride' (C4 mixtures, 2026-11-20).
 
- (the Blue Book ff.), method (3): "for salts of hydrohalogen acids only, the unaltered name of the base is
-followed by hydrofluoride, hydrobromide, hydrochloride, or hydroiodide" ('lysine monohydrochloride',:54550). A
+(the Blue Book), method (3): "for salts of hydrohalogen acids only, the unaltered name of the base is
+followed by hydrofluoride, hydrobromide, hydrochloride, or hydroiodide" ('lysine monohydrochloride'). A
 traditional method, so the name is labelled below the PIN, as the 'hydrate' of the same step (``rules.salts``). ChEBI
 draws thiamine chloride hydrochloride as the cation, a chloride and a neutral HCl; the salt namer refused every neutral
 part but water, and the drawing got no name."""

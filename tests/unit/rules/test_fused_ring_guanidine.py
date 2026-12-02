@@ -1,10 +1,10 @@
 """A fused or bridged ring system that holds a guanidine unit is named by fusion nomenclature.
 
- "Guanidine and its derivatives" (the Blue Book): "The preferred IUPAC name for
+"Guanidine and its derivatives" (the Blue Book): "The preferred IUPAC name for
 the 'amidine' related to carbonic acid, H2N-C(=NH)-NH2, is the retained name 'guanidine'", an acyclic
 parent hydride. The carbon of a guanidine has three nitrogen neighbours and no other, so a ring that
 runs through it holds two of those nitrogens as skeletal atoms: the unit is part of a heterocycle,
-the ring system is the parent "Systems composed of rings and chains",:19336,:19340
+the ring system is the parent ("Systems composed of rings and chains"
 "Within the same class, a ring or ring system has seniority over a chain"), and no guanidine stands
 on it. Two producers read it as a guanidine anyway. The retained-name handler (priority 900 of
 ``assembly.inner_dispatch``) named the whole molecule N-substituted guanidine, a name no gate accepts
@@ -14,12 +14,12 @@ the unit for a group with no suffix and declined, as it had for the amidine of D
 single-bonded nitrogens have three connections, in 'amidine' when one of them has two.
 
 When the unit has one exocyclic nitrogen and it is a plain -NH2, that nitrogen is the amino group of an
-amine: "Primary amines, R-NH2, are systematically named in the following ways" (:26168),
-substitutive '-amine' ('1-benzofuran-2-amine (PIN)',:26193; 'quinolin-4-amine (PIN)',:26199), with
+amine: "Primary amines, R-NH2, are systematically named in the following ways",
+substitutive '-amine' ('1-benzofuran-2-amine (PIN)'; 'quinolin-4-amine (PIN)'), with
 the 'amino' prefix when a senior group is present. A unit whose exocyclic nitrogen is the =NH of
-an imine is named by the suffix 'imine',:26510 "All imines are named substitutively using
+an imine is named by the suffix 'imine' ("All imines are named substitutively using
 the suffix 'imine'"; the prefix 'imino' only in the presence of "characteristic groups having seniority
-over imines",:26540): this builder spells no 'imine' suffix and declines it.
+over imines"): this builder spells no 'imine' suffix and declines it.
 """
 import pytest
 from rdkit import Chem
@@ -118,14 +118,14 @@ def test_a_ring_guanidine_with_another_exocyclic_part_is_kept(smiles):
 
 
 def test_a_carboximidamide_on_a_ring_is_not_a_ring_unit():
-    """Benzamidine: the amidine carbon is not an atom of the ring:34200)."""
+    """Benzamidine: the amidine carbon is not an atom of the ring."""
     mol, groups = _mol_groups("NC(=N)c1ccccc1")
     benzene = set(range(2, 8))
     assert ring_skeleton_units_resolved(mol, groups, benzene) is groups
 
 
-# the fusion names (hydro prefixes:16872, indicated hydrogen, numbering
-#:3219) of ring guanidines whose three nitrogens, or two of them and an -NH2, are in the ring system
+# the fusion names (hydro prefixes indicated hydrogen numbering
+#) of ring guanidines whose three nitrogens, or two of them and an -NH2, are in the ring system
 RING_GUANIDINES = [
     (TBD, "1,3,4,6,7,8-hexahydro-2H-pyrimido[1,2-a]pyrimidine"),
     ("CN1CCCN2CCCN=C12", "1-methyl-1,3,4,6,7,8-hexahydro-2H-pyrimido[1,2-a]pyrimidine"),
@@ -175,7 +175,7 @@ def test_the_best_effort_tier_gives_the_same_name(smiles, name):
     ("CC(C)N=C(N)NC", "N-methyl-N'-(propan-2-yl)guanidine"),
 ])
 def test_an_acyclic_guanidine_keeps_the_retained_name(smiles, name):
-    """The handler still names the guanidines that are parents:34242)."""
+    """The handler still names the guanidines that are parents."""
     jar_or_skip()
     from orthonym import Orthonym
     row = Orthonym(style="pin").name_tiered(smiles)

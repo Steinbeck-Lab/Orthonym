@@ -17,7 +17,7 @@ Graceful degradation (a phase): a missing JSON or schema error degrades
 ``SEED_TABLE`` to ``{}`` so the downstream controller becomes a no-op, never a
 crash.
 
-Source: 168-internal notes,,,; internal notes section 5.4;
+Source: 168-internal notes; internal notes section 5.4;
 internal notes "NEW: src/orthonym/data/triviality_controller_seed.py".
 """
 
@@ -44,14 +44,14 @@ logger = logging.getLogger(__name__)
 class SubstitutionType(str, Enum):
     """IUPAC 2013 -.3 retained-name substitution Types (internal notes).
 
-    * ``TYPE_1`` —: unlimited substitution (benzene, pyridine,...).
-    * ``TYPE_2A`` —: substitution requires the senior group be
-      expressed; principal-group-bound (phenol, aniline, benzoic acid,...).
-    * ``TYPE_2B`` —: closed compulsory-prefix-only list
+    * ``TYPE_1`` — unlimited substitution (benzene, pyridine, ...).
+    * ``TYPE_2A`` — substitution requires the senior group be
+      expressed; principal-group-bound (phenol, aniline, benzoic acid, ...).
+    * ``TYPE_2B`` — closed compulsory-prefix-only list
       (formic acid + halogen/nitro/nitroso/alkoxy).
-    * ``TYPE_2C`` —: per-name-specific permission (anisole,
+    * ``TYPE_2C`` — per-name-specific permission (anisole,
       hydroxylamine); defaults to Type 3 unless a locus override is set.
-    * ``TYPE_3`` —: no substitution except functionalisation
+    * ``TYPE_3`` — no substitution except functionalisation
       (toluene, the xylene isomers).
     """
 
@@ -161,7 +161,7 @@ def _t1_opsin_rt_validate_all(entries: Dict[str, SeedEntry]) -> None:
     ``scripts/validate_retained_names.py`` verbatim (a phase oracle). Raises
     ``ValueError`` on the first entry that fails to round-trip.
 
-    Attachment-point substituent-prefix) entries — whose canonical
+    Attachment-point (substituent-prefix) entries — whose canonical
     SMILES carries a dummy atom ``*`` — are SKIPPED: OPSIN's molecule parser
     legitimately returns no SMILES for a bare substituent fragment (empirically
     confirmed at audit: ``java -jar opsin -osmi`` returns empty for phenyl /

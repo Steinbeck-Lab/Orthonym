@@ -46,10 +46,10 @@ def name_anhydride(
 
     pool = get_current_pool()
     pool.add(anhydride_name, "anhydride", features)
-    # composer.py:943 inline: _inject_stereo_if_missing(features, pool.best.name, atom_to_locant=None)
+    # composer.py:943 inline: _inject_stereo_if_missing(features, pool.best().name, atom_to_locant=None)
     # (the Blue Book): the acid groups of an anhydride are cited as separate words, each a name with
     # its own descriptors ('bis[(2S)-2-aminopropanoic] hexanedioic dianhydride'): no front block of the whole name
-    #,:44643) is added to it. A mixed anhydride too: the front block put the descriptor of
+    # is added to it. A mixed anhydride too: the front block put the descriptor of
     # '2-methylbutanoic' on 'acetic' ('(2S)-acetic 2-methylbutanoic anhydride', labelled pin_verified) or cited it
     # twice ('(2S)-methanesulfonic (2S)-2-methylbutanoic anhydride'); a descriptor an acid word lacks is caught by
     # the read-back, never fronted. A one-word name (a cyclic anhydride named as a ring dione,

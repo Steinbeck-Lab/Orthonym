@@ -1,11 +1,11 @@
 """A free valence on a ring nitrogen that has no hydrogen in the mancude parent takes added hydrogen
 (``rules.fused_forms``, PB lane R).
 
-the Blue Book (:16070) "When no hydrogen atoms are present... it is necessary to use 'added
-indicated hydrogen'"; (:24687) "This method is preferred over the use of nondetachable hydro
-prefixes for preferred IUPAC names."; (:24695) 'pyridin-1(2H)-yl (preferred prefix)';
-'1-(3,4-dihydroquinolin-1(2H)-yl)ethan-1-one (PIN)' (:7467). A parent that has indicated hydrogen keeps
-it ('2,3-dihydro-1H-isoindol-2-yl (preferred prefix)':17380).
+the Blue Book "When no hydrogen atoms are present ... it is necessary to use 'added
+indicated hydrogen'"; "This method is preferred over the use of nondetachable hydro
+prefixes for preferred IUPAC names."; 'pyridin-1(2H)-yl (preferred prefix)';
+'1-(3,4-dihydroquinolin-1(2H)-yl)ethan-1-one (PIN)'. A parent that has indicated hydrogen keeps
+it ('2,3-dihydro-1H-isoindol-2-yl (preferred prefix)').
 """
 import pytest
 from rdkit import Chem

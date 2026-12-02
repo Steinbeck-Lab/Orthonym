@@ -2,7 +2,7 @@
 
 WHY this module exists
 ----------------------
- pushes best-effort naming breadth far past the ``general_engine``'s
+pushes best-effort naming breadth far past the ``general_engine``'s
 flat, chain-shaped emissions, and that is only safe if an emitted name can
 be PROVEN to spell exactly the input graph -- cheaply, in-process, with no
 Java. The existing E1 certificate (``e1_certificate.py``) proves a flat
@@ -18,7 +18,7 @@ The spine closes that hole with one invariant:
     **EXCLUSIVE CLAIM** -- a binding's ``atom_ids`` are the atoms that this
     token *itself* spells, and never include an atom spelled by one of its
     ``children``. Nesting in the name is nesting in the spine, so
-    ``subtree_atoms == atom_ids | union(child.subtree_atoms)``.
+    ``subtree_atoms() == atom_ids | union(child.subtree_atoms())``.
 
 Consequence: a composite token can no longer claim a subgraph it does not
 say. Every atom in the molecule must be claimed by exactly one binding
@@ -216,7 +216,7 @@ class BindingKind(str, Enum):
 # and is recorded, never silently absorbed.
 #
 # a phase T5: ``replacement`` joined the map when the ring producer began
-# emitting one binding per skeletal-replacement morpheme ('oxa', 'aza',...).
+# emitting one binding per skeletal-replacement morpheme ('oxa', 'aza', ...).
 # a phase Task 2: ``charge`` joined the map when the charge-suffix producer
 # (``general_engine._append_charge_suffix``) began emitting a charge-claim
 # binding -- see ``from_token_bindings`` below for why its ``atom_ids`` route
@@ -305,7 +305,7 @@ class BindingSpine:
         The legacy producers claim a substituent's WHOLE branch subtree
         under a single composed token string, so no nesting can be
         recovered without re-deriving the sub-name: every adapted binding
-        is therefore a root with ``children=``. That is a faithful
+        is therefore a root with ``children=()``. That is a faithful
         widening -- the flat spine proves exactly what the flat E1
         certificate proved, no more -- and it is deliberately NOT an
         attempt to infer structure the legacy binding never recorded.
@@ -317,7 +317,7 @@ class BindingSpine:
         ``atom_ids`` uniformly for its double-bind/phantom checks, so putting
         the already-parent-owned charged atom there would manufacture a false
         ``ATOM_DOUBLE_BOUND``. This adapter therefore reads
-        ``getattr(binding, "charge_atom_ids", )`` for every binding (empty
+        ``getattr(binding, "charge_atom_ids", ())`` for every binding (empty
         for the 12 legacy producers that have no such field/value, so their
         behaviour is unchanged) and threads it onto ``SpineBinding``, which
         already has that exact slot.
@@ -426,7 +426,7 @@ class _Node(NamedTuple):
 def _flatten(spine: BindingSpine) -> List[_Node]:
     """Every binding with its depth, owning root index and subtree atoms.
 
-    ``subtree_atoms`` is recursive, so it is evaluated once per node here
+    ``subtree_atoms()`` is recursive, so it is evaluated once per node here
     rather than once per (node, bond) pair inside P2's loop.
     """
     nodes: List[_Node] = []
@@ -722,7 +722,7 @@ def _p3_charge_totality(mol, spine, mode, allow_charged, findings, stats):
     # neighbour of exactly opposite charge is a charge-SEPARATED representation
     # of a NEUTRAL named functional group -- nitro [N+](=O)[O-], N-oxide, azide,
     # diazo, an ylide -- named by the group's own morpheme, NOT by a
-    # charge suffix /. Requiring a charge_atom_ids claim for it was a
+    # charge suffix (/). Requiring a charge_atom_ids claim for it was a
     # false positive (measured: nitro / N-oxide correct names voided when the
     # spine gates a broad best-effort lane). A genuine zwitterion (betaine) has
     # its opposite charges NON-adjacent, so it is NOT exempted and still requires
@@ -815,7 +815,7 @@ _MULTIPLIER_WORDS = {"di": 2, "tri": 3, "tetra": 4, "penta": 5, "hexa": 6,
                      "undeca": 11, "dodeca": 12,
                      "bis": 2, "tris": 3, "tetrakis": 4, "pentakis": 5,
                      "hexakis": 6}
-# (a): a multiplying prefix drops its terminal vowel before a
+# a multiplying prefix drops its terminal vowel before a
 # vowel-initial suffix -- "butane-1,2,3,4-tetraol" is written "...-tetrol",
 # "...-pentaol" is written "...-pentol". The elided spelling is the SAME
 # morpheme with the same value, so it is DERIVED here rather than listed:
@@ -826,7 +826,7 @@ _MULTIPLIERS = {**_MULTIPLIER_WORDS,
                    if word.endswith("a")}}
 # Morphemes that may legitimately PRECEDE a token (consulted by _left_ok).
 # The multipliers are here in BOTH spellings: the elided form is what sits
-# against a vowel-initial suffix, "...-tetr|ol" (a)), and dropping it
+# against a vowel-initial suffix, "...-tetr|ol", and dropping it
 # was the last false TOKEN_SUBSTRING_ONLY left on real data.
 _LEFT_GLUE = frozenset(_MULTIPLIERS) | {
     # Ring-assembly and retained-shape prefixes: "bicyclo|hexane", "iso|butyl".
@@ -1173,7 +1173,7 @@ def _p6_arity(spine, mode, findings, stats) -> None:
     disagreement means the name does not say what the spine claims it says.
 
     The comparison is against ``atom_ids``, the EXCLUSIVE claim, never
-    ``subtree_atoms``: a token's morphemes spell its own atoms, and its
+    ``subtree_atoms()``: a token's morphemes spell its own atoms, and its
     children's morphemes spell theirs. That is precisely how "``phenyl``
     claiming eight atoms" is caught while "``benzene`` with two nested
     ``methyl`` children" passes.
@@ -1292,7 +1292,7 @@ def _p7_free_valence(mol, spine, findings, stats) -> None:
     confident verdict must be correct, because this one can BLOCK a name. Three
     things are therefore reported ``"info"`` and never as errors:
 
-      * the token spells no ending (``oxo``, ``hydroxy``, ``chloro`` are
+      * the token spells no ending (``oxo````hydroxy````chloro`` are
         correct prefixes for their attachments and simply say nothing here);
       * the subtree touches the rest of the molecule through more than one
         bond -- a bridge or spiro shape, where the single-attachment
@@ -1367,7 +1367,7 @@ _STEREO_TOKEN_RE = re.compile(r'^(\d*[a-z]?)([RSrsEZez])$')
 
 def _parse_stereo_block_pairs(block: str) -> List[Tuple[Any, str]]:
     """Parse ONE already-matched ``(...)`` stereodescriptor block's
-    comma-separated pieces into ``[(locant, cip),...]`` -- ``locant`` is
+    comma-separated pieces into ``[(locant, cip), ...]`` -- ``locant`` is
     ``int`` for a plain numeral, the composite STRING for a lettered one
     (``'3a'``), or ``None`` for a bare unlocanted descriptor (``(R)``, a
     single-stereocentre molecule). ``block`` is the full matched span
@@ -1397,7 +1397,7 @@ def _parse_stereo_block_pairs(block: str) -> List[Tuple[Any, str]]:
 
 def _parse_leading_stereo_block(text: str) -> List[Tuple[Any, str]]:
     """The leading ``(...)-``/``(...)`` stereodescriptor block of ``text``,
-    as ``[(locant, cip),...]`` (see ``_parse_stereo_block_pairs``).
+    as ``[(locant, cip), ...]`` (see ``_parse_stereo_block_pairs``).
 
     Uses ``_STEREO_PREFIX_RE`` (REUSED VERBATIM, not reimplemented) only to
     find the block; every pair is then parsed here so a caller can compare
@@ -1414,7 +1414,7 @@ def _parse_leading_stereo_block(text: str) -> List[Tuple[Any, str]]:
     return _parse_stereo_block_pairs(m.group(0))
 
 
-# Task 4 fix (root cause 3): a functional-class TWO-WORD name
+# Task 4 fix (root cause 3): a functional-class TWO-WORD name (
 # ester, "methyl (1R,12R,19S)-...-3-carboxylate") puts the ester alkyl word
 # before the parent's leading descriptor block, so `_parse_leading_stereo_block`
 # anchored at index 0 finds nothing and P8a misreports every real centre as
@@ -1464,7 +1464,7 @@ def _parse_leading_stereo_block(text: str) -> List[Tuple[Any, str]]:
 # ester shape).
 #
 # The fix requires ADJACENCY, not "somewhere at or before": a name is a
-# sequence of WORDS 's grammar; ``_leading_word_boundaries``
+# sequence of WORDS ('s grammar``_leading_word_boundaries``
 # enumerates every word-start position), and the parent's own block, if it
 # has one, sits at EXACTLY the word-boundary where the parent's own word
 # begins -- never at an earlier word's boundary, however close. So the
@@ -1472,7 +1472,7 @@ def _parse_leading_stereo_block(text: str) -> List[Tuple[Any, str]]:
 # region the parent binding's real span sits inside (the largest boundary
 # not exceeding ``parent_span_start``), then look up a block AT THAT EXACT
 # boundary, never at any other. If that specific word has no block, the
-# parent has none -- P8a's forward check then correctly compares ````
+# parent has none -- P8a's forward check then correctly compares ``[]``
 # against ``expected_set``: empty (achiral parent) -> no finding; non-empty
 # (parent has real centres but emitted none) -> a genuine
 # ``STEREO_DESCRIPTOR_MISSING``, exactly the case P8a exists to catch.
@@ -1499,7 +1499,7 @@ def _leading_word_boundaries(name: str) -> List[int]:
 def _iter_leading_stereo_candidates(
         name: str) -> List[Tuple[int, List[Tuple[Any, str]]]]:
     """Every CANDIDATE stereo-block position in ``name`` that actually
-    parsed to a non-empty block, as ``[(start, pairs),...]`` in ascending
+    parsed to a non-empty block, as ``[(start, pairs), ...]`` in ascending
     ``start`` order. ``start`` is always one of ``_leading_word_boundaries``'
     positions -- a word that has no block of its own is simply absent here,
     never guessed at.
@@ -1543,7 +1543,7 @@ def _parent_binding_span(
 # Sentinel: at least one candidate block exists SOMEWHERE in the name, but
 # the parent binding's own span could not be resolved, so there is no
 # positional evidence for whether any of them is the parent's -- distinct
-# from "no block belongs to the parent" (), which IS a confident (empty)
+# from "no block belongs to the parent" ([]), which IS a confident (empty)
 # answer reached by actually checking the parent's own word boundary. Never
 # guessed past; see _p8_stereo's handling.
 _STEREO_BLOCK_AMBIGUOUS = object()
@@ -1561,7 +1561,7 @@ def _find_leading_stereo_pairs(name: str, parent_span_start: Optional[int]):
     parent's own block, if it has one, is the candidate anchored at EXACTLY
     that boundary -- never at any earlier one, however close, and never
     chosen by identity/overlap. If no candidate exists at that exact
-    boundary, the parent has NO leading block: returns ````, which
+    boundary, the parent has NO leading block: returns ``[]``, which
     ``_p8_stereo`` then compares (correctly) against ``expected_set`` --
     empty means an achiral parent (clean), non-empty means a genuine
     dropped descriptor (``STEREO_DESCRIPTOR_MISSING``).
@@ -1572,7 +1572,7 @@ def _find_leading_stereo_pairs(name: str, parent_span_start: Optional[int]):
     evidence for whether it is the parent's: returns the
     ``_STEREO_BLOCK_AMBIGUOUS`` sentinel rather than guessing. With zero
     candidates the answer is unambiguous regardless (nothing to attribute
-    either way), so that case returns ```` even then.
+    either way), so that case returns ``[]`` even then.
     """
     candidates = dict(_iter_leading_stereo_candidates(name))
     if not candidates:

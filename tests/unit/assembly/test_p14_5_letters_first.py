@@ -1,15 +1,15 @@
-""" alphanumerical order: the Roman LETTERS decide first (fix a performance pass, wp7).
+"""alphanumerical order: the Roman LETTERS decide first (fix a performance pass, wp7).
 
-``### **** ALPHANUMERICAL ORDER`` (the Blue Book): "Nonitalic Roman
-letters are considered first, unless used as locants... When all the Roman letters
-are identical, the set of locants... are compared"; (:3448) multiplicative
-prefixes "do not alter the alphabetical order"; (:3477) "The name of a
+``### ALPHANUMERICAL ORDER`` (the Blue Book): "Nonitalic Roman
+letters are considered first, unless used as locants ... When all the Roman letters
+are identical, the set of locants ... are compared"; multiplicative
+prefixes "do not alter the alphabetical order"; "The name of a
 prefix for a substituent is considered to begin with the first letter of its
-complete name"; (:3495) italic letters are considered only when the Roman
+complete name"; italic letters are considered only when the Roman
 letters tie.
 
 The shared key (``naming_utils.alpha_sort_key``, 93 call sites; it also decides ring
-numbering through the (g) tiers,:3307) used to compare its key TEXT as a
+numbering through the tiers) used to compare its key TEXT as a
 plain string, so a hyphen or a digit, both below every lowercase letter in ASCII,
 outranked a letter: 'prop-1-en-2-yl' < 'propan-2-ylidene' ('-' < 'a'),
 '1-hydroxy-4-methylpentyl' < 'hydroxymethyl', a primed rendered prefix
@@ -19,7 +19,7 @@ outranked a letter: 'prop-1-en-2-yl' < 'propan-2-ylidene' ('-' < 'a'),
 Every witness is named in six SMILES spellings (the input plus five RDKit random
 spellings with the same canonical SMILES); each must give the one expected name. Every
 expected name was checked by an independent OPSIN 2.9.0 full-InChIKey round trip
-(``java -jar... -r -osmi`` outside the engine). The last three are Blue Book (PIN)
+(``java -jar ... -r -osmi`` outside the engine). The last three are Blue Book (PIN)
 rows: ':3507' 1-(butan-2-yl)-3-tert-butylbenzene, ':3465' 4-butyl-4-tert-butyl-
 cyclohexan-1-ol, ':3461' 5-(butan-2-yl)-5-butylhentriacontane.
 """
@@ -32,27 +32,27 @@ pytestmark = pytest.mark.unit
 
 
 @pytest.mark.parametrize("first,second", [
-    # letters first: propanylidene < propenyl:3442)
+    # letters first: propanylidene < propenyl
     ("propan-2-ylidene", "prop-1-en-2-yl"),
-    # butanyl < butenyl; butanyl < butyl (:3461 '5-(butan-2-yl)-5-butylhentriacontane (PIN)')
+    # butanyl < butenyl; butanyl < butyl ('5-(butan-2-yl)-5-butylhentriacontane (PIN)')
     ("butan-2-yl", "but-2-en-1-yl"),
     ("butan-2-yl", "butyl"),
-    # an initial segment comes first (:21663 '...-4-methyl-3-methylidenehexanoic acid (PIN)')
+    # an initial segment comes first ('...-4-methyl-3-methylidenehexanoic acid (PIN)')
     ("hydroxymethyl", "1-hydroxy-4-methylpentyl"),
     ("methyl", "methylidene"),
-    # primed locants are locants (:3442)
+    # primed locants are locants
     ("2',4',5',7'-tetrabromo", "3',6'-dihydroxy"),
     ("3',4,4'-trihydroxy", "5'-pentyl"),
-    # multipliers are ignored:3448), 'di-tert-' and 'bis(' included
+    # multipliers are ignored, 'di-tert-' and 'bis(' included
     ("2,6-di-tert-butyl", "4-(propan-2-ylidene)"),
     ("4,5-dimethoxy", "3,6-bis(4-methoxyphenyl)"),
     ("22,23-bis(methoxycarbonyl)", "5-(3-methoxy-3-oxopropyl)"),
-    # an italic prefix inside a compound prefix is not a letter (:25963
+    # an italic prefix inside a compound prefix is not a letter (
     # '2-(tert-butylimino)-3-methyl-3-(nitrooxy)butanoic acid (PIN)')
     ("[(tert-butoxycarbonyl)amino]", "3,3-dimethyl"),
     # an italic locant letter is not a letter (':3442' "unless used as locants")
     ("6,14-dihydroxy", "18-[(1H-indol-3-yl)methyl]"),
-    # italic letters decide only a Roman-letter tie, absence first:3495,:3465)
+    # italic letters decide only a Roman-letter tie, absence first
     ("butyl", "tert-butyl"),
     ("sec-butyl", "tert-butyl"),
 ])

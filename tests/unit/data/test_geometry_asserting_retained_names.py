@@ -6,7 +6,7 @@ specific isomer -- crotonic acid IS (E)-but-2-enoic acid (the Z isomer has its o
 name, isocrotonic acid) and sorbic acid IS (2E,4E). So the emitted name named a
 stereoisomer the input never claimed.
 
- cannot catch this: it compares the InChIKey **skeleton** block and is
+cannot catch this: it compares the InChIKey **skeleton** block and is
 stereo-insensitive by design, which is exactly why these shipped with every gate
 green. The assertions below are structural, not string comparisons, so they keep
 their teeth if the spelling of the systematic name ever changes.
@@ -24,7 +24,7 @@ Evidence for the change (`change-asserted-value`, three artifacts):
   3. MUTATION -- restoring the three dict entries makes
      `test_geometry_free_keys_are_not_in_the_retained_table` fail.
 
-⚠ The unqualified amino-acid entries (alanine, leucine, isoleucine,...) were first
+⚠ The unqualified amino-acid entries (alanine, leucine, isoleucine, ...) were first
 left alone here, and were then removed from the flat retained table on purpose by
 9292c013d (a phase T5, "stop fabricating implicit-L on stereo-undefined
 AAs/esters"): "The stereodescriptors 'D' and 'L'" (the Blue Book)
@@ -97,7 +97,7 @@ def test_amino_acids_are_kept(key, name):
     """The bare amino-acid name stays with the amino-acid table, not the flat table.
 
     Policy of 9292c013d: a bare retained name asserts the DEFINED (L) configuration
-     "The stereodescriptors 'D' and 'L'", the Blue Book: 'The
+    ("The stereodescriptors 'D' and 'L'", the Blue Book: 'The
     stereodescriptor "xi" indicates unknown configuration'), so a structure drawn
     without stereochemistry must not be keyed to it in the stereo-blind flat table.
     The name is NOT lost: `STANDARD_AMINO_ACIDS` still carries it for a defined-

@@ -1,12 +1,12 @@
 """One rule decides whether a retained contracted alkoxy prefix is substituted.
 
- (the Blue Book): 'methoxy', 'ethoxy', 'propoxy', 'butoxy' and 'phenoxy' are
+(the Blue Book): 'methoxy', 'ethoxy', 'propoxy', 'butoxy' and 'phenoxy' are
 "considered as simple prefixes requiring the numerical prefixes 'di', 'tri', etc.". One of
-them carrying a substituent prefix is substituted: (c) (:7035) "any component which
+them carrying a substituent prefix is substituted: "any component which
 is substituted automatically requires use of the multiplicative forms 'bis', 'tris', etc.",
-and it is a compound prefix that (:7232) encloses ('1-(chloromethoxy)-4-
-nitrobenzene (PIN)',:27711). An isotope descriptor is not a substituent: '1,2-di[(13C)methyl]
-benzene (PIN. ' (:7492).
+and it is a compound prefix that encloses ('1-(chloromethoxy)-4-
+nitrobenzene (PIN)'). An isotope descriptor is not a substituent: '1,2-di[(13C)methyl]
+benzene (PIN.)'.
 
 The bridged fused S3 lane read the class in needs_brackets / is_complex_substituent
 (is_substituted_contracted_alkoxy); the quick wins enclosed through is_substituted_substituent
@@ -54,7 +54,7 @@ def test_a_substituted_contracted_alkoxy_is_substituted_on_every_route(name):
 def test_a_contracted_alkoxy_without_a_substituent_prefix_takes_di(name):
     assert not is_substituted_substituent(name), name
     assert not is_substituted_contracted_alkoxy(name.lower()), name
-    # 'di-' before an italic prefix: (d), 'di-tert-butyl' (:6964)
+    # 'di-' before an italic prefix: 'di-tert-butyl'
     assert get_multiplier_prefix(2, name) in ("di", "di-"), name
 
 

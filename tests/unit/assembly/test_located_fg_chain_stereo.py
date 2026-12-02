@@ -54,12 +54,12 @@ def test_full_stereo_acyl_coa_round_trips_full_inchikey():
 def test_pantetheine_3_hydroxy_descriptor_is_emitted():
     # The thioester is named by its chalcogen-ester handler since breadth job 3
     # (review finding 8): each word carries its own stereodescriptors, "at the front of
-    # the corresponding prefix" "NAMING OF STEREOISOMERS", the Blue Book),
+    # the corresponding prefix" ("NAMING OF STEREOISOMERS", the Blue Book),
     # so the pantetheine centre is C-2 of its amido prefix, '{(2R)-4-[...]-2-hydroxy-3,3-
     # dimethylbutanamido}', and the acid's own is '(2R)-2-hydroxyhexadecanethioate'.
     # Lane TI2: the N-acyl groups beside the thioester, the principal group, are amido prefixes, method (1) of
     # "Substituents of the types -NH-CO-R and -NH-SO2-R" (the Blue Book: "Method (1) generates
-    # preferred IUPAC names"; '4-formamidobenzoic acid (PIN)':33000), where the best-effort tier gave method (2),
+    # preferred IUPAC names"; '4-formamidobenzoic acid (PIN)'), where the best-effort tier gave method (2),
     # '{...-2-hydroxy-3,3-dimethyl-1-oxobutyl}amino' and '[3-(...)-1-oxopropyl]amino'. The descriptor, its
     # locant and the chain selected below are unchanged; the new string reads back to the input in
     # ``test_full_stereo_acyl_coa_round_trips_full_inchikey`` (OPSIN 2.9.0, full InChIKey).
@@ -69,11 +69,11 @@ def test_pantetheine_3_hydroxy_descriptor_is_emitted():
     # Leads program L3 (N8f): the pantoyl acyl chain has three one-carbon arms at its
     # quaternary C-3, so the chain through a methyl and the chain through the CH2-O are
     # equally long; 'THE PRINCIPAL SUBSTITUENT CHAIN' (the Blue Book)
-    # criterion (k), (:22740) "The principal substituent chain has the greatest
+    # criterion (k), "The principal substituent chain has the greatest
     # number of substituents of any kind", takes the chain through the CH2-O: five
     # substituents (1-oxo, 2-hydroxy, 3,3-dimethyl, 4-oxy) against four (1-oxo, 2-hydroxy,
     # 3-methyl, 3-{...methyl}), as in '6,7-dichloro-5-(2-chloropropyl)octan-2-yl (preferred
-    # prefix) [not 7-chloro-5-(1,2-dichloropropyl)octan-2-yl]' (:22746). The old string kept
+    # prefix) [not 7-chloro-5-(1,2-dichloropropyl)octan-2-yl]'. The old string kept
     # the first of the tied arms in atom order. Read back to the input by a fresh OPSIN call
     # in test_leads_l3_n8f_chain_selector.py.
     name = _be_name(HYDROXYACYL_COA)
@@ -87,7 +87,7 @@ def test_pantetheine_3_hydroxy_descriptor_is_emitted():
 def test_pantetheine_3_hydroxy_descriptor_is_emitted_on_the_butoxy_chain():
     # the on-chain stereocentre of the pantetheine chain carries its locant + CIP descriptor. It was the deep -O-<chain>
     # (butoxy) substituent '(3R)-3-hydroxy-...-4-oxobutoxy' of the purine amine, the parent of a name that held the two amides
-    # only in prefixes. Lane/l17 item 10: the amides, the Blue Book: class 11) outrank the amines
+    # only in prefixes. Lane/l17 item 10: the amides (the Blue Book: class 11) outrank the amines
     # (class 19), so the molecule is named on its pantoyl amide, and the same centre is C-2 of the butanamide, '(2R)-...-2-
     # hydroxy-...butanamide'. The name reads back to the input's full InChIKey (the independent OPSIN call below).
     name = _be_name(HYDROXYALKYL_SULFIDE_COA)

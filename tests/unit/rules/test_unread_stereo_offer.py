@@ -1,13 +1,13 @@
 """Names whose stereodescriptors OPSIN cannot read, at the best-effort tier (user decision 2026-11-19), and the
 arsenic and antimony oxoacid anions.
 
-OPSIN 2.9.0 and OPSIN main read no lowercase r/s "Achiral cyclic compounds", the Blue Book;
+OPSIN 2.9.0 and OPSIN main read no lowercase r/s ("Achiral cyclic compounds", the Blue Book;
 dan2097/opsin#351) and assign no CIP labels on some polyol rings. The best-effort tier ships such a name when OPSIN reads
 the stereo-stripped name to the input's constitution, every descriptor matches the input's CIP labels at its unit (the
 stereo-layer carve-out), and RDKit's rdCIPLabeler gives every cited unit the code the centres engine gives it
 (``validation.second_cip_labeller``); the label is ``best_effort``, never the PIN.
 
- "Names of mononuclear noncarbon oxoacids" (the Blue Book) names arsonic, arsinic and stibonic acids as
+"Names of mononuclear noncarbon oxoacids" (the Blue Book) names arsonic, arsinic and stibonic acids as
 the phosphorus acids are named, and their anions take the same 'ic acid' -> 'ate', 'ous acid' -> 'ite' swap."""
 import pytest
 

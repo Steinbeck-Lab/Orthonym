@@ -1,22 +1,22 @@
 """The zwitterion R2N(+)=N(-) of a diazene: '1-phenyldiazen-1-ium-2-ide'.
 
- "Ionic centers in the same parent structure" (the Blue Book): "Zwitterionic compounds with the ionic
+"Ionic centers in the same parent structure" (the Blue Book): "Zwitterionic compounds with the ionic
 centers in the same parent structure may be named by combining appropriate cumulative suffixes at the end of the name
-of a parent hydride in the order 'ium', 'ylium', 'ide', 'uide'" (:42417), '1,2,2,2-tetramethylhydrazin-2-ium-1-ide
-(PIN)'. The parent hydride of the N=N group is 'diazene',:38714), so R-NH(+)=N(-) is
+of a parent hydride in the order 'ium', 'ylium', 'ide', 'uide'", '1,2,2,2-tetramethylhydrazin-2-ium-1-ide
+(PIN)'. The parent hydride of the N=N group is 'diazene', so R-NH(+)=N(-) is
 '1-R-diazen-1-ium-2-ide', the locants of the 'ium' and the 'ide' cited and the groups of the cationic nitrogen as
 prefixes at locant 1.
 
-The same structure is the isodiazene of (:39007), 'R2N-N: <-> R2N(+)=N(-)', whose preferred name is that
-of the divalent radical, 'dimethylhydrazinylidene (PIN)' (:39013). The name built here is the one of the structure as
+The same structure is the isodiazene of, 'R2N-N: <-> R2N(+)=N(-)', whose preferred name is that
+of the divalent radical, 'dimethylhydrazinylidene (PIN)'. The name built here is the one of the structure as
 it is drawn, with its two charges, so it is recorded as not the PIN. The two charges are on neighbouring atoms, so the
-perception of the species takes the molecule for a neutral one (a 1,2-dipole, and no handler of the ions ever
+perception of the species takes the molecule for a neutral one (a 1,2-dipole) and no handler of the ions ever
 sees it. The name is read back to the full InChIKey and to the canonical SMILES of the input (the charges on the same
 atoms).
 
 The row of this class comes after the row of the cumulative zwitterions (``ions.emit_cumulative_ium_ide``, priority 48.35):
 a group on the cationic nitrogen that is itself attached through nitrogen makes the chain a triazene or a longer one, and
- (:43106), 'the preferred name is based on the unbroken nitrogen chain', is the name of that molecule. What
+, 'the preferred name is based on the unbroken nitrogen chain', is the name of that molecule. What
 that row cannot name (a ring nitrogen, a group on the chain that is no carbon) is named here.
 """
 from functools import lru_cache

@@ -1,6 +1,6 @@
-""" N-substitution of amines and amides by heteroatom groups (NAZ).
+"""N-substitution of amines and amides by heteroatom groups (NAZ).
 
-The class: a nitrogen that carries one heteroatom group -- azido, chalcogen (-OR, -SR, -SeR, -SH...),
+The class: a nitrogen that carries one heteroatom group -- azido, chalcogen (-OR, -SR, -SeR, -SH ...),
 nitro, nitroso, halogen and its oxides, -OH. Two producers, one per class of the compound:
 
 * ``rules/nitramide.py``: the amide of a acid ('dimethylhypochlorous amide', 'methylnitrous
@@ -53,31 +53,31 @@ PRINTED = [
 # Names derived from a rule, no printed example (the rule and the reading are named)
 # --------------------------------------------------------------------------------------------------
 DERIVED = [
-    #:26594 "R-NH-Cl, R-NH-NO, and R-NH-NO2 are now named as derivatives of amides" +: both
-    # substituents of the amide N are prefixes, cited without locant like 'butyl(ethyl)nitrous amide':35884
+    # "R-NH-Cl, R-NH-NO, and R-NH-NO2 are now named as derivatives of amides" + both
+    # substituents of the amide N are prefixes, cited without locant like 'butyl(ethyl)nitrous amide'
     ("CN(C)Cl", "dimethylhypochlorous amide"),
     ("CN(C)N=O", "dimethylnitrous amide"),
     ("c1ccccc1N(C)Cl", "methyl(phenyl)hypochlorous amide"),
     ("CCN(CC)Br", "diethylhypobromous amide"),
-    #:26588 "unless a higher class is formed" + "AZIDES":25989 + Table 5.1:24990 'azido'; ASSUMED:
+    # "unless a higher class is formed" + "AZIDES" + Table 5.1 'azido'; ASSUMED:
     # the book prints no N-azido amine, the general sentence of gives the reading
     ("CN(C)N=[N+]=[N-]", "N-azido-N-methylmethanamine"),
     ("CNN=[N+]=[N-]", "N-azidomethanamine"),
     ("CCN(CC)N=[N+]=[N-]", "N-azido-N-ethylethanamine"),
     ("CC(C)N(C)N=[N+]=[N-]", "N-azido-N-methylpropan-2-amine"),
     ("c1ccccc1N(C)N=[N+]=[N-]", "N-azido-N-methylaniline"),
-    #:26596 "Substitution of amines is permitted by -OR, -SR, -SeR, and -TeR groups" and its example
-    # 'N-methoxyethanamine (PIN)':26600; the second N-substituent takes its N locant, order
+    # "Substitution of amines is permitted by -OR, -SR, -SeR, and -TeR groups" and its example
+    # 'N-methoxyethanamine (PIN)'; the second N-substituent takes its N locant, order
     ("CN(C)OC", "N-methoxy-N-methylmethanamine"),
     ("CN(C)SC", "N-methyl-N-(methylsulfanyl)methanamine"),
     ("CNSC", "N-(methylsulfanyl)methanamine"),
     ("CN(C)[Se]C", "N-methyl-N-(methylselanyl)methanamine"),
-    #:18184 (class 11 amides "in the order of the corresponding acids") and:18453 (the
+    # (class 11 amides "in the order of the corresponding acids") and (the
     # nitrogen and halogen acids are class 7e, after the carboxylic and sulfonic acids of 7a): the carboxamide
-    # or sulfonamide is the class, the group a prefix. The book says it for the nitro and nitroso groups,
-    # "Nitro attached to heteroatoms" (:25957): "In the presence of a characteristic group having seniority to be
+    # or sulfonamide is the class, the group a prefix. The book says it for the nitro and nitroso groups
+    # "Nitro attached to heteroatoms": "In the presence of a characteristic group having seniority to be
     # named as a suffix or a parent structure, nitro and nitroso groups can be attached to any atom", with
-    # 'N-methyl-N-nitrosourea (PIN)' (:25965) for a senior amide as the parent and the group a prefix of its N
+    # 'N-methyl-N-nitrosourea (PIN)' for a senior amide as the parent and the group a prefix of its N
     ("CC(=O)N[N+](=O)[O-]", "N-nitroacetamide"),
     ("CC(=O)N(C)[N+](=O)[O-]", "N-methyl-N-nitroacetamide"),
     ("CC(=O)N(C)Cl", "N-chloro-N-methylacetamide"),
@@ -88,10 +88,10 @@ DERIVED = [
     ("CS(=O)(=O)N(C)Cl", "N-chloro-N-methylmethanesulfonamide"),
     ("CS(=O)(=O)N(C)N=O", "N-methyl-N-nitrosomethanesulfonamide"),
     ("CS(=O)(=O)N(C)[N+](=O)[O-]", "N-methyl-N-nitromethanesulfonamide"),
-    #:26590 "-OH groups and chalcogen analogues"; 'N-hydroxypropanamide (PIN)':17572 keeps the amide
+    # "-OH groups and chalcogen analogues"; 'N-hydroxypropanamide (PIN)' keeps the amide
     ("CS(=O)(=O)N(C)O", "N-hydroxy-N-methylmethanesulfonamide"),
     ("CC(=O)N(C)O", "N-hydroxy-N-methylacetamide"),
-    # the groups of the amide of a acid with a group of a JUNIOR class in the substituent:
+    # the groups of the amide of a acid with a group of a JUNIOR class in the substituent (
     # hydrazides 12, aldehydes 15, ketones 16, hydroxy compounds 17, amines 19; heterocycles; the prefix-only groups)
     ("CN(Cl)CC(=O)NN", "(2-hydrazinyl-2-oxoethyl)(methyl)hypochlorous amide"),
     ("CCN(N=O)CCO", "ethyl(2-hydroxyethyl)nitrous amide"),
@@ -105,8 +105,8 @@ DERIVED = [
     ("CN(N=O)CC[Se]C", "methyl[2-(methylselanyl)ethyl]nitrous amide"),
     ("CN(Cl)CCP(C)C", "[2-(dimethylphosphanyl)ethyl](methyl)hypochlorous amide"),
     # two groups of acids on the nitrogen: the more senior acid is the amide (nitric > nitrous, N > F > Cl,
-    #:18453 "(a) the central atom first in the list N > F > Cl > Br > I; (b) highest oxidation number"), the
-    # other group a prefix: the book's 'methyl(nitro)nitramide':26608 with another group
+    # "(a) the central atom first in the list N > F > Cl > Br > I; (b) highest oxidation number"), the
+    # other group a prefix: the book's 'methyl(nitro)nitramide' with another group
     ("CN(N=O)[N+](=O)[O-]", "methyl(nitroso)nitramide"),
     ("CN(Cl)N=O", "chloro(methyl)nitrous amide"),
 ]
@@ -130,7 +130,7 @@ def _row(smiles):
 def test_printed_name(smiles, name, cite):
     if is_carbon_free(smiles):
         # 'nitrous amide (preselected name)': no PIN. Changed asserted label 2026-11-02 (user decision "decide what
-        # the Blue Book says"; was pin_verified): ``pin_tiers.CARBON_FREE_RULE``, the Blue Book,:2058)
+        # the Blue Book says"; was pin_verified): ``pin_tiers.CARBON_FREE_RULE`` (the Blue Book)
         assert_preselected_at_both_tiers(smiles, name)
         return
     row = _row(smiles)
@@ -170,7 +170,7 @@ def test_best_effort_tier_gives_the_same_names():
 SENIOR_TO_THE_AMIDE = [
     # a carboxylic acid, an ester, a carboxamide, a urea, a carbamate, an amidine, a hydroxamic acid, a cation, an
     # anion, a sulfonic acid or amide, an ester of an oxoacid: all senior to the amide of a class 7e acid
-    #, the Blue Book-:18192: classes 4-6 ions, 7 acids, 9 esters, 11 amides)
+    # (the Blue Book: classes 4-6 ions, 7 acids, 9 esters, 11 amides)
     "CN(Cl)CC(=O)O", "CN(Cl)CC(=O)OC", "CN(Cl)CC(N)=O", "CN(Cl)CNC(N)=O", "CN(Cl)COC(=O)N", "CN(Cl)CC(=N)N",
     "CN(Cl)CC(=O)NO", "CN(Cl)CC(=O)[O-]", "CN(Cl)CC[N+](C)(C)C", "CN(Cl)CS(N)(=O)=O", "CN(Cl)CS(=O)(=O)O",
     "CN(Cl)COS(C)(=O)=O", "CN(Cl)CO[N+](=O)[O-]", "CN(Cl)CC(=S)N", "CN(Cl)CP(=O)(O)O", "CN(Cl)CC(Cl)=O",
@@ -189,10 +189,10 @@ SENIOR_TO_THE_AMIDE = [
 
 
 @pytest.mark.parametrize("smiles", [
-    "C1CCCCN1Cl",                      # a ring nitrogen: the heterocycle:18184 "cyclic amides are named as heterocycles")
+    "C1CCCCN1Cl",                      # a ring nitrogen: the heterocycle ("cyclic amides are named as heterocycles")
     "C1CCCCN1N=O",
     "CC(=O)NCl",                       # an acyl on the nitrogen: the carboxamide is the class (nitramide.py declines)
-    "CNOC",                            # R-NH-O-R': the hydroxylamine handler's,
+    "CNOC",                            # R-NH-O-R': the hydroxylamine handler's
 ] + SENIOR_TO_THE_AMIDE)
 def test_amide_producer_declines(smiles):
     from orthonym.rules.nitramide import name_substituted_nitramide
@@ -281,9 +281,9 @@ def test_mutation_each_layer_of_the_class_check_is_load_bearing(monkeypatch):
 
 
 def test_mutation_parent_choice(monkeypatch):
-    """:18453 chooses the amide of two groups: "(a) the central atom first in the list N > F > Cl > Br > I;
-    (b) highest oxidation number for the central atom" ('nitric acid HO-NO2 nitrous acid HO-NO perfluoric acid...
-    hypochlorous acid... hypoiodous acid IOH' is the order of the list). Reversing either criterion changes the
+    """chooses the amide of two groups: "(a) the central atom first in the list N > F > Cl > Br > I;
+    (b) highest oxidation number for the central atom" ('nitric acid HO-NO2 nitrous acid HO-NO perfluoric acid ...
+    hypochlorous acid ... hypoiodous acid IOH' is the order of the list). Reversing either criterion changes the
     parent, and with it the name."""
     import orthonym.rules.nitramide as nitramide
 

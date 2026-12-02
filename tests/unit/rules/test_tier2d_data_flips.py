@@ -1,8 +1,8 @@
 """Wave2 — retained alkoxides, bare parents, HW indicated-H, irine stem.
 
-Four data-level fixes / / /:
+Four data-level fixes (/ / /):
 
-1. RETAINED ALKOXIDES, BB verbatim): methoxide/ethoxide/propoxide/
+1. RETAINED ALKOXIDES (BB verbatim): methoxide/ethoxide/propoxide/
    butoxide/phenoxide/tert-butoxide are the PINs — the salt path must hit
    them before the systematic -olate chokepoint. isopropoxide is general
    nomenclature only (PIN = propan-2-olate) and is demoted.
@@ -29,7 +29,7 @@ from orthonym import name_compound
 
 @pytest.mark.unit
 class TestRetainedAlkoxides:
-    """: retained alkoxide PINs win over systematic -olate in salts."""
+    """retained alkoxide PINs win over systematic -olate in salts."""
 
     @pytest.mark.parametrize("smiles,expected", [
         ("[Na+].[O-]C", "sodium methoxide"),
@@ -57,7 +57,7 @@ class TestRetainedAlkoxides:
 
 @pytest.mark.unit
 class TestBareParents:
-    """: bare retained parents previously unreachable."""
+    """bare retained parents previously unreachable."""
 
     def test_formazan(self):
         assert name_compound("NN=CN=N") == "formazan"
@@ -67,7 +67,7 @@ class TestBareParents:
         ("N", "ammonia"),
         ("O", "water"),
         ("NN", "hydrazine"),
-        # v52 P2, BB:38308/:38314): R-NH-OH is named as
+        # v52 P2 (the Blue Book): R-NH-OH is named as
         # an N-derivative of the senior amine, not the old functional-class
         # 'N-ethylhydroxylamine' -- BB verbatim for the CH3 case:
         # 'N-hydroxymethanamine (PIN) N-methylhydroxylamine'.
@@ -79,7 +79,7 @@ class TestBareParents:
 
 @pytest.mark.unit
 class TestIndicatedHydrogen:
-    """: mancude-monocycle indicated H, fail-closed scope."""
+    """mancude-monocycle indicated H, fail-closed scope."""
 
     @pytest.mark.parametrize("smiles,expected", [
         ("O1C=COC1", "2H-1,3-dioxole"),

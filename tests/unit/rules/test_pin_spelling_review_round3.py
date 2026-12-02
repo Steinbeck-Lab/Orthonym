@@ -5,41 +5,41 @@ Every expected name below was read back by an independent OPSIN 2.9.0 call to th
 input's full InChIKey (``tests/support/rt_assert``); the old spelling is the mutation
 each name test rejects (``scripts/mutation_check.py``).
 
-    every multiplier join of the producers goes through the shared
+  every multiplier join of the producers goes through the shared
          primitive (``naming_utils.multiplied_component``): (the Blue Book
-         :7085, "Parentheses... are used to enclose multiplied components that
-         are:") (a):7087 'di(propan-2-yl)', (c)/(d):7104 'di(dodecyl)',
-         'di(decyl)'; (:7232) marks around a compound prefix;
-         (a) (:7104) 'bis' for a substituted prefix, also one named by skeletal
+         , "Parentheses ... are used to enclose multiplied components that
+         are:") (a) 'di(propan-2-yl)', (c)/(d) 'di(dodecyl)',
+         'di(decyl)'; marks around a compound prefix
+         (a) 'bis' for a substituted prefix, also one named by skeletal
          replacement ('2-ethyl-1-oxabutyl'; the 'a' prefixes are nondetachable,
-         ,:4789).
-    the ligand tokens of mononuclear parent hydrides: the second and later
+         ).
+  the ligand tokens of mononuclear parent hydrides: the second and later
          substituent prefixes are enclosed even when simple, the multiplier stays
-         outside, the Blue Book; 'ethyldi(methyl)phosphane
+         outside (the Blue Book; 'ethyldi(methyl)phosphane
          (PIN)', 'ethyldi(propan-2-yl)silane (PIN)', 'tert-butyldi(methyl)
-         phosphane (PIN)':16286); a substituted ligand takes 'bis' (a)).
-    locants are omitted in a substituent group or compound all of whose
-         positions are labelled, the Blue Book, '(2H6)benzene
-         (PIN)':44200): '(2H5)ethylbenzene'; a unit with a free position keeps
-         its locants,:44202).
-    a count subscript the preferred form omits ('ethan-1-(2H1)ol' where the
-         Blue Book writes 'ethan(2H)ol (PIN)',,:44184) is only a parse
+         phosphane (PIN)'); a substituted ligand takes 'bis'.
+  locants are omitted in a substituent group or compound all of whose
+         positions are labelled (the Blue Book, '(2H6)benzene
+         (PIN)'): '(2H5)ethylbenzene'; a unit with a free position keeps
+         its locants.
+  a count subscript the preferred form omits ('ethan-1-(2H1)ol' where the
+         Blue Book writes 'ethan(2H)ol (PIN)') is only a parse
          fallback: the best-effort name ships below the PIN. The default tier
          spells the printed form and ships it through its twin spelling
          (tests/unit/rules/test_twin_isotopes.py).
-    an amidine on a heterocycle is the '-carboximidamide' suffix,
-         the Blue Book, 'cyclohexanecarboximidamide (PIN)':34206), never
+  an amidine on a heterocycle is the '-carboximidamide' suffix (
+         the Blue Book, 'cyclohexanecarboximidamide (PIN)'), never
          a 'carbamimidoyl' prefix on the ring.
-    the fluorenamine producer cites its N-prefixes in the one alphanumerical
-         series,:3448), with their marks,:7232) and the
-         hyphens before a locant (a)/(b),:6938,:6944).
-    a multiplied prefix group ONE of whose copies carries every label is cited
-         as two groups, the labelled copy first, the Blue Book,
-         '2-(13C)methyl-3-methylpyridine (PIN)':43764).
-    one name, one label at both tiers: a fragment named speculatively for an
+  the fluorenamine producer cites its N-prefixes in the one alphanumerical
+         series, with their marks and the
+         hyphens before a locant (/(b)).
+  a multiplied prefix group ONE of whose copies carries every label is cited
+         as two groups, the labelled copy first (the Blue Book,
+         '2-(13C)methyl-3-methylpyridine (PIN)').
+  one name, one label at both tiers: a fragment named speculatively for an
          acyl prefix leaves no producer record on the outer name.
-    a binary salt whose cation states its charge takes no stoichiometric
-         prefixes, the Blue Book): 'iron(III) oxide'.
+  a binary salt whose cation states its charge takes no stoichiometric
+         prefixes (the Blue Book): 'iron(III) oxide'.
 """
 import pytest
 
@@ -60,8 +60,8 @@ def _named(smiles):
 
 MULTIPLIER_JOIN_ROWS = [
     ("CCCCCCCCCCCCN(CCCCCCCCCCCC)C(N)=O", "N,N-di(dodecyl)urea"),
-    # all four N-H substituted in the same way: no N locants:3007,
-    # 'tetrafluorourea (PIN)':3025)
+    # all four N-H substituted in the same way: no N locants (
+    # 'tetrafluorourea (PIN)')
     ("CCCCCCCCCCCCN(CCCCCCCCCCCC)C(=O)N(CCCCCCCCCCCC)CCCCCCCCCCCC",
      "tetra(dodecyl)urea"),
     ("CCCCCCCCCCCCN(CCCCCCCCCCCC)NC(=O)c1ccccc1",
@@ -115,7 +115,7 @@ def test_substituted_replacement_named_prefix_takes_bis():
     assert (multiplied_component(2, "2-ethyl-1-oxabutyl", "(2-ethyl-1-oxabutyl)")
             == "bis(2-ethyl-1-oxabutyl)")
     # an unsubstituted 'a' chain is simple, but opens with a skeletal
-    # replacement prefix: 'bis' by (c) (the Blue Book,:7174-7178)
+    # replacement prefix: 'bis' by (the Blue Book)
     assert multiplied_component(2, "1-oxabutyl", "(1-oxabutyl)") == "bis(1-oxabutyl)"
 
 
@@ -128,10 +128,10 @@ def test_substituted_replacement_named_prefix_takes_bis():
     ("oxalyl", False), ("phosphono", False), ("methyl", False),
 ])
 def test_replacement_prefix_front_takes_bis(prefix, derived):
-    """ (c) (the Blue Book, "before skeletal replacement ('a')
+    """(the Blue Book, "before skeletal replacement ('a')
     prefixes, such as 'aza', 'oxa', etc. that are used in the construction of
     Hantzsch-Widman names and in skeletal replacement ('a') nomenclature, to
-    describe clearly the number of replacement atoms";:7178 'bis(1,2-oxazol-3-
+    describe clearly the number of replacement atoms"; 'bis(1,2-oxazol-3-
     yl)')."""
     from orthonym.assembly.naming_utils import (get_multiplier_prefix,
                                                 opens_with_replacement_prefix)
@@ -140,9 +140,9 @@ def test_replacement_prefix_front_takes_bis(prefix, derived):
 
 
 # found in a performance pass: the branched alkyl of an ether prefix is enclosed inside
-# the compound 'oxy' prefix, "(propan-2-yl)oxy (preferred prefix)",
-# the Blue Book), "(butan-2-yl)oxy (preferred prefix)" (:27687),
-# "tert-butoxy (preferred prefix)" (:27679)
+# the compound 'oxy' prefix, "(propan-2-yl)oxy (preferred prefix)" (
+# the Blue Book), "(butan-2-yl)oxy (preferred prefix)",
+# "tert-butoxy (preferred prefix)"
 ETHER_PREFIX_ROWS = [
     ("CC(C)OC(C)C", "2-[(propan-2-yl)oxy]propane"),
     ("CCC(C)OC(C)CC", "2-[(butan-2-yl)oxy]butane"),
@@ -160,8 +160,8 @@ def test_branched_alkoxy_prefix_marks(smiles, expected):
 
 
 # found in a performance pass: a chain amide cites its N-substituents in the one
-# alphanumerical series with the acyl prefixes, the Blue Book;
-#,:3477), also when no name is shared
+# alphanumerical series with the acyl prefixes (the Blue Book;
+#), also when no name is shared
 CHAIN_AMIDE_ORDER_ROWS = [
     ("O=C(Cc1ccncc1)Nc1ccccc1", "N-phenyl-2-(pyridin-4-yl)acetamide"),
     ("CCCC(C)C(=O)NCc1ccccc1", "N-benzyl-2-methylpentanamide"),
@@ -301,7 +301,7 @@ def test_fluorenamine_n_prefixes_in_one_series():
     smiles = ("[2H]C1=C(C(=C(C(=C1[2H])[2H])C2(C3=C(C=C(C=C3)N(C4=CC=CC=C4)"
               "C5=CC=CC6=CC=CC=C65)C7=CC=CC=C72)C8=CC9=C(C=C8)SC1=CC=CC=C19)[2H])[2H]")
     name, tier = _named(smiles)
-    # the labelled phenyl is cited before the unlabelled one (,
+    # the labelled phenyl is cited before the unlabelled one ()
     assert name == ("9-(dibenzo[b,d]thiophen-2-yl)-N-(naphthalen-1-yl)-"
                     "9-(2H5)phenyl-N-phenyl-9H-fluoren-3-amine"), name
     # PB lane R: the fused ring-yl prefixes (dibenzo[b,d]thiophen-2-yl, naphthalen-1-yl) are built by
@@ -388,7 +388,7 @@ def test_stated_cation_charge_drops_the_stoichiometric_prefixes(smiles, expected
     assert name == expected, name
     # carbon-free: a preselected name at most. Changed asserted label (2026-11-02, user decision "decide what
     # the Blue Book says"; was pin_verified, the paper-run label of 2026-09-30): PREFERRED IUPAC NAMES (the Blue Book): the label 'PIN' goes to names of compounds "that also contain at least one carbon atom in their structure";
-    #:2058 "... the label 'preselected name' is added to appropriate names"
+    # "... the label 'preselected name' is added to appropriate names"
     assert tier == "systematic_verified", tier
 
 
@@ -421,8 +421,8 @@ def test_rescue_memo_hit_keeps_the_producer_label():
 
 @pytest.mark.parametrize("smiles,expected", [
     # the descriptor in front of the D/L affix: 'L-(4-13C,35S)methionine'
-    #,:44120-44128), which OPSIN 2.9.0 does not read
-    # '(3-13C)L-alanine' now takes the systematic PIN '(2S)-2-amino(3-13C)propanoic acid', 2021 correction)
+    #, which OPSIN 2.9.0 does not read
+    # '(3-13C)L-alanine' now takes the systematic PIN '(2S)-2-amino(3-13C)propanoic acid' (2021 correction)
     ("[14CH2]([14C@H]([14C](=O)O)N)S", "(14C3)D-cysteine"),
 ])
 def test_non_pin_spelling_is_labelled_below_the_pin(smiles, expected):
@@ -438,29 +438,29 @@ def test_unlocanted_ring_prefix_vocabulary():
     assert non_pin_vocabulary(
         "2,3,5-tris(aziridinyl)cyclohexa-2,5-diene-1,4-dione") == "aziridinyl"
     assert non_pin_vocabulary("3-(2-pyridyl)propan-1-ol") == "pyridyl"
-    # one kind of substitutable hydrogen: no locant needed,:2939;
-    # '*tert*-butyldi(methyl)(oxiranylmethoxy)silane (PIN)',:18929)
+    # one kind of substitutable hydrogen: no locant needed (
+    # '*tert*-butyldi(methyl)(oxiranylmethoxy)silane (PIN)')
     assert non_pin_vocabulary("tert-butyldi(methyl)(oxiranylmethoxy)silane") is None
     assert non_pin_vocabulary("2,3,5-tris(aziridin-1-yl)cyclohexa-2,5-diene-1,4-dione") is None
 
 
 # found in a performance pass: a descriptor for a replacement-named part goes before the
-# part's own heteroatom locants, hyphen-joined, the Blue Book;
-# the slot of '(15N)-1H-indole (PIN)',:43790), never between the locants and
+# part's own heteroatom locants, hyphen-joined (the Blue Book;
+# the slot of '(15N)-1H-indole (PIN)'), never between the locants and
 # the 'a' prefix ('2-(2H8)azatricyclo'); the hyphen after a stereodescriptor
 # block stays.
 # The prefix '{3-[...]-5-phenylphenyl}' (free valence at C-1, the two decorations at C-3 and C-5 either way
-# round): (g), "lowest locants for the substituent cited first as a prefix in the name"
+# round): "lowest locants for the substituent cited first as a prefix in the name"
 # (the Blue Book), gives the lower locant to the prefix cited first in alphanumerical order, here
 # 'carbazolyl' (the mechanical spelling: 'azatricyclo...yl'; the isotope descriptor and the indicated hydrogen
-# are not letters of the order,:3446) before 'phenyl'. The Blue Book's own prefix of this shape:
-# '2-(3-carbamoyl-5-carboxyphenyl)ethan-1-amine N-oxide (PIN)' (:26636). These strings read '5-[...]-3-phenyl'
+# are not letters of the order) before 'phenyl'. The Blue Book's own prefix of this shape:
+# '2-(3-carbamoyl-5-carboxyphenyl)ethan-1-amine N-oxide (PIN)'. These strings read '5-[...]-3-phenyl'
 # until the ring-prefix numbering applied (g) (``assembly/ring_prefix_numbering.py``); the atom order of the
 # input had decided it.
 DEUTERATED_CARBAZOLE = (
     '[2H]C1=C(C(=C2C(=C1[2H])C3=C(C(=C(C(=C3N2C4=CC(=CC(=C4)C5=CC(=CC=C5)[Si]6(C7=C(C8=C6C=CC=N8)N=CC=C7)C9=CC=CC=C9)C1=CC=CC=C1)[2H])[2H])[2H])[2H])[2H])[2H]')
-# quick-wins F-Q1: '0^2,7' before '0^3,8', the Blue Book); the heteroatoms
-# follow the fixed numbering,:9765). The replacement-part spelling the descriptor
+# quick-wins F-Q1: '0^2,7' before '0^3,8' (the Blue Book); the heteroatoms
+# follow the fixed numbering. The replacement-part spelling the descriptor
 # rule is about; the writers give it with the book spellings switched off.
 DEUTERATED_CARBAZOLE_REPLACEMENT = (
     '8-(3-{3-[(2H8)-8-azatricyclo[7.4.0.0^2,7]trideca-1(13),2,4,6,9,11-hexaen-8-yl]-5-phenylphenyl}phenyl)-8-phenyl-3,13-diaza-8-silatricyclo[7.4.0.0^2,7]trideca-1(13),2,4,6,9,11-hexaene')
@@ -475,8 +475,8 @@ def test_descriptor_before_a_replacement_part_locant_mechanical_spelling():
 
 @pytest.mark.parametrize("smiles,expected", [
     # roadmap N5b (name-quality lane L2): the fusable system takes its fusion name
-    #, the Blue Book); the descriptor keeps its slot before the part
-    #,:43718; '(15N)-1H-indole (PIN)',:43790)
+    # (the Blue Book); the descriptor keeps its slot before the part
+    # ('(15N)-1H-indole (PIN)')
     (DEUTERATED_CARBAZOLE,
      '8-(3-{3-[(2H8)-9H-carbazol-9-yl]-5-phenylphenyl}phenyl)-8-phenyl-3,13-diaza-8-silatricyclo[7.4.0.0^2,7]trideca-1(13),2,4,6,9,11-hexaene'),
     ("[2H][C@@]12[C@@H](O1)CCC3=CC=CC=C23",

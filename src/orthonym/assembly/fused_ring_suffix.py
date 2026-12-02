@@ -4,7 +4,7 @@ The general engine's fused tail (``general_engine._emit_fused_ring``) named a fu
 when the molecule had no suffix group; with one ('naphthalene-2-carboxylic acid') it fell back to the von Baeyer polyene
 'bicyclo[4.4.0]deca-1(10),2,4,6,8-pentaene-3-carboxylic acid'. (the Blue Book): "Fusion nomenclature gives
 preferred IUPAC names only to compounds having at least two rings of at least five or more members"; the suffix is cited
-after the parent with its locants, which come first after indicated hydrogen (c), principal characteristic
+after the parent with its locants, which come first after indicated hydrogen (principal characteristic
 groups). This module reads the simple suffix groups on the ring atoms: '-ol', '-amine', '-thiol' on a ring atom, and the
 appended '-carboxylic acid', '-carbaldehyde', '-carbonitrile', '-carboxamide' of a carbon on a ring atom.
 """
@@ -38,7 +38,7 @@ def fused_suffix_plan(mol, features, ring_set) -> Optional[Tuple[str, List[int],
         heads_on = [i for i in off if mol.GetAtomWithIdx(i).GetSymbol() == (_INLINE.get(core) or 'C')]
         if not _touches_ring(mol, heads_on, ring_set):
             # a group on a side chain: a prefix of this parent while no branch holds more such groups than the ring
-            # does most principal groups, then a ring before a chain)
+            # does (most principal groups, then a ring before a chain)
             comp = frozenset(_branch_of(mol, off[0], ring_set)) if off else frozenset()   # (the O of -CH2OH is off the ring)
             branch_counts[comp] = branch_counts.get(comp, 0) + 1
             continue

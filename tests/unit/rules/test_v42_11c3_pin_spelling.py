@@ -8,21 +8,21 @@ recorded in task-11C3-report.md.
 
 #11 multiplicative bridge cited BARE before the multiplier:
      '4,4'-oxydi(...)' / '4,4'-methylenedi(...)', not '(oxy)di'/'(methylene)di'.
-#25 euphonic connective 'a' before the FIRST unsaturation ending only when it is
+#25  euphonic connective 'a' before the FIRST unsaturation ending only when it is
      MULTIPLIED: 'cyclooct-3-en-7-yne' (single en+yn, elide) vs
      'cycloocta-3,7-diyne' (diyne, retain). The engine had BOTH backwards.
 #34 retained mancude ring 'phosphinine' as an -yl substituent, not
      the systematic '1-phosphacyclohexa-1,3,5-trien-4-yl'.
-#27 'benzenylium' — a ring ylium uses the parent-hydride name,
+#27 'benzenylium' — a ring ylium uses the parent-hydride name (
      the Blue Book 'benzenylium (PIN)'), not the substituent 'phenylium'.
-#28 'hydroxyazanide' — the N-anion of hydroxylamine is built on azane
-     , the Blue Book preselected), not the retained 'hydroxylaminide'.
+#28  'hydroxyazanide' — the N-anion of hydroxylamine is built on azane
+     (the Blue Book preselected), not the retained 'hydroxylaminide'.
 #26a 'N-hydroxymethanesulfonamide' — the N-OH prefix is 'hydroxy' not 'hydroxyl'
      .
 #26b '(hydroxyimino)' compound prefix takes enclosing marks, even on
      the ring/seniority composer path.
 #26c 'disilylmethyl' — a one-carbon (methyl) substituent parent omits its
-     redundant '1,1' locants (a)).
+     redundant '1,1' locants.
 #26d 'tetraphenyl-λ5-phosphanyl' — a 5-bonded organyl P carries the λ descriptor
      , routed through the shared LAMBDA constant.
 """
@@ -111,20 +111,20 @@ def test_saturated_phosphinane_ring_unchanged():
     aromatic-phosphinine registration must not touch it. (Emits only under the
     general_fallback best-effort tier, like bb_conformance.)"""
     # roadmap N5d (name-quality lane L2): the Hantzsch-Widman name of the saturated
-    # ring, the Blue Book); was '1-phosphacyclohexan-1-yl benzoate'
+    # ring (the Blue Book); was '1-phosphacyclohexan-1-yl benzoate'
     assert _name_general_fallback("O=C(OP1CCCCC1)c1ccccc1") == \
         "phosphinan-1-yl benzoate"
 
 
 # ---------------------------------------------------------------------------
-# #27 — benzenylium, the Blue Book)
+# #27 — benzenylium (the Blue Book)
 # ---------------------------------------------------------------------------
 def test_benzenylium():
     assert name_compound("[C+]1=CC=CC=C1") == "benzenylium"
 
 
 # ---------------------------------------------------------------------------
-# #28 — hydroxyazanide, the Blue Book preselected)
+# #28 — hydroxyazanide (the Blue Book preselected)
 # ---------------------------------------------------------------------------
 def test_hydroxyazanide():
     assert name_compound("[NH-]O") == "hydroxyazanide"
@@ -134,7 +134,7 @@ def test_hydroxyazanide():
     # regression: the NEUTRAL retained hydroxylamine name must stay (bare
     # parent, no N-carbon substituent).
     ("NO", "hydroxylamine"),
-    # v52 P2, BB:38308/:38314): R-NH-OH is named as an
+    # v52 P2 (the Blue Book): R-NH-OH is named as an
     # N-derivative of the senior amine ('N-hydroxymethanamine (PIN)
     # N-methylhydroxylamine' for the CH3 case), not the old functional-class
     # 'N-methylhydroxylamine' direction.
@@ -173,7 +173,7 @@ def test_acyclic_oxime_prefix_unchanged(smiles, expected):
 
 
 # ---------------------------------------------------------------------------
-# #26c — one-carbon substituent parent omits redundant locants (a))
+# #26c — one-carbon substituent parent omits redundant locants
 # ---------------------------------------------------------------------------
 @pytest.mark.parametrize("smiles,expected", [
     ("CCC(CC(C)=O)C([SiH3])[SiH3]", "4-(disilylmethyl)hexan-2-one"),

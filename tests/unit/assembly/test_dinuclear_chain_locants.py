@@ -8,34 +8,34 @@ for every PIN-only-tier producer: traced in fresh processes on 14 molecules), an
 hand-rolled copies of the same decision at the best-effort tier (``general_engine._stem_block``,
 ``terminal_fragment._chain_stem_with_unsaturation``, ``rules.ions`` cumulative suffixes).
 
-Rule table (``the Blue Book Blue Book``; every row VERIFIED against the quoted line, a row
+Rule table (the Blue Book; every row VERIFIED against the quoted line, a row
 marked ASSUMED is derived, not printed).
 
- "The locant '1' is omitted:" (:2891)
+"The locant '1' is omitted:"
 
-* (d) "in unsubstituted dinuclear and trinuclear alkenes and alkynes..." (:2921):
-  ``CH2=CH2 ethene (PIN)`` (:2925). The one multiple bond of a two-carbon chain lies between C1
+* (d) "in unsubstituted dinuclear and trinuclear alkenes and alkynes ...":
+  ``CH2=CH2 ethene (PIN)``. The one multiple bond of a two-carbon chain lies between C1
   and C2 whatever else the chain carries, and the book writes it without a locant on a
-  substituted chain too: ``2-chloroethen-1-yl (preferred prefix)`` (:3003, under,
-  ``(1Z)-1,2-dibromo-1-chloro-2-iodoethene (PIN)`` (:46763), ``2-bromoethen-1-ylidene`` (:45805),
-  ``1,1'-(ethene-1,2-diyl)dibenzene (PIN)`` (:16615), ``ethenone (PIN)`` (:28314). So the
+  substituted chain too: ``2-chloroethen-1-yl (preferred prefix)`` (under),
+  ``(1Z)-1,2-dibromo-1-chloro-2-iodoethene (PIN)``, ``2-bromoethen-1-ylidene``,
+  ``1,1'-(ethene-1,2-diyl)dibenzene (PIN)````ethenone (PIN)``. So the
   ene/yne locant of a two-carbon chain is never cited. (The licence's own text says
   "unsubstituted"; the substituted rows are the printed examples above.)
-* (b) "in monosubstituted homogeneous chains consisting of only two identical atoms" (:2903):
-  ``CH3-CH2-OH ethanol (PIN)`` (:2907), ``hydrazinecarboxylic acid (PIN)`` (:18893),
-  ``diazenecarbohydrazide (PIN)`` (:38900). One suffix on ethene/ethyne (ASSUMED, no printed
+* (b) "in monosubstituted homogeneous chains consisting of only two identical atoms":
+  ``CH3-CH2-OH ethanol (PIN)``, ``hydrazinecarboxylic acid (PIN)``,
+  ``diazenecarbohydrazide (PIN)``. One suffix on ethene/ethyne (ASSUMED, no printed
   ethene example): ``ethenol``, ``ethenamine``, ``ethenesulfonic acid``, ``ethynesulfonic acid``.
 
- "Citation of locants" (:2869): a second decoration makes the suffix locant essential
+"Citation of locants": a second decoration makes the suffix locant essential
 ('2-chloroethan-1-ol is the PIN'), so ``2-chloroethen-1-ol`` and ``2-chloroethene-1-sulfonic
 acid`` keep the suffix and the prefix locants and drop only the ene/yne one (the printed
 ``2-chloroethen-1-yl`` pattern). Two suffixes: ``ethene-1,2-diol`` / ``ethene-1,1-diol`` keep
-theirs (an isomer exists,:2953), as ``ethane-1,2-diol`` does. An isotopic label that
-forces a locant:44180) restores the suffix locant: ``(2-13C)ethen-1-ol``.
+theirs (an isomer exists), as ``ethane-1,2-diol`` does. An isotopic label that
+forces a locant restores the suffix locant: ``(2-13C)ethen-1-ol``.
 
- /: the lone centre of a two-carbon chain takes no locant (``ethenide``:40171,
-``ethenylidene``:24547, ``ethynediide (PIN)``:40918); a substituent restores it
-('2-bromoethen-1-ylidene':45805).
+/ the lone centre of a two-carbon chain takes no locant (``ethenide``,
+``ethenylidene````ethynediide (PIN)``); a substituent restores it
+('2-bromoethen-1-ylidene').
 
 Not in this class and left alone: a replacement ('a') chain of two skeletal atoms
 ('1,2-diazaeth-1-ene', ``engine:t4``), whose stem is not the bare ``eth`` (the primitive
@@ -71,7 +71,7 @@ def _best_effort():
 # --------------------------------------------------------------------------- #
 
 @pytest.mark.parametrize("stem,double,triple,expected", [
-    ("eth", [1], [], True),                      # ethene, (d):2921
+    ("eth", [1], [], True),                      # ethene
     ("eth", [], [1], True),                      # ethyne
     ("eth", [], [], False),                      # ethane: no multiple bond
     ("prop", [1], [], False),                    # a three-carbon chain keeps its own rules
@@ -103,7 +103,7 @@ def test_unsaturation_infix_with_a_stem(double, triple, stem, infix):
 
 
 def test_hydrocarbon_writer_and_infix_writer_agree_on_ethene_and_ethyne():
-    """ (d) (:2921): 'ethene (PIN)' (:2925); the suffix writer must spell the same stem."""
+    """(): 'ethene (PIN)'; the suffix writer must spell the same stem."""
     assert _build_hydrocarbon_name("eth", [1], []) == "ethene"
     assert _build_hydrocarbon_name("eth", [], [1]) == "ethyne"
     assert "eth" + _build_unsaturation_infix([1], [], "eth") + "e" == "ethene"
@@ -139,8 +139,8 @@ ONE_SUFFIX = [
 ]
 
 SUFFIX_AND_PREFIX = [
-    #:2869: a second decoration makes the suffix locant essential, the ene locant is
-    # still never cited ('2-chloroethen-1-yl':3003)
+    # a second decoration makes the suffix locant essential, the ene locant is
+    # still never cited ('2-chloroethen-1-yl')
     ("ClC=CO", "2-chloroethen-1-ol"),
     ("C=C(Cl)O", "1-chloroethen-1-ol"),
     ("ClC(Cl)=CO", "2,2-dichloroethen-1-ol"),
@@ -151,7 +151,7 @@ SUFFIX_AND_PREFIX = [
     ("C=C(c1ccccc1)S(=O)(=O)N", "1-phenylethene-1-sulfonamide"),
     ("ClC=CNC", "2-chloro-N-methylethen-1-amine"),
     ("OC=CN", "2-aminoethen-1-ol"),
-    ("ClC#CS(=O)(=O)O", "2-chloroethyne-1-sulfonic acid"),   # locants kept: deny by default,
+    ("ClC#CS(=O)(=O)O", "2-chloroethyne-1-sulfonic acid"),   # locants kept: deny by default
 ]
 
 TWO_SUFFIXES = [
@@ -171,23 +171,23 @@ STEREO_AND_ISOTOPE = [
     ("Cl/C=C/N", "(1E)-2-chloroethen-1-amine"),
     ("O=S(=O)(O)/C=C/c1ccccc1", "(1E)-2-phenylethene-1-sulfonic acid"),
     ("O/C=C/O", "(1E)-ethene-1,2-diol"),
-    # (:44180): a locant forced by the isotopic label restores every locant
+    #: a locant forced by the isotopic label restores every locant
     ("[13CH2]=CO", "(2-13C)ethen-1-ol"),
     ("C=C[15NH2]", "(15N)ethenamine"),
 ]
 
 COMPLETELY_OR_ISOMERLESS = [
-    # (:3007) "all locants are omitted... completely substituted" and (:2953)
+    # "all locants are omitted ... completely substituted" and
     ("ClC#CCl", "dichloroethyne"),
     ("ClC(Cl)=C(Cl)Cl", "tetrachloroethene"),
     ("ClC(Cl)=CCl", "trichloroethene"),
-    ("OC(=O)c1ccc(C=C=O)cc1", "4-(oxoethenyl)benzoic acid"),           # 'oxoethenyl':2983
+    ("OC(=O)c1ccc(C=C=O)cc1", "4-(oxoethenyl)benzoic acid"),           # 'oxoethenyl'
     ("OC(=O)c1ccc(C#CCl)cc1", "4-(chloroethynyl)benzoic acid"),
     ("OC(=O)c1ccc(C(Cl)=C(Cl)Cl)cc1", "4-(trichloroethenyl)benzoic acid"),
     # the locants stay where an isomer exists
     ("ClC=CCl", "1,2-dichloroethene"),
     ("ClC(Cl)=C", "1,1-dichloroethene"),
-    ("OC(=O)c1ccc(C=CCl)cc1", "4-(2-chloroethen-1-yl)benzoic acid"),    #:3003
+    ("OC(=O)c1ccc(C=CCl)cc1", "4-(2-chloroethen-1-yl)benzoic acid"),    #
     ("OC(=O)c1ccc(C(Cl)=C)cc1", "4-(1-chloroethen-1-yl)benzoic acid"),
     ("OC(=O)c1ccc(C=C(Cl)Cl)cc1", "4-(2,2-dichloroethen-1-yl)benzoic acid"),
 ]
@@ -284,7 +284,7 @@ def test_eth_1_ene_never_reaches_the_pin_tier():
     ("C=C=S", "sulfanylideneethene"),
     # terminal_fragment._chain_stem_with_unsaturation
     ("c1ccccc1C#CO", "(hydroxyethynyl)benzene"),
-    # (:2953) on the engine's own prefixes and ionic suffix: only C2 of an ethyne can carry
+    # on the engine's own prefixes and ionic suffix: only C2 of an ethyne can carry
     # the decoration, so no locant; the carbanion '2-chloroethen-1-ide' keeps them (the centre could
     # sit on either carbon of an ethene)
     ("OC#CO", "dihydroxyethyne"),
@@ -299,10 +299,10 @@ def test_best_effort_stem_writers_omit_the_locant(smiles, name):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("C=[CH-]", "ethenide"),                       #:40171 'sodium ethenide'
-    ("C=[C]", "ethenylidene"),                     #:24547 'ethenylidene'
+    ("C=[CH-]", "ethenide"),                       # 'sodium ethenide'
+    ("C=[C]", "ethenylidene"),                     # 'ethenylidene'
     ("[Na+].C#[C-]", "sodium ethynide"),
-    ("[CH]=[CH]", "ethene-1,2-diyl"),              #:16615
+    ("[CH]=[CH]", "ethene-1,2-diyl"),              #
     ("C=[CH]", "ethenyl"),
 ])
 def test_cumulative_suffix_names_omit_the_locant(smiles, name):
@@ -314,13 +314,13 @@ def test_cumulative_suffix_names_omit_the_locant(smiles, name):
 # --------------------------------------------------------------------------- #
 
 @pytest.mark.parametrize("smiles,atoms,attach,book,mechanical", [
-    # (d):2921 with '2-chloroethen-1-yl (preferred prefix)':3003 and 'ethenyl':24547:
+    # with '2-chloroethen-1-yl (preferred prefix)' and 'ethenyl':
     # '1-chloroethen-1-yl' is an isomer, so the locants of the ethenyl group stay
     ("C=Cc1ccccc1", [0, 1], 1, "ethenyl", "ethen-1-yl"),
     ("ClC=Cc1ccccc1", [0, 1, 2], 2, "2-chloroethen-1-yl", "2-chloroethen-1-yl"),
     ("C(Cl)(Cl)=Cc1ccccc1", [0, 1, 2, 3], 3, "2,2-dichloroethen-1-yl", None),
-    #:2953: only C2 of an ethynyl or oxoethenyl group can carry the decoration, no isomer,
-    # so no locant at all ('oxoethenyl (preferred prefix)':2983, 'chlorodiazenyl':2987); ASSUMED
+    # only C2 of an ethynyl or oxoethenyl group can carry the decoration, no isomer,
+    # so no locant at all ('oxoethenyl (preferred prefix)', 'chlorodiazenyl'); ASSUMED
     # for the ethynyl rows (the OCR'd book prints no ethynyl prefix)
     ("C#Cc1ccccc1", [0, 1], 1, "ethynyl", "ethyn-1-yl"),
     ("ClC#Cc1ccccc1", [0, 1, 2], 2, "chloroethynyl", None),
@@ -342,20 +342,20 @@ def test_floor_and_terminal_fragment_prefix_writers_omit_the_locant(
 
 
 @pytest.mark.parametrize("smiles,chain,expected", [
-    #:2953, "no isomer can be generated by moving suffixes and/or prefixes"
+    # "no isomer can be generated by moving suffixes and/or prefixes"
     ("C#Cc1ccccc1", [0, 1], True),                    # ethynyl
     ("ClC#Cc1ccccc1", [1, 2], True),                  # chloroethynyl: C1 has no hydrogen to take it
-    ("O=C=Cc1ccccc1", [1, 2], True),                  # oxoethenyl:2983
+    ("O=C=Cc1ccccc1", [1, 2], True),                  # oxoethenyl
     ("C=Cc1ccccc1", [0, 1], True),                    # ethenyl
-    ("ClC=Cc1ccccc1", [1, 2], False),                 # 1-chloroethen-1-yl exists,:3003
+    ("ClC=Cc1ccccc1", [1, 2], False),                 # 1-chloroethen-1-yl exists
     ("ClC(Cl)=Cc1ccccc1", [1, 3], False),
-    ("ClC(Cl)=C(Cl)Cl", [1, 3], True),                #: completely substituted
+    ("ClC(Cl)=C(Cl)Cl", [1, 3], True),                # completely substituted
     ("ClC(Cl)=CCl", [1, 3], True),                    # 1,2,2- is 1,1,2-
     ("ClC=CCl", [1, 2], False),                       # 1,1-dichloroethene is an isomer
     ("ClC(Cl)=C", [1, 3], False),
     ("ClC#CCl", [1, 2], True),                        #
     ("OC#CO", [1, 2], True),
-    ("C#CO", [0, 1], True),                           # (b), one decoration
+    ("C#CO", [0, 1], True),                           # one decoration
     ("Cl/C=C/Cl", [1, 2], False),                     # the geometry cites locants
     ("C=C(Cl)c1ccccc1", [0, 1], False),
     ("CCC", [0, 1], False),                           # no multiple bond
@@ -367,7 +367,7 @@ def test_two_carbon_chain_locant_licence(smiles, chain, expected):
 
 
 def test_the_licence_ignores_stereo_and_fragments_outside_its_unit_of_structure():
-    """ (:2869) reads a unit of structure: a stereocentre or a counter-ion elsewhere in the
+    """() reads a unit of structure: a stereocentre or a counter-ion elsewhere in the
     molecule does not change the spelling of the two-carbon group."""
     from orthonym.assembly.locant_omission import two_carbon_chain_locants_omitted
     mol = Chem.MolFromSmiles("O=C=C[C@H](C)Cl.[Na+].[Cl-]")
@@ -375,7 +375,7 @@ def test_the_licence_ignores_stereo_and_fragments_outside_its_unit_of_structure(
 
 
 def test_a_replacement_chain_is_not_a_dinuclear_carbon_chain():
-    """'2-oxaeth-1-en-1-yl' is skeletal replacement, whose own rules:6465) apply; the
+    """'2-oxaeth-1-en-1-yl' is skeletal replacement, whose own rules apply; the
     shared primitive never claims it, so the locant stays and the 'a' chain keeps its spelling."""
     from orthonym.assembly.universal_substituent import _dinuclear_carbon_parent
     assert _dinuclear_carbon_parent(2, {"double_bonds": [1], "triple_bonds": []}) == "ethene"

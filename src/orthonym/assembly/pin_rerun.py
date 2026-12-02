@@ -12,17 +12,17 @@ is a ``pin_verified`` name there.
 
 This module holds the three pieces of that path that do not belong in ``namer.py``:
 
-*:func:`first_run_declined` -- the default tier's own decision on the first run's name, the same row and
-  the same rule the caller's ``name`` applies to the name the wrapper returns, without its side effects;
-*:func:`first_run_state` -- the per-call state of the first run that ``Orthonym._tier_row_and_pin_form``
+* :func:`first_run_declined` -- the default tier's own decision on the first run's name, the same row and
+  the same rule the caller's ``name()`` applies to the name the wrapper returns, without its side effects;
+* :func:`first_run_state` -- the per-call state of the first run that ``Orthonym._tier_row_and_pin_form``
   reads (dispatch class, winning offer, prefix-order fallback), restored when the re-run's name is not
   shipped, so the decision on the first run's name is the one it had before the re-run ran;
-*:func:`rerun_class_guard` -- the classes for which a re-run name is not shipped here. "INTRODUCTION"
-  (the Blue Book, sentence:50943): preferred IUPAC names are not identified for the compounds of
+* :func:`rerun_class_guard` -- the classes for which a re-run name is not shipped here. "INTRODUCTION"
+  (the Blue Book, sentence): preferred IUPAC names are not identified for the compounds of
   Chapter (carbohydrates, natural products, lipids, amino acids and peptides), so a sugar-ring molecule, a
   natural-product scaffold, a lipid backbone or a peptide-like molecule keeps the first run's result; and a name that breaks a spelling rule of the PIN
   (``validation.pin_spelling``) is no PIN;
-*:func:`rerun_name_certified` -- the certificate that lets a kept re-run name keep the PIN label (DT3 step C).
+* :func:`rerun_name_certified` -- the certificate that lets a kept re-run name keep the PIN label (DT3 step C).
 """
 from __future__ import annotations
 
@@ -68,21 +68,21 @@ def rerun_class_guard(mol, name: str) -> Optional[str]:
 
     * a pyranose / furanose pattern (``assembly.strict_ring_prefix.carbohydrate_core``):
       "Carbohydrates" (the Blue Book) names carbohydrates with their own names, and
-      "INTRODUCTION" (:50943) identifies no PIN for the compounds of Chapter;
+      "INTRODUCTION" identifies no PIN for the compounds of Chapter
     * a natural-product class of the engine's own router (``namer.classify_compound_class``: steroid,
       alkaloid, terpene, carbohydrate scaffolds): "NOMENCLATURE FOR NATURAL PRODUCTS BASED ON PARENT
-      HYDRIDES, (ALKALOIDS, STEROIDS, TERPENES,...)" (:50952) sits under the same sentence of;
+      HYDRIDES, (ALKALOIDS, STEROIDS, TERPENES, ...)" sits under the same sentence of
     * a lipid backbone (``perception.lipids.detect_lipid_backbone``: a glyceride, a phospholipid or a
-      sphingoid): the same sentence of, and a glyceride named by prefixes is the method (2) name
-      of "When anions are different, two methods are used" (:31831), whose PIN is the
-      method (1) name (:31846);
+      sphingoid): the same sentence of and a glyceride named by prefixes is the method (2) name
+      of "When anions are different, two methods are used", whose PIN is the
+      method (1) name;
     * a dipeptide unit of amino acid residues (``rules.peptides.peptide_of_residues``): "AMINO ACIDS AND
-      PEPTIDES" (:54150) is a chapter whose compounds (:50943) gives no PIN, and the substitutive name of a
+      PEPTIDES" is a chapter whose compounds gives no PIN, and the substitutive name of a
       peptide-like molecule is not promoted (DT3 lead decision 1); a heterocyclyl on an acetyl group of an
       N-acylglycine ('[2-(4-methylpiperazin-1-yl)acetamido]acetic acid') is no residue, and the name is the method (1)
       name of the acetic acid, as the strict path gives it for '[2-(pyrrolidin-1-yl)acetamido]acetic acid';
     * a spelling failure of the PIN (``validation.pin_spelling.check_pin_spelling``), for example the
-      stereodescriptor of a substituent at the front of a heteroatom parent,:44643)."""
+      stereodescriptor of a substituent at the front of a heteroatom parent."""
     if mol is None:
         return "no structure"
     from ..namer import classify_compound_class
@@ -196,7 +196,7 @@ def rerun_name_certified(mol, name: str) -> bool:
     """True iff the kept re-run name ``name`` of ``mol`` is certified as the PIN by evidence on every part (DT3 step C).
 
     A kept re-run name carries pieces a breadth producer built, so it is labelled ``pin_unverified`` unless the
-    evidence decides each of its parts: no class of:func:`rerun_class_guard` "INTRODUCTION",
+    evidence decides each of its parts: no class of :func:`rerun_class_guard` ("INTRODUCTION",
     the Blue Book), no spelling check that fails or abstains (``validation.pin_spelling.pin_spelling_report``),
     and a reader that models every parent-bearing unit of the name and no Chapter mark
     (``validation.spelling.coverage.NameCoverage.full``). The caller has already required the OPSIN read-back to the
@@ -206,8 +206,8 @@ def rerun_name_certified(mol, name: str) -> bool:
     if mol is None or not name:
         return False
     # the blind panel of step C found one non-PIN among the certified names, an exocyclic double bond whose E/Z
-    # descriptor sat inside the ylidene prefix instead of at the front with the parent locant
-    # "Specification by stereodescriptors 'E' and 'Z'", the Blue Book-48281); that class, an ylidene prefix that
+    # descriptor sat inside the ylidene prefix instead of at the front with the parent locant (
+    # "Specification by stereodescriptors 'E' and 'Z'", the Blue Book); that class, an ylidene prefix that
     # opens with an E/Z descriptor of its own ('[(1E,2S)-2-methylcyclohexylidene]'), is not certified. Method (a)
     # cites the bond at the front ('(2Z)-2-[...cyclohexylidene]propanal') and is
     if "ylidene" in name and _ez_inside_an_ylidene_prefix(name):
@@ -228,7 +228,7 @@ _LEADING_STEREO = re.compile(r"\((?:\d+[a-z]?'*[EZRS]|[EZ]),?(?:(?:\d+[a-z]?'*[E
 
 def _ez_inside_an_ylidene_prefix(name: str) -> bool:
     """True when an enclosed prefix whose own word (its nested marks left out) ends in 'ylidene' opens with a
-    stereodescriptor set that holds E or Z: method (b) of, the bond's descriptor inside the prefix."""
+    stereodescriptor set that holds E or Z: method (b) of the bond's descriptor inside the prefix."""
     stack, pairs = [], []
     for i, c in enumerate(name):
         if c in "([{":

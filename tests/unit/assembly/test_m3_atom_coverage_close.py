@@ -104,7 +104,7 @@ def test_atom_drop_witness_abstains_jar_absent(monkeypatch, smiles):
 
 
 # Witnesses the engine now NAMES in full, jar-absent: the sulfooxy / hydrogen-sulfate
-# prefix and ester builders (ef5904001 "sulfuric-acid monoester... is sulfooxy",
+# prefix and ester builders (ef5904001 "sulfuric-acid monoester ... is sulfooxy",
 # c863df6ab "hydrogen sulfate", 32cf861c8 / cfc7c3ab6 / ead81330b oxoacid prefixes)
 # made the premise "no whole-graph alternative exists" obsolete for these six. For
 # each, the claim is no longer an abstention but that the name is ATOM-COMPLETE: the
@@ -114,14 +114,14 @@ def test_atom_drop_witness_abstains_jar_absent(monkeypatch, smiles):
 # hydrogen sulfate', 'SENIORITY ORDER FOR CLASSES': an ester is senior to an
 # amine, so '1-(sulfooxy)ethan-1-amine' is a valid but non-preferred spelling).
 # COS(=O)(=O)O "Esters of mononuclear noncarbon oxoacids"
-# (the Blue Book): 'methyl hydrogen sulfate (PIN)' (:35968)
+# (the Blue Book): 'methyl hydrogen sulfate (PIN)'
 # *-OS(=O)(=O)O + COOH "Substituent groups derived from chalcogen
-# acids", (:36484): '3-(sulfooxy)propanoic acid (PIN)'
-# (:36488); the acid is senior to the sulfate ester, so 'sulfooxy'
-# is the prefix; acetic acid keeps its retained PIN
-# "Retained names as preferred IUPAC names",:29715) with the
-# single alpha locant omitted,:3031: 'difluoroacetic
-# acid (PIN)',:3037)
+# acids",: '3-(sulfooxy)propanoic acid (PIN)'
+#; the acid is senior to the sulfate ester, so 'sulfooxy'
+# is the prefix; acetic acid keeps its retained PIN (
+# "Retained names as preferred IUPAC names") with the
+# single alpha locant omitted (: 'difluoroacetic
+# acid (PIN)')
 _JAR_ABSENT_NOW_NAMED = {
     "COS(=O)(=O)O": "methyl hydrogen sulfate",
     "CC(C(=O)O)OS(=O)(=O)O": "2-(sulfooxy)propanoic acid",
@@ -159,7 +159,7 @@ def test_atom_drop_witness_abstains_cleanly_jar_absent(monkeypatch, smiles):
 
 
 # E-AA (2026-10-31): with OPSIN, a free amino acid takes its systematic name, which reads back
-# INTRODUCTION, the Blue Book;:54247; Table 10.4:54202 'aminoacetic acid'); without
+# (INTRODUCTION, the Blue Book; Table 10.4 'aminoacetic acid'); without
 # the jar no read-back is possible and the retained name stays.
 _JAR_PRESENT_NAME = {"NCC(=O)O": "aminoacetic acid"}
 
@@ -208,7 +208,7 @@ def test_by_construction_guard_still_emits_jar_absent(monkeypatch, smiles, expec
 # ``M3-ATOMDROP-a trace.md`` (a chloroimino-guanidine N-substituted benzamide):
 # jar-absent, default (pin) tier ships ``3-(trifluoromethyl)benzamide`` for a
 # 17-heavy-atom input (13 named, 4 dropped -- the ``-NH-C(=NCl)-NH2`` arm on
-# the amide nitrogen). That witness does **NOT** trip this close: the
+# the amide nitrogen).  That witness does **NOT** trip this close: the
 # carboxamide substituent's own ``atoms`` field (built by a full BFS walk
 # BEFORE ``_detect_n_substituents`` decides whether it can render the
 # N-substituent, ``rules/benzene.py:987-1003``) already claims all 4 dropped
@@ -354,7 +354,7 @@ def test_witness_still_ships_wrong_name_documented_gap(monkeypatch):
 
 # ===========================================================================
 # M3 Task 3: audit of the heterocycle whole-graph atom-coverage close
-# (composer.py ``_assemble_heterocycle_name``, ``:5117-5140``)
+# (composer.py ``_assemble_heterocycle_name``)
 # ===========================================================================
 #
 # MEASUREMENT (audit, a project rule/10 -- trace before you refute): traced every
@@ -368,7 +368,7 @@ def test_witness_still_ships_wrong_name_documented_gap(monkeypatch):
 # drops -> ``ok=False`` with the correct unaccounted indices (the historical
 # captopril exemplar pinned below, plus a second real witness with multiple
 # genuine declines). NO false pass of the shape Task 3 Step 1 describes ("a
-# dropped substituent's atoms wrongly included in substituents.values")
+# dropped substituent's atoms wrongly included in substituents.values()")
 # reproduced on this population -- the ordinary chain/amide-substituent
 # family is sound.
 #
@@ -401,7 +401,7 @@ def test_witness_still_ships_wrong_name_documented_gap(monkeypatch):
 # 2 real, complete, correct heterocycle names voided jar-absent in an 8-row
 # guard sample (``2-(methoxymethyl)thiophene``, ``4-(chloromethyl)pyridine``),
 # violating the M3 "0 complete names voided" bar. No net benefit either:
-# jar-PRESENT the terminal self-consistency  round-trip already
+# jar-PRESENT the terminal self-consistency round-trip already
 # catches this exact witness without any change, so the fix only ever helps
 # jar-absent -- exactly the one mode it breaks. Reverted; not shipped.
 #
@@ -433,7 +433,7 @@ _HETEROCYCLE_CARBON_ANCHOR_GUARD = {
 def test_heterocycle_close_declines_genuine_drop_jar_absent(monkeypatch):
     """Regression anchor: the historical captopril exemplar never ships an
     atom-dropped name jar-absent. It used to be declined by the heterocycle close
-    (composer.py ``:5117-5140``) because ``get_heterocycle_substituents`` skipped
+    (composer.py) because ``get_heterocycle_substituents`` skipped
     the ring nitrogen's acyl substituent outright (``rules/heterocycles.py``
     task 9). Since decision A part 2 (2026-09-27) that collector names the acyl
     as an acyl PREFIX when the ring carries the carboxylic-acid suffix

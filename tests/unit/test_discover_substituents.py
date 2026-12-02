@@ -1,4 +1,4 @@
-"""Unit tests for discover_substituents -- universal substituent discovery.
+"""Unit tests for discover_substituents() -- universal substituent discovery.
 
 Tests the new unified substituent discovery function that replaces 6 parallel
 systems with a single entry point. Covers ring parents, chain parents,

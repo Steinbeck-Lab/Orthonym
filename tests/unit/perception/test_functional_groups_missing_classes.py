@@ -36,7 +36,7 @@ def test_hydroxylamine_negatives(smi):
 @pytest.mark.unit
 def test_hydroxylamine_naming(namer):
     # gold target (structure-correctness only -- the N-O must not be
-    # silently dropped). v52 P2, BB:38308/:38314)
+    # silently dropped). v52 P2 (the Blue Book)
     # supersedes the DIRECTION: R-NH-OH / RR'N-OH is named as an N-derivative
     # of the senior amine, not the functional-class 'N-alkylhydroxylamine' --
     # BB verbatim '(CH3)2N-OH -> N-hydroxy-N-methylmethanamine (PIN)
@@ -74,7 +74,7 @@ def test_selenide_ships_and_round_trips(namer):
     assert opsin_roundtrip_check("CCC[Se]C", name)["passed"]
 
 
-# --- free inorganic oxoacids (perceived; naming is, downstream) ---
+# --- free inorganic oxoacids (perceived; naming is downstream) ---
 @pytest.mark.unit
 @pytest.mark.parametrize("smi,fg", [
     ("OP(=O)(O)O", "phosphoric_acid"),

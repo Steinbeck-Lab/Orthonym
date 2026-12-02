@@ -1,18 +1,18 @@
 """Lock the ring-naming tier order, with von Baeyer as the RESIDUAL tier.
 
-Order under test: retained/catalog -> PIN systematic -> fusion constructor
+Order under test:  retained/catalog -> PIN systematic -> fusion constructor
                    -> von Baeyer polyene LAST
 
 BLUE BOOK AUTHORITY
 -------------------
-* **** (heading the Blue Book, sentence the Blue Book) -- "Fusion nomenclature
+* (heading the Blue Book, sentence the Blue Book) -- "Fusion nomenclature
   gives preferred IUPAC names only to compounds having at least two rings of at
   least five or more members. This requirement is not necessarily applied in
   general nomenclature, in which names such as cyclopropabenzene and
   cyclobutabenzene can be used. *When fusion names are not allowed, unsaturated
-  von Baeyer ring system names are preferred IUPAC names* (see."
+  von Baeyer ring system names are preferred IUPAC names*."
   So von Baeyer is what you fall back TO, not what you reach for.
-* **** (the Blue Book, list the Blue Book-19542) -- the senior polycyclic ring
+* (the Blue Book, list the Blue Book) -- the senior polycyclic ring
   system occurs first in: (a) spiro, (b) cyclic phane, (c) fused, (d) bridged
   fused, (e) nonfused bridged ring system, (f) linear phane, (g) ring assembly.
   von Baeyer is item (e), 5th of 7 -- below fused. The list body says "nonfused
@@ -23,8 +23,8 @@ BLUE BOOK AUTHORITY
   residual rather than selected.
 
 CAVEAT deliberately encoded below: is NOT the top-level tiebreaker.
-the Blue Book and the Blue Book both state that the skeletal-atom-count criterion
-"supersedes, which prefers a fused ring to a bridged fused ring", so
+the Blue Book both state that the skeletal-atom-count criterion
+"supersedes which prefers a fused ring to a bridged fused ring", so
 the criteria run FIRST. This test therefore locks the tier order for
 ring-NAMING of a single ring system, and does not assert the 7-class list as a
 parent-selection tiebreaker.
@@ -34,7 +34,7 @@ THE TRAP THIS TEST EXISTS TO CATCH
 adamantane and cubane are retained AND are PINs, so they MUST keep their retained
 names. quinuclidine and prismane are retained for general nomenclature only / no
 longer recommended, so they MUST NOT. All four live in the same Blue Book table
-(Table 2.6,, so a change that treats "retained von Baeyer name" as one
+(Table 2.6), so a change that treats "retained von Baeyer name" as one
 undifferentiated bucket breaks two of the four in one direction or the other.
 """
 
@@ -45,7 +45,7 @@ from rdkit import Chem
 
 from orthonym import name_compound
 
-#: A von Baeyer descriptor: "bicyclo[", "tetracyclo[",... but NOT "cyclohexane"
+#: A von Baeyer descriptor: "bicyclo[", "tetracyclo[", ... but NOT "cyclohexane"
 #: and NOT "spiro[".
 VON_BAEYER = re.compile(
     r"\b(?:bi|tri|tetra|penta|hexa|hepta|octa|nona|deca)cyclo\[", re.I
@@ -124,7 +124,7 @@ class TestTier2NonPinRetainedNamesAreOverridden:
 class TestTier3FusionOutranksVonBaeyer:
     """Tier 3: a fusion-nameable system must NEVER receive a von Baeyer name.
 
-     ranks fused (c) above nonfused bridged / von Baeyer (e).
+    ranks fused (c) above nonfused bridged / von Baeyer (e).
     """
 
     @pytest.mark.parametrize("smiles,label", [

@@ -4,10 +4,10 @@ writer says it built, never from the text of the ring-yl name
 (``rules.ring_substituents._bare_connective_ring_yl``).
 
 - (the Blue Book): "The prefix name 'anilino' is retained as the preferred
-  prefix for C6H5-NH- with full substitution allowed"; '4-chloroanilino' (:26153).
-- / the prefix table (:17796): 'phenoxy (preferred prefix) (full substitution;
-  see '; '2-(4-bromo-2-carboxyphenoxy)-5-fluorobenzoic acid (PIN)' (:6287).
-- (:7255): a simple prefix is enclosed "to separate locants"; one without a
+  prefix for C6H5-NH- with full substitution allowed"; '4-chloroanilino'.
+- / the prefix table: 'phenoxy (preferred prefix) (full substitution;
+  see)'; '2-(4-bromo-2-carboxyphenoxy)-5-fluorobenzoic acid (PIN)'.
+- a simple prefix is enclosed "to separate locants"; one without a
   locant is cited bare ('phenylsulfanyl').
 """
 import pytest
@@ -155,7 +155,7 @@ def test_the_whole_name_keeps_its_pin(connective, expected):
     # the NH of a diarylamine is the amine suffix (the principal group), not an 'anilino'
     # prefix of a nitrobenzene parent; (the Blue Book) and the aniline
     # parent of '4-chloro-N-(4-methylphenyl)aniline'. 'isothiocyanato...nitrophenyl' is
-    # also first in the alphanumerical order of (:22234)
+    # also first in the alphanumerical order of
     ("O=[N+]([O-])c1ccc(Nc2ccc(N=C=S)cc2)cc1", "4-isothiocyanato-N-(4-nitrophenyl)aniline"),
     ("Clc1ccc(Nc2ccc(C)cc2)cc1", "N-(4-chlorophenyl)-4-methylaniline"),
     ("COc1ccc(Nc2ccc([N+](=O)[O-])cc2)cc1", "4-methoxy-N-(4-nitrophenyl)aniline"),

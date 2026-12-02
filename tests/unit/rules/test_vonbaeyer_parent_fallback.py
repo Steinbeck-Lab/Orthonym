@@ -260,7 +260,7 @@ def test_a_parent_hydride_that_denotes_a_different_molecule_is_suppressed(
 # as expected. Re-checked rather than trusted (a project rule).
 ASSEMBLY_POSITIVES = [
     # (three rows left this list: a fused ring system with a ring heteroatom has its fusion name,
-    #, the Blue Book; pinned in test_n5b2_hetero_routing.py:
+    # the Blue Book; pinned in test_n5b2_hetero_routing.py:
     # '(3S)-3-benzyl-4-methyl-3,4-dihydro-1H-1,4-benzodiazepine-2,5-dione',
     # '(3R,3aS,9aS,9bS)-3,6,9-trimethyl-3,3a,4,5,9a,9b-hexahydroazuleno[4,5-b]furan-2,7-dione',
     # '6,7-dichloro-3-hydroxy-1,5-dihydroimidazo[2,1-b]quinazolin-2(3H)-one')
@@ -274,17 +274,17 @@ ASSEMBLY_POSITIVES = [
     # fused name (naphthalene + methano bridge); it used to be '(1R,3R,4R,7S,8S)-4-
     # (hydroxymethyl)-1,7,8-trimethyltricyclo[5.4.0.0^3,8]undecan-4-ol'.
     # (the Blue Book), seniority "fused ring systems > bridged fused systems >
-    # non-fused bridged systems" (:23843), example:23875/:23883 "the bridged fused ring
+    # non-fused bridged systems", example "the bridged fused ring
     # name is preferred to the von Baeyer name". This test's own InChIKey assertion is the
     # OPSIN full-key round trip of the new name (an InChIKey).
     ("C[C@@]12CCC[C@@]3(C)[C@@H](C1)[C@@](O)(CO)CC[C@@]23C",
      "(1R,2R,4aS,5R,8aS)-2-(hydroxymethyl)-4a,5,8a-trimethyldecahydro-1,5-"
      "methanonaphthalen-2-ol"),
-    # quick-wins F-Q1: '0^2,6' before '0^5,9', the Blue Book), the
-    # oxygen follows the fixed numbering,:9765); was
+    # quick-wins F-Q1: '0^2,6' before '0^5,9' (the Blue Book), the
+    # oxygen follows the fixed numbering; was
     # '(5S,6R,9S,10S)-2,6,11-trimethyl-7,13-dioxo-8-oxatricyclo[8.3.0.0^5,9]trideca-1,11-diene'
     # (the bicyclo[5.3.0]decane-1,5-diol row left this list: an all-carbon fused system has its
-    # fusion name,, the Blue Book; pinned in test_n5b_fused_routing.py)
+    # fusion name, the Blue Book; pinned in test_n5b_fused_routing.py)
     # (a row with a ring of eight or more members left this list: named by fusion nomenclature, DT4-B, pinned
     # in test_fused_large_ring_pin.py)
     # The row that stood here, a 2,8-dioxabicyclo[4.3.0]nonane (the (1Z)-3,5-dimethylhept-1-en-1-yl
@@ -295,28 +295,28 @@ ASSEMBLY_POSITIVES = [
     # descriptor), so its own enclosure escalates to brackets -- '11-[(1E,...)-...-yl]', not the
     # doubled-parens '11-((1E,...)-...-yl)'. By (the Blue Book, "The name of a prefix for a
     # substituent is considered to begin with the first letter of its complete name", under
-    # ALPHANUMERICAL ORDER,:3436) the compound substituent is alphabetized at the first letter of
+    # ALPHANUMERICAL ORDER) the compound substituent is alphabetized at the first letter of
     # its COMPLETE name -- 'd' (dihydroxy...), which follows 'a'(cetyl) and precedes 'm'(ethyl) and
-    # 'o'(xo). The BB gives this verbatim: '7-(2,4-dimethylpentyl)-5-ethyltridecane (PIN)' (:3491,
-    # "'dimethylpentyl' begins with 'd'") and '7-(1,2-difluorobutyl)-5-ethyltridecane (PIN)' (:3483).
+    # 'o'(xo). The BB gives this verbatim: '7-(2,4-dimethylpentyl)-5-ethyltridecane (PIN)' (
+    # "'dimethylpentyl' begins with 'd'") and '7-(1,2-difluorobutyl)-5-ethyltridecane (PIN)'.
     # An azaphilone (a 5,12-dioxatricyclo[7.4.0.0^2,6]trideca-1(13),8,10-triene) found by scanning a dev split
     # for rows this tier emits, identical at 0c529ca8d and after the LO fix round: no fusion builder
     # names it at either tree, this site emits it with the von Baeyer basis, OPSIN full-key exact.
     ("CC[C@H](C)[C@@H](O)[C@](C)(O)/C=C/C1=CC2=CC(=O)[C@]3(C)OC(=O)[C@@H](C(C)=O)[C@@H]3C2=CO1",
      "(2R,3R,6R)-3-acetyl-11-[(1E,3R,4R,5S)-3,4-dihydroxy-3,5-dimethylhept-1-en-1-yl]-6-methyl-"
      "4,7-dioxo-5,12-dioxatricyclo[7.4.0.0^2,6]trideca-1(13),8,10-triene"),
-    # quick-wins F-Q1: '0^4,9' before '0^10,15',:9685); was '(7R)-7-benzyl-
+    # quick-wins F-Q1: '0^4,9' before '0^10,15'; was '(7R)-7-benzyl-
     # 5-ethyl-3,6,9,17-tetraoxo-8-oxa-2,5,16-triazatricyclo[16.4.0.0^10,15]docosa-...'
     # (a row with a ring of eight or more members left this list: named by fusion nomenclature, DT4-B, pinned
     # in test_fused_large_ring_pin.py)
     # A bridged tetracyclic oxirane/ether cage (4,8,11-trioxatetracyclo[7.4.1.0^3,5.0^6,14]tetradecane),
     # which no fusion builder names at either tree. The compound prefix
-    # '[(S)-1,3-bis(methylsulfanyl)propyl]' is enclosed in brackets, its descriptor and its own
-    # 'bis(methylsulfanyl)' carry parentheses) and alphabetized at 'b',:3477): before
+    # '[(S)-1,3-bis(methylsulfanyl)propyl]' is enclosed in brackets (its descriptor and its own
+    # 'bis(methylsulfanyl)' carry parentheses) and alphabetized at 'b': before
     # 'methyl' and 'prop-2-yn-1-yl'. Found by scanning pubchem_2000 for rows this tier emits; identical
     # at 0c529ca8d and after the LO fix round; OPSIN full-key exact. The row had two acetates, '[(S)-1,3-bis(acetyloxy)
     # propyl]'; lane/l17 item 10 names that molecule as the ester it is, '(1S)-3-(acetyloxy)-1-[...tetradecan-10-yl]propyl
-    # acetate',:31663: esters are named by functional class;,:18158: class 9), so the
+    # acetate' (: esters are named by functional class;: class 9), so the
     # acetates became the sulfides that carry the same compound prefix ('bis(...)' at 'b', its descriptor, its brackets)
     # and the ring is as before (the C-10 descriptor is 'S' with sulfur: CIP priorities).
     ("C[C@@H]1CO[C@]([C@H]2[C@@H]3[C@@H]1C[C@H]4[C@@]([C@@H]3[C@H](O2)CC#C)(O4)C)(C)[C@H](CCSC)SC",
@@ -370,14 +370,14 @@ def test_the_row_that_left_the_list_is_named_by_fusion_at_both_tiers(tier, opsin
 
     Governing text. "Five-membered ring requirement" (the Blue Book): "Fusion
     nomenclature gives preferred IUPAC names only to compounds having at least two rings of at least
-    five or more members" (:23710); the furan and pyran rings qualify.
-     "Lactones" (:32084): lactones are named "as heterocyclic pseudoketones by adding the
-    suffix 'one'... to the name of the heterocyclic parent hydride", and "Method (1) gives preferred
-    IUPAC names" (:32092). The ring system 'furo[3,4-b]pyran' is the fused parent of the book's
-    '2H-3,5-(epoxymethano)furo[3,4-b]pyran (PIN)' (:14207, "Polyvalent and composite
+    five or more members"; the furan and pyran rings qualify.
+    "Lactones": lactones are named "as heterocyclic pseudoketones by adding the
+    suffix 'one' ... to the name of the heterocyclic parent hydride", and "Method (1) gives preferred
+    IUPAC names". The ring system 'furo[3,4-b]pyran' is the fused parent of the book's
+    '2H-3,5-(epoxymethano)furo[3,4-b]pyran (PIN)' ("Polyvalent and composite
     bridges"). The hydro prefix carries no locants because the ring is fully saturated:
-     "Cyclic anhydrides" gives '1,3-dioxooctahydro-2-benzofuran-4,5-dicarboxylic acid (PIN)'
-    (:32502), a fully hydrogenated fused ring whose substituents sit on hydro positions and whose
+    "Cyclic anhydrides" gives '1,3-dioxooctahydro-2-benzofuran-4,5-dicarboxylic acid (PIN)'
+    , a fully hydrogenated fused ring whose substituents sit on hydro positions and whose
     'octahydro' has no locants. (The book has no example of this exact ring system, so the spelling of
     this name rests on that precedent and on the OPSIN read-back.)"""
     from orthonym.assembly.general_engine import TERMINAL_RING_ASSEMBLY_SITE
@@ -482,7 +482,7 @@ def test_an_assembled_name_of_the_wrong_constitution_never_ships(
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,_expected", ASSEMBLY_POSITIVES)
 def test_a_suffix_free_name_is_T4_only(smiles, _expected, opsin_gate):
-    """ (`the Blue Book`, "Seniority order of classes"): *"If
+    """(`the Blue Book`, "Seniority order of classes"): *"If
     characteristic groups other than those given in Table 5.1 are present, one
     (and only one) kind must be cited as suffix (the principal characteristic
     group) for classes other than radicals"*.
@@ -587,10 +587,10 @@ ACETATE_ROW = (
 @pytest.mark.opsin_gate
 def test_the_acetate_row_is_named_as_the_ester_it_is_and_labelled_below_the_pin(opsin_gate):
     """The molecule is an ester of a diol: "All preferred IUPAC names for esters are named by functional class
-    nomenclature" (the Blue Book) and (:18158, class 9), so the name cites the acetates as an ester
+    nomenclature" (the Blue Book) and (class 9), so the name cites the acetates as an ester
     and not as the 'bis(acetyloxy)' prefix of the ring (which is what ASSEMBLY_POSITIVES held for this input). The name is
     the monoester with the second acetate as an 'acetyloxy' prefix, which reads back to the molecule. The preferred name
-    is the one of the diacetate of the diol, '1-[...]propane-1,3-diyl diacetate' (the polyester of one acid,,
+    is the one of the diacetate of the diol, '1-[...]propane-1,3-diyl diacetate' (the polyester of one acid),
     which the decomposition does not build for an alcohol component with a bridged ring; the name built is therefore
     labelled below the PIN (systematic_verified) and the PIN tier gives no name."""
     smiles, expected = ACETATE_ROW

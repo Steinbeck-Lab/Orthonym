@@ -14,7 +14,7 @@ pytestmark = pytest.mark.opsin_gate
 
 # Names based on suffixes (the Blue Book): "The suffix 'carbaldehyde' is used
 # when the -CHO group is attached to a carbon atom of a ring or ring system, or to a heteroatom";
-# the chalcogen analogue -CHS takes 'carbothialdehyde', Table 6.4,:35036).
+# the chalcogen analogue -CHS takes 'carbothialdehyde' (Table 6.4).
 FORMYL_ON_RING_HETEROATOM = [
     ("O=CN1CC1", "aziridine-1-carbaldehyde"),
     ("O=CN1CCC1", "azetidine-1-carbaldehyde"),
@@ -32,8 +32,8 @@ def test_formyl_group_on_a_ring_heteroatom_is_a_carbaldehyde(smiles, pin):
 
 
 # (the Blue Book): "The carboxy group can be attached to any atom, carbon or
-# heteroatom, of any parent hydride"; (:29886) 'pyrrolidine-1-carboxylic acid (PIN)';
-# the chalcogen analogues are named with the suffixes and the parent hydride,:30270).
+# heteroatom, of any parent hydride"; 'pyrrolidine-1-carboxylic acid (PIN)';
+# the chalcogen analogues are named with the suffixes and the parent hydride.
 CARBOXY_ON_RING_HETEROATOM = [
     ("C1CN1C(=O)SC2=CC=CC=C2", "S-phenyl aziridine-1-carbothioate"),
     ("O=C(SC)N1CC1", "S-methyl aziridine-1-carbothioate"),
@@ -58,7 +58,7 @@ NO_RING_PARENT_NAME = [
 
 @pytest.mark.parametrize("smiles,name", NO_RING_PARENT_NAME)
 def test_a_name_that_is_not_the_pin_is_not_shipped_as_one(smiles, name):
-    # (the Blue Book) and (:29876), quoted above
+    # (the Blue Book) and, quoted above
     wide = name_row(smiles, tier="best-effort")
     assert wide["name"] == name and wide["tier"] == "systematic_verified", wide
     assert name_row(smiles, tier="pin")["tier"] == "abstain"
@@ -83,7 +83,7 @@ def test_second_prefix_on_a_mononuclear_parent_is_enclosed(smiles, pin):
     assert (row["name"], row["tier"]) == (pin, "pin_verified"), row
 
 
-# Parentheses (the Blue Book) and (:7444): the marks go round the whole
+# Parentheses (the Blue Book) and: the marks go round the whole
 # compound prefix; one that opens with marks of its own takes the next mark in the nesting order
 @pytest.mark.parametrize("smiles,pin", [
     ("OCC1CC1CN1CC1", "{2-[(aziridin-1-yl)methyl]cyclopropyl}methanol"),

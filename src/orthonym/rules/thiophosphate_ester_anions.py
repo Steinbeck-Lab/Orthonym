@@ -1,28 +1,28 @@
 """The anion of an ester of a phosphorothioic acid: 'O-(2,5-dioctylphenyl) phosphorodithioate'.
 
- "Acid esters of organic acids" (the Blue Book): "Preferred IUPAC names of acid esters of inorganic acids
-as discussed in are formed by the method of 'hydrogen salts'" ('phenyl hydrogen phosphate (PIN)',:41005); the anion
+"Acid esters of organic acids" (the Blue Book): "Preferred IUPAC names of acid esters of inorganic acids
+as discussed in are formed by the method of 'hydrogen salts'" ('phenyl hydrogen phosphate (PIN)'); the anion
 of such an ester is the name of the ester without 'hydrogen' ('phenyl phosphate'), which the producer of the phosphate ester
 anions (``acid_ester_anion.name_acid_ester_anion``) builds for the oxygen acid. The same anion of a thio acid has an 'S-' for an
 'O-' or more ('phosphorothioate', 'phosphorodithioate'), the thio acids being named by the functional replacement of
-"Mononuclear noncarbon oxoacids modified by functional replacement nomenclature" (:35592; 'diethylphosphinodithioic acid (PIN)',
-:35606), and no producer built it: the thio acid ester is named by the replacement ladders as
+"Mononuclear noncarbon oxoacids modified by functional replacement nomenclature" ('diethylphosphinodithioic acid (PIN)',
+), and no producer built it: the thio acid ester is named by the replacement ladders as
 '[(1-oxo-1-sulfanyl-2-thia-1-phosphaethoxy)]benzene' where it is named at all.
 
 The centre is one phosphorus atom, neutral or the cation of a semipolar pair (``P+-O-`` is the drawing of ``P=O``), with
 one or two ester oxygens on carbon groups and every other neighbour a terminal chalcogen: an oxo or thioxo group, or an anionic
 O- or S-. The groups are named by the substituent-prefix namer and cited as the words of an ester, each with the locant ``O``
-of the oxygen it stands on, in alphanumerical order, ``alpha_sort_key_total``), 'O,O-di'/'O,O-bis' for two of one; the
+of the oxygen it stands on, in alphanumerical order (``alpha_sort_key_total``), 'O,O-di'/'O,O-bis' for two of one; the
 name ends in 'phosphorothioate', 'phosphorodithioate' or 'phosphorotrithioate' for the number of sulfur atoms.
 
 The locant is essential, not decoration. An ester of a thio acid has two constitutions, the ester on an oxygen or on a
 sulfur ('O-phenyl phosphorodithioate' is PhO-P, 'S-phenyl phosphorodithioate' is PhS-P, and OPSIN 2.9.0 reads the second as
 ``[O-]P([O-])(=S)Sc1ccccc1``); a bare 'phenyl phosphorodithioate' reads back only by OPSIN's default of the oxygen, so a name
-without the locant leaves the structure to a reader's default, which "Citation of locants" (:2867, sentence:2869)
-forbids where a locant is essential. The Blue Book writes it so: (:46016) 'sodium (R)-(O-methyl O-phenyl
+without the locant leaves the structure to a reader's default, which "Citation of locants" (sentence)
+forbids where a locant is essential. The Blue Book writes it so: 'sodium (R)-(O-methyl O-phenyl
 phosphorothioate) (PIN)' and 'sodium (R)-(O-propan-2-yl methylphosphonothioate) (PIN)' (the alternative 'O-(1-methylethyl)'
-shows a compound word enclosed after its locant), and "Esters of mononuclear noncarbon oxoacids" (:35916)
-'S-ethyl O-methyl phenylphosphonothioate (PIN)' (:35954).
+shows a compound word enclosed after its locant), and "Esters of mononuclear noncarbon oxoacids"
+'S-ethyl O-methyl phenylphosphonothioate (PIN)'.
 
 The label stays below PIN. The book's PIN names are those of a SALT of the diester anion (sodium (R)-(O-methyl O-phenyl
 phosphorothioate)); it states no PIN for the free anion, none for the monoester, none for a dithioate, and the anion drawn
@@ -90,7 +90,7 @@ def thiophosphate_ester_anion(mol, style: str = 'pin') -> str:
         if not prefix:
             return ''
         words.append(prefix)
-    # (:46016) 'O-methyl O-phenyl phosphorothioate': each word is cited with the locant O of its oxygen, in
+    # 'O-methyl O-phenyl phosphorothioate': each word is cited with the locant O of its oxygen, in
     # order; the two words of one name are 'O,O-di...'. A compound word is enclosed after its locant ('O-(propan-2-yl)').
     words.sort(key=alpha_sort_key_total)
     if len(words) == 2 and words[0] == words[1]:

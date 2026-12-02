@@ -10,7 +10,7 @@ the BARE fused substituent (`naphthalen-2-yl`) already names.
 
 Piece 2 reuses the fused-ring PARENT numbering (`compute_fused_numbering` +
 `_ring_system_automorphisms`) and selects the symmetry-equivalent numbering that
-gives the FREE VALENCE the lowest locant free-valence priority),
+gives the FREE VALENCE the lowest locant (free-valence priority),
 then reads each decoration's locant off that same one numbering.
 
 Target verified by OPSIN round-trip (`a temp dir/piece2_spy_verify.py`):
@@ -60,15 +60,15 @@ def _names_at_every_ring_attachment(smiles, allow_mancude=True):
 
 def test_decorated_fused_naphthalene_substituent_now_names():
     """6-methoxynaphthalene as a ring-substituent -> 6-methoxynaphthalen-2-yl
-    (free valence at 2 by; the methoxy then takes 6)."""
+    (free valence at 2 by the methoxy then takes 6)."""
     got = _names_at_every_ring_attachment("COc1ccc2ccccc2c1")
     assert "6-methoxynaphthalen-2-yl" in got, got
 
 
 def test_the_pin_tier_names_the_fused_substituent_with_the_fusion_builder():
     """With the best-effort flag OFF the fused decorated ring-substituent used to decline; the PIN
-    tier's own builder (``bridged_fused_pin.build_fused_decorated_substituent``, DT4 F2b;,
-     now names it in the substituent cascade (Tier 4.4), the same names as Piece 2."""
+    tier's own builder (``bridged_fused_pin.build_fused_decorated_substituent``, DT4 F2b;
+    ) now names it in the substituent cascade (Tier 4.4), the same names as Piece 2."""
     got_pin = _names_at_every_ring_attachment("COc1ccc2ccccc2c1",
                                               allow_mancude=False)
     assert "6-methoxynaphthalen-2-yl" in got_pin, got_pin

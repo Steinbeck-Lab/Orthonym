@@ -1,16 +1,16 @@
 """DT4 F1 task 1: a bare =O, =S or =NH on a ring atom of a fused ring system takes the prefix 'oxo',
 'sulfanylidene' or 'imino' (``polycyclics.ring_ylidene_prefix``, used by ``bridged_fused_pin._assemble`` and
-``_prefix_groups``), so the fused parent is named when its principal group is an acid, an aldehyde, an alcohol,...
+``_prefix_groups``), so the fused parent is named when its principal group is an acid, an aldehyde, an alcohol, ...
 
-Governing text (the Blue Book): "Ketones" (:29454) the prefix 'oxo' denotes a carbonyl group when a
-group of higher seniority takes the suffix, '9,10-dioxo-9,10-dihydroanthracene-2-carboxylic acid (PIN)' (:29471);
- "Prefix nomenclature" (:24862) "After the introduction of indicated and 'added indicated hydrogen' atoms,
+Governing text (the Blue Book): "Ketones" the prefix 'oxo' denotes a carbonyl group when a
+group of higher seniority takes the suffix, '9,10-dioxo-9,10-dihydroanthracene-2-carboxylic acid (PIN)';
+"Prefix nomenclature" "After the introduction of indicated and 'added indicated hydrogen' atoms,
 all substituent groups not expressed as suffixes are cited as prefixes" ('4-iminonaphthalen-1(4H)-one (PIN)'
-:24870); (:29504) 'sulfanylidene' for =S ('3-amino-2-sulfanylidene-1,3-thiazolidin-4-one (PIN)':26312);
- (:26540) "The prefix 'imino' for =NH is used in presence of characteristic groups having seniority
+); 'sulfanylidene' for =S ('3-amino-2-sulfanylidene-1,3-thiazolidin-4-one (PIN)');
+"The prefix 'imino' for =NH is used in presence of characteristic groups having seniority
 over imines"; the
-indicated hydrogen takes the lowest locant ('2,2-dimethyl-1,3-dioxo-2,3-dihydro-1H-isoindol-2-ium (PIN)':41447),
-then the hydro prefixes:16872, detachable but not alphabetized), then the detachable prefixes.
+indicated hydrogen takes the lowest locant ('2,2-dimethyl-1,3-dioxo-2,3-dihydro-1H-isoindol-2-ium (PIN)'),
+then the hydro prefixes (detachable but not alphabetized), then the detachable prefixes.
 
 Every expected name below was checked atom by atom against the input's numbering (the comments give the
 locant of each substituent) and read back by OPSIN 2.9.0 to the input's full standard InChIKey outside the
@@ -66,10 +66,10 @@ def test_the_row_is_a_verified_pin(smiles, name):
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,name", [
     # the book's PIN rows with an oxo or imino prefix on a ring: named before this task, they must not move
-    ("O=C1c2ccccc2C(=O)c2cc(C(=O)O)ccc12", "9,10-dioxo-9,10-dihydroanthracene-2-carboxylic acid"),   #:29471
-    ("N=C1C=CC(=O)c2ccccc12", "4-iminonaphthalen-1(4H)-one"),                                        #:24870
+    ("O=C1c2ccccc2C(=O)c2cc(C(=O)O)ccc12", "9,10-dioxo-9,10-dihydroanthracene-2-carboxylic acid"),   #
+    ("N=C1C=CC(=O)c2ccccc12", "4-iminonaphthalen-1(4H)-one"),                                        #
     ("O=C(O)c1cccc2ccc(N3C(=O)c4ccccc4C3=O)cc12",
-     "7-(1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl)naphthalene-1-carboxylic acid"),                      #:33879
+     "7-(1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl)naphthalene-1-carboxylic acid"),                      #
     ("O=C1NC(=O)c2cc(C(=O)O)ccc12", "1,3-dioxo-2,3-dihydro-1H-isoindole-5-carboxylic acid"),
 ])
 def test_the_protected_rows_do_not_move(smiles, name):

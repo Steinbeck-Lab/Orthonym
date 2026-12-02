@@ -1,9 +1,9 @@
 """Boronic acids: the parent when no senior acid is present, the prefix 'borono' otherwise, with the enclosing marks of
 their nesting level.
 
- "Seniority order for classes" (the Blue Book): acids (class 7) are senior to amides (11) and esters (9);
- (:18318) lists "boronic acid BH(OH)2" in class 7c (:18350). (:36341): "The name borono, for -B(OH)2,
-is retained and is the preselected name" (not 'dihydroxyboranyl'). (:7446): nesting order {}.
+"Seniority order for classes" (the Blue Book): acids (class 7) are senior to amides (11) and esters (9);
+lists "boronic acid BH(OH)2" in class 7c.: "The name borono, for -B(OH)2,
+is retained and is the preselected name" (not 'dihydroxyboranyl'). (): nesting order {[( )]}.
 """
 import pytest
 

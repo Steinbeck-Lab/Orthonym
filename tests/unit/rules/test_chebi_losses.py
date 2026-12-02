@@ -11,17 +11,17 @@ Classes (causing commit -> fix):
   A multiplicative acid anion partial salts: the parent-suffix
      site count reads a multiplicative '...tetraacetate' as four sites.
   B a parent stereo block beside a substituent's own block.
-  C a salt cation whose ordinary name puts the '-ium' on the wrong nitrogen
+  C  a salt cation whose ordinary name puts the '-ium' on the wrong nitrogen
      (bfbf949fe refuses it): the per-component check now sees the protonation
      site, so the best-effort cation name with the charge on the right N ships.
      The old names are wrong molecules and must never come back.
   D the substitutive peptide-acid retry ran for every acyl branch
      and without a memo: the calcein-type potassium salts spent the analysis
      budget, and the giant peptides hung (the NATIVE_HANG rows).
-  E a chain '-ylidene' double bond gets its E/Z with the chain locant
-      (1)(a)); the oxa/aza floor name that carried it was
+  E  a chain '-ylidene' double bond gets its E/Z with the chain locant
+     ((a)); the oxa/aza floor name that carried it was
      replaced by candidates without it.
-  F a diphosphoric-acid monoester is '<R> trihydrogen diphosphate'
+  F  a diphosphoric-acid monoester is '<R> trihydrogen diphosphate'
      ; 16f45443a rightly removed the '<R> diphosphoric acid' glue.
 """
 import pytest
@@ -40,14 +40,14 @@ def _be(smiles):
 
 
 # --------------------------------------------------------------------------
-# A multiplicative acid anions,
+# A multiplicative acid anions
 #
 # The oxydiacetate row is the method (1) name since ``acid_salt_anions.name_acetate_acid_salt_anion``.
 # "Acid salts of polybasic organic acids are named in two ways" (the Blue Book): "(1) by substitutive nomenclature in
-# which the free acid is cited as a prefix to the name of the anion" (:31593); "(2) in the same way as the neutral salts,
-# the remaining acid hydrogen atom(s) being indicated by the word 'hydrogen'... inserted as a separate word between the
-# name(s) of the cation(s) and the name of the anion" (:31594); "Method (1) generates preferred IUPAC names, except when the
-# structure of the acid salt is unknown" (:31596). The salt cites no 'hydrogen' beside the 'carboxy' prefix
+# which the free acid is cited as a prefix to the name of the anion"; "(2) in the same way as the neutral salts,
+# the remaining acid hydrogen atom(s) being indicated by the word 'hydrogen' ... inserted as a separate word between the
+# name(s) of the cation(s) and the name of the anion"; "Method (1) generates preferred IUPAC names, except when the
+# structure of the acid salt is unknown". The salt cites no 'hydrogen' beside the 'carboxy' prefix
 # (``salts._ACID_H_IN_WORD_RE``). The old value, method (2) 'sodium hydrogen 2,2'-oxydiacetate', fails the name
 # assertion below; both read back to one key. The EDTA rows keep method (2): their anion has no single-anion parent.
 # --------------------------------------------------------------------------
@@ -101,14 +101,14 @@ def test_parent_block_beside_substituent_block():
     res = _be(MACROLIDE_92850)
     name = res["name"]
     # the parent's block, then 'pentadecahydroxy' (key 'hydroxy', the Blue Book leaves every multiplying
-    # prefix out) before the compound prefix '5-{(1E,3E)-8-[5-hydroxy-2-...': 'hydroxy' sorts first)
+    # prefix out) before the compound prefix '5-{(1E,3E)-8-[5-hydroxy-2-...' ('hydroxy' sorts first)
     assert name.startswith("(21E,23Z,25E,33Z,35Z,50Z,52Z)-1,7,9,17,19,27,31,37,39,41,45,47,49,55,59-pentadecahydroxy-5-"
                            "{(1E,3E)-8-"), name
     assert_full_rt(name, MACROLIDE_92850)
 
 
 # --------------------------------------------------------------------------
-# C salt cations: the '-ium' on the nitrogen that carries the charge
+# C  salt cations: the '-ium' on the nitrogen that carries the charge
 # --------------------------------------------------------------------------
 
 # (ChEBI SMILES, the paper's name: '-ium' on the WRONG nitrogen)
@@ -151,7 +151,7 @@ def test_salt_cation_named_on_the_charged_nitrogen(smiles, old):
 
 
 # --------------------------------------------------------------------------
-# D the substitutive peptide-acid retry: gated on a peptide name, memoised
+# D  the substitutive peptide-acid retry: gated on a peptide name, memoised
 # --------------------------------------------------------------------------
 
 CALCEIN_K5 = ("O=C([O-])COc1cc(NC(=O)c2ccc3c(c2)C(=O)OC32c3cc(Cl)c([O-])cc3Oc3cc([O-])"
@@ -179,7 +179,7 @@ def _count_retries(monkeypatch):
 def test_potassium_salt_names_without_peptide_retries(monkeypatch):
     calls = _count_retries(monkeypatch)
     res = _be(CALCEIN_K5)
-    # roadmap N5c (name-quality lane L2): the amide chain is cut at its N,
+    # roadmap N5c (name-quality lane L2): the amide chain is cut at its N (
     # the Blue Book), so the 5-substituent now sorts before 'dioxido'
     assert res["name"].startswith(
         "pentapotassium 2',7'-dichloro-5-[({4-[di(2-oxido-2-oxoethyl)amino]-3-"
@@ -208,7 +208,7 @@ def test_tripeptide_keeps_its_substitutive_pin():
 
 
 # --------------------------------------------------------------------------
-# E a chain '-ylidene' double bond carries its E/Z (1)(a))
+# E a chain '-ylidene' double bond carries its E/Z ((a))
 # --------------------------------------------------------------------------
 
 YLIDENE_ROWS = [
@@ -277,13 +277,13 @@ def test_phosphodiester_assembler_polyphosphate_words():
 
 
 # --------------------------------------------------------------------------
-# D4 a peptide memo hit replayed the COLD budget cost (TRIAGE 'ChEBI losses
-# part 2'): the two peptide replay-memos (869d8abf1, eb25cbf71) charged each
-# hit the analysis calls of the first, cold computation, while the unmemoised
-# repeat it stands for runs warm (145 analysis calls cold, then 0, 0, 0 for
-# the whole-molecule attempt of ChEBI row 3). The 500-call budget ran out,
-# PerfBudgetExceeded unwound past the retained-name fallback, and the giant
-# peptides abstained. A hit now charges no budget.
+# D4  a peptide memo hit replayed the COLD budget cost (TRIAGE 'ChEBI losses
+#     part 2'): the two peptide replay-memos (869d8abf1, eb25cbf71) charged each
+#     hit the analysis calls of the first, cold computation, while the unmemoised
+#     repeat it stands for runs warm (145 analysis calls cold, then 0, 0, 0 for
+#     the whole-molecule attempt of ChEBI row 3). The 500-call budget ran out,
+#     PerfBudgetExceeded unwound past the retained-name fallback, and the giant
+#     peptides abstained. A hit now charges no budget.
 # --------------------------------------------------------------------------
 
 GIANT_PEPTIDES = [
@@ -337,7 +337,7 @@ GIANT_PEPTIDES = [
 
 # PB lane S (2026-10-16, change-asserted-value): these four names were the retained peptide names
 # ('alanylarginylglycyl...', systematic_verified) and the test asserted 'not a PIN'. The substitutive
-# name now builds (prefix_claims: an atom is spelled once; method (1), the Blue Book-32998,
+# name now builds (prefix_claims: an atom is spelled once; method (1), the Blue Book,
 # 'Method (1) generates preferred IUPAC names'; decision A: the PIN of a peptide is its substitutive name), so
 # the row ships pin_verified. Each name is OPSIN 2.9.0 full-InChIKey exact (java run outside the engine,
 # 4/4) and the pre-fix tree fails these assertions (it names the retained form).
@@ -348,16 +348,16 @@ _MID = ("-15,18-bis(hydroxymethyl)-12,27-bis[(4-hydroxyphenyl)methyl]-1-imino-30
         "25,28,31,34-")
 _ARG24 = "[3-(carbamimidoylamino)propyl]"
 #: the skeletal replacement ('a') PINs of the giant peptides that start Ala-Arg: four or more amide nitrogens in one chain
-#: under the acid, the Blue Book; user decision 2026-11-22, over. The principal
-#: chain runs through the Arg side chain (its N beside the C=NH is a chain atom,:23409), as many
-#: heteroatoms as the backbone and one atom longer,:20916). Each reads back to the full InChIKey.
+#: under the acid (the Blue Book; user decision 2026-11-22, over). The principal
+#: chain runs through the Arg side chain (its N beside the C=NH is a chain atom), as many
+#: heteroatoms as the backbone and one atom longer. Each reads back to the full InChIKey.
 _GIANT_A_NAMES = {
     0: _HEAD + "(butan-2-yl)" + _MID + "decaoxo-2,8,11,14,17,20,23,26,29,32,35-undecaazaheptatriacontan-37-oic acid",
     1: _HEAD + _ARG24 + _MID + "decaoxo-2,8,11,14,17,20,23,26,29,32,35-undecaazaheptatriacontan-37-oic acid",
     2: _HEAD + _ARG24 + _MID[:-1] + ",37-undecaoxo-2,8,11,14,17,20,23,26,29,32,35,38-dodecaazatetracontan-40-oic acid",
 }
 #: the Val-Arg 12-mer: its backbone and the chain through the Arg side chain tie (as many heteroatoms, as long), and the
-#: 'a' writer declines a tie, so the peptide name of a chain of retained residues stands below the PIN,:54698)
+#: 'a' writer declines a tie, so the peptide name of a chain of retained residues stands below the PIN
 _VAL_ARG_NAME = "valylarginylglycyltyrosylserylserylphenylalanylarginyltyrosyltryptophylphenylalanylphenylalanine"
 
 
@@ -406,14 +406,14 @@ def test_nested_memo_hit_without_budget_replay():
 
 
 # --------------------------------------------------------------------------
-# G ChEBI speed -- glycopeptide (TRIAGE 'ChEBI speed -- glycopeptide'). The T4
-# engine rung (t4_coverage._run_general_e1) certifies its result with
-# allow_charged=False, and E1 refuses every result for a molecule with a net
-# formal charge (G1 charge scope), so the engine run on a charged molecule was
-# always discarded. Since 9e74facde that run names every N-acyl substituent
-# through its acid, and the lipid II-type ChEBI glycopeptide (130 heavy atoms)
-# spent 139 of its 211 s in these discarded runs (NATIVE_HANG in the paper's
-# recipe). The rung now returns the same None without running the engine.
+# G  ChEBI speed -- glycopeptide (TRIAGE 'ChEBI speed -- glycopeptide'). The T4
+#    engine rung (t4_coverage._run_general_e1) certifies its result with
+#    allow_charged=False, and E1 refuses every result for a molecule with a net
+#    formal charge (G1 charge scope), so the engine run on a charged molecule was
+#    always discarded. Since 9e74facde that run names every N-acyl substituent
+#    through its acid, and the lipid II-type ChEBI glycopeptide (130 heavy atoms)
+#    spent 139 of its 211 s in these discarded runs (NATIVE_HANG in the paper's
+#    recipe). The rung now returns the same None without running the engine.
 # --------------------------------------------------------------------------
 
 def _classified_mol(smi):
@@ -545,7 +545,7 @@ def _rescue_spy(monkeypatch):
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles", CHARGED_GLYCOPEPTIDE_PIECES[2:], ids=["glcnac-pp-prenyl"])
 def test_t4_rescue_runs_once_per_fragment_and_context(monkeypatch, smiles):
-    # the peptide piece 'ac-ala-glu-lys-ala-ala' is named by the substitutive route of the strict path now,
+    # the peptide piece 'ac-ala-glu-lys-ala-ala' is named by the substitutive route of the strict path now (
     # the Blue Book, gives the peptide name no PIN), so no rescue is asked for it
     """Call-count guard (fails without the memo): fewer fresh rescues than asks,
     and the name is the one the unmemoised rescue gives."""

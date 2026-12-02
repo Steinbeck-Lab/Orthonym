@@ -3,14 +3,14 @@
 ``rules.multiplicative._acyclic_arm_parent_and_locant`` names a linear acyclic arm (a suffix group at one end, the bridge
 attachment at the other) as the unit of a multiplicative name: 'acetic acid', 'ethan-1-ol', 'ethan-1-amine' and, an acyl
 halide of the acid, 'acetyl chloride'. "Acyl halides from suffix acids" (the Blue Book): the acyl group of
-the acid "followed by the name(s) of the specific class(es)... each preceded by a multiplicative prefix, as needed"; the
-acid of the arm is the multiplicative PIN '2,2'-oxydiacetic acid',:5848), so its acyl halide is
+the acid "followed by the name(s) of the specific class(es) ... each preceded by a multiplicative prefix, as needed"; the
+acid of the arm is the multiplicative PIN '2,2'-oxydiacetic acid', so its acyl halide is
 '2,2'-oxydiacetyl dichloride' (``multiplied_class_word_units``), as the ring acid '4,4'-oxydibenzoic acid' gives
 '4,4'-oxydibenzoyl dichloride'.
 """
 from typing import Optional, Set, Tuple
 
-#: the halogens of an acyl halide and the class word of each, Table 6.3, the Blue Book)
+#: the halogens of an acyl halide and the class word of each (Table 6.3, the Blue Book)
 ACYL_HALIDE_WORDS = {"F": "fluoride", "Cl": "chloride", "Br": "bromide", "I": "iodide"}
 
 

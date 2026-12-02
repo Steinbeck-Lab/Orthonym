@@ -103,7 +103,7 @@ class TestVetoRejectsIncompleteEGeneralEngineWinner:
         assert verdict.complete is False
         # The veto must have fired: the incomplete-spine winner must NOT ship.
         assert name != _CAGE_MALFORMED_NAME
-        #... and the rescue is a real, RT-verified complete name, NOT a
+        # ... and the rescue is a real, RT-verified complete name, NOT a
         # sentinel abstain.
         assert not is_failure_name(name), (
             f"expected an RT-verified rescue, got abstain sentinel {name!r}")

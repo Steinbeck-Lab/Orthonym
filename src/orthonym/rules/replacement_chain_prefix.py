@@ -1,14 +1,14 @@
 """The skeletal replacement ('a') prefix of an acyclic chain substituent with four or more heterounits.
 
- (the Blue Book): "Skeletal replacement ('a') nomenclature rather than substitutive or multiplicative
+(the Blue Book): "Skeletal replacement ('a') nomenclature rather than substitutive or multiplicative
 names must be used to generate preferred IUPAC names for acyclic structures when four or more heterounits are present
-in a unbranched chain";: the numbering of such a parent hydride is fixed by its heteroatoms, and the free
+in a unbranched chain"; the numbering of such a parent hydride is fixed by its heteroatoms, and the free
 valence follows it: '2,5,8,11-tetraoxatridec-12-en-13-yl (preferred prefix) (not 3,6,9,12-tetraoxatridec-1-en-1-yl;
-the suffix '-yl' is added to the parent hydride name 2,5,8,11-tetraoxatridecane)' (:24543).
+the suffix '-yl' is added to the parent hydride name 2,5,8,11-tetraoxatridecane)'.
 
 Scope (fail closed): one unbranched saturated acyclic chain, carbon at both ends, whose other atoms are separate
 (never adjacent) neutral divalent O, S, Se or Te, at least four of them, the free valence on one of its carbons,
-which is bonded to a ring atom or a heteroatom (on an acyclic carbon the chain belongs to the parent,.
+which is bonded to a ring atom or a heteroatom (on an acyclic carbon the chain belongs to the parent).
 """
 from typing import List, Optional
 
@@ -96,8 +96,8 @@ def replacement_chain_prefix(mol, sub_atoms: List[int], attach_idx: int) -> Opti
 
 def _chain_beyond(mol, atoms, attach_idx: int) -> dict:
     """``{element: count}`` of the neutral divalent O, S, Se, Te atoms of the unbranched acyclic chain that goes on from
-    carbon ``attach_idx`` outside ``atoms`` (``-O-CH2-CH2-O-...``). The chain ends in carbon, the Blue Book
-    :23430), so heteroatoms after its last carbon, the oxygen bonded to a ring or a terminal -OH, are no unit of it; the
+    carbon ``attach_idx`` outside ``atoms`` (``-O-CH2-CH2-O-...``). The chain ends in carbon (the Blue Book
+    ), so heteroatoms after its last carbon, the oxygen bonded to a ring or a terminal -OH, are no unit of it; the
     walk ends at a ring, a branch or any other atom."""
     outer = [nb.GetIdx() for nb in mol.GetAtomWithIdx(attach_idx).GetNeighbors()
              if nb.GetIdx() not in atoms and nb.GetAtomicNum() > 1]
@@ -122,9 +122,9 @@ _SENIOR_ATOM = ('N', 'P', 'As', 'Sb', 'Bi', 'Si', 'Ge', 'Sn', 'Pb', 'B', 'Al', '
 
 def _parent_outranks_the_chain(mol, chain) -> bool:
     """True when the rest of ``mol`` is the parent before the chain: a principal characteristic group outside it
-    , or a ring that holds an atom at least as senior as the chain's most senior heteroatom
-    (:18917) "The senior parent structure, whether cyclic or acyclic, has the senior atom", a ring before a chain on a
-    tie,. Else the 'a' chain is the parent ('16-cyclohexyl-2,5,8,11,14-pentaoxahexadecane')."""
+    , or a ring that holds an atom at least as senior as the chain's most senior heteroatom (
+    "The senior parent structure, whether cyclic or acyclic, has the senior atom", a ring before a chain on a
+    tie). Else the 'a' chain is the parent ('16-cyclohexyl-2,5,8,11,14-pentaoxahexadecane')."""
     from ..perception.functional_groups import detect_functional_groups
     from .seniority import get_principal_group
     try:

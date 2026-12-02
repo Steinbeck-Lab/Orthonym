@@ -1,7 +1,7 @@
 """A carbamate ester on a benzene ring nitrogen as the prefix of a senior group (``n_acyl_amido._carbamate_amino_group``).
 
- "Esters cited as prefixes" (the Blue Book) names -CO-OR' 'alkoxycarbonyl'; the book concatenates
-'(benzyloxy)carbonyl (preferred prefix)' (:18116) and cites 'N2-(tert-butoxycarbonyl)-L-lysine' (:54417). The chain
+"Esters cited as prefixes" (the Blue Book) names -CO-OR' 'alkoxycarbonyl'; the book concatenates
+'(benzyloxy)carbonyl (preferred prefix)' and cites 'N2-(tert-butoxycarbonyl)-L-lysine'. The chain
 and heteroarene parents already named the group ('4-[(ethoxycarbonyl)amino]pyridine-3-carboxylic acid'); the benzene
 writer did not, so the PIN tier abstained and best-effort shipped the same name as pin_unverified.
 """
@@ -36,7 +36,7 @@ def test_neighbours_unchanged(smiles, expected):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    #: a decorated phenyl on oxygen is the substitutable 'phenoxy' (BB 17796), not '(2-methoxyphenyl)oxy'
+    # a decorated phenyl on oxygen is the substitutable 'phenoxy' (the Blue Book), not '(2-methoxyphenyl)oxy'
     ("COc1ccccc1OC(=O)NCCC(=O)O", "3-{[(2-methoxyphenoxy)carbonyl]amino}propanoic acid"),
     ("O=C(Oc1ccc(Cl)cc1)NCC(=O)O", "{[(4-chlorophenoxy)carbonyl]amino}acetic acid"),
     ("CC(C)Oc1ccccc1OC(=O)NCCC(=O)O", "3-[({2-[(propan-2-yl)oxy]phenoxy}carbonyl)amino]propanoic acid"),

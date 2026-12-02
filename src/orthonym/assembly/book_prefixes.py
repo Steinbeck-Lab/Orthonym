@@ -7,33 +7,33 @@ already named; they never read or rewrite an emitted name.
 
 Locants (roadmap N5f):
 
-* (a) (the Blue Book-2893, heading ' The locant '1' is
+* (the Blue Book, heading 'The locant '1' is
   omitted:'): "(a) in substituted mononuclear parent hydrides" -- a methyl group cites
   no locant on its prefixes ('chloromethyl', the Blue Book; '2-(hydroxymethyl)
-  benzene-1,4-diol (PIN)',:6802), and (:7272) encloses the second and
+  benzene-1,4-diol (PIN)'), and encloses the second and
   further substituents of a mononuclear parent ('chloro(methyl)silane (PIN)').
-* (:3007): "All locants are omitted in compounds or substituent groups in
-  which all substitutable positions are completely substituted or modified... in the
-  same way" ('1-chloro-2-(pentafluoroethyl)benzene (PIN)',:3023); "In case of partial
-  substitution or modification, all numerical prefixes must be indicated" (:3009).
-* (1) (:15813): "The atom with the free valence terminates a chain and always
+* "All locants are omitted in compounds or substituent groups in
+  which all substitutable positions are completely substituted or modified ... in the
+  same way" ('1-chloro-2-(pentafluoroethyl)benzene (PIN)'); "In case of partial
+  substitution or modification, all numerical prefixes must be indicated".
+* "The atom with the free valence terminates a chain and always
   has the locant '1', which is omitted from the name" -- 'ethyl', '2-chloroethyl', not
-  'ethan-1-yl'; 'methyl (preferred prefix) methanyl' (:15864).
+  'ethan-1-yl'; 'methyl (preferred prefix) methanyl'.
 
 Acyl groups (roadmap N5e):
 
-* (2) (:29451): "carbonyl groups in position 1 of a side chain, i.e., -CO-R, are
-  described by the appropriate acyl group name"; (3) (:29452) 'formyl'.
-* (:32922-:32928): -CO-NH2 on a ring, a heterogeneous chain or a
+* "carbonyl groups in position 1 of a side chain, i.e., -CO-R, are
+  described by the appropriate acyl group name"; (3) 'formyl'.
+* -CO-NH2 on a ring, a heterogeneous chain or a
   nonterminal carbon is 'carbamoyl', "substituted in the normal way"
-  ('3-(dimethylcarbamoyl)pentanedioic acid (PIN)',:32934); never 'amino... oxomethyl'.
-* (:30624): the acid suffix 'carboxylic acid' gives the acyl suffix
-  'carbonyl' ('pyrrolidine-1-carboxylic acid (PIN)',:29892 -> 'pyrrolidine-1-carbonyl').
-* (:31698): an ester group -CO-OR' cited as a prefix is 'alkoxycarbonyl'
-  ('3-(ethoxycarbonyl)phenoxy',:31813).
-* (:30446): 'benzoyl (preferred prefix) benzenecarbonyl oxo(phenyl)methyl'
+  ('3-(dimethylcarbamoyl)pentanedioic acid (PIN)'); never 'amino ... oxomethyl'.
+* the acid suffix 'carboxylic acid' gives the acyl suffix
+  'carbonyl' ('pyrrolidine-1-carboxylic acid (PIN)', -> 'pyrrolidine-1-carbonyl').
+* an ester group -CO-OR' cited as a prefix is 'alkoxycarbonyl'
+  ('3-(ethoxycarbonyl)phenoxy').
+* 'benzoyl (preferred prefix) benzenecarbonyl oxo(phenyl)methyl'
   -- the enclosed 'R(oxo)methyl' is the general spelling when no acyl name is built;
-   (:30851): a monovalent group concatenated with 'carbonyl',
+  : a monovalent group concatenated with 'carbonyl',
   '(azetidin-1-yl)carbonyl', when the acid name of a ring-N carbonyl is not built.
 """
 from __future__ import annotations
@@ -71,7 +71,7 @@ __all__ = [
 ]
 
 #: True (the default): the writers spell the book's form. A test (or a retry that
-#: wants the earlier spelling back) switches it off with ``mechanical_forms``. The
+#: wants the earlier spelling back) switches it off with ``mechanical_forms()``. The
 #: variable is ``assembly.memo.book_forms_var``, so every memo key of a naming path
 #: carries the switch (a value computed with one spelling is never served to the other).
 from .memo import book_forms_var as _BOOK_FORMS  # noqa: E402
@@ -95,7 +95,7 @@ def ring_forms_enabled() -> bool:
     return forms_enabled("ring")
 
 
-#: Set by ``watch_book_forms``: ``[False, set]``, set by ``note_book_form``.
+#: Set by ``watch_book_forms``: ``[False, set()]``, set by ``note_book_form``.
 _FIRED = contextvars.ContextVar("orthonym_book_forms_fired", default=None)
 
 
@@ -113,11 +113,11 @@ def note_book_form(kind: str = "other") -> None:
 
 @contextlib.contextmanager
 def watch_book_forms():
-    """``with watch_book_forms as fired:`` -- ``fired[0]`` is True after the block when
+    """``with watch_book_forms() as fired:`` -- ``fired[0]`` is True after the block when
     a writer inside it gave a book spelling, ``fired[1]`` is the set of the kinds of the
     spellings given ('ring', 'other'). The public naming calls use it to decide whether a
     molecule the book spellings left without a verified name is named again, the rungs of
-    ``retry_keeps(fired[1])`` first and ``mechanical_forms`` last
+    ``retry_keeps(fired[1])`` first and ``mechanical_forms()`` last
     (``namer.Orthonym.name`` / ``name_tiered``)."""
     box = [False, set()]
     token = _FIRED.set(box)
@@ -144,7 +144,7 @@ def mechanical_forms(keep_forms=()):
 @contextlib.contextmanager
 def book_forms_minus(drop_forms):
     """Inside the block every writer gives its book spelling EXCEPT the kinds named in
-    ``drop_forms`` ('chain', 'ps',...), which give their mechanical one (``forms_enabled``):
+    ``drop_forms`` ('chain', 'ps', ...), which give their mechanical one (``forms_enabled``):
     the rung that returns the spelling before one lane's kind while every other kind stays."""
     token = _DROPPED.set(frozenset(drop_forms))
     try:
@@ -213,7 +213,7 @@ METHYL_HEADS = {0: "methane", 1: "methyl", 2: "methylidene", 3: "methylidyne"}
 def methyl_group_name(branch_names: Sequence[str], bond_order: int = 1) -> Optional[str]:
     """'trifluoromethyl', '(4-chlorophenyl)methyl', 'chlorodi(fluoro)methyl',
     'hydroxy(phenyl)methyl', 'trichloromethane' (``bond_order`` 0) -- a one-carbon
-    parent with its prefixes, no locants (a)), the second and further
+    parent with its prefixes, no locants, the second and further
     prefixes enclosed. ``branch_names`` holds one bare prefix name per
     substituent (a name repeated k times is cited once with its multiplier). ``None``
     when a name has no multiplier or marks the shared assembler accepts."""
@@ -231,8 +231,8 @@ def methyl_group_name(branch_names: Sequence[str], bond_order: int = 1) -> Optio
 
 
 #: (the Blue Book 'The following retained names are used as preferred
-#: prefixes for which no substitution is recommended'): C6H5-CH2- 'benzyl' (:24414),
-#: C6H5-CH= 'benzylidene' (:24416), C6H5-C≡ 'benzylidyne' (:24418)
+#: prefixes for which no substitution is recommended'): C6H5-CH2- 'benzyl',
+#: C6H5-CH= 'benzylidene', C6H5-C≡ 'benzylidyne'
 _BENZYL_BY_BOND_ORDER = {1: "benzyl", 2: "benzylidene", 3: "benzylidyne"}
 
 
@@ -241,14 +241,14 @@ def retained_group_prefix(mol, group_atoms, attach_idx: int, bond_order: int) ->
     from its atoms, or ``None``.
 
     * (the Blue Book) '-C(CH3)3 tert-butyl (preferred prefix)
-      1,1-dimethylethyl'; (:24414-:24418) 'benzyl', 'benzylidene', 'benzylidyne'.
-    * (:16272) "... retained preferred prefixes, but are not to be substituted":
+      1,1-dimethylethyl'; 'benzyl', 'benzylidene', 'benzylidyne'.
+    * "... retained preferred prefixes, but are not to be substituted":
       any other heavy neighbour on the group, an isotope label (also on a hydrogen), a
       charge or a radical makes it another group ('(4-chlorophenyl)methyl').
 
     ``group_atoms`` is every heavy atom of the group, ``attach_idx`` its free-valence atom,
     ``bond_order`` the order of the bond to the parent. A radical centre is not a group on a
-    parent (1),:40376); the radical writer never calls this."""
+    parent; the radical writer never calls this."""
     from rdkit import Chem
     group = set(group_atoms)
     if attach_idx not in group or bond_order not in (1, 2, 3):
@@ -288,7 +288,7 @@ def retained_group_prefix(mol, group_atoms, attach_idx: int, bond_order: int) ->
             return None
         from .prefix_derivation import retained_benzyl
         if bond_order == 1 and not retained_benzyl(mol, 'phenyl', [attach_idx]):
-            return None     #: 'benzyl' numbers no position of its methylene
+            return None     # 'benzyl' numbers no position of its methylene
         return _BENZYL_BY_BOND_ORDER[bond_order]
     return None
 
@@ -326,17 +326,17 @@ def positions_alike_prefix(mol, spine_atoms: Iterable[int],
                            branch_names: Sequence[str], *,
                            unit_cites_locant: bool) -> Optional[str]:
     """The prefix block without locants when every substitutable position of the spine
-    carries the same prefix:3007): 'pentafluoro' for -CF2-CF3, 'pentachloro'
+    carries the same prefix: 'pentafluoro' for -CF2-CF3, 'pentachloro'
     for C6Cl5-. ``None`` when the substitution is partial (a hydrogen is left on a spine
-    atom) or when two kinds of prefix are present (:3009, all locants are then cited).
+    atom) or when two kinds of prefix are present (all locants are then cited).
 
     ``unit_cites_locant`` is the writer's fact that the unit the block is cited on (the
     parent, the substituent prefix) cites a locant, not read from its text.
     (the Blue Book): "if any locants are essential for defining the structure of the
-    parent structure or of a unit of structure... then all locants must be cited for the
+    parent structure or of a unit of structure ... then all locants must be cited for the
     parent structure or that structural unit" -- a unit that cites a locant ('propan-2-yl',
     '1,3,4-oxadiazol-2-yl', '1H-imidazole') keeps every locant
-    ('(1,1,1,3,3,3-hexafluoropropan-2-yl)oxy',:46359), so ``None``."""
+    ('(1,1,1,3,3,3-hexafluoropropan-2-yl)oxy'), so ``None``."""
     if unit_cites_locant:
         return None
     names = list(branch_names)
@@ -374,14 +374,14 @@ def acyl_side_atoms(mol, carbonyl_c: int, exclude: int) -> set:
 def acyl_derivation(mol, carbonyl_c: int, acyl_atoms):
     """How the prefix of the acyl group R-CO- is built, from its atoms:
 
-    * ``substituted`` (c),:7035): R carries an atom outside the acid's parent --
+    * ``substituted``: R carries an atom outside the acid's parent --
       the unbranched carbon chain that ends at the carbonyl carbon ('acetyl', the
-      alkanoyls;:30442,:30608) or the ring system / ring
-      assembly the carbonyl carbon is bonded to:30624);
-    * ``enclosed``,:7232): a substituted acyl; an acyl named by the suffix
+      alkanoyls) or the ring system / ring
+      assembly the carbonyl carbon is bonded to;
+    * ``enclosed``: a substituted acyl; an acyl named by the suffix
       'carbonyl' on a ring ('4-(cyclohexanecarbonyl)benzene-1-carbothioic acid (PIN)',
-      :7322; '3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)',:31723); not the
-      retained 'benzoyl' ('3-(benzoyloxy)propanoic acid (PIN)',:31711) nor a saturated
+      ; '3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)'); not the
+      retained 'benzoyl' ('3-(benzoyloxy)propanoic acid (PIN)') nor a saturated
       alkanoyl; ``None`` (main's predicates decide) for an unsaturated alkanoyl."""
     from rdkit import Chem
     from .prefix_derivation import PrefixDerivation
@@ -399,10 +399,10 @@ def acyl_derivation(mol, carbonyl_c: int, acyl_atoms):
                               or mol.GetAtomWithIdx(a).GetFormalCharge() for a in rest):
         return PrefixDerivation(substituted=True, enclosed=True)
     y = roots[0]
-    if _is_carboxy_group(mol, y, rest) or (len(rest) == 3 and sum(nb.GetIdx() in rest and nb.GetAtomicNum() == 7 and nb.GetTotalNumHs() == 2 for nb in mol.GetAtomWithIdx(y).GetNeighbors()) == 1):  # noqa: E501 -- H2N-CO-CO- 'oxamoyl (preferred prefix)', bare: '2-oxamoylpyridine-3-carboxylic acid (PIN)' (:32966)
+    if _is_carboxy_group(mol, y, rest) or (len(rest) == 3 and sum(nb.GetIdx() in rest and nb.GetAtomicNum() == 7 and nb.GetTotalNumHs() == 2 for nb in mol.GetAtomWithIdx(y).GetNeighbors()) == 1):  # noqa: E501 -- H2N-CO-CO- 'oxamoyl (preferred prefix)', bare: '2-oxamoylpyridine-3-carboxylic acid (PIN)'
         # (the Blue Book) 'HO-CO-CO- oxalo (preferred prefix)', a
-        # retained name,:29910): simple and bare, 'oxalooxy (preferred
-        # prefix)' (:30544)
+        # retained name: simple and bare, 'oxalooxy (preferred
+        # prefix)'
         return PrefixDerivation(substituted=False, enclosed=False)
     if mol.GetAtomWithIdx(y).IsInRing():
         from ..perception.rings import get_ring_systems
@@ -474,7 +474,7 @@ def acyl_group_prefix(mol, carbonyl_c: int, parent_idx: int, acyl_atoms,
 
 def _hydrazine_second_nitrogen(mol, parts) -> bool:
     """True when the one N-rooted part of the amide N is the second nitrogen of a hydrazine: acyclic, neutral, not
-    labelled, its bonds single but for at most one C=N (a hydrazone). An N=O (nitroso,:36415, named on
+    labelled, its bonds single but for at most one C=N (a hydrazone). An N=O (nitroso, named on
     'amino': '(nitrosocarbamoyl)'), an N=N (diazenyl) or a ring N is no hydrazine of this acid and keeps the carbamoyl
     form."""
     from rdkit import Chem
@@ -492,12 +492,12 @@ def _hydrazine_second_nitrogen(mol, parts) -> bool:
 def _hydrazinecarbonyl_prefix(mol, n1: int, parts, name_part) -> Optional[str]:
     """The acyl prefix of -CO-N(R)-N(R')R'' (the amide N ``n1`` bonded to a second acyclic N), or ``None``.
 
-     Substituent groups derived from hydrazides (the Blue Book-33990): -CO-NH-NH2 is named "(1) as an
+    Substituent groups derived from hydrazides (the Blue Book): -CO-NH-NH2 is named "(1) as an
     acyl group derived from the corresponding acid, which gives the preferred prefix": 'hydrazinecarbonyl (preferred
     prefix)', not '(aminocarbamoyl)'. The acid of a substituted group is numbered 1 and 2 from the carbonyl
-     :38507, 'not N and N''), so its acyl group is '(2-methylhydrazine-1-carbonyl)', and a hydrazone
-    carbon on the second N is its ylidene prefix, '2-(propan-2-ylidene)hydrazine-1-carboxamide (PIN)' (:5096). A third
-    N (a triazane) is declined. ``parts`` holds the one second nitrogen of:func:`_hydrazine_second_nitrogen`."""
+    ('not N and N''), so its acyl group is '(2-methylhydrazine-1-carbonyl)', and a hydrazone
+    carbon on the second N is its ylidene prefix, '2-(propan-2-ylidene)hydrazine-1-carboxamide (PIN)'. A third
+    N (a triazane) is declined. ``parts`` holds the one second nitrogen of :func:`_hydrazine_second_nitrogen`."""
     from ..rules.inorganic_acids import _hzc_assemble_prefix, _hzc_branch_atoms
     from .prefix_derivation import built
     n2, n2_atoms = next(p for p in parts if mol.GetAtomWithIdx(p[0]).GetSymbol() == "N")
@@ -515,7 +515,7 @@ def _hydrazinecarbonyl_prefix(mol, n1: int, parts, name_part) -> Optional[str]:
         subs.append(('2', name_part(branch, j)))
     if any(not nm for _, nm in subs):
         return None
-    if not subs:   # a compound prefix, cited in marks: '[(hydrazinecarbonyl)oxy]formohydrazide' (:34111)
+    if not subs:   # a compound prefix, cited in marks: '[(hydrazinecarbonyl)oxy]formohydrazide'
         return built("hydrazinecarbonyl", substituted=False, enclosed=True)
     return built(f"{_hzc_assemble_prefix(subs)}hydrazine-1-carbonyl", substituted=True, enclosed=True)
 
@@ -532,7 +532,7 @@ def _acyl_group_prefix(mol, carbonyl_c: int, parent_idx: int, acyl_atoms,
 
     * -CHO 'formyl'; -CO-OH 'carboxy';
     * -CO-NH2 'carbamoyl', -CO-NHR / -CO-NRR' '(R)carbamoyl' / 'R(R')carbamoyl' through the
-      shared N-prefix assembler marks); -CO-N< of a ring '<ring>-<n>-carbonyl'
+      shared N-prefix assembler (marks); -CO-N< of a ring '<ring>-<n>-carbonyl'
       from the OPSIN-verified acid name ('azetidine-1-carbonyl');
     * -CO-OR' '(alkoxy)carbonyl' ('methoxycarbonyl', '(benzyloxy)carbonyl');
     * -CO-R (R carbon) the acyl name of the OPSIN-verified acid ('acetyl', 'benzoyl',
@@ -618,7 +618,7 @@ def _acyl_group_prefix(mol, carbonyl_c: int, parent_idx: int, acyl_atoms,
         return built(f"{cited}carbonyl", substituted=True, enclosed=True) if cited else None
     if sym == "S":
         # -CO-SR' '(R-sulfanyl)carbonyl', by concatenation: '(acetylsulfanyl)carbonyl (preferred prefix)'
-        # (the Blue Book), '4-[(hydroxysulfanyl)carbonyl]cyclohexanecarboxylic acid (PIN)' (:30363)
+        # (the Blue Book), '4-[(hydroxysulfanyl)carbonyl]cyclohexanecarboxylic acid (PIN)'
         parts = parts_of(yi)
         if y.IsInRing() or y.GetDegree() != 2 or len(parts) != 1 or mol.GetAtomWithIdx(parts[0][0]).GetSymbol() != "C":
             return None
@@ -636,7 +636,7 @@ def _acyl_group_prefix(mol, carbonyl_c: int, parent_idx: int, acyl_atoms,
             named = _ring_nitrogen_carbonyl(mol, carbonyl_c, parent_idx, acyl)
             if named:
                 return with_derivation(named, acyl_derivation(mol, carbonyl_c, acyl))
-            # (:30851): a monovalent group added to the divalent acyl group
+            #: a monovalent group added to the divalent acyl group
             # 'carbonyl' by concatenation, '(azetidin-1-yl)carbonyl'
             ring_name = name_part(rest, yi)
             if not ring_name:
@@ -644,8 +644,8 @@ def _acyl_group_prefix(mol, carbonyl_c: int, parent_idx: int, acyl_atoms,
             from ..metrics.provenance import record_non_pin_fragment
             from .naming_utils import apply_enclosing_marks
             # (the Blue Book) '(azetidin-1-yl)carbonyl': the ring-N prefix
-            # cites its locant (2),:15814), so it is enclosed; method (2) is never
-            # part of a PIN, method (1) names are (:30853)
+            # cites its locant, so it is enclosed; method (2) is never
+            # part of a PIN, method (1) names are
             out = built(f"{apply_enclosing_marks(ring_name, -1)}carbonyl",
                         substituted=True, enclosed=True)
             record_non_pin_fragment(out)
@@ -678,7 +678,7 @@ def _acyl_group_prefix(mol, carbonyl_c: int, parent_idx: int, acyl_atoms,
             return None
         out = methyl_group_name(["oxo", r_name], 1)
         if out:
-            # (the Blue Book), (:30628): the acyl group
+            # (the Blue Book),: the acyl group
             # spelled as a methyl group is a general name, never part of a PIN
             from ..metrics.provenance import record_non_pin_fragment
             record_non_pin_fragment(out)
@@ -694,8 +694,8 @@ def _is_acyl_carbon(mol, idx: int) -> bool:
 
 
 def _ring_nitrogen_carbonyl(mol, carbonyl_c: int, parent_idx: int, acyl) -> Optional[str]:
-    """'<ring>-<n>-carbonyl' for -CO-N< of a ring:30624 on the acid
-    '<ring>-<n>-carboxylic acid', 'pyrrolidine-1-carboxylic acid (PIN)':29892), named as
+    """'<ring>-<n>-carbonyl' for -CO-N< of a ring (on the acid
+    '<ring>-<n>-carboxylic acid', 'pyrrolidine-1-carboxylic acid (PIN)'), named as
     the acid R-N-CO-OH and kept only when OPSIN reads the acid name back to it
     (``substituent_naming.fragment_acid_name_verified``)."""
     from .substituent_naming import (
@@ -727,7 +727,7 @@ def _ring_nitrogen_carbonyl(mol, carbonyl_c: int, parent_idx: int, acyl) -> Opti
 
 #: (the Blue Book, 'Skeletal replacement ('a') nomenclature for acyclic
 #: parent hydrides'): "The chain must be terminated by a C atom or one of the following
-#: heteroatoms: P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga, In, or Tl.",:23430)
+#: heteroatoms: P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga, In, or Tl."
 A_CHAIN_ENDS = frozenset({"C", "P", "As", "Sb", "Bi", "Si", "Ge", "Sn", "Pb", "B", "Al",
                           "Ga", "In", "Tl"})
 
@@ -735,11 +735,11 @@ A_CHAIN_ENDS = frozenset({"C", "P", "As", "Sb", "Bi", "Si", "Ge", "Sn", "Pb", "B
 def a_chain_licensed(mol, path) -> bool:
     """True when the atom ``path`` is a carbon chain, or an 'a' chain the book allows: four
     or more heterounits, at least one carbon atom, both ends C or an ``A_CHAIN_ENDS``
-    element the Blue Book,:6465). A heterounit "is a set of
-    heteroatoms having a name of its own such as, -SS-, disulfanediyl":23350),
+    element (the Blue Book). A heterounit "is a set of
+    heteroatoms having a name of its own such as, -SS-, disulfanediyl",
     counted by the strict path's own rule (``skeletal_replacement._count_chain_heterounits``:
     -SS-, -OO-, -SiH2-O-SiH2- are one unit each); a run that rule cannot count (a
-    trisulfane,:23385) licenses no 'a' chain."""
+    trisulfane) licenses no 'a' chain."""
     syms = [mol.GetAtomWithIdx(a).GetSymbol() for a in path]
     if all(x == "C" for x in syms):
         return True
@@ -755,11 +755,11 @@ def a_chain_licensed(mol, path) -> bool:
 #:
 HETERO_ROOT_VALENCE = {"O": 2, "S": 2, "Se": 2, "Te": 2, "N": 3, "P": 3, "As": 3, "B": 3,
                        "Si": 4, "Ge": 4, "Sn": 4, "Pb": 4}
-#: (:27633) 'R-oxy'; (:27649) '(R)sulfanyl', '(R)selanyl',
+#: 'R-oxy'; '(R)sulfanyl', '(R)selanyl',
 #: '(R)tellanyl'
 CHALCOGEN_HEAD = {"O": "oxy", "S": "sulfanyl", "Se": "selanyl", "Te": "tellanyl"}
-#: substituent prefixes of the mononuclear parent hydrides,: 'silyl',
-#: 'phosphanyl', 'boranyl',...
+#: substituent prefixes of the mononuclear parent hydrides: 'silyl',
+#: 'phosphanyl', 'boranyl', ...
 MONONUCLEAR_HEAD = {"Si": "silyl", "Ge": "germyl", "Sn": "stannyl", "Pb": "plumbyl",
                     "P": "phosphanyl", "As": "arsanyl", "B": "boranyl"}
 
@@ -775,15 +775,15 @@ def hetero_roots_composable(mol, path, group_leaves: bool = True,
     than cut the chain into a branch it can only spell as another 'a' chain. An -OO- link
     is cut at its first oxygen (``group_leaves``; without it the chain stays): that oxygen roots
     the group '(R)peroxy' / 'hydroperoxy'
-    (``hetero_group_prefixes``; P-63.3.1 BlueBookV2.md:27858 "'R′-peroxy' (not R′-dioxy)",
-    '(methylperoxy)ethane (PIN)', :27870; P-63.4.1 :27944). (An -SS- link is cut:
+    (``hetero_group_prefixes``; the Blue Book "'R′-peroxy' (not R′-dioxy)",
+    '(methylperoxy)ethane (PIN)',). (An -SS- link is cut:
     '[(R)sulfanyl]sulfanyl' reads back, the book's 'R-disulfanyl' of the same rule is not
     built either; residual.) With ``ps_groups`` the centre of a phosphorus or sulfur oxoacid
     group and the O or NH that links one to the path root a prefix of their own
     (``rules.oxoacid_group_prefix``: 'sulfamoyl', '(methoxysulfonyl)', 'sulfooxy'), as the
     standard-valence heteroatoms do. ``lambda_atoms`` (``universal_substituent._Ctx.lambda_atoms``): a
     divalent or trivalent radical centre of an element of ``HETERO_ROOT_VALENCE`` roots a prefix that cites
-    its bonding number with the lambda convention (P-71.2.5, BlueBookV2.md:40560): 'λ1-boranyl',
+    its bonding number with the lambda convention (the Blue Book): 'λ1-boranyl',
     'methyl-λ2-silyl'."""
     on_path = set(path)
     for a in path:

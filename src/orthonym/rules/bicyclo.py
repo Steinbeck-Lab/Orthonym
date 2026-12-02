@@ -72,7 +72,7 @@ def find_true_bridgeheads(mol) -> Set[int]:
     1. In 2 or more rings
     2. Have 3 neighbors all within the ring system
 
-    This is more specific than get_bridgehead_atoms which returns
+    This is more specific than get_bridgehead_atoms() which returns
     all atoms in multiple rings.
 
     Args:
@@ -82,9 +82,9 @@ def find_true_bridgeheads(mol) -> Set[int]:
         Set of atom indices that are true bridgeheads
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2') # norbornane
+        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2')  # norbornane
         >>> find_true_bridgeheads(mol)
-        {2, 5} # or similar indices for the bridgehead carbons
+        {2, 5}  # or similar indices for the bridgehead carbons
     """
     # /+: delegate to the SINGLE consolidated predicate
     # (perception.rings.find_ring_bridgeheads, ring_neighbours >= 3). The old
@@ -125,16 +125,16 @@ def is_bicyclo_system(mol) -> bool:
         True if molecule is a bicyclo system suitable for bicyclo[x.y.z] naming
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2') # norbornane
+        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2')  # norbornane
         >>> is_bicyclo_system(mol)
         True
-        >>> mol = Chem.MolFromSmiles('C1CCCCC1') # cyclohexane
+        >>> mol = Chem.MolFromSmiles('C1CCCCC1')  # cyclohexane
         >>> is_bicyclo_system(mol)
         False
-        >>> mol = Chem.MolFromSmiles('c1ccc2ccccc2c1') # naphthalene (aromatic fused)
+        >>> mol = Chem.MolFromSmiles('c1ccc2ccccc2c1')  # naphthalene (aromatic fused)
         >>> is_bicyclo_system(mol)
         False
-        >>> mol = Chem.MolFromSmiles('C1CCC2CCCCC2C1') # decalin (zero-bridge fused)
+        >>> mol = Chem.MolFromSmiles('C1CCC2CCCCC2C1')  # decalin (zero-bridge fused)
         >>> is_bicyclo_system(mol)
         False
     """
@@ -237,7 +237,7 @@ def find_bridge_paths(mol, bridgehead1: int, bridgehead2: int) -> List[List[int]
         including both bridgeheads
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2') # norbornane
+        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2')  # norbornane
         >>> bridgeheads = list(find_true_bridgeheads(mol))
         >>> paths = find_bridge_paths(mol, bridgeheads[0], bridgeheads[1])
         >>> len(paths)
@@ -304,10 +304,10 @@ def get_bridge_lengths(mol, bridgehead1: int, bridgehead2: int) -> List[int]:
         List of bridge lengths sorted descending
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2') # norbornane
+        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2')  # norbornane
         >>> bridgeheads = list(find_true_bridgeheads(mol))
         >>> get_bridge_lengths(mol, bridgeheads[0], bridgeheads[1])
-        [2, 2, 1] # bicyclo[2.2.1]
+        [2, 2, 1]  # bicyclo[2.2.1]
     """
     paths = find_bridge_paths(mol, bridgehead1, bridgehead2)
 
@@ -335,10 +335,10 @@ def generate_bicyclo_descriptor(mol) -> Optional[str]:
         Descriptor string like "bicyclo[2.2.1]", or None if not a bicyclo system
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2') # norbornane
+        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2')  # norbornane
         >>> generate_bicyclo_descriptor(mol)
         'bicyclo[2.2.1]'
-        >>> mol = Chem.MolFromSmiles('C1CC2CCC1CC2') # bicyclo[2.2.2]octane
+        >>> mol = Chem.MolFromSmiles('C1CC2CCC1CC2')  # bicyclo[2.2.2]octane
         >>> generate_bicyclo_descriptor(mol)
         'bicyclo[2.2.2]'
     """
@@ -392,9 +392,9 @@ def name_bicyclo_system(mol) -> Optional[str]:
         or None if not a bicyclo system
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2') # norbornane
+        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2')  # norbornane
         >>> name_bicyclo_system(mol)
-        'norbornane' # or 'bicyclo[2.2.1]heptane' depending on retained name preference
+        'norbornane'  # or 'bicyclo[2.2.1]heptane' depending on retained name preference
         >>> mol = Chem.MolFromSmiles('C1CC2CCC1CC2')
         >>> name_bicyclo_system(mol)
         'bicyclo[2.2.2]octane'
@@ -448,7 +448,7 @@ def name_bicyclo_system(mol) -> Optional[str]:
         # C8H14, a different compound. The comment called it "deferred", but a
         # deferral that emits is not a deferral.
         #
-        # Replacement nomenclature, `aza`/`oxa`/`thia` prefixes) is what
+        # Replacement nomenclature (`aza`/`oxa`/`thia` prefixes) is what
         # this branch owes, and a live producer already builds it -- the default
         # path names quinuclidine `1-azabicyclo[2.2.2]octane` and
         # `C1CC2CCC1O2` `7-oxabicyclo[2.2.1]heptane` -- so returning None here
@@ -476,7 +476,7 @@ def get_bicyclo_ring_atoms(mol) -> Optional[Set[int]]:
         Set of atom indices in the ring system, or None if not bicyclo
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2') # norbornane
+        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2')  # norbornane
         >>> get_bicyclo_ring_atoms(mol)
         {0, 1, 2, 3, 4, 5, 6}
     """
@@ -507,7 +507,7 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
     characteristic group (e.g. the ring carbon double-bonded to =O of a ketone, or
     the ring carbon bearing an exocyclic -OH). When given, the admissible numbering
     that gives those atoms the lowest locants (after heteroatoms) is chosen per
-    (c).
+    .
 
     IUPAC bicyclo numbering rules:
     1. Start at one bridgehead atom (position 1)
@@ -528,7 +528,7 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
         Dict mapping atom_idx -> IUPAC locant (1-indexed), or None if not bicyclo
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2') # norbornane
+        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2')  # norbornane
         >>> numbering = get_bicyclo_numbering(mol)
         >>> len(numbering)
         7
@@ -546,8 +546,8 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
 
     suffix_set = {i for i in (suffix_ring_atoms or set()) if i in ring_atoms}
 
-    # / ring-construction fix : enumerate the ADMISSIBLE von Baeyer numberings
-    # keeps the descriptor: bridgeheads at 1 and 1+longest, main bridges
+    # / ring-construction fix: enumerate the ADMISSIBLE von Baeyer numberings
+    # (keeps the descriptor: bridgeheads at 1 and 1+longest, main bridges
     # before the secondary bridge) and pick the one with the lowest locants in
     # order: heteroatoms -> principal-group suffix -> ene/yne -> substituents.
     # The LEGACY topology-only numbering is candidate 0, so when every tier
@@ -588,9 +588,9 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
 
     # [BBv2:9789], verbatim at ring_replacement.py:150-152: "If there
     # is still a choice, low locants are assigned in accord with the decreasing
-    # seniority order of heteroatoms O > S > Se > Te > N > P >... > B...". This
+    # seniority order of heteroatoms O > S > Se > Te > N > P > ... > B ...". This
     # element-seniority sub-tiebreak sits BETWEEN the heteroatom locant-SET tier
-    #, the `het` list) and the suffix tier: when two admissible
+    # (the `het` list) and the suffix tier: when two admissible
     # numberings share the same heteroatom locant SET (e.g. {2,6}), the SENIOR
     # element must take the LOWER locant. Without it the set-tie fell through to
     # RDKit atom index -- a SMILES-atom-order artifact (O1CC2CNC1C2 vs its
@@ -615,10 +615,10 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
     # nonstandard bonding numbers expressed by the λn symbol in order of decreasing
     # numerical value of the bonding number; for example, in the case of arsenic,
     # the lower locant is given to a λ5 arsenic atom" -- '2λ5,3-diarsabicyclo
-    # [2.2.1]heptane (PIN)' (:9877). This is part of the PARENT HYDRIDE's own
-    # numbering (a), fixed numbering), so it ranks right after the
-    # heteroatom tiers and before the suffix, as (:8034) orders the
-    # acyclic analogue ('Low numbering is first given to the heteroatoms... When
+    # [2.2.1]heptane (PIN)'. This is part of the PARENT HYDRIDE's own
+    # numbering (fixed numbering), so it ranks right after the
+    # heteroatom tiers and before the suffix, as orders the
+    # acyclic analogue ('Low numbering is first given to the heteroatoms ... When
     # there is a choice, lower locants are given to a higher nonstandard bonding
     # number'; skeletal_replacement._orient_for_lowest_locants). Without it the
     # numbering tie fell to the input order, then to canonical ranks,
@@ -639,12 +639,12 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
     def _key_lists(a2l):
         het = sorted(a2l[i] for i in hetero if i in a2l)
         suf = sorted(a2l[i] for i in suffix_set if i in a2l)
-        # `ene` is the COMBINED ene+yne locant SET (1) general
+        # `ene` is the COMBINED ene+yne locant SET (general
         # unsaturation tier); `dbl` is the DOUBLE-bond-only locant set that
-        # breaks a combined-set tie in favour of the ene,
-        # inherited by von-Baeyer parents via (2)). Mirrors
+        # breaks a combined-set tie in favour of the ene (
+        # inherited by von-Baeyer parents via). Mirrors
         # `orient_chain` criteria (b) [combined] -> (c) [doubles only]:
-        # bicyclo[11.3.1]heptadec-2-en-11-yne, NOT...-11-en-2-yne. Pure
+        # bicyclo[11.3.1]heptadec-2-en-11-yne, NOT ...-11-en-2-yne. Pure
         # tie-break -- inert whenever `ene` already differs.
         ene = sorted(min(a2l[a], a2l[b]) for a, b in ring_multibonds if a in a2l and b in a2l)
         dbl = sorted(min(a2l[a], a2l[b]) for a, b in ring_double_bonds if a in a2l and b in a2l)
@@ -652,25 +652,25 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
         return (het, suf, ene, dbl, sub)
 
     def _n_compound_dbl(a2l):
-        # (1) [BBv2:16635] / (3) [:16689]: a double bond
+        # [BBv2:16635] / [:16689]: a double bond
         # needs a COMPOUND locant when its endpoints' locants do not differ
         # by exactly one ("the higher locant is cited in parentheses").
         # Minimizing this COUNT is a numbering criterion in its own right --
         # distinct from `ene`/`dbl` above, which compare the locant SET with
-        # any parenthetical partner ignored (2) [:16657]).
+        # any parenthetical partner ignored ([:16657]).
         return sum(
             1 for a, b in ring_double_bonds
             if a in a2l and b in a2l and abs(a2l[a] - a2l[b]) != 1
         )
 
-    # (1)/(2) compound-aware SET comparator -- shared with
+    # /(2) compound-aware SET comparator -- shared with
     # polycyclic.py's VonBaeyerAnalyzer._unsaturation_locant_key so the two
     # engines apply one rule, not two (see locants.compound_aware_multibond_set
     # docstring for the full derivation, incl. the counter-example that rules
     # out a naive cited-locant compare here).
     _tb_set = compound_aware_multibond_set
 
-    # (:16675) applies -- and its criterion order DIFFERS from
+    # applies -- and its criterion order DIFFERS from
     # -- only when a ring triple bond is present alongside the
     # double bond(s); gate on that, not on ring_multibonds (which also
     # includes plain double-bond-only systems).
@@ -696,15 +696,15 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
         if c != 0:
             return c
         if not has_triple:
-            # (1) [:16635]: minimum number of compound double-bond
+            # [:16635]: minimum number of compound double-bond
             # locants -- criterion (1), ABOVE the ene/dbl locant-SET tiers
-            # (which implement criterion (2),:16657).
+            # (which implement criterion (2)).
             cx, cy = _n_compound_dbl(x), _n_compound_dbl(y)
             if cx != cy:
                 return -1 if cx < cy else 1
         # Tiers 3-4: ene/yne -> double-only (locant SETS).
         if has_triple:
-            # (1)/(2): compound-aware SET compare (see `_tb_set`).
+            # /(2): compound-aware SET compare (see `_tb_set`).
             tx, ty = _tb_set(x, ring_multibonds), _tb_set(y, ring_multibonds)
             if tx != ty:
                 return -1 if tx < ty else 1
@@ -717,7 +717,7 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
                 if c != 0:
                     return c
         if has_triple:
-            # (3) [:16689]: compound locants kept to a minimum --
+            # [:16689]: compound locants kept to a minimum --
             # criterion (3), BELOW the multi-bond-set (1) and double-bond-set
             # (2) tiers just compared.
             cx, cy = _n_compound_dbl(x), _n_compound_dbl(y)
@@ -737,7 +737,7 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
         # SMILES spelling: '(1S,2R,3S,4S)-' and '(1S,2S,3R,4S)-bicyclo[2.2.1]-
         # heptane-2,3-diol'. Finish the ladder instead: (g) the prefix
         # cited first (the Blue Book; only when every prefix can be named),
-        # (j) the CIP stereodescriptors with their locants (:3346), then the
+        # (j) the CIP stereodescriptors with their locants, then the
         # canonical atom ranks, which decide nothing the Blue Book decides and
         # only stop the atom order from deciding.
         tied.sort(key=_bicyclo_tie_key(mol, ring_atoms, sub_bearing, suffix_set,
@@ -747,7 +747,7 @@ def get_bicyclo_numbering(mol, suffix_ring_atoms: Optional[Set[int]] = None) -> 
 
 
 def _bicyclo_tie_key(mol, ring_atoms, sub_bearing, suffix_set, ring_double_bonds):
-    """Sort key over fully tied von Baeyer numberings: (g), (j), canon."""
+    """Sort key over fully tied von Baeyer numberings: (j), canon."""
     from .heterocycles import _ring_prefix_names
     prefix_names = _ring_prefix_names(mol, set(ring_atoms), sub_bearing, suffix_set)
     has_stereo = (any(a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED
@@ -768,9 +768,9 @@ def _bicyclo_tie_key(mol, ring_atoms, sub_bearing, suffix_set, ring_double_bonds
             # A prefix could not be named: (g) is unknown, so (j) must not decide
             # a tie (g) might break; the canonical ranks alone keep determinism.
             return ((), (), (), canon)
-        # (g) by, which leaves the stereodescriptors out (the Blue Book), so two prefixes that differ
-        # only in R and S, or Z and E, tie; then (i) (:3336), the lowest locants to the isotopically modified
-        # atoms, and only then (j) (:3346), the descriptors of the ring and of its prefixes together at their locants
+        # (g) by which leaves the stereodescriptors out (the Blue Book), so two prefixes that differ
+        # only in R and S, or Z and E, tie; then (i), the lowest locants to the isotopically modified
+        # atoms, and only then (j), the descriptors of the ring and of its prefixes together at their locants
         here = [(idx, alpha, nm) for idx, lst in prefix_names.items() if idx in a2l for alpha, nm in lst]
         g_key = tuple(sorted((alpha, a2l[idx]) for idx, alpha, _nm in here))
         j_key = ()
@@ -794,7 +794,7 @@ def _legacy_bicyclo_numbering(mol) -> Optional[Dict[int, int]]:
     shortest bridge). Preserved verbatim as the tie-break default so
     unsubstituted / symmetric bicyclics stay byte-identical.
 
-     direction fix (cephem von Baeyer defect, a phase): the
+    direction fix (cephem von Baeyer defect, a phase): the
     SECONDARY (second-longest) bridge must be numbered continuing FROM the
     second bridgehead BACK toward the first -- see this module's own
     ``get_bicyclo_numbering`` docstring example for norbornane, "Second
@@ -911,7 +911,7 @@ def get_bicyclo_substituents(mol, ring_atoms: Set[int]) -> Dict[int, List[Dict]]
         - 'prefix_name': the ``-ylidene``/``-ylidyne`` prefix to use verbatim
         - 'unnameable': True -- the consumer MUST decline the whole parent
 
-     note. ``carbon_count`` alone cannot tell ``-CH3`` from ``=CH2``, so a
+    note. ``carbon_count`` alone cannot tell ``-CH3`` from ``=CH2``, so a
     consumer that builds a prefix from it names a different molecule whenever the
     attachment bond is double: ``C=C1CC2CCC1C2`` came out as
     ``2-methylbicyclo[2.2.1]heptane``, which is C8H14 for a C8H12 input. The bond
@@ -920,7 +920,7 @@ def get_bicyclo_substituents(mol, ring_atoms: Set[int]) -> Dict[int, List[Dict]]
     re-deriving it (or forgetting to).
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('CC1CC2CCC1C2') # methylnorbornane
+        >>> mol = Chem.MolFromSmiles('CC1CC2CCC1C2')  # methylnorbornane
         >>> ring_atoms = get_bicyclo_ring_atoms(mol)
         >>> subs = get_bicyclo_substituents(mol, ring_atoms)
         >>> # Should find methyl substituent
@@ -1030,7 +1030,7 @@ def detect_bicyclo_unsaturation(mol, ring_atoms: Set[int]) -> Dict:
         - 'triple_bonds': list of (atom_idx1, atom_idx2) tuples for triple bonds
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1=CC2CCC1C2') # norbornene
+        >>> mol = Chem.MolFromSmiles('C1=CC2CCC1C2')  # norbornene
         >>> ring_atoms = get_bicyclo_ring_atoms(mol)
         >>> unsat = detect_bicyclo_unsaturation(mol, ring_atoms)
         >>> len(unsat['double_bonds'])

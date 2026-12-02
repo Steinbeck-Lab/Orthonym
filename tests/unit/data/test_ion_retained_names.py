@@ -39,7 +39,7 @@ class TestRetainedAnions:
         assert get_anion_name('[O-]c1ccccc1') == 'phenoxide'
 
     def test_methanide(self):
-        """Methanide left the retained table (, Plan 184-01): the
+        """Methanide left the retained table (Plan 184-01): the
         systematic emit_parent_hydride_cumulative_suffix primitive is the
         single source of truth, so the TABLE lookup returns None (the name
         path still emits 'methanide'). Assertion was stale since."""
@@ -47,7 +47,7 @@ class TestRetainedAnions:
 
     def test_unknown_returns_none(self):
         """Test unknown anion returns None. (Wave2 T2d: butoxide became a
-        retained PIN per BB P-63.8.1, so the old 'CCCC[O-]' probe now
+        retained PIN per BB so the old 'CCCC[O-]' probe now
         resolves — use a genuinely untabled anion.)"""
         assert get_anion_name('CCCCCCCC[O-]') is None
 
@@ -62,7 +62,7 @@ class TestRetainedCations:
     """Test organic cation name lookup."""
 
     def test_ammonium(self):
-        """Test azanium lookup PIN for NH4+; was 'ammonium')."""
+        """Test azanium lookup (PIN for NH4+; was 'ammonium')."""
         assert get_cation_name('[NH4+]') == 'azanium'
 
     def test_methylammonium(self):
@@ -82,7 +82,7 @@ class TestRetainedCations:
         assert get_cation_name('[CH3+]') == 'methylium'
 
     def test_oxonium(self):
-        """Test oxidanium lookup PIN for OH3+; was 'oxonium')."""
+        """Test oxidanium lookup (PIN for OH3+; was 'oxonium')."""
         assert get_cation_name('[OH3+]') == 'oxidanium'
 
     def test_unknown_returns_none(self):

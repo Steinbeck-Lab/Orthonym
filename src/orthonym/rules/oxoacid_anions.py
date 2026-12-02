@@ -1,8 +1,8 @@
-"""Anions of the inorganic oxoacids, named from their acid and the 'hydrogen' anions of.
+"""Anions of the inorganic oxoacids, named from their acid (and the 'hydrogen' anions of).
 
 The anion of an oxoacid whose acid has a name in ``rules.inorganic_acids`` ('arsorous acid', 'diphosphonic acid') is
 named by changing 'ic acid' to 'ate' and 'ous acid' to 'ite'; hydrogen atoms of hydroxy groups that
-remain are cited as 'hydrogen', 'dihydrogen',... in front ('dihydrogen phosphate', 'hydrogen arsorite'). Hydrogen
+remain are cited as 'hydrogen', 'dihydrogen', ... in front ('dihydrogen phosphate', 'hydrogen arsorite'). Hydrogen
 on the central atom is not an acidic hydrogen and is not cited ('hydrogen arsonite' for HAs(OH)O-).
 
 Two acids that the Blue Book does not name are used for their anions only: orthoperiodic acid H5IO6 and orthotelluric

@@ -1,5 +1,5 @@
-"""Systematic substituted-purine naming retained purine parent; fixed
-purine numbering; indicated H derived from the graph; / amine suffix).
+"""Systematic substituted-purine naming (retained purine parent; fixed
+purine numbering; indicated H derived from the graph; /amine suffix).
 
 Names a SUBSTITUTED purine ring system -- the adenine/hypoxanthine/purine
 skeleton carrying ring-N substituents and/or exocyclic characteristic groups --
@@ -25,7 +25,7 @@ from typing import Optional
 from rdkit import Chem
 
 # Bare purine skeleton, IUPAC locants encoded as atom-map numbers.
-# 6-ring: N1-C2-N3-C4... C5-C6-N1 5-ring: C4-N9-C8-N7-C5 (fused C4-C5)
+#   6-ring: N1-C2-N3-C4 ... C5-C6-N1   5-ring: C4-N9-C8-N7-C5 (fused C4-C5)
 # ``~`` (any bond) makes the match Kekule/aromatic independent. The carbon
 # skeleton is asymmetric (N1 neighbours the degree-2 C6; N3 neighbours the
 # degree-3 fusion C4), so the match orientation -- hence the numbering -- is
@@ -125,7 +125,7 @@ def name_substituted_purine(mol) -> Optional[str]:
 
         # Every purine with at least one exocyclic group is named here, the bare
         # 6-amine included ('7H-purin-6-amine', '9H-purin-6-amine'): 'adenine' is
-        # not a Blue Book name (0 hits) and the ring system is purine,
+        # not a Blue Book name (0 hits) and the ring system is purine (
         # "the PIN is 7H-purine", the Blue Book). The unsubstituted parent
         # has no exocyclic group and stays with the catalogue entry '7H-purine'.
         amino = subs.get('amino_substituents') or []

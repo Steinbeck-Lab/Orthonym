@@ -21,7 +21,7 @@ totality P2, token spans P4/P5, token arity P6, plus the atom-indexed stereo
 axis P8 and P3 charge promoted to error). It is VOID-ONLY: a failure degrades
 the caller to its next rung / abstain, NEVER to a wrong name. It is the
 hardening layer on top of -- not a replacement for -- the load-bearing 0-wrong
-net, which remains ``_rt_match``'s isomeric OPSIN round-trip .
+net, which remains ``_rt_match``'s isomeric OPSIN round-trip.
 """
 from __future__ import annotations
 

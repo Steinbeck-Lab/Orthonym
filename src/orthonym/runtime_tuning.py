@@ -6,8 +6,8 @@ Two knobs, both invisible to the names and tiers the engine emits:
   wrappers, tuples, dicts). With the default thresholds ``(700, 10, 10)`` the collector
   runs every ~700 net allocations and rescans the long-lived module data each time it
   reaches generation 2. Measured on 100 fixed-seed molecules, one core, twice each
-  (2026-09-12): default 36.3 s; ``gc.freeze`` + threshold ``(50_000, 20, 20)`` 31.8 s
-  (-12 %); freeze + ``gc.disable`` 30.1 s (-17 %). Names identical in every mode.
+  (2026-09-12): default 36.3 s; ``gc.freeze()`` + threshold ``(50_000, 20, 20)`` 31.8 s
+  (-12 %); freeze + ``gc.disable()`` 30.1 s (-17 %). Names identical in every mode.
   RSS grew LESS with the collector frozen (+42 MB vs +185 MB over 150 molecules), because
   the growth is lexicon warm-up, not garbage. The collector stays ON here (high
   threshold) so a 16,000-molecule shard cannot accumulate cyclic garbage unbounded.
@@ -22,7 +22,7 @@ Two knobs, both invisible to the names and tiers the engine emits:
 
 Opt-in. The repo's batch runners (eval/harness.py, scripts/perf/name_sample.py) call
 :func:`tune_batch_process` explicitly; any other runner sets ``ORTHONYM_GC_TUNE=on`` and
-the first ``Orthonym`` constructed in the process applies it via
+the first ``Orthonym()`` constructed in the process applies it via
 :func:`maybe_tune_from_env`. ``ORTHONYM_GC_TUNE=off`` disables both paths (A/B runs).
 A library user who imports orthonym and never sets the variable is untouched.
 """
@@ -69,7 +69,7 @@ def limit_blas_threads() -> None:
 
 
 def maybe_tune_from_env() -> bool:
-    """Apply:func:`tune_batch_process` iff ``ORTHONYM_GC_TUNE`` is ``on``/``1``/``true``."""
+    """Apply :func:`tune_batch_process` iff ``ORTHONYM_GC_TUNE`` is ``on``/``1``/``true``."""
     if os.environ.get(_ENV, "").strip().lower() in ("on", "1", "true", "yes"):
         return tune_batch_process()
     return False

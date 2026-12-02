@@ -1,9 +1,9 @@
-"""Integration tests for discover_substituents -- real-world molecule validation.
+"""Integration tests for discover_substituents() -- real-world molecule validation.
 
 Validates the universal substituent discovery function (a phase) against
 real-world molecules from the benchmark. Tests three critical properties:
 
-1. **Real-molecule coverage**: discover_substituents correctly handles
+1. **Real-molecule coverage**: discover_substituents() correctly handles
    substituted benzene, fused rings, heterocycles, chain+FG, chain+ring-sub,
    and >25-atom substituents.
 
@@ -12,7 +12,7 @@ real-world molecules from the benchmark. Tests three critical properties:
 
 3. ** elimination**: molecules that previously triggered silent drops
    at (ring+heteroatom branches) are handled correctly by
-   discover_substituents.
+   discover_substituents().
 
 a phase, Plan 02 -- integration gate before a phase builds naming on top.
 """
@@ -96,7 +96,7 @@ def _count_non_parent_heavy(mol, parent_atoms):
 
 @pytest.mark.integration
 class TestDiscoveryOnRealMolecules:
-    """Test discover_substituents on real-world molecules with edge cases."""
+    """Test discover_substituents() on real-world molecules with edge cases."""
 
     def test_substituted_benzene(self):
         """Toluene (Cc1ccccc1): ring parent with single methyl substituent."""
@@ -226,7 +226,7 @@ AB_CANARY_COMPOUNDS = [
     ("Cc1ccc(O)cc1C", "3,4-dimethylphenol"),  #: phenol suffix routing
     ("COc1ccc(OC)c(OC)c1", "1,2,4-trimethoxybenzene"),
     # Heterocycle
-    # (g) (the Blue Book, "lowest locants for the substituent cited
+    # (the Blue Book, "lowest locants for the substituent cited
     # first as a prefix in the name"): the locant set {2,3,5,6} ties in every
     # numbering, so methyl, cited first, takes {2,3,5} (c10268e95; was the
     # snapshot '2,3,6-trimethyl-5-propylpyrazine', same molecule, OPSIN exact).
@@ -372,13 +372,13 @@ class TestCanaryABComparison:
 
 @pytest.mark.integration
 class TestDropPointElimination:
-    """Test that discover_substituents has no silent drops."""
+    """Test that discover_substituents() has no silent drops."""
 
     def test_no_drop04_ring_heteroatom_branch_phenoxyacetic(self):
         """Phenoxyacetic acid backbone: -OCC(=O)O on benzene is one fragment.
 
         Previously triggered (ring+heteroatom branch silent drop).
-        discover_substituents must return the full -OCC(=O)O as one
+        discover_substituents() must return the full -OCC(=O)O as one
         SubstituentInfo.
         """
         mol, parent, oriented = _ring_parent_info("c1ccc(OCC(=O)O)cc1")

@@ -1,19 +1,19 @@
 """A substituted ethenyl prefix that cites a locant of its own and leaves out the free-valence locant is no PIN.
 
- "Citation of locants" (the Blue Book): "if any locants are essential... then all locants must be cited
-for... that structural unit"; (:2953), "In the following examples locants are needed": '2-chloroethen-1-yl
-(preferred prefix) 2-chlorovinyl' (:3003); (:17366): "The preferred IUPAC name is 2-phenylethen-1-yl"; and
-'(2R)-2-bromo-2-{4-[(E)-2-{...}ethen-1-yl]phenyl}propanoic acid (PIN)' (:50807). So '2-phenylethenyl',
+"Citation of locants" (the Blue Book): "if any locants are essential ... then all locants must be cited
+for ... that structural unit";, "In the following examples locants are needed": '2-chloroethen-1-yl
+(preferred prefix) 2-chlorovinyl';: "The preferred IUPAC name is 2-phenylethen-1-yl"; and
+'(2R)-2-bromo-2-{4-[(E)-2-{...}ethen-1-yl]phenyl}propanoic acid (PIN)'. So '2-phenylethenyl',
 '2-(4-chlorophenyl)ethenyl' and '1-phenylethenyl' are correct prefixes that are not the preferred prefix
 ('2-phenylethen-1-yl', '1-phenylethen-1-yl'); where no isomer exists all locants go ('trichloroethenyl', 'oxoethenyl
-(preferred prefix)':2983), so '1,2,2-triphenylethenyl' is not the preferred prefix either. A substituted ethynyl
+(preferred prefix)'), so '1,2,2-triphenylethenyl' is not the preferred prefix either. A substituted ethynyl
 group never has an isomer (its one substituent can only sit on C2), so it cites no locant: 'chlorodiazenyl (preferred
-prefix)' and 'ethylidenehydrazinyl (preferred prefix) (not 2-ethylidenehydrazin-1-yl)',:2953-2988),
-'bromoethyne (PIN)' (:4995); '2-phenylethynyl' is not the preferred prefix 'phenylethynyl'.
+prefix)' and 'ethylidenehydrazinyl (preferred prefix) (not 2-ethylidenehydrazin-1-yl)',
+'bromoethyne (PIN)'; '2-phenylethynyl' is not the preferred prefix 'phenylethynyl'.
 
 A unit that opens with a bare 'R'/'S' descriptor ('[(S)-oxiranylethynyl]') is no PIN either: "In preferred IUPAC names,
-stereodescriptors, preceded by a locant, must be cited",:44624); a bare '(E)' is the book's own form
-('[(E)-2-{...}ethen-1-yl]',:50807).
+stereodescriptors, preceded by a locant, must be cited"; a bare '(E)' is the book's own form
+('[(E)-2-{...}ethen-1-yl]').
 
 Read: an enclosed prefix unit (from its opening mark to the closing mark right after 'ethenyl'), with a leading
 stereodescriptor left aside, that starts with a locant. 'ethenylidene', 'ethen-1-yl', an unenclosed 'ethenyl' (its

@@ -18,7 +18,7 @@ from rdkit import Chem
 from orthonym import name_compound
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 pytestmark = pytest.mark.usefixtures("np_producer_only")
 
 
@@ -33,12 +33,12 @@ def canonical(smiles: str) -> str:
 
 
 # Camphor is no longer named by its trivial name on the default (pin) path: the PIN
-# deny-list row 'camphor' (data/iupac_2013_pin_list.json,; commit 788f91b4b)
+# deny-list row 'camphor' (data/iupac_2013_pin_list.json, commit 788f91b4b)
 # withdrew it. (the Blue Book, "The stereodescriptors 'R' and 'S' are used
 # to describe the absolute configuration of stereogenic centers for a compound whose parent
 # structure is achiral, for example bornane") prints '(1R,4R)-bornan-2-one (+)-camphor'
-# (:52646) and, on the next example line, the von Baeyer name
-# '(1R,4R)-1,7,7-trimethylbicyclo[2.2.1]heptan-2-one' (:52648); the input here carries no
+# and, on the next example line, the von Baeyer name
+# '(1R,4R)-1,7,7-trimethylbicyclo[2.2.1]heptan-2-one'; the input here carries no
 # stereo, so no descriptors are due. 'camphor' stays reachable under --trivial/general.
 CAMPHOR_SMILES = "CC12CCC(CC1=O)C2(C)C"
 CAMPHOR_PIN = "1,7,7-trimethylbicyclo[2.2.1]heptan-2-one"
@@ -62,7 +62,7 @@ GAMMA_TERPINEOL_SMILES = "CC(C)=C1CCC(C)(O)CC1"
 # ---------------------------------------------------------------------------
 
 class TestSteroidE2E:
-    """Test steroid scaffold and derivative naming via name_compound."""
+    """Test steroid scaffold and derivative naming via name_compound()."""
 
     @pytest.mark.integration
     def test_ergostane(self):
@@ -136,7 +136,7 @@ class TestSteroidE2E:
 # ---------------------------------------------------------------------------
 
 class TestAlkaloidE2E:
-    """Test alkaloid scaffold and derivative naming via name_compound."""
+    """Test alkaloid scaffold and derivative naming via name_compound()."""
 
     @pytest.mark.integration
     def test_morphinan(self):
@@ -174,19 +174,19 @@ class TestAlkaloidE2E:
     @pytest.mark.integration
     def test_hydrocodone(self):
         smiles = canonical("COc1ccc2c3c1O[C@H]1C(=O)CC[C@H]4[C@@H](C2)N(C)CC[C@]314")
-        # the bridged fused PIN (slice S3: added hydrogen at the 7-one, the Blue Book;:50943)
+        # the bridged fused PIN (slice S3: added hydrogen at the 7-one, the Blue Book)
         assert name_compound(smiles) == "(4R,4aR,7aR,12bS)-9-methoxy-3-methyl-2,3,4,4a,5,6-hexahydro-1H-4,12-methano[1]benzofuro[3,2-e]isoquinolin-7(7aH)-one"
 
     @pytest.mark.integration
     def test_oxycodone(self):
         smiles = canonical("COc1ccc2c3c1O[C@H]1C(=O)CC[C@@]4(O)[C@@H](C2)N(C)CC[C@]314")
-        # the bridged fused PIN (slice S3: added hydrogen at the 7-one, the Blue Book;:50943)
+        # the bridged fused PIN (slice S3: added hydrogen at the 7-one, the Blue Book)
         assert name_compound(smiles) == "(4R,4aS,7aR,12bS)-4a-hydroxy-9-methoxy-3-methyl-2,3,4,4a,5,6-hexahydro-1H-4,12-methano[1]benzofuro[3,2-e]isoquinolin-7(7aH)-one"
 
     @pytest.mark.integration
     def test_hydromorphone(self):
         smiles = canonical("CN1CC[C@]23c4c5ccc(O)c4O[C@H]2C(=O)CC[C@H]3[C@H]1C5")
-        # the bridged fused PIN (slice S3: added hydrogen at the 7-one, the Blue Book;:50943)
+        # the bridged fused PIN (slice S3: added hydrogen at the 7-one, the Blue Book)
         assert name_compound(smiles) == "(4R,4aR,7aR,12bS)-9-hydroxy-3-methyl-2,3,4,4a,5,6-hexahydro-1H-4,12-methano[1]benzofuro[3,2-e]isoquinolin-7(7aH)-one"
 
     @pytest.mark.integration
@@ -212,7 +212,7 @@ class TestAlkaloidE2E:
 # ---------------------------------------------------------------------------
 
 class TestTerpenoidE2E:
-    """Test terpenoid derivative naming via name_compound."""
+    """Test terpenoid derivative naming via name_compound()."""
 
     @pytest.mark.integration
     def test_beta_pinene(self):
@@ -252,7 +252,7 @@ class TestTerpenoidE2E:
 # ---------------------------------------------------------------------------
 
 class TestCarotenoidE2E:
-    """Test carotenoid naming via name_compound."""
+    """Test carotenoid naming via name_compound()."""
 
     @pytest.mark.integration
     def test_lycopene(self):

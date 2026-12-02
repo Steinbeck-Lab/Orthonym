@@ -1,21 +1,21 @@
-""" /: the enclosing marks of an S-acyl sulfanyl prefix.
+"""/ the enclosing marks of an S-acyl sulfanyl prefix.
 
 An acyl group on sulfur ('R-CO-S-', the S side of a thioester that is not the principal group) is
 cited as the compound prefix '(acyl)sulfanyl'. The acyl part is a compound prefix in its own right
-, section " Parentheses", the Blue Book: "Parentheses are used around
-compound (see and complex (see prefixes"). When it already carries marks (a
+(section "Parentheses", the Blue Book: "Parentheses are used around
+compound and complex prefixes"). When it already carries marks (a
 stereodescriptor, a substituent in parentheses) the marks of every group around it follow the
-nesting order of (heading:7444, sentence:7446): "When multiple types of enclosing marks
-are required, the nesting order is as follows: {[({})]}, etc." (:7478): "In
+nesting order of (heading, sentence): "When multiple types of enclosing marks
+are required, the nesting order is as follows: {[({[( )]})]}, etc." (): "In
 determining the nesting order in a name the parentheses used to indicate compound locants, phane
-amplification locants, stereochemistry,... are taken into consideration", so the parentheses of a
-stereodescriptor count. (:7509): "When the nesting order given in results in
+amplification locants, stereochemistry, ... are taken into consideration", so the parentheses of a
+stereodescriptor count.: "When the nesting order given in results in
 consecutive enclosing marks of the same level, the next level of enclosing mark is used."
 
 The book prints the pattern for an acyl group on sulfur: '1-[(acetylperoxy)sulfanyl]ethan-1-one
-(PIN)' (section " Diacyl derivatives of trioxidane and chalcogen analogues", rule
- :32358, example:32368), '1-{[(methylsulfanyl)oxy]selanyl}propan-1-one (PIN)'
- :39473, example:39497): a group holding a parenthesis is a bracket, the group around
+(PIN)' (section "Diacyl derivatives of trioxidane and chalcogen analogues", rule
+example), '1-{[(methylsulfanyl)oxy]selanyl}propan-1-one (PIN)'
+(example): a group holding a parenthesis is a bracket, the group around
 it a brace, never a parenthesis directly inside a parenthesis. So '(2E,4E)-hexa-2,4-dienoyl' (its
 descriptor in round marks) is enclosed in square brackets, '[(2E,4E)-hexa-2,4-dienoyl]sulfanyl',
 and the prefix as a whole takes braces: '3-{[(2E,4E)-hexa-2,4-dienoyl]sulfanyl}'.
@@ -48,7 +48,7 @@ def _no_mark_directly_inside_the_same_mark(name):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # the acyl group's descriptor is in round marks: the acyl group takes '', the prefix '{ }'
+    # the acyl group's descriptor is in round marks: the acyl group takes '[ ]', the prefix '{ }'
     (HEXADIENOYL_CYSTEINE,
      "(2R)-2-[(2Z,4E)-hexa-2,4-dienamido]-3-{[(2E,4E)-hexa-2,4-dienoyl]sulfanyl}propanoic acid"),
     # a substituent in parentheses inside the acyl group, no descriptor

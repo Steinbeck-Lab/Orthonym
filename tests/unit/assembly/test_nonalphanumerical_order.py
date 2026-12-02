@@ -1,11 +1,11 @@
-""" NONALPHANUMERICAL ORDER: where the letters of two prefixes are identical, a letter is preferred to a mark.
+"""NONALPHANUMERICAL ORDER: where the letters of two prefixes are identical, a letter is preferred to a mark.
 
- (the Blue Book): "there are the occasional names in which the alphanumerical character numberings are
+(the Blue Book): "there are the occasional names in which the alphanumerical character numberings are
 identical. In such cases, other characters, such as enclosing marks or punctuation marks, must be compared with
 letters and/or numbers, or with each other to select a preferred IUPAC name. Letters or numbers are always
 preferred to any other character. When necessary the order of priority for other characters is as follows, listed
 in decreasing priority order: braces > square brackets > parentheses (round brackets) > periods > commas >
-semi-colons > colons > hyphens." Its example (:3545): "3-[amino(methyl)silyl]-3-[(aminomethyl)silyl]cyclopentan-1-ol
+semi-colons > colons > hyphens." Its example: "3-[amino(methyl)silyl]-3-[(aminomethyl)silyl]cyclopentan-1-ol
 (PIN) {not 3-[(aminomethyl)silyl]-3-[amino(methyl)silyl]cyclopentan-1-ol; alphanumerical characters are identical;
 at the fourth character of the name, the letter 'a' is preferred to an open parenthesis}".
 
@@ -13,7 +13,7 @@ The last tier of the prefix keys (``AlphaKey``, ``prefix_citation_sort_key``) co
 '(' (code 40) stood before every letter and the book's "not" order was the engine's order. A name of the lambda
 convention ('λ5-phosphanyl') stood before its plain twin only through that same accident (the noise-stripped
 '(phosphanyl)' against 'phosphanyl'), which would reverse. The book states that order in one example,
- (h) (:3320): "1-(λ5-phosphanyl)-3-phosphanylpropan-2-ol (PIN) (λ5-phosphanyl is cited before phosphanyl and
+: "1-(λ5-phosphanyl)-3-phosphanylpropan-2-ol (PIN) (λ5-phosphanyl is cited before phosphanyl and
 is given the lower locant)", so the key has a tier of its own for it, before.
 """
 import pytest
@@ -50,7 +50,7 @@ def test_the_marks_are_in_the_priority_order_of_the_book():
 
 
 def test_the_alphanumerical_tiers_still_come_first():
-    """ decides only what leaves tied: 'ethyl' stays before 'methyl' whatever their marks."""
+    """decides only what leaves tied: 'ethyl' stays before 'methyl' whatever their marks."""
     assert sorted(["(methylsilyl)", "ethylsilyl"], key=alpha_sort_key) == ["ethylsilyl", "(methylsilyl)"]
     assert sorted(["propyl", "methyl", "ethyl"], key=alpha_sort_key) == ["ethyl", "methyl", "propyl"]
 
@@ -66,18 +66,18 @@ def test_a_nonstandard_bonding_number_is_cited_first(plain, lam, flip):
 
 
 def test_the_lambda_tier_follows_the_alphanumerical_ones():
-    """The tier is after the letters: 'λ5-phosphanylmethyl' still stands after 'phosphanyl' (P-14.5.2, :3477 'phosphanyl' is
-    an initial segment of 'phosphanylmethyl'), as in '3-(λ5-phosphanyl)-2-(phosphanylmethyl)propanoic acid (PIN)' (:22182)."""
+    """The tier is after the letters: 'λ5-phosphanylmethyl' still stands after 'phosphanyl' ('phosphanyl' is
+    an initial segment of 'phosphanylmethyl'), as in '3-(λ5-phosphanyl)-2-(phosphanylmethyl)propanoic acid (PIN)'."""
     assert sorted(["phosphanylmethyl", "λ5-phosphanyl"], key=alpha_sort_key) == ["λ5-phosphanyl", "phosphanylmethyl"]
     assert sorted(["λ5-phosphanylmethyl", "phosphanyl"], key=alpha_sort_key) == ["phosphanyl", "λ5-phosphanylmethyl"]
-    # between two nonstandard bonding numbers the higher one first, as (h) numbers them
+    # between two nonstandard bonding numbers the higher one first, as numbers them
     assert _lambda_key("λ6-sulfanyl") < _lambda_key("λ4-sulfanyl") < _lambda_key("sulfanyl")
 
 
 # (the Blue Book): "When two or more prefixes consist of identical Roman letters, priority for order of
 # citation is given to the group that contains the lowest locant(s) at the first point of difference"; the
-# preamble (:3442): "When all the Roman letters are identical, the set of locants for all initial locants for primary
-# substituents... are compared. Absence of locants is most preferred", Greek letters left out (:3446). The lambda
+# preamble: "When all the Roman letters are identical, the set of locants for all initial locants for primary
+# substituents ... are compared. Absence of locants is most preferred", Greek letters left out. The lambda
 # convention and break only a tie that remains AFTER the locants of the prefixes.
 @pytest.mark.parametrize("names,expected", [
     # '1' < '2': the lambda tier may not put '2-(λ5-phosphanyl)ethyl' first (the key text drops a leading locant)
@@ -89,12 +89,12 @@ def test_the_lambda_tier_follows_the_alphanumerical_ones():
     (["[(1R)-1-chloroethyl]", "(2-chloroethyl)"], ["[(1R)-1-chloroethyl]", "(2-chloroethyl)"]),
     (["(2-chloroethyl)", "[(1R)-1-chloroethyl]"], ["[(1R)-1-chloroethyl]", "(2-chloroethyl)"]),
     (["[(2S)-3-methylbutan-2-yl]", "(2-methylbutan-2-yl)"], ["(2-methylbutan-2-yl)", "[(2S)-3-methylbutan-2-yl]"]),
-    # absence of locants first; the book's own pairs (:3523,:3531)
+    # absence of locants first; the book's own pairs
     (["2-methylbutyl", "methylbutyl"], ["methylbutyl", "2-methylbutyl"]),
     (["3-methylbutyl", "2-methylbutyl"], ["2-methylbutyl", "3-methylbutyl"]),
     (["pentan-3-yl", "pentan-2-yl"], ["pentan-2-yl", "pentan-3-yl"]),
-    # preamble (:3442): "Absence of locants is most preferred, followed by italic Roman letter locants, Greek
-    # letter locants..., and arabic numerals in order from lowest to highest"
+    # preamble: "Absence of locants is most preferred, followed by italic Roman letter locants, Greek
+    # letter locants ..., and arabic numerals in order from lowest to highest"
     (["2,2-dimethyl", "N1-methyl"], ["N1-methyl", "2,2-dimethyl"]),
     (["N1-methyl", "2,2-dimethyl"], ["N1-methyl", "2,2-dimethyl"]),
 ])
@@ -105,10 +105,10 @@ def test_the_own_locants_come_before_the_lambda_and_the_marks(names, expected):
 
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,pin,why", [
-    # verbatim: (h),:3334
+    # verbatim:
     ("OC(C[PH4])CP", "1-(λ5-phosphanyl)-3-phosphanylpropan-2-ol", ":3334 verbatim (PIN)"),
-    # then (g) (:3307, "lowest locants for the substituent cited first as a prefix"): the group cited first,
-    # 'chloro(methyl)silyl', takes the lower locant -- an application of the rules of:3537 and:3545 to two other molecules
+    # then ("lowest locants for the substituent cited first as a prefix"): the group cited first,
+    # 'chloro(methyl)silyl', takes the lower locant -- an application of the rules of and to two other molecules
     ("OC(=O)c1cc([SiH](Cl)C)cc([SiH2]CCl)c1", "3-[chloro(methyl)silyl]-5-[(chloromethyl)silyl]benzoic acid",
      "derived: P-14.6 + P-14.4 (g)"),
     ("OC(=O)c1cc([SiH2]CCl)cc([SiH](Cl)C)c1", "3-[chloro(methyl)silyl]-5-[(chloromethyl)silyl]benzoic acid",
@@ -122,7 +122,7 @@ def test_the_pin_follows_the_book_order(smiles, pin, why):
 
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,pin,why", [
-    # the locants of the two prefixes decide, the lambda convention does not preamble,
+    # the locants of the two prefixes decide, the lambda convention does not (preamble)
     ("OC(=O)c1cc(CC[PH4])cc(C(C)P)c1", "3-(1-phosphanylethyl)-5-[2-(λ5-phosphanyl)ethyl]benzoic acid",
      "'1' < '2', the lambda group second"),
     ("OC(=O)c1cc(C(C)[PH4])cc(CCP)c1", "3-[1-(λ5-phosphanyl)ethyl]-5-(2-phosphanylethyl)benzoic acid",
@@ -134,7 +134,7 @@ def test_the_pin_follows_the_book_order(smiles, pin, why):
      "(2,2) < (2,3,2), the stereo prefix second"),
     ("CC(C)(CC)c1ccc(N[C@@H](C)C(C)C)cc1", "4-(2-methylbutan-2-yl)-N-[(2S)-3-methylbutan-2-yl]aniline",
      "(2,2) < (2,3,2), the stereo prefix second, the other drawing"),
-    # verbatim:,:3523 and:3531 (PIN)
+    # verbatim: and (PIN)
     ("CCC(C)Cc1ccc(NCCC(C)C)cc1", "4-(2-methylbutyl)-N-(3-methylbutyl)aniline", ":3523 verbatim (PIN)"),
     ("CCCC(C)c1ccc(C(CC)CC)cc1", "1-(pentan-2-yl)-4-(pentan-3-yl)benzene", ":3531 verbatim (PIN)"),
 ])
@@ -166,7 +166,7 @@ def test_a_stereodescriptor_does_not_order_two_prefixes_of_equal_locants():
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles", ["O=P([O-])(OCC(O)CO)OC[C@H](O)CO"])
 def test_the_ester_name_is_not_ordered_by_the_stereodescriptor(smiles):
-    """ (:3446): the descriptor '(2R)' does not put '(2R)-2,3-dihydroxypropyl' first."""
+    """(): the descriptor '(2R)' does not put '(2R)-2,3-dihydroxypropyl' first."""
     assert_pin_at_both_tiers(smiles, "2,3-dihydroxypropyl (2R)-2,3-dihydroxypropyl phosphate")
 
 
@@ -181,9 +181,9 @@ def test_the_book_example_is_spelled_in_the_book_order():
 
 
 # (the Blue Book): "The name of a prefix for a substituent is considered to begin with the first letter of its
-# complete name"; (:3448) lets only the multiplier of identical SEPARATE prefixes drop out. The name of a
-# catenated hydride group keeps its multiplier ('3-disilanyl-2-silylhexasilane',:21681: 'disilanyl' at 'd'): the book
-# multiplies such a group as 'bis(phosphanyl)',:7188), so 'di' + 'phosphanyl' is the chain, not a multiplier.
+# complete name"; lets only the multiplier of identical SEPARATE prefixes drop out. The name of a
+# catenated hydride group keeps its multiplier ('3-disilanyl-2-silylhexasilane',: 'disilanyl' at 'd'): the book
+# multiplies such a group as 'bis(phosphanyl)', so 'di' + 'phosphanyl' is the chain, not a multiplier.
 @pytest.mark.parametrize("name,key", [
     ("diphosphanyl", "diphosphanyl"), ("disilanyl", "disilanyl"), ("trisulfanyl", "trisulfanyl"),
     ("disulfanyl", "disulfanyl"), ("tetraphosphanyl", "tetraphosphanyl"), ("diazanyl", "diazanyl"),

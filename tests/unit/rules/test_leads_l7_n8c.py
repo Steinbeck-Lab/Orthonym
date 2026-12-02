@@ -5,15 +5,15 @@ NEUTRAL bonded complex and shipped at the default tier (label ``pin_unverified``
 through ``namer._ORGANOMETALLIC_ADDITIVE_PIN_RE``, which bypasses OPSIN), e.g.
 ``[Fe].c1cc[cH-]c1.c1cc[cH-]c1`` (net -2) -> 'bis(eta5-cyclopentadienyl)iron'.
 
-Since 2026-11-01 the gate ships no eta name at any tier (no read-back;, the Blue Book); these tests read
+Since 2026-11-01 the gate ships no eta name at any tier (no read-back; the Blue Book); these tests read
 the raw producer (the validity gate is off under pytest without the opsin_gate mark), whose charge check still matters.
 
 Governing rule: is out of scope for the engine; the rule that applies is core
 principle 2 (never emit a wrong structure). The Blue Book states a charged complex
 with a charge number: 'Compounds with at least one metal-carbon single
-bond' (the Blue Book), example:39793 'pentaammine(ethanido)osmium(1+)
+bond' (the Blue Book), example 'pentaammine(ethanido)osmium(1+)
 chloride'; 'Organometallic groups with multicenter bonding to carbon
-atoms' (:39799), example:40104
+atoms', example
 'tricarbonyl(eta7-cycloheptatrienylium)molybdenum(1+)'. A name with no charge
 number describes a neutral compound.
 
@@ -163,7 +163,7 @@ class TestSystematicStyle:
 # number, which the tests above hold.
 # Governing rule: 'Anions derived from acids' (the Blue Book,
 # 'benzoate', 'sulfonate') and 'Cationic centers on characteristic groups'
-# (:41413) state a charge in the name; core principle 2 (never emit a wrong structure)
+# state a charge in the name; core principle 2 (never emit a wrong structure)
 # is the reason the check exists.
 # ---------------------------------------------------------------------------
 
@@ -240,7 +240,7 @@ class TestArsenicRowIsNotACauseOfThisCheck:
     from which it cannot rebuild the phenolate. The class was wider than the row: every
     mono-anion of a hydroxy or thiol group whose neutral skeleton has a senior acid, amide,
     nitrile, aldehyde or ketone abstained at the default tier ('4-carboxyphenolate' too). The
-    router now names the anion on its own group: anions are senior to acids;
+    router now names the anion on its own group (anions are senior to acids;
     ``charged_router.olate_with_senior_neutral_group``): a benzene ring, a chain, an aliphatic
     ring and a heteroaromatic ring, with the members it does not build pinned as strict
     expected failures in ``tests/unit/rules/test_olate_senior_neutral_group.py``."""

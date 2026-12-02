@@ -1,4 +1,4 @@
-"""a phase unit tests for organometallic handler + + Salzer 1999).
+"""a phase unit tests for organometallic handler (+ + Salzer 1999).
 
 Mirrors tests/unit/assembly/handlers/test_simple_molecule.py — the FIRST and
 ONLY tree-emitting handler test from a phase Plan-10 DECOMP-02. ORGM is
@@ -154,7 +154,7 @@ class TestTier1Retained:
 
 @pytest.mark.unit
 class TestTier2Carbonyl:
-    """Tier-2 mononuclear metal carbonyls per Salzer §6."""
+    """Tier-2 mononuclear metal carbonyls per Salzer """
 
     def test_pentacarbonyliron_pin(self):
         """Fe(CO)5 PIN."""
@@ -313,6 +313,6 @@ class TestNameTreeRoundTrip:
         assert entry.priority == 50
 
     def test_dispatch_entry_side_effect_inventory_empty(self):
-        """internal notes hard invariant: side_effect_inventory= for ORGM."""
+        """internal notes hard invariant: side_effect_inventory=() for ORGM."""
         entry = DISPATCH_TABLE[StoutClass.ORGANOMETALLIC]
         assert entry.side_effect_inventory == ()

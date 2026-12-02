@@ -1,9 +1,9 @@
 """A benzene parent whose ring belongs to a ring assembly is not certified as the PIN (lane W2, item 26).
 
- "Retained names" (the Blue Book),:27722-27724: '4-methoxy-1,1'-biphenyl (PIN)...
+"Retained names" (the Blue Book),: '4-methoxy-1,1'-biphenyl (PIN) ...
 [not 1-methoxy-4-phenylbenzene; the biphenyl ring system is senior to a single benzene ring]';
- (:19461): "The senior ring or ring system has the greater number of rings";
-(:15542): two or more cyclic systems directly joined are a ring assembly. The assembly handler names a
+: "The senior ring or ring system has the greater number of rings"
+: two or more cyclic systems directly joined are a ring assembly. The assembly handler names a
 molecule only when EVERY ring system of it joins the assembly, so a molecule with one more ring
 (benzyloxy, pyridinylmethyl, phenoxy) reached the benzene writer, and '2-(benzyloxy)-4-phenylphenol'
 and 'N,N-dimethyl-4-phenyl-2-[(pyridin-4-yl)methyl]aniline' were labelled pin_verified.
@@ -75,7 +75,7 @@ SCREEN = [
     ("Oc1ccc(-c2ccccc2)cc1OCc1ccccc1", "[c:1]1ccccc1CO", False),      # the benzyl ring: not joined to a ring
     ("Oc1ccc(-c2ccccn2)cc1OCc1ccccc1", "[OH][c:1]", False),           # phenyl-pyridine: different skeletons
     ("OC(=O)c1ccc(-c2ccccc2)cc1Cc1ccncc1", "C(=O)(O)[c:1]", True),
-    ("CCOC(=O)c1ccc(cc1)C1CCCCC1", "C(=O)(O)[c:1]", False),            # benzene + cyclohexane:,:24153
+    ("CCOC(=O)c1ccc(cc1)C1CCCCC1", "C(=O)(O)[c:1]", False),            # benzene + cyclohexane:
     ("OC(=O)c1ccc(-c2ccc(-c3ccccn3)cc2)cc1", "C(=O)(O)[c:1]", True),   # the benzene pair inside a longer chain
     ("OC(=O)c1ccc(C2=CCCCC2)cc1", "C(=O)(O)[c:1]", False),             # benzene + cyclohexene: hydro assembly, not this
 ]

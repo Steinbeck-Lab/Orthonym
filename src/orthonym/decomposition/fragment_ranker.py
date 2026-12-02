@@ -9,7 +9,7 @@ Ranking criteria (applied in order until tie-broken):
 2. Most senior principal group type
 3. Senior heteroatom: N > O > S
 4. Ring system present beats chain-only
-5. Most heavy atoms size tiebreaker)
+5. Most heavy atoms (size tiebreaker)
 
 Scores are tuples where LOWER = MORE SENIOR (natural sort order).
 """
@@ -76,13 +76,13 @@ def _score_fragment_seniority_impl(frag_smiles: Optional[str]) -> Tuple[int, int
         pg_count = 0
         pg_rank = _NO_FG_RANK
 
-    # Heteroatom rank: N > O > S > none senior heteroatom)
+    # Heteroatom rank: N > O > S > none (senior heteroatom)
     hetero_rank = _heteroatom_rank(mol)
 
     # Ring presence
     has_ring = 1 if mol.GetRingInfo().NumRings() > 0 else 0
 
-    # Heavy atom count size tiebreaker)
+    # Heavy atom count (size tiebreaker)
     n_heavy = mol.GetNumHeavyAtoms()
 
     # Return tuple: LOWER = MORE SENIOR
@@ -93,7 +93,7 @@ def _score_fragment_seniority_impl(frag_smiles: Optional[str]) -> Tuple[int, int
 def _heteroatom_rank(mol) -> int:
     """Determine the senior heteroatom rank for a fragment.
 
-    Per: N > O > S > none.
+    Per N > O > S > none.
 
     Returns:
         0 for N present, 1 for O present, 2 for S present, 3 for none.

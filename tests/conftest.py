@@ -57,7 +57,7 @@ def canonical():
 
 @pytest.fixture(scope="module")
 def namer():
-    """The default engine (``Orthonym``, the PIN tier), one per test module. A module that
+    """The default engine (``Orthonym()``, the PIN tier), one per test module. A module that
     needs another tier or other flags defines its own ``namer``."""
     from orthonym import Orthonym
     return Orthonym()
@@ -168,7 +168,7 @@ def opsin_to_smiles(opsin_available, _opsin_parse_canary):
 # A test MODULE must not change the ORTHONYM_* environment of the run.
 # ============================================================================
 # Under xdist every worker imports every test module at collection, so a
-# module-level `os.environ[...] =...` stays in that worker's environment and is
+# module-level `os.environ[...] = ...` stays in that worker's environment and is
 # inherited by EVERY child process the rest of the suite spawns there. The
 # whole-suite run of 2026-09-26 lost 11 subprocess tests and 14 more this way
 # (TRIAGE g8 C1, g7 C01): two modules set ORTHONYM_DISABLE_OPSIN_VALIDITY_GATE=1
@@ -207,10 +207,10 @@ def pytest_collection_finish(session):
 def _keep_hotspots_sigsegv_handler(config) -> None:
     """Take pytest's faulthandler plugin out of the session once it has configured itself.
 
-    The plugin calls ``faulthandler.enable`` at configure, before the first test starts the
-    in-process JVM (HotSpot then chains to faulthandler's handler), and ``faulthandler.disable``
-    at unconfigure, while the JVM still runs. ``disable`` restores the disposition saved at
-    ``enable``, SIG_DFL, over HotSpot's SIGSEGV handler. The JVM raises SIGSEGV in normal
+    The plugin calls ``faulthandler.enable()`` at configure, before the first test starts the
+    in-process JVM (HotSpot then chains to faulthandler's handler), and ``faulthandler.disable()``
+    at unconfigure, while the JVM still runs. ``disable()`` restores the disposition saved at
+    ``enable()``, SIG_DFL, over HotSpot's SIGSEGV handler. The JVM raises SIGSEGV in normal
     operation (implicit null checks, safepoint polls), so a fault during worker teardown killed
     the worker with signal 11, unseen by xdist because no test was running (audit 2026-10-13,
     internal notes section 1; pinned by
@@ -268,7 +268,7 @@ def pytest_configure(config):
 # The OPSIN validity gate in tests — declarative, and never silently blind.
 # ============================================================================
 # The gate is default-ON in production: suppressing a name OPSIN cannot parse,
-# or that OPSIN parses to a DIFFERENT molecule , is the whole point of
+# or that OPSIN parses to a DIFFERENT molecule, is the whole point of
 # it. The suite disables it by default because most tests assert RAW generator
 # output — some deliberately malformed — and must not pay a per-name OPSIN call.
 #
@@ -276,7 +276,7 @@ def pytest_configure(config):
 # behaviour is green-but-blind unless it re-enables the gate, and nothing says
 # so. Measured 2026-07-31 on the canary `CC(=O)N(CC1CO1)C(C)C`:
 #
-# gate OFF -> '(5-carbamoylpentyl)oxirane' <- a DIFFERENT molecule
+#     gate OFF -> '(5-carbamoylpentyl)oxirane'   <- a DIFFERENT molecule
 # gate ON -> 'unknown organic compound' <- suppressed it
 #
 # so "assert this molecule abstains" passes for the wrong reason with the gate
@@ -284,21 +284,21 @@ def pytest_configure(config):
 #
 # There is now exactly ONE supported way to ask for the gate:
 #
-# pytestmark = pytest.mark.opsin_gate # module-wide, or
-# @pytest.mark.opsin_gate # per-test, or
-# def test_x(opsin_gate):... # fixture form
+#     pytestmark = pytest.mark.opsin_gate       # module-wide, or
+#     @pytest.mark.opsin_gate                   # per-test, or
+#     def test_x(opsin_gate): ...               # fixture form
 #
 # and it is VERIFIED rather than merely requested. Two silent-failure modes are
 # closed:
 #
-# 1. A rename of the flag. The old `raising=False` meant a rename would turn
-# every re-enable in the suite into a no-op at once, silently. The setattr
-# below raises.
-# 2. A missing OPSIN jar. `_final_opsin_validity_gate` fails OPEN when the jar
-# is absent , so "gate on, no jar" is the same blind state by another
-# route — and a worktree checkout has no jar (the `opsin` gitlink has no
-#.gitmodules to fetch from). `pytest_runtest_call` below skips those tests
-# instead of passing them.
+#   1. A rename of the flag. The old `raising=False` meant a rename would turn
+#      every re-enable in the suite into a no-op at once, silently. The setattr
+#      below raises.
+#   2. A missing OPSIN jar. `_final_opsin_validity_gate` fails OPEN when the jar
+# is absent, so "gate on, no jar" is the same blind state by another
+#      route — and a worktree checkout has no jar (the `opsin` gitlink has no
+#      .gitmodules to fetch from). `pytest_runtest_call` below skips those tests
+#      instead of passing them.
 #
 # (2) is enforced at the hook level rather than in the fixture, so it also covers
 # the ~36 legacy files that still hand-roll
@@ -385,7 +385,7 @@ def pytest_runtest_call(item):
 # ============================================================================
 # Process-global naming state must not outlive the test that set it.
 # ============================================================================
-# `Orthonym.name` publishes four tier ContextVars for the length of a top-level
+# `Orthonym.name()` publishes four tier ContextVars for the length of a top-level
 # call, and the fragment recursion keeps three thread-local counters. A test (or
 # an engine exit path) that leaves any of them set changes every LATER naming on
 # the same xdist worker: a default name_compound call then runs at the leaked
@@ -406,7 +406,7 @@ def pytest_runtest_call(item):
 # and the pre-fix test_runtime_cache (session_depth 1).
 @pytest.fixture
 def reset_naming_state_after():
-    """For a test that drives an engine internal (the fragment recursion) outside a ``name`` scope, which
+    """For a test that drives an engine internal (the fragment recursion) outside a ``name()`` scope, which
     would put the naming state back itself: reset it after the test, before the guard below reads it."""
     yield
     from orthonym.wallclock import reset_naming_state

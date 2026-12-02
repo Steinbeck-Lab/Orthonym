@@ -29,9 +29,9 @@ _PHOSPHINE_GROUPS = (
 def _is_phosphine(features: Any) -> bool:
     """Mirrors composer.py:1016 (principal_group in the three phosphine variants).
 
-    Tier-A ring mutex (D4 /: if the molecule is cyclic and the
+    Tier-A ring mutex (D4 /): if the molecule is cyclic and the
     chain is NOT the parent, decline so tier_a_ring handles it via the
-    Hantzsch-Widman builder. Mirrors amine.py lines 55-58 exactly.
+    Hantzsch-Widman builder.  Mirrors amine.py lines 55-58 exactly.
     """
     if getattr(features, 'principal_group', None) not in _PHOSPHINE_GROUPS:
         return False

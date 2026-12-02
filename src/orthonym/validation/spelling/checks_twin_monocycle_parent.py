@@ -1,16 +1,16 @@
 """Spelling check for two identical single rings other than benzene: the parent is the ring with more prefixes, then
-the one with the lower locant set (registered with:func:`orthonym.validation.pin_spelling.register`).
+the one with the lower locant set (registered with :func:`orthonym.validation.pin_spelling.register`).
 
 The book's criteria related to number and location of substituent groups (the Blue Book) take as the parent the
 ring "that has the maximum number of substituents cited as prefixes" (the Blue Book), then the one "that has the
-lower locant or set of locants for substituents cited as prefixes" (the Blue Book).:mod:`.checks_twin_ring_parent`
+lower locant or set of locants for substituents cited as prefixes" (the Blue Book). :mod:`.checks_twin_ring_parent`
 reads two benzene rings; this module reads the other single rings whose numbering the name reader knows (the retained
-and Hantzsch-Widman monocycles of:data:`.models.RINGS`, and saturated carbocycles such as 'cyclohexane'), so
+and Hantzsch-Widman monocycles of :data:`.models.RINGS`, and saturated carbocycles such as 'cyclohexane'), so
 '4-methyl-2-[2-methyl-4-(3-methylfuran-2-yl)but-1-en-1-yl]furan' (locant set {2,4}) is no PIN where the other furan
 gives {2,3}.
 
 A ring's locants are those of its own numbering (the Blue Book): "The locant '1' is given to a heteroatom that
-occurs first in the seniority sequence... The numbering is then chosen to give lowest locants to heteroatoms considered
+occurs first in the seniority sequence ... The numbering is then chosen to give lowest locants to heteroatoms considered
 as a set" (:data:`.models._SENIOR`); then the substituents. A ring atom with a nonstandard bonding number ('1λ4-thiane')
 makes its ring the senior one before these criteria are reached (the Blue Book), so such a molecule is not read.
 

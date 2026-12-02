@@ -6,19 +6,19 @@ had neither and fell to a von Baeyer name (``5-chloropentacyclo[10.6.2.0^2,7.0^9
 The ``perylene`` row also carried the SMILES of another C20 skeleton, so a substituted perylene never
 matched it.
 
-Governing rules (``the Blue Book``):
+Governing rules (the Blue Book):
 
-- NUMBERING (:3219), criterion (a) "fixed numbering in chains, rings, or ring systems, i.e.,
+- NUMBERING, criterion (a) "fixed numbering in chains, rings, or ring systems, i.e.,
   when the numbering of a system is fixed, for example in purine, anthracene, and phenanthrene, this
-  numbering must be used, both in PINs and in general nomenclature" (:3227); criterion (f) "detachable
-  alphabetized prefixes, all considered together in a series of increasing numerical order" (:3301);
-- Lowest set of locants (:3189): "the set that, when compared term by term with other locant
+  numbering must be used, both in PINs and in general nomenclature"; criterion (f) "detachable
+  alphabetized prefixes, all considered together in a series of increasing numerical order";
+- Lowest set of locants: "the set that, when compared term by term with other locant
   sets, each cited in order of increasing value, has the lowest term at the first point of difference";
-- Numbering of peripheral skeletal atoms, (:12501): numbering "starts from the
-  uppermost ring... Each fusion carbon atom is given the same number as the immediately preceding
+- Numbering of peripheral skeletal atoms,: numbering "starts from the
+  uppermost ring ... Each fusion carbon atom is given the same number as the immediately preceding
   nonfusion skeletal atom, modified by a Roman letter 'a', 'b', 'c', 'd', etc.";
 - "Retained names for hydrocarbon parent ring components in descending order of
-  seniority": '(5) perylene (PIN)' (:11354); 'benzo[pqr]tetraphene (PIN)' (:12390).
+  seniority": '(5) perylene (PIN)'; 'benzo[pqr]tetraphene (PIN)'.
 
 The independent oracle is OPSIN 2.9.0: the rows are its ``<name> -o extendedsmi`` labels, and the
 expected name of a structure is the lowest locant set among the names OPSIN reads back to that same
@@ -157,7 +157,7 @@ PINNED = {
     'Clc1ccc2cccc3c4cccc5cccc(c1c23)c54': '1-chloroperylene',
     'Clc1cc2cccc3c4cccc5cccc(c(c1)c23)c54': '2-chloroperylene',
     'Clc1ccc2c3cccc4cccc(c5cccc1c52)c43': '3-chloroperylene',
-    # dichloro: the lowest of the equivalent locant sets,
+    # dichloro: the lowest of the equivalent locant sets
     'Clc1ccc2cccc3c4cccc5ccc(Cl)c(c1c23)c54': '1,12-dichloroperylene',
     'Clc1cc(Cl)c2c3cccc4cccc(c5cccc1c52)c43': '1,3-dichloroperylene',
     'Clc1ccc2c3cccc4ccc(Cl)c(c5cccc1c25)c43': '1,9-dichloroperylene',
@@ -225,7 +225,7 @@ def _isomers(parent_smiles):
     '9,10-dihydroanthracene', '1,2-dihydronaphthalene'])
 def test_every_chloro_isomer_gets_the_lowest_locants(namer, name):
     """The 14 rows that had no numbering: every mono- and dichloro isomer is named by its parent with
-    the lowest locant set (a) fixed numbering, then (f) with, against the lowest
+    the lowest locant set (fixed numbering, then (f) with), against the lowest
     among all the names OPSIN reads to the same structure, and the name reads back to the input."""
     from orthonym.validation.opsin_roundtrip import opsin_parse
     entry = POLYCYCLIC_DATA[name]
@@ -261,7 +261,7 @@ HYDRO = {
     'C1=c2cccc3c2c(c2cccc4cccc3c42)CC1': '1,2-dihydroperylene',
     'C1=C2CCC=c3c2c(c2cccc4cccc3c42)CC1': '1,2,4,5-tetrahydroperylene',
     # the four rows that stay without a numbering: with one, partial_saturation took them for a mancude
-    # parent and these came out as 1,2-dihydrofluorene, 4,5-dihydroacenaphthene,...
+    # parent and these came out as 1,2-dihydrofluorene, 4,5-dihydroacenaphthene, ...
     'C1=CC2=C(CC1)Cc1ccccc12': '1,2-dihydro-9H-fluorene',
     'C1=C2CCc3cccc(c32)CC1': '1,2,4,5-tetrahydroacenaphthylene',
     'C1=CC2=C(CC1)Cc1ccccc1C2': '1,2,9,10-tetrahydroanthracene',

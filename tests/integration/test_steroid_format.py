@@ -1,10 +1,10 @@
 """Integration tests for steroid naming format fixes (a phase-01).
 
 Tests the format correctness of steroid name assembly, covering:
--: prefix_parts list pattern in _assemble_np_name
--: mixed-ester acyloxy prefix format in _assemble_np_ester_name
+- prefix_parts list pattern in _assemble_np_name()
+- mixed-ester acyloxy prefix format in _assemble_np_ester_name()
 - Regression guards for existing steroid naming formats
-- End-to-end naming of steroid SMILES via name_compound
+- End-to-end naming of steroid SMILES via name_compound()
 """
 
 import pytest
@@ -40,7 +40,7 @@ class TestAssembleNpNamePrefixParts:
             "androst", "androstane", hydroxyls=[3, 17], ketones=[],
             unsaturation={"ene": [], "yne": []}, stereo_prefix="",
         )
-        # (a) (the Blue Book): the terminal 'e' is elided only before a suffix
+        # (the Blue Book): the terminal 'e' is elided only before a suffix
         # beginning with a vowel; 'diol' begins with a consonant, so it is kept.
         assert result == "androstane-3,17-diol"
 
@@ -78,7 +78,7 @@ class TestAssembleNpNamePrefixParts:
             "pregn", "pregnane", hydroxyls=[], ketones=[3, 20],
             unsaturation={"ene": [4], "yne": []}, stereo_prefix="",
         )
-        # (a) (the Blue Book): 'e' of 'ene' is kept before the consonant of 'dione'.
+        # (the Blue Book): 'e' of 'ene' is kept before the consonant of 'dione'.
         assert result == "pregn-4-ene-3,20-dione"
 
     @pytest.mark.integration
@@ -134,10 +134,10 @@ class TestAssembleNpEsterName:
         """Same-acid multi-ester uses diyl + multiplied acylate.
 
         Re-asserted 2026-11-05 (lane/l17 item 5, change-asserted-value). The old value, 'androstan-3,17-diyl diacetate',
-        elided the 'e' of 'androstane' before 'diyl'. (a): the final 'e' of a parent hydride name is elided only
+        elided the 'e' of 'androstane' before 'diyl'. the final 'e' of a parent hydride name is elided only
         before a vowel, and the multiplying prefix of 'diyl' starts with a consonant; the book's own names keep it:
-        '5α-cholestane-3β,6α-diyl diacetate' (the Blue Book,, 'but-2-ene-1,4-diyl' (:55652),
-        'cyclopent-3-ene-1,2-diyl' (:17278). OPSIN reads both spellings, so the round trip does not separate them."""
+        '5α-cholestane-3β,6α-diyl diacetate' (the Blue Book), 'but-2-ene-1,4-diyl',
+        'cyclopent-3-ene-1,2-diyl'. OPSIN reads both spellings, so the round trip does not separate them."""
         result = _assemble_np_ester_name(
             "androst", "androstane", hydroxyls=[], ketones=[],
             unsaturation={"ene": [], "yne": []},
@@ -258,13 +258,13 @@ class TestAcylateToAcyloxy:
 # ---------------------------------------------------------------------------
 
 class TestSteroidE2EFormat:
-    """Test end-to-end naming format for steroid SMILES via name_compound."""
+    """Test end-to-end naming format for steroid SMILES via name_compound()."""
 
     @pytest.mark.integration
     def test_cholesterol_no_stereo_e2e(self):
         """Cholesterol without stereo gets the systematic hydro-cyclopenta[a]phenanthrene
         name, not the stereoparent name: 'The name of a fundamental parent structure
-        usually implies the absolute configuration of all chirality centers',
+        usually implies the absolute configuration of all chirality centers' (
         the Blue Book), and this input defines none, so 'cholest-5-en-3-ol' would over-specify
         it."""
         smiles = "CC(C)CCCC(C)C1CCC2C3CC=C4CC(O)CCC4(C)C3CCC12C"
@@ -280,7 +280,7 @@ class TestSteroidE2EFormat:
         result = name_compound(smiles)
         assert result is not None, "Should produce a name"
         # Stereo-free input: the androstane stereoparent would imply a configuration
-        #, the Blue Book), so the systematic name is given.
+        # (the Blue Book), so the systematic name is given.
         assert result == (
             "17-hydroxy-10,13-dimethyl-1,2,6,7,8,9,10,11,12,13,14,15,16,17-"
             "tetradecahydro-3H-cyclopenta[a]phenanthren-3-one"), f"Got '{result}'"
@@ -292,7 +292,7 @@ class TestSteroidE2EFormat:
         result = name_compound(smiles)
         assert result is not None, "Should produce a name"
         # Stereo-free input: the pregnane stereoparent would imply a configuration
-        #, the Blue Book), so the systematic name is given.
+        # (the Blue Book), so the systematic name is given.
         assert result == (
             "17-acetyl-10,13-dimethyl-1,2,6,7,8,9,10,11,12,13,14,15,16,17-"
             "tetradecahydro-3H-cyclopenta[a]phenanthren-3-one"), f"Got '{result}'"

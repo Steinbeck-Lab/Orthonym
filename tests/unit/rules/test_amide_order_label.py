@@ -1,7 +1,7 @@
-"""Inside class 11 the amides follow their acids, the Blue Book "in the order of the corresponding acids"):
-carboxylic (7a) before sulfonic (7a,:18172) before carbonic (7b,:18174); Table 4.4 'carboxamide' (16,:18759) before
-'sulfonamide' (19,:18769); 'N-carbamoylbenzenesulfonamide (PIN)' (:33362); 'N-carbamimidoylacetamide (PIN)... (not
-N-acetylguanidine)' and 'N-carbamimidoylurea (PIN)... (not N-carbamoylguanidine)',:34296). A name on
+"""Inside class 11 the amides follow their acids (the Blue Book "in the order of the corresponding acids"):
+carboxylic (7a) before sulfonic (7a) before carbonic (7b); Table 4.4 'carboxamide' (16) before
+'sulfonamide' (19); 'N-carbamoylbenzenesulfonamide (PIN)'; 'N-carbamimidoylacetamide (PIN) ... (not
+N-acetylguanidine)' and 'N-carbamimidoylurea (PIN) ... (not N-carbamoylguanidine)'. A name on
 the junior amide is correct but no PIN (validation/spelling/checks_parent.py, principal_class_check).
 """
 import pytest
@@ -30,17 +30,17 @@ def test_a_name_on_a_junior_amide_is_flagged(smiles, name):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("CC(=O)N=C(N)N", "N-carbamimidoylacetamide"),                          #:34296
-    ("NC(=O)NS(=O)(=O)c1ccccc1", "N-carbamoylbenzenesulfonamide"),          #:33362
-    ("NC(=O)NC(=O)c1ccccc1", "N-carbamoylbenzamide"),                        #:33360
-    ("CNC(=N)NC", "N,N'-dimethylguanidine"),                                 #:34262
+    ("CC(=O)N=C(N)N", "N-carbamimidoylacetamide"),                          #
+    ("NC(=O)NS(=O)(=O)c1ccccc1", "N-carbamoylbenzenesulfonamide"),          #
+    ("NC(=O)NC(=O)c1ccccc1", "N-carbamoylbenzamide"),                        #
+    ("CNC(=N)NC", "N,N'-dimethylguanidine"),                                 #
     ("CN(C)C(=N)N(C)C", "N,N,N',N'-tetramethylguanidine"),
     ("O=C(Nc1ccccc1)Nc1ccccc1", "N,N'-diphenylurea"),
     ("CN(N=O)C(N)=O", "N-methyl-N-nitrosourea"),                             # an N-nitroso urea is a urea
     ("CS(N)(=O)=O", "methanesulfonamide"),
     ("NC(=O)N1CCCCC1", "piperidine-1-carboxamide"),                          # a urea named as a carboxamide
     ("O=C(NS(=O)(=O)c1ccccc1Cl)c1ccccc1", "N-(2-chlorobenzene-1-sulfonyl)benzamide"),
-    # a sulfamide is an amide of sulfuric acid (class 7d), junior to the carbonic amides (7b,:18178)
+    # a sulfamide is an amide of sulfuric acid (class 7d), junior to the carbonic amides (7b)
     ("NC(=O)NS(N)(=O)=O", "N-sulfamoylurea"),
     ("NC(=N)NS(=O)(=O)N(C)C", "N-(dimethylsulfamoyl)guanidine"),
 ])

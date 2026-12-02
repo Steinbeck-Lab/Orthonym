@@ -1,17 +1,17 @@
 """A polyester is named from its senior ester, and the alcohol component by its longest chain (``rules.ester_seniority``).
 
- "Polyester names formed by using substitutive nomenclature, and/or multiplicative nomenclature, and
+"Polyester names formed by using substitutive nomenclature, and/or multiplicative nomenclature, and
 functional class nomenclature": "When required, seniority of rings, ring systems, and chains; number and location of
 substituents; and alphanumerical order is applied in forming the alcoholic component of a functional class ester name
-(see through ", with the examples '2-[2-(acetyloxy)ethyl]phenyl acetate (PIN) (not 2-[2-(acetyloxy)phenyl]ethyl
+(see through)", with the examples '2-[2-(acetyloxy)ethyl]phenyl acetate (PIN) (not 2-[2-(acetyloxy)phenyl]ethyl
 acetate; the ring is senior to the chain)' and '2-{2-[(acetyloxy)methyl]phenyl}ethyl acetate (PIN) (not 2-{2-[(acetyloxy)
 ethyl]phenyl}methyl acetate; the ethyl chain is senior to the methyl chain)'. The acid component: 'phenyl 3-(benzoyloxy)
 benzoate (PIN) [not 3-(phenoxycarbonyl)phenyl benzoate; the substituted benzoic acid is senior to the unsubstituted one;
 see ]'.
 
 The alcohol group is cited by its principal chain: "THE PRINCIPAL SUBSTITUENT CHAIN", (b) "the greater number
-of skeletal atoms, i.e., the longest chain" ('1-hydroxypropan-2-yl (preferred prefix)... [not 1-(hydroxymethyl)ethyl]',
-under, not by the two carbons of '1-(R-methyl)-2-X-ethyl'.
+of skeletal atoms, i.e., the longest chain" ('1-hydroxypropan-2-yl (preferred prefix) ... [not 1-(hydroxymethyl)ethyl]',
+under), not by the two carbons of '1-(R-methyl)-2-X-ethyl'.
 """
 import pytest
 from rdkit import Chem
@@ -77,7 +77,7 @@ def test_the_alcohol_on_the_longer_chain_is_the_senior_ester():
 
 
 def test_the_acid_component_ring_before_chain_then_the_longer_chain():
-    """: a ring is senior to a chain;: butanedioic acid is preferred to propanedioic acid
+    """a ring is senior to a chain; butanedioic acid is preferred to propanedioic acid
     (the longer acid chain)."""
     ethyl_esters = [Chem.MolFromSmiles(s) for s in ("CCOC(=O)c1ccccc1", "CCCCC(=O)OCC", "CCCC(=O)OCC", "CC(=O)OCC")]
     keys = [ester_seniority_key(m, m.GetSubstructMatch(_ESTER)) for m in ethyl_esters]
@@ -103,8 +103,8 @@ def _on_nitrogenous_ring(mol, atom_idx):
 
 
 def test_the_nitrogenous_ring_is_the_senior_alcohol_ring():
-    """ (the Blue Book): "The senior ring or ring system is a heterocycle [criterion (a) in ]";
-    the book's example (:31895) '6-[4-(acetyloxy)phenyl]pyridin-3-yl acetate (PIN) (not 4-[5-(acetyloxy)pyridin-2-yl]
+    """(the Blue Book): "The senior ring or ring system is a heterocycle [criterion (a) in ]";
+    the book's example '6-[4-(acetyloxy)phenyl]pyridin-3-yl acetate (PIN) (not 4-[5-(acetyloxy)pyridin-2-yl]
     phenyl acetate; the nitrogenous ring is senior to the carbocyclic ring)' builds the name on the pyridine ester. A methyl
     on the benzene gives its ester the greater substituent count, which decided before the ring kind did."""
     mol = Chem.MolFromSmiles("CC(=O)Oc1ccc(cc1C)-c1ccc(OC(C)=O)cn1")
@@ -115,7 +115,7 @@ def test_the_nitrogenous_ring_is_the_senior_alcohol_ring():
 
 
 def test_the_more_substituted_ring_is_senior_where_the_rings_are_of_one_kind():
-    """ (the substituent count): between two benzene rings the ester on the ring that carries a methyl is senior
+    """(the substituent count): between two benzene rings the ester on the ring that carries a methyl is senior
     (atom 4 is the carbon of the methylated ring that bears the ester oxygen)."""
     mol = Chem.MolFromSmiles("CC(=O)Oc1ccc(cc1C)-c1ccc(OC(C)=O)cc1")
     senior = min(_matches(mol).values(), key=lambda m: ester_seniority_key(mol, m))
@@ -123,7 +123,7 @@ def test_the_more_substituted_ring_is_senior_where_the_rings_are_of_one_kind():
 
 
 def test_the_nitrogenous_ring_is_the_senior_acid_ring():
-    """ (:19445): the isonicotinate is the senior acid component against the benzoate, a methyl on the benzene
+    """(): the isonicotinate is the senior acid component against the benzoate, a methyl on the benzene
     notwithstanding."""
     mol = Chem.MolFromSmiles("COC(=O)c1ccc(OC(=O)c2ccncc2)c(C)c1")
     esters = list(_matches(mol).values())
@@ -159,17 +159,17 @@ def test_a_lactone_is_never_the_senior_ester_beside_an_acyclic_ester():
 @pytest.mark.parametrize("tier", ["pin", "best-effort"])
 def test_the_pyranopyranone_octenoate_keeps_its_name_beside_a_lactone(tier):
     """A a holdout split row: the name has the octenoate as the parent ester (the acid component of the longer chain,
-    , the Blue Book) and the lactone cited as 'oxo' on the pyrano[3,2-b]pyran,:32080).
+    the Blue Book) and the lactone cited as 'oxo' on the pyrano[3,2-b]pyran.
 
     It is no PIN (lane/l17 items 2 and 5): the ring is ONE 'alcoholic' component esterified by two different acids
     (acetic and the octenoic acid), and a name that cites one of the two esters as a prefix is method (2) of
-    "When anions are different, two methods are used" (:31831): "Method (1) generates preferred IUPAC names but names
+    "When anions are different, two methods are used": "Method (1) generates preferred IUPAC names but names
     formed by using method (2) are acceptable in general nomenclature" (the example '(1) propane-1,2,3-triyl 2-acetate
     1-hexadecanoate 3-[(9Z)-octadec-9-enoate] (PIN) (2) 2-(acetyloxy)-3-(hexadecanoyloxy)propyl (9Z)-octadec-9-enoate',
-    :31846). (:31858) is for polyesters of several alcoholic components. Its two ester groups (the lactone
-    is a heterocycle,,:18182) are on the rings of ONE ring system, so the PIN is the method (1) name
+    ). is for polyesters of several alcoholic components. Its two ester groups (the lactone
+    is a heterocycle) are on the rings of ONE ring system, so the PIN is the method (1) name
     with the ring system as one multivalent organyl group (a ring system is one parent, '5α-cholestane-3β,6α-diyl
-    diacetate',,:31979); that name is not readable by OPSIN 2.9.0 (checked for 'butane-1,4-diyl acetate
+    diacetate'); that name is not readable by OPSIN 2.9.0 (checked for 'butane-1,4-diyl acetate
     propanoate': not parsed), so no PIN is shipped: the PIN tier declines, the wider tier ships the method (2) name,
     which reads back, below the PIN. UNVERIFIED: that the multivalent group of a ring system that carries a lactone
     ('6-oxooctahydropyrano[3,2-b]pyran-3,8-diyl') is read as one parent; the book prints no such row. The PIN-tier
@@ -183,9 +183,9 @@ def test_the_pyranopyranone_octenoate_keeps_its_name_beside_a_lactone(tier):
 
 
 def test_a_ring_acid_word_never_drops_the_chain_ester_beside_it():
-    """The senior ester of 'methyl 4-(3-methoxy-3-oxopropyl)benzoate' is the benzoate: a ring is senior to a
+    """The senior ester of 'methyl 4-(3-methoxy-3-oxopropyl)benzoate' is the benzoate (a ring is senior to a
     chain). Where the prefix pipeline named no ester prefix, its ring acid word was 'methyl benzoate', another molecule;
-    the chain ester is now the 'alkoxy...oxo' prefix at every tier:31709), so the ring ester match names
+    the chain ester is now the 'alkoxy...oxo' prefix at every tier, so the ring ester match names
     the whole molecule."""
     from orthonym.rules.esters import name_ester
     smiles = "COC(=O)CCc1ccc(cc1)C(=O)OC"
@@ -206,7 +206,7 @@ def test_a_ring_acid_word_never_drops_the_chain_ester_beside_it():
     ("CC(=O)OC(CN(C)C)COC", None),
 ])
 def test_the_principal_chain_group_links_by_ether_ester_or_amide_only(smiles, name):
-    """ (b), the longest chain: 'propan-2-yl', not '1-methylethyl'; the groups whose chain a plain amine links
+    """the longest chain: 'propan-2-yl', not '1-methylethyl'; the groups whose chain a plain amine links
     stay with the backbone walk."""
     from orthonym.rules.esters import parse_ester_fragments
     from orthonym.rules.terminal_fragment import _book_principal_chain_fragment

@@ -46,13 +46,13 @@ from orthonym.rules.polycyclic import (
 # The cages are a bicycle with a spiro-fused cyclopropane: their ring atoms are not a
 # von Baeyer polyalicycle (a spiro junction is named by spiro nomenclature), and the
 # analyzer's descriptor stops at ``tricyclo[3.1.1]`` / ``tricyclo[3.2.1]``, whose bracket sum plus
-# two, the Blue Book "the total number of ring atoms... corresponds to the sum
+# two (the Blue Book "the total number of ring atoms ... corresponds to the sum
 # of the arabic numbers in the numerical descriptor enclosed by brackets plus two") is 7 / 8, not the
 # 9 / 10 ring atoms. Found by scanning pubchem_2000 / chebi_5000 / opsin_selftest_500 ring systems
 # (35 of 284 analysed polyalicycles still carry an illegal descriptor) and carving the smallest.
 #
 # History: the 12-atom cage ``C1C2CC1C1CCC3(C2)CC1C3`` sat here until d6f633508 ("the
-# secondary-bridge superscripts are as low as possible on every cage",,:9685)
+# secondary-bridge superscripts are as low as possible on every cage")
 # re-ranked the candidates and a changed descriptor now has to pass the legality audit: it names
 # with the LEGAL ``tetracyclo[4.2.2.1^1,10.1^3,5]`` (below). The 10-atom cage
 # ``C1CC23CC(C2)C12CC3C2`` was rescued by the main-bridge selection
@@ -161,7 +161,7 @@ def test_name_polycyclic_with_heteroatoms_refuses(smiles, _n):
 
 
 # --------------------------------------------------------------------------
-#... and keep naming everything that IS legal
+# ... and keep naming everything that IS legal
 # --------------------------------------------------------------------------
 @pytest.mark.parametrize("smiles,descriptor", LEGAL_CAGES)
 def test_legal_cages_still_name(smiles, descriptor):
@@ -204,7 +204,7 @@ def test_legality_verified_rejects_a_tampered_numbering():
 
 
 def test_legality_verified_rejects_a_tampered_descriptor_string():
-    """The ring-count word is part of the name,:9645), so a cage
+    """The ring-count word is part of the name, so a cage
     spelled `tetracyclo` when its circuit rank is 3 denotes a different system
     even though every bracket number is right."""
     mol, ring = _cage("C1C2CC3CC1CC(C2)C3")

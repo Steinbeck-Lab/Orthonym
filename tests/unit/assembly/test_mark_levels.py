@@ -1,7 +1,7 @@
 """A name below the PIN label ships in the enclosing marks of their nesting levels (``assembly/mark_levels.py``).
 
- (the Blue Book) nesting order {[({})]}; the brackets of fusion, spiro, ring-assembly and von Baeyer
-descriptors and the parentheses of added indicated hydrogen are not counted (:7465,:7469). Only the mark characters
+(the Blue Book) nesting order {[({[( )]})]}; the brackets of fusion, spiro, ring-assembly and von Baeyer
+descriptors and the parentheses of added indicated hydrogen are not counted. Only the mark characters
 change; the new name must pass the nesting check and read back (OPSIN) to the structure of the name it replaces.
 """
 import pytest

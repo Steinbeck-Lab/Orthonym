@@ -15,7 +15,7 @@ def gate_candidate(namer_obj, smiles: str, cand: str) -> Optional[str]:
     """The stereo and grammar backstops and the validity gate for one more candidate of the
     molecule, as the first one had them; None when RDKit cannot read ``smiles``.
 
-     (a review F1): the result is the gate's OUTPUT, not the pre-gate ``cand``. The gate can
+    (a review F1): the result is the gate's OUTPUT, not the pre-gate ``cand``. The gate can
     return a name DIFFERENT from its input (the stereo-omission reclaim composes the input's
     dropped stereo back on), so the pre-gate name would ship the flat, stereo-INCOMPLETE name at
     the RT-verified tier, which the BE-STRICT contract forbids."""

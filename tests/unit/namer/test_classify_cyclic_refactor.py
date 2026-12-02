@@ -1,14 +1,14 @@
 """a phase: parity tests for _classify cyclic branch refactor.
 
 Per V18_MILESTONE_PLAN a phase + Appendix A.5: when the cyclic
-branch finds a meaningful chain (chain_len >= 2), select_parent runs
+branch finds a meaningful chain (chain_len >= 2), select_parent() runs
 end-to-end and features.parent_selection_result is populated. The
 is_known_fused_heterocycle short-circuit at namer.py:1126-1141
 (pre-148) is collapsed; cascade entry is the only gate per.
 
 Source: https://iupac.qmul.ac.uk/BlueBook/P4.html cascade
 Source: V18_MILESTONE_PLAN a phase + Appendix A.5
-Source: a phase internal notes,,.
+Source: a phase internal notes,.
 Source: AUTONOM 1990 (Wisniewski J. Chem. Inf. Comput. Sci. 30, 324-332)
         — full seniority cascade on ALL structures, no bypass.
 """
@@ -20,7 +20,7 @@ from orthonym.namer import Orthonym
 
 def _classify_full(smiles: str):
     """Helper: run perceive + classify (mirrors what name_compound does
-    internally before assembly). compute_features alone runs only
+    internally before assembly). compute_features() alone runs only
     perception; parent_selection_result is set inside _classify.
 
     Source: namer.py:894-897 (name_compound's perceive→classify chain).
@@ -37,7 +37,7 @@ def _classify_full(smiles: str):
 @pytest.mark.unit
 def test_parent_selection_result_wired():
     """a phase / V18 Appendix A.5: features.parent_selection_result
-    is populated when _classify cyclic branch fires select_parent.
+    is populated when _classify cyclic branch fires select_parent().
 
     Indole + C11 acid is the canonical cascade-fires case (chain_len=11
     well above the 2-atom minimum). Pre-148 the bypass guard would have
@@ -55,7 +55,7 @@ def test_parent_selection_result_wired():
         "features.parent_selection_result should be populated by _classify "
         "when select_parent() runs (Phase 148 D-02 wiring)."
     )
-    # ParentSelectionResult is a NamedTuple/dataclass with.parent_type
+    # ParentSelectionResult is a NamedTuple/dataclass with .parent_type
     assert feats.parent_selection_result.parent_type in ('ring', 'chain'), (
         f"parent_type must be 'ring' or 'chain'; got "
         f"{feats.parent_selection_result.parent_type!r}"
@@ -69,7 +69,7 @@ def test_classify_no_known_fused_heterocycle_short_circuit():
     The is_known_fused_heterocycle short-circuit at namer.py:1126-1141
     (pre-148) is collapsed; cascade fires whenever (is_cyclic AND
     chain_len >= 2). This test verifies that an indole + chain compound
-    now flows through select_parent (and thus produces a populated
+    now flows through select_parent() (and thus produces a populated
     parent_selection_result), where it would have been bypassed pre-148.
 
     If this assertion fails, the cyclic branch refactor regressed and

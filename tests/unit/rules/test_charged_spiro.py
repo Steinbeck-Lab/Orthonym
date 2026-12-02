@@ -1,4 +1,4 @@
-""" method (1) -- a cationic (onium) SPIRO-JUNCTION atom.
+"""method (1) -- a cationic (onium) SPIRO-JUNCTION atom.
 
 A quaternary onium at a spiro junction -- a ring N+ (or P+/...) whose four
 bonds are ALL ring bonds -- used to abstain (``unknown organic compound``).
@@ -6,7 +6,7 @@ The charged router names ring cations by neutralize -> re-enter, but removing
 the charge here leaves an over-valent neutral heteroatom (a 4-bonded neutral N)
 that RDKit ``SanitizeMol`` rejects, so no neutral parent name is ever produced
 (``_emit_ring_cumulative_suffix``'s DEMOTE branch also declines: a spiro
-junction has no exocyclic substituent to sever, so ``exo == ``).
+junction has no exocyclic substituent to sever, so ``exo == []``).
 
 Fix: ``rules/charged_spiro.py::name_charged_spiro`` (``rules/spiro.py::
 name_charged_spiro_system`` delegates to it) names the skeletal-replacement ('a') spiro
@@ -15,13 +15,13 @@ PARENT off the lambda5 hydride of the cation and appends the suffix
 (quaternary + onium single-cation ring branches) and RT-gates the result via
 ``_cation_name_rt_ok`` -- ship only on a full-InChIKey match, else abstain.
 
- SKELETAL REPLACEMENT ('a') NOMENCLATURE FOR CATIONS (the Blue Book),
+SKELETAL REPLACEMENT ('a') NOMENCLATURE FOR CATIONS (the Blue Book),
 method (1): the neutral 'a' parent and the suffix 'ium' or 'ylium'. The
 junction has four bonds, one above the standard bonding number of N, P, As and
 Sb, and the book's name of that cation is the ylium of the lambda5 hydride:
 ``5λ5-arsaspiro[4.4]nonan-5-ylium (PIN)`` (the Blue Book), ``5H-5λ5,5'-spirobi[benzo[b]
-phosphindol]-5-ylium (PIN)`` (:41804), ``1H-2λ5-spiro[isoquinoline-2,2'-pyrido[1,2-a]
-pyrazin]-2-ylium (PIN)`` (:41808). The old value ``...-azaspiro...-ium`` was the 'ium' of
+phosphindol]-5-ylium (PIN)`` (), ``1H-2λ5-spiro[isoquinoline-2,2'-pyrido[1,2-a]
+pyrazin]-2-ylium (PIN)`` (). The old value ``...-azaspiro...-ium`` was the 'ium' of
 a parent hydride that does not exist: OPSIN does not read ``6-azaspiro[5.5]undecane``
 (a four-bonded neutral nitrogen) and does read ``6λ5-azaspiro[5.5]undecane``;
 the 'ium' of a parent with the standard valence is the name of the cation that a

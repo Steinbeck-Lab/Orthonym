@@ -1,11 +1,11 @@
 """The PubChem tail lane: λ names of radical components, bracketed 'azanidyl' prefixes, hydrido ligands.
 
 * "The λ-convention" (the Blue Book): a divalent or trivalent radical centre "may be described by the
-  λ-convention... only for general nomenclature" ('dichloro-λ2-methane'). OPSIN 2.9.0 reads no radical component of
+  λ-convention ... only for general nomenclature" ('dichloro-λ2-methane'). OPSIN 2.9.0 reads no radical component of
   an adduct name, and reads its λ name as an ordinary one (``rules.lambda_component``).
-* (:7232): a compound prefix is enclosed, '(tert-butylazanidyl)' as '(tert-butylazaniumyl)'.
+* a compound prefix is enclosed, '(tert-butylazanidyl)' as '(tert-butylazaniumyl)'.
 * A hydrogen on the metal of a halide component is the 'hydrido' ligand ('chlorohydridoruthenium').
-Adduct names are no PIN,:4667).
+Adduct names are no PIN.
 """
 import pytest
 from rdkit import Chem

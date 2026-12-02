@@ -2,9 +2,9 @@
 Task R3 (v51) — the ring-NITROGEN sulfinate / sulfonate ANION.
 
 R2 made the NEUTRAL ring-N sulfinic / sulfonic acid nameable
-(``piperidine-1-sulfinic acid``). The corresponding ANION should then fall out
+(``piperidine-1-sulfinic acid``).  The corresponding ANION should then fall out
 of the charged pipeline exactly as the ring-CARBON anion already does
-(``O=S([O-])C1CCNCC1`` -> ``piperidine-4-sulfinate``). It did not, because
+(``O=S([O-])C1CCNCC1`` -> ``piperidine-4-sulfinate``).  It did not, because
 ``rules.ions.classify_anion`` gated the sulfonate / sulfinate acid-anion class
 on a CARBON directly bonded to the sulfur (``nb_has_carbon``); a ring-N-anchored
 S-oxoacid ``[O-]`` (S bonded to the ring N, no carbon on S) fell through to
@@ -25,7 +25,7 @@ IUPAC 2013 rule (verbatim):
   * The sulfonic / sulfinic acid suffix itself is / Table 3.3
     (the Blue Book) ``–SO2-OH sulfonic acid`` / ``–SO-OH sulfinic acid``,
     established for the ring-N parent by R2.
-  * Acyclic sulfamic acid (H2N-SO2-OH, keeps its own preselected name;
+  * Acyclic sulfamic acid (H2N-SO2-OH) keeps its own preselected name;
     its N is NOT a ring atom, so the ring-N-only widening leaves it excluded
     (see ``test_scope_acyclic_sulfamate_excluded``).
 """
@@ -80,7 +80,7 @@ def test_ring_n_anion_round_trip(smiles, expected):
 @pytest.mark.unit
 def test_scope_acyclic_sulfamate_excluded():
     """The ring-N-only widening must NOT reclaim an ACYCLIC sulfamate
-    (H2N-SO2-O-, P-67) as a ring/chain sulfonate — its N is not a ring atom.
+    (H2N-SO2-O-) as a ring/chain sulfonate — its N is not a ring atom.
     Whatever it emits, it is not a false ``…sulfonate`` / ``…sulfinate`` name."""
     out = name_compound("NS(=O)(=O)[O-]")
     assert "sulfonate" not in out and "sulfinate" not in out

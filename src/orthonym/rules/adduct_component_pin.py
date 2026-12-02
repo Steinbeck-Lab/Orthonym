@@ -1,14 +1,14 @@
 """An adduct name is a PIN only when each of its organic components is named by its PIN.
 
- "Organic adducts" (the Blue Book): "Names are formed by citing the names of individual compounds in the
-order of the formula connected by long (em) dashes"; 'ethanol—pyridine (1/1) (PIN)' (:4661); (:4667)
-"Although organic components are preferred IUPAC names,...". The adduct producer names a component with the wider
+"Organic adducts" (the Blue Book): "Names are formed by citing the names of individual compounds in the
+order of the formula connected by long (em) dashes"; 'ethanol—pyridine (1/1) (PIN)'
+"Although organic components are preferred IUPAC names, ...". The adduct producer names a component with the wider
 tiers' fallback when the default tier declines it ('2,3,4,5,6-pentafluorophenol', '1-carbamimidoyl-3,5-dimethyl-1H-
 pyrazole'), and inside the adduct naming the component's own final label checks do not run; a component whose name
 the PIN spelling checks reject is no PIN, so the adduct that cites it keeps its name below the PIN label. So is a
 component whose name the PIN vocabulary check rejects (``rules.pin_vocabulary.non_pin_vocabulary``: a characteristic
 group cited as a prefix that the component alone expresses as its suffix, '1-aminopiperazine' for the PIN
-'piperazin-1-amine',:26213, 'piperidin-1-amine (PIN)':26217). That check reads a name as a whole, so on the
+'piperazin-1-amine', 'piperidin-1-amine (PIN)'). That check reads a name as a whole, so on the
 adduct name it sees the acid beside the part ('acetic acid—1-aminopiperazine (1/1)') and passes; it is asked of the
 component name alone.
 """

@@ -1,4 +1,4 @@
-"""The preselected bridge prefixes at the default tier, the Blue Book): 'sulfano'
+"""The preselected bridge prefixes at the default tier (the Blue Book): 'sulfano'
 (-S-), 'disulfano' (-S-S-) and 'azano' (-NH-). OPSIN 2.9.0 has no grammar for them, so the default tier
 ships the name through its twin spelling ('epithio', 'epidithio', 'epimino', ``validation.twin_spellings``);
 a wider tier spells the general prefixes OPSIN reads."""
@@ -9,10 +9,10 @@ from tests.support.rt_assert import _canon, _independent_parse, assert_full_rt, 
 
 pytestmark = pytest.mark.opsin_gate
 
-# (the Blue Book-14110): the table rows '-S- sulfano (preselected prefix)' (:14103),
-# '-S-S- disulfano (preselected prefix)' (:14105) and '-NH- azano (preselected prefix)' (:14110); the
+# (the Blue Book): the table rows '-S- sulfano (preselected prefix)',
+# '-S-S- disulfano (preselected prefix)' and '-NH- azano (preselected prefix)'; the
 # PIN example '1,4-dihydro-1,4-sulfanonaphthalene (PIN)' under CYCLIC ETHERS, SULFIDES,
-# SELENIDES AND TELLURIDES (:28063).
+# SELENIDES AND TELLURIDES.
 PIN_ROWS = [
     ("C12C=CC(C3=CC=CC=C13)S2", "1,4-dihydro-1,4-sulfanonaphthalene"),
     ("C1=C[C@@H]2c3ccccc3[C@H]1S2", "(1R,4S)-1,4-dihydro-1,4-sulfanonaphthalene"),
@@ -31,7 +31,7 @@ PIN_ROWS = [
     ("O=C(O)CC12C=CC(N1)c1ccccc12", "(1,4-azanonaphthalen-1(4H)-yl)acetic acid"),
     ("C[C@H](Cl)C1=CC2SC1c1ccccc12", "2-[(1S)-1-chloroethyl]-1,4-dihydro-1,4-sulfanonaphthalene"),
     # the component and cation checks of the adduct and salt routes read the twin of a component name
-    # adducts; cations: the bridge atom is 9, 'Bridge atoms are numbered
+    # (adducts; cations: the bridge atom is 9, 'Bridge atoms are numbered
     # continuing from the highest locant of the fused ring system', so the 'ium' locant is 9)
     ("C1=CC2SC1c1ccccc12.C1=CC2NC1c1ccccc12",
      "1,4-dihydro-1,4-azanonaphthalene\u20141,4-dihydro-1,4-sulfanonaphthalene (1/1)"),
@@ -123,8 +123,8 @@ def test_the_selenium_bridge_has_no_twin_and_keeps_its_behaviour():
 
 def test_multiplied_one_atom_bridges_stay_general():
     # The prefixes 'bis', 'tris', 'tetrakis', etc. are also used to avoid ambiguity (the Blue Book),
-    # item (a) (:7136): bis(sulfanyl) "defines two -SH groups, see; whereas disulfanyl defines the
-    # -SSH group" (:7140). Applied to the bridge prefix by analogy: 'disulfano' names the -S-S- bridge.
+    # item (a): bis(sulfanyl) "defines two -SH groups, see whereas disulfanyl defines the
+    # -SSH group". Applied to the bridge prefix by analogy: 'disulfano' names the -S-S- bridge.
     smiles = "C12SC(C=C1)c1c3SC(C=C3)c(c12)"
     assert default_tier_row(smiles)["limit_code"] == "NO_VERIFIED_PIN"
     assert name_best_effort(smiles)["name"] == "4,8-dihydro-1H-1,4:5,8-diepithiobenzo[7]annulene"

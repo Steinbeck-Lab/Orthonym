@@ -3,26 +3,26 @@
 The von Baeyer descriptor (ring size, main bridge, secondary-bridge superscripts)
 is fixed by -. Once it is fixed, several numberings of the SAME
 skeleton usually remain legal -- they differ in which main bridgehead becomes
-locant 1 and in the traversal direction. The Blue Book does not leave that choice
+locant 1 and in the traversal direction.  The Blue Book does not leave that choice
 free:
 
-* **** "HETEROGENEOUS HETEROCYCLIC VON BAEYER PARENT HYDRIDES"
+* "HETEROGENEOUS HETEROCYCLIC VON BAEYER PARENT HYDRIDES"
   (the Blue Book) -- *"Numbering is determined first by the fixed numbering of
   the hydrocarbon system."*
-* **** (:9777) -- *"When there is a choice for numbering, the following
+* -- *"When there is a choice for numbering, the following
   criteria are applied in order until a decision can be made."*
-  **** -- *"Low locants are assigned to the heteroatoms considered
+  -- *"Low locants are assigned to the heteroatoms considered
   together as a set compared in increasing numerical order. The preferred numbering
   is the lowest set at the first point of difference."*
-* **** "NUMBERING" (:3219) -- *"When several structural features appear in
+* "NUMBERING" -- *"When several structural features appear in
   cyclic and acyclic compounds, low locants are assigned to them in the following
-  decreasing order of seniority:"*... *"(c) principal characteristic groups and
-  free valences (suffixes)"* (:3256), then *"(e) saturation/unsaturation"*, then
+  decreasing order of seniority:"* ... *"(c) principal characteristic groups and
+  free valences (suffixes)"*, then *"(e) saturation/unsaturation"*, then
   *"(f) detachable alphabetized prefixes"*.
 
- - (:16619-16700), the von Baeyer numbering cascade, covers
+-, the von Baeyer numbering cascade, covers
 only unsaturation and skeletal heteroatoms; it is silent on principal
-characteristic groups, so (c) is the governing tier for them.
+characteristic groups, so is the governing tier for them.
 
 Before this module, the orientation was chosen by an arbitrary atom-index /
 canonical-rank backstop and NO locant criterion at all was applied to substituted
@@ -34,25 +34,25 @@ from rdkit import Chem
 
 
 # --------------------------------------------------------------------------
-# (c) -- principal characteristic group gets the lowest locant.
+# -- principal characteristic group gets the lowest locant.
 # --------------------------------------------------------------------------
 
 def test_memantine_amine_takes_locant_one(namer):
     """Memantine: the amine is the principal characteristic group.
 
     Its established name is 3,5-dimethyladamantan-1-amine -- the suffix at C1 and
-    the two methyl prefixes at C3/C5. All three substituents sit on bridgeheads,
+    the two methyl prefixes at C3/C5.  All three substituents sit on bridgeheads,
     so the four adamantane bridgeheads (1,3,5,7) can be permuted freely by the
-    orientation choice; (c) forces the suffix onto the lowest of them.
+    orientation choice; forces the suffix onto the lowest of them.
     """
     name = namer.name("CC12CC3CC(C)(C1)CC([NH3+])(C3)C2")
     assert name == "3,5-dimethyltricyclo[3.3.1.1^3,7]decan-1-aminium", name
 
 
 def test_amino_dimethyl_adamantanol_suffix_takes_locant_one(namer):
-    """-ol outranks the amine suffix seniority), so the -ol is the suffix and
-    (c) puts it at C1. The three prefixes then occupy the remaining
-    bridgeheads {3,5,7}; (g) gives the lowest of those to the prefix cited
+    """-ol outranks the amine (suffix seniority), so the -ol is the suffix and
+    puts it at C1. The three prefixes then occupy the remaining
+    bridgeheads {3,5,7}; gives the lowest of those to the prefix cited
     first alphabetically ('amino' < 'methyl').
     """
     name = namer.name("CC12CC3(C)CC(N)(C1)CC(O)(C2)C3")
@@ -69,7 +69,7 @@ MESOIONIC = "CC1=N[N+]2=CC=CC=C2C(=N1)[O-]"
 def test_von_baeyer_heteroatom_locants_are_the_lowest_set():
     """Four numberings are legal for this bicyclo[4.4.0] cage (both segments are
     4 atoms), giving heteroatom sets (1,2,4), (1,8,10), (3,5,6) and (6,7,9).
-     requires the lowest, (1,2,4).
+    requires the lowest, (1,2,4).
     """
     from orthonym.rules.vonbaeyer_universal import analyze_cage_universal
 
@@ -83,13 +83,13 @@ def test_von_baeyer_heteroatom_locants_are_the_lowest_set():
 
 
 # --------------------------------------------------------------------------
-# Guard: the descriptor itself must NOT move. The orientation pass may only
+# Guard: the descriptor itself must NOT move.  The orientation pass may only
 # re-letter a fixed skeleton -- if it can change bridge lengths or superscripts
 # it is choosing a different ring analysis, which already decided.
 # --------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,expected", [
-    ("C1C2CC3CC1CC(C2)C3", "adamantane"),   # retained name,
+    ("C1C2CC3CC1CC(C2)C3", "adamantane"),   # retained name
     ("C1CC2CCC1CC2", "bicyclo[2.2.2]octane"),
     ("C1CC2CCC3CCC1C23", "tricyclo[5.2.1.0^4,10]decane"),
 ])
@@ -101,11 +101,11 @@ def test_unsubstituted_cage_descriptors_unchanged(namer, smiles, expected):
 # The orientation pass keeps the ring analysis and takes the lowest superscripts.
 #
 # It ranks alternative numberings of the same ring analysis: a candidate with
-# other bridge lengths or another ring-count word, -.3) is
+# other bridge lengths or another ring-count word (-.3) is
 # rejected. Among the rest the superscripts decide first --
 # (the Blue Book) "The superscript locants for the secondary bridges must be
 # as low as possible when considered as a set in ascending numerical order", then
-# (:9699) -- and only then / (quick-wins F-Q1; it
+# -- and only then / (quick-wins F-Q1; it
 # used to keep the incumbent's superscripts, which came from the atom order).
 # The steroid tetracycles below move from tetracyclo[8.7.0.0^4,9.0^13,17] to
 # tetracyclo[8.7.0.0^2,7.0^11,15] ({2,7,11,15} is lower than {4,9,13,17}).

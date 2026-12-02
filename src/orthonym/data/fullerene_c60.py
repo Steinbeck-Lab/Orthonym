@@ -1,21 +1,21 @@
 """The skeleton of (C60-Ih)[5,6]fullerene with its systematic locants, as a fact table.
 
- NUMBERING OF FULLERENES (the Blue Book): "Systematic numbering is not yet a fully solved
+NUMBERING OF FULLERENES (the Blue Book): "Systematic numbering is not yet a fully solved
 issue in the nomenclature of fullerenes. The objectives are to achieve a continuous numbering and use a
-well defined starting point for all fullerenes.... the systematic numbering used with IUPAC systematic
+well defined starting point for all fullerenes. ... the systematic numbering used with IUPAC systematic
 names is derived from the system developed by the Chemical Abstracts Service and that the two systems are
 identical for these two specific fullerenes." The numbering is drawn in the book's figures only, so this
 table is read off the contiguous spiral numbering (locant i bonded to locant i + 1, one pentagon first)
 that reproduces every locant fact the book prints, and the tests pin each of them
 (``tests/unit/data/test_fullerene_c60.py``):
 
-* (the Blue Book-15480) "Fullerenes and modified fullerenes ortho fused to organic rings or
+* (the Blue Book) "Fullerenes and modified fullerenes ortho fused to organic rings or
   ring systems": the [6,6] bonds 1,9, 2,12 and 7,8 of 'tris(oxireno)[2',3':1,9;2'',3'':2,12;2''',3''':7,8]
   (C60-Ih)[5,6]fullerene', and the bond 1,9 of '3'H-cyclopropa[1,9](C60-Ih)[5,6]fullerene' and
   '[1,3]dioxolo[4',5':1,9](C60-Ih)[5,6]fullerene';
 * the 'decanor' example: the pentagon 1,2,3,4,5 and the atoms next to it, 6, 9, 12, 15 and 18
   ('1,2,3,4,5,6,9,12,15,18-decanor'), with the [6,6] bond 7,8 left beside it;
-* (:25834) '1-(trifluoromethyl)-1,9-dihydro(C60-Ih)[5,6]fullerene' and (:26870)
+* '1-(trifluoromethyl)-1,9-dihydro(C60-Ih)[5,6]fullerene' and
   '(C60-Ih)[5,6]fulleren-1(9H)-ol': the bond 1,9 is a double bond of the mancude cage.
 
 The Kekule structure is the one whose 30 double bonds are the 30 [6,6] bonds (the bonds that lie in no

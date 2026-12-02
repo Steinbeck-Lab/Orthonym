@@ -6,37 +6,37 @@ what it is: a name-scoped provenance record (``record_non_pin_fragment``) moves 
 ``pin_verified``. Controls in the same families stay ``pin_verified``.
 
 - Von Baeyer names of fusion-nameable systems. "Five-membered ring
-  requirement" (the Blue Book,:23710): "Fusion nomenclature gives preferred IUPAC
+  requirement" (the Blue Book): "Fusion nomenclature gives preferred IUPAC
   names only to compounds having at least two rings of at least five or more members.
   [...] When fusion names are not allowed, unsaturated von Baeyer ring system names are
-  preferred IUPAC names." (:19532) ranks fused and bridged fused systems above
-  von Baeyer systems;:23883 "the bridged fused ring name is preferred to the von Baeyer
-  name"; 'decahydronaphthalene (PIN) bicyclo[4.4.0]decane' (:24233).
-- Von Baeyer names of the retained parents. (:9879,:9881): "The retained names
+  preferred IUPAC names." ranks fused and bridged fused systems above
+  von Baeyer systems; "the bridged fused ring name is preferred to the von Baeyer
+  name"; 'decahydronaphthalene (PIN) bicyclo[4.4.0]decane'.
+- Von Baeyer names of the retained parents.: "The retained names
   adamantane and cubane are used in general nomenclature and as preferred IUPAC names".
 - Retained peptide names. Controller ruling (TRIAGE.md 'Controller rulings'): "D-a does
-  NOT extend to peptides... the PIN is the substitutive name"; (:50943).
+  NOT extend to peptides ... the PIN is the substitutive name";.
 - NAME_EXACT stereoparents shipped through the gate's carve-out ('germacrane'): OPSIN
-  cannot parse them, so they are unverified, and (:50943) identifies no PIN.
-- A stereoparent acid written as hydroxy + oxo ('26-hydroxy...-26-one'): (:18158;
-  acids 7a:18172 before alcohols 17:18190) makes the acid the suffix.
-- Whole-graph R/S on a steroid stereoparent: (:51045,:51047) "The name of a
+  cannot parse them, so they are unverified, and identifies no PIN.
+- A stereoparent acid written as hydroxy + oxo ('26-hydroxy...-26-one'): (
+  acids 7a before alcohols 17) makes the acid the suffix.
+- Whole-graph R/S on a steroid stereoparent: "The name of a
   fundamental parent structure usually implies the absolute configuration of all
   chirality centers"; the configurations at C-8, 9, 10, 13 and 14 are implied, and
-  'α/β' is the preferred way to state the rest:51053).
+  'α/β' is the preferred way to state the rest.
 - Esters cited as acyloxy prefixes with a junior suffix (the path): esters (class
-  9,:18182) outrank alcohols (class 17,:18190); (:31696,:31698).
+  9) outrank alcohols (class 17);.
 - 'quinolizidine' / 'pyrrolizidine' / 'indolizidine' (0 Blue Book hits): the parents
-  are quinolizine (:11582-11584), pyrrolizine (:11628) and indolizine (:11622), and
-  saturated compounds take 'hydro' prefixes,:24221). The bare parents left
+  are quinolizine, pyrrolizine and indolizine, and
+  saturated compounds take 'hydro' prefixes. The bare parents left
   this list in LO3 (the PIN builder's name is offered in place of the catalogue name and
   ships as the PIN: 'octahydro-2H-quinolizine', 'hexahydro-1H-pyrrolizine',
   'octahydroindolizine', see ``_CONTROLS``); a substituted one whose arm the builder cannot
   spell ('(quinolizidin-1-yl)methanol') still ships the catalogue name.
 - A bare '(R)-'/'(S)-' on a substituent whose name carries locants:
-  (:44624) "In preferred IUPAC names, stereodescriptors, preceded by a locant, must be
-  cited"; only a group with no locants drops it (:45031); '[(1R)-1-chloropropyl]benzene
-  (PIN)' (:44668).
+  "In preferred IUPAC names, stereodescriptors, preceded by a locant, must be
+  cited"; only a group with no locants drops it; '[(1R)-1-chloropropyl]benzene
+  (PIN)'.
 """
 import re
 
@@ -73,14 +73,14 @@ DEFAULT_TIER_DECLINES = frozenset({
     "OC1C2CC3CC1CC(O)(C3)C2",
     "OCC1CCCN2CCCCC12",
 })
-#... whose best-effort name is another one (it reads back exactly). lane/l17 item 2, the glycerol 1-ether 2,3-diester: the
+# ... whose best-effort name is another one (it reads back exactly). lane/l17 item 2, the glycerol 1-ether 2,3-diester: the
 # default tier's name cites both esters as prefixes of the ether ('...-1-(octadecyloxy)-3-(tetracosanoyloxy)propane':
 # its pipeline name for the alcohol word is the carbon count 'nonatriacontyl', another molecule, so the weave builds it).
 # The best-effort tier's pipeline spells the alcohol word with the substituent primitive and names the ester as an ester,
 # '...-3-(octadecyloxy)propyl tetracosanoate' (OPSIN reads it back to the input). General methodology
-# (the Blue Book): "All preferred IUPAC names for esters are named by functional class nomenclature";
-# (:18158): class 9 esters rank above ethers' substituents, so the ester is the parent, as Esters cited as
-# prefixes (:31696) asks only for "another group... that has priority for citation as the principal group".
+# (the Blue Book): "All preferred IUPAC names for esters are named by functional class nomenclature"
+#: class 9 esters rank above ethers' substituents, so the ester is the parent, as Esters cited as
+# prefixes asks only for "another group ... that has priority for citation as the principal group".
 BEST_EFFORT_NAMES_IT_OTHERWISE = frozenset({
     "CCCCC/C=C\\C/C=C\\CCCCCCCC(=O)O[C@H](COCCCCCCCCCCCCCCCCCC)COC(=O)CCCCCCCCCCCCCCCCCCCCCCC",
 })
@@ -104,10 +104,10 @@ _DEMOTED = [
     # bridged fused name is built now and ships pin_verified (tests/unit/rules/test_dt5_ring_ladder.py,
     # ``BRIDGED_WITH_SMALL_RING``), as (the Blue Book) asks: "No mancude ring, so a phane
     # name is not allowed; the bridged fused ring name is preferred to the von Baeyer name."
-    # wp7 change-asserted-value: (:3448) 'dimethyl' keys at 'methyl', before 'oxo';
-    # the primed locants are locants (:3442). Was "...-5,6'-dioxo-9',13'-dimethylspiro[...]".
+    # wp7 change-asserted-value: 'dimethyl' keys at 'methyl', before 'oxo';
+    # the primed locants are locants. Was "...-5,6'-dioxo-9',13'-dimethylspiro[...]".
     # OPSIN 2.9.0 full-InChIKey exact.
-    # quick-wins F-Q1,:9685): '0^2,7.0^11,15' before '0^4,9.0^13,17'
+    # quick-wins F-Q1: '0^2,7.0^11,15' before '0^4,9.0^13,17'
     ("CC12CCC(=O)C=C1C=CC1[C@@H]2CCC2(C)[C@H]1CCC21CCC(=O)O1",
      "(1'S,11'S)-2',15'-dimethyl-5,5'-dioxospiro[oxolane-2,14'-tetracyclo[8.7.0.0^2,7."
      "0^11,15]heptadeca-6,8-diene]"),
@@ -123,7 +123,7 @@ _DEMOTED = [
      "(2S)-2-(phenylalanylglutamylamino)butanedioic acid"),
     # (stereoparent acid as hydroxy + oxo, canary DK-ACIDPFX: left this list in j7 --
     # the steroid producer cites the acid as the '-26-oic acid' suffix,
-    # '(25S)-3-oxo-5α-cholestan-26-oic acid', the Blue Book), kept
+    # '(25S)-3-oxo-5α-cholestan-26-oic acid' (the Blue Book), kept
     # at the PIN tier by the controller ruling on names; pinned in
     # tests/unit/rules/test_j7_defects_misc.py)
     # (the whole-graph R/S pregna-1,4-diene row of canary DK-P101CIP left this list, NPL 2026-11-01:
@@ -132,8 +132,8 @@ _DEMOTED = [
     # (canary DK-GLYSUB is a method (1) PIN now: tests/unit/rules/test_partial_polyester_method_1.py)
     # Suite fix j4 (TRIAGE g3 C10b): polyol esters cited as acyloxy prefixes on the
     # bare hydride -- the decomposition weave (glycerol diester ether) and the
-    # rules.esters.name_polyol_polyester fallback. (:31698);
-    # (:31836) "Method (1) generates preferred IUPAC names".
+    # rules.esters.name_polyol_polyester fallback.;
+    # "Method (1) generates preferred IUPAC names".
     ("CCCCC/C=C\\C/C=C\\CCCCCCCC(=O)O[C@H](COCCCCCCCCCCCCCCCCCC)COC(=O)"
      "CCCCCCCCCCCCCCCCCCCCCCC",
      "(2R)-2-{[(9Z,12Z)-octadeca-9,12-dienoyl]oxy}-1-(octadecyloxy)-3-"
@@ -164,9 +164,9 @@ def test_known_non_pin_class_ships_demoted(smiles, expected):
 def test_carveout_stereoparent_is_labelled_by_its_list_identity():
     # 'germacrane' ships through the np_stereoparent carve-out: OPSIN cannot parse it.
     # It is a name of the natural-product list, matched by the exact structure
-    #, Table 10.1 (c) terpenes, the Blue Book) and its label says so:
+    # (Table 10.1 (c) terpenes, the Blue Book) and its label says so:
     # verified 'identity' (the exact structure match, not an OPSIN verdict). It is no PIN:
-    # INTRODUCTION (the Blue Book;:50943) "Preferred IUPAC names (PINs) are not
+    # INTRODUCTION (the Blue Book) "Preferred IUPAC names (PINs) are not
     # identified for the compounds in this Chapter." The paper's run and the
     # decision of 2026-09-30 (c) labelled it pin_verified; the lead decided on 2026-10-17 (the user
     # delegating it to the Blue Book) that this class is systematic_verified. The name is unchanged
@@ -184,27 +184,27 @@ def test_carveout_stereoparent_is_labelled_by_its_list_identity():
 
 _CONTROLS = [
     # LO3: (the Blue Book) "Preferred IUPAC names for the partially saturated and
-    # fully saturated compounds are formed by using 'hydro' prefixes"; (:17024),:17026
-    # "Total hydrogenation is indicated by the appropriate multiplicative prefixes... but locants
+    # fully saturated compounds are formed by using 'hydro' prefixes";
+    # "Total hydrogenation is indicated by the appropriate multiplicative prefixes ... but locants
     # are omitted"; 'quinolizidine' / 'pyrrolizidine' / 'indolizidine' have 0 hits in the book. OPSIN
     # 2.9.0 reads the three names back to the inputs. ASSUMED: '2H' for quinolizine (1H cannot exist).
     ("C1CCN2CCCCC2C1", "octahydro-2H-quinolizine"),
     ("C1CC2CCCN2C1", "hexahydro-1H-pyrrolizine"),
     ("C1CCN2CCCC2C1", "octahydroindolizine"),
-    ("C1CC2CCC1C2", "bicyclo[2.2.1]heptane"),                    # BB:2038
-    ("C1CC2CC1C1CC21", "tricyclo[3.2.1.0^2,4]octane"),           # cf. BB:48763
-    ("C12C3C1C1C2C31", "tetracyclo[2.2.0.0^2,6.0^3,5]hexane"),   # BB:9897
+    ("C1CC2CCC1C2", "bicyclo[2.2.1]heptane"),                    # the Blue Book
+    ("C1CC2CC1C1CC21", "tricyclo[3.2.1.0^2,4]octane"),           # cf. the Blue Book
+    ("C12C3C1C1C2C31", "tetracyclo[2.2.0.0^2,6.0^3,5]hexane"),   # the Blue Book
     ("CC1(C)C2CCC1(C)C(=O)C2", "1,7,7-trimethylbicyclo[2.2.1]heptan-2-one"),
-    ("C1CCC2CCCCC2C1", "decahydronaphthalene"),                   # BB:24233
+    ("C1CCC2CCCCC2C1", "decahydronaphthalene"),                   # the Blue Book
     ("C1CCC2CCCC2C1", "octahydro-1H-indene"),
-    ("C12CC3CC(C1)CC(C3)C2", "adamantane"),                       # BB:9885
-    ("C12C3C4C1C5C2C3C45", "cubane"),                             # BB:9889
+    ("C12CC3CC(C1)CC(C3)C2", "adamantane"),                       # the Blue Book
+    ("C12C3C4C1C5C2C3C45", "cubane"),                             # the Blue Book
     ("C[C@H](N)C(=O)N[C@@H](C)C(=O)O", "(2S)-2-[(2S)-2-aminopropanamido]propanoic acid"),
     # (the 5β-androstane-3β,17β-diol control moved to ``_NPL_SYSTEMATIC``, NPL 2026-11-01)
     ("CC(=O)OC[C@@H](O)COC(C)=O", "2-hydroxypropane-1,3-diyl diacetate"),
-    ("CC(=O)OCC(COC(C)=O)OC(C)=O", "propane-1,2,3-triyl triacetate"),  # BB:31827
-    ("CC[C@@H](Cl)c1ccccc1", "[(1R)-1-chloropropyl]benzene"),       # BB:44668
-    # the bridged fused PIN:23883 "the bridged fused ring name is preferred to
+    ("CC(=O)OCC(COC(C)=O)OC(C)=O", "propane-1,2,3-triyl triacetate"),  # the Blue Book
+    ("CC[C@@H](Cl)c1ccccc1", "[(1R)-1-chloropropyl]benzene"),       # the Blue Book
+    # the bridged fused PIN ("the bridged fused ring name is preferred to
     # the von Baeyer name"), since S2c-1 named on the benzo-name parent 1,2-benzodioxocine
     ("CC1(C)CC=C[C@]2(C)OO[C@@H]3C[C@@]12CC[C@H]3O",
      "(3R,4R,6aS,10aS)-7,7,10a-trimethyl-3,4,5,6,8,10a-hexahydro-7H-3,6a-methano-1,2-benzodioxocin-4-ol"),
@@ -212,7 +212,7 @@ _CONTROLS = [
 
 
 # NPL 2026-11-01: INTRODUCTION (the Blue Book) "Preferred IUPAC names (PINs) are not identified for the
-# compounds in this Chapter"; the route offers the systematic name of Chapters to (:50943) first. These two
+# compounds in this Chapter"; the route offers the systematic name of Chapters to first. These two
 # steroid rows were a demoted class and a control with a name; each is now a systematic PIN, pin_verified,
 # read back by OPSIN 2.9.0 to the full InChIKey.
 _NPL_SYSTEMATIC = [
@@ -241,7 +241,7 @@ def test_controls_stay_pin_verified(smiles, expected):
 
 # ---------------------------------------------------------------------------------
 # The ring criterion itself, on skeletons rebuilt from von Baeyer descriptors
-#: main ring, main bridge, then each secondary bridge 'n^i,j').
+# (main ring, main bridge, then each secondary bridge 'n^i,j').
 # ---------------------------------------------------------------------------------
 
 def _skeleton(descriptor):
@@ -273,21 +273,21 @@ def _skeleton(descriptor):
 
 
 @pytest.mark.parametrize("descriptor,expected", [
-    ("bicyclo[4.4.0]", True),             # decahydronaphthalene (PIN), BB:24233
+    ("bicyclo[4.4.0]", True),             # decahydronaphthalene (PIN), the Blue Book
     ("bicyclo[3.3.0]", True),             # octahydropentalene
-    ("bicyclo[12.4.0]", True),            # dodecahydrobenzo[14]annulene (PIN), BB:23887
-    ("tricyclo[12.3.1.0^5,10]", True),    # methanobenzo[13]annulene (PIN), BB:23875-23879
-    ("tricyclo[5.2.1.0^2,6]", True),      # hexahydro-1H-4,7-methanoindene (PIN), BB:49311
-    ("tricyclo[4.4.2.0^2,7]", True),      # 4,8-ethanopyrano[4,3-c]pyran (PIN), BB:32535
-    ("bicyclo[4.1.0]", False),            # BB:23718 (one ring of five or more)
-    ("bicyclo[4.2.0]", False),            # BB:23725
+    ("bicyclo[12.4.0]", True),            # dodecahydrobenzo[14]annulene (PIN), the Blue Book
+    ("tricyclo[12.3.1.0^5,10]", True),    # methanobenzo[13]annulene (PIN), the Blue Book
+    ("tricyclo[5.2.1.0^2,6]", True),      # hexahydro-1H-4,7-methanoindene (PIN), the Blue Book
+    ("tricyclo[4.4.2.0^2,7]", True),      # 4,8-ethanopyrano[4,3-c]pyran (PIN), the Blue Book
+    ("bicyclo[4.1.0]", False),            # the Blue Book (one ring of five or more)
+    ("bicyclo[4.2.0]", False),            # the Blue Book
     ("bicyclo[3.2.0]", False),
     ("bicyclo[2.2.1]", False),
     ("tricyclo[3.3.1.1^3,7]", False),     # adamantane skeleton (bridged, not fused)
-    ("tetracyclo[3.2.0.0^2,7.0^4,6]", False),   # BB:10824 (the 5-rings share 3 atoms)
-    ("pentacyclo[4.2.0.0^2,5.0^3,8.0^4,7]", False),  # cubane, BB:9889
-    ("tetracyclo[2.2.0.0^2,6.0^3,5]", False),        # BB:9897
-    ("tricyclo[3.2.1.0^2,4]", False),                # BB:48763
+    ("tetracyclo[3.2.0.0^2,7.0^4,6]", False),   # the Blue Book (the 5-rings share 3 atoms)
+    ("pentacyclo[4.2.0.0^2,5.0^3,8.0^4,7]", False),  # cubane, the Blue Book
+    ("tetracyclo[2.2.0.0^2,6.0^3,5]", False),        # the Blue Book
+    ("tricyclo[3.2.1.0^2,4]", False),                # the Blue Book
 ])
 def test_fusion_nomenclature_applies_on_bb_skeletons(descriptor, expected):
     mol = _skeleton(descriptor)

@@ -1,10 +1,10 @@
 """Mancude and ortho-fusion predicates for ring systems (large-polycycle plan, Task 1).
 
- (the Blue Book): 'ortho-fused' or 'ortho- and peri-fused'
+(the Blue Book): 'ortho-fused' or 'ortho- and peri-fused'
 polycyclic ring systems "with the maximum number of noncumulative double bonds
 (mancude)". A ring system is mancude iff its ring double bonds (on a Kekule
 structure) form a MAXIMUM matching of the ring atoms that can bear a ring double
-bond. (:11865): "Two rings that have only two atoms and one bond in
+bond.: "Two rings that have only two atoms and one bond in
 common are said to be ortho-fused".
 """
 from typing import Iterable, Mapping, Optional, Set
@@ -168,7 +168,7 @@ def count_rings_at_least(mol, atoms: Set[int], size: int = 5) -> int:
 
 
 def mancude_fused_core(mol, ring_atoms: Set[int]) -> Optional[Set[int]]:
-    """The candidate fused parent of a bridged fused name:14023):
+    """The candidate fused parent of a bridged fused name:
     the ring atoms minus the BRIDGE atoms. A bridge atom has only single bonds on a
     Kekule structure AND spare standard valence for a ring double bond (so a divalent
     ring O/S, which can never carry one, always stays in the fused parent). A
@@ -227,9 +227,9 @@ def mancude_fused_core(mol, ring_atoms: Set[int]) -> Optional[Set[int]]:
 
 
 def fusion_pin_class(mol, ring_atoms: Set[int]) -> Optional[bool]:
-    """True when (:23710) gives this cage a fusion or bridged-fused PIN:
-    its fused core is mancude:11903) and contains an ortho-fused pair
-     :11865) of rings with >= 5 members. None = undecidable."""
+    """True when gives this cage a fusion or bridged-fused PIN:
+    its fused core is mancude and contains an ortho-fused pair
+    of rings with >= 5 members. None = undecidable."""
     core = mancude_fused_core(mol, ring_atoms)
     if core is None:
         return None

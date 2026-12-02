@@ -5,9 +5,9 @@ family, not a literal canary) for the three numbering engines routed through the
 single shared ``compare_numbering`` comparator + ``ELEMENT_NUMBERING_SENIORITY``:
 
   * H2 skeletal-replacement element-seniority tie-break
-  * H1 fused-PAH / fused-heterocycle automorphism-minimization (a))
+  * H1 fused-PAH / fused-heterocycle automorphism-minimization
   * acridine ``iupac_locants`` data correction (re-derived via OPSIN)
-  * benzene (c) PCG-anchor tier (additive, default-off)
+  * benzene PCG-anchor tier (additive, default-off)
   * determinism: name(SMILES) == name(seeded re-spellings)
 """
 import random
@@ -39,7 +39,7 @@ def _respell_names(namer, smiles, k=6):
 
 
 # --------------------------------------------------------------------------- #
-# ELEMENT_NUMBERING_SENIORITY (single source of truth) + derived table #
+# ELEMENT_NUMBERING_SENIORITY (single source of truth) + derived table         #
 # --------------------------------------------------------------------------- #
 class TestElementSeniorityConstant:
     def test_canonical_order_prefix(self):
@@ -69,7 +69,7 @@ class TestElementSeniorityConstant:
 
 
 # --------------------------------------------------------------------------- #
-# compare_numbering tier behaviour #
+# compare_numbering tier behaviour                                             #
 # --------------------------------------------------------------------------- #
 class TestCompareNumbering:
     def test_pcg_tier_dominates(self):
@@ -103,7 +103,7 @@ class TestCompareNumbering:
         assert compare_numbering(a, b) == 0
 
     def test_alpha_tier(self):
-        # (g) lowest locant to the alphabetically-first prefix: the tier
+        # lowest locant to the alphabetically-first prefix: the tier
         # compares the supplied sortable keys; None (no prefix at position 1)
         # sorts last.
         assert compare_numbering({"alpha": (("bromo", 1),)},
@@ -120,13 +120,13 @@ class TestCompareNumbering:
 
 
 # --------------------------------------------------------------------------- #
-# H2 — skeletal-replacement element-seniority determinism #
+# H2 — skeletal-replacement element-seniority determinism                      #
 # --------------------------------------------------------------------------- #
 class TestSkeletalReplacementSeniority:
     @pytest.mark.parametrize("smiles", ["COCSC", "CSCOC"])
     def test_oxa_thia_carbon_over_ether_pin(self, namer, smiles):
-        # Phase E2 : COCSC now routes to the carbon-parent PIN
-        # methoxy(methylsulfanyl)methane cls 40 > 41/42), not the skeletal
+        # Phase E2: COCSC now routes to the carbon-parent PIN
+        # methoxy(methylsulfanyl)methane (cls 40 > 41/42), not the skeletal
         # 2-oxa-4-thiapentane. E1 made it DETERMINISTIC (both SMILES orders give one
         # name — still true); E2 made it the correct PIN. The O-senior-to-S element
         # numbering tiebreak is still covered directly at the comparator level by
@@ -135,12 +135,12 @@ class TestSkeletalReplacementSeniority:
 
     @pytest.mark.parametrize("smiles", ["COCNC", "CNCOC"])
     def test_oxa_aza_senior_oxygen_low_locant(self, namer, smiles):
-        #: amine Gate 2c blocks '2-oxa-4-azapentane' (skeletal replacement).
+        # amine Gate 2c blocks '2-oxa-4-azapentane' (skeletal replacement).
         # The N is bonded only to C atoms → substitutive naming on the carbon
-        # parent. Per (a) / a single-carbon (mononuclear
+        # parent. Per / a single-carbon (mononuclear
         # 'methane') parent omits ALL trivially-'1' locants (cf. BB 'chloromethanol',
         # line 5110) -- but the amine N-H is a further substitutable position, so the
-        # C-prefix cites '1', the Blue Book; '1-hydrazinylmethanamine (PIN)',
+        # C-prefix cites '1' (the Blue Book; '1-hydrazinylmethanamine (PIN)',
         # the Blue Book; PIN class program Task 11), and the suffix locant stays omitted.
         # Determinism is maintained (both SMILES spellings give the same name).
         assert _name(namer, smiles) == "1-methoxy-N-methylmethanamine"
@@ -157,14 +157,14 @@ class TestSkeletalReplacementSeniority:
 
 
 # --------------------------------------------------------------------------- #
-# H1 — fused PAH automorphism-minimization #
+# H1 — fused PAH automorphism-minimization                                     #
 # --------------------------------------------------------------------------- #
 class TestPolycyclicAutomorphismMin:
     def test_methylanthracene_pin(self, namer):
         assert _name(namer, "Cc1ccc2cc3ccccc3cc2c1") == "2-methylanthracene"
 
     def test_anthracene_amine_locant(self, namer):
-        # Fix 2 / (c) / (a)): the primary
+        # Fix 2 (/ /): the primary
         # amine is the molecular principal group -> '-amine' SUFFIX with the
         # automorphism-min PCG locant, not the 'amino' prefix.
         assert _name(namer, "Nc1ccc2cc3ccccc3cc2c1") == "anthracen-2-amine"
@@ -181,7 +181,7 @@ class TestPolycyclicAutomorphismMin:
 
     def test_pah_pcg_outranks_prefix_substituent(self, namer):
         #: the principal characteristic group (carboxylic acid suffix) must
-        # take the lowest locant before the detachable methyl prefix (c)).
+        # take the lowest locant before the detachable methyl prefix.
         assert _name(namer, "Cc1ccc2cc(C(=O)O)ccc2c1") == "6-methylnaphthalene-2-carboxylic acid"
 
     def test_pah_single_suffix_unchanged(self, namer):
@@ -201,7 +201,7 @@ class TestPolycyclicAutomorphismMin:
     ])
     def test_pah_primary_amine_suffix(self, namer, smiles, expected):
         # Fix 2 extension: primary amine as principal group on naphthalene ->
-        # '-amine' suffix, automorphism-min locant / (c)).
+        # '-amine' suffix, automorphism-min locant (/).
         assert _name(namer, smiles) == expected
 
     def test_pah_amine_stays_prefix_when_acid_senior(self, namer):
@@ -210,11 +210,11 @@ class TestPolycyclicAutomorphismMin:
         assert _name(namer, "Nc1ccc2cc(C(=O)O)ccc2c1") == "6-aminonaphthalene-2-carboxylic acid"
 
     def test_pah_amine_stays_prefix_under_senior_hydroxy(self, namer):
-        # -OH is senior to -NH2: hydroxy class 17 > amine class 19,
+        # -OH is senior to -NH2 (hydroxy class 17 > amine class 19,
         # the Blue Book), so the ring -OH is the principal characteristic group and
         # renders as the '-ol' SUFFIX while the amine stays the 'amino' PREFIX.
         #: the '-ol' PCG must also claim the LOWER symmetry-equivalent locant
-        # BEFORE the amino prefix (c), the Blue Book; naphthalene example:3262).
+        # BEFORE the amino prefix (the Blue Book; naphthalene example).
         # (The prior assertion `2-amino-6-hydroxynaphthalene` was doubly stale: the
         # '-ol' promotion had already landed AND the PCG did not yet claim the low
         # locant -- this test was already red at BASE before the fix.)
@@ -242,7 +242,7 @@ class TestPolycyclicAutomorphismMin:
 
 
 # --------------------------------------------------------------------------- #
-# Azulene substituent path (now wired via iupac_numbering) #
+# Azulene substituent path (now wired via iupac_numbering)                     #
 # --------------------------------------------------------------------------- #
 class TestAzuleneSubstituentPath:
     def test_bare_azulene(self, namer):
@@ -278,7 +278,7 @@ class TestAzuleneSubstituentPath:
 
 
 # --------------------------------------------------------------------------- #
-# Acridine data fix + fused-heterocycle automorphism-min #
+# Acridine data fix + fused-heterocycle automorphism-min                       #
 # --------------------------------------------------------------------------- #
 class TestAcridineAndFusedHeterocycles:
     def test_acridin_2_amine_pin(self, namer):
@@ -319,7 +319,7 @@ class TestAcridineAndFusedHeterocycles:
 
 
 # --------------------------------------------------------------------------- #
-# Benzene (c) PCG tier (additive, default-off) #
+# Benzene PCG tier (additive, default-off) #
 # --------------------------------------------------------------------------- #
 class TestBenzenePcgTier:
     @pytest.mark.parametrize("smiles,expected", [

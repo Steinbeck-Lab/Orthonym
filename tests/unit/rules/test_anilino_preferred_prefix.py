@@ -1,13 +1,13 @@
-""" — the substituted-'anilino' PREFERRED PREFIX (a phase, task P4-a).
+"""— the substituted-'anilino' PREFERRED PREFIX (a phase, task P4-a).
 
-Governing rule, verbatim from ``the Blue Book Blue Book`` under the heading
+Governing rule, verbatim from the Blue Book under the heading
 chain ``## AMINES`` / ``### Primary amines`` /
-``### Retained names`` / ``****``:
+``### Retained names`` / ````:
 
     "Aniline, for C6H5-NH2, is the only name for a primary amine retained as a
      preferred IUPAC name for which full substitution is permitted on the ring and
-     the nitrogen atom.... The prefix name 'anilino' is retained as the preferred
-     prefix for C6H5-NH- with full substitution allowed. The name 'phenylamino' may
+     the nitrogen atom.  ...  The prefix name 'anilino' is retained as the preferred
+     prefix for C6H5-NH- with full substitution allowed.  The name 'phenylamino' may
      be used in general nomenclature."
 
 The Blue Book's own two-column preferred-prefix pairs:
@@ -17,7 +17,7 @@ The Blue Book's own two-column preferred-prefix pairs:
     the Blue Book 4-methylanilino (preferred prefix) (4-methylphenyl)amino
                                                      (not p-toluidino)
 
-Enclosure, from ```` (heading the Blue Book):
+Enclosure, from (heading the Blue Book):
 
     the Blue Book 3-anilinobenzoic acid (PIN) 3-(phenylamino)benzoic acid
     the Blue Book 3-(N-methylanilino)phenol (PIN) 3-[methyl(phenyl)amino]phenol
@@ -25,25 +25,25 @@ Enclosure, from ```` (heading the Blue Book):
 i.e. a prefix carrying its own locant(s) takes enclosing marks; one carrying none
 does not.
 
-Alphanumerical-order coupling, ``the Blue Book``:
+Alphanumerical-order coupling, the Blue Book:
 
     "'hydroxyanilinomethyl' precedes 'hydroxyphenylmethylamino' in alphanumerical
-     order (see "
+     order "
 
 so the switch to the preferred prefix MOVES the prefix's position in the assembled
-name. That is a correctness coupling, not a cosmetic one, and every case below that
+name.  That is a correctness coupling, not a cosmetic one, and every case below that
 has a second prefix is asserted on the FINAL name string.
 
-★ Scope boundary. The transformation applies ONLY where an anilino-family prefix is
-already the chosen construction. It must NEVER promote an anilino prefix over a
+★ Scope boundary.  The transformation applies ONLY where an anilino-family prefix is
+already the chosen construction.  It must NEVER promote an anilino prefix over a
 senior name-selection criterion — see ``TestSeniorityBoundariesAreNotPromoted``,
-which pins the two Blue Book boundary rows (the Blue Book multiplicative,;
-the Blue Book maximum-prefix-count,.
+which pins the two Blue Book boundary rows (the Blue Book multiplicative,
+the Blue Book maximum-prefix-count).
 
 NOTE ON THE HARNESS: ``tests/conftest.py:267`` disables the OPSIN validity gate for
-every test, so ``Orthonym.name`` here returns the RAW construction rather than
-the gate-filtered production output. That is deliberate — these tests assert the
-PRODUCER. Each expected name in this file was additionally OPSIN-round-trip
+every test, so ``Orthonym().name()`` here returns the RAW construction rather than
+the gate-filtered production output.  That is deliberate — these tests assert the
+PRODUCER.  Each expected name in this file was additionally OPSIN-round-trip
 verified against its SMILES (see ``benchmarks/the gold set/packs/p62_anilino.json``);
 the round trip proves VALIDITY only, never PIN status, for which the Blue Book
 citations above are the sole authority.
@@ -68,7 +68,7 @@ def _name(smiles: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
-# 1. The shared string-level primitive #
+# 1. The shared string-level primitive                                        #
 # --------------------------------------------------------------------------- #
 class TestAnilinoPreferredPrefixHelper:
     """``anilino_preferred_prefix`` — the head-morpheme substitution itself."""
@@ -100,7 +100,7 @@ class TestAnilinoPreferredPrefixHelper:
 
     def test_n_aryl_substituent(self):
         """the Blue Book permits full substitution 'on the ring AND the nitrogen atom',
-        so an N-aryl is the same construction with alkyl:= aryl."""
+        so an N-aryl is the same construction with alkyl := aryl."""
         assert anilino_preferred_prefix("phenyl", "phenyl") == "(N-phenylanilino)"
 
     def test_enclose_false_returns_the_bare_core(self):
@@ -114,7 +114,7 @@ class TestAnilinoPreferredPrefixHelper:
         "methyl",
     ])
     def test_fails_closed_on_anything_that_is_not_a_phenyl_ring(self, ring_prefix):
-        """'anilino' is retained for C6H5-NH- ONLY. Every other ring keeps its own
+        """'anilino' is retained for C6H5-NH- ONLY.  Every other ring keeps its own
         construction, so a non-phenyl input must decline rather than fabricate."""
         assert anilino_preferred_prefix(ring_prefix) is None
 
@@ -122,7 +122,7 @@ class TestAnilinoPreferredPrefixHelper:
         """Both a ring locant and an N locant would have to be merged into ONE
         alphanumerical sequence. No Blue Book worked example for that
         merge was found during derivation, so the helper declines rather than invent
-        an ordering. Recorded as a follow-up, not silently guessed."""
+        an ordering.  Recorded as a follow-up, not silently guessed."""
         assert anilino_preferred_prefix("4-chlorophenyl", "methyl") is None
 
     def test_alphanumerical_key_moves_from_p_to_a(self):
@@ -130,7 +130,7 @@ class TestAnilinoPreferredPrefixHelper:
         which is what moves it in the assembled name."""
         preferred = anilino_preferred_prefix("4-chlorophenyl", enclose=False)
         assert alpha_sort_key(preferred) == "chloroanilino"
-        #... and it now sorts AFTER 'bromo', which the general form did not.
+        # ... and it now sorts AFTER 'bromo', which the general form did not.
         assert alpha_sort_key("bromo") < alpha_sort_key(preferred)
         # 2026-09-25 (pre-existing-failures plan, Task 5) change-asserted-value: a prefix "is considered to begin with the first letter of its complete name" (the Blue Book) -- the general form '(4-chlorophenyl)amino' now
         # also keys at 'c' (it used to key at its inner locant '4', before every letter).
@@ -138,7 +138,7 @@ class TestAnilinoPreferredPrefixHelper:
 
 
 # --------------------------------------------------------------------------- #
-# 2. The shared structural primitive (the atom-drop fix) #
+# 2. The shared structural primitive (the atom-drop fix)                      #
 # --------------------------------------------------------------------------- #
 class TestAnilinoPrefixFromNBranch:
     """``anilino_prefix_from_n_branch`` — derives the ring name from the GRAPH.
@@ -193,7 +193,7 @@ class TestAnilinoPrefixFromNBranch:
 
     def test_fails_closed_on_an_n_substituted_nitrogen(self):
         """-N(CH3)-C6H4-CH3: the branch carries an N-substituent as well, so ring+
-        decoration cannot account for every branch atom. Declining is mandatory —
+        decoration cannot account for every branch atom.  Declining is mandatory —
         returning 'anilino' here named a different molecule."""
         mol = Chem.MolFromSmiles("N#CCCN(C)c1ccc(C)cc1")
         n_idx = mol.GetSubstructMatches(Chem.MolFromSmarts("[NX3;H0](-C)(-c)"))[0][0]
@@ -213,7 +213,7 @@ class TestAnilinoPrefixFromNBranch:
 
 
 # --------------------------------------------------------------------------- #
-# 2b. The aniline-parent-name entry point, and the 'anilinyl' unmasking #
+# 2b. The aniline-parent-name entry point, and the 'anilinyl' unmasking        #
 # --------------------------------------------------------------------------- #
 class TestAnilinoPrefixFromAnilineName:
     """``'<X>aniline'`` -> ``'<X>anilino'``.
@@ -221,7 +221,7 @@ class TestAnilinoPrefixFromAnilineName:
     The prefix sequence is inherited from the aniline joiner, not recomputed: the
     Blue Book prints the two forms with identical decoration (the Blue Book
     '4-chloroaniline (PIN)' / the Blue Book '4-chloroanilino (preferred prefix)'), and
-     orders detachable prefixes among themselves, so the head morpheme plays
+    orders detachable prefixes among themselves, so the head morpheme plays
     no part in the ordering.
     """
 
@@ -251,7 +251,7 @@ class TestAnilinoPrefixFromAnilineName:
 
         Aniline is a carbocyclic amine, not a heterocycle, and 'anilinyl' appears
         nowhere in the Blue Book — but OPSIN parses it to the correct structure, so
-         could not see it and the fabricated name SHIPPED. This is the
+        could not see it and the fabricated name SHIPPED. This is the
         standing hazard in its exact form: making the composer site fail closed
         removed a wrong output and unmasked a worse generator."""
         from orthonym.assembly.substituent_naming import (
@@ -275,11 +275,11 @@ class TestAnilinoPrefixFromAnilineName:
         the merge) but this path serves, because the merge is inherited from the
         parent form Orthonym ships ('N,4-dimethylaniline'): a substituent the ring and
         the nitrogen both carry is one multiplied prefix, the italic N before the
-        numerals. (the Blue Book) "Multiplicative prefixes... are the
+        numerals. (the Blue Book) "Multiplicative prefixes ... are the
         principal method for describing a multiplicity of identical features of a
-        structure in chemical names"; (:3195) "Italic capital and lower-case
+        structure in chemical names"; "Italic capital and lower-case
         letter locants are lower than Greek letter locants, which, in turn, are lower
-        than numerals"; 'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)' (:32879).
+        than numerals"; 'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)'.
         UNVERIFIED by a verbatim example: the book prints no anilino prefix that
         carries the same substituent twice (it rests on the rule above). Before SL lane
         G the value was '3-(4-methyl-N-methylanilino)propanenitrile'."""
@@ -292,7 +292,7 @@ class TestAnilinoPrefixFromAnilineName:
 
 
 # --------------------------------------------------------------------------- #
-# 3. End to end — the FINAL name string #
+# 3. End to end — the FINAL name string                                       #
 # --------------------------------------------------------------------------- #
 class TestAnilinoEndToEnd:
 
@@ -306,7 +306,7 @@ class TestAnilinoEndToEnd:
         assert _name("N#CCCNc1ccc(Cl)cc1") == "3-(4-chloroanilino)propanenitrile"
 
     def test_ring_methyl_substituted_anilino(self):
-        """BB:26166 — and NOT 'p-toluidino', which BB:26166 explicitly discards."""
+        """the Blue Book — and NOT 'p-toluidino', which the Blue Book explicitly discards."""
         name = _name("N#CCCNc1ccc(C)cc1")
         assert name == "3-(4-methylanilino)propanenitrile"
         assert "toluidino" not in name
@@ -317,7 +317,7 @@ class TestAnilinoEndToEnd:
 
     def test_n_methyl_anilino_is_the_blue_books_own_pin(self):
         """the Blue Book verbatim: '3-(N-methylanilino)phenol (PIN)
-        3-[methyl(phenyl)amino]phenol'. HEAD shipped a third spelling,
+        3-[methyl(phenyl)amino]phenol'.  HEAD shipped a third spelling,
         '3-(N-methyl-N-phenylamino)phenol', which is non-PIN by
         (the Blue Book) because a component name is not a preferred name."""
         assert _name("Oc1cccc(N(C)c2ccccc2)c1") == "3-(N-methylanilino)phenol"
@@ -327,7 +327,7 @@ class TestAnilinoEndToEnd:
                 == "3-(N-phenylanilino)phenol")
 
     def test_anilide_prefix_on_a_chain_end(self):
-        """The polyfunctional chain-end demoted-acyl site. HEAD shipped
+        """The polyfunctional chain-end demoted-acyl site.  HEAD shipped
         '5-(4-chlorophenylamino)-5-oxopentanoic acid', which is not even the
         well-formed general spelling (the Blue Book requires '(4-chlorophenyl)amino')."""
         assert (_name("O=C(O)CCCC(=O)Nc1ccc(Cl)cc1")
@@ -366,13 +366,13 @@ class TestAnilinoEndToEnd:
 
 
 # --------------------------------------------------------------------------- #
-# 4. The alphanumerical-order coupling, asserted on the final string #
+# 4. The alphanumerical-order coupling, asserted on the final string          #
 # --------------------------------------------------------------------------- #
 class TestAlphanumericalOrderCoupling:
-    """BB:6375 — switching to the preferred prefix MOVES the prefix in the name."""
+    """the Blue Book — switching to the preferred prefix MOVES the prefix in the name."""
 
     def test_second_prefix_now_precedes_the_anilino_prefix(self):
-        """'bromo' < 'chloroanilino', so bromo is cited first. HEAD emitted
+        """'bromo' < 'chloroanilino', so bromo is cited first.  HEAD emitted
         '4-[(4-chlorophenyl)amino]-3-bromobenzoic acid' — mis-ordered even as a
         general name, because alpha_sort_key leaves the leading '(' in the key and
         '(' sorts before every letter."""
@@ -387,16 +387,16 @@ class TestAlphanumericalOrderCoupling:
 
 
 # --------------------------------------------------------------------------- #
-# 5. ★ Seniority boundaries — the anilino prefix must NOT be promoted #
+# 5. ★ Seniority boundaries — the anilino prefix must NOT be promoted         #
 # --------------------------------------------------------------------------- #
 class TestSeniorityBoundariesAreNotPromoted:
-    """Tripwires for the two Blue Book boundary rows. These guard the SCOPE of the
+    """Tripwires for the two Blue Book boundary rows.  These guard the SCOPE of the
     transformation: it renames an anilino-family prefix that some other rule already
     chose; it never wins a parent- or name-selection contest for it."""
 
     def test_max_prefix_count_still_declines_an_anilino_prefix(self):
         """the Blue Book verbatim: 'N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine (PIN)
-        (maximum number of substituents cited as prefixes; see
+        (maximum number of substituents cited as prefixes; see)
         [not N1-(4-anilinophenyl)benzene-1,4-diamine]'.
 
         The bracketed alternative is 'not'-marked — tier 3, "discarded or no longer
@@ -411,11 +411,11 @@ class TestSeniorityBoundariesAreNotPromoted:
 
     def test_multiplicative_pin_is_now_reached(self):
         """the Blue Book verbatim, under '### Multiplicative nomenclature':
-        '4,4'-azanediyldibenzonitrile (PIN) 4-[(4-cyanophenyl)amino]benzonitrile
+        '4,4'-azanediyldibenzonitrile (PIN)  4-[(4-cyanophenyl)amino]benzonitrile
         4-(4-cyanoanilino)benzonitrile'.
 
         The general multiplicative detector (PIN class program, Task 10;
-        , the Blue Book) builds the PIN, so neither substitutive
+        the Blue Book) builds the PIN, so neither substitutive
         form (tier 2, the Blue Book) is emitted any more and the anilino spelling is
         never mistaken for the PIN."""
         name = _name("N#Cc1ccc(Nc2ccc(C#N)cc2)cc1")
@@ -423,10 +423,10 @@ class TestSeniorityBoundariesAreNotPromoted:
 
 
 # --------------------------------------------------------------------------- #
-# 6. The amine-as-parent promotion must be untouched #
+# 6. The amine-as-parent promotion must be untouched                          #
 # --------------------------------------------------------------------------- #
 class TestAmineParentPromotionUnchanged:
-    """Only the PREFIX spelling is in scope. The ``amine_candidate`` payloads that
+    """Only the PREFIX spelling is in scope.  The ``amine_candidate`` payloads that
     ride alongside these prefixes drive the aniline-as-parent promotion, and those
     names must stay byte-identical."""
 
@@ -442,16 +442,16 @@ class TestAmineParentPromotionUnchanged:
 
 
 # --------------------------------------------------------------------------- #
-# 7. The two routed sites the first review found had no witness #
-# #
-# Both were raised by the P4-a adversarial review (2026-07-28): #
-# - fused_rings.py's N-monoalkyl site was the one entry in the brief's site #
-# census with no row in p62_anilino.json and no unit test, because every #
-# end-to-end attempt is intercepted by an unrelated handler upstream. #
-# - substituent_enumerator.py's enclose=False contract was documented by #
-# comment only; flipping it changed no test. #
-# Both are therefore pinned here by DIRECT calls, which is the only level at #
-# which they are reachable. #
+# 7. The two routed sites the first review found had no witness              #
+#                                                                            #
+# Both were raised by the P4-a adversarial review (2026-07-28):              #
+#   - fused_rings.py's N-monoalkyl site was the one entry in the brief's site #
+#     census with no row in p62_anilino.json and no unit test, because every  #
+#     end-to-end attempt is intercepted by an unrelated handler upstream.     #
+#   - substituent_enumerator.py's enclose=False contract was documented by    #
+#     comment only; flipping it changed no test.                             #
+# Both are therefore pinned here by DIRECT calls, which is the only level at  #
+# which they are reachable.                                                   #
 # --------------------------------------------------------------------------- #
 class TestFusedRingNAryLSite:
     """``fused_rings._identify_fused_substituent`` — the 8th routed site.
@@ -493,7 +493,7 @@ class TestFusedRingNAryLSite:
         return None if result is None else result['name']
 
     def test_bare_phenyl_is_the_bare_retained_prefix(self):
-        """BB:26151/26306 — no locant of its own, so no enclosing marks."""
+        """the Blue Book — no locant of its own, so no enclosing marks."""
         assert self._identify("c1ccc(Nc2ccc3ccccc3n2)cc1") == "anilino"
 
     @pytest.mark.parametrize("smiles,expected,fabricated", [
@@ -520,7 +520,7 @@ class TestFusedRingNAryLSite:
         broader "any ring atom" version refused this case, trading a structurally
         correct name for an abstention."""
         got = self._identify("c1ccc2cc(Nc3ccc4ccccc4n3)ccc2c1")
-        assert got == "(naphthalen-2-yl)amino", got        # the locanted prefix is enclosed,:7270)
+        assert got == "(naphthalen-2-yl)amino", got        # the locanted prefix is enclosed
         assert got != "decylamino", (
             "a fused naphthalenyl ring was named by its carbon count"
         )

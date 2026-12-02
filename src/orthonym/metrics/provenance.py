@@ -12,8 +12,8 @@ from typing import Optional
 # a phase Task 1: what the OPSIN validity gate ACTUALLY DID for this name
 # ---------------------------------------------------------------------------
 # `name_tiered` used to derive `opsin`/`gates_passed` from
-# gate_active = (not self._disable_opsin_validity_gate
-# and _validity_gate_jar_present)
+#     gate_active = (not self._disable_opsin_validity_gate
+#                    and _validity_gate_jar_present())
 # i.e. from *jar presence*. That is not evidence that THIS name passed
 # anything: `namer._final_opsin_validity_gate` has ten `return name`
 # carve-outs that never reach `_self_consistency_decision`, plus an OPSIN-validity stereo carve-out
@@ -179,13 +179,13 @@ _OPSIN = contextvars.ContextVar("orthonym_prov_opsin", default=None)
 # CONSTITUTION-ONLY name (defined stereo the engine could not express was
 # omitted). The name string stays a clean IUPAC name; this metadata is the
 # only place the omission is surfaced. Never set for pin/valid/complete (those
-# tiers abstain on dropped stereo —.
+# tiers abstain on dropped stereo —).
 _STEREO_UNEXPRESSED = contextvars.ContextVar(
     "orthonym_prov_stereo_unexpressed", default=False)
 #: this emission cites the principal characteristic group as a detachable
 # PREFIX with NO suffix (``…-5-oxo-…-4-oxabicyclo[6.4.0]dodeca-…`` for a ketone).
 #
-# That is ILL-FORMED, not merely non-preferred. `the Blue Book`,
+# That is ILL-FORMED, not merely non-preferred. `the Blue Book`
 # "Seniority order of classes": *"If characteristic groups other than those
 # given in Table 5.1 are present, one (and only one) kind must be cited as
 # suffix (the principal characteristic group) for classes other than radicals"*.
@@ -255,8 +255,8 @@ full_coverage_ctx = contextvars.ContextVar(
     "orthonym_full_coverage", default=False)
 # The tier of the OUTERMOST naming request: True for a best-effort request
 # (``general_fallback_unverified``), False for any other, None outside a request.
-# Set by the outermost ``name`` (``namer._budget_scope`` at name-scope depth 1,
-# which no nested or isolated naming re-enters), with the value ``name``
+# Set by the outermost ``name()`` (``namer._budget_scope`` at name-scope depth 1,
+# which no nested or isolated naming re-enters), with the value ``name()``
 # publishes as ``best_effort_ctx``, for the whole call -- the last-resort rescue
 # that runs after the body has hit the hang budget included -- and reset on
 # return. It differs from ``best_effort_ctx`` on three paths, all measured on the
@@ -360,7 +360,7 @@ def note_touched(*names: str) -> None:
 
 def push_touched_log() -> set:
     """Arm a fresh touched-var log for the current nested call and return it.
-    Pair with:func:`pop_touched_log` in a try/finally (LIFO)."""
+    Pair with :func:`pop_touched_log` in a try/finally (LIFO)."""
     stack = _TOUCHED.get()
     if stack is None:
         stack = []
@@ -403,7 +403,7 @@ def _log_non_pin(item) -> None:
 
 
 def push_non_pin_log() -> list:
-    """Arm a fresh record-call log; pair with:func:`pop_non_pin_log` (LIFO)."""
+    """Arm a fresh record-call log; pair with :func:`pop_non_pin_log` (LIFO)."""
     stack = _NON_PIN_LOG.get()
     if stack is None:
         stack = []
@@ -464,9 +464,9 @@ def append_missing(base: tuple, extra: tuple) -> tuple:
 
 
 def restore_provenance(snapshot: dict) -> None:
-    """Re-set every provenance ContextVar from a ``get_provenance`` dict.
+    """Re-set every provenance ContextVar from a ``get_provenance()`` dict.
 
-    The inverse of:func:`get_provenance`. A caller that speculatively runs a
+    The inverse of :func:`get_provenance`. A caller that speculatively runs a
     producer which records provenance (``record_source`` et al.) and then
     REJECTS its candidate must restore the pre-attempt provenance, otherwise the
     kept emission carries the rejected producer's label. Used by the
@@ -520,7 +520,7 @@ class isolated_provenance:
 
     For a check that names prefixes only to compare two parents
     (``perception.chains.chain_parent_prefix_seniority``) and whose own verdict is
-    recorded after it, outside the body. Unlike:func:`restore_provenance`, the
+    recorded after it, outside the body. Unlike :func:`restore_provenance`, the
     non-PIN records the body made are dropped too: the body's namings run through
     ``name_substituent_for_ordering``, whose memo and fragment-cache writes are
     discarded on exit (``memo.push_sandbox``, ``speculative_fragment_naming``), so no
@@ -565,7 +565,7 @@ def record_source(source: str, opsin: Optional[str] = None) -> None:
 
 def producer_record() -> tuple:
     """The producer record of the call so far: ``(source, opsin)`` as
-    :func:`record_source` left them. Pair with:func:`restore_producer_record` around
+    :func:`record_source` left them. Pair with :func:`restore_producer_record` around
     an attempt whose name may be discarded. The value read is only written back to
     the record, never used to build a name, so the read is not logged as a
     provenance read (``PROVENANCE_READ``)."""
@@ -573,7 +573,7 @@ def producer_record() -> tuple:
 
 
 def restore_producer_record(record: tuple) -> None:
-    """Re-set ``source`` and ``opsin`` to ``record`` (a:func:`producer_record`
+    """Re-set ``source`` and ``opsin`` to ``record`` (a :func:`producer_record`
     value). A variable that already holds its value is not written, so a call that
     left the record unchanged touches nothing."""
     source, opsin = record
@@ -630,13 +630,13 @@ def twin_outcome(rules: str) -> str:
 
 def acid_split_outcome(rule: str) -> str:
     """``acid_split_verified:<rule>`` — the name ships on its construction, and the acids it cites, read by
-    OPSIN, build a structure that is the input's (see:data:`GATE_OUTCOME_ACID_SPLIT_PREFIX`)."""
+    OPSIN, build a structure that is the input's (see :data:`GATE_OUTCOME_ACID_SPLIT_PREFIX`)."""
     return GATE_OUTCOME_ACID_SPLIT_PREFIX + rule
 
 
 def reconstructed_outcome(rule: str) -> str:
     """``reconstructed:<rule>`` — the name ships on its construction, and the structure the reconstructor builds
-    from the text of the name is the input's (see:data:`GATE_OUTCOME_RECONSTRUCTED_PREFIX`)."""
+    from the text of the name is the input's (see :data:`GATE_OUTCOME_RECONSTRUCTED_PREFIX`)."""
     return GATE_OUTCOME_RECONSTRUCTED_PREFIX + rule
 
 
@@ -747,7 +747,7 @@ def record_non_pin_fragment(fragment: str) -> None:
 
     Unlike ``record_general_ring_prefix`` this is NAME-SCOPED: ``name_tiered``
     demotes the shipped name only if it CONTAINS a recorded fragment. A producer
-    that runs speculatively (a // sort key naming a prefix) or
+    that runs speculatively (a //sort key naming a prefix) or
     whose candidate is discarded (a later gate rejects it and another path names
     the molecule) therefore cannot demote a name that does not carry its
     fragment."""
@@ -758,7 +758,7 @@ def record_non_pin_fragment(fragment: str) -> None:
 
 
 def _add_non_pin_fragment(fragment: str) -> None:
-    """The write of:func:`record_non_pin_fragment`, without the log item."""
+    """The write of :func:`record_non_pin_fragment`, without the log item."""
     cur = _NON_PIN_FRAGMENTS.get()
     if fragment not in cur:
         _NON_PIN_FRAGMENTS.set(cur + (fragment,))
@@ -817,7 +817,7 @@ def record_prefix_order_name(name: str) -> None:
 
 def carries_prefix_order_name(prov: dict, name: Optional[str], fallback_name: Optional[str] = None) -> bool:
     """True when ``name`` is ``fallback_name`` (the name the last-resort prefix-order fallback shipped) or
-    contains a name recorded by:func:`record_prefix_order_name`."""
+    contains a name recorded by :func:`record_prefix_order_name`."""
     _log_non_pin(PROVENANCE_READ)
     if not name:
         return False
@@ -940,7 +940,7 @@ def compact_non_pin_log(items, cap: Optional[int] = None) -> Optional[tuple]:
 
 def replay_non_pin_log(items) -> None:
     """Make the record calls of a stored log again, in order, into every armed log: a plain item
-    through:func:`record_non_pin_fragment`, a derived call through
+    through :func:`record_non_pin_fragment`, a derived call through
     :func:`record_derived_non_pin_fragment`."""
     for item in items:
         if isinstance(item, str):
@@ -974,7 +974,7 @@ def name_carries_non_pin_part(prov: dict, name: Optional[str], *,
 def non_pin_label_rule_failures(prov: dict, name: Optional[str]) -> list:
     """The reasons of the label-only records that ``name`` contains and that name a
     rule (``record_non_pin_label(..., rule=...)``), as ``spelling_failures`` entries
-    ``{"rule":..., "detail":...}`` in record order, one per rule and detail."""
+    ``{"rule": ..., "detail": ...}`` in record order, one per rule and detail."""
     _log_non_pin(PROVENANCE_READ)
     if not name:
         return []

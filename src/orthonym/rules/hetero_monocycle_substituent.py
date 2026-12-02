@@ -22,7 +22,7 @@ def _unsaturated_heteromonocyclic_substituent(
     on its mancude parent with hydro prefixes and indicated hydrogen:
     ``3,4-dihydro-2H-pyran-2-yl``, ``2,3-dihydrofuran-...-yl``.
 
-    Locant selection follows: heteroatom lowest (fixed = 1), then
+    Locant selection follows heteroatom lowest (fixed = 1), then
     indicated hydrogen, then the free-valence suffix, and finally 'hydro'
     prefixes. The mancude double-bond patterns are enumerated as maximum
     matchings of the ring cycle (O/S/Se/Te excluded from double bonds); the
@@ -35,9 +35,9 @@ def _unsaturated_heteromonocyclic_substituent(
     mancude parent.
 
     ``ylidene``: the attachment bond is a DOUBLE bond and the token ends '-ylidene'
-    ('2H-pyrrol-2-ylidene', '4H-thiopyran-4-ylidene (PIN)',, the Blue Book):
+    ('2H-pyrrol-2-ylidene', '4H-thiopyran-4-ylidene (PIN)', the Blue Book):
     only when the ylidene atom is the indicated-hydrogen position of the mancude parent (the
-    other placement needs the added-hydrogen form,, which is not built).
+    other placement needs the added-hydrogen form, which is not built).
     """
     from itertools import combinations
 

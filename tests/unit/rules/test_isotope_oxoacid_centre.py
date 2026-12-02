@@ -1,10 +1,10 @@
 """A nuclide of the central atom of an oxoacid suffix stands before that suffix.
 
- "Names", (``the Blue Book Blue Book``): in a name of two or more words "the isotopic
+"Names", (the Blue Book): in a name of two or more words "the isotopic
 descriptor is placed before the appropriate word or part of the word that includes the nuclide(s)". The printed
 names of a nuclide in a suffix put it before the suffix, not before the whole name: 'benzene(13C)carboxylic acid
-(PIN)' and 'benzene(13C)carbonitrile (PIN)' (:44254-:44255, under in " Location of nuclides on
-positions not normally denoted by locants",:44221), 'cyclopentan-1-(18O)ol (PIN)' (:43744). The S of 'sulfonic
+(PIN)' and 'benzene(13C)carbonitrile (PIN)' (under in "Location of nuclides on
+positions not normally denoted by locants"), 'cyclopentan-1-(18O)ol (PIN)'. The S of 'sulfonic
 acid' is such a nuclide, so 'methane(34S)sulfonic acid' is the PIN and '(34S)methanesulfonic acid' is not. OPSIN 2.9.0
 reads the descriptor before the acid and amide suffixes and before 'sulfonate'; it does not read it before the acyl
 ending 'sulfonyl', so a name with a nuclide there is built with the descriptor at the front and is below the PIN.
@@ -49,9 +49,9 @@ def test_the_nuclide_of_the_acid_centre_stands_before_the_suffix(smiles, expecte
     ("O[34S](=O)(=O)CC[34S](=O)(=O)O", "(34S2)ethane-1,2-disulfonic acid"),
 ])
 def test_a_nuclide_at_a_place_opsin_cannot_read_is_below_the_pin(smiles, best_effort_name):
-    """'methane(34S)sulfonyl chloride' is the PIN of the first row,:43800) and OPSIN 2.9.0 does not read
+    """'methane(34S)sulfonyl chloride' is the PIN of the first row and OPSIN 2.9.0 does not read
     it; a multiplied suffix cites the descriptor inside the multiplied part, 'cyclohexane-1,1-di[(14C)carboxylic
-    acid] (PIN)',:43774). The front name round-trips and is kept below the PIN."""
+    acid] (PIN)'. The front name round-trips and is kept below the PIN."""
     assert _tiered_namer("pin", "pin").name_tiered(smiles)["tier"] == "abstain"
     wide = _tiered_namer("pin", "best-effort").name_tiered(smiles)
     assert wide["name"] == best_effort_name and wide["tier"] == "systematic_verified"

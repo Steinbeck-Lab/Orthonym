@@ -3,7 +3,7 @@
 Tests the infrastructure in fragment_naming.py:
 - MAX_NAMING_DEPTH = 7 (legacy constant, kept for backward compatibility)
 - Cycle-detection via visited-SMILES set
-- Canonical SMILES normalization before calling name_compound
+- Canonical SMILES normalization before calling name_compound()
 - Cycle-guard compound regression tests (V8-DEPTH-01)
 """
 
@@ -19,7 +19,7 @@ from orthonym.assembly.fragment_naming import (
 from orthonym import name_compound
 
 
-#: these tests drive the fragment recursion outside a ``name`` scope (tests/conftest.py)
+#: these tests drive the fragment recursion outside a ``name()`` scope (tests/conftest.py)
 pytestmark = pytest.mark.usefixtures("reset_naming_state_after")
 
 
@@ -324,9 +324,9 @@ DEPTH_LIMIT_COMPOUNDS = [
 # validity gate; production has it ON — `namer._DISABLE_VALIDITY_GATE` is False
 # by default):
 #
-# failing round-trips................................ 16 / 25
-# of those, production emits 'unknown organic compound' 16 / 16
-# of those, production ships the raw name.............. 0 / 16
+#     failing round-trips ................................ 16 / 25
+#     of those, production emits 'unknown organic compound' 16 / 16
+#     of those, production ships the raw name .............. 0 / 16
 #
 # So these are BREADTH gaps (the generator cannot yet name these structures and
 # the gate correctly abstains), NOT wrong-name defects — no incorrect name
@@ -343,11 +343,11 @@ _RT_BREADTH_GAPS = {
     # ester fixes landed (the general acyclic fallback declines a principal ester, the
     # ester producer builds the group word from the alcohol's structure).
     # "002_penicillin_like" -- REMOVED lane/l17 item 12: the strict xfail went XPASS once the chain substituent had the
-    # method-(1) amido prefix, the Blue Book): '2-[carboxy(2-phenoxyacetamido)methyl]-5,5-dimethyl-
+    # method-(1) amido prefix (the Blue Book): '2-[carboxy(2-phenoxyacetamido)methyl]-5,5-dimethyl-
     # 1,3-thiazolidine-4-carboxylic acid' round-trips exact.
     # "003_terpene_dioxolane" -- REMOVED 2026-09-27 (suite fix j6, TRIAGE g3
     # C17b): the decorated 1,3-dioxolan-4-yl prefix is now built at the PIN tier
-    # (Hantzsch-Widman stem,; '(3R)-3,7-dimethyl-9-(2,2,5,5-
+    # (Hantzsch-Widman stem); '(3R)-3,7-dimethyl-9-(2,2,5,5-
     # tetramethyl-1,3-dioxolan-4-yl)nona-1,6-dien-3-ol' round-trips exact.
     "005_steroid_polyol",
     # "008_allylamine_benzophenone" -- REMOVED 2026-08-21: now round-trips
@@ -368,7 +368,7 @@ _RT_BREADTH_GAPS = {
     # (verify_or_none True): '1-({4-[3-(hydroxymethyl)-5-methoxyphenoxy]-2-
     # methoxy-6-methylphenyl})-3-methylbut-3-en-2-one'.
     # "017_tripeptide_arginine" -- REMOVED 2026-10-16 (PB lane S, prefix_claims): now round-trips (gate off): '(2S,3S)-2-[(2S)-2-{(2S)-2-amino-5-[(diaminomethylidene)amino]pentanamido}propanamido]-3-methylpentanoic acid'
-    # method (1), the Blue Book; OPSIN 2.9.0 full InChIKey exact).
+    # (method (1), the Blue Book; OPSIN 2.9.0 full InChIKey exact).
     "018_steroid_furanone",
     # "020_tetrapeptide" -- REMOVED 2026-08-21, same cause/verification as
     # 013 above. Now 'aspartylvalylglycylproline', OPSIN round-trip
@@ -412,7 +412,7 @@ assert _RT_BREADTH_GAPS <= {p.id for p in DEPTH_LIMIT_COMPOUNDS}, (
 # '(3S,10R,11S,13S,14R)-3,11-dihydroxyandrosta-5,8-diene-7,17-dione', which
 # DROPPED the fused furan (OPSIN reads it as C19H24O4; the input is C20H22O5).
 # (the Blue Book): every substituent is cited. The NP producer now
-# declines; no NP-parent name is a PIN,:50943) and the PIN tier has no
+# declines; no NP-parent name is a PIN and the PIN tier has no
 # other producer, so it fails closed (as it already did in production). The row
 # asserts the tier contract (tests/support/rt_assert.py), gate ON: best-effort
 # '(1R,3S,5S,9R,16S)-3,16-dihydroxy-1,5-dimethyl-13-oxapentacyclo[10.6.1.
@@ -422,24 +422,24 @@ assert _RT_BREADTH_GAPS <= {p.id for p in DEPTH_LIMIT_COMPOUNDS}, (
 # tier contract for five more rows, re-checked in a fresh process (raw gate-off, PIN
 # tier gate-on, best-effort; OPSIN 2.9.0 batch outside the engine, all best-effort
 # names full-InChIKey exact):
-# 002_penicillin_like, 003_terpene_dioxolane, 005_steroid_polyol, 012_biaryl_ether:
-# D-abstain, pre-existing at 4e0e5c29b -- raw and PIN tier give the whole failure
-# sentinel, best-effort names them (002 systematic_verified, 003/012
-# pin_unverified, 005 best_effort). A sentinel is never accepted as a value
-# (TRIAGE.md 'Exit criteria').
-# 021_udp_sugar: new failure on this branch. At base the raw producer glued two
-# fragment names with a blank ("2-acetamido-2-deoxy-D-galactopyranose uridine
-# 5'-(trihydrogen diphosphate)"), which OPSIN reads as a two-component mixture, a
-# different molecule (self-consistency also rejected it). 16f45443a (Task 3:
-# "never splice a failure sentinel or loose fragments into an emitted name") made
-# the glue decline on purpose (archive bisect over the src commits). The base pass
-# was a pass on a wrong name and is not restored; best-effort (systematic_verified)
-# is RT-exact. Stereo row m22 of test_stereo_benchmark.py is the same SMILES.
+#   002_penicillin_like, 003_terpene_dioxolane, 005_steroid_polyol, 012_biaryl_ether:
+#     D-abstain, pre-existing at 4e0e5c29b -- raw and PIN tier give the whole failure
+#     sentinel, best-effort names them (002 systematic_verified, 003/012
+#     pin_unverified, 005 best_effort). A sentinel is never accepted as a value
+#     (TRIAGE.md 'Exit criteria').
+#   021_udp_sugar: new failure on this branch. At base the raw producer glued two
+#     fragment names with a blank ("2-acetamido-2-deoxy-D-galactopyranose uridine
+#     5'-(trihydrogen diphosphate)"), which OPSIN reads as a two-component mixture, a
+#     different molecule (self-consistency also rejected it). 16f45443a (Task 3:
+#     "never splice a failure sentinel or loose fragments into an emitted name") made
+#     the glue decline on purpose (archive bisect over the src commits). The base pass
+#     was a pass on a wrong name and is not restored; best-effort (systematic_verified)
+#     is RT-exact. Stereo row m22 of test_stereo_benchmark.py is the same SMILES.
 # 011_macrolide_lactone (quick-wins Q6): with the gate off it passed on the
-# roles-swapped split's '(3-methylbutanoyloxy)(1R,2R,...)-2,4-dihydroxy-...' glue,
-# which cites the esterified O again as a hydroxy (a different molecule; the round
-# trip stopped it, the PIN tier abstained at the base too). The glue is gone;
-# best-effort is RT-exact ('...-2-[(3-methylbutanoyl)oxy]-...').
+#     roles-swapped split's '(3-methylbutanoyloxy)(1R,2R,...)-2,4-dihydroxy-...' glue,
+#     which cites the esterified O again as a hydroxy (a different molecule; the round
+#     trip stopped it, the PIN tier abstained at the base too). The glue is gone;
+#     best-effort is RT-exact ('...-2-[(3-methylbutanoyl)oxy]-...').
 _TIER_CONTRACT_IDS = {"018_steroid_furanone", "002_penicillin_like",
                       "003_terpene_dioxolane", "005_steroid_polyol", "012_biaryl_ether",
                       "021_udp_sugar", "011_macrolide_lactone"}

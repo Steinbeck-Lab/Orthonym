@@ -1,8 +1,8 @@
 """A compound substituent prefix is enclosed even when it carries no locant.
 
- (the Blue Book): "Parentheses are used around compound (see and complex
-(see prefixes"; '(silylamino)silyl' (:26322), '4-(disilylamino)cyclohexane-1-
-carbonitrile (PIN)' (:38198), '(methylcarbamoyl)' in the Blue Book. The enclosure predicates keyed
+(the Blue Book): "Parentheses are used around compound and complex
+prefixes"; '(silylamino)silyl', '4-(disilylamino)cyclohexane-1-
+carbonitrile (PIN)', '(methylcarbamoyl)' in the Blue Book. The enclosure predicates keyed
 on a locant, a hyphen or an inner mark, so 'silylamino', 'cyanoamino' and 'chlorophenyl' were cited
 bare while is_substituted_substituent (the multiplier predicate) already read them as a substituent
 prefix in front of a parent prefix ('4-silylaminobenzoic acid'). The contracted amide prefixes

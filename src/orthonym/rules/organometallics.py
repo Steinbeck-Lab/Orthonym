@@ -2,7 +2,7 @@
 IUPAC organometallic seniority + naming rules (a phase).
 
 This module defines ORGM-specific seniority cascade SEPARATE from the
- carbon-organic seniority in src/orthonym/rules/seniority.py per
+carbon-organic seniority in src/orthonym/rules/seniority.py per
 internal notes hard invariant (ZERO edits to seniority.py).
 
 The two cascades NEVER share data structures; the only common file is
@@ -40,7 +40,7 @@ from ..data.organometallics import (
     METAL_NAMES,
     TERMINAL_LIGAND_PREFIXES,
 )
-from ..data.organometallics import RETAINED_METALLOCENES  # noqa: F401 re-exported: imported FROM this module by assembly/handlers/organometallic.py, scripts/verify_orgm_canary.py
+from ..data.organometallics import RETAINED_METALLOCENES  # noqa: F401  re-exported: imported FROM this module by assembly/handlers/organometallic.py, scripts/verify_orgm_canary.py
 from ..data.locant_text import render_locants
 
 #: the metals named directly (``naming_system == 'metal_direct'``) whose organyl ligand is named by the general
@@ -153,7 +153,7 @@ def _ligand_name_from_atoms(mol: Any, atom_indices: Tuple[int, ...]) -> Optional
             )
         # tert-butyl: a quaternary sp3 carbon bonded to the metal and to three
         # methyls. The retained prefix 'tert-butyl' is a preferred prefix, used
-        # unsubstituted in PINs, the Blue Book /:16286
+        # unsubstituted in PINs (the Blue Book
         # '*tert*-butyldi(methyl)phosphane (PIN)'). Fail closed on any multiple
         # bond or other branching (TRIAGE g3 C12, ORG-T4-15 tert-butyllithium).
         if n_atoms == 4:
@@ -180,7 +180,7 @@ def _ligand_name_from_atoms(mol: Any, atom_indices: Tuple[int, ...]) -> Optional
             # 0-wrong guard: the internal-degree multiset alone does NOT tell an
             # n-alkyl attached at a chain END (propyl) apart from a branched
             # isomer attached at an INTERNAL carbon (isopropyl, sec-butyl) — both
-            # give the pattern {1, 1, 2,...}. Nor does it inspect bond order, so
+            # give the pattern {1, 1, 2, ...}. Nor does it inspect bond order, so
             # an allyl / propargyl / butenyl backbone (all internal degree 2) read
             # as a saturated n-alkyl and the C=C / C#C was silently dropped. Both
             # cases fabricated a name for a DIFFERENT molecule. Fail closed unless
@@ -217,14 +217,14 @@ def _ligand_name_from_atoms(mol: Any, atom_indices: Tuple[int, ...]) -> Optional
 # with a substitutive suffix on the hydride stem (silanol/silanamine/silanethiol)
 # — NOT a ligand. element-Z + H-count -> the suffix word.
 _GROUP14_PRINCIPAL_SUFFIX: Dict[Tuple[int, int], str] = {
-    (8, 1): 'ol',      # -OH (hydroxy)
+    (8, 1): 'ol',      # -OH  (hydroxy)
     (7, 2): 'amine',   # -NH2 (primary amine)
-    (16, 1): 'thiol',  # -SH (sulfanyl)
+    (16, 1): 'thiol',  # -SH  (sulfanyl)
 }
 
 #: the substitutive -ol/-amine/-thiol suffix mode is Group-14 ONLY
 # (Si/Ge/Sn/Pb). Boron is ALSO a 'hydride_parent' naming system but its hydroxy
-# acid is named with the boronic/borinic-acid characteristic group /,
+# acid is named with the boronic/borinic-acid characteristic group (/
 # e.g. phenylboronic acid), NOT 'phenylboranediol' — so B must be EXCLUDED from
 # the principal-group diversion and left to cascade to the boronic-acid handler.
 _GROUP14_SUFFIX_ELEMENTS = frozenset({'Si', 'Ge', 'Sn', 'Pb'})
@@ -267,7 +267,7 @@ def _takes_hydride_suffixes(symbol: str, naming_system: str) -> bool:
 
 def _mixed_or_grouped_prefix(ordered, enclose) -> str:
     """:func:`_mixed_ligand_prefix` for distinct ligands; identical ligands take one multiplier beside the others
-    ; 'trichlorido(methyl)titanium',, never 'methyl(methyl)(methyl)...'."""
+    ('trichlorido(methyl)titanium'), never 'methyl(methyl)(methyl)...'."""
     from ..assembly.naming_utils import alpha_sort_key
     grouped = _group_ligand_counts(ordered)
     if all(count == 1 for count, _nm in grouped):
@@ -277,7 +277,7 @@ def _mixed_or_grouped_prefix(ordered, enclose) -> str:
 
 
 def _halido_additive_name(all_tokens, metal_name: str) -> str:
-    """The additive name of a halide-plus-organyl complex: ligands "cited in alphanumerical order";,
+    """The additive name of a halide-plus-organyl complex: ligands "cited in alphanumerical order" (
     locants and enclosing marks ignored), recorded for the read-back of its 'chloro' spelling as the bonded branch
     records its own (``validation.halido_twin``: OPSIN reads no 'chlorido')."""
     from ..assembly.naming_utils import alpha_sort_key
@@ -288,14 +288,14 @@ def _halido_additive_name(all_tokens, metal_name: str) -> str:
 
 def _mixed_ligand_prefix(ordered, enclose) -> str:
     """Distinct ligands in order, (the Blue Book): the first cited ligand takes no marks unless it is
-    compound or has a locant ('ethyl(methyl)(phenyl)phosphane (PIN)',:39171; 'butyl(ethyl)(propyl)amine',:7332),
+    compound or has a locant ('ethyl(methyl)(phenyl)phosphane (PIN)'; 'butyl(ethyl)(propyl)amine'),
     each further one is enclosed."""
     from ..assembly.naming_utils import has_structural_hyphen, is_complex_substituent
     first = ordered[0]
     bare = not (is_complex_substituent(first) or has_structural_hyphen(first) or any(c in first for c in '()[]')
                 or _is_complex_ligand_oxy(first))
     return (first if bare else enclose(first)) + ''.join(enclose(nm) for nm in ordered[1:])
-# 'hydroxy' ends in 'oxy' too and is a simple prefix of its own, the Blue Book),
+# 'hydroxy' ends in 'oxy' too and is a simple prefix of its own (the Blue Book),
 # a ligand of a metal (``_assemble_bonded_metal_name``): never enclosed as the first prefix.
 _SIMPLE_OXY_PREFIXES = _SIMPLE_ALKOXY_PREFIXES | {'hydroxy'}
 
@@ -487,7 +487,7 @@ def select_ligand_naming(ligand_group: Any, hapticity: int,
 # (item 4): reference molecular formula for every π-ligand NAME emitted via
 # LIGAND_ETA_DEFAULTS, as (element -> atom count) INCLUDING hydrogens. The
 # additive/η organometallic names have no OPSIN read-back (the PIN tier declines them
-# since 2026-11-01,, but the raw producer still emits them, so a lossy
+# since 2026-11-01), but the raw producer still emits them, so a lossy
 # LIGAND_ETA_DEFAULTS row — one whose ligand NAME implies a different atom count
 # than the coordinated FRAGMENT actually has — would silently emit a WRONG
 # constitution with no round-trip net to catch it. Two such rows exist (measured,
@@ -640,11 +640,11 @@ def organometallic_charge_conserved(full_name: str, mol: Any) -> bool:
     project's core principle 2 (never emit a wrong structure). The Blue Book states a
     charged complex with a charge number: 'Compounds with at least one
     metal-carbon single bond' (the Blue Book), example 'pentaammine(ethanido)
-    osmium(1+) chloride'; (:39799), example 'tricarbonyl(eta7-
+    osmium(1+) chloride';, example 'tricarbonyl(eta7-
     cycloheptatrienylium)molybdenum(1+)'. An anion or a cation of an organic ligand
     states its charge with a suffix: 'Anions derived from acids'
     (the Blue Book, 'benzoate', 'sulfonate') and 'Cationic centers on
-    characteristic groups' (:41413); an OPSIN reading counts it."""
+    characteristic groups'; an OPSIN reading counts it."""
     from rdkit import Chem
 
     from ..perception.metals import is_metal_element
@@ -714,10 +714,10 @@ def _sigma_additive_ligands_certified(metal_complex: Any, mol: Any,
 # Identify organic ligand names from atom indices. Wave-2 C2
 # extensions (hydride-parent Group-14 scope only, fail-closed):
 # (a) an O-attached ligand (R-O-[Si], NOT bare -OH — the G2
-# silanol suffix diversion above keeps priority) names as R-oxy
-# via the substituent chokepoint ('methoxy', 'oxiranylmethoxy');
+#     silanol suffix diversion above keeps priority) names as R-oxy
+#     via the substituent chokepoint ('methoxy', 'oxiranylmethoxy');
 # (b) an all-C ligand the simple table rejects (tert-butyl) falls
-# back to the same chokepoint. Anything unresolvable stays None.
+#     back to the same chokepoint. Anything unresolvable stays None.
 def _extended_ligand_name(mol: Any, metal_complex: Any, lg: Any, *, is_group14: bool,
                           naming_system: str, metal_symbol: str) -> Optional[str]:
     """The name of one organic sigma-ligand of a metal, or ``None`` (fail closed).
@@ -736,11 +736,11 @@ def _bonded_metal_ligand_name(mol: Any, metal_complex: Any, lg: Any, metal_symbo
     """The substituent prefix of a ligand joined by one bond to a metal admitted to bonded names and named directly
     ('(2-oxocyclohexyl)', 'methoxy'), at the best-effort tier only, or ``None``.
 
-     "Definitions of terms" (the Blue Book): "names for substituent groups as defined in Section
+    "Definitions of terms" (the Blue Book): "names for substituent groups as defined in Section
     can also be used as ligand names"; coordination nomenclature is the method for Groups 3-12 and gives
     no PIN. The metal's oxidation number as drawn must be one of its charges in ``data/metal_scope.py``
     (``perception.metals.bonded_valence_ok``): a standard InChIKey does not bound it. The Group 14 parent hydrides
-    never come here (a senior characteristic group outranks them,; the Group 13 metals keep the names of their
+    never come here (a senior characteristic group outranks them); the Group 13 metals keep the names of their
     hydrides and their ions ('acetyl(ethoxy)alumanylium'). A complex anion is named the same way, with the charge
     number of the complex ('tetracyanonickel(2-)', as 'trimethylzinc(1-)'), when its oxidation number is in the table."""
     from ..metrics.provenance import best_effort_ctx
@@ -798,28 +798,28 @@ def _scoped_ligand_name(mol: Any, metal_complex: Any, lg: Any, *, is_group14: bo
         # (the Blue Book): only methoxy, ethoxy, propoxy,
         # butoxy, phenoxy and tert-butoxy contract; every other R-O- keeps
         # the whole organyl name, enclosed when it is compound:
-        # '(propan-2-yl)oxy (preferred prefix)' (:27683), '(benzyloxy)
-        # carbonyl' (:18116), '(cyclohexyloxy)benzene (PIN)' (:27768). The
+        # '(propan-2-yl)oxy (preferred prefix)', '(benzyloxy)
+        # carbonyl', '(cyclohexyloxy)benzene (PIN)'. The
         # bare 'yl' -> 'oxy' swap made 'propan-2-oxy' and 'benzoxy'. The
         # shared converter spells every alkoxy prefix.
         from ..assembly.substituent_enumerator import alkoxy_prefix_from_substituent
         return alkoxy_prefix_from_substituent(nm)
     # (b) a carbon-attached ligand the simple table rejects -> the general
     # substituent composer. TWO distinct scopes, deliberately asymmetric:
-    # - Group-14 hydride-parent (Si/Ge/Sn/Pb): require the WHOLE ligand to
-    # be all-carbon (tert-butyl). This is the ORIGINAL guard, restored:
-    # a ligand carrying a heteroatom senior group (e.g. -CH2-COOH on Si)
-    # must NOT be claimed here — the senior carboxylic acid parent wins
-    # (protect: (trimethylsilyl)acetic acid, NOT carboxymethyl...silane).
+    #  - Group-14 hydride-parent (Si/Ge/Sn/Pb): require the WHOLE ligand to
+    #    be all-carbon (tert-butyl). This is the ORIGINAL guard, restored:
+    #    a ligand carrying a heteroatom senior group (e.g. -CH2-COOH on Si)
+    #    must NOT be claimed here — the senior carboxylic acid parent wins
+    #    (protect: (trimethylsilyl)acetic acid, NOT carboxymethyl...silane).
     # - Group-12 metal-direct (Zn/Cd/Hg): the mixed-class ligand
-    # may contain a WALKED-THROUGH class-2 metalloid (the Sb of a
-    # 4-(diphenylstibanyl)phenyl ligand), so allow non-carbon atoms ONLY
-    # when every one is itself a metal/metalloid (never an O/N/S senior
-    # heteroatom). Gate on the sigma-attach atom being carbon.
+    #    may contain a WALKED-THROUGH class-2 metalloid (the Sb of a
+    #    4-(diphenylstibanyl)phenyl ligand), so allow non-carbon atoms ONLY
+    #    when every one is itself a metal/metalloid (never an O/N/S senior
+    #    heteroatom). Gate on the sigma-attach atom being carbon.
     from ..perception.metals import is_metal_element
     _syms = [mol.GetAtomWithIdx(a).GetSymbol() for a in atoms]
-    # Boron is named on borane in the same way when no principal group outranks it,
-    # the Blue Book: "... Pb > B >... > C... applied... to choose between rings and chains"),
+    # Boron is named on borane in the same way when no principal group outranks it (
+    # the Blue Book: "... Pb > B > ... > C ... applied ... to choose between rings and chains"),
     # so its all-carbon organyl ('cyclohexyldi(methyl)borane', not '(dimethylboranyl)cyclohexane') is
     # named by the same composer.
     # Inside the isotope second pass (``isotope_alternative.alternative_skeleton``) the senior-hub producers
@@ -835,8 +835,8 @@ def _scoped_ligand_name(mol: Any, metal_complex: Any, lg: Any, *, is_group14: bo
         and all(s == 'C' or is_metal_element(s) for s in _syms))
     # Breadth Job 2 (best-effort tier only): a Group-12 metal is the
     # central atom of an additive name whatever its organyl ligand
-    # carries, the Blue Book: coordination nomenclature is
-    # the primary method for Groups 3-12;,:39735: no PIN), so a
+    # carries (the Blue Book: coordination nomenclature is
+    # the primary method for Groups 3-12;: no PIN), so a
     # functionalised ligand ('2-oxocyclohexyl' in
     # '(2-oxocyclohexyl)mercury chloride') is named by the same
     # substituent composer. The Group-14 guard above is different: there
@@ -863,10 +863,10 @@ def _scoped_ligand_name(mol: Any, metal_complex: Any, lg: Any, *, is_group14: bo
 # yl)methoxy]silane' BB-style); simple methyl/ethyl stay bare
 # unless multiplied next to a compound neighbour.
 def _halide_ligand_spelling(name: str) -> str:
-    """The ligand word of a halide: 'chlorido' 'trichlorido(methyl)titanium', the Blue Book;
-    ,:39761: an anion name ending in 'ide' ends in 'ido' as a ligand) at every tier. OPSIN 2.9.0 has no
+    """The ligand word of a halide: 'chlorido' ('trichlorido(methyl)titanium', the Blue Book;
+    : an anion name ending in 'ide' ends in 'ido' as a ligand) at every tier. OPSIN 2.9.0 has no
     'chlorido' ligand word; every tier reads the name back through its 'chloro' twin (``validation.halido_twin``),
-    the long-established spelling of the same ligand (:39767)."""
+    the long-established spelling of the same ligand."""
     return name
 
 
@@ -876,11 +876,11 @@ def _ligand_token(count: int, name: str, first: bool, metal: bool = False) -> st
 
     The multiplier, its hyphen and the / marks come
     from the shared primitive (``naming_utils.multiplied_component``):
-    'di-tert-butyl' (d), the Blue Book), 'di(dodecyl)'
-     (c),:7104; 'di(dodecyl)silane (PIN)':38222),
-    'bis(4-tert-butylphenyl)' (a),:7104). A compound ligand
+    'di-tert-butyl' (the Blue Book), 'di(dodecyl)'
+    ('di(dodecyl)silane (PIN)'),
+    'bis(4-tert-butylphenyl)'. A compound ligand
     (a structural hyphen, an inner mark, a compound R-oxy) takes its
-    own marks. (:7272): "For mononuclear
+    own marks.: "For mononuclear
     parent hydrides with two or more substituents the first cited
     substituent never has enclosing marks unless it includes a locant.
     The second and further substituents are each enclosed with
@@ -889,19 +889,19 @@ def _ligand_token(count: int, name: str, first: bool, metal: bool = False) -> st
     as 'di' and 'tri', the multiplicative prefixes are not included in
     the parentheses" -- 'ethyldi(methyl)phosphane (PIN)',
     'ethyldi(propan-2-yl)silane (PIN)', '*tert*-butyldi(methyl)
-    phosphane (PIN)' (:16286)."""
+    phosphane (PIN)'."""
     from ..assembly.naming_utils import has_structural_hyphen, multiplied_component
     from ..assembly.prefix_marks import mononuclear_group_token
 
     # a compound ligand (a structural hyphen, an inner mark, a compound R-oxy) takes marks as the first ligand too
     compound = (has_structural_hyphen(name) or '(' in name or _is_complex_ligand_oxy(name))
     if metal and count > 1 and not compound and name in _BARE_MULTIPLE_LIGANDS:
-        # a metal is no mononuclear parent hydride does not reach it): a multiplied halide, hydrido, oxo,
-        # hydroxy or amino ligand is cited with no marks, 'trichlorido(methanido)titanium', the Blue Book:
-        # 39789), bis/tris only for a compound ligand,:7232); advisor ruling 2026-11-01. An organyl
+        # a metal is no mononuclear parent hydride (does not reach it): a multiplied halide, hydrido, oxo,
+        # hydroxy or amino ligand is cited with no marks, 'trichlorido(methanido)titanium' (the Blue Book:
+        # 39789), bis()/tris() only for a compound ligand (); advisor ruling 2026-11-01. An organyl
         # ligand keeps its marks, as the book keeps them where the bare name would read as another structure
-        # ('(chloromethyl)silane [PIN; the name chloro(methyl)silane would describe ClSiH2CH3]',; OPSIN
-        # reads 'hydroxydimethylzinc(1-)' as hydroxymethyl(methyl)zinc), and 'bis(sulfanyl)' (:7140) keeps its own
+        # ('(chloromethyl)silane [PIN; the name chloro(methyl)silane would describe ClSiH2CH3]', OPSIN
+        # reads 'hydroxydimethylzinc(1-)' as hydroxymethyl(methyl)zinc), and 'bis(sulfanyl)' keeps its own
         return multiplied_component(count, name, name)
     return mononuclear_group_token(count, name, first=first, enclosed=compound)
 
@@ -912,7 +912,7 @@ def _terminal_ligand_prefix(mol: Any, metal_idx: int, lg: Any) -> Optional[str]:
     The atom has the metal as its only neighbour, no charge, no radical and no isotope; its
     element, the order of its bond to the metal and its hydrogens pick a row of
     ``TERMINAL_LIGAND_PREFIXES`` ('hydroxy' for -OH, 'oxo' for =O, 'sulfanylidene' for =S). A singly bonded O- is
-    'oxido': "an anion name ending in 'ide' ends in 'ido' as a ligand" Definitions of terms), the oxide ion
+    'oxido': "an anion name ending in 'ide' ends in 'ido' as a ligand" (Definitions of terms), the oxide ion
     as the ligand of 'oxido(dioxo)vanadium' (ChEBI lane C1, 2026-11-20)."""
     from rdkit import Chem
     idxs = lg.ligand_atom_indices
@@ -932,18 +932,18 @@ def _terminal_ligand_prefix(mol: Any, metal_idx: int, lg: Any) -> Optional[str]:
 
 
 #: the ligand word of a halide beside a multiply bonded ligand: 'chlorido' is the only book form on a Group 3-12 metal
-#:, the Blue Book: an anion name ending in 'ide' ends in 'ido' as a ligand; every example keeps it,
-#: 'trichlorido(methanido)titanium':39789). The active OPSIN reads no 'chlorido' ligand word ('dichloro(methylidene)
+#: (the Blue Book: an anion name ending in 'ide' ends in 'ido' as a ligand; every example keeps it,
+#: 'trichlorido(methanido)titanium'). The active OPSIN reads no 'chlorido' ligand word ('dichloro(methylidene)
 #: titanium' is what it reads), so the name ships when its 'chloro' twin reads back (``validation.halido_twin``); an
-#: OPSIN that reads the word reads the name itself (advisor ruling 2026-11-01). No PIN: (:39753).
+#: OPSIN that reads the word reads the name itself (advisor ruling 2026-11-01). No PIN:.
 _HALIDE_LIGAND_PREFIXES = {'[F-]': 'fluorido', '[Cl-]': 'chlorido', '[Br-]': 'bromido', '[I-]': 'iodido'}
 
 #: the ligand words of a metal that a multiplier joins without marks: the halide words, 'hydrido' and the terminal prefixes
 #: that cannot be read as the substituent of another ligand name
 _BARE_MULTIPLE_LIGANDS = frozenset(set(_HALIDE_LIGAND_PREFIXES.values()) | {'hydrido', 'oxo', 'hydroxy', 'amino'})
 
-#: the endings of a substituent prefix of a group joined by a double or a triple bond, 'ylidene',
-#: 'ylidyne', the imino prefixes of
+#: the endings of a substituent prefix of a group joined by a double or a triple bond ('ylidene',
+#: 'ylidyne', the imino prefixes of)
 _MULTIPLE_BOND_ENDINGS = {2: ('ylidene', 'imino'), 3: ('ylidyne',)}
 
 
@@ -957,11 +957,11 @@ def _group14_ylidene_ligand_name(mol: Any, metal_idx: int, attach: int, frag: se
     '-ylidene' or '-ylidyne' radical of its mononuclear parent hydride with the substituent prefixes of its other
     branches ('dimethylsilylidene', 'chloro(methyl)silylidene'), or ``None``.
 
-     "Specific method and retained names" (the Blue Book): the radical with two hydrogen atoms
-    removed from one atom of a Group 14 mononuclear parent hydride ends in '-ylidene' ('silylidene',:40484);
-    "Definitions of terms" (:39767) lets such substituent names serve as ligand names. Each branch is named by the
+    "Specific method and retained names" (the Blue Book): the radical with two hydrogen atoms
+    removed from one atom of a Group 14 mononuclear parent hydride ends in '-ylidene' ('silylidene')
+    "Definitions of terms" lets such substituent names serve as ligand names. Each branch is named by the
     substitutive path (``name_substituent``; a lone halogen atom by its prefix), the prefixes are grouped, ordered and
-    enclosed as on a parent hydride (``_ligand_token``,. A branch that reaches the metal or another
+    enclosed as on a parent hydride (``_ligand_token``). A branch that reaches the metal or another
     branch, or one the substitutive path cannot name, gives ``None``."""
     from ..assembly.substituent_enumerator import name_substituent
     center = mol.GetAtomWithIdx(attach)
@@ -1003,7 +1003,7 @@ def _multiply_bonded_ligand_name(mol: Any, metal_idx: int, lg: Any, bond: Any) -
     """The prefix of an organic ligand joined to the metal by one double or triple bond from a carbon or a nitrogen
     atom ('methylidene', 'benzylidene', 'ethylidyne', 'phenylimino'), or ``None``.
 
-     Definitions of terms (the Blue Book): "names for substituent groups as defined in Section
+    Definitions of terms (the Blue Book): "names for substituent groups as defined in Section
     can also be used as ligand names"; gives the prefix of a group with a double bond at its free valence the
     ending 'ylidene' and with a triple bond 'ylidyne'. The prefix is the one the substitutive path names the group
     (``assembly.substituent_enumerator.name_substituent``, accepted as one prefix token by
@@ -1018,7 +1018,7 @@ def _multiply_bonded_ligand_name(mol: Any, metal_idx: int, lg: Any, bond: Any) -
     atom = mol.GetAtomWithIdx(attach)
     frag = sorted(lg.ligand_atom_indices)
     # "Exceptionally, the molecules H2O, NH3, CO, and NO are named 'aqua', 'ammine', 'carbonyl', and 'nitrosyl' when
-    # used as ligands" Definitions of terms, the Blue Book): a C=O group on a carbon doubly bonded
+    # used as ligands" (Definitions of terms, the Blue Book): a C=O group on a carbon doubly bonded
     # to the metal is 'carbonyl', not the prefix 'formylidene' of.
     if (order == 2 and atom.GetSymbol() == 'C' and len(frag) == 2 and atom.GetTotalNumHs() == 0
             and any(b.GetBondType() == Chem.BondType.DOUBLE and b.GetOtherAtom(atom).GetSymbol() == 'O'
@@ -1057,22 +1057,22 @@ def _assemble_bonded_metal_name(metal_complex: Any, mol: Any
     """The name of a mononuclear complex of a metal admitted to ``BONDED_NAMES`` (zinc) that the
     neutral organyl branch of ``assemble_organometallic_name`` does not name: one that has a
     hydrogen on the metal (``hydrido``), a terminal ligand of ``TERMINAL_LIGAND_PREFIXES``
-    (hydroxy, oxo, sulfanylidene,...) or a charge. ``None`` otherwise, and for any ligand it cannot
+    (hydroxy, oxo, sulfanylidene, ...) or a charge. ``None`` otherwise, and for any ligand it cannot
     name (fail closed: the cascade goes on, and the exit gate reads every name back).
 
-     Compounds with at least one metal-carbon single bond (the Blue Book):
+    Compounds with at least one metal-carbon single bond (the Blue Book):
     "Compounds are named by citing the names of ligands, including hydrogen atom(s), in
     alphanumerical order, followed by the name of the metal. The presence of hydrogen attached to
     a metal atom must always be indicated by the prefix 'hydrido'." The examples of that rule
     ('trichlorido(methyl)titanium', 'acetyl(methyl)bis(triethylphosphane)platinum',
     'dihydrido(naphthalen-2-yl)rhenium') cite the first ligand without enclosing marks and each
-    further one in parentheses, as (:7272) does for substituent prefixes, and the
+    further one in parentheses, as does for substituent prefixes, and the
     multiplier stays outside the parentheses: ``_ligand_token``. A complex that carries a charge
     ends in its charge number, as 'pentaammine(ethyl)osmium(1+)' does; the ligand atoms are
     neutral then, so that the charge is the metal's. Ligands: the terminal ligands, and organyl
     groups bonded by one single bond that the neutral branch names (``_extended_ligand_name``), and
     organic groups bonded by one double or triple bond (``_multiply_bonded_ligand_name``); a halide, a
-    pi-ligand or a ligand of more than one bond to the metal is left to the other branches. No PIN: (:39753) and ``rules.metal_labels``."""
+    pi-ligand or a ligand of more than one bond to the metal is left to the other branches. No PIN: and ``rules.metal_labels``."""
     from rdkit import Chem
     if (metal_complex.is_multimetal or len(metal_complex.metal_atom_indices) != 1
             or _complex_anion_keeps_its_name(mol)):
@@ -1348,16 +1348,16 @@ def assemble_organometallic_name(metal_complex: Any, mol: Any,
                 mult = _multiplicative_prefix(len(pg_ligs))  # '', 'di', 'tri'
                 full_suffix = _join_multiplied_suffix(mult, suffix)
                 parent_with_suffix = apply_vowel_elision(parent_name, full_suffix)
-                # (BB 26221): the MONO-amine 'silanamine' is the one
+                # (the Blue Book): the MONO-amine 'silanamine' is the one
                 # documented exception to the general locant-omission rule for
                 # substituted mononuclear parent hydrides -- (CH3)3Si-NH2 is
-                # '1,1,1-trimethylsilanamine' (PIN), corroborated at BB 37493/37495,
+                # '1,1,1-trimethylsilanamine' (PIN), corroborated at the Blue Book,
                 # citing every substituent's locant '1' on the sole skeletal atom.
-                # The scope is DELIBERATELY narrow -- (a) (BB 2891) omits
+                # The scope is DELIBERATELY narrow -- (the Blue Book) omits
                 # '1' "in substituted mononuclear parent hydrides", which is why
-                # every sibling omits its locants: 'trimethylsilanol' (BB 27234),
+                # every sibling omits its locants: 'trimethylsilanol' (the Blue Book),
                 # 'dimethylsilanediol', and crucially 'methylsilanetriamine'
-                # (BB 38180, a TRI-amine) -- so the citation fires ONLY for a single
+                # (the Blue Book, a TRI-amine) -- so the citation fires ONLY for a single
                 # -NH2 principal group (len(pg_ligs) == 1) bearing substituents.
                 # This centre is mononuclear (metal_atom_indices[0]), so every
                 # ligand is at locant '1'.
@@ -1384,7 +1384,7 @@ def assemble_organometallic_name(metal_complex: Any, mol: Any,
             # a TRANSITION metal (Groups 3-12, excluding Zn/Cd/Hg which already
             # have their own established alkyl2 form) bearing both anionic
             # ('-ido') ligands and organic ligands directly sigma-bonded.
-            # BB verbatim (P6a.pdf: "[Ti(CH3)Cl3] trichlorido
+            # BB verbatim (P6a.pdf): "[Ti(CH3)Cl3] trichlorido
             # (methanido)titanium trichlorido(methyl)titanium" -- ligands
             # (including 'hydrido' for M-H) cited in alphanumerical order,
             # then the metal name; PIN column uses the substitutive organic
@@ -1436,13 +1436,13 @@ def assemble_organometallic_name(metal_complex: Any, mol: Any,
             # `C[Mg]C` (dimethylmagnesium), `C[Ca]C`, `C[Be]C` and `C[U]`
             # (methyluranium) abstained though `C[Zn]C` named. The classes are
             # now topology-driven, not metal-hard-coded:
-            # * Grignard `alkyl_halide`: exactly one halide + one organic
-            # σ-ligand on a NON-transition metal_direct metal (transition
-            # metals with halide+organic are owned by the additive branch
-            # above; if it declined, such a compound still cascades here);
-            # * `alkyl_sigma`: any all-organic σ-complex on a metal_direct
-            # metal (Groups 1/2/12/13 + Group-3/lanthanide/actinide added to
-            # METAL_NAMES in M1), built as `{multiplied-prefix}{metal}`.
+            #   * Grignard `alkyl_halide`: exactly one halide + one organic
+            #     σ-ligand on a NON-transition metal_direct metal (transition
+            #     metals with halide+organic are owned by the additive branch
+            #     above; if it declined, such a compound still cascades here);
+            #   * `alkyl_sigma`: any all-organic σ-complex on a metal_direct
+            #     metal (Groups 1/2/12/13 + Group-3/lanthanide/actinide added to
+            #     METAL_NAMES in M1), built as `{multiplied-prefix}{metal}`.
             # Every emission is OPSIN round-trip-gated downstream, so a form that
             # does not round-trip abstains (0-wrong ABSOLUTE) rather than ship.
             if halide_ligs:
@@ -1471,10 +1471,10 @@ def assemble_organometallic_name(metal_complex: Any, mol: Any,
             if ligand_class == 'alkyl_halide':
                 organic_name = organic_names[0]  # exactly one organic ligand
                 halide_word = _HALIDE_LIGAND_TO_HALIDE_WORD[halide_ligs[0].ligand_smarts_key]
-                # Enclosing marks around a compound prefix,
+                # Enclosing marks around a compound prefix (
                 # the Blue Book: '(2-oxocyclohexyl)mercury chloride') and
-                # around a simple prefix with a locant,:7255, as in
-                # '(propan-2-yl)cyanamide (PIN)',:33535); 'ethylmagnesium
+                # around a simple prefix with a locant (as in
+                # '(propan-2-yl)cyanamide (PIN)'); 'ethylmagnesium
                 # bromide' and 'tert-butylmercury chloride' stay bare.
                 from ..assembly.naming_utils import enclose_if_compound
                 full_name = (f"{enclose_if_compound(organic_name)}{metal_name} "
@@ -1494,7 +1494,7 @@ def assemble_organometallic_name(metal_complex: Any, mol: Any,
             # are ALL identical AND simple. Otherwise cite each ligand separately
             # in alphanumerical order, each enclosed — parentheses upgraded to
             # square brackets when the ligand name already contains enclosing
-            # marks nesting ORDER (BB 7444; escalation, BB 7509) under the marks requirement (BB 7232)). Neutral Group-12 metal -> no Stock number.
+            # marks (nesting ORDER (the Blue Book; escalation the Blue Book) under the marks requirement (the Blue Book)). Neutral Group-12 metal -> no Stock number.
             from ..assembly.naming_utils import (
                 alpha_sort_key as _ask,
             )
@@ -1510,26 +1510,26 @@ def assemble_organometallic_name(metal_complex: Any, mol: Any,
             # sibling `_compound_ligand` above was fixed for: 'tert-butyl' matched
             # `-`, so two IDENTICAL SIMPLE ligands were routed away from the
             # multiplied form and came back as '(tert-butyl)(tert-butyl)zinc'
-            # instead of (b)/(d)'s 'di-tert-butylzinc'. `_is_cx` already carries
+            # instead of /'s 'di-tert-butylzinc'. `_is_cx` already carries
             # the correct hyphen semantics (it calls has_structural_hyphen), so the
             # raw leg is dropped and only the enclosing-mark characters remain.
             _any_complex = any(
                 _is_cx(nm) or any(c in nm for c in '()[]') for nm in organic_names)
             if (len(_distinct) > 1 or _any_complex) and not include_stock:
                 def _enclose_ligand(nm: str) -> str:
-                    # nesting ORDER (BB 7444; escalation, BB 7509) under the marks requirement (BB 7232): a ligand name that ALREADY
+                    # nesting ORDER (the Blue Book; escalation the Blue Book) under the marks requirement (the Blue Book): a ligand name that ALREADY
                     # contains enclosing marks must be wrapped at the next level
                     # up (depth 1 = square brackets), e.g.
                     # '4-(diphenylstibanyl)phenyl' -> '[4-(diphenylstibanyl)phenyl]'.
-                    # apply_enclosing_marks(depth=0) gives '', depth=1 ''.
+                    # apply_enclosing_marks(depth=0) gives '()', depth=1 '[]'.
                     if any(c in nm for c in '()[]'):
                         return _encl(nm, 1)       # nested -> bracket upgrade
                     return f"({nm})"
                 ordered = sorted(organic_names, key=lambda nm: (_ask(nm), nm))
                 if len(_distinct) == 1:
                     # Identical ligands take one multiplier, the enclosed prefix
-                    # after it, the Blue Book; '1,4-di(propan-
-                    # 2-yl)cyclohexane (PIN)',:25719; naming_utils.
+                    # after it (the Blue Book; '1,4-di(propan-
+                    # 2-yl)cyclohexane (PIN)'; naming_utils.
                     # multiplied_component): 'di(propan-2-yl)zinc',
                     # 'bis(2-aminoethyl)zinc', never '(propan-2-yl)(propan-2-yl)zinc'.
                     from ..assembly.naming_utils import multiplied_component
@@ -1592,7 +1592,7 @@ def assemble_organometallic_name(metal_complex: Any, mol: Any,
     return None
 
 
-# === Metallacycle skeletal-replacement namer (W8-P9 Task 9.5, =======
+# === Metallacycle skeletal-replacement namer (W8-P9 Task 9.5) =======
 
 _METALLACYCLE_RING_STEM: Dict[int, str] = {
     3: 'cycloprop', 4: 'cyclobut', 5: 'cyclopent',
@@ -1735,9 +1735,9 @@ def _build_metallacycle_candidate(
 
 def _assemble_metallacycle(info: Any, mol: Any, style: str = "pin"
                             ) -> Optional[Tuple[str, str, List[Any]]]:
-    """ skeletal-replacement metallacycle namer (W8-P9 Task 9.5, BUILT).
+    """skeletal-replacement metallacycle namer (W8-P9 Task 9.5, BUILT).
 
-    BB verbatim (P6a.pdf: two acceptable names are given for a
+    BB verbatim (P6a.pdf): two acceptable names are given for a
     metallacycle — Hantzsch-Widman-type ('...platinole') and skeletal-
     replacement ('...-1-platinacyclopenta-2,4-diene'). Neither is labelled
     (PIN) — explicitly states that PINs for transition-metal
@@ -1942,7 +1942,7 @@ _SYSTEMATIC_LIGAND_NAME_OVERRIDES: Dict[str, str] = {
 def _group_ligand_counts(ligand_names: List[Optional[str]]) -> List[Tuple[int, str]]:
     """Group identical ligand names with their occurrence counts.
 
-    Returns [(count, name),...]. Names are not yet sorted.
+    Returns [(count, name), ...]. Names are not yet sorted.
     """
     from collections import Counter
     counter = Counter(n for n in ligand_names if n is not None)
@@ -1975,7 +1975,7 @@ def _alphabetize_simple_ligands(
     by the ligand name itself (the input here is already stripped).
     """
     # Wave-2 C2: alphabetize on the real first letter — the italicized structural
-    # prefix is ignored: tert-butyl sorts at 'b').: this open-coded
+    # prefix is ignored (tert-butyl sorts at 'b').: this open-coded
     # `name[5:] if name.startswith('tert-')`, which handled 'tert-' and silently
     # MISSED 'sec-' (sec-butyl sorted at 's'), so it shares the one primitive.
     from ..assembly.naming_utils import strip_italicized_structural_prefix

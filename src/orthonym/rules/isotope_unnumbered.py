@@ -1,9 +1,9 @@
 """The decorator on a skeleton whose retained names are spelled systematically where they number no label.
 
- 'Location of nuclides on positions not normally denoted by locants' (the Blue Book),:
+'Location of nuclides on positions not normally denoted by locants' (the Blue Book)
 "When the nuclide is located at a position in a retained name that is not numbered a systematic name that
 identifies separately the relevant atom is used for the IUPAC preferred name." ('benzene(13C)carbonitrile
-(PIN)',:44253; the retained 'benzonitrile' numbers no position of its nitrile carbon.)
+(PIN)'; the retained 'benzonitrile' numbers no position of its nitrile carbon.)
 
 The decorator of ``rules.isotopes`` names the isotope-STRIPPED molecule, so a label on the carbonyl carbon of a
 substituted 'benzaldehyde', or on a methyl of 'L-valinate', has no place in the name it gets. Inside
@@ -125,7 +125,7 @@ def decorate_with_systematic_unnumbered_parents(smiles, style, namer, original, 
 
 
 def skeleton_in_unnumbered_scope(namer, stripped) -> Optional[str]:
-    """The isotope-stripped skeleton as ``namer`` names it inside the scope of, where a retained
+    """The isotope-stripped skeleton as ``namer`` names it inside the scope of where a retained
     name that numbers no labelled position is spelled systematically (``rules.isotopes._scoped_parent``: the
     pre-emptive spelling of a labelled benzylic methylene or of the group of a benzene, which the retained name
     would carry as an unlocanted descriptor that reads back). Made once per decorator pass (:func:`_scoped_name`)

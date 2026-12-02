@@ -26,23 +26,23 @@ from . import jars
 MAX_READABLE_COUNT = 50
 
 #: capability -> (a name only newer OPSIN reads, its structure as SMILES, read with OPSIN's radical setting)
-#: "radical_adduct": an adduct name with a radical component "Organic adducts", the Blue Book), which
+#: "radical_adduct": an adduct name with a radical component ("Organic adducts", the Blue Book), which
 #: OPSIN 2.9.0 reads as a substituent and the main branch reads as the mixture
 _PROBES = {
     "phane": ("1,4(1,4)-dibenzenacyclohexaphane", "C1Cc2ccc(cc2)CCc2ccc1cc2", False),
     "halogen_uide": ("diphenyliodanuide", "[I-](c1ccccc1)c1ccccc1", False),
     "composite_assembly": ("1^1,2^1:2^4,3^1-terphenyl", "c1ccc(cc1)-c1ccc(cc1)-c1ccccc1", False),
     "radical_adduct": ("ethane\u2014boranylidyne (1/1)", "[B].CC", True),
-    #: "axial": an aryl-aryl axis descriptor without a locant,:49797; dan2097/opsin#353), which OPSIN
+    #: "axial": an aryl-aryl axis descriptor without a locant (dan2097/opsin#353), which OPSIN
     #: 2.9.0 does not read and the main branch reads (the key cannot see the axis: ``validation.axis_identity``)
     "axial": ("(M)-[1,1'-binaphthalene]-2,2'-diol", "Oc1ccc2ccccc2c1-c1c(O)ccc2ccccc12", False),
-    #: "aminiumyl": a cationic prefix built on an amine cation:42296,:42473
+    #: "aminiumyl": a cationic prefix built on an amine cation (
     #: '(N,N-dimethylmethanaminiumyl)acetate (PIN)'; dan2097/opsin#355), which OPSIN 2.9.0 does not read
     "aminiumyl": ("(N,N-dimethylmethanaminiumyl)acetate", "C[N+](C)(C)CC([O-])=O", False),
-    #: "polyester": the functional-class name of a polyol ester of different acids method (1),:31840
+    #: "polyester": the functional-class name of a polyol ester of different acids (method (1)
     #: 'propane-1,2,3-triyl 1,2-diacetate 3-propanoate (PIN)'; dan2097/opsin#354), which OPSIN 2.9.0 does not read
     "polyester": ("propane-1,2,3-triyl 1,2-diacetate 3-propanoate", "CCC(=O)OCC(OC(C)=O)COC(C)=O", False),
-    #: "bridged_pyrrolizine": locant 8 of a bridged pyrrolizine on its first bridge atom, the Blue Book).
+    #: "bridged_pyrrolizine": locant 8 of a bridged pyrrolizine on its first bridge atom (the Blue Book).
     #: OPSIN 2.9.0 reads it so; main builds from PR #316 up to dan2097/opsin#359's fix (a2f1a995, 2026-11-19)
     #: put it on the fusion carbon 7a. Unlike the others, OPSIN 2.9.0 has it (``bridged_pyrrolizine_reads_right``).
     "bridged_pyrrolizine": ("8-methylhexahydro-1H-1,5-ethanopyrrolizine", "CC1CC2CCN3C1CCC23", False),
@@ -139,7 +139,7 @@ _PHANE_WITHHELD = contextvars.ContextVar("orthonym_phane_names_withheld", defaul
 @contextlib.contextmanager
 def phane_names_withheld():
     """Scope of naming a skeleton that a later step writes into: inside it ``phane_enabled`` is False, so no phane
-    producer offers a name. The isotope decorator, ``rules.isotopes``) inserts descriptors into the name of
+    producer offers a name. The isotope decorator (``rules.isotopes``) inserts descriptors into the name of
     the isotope-stripped skeleton; the phane producers cite no isotopic modification, so a phane skeleton name cannot
     be labelled and the molecule would be left without a name, where the substitutive name of the same skeleton
     takes the descriptors. The functional class names of the sulfur, selenium and tellurium oxoacid halides
@@ -153,7 +153,7 @@ def phane_names_withheld():
 
 
 def label_free_names_withheld() -> bool:
-    """True inside:func:`phane_names_withheld`: the producers whose names take no isotopic descriptor offer none."""
+    """True inside :func:`phane_names_withheld`: the producers whose names take no isotopic descriptor offer none."""
     return _PHANE_WITHHELD.get()
 
 

@@ -1,10 +1,10 @@
 """A nuclide of the central atom of an oxoacid suffix stands before the suffix.
 
- (heading Names, ``the Blue Book Blue Book``): in a name of two or more words "the isotopic
+(heading Names, the Blue Book): in a name of two or more words "the isotopic
 descriptor is placed before the appropriate word or part of the word that includes the nuclide(s)". The printed names of
 a nuclide in a suffix put it before the suffix, not before the whole name: 'benzene(13C)carboxylic acid (PIN)' and
-'benzene(13C)carbonitrile (PIN)' (:44254-:44255, under in " Location of nuclides on positions not
-normally denoted by locants",:44221), 'cyclopentan-1-(18O)ol (PIN)' (:43744). The S of 'sulfonic acid' is such a nuclide:
+'benzene(13C)carbonitrile (PIN)' (under in "Location of nuclides on positions not
+normally denoted by locants"), 'cyclopentan-1-(18O)ol (PIN)'. The S of 'sulfonic acid' is such a nuclide:
 'methane(34S)sulfonic acid', not '(34S)methanesulfonic acid'. The suffixes whose central atom is the labelled atom are
 'sulfonic acid' and 'sulfinic acid', the seleninic, selenonic, tellurinic and telluronic acids, and every derivative of each
 that keeps the stem ('sulfonamide', 'sulfonate', 'sulfonohydrazide', 'sulfonimidic acid'). OPSIN 2.9.0 reads the descriptor at
@@ -12,7 +12,7 @@ that slot ('methane(34S)sulfonic acid', 'methane(34S)sulfonamide', 'methane(34S)
 acid', 'methyl methane(34S)sulfonate'); it does not read it before the acyl ending 'sulfonyl' or 'sulfinyl', so a name with a
 nuclide of that atom anywhere else than before the stem is built with the descriptor at the front and is below the PIN, as is
 a multiplied suffix, which cites the descriptor inside the multiplied part ('cyclohexane-1,1-di[(14C)carboxylic acid] (PIN)',
-,:43774). The atom is an S, Se or Te outside a ring that is double-bonded to an O or an N: a ring atom of that
+). The atom is an S, Se or Te outside a ring that is double-bonded to an O or an N: a ring atom of that
 kind is a heteroatom of the ring name ('1,1-dioxo(34S)thiolane'), not the centre of a suffix.
 
 ``rules.isotopes._find_best_placement`` ranks the slot first (``rules.isotopes._placement_quality``) and withdraws the PIN

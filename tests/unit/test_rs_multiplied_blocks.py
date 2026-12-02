@@ -1,11 +1,11 @@
 """The descriptor check of the stereo-layer carve-out covers every copy of a multiplied
 block, and refuses a name that cites a block for fewer copies than the input holds.
 
- "Achiral cyclic compounds" (the Blue Book): the configuration at the
+"Achiral cyclic compounds" (the Blue Book): the configuration at the
 pseudoasymmetric centres of 1,4-disubstituted cyclohexanes is specified with r and s;
-``bis[(1r,4r)-4-methylcyclohexyl]phosphane (PIN)`` (:48117) cites one block for two rings
-and ``bis[(1r,4r)-4-methylcyclohexyl][(1s,4s)-4-methylcyclohexyl]phosphane (PIN)`` (:48121)
-cites it for two of three. "NAMING OF STEREOISOMERS" (:44643): "When they relate to
+``bis[(1r,4r)-4-methylcyclohexyl]phosphane (PIN)`` cites one block for two rings
+and ``bis[(1r,4r)-4-methylcyclohexyl][(1s,4s)-4-methylcyclohexyl]phosphane (PIN)``
+cites it for two of three. "NAMING OF STEREOISOMERS": "When they relate to
 substituent groups, they are cited at the front of the corresponding prefix."
 """
 import pytest
@@ -32,12 +32,12 @@ DI_ZZ = "CCCCCC/C=C\\CCCCCCCC(=O)OCC(CO)OC(=O)CCCCCCC/C=C\\CCCCCC"
 DI_ZE = "CCCCCC/C=C\\CCCCCCCC(=O)OCC(CO)OC(=O)CCCCCCC/C=C/CCCCCC"
 
 TABLE = [
-    ("bis[(1r,4r)-4-methylcyclohexyl]phosphane", TT, True),                                #:48117
+    ("bis[(1r,4r)-4-methylcyclohexyl]phosphane", TT, True),                                #
     ("(4-methylcyclohexyl)[(1r,4r)-4-methylcyclohexyl]phosphane", TT, False),              # omits ring 2
     ("bis[(1r,4r)-4-methylcyclohexyl]phosphane", TC, False),
     ("bis(4-methylcyclohexyl)[(1r,4r)-4-methylcyclohexyl]phosphane", TTT, False),
     ("tris[(1r,4r)-4-methylcyclohexyl]phosphane", TTT, True),
-    ("bis[(1r,4r)-4-methylcyclohexyl][(1s,4s)-4-methylcyclohexyl]phosphane", TTC, True),   #:48121
+    ("bis[(1r,4r)-4-methylcyclohexyl][(1s,4s)-4-methylcyclohexyl]phosphane", TTC, True),   #
     ("bis[(1r,4r)-4-methylcyclohexyl](4-methylcyclohexyl)phosphane", TTC, False),
     # the senses of the copies decide: two trans rings cited for a trans/cis/cis input
     ("bis[(1r,4r)-4-methylcyclohexyl][(1s,4s)-4-methylcyclohexyl]phosphane", TCC, False),
@@ -61,9 +61,9 @@ def test_verifier_table(name, smiles, expected):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    (TTC, "bis[(1r,4r)-4-methylcyclohexyl][(1s,4s)-4-methylcyclohexyl]phosphane"),   #:48121
+    (TTC, "bis[(1r,4r)-4-methylcyclohexyl][(1s,4s)-4-methylcyclohexyl]phosphane"),   #
     (TTT, "tris[(1r,4r)-4-methylcyclohexyl]phosphane"),
-    (TT, "bis[(1r,4r)-4-methylcyclohexyl]phosphane"),                                #:48117, unchanged
+    (TT, "bis[(1r,4r)-4-methylcyclohexyl]phosphane"),                                #, unchanged
     (TC, "[(1r,4r)-4-methylcyclohexyl][(1s,4s)-4-methylcyclohexyl]phosphane"),       # unchanged
     (TCC, "[(1r,4r)-4-methylcyclohexyl]bis[(1s,4s)-4-methylcyclohexyl]phosphane"),
     (CCC, "tris[(1s,4s)-4-methylcyclohexyl]phosphane"),

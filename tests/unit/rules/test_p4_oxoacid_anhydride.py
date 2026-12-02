@@ -19,7 +19,7 @@ RAW = Orthonym(_disable_opsin_validity_gate=True)
 
 @pytest.mark.unit
 class TestMixedCyanicAnhydride:
-    """ /: BB 30979 'CH3-CO-O-CN acetic cyanic anhydride (PIN)'."""
+    """/ the Blue Book 'CH3-CO-O-CN acetic cyanic anhydride (PIN)'."""
 
     def test_acetic_cyanic_anhydride_gated(self):
         assert name_compound("CC(=O)OC#N") == "acetic cyanic anhydride"
@@ -27,9 +27,9 @@ class TestMixedCyanicAnhydride:
 
 @pytest.mark.unit
 class TestCyclicThioAnhydrideDione:
-    """ method 1 (PIN): thio analogue of phthalic anhydride.
+    """method 1 (PIN): thio analogue of phthalic anhydride.
 
-    BB 32546 verbatim gives the SATURATED benzo form 'hexahydro-2-
+    the Blue Book verbatim gives the SATURATED benzo form 'hexahydro-2-
     benzothiophene-1,3-dione (PIN)'; the mancude/aromatic form here drops
     'hexahydro' (direct BB-sanctioned extension, OPSIN-RT confirmed).
     """
@@ -47,7 +47,7 @@ class TestCyclicThioAnhydrideDione:
 
 @pytest.mark.unit
 class TestChalcogenDianhydride:
-    """: BB 32446 'diacetic butanedioic bis(thioanhydride) (PIN)'."""
+    """the Blue Book 'diacetic butanedioic bis(thioanhydride) (PIN)'."""
 
     def test_bis_thioanhydride_gated(self):
         result = name_compound("CC(=O)SC(=O)CCC(=O)SC(C)=O")
@@ -57,10 +57,10 @@ class TestChalcogenDianhydride:
 @pytest.mark.unit
 @pytest.mark.opsin_gate
 class TestLinearPolyanhydrideVerify:
-    """ Linear polyanhydrides (the Blue Book): "named by one of the following methods:... (2) by
+    """Linear polyanhydrides (the Blue Book): "named by one of the following methods: ... (2) by
     citing the acid groups, in their order of appearance, in the structure beginning with the end acid group lower
-    in alphabetical order followed by a class term 'dianhydride', 'trianhydride', etc.... Method (1) generates
-    preferred IUPAC names." The example of BB 32410-32412 gives both names of this structure: (1) 'acetic
+    in alphabetical order followed by a class term 'dianhydride', 'trianhydride', etc. ... Method (1) generates
+    preferred IUPAC names." The example of the Blue Book gives both names of this structure: (1) 'acetic
     butanedioic 4-(propanoyloxy)-4-oxobutanoic dianhydride (PIN)' and (2) 'acetic dibutanedioic propanoic
     trianhydride'. The method (2) name describes the molecule and is no PIN, so the default tier (a PIN or a
     decline; a name the book gives no PIN for is systematic_verified at best) declines it, and no tier ships it
@@ -97,7 +97,7 @@ class TestAtomDropSafetyFloor:
     were still fail-closed at the floor's birth a469b6b80). They are handled in
     dedicated methods below and removed from the source-level veto lists:
       * O=[N+]([O-])NCC(=O)O -> the PIN tier does not name it (the carboxylic acid is the
-        class,; the nitramide route had named it '(carboxymethyl)nitramide'), the
+        class, the nitramide route had named it '(carboxymethyl)nitramide'), the
         best-effort tier names it '(nitroamino)acetic acid' (RT-verified, no atom drop) -> see
         test_nitramido_acetic_acid_named.
       * OC(=O)CCOP(=O)(O)OP(=O)(O)O -> GATED namer abstains (0-wrong holds);
@@ -148,9 +148,9 @@ class TestAtomDropSafetyFloor:
         VALUE MOVED, with its three artifacts. (1) The source: "SENIORITY ORDER FOR CLASSES" Table 4.1
         (the Blue Book) ranks the acids (class 7, 7a carboxylic acids first) above the amides (class 11),
         so the carboxylic acid is the principal characteristic group and the nitro group a prefix of its
-        N: "Nitro attached to heteroatoms" (:25957) "In the presence of a characteristic group having
+        N: "Nitro attached to heteroatoms" "In the presence of a characteristic group having
         seniority to be named as a suffix or a parent structure, nitro and nitroso groups can be attached to any
-        atom" (example 'N-methyl-N-nitrosourea (PIN)',:25965). '(carboxymethyl)nitramide' names the amide of
+        atom" (example 'N-methyl-N-nitrosourea (PIN)'). '(carboxymethyl)nitramide' names the amide of
         nitric acid as the class: not the PIN. (2) The independent check: the old name violates that necessary
         condition; the same read-back (OPSIN, a fresh call) holds for the old and the new name, so it does
         not decide between them. (3) The mutation: ``scripts/mutation_check.py`` with the old name injected
@@ -179,15 +179,15 @@ class TestAtomDropSafetyFloor:
         load-bearing guard. (The suite default is gate-OFF, under which
         name_compound == raw and would ship the split; hence the marker.)
         Since the PIN class program (Task 5) the default tier names it with the
-        Blue Book PIN, P-67.2.6 "Substituent groups derived from polyacids"
-        (BlueBookV2.md:36937): '(2) 3-[(1,3,3-trihydroxy-1,3-dioxo-1λ5,3λ5-
-        diphosphoxan-1-yl)oxy]propanoic acid (PIN)' (:36949); it reads back to
+        Blue Book PIN, "Substituent groups derived from polyacids"
+        (the Blue Book): '(2) 3-[(1,3,3-trihydroxy-1,3-dioxo-1λ5,3λ5-
+        diphosphoxan-1-yl)oxy]propanoic acid (PIN)'; it reads back to
         the input's full InChIKey.
 
         The RAW gate-OFF namer used to emit a mixture-split
         ('3-hydroxypropanoic acid diphosphoric acid') for this CONNECTED input;
         OPSIN parses that name to a DISCONNECTED 2-fragment structure, so the
-        production gate's SELF-01 rejected it as a different molecule. Since the
+        production gate's rejected it as a different molecule. Since the
         pre-existing-failures plan the raw namer fails closed too (TRIAGE 'Suite
         fix -- j1-regressions'; 0-wrong: a shipped name must denote the input), so
         the raw check now asserts that: the failure sentinel or an RT-exact name,

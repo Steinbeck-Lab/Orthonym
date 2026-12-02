@@ -1,7 +1,7 @@
 """The two Java jars Orthonym uses, and where to find them.
 
 Orthonym does not ship any jar. It uses two, pinned to one version and one
- checksum each, and downloads them from their official releases:
+checksum each, and downloads them from their official releases:
 
 * OPSIN 2.9.0 (name -> structure), for the round-trip check of names.
 * centres 1.2.1, for CIP stereo descriptors.
@@ -151,7 +151,7 @@ def _uid() -> Optional[int]:
 
 def _fallback_root() -> Path:
     """The directory above the jar directory when no home directory can be found: a per-user name
-    in the shared temporary directory.:func:`check_jar_dir` makes it (mode 0700) and refuses one
+    in the shared temporary directory. :func:`check_jar_dir` makes it (mode 0700) and refuses one
     that is not the user's own."""
     uid = _uid()
     return Path(tempfile.gettempdir()) / f"orthonym-{'user' if uid is None else uid}"
@@ -303,8 +303,8 @@ def _walk(real: Path, where: Path, uid: int, found: _Findings) -> bool:
 
 
 def _check_chain(real: Path, where: Path, uid: int) -> bool:
-    """Raise:class:`JarDirUnsafe`, naming every directory at fault, unless no other user can change the
-    chain of ``real`` (see:func:`_walk`); return whether other users can walk down into it."""
+    """Raise :class:`JarDirUnsafe`, naming every directory at fault, unless no other user can change the
+    chain of ``real`` (see :func:`_walk`); return whether other users can walk down into it."""
     found = _Findings()
     reachable = _walk(real, where, uid, found)
     found.raise_any(where)
@@ -337,7 +337,7 @@ def _private_root(root: Path, uid: int) -> None:
 
 
 def check_jar_dir(directory: Path) -> Path:
-    """Raise:class:`JarDirUnsafe` unless jars may be loaded from ``directory`` (see:func:`_walk`),
+    """Raise :class:`JarDirUnsafe` unless jars may be loaded from ``directory`` (see :func:`_walk`),
     and return the directory with its symlinks resolved: the path that was checked, and the only one to
     hand to a JVM or to build a jar path from.
 
@@ -358,7 +358,7 @@ def check_jar_dir(directory: Path) -> Path:
 
 
 def _check_jar_file(path: Path, where: Path) -> Optional[Path]:
-    """Raise:class:`JarDirUnsafe` if the jar ``path`` is there but another user could change it in
+    """Raise :class:`JarDirUnsafe` if the jar ``path`` is there but another user could change it in
     place: it belongs to neither this user nor root, or others can write it. A jar that is a symlink is
     judged where it leads, directory chain included, and that resolved path is returned. ``None`` for a
     jar that is absent (or not a regular file): the checksum step says so."""
@@ -385,7 +385,7 @@ def _check_jar_file(path: Path, where: Path) -> Optional[Path]:
 def _release_target(spec: JarSpec) -> Tuple[Path, Path]:
     """``(directory, jar)``: the checked jar directory and where the pinned jar of ``spec`` lives in it, after
     the directory (and the jar, if it is there) passed the checks. Neither path has a symlink in it: the
-    directory is the one that was checked, not ``jar_dir`` as spelled (a link in an unsafe place could be
+    directory is the one that was checked, not ``jar_dir()`` as spelled (a link in an unsafe place could be
     repointed after the check)."""
     directory = check_jar_dir(jar_dir())
     target = directory / spec.filename
@@ -397,7 +397,7 @@ def _confirmed(spec: JarSpec, placed: Tuple[Path, Path]) -> Tuple[Path, Path]:
     new look gives. A jar directory that did not exist at the first look is made afterwards, by this process or
     by someone else, and the first look only saw the part that was there; this one sees it all, and a directory
     or jar that is not the one first checked (a link put in its place, a directory made with loose modes) is
-    refused with:class:`JarDirUnsafe`, never used."""
+    refused with :class:`JarDirUnsafe`, never used."""
     again = _release_target(spec)
     if again != placed:
         raise JarDirUnsafe(
@@ -544,7 +544,7 @@ def opsin_choice() -> Optional[str]:
     """The git ref of OPSIN's main branch that ``ORTHONYM_OPSIN`` asks for; ``None`` for the
     release jar (the variable unset, empty or ``2.9.0``).
 
-    Raises:class:`OpsinChoiceError` (a:class:`JarUnavailable`) for any other value."""
+    Raises :class:`OpsinChoiceError` (a :class:`JarUnavailable`) for any other value."""
     if os.environ.get("ORTHONYM_OPSIN", "").strip() in ("", "2.9.0"):
         return None
     opsin_build = _opsin_build()
@@ -559,7 +559,7 @@ _BUILT_COMMITS: Dict[str, str] = {}
 
 
 def _resolve_built_opsin(spec: JarSpec, ref: str, download: bool, explicit: bool = False) -> str:
-    """The jar of OPSIN ``ref`` (built and checked on first use), or:class:`JarUnavailable`.
+    """The jar of OPSIN ``ref`` (built and checked on first use), or :class:`JarUnavailable`.
 
     The release jar is resolved first: it supplies the libraries of the build. A failed fetch,
     build or self-test is an error here, never a fall back to the release jar. ``explicit``: the
@@ -638,7 +638,7 @@ def find_jar(kind: str, version: Optional[str] = None, download: bool = True) ->
     ``ORTHONYM_OPSIN`` and ``ORTHONYM_OPSIN_JAR`` are part of what the outcome is kept
     for (the command line sets ``ORTHONYM_OPSIN`` after the package was imported), so
     a process that changes them gets a new outcome; the in-process JVM takes its jar
-    once, so choose before the first name. On failure: raises:class:`JarUnavailable`,
+    once, so choose before the first name. On failure: raises :class:`JarUnavailable`,
     or returns ``None`` when ``ORTHONYM_ALLOW_REDUCED=1``; a malformed ``ORTHONYM_OPSIN``
     (:class:`OpsinChoiceError`) and a jar directory that others can write (:class:`JarDirUnsafe`) are
     always raised: both are setups to fix, not a jar that is missing.
@@ -669,7 +669,7 @@ def active_opsin(download: bool = True) -> Dict[str, Optional[str]]:
     given by ``ORTHONYM_OPSIN_JAR``), the ``commit`` it was built from (``None`` unless
     ``"main"``) and its ``path`` (``None`` in reduced mode).
 
-    Resolves the jar like:func:`find_jar`, so it can raise:class:`JarUnavailable`."""
+    Resolves the jar like :func:`find_jar`, so it can raise :class:`JarUnavailable`."""
     path = find_jar("opsin", download=download)
     if path is None:
         return {"label": "2.9.0", "commit": None, "path": None}
@@ -680,7 +680,7 @@ def active_opsin(download: bool = True) -> Dict[str, Optional[str]]:
 
 
 def require_all() -> None:
-    """Raise:class:`JarUnavailable` unless every pinned jar is available
+    """Raise :class:`JarUnavailable` unless every pinned jar is available
     (or reduced mode was requested). Called once when a namer is created."""
     for kind in JARS:
         find_jar(kind)
@@ -690,7 +690,7 @@ def fetch_all(verbose: bool = True) -> Dict[str, str]:
     """Download (if needed) and verify every pinned jar; return kind -> path.
 
     Ignores ``ORTHONYM_NO_DOWNLOAD`` and reduced mode: this is the explicit
-    fetch. Raises:class:`JarUnavailable` on the first failure.
+    fetch. Raises :class:`JarUnavailable` on the first failure.
     """
     paths: Dict[str, str] = {}
     for kind, spec in JARS.items():
@@ -720,7 +720,7 @@ def fetch_all(verbose: bool = True) -> Dict[str, str]:
 def fetch_opsin_choice(verbose: bool = True) -> Optional[str]:
     """Build (if needed) and check the jar that ``ORTHONYM_OPSIN`` asks for, ahead of use.
 
-    Like:func:`fetch_all` it ignores ``ORTHONYM_NO_DOWNLOAD`` and reduced mode: this is the
+    Like :func:`fetch_all` it ignores ``ORTHONYM_NO_DOWNLOAD`` and reduced mode: this is the
     explicit request. Returns the jar's path, or ``None`` when the release jar is in use (the
     variable unset or ``2.9.0``, or a jar given by ``ORTHONYM_OPSIN_JAR``, which wins). Raises
     :class:`JarUnavailable` on failure."""

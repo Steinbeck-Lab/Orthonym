@@ -30,11 +30,11 @@ RETAINED_ANIONS = {
 
     # Alkoxide anions — Wave2 T2d, BB VERBATIM: "The traditional
     # names methoxide, ethoxide, propoxide, butoxide, phenoxide, and
-    # aminoxide... are retained as preferred IUPAC names and may be
+    # aminoxide ... are retained as preferred IUPAC names and may be
     # substituted in the same way as the corresponding alcohols. The
-    # traditional name tert-butoxide... is also retained as a preferred
+    # traditional name tert-butoxide ... is also retained as a preferred
     # IUPAC name but cannot be substituted. The traditional name
-    # isopropoxide... is retained for general nomenclature" (its PIN is
+    # isopropoxide ... is retained for general nomenclature" (its PIN is
     # propan-2-olate: "potassium propan-2-olate (PIN) potassium
     # isopropoxide") — so isopropoxide is deliberately NOT in this table.
     'C[O-]': 'methoxide',
@@ -45,8 +45,8 @@ RETAINED_ANIONS = {
     '[O-]c1ccccc1': 'phenoxide',  # Also called phenolate
 
     # The anions of cyanic acid and its chalcogen analogues: (the Blue Book) "Cyanic acid is the
-    # retained name for NC-OH", 'thiocyanic acid (PIN)' (:30987), and the prefixes 'thiocyanato', 'selenocyanato',
-    # 'tellurocyanato' (:30981); an acid ending '-ic acid' gives the anion ending '-ate'
+    # retained name for NC-OH", 'thiocyanic acid (PIN)', and the prefixes 'thiocyanato', 'selenocyanato',
+    # 'tellurocyanato'; an acid ending '-ic acid' gives the anion ending '-ate'
     'N#C[O-]': 'cyanate',
     'N#C[S-]': 'thiocyanate',
     'N#C[Se-]': 'selenocyanate',
@@ -62,7 +62,7 @@ RETAINED_ANIONS = {
     # stays — it is a ring carbanion outside the acyclic parent-hydride path.
     '[c-]1ccccc1': 'phenide',  # Also called benzenide
 
-    # Azanide (NH2-) — the conjugate base of azane (NH3). F- (DD3,:
+    # Azanide (NH2-) — the conjugate base of azane (NH3). F- (DD3):
     # the preselected name of the bare nitrogen-hydride anion. RETAINED_ANIONS is
     # consulted before INORGANIC_ANIONS, so this shadows the legacy inorganic
     # 'amide' (a deprecated name) — azanide is the IUPAC 2013 PIN and OPSIN
@@ -70,7 +70,7 @@ RETAINED_ANIONS = {
     # OPSIN validity gate suppressed to 'unknown organic compound'.)
     '[NH2-]': 'azanide',
 
-    # Hydroxyazanide (HO-NH-) —, the Blue Book "HO-NH- hydroxyazanide
+    # Hydroxyazanide (HO-NH-) — the Blue Book "HO-NH- hydroxyazanide
     # (preselected name)". The N-anion of hydroxylamine is a PRESELECTED NAME
     # built on AZANE (hydroxy + azanide), NOT the retained-amine suffix path
     # (which mis-builds 'hydroxylaminide' from hydroxylamine + 'ide'). Consulted
@@ -99,7 +99,7 @@ RETAINED_ANIONS = {
 # Named with -ium, -ylium suffixes
 # All keys are in RDKit canonical SMILES form
 RETAINED_CATIONS = {
-    # Ammonium cation NH4+. "Cations formed by adding... a hydron to
+    # Ammonium cation NH4+. "Cations formed by adding ... a hydron to
     # a mononuclear parent hydride" (the Blue Book): "These names for mononuclear
     # cations derived from the mononuclear parent hydrides of the Group 15, 16,
     # and 17 elements are the preferred IUPAC names and not those given in Table
@@ -110,7 +110,7 @@ RETAINED_CATIONS = {
     # both now emit 'azanium'; OPSIN still parses 'ammonium' for name->structure.
     # NOTE: the alkyl-/dialkyl-/... -ammonium rows BELOW are a DIFFERENT case --
     # they are RETAINED FOR GENERAL NOMENCLATURE ONLY and on the PIN path are
-    # demoted to the substitutive aminium (methanaminium,...) via
+    # demoted to the substitutive aminium (methanaminium, ...) via
     # PIN_NONPREFERRED_CATIONS; their -ammonium value is kept for general style.
     '[NH4+]': 'azanium',
     'C[NH3+]': 'methylammonium',
@@ -122,46 +122,46 @@ RETAINED_CATIONS = {
     'C[N+](C)(C)C': 'tetramethylammonium',
     'CC[N+](CC)(CC)CC': 'tetraethylammonium',
 
-    # Guanidinium cation, Table 7.3)
+    # Guanidinium cation (Table 7.3)
     'NC(N)=[NH2+]': 'guanidinium',
 
-    # Uronium — protonated urea; BB 1717/41492/41496: the parent
+    # Uronium — protonated urea (the Blue Book: the parent
     # cation 'uronium', NO numerical locants in the PIN). Canonical key is the
     # O-protonated tautomer RDKit picks for NC(=[OH+])N.
     'NC(N)=[OH+]': 'uronium',
 
-    # H2N+ nitrenium / BB 41563/42381): the PRESELECTED name is
+    # H2N+ nitrenium (/ the Blue Book): the PRESELECTED name is
     # 'azanylium'; 'aminylium'/'nitrenium' are alternatives only. (HEAD emitted
     # 'aminylium' via the general retained-name path — this row wins at
     # CATION_RETAINED@500, ahead of retained_name.)
     '[NH2+]': 'azanylium',
 
-    # Group-14 ylium cations; BB 41557 lists methylium/propylium/
+    # Group-14 ylium cations (the Blue Book lists methylium/propylium/
     # cyclobutylium AND (C6H5)3Si+ 'triphenylsilylium' as PINs — the ylium of the
     # parent hydride silane/germane). Bare [SiH3+]/[GeH3+] preselected forms.
     '[SiH3+]': 'silylium',
     '[GeH3+]': 'germylium',
 
-    # Chalcogen pyrylium cations (BB 41738-41740: thiopyrylium / selenopyrylium /
+    # Chalcogen pyrylium cations (the Blue Book: thiopyrylium / selenopyrylium /
     # telluropyrylium are ALL (PIN) — retained aromatic-cation parents).
     'c1cc[s+]cc1': 'thiopyrylium',
     'c1cc[se+]cc1': 'selenopyrylium',
     'c1cc[te+]cc1': 'telluropyrylium',
 
     # === Element-hydride onium cations ===
-    # The '-onium' names in the BB 41345-41349 table are RETAINED/traditional
+    # The '-onium' names in the the Blue Book table are RETAINED/traditional
     # forms; the PRESELECTED/PIN is the parent-hydride stem + '-ium' ('-anium'),
     # documented verbatim in the BB "preselected name" column
     # (41376/41378/41380/41382, plus 41362 diphenyliodanium PIN and 45996
-    # "Arsanium, stibanium... treated... as phosphorus centered cations").
+    # "Arsanium, stibanium ... treated ... as phosphorus centered cations").
     # We emit the PIN; the retained -onium alternative is noted in-line.
-    # H2Cl+ -> chloranium (41382) [alt chloronium]
-    # H2Br+ -> bromanium [alt bromonium] (halogen -anium PIN)
-    # H2I+ -> iodanium (41362) [alt iodonium]
-    # H3Se+ -> selanium (42314 selaniumyl* preselected) [alt selenonium]
-    # H3Te+ -> tellanium [alt telluronium] (chalcogen -anium PIN)
-    # H4As+ -> arsanium (45996) [alt arsonium]
-    # H4Sb+ -> stibanium (45996) [alt stibonium]
+    #   H2Cl+ -> chloranium (41382)      [alt chloronium]
+    #   H2Br+ -> bromanium               [alt bromonium]  (halogen -anium PIN)
+    #   H2I+  -> iodanium (41362)        [alt iodonium]
+    #   H3Se+ -> selanium (42314 selaniumyl* preselected)   [alt selenonium]
+    #   H3Te+ -> tellanium               [alt telluronium]  (chalcogen -anium PIN)
+    #   H4As+ -> arsanium (45996)        [alt arsonium]
+    #   H4Sb+ -> stibanium (45996)       [alt stibonium]
     '[ClH2+]': 'chloranium',
     '[BrH2+]': 'bromanium',
     '[IH2+]': 'iodanium',
@@ -182,14 +182,14 @@ RETAINED_CATIONS = {
     # The formulae differ, so this is not an isomer mix-up but a different
     # compound, and it WAS live: C[C+](C)C emitted "isopropylium". Deleted rather
     # than re-keyed, because 'isopropylium' is itself a non-PIN form (the
-    # substitutive PIN is propan-2-ylium,, so re-keying would trade a
+    # substitutive PIN is propan-2-ylium), so re-keying would trade a
     # wrong-structure emission for a non-PIN one. Now falls through to the
     # systematic cation namer.
     '[CH2+]C(C)(C)C': 'neopentylium',  # Primary carbocation adjacent to tert-butyl
 
-    # Aromatic cations.: a ring ylium formed by H(-) loss from an
+    # Aromatic cations. a ring ylium formed by H(-) loss from an
     # arene uses the PARENT-HYDRIDE name (benzene -> benzen-ylium), NOT the
-    # substituent-prefix 'phenyl'. the Blue Book verbatim: "[C6H5]+... phenyl cation
+    # substituent-prefix 'phenyl'. the Blue Book verbatim: "[C6H5]+ ... phenyl cation
     # phenylium benzenylium (PIN)".
     '[C+]1=CC=CC=C1': 'benzenylium',
 
@@ -210,7 +210,7 @@ RETAINED_CATIONS = {
     'C[SH+]C': 'dimethylsulfanium',
     'C[S+](C)C': 'trimethylsulfanium',
 
-    # Phosphonium cations. (the Blue Book; BB 41378/42393 "phosphanium
+    # Phosphonium cations. (the Blue Book "phosphanium
     # (preselected name) phosphonium", 41356/42120 "...phosphanium (PIN)"): the
     # mononuclear Group-15 phosphorus cation PIN is phosphane->'phosphanium' (+
     # substituent prefixes), NOT the Table-7.3 '-phosphonium' form. The substituted
@@ -306,37 +306,37 @@ INORGANIC_ANIONS = {
     # It was NOT merely dead: 'O=[SH](=O)[O-]' is RDKit-canonical and did match,
     # so bisulfite emitted "sulfate". Removed; the correct sulfate key below, and
     # the distinct 'sulfite'/'hydrogensulfate' rows, are unaffected.
-    # SO4(2-) bare dianion of sulfuric acid / the Blue Book); the
+    # SO4(2-) bare dianion of sulfuric acid (/ the Blue Book); the
     # legacy 'O=[SH](=O)[O-]' key above was a -1 [SH] form that never matched the
     # real fully-deprotonated dianion '[O-]S(=O)(=O)[O-]' (canonical O=S(=O)([O-])[O-]).
     'O=S(=O)([O-])[O-]': 'sulfate',
     # HSO4- mono-anion; MUST stay distinct from 'sulfate' (different protonation
     # state). Branch review fixes: two words, as the phosphate and carbonate rows
     # below -- (the Blue Book) names acid salts of polybasic
-    # oxoacids by method (2), 'sodium hydrogen carbonate (PIN)' (:31623), with the
+    # oxoacids by method (2), 'sodium hydrogen carbonate (PIN)', with the
     # Note that only inorganic nomenclature writes 'hydrogen' directly in front of
-    # the anion; (:43566) '*N*,*N*-diethylethanaminium hydrogen sulfate
-    # (PIN)';:7150 "hydrogensulfate is an inorganic name for HSO4-". OPSIN reads
+    # the anion; '*N*,*N*-diethylethanaminium hydrogen sulfate
+    # (PIN)'; "hydrogensulfate is an inorganic name for HSO4-". OPSIN reads
     # 'hydrogen sulfate' back to S(=O)(=O)(O)[O-].
     'O=S(=O)([O-])O': 'hydrogen sulfate',
     'O=S([O-])[O-]': 'sulfite',
     # B3 (e): genuine missing row -- the real bisulfite mono-anion (HSO3-, the
     # O-protonated tautomer of sulfurous acid's conjugate base), named like the
-    # hydrogen sulfate row above, two words) rather than the informal
+    # hydrogen sulfate row above (two words) rather than the informal
     # 'bisulfite'. OPSIN reads 'hydrogen sulfite' back to S(=O)(O)[O-].
     'O=S([O-])O': 'hydrogen sulfite',
     'O=P([O-])([O-])[O-]': 'phosphate',
     'O=P([O-])([O-])O': 'hydrogen phosphate',
     'O=P([O-])(O)O': 'dihydrogen phosphate',
-    # Anions of arsoric acid, As(O)(OH)3 (preselected,,
+    # Anions of arsoric acid, As(O)(OH)3 (preselected,
     # the Blue Book). "Salts of mononuclear noncarbon
-    # oxoacids" (:35900): "Names of anions are formed by changing the 'ic acid'
+    # oxoacids": "Names of anions are formed by changing the 'ic acid'
     # ending to 'ate'"; the hydrogen words follow the phosphate examples
-    # ('methyl dihydrogen phosphate (PIN)',:35940). Each OPSIN-parses to
+    # ('methyl dihydrogen phosphate (PIN)'). Each OPSIN-parses to
     # exactly this anion. Without these rows a hydrogen arsorate salt fell
     # through to a neutral-acid name ('lead(II) arsoric acid', a different
     # molecule). The anion names are DERIVED by that rule from the acid names
-    # ('arsoric acid As(O)(OH)3',:18417); 'arsorate' itself has 0 Blue Book hits.
+    # ('arsoric acid As(O)(OH)3'); 'arsorate' itself has 0 Blue Book hits.
     'O=[As]([O-])([O-])[O-]': 'arsorate',
     'O=[As]([O-])([O-])O': 'hydrogen arsorate',
     'O=[As]([O-])(O)O': 'dihydrogen arsorate',
@@ -344,7 +344,7 @@ INORGANIC_ANIONS = {
     # neutral-acid name ('stiboric acid', 'silicic acid') through the same
     # multi-anion fallback: stiboric acid Sb(O)(OH)3 and silicic acid Si(OH)4
     # (the Blue Book). Each OPSIN-parses to exactly this anion. 'stiborate' is
-    # derived the same way,:35900; 0 Blue Book hits for the word).
+    # derived the same way (0 Blue Book hits for the word).
     'O=[Sb]([O-])([O-])[O-]': 'stiborate',
     'O=[Sb]([O-])([O-])O': 'hydrogen stiborate',
     'O=[Sb]([O-])(O)O': 'dihydrogen stiborate',
@@ -379,8 +379,8 @@ INORGANIC_ANIONS = {
     # Complex fluoride anions — the dominant onium-salt counter-ions. Named by
     # "ANIONS FORMED BY ADDITION OF HYDRIDE IONS" (the Blue Book)
     # method (1), the 'uide' suffix: "Method (1) leads to preferred IUPAC names."
-    # (:41097); '(CH3)4B- tetramethylboranuide (PIN)' (:41104), 'F6I- hexafluoro-
-    # λ5-iodanuide (preselected name)' (:41112). The additive words
+    #; '(CH3)4B- tetramethylboranuide (PIN)', 'F6I- hexafluoro-
+    # λ5-iodanuide (preselected name)'. The additive words
     # 'tetrafluoroborate'/'hexafluorophosphate' (general nomenclature) pre-empted
     # the emitter at pin_verified (TRIAGE g7 C13). OPSIN 2.9.0 full-key
     # exact for both, alone and in the onium salts.
@@ -388,7 +388,7 @@ INORGANIC_ANIONS = {
     'F[P-](F)(F)(F)(F)F': 'hexafluoro-λ5-phosphanuide',  # PF6-
     'F[Sb-](F)(F)(F)(F)F': 'hexafluoro-λ5-stibanuide',   # SbF6-, the same method (1)
     # program 22 (2026-11-10): the anions of the oxoacids of / ("All these names are preselected
-    # names", the Blue Book; the acids at:18435-18460: hypochlorous, bromous, boric, disulfurous
+    # names", the Blue Book; the acids at: hypochlorous, bromous, boric, disulfurous
     # '(HO)S(O)-O-S(O)(OH)', dithionous '(HO)(O)S-S(O)(OH)', dithionic) and of phosphinic, phosphorous and arsorous
     # acids, '-ous acid' -> '-ite', '-ic acid' -> '-ate'; the oxoanions of Mn, Cr and Re, which
     # data/metal_scope.py admits to ION_SALTS (Tc is not: no pertechnetate). Each read back by OPSIN 2.9.0 to the
@@ -407,7 +407,7 @@ INORGANIC_ANIONS = {
     '[O-]P([O-])OP([O-])[O-]': 'diphosphite',
     '[O-][As]([O-])[O-]': 'arsorite',                # of arsorous acid, beside 'arsorate'
     '[O-]B([O-])[O-]': 'borate',
-    'O=S([O-])OS(=O)[O-]': 'disulfite',              # disulfurous acid (HO)S(O)-O-S(O)(OH),:18435
+    'O=S([O-])OS(=O)[O-]': 'disulfite',              # disulfurous acid (HO)S(O)-O-S(O)(OH)
     'O=S([O-])S(=O)[O-]': 'dithionite',
     'O=S(=O)([O-])S(=O)(=O)[O-]': 'dithionate',
     '[O-]S[O-]': 'sulfanediolate',
@@ -440,7 +440,7 @@ INORGANIC_ANIONS = _canonicalize_anion_table(INORGANIC_ANIONS)
 RETAINED_ANIONS = _canonicalize_anion_table(RETAINED_ANIONS)
 
 
-# /: dicarboxylate anion names that are RETAINED FOR GENERAL
+# / dicarboxylate anion names that are RETAINED FOR GENERAL
 # NOMENCLATURE ONLY — their preferred IUPAC name is the SYSTEMATIC '-dioate'
 # (malonate -> propanedioate, the Blue Book 'propanedioic acid (PIN)'; succinate ->
 # butanedioate, the Blue Book 'potassium sodium butanedioate (PIN)'). In PIN
@@ -451,14 +451,14 @@ RETAINED_ANIONS = _canonicalize_anion_table(RETAINED_ANIONS)
 # (PIN)') — are deliberately NOT here and keep their retained name in every style.
 _GENERAL_ONLY_ANIONS = frozenset(
     Chem.MolToSmiles(Chem.MolFromSmiles(s)) for s in (
-        'O=C([O-])CC(=O)[O-]',    # malonate -> propanedioate (PIN)
+        'O=C([O-])CC(=O)[O-]',    # malonate  -> propanedioate (PIN)
         'O=C([O-])CCC(=O)[O-]',   # succinate -> butanedioate (PIN)
     )
 )
 
 
 #: retained anion names the Blue Book does not hold (0 hits in the Blue Book): OPSIN reads them, so they name the
-#: anion, but never as a PIN ('bistriflimide': the systematic name is bis(trifluoromethanesulfonyl)azanide,
+#: anion, but never as a PIN ('bistriflimide': the systematic name is bis(trifluoromethanesulfonyl)azanide)
 _TRIVIAL_ANION_NAMES = frozenset({'bistriflimide'})
 
 
@@ -515,15 +515,15 @@ def get_anion_name(smiles: str, pin: bool = False) -> Optional[str]:
 # PIN is the substitutive aminium (methylammonium -> methanaminium; dimethyl-
 # ammonium -> N-methylmethanaminium; tetramethylammonium -> N,N,N-trimethyl-
 # methanaminium). BB: line 26672 'methanaminium chloride (PIN)' over 'methyl-
-# azanium'; line 41354 '(CH3)4N+... N,N,N-trimethylmethanaminium (PIN)' over
+# azanium'; line 41354 '(CH3)4N+ ... N,N,N-trimethylmethanaminium (PIN)' over
 # 'tetramethylammonium'. On the PIN path these keys are denied so the systematic
 # route_charged aminium name wins; they remain available for general/common style.
 # NH4+ is NOT in this deny list because it is a DIFFERENT mechanism: its PIN is the
-# mononuclear parent-hydride cation 'azanium', the Blue Book -- "the
+# mononuclear parent-hydride cation 'azanium' (the Blue Book -- "the
 # preferred IUPAC names and not those given in Table 7.3"), which is set directly as
 # the RETAINED_CATIONS value (there is no systematic producer that emits 'azanium').
 # 'ammonium' is only the Table-7.3 general/traditional name (cf. the salt-
-# table title "Azanium (ammonium)... salts"), not a retained PIN.
+# table title "Azanium (ammonium) ... salts"), not a retained PIN.
 PIN_NONPREFERRED_CATIONS = frozenset({
     'C[NH3+]', 'CC[NH3+]', 'CCC[NH3+]', 'C[NH2+]C', 'CC[NH2+]CC',
     'C[NH+](C)C', 'C[N+](C)(C)C', 'CC[N+](CC)(CC)CC',

@@ -1,9 +1,9 @@
 """A fusable ring system the catalogue has no entry for takes the parent the book prints (the best-effort writers).
 
- "Five-membered ring requirement" (the Blue Book): "Fusion nomenclature gives preferred IUPAC names
+"Five-membered ring requirement" (the Blue Book): "Fusion nomenclature gives preferred IUPAC names
 only to compounds having at least two rings of at least five or more members." 1,3-Benzodioxole is such a system
- "Heteromonocyclic components fused to a benzene ring" (:11813): "an isolated benzo component... ortho-fused
-to a heteromonocyclic component of five or more members... treated together as a one-component unit (a benzoheterocycle)"), but ``data.fused_heterocycles`` holds no entry for it, so
+("Heteromonocyclic components fused to a benzene ring": "an isolated benzo component ... ortho-fused
+to a heteromonocyclic component of five or more members ... treated together as a one-component unit (a benzoheterocycle)"), but ``data.fused_heterocycles`` holds no entry for it, so
 ``fused_system_form`` declined and the best-effort writers spelled its von Baeyer name
 ('4-chloro-7,9-dioxabicyclo[4.3.0]nona-1(6),2,4-trien-3-yl'). The parent tables of the PIN fusion lane
 (``bridged_fused_pin.parent_table.BB_PARENTS``) hold the name and the numbering; the indicated hydrogen and the
@@ -43,7 +43,7 @@ def _ring_and_attach(mol):
 def test_the_printed_parent_names_a_benzo_heterocycle_the_catalogue_lacks(smiles, prefix):
     mol = Chem.MolFromSmiles(smiles)
     ring, attach = _ring_and_attach(mol)
-    #: the fusion name, where the von Baeyer one stood
+    # the fusion name, where the von Baeyer one stood
     assert terminal_ring_name(mol, ring, attach).name == prefix
     # the default of fused_system_form is the catalogue alone (the PIN-tier writers)
     assert fused_forms.fused_system_form(mol, ring, attach) is None
@@ -51,7 +51,7 @@ def test_the_printed_parent_names_a_benzo_heterocycle_the_catalogue_lacks(smiles
 
 
 def test_the_fragment_cites_its_prefix_on_the_numbering_of_the_printed_parent():
-    # (c): the free valence takes locant 5, then (f) the chlorine takes 6 ('6-chloro-2H-1,3-benzodioxol-5-yl')
+    # the free valence takes locant 5, then (f) the chlorine takes 6 ('6-chloro-2H-1,3-benzodioxol-5-yl')
     mol = Chem.MolFromSmiles(PIPERONYL)
     ring, attach = _ring_and_attach(mol)
     group = set(ring) | {a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "Cl"}
@@ -59,7 +59,7 @@ def test_the_fragment_cites_its_prefix_on_the_numbering_of_the_printed_parent():
 
 
 def test_a_ring_ketone_of_the_printed_parent_takes_the_suffix_and_the_indicated_hydrogen():
-    # (:28410): a ketone of a mancude parent with indicated hydrogen is named by direct substitution of
+    #: a ketone of a mancude parent with indicated hydrogen is named by direct substitution of
     # its >CH2: '2H-1,3-benzodioxol-2-one'
     mol = Chem.MolFromSmiles("O=C1Oc2ccccc2O1")
     ring = {a.GetIdx() for a in mol.GetAtoms() if a.IsInRing()}
@@ -100,12 +100,12 @@ def test_the_benzodioxole_of_the_cage_molecule_has_its_fusion_name_in_the_best_e
 def test_a_steroid_ester_takes_the_fusion_name_of_its_skeleton_at_the_pin_tier(smiles, name):
     """The default tier names the steroid skeleton by fusion nomenclature, not by a von Baeyer or stereoparent spelling.
 
-     "Five-membered ring requirement" (the Blue Book): "Fusion nomenclature gives preferred IUPAC
+    "Five-membered ring requirement" (the Blue Book): "Fusion nomenclature gives preferred IUPAC
     names only to compounds having at least two rings of at least five or more members" (6 + 6 + 6 + 5 here).
-     "Numbering fused ring systems" (:12490,:12493): "Anthracene, phenanthrene, acridine, carbazole, xanthene
+    "Numbering fused ring systems": "Anthracene, phenanthrene, acridine, carbazole, xanthene
     and its chalcogen analogues, purine, and cyclopenta[a]phenanthrene are exceptions; traditional numberings are
     retained", so the 17-yl is the steroid's C-17. Steroids take the systematic fusion name at the PIN tier (user
-    decision 2026-10-31); the hydro prefixes follow (:24221). OPSIN 2.9.0 reads each name to the input's
+    decision 2026-10-31); the hydro prefixes follow. OPSIN 2.9.0 reads each name to the input's
     full InChIKey (scripts/diagnose.py: OK; an InChIKey and an InChIKey). Before,
     the default tier declined these rows and the best-effort tier gave the pregnane or the von Baeyer name.
     """

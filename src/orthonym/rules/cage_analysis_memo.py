@@ -79,7 +79,7 @@ def memoised_cage_analysis(analyze):
         try:
             # ``memo._ck`` adds the run tags every other memo carries (book or mechanical spellings, kept and dropped
             # forms, wider tier, the adduct and isotope scopes): the nested sort-key names, and with them the
-            # (g) tie of the numbering, differ between those runs
+            # tie of the numbering, differ between those runs
             ck = memo._ck(_NS, _key(mol, cage_atoms, allow_mancude, spiro_atom, substituent_atoms))
         except Exception:  # noqa: BLE001 -- no key, no memo
             return plain()

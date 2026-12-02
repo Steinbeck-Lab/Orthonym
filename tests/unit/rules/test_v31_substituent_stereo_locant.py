@@ -1,8 +1,8 @@
-""" #44 : a stereodescriptor on an acyclic-alkyl substituent must
+""" #44: a stereodescriptor on an acyclic-alkyl substituent must
 carry the stereocentre's substituent locant, not a bare ``(R)-``/``(S)-``, when
 the centre is not the attachment atom.
 
- ("## **** NAMING OF STEREOISOMERS", ``the Blue Book``): a
+("## NAMING OF STEREOISOMERS", the Blue Book): a
 substituent-group stereodescriptor is "preceded by a numerical or letter locant
 to describe the position of the stereogenic unit when such locants are present".
 The locant comes from the substituent's OWN principal-chain numbering (attach=1),

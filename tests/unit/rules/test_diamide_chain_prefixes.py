@@ -1,7 +1,7 @@
 """A chain diamide with substituted nitrogens and a group on a chain carbon (``rules.diamide_chain_prefixes``).
 
- (the Blue Book) N-locants; (:2877, '2-methylpropanediamide (PIN)':2887);, the
-N-locants first in one multiplied prefix ('N,2-dimethylpropanamide',:21624).
+(the Blue Book) N-locants; ('2-methylpropanediamide (PIN)'); the
+N-locants first in one multiplied prefix ('N,2-dimethylpropanamide').
 """
 import pytest
 

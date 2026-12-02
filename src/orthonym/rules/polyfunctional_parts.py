@@ -97,7 +97,7 @@ def principal_amides_off_chain(features) -> bool:
     not on the principal chain: the two amides of ``CNC(=O)CNCC(=O)NCC``, joined by an azanediyl group, with the chain
     on the one side. The chain-suffix machinery expresses the amides of the chain as the suffix and a prefix pair and no
     N-substituent of the amide that is the suffix, so it names another molecule ('2-{[2-(ethylamino)-2-oxoethyl]amino}-1-
-    (methylamino)acetamide'), and a chain that holds no acyl carbon names it as 'aminopropanamide'. /:
+    (methylamino)acetamide'), and a chain that holds no acyl carbon names it as 'aminopropanamide'. /
     the amide is the principal group and its N-substituents are located by N, so the name is built from an acyl chain
     (the amide handler's, for one amide) or from the split of the decomposition engine, which names the amide of an acid
     and an amine."""
@@ -111,7 +111,7 @@ def principal_amides_off_chain(features) -> bool:
 
 def chain_fallback_declines(features) -> bool:
     """The chain fallback of ``assembly.handlers.general_acyclic`` names no molecule whose principal group is an ester (one
-    substitutive name can only write the acid's anion:, the Blue Book) or N-substituted amides of
+    substitutive name can only write the acid's anion: the Blue Book) or N-substituted amides of
     which the chain holds not every acyl carbon (:func:`principal_amides_off_chain`: a chain with no acyl carbon is named
     'aminopropanamide'); the decomposition engine names both."""
     return getattr(features, 'principal_group', None) == 'ester' or principal_amides_off_chain(features)
@@ -143,7 +143,7 @@ def _route_amide_principal(features, mol, non_principal, principal_chain, princi
                 # legacy re-perception pass clears every bond's `_CIPCode`
                 # property (the E/Z label `rdCIPLabeler.AssignCIPLabels` /
                 # the `centres` bridge already set during perception),
-                # while leaving `Bond.GetStereo` itself untouched. Verified
+                # while leaving `Bond.GetStereo()` itself untouched. Verified
                 # in isolation: a bond reporting `(1,2,HasProp=1,'E')`
                 # BEFORE the call reports `(1,2,HasProp=0,None)` straight
                 # after, though STEREOE survives. Called on the SHARED
@@ -205,7 +205,7 @@ def _route_amide_principal(features, mol, non_principal, principal_chain, princi
                     _nm = _rules_name_amide(mol, tuple(_match))
                     if _nm:
                         return _nm
-                # A1 (deeper-amide, /: the count-based
+                # A1 (deeper-amide, /): the count-based
                 # rules.amides.name_amide above names ONLY a simple saturated
                 # acyl. When the acyl is BRANCHED or UNSATURATED but ON the
                 # principal chain (paracetamol's isobutyryl / acryloyl cousins:
@@ -222,7 +222,7 @@ def _route_amide_principal(features, mol, non_principal, principal_chain, princi
                 # FG contained in the N-substituent fragments). Previously this
                 # fell through to the chain machinery, which mis-rooted the
                 # N-aryl and abstained. Prefix ORDER follows the existing uniform
-                # amide convention; the / N/C merge-and-order fix
+                # amide convention; the /N/C merge-and-order fix
                 # is a separate conformance lever tracked by
                 # test_amide_merged_prefix_p16_3_3::test_chain_amide_merges_too.
                 if _amide_guards_ok and _acyl_c in set(principal_chain):
@@ -232,7 +232,7 @@ def _route_amide_principal(features, mol, non_principal, principal_chain, princi
                     from ..assembly.composer import (
                         _generate_prefixes as _gen_prefixes_am,
                     )
-                    # a review BLOCKER guard : _assemble_amide_name appends
+                    # a review BLOCKER guard: _assemble_amide_name appends
                     # _generate_prefixes(features) at PARENT level. That set is
                     # honest for a LOCATED acyl-chain substituent (a '2-methyl'
                     # branch, locant 2) but RE-EXPRESSES a junior FG that lives
@@ -343,10 +343,10 @@ def _route_ester_second(features, mol, principal_chain, principal_group):
             # functional-class parent; the other ester becomes an acyloxy
             # prefix and the free -OH a hydroxy prefix, both on the 'yl'
             # word -- NOT the demotion below, which wrongly promotes
-            # the junior hydroxy class to principal (inverting: ester
+            # the junior hydroxy class to principal (inverting ester
             # class 9 outranks hydroxy class 17). Fail-closed: declines
             # (None) for anything outside its narrow scope (a tied acid
-            # length, a ring acid, an off-chain decoration,...), falling
+            # length, a ring acid, an off-chain decoration, ...), falling
             # through to unchanged.
             from ..rules.esters import name_polyfunctional_diester_free_hydroxy
             _diester_pin = name_polyfunctional_diester_free_hydroxy(
@@ -396,7 +396,7 @@ def _group_in_named_branch(_branch_atoms, features, fg_name, matches, mol, non_p
             # atom kept the branch's OH and cited it a second time on the
             # chain ('3-bromo-2-(2-bromo-1-hydroxyethyl)-2,4-dihydroxybutanoic
             # acid' for the PIN '3-bromo-2-(2-bromo-1-hydroxyethyl)-4-hydroxy-
-            # butanoic acid (PIN)',, the Blue Book).
+            # butanoic acid (PIN)', the Blue Book).
             _located = _fg_located_atoms(mol, match)
             if not all(a in _branch_atoms for a in _located):
                 filtered_matches.append(match)
@@ -616,7 +616,7 @@ def _group_secondary_amide(_amidine_excluded_n, all_prefixes, atom_to_locant, ch
             from .ring_substituents import anilino_preferred_prefix
             _amino_prefix = anilino_preferred_prefix(_r_name)
             if _amino_prefix is None:
-                # /: an N-substituent whose name carries
+                # / an N-substituent whose name carries
                 # locants takes its own marks inside the '(...amino)' unit,
                 # one level in: '2-[di(butan-2-yl)amino]butan-2-ol (PIN)'
                 # (the Blue Book). The bare glue shipped
@@ -801,7 +801,7 @@ def _group_amidine(_amidine_excluded_n, all_prefixes, atom_to_locant, chain_set,
             _am_hydrazinyl_tails = {}
             for _amc, (_dbl, _sgl) in _seen_amc.items():
                 _loc = atom_to_locant.get(_amc)
-                # (BB 34490, plan P1AM Task 6): when the
+                # (the Blue Book, plan P1AM Task 6): when the
                 # single-bonded N's sole heavy branch is a terminal NH2,
                 # the -NH-NH2 unit is ONE 'hydrazinyl' prefix (PIN
                 # '3-hydrazinyl-3-iminopropanoic acid'), never the
@@ -961,13 +961,13 @@ def _group_hydrazonic_acid(_amidine_excluded_n, all_prefixes, atom_to_locant, ch
 def _group_without_prefix_form(_omit_mononuclear_locants, all_prefixes, atom_to_locant, chain_set, features, fg_name, matches, mol, prefix_form, principal_chain, principal_group):
     """A group with no prefix form of its own."""
     if not prefix_form:
-        # a phase tier-3 fallback : when a composite loser FG
+        # a phase tier-3 fallback: when a composite loser FG
         # has no clean strict-IUPAC prefix (the substituent_no_prefix_form case), decompose it into
         # its ordered sub-group prefix components instead of dropping it. Gated
         # behind the default-OFF flag (Stage A byte-identical); the split only
         # fires for table-listed composites (ester/thioester/iminoester) and is
-        # OPSIN-RT gated (FAIL-CLOSED,). Lazy import (Pattern-S3) avoids a
-        # cycle.: iminoester -> imino + alkoxy (2), the chain-
+        # OPSIN-RT gated (FAIL-CLOSED). Lazy import (Pattern-S3) avoids a
+        # cycle.: iminoester -> imino + alkoxy (the chain-
         # end simple-prefix form '4-imino-4-methoxybutanoic acid').
         components = None
         _anchored = []
@@ -1115,7 +1115,7 @@ def _route_amide_prefixes(_AMIDE_PRINCIPAL_FGS, all_prefixes, features, mol, pri
                         # (the branch was excluded from the walk), so skipping
                         # an un-nameable one would DELETE atoms, not degrade.
                         return None
-                    #: a COMPOUND R group (e.g. "2-hydroxyethyl")
+                    # a COMPOUND R group (e.g. "2-hydroxyethyl")
                     # takes its own enclosing marks before the "N-" locant is
                     # prefixed -- `_name_r_group` returns the BARE compound
                     # token (verified: "2-hydroxyethyl", no parens), and

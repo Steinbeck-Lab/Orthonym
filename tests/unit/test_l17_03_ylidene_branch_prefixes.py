@@ -1,20 +1,20 @@
 """A chain substituent that holds an oxo, a hydroxy, a methylidene or a substituted imino group is named at the PIN tier
 (lane/l17 item 3).
 
- (the R-oxy prefixes): the prefix of an R-oxy group is the name of R with 'oxy' for the free valence, so a
+(the R-oxy prefixes): the prefix of an R-oxy group is the name of R with 'oxy' for the free valence, so a
 decorated R keeps its prefixes ('bis(2-hydroxyethoxy)acetic acid (PIN)', the Blue Book). The alkoxy namer refused any
 R whose name held 'hydroxy' or 'oxo' (a guard for the spurious prefixes that an oxygen inside R makes), so every -O-R with a
 terminal -OH or =O on R abstained at the PIN tier.
 
- "THE PRINCIPAL SUBSTITUENT CHAIN" (the Blue Book), criterion (d): the principal chain has the greater number of
+"THE PRINCIPAL SUBSTITUENT CHAIN" (the Blue Book), criterion (d): the principal chain has the greater number of
 multiple bonds, after (b) the longest chain. A C=C that no longest chain carries is a prefix of its off-chain atom with the
 free valence of its bond: '2-methylidene-4-oxopentyl'. The branched unsaturated producer took only chains that
 carried every C=C, so a chain with an exo-methylene and an oxo group declined.
 
- "Oximes" (heading:38300; the last sentence of its paragraph,:38460): "In the presence of a characteristic
+"Oximes" (heading; the last sentence of its paragraph): "In the presence of a characteristic
 group having priority for citation as a suffix, in substitutive nomenclature oximes are designated by the prefix
-'hydroxyimino'" ('3-(hydroxyimino)butanal (PIN)',:38487; '4-[(ethoxyimino)methyl]benzene-1-sulfonic acid (PIN)',:38485;
-'3-(methylimino)butan-2-ylidene (PIN)',:43352). The chain producer took =NH only, so a =N-OH, =N-OR or =N-R on a carbon
+'hydroxyimino'" ('3-(hydroxyimino)butanal (PIN)'; '4-[(ethoxyimino)methyl]benzene-1-sulfonic acid (PIN)';
+'3-(methylimino)butan-2-ylidene (PIN)'). The chain producer took =NH only, so a =N-OH, =N-OR or =N-R on a carbon
 of the chain declined it.
 """
 import pytest
@@ -66,7 +66,7 @@ _TARGETS = [
 @pytest.mark.parametrize("tier", _TIERS)
 @pytest.mark.parametrize("smiles,name", _TARGETS)
 def test_a_decorated_chain_substituent_is_named_at_the_pin_tier(smiles, name, tier):
-    """ (d) / / / (module docstring): the chain keeps its prefixes."""
+    """/ / / (module docstring): the chain keeps its prefixes."""
     row = tier_row(smiles, tier)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row
     assert_full_rt(row["name"], smiles)
@@ -191,7 +191,7 @@ def _rest(smiles, attach_o_index):
 )
 def test_the_decoration_tokens_of_an_alkoxy_are_real_only_for_terminal_groups_that_are_not_principal(
         smiles, oxygen, expected):
-    """ /: the principal characteristic group is the suffix of the parent, never a prefix of an R-oxy group."""
+    """/ the principal characteristic group is the suffix of the parent, never a prefix of an R-oxy group."""
     mol, rest, attach = _rest(smiles, oxygen)
     assert mol.GetAtomWithIdx(oxygen).GetSymbol() == "O"
     assert alkoxy_decoration_tokens_are_real(mol, rest, attach) is expected
@@ -211,12 +211,12 @@ def _plan(smiles, attach):
 
 
 def test_no_longest_chain_carries_the_c_c_so_the_substituent_is_named_as_a_saturated_one():
-    """ (d): 2-methylidene-4-oxopentyl -- the chain of five has no C=C, the methylidene is a prefix."""
+    """2-methylidene-4-oxopentyl -- the chain of five has no C=C, the methylidene is a prefix."""
     assert _plan("CC(=O)CC(=C)C", 6) == []
 
 
 def test_a_chain_that_carries_a_c_c_keeps_the_off_chain_one_as_a_prefix():
-    """ (d): 2-methylidene-5-oxohex-3-en-1-yl -- the ene is on the principal chain, the methylidene is a prefix."""
+    """2-methylidene-5-oxohex-3-en-1-yl -- the ene is on the principal chain, the methylidene is a prefix."""
     plan = _plan("CC(=O)C=CC(=C)C", 7)
     assert plan is not None and len(plan) == 1
     chain, on_chain = plan[0]

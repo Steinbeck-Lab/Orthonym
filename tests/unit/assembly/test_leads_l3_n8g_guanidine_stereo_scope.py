@@ -2,13 +2,13 @@
 N-substituent prefixes, never in a numeric front-of-name block.
 
 Guanidine has no numbered skeleton: "Guanidine and its derivatives",
- (the Blue Book) "the locants N, N' and N'' are used in preferred
+(the Blue Book) "the locants N, N' and N'' are used in preferred
 IUPAC names. The locants 1, 2, and 3 have been used but are no longer recommended".
- "NAMING OF STEREOISOMERS" (:44643): descriptors that "relate to substituent groups
+"NAMING OF STEREOISOMERS": descriptors that "relate to substituent groups
 ... are cited at the front of the corresponding prefix". The handler used to leave the
 parent scope undeclared, both candidate scopes agreed, and a numeric block was prepended:
 ``(1E)-N,N'-di[(1E)-prop-1-en-1-yl]guanidine`` (OPSIN rejects it, 'Could not find bond
-that:... locant=1'). The urea, thiourea, cyanamide and pnictogen handlers declare
+that: ... locant=1'). The urea, thiourea, cyanamide and pnictogen handlers declare
 ``parent_scope='retained_no_locants'``; so does guanidine now.
 
 Every expected PIN below is read back by a fresh OPSIN call to the input's full InChIKey.

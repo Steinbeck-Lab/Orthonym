@@ -18,7 +18,7 @@ import pytest
 from orthonym import name_compound
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 pytestmark = pytest.mark.usefixtures("np_producer_only")
 
 
@@ -129,7 +129,7 @@ class TestSteroidStereoFormat:
     def test_alpha_beta_descriptors_lowercase_latin(self):
         """Ring-face descriptors are the Greek α/β tokens at locants (the test id predates the
         Greek spelling: b946aa5e0 changed the steroid emitters from ASCII 'alpha'/'beta' to the
-        Blue Book Greek letters,, the Blue Book)."""
+        Blue Book Greek letters, the Blue Book)."""
         name = name_compound(ANDROSTANDIOL_SMILES)
         tokens = re.findall(r"\d+(α|β)", name)
         assert len(tokens) > 0, f"No α/β ring-face descriptors found in: {name}"
@@ -138,7 +138,7 @@ class TestSteroidStereoFormat:
         """α/β attach inline as '{locant}{greek}' with no hyphen between locant and greek."""
         name = name_compound(ANDROSTANDIOL_SMILES)
         # e.g. "5β-androstane-3α,17α-diol" (the 'e' stays before the consonant of 'diol',
-        # (a) "ELISION OF VOWELS", the Blue Book)
+        # "ELISION OF VOWELS", the Blue Book)
         assert re.search(r"\d+(α|β)", name), f"No inline α/β in: {name}"
         # NEVER a leading parenthesised greek block (the OPSIN-unparseable anti-pattern)
         assert not re.match(r"^\(\d+(α|β)", name), (

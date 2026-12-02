@@ -88,9 +88,9 @@ _COMPLETE_NAME_ENDINGS = (
     # (Signal 3) and is therefore an empirically-verified complete-form
     # retained name. The (S1 OR S2) AND S3 promotion rule still applies;
     # extending S1 here is a refinement, not a relaxation.
-    "illin",     # vanillin, isovanillin, homovanillin, o-vanillin family retained)
+    "illin",     # vanillin, isovanillin, homovanillin, o-vanillin family (retained)
     "genin",     # saligenin, naringenin, apigenin, rhapontigenin (flavonoid retained)
-    "pterin",    # pterin, methanopterin, dihydropterin, tetrahydropterin natural product)
+    "pterin",    # pterin, methanopterin, dihydropterin, tetrahydropterin (natural product)
     # NOTE: 'oform' / 'fluoroform' / 'iodoform' / 'bromoform' deliberately NOT
     # added — `chloroform` is already in HC (HC line ~), and adding the OPSIN
     # entries for FC(F)F / IC(I)I / BrC(Br)Br causes the substituent renderer
@@ -101,7 +101,7 @@ _COMPLETE_NAME_ENDINGS = (
     # NOTE: 'thranil' / 'anthranil' deliberately NOT added — anthranil is OPSIN
     # data for c1ccc2nocc2c1, which a phase byte-identical lock requires
     # to render as '1,2-benzisoxazole'. Adding the ending would violate the lock.
-    "phthalid",  # phthalid, isophthalid retained lactone)
+    "phthalid",  # phthalid, isophthalid (retained lactone)
 )
 
 
@@ -117,8 +117,8 @@ def _is_complete_name(name: str) -> bool:
     name_lower = name.lower().rstrip()
 
     # A name with a bracketed descriptor (fusion 'cyclopenta[a]phenanthrene', von Baeyer, spiro) is
-    # formed by rule,,, never retained; this one is OPSIN's fusion component,
-    # without the indicated hydrogen its mancude ring system needs, the Blue Book).
+    # formed by rule, never retained; this one is OPSIN's fusion component,
+    # without the indicated hydrogen its mancude ring system needs (the Blue Book).
     # The ring builders name such a molecule themselves.
     if "[" in name_lower:
         return False
@@ -234,19 +234,19 @@ _OPSIN_NON_PIN_EXCLUSIONS = _PIN_DENY
 # gated behind ORTHONYM_GOVERN_OPSIN_SIMPLE_GROUPS=1.
 #
 # MEASURED BLAST RADIUS (why it ships OFF).
-# * Withdraws 272 headline keys: ALL_RETAINED_NAMES 867 -> 595, with all 272
-# demoted to --trivial (GENERAL_RETAINED_NAMES 117 -> 403), not deleted.
-# * benchmarks/pubchem_2000.csv, exact whole-molecule hits: 0 of 2000. No
-# molecule in that corpus IS one of the withdrawn entries.
-# * A/B naming run, 300-molecule random sample (seed 1234) of the same corpus:
-# 1 of 300 emitted names changed (0.33%), 0 became "unknown".
+#   * Withdraws 272 headline keys: ALL_RETAINED_NAMES 867 -> 595, with all 272
+#     demoted to --trivial (GENERAL_RETAINED_NAMES 117 -> 403), not deleted.
+#   * benchmarks/pubchem_2000.csv, exact whole-molecule hits: 0 of 2000. No
+#     molecule in that corpus IS one of the withdrawn entries.
+#   * A/B naming run, 300-molecule random sample (seed 1234) of the same corpus:
+#     1 of 300 emitted names changed (0.33%), 0 became "unknown".
 #
 # The blast radius is therefore SMALL -- but the single change is a REGRESSION,
 # which is the actual reason this is off:
-# cid 5313963, withdrawing the trivial "choline"
-# OFF: choline 3-[(hexadec-1-en-1-yl)oxy]1-phosphonooxypropan-2-yl oleate
-# ON: 3-[(hexadec-1-en-1-yl)oxy]propane-1,2-diyl oleate ethyl phosphatium
-# The ON name silently loses the trimethylammonium group entirely.
+#     cid 5313963, withdrawing the trivial "choline"
+#       OFF: choline 3-[(hexadec-1-en-1-yl)oxy]1-phosphonooxypropan-2-yl oleate
+#       ON : 3-[(hexadec-1-en-1-yl)oxy]propane-1,2-diyl oleate ethyl phosphatium
+#     The ON name silently loses the trimethylammonium group entirely.
 #
 # That is the same failure mode the PA1 a lever tranche measured 8 times over:
 # withdrawing a trivial name only helps when the systematic engine derives the
@@ -299,18 +299,18 @@ _OPSIN_NAMES_PROMOTED: Dict[str, str] = {
 # pin_verified), and the import's is_pin flag is a uniform generator default (see
 # the PA1 R5 note above). Measured 2026-09-26: 530 promoted OPSIN-import names are
 # neither hand-curated nor on the PIN allow-list; 34 of them are printed
-# '<name> (PIN)' or '<name> (preselected...)' in the Blue Book, and 13 are
-# retained as PINs in prose:41017 "The traditional names
-# methoxide, ethoxide, propoxide, butoxide, tert-butoxide, phenoxide... and
-# aminoxide... are retained as preferred IUPAC names or preselected name";
-#:41640 "The names methoxylium, ethoxylium, propoxylium, butoxylium,
+# '<name> (PIN)' or '<name> (preselected ...)' in the Blue Book, and 13 are
+# retained as PINs in prose ("The traditional names
+# methoxide, ethoxide, propoxide, butoxide, tert-butoxide, phenoxide ... and
+# aminoxide ... are retained as preferred IUPAC names or preselected name";
+# "The names methoxylium, ethoxylium, propoxylium, butoxylium,
 # phenoxylium, and aminoxylium are retained as preferred IUPAC names"). The other
-# promoted names ('lepidine', 'nicotine', 'bisphenol a', 'curcumin',...) leave
+# promoted names ('lepidine', 'nicotine', 'bisphenol a', 'curcumin', ...) leave
 # the PIN lookup: the systematic pipeline names the molecule, and only when it
 # derives nothing does the trivial name ship, labelled non-PIN
 # (OPSIN_UNVERIFIED_RETAINED_NAMES, Orthonym._apply_trivial_fallback).
 _OPSIN_IMPORT_PIN_EVIDENCE = frozenset({
-    # printed '(PIN)' / '(preselected...)' in the Blue Book
+    # printed '(PIN)' / '(preselected ...)' in the Blue Book
     "2-benzofuran", "aceanthrylene", "acephenanthrylene", "arsanthrene",
     "arsanthridine", "arsinoline", "biphenylene", "boranthrene", "cyanamide",
     "cyanic acid", "cyclopentadienide", "isoarsinoline", "isophosphinoline",
@@ -319,12 +319,12 @@ _OPSIN_IMPORT_PIN_EVIDENCE = frozenset({
     "phosphinoline", "propoxide", "pteridine", "pyranthrene", "pyrylium",
     "quinazoline", "selenanthrene", "silanthrene", "telluranthrene",
     "thianthrene", "trinaphthylene", "xanthylium",
-    # retained as PINs in prose (:41017,:41640)
+    # retained as PINs in prose
     "ethoxide", "butoxide", "tert-butoxide", "phenoxide", "aminoxide",
     "ethoxylium", "propoxylium", "butoxylium", "phenoxylium", "aminoxylium",
-    # Table 10.1 fundamental stereoparents (:51383,:51409), kept at the PIN tier
+    # Table 10.1 fundamental stereoparents, kept at the PIN tier
     # by the controller ruling on stereoparent names (plan 'Controller
-    # rulings';:50943 identifies no PIN for the chapter)
+    # rulings'; identifies no PIN for the chapter)
     "bufanolide", "cardanolide", "ergoline",
 })
 
@@ -386,13 +386,13 @@ RETAINED_NAMES = ALL_RETAINED_NAMES
 # ``Orthonym(trivial_fallback=True)`` / CLI ``--trivial`` path falls back to it
 # by canonical SMILES ONLY when the systematic pipeline produced no derivable
 # PIN. Two contributing sources, mirroring the two deny surfaces:
-# (a) hand-curated entries filtered out by ``_PIN_DENY_HC`` (e.g. glycerol,
-# allyl alcohol, chloroform, catechol, nicotinic acid), and
-# (b) OPSIN-import candidates blocked SOLELY by ``_PIN_DENY`` membership —
-# i.e. names that WOULD have promoted (S1 or S2, and S3 in non-provisional
-# mode) but for the explicit deny (e.g. dihydroxalate, dihydrotartrate,
-# glyoxal, phosgene). Candidates that fail promotion for OTHER reasons
-# (stem heuristic, absent round-trip) are NOT re-admitted here.
+#   (a) hand-curated entries filtered out by ``_PIN_DENY_HC`` (e.g. glycerol,
+#       allyl alcohol, chloroform, catechol, nicotinic acid), and
+#   (b) OPSIN-import candidates blocked SOLELY by ``_PIN_DENY`` membership —
+#       i.e. names that WOULD have promoted (S1 or S2, and S3 in non-provisional
+#       mode) but for the explicit deny (e.g. dihydroxalate, dihydrotartrate,
+#       glyoxal, phosgene). Candidates that fail promotion for OTHER reasons
+#       (stem heuristic, absent round-trip) are NOT re-admitted here.
 # Hand-curated wins key collisions (same precedence as ALL_RETAINED_NAMES).
 def _opsin_blocked_solely_by_deny(smiles: str, name: str) -> bool:
     """True iff the OPSIN candidate would have promoted but for the deny gate.
@@ -443,8 +443,8 @@ def get_general_retained_name(canonical_smiles: str) -> Optional[str]:
 def get_retained_name(canonical_smiles: str) -> Optional[str]:
     """Look up retained name from merged dictionary.
 
-     wp7: a producer that builds a larger name AROUND a retained component
-    (a nucleotide around 'xanthosine', a ring assembly, an anhydride,...) may
+    wp7: a producer that builds a larger name AROUND a retained component
+    (a nucleotide around 'xanthosine', a ring assembly, an anhydride, ...) may
     still use an OPSIN-import trivial name without Blue Book PIN evidence; the
     component is recorded as a non-PIN fragment, so any shipped name that carries
     it is labelled below pin_verified. The whole-molecule PIN lookup

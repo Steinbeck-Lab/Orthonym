@@ -26,7 +26,7 @@ from typing import Callable, Dict, Optional
 
 
 def memoised_split(mol, bond: Dict, style: str, fresh: Callable[[], Optional[str]]) -> Optional[str]:
-    """``fresh`` (the split named), once per naming scope for the same split and state."""
+    """``fresh()`` (the split named), once per naming scope for the same split and state."""
     from ..assembly import fragment_naming as _fn
     from ..assembly import memo as _memo
     try:

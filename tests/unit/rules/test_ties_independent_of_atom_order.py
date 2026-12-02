@@ -21,7 +21,7 @@ pytestmark = pytest.mark.opsin_gate
                  # change-asserted-value (lane/l15 task A2 follow-up): was '...-3-methyl-6-[(oxan-4-yl)carbamoyl]-2-(1H-pyrazol-1-yl)
                  # pyridine', the carboxamide cited as a prefix. Primary source: (the Blue Book) "The senior parent
                  # structure has the maximum number of substituents corresponding to the principal characteristic group (suffix)
-                 #... in accord with the seniority of classes ": the amide is the suffix of the pyridine parent,
+                 # ... in accord with the seniority of classes ": the amide is the suffix of the pyridine parent,
                  # 'pyridine-2-carboxamide', its nitrogen substituent the italic locant N. Independent check:
                  # ``name_is_rt_exact`` below reads the name back with OPSIN to the input's full InChIKey. Mutation: the test
                  # fails at the lane start, which names the carbamoyl prefix. Cause of the change: the located

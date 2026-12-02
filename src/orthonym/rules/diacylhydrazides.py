@@ -1,11 +1,11 @@
 """1,2-Diacylhydrazines R-CO-NH-NH-CO-R': the senior hydrazide substituted by the other acyl group.
 
- "Substituted hydrazides" (the Blue Book): "Acyl, diacyl, and triacyl derivatives of
+"Substituted hydrazides" (the Blue Book): "Acyl, diacyl, and triacyl derivatives of
 hydrazides are named by substituting the senior hydrazide by the appropriate acyl groups (the senior
 hydrazide is the one derived from the senior acid). Names based on substitution of the parent hydride
-'hydrazine' are no longer recommended even in general nomenclature." (:34046) gives the italic
-locants N (the nitrogen of the C=O) and N' (the terminal one); (:33900) "The method of naming
-hydrazides as acyl derivatives of hydrazine is no longer recommended". (:18162): hydrazides are
+'hydrazine' are no longer recommended even in general nomenclature." gives the italic
+locants N (the nitrogen of the C=O) and N' (the terminal one); "The method of naming
+hydrazides as acyl derivatives of hydrazine is no longer recommended".: hydrazides are
 class 12.
 
 Before this module every producer wrote a wrong name for the class ('1-(acetamidoamino)ethanehydrazide',
@@ -22,7 +22,7 @@ anything that cannot be split with certainty is declined (None), and the old pat
 
 Scope: exactly one acyclic N-N bond that carries exactly two acyl groups R-CO- (R a carbon), further
 N substituents carbon groups; a neutral molecule with no stereo element; the senior acid decided by
- (1) 'a ring or ring system has seniority over a chain' (:19340) and, between two chains, by the
+'a ring or ring system has seniority over a chain' and, between two chains, by the
 longer one; a tie that is not two identical acyl groups is declined. A parent that carries more than one
 prefix group is declined (the merge of several groups is not built).
 """
@@ -116,7 +116,7 @@ def _senior(mol: Any, units: List[Dict[str, Any]], names: List[str]) -> Optional
     """Index of the unit of the senior acid, or None when the two cannot be told apart safely."""
     a, b = units
     if a["ring"] != b["ring"]:
-        return 0 if a["ring"] else 1           # (1): a ring has seniority over a chain
+        return 0 if a["ring"] else 1           # a ring has seniority over a chain
     if not a["ring"] and a["len"] != b["len"]:
         return 0 if a["len"] > b["len"] else 1
     return 0 if names[0] == names[1] else None

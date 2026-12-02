@@ -2,8 +2,8 @@
 
 The partly saturated path spelled four suffixes ('-carboxylic acid', '-ol', '-peroxol', '-amine'); with any other
 principal characteristic group it declined, so '2,3-dihydro-1H-indene-5-sulfonyl chloride' had no name below the
-general engine. A functional suffix represents "the principal characteristic group", the Blue Book);
-the ring suffixes of these groups are those of the ring rules: '-carbonitrile',:34720), '-carbaldehyde'
+general engine. A functional suffix represents "the principal characteristic group" (the Blue Book);
+the ring suffixes of these groups are those of the ring rules: '-carbonitrile', '-carbaldehyde'
 , '-carboxamide', '-sulfonic acid' / '-sulfinic acid', '-sulfonamide'
 , '-sulfonyl chloride'. The group here is the one the polyfunctional producer perceives as
 principal, and the suffix is claimed only when every match of it sits on a ring atom of the fused system, so no
@@ -36,9 +36,9 @@ def _principal_matches(mol):
 
 
 def group_pcg(mol, fused_ring_atoms: Set[int]) -> Tuple[Optional[str], Set[int]]:
-    """``(kind, ring_atoms)`` for a principal group of:data:`GROUP_SUFFIX` whose every match is joined by one bond to
+    """``(kind, ring_atoms)`` for a principal group of :data:`GROUP_SUFFIX` whose every match is joined by one bond to
     one ring atom of ``fused_ring_atoms`` (at most four, one per ring atom; a sulfonyl halide only alone); ``(None,
-    set)`` otherwise, and for a charged or radical species."""
+    set())`` otherwise, and for a charged or radical species."""
     if any(a.GetFormalCharge() or a.GetNumRadicalElectrons() for a in mol.GetAtoms()):
         return (None, set())
     try:

@@ -1,4 +1,4 @@
-""" a phase — /.2 boron + Group-14 depth.
+""" a phase — boron + Group-14 depth.
 
 Covers (all OPSIN-RT-verified):
   * 8a boron parent acids (boric/boronic/borinic) + borono ring-propagation;
@@ -66,19 +66,19 @@ class TestGroup14Halides:
 
 class TestMultiSuffixSpelling:
     @pytest.mark.parametrize("smiles,expected", [
-        ("N[Si](N)(N)N", "silanetetramine"),     # BB: not silanetetraamine
+        ("N[Si](N)(N)N", "silanetetramine"),     # BB not silanetetraamine
         ("N[Ge](N)(N)N", "germanetetramine"),
         ("C[Si](C)(O)O", "dimethylsilanediol"),    # di unaffected
     ])
     def test_group14_multi_suffix(self, st, smiles, expected):
         assert st.name(smiles) == expected
 
-    # (BB 26221): the MONO-amine 'silanamine' is the one documented
-    # exception to (a) (BB 2891, "the locant '1' is omitted in
+    # (the Blue Book): the MONO-amine 'silanamine' is the one documented
+    # exception to (the Blue Book, "the locant '1' is omitted in
     # substituted mononuclear parent hydrides") -- (CH3)3Si-NH2 cites its
     # substituent locants: '1,1,1-trimethylsilanamine' (PIN, corroborated at
-    # BB 37493/37495). Every sibling KEEPS the general omission: -ol/-thiol,
-    # the DI-/TRI-amine (methylsilanetriamine, BB 38180), etc.
+    # the Blue Book). Every sibling KEEPS the general omission: -ol/-thiol,
+    # the DI-/TRI-amine (methylsilanetriamine, the Blue Book), etc.
     @pytest.mark.parametrize("smiles,expected", [
         ("C[Si](C)(C)N", "1,1,1-trimethylsilanamine"),   # mono-amine: LOCANTS
         ("CC[Si](CC)(CC)N", "1,1,1-triethylsilanamine"),
@@ -87,9 +87,9 @@ class TestMultiSuffixSpelling:
         assert st.name(smiles) == expected
 
     @pytest.mark.parametrize("smiles,expected", [
-        # (a) omission siblings that MUST NOT gain locants.
-        ("C[Si](C)(C)O", "trimethylsilanol"),   # mono-ol, BB 27234
-        ("C[Si](N)(N)N", "methylsilanetriamine"),  # tri-amine, BB 38180
+        # omission siblings that MUST NOT gain locants.
+        ("C[Si](C)(C)O", "trimethylsilanol"),   # mono-ol, the Blue Book
+        ("C[Si](N)(N)N", "methylsilanetriamine"),  # tri-amine, the Blue Book
         ("C[Si](C)(N)N", "dimethylsilanediamine"),  # di-amine
     ])
     def test_group14_locant_omission_unregressed(self, st, smiles, expected):
@@ -104,10 +104,10 @@ class TestGroup14SubstituentNamer:
         ("C[Si](C)(C)C", "Si", "trimethylsilyl"),
         ("C[Si](O)(O)O", "Si", "trihydroxysilyl"),
         # (the Blue Book): the second group is enclosed, the multiplier outside the marks
-        # ('hydroxytri(methyl)silane',:27234; 'chlorodi(methyl)borane (PIN)',:25866).
+        # ('hydroxytri(methyl)silane'; 'chlorodi(methyl)borane (PIN)').
         # ASSUMED-book-inconsistency (coordinator ruling 2026-10-24): 'aminodichlorosilyl (preselected prefix)'
-        # (:36385), '(tert-butylperoxy)dimethylsilyl propanoate (PIN)' (:23389) and the alternative
-        # 'acetyldimethylsilyl' (:3553) cite a multiplied later group of a silyl bare; the rule text is followed.
+        #, '(tert-butylperoxy)dimethylsilyl propanoate (PIN)' and the alternative
+        # 'acetyldimethylsilyl' cite a multiplied later group of a silyl bare; the rule text is followed.
         ("C[Si](C)(C)O", "Si", "hydroxydi(methyl)silyl"),
         ("C[GeH3]", "Ge", "germyl"),
     ])

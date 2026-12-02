@@ -6,7 +6,7 @@ Each name below was a different molecule, built and then stopped only by the fin
 * name_sulfone / name_sulfoxide named a RING sulfur as the centre of an acyclic functional-class
   name: 'diphenyl sulfone' for 2-chlorothianthrene 5,5-dioxide, 'diphenyl sulfoxide' for
   phenoxathiine 10-oxide. The sibling name_sulfide already declined a ring sulfur; the ring
-  producers name the oxides, the Blue Book).
+  producers name the oxides (the Blue Book).
 * the ester acid word dropped acid-chain branches the prefix pipeline could not name:
   'heptan-2-yl ethanoate' for cloquintocet-mexyl, an aryloxyacetate.
 """

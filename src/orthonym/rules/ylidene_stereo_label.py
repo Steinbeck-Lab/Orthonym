@@ -1,6 +1,6 @@
 """The E/Z of a ring '-ylidene' double bond cited inside the prefix is below the PIN.
 
- (1) (the Blue Book): the PIN cites that descriptor at the front of the name with the locant of
+(the Blue Book): the PIN cites that descriptor at the front of the name with the locant of
 the parent's attachment atom (method (a)); cited at the front of the substituent group (method (b)) the name is valid
 in general nomenclature only.
 """
@@ -24,7 +24,7 @@ def label_ylidene_ez_in_prefix(mol, ring_list, stereo_prefix: str, attachment_at
 def ylidene_bonds_to_chain(mol, ring_list, attachment_atom):
     """The stereo double bond from the attachment atom to an acyclic parent atom: a ring '-ylidene' group on a chain.
 
-     (1) (the Blue Book): method (a), the PIN method (:48279), cites the E/Z of that bond at the
+    (the Blue Book): method (a), the PIN method, cites the E/Z of that bond at the
     front of the name with the locant of the parent's attachment atom, and the chain host does
     (``stereochemistry._is_true_exocyclic``), so the prefix leaves it out. A bond to a ring atom of the host keeps
     its prefix descriptor, method (b), below the PIN (``ylidene_stereo_label``). At the attachment atom of a ring

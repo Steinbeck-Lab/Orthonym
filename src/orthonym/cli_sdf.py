@@ -54,7 +54,7 @@ def record_lines(path: str) -> Tuple[List[str], List[str]]:
 
 
 def batch_file(path: str) -> Optional[str]:
-    """A temporary file of:func:`record_lines` for ``--batch``, removed when the process ends; the problems
+    """A temporary file of :func:`record_lines` for ``--batch``, removed when the process ends; the problems
     are printed on the error stream. None when ``path`` cannot be read (``--batch`` then reports it)."""
     try:
         lines, problems = record_lines(path)

@@ -4,7 +4,7 @@ from orthonym import name_compound
 
 
 class TestHydroxyAcids:
-    """Test hydroxy acid naming ."""
+    """Test hydroxy acid naming."""
 
     def test_2_hydroxypropanoic_acid(self):
         # Lactic acid systematic
@@ -19,14 +19,14 @@ class TestHydroxyAcids:
 
 
 class TestKetoAcids:
-    """Test keto acid naming ."""
+    """Test keto acid naming."""
 
     def test_3_oxopropanoic_acid(self):
         # Aldehyde as oxo prefix when part of chain
         assert name_compound("O=CCC(=O)O") == "3-oxopropanoic acid"
 
 class TestEthers:
-    """Test ether naming as alkoxy prefixes ."""
+    """Test ether naming as alkoxy prefixes."""
 
     def test_methoxyethane(self):
         assert name_compound("COCC") == "methoxyethane"
@@ -216,7 +216,7 @@ class TestSUB05GluedAndDroppedPrefix:
 
 @pytest.mark.unit
 class TestAlphaChalcogenAceticAcids:
-    """ substituted-acetic PINs (a phase task 11B4).
+    """substituted-acetic PINs (a phase task 11B4).
 
     A 2-carbon monocarboxylic acid whose alpha-carbon bears a double-bonded
     chalcogen PLUS a single-bonded chalcogen substituent is a SUBSTITUTED
@@ -228,7 +228,7 @@ class TestAlphaChalcogenAceticAcids:
 
     def test_oxo_sulfanyl_acetic_acid(self):
         # O=C(O)C(=O)S -> oxo(sulfanyl)acetic acid (PIN); BB def 65.1.5.1.
-        # Second SIMPLE prefix enclosed, boundary disambiguation).
+        # Second SIMPLE prefix enclosed (boundary disambiguation).
         assert name_compound("O=C(O)C(=O)S") == "oxo(sulfanyl)acetic acid"
 
     def test_hydroxy_sulfanylidene_acetic_acid(self):
@@ -242,7 +242,7 @@ class TestAlphaChalcogenAceticAcids:
 
     def test_dithiocarbonoperoxoyl_formic_acid(self):
         # HOS2C-COOH -> (dithiocarbonoperoxoyl)formic acid (PIN); the Blue Book.
-        # 'dithiocarbonoperoxoyl' is off the forbidden list,
+        # 'dithiocarbonoperoxoyl' is off the forbidden list (
         # the Blue Book), so the formic parent is a PIN (exact-SMILES entry).
         assert name_compound("O=C(O)C(=S)OS") == "(dithiocarbonoperoxoyl)formic acid"
 
@@ -257,7 +257,7 @@ class TestAlphaChalcogenAceticAcids:
 
 @pytest.mark.unit
 class TestSUB05NestedStereoEnclosing:
-    """D-17: monosubstituted ring-substituent stereo must be enclosed — xfail (Plan 04)."""
+    """: monosubstituted ring-substituent stereo must be enclosed — xfail (Plan 04)."""
 
     @pytest.mark.xfail(reason="DEFERRED (169.5, honest-fail): for a benzene parent the stereocentre lives INSIDE the substituent, but _generate_stereodescriptors emits it as a MOLECULAR-level '(R)-' prefix, not enclosed with the substituent. The generic-ring D-17 enclosing path IS fixed; the benzene/molecular-stereo case needs substituent-local stereodescriptor generation (a deep architectural change, related to the SUB-04 fragment-context issue). Out of SUB-05 scope.", strict=False)
     def test_nested_stereo_enclosed(self):

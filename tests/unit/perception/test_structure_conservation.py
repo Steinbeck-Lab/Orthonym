@@ -192,10 +192,10 @@ _STILL_LEAKS = ("NC1CCc2cc(O)ccc2C1",)
 #: refused the name); `rules.centre_ligands` now names every ligand through the substitutive path's
 #: substituent-prefix namer, and the name is the anion's own. change-asserted-value: primary source
 #: the Blue Book ("The second and further substituents are each enclosed with parentheses
-#: even for simple substituents", 'ethyl(methyl)(propyl)phosphane (PIN)':7282) with (:41089)
-#: 'diphenyliodanuide (PIN)':41110 and (:18162, class 4 anions are senior to class 17
+#: even for simple substituents", 'ethyl(methyl)(propyl)phosphane (PIN)') with
+#: 'diphenyliodanuide (PIN)' and (class 4 anions are senior to class 17
 #: hydroxy compounds, so the hydroxy group is a prefix of the iodanuide); independent check: OPSIN 2.9.0 reads
-#: '(2-hydroxyethyl)(phenyl)-lambda3-iodanide', the method (2) spelling of (:41094), to the input's
+#: '(2-hydroxyethyl)(phenyl)-lambda3-iodanide', the method (2) spelling of, to the input's
 #: FULL InChIKey, and the neutral '(2-hydroxyethyl)(phenyl)-lambda3-iodane' to the input with its centre made
 #: neutral (tests/unit/rules/test_halogen_uide_names.py::test_the_neutral_iodane_twin_reads_the_name_to_the_input);
 #: mutation: at HEAD this Java-free call returns 'unknown organic compound', so the new value fails there.
@@ -207,7 +207,7 @@ _NOW_NAMED = {"NC1CCc2ccccc2C1": "1,2,3,4-tetrahydronaphthalen-2-amine",
 #: answering "dropped" for every name, and the ring-substituted path's own name for this molecule is
 #: right. change-asserted-value: primary source the Blue Book (class 17 hydroxy
 #: compounds are senior to class 19 amines, so the suffix is -ol and the amine a prefix) with
-#::24221 (hydro prefixes); independent check: OPSIN 2.9.0 reads '6-amino-5,6,7,8-tetrahydronaphthalen-2-ol'
+#: (hydro prefixes); independent check: OPSIN 2.9.0 reads '6-amino-5,6,7,8-tetrahydronaphthalen-2-ol'
 #: back to the input constitution (test_partial_sat_veto_scope.py asserts the full read-back); mutation:
 #: tests/unit/perception/test_partial_sat_veto_scope.py::test_a_wrong_molecule_is_still_vetoed_when_the_producer_refuses
 #: fails if the veto stops reading the name back. With no read-back at all (no jar) the veto still holds.
@@ -243,14 +243,14 @@ def test_partial_sat_drop_true_for_documented_leaks(smiles, bad_name):
     # WAS asserted as leaks that this veto had to SUPPRESS. Both are now named
     # correctly at the source, which is strictly better than being vetoed: the
     # hydro-fused producer became the single speller of every ring substituent
-    # prefix multiplicity cannot be split across two formatters) and
+    # prefix (multiplicity cannot be split across two formatters) and
     # grew the ring '-ol' suffix. A veto that still fired here would be
     # suppressing the correct answer.
     #
     # Independent check (OPSIN 2.9.0, not the code under test) -- each name
     # parses back to its own input:
-    # '2,7-dimethyl-1,2,3,4-tetrahydronaphthalene' -> Cc1ccc2c(c1)CC(C)CC2
-    # '1,2,3,4-tetrahydronaphthalen-2-ol' -> OC1CCc2ccccc2C1
+    #   '2,7-dimethyl-1,2,3,4-tetrahydronaphthalene' -> Cc1ccc2c(c1)CC(C)CC2
+    #   '1,2,3,4-tetrahydronaphthalen-2-ol'          -> OC1CCc2ccccc2C1
     # The old expectations asserted an ABSTENTION, so they cannot have been
     # encoding these molecules' correct names.
     ("Cc1ccc2c(c1)CC(C)CC2", "2,7-dimethyl-1,2,3,4-tetrahydronaphthalene"),

@@ -106,8 +106,8 @@ def test_cyclohexyl_acetate_is_the_functional_class_pin():
 
     This molecule previously emitted `acetyloxycyclohexane` — a valid but
     NON-PIN name — precisely because the ester path produced `hexyl acetate`,
-     suppressed it as a different molecule, and the cascade fell through
-    to the acyloxy-prefix form, which applies only when a senior
+    suppressed it as a different molecule, and the cascade fell through
+    to the acyloxy-prefix form (which applies only when a senior
     group is present or the ester cannot otherwise be named).
     """
     assert Orthonym(style="pin").name("CC(=O)OC1CCCCC1") == "cyclohexyl acetate"

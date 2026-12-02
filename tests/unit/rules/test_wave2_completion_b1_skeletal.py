@@ -1,7 +1,7 @@
 """Wave-2 completion batch B1 — skeletal-replacement engine extensions.
 
 Covers (all expected names OPSIN-RT verified against the evidence SMILES):
-  * /2 λ-convention on heterochains and homogeneous polysulfanes
+  * λ-convention on heterochains and homogeneous polysulfanes
                   (embedded SH2/SH4 are skeletal atoms, not thiols; λ numbering
                   tie-breaks: λ set low, then higher bonding number low).
   * substituent prefixes on the fixed heterochain numbering
@@ -9,7 +9,7 @@ Covers (all expected names OPSIN-RT verified against the evidence SMILES):
   * 'a'-prefix citation in ELEMENT SENIORITY order
                   (3-phospha-2,5,7-trisilaoctane, 8-thia-2,4,6-trisiladecane).
   * -oic/-dioic acid suffixes on the fixed heterochain numbering
-                  (3,6,9,12-tetraoxatetradecane-1,14-dioic acid, BB:23212,;
+                  (3,6,9,12-tetraoxatetradecane-1,14-dioic acid, the Blue Book,
                   3,6,9,12-tetraoxapentadecan-15-oic acid — the acid
                   carbon takes the HIGH locant).
   * heteroatom chain terminators (2-oxa-4-thia-1,5-disilapentane).
@@ -33,12 +33,12 @@ def _skel(smiles):
 @pytest.mark.unit
 class TestLambdaHeterochain:
     def test_tetrathiadodecane_parent_bb_verbatim(self):
-        #: the embedded SH2 (2 heavy neighbours) is a λ4 skeletal
+        # the embedded SH2 (2 heavy neighbours) is a λ4 skeletal
         # atom, not a terminal thiol.
         assert _skel("CSCC[SH2]CCSCCSC") == "2,5λ4,8,11-tetrathiadodecane"
 
     def test_lambda_numbering_low_locant(self):
-        # λ4-S must take locant 5, not 8 "lower locants to a
+        # λ4-S must take locant 5, not 8 ("lower locants to a
         # higher nonstandard bonding number"), independent of input order.
         rev = Chem.MolFromSmiles("CSCCSCC[SH2]CCSC")
         assert (try_skeletal_replacement_name(rev)
@@ -67,7 +67,7 @@ class TestCitationSeniorityOrder:
     def test_oxa_thia_order_unchanged(self):
         # Established behaviour where seniority and locant order coincide.
         # fix a performance pass: COCSCOC ('2,6-dioxa-4-thiaheptane') has three heterounits
-        # and is no longer an 'a' PIN, the Blue Book); the
+        # and is no longer an 'a' PIN (the Blue Book); the
         # four-unit homolog keeps the oxa-before-thia citation.
         assert _skel("COCSCOC") is None
         assert _skel("COCSCOCOC") == "2,4,8-trioxa-6-thianonane"
@@ -77,11 +77,11 @@ class TestCitationSeniorityOrder:
 class TestHeterochainAcidSuffix:
     def test_diacid_bb_verbatim(self):
         assert (name_compound("OC(=O)COCCOCCOCCOCC(=O)O")
-                == "3,6,9,12-tetraoxatetradecane-1,14-dioic acid")   #:29860 (:23212 with locants)
+                == "3,6,9,12-tetraoxatetradecane-1,14-dioic acid")   # (with locants)
 
     def test_monoacid_high_locant_p59_2_2(self):
         # The fixed heteroatom numbering owns the LOW locants; the acid
-        # carbon takes 15 /.
+        # carbon takes 15 (/).
         assert (name_compound("OC(=O)CCOCCOCCOCCOCC")
                 == "3,6,9,12-tetraoxapentadecan-15-oic acid")
 
@@ -127,7 +127,7 @@ class TestHeteroatomTerminators:
 @pytest.mark.unit
 class TestLambdaPolysulfane:
     def test_hexasulfane_bb_verbatim(self):
-        #: λ6 takes the lower locant over λ4 on the positional tie.
+        # λ6 takes the lower locant over λ4 on the positional tie.
         assert name_compound("S[SH4]SS[SH2]S") == "2λ6,5λ4-hexasulfane"
 
     def test_lambda4_tetrasulfane_low_locant(self):
@@ -135,9 +135,9 @@ class TestLambdaPolysulfane:
 
     def test_plain_polysulfanes_unchanged(self):
         assert name_compound("SSS") == "trisulfane"
-        # Corrected 2026-07-30 (Phase C Task 11): BB 39339 prints
+        # Corrected 2026-07-30 (Phase C Task 11): the Blue Book prints
         # `CH3-S-S-S-CH3 dimethyltrisulfane (PIN)` verbatim --
-        # (BB 2953) omits the locants because trisulfane's middle sulfur bears no
+        # (the Blue Book) omits the locants because trisulfane's middle sulfur bears no
         # hydrogen, so S1/S3 are the only placements and they are one orbit.
         assert name_compound("CSSSC") == "dimethyltrisulfane"
 
@@ -145,7 +145,7 @@ class TestLambdaPolysulfane:
 @pytest.mark.unit
 class TestCyclicSeniorityNumbering:
     def test_kryptofix22_pin(self):
-        #: O (senior) takes the low locants on the positional tie;
+        # O (senior) takes the low locants on the positional tie;
         # oxa cited before aza. Was '1,10-diaza-4,7,13,16-tetraoxa...'.
         assert (_skel("C1COCCOCCNCCOCCOCCN1")
                 == "1,4,10,13-tetraoxa-7,16-diazacyclooctadecane")
@@ -159,7 +159,7 @@ class TestCyclicSeniorityNumbering:
 class TestClassicPathsByteIdentical:
     @pytest.mark.parametrize("smiles,expected", [
         # fix a performance pass: COCCOCCOC and OCCOCCOCC (3 and 2 heterounits) moved to
-        # the blocked list below, the Blue Book).
+        # the blocked list below (the Blue Book).
         ("C[SiH2]C[SiH2]C[SiH2]C[SiH2]C=C", "2,4,6,8-tetrasiladec-9-ene"),
         ("COCCOCCOCCOC", "2,5,8,11-tetraoxadodecane"),
     ])
@@ -171,7 +171,7 @@ class TestClassicPathsByteIdentical:
         "COCCOC",    # 1,2-dimethoxyethane
         "CCNCCC",    # amine Gate 2c
         "CCCCOO",    # peroxol
-        "COCCOCCOC",  # 3 heterounits: 1-methoxy-2-(2-methoxyethoxy)ethane (PIN,:27756)
+        "COCCOCCOC",  # 3 heterounits: 1-methoxy-2-(2-methoxyethoxy)ethane (PIN)
         "OCCOCCOCC",  # 2 heterounits + -ol: 2-(2-ethoxyethoxy)ethan-1-ol
     ])
     def test_blocked_classes_stay_blocked(self, smiles):

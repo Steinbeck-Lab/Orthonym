@@ -1,20 +1,20 @@
-""" unbranched polyspiro ring systems with different components, one of them polycyclic.
+"""unbranched polyspiro ring systems with different components, one of them polycyclic.
 
 The chain builder behind ``spiro.name_unbranched_polyspiro_different``: the components are named one
 by one (``spiro._name_spiro_component``), cited in alphanumerical order and joined by the spiro
 locants. It lives in its own module because ``spiro.py`` is over the size budget.
 
-Governing rules (the Blue Book Blue Book):
+Governing rules (the Blue Book):
 * 'Unbranched polyspiro ring systems with different ring components one being a polycyclic
-  ring system' (:10705): "Unbranched polyspiro ring systems with at least two different ring
+  ring system': "Unbranched polyspiro ring systems with at least two different ring
   components and at least one of which is a polycyclic ring are named by placing the ring component
   names in order of their occurrence in the structure beginning with the terminal ring component
   lower in alphabetical order and enclosing within square brackets."
-* (:10719): "If there is a choice of locants, the lowest set of locants for all spiro atoms
+* "If there is a choice of locants, the lowest set of locants for all spiro atoms
   is selected when compared in increasing numerical order and, if there is still a choice, in order
   of their citation in the name".
-* NUMBERING (:3219), (f) "detachable alphabetized prefixes, all considered together in a
-  series of increasing numerical order" (:3301): after the spiro atoms, a substituent takes the
+* NUMBERING, (f) "detachable alphabetized prefixes, all considered together in a
+  series of increasing numerical order": after the spiro atoms, a substituent takes the
   lowest locant its ring allows, whatever the atom order of the input.
 
 A SUBSTITUTED system (``allow_substituents``): the bare ring system is named as for the unsubstituted
@@ -182,7 +182,7 @@ def name_polyspiro_different_core(mol, *, allow_substituents: bool = False,
     if mid_loc_first is None or mid_loc_last is None:
         return None
 
-    #: the combined indicated-H + lambda front-of-name prefix (empty for a plain,
+    # the combined indicated-H + lambda front-of-name prefix (empty for a plain,
     # standard-valence system); the descriptor then cites the components without their leading
     # indicated-H.
     front_prefix, _stripped = _sp._build_lambda_ih_front_prefix(mol, [

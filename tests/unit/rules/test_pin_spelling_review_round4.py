@@ -5,15 +5,15 @@ Every expected name below was read back by an independent OPSIN 2.9.0 call to th
 input's full InChIKey (``tests/support/rt_assert``); the old spelling is the mutation
 each name test rejects (``scripts/mutation_check.py``).
 
-  RF3-3 a compound prefix is enclosed once, the Blue Book), also
+  RF3-3 a compound prefix is enclosed once (the Blue Book), also
          at a locant-free parent: '[(propan-2-yl)oxy]cyclohexane'.
-  RF3-2 (c) (:7170, 'bis(azacyclododecane) (PIN)':7176) at the parent
+  RF3-2 ('bis(azacyclododecane) (PIN)') at the parent
          join of multiplicative nomenclature: "1,1'-methylenebis(azepane)".
-  RF3-4 a completely labelled 'oxy' group before its parent cites no locants
-         ,:44196): '(2H5)ethoxybenzene'.
-  RF3-6 a locant-free spelling OPSIN 2.9.0 misreads keeps its locants and is
+  RF3-4  a completely labelled 'oxy' group before its parent cites no locants
+         : '(2H5)ethoxybenzene'.
+  RF3-6  a locant-free spelling OPSIN 2.9.0 misreads keeps its locants and is
          labelled below the PIN: '(1,1,2,2,3,3,3-2H7)propylbenzene'.
-  RF3-7 the ring locant of a monosubstituted pyrazine carboximidamide.
+  RF3-7  the ring locant of a monosubstituted pyrazine carboximidamide.
 """
 import pytest
 
@@ -49,9 +49,9 @@ MULTIPLICATIVE_PARENT_ROWS = [
     # retained parents keep 'di'
     ("C(N1CCCC1)N1CCCC1", "1,1'-methylenedipyrrolidine"),
     # A C=O bridge between two ring nitrogens is the pseudoketone parent, the rings its
-    # prefixes (b), the Blue Book;,:29370; PIN class program
+    # prefixes (the Blue Book;; PIN class program
     # batch 2 fix a performance pass); the multiplier rule is the same: 'bis' for the
-    # Hantzsch-Widman prefix (c),:7176), 'di' for the retained ones.
+    # Hantzsch-Widman prefix, 'di' for the retained ones.
     ("O=C(N1CCCCCC1)N1CCCCCC1", "bis(azepan-1-yl)methanone"),
     ("O=C(N1CCCCC1)N1CCCCC1", "di(piperidin-1-yl)methanone"),
     ("O=C(N1CCOCC1)N1CCOCC1", "di(morpholin-4-yl)methanone"),
@@ -98,7 +98,7 @@ def test_completely_labelled_oxy_group_omits_locants(smiles, expected):
      "(1,1,2,2,3,3,4,4,4-2H9)butylbenzene"),
 ])
 def test_unreadable_complete_unit_spelling_is_below_the_pin(smiles, expected):
-    # (:44196) would omit the locants; OPSIN 2.9.0 reads
+    # would omit the locants; OPSIN 2.9.0 reads
     # '(2H7)propylbenzene' as the propan-2-yl isomer, so the locanted name ships
     # below the PIN
     name, tier = _named(smiles)
@@ -107,8 +107,8 @@ def test_unreadable_complete_unit_spelling_is_below_the_pin(smiles, expected):
 
 
 RING_SUFFIX_N_PREFIX_ROWS = [
-    # 'pyrazinecarboxylic acid (PIN)' (:2949); '*N*-methylbenzenecarboximidamide'
-    # (:34388), '*N*-hydroxycyclohexanecarboxamide' (:30150): the N-prefix of the
+    # 'pyrazinecarboxylic acid (PIN)'; '*N*-methylbenzenecarboximidamide'
+    #, '*N*-hydroxycyclohexanecarboxamide': the N-prefix of the
     # suffix leaves the ring locant omitted
     ("NC(=N)c1cnccn1", "pyrazinecarboximidamide"),
     ("CNC(=N)c1cnccn1", "N-methylpyrazinecarboximidamide"),

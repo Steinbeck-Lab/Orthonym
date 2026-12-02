@@ -1,4 +1,4 @@
-"""a phase unit tests for organometallic rules + Salzer 1999).
+"""a phase unit tests for organometallic rules (+ Salzer 1999).
 
 Mirrors tests/unit/test_functional_groups.py rules-layer pattern. Tests
 the ORGM_LIGAND_ORDER / METAL_NAMES / METAL_OXIDATION_STATE_HINTS tables
@@ -31,13 +31,13 @@ from orthonym.perception.metals import detect_metal_complex
 
 @pytest.mark.unit
 class TestOrgmLigandOrder:
-    """Alphabetic ordering per Salzer 1999 §5.2."""
+    """Alphabetic ordering per Salzer 1999 """
 
     def test_orgm_ligand_order_is_list(self):
         assert isinstance(ORGM_LIGAND_ORDER, list)
 
     def test_orgm_ligand_order_size_ge_15(self):
-        """Salzer §5.2 alphabetic list has >= 15 ligand names."""
+        """Salzer alphabetic list has >= 15 ligand names."""
         assert len(ORGM_LIGAND_ORDER) >= 15
 
     def test_carbonyl_in_order(self):
@@ -76,15 +76,15 @@ class TestMetalNames:
         assert METAL_NAMES['Sn']['naming_system'] == 'hydride_parent'
 
     def test_lead_hydride_parent(self):
-        """Pb → plumbane per P-69.2."""
+        """Pb → plumbane per."""
         assert METAL_NAMES['Pb']['hydride_parent'] == 'plumbane'
 
     def test_silicon_hydride_parent(self):
-        """Si → silane per P-69.2."""
+        """Si → silane per."""
         assert METAL_NAMES['Si']['hydride_parent'] == 'silane'
 
     def test_germanium_hydride_parent(self):
-        """Ge → germane per P-69.2."""
+        """Ge → germane per."""
         assert METAL_NAMES['Ge']['hydride_parent'] == 'germane'
 
     def test_lithium_metal_direct(self):
@@ -176,7 +176,7 @@ class TestAssembleOrganometallicName:
     """End-to-end name assembly per fixture per internal notes tier scope."""
 
     def test_ferrocene_systematic(self):
-        """Tier-1 ferrocene systematic form per Salzer §5.4."""
+        """Tier-1 ferrocene systematic form per Salzer """
         mol = Chem.MolFromSmiles('[Fe+2].c1cc[cH-]c1.c1cc[cH-]c1')
         mc = detect_metal_complex(mol)
         assert mc is not None
@@ -260,7 +260,7 @@ class TestAssembleOrganometallicName:
 
 @pytest.mark.unit
 class TestSelectLigandNaming:
-    """select_ligand_naming: Plan-02 stub returns empty string.
+    """select_ligand_naming(): Plan-02 stub returns empty string.
 
     Plan-03 implementation kept the stub since the actual ligand-name lookup
     happens inside assemble_organometallic_name. Tests verify stub contract +

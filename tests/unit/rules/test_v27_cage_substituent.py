@@ -70,10 +70,10 @@ def test_adamantane_cage_substituent():
     namer names it -- and for adamantane it must use the RETAINED PIN stem.
 
     -T1c: was ``"tricyclo[3.3.1.1^3,7]decan-2-yl"``.
-    ** "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"**
-    (``the Blue Book Blue Book``): *"The retained names adamantane and
+    "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"**
+    (the Blue Book): *"The retained names adamantane and
     cubane are used in general nomenclature and as preferred IUPAC names."*
-    Table 2.6 (``:9885``) prints *"adamantane (PIN) tricyclo[3.3.1.1^3,7]decane"*
+    Table 2.6 prints *"adamantane (PIN) tricyclo[3.3.1.1^3,7]decane"*
     -- retained name PIN, descriptor the ALTERNATIVE. The LOCANT is unchanged (2,
     a CH2 position): OPSIN 2.9.0 resolves ``adamantan-N-ol`` and
     ``tricyclo[3.3.1.1^3,7]decan-N-ol`` to the same InChIKey for every N in 1..10,
@@ -86,7 +86,7 @@ def test_adamantane_cage_substituent():
 
 
 def test_tricyclo_bridged_cage_substituent():
-    # 3 and 5 are equivalent by the cage's symmetry; the free valence takes the lower NUMBERING (c),
+    # 3 and 5 are equivalent by the cage's symmetry; the free valence takes the lower (NUMBERING (c),
     # the Blue Book)
     sub, attach = _detach("C12C3C(C(CC31)C2)CCO")
     assert _universal_cage_substituent_name(sub, attach) == \
@@ -110,8 +110,8 @@ def test_bridgehead_ene_cage_substituent():
     """The PIN skeleton: a bridgehead ene must keep its `n(m)` locant,
     the terminal `e` of the parent stem is elided before the `-yl` suffix, and
     the free-valence locant is cited. The free valence takes the low locant before
-    the 'ene' before: this is the book's own molecule,
-     (the Blue Book) '2-[bicyclo[6.6.1]pentadeca-8(15)-en-1-yl]ethan-1-ol
+    the 'ene' (before): this is the book's own molecule,
+    (the Blue Book) '2-[bicyclo[6.6.1]pentadeca-8(15)-en-1-yl]ethan-1-ol
     (PIN)' (rules/cage_free_valence.py; was '...pentadec-1(15)-en-8-yl')."""
     sub, attach = _detach("C12(CCCCCCC(CCCCCC1)=C2)CCO")
     name = _universal_cage_substituent_name(sub, attach)
@@ -131,7 +131,7 @@ def test_mancude_cage_gated_off_by_default():
 
 
 def test_mancude_cage_named_when_enabled():
-    # 2 and 5 are equivalent under the cage's Kekule symmetry; the free valence takes the lower NUMBERING
+    # 2 and 5 are equivalent under the cage's Kekule symmetry; the free valence takes the lower (NUMBERING
     # (c) "principal characteristic groups and free valences", the Blue Book), whatever the atom mapping.
     sub, attach = _detach("c1ccc2ccccc2c1CCO")
     assert _universal_cage_substituent_name(sub, attach, allow_mancude=True) == \
@@ -181,8 +181,8 @@ def test_name_substituent_complete_names_cage():
     """Complete tier (``allow_mancude=True``): the cage substituent is named.
 
     -T1c: was ``"tricyclo[3.3.1.1^3,7]decan-2-yl"``; adamantane's retained
-    name is the PIN per ** "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"**
-    (``the Blue Book Blue Book``, Table 2.6 at ``:9885``). Same locant, same
+    name is the PIN per "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"**
+    (the Blue Book, Table 2.6 at). Same locant, same
     structure -- see ``test_adamantane_cage_substituent`` for the full
     justification and the OPSIN locant-equivalence evidence.
     """
@@ -196,9 +196,9 @@ def test_name_ring_system_substituent_threads_flag():
     must decline and ``True`` must name -- so the route assertion stays.
 
     -T1c: the expected name was ``"tricyclo[3.3.1.1^3,7]decan-2-yl"``;
-    adamantane's retained name is the PIN per ** "RETAINED NAMES FOR VON
-    BAEYER PARENT HYDRIDES"** (``the Blue Book Blue Book``, Table 2.6 at
-    ``:9885``). See ``test_adamantane_cage_substituent`` for the evidence.
+    adamantane's retained name is the PIN per "RETAINED NAMES FOR VON
+    BAEYER PARENT HYDRIDES"** (the Blue Book, Table 2.6 at
+    ). See ``test_adamantane_cage_substituent`` for the evidence.
     """
     mol, frag, attach = _ring_frag("C12C(C3CC(CC(C1)C3)C2)CCO")
     assert name_ring_system_substituent(

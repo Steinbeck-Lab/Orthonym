@@ -7,44 +7,44 @@ descriptor, so every such zwitterion WITH a stereocentre in the ring had its nam
 backstop at the default tier ('unknown organic compound'); the best-effort tier added the descriptors and
 labelled the name ``pin_unverified``. The descriptors are now cited by the emitter itself.
 
-What the Blue Book says (every line opened in ``the Blue Book Blue Book``):
+What the Blue Book says (every line opened in the Blue Book):
 
-* "Zwitterionic compounds with at least one ionic center on a characteristic group" (:42445),
-  :42447: "Zwitterionic compounds with at least one ionic center on a characteristic group may be named by
+* "Zwitterionic compounds with at least one ionic center on a characteristic group",
+  : "Zwitterionic compounds with at least one ionic center on a characteristic group may be named by
   adding the appropriate ionic suffix to the name of the ionic parent hydride. In names, cationic suffixes
   are cited before anionic suffixes. For assignment of lower locants, ionic centers on skeletal atoms of
   the parent hydride are preferred to the locants for positions of attachment of characteristic groups
-  denoted by ionic suffixes."; example '1-methyl-4,6-diphenylpyridin-1-ium-2-carboxylate (PIN)' (:42456).
+  denoted by ionic suffixes."; example '1-methyl-4,6-diphenylpyridin-1-ium-2-carboxylate (PIN)'.
   The ring nitrogen of proline is a skeletal atom of the parent hydride pyrrolidine and the carboxylate is
   on the same ring: the ionic centers are on ONE parent compound, so the PIN is
   '(2S)-pyrrolidin-1-ium-2-carboxylate' ('ium' at 1, the carboxylate at 2), not an 'azaniumyl' prefix on an
-  anionic parent "Anionic and cationic centers on different parent structures",:42462, sentence
-  :42464, is the acyclic amino acid: 'azaniumylacetate').
-* "Ionic centers in the same parent structure" (:42415),:42419: "For nomenclature purposes,
+  anionic parent ("Anionic and cationic centers on different parent structures", sentence
+  , is the acyclic amino acid: 'azaniumylacetate').
+* "Ionic centers in the same parent structure",: "For nomenclature purposes,
   zwitterionic compounds having the ionic centers in the same parent structure are not considered as
   neutral compounds."
-* (:54554): "Zwitterionic amino acids are named in two ways: (1) by prefixing the name of the
-  cationic substituent group into that of the anionic parent (see and using CIP stereodescriptors
+* "Zwitterionic amino acids are named in two ways: (1) by prefixing the name of the
+  cationic substituent group into that of the anionic parent and using CIP stereodescriptors
   to describe the configuration; (2) by adding the term 'zwitterion' to the name of the amino acid."
   Neither is marked (PIN). Method (1) is the systematic one, with CIP descriptors, as here. Example (3S)-3-
-  hydroxy-L-proline / (2S,3S)-3-hydroxyproline "Use of CIP stereodescriptors",:54312,
-  example:54318): the descriptors are CIP.
-* "NAMING OF STEREOISOMERS" (:44639),:44643: "They are placed at the front of the complete name
+  hydroxy-L-proline / (2S,3S)-3-hydroxyproline ("Use of CIP stereodescriptors",
+  example): the descriptors are CIP.
+* "NAMING OF STEREOISOMERS",: "They are placed at the front of the complete name
   when related to the parent structure"; the locant in each is that of the numbering of the name.
-* "NUMBERING" (:3219): when the ring has a choice of numbering that the 'ium', the carboxylate and the
-  set of prefix locants do not settle, (g) (:3307) "lowest locants for the substituent cited first as a prefix
-  in the name" ('1-methyl-4-nitronaphthalene (PIN)') decides, then (j) (:3346) "When there is a choice for
+* "NUMBERING": when the ring has a choice of numbering that the 'ium', the carboxylate and the
+  set of prefix locants do not settle, (g) "lowest locants for the substituent cited first as a prefix
+  in the name" ('1-methyl-4-nitronaphthalene (PIN)') decides, then (j) "When there is a choice for
   lower locants related to the presence of stereogenic centers or stereoisomers, the lower locant is assigned
   to CIP stereodescriptors Z, R, M, and r (pseudoasymmetry) that are preferred to E, S, P, and s" ('(2R,4S)-2,4-
-  difluoropentane (PIN)',:3383): the meso '3,5-dimethylpiperidin-1-ium-4-carboxylate' is '(3R,5S)-'.
+  difluoropentane (PIN)'): the meso '3,5-dimethylpiperidin-1-ium-4-carboxylate' is '(3R,5S)-'.
 * A quaternary ring nitrogen ('[N@+]', no hydrogen) is a stereocentre of the name and is cited at its locant
   ('(1R,2S)-1-ethyl-1-methylpyrrolidin-1-ium-2-carboxylate'); a fresh OPSIN call reads that name back to the
   input, descriptor at nitrogen included. Only a stereogenic ring N-H ('[N@H+]') is declined: OPSIN does not
   parse '(1R,2R)-1-methylazetidin-1-ium-2-carboxylate'.
 
 NOT changed, and pinned below as controls: the L-proline zwitterion keeps the retained name 'L-proline'
-(``rules.salts.RETAINED_AMINO_ACID_ZWITTERIONS``,,:54518: "It is nevertheless convenient to draw
-the conventional form... and to name the amino acid alanine as 2-aminopropanoic acid rather than as
+(``rules.salts.RETAINED_AMINO_ACID_ZWITTERIONS``,: "It is nevertheless convenient to draw
+the conventional form ... and to name the amino acid alanine as 2-aminopropanoic acid rather than as
 2-azaniumylpropanoate"); it had a name and a tier before, and a name that had a PIN is not withdrawn.
 
 Every name is read back by a FRESH OPSIN call and must give the input's InChIKey (stereo layers included), its
@@ -151,8 +151,8 @@ def test_other_saturated_rings_cite_their_ring_stereodescriptors(smiles, name):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    # a substituent on the 'ium' nitrogen is a prefix at its locant, '1-methylpyridin-1-ium (PIN)',
-    #:41394); the descriptors still stand at the front of the complete name
+    # a substituent on the 'ium' nitrogen is a prefix at its locant ('1-methylpyridin-1-ium (PIN)',
+    #); the descriptors still stand at the front of the complete name
     ("C[NH+]1CCC[C@H]1C(=O)[O-]", "(2S)-1-methylpyrrolidin-1-ium-2-carboxylate"),
     ("C[N+]1(C)CCC[C@H]1C(=O)[O-]", "(2S)-1,1-dimethylpyrrolidin-1-ium-2-carboxylate"),
     ("C[N+]1(C)CCC[C@@H]1C(=O)[O-]", "(2R)-1,1-dimethylpyrrolidin-1-ium-2-carboxylate"),
@@ -172,7 +172,7 @@ def test_n_substituted_betaines_cite_their_ring_stereodescriptors(smiles, name):
     ("O=C([O-])C1CSCC[NH2+]1", "thiomorpholin-4-ium-3-carboxylate"),
     ("C[n+]1cccc(C(=O)[O-])c1", "1-methylpyridin-1-ium-3-carboxylate"),
     ("C[N+]1(C)CCCCC1C(=O)[O-]", "1,1-dimethylpiperidin-1-ium-2-carboxylate"),
-    # the Blue Book's own worked PIN example,:42456
+    # the Blue Book's own worked PIN example
     ("C[n+]1c(C(=O)[O-])cc(-c2ccccc2)cc1-c1ccccc1", "1-methyl-4,6-diphenylpyridin-1-ium-2-carboxylate"),
 ])
 def test_names_that_existed_are_unchanged(smiles, name):
@@ -181,8 +181,8 @@ def test_names_that_existed_are_unchanged(smiles, name):
 
 def test_l_proline_zwitterion_is_the_ring_azanium_carboxylate():
     """The L-proline zwitterion is named by method (1) of "Zwitterionic amino acids are named in two
-    ways" (the Blue Book): the cation in the parent, 'pyrrolidin-1-ium',:41366), the carboxylate
-    the suffix.:50943 gives no PIN in Chapter for the retained 'L-proline', which names the neutral acid
+    ways" (the Blue Book): the cation in the parent, 'pyrrolidin-1-ium', the carboxylate
+    the suffix. gives no PIN in Chapter for the retained 'L-proline', which names the neutral acid
     (ruling R6, RULINGS-ANION.md), so the retained name no longer stands in front of it. The name is OPSIN
     full-InChIKey exact and carries the PIN label at both tiers."""
     jar_or_skip()
@@ -251,7 +251,7 @@ def test_a_stereogenic_ring_n_h_is_not_cited():
 ])
 def test_a_quaternary_stereogenic_ring_nitrogen_is_cited_at_both_tiers(smiles, name):
     """The decline at a ring nitrogen is for a stereogenic N-H only. A '[N@+]' without a hydrogen is cited in
-    the front block with its ring locant,:44643), and every one of the four configurations is read back
+    the front block with its ring locant, and every one of the four configurations is read back
     by a fresh OPSIN call to the input, the descriptor at nitrogen included (the stereo-aware comparison would
     fail on '(1S,2S)' for the '[N@+]' drawing). The default tier names it `pin_verified` (it abstained), and
     the general-engine tiers keep the PIN-form name they gave, not the systematic one with the carboxylate as a
@@ -278,7 +278,7 @@ def test_a_quaternary_stereogenic_ring_nitrogen_is_cited_at_both_tiers(smiles, n
 ])
 def test_a_tie_in_the_numbering_goes_to_p14_4_g_then_j(smiles, name):
     """The 'ium', the carboxylate and the set of prefix locants leave a choice of numbering (the ring is
-    symmetric about the carboxylate); (g) (:3307) then (j) (:3346) decide it, as they do for the neutral
+    symmetric about the carboxylate); then (j) decide it, as they do for the neutral
     acid ('(3R,5S)-3,5-dimethylpiperidine-4-carboxylic acid') and for '(3R,5S)-3,5-dimethylpiperidin-1-ium'.
     The emitter used to take the first direction it met (the canonical-rank tie-break), which gave
     '(3S,5R)-' and '5-hydroxy-3-methyl' labelled `pin_verified`."""
@@ -311,7 +311,7 @@ def test_a_pseudoasymmetric_ring_takes_r_at_the_lower_locant(smiles, name):
     constitution is OPSIN's. What stands in for the read-back, independent of the engine: the descriptors the
     name cites are the labels of RDKit's own CIP labeller (R, S and r|s), and the name without the 'r'/'s'
     reads back to a structure that conflicts with no centre of the input. The lower locant goes to R
-     (j),:3346), as in the neutral acid '(3R,4r,5S)-3,5-dimethylpiperidine-4-carboxylic acid'."""
+    , as in the neutral acid '(3R,4r,5S)-3,5-dimethylpiperidine-4-carboxylic acid'."""
     jar_or_skip()
     import re
 
@@ -333,7 +333,7 @@ def test_a_pseudoasymmetric_ring_takes_r_at_the_lower_locant(smiles, name):
 
 def _neutral_acid_name(smiles):
     """The default-tier name of the neutral amino acid of a zwitterion (another producer: the neutral ring's own
-    numbering, which applies (g) and (j) itself), with its ending written as the zwitterion's."""
+    numbering, which applies and (j) itself), with its ending written as the zwitterion's."""
     from rdkit import Chem
 
     from orthonym import Orthonym
@@ -355,7 +355,7 @@ def _neutral_acid_name(smiles):
 ])
 def test_the_zwitterion_is_numbered_and_cited_as_its_neutral_acid(smiles):
     """The numbering and the descriptors of '<ring>-1-ium-4-carboxylate' are those of the neutral acid, which
-    another producer names (the neutral ring is numbered with (g) and (j)): '(3R,5S)-3,5-dimethyl-
+    another producer names (the neutral ring is numbered with and (j)): '(3R,5S)-3,5-dimethyl-
     piperidine-4-carboxylic acid' and '(3R,5S)-3,5-dimethylpiperidin-1-ium-4-carboxylate'."""
     jar_or_skip()
     from orthonym import Orthonym
@@ -368,8 +368,8 @@ def test_the_zwitterion_is_numbered_and_cited_as_its_neutral_acid(smiles):
     "C[C@H](O)[C@H]1C[NH2+]C[C@@H]([C@@H](C)O)C1C(=O)[O-]",
 ])
 def test_prefixes_that_differ_only_in_a_descriptor_are_cited_r_first(smiles):
-    """'[(1R)-1-hydroxyethyl]' and '[(1S)-1-hydroxyethyl]' have one alphanumerical key,:3446 ignores the
-    descriptors); and (j) ('R' precedes 'S',:22589) order them. The two drawings are one species:
+    """'[(1R)-1-hydroxyethyl]' and '[(1S)-1-hydroxyethyl]' have one alphanumerical key (ignores the
+    descriptors); and ('R' precedes 'S') order them. The two drawings are one species:
     the order used to be the one in which the atoms were met, so each drawing had its own name."""
     jar_or_skip()
     from orthonym import Orthonym
@@ -395,8 +395,8 @@ def test_other_ring_cation_producers_cite_r_first_and_number_by_p14_4_j(smiles, 
     """The plain ring-cation, azolium and hydro-ring cation producers share ``_p74_ring_substituent_prefix`` with the
     zwitterion producer. They used to cite the tied tokens in the order of the atoms ('3-[(1S)-...]-5-[(1R)-...]' or
     '5-[(1S)-...]-3-[(1R)-...]' by the way the SMILES was written) and to number a symmetric ring by the canonical
-    rank. Now the tokens are cited R first,:22603) and a ring whose numbering is open takes the R prefix
-    at the lower locant (j),:3346; '1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)',:3399), as the
+    rank. Now the tokens are cited R first and a ring whose numbering is open takes the R prefix
+    at the lower locant ('1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)'), as the
     zwitterion emitter does. Each name is ``pin_verified`` at every tier and read back exactly; the many-spelling and
     many-ring evidence is in test_ring_cation_prefix_citation.py."""
     _named_at_both_tiers(smiles, name)

@@ -1,6 +1,6 @@
 """ a phase follow-on — the three deferred items resolved (F3 / F2 / F1).
 
-  - F3 ureido: -NH-C(=O)-NH2 substituent was double-prefixed
+  - F3 ureido : -NH-C(=O)-NH2 substituent was double-prefixed
                 (carbamoylamino + phantom methanoylamino). Now a single
                 (carbamoylamino). Fixes every ureido-acid, not just citrulline.
   - F2 cystine: both enantiomers get their descriptor
@@ -29,7 +29,7 @@ class TestUreido:
         assert name_compound(smiles) == expected
 
     @pytest.mark.parametrize("smiles,expected", [
-        ("O=CNCCCC(=O)O", "4-formamidobutanoic acid"),    # real formamido — (1)
+        ("O=CNCCCC(=O)O", "4-formamidobutanoic acid"),    # real formamido —
         ("NCCC(=O)O", "3-aminopropanoic acid"),            # plain amino — unaffected
     ])
     def test_acylamino_regressions(self, smiles, expected):
@@ -45,9 +45,9 @@ class TestCystine:
     ])
     def test_cystine(self, smiles, expected):
         """-CLEANUP Item 1: the L form used to ship BARE while the D form
-        kept its descriptor. `## **** The stereodescriptors 'D' and 'L'`
+        kept its descriptor. `## The stereodescriptors 'D' and 'L'`
         (the Blue Book) applies to "*the alpha-amino carboxylic acids*" and
-        at:54301 names cystine explicitly; cystine is Table 10.5 /."""
+        at names cystine explicitly; cystine is Table 10.5 /."""
         assert name_compound(smiles) == expected
 
     def test_L_and_D_are_symmetric(self):
@@ -86,7 +86,7 @@ class TestCystine:
     def test_meso_cystine_has_no_retained_form(self):
         """meso-cystine (2R,2'S) must DEFER, not borrow a descriptor.
 
-         (:54305) reserves 'DL' for "*a mixture of equimolar amounts of
+        reserves 'DL' for "*a mixture of equimolar amounts of
         'D' and 'L' compounds*" -- a racemate. meso-cystine is a single achiral
         compound, so no D/L/DL retained form applies and the retained lookup must
         return None (the systematic namer then owns it).
@@ -117,13 +117,13 @@ class TestDopa:
     """-CLEANUP Item 1: the OTHER Table 10.5 member losing its descriptor.
 
     `dopa` is `` Table 10.5 (the Blue Book, systematic
-    `3-hydroxytyrosine`), so `## **** The stereodescriptors 'D' and 'L'`
-    (:54291) designates its alpha-carbon exactly as it does cystine's. The OPSIN
+    `3-hydroxytyrosine`), so `## The stereodescriptors 'D' and 'L'`
+    designates its alpha-carbon exactly as it does cystine's. The OPSIN
     import supplied only the L key, so L shipped BARE and D had no retained name
     at all."""
 
     @pytest.mark.parametrize("smiles,expected", [
-        # E-AA (2026-10-31): the systematic name comes first,:50943,:54247
+        # E-AA (2026-10-31): the systematic name comes first
         ("N[C@@H](Cc1ccc(O)c(O)c1)C(=O)O", "(2S)-2-amino-3-(3,4-dihydroxyphenyl)propanoic acid"),
         ("N[C@H](Cc1ccc(O)c(O)c1)C(=O)O", "(2R)-2-amino-3-(3,4-dihydroxyphenyl)propanoic acid"),
     ])

@@ -1,26 +1,26 @@
 """LEADS2 topic 2: a two-ring assembly is the parent of a molecule whose other rings hang on it by a chain, and
 the groups of an assembly that are named with the atom that bonds to the ring.
 
-Blue Book, all in ``the Blue Book``:
+Blue Book, all in the Blue Book:
 
-* ``### **** Retained names`` (:27665),:27722: "4-methoxy-1,1'-biphenyl (PIN) (not 4-phenylanisole; no
+* ``### Retained names``,: "4-methoxy-1,1'-biphenyl (PIN) (not 4-phenylanisole; no
   substitution on anisole for PINs) [not 1-methoxy-4-phenylbenzene; the biphenyl ring system is senior to a single
   benzene ring]".
-* ``****`` under ``### **** Systematic names of ethers`` (:27764),:27766 "When method (1),
+* ```` under ``### Systematic names of ethers``, "When method (1),
   substitutive nomenclature, is used, the senior ring or ring system must be chosen as the parent hydride (see
-  ." and:27768 "(1) 2-phenoxy-1,1'-biphenyl (PIN)".
-* ``****`` (:20571) "Seniority criteria for ring assemblies are based on the appropriate criteria for
-  rings and ring systems given in ", whose (d) (:19415) is "has the greater number of rings".
-* ``### **** Systems composed of rings and chains`` (:19336), (1):19340 "Within the same class, a ring or
+  )." and "(1) 2-phenoxy-1,1'-biphenyl (PIN)".
+* ```` "Seniority criteria for ring assemblies are based on the appropriate criteria for
+  rings and ring systems given in ", whose (d) is "has the greater number of rings".
+* ``### Systems composed of rings and chains``, (1) "Within the same class, a ring or
   ring system has seniority over a chain."
-* ``****`` (:18873) "The senior parent structure has the maximum number of substituents corresponding to the
+* ```` "The senior parent structure has the maximum number of substituents corresponding to the
   principal characteristic group (suffix) or senior parent hydride".
-* ``## **** CONSTRUCTION OF LINEAR COMPOUND AND/OR COMPLEX SUBSTITUENT PREFIXES`` (:24583),:24591
+* ``## CONSTRUCTION OF LINEAR COMPOUND AND/OR COMPLEX SUBSTITUENT PREFIXES``
   "C6H5-CH2-O- benzyloxy (preferred prefix)"; the sulfur prefixes are printed in PINs: '2-(methanesulfonyl)benzoic
-  acid (PIN)' (:31380), '(methanesulfinyl)methane (PIN)' (:46154), '1-{[2-(ethylsulfanyl)-1-(propylsulfanyl)ethen-1-
-  yl]sulfanyl}propane (PIN; substitutive name)' (:6415).
-* ``### **** NUMBERING`` (:3219), (g):3303 "lowest locants for the substituent cited first as a prefix in the
-  name", and:3193 "Primed locants are placed immediately after the corresponding unprimed locants in a set arranged
+  acid (PIN)', '(methanesulfinyl)methane (PIN)', '1-{[2-(ethylsulfanyl)-1-(propylsulfanyl)ethen-1-
+  yl]sulfanyl}propane (PIN; substitutive name)'.
+* ``### NUMBERING``, (g) "lowest locants for the substituent cited first as a prefix in the
+  name", and "Primed locants are placed immediately after the corresponding unprimed locants in a set arranged
   in ascending order".
 
 change-asserted-value (three artifacts, as the skill asks), for the names that moved from a single-ring name to the
@@ -43,7 +43,7 @@ RING_ON_A_CHAIN = [
     ("C1CCC(CC1)COc1ccc(cc1)-c1ccccc1", "4-(cyclohexylmethoxy)-1,1'-biphenyl"),
     ("c1ccc(cc1)Cc1ccc(cc1)-c1ccccc1", "4-benzyl-1,1'-biphenyl"),
     ("c1ccc(cc1)Oc1ccc(cc1)-c1ccccc1", "4-phenoxy-1,1'-biphenyl"),
-    ("c1ccc(Oc2ccccc2-c2ccccc2)cc1", "2-phenoxy-1,1'-biphenyl"),                        #:27768 verbatim
+    ("c1ccc(Oc2ccccc2-c2ccccc2)cc1", "2-phenoxy-1,1'-biphenyl"),                        # verbatim
     ("c1ccc(cc1)CCc1ccc(cc1)-c1ccccc1", "4-(2-phenylethyl)-1,1'-biphenyl"),
     ("C(=C1CCCCC1)c1ccc(cc1)c1ccccc1", "4-(cyclohexylidenemethyl)-1,1'-biphenyl"),
     ("C(C1CCCCC1)c1ccc(cc1)c1ccccc1", "4-(cyclohexylmethyl)-1,1'-biphenyl"),
@@ -115,11 +115,11 @@ def test_the_prefix_cited_first_takes_the_unprimed_locant(smiles, pin):
 
 # A molecule the detector does not claim keeps the name and the label it had.
 NOT_CLAIMED = [
-    # a ring bonded to the assembly directly: / (:24153), not a ring on a chain
+    # a ring bonded to the assembly directly: /, not a ring on a chain
     "C1CCC(CC1)c1ccc(cc1)-c1ccccc1",
-    # the other ring is senior (a): a heterocycle), not junior to the assembly
+    # the other ring is senior (a heterocycle), not junior to the assembly
     "c1cnccc1COc1ccc(cc1)-c1ccccc1",
-    # two assemblies tie (e) and the type order give no decision)
+    # two assemblies tie (and the type order give no decision)
     "c1ccc(cc1)-c1ccc(COc2ccc(cc2)-c2ccccc2)cc1",
     # a stereocentre; a nitro group (a nitrogen atom outside the assembly is not read)
     "C[C@H](Oc1ccc(cc1)-c1ccccc1)c1ccccc1",
@@ -140,7 +140,7 @@ PCG_AS_PREFIX = [
 
 @pytest.mark.parametrize("smiles,old_name", PCG_AS_PREFIX)
 def test_a_principal_group_is_never_cited_as_a_prefix_of_an_assembly_pin(smiles, old_name):
-    """ (:18873): the PIN of 4-biphenylcarboxamide is '[1,1'-biphenyl]-4-carboxamide', the carboxamide being
+    """(): the PIN of 4-biphenylcarboxamide is '[1,1'-biphenyl]-4-carboxamide', the carboxamide being
     the suffix of the parent; '4-carbamoyl-1,1'-biphenyl' was labelled pin_verified. The name still describes the
     molecule, so it keeps shipping, labelled below the PIN (a fallback is demoted, never withdrawn)."""
     from tests.support.rt_assert import name_best_effort, name_is_rt_exact

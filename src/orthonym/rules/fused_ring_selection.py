@@ -24,7 +24,7 @@ Implementation depth (a phase):
     .2 orientation + peripheral numbering.
 
 DRY discipline (a phase /):
-  - _HETEROATOM_SENIORITY (b) errata-correct, 20 entries) is REUSED via
+  - _HETEROATOM_SENIORITY (errata-correct, 20 entries) is REUSED via
     a relative import from ring_selection for.3(a) — see imports below.
   - _FR23_HETEROATOM_ALT (NEW, 19 entries) lives here for.3(f); it is
     genuinely different from _HETEROATOM_SENIORITY (Hg present, Al/Ga absent,
@@ -35,7 +35,7 @@ from typing import FrozenSet, List, Set, Tuple
 
 from rdkit import Chem
 
-from .ring_selection import _HETEROATOM_SENIORITY  # (b) errata-correct, 20 entries;
+from .ring_selection import _HETEROATOM_SENIORITY  # errata-correct, 20 entries
 
 # ============================================================================
 #.3(f) Alt Heteroatom Order
@@ -108,7 +108,7 @@ def _rank(mol: Chem.Mol, atoms: Set[int]) -> ComponentRank:
     Source: V18_MILESTONE_PLAN Appendix A.6 lines 2368-2421.
     Source: https://iupac.qmul.ac.uk/fusedring/FR23.html
     Source: https://iupac.qmul.ac.uk/BlueBook/P2.html
-    Source: 149-internal notes,,.
+    Source: 149-internal notes,.
     """
     ri = mol.GetRingInfo()
     rings_in_component = [
@@ -140,10 +140,10 @@ def _rank(mol: Chem.Mol, atoms: Set[int]) -> ComponentRank:
 
     # (e) heteroatom variety
     #.3(e) is set cardinality per V18 Appendix A.6 + IUPAC text;
-    # _HETEROATOM_VARIETY_ORDER from ring_selection.py is the (g)
+    # _HETEROATOM_VARIETY_ORDER from ring_selection.py is the
     # per-element-count vector and is NOT applicable here per internal notes
     # audit (different IUPAC clause)..3(e) asks "how many distinct
-    # heteroatom species" → set cardinality; (g) asks "what's the
+    # heteroatom species" → set cardinality; asks "what's the
     # per-element-count vector" → tuple alignment. The two functions are
     # named similarly but answer different questions; reuse would be wrong.
     het_types = {
@@ -202,7 +202,7 @@ def _rank(mol: Chem.Mol, atoms: Set[int]) -> ComponentRank:
 
 
 def _horizontal_row_count(mol, rings_in_component):
-    """(g): rings in a horizontal row in the preferred orientation.
+    """(g) rings in a horizontal row in the preferred orientation.
     Fail-safe approximation: the longest run of ortho-fused rings in the
     component (a lower bound on the true horizontal-row span; for a monocycle
     this is 1). Used only as an (a)-(f) tail tiebreak, never a primary."""
@@ -218,7 +218,7 @@ def _horizontal_row_count(mol, rings_in_component):
                 adj[i].append(j)
                 adj[j].append(i)
     # longest simple path over the (small) fusion graph that runs straight: a middle ring continues the row only
-    # when its two fusion bonds are opposite each other (anthracene 3, phenanthrene 2; (g) "the greatest
+    # when its two fusion bonds are opposite each other (anthracene 3, phenanthrene 2; "the greatest
     # number of rings in a horizontal row", the Blue Book)
     best = 1
 
@@ -252,10 +252,10 @@ _HW_CITATION = ('F', 'Cl', 'Br', 'I', 'O', 'S', 'Se', 'Te', 'N', 'P', 'As', 'Sb'
 
 
 def _monocycle_numbering(mol, ring):
-    """The component's own numbering of a heteromonocycle (h)/(i) read it:
+    """The component's own numbering of a heteromonocycle (/(i) read it:
     the Blue Book "locants '1,2' of pyridazine preferred to locants '1,4' of
-    pyrazine"): (:8284) "The locant '1' is given to a heteroatom that occurs
-    first in the seniority sequence... The numbering is then chosen to give lowest locants
+    pyrazine"): "The locant '1' is given to a heteroatom that occurs
+    first in the seniority sequence ... The numbering is then chosen to give lowest locants
     to heteroatoms considered as a set", then the lowest locants in that sequence. None
     for a carbocycle or a ring that is not a simple cycle. The rule fixes the locant sets,
     so the input atom order never matters."""
@@ -324,9 +324,9 @@ def _component_heteroatom_locants(mol, atoms, rings_in_component):
 
 
 def _component_het_type_locants(mol, atoms, rings_in_component):
-    """(i) locants grouped by element in the order of (i) (the Blue Book)
-    "F > Cl > Br > I > O > S > Se > Te > N > P >..." (``_FR23_ALT_ORDER``, not the (a)
-    order, which puts N first), ascending within each element::12416
+    """(i) locants grouped by element in the order of (the Blue Book)
+    "F > Cl > Br > I > O > S > Se > Te > N > P > ..." (``_FR23_ALT_ORDER``, not the (a)
+    order, which puts N first), ascending within each element:
     '[1,3,2]oxathiazolo[4,5-d][1,2,3]oxathiazole (PIN) (locants '1,2,3' are lower than
     '1,3,2')' -- O1 S2 N3 against O1 N2 S3."""
     numb = _component_numbering(mol, atoms, rings_in_component)
@@ -414,7 +414,7 @@ def select_base_component(
 
 
 def _ranked_atom_sets(mol: Chem.Mol, sets) -> Tuple[Tuple[int, ...], ...]:
-    """The atom sets of:func:`select_base_component` in.3 rank order. A full tie (identical components in
+    """The atom sets of :func:`select_base_component` in.3 rank order. A full tie (identical components in
     different places) is broken by the canonical atom ranks, never by the input order (two spellings of one molecule
     must give one name)."""
     ranks = list(Chem.CanonicalRankAtoms(mol, breakTies=True))

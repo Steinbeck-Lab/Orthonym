@@ -1,9 +1,9 @@
 """The chalcogen anion of a group on a heteroatom, named on the anionic parent hydride of the chalcogen.
 
- "Anionic centers on other characteristic groups" (the Blue Book, sentence:41071): the anionic
+"Anionic centers on other characteristic groups" (the Blue Book, sentence): the anionic
 centres on characteristic groups other than the acids, the hydroxy compounds and the amines
- "are named on the basis of the corresponding anionic parent hydrides" (``tert-butyltrioxidanide
-(PIN)``, ``acetylazanide (PIN)``, ``hydroxyazanide``,:41075-:41083). An O-, S- or Se- on a nitrogen, phosphorus
+"are named on the basis of the corresponding anionic parent hydrides" (``tert-butyltrioxidanide
+(PIN)``, ``acetylazanide (PIN)``, ``hydroxyazanide``). An O-, S- or Se- on a nitrogen, phosphorus
 or sulfur atom (the oxygen of a phosphinite, a sulfenate, a hydroxylamine anion) is none of the three: the engine gives
 ``-olate`` to an oxygen on carbon, and also on silicon or germanium (``trimethylsilanolate``, ``trimethylgermanolate``,
 both ``pin_verified``), and no acid ending is at hand where the group is no oxoacid the engine names. An oxygen on a metal
@@ -17,11 +17,11 @@ module is asked last (``charged_fallback``), only for an anion that no producer 
 
 The group is named by the substituent-prefix namer of the substitutive path (``name_substituent_fragment``, then, at
 the best-effort tier, the universal one), and the prefixes of the one atom it stands on are assembled by
-(:7272). The name ships only when OPSIN reads it back to the input itself, the same atoms with the same charges.
+. The name ships only when OPSIN reads it back to the input itself, the same atoms with the same charges.
 """
 from rdkit import Chem
 
-#: the anionic parent hydride of each chalcogen: 'oxidanide', 'sulfanide', 'selanide', 'tellanide')
+#: the anionic parent hydride of each chalcogen ('oxidanide', 'sulfanide', 'selanide', 'tellanide')
 _PARENT = {'O': 'oxidanide', 'S': 'sulfanide', 'Se': 'selanide', 'Te': 'tellanide'}
 
 
@@ -70,7 +70,7 @@ def hetero_group_chalcogenide_spellings(mol, style: str = 'pin') -> list:
 
 
 def _single_anion_spellings(mol) -> list:
-    """The spellings of a single chalcogen anion on a heteroatom group (the module docstring), each read back;  when
+    """The spellings of a single chalcogen anion on a heteroatom group (the module docstring), each read back; [] when
     ``mol`` is not of that shape."""
     if mol is None or len(Chem.GetMolFrags(mol)) != 1:
         return []
@@ -105,24 +105,24 @@ def _single_anion_spellings(mol) -> list:
     from .charged_router import _charge_sites_rt_ok
     out = []
     for prefix in prefixes:
-        block = mononuclear_substituent_block([prefix], max_count=8) if prefix else None   #,:7272
+        block = mononuclear_substituent_block([prefix], max_count=8) if prefix else None   #
         name = f"{block}{parent}" if block else ''
         if name and name not in out and _charge_sites_rt_ok(name, mol):
             out.append(name)
     return out
 
 
-#: the parent hydride of each centre ``one_centre_chalcogenides`` names "Mononuclear parent hydrides", Table 2.1)
+#: the parent hydride of each centre ``one_centre_chalcogenides`` names ("Mononuclear parent hydrides", Table 2.1)
 _CENTRE_HYDRIDE = {'N': 'azane', 'P': 'phosphane', 'As': 'arsane', 'S': 'sulfane', 'Se': 'selane', 'B': 'borane',
                    'Cl': 'chlorane', 'Br': 'bromane', 'I': 'iodane'}
 #: the terminal ligands a centre may carry beside its anions: the oxo and amino groups and the halogens
 _HALO = {'F': 'fluoro', 'Cl': 'chloro', 'Br': 'bromo', 'I': 'iodo'}
-#: the suffix of a group with 1-4 free valences "Substituent groups": 'yl', 'diyl', 'triyl', 'tetrayl')
+#: the suffix of a group with 1-4 free valences ("Substituent groups": 'yl', 'diyl', 'triyl', 'tetrayl')
 _FREE_VALENCE = {1: 'yl', 2: 'diyl', 3: 'triyl', 4: 'tetrayl'}
 _COMPLEX_MULTIPLIER = {2: 'bis', 3: 'tris', 4: 'tetrakis'}
 #: the halogen acid groups by their oxo count: "Substituent groups derived from halogen acids"
-#: (the Blue Book): "OCl– chlorosyl (preselected prefix)... O2Cl– chloryl (preselected prefix)... O3Cl– perchloryl
-#: (preselected prefix)... The corresponding Br, F and I groups are named in a similar manner."
+#: (the Blue Book): "OCl– chlorosyl (preselected prefix) ... O2Cl– chloryl (preselected prefix) ... O3Cl– perchloryl
+#: (preselected prefix) ... The corresponding Br, F and I groups are named in a similar manner."
 _HALOGEN_ACID_GROUP = {1: '{x}osyl', 2: '{x}yl', 3: 'per{x}yl'}
 _HALOGEN_ROOT = {'Cl': 'chlor', 'Br': 'brom', 'I': 'iod'}
 
@@ -132,7 +132,7 @@ def one_centre_chalcogenides(mol) -> list:
     'oxo-λ4-sulfanediylbis(oxidanide)' (sulfite), 'phosphanetriyltris(oxidanide)' (phosphite),
     'aminophosphanediylbis(oxidanide)', 'perchloryloxidanide' (perchlorate); [] on any decline.
 
-    P-72.2.2.2.4 "Anionic centers on other characteristic groups" (BlueBookV2.md:41069) names an anionic centre on a group
+    "Anionic centers on other characteristic groups" (the Blue Book) names an anionic centre on a group
     "on the basis of the corresponding anionic parent hydrides"; these anions are oxoacid anions, which that rule leaves to
     the acid endings, so the names are valid but no PIN and are recorded so. They are spelled so for the adduct names of
     a mixture, where OPSIN reads the 'sulfite' / 'perchlorate' word as the neutral acid.
@@ -142,7 +142,7 @@ def one_centre_chalcogenides(mol) -> list:
     ('O=Cl(=O)(=O)[O-]' -> Z+3 beside four O-): a halogen centre of charge +n beside n+1 or more oxide anions is read as
     n oxo groups and the rest anions, the λ drawing that shares its standard InChIKey (a charged centre of another
     element is declined: a nitrate is no 'λ5-azanyl' group). The bonding number of Z is cited as λn
-    where it is not the standard one (P-14.1.3, ``lambda_convention.STANDARD_BONDING_NUMBER``). The first spelling that
+    where it is not the standard one (``lambda_convention.STANDARD_BONDING_NUMBER``). The first spelling that
     OPSIN reads back to ``mol`` itself is offered (``charged_router._charge_sites_rt_ok``), the preselected prefix of the
     group first ('perchloryloxidanide', 'phosphoryltris(oxidanide)'), then the λ drawing of the centre."""
     if mol is None or len(Chem.GetMolFrags(mol)) != 1:
@@ -197,14 +197,14 @@ def one_centre_chalcogenides(mol) -> list:
     if block is None:
         return []
     candidates = []
-    # the preselected prefix of the group first: a halogen acid group (above) or phosphoryl, '–P(O)<',
+    # the preselected prefix of the group first: a halogen acid group (above) or phosphoryl, '–P(O)<' (
     # Table 5.1, the Blue Book: "phosphoryl (preselected prefix)"); 'sulfinyl' / 'sulfonyl' are not
     # offered, OPSIN reads 'sulfinylbis(oxidanide)' as no anion inside an adduct name
     if centre.GetSymbol() in _HALOGEN_ROOT and free == 1 and set(ligands) == {'oxo'} and len(ligands) in _HALOGEN_ACID_GROUP:
         candidates.append(_HALOGEN_ACID_GROUP[len(ligands)].format(x=_HALOGEN_ROOT[centre.GetSymbol()]) + parent)
     if centre.GetSymbol() == 'P' and ligands == ['oxo'] and free == 3:
         candidates.append(f"phosphoryl{_COMPLEX_MULTIPLIER[free]}({parent})")
-    # the λ drawing of the centre; the first cited ligand has no enclosing marks,:7272)
+    # the λ drawing of the centre; the first cited ligand has no enclosing marks
     prefix = f"{block}{'-' if block and lam else ''}{lam}{group}"
     if free == 1:
         candidates.append(f"({prefix}){parent}" if (block or lam) else f"{prefix}{parent}")
@@ -218,7 +218,7 @@ def carbon_group_azanide(mol, style: str = 'pin') -> str:
     """'<group>azanide' for the only ion of ``mol``: a primary amine anion R-[NH-] whose carbon group R has no amine
     name for the suffix seam to ionise ('cyanoazanide' for ``N#C[NH-]``, the cyanamide anion, whose neutral is the amide
     'cyanamide'). (the Blue Book): the anionic centre of a characteristic group that is no amine "named on
-    the basis of the corresponding anionic parent hydrides", 'acetylazanide (PIN)' (:41079). It is asked after the router
+    the basis of the corresponding anionic parent hydrides", 'acetylazanide (PIN)'. It is asked after the router
     and its amine anion emitters declined, so the amine anion that has its own name keeps it; the name is no PIN
     (``_azanide_of_substituent``). '' on any decline."""
     if mol is None or len(Chem.GetMolFrags(mol)) != 1:

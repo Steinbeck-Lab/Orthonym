@@ -1,9 +1,9 @@
 """A labelled molecule named on an unlabelled name that is below the PIN is below the PIN too.
 
- (the Blue Book, "The name of an isotopically substituted compound is formed by adding or inserting the
-nuclide symbol(s) enclosed in parentheses... before the part of the compound that is isotopically substituted"): the
+(the Blue Book, "The name of an isotopically substituted compound is formed by adding or inserting the
+nuclide symbol(s) enclosed in parentheses ... before the part of the compound that is isotopically substituted"): the
 name of the labelled compound is the name of the unlabelled one with the descriptor. A flavanone beside a flavone is not
-the PIN parent,:21033, more multiple bonds), and its label-only record does not survive the descriptor
+the PIN parent (more multiple bonds), and its label-only record does not survive the descriptor
 ('...-2,3-dihydro(3,3-2H2)-4H-1-benzopyran-4-one'); rules.isotope_memos.carry_skeleton_labels records the labelled
 name from the skeleton names the decorator built.
 """

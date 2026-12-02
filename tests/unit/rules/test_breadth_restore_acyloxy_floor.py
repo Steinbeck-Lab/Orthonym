@@ -4,7 +4,7 @@
 O-attached ester branch through the shared acid engine ('acetyloxy') instead of
 a replacement chain ending on O. For an acyl side that carries its own free
 -COOH the engine named the isolated POLYACID ('butanedioic acid') and the
-'-oyl' conversion gave the divalent acyl 'butanedioyloxy',
+'-oyl' conversion gave the divalent acyl 'butanedioyloxy' (
 the Blue Book: '-oyl' removes the -OH of EACH carboxy group). The floor
 name failed the full-InChIKey round trip and, the floor being the last rung,
 steroid and spiro hydrogen-succinate / -glutarate esters that best-effort named
@@ -13,11 +13,11 @@ succinate).
 
 Fixed at the leaf and behind it:
   * the leaf names the monovalent acyl of the ester site with the other carboxy
-    groups as 'carboxy' prefixes, '(3-carboxypropanoyl)oxy'
+    groups as 'carboxy' prefixes, '(3-carboxypropanoyl)oxy' (
     method (1), 'ammonium 3-carboxypropanoate (PIN)', the Blue Book), or
     declines (stereo in the acyl, an engine name that puts the '-oate' on
     another carboxy group, no name) so the generic spelling stays;
-  * a '-carboxylic acid' acyl is '-carbonyl',:30624), not the
+  * a '-carboxylic acid' acyl is '-carbonyl', not the
     OPSIN-unparseable '-carboxylyl';
   * t4_coverage keeps a leaf-bearing floor name only when it round-trips and
     otherwise offers the floor rebuilt without the leaf, so any other leaf
@@ -51,7 +51,7 @@ LANOSTERYL_H_SUCCINATE = (
 CHOLENIC_ACID_H_SUCCINATE = (
     "C[C@H](CCC(=O)O)[C@H]1CC[C@H]2[C@@H]3CC=C4C[C@@H](OC(=O)CCC(=O)O)"
     "CC[C@]4(C)[C@H]3CC[C@]12C")
-#... with a 3-hydroxy-3-methylglutarate whose C-3 is a stereocentre only in
+# ... with a 3-hydroxy-3-methylglutarate whose C-3 is a stereocentre only in
 # the ester (the leaf declines; the floor's own stereo layer cites (4S)).
 CHOLESTERYL_HMG = (
     "CC(C)CCC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3CC=C4C[C@@H](OC(=O)C[C@@](C)(O)CC(=O)O)"
@@ -64,7 +64,7 @@ SPIRO_H_SUCCINATE = (
     "O=C(O)CCC(=O)O[C@@H]1CCO[C@]2(C1)CC[C@@H](OC(C)=O)C1=CC(=O)CCC12")
 
 # The tetracyclo locants follow the lowest secondary-bridge superscripts,
-# 'tetracyclo[8.7.0.0^2,7.0^11,15]', the Blue Book), so the
+# 'tetracyclo[8.7.0.0^2,7.0^11,15]' (the Blue Book), so the
 # ester oxygen of the steroid 3-position is locant 5.
 CARBOXY_ACYL_WITNESSES = [
     (SPIRO_H_SUCCINATE, "4'-[(3-carboxypropanoyl)oxy]"),
@@ -73,10 +73,10 @@ CARBOXY_ACYL_WITNESSES = [
 # Changed asserted value (DT4 F2, internal notes): these three were witnesses above
 # ('5-[(3-carboxypropanoyl)oxy]' on a von Baeyer ring parent). Parent selection made every steroid
 # ring system the parent; it follows now (the Blue Book), and the free acid is the
-# principal characteristic group. ``### **** Partial esters of polybasic acids and their
-# salts`` (:31935): method (1), "substitutively on the basis of the anion, the free acid group(s) and
+# principal characteristic group. ``### Partial esters of polybasic acids and their
+# salts``: method (1), "substitutively on the basis of the anion, the free acid group(s) and
 # the ester group(s) being cited as prefixes", "generates preferred IUPAC names"
-# ('5-butoxy-2-methyl-5-oxopentanoic acid (PIN)'). The ester is the '-yloxy... oxo' prefix of the acid.
+# ('5-butoxy-2-methyl-5-oxopentanoic acid (PIN)'). The ester is the '-yloxy ... oxo' prefix of the acid.
 HALF_ESTER_ACID_NAMES = [
     (CHOLESTERYL_H_SUCCINATE, "}oxy)-4-oxobutanoic acid"),
     (CHOLESTANYL_H_GLUTARATE, "}oxy)-5-oxopentanoic acid"),
@@ -114,7 +114,7 @@ def test_a_steroid_half_ester_is_named_on_the_acid(smiles, tail):
 def test_stereo_bearing_acyl_half_ester_is_named_on_the_acid(smiles):
     """Changed asserted value (DT4 F2): the floor's spelling ('(4S)-4,6-dihydroxy-4-methyl-2-oxo-
     1,7-dioxahept-6-en-1-yl' on the ring parent) is no longer reached; the acid is the parent
-    , method (1), see HALF_ESTER_ACID_NAMES) and its C-3 carries the stereo."""
+    (method (1), see HALF_ESTER_ACID_NAMES) and its C-3 carries the stereo."""
     name = _shipped(smiles)
     assert name.startswith("(3S)-") and name.endswith("pentanoic acid"), name
     assert "3-hydroxy-3-methyl" in name and "oxo" in name and "pentanedioyl" not in name, name
@@ -124,7 +124,7 @@ def test_stereo_bearing_acyl_half_ester_is_named_on_the_acid(smiles):
 # --- the shared acyloxy helper, opt-in used by the floor --------------------
 
 def _site(smiles):
-    """(mol, carbonyl_idx, ester_o_idx) from atom maps:2 (carbonyl C),:1 (ester O)."""
+    """(mol, carbonyl_idx, ester_o_idx) from atom maps :2 (carbonyl C), :1 (ester O)."""
     mol = Chem.MolFromSmiles(smiles)
     o = next(a.GetIdx() for a in mol.GetAtoms() if a.GetAtomMapNum() == 1)
     c = next(a.GetIdx() for a in mol.GetAtoms() if a.GetAtomMapNum() == 2)
@@ -140,12 +140,12 @@ def _site(smiles):
     ("c1ccccc1[O:1][C:2](=O)c1ccc(CC(=O)O)cc1", "[4-(carboxymethyl)benzoyl]oxy"),
     # 'oxalooxy (preferred prefix)' (the Blue Book)
     ("c1ccccc1[O:1][C:2](=O)C(=O)O", "oxalooxy"),
-    # 'cyclohexanecarbonyl (preferred prefix)' (:30628)
+    # 'cyclohexanecarbonyl (preferred prefix)'
     ("c1ccccc1[O:1][C:2](=O)C1CCCCC1", "(cyclohexanecarbonyl)oxy"),
     # these two declined while the engine named the anion of the site with the charge
     # on another carboxy group ('4-(carboxymethyl)benzoate') or by a retained anion
     # name ('dihydrocitrate'); the protonation branch names the anion of the mapped
-    # site itself, so the acyl of that site is derived, acyl groups from
+    # site itself, so the acyl of that site is derived (acyl groups from
     # the acid of the site; the ester reads back below)
     ("c1ccccc1[O:1][C:2](=O)Cc1ccc(C(=O)O)cc1", "[(4-carboxyphenyl)acetyl]oxy"),
     ("c1ccccc1[O:1][C:2](=O)CC(O)(CC(=O)O)C(=O)O", "(3,4-dicarboxy-3-hydroxybutanoyl)oxy"),
@@ -223,7 +223,7 @@ def test_verify_before_commit_rung_retries_the_floor_without_the_leaf(monkeypatc
 def test_a_steroid_acid_half_ester_takes_the_fusion_prefix_at_both_tiers():
     """Changed asserted value (DT4 F2b): the cholenic acid row was a floor witness above
     ('5-[(3-carboxypropanoyl)oxy]' on the von Baeyer form). The ring system with its own prefixes is
-    now the fusion '-yl' prefix of the acid chain, the Blue Book;,:44643),
+    now the fusion '-yl' prefix of the acid chain (the Blue Book),
     the same name and label at the PIN tier and at best-effort."""
     from orthonym import Orthonym
     from orthonym.jvm_budget import jvm_slots

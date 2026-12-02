@@ -1,7 +1,7 @@
 """Tests for anhydride naming (19-02).
 
 Tests functional class naming for anhydrides following IUPAC conventions:
-- Symmetric acyclic: acetic anhydride (retained acid name, PIN per
+- Symmetric acyclic: acetic anhydride (retained acid name, PIN per)
 - Mixed/asymmetric: acetic propanoic anhydride (alphabetical)
 - Cyclic (from diacids): butanedioic anhydride
 - Consumed-atom filtering: anhydride atoms removed from ester FG detection
@@ -18,7 +18,7 @@ class TestSymmetricAnhydrides:
         assert result == "propanoic anhydride"
 
     def test_methanoic_anhydride(self):
-        """Formic anhydride - C1 symmetric (retained acid PIN."""
+        """Formic anhydride - C1 symmetric (retained acid PIN)."""
         result = name_compound("O=COC=O")
         assert result == "formic anhydride"
 
@@ -41,45 +41,45 @@ class TestThioSelenoAcylAnhydrides:
     """D: acyclic thio-/seleno-ACYL anhydrides R-C(=X)-Y-C(=X)-R'.
 
     The acyl chalcogen (=O/=S/=Se) fixes each acid component's affix
-    ('...thioic'/'...selenoic';; components are cited in
+    ('...thioic'/'...selenoic'); components are cited in
     ALPHABETICAL order; the BRIDGE chalcogen (O/S/Se/Te) fixes the
-    class word ('anhydride'/'thioanhydride'/'selenoanhydride';.
+    class word ('anhydride'/'thioanhydride'/'selenoanhydride').
     All names OPSIN-round-trip to the input structure.
     """
 
     def test_propanethioic_anhydride(self):
-        """ symmetric thioacyl, O bridge: C(=S)-O-C(=S)."""
+        """symmetric thioacyl, O bridge: C(=S)-O-C(=S)."""
         result = name_compound("CCC(=S)OC(=S)CC")
         assert result == "propanethioic anhydride"
 
     def test_benzenecarbothioic_anhydride(self):
-        """ symmetric ring thioacyl (benzoyl =S), O bridge."""
+        """symmetric ring thioacyl (benzoyl =S), O bridge."""
         result = name_compound("c1ccccc1C(=S)OC(=S)c1ccccc1")
         assert result == "benzenecarbothioic anhydride"
 
     def test_ethanethioic_propanoic_anhydride(self):
-        """ mixed acyl (=S + =O), O bridge -> 'anhydride';
+        """mixed acyl (=S + =O), O bridge -> 'anhydride';
         alphabetical order 'ethanethioic' < 'propanoic'."""
         result = name_compound("CC(=S)OC(=O)CC")
         assert result == "ethanethioic propanoic anhydride"
 
     def test_ethanethioic_propanethioic_anhydride(self):
-        """ both acyls =S, O bridge -> 'anhydride'."""
+        """both acyls =S, O bridge -> 'anhydride'."""
         result = name_compound("CC(=S)OC(=S)CC")
         assert result == "ethanethioic propanethioic anhydride"
 
     def test_ethanethioic_propanethioic_thioanhydride(self):
-        """ both acyls =S, S bridge -> 'thioanhydride'."""
+        """both acyls =S, S bridge -> 'thioanhydride'."""
         result = name_compound("CC(=S)SC(=S)CC")
         assert result == "ethanethioic propanethioic thioanhydride"
 
     def test_ethanethioic_propanoic_thioanhydride(self):
-        """ mixed acyl (=S + =O), S bridge -> 'thioanhydride'."""
+        """mixed acyl (=S + =O), S bridge -> 'thioanhydride'."""
         result = name_compound("CC(=S)SC(=O)CC")
         assert result == "ethanethioic propanoic thioanhydride"
 
     def test_acetic_propanethioic_selenoanhydride(self):
-        """ Se bridge -> 'selenoanhydride'; the =O acetic component
+        """Se bridge -> 'selenoanhydride'; the =O acetic component
         keeps its retained name, the =S propanethioic its thioic affix."""
         result = name_compound("CC(=O)[Se]C(=S)CC")
         assert result == "acetic propanethioic selenoanhydride"
@@ -90,7 +90,7 @@ class TestCyclicAnhydrides:
 
     def test_butanedioic_anhydride(self):
         """Succinic anhydride - 5-membered ring. D-FOLLOWON item 6: PIN is the
-        heterocyclic-pseudoketone dione method 1), not the non-PIN
+        heterocyclic-pseudoketone dione (method 1), not the non-PIN
         functional-class 'butanedioic anhydride'."""
         result = name_compound("O=C1CCC(=O)O1")
         assert result == "oxolane-2,5-dione"

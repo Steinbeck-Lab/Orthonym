@@ -3,13 +3,13 @@
 shared rule ``ring_hydrogen``), at both tiers.
 
 The rules: (the Blue Book) "the indicated hydrogen atoms are placed at
-peripheral atoms that will accommodate these principal characteristic groups";
-(:24794) the others "to the lowest nonfusion peripheral atom"; (:24689) 'added
-indicated hydrogen' for a group no indicated hydrogen accommodates; (:16880) hydro
-prefixes "precede" the indicated hydrogen; (:25036-25044) indicated
+peripheral atoms that will accommodate these principal characteristic groups"
+the others "to the lowest nonfusion peripheral atom"; 'added
+indicated hydrogen' for a group no indicated hydrogen accommodates; hydro
+prefixes "precede" the indicated hydrogen; indicated
 hydrogen (c) before the suffix (d) for low locants. Printed: '2H,7H-pyrano[2,3-b]pyran-2,7-
-dione (PIN)' (:24782). The bare spellings ('pyrido[1,2-b]pyridazin-6-one') are the general
-names of (:14607) and (:28414, '4H-pyran-4-one (PIN) pyran-4-one').
+dione (PIN)'. The bare spellings ('pyrido[1,2-b]pyridazin-6-one') are the general
+names of and ('4H-pyran-4-one (PIN) pyran-4-one').
 Every expected name reads back to the input's full InChIKey with OPSIN 2.9.0; so do the
 old spellings, which is why only the rule decides between them."""
 import pytest
@@ -27,7 +27,7 @@ FUSED = [
     ("C1=CC2=C(C=CC(=O)C=C2)N=C1", "7H-cyclohepta[b]pyridin-7-one"),
     ("COc1cc(=O)oc2c1CO[C@@](C)(OC)[C@@]2(C)Br",
      "(7R,8S)-8-bromo-4,7-dimethoxy-7,8-dimethyl-7,8-dihydro-2H,5H-pyrano[4,3-b]pyran-2-one"),
-    ("O=c1ccc2ccc(=O)oc2o1", "2H,7H-pyrano[2,3-b]pyran-2,7-dione"),            #:24782
+    ("O=c1ccc2ccc(=O)oc2o1", "2H,7H-pyrano[2,3-b]pyran-2,7-dione"),            #
     ("O=c1ccoc2c1CC=CO2", "4H,5H-pyrano[2,3-b]pyran-4-one"),
     ("O=C1OCc2cocc21", "1H,3H-furo[3,4-c]furan-1-one"),
     ("O=c1[nH]cnc2sccc12", "thieno[2,3-d]pyrimidin-4(3H)-one"),

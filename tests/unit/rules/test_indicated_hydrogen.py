@@ -33,7 +33,7 @@ class TestNewFusedHeterocycleEntries:
             f"Dibenzofuran ({can}) should be in FUSED_HETEROCYCLE_DATA"
         )
         entry = FUSED_HETEROCYCLE_DATA[can]
-        # PIN carries the fusion descriptor (,.
+        # PIN carries the fusion descriptor ().
         assert entry["name"] == "dibenzo[b,d]furan"
 
     @pytest.mark.unit
@@ -45,7 +45,7 @@ class TestNewFusedHeterocycleEntries:
             f"Dibenzothiophene ({can}) should be in FUSED_HETEROCYCLE_DATA"
         )
         entry = FUSED_HETEROCYCLE_DATA[can]
-        # PIN carries the fusion descriptor (,.
+        # PIN carries the fusion descriptor ().
         assert entry["name"] == "dibenzo[b,d]thiophene"
 
     @pytest.mark.unit
@@ -170,7 +170,7 @@ class TestGroup14HeteroleIndicatedH:
     """Group-14 (Si/Ge/Sn) mancude heteroles keep their indicated hydrogen even
     when every ring-position H is displaced by substitution.
 
-     "Silole, germole,... rings" (``the Blue Book``):
+    "Silole, germole, ... rings" (the Blue Book):
     ``1,1-dibutyl-1H-germole (PIN) (note the indicated hydrogen atom)``. The
     indicated hydrogen is a property of the mancude PARENT (which ring atom is
     the saturated skeletal position), not of the substituted molecule, so a
@@ -205,15 +205,15 @@ class TestSubstitutedMancudeIndicatedH:
     displaced the H at the sole saturated skeletal position -- for EVERY
     element that holds that position, not just Group-14 (Si/Ge/Sn).
 
-     (``the Blue Book``): after the maximum number of
+    (the Blue Book): after the maximum number of
     noncumulative double bonds is assigned, "any ring atom with a bonding
     number of three or higher connected to adjacent ring atoms by single bonds
-    only" is the indicated-hydrogen position. In ``1,3,2-oxathiaborepine`` the
+    only" is the indicated-hydrogen position.  In ``1,3,2-oxathiaborepine`` the
     boron (bonding number 3) sits between the divalent ring O and S -- both
-    single-bond-only neighbours -- so it is that position. The bare parent
+    single-bond-only neighbours -- so it is that position.  The bare parent
     ``B1OC=CC=CS1`` already names as ``2H-1,3,2-oxathiaborepine`` via the
     H-bearing path; when the boron's H is replaced by a substituent the ``2H``
-    must still be cited: a substituent stands in the indicated
+    must still be cited (a substituent stands in the indicated
     hydrogen's place, it does not remove it).
     """
 

@@ -6,13 +6,13 @@ opens with a mark as already enclosed; the nitrogen-group builder of the benzene
 inner marks with it alone. The shared decision is ``enclose_if_compound``, the union of
 ``needs_brackets``, ``is_complex_substituent`` and an inner enclosing mark.
 
- (the Blue Book, under DEFINITIONS): "A compound substituent group consists of a
+(the Blue Book, under DEFINITIONS): "A compound substituent group consists of a
 simple substituent group (the parent substituent group) to which is attached one or more simple
-substituent groups". (:7232): parentheses "around compound... prefixes";
-(:7416): "Brackets enclose substituent prefixes in which parentheses have already been used",
-'4-[(hydroxyselanyl)methyl]benzoic acid (PIN)' (:7420); (:7436): "Braces are used to enclose
+substituent groups".: parentheses "around compound ... prefixes"
+: "Brackets enclose substituent prefixes in which parentheses have already been used",
+'4-[(hydroxyselanyl)methyl]benzoic acid (PIN)';: "Braces are used to enclose
 substituent prefixes in which brackets and parentheses have already been used",
-'4-{[(4-chlorophenyl)methylidene]amino}aniline (PIN)' (:26529).
+'4-{[(4-chlorophenyl)methylidene]amino}aniline (PIN)'.
 """
 import pytest
 

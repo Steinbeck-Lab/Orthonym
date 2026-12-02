@@ -1,17 +1,17 @@
 """Wave2 Tier 6 — fail-closed conversions + splice fixes for exotic classes.
 
-6a Spiro ring-unsaturation splice / + tri+ polyspiro
-    fail-closed /.2.3) + propene/propyne locant elision
-    (d)).
-6b Substituent-mode hydro emitter for heteromonocyclic mancude substituents
-     + the saturated-stem (oxanyl) wrong-constitution guard.
-6c Acyl pseudohalides functional-class PINs), mixed
+6a Spiro ring-unsaturation splice (/) + tri+ polyspiro
+    fail-closed + propene/propyne locant elision
+    .
+6b  Substituent-mode hydro emitter for heteromonocyclic mancude substituents
+    + the saturated-stem (oxanyl) wrong-constitution guard.
+6c Acyl pseudohalides (functional-class PINs), mixed
     divalent-chalcogen bridge, phane production.
 
 Every positive expectation below was OPSIN-round-trip verified at build time
 (phane names, which OPSIN cannot parse, by molecular-formula conservation).
- (item 2, 2026-09-04): tri+ polyspiro, the S-attached chalcogen bridge and
- phane production are now BUILT (capability gains) — see
+(item 2, 2026-09-04): tri+ polyspiro, the S-attached chalcogen bridge and
+phane production are now BUILT (capability gains) — see
 internal notes
 """
 import pytest
@@ -77,7 +77,7 @@ def test_tri_plus_polyspiro_now_named(smiles, expected):
 
 
 # ---------------------------------------------------------------------------
-# 6a — propene/propyne bond-locant elision (d))
+# 6a — propene/propyne bond-locant elision
 # ---------------------------------------------------------------------------
 
 @pytest.mark.unit
@@ -175,12 +175,12 @@ def test_het_attach_on_heteroatom_declines():
     ("CC(=O)C#N", "acetyl cyanide"),
     ("O=C(C#N)c1ccccc1", "benzoyl cyanide"),
     ("CC(C)C(=O)N=[N+]=[N-]", "2-methylpropanoyl azide"),
-    # -3, the Blue Book '3-chloropropanoyl cyanide (PIN)'): a
+    # -3 (the Blue Book '3-chloropropanoyl cyanide (PIN)'): a
     # substituent on the acyl chain must number from the carbonyl C = 1
     #. The nitrile carbon inflated the locant before this fix
     # ('4-chloro...', which OPSIN rejected -> abstain).
     ("ClCCC(=O)C#N", "3-chloropropanoyl cyanide"),
-    # -3 /, the Blue Book): a diacyl
+    # -3 (/ the Blue Book): a diacyl
     # DIpseudohalide -> 'oxalyl dicyanide' (was dropped to 'acetyl cyanide').
     ("N#CC(=O)C(=O)C#N", "oxalyl dicyanide"),
 ])
@@ -190,7 +190,7 @@ def test_acyl_pseudohalides(smiles, expected):
 
 @pytest.mark.unit
 @pytest.mark.parametrize("smiles,expected", [
-    # -3, the Blue Book 'CH3-SO2-CN methanesulfonyl cyanide
+    # -3 (the Blue Book 'CH3-SO2-CN methanesulfonyl cyanide
     # (PIN)'): the cyanide of a sulfonic acid, functional-class naming. Was the
     # RT-correct-but-non-PIN '(methanesulfonyl)methanenitrile'.
     ("CS(=O)(=O)C#N", "methanesulfonyl cyanide"),
@@ -215,7 +215,7 @@ def test_sulfonyl_cyanide(smiles, expected):
     ("CCN=C=O", "isocyanatoethane"),
     ("CCC#N", "propanenitrile"),
     # -3: sulfonyl cyanide is now the functional-class PIN
-    # 'methanesulfonyl cyanide', the Blue Book), not the prior
+    # 'methanesulfonyl cyanide' (the Blue Book), not the prior
     # RT-correct-but-non-PIN '(methanesulfonyl)methanenitrile'. Asserted in
     # test_sulfonyl_cyanide above; the acyl-pseudohalide ([CX3] anchor) path
     # still does NOT claim it (a separate sulfonyl_cyanide FG does).
@@ -226,7 +226,7 @@ def test_pseudohalide_protections(smiles, expected):
 
 @pytest.mark.unit
 def test_carbonyl_dicyanide_retained_pin(opsin_gate):
-    """ (Wave-2 completion C): functional-class IS the PIN for
+    """(Wave-2 completion C): functional-class IS the PIN for
     carbonic-acid nitriles -- retained exact-SMILES row, OPSIN-RT verified."""
     assert name_compound("O=C(C#N)C#N") == "carbonyl dicyanide"
 
@@ -237,9 +237,9 @@ def test_carbonyl_dicyanide_retained_pin(opsin_gate):
 
 @pytest.mark.unit
 @pytest.mark.parametrize("smiles,expected", [
-    # /: the compound '(methylsulfanyl)oxy' prefix already
+    # / the compound '(methylsulfanyl)oxy' prefix already
     # carries parentheses, so its citation mark escalates to brackets even when
-    # the single-substituent locant '1' is omitted -- BB 27914
+    # the single-substituent locant '1' is omitted -- the Blue Book
     # '[(methylsulfanyl)oxy]ethane (PIN)'. The bare '(methylsulfanyl)oxyethane'
     # was a dropped-outer-bracket defect on the unlocanted citation path.
     ("CCOSC", "[(methylsulfanyl)oxy]ethane"),
@@ -299,9 +299,9 @@ def test_phane_production_now_named(smiles, expected):
 
 
 # Suite fix j4 (TRIAGE g3 C10a / g6 C20): two benzene rings ortho-fused to a
-# 10-membered alicyclic ring. (1) (the Blue Book): a cyclophane
+# 10-membered alicyclic ring. (the Blue Book): a cyclophane
 # for a PIN needs a mancude ring "attached to adjacent atoms or chains at
-# nonadjacent ring positions"; (:23835-23841): "Mancude systems
+# nonadjacent ring positions";: "Mancude systems
 # attached to adjacent atoms of an alicyclic ring are either fused systems or
 # bridged fused systems [...] A cyclophane name is not allowed."
 _ORTHO_PHANE_LIKE = [
@@ -350,7 +350,7 @@ def test_phane_composer_machinery_intact():
     ("C=C1C=CC=N1", "2H-pyrrol-2-ylidene"),
     # a hydro prefix is cited as in the '-yl' form
     ("C=C1CCC=CO1", "3,4-dihydro-2H-pyran-2-ylidene"),
-    # the ylidene atom is a hydro position (added hydrogen,: not built
+    # the ylidene atom is a hydro position (added hydrogen): not built
     ("C=C1C=CC=NC1", None),
     # a single parent bond is the '-yl' mode's and stays so
     ("CC1OC=CCC1", None),

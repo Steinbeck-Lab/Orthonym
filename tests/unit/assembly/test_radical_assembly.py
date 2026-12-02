@@ -1,12 +1,12 @@
 """Assemblies of identical parent radicals: radical centres in separate identical parts of one molecule.
 
 The radical floor names several monovalent centres as the free valences of ONE parent, a ring system or an acyclic
-chain that holds them all "CHOICE OF PARENT RADICAL", the Blue Book). A molecule whose centres sit in
-different parts of the structure has no such parent. ``## **** ASSEMBLIES OF PARENT RADICALS``
+chain that holds them all ("CHOICE OF PARENT RADICAL", the Blue Book). A molecule whose centres sit in
+different parts of the structure has no such parent. ``## ASSEMBLIES OF PARENT RADICALS``
 (the Blue Book): "Polyradicals with radical centers identically derived from the same parent hydride or the
-same characteristic group (except for polyacyl or polyamide radicals described in and, respectively)
+same characteristic group (except for polyacyl or polyamide radicals described in and respectively)
 but located in different parts of the structure are named, if possible, according to the principles for nomenclature of
-assemblies of identical units linked by multivalent substituents (see." The book's examples are
+assemblies of identical units linked by multivalent substituents." The book's examples are
 '(naphthalene-2,6-diyl)bis(disulfanyl) (PIN)', '(2,4-dimethylpentane-2,4-diyl)bis(oxyl) (PIN)' and
 '(cyclobutane-1,3-diyl)bis(peroxyl) (PIN)'; the producers of the PIN paths name the ones they can, and
 ``assembly/radical_assembly.py`` is an offer of the radical last resort (``assembly/radical_offer.py``) for the rest:
@@ -37,7 +37,7 @@ def _assert_named(smiles, expected):
 
 ROWS = [
     # the radical of the part, the bond to the linker closed by a hydrogen on the atom of the centre; the linker is spelled by
-    # the book's name of its ring 'benzene', 'imidazole' with its indicated hydrogen, 'thiophene')
+    # the book's name of its ring ('benzene', 'imidazole' with its indicated hydrogen, 'thiophene')
     ("C1C(=NC(=N1)[O])[O]", "(4H-imidazole-2,5-diyl)bis(oxyl)"),
     ("C[Si](C)c1ccccc1[Si](C)C", "(benzene-1,2-diyl)bis(dimethylsilyl)"),
     ("CC1=CC(=C(C=C1C)[NH])[NH]", "(4,5-dimethylbenzene-1,2-diyl)bis(azanyl)"),
@@ -50,7 +50,7 @@ ROWS = [
      "[1,5-dioxopentane-1,5-diylbis(oxy)]bis[(2,2,6,6-tetramethylpiperidine-4,1-diyl)oxyl]"),
     ("[CH2]C1=CC=C(C=C1)CCCC2=CC=C(C=C2)[CH2]", "(propane-1,3-diyl)bis[(benzene-4,1-diyl)methyl]"),
     # units bonded to the linker through one-atom divalent groups, which the linker cites after its host, without enclosing
-    # marks of their own ('benzene-1,4-diylbis(oxy)',
+    # marks of their own ('benzene-1,4-diylbis(oxy)')
     ("C[Si](C)OC1=CC=C(C=C1)O[Si](C)C", "[benzene-1,4-diylbis(oxy)]bis(dimethylsilyl)"),
     ("C[Si](C)CC1CCC(CC1)C[Si](C)C", "[cyclohexane-1,4-diylbis(methylene)]bis(dimethylsilyl)"),
     # the mechanical spelling of a group of the unit (the retry of the floor) leaves the linker in the book's name of its ring
@@ -172,7 +172,7 @@ def test_the_radical_of_a_two_atom_parent_hydride_is_the_peroxyl_of_the_book():
     ("silyl", 3, ["tris(silyl)"]),                    # 'trisilyl' would read as Si-Si-Si
     ("phosphanyl", 2, ["bis(phosphanyl)"]),
     ("disulfanyl", 2, ["bis(disulfanyl)"]),           # HSS, the book's example
-    ("methyl", 2, ["dimethyl", "bis(methyl)"]),       # '(cyclopropane-1,2-diyl)dimethyl (PIN)',
+    ("methyl", 2, ["dimethyl", "bis(methyl)"]),       # '(cyclopropane-1,2-diyl)dimethyl (PIN)'
     ("dimethylsilyl", 2, ["bis(dimethylsilyl)"]),
 ])
 def test_a_parent_hydride_radical_takes_bis_and_never_di(unit, count, expected):

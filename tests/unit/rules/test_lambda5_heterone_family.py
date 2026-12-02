@@ -1,6 +1,6 @@
 """The λ⁵-heterone family — what is BUILT, enumerated against the Blue Book.
 
- residue Task R. The residue item recorded "λ⁵-heterones unnameable".
+residue Task R. The residue item recorded "λ⁵-heterones unnameable".
 **The premise is stale.** Enumerating the class against every worked (PIN)
 example the Blue Book prints for it found the mono-oxo heterone family complete
 and byte-exact, including the λ-convention, the enclosing marks for
@@ -18,16 +18,16 @@ selects the stem. Derivation and evidence:
 `internal notes`.
 
 **The MONO-chalcogen half (=S/=Se/=Te) is now built (a phase).** The earlier
-"spelling would have to be invented" premise is stale: ****
-"Substitutive nomenclature, suffix mode" (``:39109``) makes the suffix mode the
+"spelling would have to be invented" premise is stale:
+"Substitutive nomenclature, suffix mode" makes the suffix mode the
 PIN for ``=O, =S, =Se, =Te`` and is ELEMENT-GENERAL — its worked examples span
 both phosphane (``phenylphosphanone``) and arsane (``phenylarsanethione (PIN)``
-``:39141``, ``trimethyl-λ⁵-arsanetellone (PIN)`` ``:39135``), and ````
-``:43057`` extends "these methods" to arsine and stibine "sulfides, etc." So
+``trimethyl-λ⁵-arsanetellone (PIN)``), and
+extends "these methods" to arsine and stibine "sulfides, etc." So
 ``phosphane + thione = phosphanethione`` is DETERMINED, exactly as
 ``arsane + thione = arsanethione`` is printed. OPSIN 2.9.0 round-trips
 ``triphenyl-λ⁵-phosphanethione`` to the input structure (validity). The Se word
-is ``selone`` (``:17533/:29508``; ``:18834`` "not selenone").
+is ``selone`` (``:17533/:29508``; "not selenone").
 
 One member remains deliberately unbuilt, and it is a **spelling** gap, not a
 perception gap:
@@ -42,31 +42,31 @@ rather than through the CLI, because ``conftest`` disables the OPSIN gate
 suite-wide: a whole-pipeline "must stay refused" assertion is gate-dependent and
 would silently measure the gate instead of this guard.
 
-Blue Book, ``the Blue Book Blue Book`` (every pointer re-opened with
+Blue Book, the Blue Book (every pointer re-opened with
 ``sed -n '<N>p'`` at write time):
 
-* ** "Phosphine oxides and chalcogen analogues"** (heading
-  ``:43041``). Methods ``:43045-43047``; the decisive sentence is the one AFTER
-  the list, ``:43049``: *"Method (3) leads to preferred IUPAC names."* — method
-  (3) being ``:43047``: *"substitutively, as heterones, by using the suffix
-  '-one' and λ⁵-phosphane as the parent hydride."* Worked (PIN) example
-  ``:43054``: ``triphenyl-λ⁵-phosphanone``. Closing sentence ``:43057``:
+* "Phosphine oxides and chalcogen analogues"** (heading
+  ). Methods; the decisive sentence is the one AFTER
+  the list,: *"Method (3) leads to preferred IUPAC names."* — method
+  (3) being: *"substitutively, as heterones, by using the suffix
+  '-one' and λ⁵-phosphane as the parent hydride."*  Worked (PIN) example
+  : ``triphenyl-λ⁵-phosphanone``. Closing sentence:
   *"These methods are also applied to arsine and stibine oxides, sulfides,
   etc."*
-* ** "Heterones"** (heading, above ``:28287``) — ``:28289``
-  ``methylsilanone (PIN)``, ``:28291`` ``phenylphosphanone (PIN)``.
-* ** "HETERONES"** (heading, above ``:25983``).
-* Definition, ``:1844``: *"**Heterone.** A compound having an oxygen atom
+* "Heterones"** (heading, above) —
+  ``methylsilanone (PIN)````phenylphosphanone (PIN)``.
+* "HETERONES"** (heading, above).
+* Definition,: *"**Heterone.** A compound having an oxygen atom
   doubly bonded to a heteroatom, for example methylsilanone."*
-* ** "HETERONES"** body, ``:25977``: *"Compounds containing the –PO,
-  –PO2, –AsO or –AsO2 are called heterones (see,. In the
+* "HETERONES"** body,: *"Compounds containing the –PO,
+  –PO2, –AsO or –AsO2 are called heterones. In the
   presence of a more senior characteristic group they are described by the
   compound prefixes oxophosphanyl, dioxo-λ⁵-phosphanyl, oxoarsanyl, and
   dioxo-λ⁵-arsanyl."* — four groups, four prefixes, 1:1. This is the sentence
   that makes the dione a member of the same class as the mono-oxo heterone, and
   that puts ``–AsO2`` in it alongside ``–PO2``.
-* ** "Heterones"** body, ``:28281``: *"Heterones are compounds having
-  an oxygen atom formally doubly bonded to a heteroatom... They are named in
+* "Heterones"** body,: *"Heterones are compounds having
+  an oxygen atom formally doubly bonded to a heteroatom ... They are named in
   the same way as ketones except when expressed as compulsory prefixes"* — the
   clause that supplies the multiplied ``-dione`` suffix.
 """
@@ -293,12 +293,12 @@ def _norm(name):
 def test_heterone_family_matches_the_blue_book_pin(
     namer, smiles, expected, provenance
 ):
-    """:43049 -- method (3) (substitutive, as a heterone) is the PIN."""
+    """-- method (3) (substitutive, as a heterone) is the PIN."""
     assert _norm(namer.name(smiles)) == expected, provenance
 
 
 def test_lambda_descriptor_tracks_the_hub_bonding_number(namer):
-    """:43047 -- the parent hydride is λ⁵-phosphane only when the
+    """-- the parent hydride is λ⁵-phosphane only when the
     phosphorus actually carries bonding number 5.
 
     The two phosphanones differ ONLY in the hub's bonding number, so this pins
@@ -324,7 +324,7 @@ def test_heterone_stays_fail_closed(smiles, reason):
 
 
 def test_lambda_is_computed_for_the_dione_too(namer):
-    """ -- the λ⁵ on the dione comes from the hub's bonding number
+    """-- the λ⁵ on the dione comes from the hub's bonding number
     (2 oxo double bonds + 1 organyl = 5), not from the suffix.
 
     Paired with ``phenylphosphanone`` (λ³, no descriptor) this shows the same
@@ -335,7 +335,7 @@ def test_lambda_is_computed_for_the_dione_too(namer):
 
 
 def test_the_dione_element_gate_is_the_bluebook_class_not_the_hub_list():
-    """:25977 puts exactly ``-PO``, ``-PO2``, ``-AsO``, ``-AsO2`` in the
+    """puts exactly ``-PO````-PO2````-AsO````-AsO2`` in the
     heterone class, so the DIONE gate is narrower than the mono-oxo hub list:
     Si and Ge take ``-one`` but never ``-dione``.
 
@@ -368,8 +368,8 @@ def test_a_three_oxo_hub_is_outside_the_count_window():
 
 
 def test_p74_2_1_5_heterimine_also_emits(namer):
-    """ "Phosphine imides" (heading:43061),:43069 'Method (3) leads
-    to preferred IUPAC names'; worked (PIN) example:43075.
+    """ "Phosphine imides" (heading), 'Method (3) leads
+    to preferred IUPAC names'; worked (PIN) example.
 
     The =NH/=NR sibling of the heterone, included because Task R's premise
     covered the λ⁵ parent hydride generally. It works, with the P,P,P- and N-
@@ -388,12 +388,12 @@ def test_p74_2_1_5_heterimine_also_emits(namer):
     ids=["C[Sb]=N", "C[Bi]=N"],
 )
 def test_p68_3_3_standard_valence_stiban_bismuthan_imine(namer, smiles, expected):
-    """ (the Blue Book) 'Preferred and preselected names are chosen
+    """(the Blue Book) 'Preferred and preselected names are chosen
     as for P, As, and Sb parents and prefixes' -> the standard-valence heteroimine
     X=NH extends to stibane/bismuthane (a phase).
 
     Only the standard-valence, single-organyl case is owned by ``name_heteroimine``;
-    the λ⁵ multi-organyl imide (``Bi,Bi,Bi-triphenyl-λ5-bismuthanimine``,:39294)
+    the λ⁵ multi-organyl imide (``Bi,Bi,Bi-triphenyl-λ5-bismuthanimine``)
     is owned by ``name_lambda5_phosphanimine`` and is NOT built here (deferred).
     Both names round-trip through OPSIN 2.9.0 to the input structure.
     """

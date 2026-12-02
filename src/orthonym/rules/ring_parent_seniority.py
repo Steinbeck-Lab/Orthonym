@@ -1,10 +1,10 @@
 """Label-only guard: a name with no suffix built on a ring system that loses to another ring system of the molecule.
 
- (the Blue Book): "general criteria for determining ring seniority given below are applied successively
+(the Blue Book): "general criteria for determining ring seniority given below are applied successively
 until there are no alternatives remaining" -- (a) a heterocycle, (b) a nitrogenous one, (c) the senior heteroatom,
-(d) more rings, (e) more ring atoms, (f) more heteroatoms, (g) the greater variety (:19412-19418); applied when "there
-must not be a characteristic group present in the compound",:19422); '2-[(naphthalen-2-yl)methyl]pyridine
-(PIN) (pyridine > naphthalene)' (:19426). So '2-(1H-indol-2-yl)-9H-fluorene' (PIN '2-(9H-fluoren-2-yl)-1H-indole') is a
+(d) more rings, (e) more ring atoms, (f) more heteroatoms, (g) the greater variety; applied when "there
+must not be a characteristic group present in the compound"; '2-[(naphthalen-2-yl)methyl]pyridine
+(PIN) (pyridine > naphthalene)'. So '2-(1H-indol-2-yl)-9H-fluorene' (PIN '2-(9H-fluoren-2-yl)-1H-indole') is a
 correct name that is not the PIN.
 
 The parent ring of the name is read from its parent word (the parent hydride with its hydro and indicated-hydrogen
@@ -22,13 +22,13 @@ from rdkit import Chem
 
 _SUFFIXABLE = Chem.MolFromSmarts('[$([#6]=[O,S,Se,Te]),$([#6;!R]=[#7]),$([OX2H1]),$([SX2H1]),$([NX3;H1,H2;!R]),$([#6]#[NX1])]')
 _NITRO = Chem.MolFromSmarts('[N+](=O)[O-]')
-#: an amine of any degree, a characteristic group cited as a suffix), an amide-type N-sulfonyl or N-phosphoryl
+#: an amine of any degree (a characteristic group cited as a suffix), an amide-type N-sulfonyl or N-phosphoryl
 #: group, an azo group or an acyclic parent-hydride atom decides the parent before ring seniority
 _DECIDED_EARLIER = [Chem.MolFromSmarts(q) for q in (
     '[NX3;!R;!$(N=*);!$(N#*)]', '[#7]-[SX4](=O)=O', '[#7]-[SX3]=O', '[#7]-[PX4]=O', '[#7;!R]=[#7;!R]',
     '[Si,Ge,Sn,Pb,P,As,Sb,Bi,B,Al;!R]')]
-#: (a)-(f) occupy the first 6 places of the ring-system score tuple; criterion (g) is not read (the score
-#: counts N first, the book's sequence for (g) puts N after Te,:19418)
+#: -(f) occupy the first 6 places of the ring-system score tuple; criterion (g) is not read (the score
+#: counts N first, the book's sequence for (g) puts N after Te)
 _GENERAL_CRITERIA = 6
 
 
@@ -77,7 +77,7 @@ def _parent_word(name):
 
 
 def ring_parent_seniority_rows(smiles, name) -> list:
-    """[{'rule': '', 'detail':...}] when the name's parent ring system loses on (a)-(f), else ."""
+    """[{'rule': '', 'detail': ...}] when the name's parent ring system loses on -(f), else []."""
     try:
         word = _parent_word(name)
         if word is None:

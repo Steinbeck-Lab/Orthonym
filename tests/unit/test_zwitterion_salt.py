@@ -2,12 +2,12 @@
 
 CHOKE-01 / CHOKE-02 GUARD 4. Every test cites the governing Blue Book P-rule.
 
-GUARD 4, verbatim): "an anionic center has priority over a cationic
-center in zwitterions... anionic centers... become the parent structure, into
+GUARD 4 (verbatim): "an anionic center has priority over a cationic
+center in zwitterions ... anionic centers ... become the parent structure, into
 which the cationic part is substituted." The cation on a DIFFERENT parent
-, the betaine quaternary ammonium) is demoted to a structured
+(the betaine quaternary ammonium) is demoted to a structured
 (…azaniumyl) substituent prefix; the cation INSIDE the anion's parent hydride
-, a ring N+) is kept on the parent (deferred to the legacy path this
+(a ring N+) is kept on the parent (deferred to the legacy path this
 plan).
 
 OPSIN-FORM NOTE (169.6-04 deviation): the Blue Book PIN for a quaternary
@@ -53,7 +53,7 @@ class TestCationToPrefixProducer:
 
     @release_aminiumyl_only
     def test_trimethyl_quaternary_ammonium(self):
-        """(CH3)3N+- on an anion parent -> N,N-dimethylmethanaminiumyl at the default tier, the Blue Book
+        """(CH3)3N+- on an anion parent -> N,N-dimethylmethanaminiumyl at the default tier (the Blue Book
         '(N,N-dimethylmethanaminiumyl)acetate (PIN)'); a wider tier spells the OPSIN-readable 'trimethylazaniumyl'."""
         assert _cation_prefix("C[N+](C)(C)CC(=O)[O-]") == "N,N-dimethylmethanaminiumyl"
         from orthonym.metrics.provenance import wider_tier_ctx
@@ -66,11 +66,11 @@ class TestCationToPrefixProducer:
     def test_mixed_n_substituents_alphabetized_multiplied(self):
         """N-ethyl-N,N-dimethyl -> ethyldi(methyl)azaniumyl (alphabetical + di-).
 
-         (the Blue Book), mononuclear parent: the first cited
+        (the Blue Book), mononuclear parent: the first cited
         substituent is bare, "The second and further substituents are each
         enclosed with parentheses even for simple substituents", the multiplier
-        outside -- 'ethyldi(methyl)phosphane (PIN)' (:7290),
-        'methyldi(phenyl)phosphaniumyl' inside a PIN (:42468)."""
+        outside -- 'ethyldi(methyl)phosphane (PIN)',
+        'methyldi(phenyl)phosphaniumyl' inside a PIN."""
         assert _cation_prefix("CC[N+](C)(C)CC(=O)[O-]") == "ethyldi(methyl)azaniumyl"
 
     def test_bare_protonated_nitrogen(self):
@@ -109,11 +109,11 @@ class TestZwitterionGuard4:
         The glycine zwitterion is built as well since E-AA (2026-10-31): 'azaniumylacetate'. A primary protonated amine on an anion parent is NO
         LONGER deferred: ``_name_primary_amine_azaniumyl_zwitterion`` builds the ionic name
         -- the carboxylate anion is the parent and each -NH3+ an 'azaniumyl' prefix
-         "Anionic and cationic centers on different parent structures",
-        the Blue Book: "may be named by prefixing the name of the cationic center...
+        ("Anionic and cationic centers on different parent structures",
+        the Blue Book: "may be named by prefixing the name of the cationic center ...
         to the name of the anionic parent structure"; the Blue Book's own amino-acid
         zwitterions, "Ionization of characteristic groups", '(2S)-2-azaniumyl-3-
-        (methylsulfanyl)propanoate':54569 and 'azaniumylacetate glycine zwitterion':54561).
+        (methylsulfanyl)propanoate' and 'azaniumylacetate glycine zwitterion').
         The commit replaced the earlier defer-to-neutral policy on purpose, because the neutral
         name is not the PIN of a zwitterion. The docstring's old fear, a malformed
         '2-(azaniumyl)4-oxo...', did not come true: the name is well formed and OPSIN 2.9.0
@@ -129,8 +129,8 @@ class TestZwitterionGuard4:
         assert name_is_rt_exact(got, "CC(=O)CC([NH3+])C(=O)[O-]")
 
     def test_ylide_amine_oxide_honest_fail(self):
-        """ dipolar / non-N onium cations are out of scope -> '' (honest-
-        fail,). An amine-oxide (N+-O- directly bonded) is an INTERNAL charge
+        """dipolar / non-N onium cations are out of scope -> '' (honest-
+        fail). An amine-oxide (N+-O- directly bonded) is an INTERNAL charge
         , so it is not even a zwitterion -> ''."""
         # Trimethylamine N-oxide: the N+-O- is an internal charge, not a
         # zwitterion -> route_charged sees no ionic site -> ''.
@@ -148,13 +148,13 @@ class TestSaltComposition:
         return name_salt(Chem.MolFromSmiles(smiles), style)
 
     def test_potassium_propanoate(self):
-        """THE worked target. CH3CH2COO- K+ -> potassium propanoate:
+        """THE worked target. CH3CH2COO- K+ -> potassium propanoate (
         cation word + anion, separate words). RT-verified."""
         assert self._salt("CCC(=O)[O-].[K+]") == "potassium propanoate"
 
     def test_two_cations_alphabetical(self):
-        """K+ -OOC-CH2CH2-COO- Na+ -> potassium sodium... (cations ALPHABETICAL:
-        potassium < sodium;."""
+        """K+ -OOC-CH2CH2-COO- Na+ -> potassium sodium ... (cations ALPHABETICAL:
+        potassium < sodium)."""
         name = self._salt("[K+].[O-]C(=O)CCC(=O)[O-].[Na+]")
         assert name.startswith("potassium sodium ")
 

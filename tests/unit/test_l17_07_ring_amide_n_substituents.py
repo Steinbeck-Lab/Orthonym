@@ -1,14 +1,14 @@
 """A ring carboxamide of a heteromonocycle is named with its N-substituents; a multiplied unit with marks is enclosed by the next kind
 (lane/l17 item 7, fix round).
 
- (the Blue Book) puts the principal characteristic group before the seniority of the rings, and
-"Systems composed of rings and chains" (:19336) (1) makes a ring senior to a chain of one class: the Pro amide of a peptide
-is 'pyrrolidine-2-carboxamide', its N-substituents cited with the locant N,:32774) beside the ring prefixes
+(the Blue Book) puts the principal characteristic group before the seniority of the rings, and
+"Systems composed of rings and chains" (1) makes a ring senior to a chain of one class: the Pro amide of a peptide
+is 'pyrrolidine-2-carboxamide', its N-substituents cited with the locant N beside the ring prefixes
 . The lone-monocycle producer of the general engine (``assembly.monocycle_ring_amide``) names them; before it held
 the atoms of the N-substituents out of nowhere and refused, so the molecule was named on its thiazole or with a 'carbamoyl'
 prefix and no amide suffix.
 
- "Nesting of enclosing marks" ({[({})]}): a multiplied unit that holds marks of its own is enclosed by the next
+"Nesting of enclosing marks" ({[({[( )]})]}): a multiplied unit that holds marks of its own is enclosed by the next
 kind, and gives a unit whose name opens with a stereodescriptor 'bis'/'tris' like one that opens with a locant.
 """
 import pytest
@@ -28,8 +28,8 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
      "(2S)-1-acetyl-N-methyl-N-[(2S)-1-(methylamino)-1-oxo-3-phenylpropan-2-yl]pyrrolidine-2-carboxamide"),
 ])
 def test_a_ring_carboxamide_of_a_heteromonocycle_is_named_with_its_n_substituents(smiles, name):
-    """ (the Blue Book): R-CO-NR'R'' cites R' and R'' with the locant N; the pyrrolidine of the Pro
-    amide is the parent (1)). The monocycle producer of the general engine held the N-substituents out of
+    """(the Blue Book): R-CO-NR'R'' cites R' and R'' with the locant N; the pyrrolidine of the Pro
+    amide is the parent. The monocycle producer of the general engine held the N-substituents out of
     nowhere and refused (the molecule was named on its thiazole, or with a 'carbamoyl' prefix and no amide suffix)."""
     row = tier_row(smiles, "best-effort")
     assert row["name"] == name, row
@@ -47,8 +47,8 @@ def test_the_n_methyl_peptide_is_named_on_its_proline_carboxamide():
 
 
 def test_the_ring_that_bears_the_amide_is_the_parent_whatever_the_other_rings_are():
-    """: the benzene ring that carries the carbonyl is the parent of the benzamide, not the thiolane dioxide ring
-    that holds the first atom of an N-substituent (the sulfone ring is the senior ring by."""
+    """the benzene ring that carries the carbonyl is the parent of the benzamide, not the thiolane dioxide ring
+    that holds the first atom of an N-substituent (the sulfone ring is the senior ring by)."""
     smiles = "C1CS(=O)(=O)CC1N(CC2=C(C=CC=C2Cl)F)C(=O)C3=CC=CC=C3Cl"
     row = tier_row(smiles, "best-effort")
     assert row["name"] == "2-chloro-N-[(2-chloro-6-fluorophenyl)methyl]-N-(1,1-dioxothiolan-3-yl)benzene-1-carboxamide", row
@@ -70,7 +70,7 @@ def test_a_senior_fused_ring_keeps_the_choice_of_the_cage_producers():
 
 def test_a_multiplied_unit_with_a_stereodescriptor_front_takes_bis_and_the_next_enclosing_marks():
     """ 'bis'/'tris' for a substituted unit, which a name that opens with its stereodescriptor ('(2S)-3-amino-...')
-    is as much as one that opens with a locant; "Nesting of enclosing marks": the unit holds  and , so it is
+    is as much as one that opens with a locant; "Nesting of enclosing marks": the unit holds ( ) and [ ], so it is
     enclosed in { }."""
     from orthonym.rules.multiplicative import _assemble_multiplicative_name
     unit = "(2S)-3-amino-2-[2-(1H-indol-3-yl)acetamido]-N-phenylpropanamide"
@@ -119,7 +119,7 @@ def test_a_bicyclic_substituent_of_a_piperidine_carboxamide_cites_the_descriptor
     """With the lone-ring guard of ``senior_ring_system`` off (the monocycle producer then takes the piperidine of this
     molecule whatever the other rings are), the name of the bicyclic substituent cited '(1E,5E,7E)': the substituent
     namer asked ``bridged_fused_pin`` first, whose count of chiral centres relabelled the shared molecule. The
-    descriptor is that of the molecule, 'Z': cited at the front of the substituent prefix)."""
+    descriptor is that of the molecule, 'Z' (cited at the front of the substituent prefix)."""
     from orthonym.assembly import monocycle_ring_amide
 
     monkeypatch.setattr(monocycle_ring_amide, "is_lone_ring", lambda mol, system: True)

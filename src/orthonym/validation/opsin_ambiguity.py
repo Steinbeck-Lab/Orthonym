@@ -36,7 +36,7 @@ AMBIGUITY_WARNING = "APPEARS_AMBIGUOUS"
 #: the reason of the ``forced_locant_scope`` of the retry
 FORCED_LOCANT_REASON = "opsin_ambiguity"
 
-#: (:15111) "locants for amplificant atoms are constructed by citing the actual locants of the amplificant
+#: "locants for amplificant atoms are constructed by citing the actual locants of the amplificant
 #: as superscripts to the locant of the superatom": in a phane name a plain number is a skeleton locant. For a plain
 #: locant of 10 or more OPSIN main warns that it could also be a composite locant written without its superscript
 #: ("The locant 12 could refer to an atom of the simplified skeleton or to an atom of an amplificant (superscript locants
@@ -72,23 +72,23 @@ def licensed_ambiguity(name: str, smiles: Optional[str]) -> Optional[str]:
     OPSIN reads it as ambiguous, else None.
 
     * Specific method (the Blue Book): 'propylium (PIN)', 'methylium (PIN)'
-      (:41557). The class is a terminal cation of a saturated unbranched acyclic hydrocarbon,
+      . The class is a terminal cation of a saturated unbranched acyclic hydrocarbon,
       read from ``smiles`` by ``rules.ions.specific_method_cation_name``, the producer's own
       class predicate; the name is the one the rule builds for it. The method names the terminal
       atom by definition, so the name has one position.
-    * DELOCALIZED RADICALS AND IONS (:43540): a heavy nuclide on an atom of a delocalized
+    * DELOCALIZED RADICALS AND IONS: a heavy nuclide on an atom of a delocalized
       group is one species whatever atom carries it, so its descriptor cites no locant
       (``rules.isotopes.heavy_label_on_delocalized_atoms``); only when the warnings OPSIN gives
       are about the position of that isotope.
-    * Pseudoesters (:32074): "When 'E' is an element belonging to Group 16, the
+    * Pseudoesters: "When 'E' is an element belonging to Group 16, the
       pseudoester is named as a pseudoketone", example '[1-(methylperoxy)sulfanyl]butan-1-one
-      (PIN)' (:32078), the locant inside the marks of the prefix. The class is an acyl group on
+      (PIN)', the locant inside the marks of the prefix. The class is an acyl group on
       S, Se or Te with a peroxy chain that ends in an organyl group, read from ``smiles`` by
       ``rules.pseudoketones.pseudoester_book_name``, the producer's own class predicate; the
       name is the one the producer builds for it. The book spells the pseudoketones of
-       (the diacyl analogue) and of with the locant in front of the marks,
+      (the diacyl analogue) and of with the locant in front of the marks,
       and those names are read once, so they are not in this class.
-    * (:43808): a heavy oxygen on the =O of a carboxy group is cited without a locant, the other oxygen
+    * a heavy oxygen on the =O of a carboxy group is cited without a locant, the other oxygen
       by the italic letter, 'CH3-C18O-O2H (O-2H,18O)acetic acid (PIN)' (``rules.isotope_letters.
       heavy_oxygen_on_carboxyl_carbonyl``); only when the warnings are about the position of that isotope."""
     if not name or not smiles:
@@ -184,7 +184,7 @@ def restore_withdrawn(name: str, smiles: Optional[str]) -> str:
         pv.restore_provenance(snapshot)
         if not verified:
             pv.record_gate_outcome(pv.GATE_OUTCOME_FULL_KEY_VERIFIED, candidate)
-        #: a name OPSIN reads as ambiguous is not certified as the preferred name
+        # a name OPSIN reads as ambiguous is not certified as the preferred name
         pv.record_non_pin_fragment(candidate)
         side_put(_KEPT, smiles, candidate)
         logger.info("kept the only name found, which OPSIN reads as ambiguous: %r", candidate[:80])

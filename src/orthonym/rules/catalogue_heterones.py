@@ -2,11 +2,11 @@
 sultam of naphthalene ('2H-2λ6-naphtho[1,8-cd][1,2]oxathiole-2,2-dione', '1λ6-naphtho[1,8-cd][1,2]thiazole-1,1(2H)-
 dione').
 
-``###...`` (the Blue Book): "Sultones and sultines are intramolecular esters of hydroxy
+``### ...`` (the Blue Book): "Sultones and sultines are intramolecular esters of hydroxy
 sulfonic acids and sulfinic acids, respectively, and may be named in three ways: (1) as heterocyclic heterones by
-adding the suffix 'one', 'dione',... to the name of the heterocyclic parent hydride;... Method (1) gives preferred
-IUPAC names", '2H-2λ6-naphtho[1,8-cd][1,2]oxathiole-2,2-dione (PIN)' (:32160); the sultams likewise (:33248),
-'1λ6-naphtho[1,8-cd][1,2]thiazole-1,1(2H)-dione (PIN)' (:33254). (:12452): the lambda symbol follows
+adding the suffix 'one', 'dione', ... to the name of the heterocyclic parent hydride; ... Method (1) gives preferred
+IUPAC names", '2H-2λ6-naphtho[1,8-cd][1,2]oxathiole-2,2-dione (PIN)'; the sultams likewise,
+'1λ6-naphtho[1,8-cd][1,2]thiazole-1,1(2H)-dione (PIN)'.: the lambda symbol follows
 the locant of the atom in the numbering of the fused system, cited at the front of the name.
 
 The parent and its numbering come from the fused-ring catalogue (``data.fused_heterocycles``, OPSIN-derived locants);
@@ -61,7 +61,7 @@ def catalogue_heterone_name(mol: Optional[Chem.Mol]) -> Optional[str]:
     suffix_locants = render_locants([loc] * len(outside))
     suffix = _DI[len(outside)] + "one"
     if suffix == "one":
-        stem = stem[:-1]    # the final 'e' is elided before a vowel: '1H-1λ4-thiophen-1-one (PIN)' (:29440)
+        stem = stem[:-1]    # the final 'e' is elided before a vowel: '1H-1λ4-thiophen-1-one (PIN)'
     nh = [atom_to_locant[i] for i in ring_atoms
           if mol.GetAtomWithIdx(i).GetSymbol() == "N" and mol.GetAtomWithIdx(i).GetTotalNumHs() == 1]
     token = format_lambda_token(loc, lam)
@@ -81,7 +81,7 @@ def catalogue_heterone_name(mol: Optional[Chem.Mol]) -> Optional[str]:
         name = f"{token}-{stem}-{suffix_locants}({nh[0]}H)-{suffix}"
         n_atom = next(i for i in ring_atoms if atom_to_locant[i] == nh[0])
         if mol.GetBondBetweenAtoms(n_atom, host.GetIdx()) is None:
-            # the book's added-hydrogen spelling is the sultam's, an N-H beside the lambda atom (:33254); an N-H
+            # the book's added-hydrogen spelling is the sultam's, an N-H beside the lambda atom; an N-H
             # elsewhere in the system ('5λ6-phenothiazine-5,5(10H)-dione') is spelled the same way, valid, not the PIN
             from .charged_router import _full_inchikey_rt_ok
             if not _full_inchikey_rt_ok(mol, name):

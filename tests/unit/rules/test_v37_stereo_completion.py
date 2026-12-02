@@ -1,5 +1,5 @@
 """ ST.1 — route the general-engine stereo-injection sites through the
-RT-gated reanchor (, the dominant stereo-omission abstain sub-cause).
+RT-gated reanchor (the dominant stereo-omission abstain sub-cause).
 
 Grounding: internal notes. The general engine was the
 one ring-stereo producer that injected parent-scope stereo via a plain
@@ -122,7 +122,7 @@ class TestST1FlatDegradationRescue:
         #: pseudoasym stereo in a ring substituent on a chain parent. The best-effort
         # tier needs the full InChIKey (guide/checking.md, "The three checks" 3), so it no
         # longer ships the stereo-omitted flat constitution; it ships the name with the
-        # two bridgeheads cited 'cis', the Blue Book, general
+        # two bridgeheads cited 'cis' (the Blue Book, general
         # nomenclature), which OPSIN reads back to the input's full InChIKey.
         smi = "C[C@]12OO[C@](CCC(=O)O)(c3ccccc31)c1ccccc12"
         name = _be_name(smi)
@@ -304,8 +304,8 @@ class TestST1KnownFollowOn:
         name = _be_name(smi)
         assert not errors.is_failure_name(name)          # ST.3: no longer abstains
         assert _rt(smi, name)                            # FULL stereo, round-trips
-        # quick-wins F-Q1: '0^2,7' before '0^3,8', the Blue Book), the
-        # oxygen then follows the fixed numbering,:9765); was
+        # quick-wins F-Q1: '0^2,7' before '0^3,8' (the Blue Book), the
+        # oxygen then follows the fixed numbering; was
         # '(1R,3R,8R,9S,10R,12R)-10-(acetyloxy)-5,8,9-trimethylspiro[2-oxatricyclo[7.2.1.0^3,8]...'
         assert name == ("(1S,2R,7R,9R,11R,12R)-11-(acetyloxy)-1,2,5-trimethylspiro"
                         "[8-oxatricyclo[7.2.1.0^2,7]dodec-5-ene-12,2'-oxirane]")

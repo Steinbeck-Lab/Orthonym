@@ -1,10 +1,10 @@
 """A ring-YLIDENE substituent on a chain carrier: '(cyclohexylidenemethyl)', '1-cyclohexylideneethyl'.
 
- "Unsymmetrical substituent groups having terminal atoms with different types of
+"Unsymmetrical substituent groups having terminal atoms with different types of
 free valencies" (the Blue Book) names
 
     (cyclohexylidenemethyl)benzene (PIN)
-    [not (phenylmethylidene)cyclohexane; benzene is senior to cyclohexane (see ] (:6390)
+    [not (phenylmethylidene)cyclohexane; benzene is senior to cyclohexane ]
 
 The substituent group of the parent ring is the carrier -CH= (a chain, 'methyl'); the ring that is
 double-bonded to it is cited as the prefix 'cyclohexylidene' on the carrier, and a longer carrier
@@ -162,8 +162,8 @@ def ring_ylidene_on_chain_substituent(
         return None
     # The ring producer leaves the ylidene bond out of the ylidene group (``stereochemistry.ylidene_bond_on_chain``),
     # so the carrier cites it with the locant of its own atom, at its front ('[(1E)-(...-4-ylidene)methyl]'), as
-    # (1)(a) (the Blue Book) cites it for a parent. The Blue Book gives no placement for the
-    # descriptor of a double bond that joins the two components of one prefix,:44639, "cited at the front
+    # (a) (the Blue Book) cites it for a parent. The Blue Book gives no placement for the
+    # descriptor of a double bond that joins the two components of one prefix ("cited at the front
     # of the corresponding prefix", does not say which one), so the name is valid and is not the PIN.
     bond = mol.GetBondBetweenAtoms(chain_c, ring_c)
     from .stereochemistry import ylidene_bond_on_chain
@@ -171,7 +171,7 @@ def ring_ylidene_on_chain_substituent(
     front = f"({k}{bond.GetProp('_CIPCode')})-" if ylidene_bond_on_chain(mol, bond) else ''
     if not front and bond.GetStereo() != Chem.BondStereo.STEREONONE:
         return None   # a stereo flag without an E/Z label: no descriptor to cite
-    #: the ring-ylidene prefix is enclosed only when it is itself complex.
+    # the ring-ylidene prefix is enclosed only when it is itself complex.
     inner = apply_enclosing_marks(ring_name, -1) if is_complex_substituent(ring_name) else ring_name
     if len(path) == 1:
         prefix = f'{front}{inner}methyl'

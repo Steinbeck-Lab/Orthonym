@@ -51,7 +51,7 @@ class TestPrimedLocantRender:
     """format_stereodescriptor_string must render primed tuple locants as `n'`."""
 
     def test_single_primed_locant_renders_as_apostrophe(self):
-        # (1, "'") + CIP R -> 1'R NOT (1, "'")R
+        # (1, "'") + CIP R  ->  1'R   NOT   (1, "'")R
         out = format_stereodescriptor_string([((1, "'"), "R")])
         assert out == "(1'R)-", out
         assert "(1, " not in out  # no Python tuple repr leaked

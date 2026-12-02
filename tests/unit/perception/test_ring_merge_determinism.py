@@ -1,8 +1,8 @@
 """
-Unit tests for ring merge determinism .
+Unit tests for ring merge determinism.
 
-Ensures that get_ring_systems produces identical groupings regardless of
-SSSR iteration order. Tests run each merge operation 20 times to catch
+Ensures that get_ring_systems() produces identical groupings regardless of
+SSSR iteration order.  Tests run each merge operation 20 times to catch
 non-deterministic behavior.
 """
 

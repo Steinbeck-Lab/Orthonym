@@ -4,7 +4,7 @@ Every pair is the first seam (deepest builder) that returned the shipped string,
 in a fresh process with the OPSIN validity gate on (the shipped configuration).
 
 Rows owned by another lane (carbon-free species of the other metals, lowercase r/s centres) are not
-used: a lane that merges first could move such a row to another producer. Two groups keep metal
+used: a lane that merges first could move such a row to another producer.  Two groups keep metal
 rows: table:coordination (the list is of metal complexes) and the zinc rows of the metal lane
 (``ZINC``): the lane's new producers (the metal atom class, the other drawing of a metal drawing, the
 dative split) report through the seams that call them, and a pair of each pins the id.
@@ -32,9 +32,9 @@ PREFIX_ORDER_ROW = "CC(C)(C)[P@@]1COC2=CC=CC(=C21)C3=C4C(=CC=C3)OC[P@@]4C"
 
 # Rows whose shipped name is the string of a producer with the input's stereo composed onto it
 # (Orthonym._stereo_emit_decision): the general engine and omit the descriptor of an exocyclic double
-# bond between two rings, and the emit decision of the best-effort tier adds it back. The first two rows
+# bond between two rings, and the emit decision of the best-effort tier adds it back.  The first two rows
 # ship from the inline lane of _name_impl, the next two from the late recovery; the last row is composed
-# by the validity gate, not by the emit decision, and keeps the label of the handler's string. The
+# by the validity gate, not by the emit decision, and keeps the label of the handler's string.  The
 # first two are small molecules made for the purpose (no corpus row ships from the inline lane); the
 # others are ChEBI molecules. None is in a holdout split (checked by full InChIKey and by connectivity).
 STEREO_COMPOSED = [
@@ -45,11 +45,11 @@ STEREO_COMPOSED = [
     ("C1O[C@H]1[C@H]1CO1", "best-effort", "inner:ring_assembly"),
 ]
 
-# Rows whose shipped name is the cis/trans name of a ring pair (rules/relative_stereo.py,,
+# Rows whose shipped name is the cis/trans name of a ring pair (rules/relative_stereo.py,
 # the Blue Book "Relative configuration: the stereodescriptors 'cis' and 'trans'"). OPSIN reads no
 # lowercase r/s, so at best-effort the name with r/s that a producer built for the whole molecule
-#,:48103) is converted, and the row names that producer: the string the conversion
-# started from was returned by the seam named here. The last two rows hold the pair in a prefix and
+# is converted, and the row names that producer: the string the conversion
+# started from was returned by the seam named here.  The last two rows hold the pair in a prefix and
 # two pairs in one name, where the conversion also re-derives the enclosing marks.
 RELATIVE_STEREO = [
     ("O[C@H]1CC[C@@H](O)CC1", "best-effort", "inner:general_acyclic"),
@@ -59,16 +59,16 @@ RELATIVE_STEREO = [
     ("O[C@H]1CC[C@H](CC[C@H]2CC[C@H](O)CC2)CC1", "best-effort", "inner:general_acyclic"),
 ]
 
-# The zinc rows of the metal lane (ZN). The producers it added sit under the seams of the outer classes:
+# The zinc rows of the metal lane (ZN).  The producers it added sit under the seams of the outer classes:
 # the class ELEMENT_ATOM (the atom, an ion), the organometallic and salt classes (the drawing as written, and
 # the other drawing that ``assembly/metal_offer.py`` offers: the ionic drawing of a bonded one, the bonded
 # drawing of an organometallic cation beside its anion, the drawing of a dative one without its dative
-# bonds), the isotope step (a labelled atom) and the multi-component recovery (an ammine). Each id was
+# bonds), the isotope step (a labelled atom) and the multi-component recovery (an ammine).  Each id was
 # read from a trace of the panel ``tests/fixtures/zinc/panel_pairs.tsv`` with the gate on; a name that the
 # offer finds is the name of a string that the producer of that class built, so the id is the class's.
 ZINC = [
-    # the strict path names the ions; a carbon-free name is no PIN since 2026-11-02, the Blue Book,
-    #:2058), so the PIN tier declines it and the producer is read at best-effort
+    # the strict path names the ions; a carbon-free name is no PIN since 2026-11-02 (the Blue Book,
+    #), so the PIN tier declines it and the producer is read at best-effort
     ("[Cl-].[Cl-].[Zn+2]", "best-effort", "outer:salt"),
     ("Cl[Zn]Cl", "best-effort", "outer:salt"),                       # the ionic drawing of a bonded one
     ("CC[Zn]CC", "best-effort", "outer:organometallic"),
@@ -87,10 +87,10 @@ PAIRS = [
     ("CCO", "pin", "outer:retained_name"),
     ("c1ccccc1", "pin", "outer:retained_name"),
     ("O=C([O-])[C@@H]1CCC=N1", "pin", "outer:anion_small"),
-    ("C[C@H](N)C(=O)O", "best-effort", "outer:amino_acid"),   #: the PIN tier declines L-alanine
-    # PINC lane: glyceraldehyde has a systematic PIN, '(2R)-2,3-dihydroxypropanal', the Blue Book), so
+    ("C[C@H](N)C(=O)O", "best-effort", "outer:amino_acid"),   # the PIN tier declines L-alanine
+    # PINC lane: glyceraldehyde has a systematic PIN, '(2R)-2,3-dihydroxypropanal' (the Blue Book), so
     # 'O=C[C@H](O)CO' ships from inner:ester_family now; a hexopyranose still ships from the lookup, at the default tier
-    #,:50943, names no PIN in the carbohydrate chapter, so the PIN label of the lookup names may go)
+    # (names no PIN in the carbohydrate chapter, so the PIN label of the lookup names may go)
     ("OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O", "best-effort", "outer:carbohydrate_lookup"),
     ("C[C@@]12C(CC[C@H]1[C@@H]1CCC3=CC(CC[C@]3(C)[C@H]1CC2)=O)=O", "pin", "outer:natural_product"),
     ("NCCOCCN", "pin", "outer:multiplicative"),
@@ -99,7 +99,7 @@ PAIRS = [
     ("[CH3+]", "pin", "outer:cation_retained"),
     ("C[NH3+].[Cl-]", "pin", "outer:salt"),
     ("CC(=O)[O-].[NH4+]", "pin", "outer:salt"),
-    # PB lane S: a tripeptide is named substitutively now method (1); gives no PIN
+    # PB lane S: a tripeptide is named substitutively now (method (1); gives no PIN
     # for peptide names), by the general acyclic producer
     ("NCC(=O)N[C@@H](CC(N)=O)C(=O)NCC(=O)O", "best-effort", "inner:general_acyclic"),
     # the cascade that goes on when the first class's handler returns None (NPL 2026-11-01: a name is no PIN,
@@ -141,11 +141,11 @@ PAIRS = [
     ("C1CCC(C1)NN.[Cl-]", "best-effort", "multifragment"),
     ("CCOC(=O)C.C/C=C/C=C/C(=O)[O-]", "best-effort", "multifragment"),
     # germacrane: the systematic name the default tier ships comes first at best-effort too (2026-11-01, advisor
-    # ruling, internal notes:50943), so the list name 'table:np_parent' is no longer the natural
+    # ruling, internal notes), so the list name 'table:np_parent' is no longer the natural
     # producer of any list parent; the last resort itself is pinned by test_table_np_parent_exact_list_name
     ("CC(C)[C@@H]1CC[C@H](C)CCC[C@H](C)CC1", "best-effort", "outer:natural_product"),
-    # no organic positive: the list of metal-complex names, taken by name at its exit
-    # a list name is no PIN since 2026-11-02 INTRODUCTION, the Blue Book), so the PIN tier declines it
+    # no organic positive: the list of metal-complex names, taken by name() at its exit
+    # a list name is no PIN since 2026-11-02 (INTRODUCTION, the Blue Book), so the PIN tier declines it
     # and the producer is read at best-effort
     (COB_I, "best-effort", "table:coordination"),
     (COB_II, "best-effort", "table:coordination"),

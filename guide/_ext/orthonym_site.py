@@ -154,7 +154,7 @@ def held_out_figures():
     }
 
 
-# The held-out figures each page quotes: docname -> keys of held_out_figures.
+# The held-out figures each page quotes: docname -> keys of held_out_figures().
 PROSE_FIGURES = {
     "accuracy": ("default_named", "pin_only_named", "pin_only_declined", "default_declined"),
     "start/first-name": ("default_named", "pin_only_named"),
@@ -460,7 +460,7 @@ _VERSION_TAG = re.compile(r"^(?:v\d+(?:\.\d+)?(?: [A-Za-z]+\d*(?:\.\d+)?)*|Phase
 
 
 def strip_version_tags(app, what, name, obj, options, lines):
-    """Drop a leading internal version tag (":...") from a docstring's first line."""
+    """Drop a leading internal version tag (": ...") from a docstring's first line."""
     if lines and not any(name == p or name.startswith(p + ".") for p in PUBLIC_DOCSTRINGS):
         lines[0] = _VERSION_TAG.sub("", lines[0], count=1)
 

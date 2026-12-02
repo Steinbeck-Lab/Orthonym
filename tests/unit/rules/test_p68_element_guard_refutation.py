@@ -1,6 +1,6 @@
 """`_ORGANIC_ELEMENTS` is NOT the gate that blocks the elements.
 
- Phase A Task 1 planned to widen `errors._ORGANIC_ELEMENTS` by
+Phase A Task 1 planned to widen `errors._ORGANIC_ELEMENTS` by
 {As, Sb, Bi, Ge, Sn, Pb, Te}, on the recorded premise that it is "the single
 scope gate consulted by `classify_scope_limit`" and that "9 of 9 target
 molecules name correctly the moment the guard is widened".

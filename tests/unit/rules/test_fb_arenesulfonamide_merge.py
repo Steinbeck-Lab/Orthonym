@@ -1,21 +1,21 @@
 """F-B — N,ring-locant merging for N-substituted arenesulfonamides + the
- ``-1-`` locant on a ring-substituted (di-substituted) benzenesulfonamide.
+``-1-`` locant on a ring-substituted (di-substituted) benzenesulfonamide.
 
 Blue Book authority (verified verbatim 2026-08-08)
 --------------------------------------------------
-**(c)** (``the Blue Book Blue Book``): the locant ``1`` is omitted
+(the Blue Book): the locant ``1`` is omitted
 "in monosubstituted homogeneous monocyclic rings" — example ``cyclohexanethiol
 (PIN)``. A benzene ring bearing BOTH the sulfonamide suffix AND a ring substituent
-is DI-substituted, so (``:2869``, deny-by-default) cites the ``1``.
+is DI-substituted, so (deny-by-default) cites the ``1``.
 The whole arenesulfon* family carries it: ``4-aminobenzene-1-sulfonic acid (PIN)``
-(``:31174``), ``2-(4-aminobenzene-1-sulfonamido)-1,3-thiazole-5-carboxylic acid
-(PIN)`` (``:33034``). Zero no-``-1-`` di-substituted ``methylbenzenesulfon*`` PINs
+, ``2-(4-aminobenzene-1-sulfonamido)-1,3-thiazole-5-carboxylic acid
+(PIN)`` (). Zero no-``-1-`` di-substituted ``methylbenzenesulfon*`` PINs
 exist in the Blue Book.
 
-**** N-substitution + ** / ** alphanumerical order:
+N-substitution + / alphanumerical order:
 the italic-``N`` locants and the ring numerals form ONE merged, alphabetised
-prefix list. ``N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)`` (``:32879``) and
-``3-chloro-N-(2-chlorophenyl)naphthalene-2-sulfonamide (PIN)`` (``:32881``) fix the
+prefix list. ``N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)`` and
+``3-chloro-N-(2-chlorophenyl)naphthalene-2-sulfonamide (PIN)`` fix the
 ordering: same substituent name is pooled (``N,4-dimethyl``), the italic ``N``
 sorts ahead of a numeral within the pool, and distinct names order alphabetically
 (``3-chloro`` before the N-prefix because "chloro" < "chloro-phenyl").
@@ -55,7 +55,7 @@ def test_part1_ring_substituted_primary_cites_locant_one(smiles, expected):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # mono benzenesulfonamide stays WITHOUT -1- (monosubstituted ring, (c))
+    # mono benzenesulfonamide stays WITHOUT -1- (monosubstituted ring)
     ("NS(=O)(=O)c1ccccc1", "benzenesulfonamide"),
     # sulfonic-acid sibling was already correct — a regression witness
     ("OS(=O)(=O)c1ccc(C)cc1", "4-methylbenzene-1-sulfonic acid"),
@@ -102,8 +102,8 @@ def test_part2_bare_ring_n_substituted_unchanged(smiles, expected):
 
 
 # ----------------------------------------------------------------------------
-#, the Blue Book `2-(dimethylsulfamoyl)benzene-1-sulfonic acid`,
-#:32985 `phenylsulfamoyl`): a demoted N-substituted sulfonamide is the ENCLOSED
+# (the Blue Book `2-(dimethylsulfamoyl)benzene-1-sulfonic acid`,
+# `phenylsulfamoyl`): a demoted N-substituted sulfonamide is the ENCLOSED
 # `{N-substituents}sulfamoyl` prefix, the N-substituents cited WITHOUT the italic N.
 # (Supersedes F-B's earlier fail-closed stopgap for this class -- building the whole
 # class per a project rule. Each expected string is OPSIN round-trip InChIKey-verified.)
@@ -120,7 +120,7 @@ def test_risk7_n_substituted_sulfamoyl_prefix(smiles, expected):
 
 def test_distinct_n_substituents_sulfamoyl_is_the_nested_form():
     """Distinct N-substituents take the nested form of the ONE N-prefix assembler, first cited bare and the second
-    enclosed, the Blue Book), as the book's '[methyl(phenyl)carbamoyl]' (:32957)."""
+    enclosed (the Blue Book), as the book's '[methyl(phenyl)carbamoyl]'."""
     assert name_compound("OC(=O)c1ccc(S(=O)(=O)N(C)CC)cc1") == "4-[ethyl(methyl)sulfamoyl]benzoic acid"
 
 

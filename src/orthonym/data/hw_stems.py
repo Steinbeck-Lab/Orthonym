@@ -27,9 +27,9 @@ from typing import Dict, Optional, Set, Tuple
 # Hantzsch-Widman stem suffixes by ring size
 # Keys: ring size (3-10)
 # Values: dict with saturation variants
-# - 'unsaturated': Maximum unsaturation for ring size
-# - 'saturated': Standard saturated suffix (or 'saturated_os' / 'saturated_n' for 6-membered)
-# - 'n_saturated': Alternative suffix for N-containing saturated rings (optional)
+#   - 'unsaturated': Maximum unsaturation for ring size
+#   - 'saturated': Standard saturated suffix (or 'saturated_os' / 'saturated_n' for 6-membered)
+#   - 'n_saturated': Alternative suffix for N-containing saturated rings (optional)
 HW_STEMS: Dict[int, Dict[str, str]] = {
     3: {
         'unsaturated': 'irene',      # e.g., oxirene (non-N or mixed heteroatoms)
@@ -54,10 +54,10 @@ HW_STEMS: Dict[int, Dict[str, str]] = {
     6: {
         # / Table 2.7: the 6-membered stem ending depends on the
         # heteroatom CLASS present in the ring:
-        # 6A (O, S, Se, Te, Bi): unsaturated 'ine', saturated 'ane'
-        # 6B (N, Si, Ge, Sn, Pb): unsaturated 'ine', saturated 'inane'
-        # 6C (F, Cl, Br, I, P, As, Sb, B, Al, Ga, In, Tl):
-        # unsaturated 'inine', saturated 'inane'
+        #   6A (O, S, Se, Te, Bi): unsaturated 'ine',   saturated 'ane'
+        #   6B (N, Si, Ge, Sn, Pb): unsaturated 'ine',  saturated 'inane'
+        #   6C (F, Cl, Br, I, P, As, Sb, B, Al, Ga, In, Tl):
+        #                           unsaturated 'inine', saturated 'inane'
         # Precedence for stem selection when classes mix: 6C > 6B > 6A.
         'unsaturated': 'ine',        # 6A/6B unsaturated: azine (pyridine); oxine overridden by retained "2H-pyran"
         'unsaturated_6c': 'inine',   # 6C unsaturated: 1,4-oxaphosphinine, 1,3,5-triphosphinine
@@ -89,7 +89,7 @@ HETEROATOMS_USE_ANE: Set[str] = {'O', 'S', 'Se', 'Te', 'Bi', 'Hg'}
 
 
 # Heteroatoms that use '-inane' for saturated 6-membered rings
-# (6B ∪ 6C: N, Si, Ge, Sn, Pb + P, As, Sb, B, Al, Ga, In, Tl, and halogens)
+# (6B ∪ 6C: N, Si, Ge, Sn, Pb  +  P, As, Sb, B, Al, Ga, In, Tl, and halogens)
 HETEROATOMS_USE_INANE: Set[str] = {'N', 'Si', 'Ge', 'Sn', 'Pb',
                                    'P', 'As', 'Sb', 'B', 'Al', 'Ga', 'In', 'Tl',
                                    'F', 'Cl', 'Br', 'I'}
@@ -119,7 +119,7 @@ SIX_RING_CITATION_SENIORITY: Tuple[str, ...] = (
     'Sb', 'Bi', 'Si', 'Ge', 'Sn', 'Pb', 'B', 'Al', 'Ga', 'In', 'Tl',
 )
 
-# Table 2.5 (the Blue Book-8261). The three groups partition exactly the 22
+# Table 2.5 (the Blue Book). The three groups partition exactly the 22
 # elements of SIX_RING_CITATION_SENIORITY (5 + 5 + 12), which is the consistency
 # check that the two tables describe the same element set.
 #
@@ -134,10 +134,10 @@ SIX_RING_GROUP_C: Set[str] = {'F', 'Cl', 'Br', 'I', 'P', 'As', 'Sb',
 def least_senior_six_ring_heteroatom(ring_heteroatoms: Set[str]) -> Optional[str]:
     """The heteroatom that selects a six-membered ring's stem, or None.
 
-     (the Blue Book), heading "Selecting Hantzsch-Widman names
+    (the Blue Book), heading "Selecting Hantzsch-Widman names
     for six-membered rings": "The stem for six-membered rings depends on the
     least senior heteroatom in the ring, i.e., the heteroatom whose name directly
-    precedes the stem.... The stem is selected in accordance with the group to
+    precedes the stem. ... The stem is selected in accordance with the group to
     which the least senior heteroatom belongs."
 
     Returns None when the ring carries no heteroatom that Table 2.5 classifies
@@ -162,7 +162,7 @@ def get_hw_stem(ring_size: int, is_saturated: bool, heteroatom: str = 'O',
         heteroatom: Principal heteroatom symbol (used for 6-membered ring
                     suffix selection: O/S use 'ane', N/P/Si use 'inane')
         ring_heteroatoms: OPTIONAL set of ALL heteroatom symbols in the ring.
-                     / Table 2.7 class 6C (P, As, Sb, B, halogens,
+                    / Table 2.7 class 6C (P, As, Sb, B, halogens,
                     ...) gives an UNSATURATED 6-ring the '-inine' ending; that
                     depends on whether ANY 6C atom is present, not on the single
                     dominant heteroatom, so callers pass the full set. When
@@ -173,17 +173,17 @@ def get_hw_stem(ring_size: int, is_saturated: bool, heteroatom: str = 'O',
         HW stem suffix string, or None if ring size not supported
 
     Examples:
-        >>> get_hw_stem(5, False) # Unsaturated 5-ring
+        >>> get_hw_stem(5, False)  # Unsaturated 5-ring
         'ole'
-        >>> get_hw_stem(5, True) # Saturated 5-ring
+        >>> get_hw_stem(5, True)   # Saturated 5-ring
         'olane'
-        >>> get_hw_stem(6, True, 'O') # Saturated 6-ring with O
+        >>> get_hw_stem(6, True, 'O')  # Saturated 6-ring with O
         'ane'
-        >>> get_hw_stem(6, True, 'N') # Saturated 6-ring with N
+        >>> get_hw_stem(6, True, 'N')  # Saturated 6-ring with N
         'inane'
-        >>> get_hw_stem(6, False, 'O', {'O', 'P'}) # unsaturated O+P 6-ring
+        >>> get_hw_stem(6, False, 'O', {'O', 'P'})  # unsaturated O+P 6-ring
         'inine'
-        >>> get_hw_stem(3, True, 'N') # Saturated 3-ring with N
+        >>> get_hw_stem(3, True, 'N')  # Saturated 3-ring with N
         'iridine'
     """
     if ring_size not in HW_STEMS:
@@ -197,7 +197,7 @@ def get_hw_stem(ring_size: int, is_saturated: bool, heteroatom: str = 'O',
     # the rule whenever the least senior heteroatom shares a group with the most
     # senior (which is why 1,3-oxazinane and 1,3-oxaselenane were already right)
     # and disagree otherwise: O+As gave 'oxarsane' instead of 1,3-oxarsinane
-    # (PIN,:8455), and As+Bi would give the group-C stem though Bi, the least
+    # (PIN), and As+Bi would give the group-C stem though Bi, the least
     # senior, is group A.
     if ring_size == 6:
         check_set = ring_heteroatoms if ring_heteroatoms is not None else {heteroatom}

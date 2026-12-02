@@ -1,7 +1,7 @@
 """A ring assembly that is a substituent keeps the groups on its rings.
 
- / name the bare assembly as a prefix ('[1,1'-biphenyl]-4-yl', the Blue Book); a group on
-one of its rings is cited with it ('4'-chloro[1,1'-biphenyl]-4-yl',,:15560 and:7455
+/ name the bare assembly as a prefix ('[1,1'-biphenyl]-4-yl', the Blue Book); a group on
+one of its rings is cited with it ('4'-chloro[1,1'-biphenyl]-4-yl', and
 '(4'-cyano[1,1'-biphenyl]-4-yl)oxy'). The composer's multi-ring pass built the bare prefix for a decorated
 assembly too, so the chloro, ethyl or ethenyl group was dropped from the name; the OPSIN validity gate
 withdraws such a name, but a charged molecule is named through its neutral form with the gate off, and the
@@ -33,8 +33,8 @@ def test_bare_assembly_keeps_the_book_prefix():
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# What the name is labelled: the PIN cites an assembly as one unit DEFINITIONS, the Blue Book;
-# prefixes,:50157), and a compound prefix takes 'bis',:4857).
+# What the name is labelled: the PIN cites an assembly as one unit (DEFINITIONS, the Blue Book;
+# prefixes), and a compound prefix takes 'bis'.
 # ---------------------------------------------------------------------------------------------------------------
 from tests.support.pin_tiers import name_breadth, name_default  # noqa: E402
 

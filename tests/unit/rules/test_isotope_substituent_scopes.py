@@ -1,6 +1,6 @@
 """Isotope descriptors inside a substituent prefix of a chain parent (PubChem 1M, lane S2: r546, r002).
 
- Names, (the Blue Book): "The name of an isotopically substituted compound is formed
+Names, (the Blue Book): "The name of an isotopically substituted compound is formed
 by adding or inserting the nuclide symbol(s) enclosed in parentheses, preceded by any necessary
 locant(s), letters, and/or numerals, before the part of the compound that is isotopically substituted.
 Immediately after the parentheses there is neither space nor hyphen, except that when the name, or a part
@@ -12,7 +12,7 @@ of a name, includes a preceding locant, a hyphen is inserted."
   '3-(sulfamoylmethyl)(3a,4,5,6,7,7a-13C6)-1,2-benzisoxazole'. The slot is the opening mark of the
   prefix (``rules.isotopes._BRACKET_BENZO_LOCANT_RE``): '1-[(3a,4,5,6,7,7a-13C6)-1,2-benzoxazol-3-yl]
   methanesulfonamide'.
-* Locants, Omission of locants (see also, (the Blue Book):
+* Locants, Omission of locants (see also), (the Blue Book):
   "In preferred IUPAC names, locants are omitted if no locants are necessary in unmodified names. However, if
   isotopic modification requires a locant to specify its position, then all locants must be specified and
   none are omitted." The lone '(E)' of an aryl-vinyl chain prefix that has another double bond is read by
@@ -23,7 +23,7 @@ of a name, includes a preceding locant, a hyphen is inserted."
   '(5Z)-4-[(1E)-prop-1-en-1-yl]hepta-1,5-diene' cites '5Z' though C1=C2 is not stereogenic. So the prefix is
   '[(5E)-6-phenylhexa-1,5-dien-3-yl]' with or without a label elsewhere ('(4-2H)aniline'). An 'ethen-1-yl' chain
   cites it too, labelled or not. (the Blue Book): descriptors "are preceded by a numerical or letter
-  locant... when such locants are present"; the book prefers '(1E)-1-[...]methanimine' to the bare form, and
+  locant ... when such locants are present"; the book prefers '(1E)-1-[...]methanimine' to the bare form, and
   writes '(1Z)-1,2-dibromo-1-chloro-2-iodoethene'.
 
 Every expected name is read back by an independent OPSIN call to the input's full InChIKey, isotope
@@ -89,7 +89,7 @@ def test_a_lone_stereo_bond_of_a_prefix_cites_its_locant_when_the_name_is_isotop
     ("C=CC(C/C=C/c1ccccc1)Nc1ccc([13CH3])cc1", "4-(13C)methyl-N-[(5E)-6-phenylhexa-1,5-dien-3-yl]aniline"),
 ])
 def test_a_label_outside_the_prefix_leaves_its_descriptor_locant(smiles, name):
-    # the label is on the aniline, the unit of the descriptor holds none: one descriptor per unit);
+    # the label is on the aniline, the unit of the descriptor holds none (one descriptor per unit);
     # the prefix keeps the locant its unmodified name cites
     res = _row(smiles, "best-effort")
     assert res.get("name") == name, res.get("name")

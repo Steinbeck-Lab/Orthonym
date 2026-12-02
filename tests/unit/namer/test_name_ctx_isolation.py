@@ -1,6 +1,6 @@
-"""Orthonym.name restores the caller's provenance context on EVERY exit.
+"""Orthonym.name() restores the caller's provenance context on EVERY exit.
 
-name publishes four ContextVars for a top-level call (general_fallback_ctx,
+name() publishes four ContextVars for a top-level call (general_fallback_ctx,
 best_effort_ctx, allow_aromatic_general_ctx, full_coverage_ctx) so that
 recursively built namers inherit the tier. Two exits leaked them (TRIAGE C2,
 found through test_v52_phase02_noncarbon's N-hydroxy rows, which failed only
@@ -156,7 +156,7 @@ def test_the_request_tier_is_set_for_the_call_and_unset_after_every_exit():
 
 @needs_phane_opsin
 def test_the_request_tier_holds_for_the_call_that_names_a_ring_system_as_a_phane():
-    """With an OPSIN that reads phane names the 42-atom ring system is named as a cyclophane "Preferred
+    """With an OPSIN that reads phane names the 42-atom ring system is named as a cyclophane ("Preferred
     IUPAC names in phane nomenclature", (1), the Blue Book: a cyclic phane structure with a mancude ring
     attached at nonadjacent ring positions); the request tier holds for every nested naming of that route too, and is
     None again after the call. The name is read back to the input's full InChIKey."""
@@ -178,7 +178,7 @@ def test_the_request_tier_holds_for_the_call_that_names_a_ring_system_as_a_phane
 
 
 def test_the_last_resort_t4_rescue_runs_in_the_request_tier():
-    """The last-resort rescue runs after the body of the outermost ``name`` has
+    """The last-resort rescue runs after the body of the outermost ``name()`` has
     hit the hang budget and reset the breadth contexts; the request tier still
     holds there, so a best-effort request keeps its ceilings for it."""
     from orthonym.assembly.fragment_naming import PerfBudgetExceeded

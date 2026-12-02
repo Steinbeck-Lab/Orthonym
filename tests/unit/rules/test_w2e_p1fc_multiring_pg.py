@@ -1,7 +1,7 @@
-"""W2E-P1FC Task 10 — (BB 25191): PG in more than one ring system
+"""W2E-P1FC Task 10 — (the Blue Book): PG in more than one ring system
 selects the senior ring.
 "If the principal group occurs in more than one cyclic system, the cyclic
-system chosen as parent hydride... in accordance with the criteria for
+system chosen as parent hydride ... in accordance with the criteria for
 choosing a senior ring or ring system" -> 6-(4-carboxyphenyl)-9H-fluorene-
 2-carboxylic acid (PIN).
 

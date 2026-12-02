@@ -77,12 +77,12 @@ class TestAlkylSideStereoAbsent:
 
 class TestRingAlcoholEster:
     """-02: esters whose ALCOHOL component is a NON-benzene ring
-    (cyclohexyl, oxolanyl, a bicyclic tropane,...) must name the ring fragment,
+    (cyclohexyl, oxolanyl, a bicyclic tropane, ...) must name the ring fragment,
     not linearize it. Before: get_alkyl_fragment_name's has_ring branch handled
     only benzene, then fell through to the carbon-count chain namer -> a
     constitutionally-wrong chain (dropping the ring/heteroatoms). For the tropine
     tropate ester that meant 'tropane' with the whole ester dropped, which the
-     gate correctly suppressed to 'unknown'."""
+    gate correctly suppressed to 'unknown'."""
 
     def test_tropine_tropate_ester_names_bicyclic_ring_alcohol(self, monkeypatch):
         # -02 (BUILT): tropine (8-methyl-8-azabicyclo[3.2.1]octan-3-ol)
@@ -141,7 +141,7 @@ class TestClusterDPolyfunctionalEsterAlkylStereo:
     the plain name_ester). The plain-ester collector
     (_collect_alkyl_fragment_stereo) already worked correctly (verified by
     calling name_ester directly); the polyfunctional path simply never
-    called it. BB: a stereodescriptor for a component cited as a
+    called it. BB a stereodescriptor for a component cited as a
     separate word/prefix is placed immediately before that component, not
     hoisted to the front of the whole name.
     """

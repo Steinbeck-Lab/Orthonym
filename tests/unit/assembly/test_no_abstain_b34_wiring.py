@@ -11,7 +11,7 @@ These tests lock the four guarantees the task brief requires:
 
 The three best-effort-emitting tests carry ``@pytest.mark.opsin_gate``: the
 conftest autouse default DISABLES the OPSIN validity gate, and that gate IS the
- net the phase's 0-wrong contract depends on. With the gate off, an
+net the phase's 0-wrong contract depends on. With the gate off, an
 earlier ``_name_impl`` producer's atom-DROPPED name (``methane`` for
 ``COS(=O)(=O)O``, ``methylcyclohexane`` for the carbamate) ships unverified and
 the universal floor is never consulted; with the gate live (production
@@ -134,7 +134,7 @@ def test_universal_floor_is_deterministic_across_permuted_smiles():
 def test_b3_fallback_guards_undecidable_bond_order():
     """Fix-round Finding 1: the B3 branch fallback must NOT invoke
     ``name_universal_substituent_prefix`` when the attachment free valence is
-    ``None`` (UNDECIDABLE -- a bridge/spiro,, or an aromatic/dative
+    ``None`` (UNDECIDABLE -- a bridge/spiro, or an aromatic/dative
     linkage). ``_free_valence_at_attachment`` documents "None means UNDECIDABLE
     and must never be read as 1", yet ``_render_as_substituent`` silently
     defaults ``None`` -> ``"yl"``, which would name a DIFFERENT free-valence

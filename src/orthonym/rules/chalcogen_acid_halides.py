@@ -1,10 +1,10 @@
 """Halides of the mononuclear oxoacids of sulfur, selenium and tellurium.
 
- "Acid halides and pseudohalides" (the Blue Book): "preferred IUPAC names of acid halides and
+"Acid halides and pseudohalides" (the Blue Book): "preferred IUPAC names of acid halides and
 pseudohalides are formed by adding the class name(s) of a halide or pseudohalide to that of the acid. Exceptionally,
 in accordance with tradition and the recommended nomenclature of inorganic compounds (ref. 12), halides and
 pseudohalides with identical atoms or groups and derived from phosphoric acid, sulfuric acid, selenic acid and
-telluric acid are named by adding the class name(s) to the acyl group name 'phosphoryl', 'sulfuryl',... 'selenonyl'
+telluric acid are named by adding the class name(s) to the acyl group name 'phosphoryl', 'sulfuryl', ... 'selenonyl'
 and 'telluronyl', and not to the name of the acid itself."
 
 So SOCl2 is 'sulfurous dichloride' (the acid is sulfurous acid, not one of the four), SO2ClF 'sulfuric chloride

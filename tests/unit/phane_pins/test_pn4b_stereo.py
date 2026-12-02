@@ -22,16 +22,16 @@ def _respelled(smiles, seed):
     return Chem.MolFromSmiles(Chem.MolToSmiles(Chem.RenumberAtoms(m, order), canonical=False))
 
 
-# (:49684): a cyclic phane cites the descriptors of its double bonds from eight nodes on; a linear one always
+#: a cyclic phane cites the descriptors of its double bonds from eight nodes on; a linear one always
 NINE_NODES_E = "C1/C=C/c2cccc(c2)CCCc2cccc(c2)C1"
 NINE_NODES_Z = "C1/C=C\\c2cccc(c2)CCCc2cccc(c2)C1"
 SIX_NODES_SPECIFIED = "C1=C/C2=CC=C(C=C2)/C=C\\C2=CC=C1C=C2"
 SIX_NODES_PLAIN = "C1=Cc2ccc(cc2)C=Cc2ccc1cc2"
 ALCOHOL_R = "O[C@@H]1CCc2cccc(c2)CCCc2cccc(c2)C1"
 ALCOHOL_S = "O[C@H]1CCc2cccc(c2)CCCc2cccc(c2)C1"
-# (:44639): the descriptor of a centre inside a substituent is cited in the prefix of the substituent
+#: the descriptor of a centre inside a substituent is cited in the prefix of the substituent
 BROMOETHYL_R = "C[C@@H](Br)C1=C2C=CC(=C1)CCC1=CC=C(C=C1)CC2"
-# the book's example 2 (:50787): the printed name and the name of the rule differ, the structure is one (below)
+# the book's example 2: the printed name and the name of the rule differ, the structure is one (below)
 EX2_SMILES = ("O=C(O)[C@@H]1CC[C@H](Oc2ccc(/C=C/O/C=C/c3ccc(O[C@@H]4CC[C@H](C(=O)O)C[C@@H]4O/C=C/c4ccccc4)cc3)cc2)"
               "[C@H](O/C=C/c2ccccc2)C1")
 EX2_TAIL = ("-4,6,10,14,16-pentaoxa-1,19(1),7,13(1,4)-tetrabenzena-5,15(1,2)-dicyclohexananonadecaphane-2,8,11,17-tetraene-"
@@ -42,7 +42,7 @@ EX2_RULE = "(2E,5^1R,5^2S,5^5R,8E,11E,15^1R,15^2S,15^4S,17E)" + EX2_TAIL
 
 @pytest.mark.parametrize("line,name,smiles", substituted("stereo"), ids=lambda v: str(v)[:30])
 def test_stereo_rows(line, name, smiles):
-    #,: descriptors with composite locants at the front of the name, in the order of the locants
+    # descriptors with composite locants at the front of the name, in the order of the locants
     assert _name(smiles) == name
 
 
@@ -61,7 +61,7 @@ def test_derived_stereo_names(smiles, name):
 
 
 def test_a_specified_double_bond_of_a_small_cyclic_skeleton_is_not_named():
-    # six nodes: the descriptors are omitted by, which OPSIN does not read as the configuration
+    # six nodes: the descriptors are omitted by which OPSIN does not read as the configuration
     assert _name(SIX_NODES_SPECIFIED) is None
 
 
@@ -85,9 +85,9 @@ def _name_of(m):
 
 
 def test_the_book_example_that_the_rule_numbers_the_other_way_is_named_by_the_rule():
-    # the example 2 of:50787 numbers the meso structure from the end that gives '5^1S'; (j) (:3346) gives
-    # the lower locant to R before S ('(2R,4S)-2,4-difluoropentane (PIN)',:3383), so the name begins '(2E,5^1R,...'. The two names are the two numberings of one structure (OPSIN
-    # test below); the example 3 (:50791), where the Z bond decides, is a gold row.
+    # the example 2 of numbers the meso structure from the end that gives '5^1S'; gives
+    # the lower locant to R before S ('(2R,4S)-2,4-difluoropentane (PIN)'), so the name begins '(2E,5^1R,...'. The two names are the two numberings of one structure (OPSIN
+    # test below); the example 3, where the Z bond decides, is a gold row.
     assert _name(EX2_SMILES) == EX2_RULE
 
 
@@ -118,7 +118,7 @@ def test_a_name_with_the_other_configuration_is_voided():
         assert phane_pin.verified_or_none("(6Z)-1,5(1,3)-dibenzenacyclononaphan-6-ene", NINE_NODES_E) is None
 
 
-# (g) (:3307) stands before (j) (:3346), and (j) before the citation order of the prefixes after the first (K10 to K12):
+# stands before (j), and (j) before the citation order of the prefixes after the first (K10 to K12):
 # two numberings that tie on the prefix cited first, and one of them gives R at the lower locant while the other cites a
 # later prefix at the lower locant
 G_BEFORE_J = "C[C@H]1C[C@@H](Cl)c2cccc(c2)C[C@@H](C)C[C@H](Br)c2cccc(c2)C1"
@@ -151,7 +151,7 @@ def test_the_numbering_rule_names_do_not_depend_on_the_order_of_the_atoms(smiles
     assert len({_name_of(_respelled(smiles, seed)) for seed in range(SPELLINGS)}) == 1
 
 
-# (j) (:3346) for the descriptors inside the prefixes: '1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)' (:3399) gives the
+# for the descriptors inside the prefixes: '1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)' gives the
 # prefix with R the lower locant, and Z is preferred to E in the same way; the prefix cited first takes the lower locant, so the
 # names of two prefixes that differ only in their descriptors are cited Z before E and R before S
 EZ_PREFIXES = "C/C=C/C1Cc2ccc(cc2)C(/C=C\\C)Cc2ccc1cc2"

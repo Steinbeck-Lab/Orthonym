@@ -1,5 +1,5 @@
-"""Spelling checks of the parent choice,,,,,,;
-registered with:func:`orthonym.validation.pin_spelling.register`).
+"""Spelling checks of the parent choice (
+registered with :func:`orthonym.validation.pin_spelling.register`).
 
 The senior class present comes from RDKit SMARTS; the class, parent and prefixes the name cites
 are read lexically. No naming code, no OPSIN.
@@ -37,7 +37,7 @@ class _Branch:
 
 
 def _branch(pr, by_enc):
-    """The:class:`_Branch` of prefix ``pr``, or None when it is not an unbranched carbon chain
+    """The :class:`_Branch` of prefix ``pr``, or None when it is not an unbranched carbon chain
     attached at C1 that the reader holds with certainty: 'propyl', 'prop-2-en-1-yl',
     '1-hydroxyethyl', 'hydroxymethyl' (the locant of a one-carbon group is omitted)."""
     if pr.kind != 'enclosed':
@@ -130,18 +130,18 @@ def _alternative_chain(n, k, side, sfx, mult, dbl, subs, br):
 def principal_chain_check(mol, name):
     """The principal chain of a name is the one the criteria choose.
 
-     (:20916) the principal chain has the greater number of skeletal atoms, length before
-    unsaturation (:18865; '2-ethylideneoctanoic acid (PIN) [not 2-hexylbut-2-enoic acid...]'
-    :29938); then, for chains as long, the cascade of (:21016) for a parent chain and of
-     'THE PRINCIPAL SUBSTITUENT CHAIN' (:22632) for a substituent chain:
-    (d) the greater number of multiple bonds regardless of type, then of double bonds
-    :21033,:21066;:22682),
+    the principal chain has the greater number of skeletal atoms, length before
+    unsaturation ('2-ethylideneoctanoic acid (PIN) [not 2-hexylbut-2-enoic acid ...]'
+    ); then, for chains as long, the cascade of for a parent chain and of
+    'THE PRINCIPAL SUBSTITUENT CHAIN' for a substituent chain:
+    (d) the greater number of multiple bonds regardless of type, then of double bonds (
+    ),
     (i) the lowest locants for multiple bonds regardless of type, then for double bonds
-     :21366;:22726; 'hept-1-en-6-yn-4-yl (preferred prefix)':17256),
-    (k) the maximum number of substituents cited as prefixes:21604, 'N,N,2-trimethyl-3-
-    {...}propanamide (PIN)':21624;:22740) and
-    (l) their lowest locants:21698;:22768, '4-hydroxy-3-(2-hydroxyethyl)pentan-
-    2-yl (preferred prefix)':22780).
+    ('hept-1-en-6-yn-4-yl (preferred prefix)'),
+    (k) the maximum number of substituents cited as prefixes ('N,N,2-trimethyl-3-
+    {...}propanamide (PIN)') and
+    (l) their lowest locants ('4-hydroxy-3-(2-hydroxyethyl)pentan-
+    2-yl (preferred prefix)').
 
     A prefix at locant i of an unbranched carbon chain that is itself an acyclic carbon chain
     attached at its C1 gives one alternative parent through it, replacing the tail of the chain on
@@ -162,7 +162,7 @@ def principal_chain_check(mol, name):
         _kind, n, _perms, feats = mdl
         if feats['hetero']:
             continue
-        # a free-valence chain is a substituent:; a parent chain:
+        # a free-valence chain is a substituent: a parent chain:
         subst = enclosed or any(t in ('yl', 'ylidene') for _, t, _ in p.endings) \
             or (p.parent or '').endswith('yl')
         occupied_suffix = set(feats['suffix'])
@@ -234,8 +234,8 @@ def principal_chain_check(mol, name):
 
 @register('P-45.2.1')
 def n_aryl_parent_check(mol, name):
-    """ (:21604), example (:21610) '4-methoxy-N-phenylaniline (PIN) [not
-    N-(4-methoxyphenyl)aniline...]': of two identical rings joined through the amine nitrogen,
+    """(), example '4-methoxy-N-phenylaniline (PIN) [not
+    N-(4-methoxyphenyl)aniline ...]': of two identical rings joined through the amine nitrogen,
     the parent carries more prefixes."""
     if P10.search(name):
         return None
@@ -256,7 +256,7 @@ def n_aryl_parent_check(mol, name):
                 pair = mm.group(1) + 'yl'
         if not pair:
             continue
-        # a group that cites the nitrogen with the ring ('N,4-dimethyl',,:7027) holds one
+        # a group that cites the nitrogen with the ring ('N,4-dimethyl') holds one
         # prefix of the ring per numeral
         ring_pref = sum(max(len(x.locs), x.mult) if all(loc.isdigit() for loc in x.locs)
                         else sum(1 for loc in x.locs if loc.isdigit())
@@ -275,22 +275,22 @@ def n_aryl_parent_check(mol, name):
 
 
 # ------------------------------------------------------------------ / principal characteristic group
-#: (rank, class, SMARTS); a lower rank is senior, Table 4.1,:18162-:18219). A carbamate
+#: (rank, class, SMARTS); a lower rank is senior (Table 4.1). A carbamate
 #: R-NH-CO-O-R' is an ester (class 9); an acyl on a ring nitrogen and a lactam or lactone
-#: carbonyl are ring ketones ('cyclic amides are named as heterocycles',:18184). A guanidine
+#: carbonyl are ring ketones ('cyclic amides are named as heterocycles'). A guanidine
 #: ranks with the amides, class 11: "In the presence of a characteristic group having seniority
-#: over guanidine (see item 11 in ",:34266)
-#: Inside class 11 the amides follow their acids:18184 "in the order of the corresponding acids"): 7a carboxylic,
-#: then sulfonic (:18172), then 7b carbonic (:18174); Table 4.4 lists 'carboxamide' (16,:18759) before 'sulfonamide'
-#: (19,:18769). So a carboxamide (10) outranks a sulfonamide (10.3), which outranks a urea or other carbonic amide
-#: (10.6, 'N-carbamoylbenzenesulfonamide (PIN)',:33362), which outranks guanidine, the carbonimidic diamide (10.7,
-#: 'N-carbamimidoylacetamide (PIN)'... '(not N-acetylguanidine)',,:34296; 'N-carbamimidoylurea (PIN)
-#:... (not N-carbamoylguanidine)'). A carbonyl carbon with a second N, O or S is a carbonic one.
+#: over guanidine (see item 11 in)"
+#: Inside class 11 the amides follow their acids ("in the order of the corresponding acids"): 7a carboxylic,
+#: then sulfonic, then 7b carbonic; Table 4.4 lists 'carboxamide' (16) before 'sulfonamide'
+#: (19). So a carboxamide (10) outranks a sulfonamide (10.3), which outranks a urea or other carbonic amide
+#: (10.6, 'N-carbamoylbenzenesulfonamide (PIN)'), which outranks guanidine, the carbonimidic diamide (10.7,
+#: 'N-carbamimidoylacetamide (PIN)' ... '(not N-acetylguanidine)'; 'N-carbamimidoylurea (PIN)
+#: ... (not N-carbamoylguanidine)'). A carbonyl carbon with a second N, O or S is a carbonic one.
 _NOT_CARBONIC = '!$(C(=[O,S])(-[#7,#8,#16])-[#7,#8,#16])'
 _CLASS_SMARTS = [
     (6, 'acid', '[CX3](=[O,S])[OX2H1,SX2H1]'),
-    # (:18172) "7a 'Suffix' acids... each followed in turn by the corresponding peroxy, imidic, and
-    # hydrazonic acids": an acyclic C(=N)-OH / -SH is an imidic (hydrazonic) acid ('propanimidic acid (PIN)',:17574)
+    # "7a 'Suffix' acids ... each followed in turn by the corresponding peroxy, imidic, and
+    # hydrazonic acids": an acyclic C(=N)-OH / -SH is an imidic (hydrazonic) acid ('propanimidic acid (PIN)')
     (6, 'acid', '[CX3;!R](=[NX2])[OX2H1,SX2H1,SeX2H1,TeX2H1]'),
     (6, 'acid', '[SX4](=O)(=O)[OX2H1]'),
     (6, 'acid', '[SX3](=O)[OX2H1]'),
@@ -300,17 +300,17 @@ _CLASS_SMARTS = [
     (8, 'ester', '[SX4](=O)(=O)-!@[OX2][#6]'),
     (9, 'acid_halide', '[CX3](=O)[F,Cl,Br,I]'),
     (10, 'amide', f'[CX3;{_NOT_CARBONIC}](=O)-!@[NX3;!R;!$(N-N)]'),
-    # (a carbon on the sulfur: a sulfamide is an amide of sulfuric acid, class 7d, junior to carbonic 7b,:18178;
-    # 'N,N-dimethylsulfuric diamide (PIN)',:35813)
+    # (a carbon on the sulfur: a sulfamide is an amide of sulfuric acid, class 7d, junior to carbonic 7b;
+    # 'N,N-dimethylsulfuric diamide (PIN)')
     (10.3, 'sulfonamide', '[#6][SX4](=O)(=O)-!@[NX3;!R;!$(N-N)]'),
     (10.6, 'urea', '[CX3](=[O,S])(-[#7,#8,#16])-!@[NX3;!R;!$(N-N)]'),
     (10.6, 'urea', '[CX3](=[O,S])(-[#7,#8,#16])-!@[NX2]=[#6]'),
-    # the chalcogen analogues rank with their oxygen class: (:18184) "11 Amides [in the order of the
-    # corresponding acids]" (thioamides, thioureas); (:29585) "Ketones, pseudoketones and heterones, and their
+    # the chalcogen analogues rank with their oxygen class: "11 Amides [in the order of the
+    # corresponding acids]" (thioamides, thioureas); "Ketones, pseudoketones and heterones, and their
     # chalcogen analogues in the order =O > =S > =Se > =Te, are senior to hydroxy compounds and their chalcogen
     # analogues, amines, and imines"
     (10, 'amide', f'[CX3;{_NOT_CARBONIC}](=S)-!@[NX3;!R;!$(N-N)]'),
-    # an N-acyl or N-sulfonyl imine is an N-substituted amide, R-CO-N= / R-SO2-N=,:33054): its prefix form
+    # an N-acyl or N-sulfonyl imine is an N-substituted amide, R-CO-N= / R-SO2-N=: its prefix form
     # is used only "When a group having preference for citation as a principal characteristic group is present"
     # ('methyl 4-[(methanesulfonyl)imino]cyclohexane-1-carboxylate (PIN)')
     (10, 'amide', f'[CX3;{_NOT_CARBONIC}](=[O,S])-!@[NX2]=[#6]'),
@@ -320,7 +320,7 @@ _CLASS_SMARTS = [
     # (the Blue Book) "12 Hydrazides", after the amides: R-CO-NH-N< with R a carbon (the ester and
     # the amide of hydrazinecarboxylic acid have their own classes)
     (11, 'hydrazide', '[#6][CX3](=[O,S])-!@[NX3;!R]-[N;!R;!$(N=[O,N])]'),
-    # an N-nitroso or N-diazenyl amide is an amide (the N=O / N=N is a prefix on its nitrogen,
+    # an N-nitroso or N-diazenyl amide is an amide (the N=O / N=N is a prefix on its nitrogen)
     (10, 'amide', f'[CX3;{_NOT_CARBONIC}](=O)-!@[NX3;!R]-[N;!R]=[O,N]'),
     (10.6, 'urea', '[CX3](=O)(-[#7,#8,#16])-!@[NX3;!R]-[N;!R]=[O,N]'),
     (13, 'nitrile', '[#6][CX2]#[NX1]'),
@@ -329,13 +329,13 @@ _CLASS_SMARTS = [
     (15, 'ketone', '[CX3;R](=O)[N,O,S;R]'),
     (15, 'ketone', '[#6][CX3](=S)[#6]'),
     (15, 'ketone', '[CX3;R](=S)[N,O,S;R]'),
-    # "'Hidden' amides" (:33125): an acyl on a ring N is a pseudoketone, "preferred IUPAC names are constructed
-    # accordingly" ('1-(piperidin-1-yl)ethan-1-one (PIN)',:33129), class 16
+    # "'Hidden' amides": an acyl on a ring N is a pseudoketone, "preferred IUPAC names are constructed
+    # accordingly" ('1-(piperidin-1-yl)ethan-1-one (PIN)'), class 16
     (15, 'ketone', '[#6][CX3;!R](=[O,S])[#7;R]'),
     (16, 'alcohol', '[OX2H1][#6;!$(C=[O,S,N])]'),
     (16, 'alcohol', '[SX2H1][#6;!$(C=[O,S,N])]'),
-    # "Heterols" (:27230): an OH on a ring nitrogen or on silicon is a hydroxy compound "named using the suffix
-    # 'ol'" ('piperidin-1-ol (PIN)',:27238; '(methylamino)silanetriol (PIN)',:38186), senior to amines and imines
+    # "Heterols": an OH on a ring nitrogen or on silicon is a hydroxy compound "named using the suffix
+    # 'ol'" ('piperidin-1-ol (PIN)'; '(methylamino)silanetriol (PIN)'), senior to amines and imines
     (16, 'alcohol', '[OX2H1][#7;R;+0]'),
     (16, 'alcohol', '[OX2H1][Si;+0]'),
     (17, 'hydroperoxide', '[OX2H1][OX2]'),
@@ -364,7 +364,7 @@ _NAME_CLASS = [
 
 @register('P-41')
 def principal_class_check(mol, name):
-    """ (:18162) seniority of classes: the class the name cites as its suffix is the senior
+    """() seniority of classes: the class the name cites as its suffix is the senior
     class present in the structure. Functional class names (esters, anhydrides, salts), charged
     species and radicals are not read here."""
     if P10.search(name) or '.' in Chem.MolToSmiles(mol):
@@ -379,7 +379,7 @@ def principal_class_check(mol, name):
     cls = next(((rank, c) for rx, rank, c in _NAME_CLASS if rx.search(n)), None)
     if cls is None:
         # a name with no suffix the table reads ('...hydrazine', '...benzene') beside an imidic acid group: the acid is
-        # cited as a suffix in a PIN,:18172), so the name is none
+        # cited as a suffix in a PIN, so the name is none
         if mol.HasSubstructMatch(_IMIDIC_ACID):
             return SpellingFailure('P-41', "name cites no suffix; the structure has an imidic acid group, cited as "
                                            "the suffix")
@@ -409,15 +409,15 @@ _SUFFIX_CLASS = [
 ]
 
 
-#: (heading:18462):18470 "The order of seniority for suffixes... is based on the seniority
+#: (heading) "The order of seniority for suffixes ... is based on the seniority
 #: of classes 7 through 20 given in Table 4.1 and includes suffixes modified by functional
-#: replacement"; Table 4.4 (:18597) lists them in decreasing order: 'carboxylic acid' / 'oic acid'
-#: (1) before the peroxoic and chalcogen ('thioic', 'dithioic', 'selenoic') acids (:18603-:18623),
-#: 'carboxamide' / 'amide' (16,:18759) before 'carbothioamide' / 'thioamide' (:18762-:18763),
-#: carboximidamides (17,:18764), carbohydrazonamides (18,:18767), sulfonamides (19,:18769) and
-#: the other amides down to tellurinamides (30,:18790), 'al' before 'thial', 'selenal', 'tellural'
-#: (47,:18823-:18830), 'one' before 'thione', 'selone', 'tellone' (48,:18831-:18835), 'ol' before
-#: 'selenol', 'tellurol' (49,:18836-:18840) and 'peroxol' (50,:18841). A suffix of the class that
+#: replacement"; Table 4.4 lists them in decreasing order: 'carboxylic acid' / 'oic acid'
+#: (1) before the peroxoic and chalcogen ('thioic', 'dithioic', 'selenoic') acids,
+#: 'carboxamide' / 'amide' (16) before 'carbothioamide' / 'thioamide',
+#: carboximidamides (17), carbohydrazonamides (18), sulfonamides (19) and
+#: the other amides down to tellurinamides (30), 'al' before 'thial', 'selenal', 'tellural'
+#: (47), 'one' before 'thione', 'selone', 'tellone' (48), 'ol' before
+#: 'selenol', 'tellurol' (49) and 'peroxol' (50). A suffix of the class that
 #: matches one of these patterns is junior to the suffix that the class prefix of _CLASS_PREFIX
 #: expresses ('carbamoyl' is the carboxamide, 'oxo' the ketone, 'hydroxy' the alcohol).
 _JUNIOR_SUFFIX = {
@@ -471,15 +471,15 @@ def _class_prefixes(p, cls):
 
 @register('P-44.1.1')
 def principal_group_count_check(mol, name):
-    """ (:18875) "The senior parent structure has the maximum number of substituents
-    corresponding to the principal characteristic group (suffix)... in accord with the seniority
+    """() "The senior parent structure has the maximum number of substituents
+    corresponding to the principal characteristic group (suffix) ... in accord with the seniority
     of classes and the seniority of suffixes ": a prefix of the suffix's class
     on the parent itself ('2-carboxybenzoic acid', not the PIN 'benzene-1,2-dicarboxylic acid',
-    :4975), or a substituent that carries more of them; (:24096) "for the same number of
+    ), or a substituent that carries more of them; "for the same number of
     characteristic groups cited as the principal characteristic group, a ring is always selected
     as the parent hydride". When the cited suffix is a junior suffix of the class (a 'carbamoyl'
     prefix beside a 'sulfonamide' suffix, 'oxo' beside 'thione'), the name already fails at the
-    choice of the principal characteristic group, (:18470, Table 4.4:18597): the failure is
+    choice of the principal characteristic group, (Table 4.4): the failure is
     reported as in each of the three cases."""
     if P10.search(name):
         return None
@@ -490,7 +490,7 @@ def principal_group_count_check(mol, name):
         return None
     _s, encs, ps = parsed
     if any(e.kind in ('isotope', 'isotope_br') for e in encs):
-        return None     #: an isotopically modified group is cited separately on purpose
+        return None     # an isotopically modified group is cited separately on purpose
     words = [p for p in ps if p.unit.encl is None]
     top = [p for p in words if p.parent and p.parent != 'acid']
     if len(top) != 1 or 'multiplicative' in top[0].notes:
@@ -538,27 +538,27 @@ _DIAZENYL_PREFIX = re.compile(r"diazen(?:yl(?!idene)|-1-yl)")
 
 @register('P-44.1.2')
 def hydrazine_parent_check(mol, name):
-    """ (:18917): "The senior parent structure, whether cyclic or acyclic, has the senior atom
-    in accordance with the seniority of classes (see expressed by the following decreasing
-    element order: N > P >... > O > S > Se > Te > C. This criterion is applied to select the senior
-    atom in parents and to choose between rings and chains"; (:18919): "A single senior
-    atom is sufficient to give seniority to the parent hydride." class 21 (:18197):
+    """(): "The senior parent structure, whether cyclic or acyclic, has the senior atom
+    in accordance with the seniority of classes expressed by the following decreasing
+    element order: N > P > ... > O > S > Se > Te > C. This criterion is applied to select the senior
+    atom in parents and to choose between rings and chains";: "A single senior
+    atom is sufficient to give seniority to the parent hydride." class 21:
     "Nitrogen compounds: heterocycles, polyazanes, hydrazines (except for hydrazides), diazenes,
     hydroxylamines, azanes (except for amides, amines, and imines)". A hydrazine unit is therefore the
     parent hydride of a molecule with no characteristic group of classes 1 to 20 and no nitrogen
-    ring (a heterocycle precedes it in class 21): 'phenylhydrazine (PIN)' (:38535), and its name cites
+    ring (a heterocycle precedes it in class 21): 'phenylhydrazine (PIN)', and its name cites
     no 'hydrazinyl' prefix. A name that does is not the PIN of such a molecule
     ('1-chloro-4-hydrazinylbenzene' for 4-chlorophenylhydrazine). So is a diazene unit of an azo
-    compound: (:38759) "by substituting the parent diazene, HN=NH, by the appropriate
-    substituent groups", '(3-chlorophenyl)(4-chlorophenyl)diazene (PIN)' (:38774); the 'diazenyl' prefix
+    compound: "by substituting the parent diazene, HN=NH, by the appropriate
+    substituent groups", '(3-chlorophenyl)(4-chlorophenyl)diazene (PIN)'; the 'diazenyl' prefix
     is for an azo group beside a principal characteristic group ('4-(phenyldiazenyl)benzene-1-sulfonic
-    acid (PIN)',:38798), and a name that cites it for a molecule without one ('1-chloro-4-(phenyl
+    acid (PIN)'), and a name that cites it for a molecule without one ('1-chloro-4-(phenyl
     diazenyl)benzene') is not the PIN.
 
     Structure side (RDKit only, ``polyazane_parent``, which the producer ``rules.polyazane``
     asks as well): ``hydrazine_is_senior_parent`` for an acyclic N-N bond, ``diazene_is_senior_parent``
     for one acyclic N=N unit with carbon on both nitrogens; no nitrogen ring (a ring without nitrogen,
-    whatever its other heteroatoms, cannot outrank the hydrazine,:18950), no N-N-N chain
+    whatever its other heteroatoms, cannot outrank the hydrazine), no N-N-N chain
     (a polyazane precedes a hydrazine), and every atom a hydrocarbon atom, a halogen, an ether or
     sulfide, a nitro, sulfoxide or sulfone group, an atom of a parent hydride of
     ``_PARENT_HYDRIDE_ATOMS`` or part of the unit, so that none of the classes 1 to 20 is present.
@@ -578,7 +578,7 @@ def hydrazine_parent_check(mol, name):
 
 
 #: an imidic acid group cited as a '(1-hydroxy...-ylidene)amino' or '(sulfanyl...ylidene)amino' prefix
-#: the suffixes that rank at or above a carboximidic acid (:18172): carboxylic acids (retained 'acetic', 'formic',
+#: the suffixes that rank at or above a carboximidic acid: carboxylic acids (retained 'acetic', 'formic',
 #: 'oxalic'), their peroxy and chalcogen forms, and the carboximidic acids; sulfonic, sulfonimidic, hydrazonic,
 #: carbamic, carbonimidic and the other acids rank after them
 _CARBOXYLIC_OR_IMIDIC_SUFFIX = re.compile(
@@ -591,8 +591,8 @@ _IMIDIC_PREFIX = re.compile(r"(?:hydroxy|sulfanyl)[A-Za-z0-9,\-\[\]{}()]*?yliden
 @register('P-41')
 def adduct_imidic_acid_prefix_check(mol, name):
     """A name, or a part of an adduct name ('A—B (1/1)'), that cites an imidic acid group as a '(1-hydroxy...-
-    ylidene)amino' prefix on a parent whose suffix ranks after a carboximidic acid is no PIN,
-    the Blue Book: 'carboxylic... each followed in turn by the corresponding peroxy, imidic, and hydrazonic
+    ylidene)amino' prefix on a parent whose suffix ranks after a carboximidic acid is no PIN (
+    the Blue Book: 'carboxylic ... each followed in turn by the corresponding peroxy, imidic, and hydrazonic
     acids'). ``principal_class_check`` gives all acids one rank and does not read adduct names."""
     if not name or P10.search(name):
         return None
@@ -602,7 +602,7 @@ def adduct_imidic_acid_prefix_check(mol, name):
     if any(a.GetFormalCharge() and a.GetIdx() not in nitro for a in mol.GetAtoms()):
         return None                     # an ion is senior to the acids ('[(1-sulfanylethylidene)amino] sulfate')
     # each part is read on its own: a part that cites the imidic group as a prefix is a PIN only when its suffix is a
-    # carboxylic acid (senior to a carboximidic acid,:18172 'carboxylic... each followed in turn by the corresponding
+    # carboxylic acid (senior to a carboximidic acid, 'carboxylic ... each followed in turn by the corresponding
     # peroxy, imidic, and hydrazonic acids') or an imidic acid of its own (a second imidic group off its chain)
     parts = re.sub(r"\s*\(\d+(?:/\d+)+\)$", "", name.strip()).split("\u2014")
     if not any(_IMIDIC_PREFIX.search(part) and not _CARBOXYLIC_OR_IMIDIC_SUFFIX.search(part) for part in parts):

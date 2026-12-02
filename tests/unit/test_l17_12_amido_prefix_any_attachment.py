@@ -1,13 +1,13 @@
 """The amido-type prefix of an acylated nitrogen on any attachment (lane/l17 item 12).
 
- Substituents of the types -NH-CO-R and -NH-SO2-R (the Blue Book): "When a group having preference
-for citation as a principal characteristic group is present, the group R-CO-NH-, or R-SO2-NH-... of an N-substituted
+Substituents of the types -NH-CO-R and -NH-SO2-R (the Blue Book): "When a group having preference
+for citation as a principal characteristic group is present, the group R-CO-NH-, or R-SO2-NH- ... of an N-substituted
 amide is named in two ways: (1) substitutively, by using a prefix formed by changing the final letter 'e' in the
-complete name of the amide to 'o'... Method (1) generates preferred IUPAC names." The book's examples are
-'4-formamidobenzoic acid (PIN)' (:33000), '2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)' (:33040) and
-'(N-cyclopropylmethanesulfonamido)acetic acid' (:33029). A urea group is the amino prefix that carries the carbamoyl
-prefix, the Blue Book: "The prefixes 'ureido' and 'ureylene' are not recommended";
-'2-[(methylcarbamoyl)amino]naphthalene-1-carboxylic acid (PIN)',:33354).
+complete name of the amide to 'o' ... Method (1) generates preferred IUPAC names." The book's examples are
+'4-formamidobenzoic acid (PIN)', '2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)' and
+'(N-cyclopropylmethanesulfonamido)acetic acid'. A urea group is the amino prefix that carries the carbamoyl
+prefix (the Blue Book: "The prefixes 'ureido' and 'ureylene' are not recommended";
+'2-[(methylcarbamoyl)amino]naphthalene-1-carboxylic acid (PIN)').
 
 The ring-attached acyl nitrogen had the method-(1) prefix (lane/l16 044a2cdb15); the same group on a carbon of a chain
 substituent ('4-[(N-phenylacetamido)methyl]benzoic acid') was cited by the anilino or the 'acetyl(methyl)amino' form, a
@@ -52,7 +52,7 @@ _TARGETS = [
     ("OC(=O)c1ccc(CNC(=O)Nc2ccccc2)cc1", "4-{[(phenylcarbamoyl)amino]methyl}benzoic acid"),
     ("OC(=O)c1ccc(N(C)C(=O)NC)cc1", "4-[methyl(methylcarbamoyl)amino]benzoic acid"),
     ("OC(=O)c1ccc(NC(=O)N(C)C)cc1", "4-[(dimethylcarbamoyl)amino]benzoic acid"),
-    # the N-substituted sulfonamido prefix on an acyclic acid parent: the book's own example (:33029) and its aryl analogue
+    # the N-substituted sulfonamido prefix on an acyclic acid parent: the book's own example and its aryl analogue
     ("OC(=O)CCN(c1ccccc1)S(C)(=O)=O", "3-(N-phenylmethanesulfonamido)propanoic acid"),
     ("OC(=O)CN(C1CC1)S(C)(=O)=O", "(N-cyclopropylmethanesulfonamido)acetic acid"),  # the Blue Book, verbatim
 ]
@@ -61,7 +61,7 @@ _TARGETS = [
 @pytest.mark.parametrize("tier", ["pin", "best-effort"])
 @pytest.mark.parametrize("smiles,name", _TARGETS)
 def test_an_acylated_nitrogen_is_the_amido_prefix_on_any_attachment(smiles, name, tier):
-    """ (the Blue Book), method (1) 'generates preferred IUPAC names'."""
+    """(the Blue Book), method (1) 'generates preferred IUPAC names'."""
     row = tier_row(smiles, tier)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row
     assert_full_rt(row["name"], smiles)
@@ -98,10 +98,10 @@ def test_a_sulfonamide_senior_to_the_group_is_not_cited_as_its_prefix():
 
 
 def test_a_peptide_stays_out_of_the_pin_tier():
-    """ INTRODUCTION (the Blue Book): "Preferred IUPAC names (PINs) are not identified for the compounds in this
+    """INTRODUCTION (the Blue Book): "Preferred IUPAC names (PINs) are not identified for the compounds in this
     Chapter": the tripeptide has no name of the PIN tier (its semisystematic residue name is no PIN, and the chain amido pass
     does not reach it, ``in_peptide``); the fragments the engine cuts from it are not asked. The systematic substitutive name
-    of a dipeptide is a PIN of the project,:54247)."""
+    of a dipeptide is a PIN of the project."""
     smiles = "C[C@H](N)C(=O)N[C@@H](CC(=O)O)C(=O)N[C@@H](CCC(=O)O)C(=O)O"
     assert in_peptide(Chem.MolFromSmiles(smiles))
     assert tier_row(smiles, "pin")["tier"] != "pin_verified"
@@ -145,24 +145,24 @@ def test_the_consumer_takes_the_group_on_a_chain_carbon():
 
 
 def test_the_consumer_leaves_a_group_that_is_the_principal_group():
-    """ (the Blue Book): the amide of the molecule is the suffix of the parent, never a prefix: the substituent
+    """(the Blue Book): the amide of the molecule is the suffix of the parent, never a prefix: the substituent
     of 'N-(3-phenylpropyl)formamide' has no amido prefix."""
     assert _consume("O=CNCCCc1ccccc1", 2) == (set(), [])
 
 
 def test_the_consumer_leaves_a_group_behind_a_heteroatom_of_the_chain():
-    """: the carbons of a substituent chain carry its prefixes; a carbon behind an oxygen belongs to the prefix of
+    """the carbons of a substituent chain carry its prefixes; a carbon behind an oxygen belongs to the prefix of
     that group."""
     assert _consume("OC(=O)c1ccc(COCN(C)C(C)=O)cc1", 7) == (set(), [])
 
 
 def test_the_consumer_takes_the_group_on_the_chain_of_a_ketone_acyl():
-    """A free valence on the C=O of a ketone (the acyl group of a carbon, is an acyl group whose chain carries
+    """A free valence on the C=O of a ketone (the acyl group of a carbon) is an acyl group whose chain carries
     the amido prefix of (the Blue Book, 'Substituents of the types -NH-CO-R and -NH-SO2-R'):
     -CO-CH(R)-N(CH3)-CO-CH3 is '2-(N-methylacetamido)...acyl', the acyl name written from the prefixes of the chain
-    (``acyl_prefix.acyl_prefix_text``; "substitution on acyl groups is identical to that of acids",:30556).
+    (``acyl_prefix.acyl_prefix_text``; "substitution on acyl groups is identical to that of acids").
 
-    change-asserted-value (lane/l17 fix a performance pass): this expectation was ``(set, )`` (the consumer left every acyl group to
+    change-asserted-value (lane/l17 fix a performance pass): this expectation was ``(set(), [])`` (the consumer left every acyl group to
     its own tiers). The name of this molecule is the same before and after ('4-[4-methyl-2-(N-methylacetamido)pentanoyl]benzoic
     acid', composed by the ring parent); the owner of an ester of sulfuric acid had no such tier and named the group
     '4-{2-[acetyl(methyl)amino]-1-oxoethyl}phenyl hydrogen sulfate', not the acyl name ``test_l17_12_fix_round2``. Independent
@@ -197,7 +197,7 @@ def _branch(mol, n):
 
 
 @pytest.mark.parametrize("smiles,senior", [
-    ("OC(=O)c1ccc(N(C)S(C)(=O)=O)cc1", True),   # an acid is senior to a sulfonamide, the Blue Book)
+    ("OC(=O)c1ccc(N(C)S(C)(=O)=O)cc1", True),   # an acid is senior to a sulfonamide (the Blue Book)
     ("NC(=O)c1ccc(N(C)S(C)(=O)=O)cc1", True),   # a carboxamide (class 16) is senior to a sulfonamide (class 19)
     ("NS(=O)(=O)c1ccc(N(C)S(C)(=O)=O)cc1", False),  # a second sulfonamide ties: decides
 ])

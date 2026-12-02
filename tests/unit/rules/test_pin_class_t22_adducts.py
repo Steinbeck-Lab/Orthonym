@@ -1,27 +1,28 @@
 """PIN class program, Task 22: adducts (ADDUCT_ORDER, mixed organic - inorganic adducts).
 
- "Organic adducts" (the Blue Book), "For adducts composed solely of organic compounds, the
-individual components are cited in the order of seniority of classes (see in formulas, no longer
+"Organic adducts" (the Blue Book), "For adducts composed solely of organic compounds, the
+individual components are cited in the order of seniority of classes in formulas, no longer
 according to the number of species in the adduct, nor in accordance with the alphanumerical order"
-(:3769). The class of a component is that of its principal characteristic group; two components of one
+. The class of a component is that of its principal characteristic group; two components of one
 class are ranked as the parent structures that carry the group are: more principal groups first
-,:18850), then the senior ring system,:19408: a heterocycle, one with nitrogen, more
-rings, more skeletal atoms...): 'benzene-1,2,3-triol—quinolin-8-ol (1/2)' (three -ol groups against one)
+, then the senior ring system (: a heterocycle, one with nitrogen, more
+rings, more skeletal atoms ...): 'benzene-1,2,3-triol—quinolin-8-ol (1/2)' (three -ol groups against one)
 and '1H-indole-2-carboxylic acid—3,5-dinitrobenzoic acid (1/1)' (the indole is a nitrogen heterocycle).
 The Blue Book's own pairs hold: 'coronene—1,3,5-trinitrobenzene (1/1) (PIN)' and '9H-fluorene—1-methyl-
 naphthalene (1/1) (PIN)' (more rings), 'ethanol—pyridine (1/1) (PIN)' (an alcohol before a ring with no
 group).
 
- "Mixed organic - inorganic adducts" (:4663): "Although organic components are preferred IUPAC
+"Mixed organic - inorganic adducts": "Although organic components are preferred IUPAC
 names, preferred IUPAC names cannot be assigned to mixed adducts because preferred IUPAC names have not yet
 been determined for inorganic components." The name of such an adduct is labelled below the PIN, so the
 PIN tier declines it and the default tier keeps it (a name that reads back to the input). "Retained names"
-(:7952) settles water: the name 'water' "is used in these recommendations but its use as a preferred IUPAC name is
-deferred...; thus, no PIN label will be assigned in names including them (see ": a hydrate has no PIN label either.
+settles water: the name 'water' "is used in these recommendations but its use as a preferred IUPAC name is
+deferred ...; thus, no PIN label will be assigned in names including them ": a hydrate has no PIN label either.
 
-Two components with no principal characteristic group (PINC lane, 2026-10-26) are ordered by the classes of (:18158), "Nitrogen compounds: heterocycles..." (21) before "Oxygen compounds: heterocycles..." (35) before
-"Carbon compounds: rings, chains" (40), then by the rings of (:19408): '1H-pyrrole—2H-1-benzopyran (1/1)'
-,:19449, '1H-pyrrole (PIN) > 2H-1-benzopyran (PIN)'), 'pyridine—benzene (1/1)'. The size rule that put
+Two components with no principal characteristic group (PINC lane, 2026-10-26) are ordered by the classes of
+Table 4.1, "Nitrogen compounds: heterocycles ..." (21) before "Oxygen compounds: heterocycles ..." (35) before
+"Carbon compounds: rings, chains" (40), then by the rings of: '1H-pyrrole—2H-1-benzopyran (1/1)'
+('1H-pyrrole (PIN) > 2H-1-benzopyran (PIN)'), 'pyridine—benzene (1/1)'. The size rule that put
 'benzene' first (decision 2 of WAVE2-SCOPE-DECISIONS-RESOLVED) is no rule of the book; the gold row W2E-P0A-03 moved with it.
 """
 import pytest
@@ -31,7 +32,7 @@ from tests.support.pin_tiers import assert_declined_at_default, assert_pin_at_bo
 pytestmark = pytest.mark.opsin_gate
 
 PIN_ROWS = [
-    # (:3769),,
+    #
     ("Oc1cccc(O)c1O.Oc1cccc2cccnc12.Oc1cccc2cccnc12", "benzene-1,2,3-triol—quinolin-8-ol (1/2)"),
     ("O=C(O)c1cc([N+](=O)[O-])cc([N+](=O)[O-])c1.O=C(O)c1cc2ccccc2[nH]1",
      "1H-indole-2-carboxylic acid—3,5-dinitrobenzoic acid (1/1)"),
@@ -46,12 +47,12 @@ CONTROL_ROWS = [
     ("c1ccccc1.c1ccncc1", "pyridine—benzene (1/1)"),      # PINC lane: class 21 before class 40 (see the header)
 ]
 
-#: an organic component with an inorganic one (not water) has no PIN.
+# an organic component with an inorganic one (not water) has no PIN.
 MIXED_ROWS = [
     "C(CCC(=N)N)C[C@@H](C(=O)O)N.Cl",      # (2S)-2,7-diamino-7-iminoheptanoic acid—hydrogen chloride (1/1)
     "CC(CCCC(C)(C)O)N1CCOCC1.Cl",          # 2-methyl-6-(morpholin-4-yl)heptan-2-ol—hydrogen chloride (1/1)
-    "CN1CCCC1c1cccnc1.Cl",                 # nicotine—hydrogen chloride, the pattern of:4675
-    # "Retained names" (:7952): "no PIN label will be assigned in names including" 'water' (see
+    "CN1CCCC1c1cccnc1.Cl",                 # nicotine—hydrogen chloride, the pattern of
+    # "Retained names": "no PIN label will be assigned in names including" 'water'
     "O.OC(=O)C(=O)O",                      # oxalic acid—water (1/1)
     "OC(=O)C(=O)O.NCCN.O.O.OC(=O)C(=O)O.NCCN.O",   # oxalic acid—ethane-1,2-diamine—water (2/2/3)
     "CCO.O",

@@ -7,24 +7,24 @@ the ring system, the parent, the hydrogenation and the numbering had all been fo
 tier then named the molecule by the von Baeyer fallback, with 'hydroxy' prefixes and no suffix, at
 systematic_verified, and the default tier declined it.
 
-Blue Book (VERIFIED, ``the Blue Book Blue Book``):
+Blue Book (VERIFIED, the Blue Book):
 
 * Selection of bridges / "Selection of fused ring system to be bridged"
-  (:14257): the fused ring system, before bridging, must (a) "contain the maximum number of rings"
-  (:14261), (b) "include the maximum number of skeletal atoms" (:14271), (c) "have the fewer
-  heteroatoms in the fused ring system before bridging" (:14279). The tetrodotoxin skeleton is read
+  : the fused ring system, before bridging, must (a) "contain the maximum number of rings"
+  , (b) "include the maximum number of skeletal atoms", (c) "have the fewer
+  heteroatoms in the fused ring system before bridging". The tetrodotoxin skeleton is read
   as oxocino[4,5-d]pyrimidine (three heteroatoms) with an epoxy and a methano bridge, not as the
   CAS-style [1,3]dioxocino[6,5-d]pyrimidine with two methano bridges (four heteroatoms).
-* Bridging nomenclature (:23816): "A bridged fused system... is used to generate names
+* Bridging nomenclature: "A bridged fused system ... is used to generate names
   for structures that cannot be named by normal fusion nomenclature. A properly formed fusion name
   is first created; then additional rings are created by using bridges."
-* numerical terms and (c) (:7619) elision of the terminal 'a' of the
-  multiplying prefix before 'o': 'benzenehexol (PIN, ' (:7625), so 'penta' + 'ol' =
+* numerical terms and elision of the terminal 'a' of the
+  multiplying prefix before 'o': 'benzenehexol (PIN)', so 'penta' + 'ol' =
   'pentol'.
 
 ASSUMED (the book prints no tetrodotoxin name): the hydrogenation and added-hydrogen spelling
-'1,4,4a,5,6,7-hexahydro... -4,6,9,10,11(10H)-pentol' is the builder's own for this class 'Added indicated
-hydrogen',:24687, and:24641 for hydro prefixes; is a von Baeyer numbering rule), checked here only by the independent read-back to the full InChIKey.
+'1,4,4a,5,6,7-hexahydro ... -4,6,9,10,11(10H)-pentol' is the builder's own for this class ('Added indicated
+hydrogen', and for hydro prefixes; is a von Baeyer numbering rule), checked here only by the independent read-back to the full InChIKey.
 """
 import pytest
 
@@ -70,8 +70,8 @@ def test_the_name_replaces_the_von_baeyer_fallback(smiles, pin):
 
 
 #: a fused (not bridged) parent with six hydroxy groups: the same cap, the spelling the book prints for the
-#: parent ('octahydroindolizine',:17026 total hydrogenation; the retained 'indolizine'
-#: Table 2.8:11709) and for the suffix ('benzenehexol (PIN, ':7625). Named at START by no producer
+#: parent ('octahydroindolizine', total hydrogenation; the retained 'indolizine'
+#: Table 2.8) and for the suffix ('benzenehexol (PIN)'). Named at START by no producer
 #: at the default tier (the multiplier stopped at four).
 POLYOL_ROWS = [
     ("OC1CC(O)N2C(O)C(O)C(O)C(O)C12", "octahydroindolizine-1,3,5,6,7,8-hexol"),

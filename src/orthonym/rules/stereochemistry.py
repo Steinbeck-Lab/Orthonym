@@ -45,7 +45,7 @@ def _composite_locant_sort_key(
     ring-junction collector (collect_ring_junction_stereo, line ~680) share
     one sort discipline.
 
-    Per IUPAC, composite locants like '3a' sort BETWEEN integer 3
+    Per IUPAC composite locants like '3a' sort BETWEEN integer 3
     and integer 4 (after 3 because '' < 'a' in tuple-lex comparison).
 
     a phase -- single source of truth for descriptor ordering. Per
@@ -71,7 +71,7 @@ def _composite_locant_sort_key(
         return (num, ''.join(str(x) for x in locant[1:]))
     # A primed locant as a string ('4\'', '4a\''), as the book-checked spiro spelling of the floor
     # (universal_substituent) renders it: the key of the tuple, with the letter before the primes, so
-    # that 4 < 4' < 4a < 4a' < 5, the Blue Book: "Primed locants are placed immediately
+    # that 4 < 4' < 4a < 4a' < 5 (the Blue Book: "Primed locants are placed immediately
     # after the corresponding unprimed locants in a set arranged in ascending order").
     if isinstance(locant, str) and "'" in locant:
         m = re.fullmatch(r"(\d+)('*)([a-z]?)('*)", locant)
@@ -111,11 +111,11 @@ def _is_true_exocyclic(mol, in_scope_idx: int, other_idx: int) -> bool:
 
     Condition (1) is not required any more: an in-scope CHAIN atom's double
     bond to an acyclic atom outside the scope is the '-ylidene' double bond of
-    that chain position, and (1)(a) (the Blue Book, "the
+    that chain position, and (a) (the Blue Book, "the
     double bond is considered as an integral part of the parent structure; the
     stereodescriptor is placed at the front of the substitutive name, preceded
     by the locant indicating its point of attachment to the parent structure";
-    :48279 "Method (a) generates preferred IUPAC names") cites it with the
+    "Method (a) generates preferred IUPAC names") cites it with the
     chain atom's locant, as for a ring: '(4E)-4-(chloromethylidene)heptanoic
     acid'. Skipping it left the name stereo-incomplete: the round trip then
     refused every candidate of the ChEBI chloromethylidene lactams (it used to
@@ -134,7 +134,7 @@ def _is_true_exocyclic(mol, in_scope_idx: int, other_idx: int) -> bool:
 
 def ylidene_bond_on_chain(mol, bond) -> bool:
     """A stereo double bond, not a ring bond, from an acyclic atom to a ring atom: the bond of a ring '-ylidene'
-    group on a chain, cited by method (a) of (1) (the Blue Book) with the chain atom's locant."""
+    group on a chain, cited by method (a) of (the Blue Book) with the chain atom's locant."""
     if bond.GetBondType() != Chem.BondType.DOUBLE or bond.IsInRing():
         return False
     if not (bond.HasProp('_CIPCode') and bond.GetProp('_CIPCode') in ('E', 'Z')):
@@ -150,9 +150,9 @@ def ring_ylidene_bonds(mol) -> List["Chem.Bond"]:
     skips it because the ylidene end is a ring atom (condition 2 above), and so does the
     branch. 'Specification by stereodescriptors E and Z' (the Blue Book)
     licenses it all the same: "The stereodescriptors 'E' and 'Z' are used to specify the
-    configuration of an exo-cyclic double bond." (:48273), cited by method (a), at the front of
-    the name with the parent locant (:48276, the PIN method,:48279), or by method (b), at the
-    front of the ylidene prefix (:48277). The default paths do not use this licence; the
+    configuration of an exo-cyclic double bond.", cited by method (a), at the front of
+    the name with the parent locant (the PIN method), or by method (b), at the
+    front of the ylidene prefix. The default paths do not use this licence; the
     best-effort floor does, through ``assembly.ring_ylidene_stereo`` (one scope cites the bond,
     never both)."""
     assign_stereochemistry(mol)
@@ -183,7 +183,7 @@ def collect_stereodescriptors(
                        a neighbour that is), citing the neighbour's locant, on
                        the stated authority of "IUPAC ". That citation
                        is wrong — (the Blue Book) is "von Baeyer compounds".
-                        (the Blue Book) instead requires a substituent's
+                       (the Blue Book) instead requires a substituent's
                        descriptor to be cited "at the front of the corresponding
                        prefix", so a bond lying wholly inside a substituent has
                        no locant in the PARENT's numbering and is now skipped.
@@ -192,7 +192,7 @@ def collect_stereodescriptors(
                        another scope of the same name cites them. The one
                        caller is a '-ylidene' substituent whose attachment
                        double bond its host already cites with the host's
-                       locant (1)(a), the Blue Book):
+                       locant ((a), the Blue Book):
                        citing it in both scopes is one stereogenic unit cited
                        twice. Default empty (every other caller unchanged).
 
@@ -204,7 +204,7 @@ def collect_stereodescriptors(
     Example:
         >>> mol = Chem.MolFromSmiles('C[C@H](O)CC')
         >>> rdCIPLabeler.AssignCIPLabels(mol)
-        >>> atom_to_locant = {0: 4, 1: 3, 3: 2, 4: 1} # chain oriented
+        >>> atom_to_locant = {0: 4, 1: 3, 3: 2, 4: 1}  # chain oriented
         >>> collect_stereodescriptors(mol, atom_to_locant)
         [(3, 'R')]
     """
@@ -236,12 +236,12 @@ def collect_stereodescriptors(
     # `format_stereodescriptor_string` spelled it '(7M,7Sa)-' — a malformed
     # duplicate-locant block. Measured on the suite's own `_make_biaryl_atropisomer`.
     #
-    # The filter is on the CIP CODE VALUE, deliberately, NOT on `bond.GetStereo`.
-    # Gating on `GetStereo in (STEREOE, STEREOZ)` looks like the obvious test and is
+    # The filter is on the CIP CODE VALUE, deliberately, NOT on `bond.GetStereo()`.
+    # Gating on `GetStereo() in (STEREOE, STEREOZ)` looks like the obvious test and is
     # WRONG: measured with RDKit here, an ordinary SMILES double bond reports
     # STEREOTRANS / STEREOCIS while carrying `_CIPCode` 'E'/'Z' —
-    # 'C/C=C/C' -> stereo=STEREOTRANS, _CIPCode=E
-    # 'C/C=C\\C' -> stereo=STEREOCIS, _CIPCode=Z
+    #     'C/C=C/C'  -> stereo=STEREOTRANS, _CIPCode=E
+    #     'C/C=C\\C'  -> stereo=STEREOCIS,   _CIPCode=Z
     # so that allow-list would have silently deleted essentially EVERY legitimate E/Z
     # descriptor the project emits. Keying on the value is exact: the E/Z channel
     # carries E/Z codes, whatever enum RDKit used to record the geometry, and any
@@ -271,7 +271,7 @@ def collect_stereodescriptors(
 
             # Determine locant for this E/Z bond.
             # Standard case: both atoms in atom_to_locant -> use lower locant.
-            # Exocyclic / '-ylidene' case (1)(a)): one atom in
+            # Exocyclic / '-ylidene' case ((a)): one atom in
             # atom_to_locant (a ring or chain atom of this scope), the other an
             # acyclic atom outside it -> use the in-scope atom's locant. A bond
             # wholly inside a substituent (neither atom in scope) is skipped
@@ -279,7 +279,7 @@ def collect_stereodescriptors(
             if begin_idx in atom_to_locant and end_idx in atom_to_locant:
                 # Both in parent -- standard behaviour
                 locant = min(atom_to_locant[begin_idx], atom_to_locant[end_idx],
-                             key=lambda loc: _composite_locant_sort_key((loc, '')))  # int beside '4a'
+                             key=lambda loc: _composite_locant_sort_key((loc, '')))  # int beside '4a' 
             elif begin_idx in atom_to_locant and end_idx not in atom_to_locant:
                 # Only an exocyclic / '-ylidene' bond (the other end acyclic),
                 # never an endocyclic bond of another ring (_is_true_exocyclic)
@@ -302,7 +302,7 @@ def collect_stereodescriptors(
                 #
                 # The rule that does govern is "NAMING OF STEREOISOMERS"
                 # (the Blue Book): "They are placed at the front of the complete name when
-                # related to the parent structure... WHEN THEY RELATE TO SUBSTITUENT
+                # related to the parent structure ... WHEN THEY RELATE TO SUBSTITUENT
                 # GROUPS, THEY ARE CITED AT THE FRONT OF THE CORRESPONDING PREFIX." A C=C
                 # lying wholly inside a substituent is a substituent stereogenic unit, so
                 # its descriptor belongs on that prefix — which the substituent naming
@@ -319,7 +319,7 @@ def collect_stereodescriptors(
             cip_code = bond.GetProp('_CIPCode')  # 'E' or 'Z'
             descriptors.append((locant, cip_code))
 
-    # Collect axial chirality (Ra/Sa) -- atropisomers and allenes (IUPAC
+    # Collect axial chirality (Ra/Sa) -- atropisomers and allenes (IUPAC)
     axial_elements = detect_axial_chirality(mol)
     for element in axial_elements:
         cip = element.get('cip')
@@ -347,7 +347,7 @@ def collect_stereodescriptors(
     # `parent_size` is the max of the very map that produced every locant, so it can only
     # ever catch 0/negatives. It cannot tell that the map itself belongs to a different
     # scope than the name being decorated. The caller owns that (see
-    # `handlers/general_acyclic.py`,.
+    # `handlers/general_acyclic.py`).
     if descriptors and atom_to_locant:
         int_locants = [v for v in atom_to_locant.values() if isinstance(v, int)]
         parent_size = max(int_locants) if int_locants else 0
@@ -436,7 +436,7 @@ def format_stereodescriptor_string(
         Returns empty string if no descriptors.
 
     Examples:
-        >>> format_stereodescriptor_string()
+        >>> format_stereodescriptor_string([])
         ''
         >>> format_stereodescriptor_string([(2, 'R')])
         '(2R)-'
@@ -453,7 +453,7 @@ def format_stereodescriptor_string(
     # Build comma-separated list of "locantCIP".
     # A PRIMED tuple locant from a MULTI-COMPONENT (spiro/fused) name — e.g.
     # (6, "'") / (3, "''") for the 2nd component — must render as its number
-    # followed by the prime(s) ('6'', '3''') per, NOT the Python tuple
+    # followed by the prime(s) ('6'', '3''') per NOT the Python tuple
     # repr `(6, "'")`. This is the render-side counterpart to
     # `_composite_locant_sort_key`, which already accepts the (int, "'") tuple.
     # Scalar int / composite-str locants ('2', '7a') render byte-identically to
@@ -495,19 +495,19 @@ _STEREO_EMBEDDED_RE = re.compile(
 # words (OPSIN parses both identically).
 _CARBOHYDRATE_STEREO_RE = re.compile(r'(alpha|beta|alfa|α|β)-[DL]-', re.IGNORECASE)
 
-# a phase.0 : Pattern D — a leading/embedded D-/L- configurational
+# a phase.0: Pattern D — a leading/embedded D-/L- configurational
 # token (D-alanine, d-glyceraldehyde, L-valine) AND peptide acyl chains
 # (L-valyl-… / D-glucosaminyl-…) are treated as stereo-already-present, alongside
-# the existing alpha/beta-anomeric Pattern C. These names already encode their
+# the existing alpha/beta-anomeric Pattern C.  These names already encode their
 # configuration via the D/L (or L-…yl-) descriptor, so the injector must NOT
-# double-encode them with a (nR)/(nS) block. Anchored at name-start OR after a
+# double-encode them with a (nR)/(nS) block.  Anchored at name-start OR after a
 # separator (whitespace / hyphen) — a bare [dDlL]- anywhere is too broad
-# (RESEARCH Assumption A1). This is the load-bearing protection for the Plan-02
+# (RESEARCH Assumption A1).  This is the load-bearing protection for the Plan-02
 # backstop flip: peptides report complex_ring/unknown/direct (NOT heterocycle),
 # so the allowlist exclusion alone is NOT sufficient — this predicate is.
 # Case-insensitive: the traditional notation appears as upper-case (D-alanine,
 # L-valine) AND lower-case (d-glyceraldehyde — which is exactly what Orthonym
-# emits for its retained glyceraldehyde name). The leading anchor keeps it from
+# emits for its retained glyceraldehyde name).  The leading anchor keeps it from
 # matching a stray 'l'/'d' mid-token.
 _DL_CONFIG_RE = re.compile(r'(^|[\s\-])([DL])-', re.I)
 # Peptide acyl chain (L-valyl- / D-glucosaminyl-) — case-insensitive.
@@ -546,7 +546,7 @@ def _peptide_stem_sets():
 
 
 def _looks_like_peptide(name: str) -> bool:
-    """True iff *name* is an Orthonym peptide of >=2 residues /.3.4).
+    """True iff *name* is an Orthonym peptide of >=2 residues.
 
     Greedy longest-match decomposition: strip a cited 'D-' descriptor (leading, or
     '-D-' before a later residue), consume the whole remainder as a terminal AA
@@ -638,7 +638,7 @@ def strip_stereo_blocks(name: str, words: bool = False):
     (``'(7R,8S)'``, ``'(1r,4r)'``) or a relative-configuration word (``'rel'``,
     ``'rac'``, ``'cis'``, ``'trans'``, ``'(±)'``).
 
-    READ-ONLY, like:func:`strip_stereo` (which is this function's first element).
+    READ-ONLY, like :func:`strip_stereo` (which is this function's first element).
     The validity gate's stereo-layer carve-out reads the removed blocks to check
     every descriptor it would ship against the input's CIP labels
     (``namer._stereo_descriptors_verified``).
@@ -674,16 +674,16 @@ def locate_stereo_blocks(name: str, words: bool = False) -> List[Tuple[int, int,
     """``[(start, end, text)]``: where in ``name`` each descriptor block that
     :func:`strip_stereo_blocks` removes sits.
 
-    It finds the blocks with the same two matchers as:func:`strip_stereo_blocks`
+    It finds the blocks with the same two matchers as :func:`strip_stereo_blocks`
     (``_STRIP_STEREO_LEADING_RE`` and ``_STRIP_STEREO_NESTED_RE``) run to the same
     fixpoint, and follows every removal back to its offset in ``name``. ``text`` is the
-    block as:func:`strip_stereo_blocks` returns it (``'(1r,4r)'``, ``'cis'``), and the
+    block as :func:`strip_stereo_blocks` returns it (``'(1r,4r)'``, ``'cis'``), and the
     list is in the order of its ``blocks``. ``name[start:end]`` is the block with its
     following hyphen (``'(1r,4r)-'``); the enclosing mark of a nested block lies before
     ``start`` and is not part of the span. Removing the spans from ``name`` gives
     ``strip_stereo_blocks(name)[0]``.
 
-    READ-ONLY, like:func:`strip_stereo_blocks`: the blocks and their offsets are what
+    READ-ONLY, like :func:`strip_stereo_blocks`: the blocks and their offsets are what
     the descriptor check read, so a caller that rewrites a block rewrites the one that
     was checked. A removal that is not contiguous in ``name`` (a block cut by an earlier
     removal) is reported with the span that covers it; ``name[start:end] == text + '-'``
@@ -729,7 +729,7 @@ def locate_stereo_blocks(name: str, words: bool = False) -> List[Tuple[int, int,
 def needs_stereo_injection(mol, name: str) -> bool:
     """Return True iff *mol* carries CIP stereo not represented in *name*.
 
-    Pure read-only predicate  used both by the namer.py backstop
+    Pure read-only predicate used both by the namer.py backstop
     (after a phase refactor) and by inject_stereo_from_locant_map.
 
     Per, the three name-side detection patterns are byte-identical to
@@ -748,7 +748,7 @@ def needs_stereo_injection(mol, name: str) -> bool:
     if mol is None or not name or name == 'unknown':
         return False
 
-    # Pattern A — prefix form (already-stereoed name;)
+    # Pattern A — prefix form (already-stereoed name)
     if _STEREO_PREFIX_RE.match(name):
         return False
     # Pattern B — embedded block
@@ -759,9 +759,9 @@ def needs_stereo_injection(mol, name: str) -> bool:
         return False
     # Pattern D (a phase.0 /) — a D/L configurational token or a
     # peptide acyl chain means the name already carries its configuration.
-    # SHARED primitive : both the namer backstop (_final_stereo_check) and
+    # SHARED primitive: both the namer backstop (_final_stereo_check) and
     # inject_stereo_from_locant_map delegate detection here, so this suppresses
-    # both injection seams uniformly. Load-bearing for the Plan-02 backstop flip
+    # both injection seams uniformly.  Load-bearing for the Plan-02 backstop flip
     # (peptides report complex_ring/unknown/direct, NOT heterocycle — RESEARCH
     # Pitfall 1 — so the inject-allowlist exclusion is not sufficient on its own).
     if _DL_CONFIG_RE.search(name) or _PEPTIDE_ACYL_RE.search(name):
@@ -792,7 +792,7 @@ def count_defined_stereo_elements(mol) -> int:
       * every bond with ``_CIPCode`` EXCEPT ring bonds whose smallest ring is
         <8 (ring-strain-fixed geometry — not a free stereogenic unit; the SAME
         exclusion ``collect_stereodescriptors`` applies, so what is *counted*
-        as defined matches exactly what CAN be expressed,;
+        as defined matches exactly what CAN be expressed);
       * every detected axial element with a determined CIP label.
 
     Read-only. Used by ``general_engine_stereo_complete`` for the all-or-nothing
@@ -824,7 +824,7 @@ def count_defined_stereo_elements(mol) -> int:
 def count_defined_stereo_in_fragment(mol, frag_atoms) -> int:
     """Count the DEFINED CIP stereogenic units that lie INSIDE ``frag_atoms``.
 
-    The fragment-scoped twin of:func:`count_defined_stereo_elements`, for the
+    The fragment-scoped twin of :func:`count_defined_stereo_elements`, for the
     substituent-prefix producers: a prefix names only its own fragment, so only
     the stereo elements inside that fragment are its obligation to express.
 
@@ -833,8 +833,8 @@ def count_defined_stereo_in_fragment(mol, frag_atoms) -> int:
 
       * every fragment atom carrying ``_CIPCode``;
       * every bond with ``_CIPCode`` whose BOTH ends are in the fragment, EXCEPT
-        a ring bond whose smallest ring is <8 — ``### **** Omission of
-        stereodescriptors`` (``the Blue Book``) recommends omitting the
+        a ring bond whose smallest ring is <8 — ``### Omission of
+        stereodescriptors`` (the Blue Book) recommends omitting the
         descriptor for "*three- through seven-membered unsaturated alicyclic
         compounds where any double bond has a fixed configuration*", so such a
         bond is not an expressible unit and must not be demanded of the name;
@@ -897,7 +897,7 @@ def general_engine_stereo_complete(mol, name: str) -> bool:
     name-side boolean (``not needs_stereo_injection``) at the general-engine
     emission sites, closing the verified hole where a PARTIAL-stereo name (some
     elements expressed, others dropped) matched Pattern A and shipped as if
-    fully specified — invisible to the stereo-blind: a PIN
+    fully specified — invisible to the stereo-blind (a PIN
     must specify every stereogenic unit).
 
     The exact ``==`` (not ``>=``) ALSO fail-closes on OVER-expression (a
@@ -923,7 +923,7 @@ def _inject_parent_block_beside_prefix_blocks(
     """The parent's own block for a name whose only stereo blocks sit
     inside substituent prefixes; else *name* unchanged.
 
-     (the Blue Book): a substituent's descriptors are cited "at
+    (the Blue Book): a substituent's descriptors are cited "at
     the front of the corresponding prefix", the parent's at the front of the
     complete name. ``needs_stereo_injection`` treats ANY embedded block as
     "stereo already present", so once a composed prefix carried its own block
@@ -966,7 +966,7 @@ def inject_stereo_from_locant_map(
 ) -> str:
     """Prepend a stereo descriptor block to *name* using authoritative locants.
 
-    Per IUPAC /, prepends a `(R/S/E/Z)-` block built from
+    Per IUPAC / prepends a `(R/S/E/Z)-` block built from
     collect_stereodescriptors + format_stereodescriptor_string.
 
     Per, **no atom-index fallback**: when atom_to_locant is None, empty,
@@ -979,12 +979,12 @@ def inject_stereo_from_locant_map(
         mol: RDKit Mol object with stereo info.
         atom_to_locant: Authoritative {atom_idx: 1-indexed locant} map from
             the handler's own perception (heterocycle / benzene / cycloalkane
-            / cycloalkene). Must NOT be derived from raw atom indices .
+            / cycloalkene). Must NOT be derived from raw atom indices.
         include_near_parent_ez: When True (default -- preserves benzene /
             heterocycle Tier-A behaviour), exocyclic E/Z bonds one hop from
             the parent are attributed to the lowest neighbouring locant per
             . When False (cycloalkane / cycloalkene caller post-
-             fix), exocyclic E/Z bonds are NOT attributed to ring
+            fix), exocyclic E/Z bonds are NOT attributed to ring
             locants; only ring-atom R/S and ring-bond E/Z are emitted. This
             is the conservative gate per ("better a missing stereo
             block than a wrong one") for handlers where exocyclic E/Z can
@@ -992,7 +992,7 @@ def inject_stereo_from_locant_map(
 
     Returns:
         name unchanged (predicate False / no locant map / no descriptors)
-        OR prefix + name where prefix is e.g. '(2R)-', '(2R,3S)-',
+        OR  prefix + name where prefix is e.g. '(2R)-', '(2R,3S)-',
         '(2E,3R,5Z)-', '(2r,3s)-' per.
 
     Example:
@@ -1137,7 +1137,7 @@ def _top_level_words(name: str):
 def _block_repeats_a_locant(name: str) -> bool:
     """Whether the leading stereodescriptor block of ``name`` cites one locant with two different descriptors
     ('(1S,1R,1Z)-'): OPSIN's own numbering gives the atoms of several substituents the locant 1, and such a block
-    rests on the order of reading, never on the position of a stereogenic unit, the Blue Book; every
+    rests on the order of reading, never on the position of a stereogenic unit (the Blue Book; every
     one was refused by the round trip, so the check spares the OPSIN call). A locant repeated with one descriptor
     ('(1S,1'S,1'S,...)') is left to the round trip."""
     m = re.match(r"\(([^()]*)\)-", name)
@@ -1313,13 +1313,13 @@ def get_bridgehead_atoms(mol) -> List[int]:
         List of atom indices that are bridgehead atoms (in 2+ rings and sp3)
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1CCC2CCCCC2C1') # decalin
+        >>> mol = Chem.MolFromSmiles('C1CCC2CCCCC2C1')  # decalin
         >>> bridgeheads = get_bridgehead_atoms(mol)
-        >>> len(bridgeheads) # 2 bridgehead atoms
+        >>> len(bridgeheads)  # 2 bridgehead atoms
         2
-        >>> mol = Chem.MolFromSmiles('c1ccc2ccccc2c1') # naphthalene (aromatic)
+        >>> mol = Chem.MolFromSmiles('c1ccc2ccccc2c1')  # naphthalene (aromatic)
         >>> bridgeheads = get_bridgehead_atoms(mol)
-        >>> len(bridgeheads) # 0 - sp2 atoms are not stereocenters
+        >>> len(bridgeheads)  # 0 - sp2 atoms are not stereocenters
         0
     """
     ri = mol.GetRingInfo()
@@ -1370,10 +1370,10 @@ def collect_ring_junction_stereo(
         Locant is string to handle 'a' suffix (e.g., '4a', '8a').
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1CC[C@@H]2CCCC[C@@H]2C1') # cis-decalin
+        >>> mol = Chem.MolFromSmiles('C1CC[C@@H]2CCCC[C@@H]2C1')  # cis-decalin
         >>> rdCIPLabeler.AssignCIPLabels(mol)
         >>> bridgeheads = get_bridgehead_atoms(mol)
-        >>> atom_to_locant = {3: '4a', 8: '8a'} # junction atoms with 'a' suffix
+        >>> atom_to_locant = {3: '4a', 8: '8a'}  # junction atoms with 'a' suffix
         >>> stereo = collect_ring_junction_stereo(mol, bridgeheads, atom_to_locant)
         >>> # Returns [('4a', 'S'), ('8a', 'S')] or similar
     """
@@ -1675,7 +1675,7 @@ def _rings_jointly_complete(mol, rings: List[FrozenSet[int]]) -> bool:
     unchanged. Same reject-safe failure directions as
     ``_ring_cistrans_is_complete`` (undefined tag / InChI failure / empty key ->
     False -> keep absolute). Belt-and-suspenders: empirically unreached on the
-     cluster (dominantly single-ring), but 0-wrong is ABSOLUTE.
+    cluster (dominantly single-ring), but 0-wrong is ABSOLUTE.
     """
     centres = [a for rs in rings
                for a in rs if mol.GetAtomWithIdx(a).HasProp("_CIPCode")]

@@ -1,9 +1,9 @@
 """-05 (a phase) nitrite-ester handler — functional-class naming.
 
 A nitrite ester R-O-N=O is named in the two-word functional-class form
-``<R> nitrite`` /; e.g. ``ethyl nitrite``), NOT as a C-nitroso
+``<R> nitrite`` (/ e.g. ``ethyl nitrite``), NOT as a C-nitroso
 compound. This handler is the genuinely-missing emitter co-shipped with the
- ``nitroso`` ``[#6]`` guard: without it, guarding ``nitroso`` would leave
+``nitroso`` ``[#6]`` guard: without it, guarding ``nitroso`` would leave
 ``CCON=O`` nameless (there is no nitrite/nitrous seniority entry; the
 ``nitric acid -> nitrate`` mapping was deferred — resolvers.py:299).
 
@@ -18,7 +18,7 @@ from typing import Any, Optional
 from ..name_tree import NameTreeNode, NamingResult
 
 
-#:, Table 4.1 (the Blue Book): esters (class 9) rank above acid halides
+#: Table 4.1 (the Blue Book): esters (class 9) rank above acid halides
 #: (10), amides (11), hydrazides, imides, nitriles, aldehydes, ketones, alcohols and
 #: phenols, hydroperoxides, amines and imines. The ``SENIORITY_ORDER`` entries from
 #: the amides on are the groups an ester of nitric or nitrous acid outranks (the
@@ -30,8 +30,8 @@ def principal_group_is_junior_to_esters(pg: Optional[str]) -> bool:
     """True when no principal group, or one of a class junior to the esters:
     an ester of a mononuclear noncarbon oxoacid then names the molecule in the
     functional-class form, '2-hydroxyethyl nitrate', '3-oxobutyl nitrate'
-    , the Blue Book; the book's own junior-group row is
-    '3-oxobutyl bromate (PIN)',:35974). Another ester, an acid, an anhydride or a
+    (the Blue Book; the book's own junior-group row is
+    '3-oxobutyl bromate (PIN)'). Another ester, an acid, an anhydride or a
     group this table does not rank -> False (fail closed)."""
     if pg is None:
         return True
@@ -88,7 +88,7 @@ def name_nitrite_ester(
         # Identical nitrite anions on one polyol: functional class multiplicative
         # ('ethane-1,2-diyl dinitrite'), not '2-(nitrosooxy)ethyl nitrite':
         # (the Blue Book), "When anions are identical
-        # functional class multiplicative nomenclature is used"; (:35918).
+        # functional class multiplicative nomenclature is used";.
         from ...rules.esters import name_polyol_identical_inorganic_ester
         poly = name_polyol_identical_inorganic_ester(
             mol, [m[0] for m in matches], {m[1] for m in matches},
@@ -104,7 +104,7 @@ def name_nitrite_ester(
     # nitrous acid, not an ester (as for nitric acid in handlers/nitrate_ester.py):
     # (the Blue Book), "Mixed anhydrides with carbonic acid, cyanic
     # acid, and inorganic acids are named as anhydrides" ('benzoic phosphinous
-    # anhydride (PIN)',:32280). 'acetyl nitrite' is 'acetic nitrous anhydride'.
+    # anhydride (PIN)'). 'acetyl nitrite' is 'acetic nitrous anhydride'.
     for bond in mol.GetAtomWithIdx(r_carbon).GetBonds():
         other = bond.GetOtherAtom(mol.GetAtomWithIdx(r_carbon))
         if (bond.GetBondTypeAsDouble() == 2.0

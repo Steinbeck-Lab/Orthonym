@@ -3,16 +3,16 @@
 Implements /02/03 via a pure functional transform ``NameTreeNode -> NameTreeNode'``:
   - Depth-first leaves-first traversal (Pitfall 4 avoidance: rewrite children BEFORE the
     parent's swap-decision so the parent sees the post-swap children).
-  - Per-Type runtime dispatch (;..3): Type 1 unconditional, Type 2a
+  - Per-Type runtime dispatch (..3): Type 1 unconditional, Type 2a
     principal-group-bound, Type 2b SMARTS closed-list, Type 2c per-entry-override-or-Type-3,
     Type 3 bare-only + locant_context.
-  - Multiplier-feedback after every swap (;): re-derive the di<->bis multiplier
+  - Multiplier-feedback after every swap (): re-derive the di<->bis multiplier
     on the swapped node via ``get_multiplier_prefix`` (which consults ``is_complex_substituent``)
     — never a static per-entry flag.
   - Re-alphabetization of the node whose prefixes changed, applied when that node is
-    re-emitted : ``_alphabetize_prefixes`` (NOT a sibling-reorder at the swapped node's
+    re-emitted: ``_alphabetize_prefixes`` (NOT a sibling-reorder at the swapped node's
     own level — the leaves-first walk re-alphabetizes a parent when the parent is visited).
-  - runtime OPSIN-RT cache (;; memoized per ``(post_swap_subtree_str,
+  - runtime OPSIN-RT cache (; memoized per ``(post_swap_subtree_str,
     pre_swap_canon)`` in a plain dict). On RT mismatch: silently keep systematic form +
     emit ``ControllerEvent(kind='swap_reject_rt_unsafe')``.
 
@@ -40,7 +40,7 @@ reports BOTH counts (internal notes) and never claims reach the recovery cannot 
 
 Thread-safety (#6 REJECTED, reviews iter 1): the OPSIN-RT cache is a plain per-instance dict.
 The benchmark (benchmark_multi_corpus.py) is single-threaded over rows (max_workers=1 timeout
-wrapper at:191; serial rows at:446; no --threads arg) and each OpsinOracle belongs to one
+wrapper at; serial rows at; no --threads arg) and each OpsinOracle belongs to one
 Orthonym instance — no lock needed.
 
 Module boundary preserved per: this module is the ONLY new code in the assembly package;
@@ -180,7 +180,7 @@ class OpsinOracle:
                 # Transient (TRIAGE g7 C01): the check could not be made, so the
                 # swap is refused (fail closed) -- but NOT cached, so a timeout on a
                 # loaded host does not pin the systematic form for this instance's
-                # lifetime (, as name_to_smiles / parse_status).
+                # lifetime (as name_to_smiles / parse_status).
                 return False
         try:
             opsin_smiles = (_text or "").strip()
@@ -264,13 +264,13 @@ class OpsinOracle:
         subprocess call shared by ``name_to_smiles`` and ``parse_status``.
 
         Returns ``(raw_smiles_or_None, ran)``:
-          * ``ran=True, raw=<smiles>`` — OPSIN parsed the name, emitted SMILES;
-          * ``ran=True, raw=None`` — OPSIN ran but emitted nothing (it
+          * ``ran=True,  raw=<smiles>`` — OPSIN parsed the name, emitted SMILES;
+          * ``ran=True,  raw=None``     — OPSIN ran but emitted nothing (it
             DEFINITIVELY rejected the name as unparseable);
-          * ``ran=False, raw=None`` — the parse could NOT be performed
+          * ``ran=False, raw=None``     — the parse could NOT be performed
             (subprocess timeout / ``OSError`` such as a fork failure under memory
             pressure). This is a transient/environmental failure that callers
-            MUST NOT treat as a rejection .
+            MUST NOT treat as a rejection.
         """
         # PERF: try the persistent-OPSIN process first (one long-lived JVM
         # instead of a fresh ~1.7s boot per distinct name — the dominant gate
@@ -281,7 +281,7 @@ class OpsinOracle:
         # on the optimization; it only removes JVM-startup latency.
         # PERF tier 1: the ONE in-process JVM (jvm_bridge, JPype) -- a JNI call
         # instead of a process launch. It returns exactly the bytes
-        # `java -jar... -r -osmi` writes to stdout, so the (raw, ran) mapping
+        # `java -jar ... -r -osmi` writes to stdout, so the (raw, ran) mapping
         # here is identical to the one-shot subprocess path's below. When it
         # cannot serve the call it reports served=False and we drop to the
         # persistent server, then to the one-shot subprocess -- the tiers below
@@ -316,7 +316,7 @@ class OpsinOracle:
         # The one-shot subprocess, with its patience ladder (_one_shot). A timeout,
         # an OSError or a non-zero exit on every rung is "unavailable" (ran=False),
         # never a rejection: OPSIN exits 0 for BOTH a parse (SMILES on stdout) AND a
-        # clean rejection (empty stdout), so only an exit-0 run is a verdict (,
+        # clean rejection (empty stdout), so only an exit-0 run is a verdict (
         # -01). The validity gate fails CLOSED on "unavailable"
         # (TRIAGE g7 C01): the ladder is what keeps a late answer from costing a name.
         text, ran = self._one_shot(name)
@@ -332,7 +332,7 @@ class OpsinOracle:
 
         A DEFINITIVE result (a real SMILES, OPSIN's rejection, or a
         canonicalisation failure on OPSIN's output) is cached; a transient
-        invocation failure (timeout / ``OSError``) is NOT cached (, code
+        invocation failure (timeout / ``OSError``) is NOT cached (code
         review 2026-06-02), so a one-off failure never poisons later lookups of
         the same name.
         """
@@ -390,16 +390,16 @@ class OpsinOracle:
         return raw
 
     def parse_status(self, name: str) -> str:
-        """Three-valued OPSIN parse outcome for the validity gate .
+        """Three-valued OPSIN parse outcome for the validity gate.
 
         Returns one of:
-          * ``"parsed"`` — OPSIN accepted the name (emitted SMILES);
-          * ``"rejected"`` — OPSIN ran and definitively rejected it (no SMILES);
+          * ``"parsed"``      — OPSIN accepted the name (emitted SMILES);
+          * ``"rejected"``    — OPSIN ran and definitively rejected it (no SMILES);
           * ``"unavailable"`` — the parse could not be performed (no JAR / timeout
             / ``OSError``).
 
         ``"unavailable"`` is NOT a rejection: it says nothing about the name. The
-        old ``name_to_smiles is not None`` check collapsed the two . What a
+        old ``name_to_smiles is not None`` check collapsed the two. What a
         caller does with it is the caller's decision: the validity gate
         treats it as "unverified" and fails CLOSED (TRIAGE g7 C01, 2026-09-27; it
         used to fail open and ship the unverified candidate, a wrong molecule when
@@ -407,7 +407,7 @@ class OpsinOracle:
         slow OPSIN its chance.
 
         Only definitive outcomes are cached, so a transient failure never poisons
-        a later lookup of the same name .
+        a later lookup of the same name.
         """
         if not name:
             return "rejected"
@@ -428,7 +428,7 @@ class OpsinOracle:
 
 
 def _recompute_multiplicative_prefix(old_mult: Optional[str], new_name: str) -> Optional[str]:
-    """ : re-derive the di<->bis multiplier for a repeated substituent whose name
+    """: re-derive the di<->bis multiplier for a repeated substituent whose name
     changed, using ``get_multiplier_prefix`` — never a static per-entry flag. Preserves the
     occurrence count encoded by the old multiplier; returns None when the node carried no
     multiplier.
@@ -440,12 +440,12 @@ def _recompute_multiplicative_prefix(old_mult: Optional[str], new_name: str) -> 
     ``CATENATION_AMBIGUOUS_PREFIXES``). The two genuinely disagree, so the wrong name
     was not a harmless synonym:
 
-        1,2-xylene complex=True substituted=False -> 'di'
-        bromomethyl complex=True substituted=True -> 'bis'
-        propan-2-yl complex=True substituted=False -> 'di'
+        1,2-xylene    complex=True  substituted=False  -> 'di'
+        bromomethyl   complex=True  substituted=True   -> 'bis'
+        propan-2-yl   complex=True  substituted=False  -> 'di'
 
-    and ``substituted`` is the one that matches the Blue Book — ``:25811``
-    ``1,2-bis(bromomethyl)benzene (PIN)`` against ``:25719``'s ``di(propan-2-yl)``.
+    and ``substituted`` is the one that matches the Blue Book —
+    ``1,2-bis(bromomethyl)benzene (PIN)`` against 's ``di(propan-2-yl)``.
     A stale docstring naming the wrong predicate is how commit `` came to
     re-point this at ``is_complex_substituent`` and regress it in both directions.
 
@@ -573,14 +573,14 @@ def _build_rewrite(
     set ``fragment_legacy=None`` to force the serializer to use explicit fields rather than the
     stale legacy string at name_tree_to_string.py:96.
 
-     : the di<->bis multiplier is re-derived via ``_recompute_multiplicative_prefix``
+    : the di<->bis multiplier is re-derived via ``_recompute_multiplicative_prefix``
     (which calls ``get_multiplier_prefix``), and the parenthesization hint is re-derived via
     ``is_complex_substituent`` — both single-source-of-truth predicates, never a static
     flag.
 
-     + (code review 2026-05-30): the seed ``retained_pin_name`` comes in two shapes,
+    + (code review 2026-05-30): the seed ``retained_pin_name`` comes in two shapes,
     and the rewrite MUST reset the fields the retained string already subsumes or the serializer
-    DOUBLE-renders them (name_tree_to_string.py:185-187 re-prepends locants;:192 re-appends
+    DOUBLE-renders them (name_tree_to_string.py:185-187 re-prepends locants; re-appends
     suffix):
 
       * Type 1 — a BARE parent hydride ("benzene", "furan", "1H-pyrrole"). The
@@ -592,8 +592,8 @@ def _build_rewrite(
       * Type 2a / 2b / 2c / 3 — a COMPLETE name that already embeds the principal group and/or
         the intrinsic locants: "phenol"/"aniline" (the -ol/-amine), "acetic acid"/"benzoic acid"
         (the acid word), "1,2-xylene" (the locant cluster), "anisole"/"toluene". Keeping
-        ``node.suffix`` here produced "acetic acidoic acid" ; keeping ``node.locants``
-        produced "1,2-1,2-xylene" . Both are reset; only the substituent ``prefixes``
+        ``node.suffix`` here produced "acetic acidoic acid"; keeping ``node.locants``
+        produced "1,2-1,2-xylene". Both are reset; only the substituent ``prefixes``
         survive (Type 2a/2b permit senior-group-bound / compulsory-prefix substitution; Type 2c
         and Type 3 require ``node.prefixes`` empty via their type checks, so nothing is carried).
 

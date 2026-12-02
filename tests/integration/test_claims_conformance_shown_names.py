@@ -15,7 +15,7 @@ suppressed another string, so the gate outcome recorded for the shipped string w
 'unverified'. ``name_tiered`` now checks such a name itself and labels it verified.
 The twentieth, the myo-inositol pentakisphosphate below, is a name with lowercase
 r/s descriptors, which OPSIN 2.9.0 cannot read: the last resort that had adopted it
- is gone. Since the user decision of 2026-11-19 the best-effort tier ships it again, labelled
+is gone. Since the user decision of 2026-11-19 the best-effort tier ships it again, labelled
 best_effort, through the unread-stereo offer: OPSIN reads the stereo-stripped name to the input's
 constitution and two CIP labellers confirm every descriptor (``assembly.stereo_unread_offer``).
 

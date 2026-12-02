@@ -1,8 +1,8 @@
 """A ring system with a fusion name is never a von Baeyer spiro component inside a PIN (Task 3b).
 
- "Five-membered ring requirement" (the Blue Book,:23710): "Fusion nomenclature gives
+"Five-membered ring requirement" (the Blue Book): "Fusion nomenclature gives
 preferred IUPAC names only to compounds having at least two rings of at least five or more members."
- (:10260) names the components of a spiro compound by their own names, so a spiro component
+names the components of a spiro compound by their own names, so a spiro component
 that has a fusion name is cited by it, and a von Baeyer spelling of that component cannot be a PIN.
 
 At main the von Baeyer analysis of the component records its descriptor as a non-PIN fragment
@@ -67,7 +67,7 @@ def test_spiro_controls_keep_their_pin(smiles, expected):
 
 @pytest.mark.unit
 def test_spiro_adamantane_is_a_name_of_a_retained_parent():
-    # adamantane is retained, the Blue Book, "RETAINED NAMES FOR VON BAEYER PARENT
+    # adamantane is retained (the Blue Book, "RETAINED NAMES FOR VON BAEYER PARENT
     # HYDRIDES"): the von Baeyer spelling of the component is declined at the default tier (Task 12)
     smiles = L["W03_spiro_adamantane"]
     assert_default_tier_declines(smiles)

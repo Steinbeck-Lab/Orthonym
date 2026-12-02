@@ -3,13 +3,13 @@
 A metal complex drawn as ions (the porphyrin dianion beside the metal cation) is named as a salt or an
 adduct of its ions, and the ligand is an ion of its own. The general engine names the dianion of a
 porphyrin as a von Baeyer cage; the porphyrin parent names it as the anion of that parent hydride:
-``5,10,15,20-tetraphenylporphyrin-21,23-diide`` Anions derived from parent hydrides and
-their derivatives, the Blue Book-40902; ``rules/porphyrin.name_porphyrin_dianion``).
+``5,10,15,20-tetraphenylporphyrin-21,23-diide`` (Anions derived from parent hydrides and
+their derivatives, the Blue Book``rules/porphyrin.name_porphyrin_dianion``).
 
 The producer is metal-blind. This module is the scope: the name is cited only in an assembly whose
 every true metal is admitted to ``MACROCYCLE`` in ``data/metal_scope.py`` (zinc), so the complexes of
-the other metals keep the names they have. The Blue Book gives the name no PIN INTRODUCTION:
-"Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter",:50943), and the callers
+the other metals keep the names they have. The Blue Book gives the name no PIN (INTRODUCTION:
+"Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter"), and the callers
 read it at the tiers that name ions only, so the default tier is unchanged.
 """
 from typing import Dict, List, Optional

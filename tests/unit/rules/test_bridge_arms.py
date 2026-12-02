@@ -1,7 +1,7 @@
 """``rules.bridge_arms.arm_sizes_differ``: the graph test that spares the cut of a bridge atom.
 
 ``_try_acyclic_heteroatom_bridge`` cuts the molecule at an O/S/NH bridge and asks whether the two pieces have
-one canonical SMILES: two identical arms). Two pieces with one canonical SMILES hold the same atoms
+one canonical SMILES (two identical arms). Two pieces with one canonical SMILES hold the same atoms
 but for hydrogens, so a bridge whose arms hold unlike numbers of atoms that are not hydrogen is settled
 without the cut. The test pins the claim on bridges of many molecules: wherever the count says "unlike", the
 cut gives no piece pair with one SMILES.
@@ -55,7 +55,7 @@ def _cut_pieces_alike(mol, idx, nbrs):
 
 
 def test_unlike_arms_never_cut_into_one_smiles():
-    """ (the Blue Book: multiplicative nomenclature needs identical units): the count never says "unlike"
+    """(the Blue Book: multiplicative nomenclature needs identical units): the count never says "unlike"
     for arms the cut finds alike."""
     checked = unlike = 0
     for smiles in MOLECULES:
@@ -129,5 +129,5 @@ def test_explicit_hydrogens_do_not_count():
     ("OCCOCC", None),
 ])
 def test_multiplicative_name_of_a_bridged_pair_is_unchanged(smiles, expected):
-    """ (the docstring examples of ``_try_acyclic_heteroatom_bridge``): the names are what they were."""
+    """(the docstring examples of ``_try_acyclic_heteroatom_bridge``): the names are what they were."""
     assert multiplicative_rules._try_acyclic_heteroatom_bridge(Chem.MolFromSmiles(smiles)) == expected

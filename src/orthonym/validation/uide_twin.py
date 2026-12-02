@@ -5,14 +5,14 @@ OPSIN 2.9.0 has no grammar for a SUBSTITUTED halogen -uide token: 'diphenyliodan
 shipped with no read-back at all (the ``halogen_uide`` grammar-gap carve-out), and 111 of the 349 names
 the default tier gave the small PubChem halogen anions were the name of another molecule.
 
- ANIONS FORMED BY ADDITION OF HYDRIDE IONS (the Blue Book) names such an anion two ways:
+ANIONS FORMED BY ADDITION OF HYDRIDE IONS (the Blue Book) names such an anion two ways:
 "(1) the suffix 'uide' describes an anion formally derived by adding a hydride ion, H-, to a parent
-hydride name" (:41093); "(2) by adding the suffix 'ide' to a parent hydride in which the bonding number
+hydride name"; "(2) by adding the suffix 'ide' to a parent hydride in which the bonding number
 at the anionic site is higher than the standard bonding number and is expressed by the lambda-convention;
 the net effect of which is the addition of a hydride ion, H-, to the parent hydride with its standard
-bonding number" (:41094); "Method (1) leads to preferred IUPAC names." (:41098). The book prints both
-spellings of one anion: 'diphenyliodanuide (PIN) diphenyl-lambda3-iodanide' (:41110) and 'F6I-
-hexafluoro-lambda5-iodanuide (preselected name) hexafluoro-lambda7-iodanide' (:41112). OPSIN reads the
+bonding number"; "Method (1) leads to preferred IUPAC names.". The book prints both
+spellings of one anion: 'diphenyliodanuide (PIN) diphenyl-lambda3-iodanide' and 'F6I-
+hexafluoro-lambda5-iodanuide (preselected name) hexafluoro-lambda7-iodanide'. OPSIN reads the
 method (2) spelling, to the charged structure itself.
 
 The twin of ``<prefixes>iodanuide`` is ``<prefixes>-lambda3-iodanide``. The prefixes are the same string
@@ -58,7 +58,7 @@ def uide_twin_outcome(outcome: Optional[str]) -> bool:
       name with halido ligands (``twin_verified:halido_o``): no OPSIN grammar reads these names at any tier, and the
       other twin families spell the form OPSIN reads there;
     * the preselected name of a cage of one noncarbon element read back through its 'a' twin
-      (``twin_verified:preselected_cage``, ``validation.preselected_cage_twin``): (the Blue Book)
+      (``twin_verified:preselected_cage````validation.preselected_cage_twin``): (the Blue Book)
       gives 'bicyclo[4.2.1]nonasilane (preselected name)' and the 'a' name only "for use in general nomenclature",
       and no OPSIN grammar reads the preselected name;
     * a thioperoxol name read back through its twin (``twin_verified:thioperoxol_...``, ``validation.thioperoxol_twin``):

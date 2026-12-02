@@ -2,41 +2,41 @@
 own numberings and their seniority, for the two-component fusion names of
 ``hetero_fusion``.
 
- (the Blue Book): "Fusion components are mancude or ring systems that can
+(the Blue Book): "Fusion components are mancude or ring systems that can
 be named without the application of any fusion nomenclature principles." The components are:
 
 - a heteromonocycle of 3 to 10 members: its Hantzsch-Widman name, or a Table 2.2
   retained name, except that 'isothiazole', 'isoxazole', 'thiazole' and 'oxazole' are never
-  used: (:11982) "The Hantzsch-Widman names 1,2-thiazole, 1,2-oxazole, 1,3-
+  used: "The Hantzsch-Widman names 1,2-thiazole, 1,2-oxazole, 1,3-
   thiazole, and 1,3-oxazole, respectively, must be used; the locants are enclosed in square
-  brackets in the completed fusion name." Numbered by (:8284): "The locant '1' is
-  given to a heteroatom that occurs first in the seniority sequence... The numbering is then
+  brackets in the completed fusion name." Numbered by: "The locant '1' is
+  given to a heteroatom that occurs first in the seniority sequence ... The numbering is then
   chosen to give lowest locants to heteroatoms considered as a set";
-- a heteromonocycle of more than ten members: (:11984) the 'ine' names of
-   (:11735) "changing the ending 'ane' of the corresponding saturated
-  heteromonocycle... to 'ine'. Their locants are cited in front of the name... in the
+- a heteromonocycle of more than ten members: the 'ine' names of
+  "changing the ending 'ane' of the corresponding saturated
+  heteromonocycle ... to 'ine'. Their locants are cited in front of the name ... in the
   order of the appearance of the corresponding replacement ('a') prefixes";
-- a monocyclic hydrocarbon: 'benzo' or a (:12000) 'cyclo...a' prefix;
+- a monocyclic hydrocarbon: 'benzo' or a 'cyclo...a' prefix;
 - a polycyclic system with a retained or systematic one-component name of /
   (the engine's parent tables: ``parents._table_index``), numbered by the table;
-- a benzo name (:11815), formed only by ``hetero_fusion`` (the second stage):
-  "a benzene ring... ortho-fused to a heteromonocyclic component of five or more members
-  ... treated together as a one-component unit... The locant '1' is always assigned to the
+- a benzo name, formed only by ``hetero_fusion`` (the second stage):
+  "a benzene ring ... ortho-fused to a heteromonocyclic component of five or more members
+  ... treated together as a one-component unit ... The locant '1' is always assigned to the
   atom of the heterocyclic component next to a fusion atom. Heteroatoms are allocated lowest
   locants as a set, without regard to kind; if there is a choice, lowest locants are
-  assigned in accordance with the seniority of the 'a' prefixes... for preferred IUPAC names
+  assigned in accordance with the seniority of the 'a' prefixes ... for preferred IUPAC names
   locants must be cited. The letter 'o' of the 'benzo' prefix is elided when followed by a
   vowel."
 
-Seniority, (:12137) "the following criteria are considered, in order, until a
-decision can be made": (a):12139 the senior heteroatom N > F > Cl > Br > I > O > S > Se > Te
-> P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl; (b):12163 more rings; (c)
-:12234 the larger ring at the first point of difference; (d):12260 more heteroatoms; (e)
-:12282 more kinds of heteroatom; (f):12298 more heteroatoms first in F > Cl > Br > I > O > S >
-Se > Te > N > P...; (g):12317 more rings in a horizontal row; (h):12392 lower heteroatom
-locants; (i):12407 lower heteroatom locants in the order of (f); (j):12418 lower locants
+Seniority, "the following criteria are considered, in order, until a
+decision can be made": (a) the senior heteroatom N > F > Cl > Br > I > O > S > Se > Te
+> P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl; (b) more rings; (c)
+the larger ring at the first point of difference; (d) more heteroatoms; (e)
+more kinds of heteroatom; (f) more heteroatoms first in F > Cl > Br > I > O > S >
+Se > Te > N > P ...; (g) more rings in a horizontal row; (h) lower heteroatom
+locants; (i) lower heteroatom locants in the order of (f); (j) lower locants
 of the peripheral fusion carbon atoms. (h)-(j) read each component's own numbering (the
-book's:12403 "locants '1,2' of pyridazine preferred to locants '1,4' of pyrazine").
+book's "locants '1,2' of pyridazine preferred to locants '1,4' of pyrazine").
 """
 from dataclasses import dataclass
 from typing import Dict, FrozenSet, List, Optional, Sequence, Tuple
@@ -46,26 +46,26 @@ from rdkit import Chem
 from ...data.locant_text import render_locants
 from ...data.multipliers import multiplier_table
 
-#: (:8284) citation order of the 'a' prefixes, also the order of
-#: (f) (:12298) and (i) (:12407)
+#: citation order of the 'a' prefixes, also the order of
+#: and (i)
 HW_ORDER = ("F", "Cl", "Br", "I", "O", "S", "Se", "Te", "N", "P", "As", "Sb", "Bi", "Si", "Ge",
             "Sn", "Pb", "B", "Al", "Ga", "In", "Tl")
-#: (a) (:12139)
+#:
 SENIOR_A = ("N", "F", "Cl", "Br", "I", "O", "S", "Se", "Te", "P", "As", "Sb", "Bi", "Si", "Ge",
             "Sn", "Pb", "B", "Al", "Ga", "In", "Tl")
-#: Table 2.2 (:8111-:8178) retained names of mancude heteromonocycles, keyed by the
+#: Table 2.2 retained names of mancude heteromonocycles, keyed by the
 #: Hantzsch-Widman name they replace; 'oxazole', 'isoxazole', 'thiazole', 'isothiazole' are
-#: not used for fusion PINs (:11982), so 1,3-/1,2-oxazole and -thiazole keep their
+#: not used for fusion PINs, so 1,3-/1,2-oxazole and -thiazole keep their
 #: Hantzsch-Widman names. The single-heteroatom stems (azole -> pyrrole, oxole -> furan,
-#: azine -> pyridine, oxine -> pyran,...) are ``heterocycles._apply_retained_stem``'s.
+#: azine -> pyridine, oxine -> pyran, ...) are ``heterocycles._apply_retained_stem``'s.
 _TABLE_2_2 = {"1,3-diazole": "imidazole", "1,2-diazole": "pyrazole", "1,2-diazine": "pyridazine",
               "1,3-diazine": "pyrimidine", "1,4-diazine": "pyrazine"}
-#: (:12047): the only contracted prefixes of PINs
+#:: the only contracted prefixes of PINs
 CONTRACTED = {"anthracene": "anthra", "naphthalene": "naphtho", "benzene": "benzo",
               "phenanthrene": "phenanthro", "furan": "furo", "imidazole": "imidazo",
               "pyridine": "pyrido", "pyrimidine": "pyrimido", "thiophene": "thieno"}
 #: (Table 1.4) numerical terms 3-20 (21 and above: ``chain_names.numerical_term``)
-#: the benzo names whose heteromonocycle has a retained contracted prefix (:12047 'furo', 'thieno'):
+#: the benzo names whose heteromonocycle has a retained contracted prefix ('furo', 'thieno'):
 #: '[1]benzofuro', '[2]benzofuro', '[1]benzothieno', '[2]benzothieno' (``prefix_form``, decision D1)
 _BENZO_CONTRACTED = {"benzofuran": "benzofuro", "benzothiophene": "benzothieno"}
 _NUMERAL = {3: "propa", 4: "buta", 5: "penta", 6: "hexa", 7: "hepta", 8: "octa", 9: "nona",
@@ -92,7 +92,7 @@ def numeral(n: int) -> Optional[str]:
 class Component:
     """One fusion component on the skeleton: ``kind`` 'hetero' (a heteromonocycle), 'carbo'
     (a monocyclic hydrocarbon), 'retained' (a one-component polycyclic name of the tables) or
-    'benzo' (a benzo name); ``name`` its PIN parent name without indicated
+    'benzo' (a benzo name)``name`` its PIN parent name without indicated
     hydrogen ('1,2-oxazole', 'pyridine', 'quinoline', '1-benzopyran', 'benzene');
     ``rings`` indices into the skeleton's ring list; ``numberings`` every numbering the
     component's own rules allow, as {skeleton atom: locant string}."""
@@ -116,7 +116,7 @@ def split_locants(name: str) -> Tuple[Optional[str], str]:
 
 def base_form(comp: Component) -> str:
     """The component as the parent of a fusion name: its heteroatom locants in square
-    brackets:11907 "Locants that describe structural features of components,
+    brackets ("Locants that describe structural features of components,
     such as positions of heteroatoms, are kept with the name of the component and are
     enclosed within square brackets"): '[1,2]oxazole', '[2,1]benzothiazole', 'pyridine'."""
     loc, stem = split_locants(comp.name)
@@ -124,31 +124,31 @@ def base_form(comp: Component) -> str:
 
 
 def prefix_form(comp: Component) -> Optional[str]:
-    """The attached-component prefix: (:12047) the contracted prefixes, else
-     (:11905) / (:12024) "changing the final letter 'e' into the letter
-    'o' or by adding the letter 'o' when no final letter 'e' is present"; (:12000)
+    """The attached-component prefix: the contracted prefixes, else
+    / "changing the final letter 'e' into the letter
+    'o' or by adding the letter 'o' when no final letter 'e' is present"
     'cyclo...a' for a monocyclic hydrocarbon other than benzene; heteroatom locants in
     brackets.
 
     A benzo name on furan or thiophene takes the retained contraction of its stem, '[1]benzofuro'
     and '[1]benzothieno' (decision D1, 2026-10-31). The book prints no line with '(PIN)' after a
-    name that carries it: its one such spelling (:13461, `### **** Retained names are
+    name that carries it: its one such spelling (`### Retained names are
     senior to names of benzoheterocycles.`, '10H-furo[3',2':4,5]indeno[2,1-b]pyridine (PIN) (not
     10H-[1]benzofuro[5',4':3,4]cyclopenta[1,2-b]pyridine; pyridine is senior to furan; indene, as
     a retained name, must be used)') is rejected for the retained name, not for the prefix. The
-    certification rests on: (:11813, '1-benzofuran (PIN)':11827) the benzo unit is one
-    component; (:13437) it "may be treated as a parent component or an attached
-    component depending on the order of seniority described in "; (:11905,
-    :11907) an attached name ends in 'o' "or by other means described in " (the retained
-    'furo' and 'thieno' of:12047) and keeps the heteroatom locants of the component in square
-    brackets; the PIN precedents '[1]benzopyrano[2,3-c]pyrrole' (:12157) and '[1,2]benzoxazolo[6,5-g]
-    quinoline' (:13449); and the derived parent '[1]benzofuro[3,2-e]isoquinoline'
+    certification rests on: ('1-benzofuran (PIN)') the benzo unit is one
+    component; it "may be treated as a parent component or an attached
+    component depending on the order of seniority described in "; (
+    ) an attached name ends in 'o' "or by other means described in " (the retained
+    'furo' and 'thieno' of) and keeps the heteroatom locants of the component in square
+    brackets; the PIN precedents '[1]benzopyrano[2,3-c]pyrrole' and '[1,2]benzoxazolo[6,5-g]
+    quinoline'; and the derived parent '[1]benzofuro[3,2-e]isoquinoline'
     (``derived_parents``). The caller guarantees the four seniority checks: the benzo unit is the
-    attached component, ``hetero_fusion._readings``), no multiparent name exists
-    , ``hetero_fusion._multi``), no retained name is displaced, a benzene that
+    attached component (``hetero_fusion._readings``), no multiparent name exists
+    (``hetero_fusion._multi``), no retained name is displaced (a benzene that
     sits in indene, naphthalene or quinoline is never merged, ``hetero_fusion._merged``), and no
-    'dibenzo' name exists:13463, ``hetero_fusion._merged``). The heteroatom locant
-    bracket is mandatory (:11907). The spelling '[1]benzofurano' is not used: OPSIN reads it as
+    'dibenzo' name exists (``hetero_fusion._merged``). The heteroatom locant
+    bracket is mandatory. The spelling '[1]benzofurano' is not used: OPSIN reads it as
     '[1]benzofuro', so a read-back cannot tell them apart, and no source prints it."""
     if comp.kind == "carbo":
         size = len(comp.atoms)
@@ -228,7 +228,7 @@ def tetravalent_fusion_atoms(km, rings: Sequence[FrozenSet[int]]) -> Optional[Fr
     """The atoms with four ring bonds that lie in three rings, or None when an atom lies in
     three rings otherwise. (the Blue Book) "Both terminal fusion atom locants
     for ortho-fusion must be cited even if one is a fusion atom" ('naphtho[1,8a-b]azirine
-    (PIN)',:14011): a ring ortho-fused on a bond whose end is a fusion atom of the parent makes
+    (PIN)'): a ring ortho-fused on a bond whose end is a fusion atom of the parent makes
     that atom the member of three rings with four ring bonds. Of its three rings one shares a
     bond with each of the other two, which meet at the atom only."""
     out = set()
@@ -247,13 +247,13 @@ def tetravalent_fusion_atoms(km, rings: Sequence[FrozenSet[int]]) -> Optional[Fr
 def periphery_numbering_ok(km, numbering: Dict[int, object]) -> bool:
     """True when ``numbering`` (skeleton atom -> locant) of a skeleton with a tetravalent fusion
     atom is a peripheral numbering. (the Blue Book) "numbering of peripheral atoms
-    ... starts from... the nonfused atom most counterclockwise in the ring selected and proceeds in
+    ... starts from ... the nonfused atom most counterclockwise in the ring selected and proceeds in
     a clockwise direction around the system, including fusion heteroatoms but not fusion carbon
     atoms. Each fusion carbon atom is given the same number as the immediately preceding nonfusion
     skeletal atom, modified by a Roman letter". The skeleton's atoms all lie on its periphery (the
     three rings around the tetravalent atom leave no interior atom), so the locants must run
-    1, 2,... around that one cycle from a nonfusion atom that follows a fusion atom, a fusion
-    carbon taking the letters a, b,... after the number before it. A skeleton without a tetravalent
+    1, 2, ... around that one cycle from a nonfusion atom that follows a fusion atom, a fusion
+    carbon taking the letters a, b, ... after the number before it. A skeleton without a tetravalent
     fusion atom is not judged here (``compute_fused_numbering`` and the tables check those); the
     engine has no numbering of its own for a tetravalent one, so this is the check on OPSIN's."""
     rings = ortho_rings(km)
@@ -293,7 +293,7 @@ def periphery_numbering_ok(km, numbering: Dict[int, object]) -> bool:
 
 def mono_numberings(km, ring: FrozenSet[int], hw: bool) -> List[Dict[int, int]]:
     """Every numbering of a heteromonocycle its rules allow. ``hw`` (3-10 members):
-     locant 1 on an atom of the element first in ``HW_ORDER``, then the lowest
+    locant 1 on an atom of the element first in ``HW_ORDER``, then the lowest
     heteroatom locant set, then the lowest locants in ``HW_ORDER``; otherwise (the 'ine'
     names) the lowest set first, then the same order."""
     cyc = ring_cycle(km, ring)
@@ -304,7 +304,7 @@ def mono_numberings(km, ring: FrozenSet[int], hw: bool) -> List[Dict[int, int]]:
     if not het:
         return []
     if any(e not in HW_ORDER for e in het.values()):
-        return []                         # no 'a' prefix of (:8284): not named here
+        return []                         # no 'a' prefix of: not named here
     senior = min(het.values(), key=HW_ORDER.index)
     best, out = None, []
     for s in range(n):
@@ -324,11 +324,11 @@ def mono_numberings(km, ring: FrozenSet[int], hw: bool) -> List[Dict[int, int]]:
 
 def hetero_mono_name(km, ring: FrozenSet[int], numbering: Dict[int, int]) -> Optional[str]:
     """The PIN name of the mancude heteromonocycle (no indicated hydrogen), as a fusion
-    ``Component`` (:func:`base_form` /:func:`prefix_form`): (:11907) "Locants
+    ``Component`` (:func:`base_form` / :func:`prefix_form`): "Locants
     that describe structural features of components, such as positions of heteroatoms,
     are kept with the name of the component" -- every component of a fusion name keeps its
     heteroatom locants, whether cited as the parent or an attached component, even for a
-    ring (:8470) calls unambiguous standing alone ('[1,2,3,4]tetrazolo[1,5-
+    ring calls unambiguous standing alone ('[1,2,3,4]tetrazolo[1,5-
     a]pyridine', not 'tetrazolo[1,5-a]pyridine', although bare '1H-tetrazole' cites none)."""
     n = len(ring)
     het = sorted(((numbering[a], km.GetAtomWithIdx(a).GetSymbol()) for a in ring
@@ -372,7 +372,7 @@ def hetero_mono_stem(km, ring: FrozenSet[int], numbering: Dict[int, int]) -> Opt
 # --------------------------------------------------------------------------------------
 
 def benzo_numberings(km, benzene: FrozenSet[int], hetero: FrozenSet[int]) -> List[Dict[int, str]]:
-    """ (:11815): the heterocyclic ring numbered first from an atom next to a fusion
+    """(): the heterocyclic ring numbered first from an atom next to a fusion
     atom, then the fusion atom, the four benzene atoms and the other fusion atom ('4a', '8a'
     style letters); lowest heteroatom locants as a set, then in 'a'-prefix seniority."""
     shared = benzene & hetero
@@ -438,7 +438,7 @@ def benzo_name(km, benzene: FrozenSet[int], hetero: FrozenSet[int],
 # --------------------------------------------------------------------------------------
 
 def is_one_component_name(name: str) -> bool:
-    """A retained or systematic / name: no fusion descriptor, not a benzo name
+    """A retained or systematic /name: no fusion descriptor, not a benzo name
     (benzo names are formed in the second stage)."""
     import re
     if "[" in name:
@@ -479,9 +479,9 @@ def _loc_key(loc: str) -> Tuple[int, str]:
 
 
 def rank_key(km, comp: Component, rings: Sequence[FrozenSet[int]]) -> Optional[tuple]:
-    """ (a)-(f), (h)-(j) as a key whose minimum is the senior component; (g) is
+    """-(f), (h)-(j) as a key whose minimum is the senior component; (g) is
     ``rows_in_line``, asked by the caller only when (a)-(f) tie. None for a component with a
-    heteroatom outside the order of (a) (:12139): the caller declines."""
+    heteroatom outside the order of (a): the caller declines."""
     sym = [km.GetAtomWithIdx(a).GetSymbol() for a in comp.atoms]
     het = [s for s in sym if s != "C"]
     if any(s not in SENIOR_A for s in het):
@@ -507,7 +507,7 @@ def rank_key(km, comp: Component, rings: Sequence[FrozenSet[int]]) -> Optional[t
 
 
 def rows_in_line(km, comp: Component) -> Optional[int]:
-    """ (g) (:12317) "the greatest number of rings in a horizontal row when it is
+    """() "the greatest number of rings in a horizontal row when it is
     drawn in the preferred orientation according to ", from the grid drawing of
     ``fusion_orientation`` (None when the component cannot be drawn)."""
     if len(comp.rings) <= 2:
@@ -552,7 +552,7 @@ def peripheral_cycle(km, comp_atoms: FrozenSet[int], ring_sets: Sequence[FrozenS
 
 def side_letters(km, comp: Component, numbering: Dict[int, str],
                  ring_sets: Sequence[FrozenSet[int]]) -> Optional[Dict[FrozenSet[int], Tuple[str, Tuple[int, int]]]]:
-    """ (:11911): the peripheral sides lettered 'a' (1-2), 'b' (2-3),... in the
+    """(): the peripheral sides lettered 'a' (1-2), 'b' (2-3), ... in the
     order of the periphery from locant 1 towards the lower of its neighbours' locants (the
     sides of fusion atoms included; acridine and carbazole keep their own numbering).
     {bond atoms: (letter, (first atom, second atom) in the direction of lettering)}."""

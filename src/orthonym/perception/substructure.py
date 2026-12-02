@@ -25,7 +25,7 @@ def ordered_matches(target: Chem.Mol, query: Chem.Mol, *, use_chirality: bool = 
 
 def ordered_match_array(target: Chem.Mol, query: Chem.Mol, *, use_chirality: bool = False, uniquify: bool = True,
                         max_matches: int = 1000) -> "np.ndarray":
-    """``target.GetSubstructMatches(query,...)`` searched in the canonical atom order of ``query``.
+    """``target.GetSubstructMatches(query, ...)`` searched in the canonical atom order of ``query``.
 
     One row per match, indexed by the atoms of ``query`` (as RDKit returns a match); an array, because a caller
     that ranks 100,000 matches of a large molecule spent seconds per call on the tuples alone. Which matches are
@@ -63,7 +63,7 @@ def ordered_match_array(target: Chem.Mol, query: Chem.Mol, *, use_chirality: boo
     return np.asarray(found, dtype=np.intp)[:, inverse]
 
 
-#: atom property that:func:`same_graph_pair` sets on copies of both graphs
+#: atom property that :func:`same_graph_pair` sets on copies of both graphs
 _COMPONENT_SIZE = "_orthonym_component_shape"
 
 
@@ -105,7 +105,7 @@ def same_graph_pair(target: Chem.Mol, query: Chem.Mol):
     return tagged[0], tagged[1], params
 
 
-#: atom properties that:func:`_connected_pair` sets on copies of both graphs
+#: atom properties that :func:`_connected_pair` sets on copies of both graphs
 _SYMMETRY_CLASS = "_orthonym_symmetry_class"
 _ENVIRONMENT = "_orthonym_local_environment"
 

@@ -1,10 +1,10 @@
 """The retained PAH parents ovalene, rubicene and pleiadene, named with OPSIN's numbering.
 
- lists them with PIN status: '(4) rubicene (PIN)' (the Blue Book), '(7) pleiadene (PIN)'
-(:11360); ovalene is entry (1) of the table (OCR'd as a figure before '(2) pyranthrene (PIN)',:11342). The numbering of
+lists them with PIN status: '(4) rubicene (PIN)' (the Blue Book), '(7) pleiadene (PIN)'
+; ovalene is entry (1) of the table (OCR'd as a figure before '(2) pyranthrene (PIN)'). The numbering of
 each entry in ``data/polycyclic_data.py`` is OPSIN's (``-o extendedsmi``, the atom labels ``$_AV``). Every SMILES below
 is OPSIN 2.9.0's structure for the name in the comment, and the expected name is the lowest locant among the positions
-that symmetry makes equivalent, the lowest locants), so a numbering table that points at the wrong atoms
+that symmetry makes equivalent (the lowest locants), so a numbering table that points at the wrong atoms
 gives a higher or a wrong locant.
 """
 import pytest

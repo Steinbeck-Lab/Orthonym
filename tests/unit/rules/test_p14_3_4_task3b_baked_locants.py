@@ -1,23 +1,23 @@
-"""§ where the locant was BAKED INTO THE PREFIX TEXT before any licence ran.
+"""§where the locant was BAKED INTO THE PREFIX TEXT before any licence ran.
 
- Phase C Task 3b. Five defects, one shared root cause: a producer that renders
+Phase C Task 3b. Five defects, one shared root cause: a producer that renders
 ``{locants}-{prefix}`` into a string, so the licence downstream has nothing
 left to withhold. Measured at HEAD `` with a trace validated on two known
 positives (``chloropropanedioic acid``, ``chlorobutanedioic acid`` -> licence True)
 and a known negative (``ethanol`` -> zero calls at every site):
 
-====== ========================================= ==================================
-defect producer that baked the locant HEAD -> required
-====== ========================================= ==================================
-A ``composer._generate_alkyl_prefixes`` ``2-methylpropanedioic acid`` ->
+======  =========================================  ==================================
+defect  producer that baked the locant             HEAD -> required
+======  =========================================  ==================================
+A       ``composer._generate_alkyl_prefixes``      ``2-methylpropanedioic acid`` ->
                                                    ``methylpropanedioic acid``
-B ``heterocycles._format_c_substituent`` ``2-chloropyrazine`` ->
+B       ``heterocycles._format_c_substituent``     ``2-chloropyrazine`` ->
                                                    ``chloropyrazine``
-C ``polyfunctional`` FG-prefix loop ``2-aminopropanedioic acid`` ->
+C       ``polyfunctional`` FG-prefix loop          ``2-aminopropanedioic acid`` ->
                                                    ``aminopropanedioic acid``
-D ``_name_ether_substituted_chain`` hand-rolled private licence
-E same ``bis(methoxy)`` -> ``dimethoxy``
-====== ========================================= ==================================
+D       ``_name_ether_substituted_chain``          hand-rolled private licence
+E       same                                       ``bis(methoxy)`` -> ``dimethoxy``
+======  =========================================  ==================================
 
 (User ruling D1, 2026-10-02: defect B's pyrazine rows now cite the locant again -- a
 prefix on a mancude heteromonocycle, '2-[(pyridin-3-yl)oxy]pyrazine (PIN)' the Blue Book;
@@ -35,24 +35,24 @@ rows and fails these.
 
 Blue Book evidence, all verified by line:
 
-* ``:2947`` ``chlorocoronene (PIN)`` -- L3's own printed PREFIX positive on a
+* ``chlorocoronene (PIN)`` -- L3's own printed PREFIX positive on a
   symmetrical ring parent (defect B's exact shape).
-* ``:2951`` ``chloropropanedioic acid (PIN) chloromalonic acid`` and ``:2883``
-  ``chlorobutanedioic acid (PIN)`` -- defects A and C's shape. ``:4973``
+* ``chloropropanedioic acid (PIN) chloromalonic acid`` and
+  ``chlorobutanedioic acid (PIN)`` -- defects A and C's shape.
   ``propanedioic acid (PIN) malonic acid`` confirms the systematic parent is the PIN,
   and ``tartronic``/``aminomalonic`` appear ZERO times in the Blue Book, so no
   retained name pre-empts defect C's two targets.
-* ``:29834`` ``2,3-dihydroxybutanedioic acid (PIN)`` -- the DIsubstituted control:
+* ``2,3-dihydroxybutanedioic acid (PIN)`` -- the DIsubstituted control:
   L3 requires monosubstitution, so this row must keep both locants.
-* ``:16408`` ``diphenylmethyl (preferred prefix) (not benzhydryl)`` + ``:55912``
-  (``(C6H5)2CH-``, -- defect D. A ``methyl`` substituent group with 2 of
+* ``diphenylmethyl (preferred prefix) (not benzhydryl)`` +
+  (``(C6H5)2CH-``) -- defect D. A ``methyl`` substituent group with 2 of
   its 3 substitutable hydrogens replaced is PARTIAL substitution, so does
-  not apply; the locant-free preferred prefix is licensed by ****
-  (``:3031``) because all three hydrogens share locant 1. ⇒ The brief's claim that
-  ``:3009`` REQUIRES a locant here is refuted by the Blue Book's own preferred prefix.
-* ``:5098`` ``1,1-dimethoxypropane (PIN)`` vs ``:35344``
+  not apply; the locant-free preferred prefix is licensed by
+  because all three hydrogens share locant 1. ⇒ The brief's claim that
+  REQUIRES a locant here is refuted by the Blue Book's own preferred prefix.
+* ``1,1-dimethoxypropane (PIN)`` vs
   ``1,1-bis(methylsulfanyl)pentane (PIN)`` -- defect E's boundary pair: one skeleton
-  shape, ``di`` + bare stem for the CONTRACTED ``methoxy`` (``:17958``, verbatim
+  shape``di`` + bare stem for the CONTRACTED ``methoxy`` (verbatim
   "from a contracted name, for example 'methoxy'"), ``bis(...)`` for the uncontracted
   ``methylsulfanyl``. ``bis(methoxy)`` occurs ZERO times in the Blue Book.
 """
@@ -68,7 +68,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 
 # --------------------------------------------------------------------------- #
-# 1. THE PREDICATE decides the guards -- orbits, never a molecule class #
+# 1. THE PREDICATE decides the guards -- orbits, never a molecule class        #
 # --------------------------------------------------------------------------- #
 @pytest.mark.parametrize(
     "smiles,label,expected",
@@ -93,7 +93,7 @@ def test_orbit_predicate_decides_every_guard(smiles, label, expected):
 
 
 # --------------------------------------------------------------------------- #
-# 2. DEFECT A -- alkyl prefixes on a chain parent (composer) #
+# 2. DEFECT A -- alkyl prefixes on a chain parent (composer)                    #
 # --------------------------------------------------------------------------- #
 @pytest.mark.parametrize(
     "smiles,expected",
@@ -116,8 +116,8 @@ def test_defect_a_root_cause_pair_same_parent_two_producers():
     carries no N-H, unlike the ``-diamide`` family whose amide N-H give it a second
     kind and keep its locant). At HEAD the two rows below DISAGREED::
 
-        N#CC(Cl)C#N chloropropanedinitrile <- `chloro` arrives as bare text
-        N#CC(C)C#N 2-methylpropanedinitrile <- `2-methyl` arrives BAKED
+        N#CC(Cl)C#N   chloropropanedinitrile     <- `chloro` arrives as bare text
+        N#CC(C)C#N    2-methylpropanedinitrile   <- `2-methyl` arrives BAKED
 
     Same molecule class, same parent, same one-prefix-one-locant scope; the only
     difference was which producer rendered the prefix. That is the defect, and it is
@@ -149,7 +149,7 @@ def test_defect_a_guards_keep_their_locant(namer, smiles, expected):
 
 
 # --------------------------------------------------------------------------- #
-# 3. DEFECT B -- C-substituent prefixes on a heterocycle #
+# 3. DEFECT B -- C-substituent prefixes on a heterocycle                       #
 # --------------------------------------------------------------------------- #
 # User ruling D1 (2026-10-02): a prefix on a MANCUDE heteromonocycle cites its locant
 # even with one kind of substitutable hydrogen -- (the Blue Book) prints
@@ -178,7 +178,7 @@ def test_defect_b_mancude_heteroring_prefix_cites_its_locant(namer, smiles, expe
         ("c1ccccc1C1CO1", "phenyloxirane"),
         ("ClC1CO1", "chlorooxirane"),
         ("CC1CO1", "methyloxirane"),
-        #...and its printed DIsubstituted counterpart, the Blue Book
+        # ...and its printed DIsubstituted counterpart, the Blue Book
         # `2-ethyl-2-methyloxirane (PIN)`, which must KEEP both locants because L3
         # requires monosubstitution. The two rows together are a boundary pair.
         ("CCC1(C)CO1", "2-ethyl-2-methyloxirane"),
@@ -214,7 +214,7 @@ def test_defect_b_guards_keep_their_locant(namer, smiles, expected):
 
 
 # --------------------------------------------------------------------------- #
-# 4. DEFECT C -- the THIRD handler (polyfunctional) #
+# 4. DEFECT C -- the THIRD handler (polyfunctional)                            #
 # --------------------------------------------------------------------------- #
 @pytest.mark.parametrize(
     "smiles,expected",
@@ -232,7 +232,7 @@ def test_defect_c_polyfunctional_prefix_locant_omitted(namer, smiles, expected):
 @pytest.mark.parametrize(
     "smiles,expected",
     [
-        #:29834 verbatim (PIN) -- DIsubstituted, so L3 (monosubstituted) denies.
+        # verbatim (PIN) -- DIsubstituted, so L3 (monosubstituted) denies.
         ("OC(=O)C(O)C(O)C(=O)O", "2,3-dihydroxybutanedioic acid"),
         # A monoacid parent: C2 and C3 are different orbits.
         ("OC(=O)C(O)C", "2-hydroxypropanoic acid"),
@@ -242,14 +242,14 @@ def test_defect_c_polyfunctional_prefix_locant_omitted(namer, smiles, expected):
         ("SCC(=O)O", "sulfanylacetic acid"),
         # Retained amino-acid names must still pre-empt the systematic form -- for an
         # input that defines the configuration they imply. A bare retained name asserts
-        # the L configuration 'The stereodescriptors D and L',
+        # the L configuration ('The stereodescriptors D and L',
         # the Blue Book: 'The stereodescriptor xi indicates unknown
         # configuration'; OPSIN reads 'aspartic acid' as the L isomer, full InChIKey
         # an InChIKey), so the stereo-free input takes the systematic
         # name (9292c013d, 6ed78b1e4), and with a single substituted position the
-        # locant is omitted like 'chlorobutanedioic acid (PIN)',:2883).
-        # E-AA (2026-10-31): the systematic names come first, INTRODUCTION (the Blue Book) identifies no PIN for the retained name; 'Systematic substitutive names' (:54247), Table 10.4 (:54186); the
-        # glycine locant is omitted like 'difluoroacetic acid (PIN)',:3037)
+        # locant is omitted like 'chlorobutanedioic acid (PIN)'.
+        # E-AA (2026-10-31): the systematic names come first, INTRODUCTION (the Blue Book) identifies no PIN for the retained name; 'Systematic substitutive names', Table 10.4; the
+        # glycine locant is omitted like 'difluoroacetic acid (PIN)'
         ("NCC(=O)O", "aminoacetic acid"),
         ("OC(=O)[C@@H](N)CC(=O)O", "(2S)-2-aminobutanedioic acid"),
         ("OC(=O)C(N)CC(=O)O", "aminobutanedioic acid"),
@@ -260,24 +260,24 @@ def test_defect_c_guards(namer, smiles, expected):
 
 
 # --------------------------------------------------------------------------- #
-# 5. DEFECTS D + E -- the ether-substituted chain #
+# 5. DEFECTS D + E -- the ether-substituted chain                              #
 # --------------------------------------------------------------------------- #
 @pytest.mark.parametrize(
     "smiles,expected",
     [
-        # E: `di`, not `bis`, for the contracted `methoxy` (:5098 /:17958).
+        # E: `di`, not `bis`, for the contracted `methoxy`.
         ("COC(OC)c1ccccc1", "(dimethoxymethyl)benzene"),
         ("COC(OC)C1CCCCC1", "(dimethoxymethyl)cyclohexane"),
         ("COC(OC)(OC)c1ccccc1", "(trimethoxymethyl)benzene"),
         # E, the other side of the boundary: the UNCONTRACTED `methylsulfanyl` is a
-        # substituted prefix and keeps `bis(...)` per:35344 / (a). At HEAD
+        # substituted prefix and keeps `bis(...)` per /. At HEAD
         # this emitted `bis((methylsulfanyl))methylbenzene` -- double-enclosed, and
         # rejected by the OPSIN grammar check. The outer marks were then missing
         # (`bis(methylsulfanyl)methylbenzene`, a `rules/benzene.py` defect this row
         # was asserted as-emitted to expose): the monosubstituted benzene branch now
         # encloses a compound prefix by enclose_if_compound (bridged fused S3, fix
         # a performance pass), (the Blue Book) with the next mark of
-        # (:7446), as in 'bis[bis(trimethylsilyl)methyl]stannanol (PIN)' (:38204).
+        #, as in 'bis[bis(trimethylsilyl)methyl]stannanol (PIN)'.
         ("CSC(SC)c1ccccc1", "[bis(methylsulfanyl)methyl]benzene"),
     ],
 )
@@ -288,7 +288,7 @@ def test_defect_e_multiplier_and_enclosure(namer, smiles, expected):
 @pytest.mark.parametrize(
     "smiles,expected",
     [
-        # A ONE-carbon backbone omits, all H at locant 1).
+        # A ONE-carbon backbone omits (all H at locant 1).
         ("COCc1ccccc1", "(methoxymethyl)benzene"),
         # A TWO-carbon backbone CITES: `*CC` has substitutable H at locants 1 and 2,
         # so does not fire and is partial.
@@ -320,7 +320,7 @@ def test_defect_d_licence_is_the_predicate_not_the_backbone_length():
 
 
 # --------------------------------------------------------------------------- #
-# 6. THE TWO RENDERERS MUST AGREE (the divergence a print-time flag caused) #
+# 6. THE TWO RENDERERS MUST AGREE (the divergence a print-time flag caused)     #
 # --------------------------------------------------------------------------- #
 @pytest.mark.parametrize(
     "smiles,expected_name",
@@ -378,7 +378,7 @@ def test_licensed_rows_keep_their_structured_tree(smiles, expected_name):
 
 
 # --------------------------------------------------------------------------- #
-# 7. THE THIRD SCOPE CHECK IS CONSULTED AT ALL THREE SITES #
+# 7. THE THIRD SCOPE CHECK IS CONSULTED AT ALL THREE SITES                      #
 # --------------------------------------------------------------------------- #
 def test_fragment_boundary_observation_reads_the_visited_set():
     """The observation itself: empty visited set => this IS the whole molecule."""

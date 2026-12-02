@@ -1,4 +1,4 @@
-"""Acid-ester anion producer (IUPAC-2013.
+"""Acid-ester anion producer (IUPAC-2013).
 
 The anion of an acid-ester of a P or S oxoacid, where the ester owner R is a
 plain organyl: ``dodecyl phosphate``, ``dodecyl hydrogen phosphate``,
@@ -15,7 +15,7 @@ from typing import List, Optional, Set
 
 from rdkit import Chem
 
-# The number of PROTONATED terminal acidic oxygens -> the sulfate word .
+# The number of PROTONATED terminal acidic oxygens -> the sulfate word.
 # [1] ("hydrogen sulfate", the NEUTRAL form) is currently UNREACHABLE:
 # name_sulfate_ester_anion requires anion_count >= 1, so a returned name
 # always has oh_count == 0. Kept for a Slice-A follow-up (a neutral-path
@@ -121,7 +121,7 @@ def name_oxime_o_sulfate_anion(mol, sulfur_idx: int) -> Optional[str]:
     assumed), then wrapped ``[(...ylidene)amino]`` per the identical
     enclosure logic ``enclose_if_compound`` already applies elsewhere (BB
     verbatim precedent for the ``[(...ylidene)amino]`` construction:
-    ``4-{[(4-chlorophenyl)methylidene]amino}aniline (PIN)`` under,
+    ``4-{[(4-chlorophenyl)methylidene]amino}aniline (PIN)`` under
     ``polyfunctional.py`` ``_name_amidine_chain_side`` docstring).
 
     Fail-closed (``None``) off the clean single-centre shape so a wrong
@@ -250,7 +250,7 @@ def name_acid_ester_anion(mol) -> Optional[str]:
     poly-phosphate / multi-centre species fails closed (``None`` -> the caller
     falls through). For sulfur, ``name_sulfate_ester_anion`` (the plain
     C-anchored ester owner) is tried FIRST so its byte-identical behaviour is
-    unchanged; ``name_oxime_o_sulfate_anion`` (a phase, the N-anchored
+    unchanged``name_oxime_o_sulfate_anion`` (a phase, the N-anchored
     oxime owner -- glucosinolate-type thiohydroximate/oxime O-sulfate anions)
     is only reached when that declines. ``None`` when nothing qualifies.
     """

@@ -1,7 +1,7 @@
 """a phase BBR-PERC / — structural chain-exclusion of prefix-only FG atoms.
 
 Azide / diazo / nitroso / nitrite / nitro / N-oxide heteroatoms are characteristic
-groups / /, NOT chain skeletal atoms. They must never be walked
+groups (/ /), NOT chain skeletal atoms. They must never be walked
 into an aza/oxa parent chain (the audit's `CN=[N+]=[N-] -> 2,3-diazabutane` bug).
 
 The fix is STRUCTURAL (internal notes): `get_chain_excluded_atoms` derives the atom
@@ -55,9 +55,9 @@ def test_diazomethane_prefix_not_dropped(namer):
 @pytest.mark.unit
 def test_genuine_skeletal_replacement_unaffected(namer):
     # a real oxa chain (no prefix-only FG) must STILL skeletal-replace.
-    # R4 /: CCOCCOCC has exactly 2 embedded O-ethers with no terminal
+    # R4 / CCOCCOCC has exactly 2 embedded O-ethers with no terminal
     # -ol suffix; the substitutive PIN is '1,2-diethoxyethane' (not skeletal).
     # Updated from pre-R4 '3,6-dioxaoctane'. fix a performance pass: a 3-O chain is
-    # substitutive too, the Blue Book, four heterounits needed);
-    # the BB's four-O chain keeps skeletal, "(4) 2,5,8,11-tetraoxadodecane (PIN)" (:27762).
+    # substitutive too (the Blue Book, four heterounits needed);
+    # the BB's four-O chain keeps skeletal, "(4) 2,5,8,11-tetraoxadodecane (PIN)".
     assert namer.name("COCCOCCOCCOC") == "2,5,8,11-tetraoxadodecane"

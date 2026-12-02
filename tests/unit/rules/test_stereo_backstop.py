@@ -5,10 +5,10 @@ The _final_stereo_check function is a safety net that DETECTS gaps in
 handler-specific stereo injection and logs them for targeted fixes.
 
 Design choice: the backstop does NOT inject stereo with raw atom-index locants
-because they don't correspond to IUPAC numbering. It logs (at DEBUG: internal
+because they don't correspond to IUPAC numbering.  It logs (at DEBUG: internal
 telemetry the command line must not print) to identify handler gaps.
-Handler-specific _inject_stereo_if_missing remains the primary stereo
-injection mechanism. The tests read the message, so they capture at DEBUG.
+Handler-specific _inject_stereo_if_missing() remains the primary stereo
+injection mechanism.  The tests read the message, so they capture at DEBUG.
 """
 
 import logging
@@ -149,7 +149,7 @@ class TestFinalStereoCheck:
     def test_predicate_backstop_parity(self, caplog):
         """ /: needs_stereo_injection(mol, name) must agree with
         whether _final_stereo_check would log a 'Stereo backstop' WARNING
-        for the same (mol, name) pair. Panel of 6 cases covering all
+        for the same (mol, name) pair.  Panel of 6 cases covering all
         regex branches + bond stereo + empty/unknown name guards."""
         from orthonym.rules.stereochemistry import needs_stereo_injection
 
@@ -191,7 +191,7 @@ class TestFinalStereoCheck:
 
     def test_warning_message_byte_identical(self, caplog):
         """Post-refactor WARNING text must be byte-identical to pre-refactor
-        message format. Locked: 'Stereo backstop: %r (handler: %s) has %d
+        message format.  Locked: 'Stereo backstop: %r (handler: %s) has %d
         R/S + %d E/Z but name lacks descriptors. Fix handler to include
         stereo natively.'"""
         mol = Chem.MolFromSmiles("C[C@@H](O)CC")
@@ -213,7 +213,7 @@ class TestFinalStereoCheck:
     def test_warning_still_fires_for_unwired_handlers(self, caplog):
         """: backstop must continue to flag handlers that are NOT
         wired in a phase (complex_ring, polycyclic, retained-name fallback,
-        decomposition fragments). The refactor must not gate WARNING on
+        decomposition fragments).  The refactor must not gate WARNING on
         handler name -- predicate is a function of (mol, name) only."""
         mol = Chem.MolFromSmiles("C[C@@H](O)CC")
         rdCIPLabeler.AssignCIPLabels(mol)

@@ -1,5 +1,5 @@
 """Halogen -uide anions: every ligand is named by the trusted substituent-prefix namer, the
-prefixes are assembled under, and a name ships only when something reads it back.
+prefixes are assembled under and a name ships only when something reads it back.
 
 A halogen -uide name (``diphenyliodanuide``) is a name OPSIN 2.9.0 has no grammar for: it rejects a
 substituted ``iodanuide`` / ``bromanuide`` / ``chloranuide`` token ("unphysical valency state"). It used
@@ -12,25 +12,25 @@ tell it from a substituted alkyl (``C[I-]Cl`` -> ``chloromethyliodanuide`` reads
 The rules:
 
 * ANIONS FORMED BY ADDITION OF HYDRIDE IONS (the Blue Book): "(1) the suffix 'uide'
-  describes an anion formally derived by adding a hydride ion, H-, to a parent hydride name" (:41093),
+  describes an anion formally derived by adding a hydride ion, H-, to a parent hydride name",
   "(2) by adding the suffix 'ide' to a parent hydride in which the bonding number at the anionic site is
-  higher than the standard bonding number and is expressed by the lambda-convention" (:41094), "Method (1)
-  leads to preferred IUPAC names." (:41098); 'diphenyliodanuide (PIN) diphenyl-lambda3-iodanide' (:41110):
+  higher than the standard bonding number and is expressed by the lambda-convention", "Method (1)
+  leads to preferred IUPAC names."; 'diphenyliodanuide (PIN) diphenyl-lambda3-iodanide':
   the Blue Book gives the method (2) spelling of the same anion, which OPSIN reads. The default tier ships
   a halogen -uide name when its method (2) spelling reads to the input's FULL InChIKey.
-* (the Blue Book), (:7272): "For mononuclear parent hydrides with two or more
+* (the Blue Book),: "For mononuclear parent hydrides with two or more
   substituents the first cited substituent never has enclosing marks unless it includes a locant. The second
   and further substituents are each enclosed with parentheses even for simple substituents. When the simple
   substituent groups are accompanied by multiplicative prefixes such as 'di' and 'tri', the multiplicative
-  prefixes are not included in the parentheses."; 'ethyl(methyl)(propyl)phosphane (PIN)' (:7282),
-  'ethyldi(methyl)phosphane (PIN)' (:7290), 'chloro(methyl)silane (PIN)' (:7280), and under
-  (:7236) '(chloromethyl)silane [PIN; the name chloro(methyl)silane would describe the structure
-  Cl-SiH2-CH3]'. 'difluoro(phenyl)sulfanuide (PIN)' (:41108) is the same assembly on a -uide parent.
-* The ligand names: 'propan-2-yl (preferred prefix)' Substituent prefixes derived from
-  mononuclear parent hydrides... GENERAL METHODOLOGY FOR NAMING SUBSTITUENT GROUPS,:15946),
-  'tert-butyl' Retained prefixes that are preferred prefixes,:16286 'tert-butyldi(methyl)phosphane
-  (PIN)'), 'ethenyl' and 'prop-2-en-1-yl' RETAINED NAMES FOR SUBSTITUENT GROUPS DERIVED FROM
-  UNSATURATED ACYCLIC PARENT HYDRIDES,:17362: "The systematic names ethenyl, ethenylidene, prop-2-en-1-yl
+  prefixes are not included in the parentheses."; 'ethyl(methyl)(propyl)phosphane (PIN)',
+  'ethyldi(methyl)phosphane (PIN)', 'chloro(methyl)silane (PIN)', and under
+  '(chloromethyl)silane [PIN; the name chloro(methyl)silane would describe the structure
+  Cl-SiH2-CH3]'. 'difluoro(phenyl)sulfanuide (PIN)' is the same assembly on a -uide parent.
+* The ligand names: 'propan-2-yl (preferred prefix)' (Substituent prefixes derived from
+  mononuclear parent hydrides ... GENERAL METHODOLOGY FOR NAMING SUBSTITUENT GROUPS),
+  'tert-butyl' (Retained prefixes that are preferred prefixes, 'tert-butyldi(methyl)phosphane
+  (PIN)'), 'ethenyl' and 'prop-2-en-1-yl' (RETAINED NAMES FOR SUBSTITUENT GROUPS DERIVED FROM
+  UNSATURATED ACYCLIC PARENT HYDRIDES,: "The systematic names ethenyl, ethenylidene, prop-2-en-1-yl
   ... are the preferred IUPAC names").
 """
 import contextlib
@@ -99,10 +99,10 @@ OTHER_STEMS_SAME = [
     ("C[P-](C)(C)C", "tetramethylphosphanuide"),
 ]
 OTHER_STEMS_RESPELLED = [
-    ("CC[B-](C)(C)C", "ethyltri(methyl)boranuide"),              #:7290 'ethyldi(methyl)phosphane (PIN)'
-    ("c1ccccc1[B-](F)(F)F", "trifluoro(phenyl)boranuide"),       #:41108 'difluoro(phenyl)sulfanuide (PIN)'
+    ("CC[B-](C)(C)C", "ethyltri(methyl)boranuide"),              # 'ethyldi(methyl)phosphane (PIN)'
+    ("c1ccccc1[B-](F)(F)F", "trifluoro(phenyl)boranuide"),       # 'difluoro(phenyl)sulfanuide (PIN)'
     ("[B-](C1=CC=CC=C1OC2CCCCCC2)(F)(F)F", "[2-(cycloheptyloxy)phenyl]tri(fluoro)boranuide"),
-    ("CC[B-](F)(F)F", "ethyltri(fluoro)boranuide"),                #:25866 'chlorodi(methyl)borane (PIN)'
+    ("CC[B-](F)(F)F", "ethyltri(fluoro)boranuide"),                # 'chlorodi(methyl)borane (PIN)'
 ]
 # a branched or unsaturated ligand on a -uide centre OPSIN reads: the default tier abstained (the name of
 # another molecule was withdrawn by the read-back), now the ligand has its name
@@ -207,7 +207,7 @@ def test_a_halogen_uide_name_the_twin_does_not_read_is_declined(monkeypatch):
 
 
 def test_a_ligand_with_a_net_charge_gives_no_uide_name():
-    """A cationic ligand makes the compound a zwitterion, not an -uide anion with a prefix:
+    """A cationic ligand makes the compound a zwitterion, not an -uide anion with a prefix (
     "4 Anions", "5 Zwitterions", the Blue Book)."""
     row = default_tier_row("C[I-]C[N+](C)(C)C")
     assert row["tier"] == "abstain" and not row["name"].endswith("iodanuide"), row
@@ -229,8 +229,8 @@ def test_a_ligand_without_a_name_declines_the_emitter(monkeypatch):
 def test_other_uide_stems_are_named_and_read_by_opsin(smiles, name):
     if is_carbon_free(smiles):
         # 'tetrafluoroboranuide': a preselected name, no PIN. Changed asserted label 2026-11-02 (user decision "decide
-        # what the Blue Book says"; was pin_verified at both tiers): ``pin_tiers.CARBON_FREE_RULE``,
-        # the Blue Book,:2058). The default tier declines it; best-effort gives it, read back by OPSIN.
+        # what the Blue Book says"; was pin_verified at both tiers): ``pin_tiers.CARBON_FREE_RULE`` (
+        # the Blue Book). The default tier declines it; best-effort gives it, read back by OPSIN.
         assert default_tier_row(smiles)["limit_code"] == "NO_VERIFIED_PIN"
         row = name_best_effort(smiles)
         assert row["name"] == name and row["tier"] == "systematic_verified", row
@@ -268,7 +268,7 @@ def _breadth_contexts():
 def test_a_stand_in_cap_is_no_ligand_of_an_ion_centre():
     """The capped-fragment probe (``substituent_enumerator._route_fragment_to_general_engine``) caps a free
     valence with -OH and names the capped molecule with the contexts of a best-effort call. Under the probe a chain ligand with an atom that is no carbon
-    declines (the ion outranks the cap,, the Blue Book, so the capped name cannot become
+    declines (the ion outranks the cap, the Blue Book, so the capped name cannot become
     a prefix: the string the general engine built from it won at best-effort, at a lower label); a ring
     ligand and a real molecule keep their names."""
     from orthonym.rules.centre_ligands import capped_probe_ctx
@@ -279,7 +279,7 @@ def test_a_stand_in_cap_is_no_ligand_of_an_ion_centre():
         return emit_halogen_onium(mol, next(a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "I"))
 
     # (the Blue Book): the hydroxy group can only be on C2 of an ethynyl ligand, so the
-    # group cites no locant ('chlorodiazenyl (preferred prefix)',:2987); the default tier names the
+    # group cites no locant ('chlorodiazenyl (preferred prefix)'); the default tier names the
     # ligand ('(2-hydroxyethyn-1-yl)' was not a spelling it could ship before, and abstained here)
     assert named(capped) == "(hydroxyethynyl)(phenyl)iodanium"
     with _breadth_contexts():

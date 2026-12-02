@@ -1,13 +1,13 @@
 """A fusion name of two identical rings whose other choice of parent gives an earlier fusion letter is no PIN.
 
- "General principles" (the Blue Book): "Isomers are distinguished by lettering, continuously, each
-peripheral side of the parent component... beginning with a for the side numbered '1,2', b for '2,3' etc.. To the
-letter as early in the alphabet as possible that denotes the side where the fusion occurs are prefixed... the locants
+"General principles" (the Blue Book): "Isomers are distinguished by lettering, continuously, each
+peripheral side of the parent component ... beginning with a for the side numbered '1,2', b for '2,3' etc.. To the
+letter as early in the alphabet as possible that denotes the side where the fusion occurs are prefixed ... the locants
 of the attached component". When both components are the same ring, either can be the parent; the fused bond of the
 attached ring then gives the letter. So 'pyrano[3,2-c]pyran' (the fused bond is side b of the attached pyran) is named
 'pyrano[4,3-b]pyran' in a PIN.
 
-Read: a two-component name of identical rings ('pyrano[i,j-L]pyran', 'furo[...]furan', 'thieno[...]thiophene',...)
+Read: a two-component name of identical rings ('pyrano[i,j-L]pyran', 'furo[...]furan', 'thieno[...]thiophene', ...)
 with adjacent locants i, j, no other fusion component in front of it (no ']' before the prefix) and the parent not
 continued by a longer ring name; flagged when the attached ring's side letter for i, j is earlier than L.
 """

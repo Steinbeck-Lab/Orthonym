@@ -59,10 +59,10 @@ def name_ring_nitrile(
 
     _rn_name = _assemble_ring_nitrile_name(features, style)
     if not _rn_name:
-        #: matches sibling ring_ester handler pattern. pool.add(None,...)
+        #: matches sibling ring_ester handler pattern. pool.add(None, ...)
         # would violate the `name: str` contract per internal notes;
         # _inject_stereo_if_missing at the next step would then receive
-        # None or a wrong handler's name from pool.best.
+        # None or a wrong handler's name from pool.best().
         return None
     if logger.isEnabledFor(logging.DEBUG):
         _ha = features.mol.GetNumHeavyAtoms()
@@ -71,7 +71,7 @@ def name_ring_nitrile(
             "ring_nitrile", _ha, (_rn_name or "")[:60],
         )
 
-    # a phase: route through pool.add — direct_return handler.
+    # a phase: route through pool.add() — direct_return handler.
     pool = get_current_pool()
     pool.add(_rn_name, "ring_nitrile", features)
     final_name = _inject_stereo_if_missing(features, pool.best().name)

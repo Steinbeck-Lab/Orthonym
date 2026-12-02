@@ -1,13 +1,13 @@
 """Leads L2 (C), item N9d: the cycloalkane component of an assembly with a suffix is enclosed.
 
-``### **** Ring assemblies with a single bond junction`` (the Blue Book),:15564 "(1) by
-placing the prefix 'bi' (see before the name of the corresponding parent hydride enclosed in
+``### Ring assemblies with a single bond junction`` (the Blue Book), "(1) by
+placing the prefix 'bi' before the name of the corresponding parent hydride enclosed in
 parentheses, if necessary. Parentheses are used to avoid confusion with von Baeyer names"; printed:
-:49838 "(1S,1's,2S,4S,4'R)-4,4'-dimethyl[1,1'-bi(cyclohexan)]-2-ol (PIN)" and:16122
+"(1S,1's,2S,4S,4'R)-4,4'-dimethyl[1,1'-bi(cyclohexan)]-2-ol (PIN)" and
 "[1,1'-bi(cyclohexan)]-4-yl-4'-ylidene (preferred prefix)". The final 'e' of the parent hydride is
-elided before a suffix that begins with a vowel (a); the book prints 'cyclohexan' inside the
+elided before a suffix that begins with a vowel (the book prints 'cyclohexan' inside the
 enclosure before '-2-ol') and stays before a consonant ('cyclohexane-1,4-diol', '[2,2'-binaphthalene]-
-1,1'-diol':27224).
+1,1'-diol').
 
 The suffix branch of ``name_ring_assembly`` and the mixed builder passed the bare ring name to the
 multiplier, so a cycloalkane assembly with a suffix read '[1,1'-bicyclohexane]-4-ol' ('bicyclo' is the von
@@ -44,8 +44,8 @@ ROWS = [
 ]
 IDS = [r[0] for r in ROWS]
 
-#: a mancude component takes the same elision (a)): the book prints '[2,2'-bipyridin]-5-yl'
-#: (:16130) for the prefix; before a consonant the 'e' stays
+#: a mancude component takes the same elision: the book prints '[2,2'-bipyridin]-5-yl'
+#: for the prefix; before a consonant the 'e' stays
 MANCUDE = [
     ("Nc1ccnc(c1)-c1ccccn1", "[2,2'-bipyridin]-4-amine"),
     ("Oc1ccnc(c1)-c1ccccn1", "[2,2'-bipyridin]-4-ol"),
@@ -68,11 +68,11 @@ def test_bi_before_cyclo_without_parentheses_fails(_id, smiles, old, pin):
 
 @pytest.mark.parametrize("name", [
     "bicyclo[2.2.2]octane",
-    "2,2'-bi(bicyclo[2.2.2]octane)",                 #:24076 (PIN)
+    "2,2'-bi(bicyclo[2.2.2]octane)",                 # (PIN)
     "1,1'-bi(cyclohexane)",
     "1,1':4',1''-tercyclohexane",                    # 'ter' + 'cyclo' is no von Baeyer prefix
-    "[1,1'-bi(cyclohexan)]-4-yl-4'-ylidene",         #:16122
-    "(1S,1's,2S,4S,4'R)-4,4'-dimethyl[1,1'-bi(cyclohexan)]-2-ol",   #:49838 (PIN)
+    "[1,1'-bi(cyclohexan)]-4-yl-4'-ylidene",         #
+    "(1S,1's,2S,4S,4'R)-4,4'-dimethyl[1,1'-bi(cyclohexan)]-2-ol",   # (PIN)
     "7-oxabicyclo[2.2.1]heptane",
 ])
 def test_the_books_names_pass(name):

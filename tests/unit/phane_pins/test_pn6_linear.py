@@ -6,12 +6,12 @@ from tests.support.opsin_marks import release_opsin_only
 
 from ._helpers import gold, mol, substituted
 
-FOUR_RINGS = "c1ccc(Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1"      #:23959, four benzene rings and three O
+FOUR_RINGS = "c1ccc(Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1"      #, four benzene rings and three O
 
 
 @pytest.mark.parametrize("line,name,smiles", gold("path"), ids=lambda v: str(v)[:30])
 def test_book_linear_pins(line, name, smiles):
-    # (:23899) and the numbering rules of: all 55 linear rows of the gold
+    # and the numbering rules of all 55 linear rows of the gold
     assert linear_phane_name(mol(smiles)) == name
 
 
@@ -23,7 +23,7 @@ def test_the_chain_is_the_chain_of_the_verdict():
 
 
 @pytest.mark.parametrize("smiles", [
-    "c1ccc(Oc2ccc(Oc3ccccc3)cc2)cc1",                 #:23925 3 rings, 5 nodes: a multiplicative PIN
+    "c1ccc(Oc2ccc(Oc3ccccc3)cc2)cc1",                 # 3 rings, 5 nodes: a multiplicative PIN
     "c1ccccc1CCCCCCc1ccccc1",                          # two rings
     "CCCCCCCCCC",
 ])
@@ -37,7 +37,7 @@ def test_an_ion_is_not_built():
 
 
 def test_a_phane_that_is_only_a_prefix_is_not_built_here():
-    # (:18875): another parent cites more of the principal group; PN6b
+    #: another parent cites more of the principal group; PN6b
     smiles = "OC(=O)CC(C(=O)O)c1ccc(Oc2ccc(Oc3ccc(Oc4ccc(C(=O)O)cc4)cc3)cc2)cc1"
     assert linear_phane_pin_expected(mol(smiles)).as_prefix
     assert linear_phane_name(mol(smiles)) is None
@@ -47,8 +47,8 @@ SILANE = "C[Si](C)(C)c1ccc(Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1"      # four benz
 
 
 def test_a_senior_atom_parent_outranks_the_phane():
-    # (:18917) with (:18919) "A single senior atom is sufficient to give seniority to the parent
-    # hydride." and the book's row (:19325) '...heptaphan-7^4-yl]silane (PIN) (Si is senior to O)'. The reader used to
+    # with "A single senior atom is sufficient to give seniority to the parent
+    # hydride." and the book's row '...heptaphan-7^4-yl]silane (PIN) (Si is senior to O)'. The reader used to
     # certify the phane here: LinearPhaneVerdict(ring_systems=4, nodes=7, principal_class=None, expressed=0,
     # occurrences=0, as_prefix=False)
     verdict = linear_phane_pin_expected(mol(SILANE))
@@ -56,13 +56,13 @@ def test_a_senior_atom_parent_outranks_the_phane():
     assert linear_phane_name(mol(SILANE)) is None
 
 
-# the boundary rows of (:18919-:19334) as structures of a chain of four benzene rings:
-# Si, P: tetramethylsilane (Si is senior to C), (1-benzofuran-2-yl)phosphane (P is senior to O) -> the phane is no parent
-# N in the phane: 1-(trimethylsilyl)-1H-imidazole (N is senior to Si) -> the phane stays
-# N-N outside: 1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine (:18950, N > Si > O) -> the phane is no parent
-# O outside: not a parent hydride that outranks the phane; the criterion is not used between rings (:18917)
-# a senior atom in a ring outside the chain: "not used to choose between rings" -> the phane stays
-#:19328-:19334: 'a' replacement chains (O > S, O-chain > Si-chain) are not read by -> skeleton atoms never count
+# the boundary rows of as structures of a chain of four benzene rings:
+#   Si, P: tetramethylsilane (Si is senior to C), (1-benzofuran-2-yl)phosphane (P is senior to O)  -> the phane is no parent
+#   N in the phane: 1-(trimethylsilyl)-1H-imidazole (N is senior to Si)                            -> the phane stays
+# N-N outside: 1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine (N > Si > O) -> the phane is no parent
+# O outside: not a parent hydride that outranks the phane; the criterion is not used between rings
+#   a senior atom in a ring outside the chain: "not used to choose between rings"                  -> the phane stays
+#: 'a' replacement chains (O > S, O-chain > Si-chain) are not read by -> skeleton atoms never count
 @pytest.mark.parametrize("smiles,prefix", [
     (SILANE, True),
     ("Pc1ccc(Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1", True),                                # a phosphane
@@ -72,7 +72,7 @@ def test_a_senior_atom_parent_outranks_the_phane():
     ("c1ccc(Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1[SiH]1CCC1", False),                       # Si in a ring outside the chain
     ("c1ccc(O[SiH2]Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1", False),                          # Si in the chain is 'sila' replacement
     ("C[Si](C)(C)c1ccc(Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2C(=O)O)cc1", False),                # first: the phane cites the acid
-    ("CN=Nc1ccc(Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1", True),                              # an N-N unit heads a diazene (:18950)
+    ("CN=Nc1ccc(Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1", True),                              # an N-N unit heads a diazene
     ("O=[N+]([O-])c1ccc(Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1", False),                     # a nitro group heads no parent hydride
 ])
 def test_the_boundary_rows_of_the_senior_atom_criterion(smiles, prefix):
@@ -101,6 +101,6 @@ def test_the_default_tier_still_declines_the_silane_and_best_effort_keeps_its_na
 # every row passes (re-probed 2026-11-09)
 @pytest.mark.parametrize("line,name,smiles", substituted("compound_prefix"), ids=lambda v: str(v)[:30])
 def test_book_compound_prefix_names(line, name, smiles):
-    # (:21604) the parent has the maximum number of prefixes: the naphthalene with the chloro group is the
-    # chain, the other naphthalene a substituent (:21631)
+    # the parent has the maximum number of prefixes: the naphthalene with the chloro group is the
+    # chain, the other naphthalene a substituent
     assert linear_phane_name(mol(smiles)) == name

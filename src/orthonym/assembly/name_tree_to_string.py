@@ -4,7 +4,7 @@ Single source of truth for ``NameTreeNode -> str`` going forward. Plan-02
 substrate ships this module ALONGSIDE the legacy ``_assemble_fragments``
 path at composer.py:7591 — the legacy path STAYS until commit 03-10 thinning
 per internal notes incremental-migration discipline. Plan-02/03 first-wave
-handlers return ``NamingResult(name=<existing string>, tree=None,...)``;
+handlers return ``NamingResult(name=<existing string>, tree=None, ...)``;
 the legacy path is what actually produces those names. The Pass-2
 serializer here is exercised by ``--dump-tree`` integration tests in Plan-04
 and by + handlers that populate trees explicitly.
@@ -23,7 +23,7 @@ Contract per internal notes + internal notes-DECOMP.md:
              + unsaturation_locants + suffix
 
   applying multiplicative-prefix and parenthesization rules per
-   +.
+  +.
 * If ``node.fragment_legacy is None`` AND ``node.parent_stem == ""``: raise
   an explicit ``NameTreeSerializerError`` — this is a malformed tree per
   DECOMP-02 honest-fail-on-data.
@@ -46,7 +46,7 @@ References:
 - 160-internal notes / Question 3 — explicit two-pass IR + serializer.
 - internal notes — analog: composer.py:7591-7748 ``_assemble_fragments``.
 - internal notes § "Name-Tree IR Semantic Contract" — collision detection
-  per IUPAC; suffix-prefix locant priority; unsaturation infix.
+  per IUPAC suffix-prefix locant priority; unsaturation infix.
 """
 from __future__ import annotations
 
@@ -173,7 +173,7 @@ def _assemble_explicit_fields(node: NameTreeNode, style: str) -> str:
     Mirrors ``handlers/_handler_shared.py:_assemble_fragments`` term-for-term,
     reusing the SAME shared grammar from ``composition_primitives`` (one
     composition logic, not two — the no-band-aid mandate). Composition order
-    (IUPAC::
+    (IUPAC)::
 
         stereo + prefixes(alphabetized, enclosed, joined) + parent
                + unsaturation-infix + suffix(with locants/multiplier)
@@ -279,7 +279,7 @@ def _assemble_explicit_fields(node: NameTreeNode, style: str) -> str:
             if is_mononuclear and len(suffix_locants) == 1:
                 suffix_locants = []
             # Suffix-group multiplicity: a TERMINAL multi-group suffix (dioic
-            # acid, dial, dinitrile) carries no locants, so len under-counts.
+            # acid, dial, dinitrile) carries no locants, so len() under-counts.
             # The count is preserved on node.multiplicative_prefix (set by
             # fragments_to_tree from the suffix fragment's count); otherwise
             # derive it from the locant count. (NameTreeNode has no `count`
@@ -299,7 +299,7 @@ def _assemble_explicit_fields(node: NameTreeNode, style: str) -> str:
             # gap #6: hydrocarbon branch + -06 ring-bond-locant omission
             # (a SUBSTITUTED cycloalkene keeps its ene-locant; unsubstituted omits).
             _ring_bond_omittable = (not prefix_str) if stem.startswith("cyclo") else None
-            # Wave2 (d)): an UNSUBSTITUTED propene/propyne
+            # Wave2: an UNSUBSTITUTED propene/propyne
             # omits the bond locant; any prefix keeps it (3-chloroprop-1-ene).
             _chain_bond_omittable = (not prefix_str) if stem == "prop" else None
             name = _build_hydrocarbon_name(

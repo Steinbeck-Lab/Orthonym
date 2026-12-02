@@ -16,30 +16,30 @@ from orthonym.rules.seniority import SENIORITY_ORDER, PREFIX_FORMS, SUFFIX_FORMS
 # They use functional class naming, decomposition pathways, or heterocyclic naming.
 # Each entry is justified by an IUPAC rule reference.
 KNOWN_NONE_PREFIX_FGS = frozenset({
-    'ester',             #: functional class (alkyl alkanoate) or alkoxycarbonyl
-    'ether',             #: named by substitution (methoxy, ethoxy)
-    'thioether',         #: functional class (dialkyl sulfide)
-    'thioester',         #: functional class (S-alkyl alkanethioate)
-    'carbamate',         #: functional class naming
-    'n_oxide_aromatic',  #: functional class only
-    'n_oxide_aliphatic', #: functional class only
-    'anhydride',         #: functional class naming only
+    'ester',             # functional class (alkyl alkanoate) or alkoxycarbonyl
+    'ether',             # named by substitution (methoxy, ethoxy)
+    'thioether',         # functional class (dialkyl sulfide)
+    'thioester',         # functional class (S-alkyl alkanethioate)
+    'carbamate',         # functional class naming
+    'n_oxide_aromatic',  # functional class only
+    'n_oxide_aliphatic', # functional class only
+    'anhydride',         # functional class naming only
     'secondary_amide',   # Named via acylamino pathway in universal pipeline
     'tertiary_amide',    # Named via acylamino pathway in universal pipeline
     'imide',             # Named as heterocyclic ring substituent
-    'phosphine_oxide',   #: functional class naming
-    'phosphate_triester',  #: functional class naming
-    'phosphate_diester',   #: functional class naming
-    'tertiary_phosphine',  #: parent hydride naming (phosphane)
-    'secondary_phosphine', #: parent hydride naming
-    'primary_phosphine',   #: parent hydride naming
+    'phosphine_oxide',   # functional class naming
+    'phosphate_triester',  # functional class naming
+    'phosphate_diester',   # functional class naming
+    'tertiary_phosphine',  # parent hydride naming (phosphane)
+    'secondary_phosphine', # parent hydride naming
+    'primary_phosphine',   # parent hydride naming
     # a phase functional replacement nomenclature (additive seniority extension,
     # -09). Each entry mirrors its non-chalcogen ester counterpart's functional-class
     # PIN rule. Substituent rendering is handled by acyl-derived prefixes (alkanimidoyl,
     # alkaneselenoyl, alkanetelluroyl) where needed; none is the principal-group prefix.
     # Wave2 completion B4 (fail-closed demotions, no BB-attested prefix):
-    'peroxy_acid',       #: demoted case fails closed (no PIN acid prefix)
-    'imidic_acid',       #: demoted case fails closed
+    'peroxy_acid',       # demoted case fails closed (no PIN acid prefix)
+    'imidic_acid',       # demoted case fails closed
     # W3-P02: hydrazonic acid has no SINGLE static prefix — when
     # demoted at a chain end it splits into 'hydroxy' + 'hydrazinylidene'
     #, emitted by name_polyfunctional's chain-end block.
@@ -48,37 +48,37 @@ KNOWN_NONE_PREFIX_FGS = frozenset({
     # (dedicated handler, no static suffix); demoted it splits into 'hydroxy' +
     # 'hydroxyimino', emitted by name_polyfunctional's chain-end block.
     'hydroximic_acid',
-    # HXL, the Blue Book): the imidic acid with a carbon group on its N is perceived only where it is
+    # HXL (the Blue Book): the imidic acid with a carbon group on its N is perceived only where it is
     # the principal group (``n_substituted_acids.scope_n_substituted_imidic_acids``); demoted, the molecule is read as
     # the imine and the thiol / alcohol, so this entry is never asked for a prefix. No prefix is printed for it.
     'n_substituted_imidic_acid',
-    'sulfinohydrazonohydrazide',  #: demoted case fails closed
-    'iminoester',        #: functional class (alkyl alkanimidate); imidate handler @ INNER_DISPATCH 2900
+    'sulfinohydrazonohydrazide',  # demoted case fails closed
+    'iminoester',        # functional class (alkyl alkanimidate); imidate handler @ INNER_DISPATCH 2900
     # PIN class program Task 12: the S/Se/Te imidic and hydrazonic acids
     # have no single static prefix -- demoted at a chain end they split into
     # '<X>yl' + 'imino' / 'hydrazinylidene' in name_polyfunctional's chain-end
     # block, as the imidic acid does.
     'imidothioic_acid', 'imidoselenoic_acid', 'imidotelluroic_acid',
     'hydrazonothioic_acid', 'hydrazonoselenoic_acid', 'hydrazonotelluroic_acid',
-    'selenoester',       #: functional class (Se-alkyl alkaneselenoate); chalcogen analog of ester
-    'telluroester',      #: functional class (Te-alkyl alkanetelluroate); chalcogen analog of ester
+    'selenoester',       # functional class (Se-alkyl alkaneselenoate); chalcogen analog of ester
+    'telluroester',      # functional class (Te-alkyl alkanetelluroate); chalcogen analog of ester
     # W3-P07: non-carbon esters — functional-class only, named by the shared
     # esters.name_noncarbon_ester handler (no principal-group substituent prefix).
-    'pseudoester',       # /: functional class (Zyl acylate)
-    'sulfonic_ester',    #: functional class (alkyl alkanesulfonate)
-    'sulfinic_ester',    #: functional class (alkyl alkanesulfinate)
-    # BBR-PERC (a phase): functional parents / + Se/Te ethers.
-    'hydroxylamine',     #: parent hydride "hydroxylamine"; named via the hydroxylamine handler
-    'phosphoric_acid',   #: free inorganic oxoacid functional parent
-    'sulfuric_acid',     #: free inorganic oxoacid functional parent
-    'nitric_acid',       #: free inorganic oxoacid functional parent
-    'carbonic_acid',     #: functional parent (HO-C(=O)-OH)
-    'selenoether',       #: functional class / substitutive (alkyl)selanyl
-    'telluroether',      #: functional class / substitutive (alkyl)tellanyl
-    # DD2 (Phase D, (1)): R-OO-R' substituent prefix is (R)peroxy, generated
+    'pseudoester',       # /functional class (Zyl acylate)
+    'sulfonic_ester',    # functional class (alkyl alkanesulfonate)
+    'sulfinic_ester',    # functional class (alkyl alkanesulfinate)
+    # BBR-PERC (a phase): functional parents (/) + Se/Te ethers.
+    'hydroxylamine',     # parent hydride "hydroxylamine"; named via the hydroxylamine handler
+    'phosphoric_acid',   # free inorganic oxoacid functional parent
+    'sulfuric_acid',     # free inorganic oxoacid functional parent
+    'nitric_acid',       # free inorganic oxoacid functional parent
+    'carbonic_acid',     # functional parent (HO-C(=O)-OH)
+    'selenoether',       # functional class / substitutive (alkyl)selanyl
+    'telluroether',      # functional class / substitutive (alkyl)tellanyl
+    # DD2 (Phase D): R-OO-R' substituent prefix is (R)peroxy, generated
     # dynamically by substituent_prefix_forms.get_peroxy_prefix (exactly like ether/ester
     # above — no static principal-group prefix form).
-    'peroxide',          # (1): substitutive (R)peroxy via get_peroxy_prefix
+    'peroxide',          # substitutive (R)peroxy via get_peroxy_prefix
     # ------------------------------------------------------------------
     # -CLEANUP: these nine were added to SENIORITY_ORDER by later waves
     # WITHOUT being justified here, so both tests in this class had been FAILING.
@@ -99,19 +99,19 @@ KNOWN_NONE_PREFIX_FGS = frozenset({
     'sulfonyl_halide',   # -SO2-X. A BB preselected prefix EXISTS but varies with
                          # the halogen: `chlorosulfonyl` (the Blue Book,
                          # `--SO2-Cl chlorosulfonyl (preselected prefix)`,
-                         # /, `fluorosulfonyl`, etc.,
+                         # /), `fluorosulfonyl`, etc.,
                          # cf. the PIN `3-[(chlorosulfonyl)oxy]propanoic acid`
-                         # (:36492). A static PREFIX_FORMS string cannot carry
+                         #. A static PREFIX_FORMS string cannot carry
                          # the halogen, so this stays None and the demoted case
                          # fails closed rather than guess one.
-    'sulfinyl_halide',   # -S(=O)-X, same shape: `chlorosulfinyl` (:36482,
+    'sulfinyl_halide',   # -S(=O)-X, same shape: `chlorosulfinyl` (
                          # `--S(=O)-Cl chlorosulfinyl (preselected prefix)`).
     'sulfonoperoxoic_acid',   # W3-P04: demoted prefix fails closed
     'sulfonothioic_S_acid',   # W3-P04: demoted prefix fails closed
     'sulfonimidic_acid',      # W3-P04: demoted prefix fails closed
     'sulfinimidic_acid',      # W3-P04: demoted prefix fails closed
-    'selenonimidamide',       #: demoted prefix fails closed
-    'seleninimidamide',       #: demoted prefix fails closed
+    'selenonimidamide',       # demoted prefix fails closed
+    'seleninimidamide',       # demoted prefix fails closed
     'imidohydrazide',         # ring prefix not built; the chain-end
                               # split is owned elsewhere -> fail closed
     # ------------------------------------------------------------------
@@ -124,17 +124,17 @@ KNOWN_NONE_PREFIX_FGS = frozenset({
     # producers (direct-return handlers in inner_dispatch); there is no verified static
     # substituent-prefix spelling. "Names of mononuclear noncarbon oxoacids"
     # (the Blue Book) and "Mononuclear noncarbon oxoacids modified by infixes"
-    # (:35485; its table lists:35499 'HP(OH)2 phosphonous acid',:35501 'H2P(OH) phosphinous acid').
-    'phosphonous_acid',  #: no verified static prefix; principal-group producer
-    'phosphinous_acid',  #: no verified static prefix; principal-group producer
-    'arsonous_acid',     #: no verified static prefix; principal-group producer
-    'arsinous_acid',     #: no verified static prefix; principal-group producer
-    'stibonous_acid',    #: no verified static prefix; principal-group producer
-    'stibinous_acid',    #: no verified static prefix; principal-group producer
+    # (its table lists 'HP(OH)2 phosphonous acid', 'H2P(OH) phosphinous acid').
+    'phosphonous_acid',  # no verified static prefix; principal-group producer
+    'phosphinous_acid',  # no verified static prefix; principal-group producer
+    'arsonous_acid',     # no verified static prefix; principal-group producer
+    'arsinous_acid',     # no verified static prefix; principal-group producer
+    'stibonous_acid',    # no verified static prefix; principal-group producer
+    'stibinous_acid',    # no verified static prefix; principal-group producer
     # -3: a demoted sulfonyl cyanide prefix fails closed -- the target
     # compounds are mono-functional (always the principal group); class name
     # "Cyanides corresponding to the sulfur, selenium, and tellurium acids" (the Blue Book;
-    #:34811 'CH3-SO2-CN methanesulfonyl cyanide (PIN)').
+    # 'CH3-SO2-CN methanesulfonyl cyanide (PIN)').
     'sulfonyl_cyanide',
     # (the Blue Book): the cyanides of the sulfinic, selenonic, seleninic, telluronic
     # and tellurinic acids are the same class as 'sulfonyl_cyanide' above (handler-emitted, always the
@@ -150,9 +150,9 @@ KNOWN_NONE_PREFIX_FGS = frozenset({
     'imidoyl_halide',
     'carbothioyl_halide',
     'carboselenoyl_halide',
-    # Functional-class esters of non-carbon oxoacids: named as a whole molecule,
+    # Functional-class esters of non-carbon oxoacids: named as a whole molecule
     # "Esters of mononuclear noncarbon oxoacids" (the Blue Book; 'P(O)(O-CH3)(OH)2
-    # methyl dihydrogen phosphate (PIN)',:35940), the same family as 'phosphate_triester' above.
+    # methyl dihydrogen phosphate (PIN)'), the same family as 'phosphate_triester' above.
     'phosphite_triester',    # 7a975fd0d (tail): functional class naming
     'phosphonate_diester',   # 7a975fd0d (tail): functional class naming
     'sulfate_diester',       # v50 B2: a demoted DIESTER needs its second organyl in the

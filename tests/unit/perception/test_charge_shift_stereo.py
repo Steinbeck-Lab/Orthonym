@@ -8,10 +8,10 @@ input had four (rh-forms review, rows r1863, r2090, r1026, r643, r1117 of the 33
 ``charge_shift.kept_stereo`` counts, on each form's own mol and against the drawn input, the elements that are
 configured in both with the same configuration; ``assembly.form_choice.beats`` ranks that count first.
 
- STERODESCRIPTORS (the Blue Book), "The configuration of an organic compound is systematically indicated
+STERODESCRIPTORS (the Blue Book), "The configuration of an organic compound is systematically indicated
 by one or more affixes added to a name that does not itself prescribe configuration; such affixes are called
-'stereodescriptors'" (:44570); Omission of stereodescriptors (:44635), "From nine-membered rings onwards,
-stereodescriptors are required" (:44637).
+'stereodescriptors'"; Omission of stereodescriptors, "From nine-membered rings onwards,
+stereodescriptors are required".
 """
 import random
 

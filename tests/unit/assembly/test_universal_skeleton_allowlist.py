@@ -76,9 +76,9 @@ def test_non_skeletal_elements_are_excluded():
     Al/Ga/In/Tl (no REPLACEMENT_TERMS morpheme) MUST be kept off the spine --
     threading them absorbs a phantom carbon and silently drops the atom."""
     non_skeletal = [
-        "F", "Cl", "Br", "I", "At",          # halogens prefixes)
+        "F", "Cl", "Br", "I", "At",          # halogens (prefixes)
         "Al", "Ga", "In", "Tl",               # off-table 'a'-terminators
-        "Fe", "Na", "K", "Mg", "Zn", "Cu",    # metals (organometallic,, OOS)
+        "Fe", "Na", "K", "Mg", "Zn", "Cu",    # metals (organometallic, OOS)
         "He", "Ne", "Ar",                     # noble gases
     ]
     for el in non_skeletal:
@@ -109,7 +109,7 @@ def _names_and_roundtrips(smiles):
     return r
 
 
-# Roadmap N5c: a chain with fewer than four heterounits is not an 'a' chain,
+# Roadmap N5c: a chain with fewer than four heterounits is not an 'a' chain (
 # the Blue Book); the floor names the carbon parent and each heteroatom as a prefix
 # root. The contract below (full coverage, full-key round trip, no 'a' prefix) is what the
 # floor guarantees; the PIN of each molecule needs a parent choice the floor does not make,
@@ -206,7 +206,7 @@ def test_hypervalent_halogen_never_ships_a_phantom_carbon_name():
 
 
 def test_metal_center_fails_closed_not_phantom_carbon():
-    """An organometallic centre, out of scope) must fail closed -- void
+    """An organometallic centre (out of scope) must fail closed -- void
     or RT-fail -- never a phantom-carbon name that round-trips."""
     smi = "CC[Fe]CC"
     m = Chem.MolFromSmiles(smi)
@@ -223,7 +223,7 @@ def test_ylidene_halogen_fails_closed_not_phantom_carbon():
     leaf) must NOT fall through to a 1-atom chain and render a phantom
     ``methane`` -- the builder-side allow-list guard voids it. (Was a
     raw-core WRONG_CONSTITUTION on base HEAD; then a clean abstain.) UN lane H
-    names it on its own parent hydride, the ylide of:
+    names it on its own parent hydride, the ylide of
     'methylidene(phenyl)-lambda3-iodane'."""
     smi = "C=Ic1ccccc1"
     m = Chem.MolFromSmiles(smi)
@@ -241,9 +241,9 @@ def test_ylidene_halogen_fails_closed_not_phantom_carbon():
 # ---------------------------------------------------------------------------
 
 def test_skeletal_hetero_rings_take_their_hantzsch_widman_or_retained_names():
-    """ (the Blue Book): rings of ten or fewer members are named by the
+    """(the Blue Book): rings of ten or fewer members are named by the
     Hantzsch-Widman system or a retained name, not by 'a' replacement; 'oxane (PIN)'
-    (:16956), 'piperidine (PIN)' (:8210)."""
+    , 'piperidine (PIN)'."""
     for smi, name in (("O1CCCCC1", "oxane"), ("S1CCCCC1", "thiane"),
                       ("N1CCCCC1", "piperidine")):
         assert _names_and_roundtrips(smi).name == name
@@ -254,7 +254,7 @@ def test_iodinane_ring_is_spelled_with_its_morpheme_not_a_phantom_carbocycle():
     ``REPLACEMENT_TERMS`` morpheme, so ``_build_hetero_prefix`` would SILENTLY drop it and render a phantom
     carbocycle; the ring-builder allow-list guard kept it out. Lane L3 admitted ring iodine to the ring 'a'
     table (``ring_replacement``): the floor now spells it 'ioda' with its lambda through
-    ``build_replacement_prefix``, the Blue Book;,:6448), so the name counts and
+    ``build_replacement_prefix`` (the Blue Book), so the name counts and
     spells the atom and reads back."""
     smi = "C1CCC[IH]C1"
     m = Chem.MolFromSmiles(smi)

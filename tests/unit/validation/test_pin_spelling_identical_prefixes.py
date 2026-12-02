@@ -1,14 +1,14 @@
-""": a substituent cited twice in one scope is one multiplied prefix (SL lane G, G1).
+"""a substituent cited twice in one scope is one multiplied prefix (SL lane G, G1).
 
 A round trip proves the molecule, never the spelling: OPSIN reads '2-(4-methoxyphenyl)-2-methyl-N-
 methylpropanamide' back to the structure of the preferred '2-(4-methoxyphenyl)-N,2-dimethyl-
 propanamide'. "MULTIPLICATIVE PREFIXES 'DI', 'TRI', ETC. vs. 'BIS', 'TRIS', ETC."
-(the Blue Book), (:7027): "Multiplicative prefixes... are the principal method for
+(the Blue Book),: "Multiplicative prefixes ... are the principal method for
 describing a multiplicity of identical features of a structure in chemical names"; the locants of
-the group are cited together, (:3195) "Italic capital and lower-case letter locants are
+the group are cited together, "Italic capital and lower-case letter locants are
 lower than Greek letter locants, which, in turn, are lower than numerals". The Blue Book's own
-names: 'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)' (:32879), 'N,N,2-trimethyl-3-{...}propanamide
-(PIN)' (:21624). The check reads the name text only.
+names: 'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)', 'N,N,2-trimethyl-3-{...}propanamide
+(PIN)'. The check reads the name text only.
 """
 import pytest
 from rdkit import Chem
@@ -44,10 +44,10 @@ def test_a_substituent_cited_twice_in_one_scope_fails(name):
 
 @pytest.mark.parametrize("name", [
     # the Blue Book's own names
-    "N,4-dimethyl-N-(3-methylphenyl)benzamide",                                   #:32879
-    "N,N,2-trimethyl-3-{4-methyl-3-[2-methyl-3-(methylamino)-3-oxopropyl]phenyl}propanamide",  #:21624
-    "N,N,N,1-tetramethylquinolin-1-ium-3-aminium",                                #:42213
-    "4-[(2-hydroxyethyl)amino]-N-{2-[(2-hydroxyethyl)amino]ethyl}butanamide",     #:33574, two scopes
+    "N,4-dimethyl-N-(3-methylphenyl)benzamide",                                   #
+    "N,N,2-trimethyl-3-{4-methyl-3-[2-methyl-3-(methylamino)-3-oxopropyl]phenyl}propanamide",  #
+    "N,N,N,1-tetramethylquinolin-1-ium-3-aminium",                                #
+    "4-[(2-hydroxyethyl)amino]-N-{2-[(2-hydroxyethyl)amino]ethyl}butanamide",     #, two scopes
     # the multiplied forms the engine writes
     "2-(4-methoxyphenyl)-N,2-dimethylpropanamide",
     "N,N,2-trimethylpropan-2-amine",
@@ -59,7 +59,7 @@ def test_a_substituent_cited_twice_in_one_scope_fails(name):
     "2-[(1R)-1-hydroxyethyl]-3-[(1S)-1-hydroxyethyl]pyridine",
     # a locanted word that is the first part of a compound word is not the simple prefix
     "8-hydroxy-4-methoxy-5-methoxycarbonyl-3-methyl-3,4-dihydro-1H-2-benzopyran-1-one",
-    # an isotopically modified prefix is another substituent,:43718;:43764)
+    # an isotopically modified prefix is another substituent ()
     "2-(13C)methyl-3-methylpyridine",
     "(2R)-1-(131I)iodo-3-iodopropan-2-ol",
     # the same word in two scopes

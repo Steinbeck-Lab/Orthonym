@@ -1,7 +1,7 @@
 """The Blue Book parent table of the bridged fused builder (``bridged_fused_pin.parent_table``):
 every entry is a name the book prints as a PIN (or as the fused ring system of a PIN), and its
-structure and numbering are OPSIN 2.9.0's own reading of that name:11903,
- :12501,:12658)."""
+structure and numbering are OPSIN 2.9.0's own reading of that name (
+)."""
 import re
 import subprocess
 
@@ -61,9 +61,9 @@ def test_every_entry_is_a_pin_parent_name_with_a_book_line():
 
 
 def test_no_entry_has_an_interior_atom():
-    # (:12658): an interior atom takes "that of the peripheral atom with a
+    #: an interior atom takes "that of the peripheral atom with a
     # superscript number"; OPSIN 2.9.0 letters it after the highest peripheral atom
-    # ('pyrene' 10b, 10c), the numbering:12658 replaces
+    # ('pyrene' 10b, 10c), the numbering replaces
     for name, (_, _, smiles, _) in BB_PARENTS.items():
         assert not _interior_atoms(Chem.MolFromSmiles(smiles)), name
 
@@ -71,7 +71,7 @@ def test_no_entry_has_an_interior_atom():
 def test_no_entry_renames_a_skeleton_the_older_tables_name():
     # the table holds no skeleton the older tables name with another name, and no skeleton
     # twice (the catalogue entries it shares a skeleton with carry its name: 1,10-phenanthroline,
-    # phenanthridine,... became PIN parent names through it)
+    # phenanthridine, ... became PIN parent names through it)
     seen = {}
     for name, (_, _, smiles, _) in BB_PARENTS.items():
         key = parents._key_of(Chem.MolFromSmiles(smiles))
@@ -82,18 +82,18 @@ def test_no_entry_renames_a_skeleton_the_older_tables_name():
 
 
 @pytest.mark.parametrize("smiles,name", [
-    ("C1=CC2=Cc3ccccc3C2=C1", "cyclopenta[a]indene"),                    #:19829
-    ("C1=CC=c2ccccc2=CC=CC=CCC=C1", "benzo[13]annulene"),                 #:23875
-    ("C1=CC2=CC=CC2=C1", "pentalene"),                                    #:11459
-    ("c1ccc2c(c1)oc1ccccc12", "dibenzo[b,d]furan"),                       #:33050
-    ("c1ccc2cc3c(ccc4ccccc43)cc2c1", "tetraphene"),                       #:25762
-    (BB_PARENTS["dibenzo[b,g][1,6]diazecine"][2], "dibenzo[b,g][1,6]diazecine"),  #:14454
+    ("C1=CC2=Cc3ccccc3C2=C1", "cyclopenta[a]indene"),                    #
+    ("C1=CC=c2ccccc2=CC=CC=CCC=C1", "benzo[13]annulene"),                 #
+    ("C1=CC2=CC=CC2=C1", "pentalene"),                                    #
+    ("c1ccc2c(c1)oc1ccccc12", "dibenzo[b,d]furan"),                       #
+    ("c1ccc2cc3c(ccc4ccccc43)cc2c1", "tetraphene"),                       #
+    (BB_PARENTS["dibenzo[b,g][1,6]diazecine"][2], "dibenzo[b,g][1,6]diazecine"),  #
     # the tables' '1H-benzimidazole' is not a PIN spelling; the book's '[1,3]benzimidazole'
-    # (:12600) is, and the rule (:11815) "for preferred IUPAC names locants must be
+    # is, and the rule "for preferred IUPAC names locants must be
     # cited"
     ("c1ccc2[nH]cnc2c1", "1,3-benzimidazole"),
-    # the catalogue's '1,2-benzisoxazole' is not a PIN spelling:11982); the
-    # book's '[1,2]benzoxazolo[6,5-g]quinoline (PIN)' (:13449) spells the benzo name
+    # the catalogue's '1,2-benzisoxazole' is not a PIN spelling; the
+    # book's '[1,2]benzoxazolo[6,5-g]quinoline (PIN)' spells the benzo name
     ("c1ccc2c(c1)cno2", "1,2-benzoxazole"),
 ])
 def test_book_parents_the_older_tables_could_not_certify_are_named(smiles, name):
@@ -107,7 +107,7 @@ def test_the_fusion_numbering_agrees_with_the_table_on_cyclopenta_a_naphthalene(
     # numbering. Since S2c-1 the fusion numbering draws a system with a five-membered ring on
     # the hexagon grid (``fusion_orientation.grid_orientations``) and gives OPSIN's
     # cyclopenta[a]naphthalene numbering (3a, 5a, 9a, 9b, the book's own locants in
-    # '3a,9b-dihydro-1H-cyclopenta[a]naphthalene-3,5(2H,4H)-dione (PIN)':25456), so the two
+    # '3a,9b-dihydro-1H-cyclopenta[a]naphthalene-3,5(2H,4H)-dione (PIN)'), so the two
     # maps are one orbit and the skeleton is named; before S2c-1 the fusion numbering gave
     # {2a, 5a, 5b, 9a} and the skeleton declined
     from orthonym.rules.fusion_numbering import compute_fused_numbering
@@ -130,7 +130,7 @@ def test_the_fusion_numbering_agrees_with_the_table_on_cyclopenta_a_naphthalene(
         ["3a", "5a", "9a", "9b"]
 
 
-#: the Table 2.8 isomer notes (the Blue Book,:11563): "1,7-isomer shown; the PIN is
+#: the Table 2.8 isomer notes (the Blue Book): "1,7-isomer shown; the PIN is
 #: 1,7-phenanthroline; other isomers are: 1,8-; 1,9-; 1,10-; 2,7-; 2,8-; 2,9-; 3,7-; 3,8-;
 #: 4,7-" and "(1,5-isomer shown; the PIN is 1,5-naphthyridine; other isomers are 1,6-; 1,7-;
 #: 1,8-; 2,6-; 2,7-)"
@@ -141,7 +141,7 @@ ISOMER_NOTES = {
 
 
 def test_the_entries_citing_an_isomer_note_are_the_isomers_it_lists():
-    # the two named PINs and the fourteen other isomers, each read as the (:11505)
+    # the two named PINs and the fourteen other isomers, each read as the
     # retained name with the isomer's locants (the table docstring); no other name hides
     # behind these two lines
     cited = {name for name, (line, *_rest) in BB_PARENTS.items() if line in ISOMER_NOTES}

@@ -2,33 +2,33 @@
 
 An ester of nitric acid R-O-NO2 is named in the two-word functional-class form
 ``<R> nitrate``. (heading 'Esters of mononuclear noncarbon
-oxoacids', the Blue Book),:35918: "Esters of mononuclear noncarbon acids
-are named in the same way as esters of organic acids (see. Alkyl
+oxoacids', the Blue Book),: "Esters of mononuclear noncarbon acids
+are named in the same way as esters of organic acids. Alkyl
 groups, aryl groups, etc. are cited as separate words, in alphanumerical order
 when more than one, and followed by the name of the appropriate anion." The
-nitrous-acid sibling is 'pentyl nitrite (PIN)' (:35922), built by
+nitrous-acid sibling is 'pentyl nitrite (PIN)', built by
 handlers/nitrite_ester.py; nitric acid is monobasic and its anion is 'nitrate'.
 
 The group is perceived as ``nitrooxy`` ([O-][N+](=O)O-C, the charge-separated
-drawing). 'nitrooxy' is the preselected prefix of the ester group,
-:36401, '-O-NO2 nitrooxy (preselected prefix)':36405), used when a senior class
+drawing). 'nitrooxy' is the preselected prefix of the ester group (
+, '-O-NO2 nitrooxy (preselected prefix)'), used when a senior class
 names the parent ('3-(nitrooxy)propanoic acid', 'ethyl 3-(nitrooxy)propanoate');
 it has no suffix, so a molecule whose only characteristic group is the ester
 has no principal group, and without this producer it was named substitutively
-as '(nitrooxy)ethane', which is not the PIN, Table 4.1,:18182: esters,
+as '(nitrooxy)ethane', which is not the PIN (Table 4.1,: esters,
 class 9, rank above every class a prefix-only group can express).
 
 Scope, fail-closed (None) outside it:
   * the oxygen carries an alcohol component: an acyl, thioacyl or imidoyl carbon
-    there makes a mixed anhydride,:32272), named by the anhydride
+    there makes a mixed anhydride, named by the anhydride
     producer ('acetic nitric anhydride');
   * one nitric-acid ester group, or several on one clean acyclic polyol, named
-    with a multivalent organyl group, 'Polyesters formed from a
-    single 'alcoholic' component',:31815;,:31819, 'ethane-1,2-
-    diyl diacetate (PIN)':31823): 'propane-1,2,3-triyl trinitrate'. Any other
+    with a multivalent organyl group ('Polyesters formed from a
+    single 'alcoholic' component';, 'ethane-1,2-
+    diyl diacetate (PIN)'): 'propane-1,2,3-triyl trinitrate'. Any other
     shape with several nitrate groups keeps its prefix name below the PIN.
   * no principal characteristic group, or one of a class junior to the esters
-    ,:18182; ``nitrite_ester.principal_group_is_junior_to_esters``), which
+    (``nitrite_ester.principal_group_is_junior_to_esters``), which
     the alcohol component then cites as a prefix ('2-hydroxyethyl nitrate',
     '2-acetamidoethyl nitrate'); and no nitrite ester, so any group that could
     compete with the ester for the parent defers;
@@ -74,7 +74,7 @@ def name_nitrate_ester(
     from ..fragment_naming import is_top_level_naming
 
     # A fragment named inside another name ('CCO[N+](=O)[O-]', the alcohol part
-    # of '2-(nitrooxy)ethyl...acetate') becomes a substituent prefix through
+    # of '2-(nitrooxy)ethyl ...acetate') becomes a substituent prefix through
     # parent_to_prefix, which reads a substitutive parent name; a functional-class
     # name is not one, so the fragment keeps its substitutive name there.
     if not is_top_level_naming():
@@ -87,7 +87,7 @@ def name_nitrate_ester(
     if len(matches) >= 2:
         # Identical nitrate anions on one polyol: functional class multiplicative
         # ('propane-1,2,3-triyl trinitrate'); see esters.name_polyol_identical_
-        # inorganic_ester, the Blue Book;,:35918).
+        # inorganic_ester (the Blue Book).
         from ...rules.esters import name_polyol_identical_inorganic_ester
         group = {a for m in matches for a in m[:4]}
         name = name_polyol_identical_inorganic_ester(
@@ -104,7 +104,7 @@ def name_nitrate_ester(
     # An acyl, thioacyl or imidoyl carbon on the oxygen makes a mixed anhydride of
     # nitric acid, not an ester: (the Blue Book), "Mixed
     # anhydrides with carbonic acid, cyanic acid, and inorganic acids are named as
-    # anhydrides" ('acetic cyanic anhydride (PIN)',:32276). cites an
+    # anhydrides" ('acetic cyanic anhydride (PIN)'). cites an
     # alcohol component ("Alkyl groups, aryl groups, etc.").
     for bond in mol.GetAtomWithIdx(r_carbon).GetBonds():
         other = bond.GetOtherAtom(mol.GetAtomWithIdx(r_carbon))
@@ -143,7 +143,7 @@ def name_nitrate_ester(
         return None
 
     final_name = _inject_stereo_if_missing(features, cand.name, atom_to_locant=None)
-    # nitric acid (class 7d, is junior to carbamic acid (class 7b): beside a carbamate the nitrate is no PIN
+    # nitric acid (class 7d) is junior to carbamic acid (class 7b): beside a carbamate the nitrate is no PIN
     from .carbamate import demote_below_carbamate_parent
     demote_below_carbamate_parent(features, final_name)
     return NamingResult(
@@ -164,7 +164,7 @@ def _emit(features: Any, name: str) -> Optional[NamingResult]:
     if cand is None:
         return None
     final_name = _inject_stereo_if_missing(features, cand.name, atom_to_locant=None)
-    # nitric acid (class 7d, is junior to carbamic acid (class 7b): beside a carbamate the nitrate is no PIN
+    # nitric acid (class 7d) is junior to carbamic acid (class 7b): beside a carbamate the nitrate is no PIN
     from .carbamate import demote_below_carbamate_parent
     demote_below_carbamate_parent(features, final_name)
     return NamingResult(

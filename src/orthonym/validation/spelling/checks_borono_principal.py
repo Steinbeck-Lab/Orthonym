@@ -1,17 +1,17 @@
 """A boronic acid that no senior group outranks is the parent; a name that cites it as 'borono' is no PIN.
 
- "Seniority order for classes" (the Blue Book), Table 4.1: "7 Acids" are senior to "8 Anhydrides", "9 Esters",
+"Seniority order for classes" (the Blue Book), Table 4.1: "7 Acids" are senior to "8 Anhydrides", "9 Esters",
 "10 Acid halides", "11 Amides" and every later class; "Class 7c. Noncarbon acids having substitutable hydrogen
-atoms on the central atom" (:18318) lists "boronic acid BH(OH)2" (:18350), after the 7a suffix acids (carboxylic,
-sulfonic, sulfinic,...) and after the N, P, As and Sb acids of class 7c ("(a) the central atom first in the list
-N > P > As > Sb > B"). The prefix 'borono':36341) is for a -B(OH)2 that a senior group outranks:
+atoms on the central atom" lists "boronic acid BH(OH)2", after the 7a suffix acids (carboxylic,
+sulfonic, sulfinic, ...) and after the N, P, As and Sb acids of class 7c ("(a) the central atom first in the list
+N > P > As > Sb > B"). The prefix 'borono' is for a -B(OH)2 that a senior group outranks:
 '4-boronobenzoic acid'. Without one, 'N-benzyl-4-boronobenzamide' is a correct name but not the PIN
 ('[4-(benzylcarbamoyl)phenyl]boronic acid').
 
 Read: the name cites 'borono' and no 'boronic acid'; the structure has a C-B(OH)2 group and none of: a 7a acid group
 (carboxylic, peroxy and chalcogen/imidic analogues; sulfonic, sulfinic, selenonic, seleninic, telluronic, tellurinic on
 carbon), an organo acid of P, As or Sb (7c, senior to B), a charged atom other than the pair of a nitro group or an
-N-oxide, or an unpaired electron (classes 1 to 6). Phosphate and sulfate esters are class 7d, junior to 7c (:18376).
+N-oxide, or an unpaired electron (classes 1 to 6). Phosphate and sulfate esters are class 7d, junior to 7c.
 """
 from __future__ import annotations
 

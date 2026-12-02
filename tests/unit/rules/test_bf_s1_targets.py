@@ -2,9 +2,9 @@
 hydrogenation state, with prefixes, suffixes and stereodescriptors.
 
 Every expected name was read back by OPSIN 2.9.0 to the input's full InChIKey before it
-was written here (the S1 plan, S1_NOTES.md ledger). Blue Book rows: the Blue Book:14249
-'4a,8a-ethanonaphthalene (PIN)',:14587 '1,4-epoxy-4a,8a-ethanonaphthalene (PIN)',:19964
-'1,2,3,4,4a,9,9a,10-octahydro-9,10-ethanoanthracene (PIN)',:19966
+was written here (the S1 plan, S1_NOTES.md ledger). Blue Book rows: the Blue Book
+'4a,8a-ethanonaphthalene (PIN)', '1,4-epoxy-4a,8a-ethanonaphthalene (PIN)'
+'1,2,3,4,4a,9,9a,10-octahydro-9,10-ethanoanthracene (PIN)'
 '1,2,3,4,4a,8a,9,9a,10,10a-decahydro-9,10-ethenoanthracene (PIN)'."""
 import pytest
 
@@ -38,8 +38,8 @@ MORE_TARGETS = [
     ("CC1CC23CCCCC2(CC1)CC3", "2-methyloctahydro-4a,8a-ethanonaphthalene"),
     ("Cc1ccc2c3ccc(C=C3)c2c1", "6-methyl-1,4-ethenonaphthalene"),                   # all-aromatic routing
     ("Cc1ccc2c3ccc(o3)c2c1", "6-methyl-1,4-epoxynaphthalene"),
-    ("C12=CC=C(C3=CC=4C5=CC=C(C4C=C13)C5)C2", "1,4:5,8-dimethanoanthracene"),     # identical bridges,
-    ("C1CCc2c3ccc(C3)c2C1", "5,6,7,8-tetrahydro-1,4-methanonaphthalene"),          # (a) before hydro
+    ("C12=CC=C(C3=CC=4C5=CC=C(C4C=C13)C5)C2", "1,4:5,8-dimethanoanthracene"),     # identical bridges
+    ("C1CCc2c3ccc(C3)c2C1", "5,6,7,8-tetrahydro-1,4-methanonaphthalene"),          # before hydro
     ("OC1CC2CC1c1ccccc12", "1,2,3,4-tetrahydro-1,4-methanonaphthalen-2-ol"),
     ("NC1CC2CC1c1ccccc12", "1,2,3,4-tetrahydro-1,4-methanonaphthalen-2-amine"),
     ("c1ccc(cc1)C1CC2CC1c1ccccc12", "2-phenyl-1,2,3,4-tetrahydro-1,4-methanonaphthalene"),

@@ -1,7 +1,7 @@
 """
 Integration tests for ring-based compound substituent naming (a phase Plan 03).
 
-Tests recursive substituent naming via name_substituent_fragment on:
+Tests recursive substituent naming via name_substituent_fragment() on:
 1. Benzene with branched substituents (isopropyl, tert-butyl, sec-butyl)
 2. Cycloalkane with branched substituents
 3. Fused ring with branched substituents
@@ -9,8 +9,8 @@ Tests recursive substituent naming via name_substituent_fragment on:
 5. v3.0 benchmark substituent_loss validation (30+ cases)
 
 These tests verify that ring-based substituent naming modules route branched
-substituents through name_substituent_fragment instead of simple carbon
-counting via get_alkyl_name.
+substituents through name_substituent_fragment() instead of simple carbon
+counting via get_alkyl_name().
 """
 
 import pytest
@@ -297,7 +297,7 @@ class TestCumulativeRegressionCheck:
 # - Producing non-empty names: ~38/40
 # - Cases with retained substituent names: varies (isopropyl, tert-butyl, etc.)
 # - Ring-based compound substituent tests: 15 (benzene: 6, cycloalkane: 5,
-# fused: 2, heterocycle: 1, parenthesization: 1)
+#   fused: 2, heterocycle: 1, parenthesization: 1)
 #
 # Many of the 163 substituent_loss failures involve complex functional group
 # naming (esters, amides, peptides) which are a phase (Decomposition Engine)
@@ -306,7 +306,7 @@ class TestCumulativeRegressionCheck:
 # The improvements from a phase Plan 03 primarily fix:
 # 1. Retained names on rings (propyl -> isopropyl, butyl -> tert-butyl)
 # 2. Branched alkyl naming on rings (octyl -> 1,2,2-trimethylcyclopentyl)
-# 3. Compound substituent parenthesization (IUPAC
+# 3. Compound substituent parenthesization (IUPAC)
 # 4. Hyphen insertion after closing parentheses in name assembly
 #
 # These fix ~10-15 of the 163 substituent_loss cases directly.

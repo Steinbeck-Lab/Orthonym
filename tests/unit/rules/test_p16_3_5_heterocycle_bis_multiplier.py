@@ -1,6 +1,6 @@
-"""The heterocycle substituent formatters must choose ``bis``/``tris`` by (a).
+"""The heterocycle substituent formatters must choose ``bis``/``tris`` by.
 
-``rules/heterocycles.py`` kept a private ``SIMPLE_MULTIPLIERS.get(count,...)`` lookup in
+``rules/heterocycles.py`` kept a private ``SIMPLE_MULTIPLIERS.get(count, ...)`` lookup in
 ``_format_c_substituent`` and ``_format_n_substituent``, so those two producers **could not
 emit ``bis`` at all** — every multiplied substituent prefix on a heterocyclic parent came
 back with ``di``/``tri``/``tetra`` regardless of whether the prefix was substituted.
@@ -8,13 +8,13 @@ back with ``di``/``tri``/``tetra`` regardless of whether the prefix was substitu
 
 THE RULE
 --------
-``the Blue Book Blue Book``, §****: "The numerical prefixes 'bis', 'tris',
+the Blue Book,: "The numerical prefixes 'bis', 'tris',
 'tetrakis', etc. are used to indicate a multiplicity of: **(a) compound or complex (i.e.
 substituted) prefixes**", and its own example list prints, verbatim::
 
-    bis(bromomethyl) (preferred prefix, see
+    bis(bromomethyl) (preferred prefix, see)
 
-with ``:25811`` carrying the assembled PIN ``1,2-bis(bromomethyl)benzene (PIN)``. The
+with carrying the assembled PIN ``1,2-bis(bromomethyl)benzene (PIN)``. The
 carbocyclic producer (``rules/benzene.py``) already routes through the shared primitive and
 spells that row correctly; only the heterocyclic producer diverged.
 
@@ -25,12 +25,12 @@ easy to get backwards (``naming_utils.get_multiplier_prefix`` carries a ⛔ note
 commit that regressed in both directions by conflating them):
 
 * **Enclosure** — — ``is_complex_substituent``: does the prefix need ``(...)``?
-* **Multiplier** — (c)/(a) — ``is_substituted_substituent``: is the prefix
+* **Multiplier** — /— ``is_substituted_substituent``: is the prefix
   *substituted*?
 
 ``propan-2-yl`` is enclosed but NOT substituted, so it takes the simple multiplier:
-``:25721`` ``1,4-di(propan-2-yl)cyclohexane (PIN)``. ``bromomethyl`` is substituted, so it
-takes the derived one. The negative cases below exist to pin that boundary — a fix that
+``1,4-di(propan-2-yl)cyclohexane (PIN)``. ``bromomethyl`` is substituted, so it
+takes the derived one.  The negative cases below exist to pin that boundary — a fix that
 merely swaps in ``COMPLEX_MULTIPLIERS`` would turn ``di(propan-2-yl)`` into
 ``bis(propan-2-yl)`` and break the PIN.
 
@@ -46,7 +46,7 @@ from orthonym import name_compound
 @pytest.mark.parametrize(
     "smiles,expected",
     [
-        # (a), verbatim BB preferred prefix `bis(bromomethyl)` (:7104)
+        # verbatim BB preferred prefix `bis(bromomethyl)`
         ("BrCc1cccc(CBr)n1", "2,6-bis(bromomethyl)pyridine"),
         ("ClCc1cccc(CCl)n1", "2,6-bis(chloromethyl)pyridine"),
         # same class on other heterocyclic parents -- the defect was in the shared
@@ -62,9 +62,9 @@ def test_substituted_prefix_takes_bis(smiles, expected):
 @pytest.mark.parametrize(
     "smiles,expected",
     [
-        # UNsubstituted prefix -> simple multiplier. (a).
+        # UNsubstituted prefix -> simple multiplier..
         ("Cc1cccc(C)n1", "2,6-dimethylpyridine"),
-        # Enclosed but unsubstituted -> STILL simple.:25721
+        # Enclosed but unsubstituted -> STILL simple.
         # `1,4-di(propan-2-yl)cyclohexane (PIN)` is the governing precedent.
         ("CC(C)c1cccc(C(C)C)n1", "2,6-di(propan-2-yl)pyridine"),
         # Halogen prefixes are simple.
@@ -77,8 +77,8 @@ def test_unsubstituted_prefix_keeps_di(smiles, expected):
 
 
 def test_tert_butyl_keeps_its_hyphen_and_simple_multiplier():
-    """(a) names `tert-butyl` among the UNSUBSTITUTED prefixes, and
-    (d) (``:6964``, verbatim ``di-tert-butyl``) keeps the hyphen.
+    """names `tert-butyl` among the UNSUBSTITUTED prefixes, and
+    (verbatim ``di-tert-butyl``) keeps the hyphen.
 
     This is the case that made the ordering inside ``get_multiplier_prefix``
     load-bearing, so it is asserted end-to-end on a heterocyclic parent too.
@@ -87,7 +87,7 @@ def test_tert_butyl_keeps_its_hyphen_and_simple_multiplier():
 
 
 # A multiplied, enclosed prefix in front of the core ('2,4,6-tri(propan-2-yl)phenyl', 'di(propan-2-yl)amino')
-# is a substituted prefix: (a) gives 'bis', not 'di[2,4,6-tri(propan-2-yl)phenyl]'. 'propan-2-yl' and
+# is a substituted prefix: gives 'bis', not 'di[2,4,6-tri(propan-2-yl)phenyl]'. 'propan-2-yl' and
 # 'di(propan-2-yl)' alone stay simple.
 @pytest.mark.parametrize("name,expected", [
     ("2,4,6-tri(propan-2-yl)phenyl", "bis[2,4,6-tri(propan-2-yl)phenyl]"),

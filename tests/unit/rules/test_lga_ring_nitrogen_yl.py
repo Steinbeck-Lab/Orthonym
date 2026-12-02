@@ -5,12 +5,12 @@ around the ring walked as an alkyl group of five carbons: '4-(dipentylamino)benz
 ``-n1cccc1`` as 'dibutylamino'; the OPSIN read-back refused both and the molecule had no name at the
 default tier. The ring is a heteromonocyclic or fused parent hydride with its free valence on the
 nitrogen: "General methodology for naming substituent groups" (the Blue Book
-heading ``## ****``), the names printed by the book:
+heading ``## ``), the names printed by the book:
 
-* ``(1H-indol-1-yl)acetic acid (PIN)`` table,:2039);
-* ``2-chloro-3-(pyrrolidin-1-yl)naphthalene-1,4-dione (PIN)`` (:28955);
-* ``3-methyl-4-(morpholin-4-yl)-2,2-diphenyl-1-(pyrrolidin-1-yl)butan-1-one (PIN)`` (:29617);
-* a locant-bearing simple prefix is enclosed: ``tetra(naphthalen-2-yl)`` (a),:7085,:7090).
+* ``(1H-indol-1-yl)acetic acid (PIN)`` (table);
+* ``2-chloro-3-(pyrrolidin-1-yl)naphthalene-1,4-dione (PIN)``;
+* ``3-methyl-4-(morpholin-4-yl)-2,2-diphenyl-1-(pyrrolidin-1-yl)butan-1-one (PIN)``;
+* a locant-bearing simple prefix is enclosed: ``tetra(naphthalen-2-yl)``.
 
 The expected names below follow from those forms with benzoic acid as the parent.
 """

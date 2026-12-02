@@ -1,17 +1,17 @@
-"""Spelling check: an acyclic chain of four or more heterounits has a skeletal replacement ('a') PIN
-(registered with:func:`orthonym.validation.pin_spelling.register`).
+"""Spelling check an acyclic chain of four or more heterounits has a skeletal replacement ('a') PIN
+(registered with :func:`orthonym.validation.pin_spelling.register`).
 
-``## **** Skeletal replacement ('a') nomenclature in acyclic chains`` (the Blue Book),
-(:23348): "Skeletal replacement ('a') nomenclature rather than substitutive or multiplicative names must be used to
+``## Skeletal replacement ('a') nomenclature in acyclic chains`` (the Blue Book)
+: "Skeletal replacement ('a') nomenclature rather than substitutive or multiplicative names must be used to
 generate preferred IUPAC names for acyclic structures when four or more heterounits are present in a unbranched
 chain containing at least one carbon atom and when none of the heteroatoms constitute all or part of the principal
-characteristic group of the compound." The paragraph that follows (:23350) defines the unit: "A heterounit is a set
+characteristic group of the compound." The paragraph that follows defines the unit: "A heterounit is a set
 of heteroatoms having a name of its own such as, -SS-, disulfanediyl; -SiH2-O-SiH2-, disiloxane-1,3-diyl;
 -SOS-, dithioxanediyl (not -OSiH2O- nor -OSO- that correspond to three consecutive units 'oxysilanediyloxy' and
-'oxysulfanediyloxy', respectively)." (:23405): "The same number of characteristic groups that would be
+'oxysulfanediyloxy', respectively).": "The same number of characteristic groups that would be
 expressed as suffixes in substitutive names must be present in skeletal replacement ('a') names." An ester is named
-by functional class nomenclature in a PIN,:31663), so the 'a' group stands in its alkyl word
-('dimethyl 2,4,6,8-tetrasilanonan-1-yl phosphate (PIN)',:23401): the reading below looks for the 'a' block
+by functional class nomenclature in a PIN, so the 'a' group stands in its alkyl word
+('dimethyl 2,4,6,8-tetrasilanonan-1-yl phosphate (PIN)'): the reading below looks for the 'a' block
 anywhere in the name, enclosures included.
 
 The structure decides whether the rule applies (:func:`a_chain_applies`) and the name decides whether it is met
@@ -24,8 +24,8 @@ structure and the name only: no naming code, no OPSIN.
 The chain (S1 of the lane): a simple path of neutral carbons and plain heteroatoms whose ends are carbon or one of
 B, Si, P, Ge; a heterounit counts per run of consecutive heteroatoms; at least four units. Every other part of the
 molecule must hang on the path in one of the few ways that leave the chain the one would choose; and a
-nitrogen in the chain is a skeletal atom only when it is not the principal amine (S2:, classes 17
-and 19,:18162; Polyamines,:26324, '3,6,9,12-tetraazatetradecane-1,14-diamine (PIN)',:26400).
+nitrogen in the chain is a skeletal atom only when it is not the principal amine (S2: classes 17
+and 19; Polyamines, '3,6,9,12-tetraazatetradecane-1,14-diamine (PIN)').
 """
 from __future__ import annotations
 
@@ -41,14 +41,14 @@ RULE = "P-51.4.1.1"
 
 #: the cap on the molecule the reading handles (heavy atoms)
 _MAX_HEAVY_ATOMS = 120
-#: elements of a plain heteroatom of a chain, and the ones that may end it,:23348,:23350)
+#: elements of a plain heteroatom of a chain, and the ones that may end it
 _HETERO = frozenset({"B", "N", "O", "Si", "P", "S", "Ge", "Se", "Te"})
 _END_HETERO = frozenset({"B", "Si", "P", "Ge"})
 _CHALCOGEN = frozenset({"O", "S", "Se", "Te"})
 _HALOGEN = frozenset({"F", "Cl", "Br", "I"})
-#: a heterounit of three atoms that is one unit (:23350, 'disiloxane-1,3-diyl', 'dithioxanediyl')
+#: a heterounit of three atoms that is one unit ('disiloxane-1,3-diyl', 'dithioxanediyl')
 _ONE_UNIT_OF_THREE = frozenset({("Si", "O", "Si"), ("S", "O", "S")})
-#: the groups that stand as a suffix in front of the amines (Table 4.1:18162, classes 17 and 19; the acyl and oxo
+#: the groups that stand as a suffix in front of the amines (Table 4.1, classes 17 and 19; the acyl and oxo
 #: groups, the acids and their derivatives, are senior to all three)
 _SENIOR = frozenset({"OH", "=O", "SH", "acyl"})
 
@@ -64,8 +64,8 @@ _TRIPLE = Chem.BondType.TRIPLE
 #: ('ane', 'a-' of 'hexadeca-3,5-diene', '-2-ene', 'en', 'yn', 'yl'). The reader keeps its own copy of the pattern the
 #: writer's vocabulary uses (``rules/pin_vocabulary.py::_ACYCLIC_A_NAME``): a check must not import the writer. The
 #: copy is never narrower than the original (a test holds it so on every name of the Blue Book) and reads what the
-#: original does not: the multiplying prefixes of eleven and more and, the Blue Book,
-#::2811: 'undeca', 'icosa', 'docosa', 'triaconta'; "The letter 'i' in 'icosa' is elided after a vowel") and the
+#: original does not: the multiplying prefixes of eleven and more (and the Blue Book,
+#:: 'undeca', 'icosa', 'docosa', 'triaconta'; "The letter 'i' in 'icosa' is elided after a vowel") and the
 #: stems of forty-one carbon atoms and more ('hexahexacontane', 'triheptacontan-73-oic acid'), which an 'a' name of a
 #: long polyether has. A name the pattern does not read would be a failure, so it errs toward reading more.
 _A_PREFIX = r"(?:oxa|thia|selena|tellura|aza|phospha|arsa|stiba|bisma|sila|germa|stanna|plumba|bora)"
@@ -116,9 +116,9 @@ def _plain(atom) -> bool:
     return not _oxo_like(atom) and not any(_oxo_like(n) for n in atom.GetNeighbors())
 
 
-#: a carboxylic acid, its noncyclic ester, acid halide or anhydride: a group senior to an amide,
-#::18162), so no amide group is the principal characteristic group; a lactone or cyclic anhydride is a pseudoketone,
-#: below the amides (class 9 "lactones and other cyclic esters are named as heterocycles; see 16 below",:18186)
+#: a carboxylic acid, its noncyclic ester, acid halide or anhydride: a group senior to an amide (
+#:), so no amide group is the principal characteristic group; a lactone or cyclic anhydride is a pseudoketone,
+#: below the amides (class 9 "lactones and other cyclic esters are named as heterocycles; see 16 below")
 _SENIOR_TO_AMIDE = Chem.MolFromSmarts("[CX3;!R;$(C[#6])](=O)!@[OX2,F,Cl,Br,I]")
 
 
@@ -147,7 +147,7 @@ def _amide_nitrogen(atom) -> bool:
 def _run_units(run) -> Optional[int]:
     """The heterounits of a run of consecutive heteroatoms (the element symbols), or None for a run that is not
     read: one atom is one unit; two are one when they are the same element ('disulfanediyl') and two when not;
-    three are one for Si-O-Si and S-O-S (:23350) and three for X-Y-X ('oxysilanediyloxy'); the others are not read."""
+    three are one for Si-O-Si and S-O-S and three for X-Y-X ('oxysilanediyloxy'); the others are not read."""
     if len(run) == 1:
         return 1
     if len(run) == 2:
@@ -232,8 +232,8 @@ def _acyl_group(mol, comp) -> bool:
 def _guanidine_nitrogen(atom) -> bool:
     """The N of an Arg-like side chain between a carbon and a guanidine carbon (a neutral acyclic carbon with three
     nitrogen neighbours and one C=N bond), in either tautomer. With a group senior to amides it is a skeletal atom:
-     (the Blue Book) '9-imino-2,8,10,16-tetraazaheptadecanediimidamide (PIN)' puts the nitrogens beside
-    a C=NH carbon in the chain, so a chain through an Arg side chain counts it,:20916)."""
+    (the Blue Book) '9-imino-2,8,10,16-tetraazaheptadecanediimidamide (PIN)' puts the nitrogens beside
+    a C=NH carbon in the chain, so a chain through an Arg side chain counts it."""
     if (atom.GetSymbol() != "N" or atom.GetDegree() != 2 or atom.IsInRing() or atom.GetFormalCharge()
             or atom.GetNumRadicalElectrons()):
         return False
@@ -272,7 +272,7 @@ def _kind(mol, path, host, root, amides_skeletal: bool = False):
     if all(_clean(a) and a.GetSymbol() in ({"C"} | _HALOGEN) for a in atoms):
         return "alkyl"
     # the principal amine NHR or NR2 on a path carbon: the nitrogen and saturated carbons only, every bond of the
-    # nitrogen single to a carbon ('4-ethoxy-N,N,N-trimethyl-3,5,8-trioxa-4-phosphadecan-10-aminium (PIN)',:23379)
+    # nitrogen single to a carbon ('4-ethoxy-N,N,N-trimethyl-3,5,8-trioxa-4-phosphadecan-10-aminium (PIN)')
     if (on_carbon and symbol == "N" and _clean(first)
             and all(n.GetSymbol() == "C" for n in first.GetNeighbors())
             and all(b.GetBondType() == _SINGLE for b in first.GetBonds())
@@ -281,14 +281,14 @@ def _kind(mol, path, host, root, amides_skeletal: bool = False):
         return "NHR"
     if host in (path[0], path[-1]) and _acyl_group(mol, comp):
         return "acyl"
-    # an acylamino group on a path carbon when an amide is no principal group ('7,14,21,28-tetraacetamido',:23428)
+    # an acylamino group on a path carbon when an amide is no principal group ('7,14,21,28-tetraacetamido')
     if amides_skeletal and on_carbon and _amide_nitrogen(first) and _acyl_group(mol, comp - {root}):
         return "acylamino"
     if amides_skeletal:
         # any other branch of a chain whose amide nitrogens are skeletal (a side chain of a peptide, a ring): it
         # holds no group senior to an amide (``_senior_groups_at_ends``), so it is a prefix of the chain, and a
         # ring as a prefix leaves the 'a' PIN of the chain ('4-cyclohexyl-8-methyl-4-oxo-3,5-dioxa-8-thia-
-        # 4λ5-phosphatetradecan-8-ium iodide (PIN)',, the Blue Book)
+        # 4λ5-phosphatetradecan-8-ium iodide (PIN)', the Blue Book)
         return "other"
     return None
 
@@ -296,7 +296,7 @@ def _kind(mol, path, host, root, amides_skeletal: bool = False):
 def _n_policy_ok(mol, path, hung) -> bool:
     """S2: a nitrogen in the chain is a skeletal atom only when the principal group is another one (a senior
     group hangs on the chain), or, for a polyamine, when the two NH2 groups sit one on each end atom and no
-    chain nitrogen carries a substituent,:26324; ':26400')."""
+    chain nitrogen carries a substituent (':26400')."""
     nitrogens = [i for i in path if mol.GetAtomWithIdx(i).GetSymbol() == "N"]
     if any(kind == "NHR" for _host, kind in hung):
         # the substituted amine is the principal group only without a senior group or another amine
@@ -313,9 +313,9 @@ def _n_policy_ok(mol, path, hung) -> bool:
 def _senior_groups_at_ends(mol, path, senior) -> bool:
     """Every group senior to amides (the carbonyl carbons ``senior``) stands at an end of ``path``, one at most per
     end: on the end atom itself or in an acyl group hanging from it. A second one at an end, or one elsewhere, makes
-    a parent with more principal groups senior, the Blue Book, 'The senior parent structure has the
+    a parent with more principal groups senior (the Blue Book, 'The senior parent structure has the
     maximum number of substituents corresponding to the principal characteristic group (suffix)'): the diacid of an
-    N-acyl aspartic acid, whose junction nitrogen or oxygen is no chain atom:23430)."""
+    N-acyl aspartic acid, whose junction nitrogen or oxygen is no chain atom."""
     covered = 0
     path_set = set(path)
     for end in {path[0], path[-1]}:
@@ -361,9 +361,9 @@ def a_chain_applies(mol) -> bool:
         return False
     if len(Chem.GetMolFrags(mol)) != 1:
         return False
-    # (:23405): with a group senior to amides present, an amide nitrogen of the chain is a skeletal atom
+    #: with a group senior to amides present, an amide nitrogen of the chain is a skeletal atom
     # and its C=O an 'oxo' prefix: 'methyl 7,14,21,28-tetraacetamido-2,9,16,23-tetraoxo-3,10,17,24-
-    # tetraazatriacontan-30-oate (PIN; an ester is senior to an amide or a ketone)' (:23428)
+    # tetraazatriacontan-30-oate (PIN; an ester is senior to an amide or a ketone)'
     senior = frozenset(m[0] for m in mol.GetSubstructMatches(_SENIOR_TO_AMIDE))
     amides_skeletal = bool(senior)
     cyclic = mol.GetNumBonds() != mol.GetNumAtoms() - 1
@@ -401,10 +401,10 @@ def _hanging_path(mol, ring_atoms, root):
 def a_substituent_chain_applies(mol) -> bool:
     """True when a chain that hangs from a ring by one bond has four or more heterounits between its carbon ends.
 
-     (the Blue Book) gives the 'a' name to "four or more heterounits... in a unbranched chain
-    containing at least one carbon atom", (:23430) ends the chain in carbon, so the atom bonded to the ring is
+    (the Blue Book) gives the 'a' name to "four or more heterounits ... in a unbranched chain
+    containing at least one carbon atom", ends the chain in carbon, so the atom bonded to the ring is
     outside the chain when it is a heteroatom ('tetraoxatridecan-13-yl' of a '(...)oxy' group), and the substituent
-    group of the book's own example, 'N-(14-amino-3,6,9,12-tetraazatetradecan-1-yl)' (:23415, "since four heteroatoms are
+    group of the book's own example, 'N-(14-amino-3,6,9,12-tetraazatetradecan-1-yl)' ("since four heteroatoms are
     also present in the N-substituent group, it must also be named by skeletal replacement ('a') nomenclature"),
     is named the same way. The reading is conservative as the whole-chain one is: one neutral fragment, the hanging part an
     unbranched path of saturated atoms with a carbon at the free end, nothing else."""
@@ -453,9 +453,9 @@ def a_substituent_chain_name_check(mol, name) -> Optional[SpellingFailure]:
 
 
 #: the end of the word after an 'a' stem when the 'a' chain is a parent: the suffix of an acid, ester, acyl halide,
-#: anhydride or peroxy acid ('...tetraazatriacontan-30-oate',, the Blue Book; '...pentadec-2-enoic
+#: anhydride or peroxy acid ('...tetraazatriacontan-30-oate', the Blue Book; '...pentadec-2-enoic
 #: acid'), or the alcohol word of an ester ('3,6,9,12,15,18,21,24,27-nonaoxahentriacontan-1-yl acetate', '...-1,14-diyl
-#: diacetate',. The word runs to a space or the end without an enclosing mark: a prefix ('...-1-amido}',
+#: diacetate'). The word runs to a space or the end without an enclosing mark: a prefix ('...-1-amido}',
 #: '...-1-yl)amino') never matches.
 _ACID_SUFFIX_AFTER_STEM = re.compile(r"[a-z0-9,\-]*?(?:o(?:ic acid|ate|yl |ic anhydride|peroxoic acid)|yl )")
 
@@ -470,7 +470,7 @@ def names_an_a_acid_parent(name: str) -> bool:
 def a_chain_name_check(mol, name) -> Optional[SpellingFailure]:
     """A failure when ``mol`` is a chain that gives an 'a' PIN and ``name`` has no 'a' block; None when
     the rule does not apply (or is not read) or the name has the block. With a group senior to amides (an acid, its
-    ester or acyl halide) the block must carry that group's suffix: (:18875) puts the principal group on the
+    ester or acyl halide) the block must carry that group's suffix: puts the principal group on the
     parent, so an 'a' block on a prefix leaves the chain of the structure unnamed as the 'a' parent."""
     if not name or not a_chain_applies(mol):
         return None
@@ -527,7 +527,7 @@ def a_chain_amine_parent_check(mol, name) -> Optional[SpellingFailure]:
 
 # --- cations ------------------------------------------------------------------------------------------
 
-#: an onium centre that counts as one skeletal heteroatom: element -> its number of carbon neighbours,:41752)
+#: an onium centre that counts as one skeletal heteroatom: element -> its number of carbon neighbours
 _ONIUM_CENTRES = {"S": 3, "Se": 3, "Te": 3, "P": 4, "As": 4}
 _ONIUM_ATOMS = frozenset({"C", "O", "S", "Se", "Te", "P", "As", "Si", "Ge", "B"})
 
@@ -539,11 +539,11 @@ def _onium_centre(atom) -> bool:
 
 def onium_a_chain_applies(mol) -> bool:
     """True when the cation of ``mol`` (the whole molecule, or the one carbon part of a salt whose other parts are
-    carbon-free anions) has an 'a' PIN by method (1) (``### **** SKELETAL REPLACEMENT ('a') NOMENCLATURE
+    carbon-free anions) has an 'a' PIN by method (1) (``### SKELETAL REPLACEMENT ('a') NOMENCLATURE
     FOR CATIONS``, the Blue Book): an acyclic cation without nitrogen (an aminium nitrogen is the principal
-    group,:41775), every atom of this reading, single bonds at the heteroatoms, and a path between two chain ends
+    group), every atom of this reading, single bonds at the heteroatoms, and a path between two chain ends
     (carbon, or B, Si, P, Ge) with four heteroatoms, no two adjacent, an onium centre among them
-    ('3,12-dimethyl-6,9-dioxa-3,12-dithiatetradecane-3,12-diium (PIN)',:41785)."""
+    ('3,12-dimethyl-6,9-dioxa-3,12-dithiatetradecane-3,12-diium (PIN)')."""
     if mol is None:
         return False
     parts = Chem.GetMolFrags(mol, asMols=True)
@@ -607,8 +607,8 @@ _SUFFIX_ATOM = Chem.MolFromSmarts(
 def _end_counts(mol, carbon, outer_x, suffix_atoms) -> bool:
     """Whether the ether atom ``outer_x`` at an end of a run counts as a unit of an 'a' chain: not when its carbon
     ``carbon`` carries groups cited as suffixes on two or more branches besides the run. No unbranched chain through
-    the run can then hold every suffix, the Blue Book), so the parent lies elsewhere, and the run is
-    a substituent whose chain ends at the carbon after ``outer_x``,:23430):
+    the run can then hold every suffix (the Blue Book), so the parent lies elsewhere, and the run is
+    a substituent whose chain ends at the carbon after ``outer_x``:
     '2-{2-[2-(2-methoxyethoxy)ethoxy]ethoxy}propane-1,3-diol' keeps three units."""
     branches = 0
     for nb in mol.GetAtomWithIdx(carbon).GetNeighbors():
@@ -630,7 +630,7 @@ def ether_run_units(mol) -> int:
     """The largest number of ether O/S units in one run C-X-(CH2)n-X-...-X-C of ``mol``, where every carbon between
     two ether atoms is a plain CH2 (no branch, no ring, no charge) and the end carbons are saturated and acyclic: a
     run of this kind is an unbranched chain of heterounits ending in carbon, which an 'a' name expresses wherever it
-    stands in the molecule, the Blue Book; ':23417' "since four heteroatoms are also present in the
+    stands in the molecule (the Blue Book; ':23417' "since four heteroatoms are also present in the
     N-substituent group, it must also be named by skeletal replacement ('a') nomenclature"; ':23401' the alkyl word of
     an ester)."""
     ethers = [a.GetIdx() for a in mol.GetAtoms() if _ether_atom(a)]

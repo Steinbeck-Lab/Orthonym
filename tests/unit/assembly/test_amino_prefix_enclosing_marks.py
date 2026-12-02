@@ -1,7 +1,7 @@
 """An N,N-dialkylamino prefix must be assembled, never concatenated.
 
 `assembly/substituent_enumerator.py::_name_amino_branch` built its prefix from a
-local `Counter` + `SIMPLE_MULTIPLIERS` copy and a raw `sorted`, joined with no
+local `Counter` + `SIMPLE_MULTIPLIERS` copy and a raw `sorted()`, joined with no
 enclosing marks. For a SYMMETRIC pair that happens to be right
 (`dimethylamino`), so the defect stayed invisible; for an ASYMMETRIC pair it
 emitted `ethylmethylamino`, which OPSIN reads as the single substituent
@@ -80,7 +80,7 @@ CASES = [
     ("CC(C)NCC(=O)O", "[(propan-2-yl)amino]acetic acid"),
     ("CC(C)(C)NCC(=O)O", "(tert-butylamino)acetic acid"),
     # --- esters and nitriles (acetonitrile is the retained parent with unlimited
-    # substitution,, the Blue Book, and takes the acid's spelling) ---
+    # substitution, the Blue Book, and takes the acid's spelling) ---
     ("CCN(C)CC(=O)OC", "methyl [ethyl(methyl)amino]acetate"),
     ("CC(C)NCC(=O)OC", "methyl [(propan-2-yl)amino]acetate"),
     ("CCN(C)CC#N", "[ethyl(methyl)amino]acetonitrile"),

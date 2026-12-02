@@ -1,30 +1,30 @@
 """Hydrogenation state of a bridged fused ring system: mancude parent, indicated hydrogen,
 hydro prefixes.
 
- (the Blue Book): "The maximum number of noncumulative double bonds is
-assigned to the fused ring system after the insertion of the bridge." (:14583):
+(the Blue Book): "The maximum number of noncumulative double bonds is
+assigned to the fused ring system after the insertion of the bridge.":
 "In bridged fused systems, the distribution of noncumulative double bonds in the parent
 fused ring system is accomplished after allowance has been made for the bonds existing
 between the bridge(s) and the fused ring system." So the mancude parent is a maximum
 matching over the parent atoms that keep a free valence after the bridge bonds (a fusion
 atom that carries a bridge has four ring bonds and no double bond, as 4a and 8a of
 4a,8a-ethanonaphthalene); the atoms the matching leaves out carry indicated hydrogen,
-"cited in front of the completed bridged fused ring name" (:14245;:14642
+"cited in front of the completed bridged fused ring name" (
 "All indicated hydrogen atoms are indicated at the front of the complete name").
- (:16880): hydro prefixes come in pairs, "Indicated hydrogen atoms have priority
+: hydro prefixes come in pairs, "Indicated hydrogen atoms have priority
 over 'hydro' prefixes for low locants. If indicated hydrogen atoms are present in a name,
-the 'hydro' prefixes precede them." (:17026): "Total hydrogenation is
+the 'hydro' prefixes precede them.": "Total hydrogenation is
 indicated by the appropriate multiplicative prefixes indicating the total number of
 hydrogen atoms attached, but locants are omitted".
 
 Suffixes that need hydrogen the mancude parent does not have (slice S3, ``accommodate``):
- (:24766) "Indicated hydrogen is cited at any position of a ring system in order
+"Indicated hydrogen is cited at any position of a ring system in order
 to accommodate principal characteristic groups or free valences expressed as suffixes,
 provided that there are an equal or greater number of indicated hydrogen atoms available";
- (:24768), (:24794), (:24806) (1)-(4); the groups
-left over take 'added indicated hydrogen':24693, lowest locants:24695), except
+, (1)-(4); the groups
+left over take 'added indicated hydrogen' (lowest locants), except
 a pair that "simply removes a double bond (directly or after rearrangement of double
-bonds)":24721).
+bonds)".
 """
 from dataclasses import dataclass, field
 from itertools import combinations
@@ -41,7 +41,7 @@ from .selection import Split
 #: methanocyclopenta[c]furan-1,3-dione (PIN)', the Blue Book)
 MAX_INDICATED_H = 3
 #: (the Blue Book) hydro prefixes come in pairs; the multiplying prefixes
-#: are those of (di, tetra,..., icosa, docosa,..., triaconta)
+#: are those of (di, tetra, ..., icosa, docosa, ..., triaconta)
 _HYDRO = {2: "dihydro", 4: "tetrahydro", 6: "hexahydro", 8: "octahydro", 10: "decahydro",
           12: "dodecahydro", 14: "tetradecahydro", 16: "hexadecahydro", 18: "octadecahydro",
           20: "icosahydro", 22: "docosahydro", 24: "tetracosahydro", 26: "hexacosahydro",
@@ -53,7 +53,7 @@ class HydroState:
     eligible: FrozenSet[int]          # parent atoms that can carry a ring double bond
     saturated: FrozenSet[int]         # eligible atoms without a ring double bond in the input
     n_double: int                     # ring double bonds of the parent in the input
-    mancude_double: int               #... in the mancude bridged parent
+    mancude_double: int               # ... in the mancude bridged parent
     ih_sets: Tuple[FrozenSet[int], ...]   # the indicated-hydrogen sets the parent allows
     # bonds between eligible atoms (the mancude parent's possible double bonds)
     adj: Dict[int, FrozenSet[int]] = field(default_factory=dict, compare=False, hash=False)
@@ -65,17 +65,17 @@ class HydroState:
 
 def _parent_valence(mol, atom) -> Optional[int]:
     """The bonding number the mancude parent gives ``atom``: the periodic table's default
-    valence, or, for a ring halogen in the lambda state, the Blue Book: "The
-    λ-convention is used to describe atoms with nonstandard bonding numbers... in fused ring
-    systems"), the bonding number it has (``1H-1λ3-iodole``,:9167 prints the
+    valence, or, for a ring halogen in the lambda state (the Blue Book: "The
+    λ-convention is used to describe atoms with nonstandard bonding numbers ... in fused ring
+    systems"), the bonding number it has (``1H-1λ3-iodole``, prints the
     same rule for ``1H-1λ4-thiophene``). ``None`` for a lambda halogen with an exocyclic
     multiple bond: its valences are spent outside the ring, which the matching below would
     not see."""
     from ..lambda_convention import nonstandard_bonding_number, ring_lambda_valence
     lam = ring_lambda_valence(mol, atom.GetIdx())
     if lam is None:
-        # a ring heteroatom in the lambda state with a =O of a heterone,:29384): the parent has its bonding
-        # number, '2H-2λ6-naphtho[1,8-cd][1,2]oxathiole-2,2-dione (PIN)' (:32160), and the =O takes its hydrogen
+        # a ring heteroatom in the lambda state with a =O of a heterone: the parent has its bonding
+        # number, '2H-2λ6-naphtho[1,8-cd][1,2]oxathiole-2,2-dione (PIN)', and the =O takes its hydrogen
         if atom.GetAtomicNum() != 6 and atom.IsInRing() and _heterone_oxo(atom):
             lam = nonstandard_bonding_number(mol, atom.GetIdx())
         return lam or Chem.GetPeriodicTable().GetDefaultValence(atom.GetAtomicNum())
@@ -138,9 +138,9 @@ def hydro_state(mol, split: Split) -> Optional[HydroState]:
 def choose_indicated_hydrogen(state: HydroState, atom_to_locant: Dict[int, Any]):
     """(indicated-hydrogen atoms, hydro atoms) under this numbering.
     (the Blue Book): indicated hydrogen is cited "if posible, at the lowest
-    nonfusion peripheral atom", also when hydro prefixes are present (:24685
+    nonfusion peripheral atom", also when hydro prefixes are present (
     '3a,5-dihydro-4H-indene (PIN) (not 4,5-dihydro-3aH-indene)'); among the allowed
-    sets, the fewest fusion atoms, then the lowest locants:16880)."""
+    sets, the fewest fusion atoms, then the lowest locants."""
     def n_fusion(atoms):
         return sum(1 for a in atoms if a in state.fusion)
     ih = min(state.ih_sets,
@@ -156,11 +156,11 @@ MAX_ADDED_H = 4
 def lacks_hydrogen(state: HydroState, atom: int, n_h: int) -> bool:
     """True when parent atom ``atom`` has fewer than ``n_h`` hydrogen atoms in the mancude
     parent unless it carries indicated hydrogen: an eligible atom keeps one double bond
-    there, so it has (free valence - 1) hydrogen atoms. (:28386-:28388): a ketone
+    there, so it has (free valence - 1) hydrogen atoms.: a ketone
     needs a >CH2 group, "Compounds not having suitably located indicated hydrogen atoms or
     composed only of =CH- groups, must be hydrogenated"; a monovalent suffix or free valence
-    needs one hydrogen atom (b):3246 '1H-phenalen-4-ol (PIN)': none is needed on a
-    =CH- atom;:24717 '1,3,4,5-tetrahydronaphthalene-4a(2H)-carboxylic acid
+    needs one hydrogen atom ('1H-phenalen-4-ol (PIN)': none is needed on a
+    =CH- atom; '1,3,4,5-tetrahydronaphthalene-4a(2H)-carboxylic acid
     (PIN)': a fusion atom has none). A bridge atom is not a parent atom (a saturated bridge
     carbon is a >CH2 group, slice S1.8b)."""
     return atom in state.eligible and state.free[atom] - 1 < n_h
@@ -168,9 +168,9 @@ def lacks_hydrogen(state: HydroState, atom: int, n_h: int) -> bool:
 
 def _added_hydrogen(state: HydroState, ih: FrozenSet[int], groups: FrozenSet[int],
                     atom_to_locant: Dict[int, Any]) -> Optional[FrozenSet[int]]:
-    """ (:24693): 'added indicated hydrogen' for the groups no indicated hydrogen
-    accommodates; (:24695) "with the lowest locants consistent with the
-    arrangement of double bonds in the compound"; (:24721) none for a pair of
+    """(): 'added indicated hydrogen' for the groups no indicated hydrogen
+    accommodates; "with the lowest locants consistent with the
+    arrangement of double bonds in the compound"; none for a pair of
     groups that "simply removes a double bond (directly or after rearrangement of double
     bonds)". So: the fewest atoms of the compound's saturated parent atoms, lowest locants,
     whose removal with the groups leaves the rest of the parent able to carry its double
@@ -188,19 +188,19 @@ def _added_hydrogen(state: HydroState, ih: FrozenSet[int], groups: FrozenSet[int
 def accommodate(state: HydroState, atom_to_locant: Dict[int, Any], need: FrozenSet[int]):
     """(indicated-hydrogen atoms, added-hydrogen atoms, hydro atoms) under this numbering,
     for suffix atoms ``need`` that lack hydrogen in the mancude parent (``lacks_hydrogen``),
-    or None. (:24768): with enough indicated hydrogen atoms they "are placed at
+    or None.: with enough indicated hydrogen atoms they "are placed at
     peripheral atoms that will accommodate these principal characteristic groups" ('1,2,3,7,
-    8,8a-hexahydro-4H-3a,7-methanoazulene-4,9-dione (PIN)':24792); (:24794)
+    8,8a-hexahydro-4H-3a,7-methanoazulene-4,9-dione (PIN)')
     the others go "to the lowest nonfusion peripheral atom" ('5,6-dihydro-1H,3H,4H-3a,6a-
-    methanocyclopenta[c]furan-1,3-dione (PIN)':24800). When they cannot accommodate every
-    group, (:24806) and (:24841): "(1) at least one of the indicated
+    methanocyclopenta[c]furan-1,3-dione (PIN)'). When they cannot accommodate every
+    group, and: "(1) at least one of the indicated
     hydrogen atoms is assigned to a nonfusion peripheral atom having the lowest locants
     consistent with the mancude system", "(2) other indicated hydrogen atoms are assigned to
-    other positions that accommodate characteristic groups", "(3)... 'added indicated
-    hydrogen atoms'", "(4) indicated hydrogen atoms that cannot be used to accommodate...
+    other positions that accommodate characteristic groups", "(3) ... 'added indicated
+    hydrogen atoms'", "(4) indicated hydrogen atoms that cannot be used to accommodate ...
     has seniority over 'added indicated hydrogen' for lower locants" ('1H-cyclopenta[a]-
-    naphthalene-1,2(3H)-dione (PIN) (not 3H-cyclopenta[a]naphthalene-1,2-dione)':24822,
-    'hexahydro-1H-isoindole-1,3(2H)-dione (PIN)':33849)."""
+    naphthalene-1,2(3H)-dione (PIN) (not 3H-cyclopenta[a]naphthalene-1,2-dione)',
+    'hexahydro-1H-isoindole-1,3(2H)-dione (PIN)')."""
     if not need:
         ih, rest = choose_indicated_hydrogen(state, atom_to_locant)
         return ih, frozenset(), rest
@@ -218,10 +218,10 @@ def accommodate(state: HydroState, atom_to_locant: Dict[int, Any], need: FrozenS
     elif not cands:
         cands = [frozenset()]
     # Among the sets (1) allows: an indicated hydrogen that accommodates no group sits on a
-    # nonfusion atom:24641 "if posible, at the lowest nonfusion peripheral
+    # nonfusion atom ("if posible, at the lowest nonfusion peripheral
     # atom"); then the fewest added hydrogen atoms ('1H,5H-pyrido[3,2,1-ij]quinoline-6,8-dione
-    # (PIN)':24858: '1H,8H' would accommodate the 8-one but need '6,8(5H)'; '4,4a-dihydro-
-    # 2H,5H-...-5,6(6aH)-dione (PIN) (not...-2H,4H-...-5,6(4aH,6aH)-dione)':24854); then (2)
+    # (PIN)': '1H,8H' would accommodate the 8-one but need '6,8(5H)'; '4,4a-dihydro-
+    # 2H,5H-...-5,6(6aH)-dione (PIN) (not ...-2H,4H-...-5,6(4aH,6aH)-dione)'); then (2)
     # the most groups accommodated; then the lowest locants for the indicated hydrogen before
     # the added hydrogen (4).
     best = None
@@ -245,10 +245,10 @@ def hydro_text(state: HydroState, hydro_atoms, atom_to_locant: Dict[int, Any],
     """'' (mancude), '1,2,3,4-tetrahydro', or 'decahydro' for total hydrogenation. Total
     hydrogenation keeps its locants when the indicated hydrogen atoms accommodate suffix
     groups and one of them accommodates none: the book prints '5,6-dihydro-
-    1H,3H,4H-3a,6a-methanocyclopenta[c]furan-1,3-dione (PIN)' (:24800) but 'hexahydro-1H-
-    isoindole-1,3(2H)-dione (PIN)' (:33849), 'tetrahydro-4,8-ethanopyrano[4,3-c]pyran-1,3,5,7-
-    tetrone (PIN)' (:32535), 'hexadecahydro-1H-8,12-methanobenzo[13]annulene (PIN)'
-    (:23875)."""
+    1H,3H,4H-3a,6a-methanocyclopenta[c]furan-1,3-dione (PIN)' but 'hexahydro-1H-
+    isoindole-1,3(2H)-dione (PIN)', 'tetrahydro-4,8-ethanopyrano[4,3-c]pyran-1,3,5,7-
+    tetrone (PIN)', 'hexadecahydro-1H-8,12-methanobenzo[13]annulene (PIN)'
+    ."""
     n = len(hydro_atoms)
     if n == 0:
         return ""
@@ -257,7 +257,7 @@ def hydro_text(state: HydroState, hydro_atoms, atom_to_locant: Dict[int, Any],
         return None
     from ...assembly.locant_omission import scope_cites_hydro_locants
     if (state.n_double == 0 and not (set(ih) & set(need) and set(ih) - set(need))
-            and not scope_cites_hydro_locants()):     # (:44180): a labelled name cites every locant
+            and not scope_cites_hydro_locants()):     #: a labelled name cites every locant
         return word
     locs = sorted((atom_to_locant[a] for a in hydro_atoms), key=loc_key)
     return f"{render_locants(locs)}-{word}"

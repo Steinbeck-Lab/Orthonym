@@ -1,6 +1,6 @@
 """Every tier names an all-carbon fused ring system by fusion nomenclature (lane N5b step 1).
 
- (the Blue Book): "Fusion nomenclature gives preferred IUPAC names only to
+(the Blue Book): "Fusion nomenclature gives preferred IUPAC names only to
 compounds having at least two rings of at least five or more members. [...] When fusion names are
 not allowed, unsaturated von Baeyer ring system names are preferred IUPAC names", so for this
 class a von Baeyer descriptor is never the preferred name. The default tier ships the name as a

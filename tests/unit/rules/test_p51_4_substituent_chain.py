@@ -1,10 +1,10 @@
 """A chain of four or more heterounits that hangs from a ring has an 'a' name, so a substitutive name is no PIN.
 
- (the Blue Book, section "Skeletal replacement ('a') nomenclature in acyclic chains"):
+(the Blue Book, section "Skeletal replacement ('a') nomenclature in acyclic chains"):
 "Skeletal replacement ('a') nomenclature rather than substitutive or multiplicative names must be used to generate
 preferred IUPAC names for acyclic structures when four or more heterounits are present in a unbranched chain
-containing at least one carbon atom". (:23430): the chain ends in carbon, so the ether oxygen bonded to
-the ring is outside it and a PEG chain of three oxygens beyond it is not an 'a' chain. (:23405), the
+containing at least one carbon atom".: the chain ends in carbon, so the ether oxygen bonded to
+the ring is outside it and a PEG chain of three oxygens beyond it is not an 'a' chain., the
 N-substituent example: "since four heteroatoms are also present in the N-substituent group, it must also be named
 by skeletal replacement ('a') nomenclature", against "since only three heteroatoms are present in the N-substituent
 group, it must be named substitutively". The 'a' prefix of such a group ('2,5,8,11-tetraoxatridecan-13-yl') is not
@@ -57,7 +57,7 @@ def test_the_check_fails_a_substitutive_name_and_passes_an_a_name():
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,name", [
     (FOUR[0], "4-[(2,5,8,11-tetraoxatridecan-13-yl)oxy]benzoic acid"),
-    # a ring with an atom as senior as the chain's, the Blue Book) is the parent
+    # a ring with an atom as senior as the chain's (the Blue Book) is the parent
     (FOUR[1], "2-[(2,5,8,11-tetraoxatridecan-13-yl)oxy]oxolane"),
     (FOUR[2], "1-(2,5,8,11-tetraoxatridecan-13-yl)-1H-imidazole"),
 ])
@@ -76,7 +76,7 @@ def test_three_heterounits_keep_the_pin_label():
 
 
 def test_a_chain_ending_in_a_hydroxy_group_needs_its_a_name():
-    """ (the Blue Book) four or more heterounits take the 'a' name; a terminal -OH is the suffix on the
+    """(the Blue Book) four or more heterounits take the 'a' name; a terminal -OH is the suffix on the
     chain's carbon end, not a unit: '2-[2-(2-{2-[2-(cyclohexyloxy)ethoxy]ethoxy}ethoxy)ethoxy]ethan-1-ol' is no PIN
     (the PIN is '14-(cyclohexyloxy)-3,6,9,12-tetraoxatetradecan-1-ol')."""
     from rdkit import Chem
@@ -92,8 +92,8 @@ def test_a_chain_ending_in_a_hydroxy_group_needs_its_a_name():
     ("COCCOCCOCCOCCOCCc1ccccc1C(N)=O", "2-(2,5,8,11,14-pentaoxahexadecan-16-yl)benzamide"),
 ], ids=lambda v: v)
 def test_a_chain_bonded_by_carbon_to_a_benzene_parent(smiles, name):
-    """ (the Blue Book): the 'a' chain on a benzene carbon is the prefix
-    '...-tetraoxatridecan-13-yl', the free valence follows the fixed numbering); the benzene collector
+    """(the Blue Book): the 'a' chain on a benzene carbon is the prefix
+    '...-tetraoxatridecan-13-yl' (the free valence follows the fixed numbering); the benzene collector
     passes it beside its ten-atom limit (``ring_nitrogen_yl.large_substituent_in_scope``)."""
     from orthonym import Orthonym
     from orthonym.cli import _emit_tier_flags

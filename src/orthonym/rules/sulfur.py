@@ -1,11 +1,11 @@
 """
 Sulfur compound naming rules per IUPAC 2013.
 
-IUPAC: Sulfur-containing functional groups:
+IUPAC Sulfur-containing functional groups:
 - Thiols (-SH): suffix -thiol, prefix sulfanyl-
 - Sulfides (R-S-R'): the PIN is SUBSTITUTIVE — (R'-sulfanyl)RH, method (1)
   (the Blue Book "Method (1), substitutive nomenclature, gives preferred IUPAC names";
-  the Blue Book "(methylsulfanyl)methane (PIN)... dimethyl sulfide"). The functional-class
+  the Blue Book "(methylsulfanyl)methane (PIN) ... dimethyl sulfide"). The functional-class
   "R R' sulfide" (method 2) below is retained for GENERAL nomenclature only; on the PIN
   path the thioether handler (assembly/handlers/thioether.py) declines the neutral case
   so the substitutive producer names it, and name_sulfide only serves the charged degrade.
@@ -40,9 +40,9 @@ def name_sulfide(mol, sulfur_idx: int) -> Optional[str]:
     degrade (a dithiocarbamate ammonium, a nitrile-sulfide ylide) where the
     substitutive route would misroute — keeping a valid, non-PIN name (0-wrong).
 
-    Functional-class grammar method 2):
+    Functional-class grammar (method 2):
     - Symmetric: "dimethyl sulfide", "diethyl sulfide"
-    - Asymmetric: "ethyl methyl sulfide" (alphabetical order,
+    - Asymmetric: "ethyl methyl sulfide" (alphabetical order)
 
     Args:
         mol: RDKit Mol object
@@ -54,8 +54,8 @@ def name_sulfide(mol, sulfur_idx: int) -> Optional[str]:
     sulfur = mol.GetAtomWithIdx(sulfur_idx)
 
     # A RING sulfur is never an acyclic functional-class sulfide ("R R' sulfide",
-    # — it is a skeletal heteroatom named by the ring system (thiophene,
-    # thiane, the epithio bridge of a bridged-fused parent,...). Characterising its
+    #) — it is a skeletal heteroatom named by the ring system (thiophene,
+    # thiane, the epithio bridge of a bridged-fused parent, ...). Characterising its
     # two ring branches as substituent groups LINEARISES the ring into a phantom
     # chain (e.g. the S-bridged 1,4-epithio-1,4-dihydronaphthalene -> "didecyl
     # sulfide" for some SMILES spellings — an order-dependent WRONG name). Decline so
@@ -94,7 +94,7 @@ def name_sulfoxide(mol, sulfoxide_atoms: Tuple[int, ...]) -> Optional[str]:
 
     IUPAC prefers functional class for simple sulfoxides:
     - Symmetric: "dimethyl sulfoxide"
-    - Asymmetric: "ethyl methyl sulfoxide" (alphabetical order,
+    - Asymmetric: "ethyl methyl sulfoxide" (alphabetical order)
 
     Args:
         mol: RDKit Mol object
@@ -125,7 +125,7 @@ def name_sulfoxide(mol, sulfoxide_atoms: Tuple[int, ...]) -> Optional[str]:
     # in name_sulfide above: characterising its two ring branches as organyl groups
     # dropped the ring bonds ('diphenyl sulfoxide' for a thianthrene or phenoxathiine
     # oxide, a different molecule, stopped only by the read-back). Decline; the
-    # ring producers name it, the Blue Book).
+    # ring producers name it (the Blue Book).
     if sulfur.IsInRing():
         return None
 
@@ -160,7 +160,7 @@ def name_sulfone(mol, sulfone_atoms: Tuple[int, ...]) -> Optional[str]:
 
     IUPAC prefers functional class for simple sulfones:
     - Symmetric: "dimethyl sulfone"
-    - Asymmetric: "ethyl methyl sulfone" (alphabetical order,
+    - Asymmetric: "ethyl methyl sulfone" (alphabetical order)
 
     Args:
         mol: RDKit Mol object
@@ -190,7 +190,7 @@ def name_sulfone(mol, sulfone_atoms: Tuple[int, ...]) -> Optional[str]:
     # in name_sulfide above: characterising its two ring branches as organyl groups
     # dropped the ring bonds ('diphenyl sulfone' for a thianthrene or phenoxathiine
     # oxide, a different molecule, stopped only by the read-back). Decline; the
-    # ring producers name it, the Blue Book).
+    # ring producers name it (the Blue Book).
     if sulfur.IsInRing():
         return None
 
@@ -238,9 +238,9 @@ def _cyanide_unit_is_labelled(mol, matches) -> bool:
     ``matches``. The decorator names the stripped molecule, so ``mol`` has no isotope of its own; the
     labelled molecule is the ambient one (``assembly.locant_omission.skeleton_label_on_atoms``).
 
-    A nuclide descriptor stands in front of the part of the name it modifies,
+    A nuclide descriptor stands in front of the part of the name it modifies (
     the Blue Book: "before the part of the compound that is isotopically substituted";
-    '1-(aminomethyl)cyclopentan-1-(18O)ol (PIN)',:43744), and the class word 'cyanide' is no part
+    '1-(aminomethyl)cyclopentan-1-(18O)ol (PIN)'), and the class word 'cyanide' is no part
     of a name that can take one: the labelled cyanide carbon or nitrogen has no place in
     'methanesulfinyl cyanide', and a nuclide of E belongs in front of its 'sulfinyl' and not at the
     front of the acyl name."""
@@ -249,15 +249,15 @@ def _cyanide_unit_is_labelled(mol, matches) -> bool:
 
 
 def name_sulfonyl_halide(features, style: str = "pin") -> Optional[str]:
-    """ / /: the acid halide of a sulfonic /
+    """/ / the acid halide of a sulfonic /
     sulfinic acid, named by the two-word functional-class grammar
     '{parent-stem}sulfonyl {halide}' / '{parent-stem}sulfinyl {halide}'.
 
-    BB-verbatim targets: 'ethanesulfonyl chloride' (, PIN),
+    BB-verbatim targets: 'ethanesulfonyl chloride' (PIN),
     'propane-1-sulfonyl chloride', '4-isocyanatobenzene-1-sulfonyl chloride
-    (PIN)' , and, for the cyanides of the sulfonic, sulfinic, selenonic,
+    (PIN)', and, for the cyanides of the sulfonic, sulfinic, selenonic,
     seleninic, telluronic and tellurinic acids, 'methanesulfonyl
-    cyanide (PIN)'  and 'benzeneseleninyl cyanide (PIN)' .
+    cyanide (PIN)' and 'benzeneseleninyl cyanide (PIN)'.
 
     Implementation (root-cause reuse, not a band-aid): cap the S-bonded halogen
     with -OH to form the parent sulfonic/sulfinic acid, name that acid with the
@@ -268,11 +268,11 @@ def name_sulfonyl_halide(features, style: str = "pin") -> Optional[str]:
     molecule names cleanly as a sulfonic/sulfinic acid, so a wrong name is never
     emitted.
 
-    A cyanide group may occur several times, the Blue Book, "preceded by a
+    A cyanide group may occur several times (the Blue Book, "preceded by a
     multiplicative prefix, as needed"): every one is capped, and the acid must then end in the
     multiplied suffix ('benzene-1,4-disulfinic acid' -> 'benzene-1,4-disulfinyl dicyanide'). So may a
     halide group, when every one is the same halide ('ethane-1,2-disulfonyl dibromide (PIN)',
-    the Blue Book, "Acyl halides from suffix acids":31412: the class word "preceded by a
+    the Blue Book, "Acyl halides from suffix acids": the class word "preceded by a
     multiplicative prefix, as needed"); two different halides on one acid ('bromide chloride') are not built.
 
     A nuclide on E, the cyanide carbon or the cyanide nitrogen cannot be cited in the functional-class
@@ -294,11 +294,11 @@ def name_sulfonyl_halide(features, style: str = "pin") -> Optional[str]:
         return None
 
     # Cap the S-bonded leaving group -> -OH, forming the parent sulfonic/sulfinic
-    # acid; ``halide_word`` is the functional-class word ('chloride'... or
+    # acid; ``halide_word`` is the functional-class word ('chloride' ... or
     # 'cyanide' for the sulfonyl cyanide).
     rw = Chem.RWMol(mol)
     if is_cyanide:
-        # -3, the Blue Book 'CH3-SO2-CN methanesulfonyl cyanide
+        # -3 (the Blue Book 'CH3-SO2-CN methanesulfonyl cyanide
         # (PIN)', the Blue Book 'C6H5-SeO-CN benzeneseleninyl cyanide (PIN)'). Match
         # tuple (E, =O, [=O,] cyanide-C, N), the cyanide carbon and the nitrogen
         # last: drop the -C#N and cap E with -OH by converting the cyanide carbon
@@ -371,8 +371,8 @@ def name_sulfonyl_halide(features, style: str = "pin") -> Optional[str]:
         return None
     acyl = acid_name[: -len(acid_ending)] + acyl_ending
 
-    # v52 P1 Task 2 (c), SP1): the lines that used to UNCONDITIONALLY insert '-1-' for
-    # the bare-benzene stem were removed: `acid_name` already applies (c) correctly
+    # v52 P1 Task 2 (SP1): the lines that used to UNCONDITIONALLY insert '-1-' for
+    # the bare-benzene stem were removed: `acid_name` already applies correctly
     # (monosubstituted 'benzenesulfonic acid' / 'benzenesulfinic acid' omit '1'; a disubstituted
     # ring like '4-isocyanatobenzene-1-sulfonic acid' already keeps it, per deny-default),
     # and `acyl` is derived from `acid_name` by a pure suffix swap, so it always inherits the SAME
@@ -397,7 +397,7 @@ _OXIDE_ACID_SUFFIX = {
 def _acid_stem_unsaturated_oxide_prefix(
     mol, sub_carbon: int, sulfur_idx: int, oxide_kind: str, parent_idx: Optional[int] = None,
 ) -> Optional[str]:
-    """ acid-stem prefix ('prop-2-ene-1-sulfinyl') for an arm that
+    """acid-stem prefix ('prop-2-ene-1-sulfinyl') for an arm that
     ``_classify_oxide_side`` declines (unsaturated / branched / hetero).
 
     Root-cause reuse (mirrors ``name_sulfonyl_halide``): isolate the arm + the
@@ -443,7 +443,7 @@ def _acid_stem_unsaturated_oxide_prefix(
     # of S is the amide N, not a carbon) can have its R-sulfonyl stem built: cap S
     # with -OH after detaching the N and the arm names as the R-sulfonic acid
     # (`4-aminobenzene-1-sulfonic acid`), rewritten to `...sulfonyl` (task #28,
-    # unblocks the substituted-arene `{Ar}sulfonamido` PIN, BB:33034).
+    # unblocks the substituted-arene `{Ar}sulfonamido` PIN, BB).
     # Purely additive: sulfone/sulfoxide callers require two-carbon S (SMARTS), so
     # this branch only fires where the old carbon-only filter returned None. The
     # cap-name-rewrite is fail-closed (a non-clean `... sulfonic/sulfinic acid`
@@ -454,7 +454,7 @@ def _acid_stem_unsaturated_oxide_prefix(
         if n.GetSymbol() in ("C", "N") and n.GetIdx() not in arm
     ]
     # The ester oxygen of a sulfonic or sulfinic acid ester R-S(=O)x-O-R' is the parent-side neighbour only when
-    # the caller names it (``parent_idx``, the '(R-sulfonyl)oxy' prefix of: the acid is R-S(=O)x-OH.
+    # the caller names it (``parent_idx``, the '(R-sulfonyl)oxy' prefix of): the acid is R-S(=O)x-OH.
     if parent_idx is not None:
         parent_c = [parent_idx] if (mol.GetBondBetweenAtoms(sulfur_idx, parent_idx) is not None
                                     and parent_idx not in arm and not parent_c) else []
@@ -660,7 +660,7 @@ def _classify_oxide_side(mol, c_idx: int, sulfur_idx: int):
 def name_chalcogen_oxide_substitutive(
     mol, match_atoms: Tuple[int, ...], oxide_kind: str,
 ) -> Optional[str]:
-    """ substitutive PIN for R-S(=O)-R' / R-S(=O)(=O)-R' (Wave2 T3b).
+    """substitutive PIN for R-S(=O)-R' / R-S(=O)(=O)-R' (Wave2 T3b).
 
     BB-verbatim targets: '(methanesulfinyl)methane' (46154, DMSO),
     '1-(ethanesulfinyl)butane' (28094), '(ethanesulfonyl)ethane' (28115),
@@ -680,7 +680,7 @@ def name_chalcogen_oxide_substitutive(
 
     # -6I: accept Se/Te (chalcogen) as well as S. The match_atoms come
     # from an element-specific SMARTS (sulfoxide -> S only; selenoxide -> Se
-    # only;...), so the first chalcogen found is the intended central atom;
+    # only; ...), so the first chalcogen found is the intended central atom;
     # the body below is already element-generic (it only walks C neighbours).
     sulfur_idx = None
     for idx in match_atoms:
@@ -705,7 +705,7 @@ def name_chalcogen_oxide_substitutive(
 
     (stem_a, kind_a, atoms_a), (stem_b, kind_b, atoms_b) = sides
 
-    # Symmetric diaryl -> multiplicative form (3) is the PIN).
+    # Symmetric diaryl -> multiplicative (form (3) is the PIN).
     if kind_a == 'ring' and kind_b == 'ring':
         if stem_a == stem_b == 'benzene':
             return f"1,1'-{oxide_kind}dibenzene"
@@ -718,7 +718,7 @@ def name_chalcogen_oxide_substitutive(
         ring_stem = stem_a if kind_a == 'ring' else stem_b
         chain_stem = stem_b if kind_a == 'ring' else stem_a
         chain_atoms = atoms_b if kind_a == 'ring' else atoms_a
-        # W3-P04 /: the acyl-from-sulfonic substituent is
+        # W3-P04 (/): the acyl-from-sulfonic substituent is
         # located on the CHAIN carbon it derives from — 'propane-1-sulfonyl'
         # (BB '(propane-1-sulfonyl)benzene (PIN)'). The '-1-' is cited for
         # C3+ chains and omitted for methane/ethane (BB @302 '(ethanesulfonyl)

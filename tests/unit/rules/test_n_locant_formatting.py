@@ -1,4 +1,4 @@
-""" (N primes) / (superscript-arabic N) conformance
+"""(N primes) / (superscript-arabic N) conformance
 pins (Wave-2 P0c Task 9). BB the Blue Book. Evidence rows verified
 OPSIN-RT 2026-07-09.
 """
@@ -17,7 +17,7 @@ class TestP1532221Primes:
         assert _name("CCNC(=O)NCC") == "N,N'-diethylurea"
 
     def test_unprimed_before_primed(self):
-        #: N cited before N' in the locant set (never N',N).
+        # N cited before N' in the locant set (never N',N).
         name = _name("CCNC(=O)NCC")
         assert "N,N'-" in name and "N',N-" not in name
 
@@ -25,7 +25,7 @@ class TestP1532221Primes:
 class TestP1532222SuperscriptArabic:
     def test_n1_n2_dimethylethanediamide(self):
         # Two characteristic groups -> N + parent-attachment numeral; the parent is the retained 'oxamide'
-        # ('N1,N2-bis(cyanomethyl)oxamide (PIN)',, the Blue Book), read through its twin
+        # ('N1,N2-bis(cyanomethyl)oxamide (PIN)', the Blue Book), read through its twin
         assert _name("CNC(=O)C(=O)NC") == "N1,N2-dimethyloxamide"
 
     def test_n1_before_n2(self):
@@ -46,7 +46,7 @@ class TestBuilderUnitLevel:
             "methylurea"
 
     def test_build_n_substituted_single_chalcogen_keeps_locant(self):
-        # The chalcogen analogue KEEPS its letter locant,:33451),
+        # The chalcogen analogue KEEPS its letter locant,
         # so the `== 'urea'` scoping must not fire for thiourea.
         from orthonym.assembly.composer import _build_n_substituted_name
         assert _build_n_substituted_name([("N", "methyl")], "thiourea") == \

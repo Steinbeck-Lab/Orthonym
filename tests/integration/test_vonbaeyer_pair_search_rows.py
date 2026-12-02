@@ -2,9 +2,9 @@
 
 The pair searches of the main-ring search (``rules/main_ring_pairs.py``) charged one perf-budget unit
 per pair of bridgehead paths, which is quadratic in the thousands of paths of a ring system of 13 or
-more rings "Selection of the main ring", ``the Blue Book Blue Book``;
-"Selection of the main bridge", ``:9603``; "Selection of the main bridge and secondary
-bridges", ``:9655``). Each row below is a PubChem row that abstained with ``perf_op_budget`` and is
+more rings ("Selection of the main ring", the Blue Book
+"Selection of the main bridge"; "Selection of the main bridge and secondary
+bridges"). Each row below is a PubChem row that abstained with ``perf_op_budget`` and is
 named since. What makes a name here a correct structure is the independent read-back
 (``assert_full_rt``: a fresh OPSIN call, the full InChIKey of the input). The name and the tier are pins
 of what the engine ships.
@@ -12,7 +12,7 @@ of what the engine ships.
 The tier is ``systematic_verified`` for all four, none is labelled a PIN. Every cage here is above the
 PIN ceilings (``vonbaeyer_universal.beyond_pin_caps``: 40 skeletal atoms, 8 rings), and
 ``name_polycyclic_complete`` records the descriptor of such a cage as not a PIN. The reason is rule
- of "Selection of the main bridge and secondary bridges" (``:9685``: "The
+of "Selection of the main bridge and secondary bridges" (: "The
 superscript locants for the secondary bridges must be as low as possible when considered as a set in
 ascending numerical order, the decision being made at the first point of difference"). The main-ring
 search keeps one decomposition per bridgehead pair and the numbering is chosen among the decompositions

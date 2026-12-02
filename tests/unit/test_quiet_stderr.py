@@ -3,7 +3,7 @@
 ``orthonym "<SMILES>"`` used to print, on the error stream, the log lines of the engine's own
 refusals and gates ("self_consistency rejected (different molecule)", "OPSIN validity gate
 suppressed unparseable name", "Could not name compound substituent at locant 1", the stereo
-backstop,...) on 224 of the 500 rows of a dev split at the default tier, and RDKit's own warnings
+backstop, ...) on 224 of the 500 rows of a dev split at the default tier, and RDKit's own warnings
 ("Omitted undefined stereo"). Those lines are DEBUG records now. The census tools read them at
 DEBUG (``scripts/measure_breadth.py``, ``orthonym.metrics.breadth``), so the message texts did
 not change. What stays a warning: the reason line of a structure that gets no name

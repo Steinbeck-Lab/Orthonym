@@ -7,13 +7,13 @@ callers legitimately hand over a pre-enclosed prefix. But an idempotent sink
 cannot tell a legitimate pre-enclosure from a MALFORMED one, and one producer was
 emitting a malformed one:
 
-    _name_amidine_chain_side -> '((4-chlorophenyl)methylamino)' <- '(' inside '('
+    _name_amidine_chain_side -> '((4-chlorophenyl)methylamino)'   <- '(' inside '('
 
 `### **P"16.5.4** Multiple!types!of!enclosing!marks` (the Blue Book), verbatim
-at:7446: "*When multiple types of enclosing marks are required, the nesting order
-is as follows: {[({})]}*". A directly on-point PIN exists at:26529 —
+at: "*When multiple types of enclosing marks are required, the nesting order
+is as follows: {[({[( )]})]}*". A directly on-point PIN exists at —
 `4-{[(4-chlorophenyl)methylidene]amino}aniline (PIN)`, under
-`## **** Substitutive names for imines` (:26508): same aryl, same
+`## Substitutive names for imines`: same aryl, same
 N-attached prefix, spelled brace / bracket / paren from the outside in.
 
 The fix is at the PRODUCER, not the sink: the sink stays idempotent (a repair
@@ -46,7 +46,7 @@ from orthonym.rules.polyfunctional import (
 class TestAmidineNSubstituentEnclosure:
 
     def test_bb_p62_3_1_nesting_on_the_witness(self):
-        """The review's witness, spelled brace / bracket / paren as BB:26529."""
+        """The review's witness, spelled brace / bracket / paren as the Blue Book."""
         assert name_compound("COC(=O)CCC(=NCC)NCc1ccc(Cl)cc1") == (
             "methyl 4-{[(4-chlorophenyl)methyl]amino}-4-(ethylimino)butanoate"
         )
@@ -63,7 +63,7 @@ class TestAmidineNSubstituentEnclosure:
 
     @pytest.mark.parametrize("smiles,expected", [
         # A COMPOUND substituent with no marks of its own still needs enclosing
-        # / — it just starts one level lower.
+        # (/) — it just starts one level lower.
         ("COC(=O)CCC(=NCC)NCC(C)C",
          "methyl 4-(ethylimino)-4-[(2-methylpropyl)amino]butanoate"),
         ("COC(=O)CCC(=NCC)NCCc1ccccc1",
@@ -116,7 +116,7 @@ class TestAmidineNSubstituentEnclosure:
 # ---------------------------------------------------------------------------
 
 class TestNoLocantDerivedMultiplierBranch:
-    """`format_fg_prefix(prefix, , count>1)` with a derived multiplier was the
+    """`format_fg_prefix(prefix, [], count>1)` with a derived multiplier was the
     one branch still hand-rolling its enclosure. Its guard omitted `{`, so a
     brace-enclosed prefix took a REDUNDANT extra level. Dead today (0 executions
     over 1934 gold + 300 corpus rows) — tested because a dead branch that bypasses
@@ -139,7 +139,7 @@ class TestNoLocantDerivedMultiplierBranch:
         assert format_fg_prefix("(dimethylamino)", [], 2) == "bis(dimethylamino)"
 
     def test_bare_simple_prefix_still_gets_marks_from_the_derived_multiplier(self):
-        """ — the rule the branch exists for must survive the
+        """— the rule the branch exists for must survive the
         refactor: `bis(sulfanyl)`, never `bissulfanyl`."""
         assert format_fg_prefix("sulfanyl", [], 2) == "bis(sulfanyl)"
 

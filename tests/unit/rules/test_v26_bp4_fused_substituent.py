@@ -10,9 +10,9 @@ applies the lowest-substituent-locant tie-break over the ring-system
 automorphisms, and fails closed at source when any exocyclic branch is
 unnameable.
 
-Blue Book grounding (the Blue Book Blue Book):
-- (a)/(b): ring numbering fixed by heteroatoms (set, then element
-  order O > S > Se > Te > N...); substituents are NOT in that list.
+Blue Book grounding (the Blue Book):
+- /(b): ring numbering fixed by heteroatoms (set, then element
+  order O > S > Se > Te > N ...); substituents are NOT in that list.
 - / line 25503: when a choice remains, low locants to detachable
   prefixes, then alphanumerical — the symmetric-parent tie-break.
 
@@ -147,7 +147,7 @@ class TestBP4Phase2Polycomponent:
 
 class TestBP4Phase3PartialSaturation:
     """a phase (full): partially-saturated 2-component ortho-fused pairs named as
-    '<hydro>-<indicatedH>-<mancude parent>' / /. The
+    '<hydro>-<indicatedH>-<mancude parent>' (/ /). The
     maximum number of noncumulative double bonds is placed into the saturated
     region (a maximum matching of the saturated-carbon subgraph); unmatched
     carbons are indicated hydrogen, each matched pair is one unit of hydro. Covers
@@ -168,7 +168,7 @@ class TestBP4Phase3PartialSaturation:
         assert _try_algorithmic_fusion_name(mol) == expected
 
     @pytest.mark.parametrize("smiles,expected", [
-        # case (a): ODD sp3 count = indicated-H (lowest locant, + hydro
+        # case (a): ODD sp3 count = indicated-H (lowest locant) + hydro
         ("C1CCc2ccoc2O1", "5,6-dihydro-4H-furo[2,3-b]pyran"),
         ("C1CCOc2ccoc21", "6,7-dihydro-5H-furo[3,2-b]pyran"),
         ("O1CCCc2ccoc21", "5,6-dihydro-4H-furo[2,3-b]pyran"),
@@ -197,9 +197,9 @@ class TestBP4Phase3PartialSaturation:
 
     def test_suffix_on_the_unsaturated_part_takes_the_hydro_name(self):
         """A suffix on an atom of the unsaturated part needs no added hydrogen: the
-        hydro prefixes go on the mancude parent, the Blue Book) with
-        its indicated hydrogen (b):3246; '2H-pyran-6-carboxylic acid (PIN)'
-        :3252). Was '4H,5H,6H-furo[2,3-b]pyran-2-carboxylic acid' (the legacy path's
+        hydro prefixes go on the mancude parent (the Blue Book) with
+        its indicated hydrogen ('2H-pyran-6-carboxylic acid (PIN)'
+        ). Was '4H,5H,6H-furo[2,3-b]pyran-2-carboxylic acid' (the legacy path's
         indicated hydrogen on every saturated position); OPSIN 2.9.0 reads the new name
         to the full InChIKey and the same FixedH InChI."""
         assert _try_algorithmic_fusion_name(Chem.MolFromSmiles("O1CCCc2cc(C(=O)O)oc21")) \

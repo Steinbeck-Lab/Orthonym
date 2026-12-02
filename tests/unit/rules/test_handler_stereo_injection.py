@@ -12,8 +12,8 @@ for handler-level stereo injection. Tests cover:
 
 All tests written BEFORE the implementation (TDD discipline per). RED
 phase: every test fails on ImportError until the three functions ship in
-src/orthonym/rules/stereochemistry.py. GREEN phase: implementation makes
-them pass. Tests are the contract.
+src/orthonym/rules/stereochemistry.py.  GREEN phase: implementation makes
+them pass.  Tests are the contract.
 """
 
 import logging
@@ -133,7 +133,7 @@ class TestInjectStereoFromLocantMap:
         )
         assert re.match(r"^\(2[RS],3[RS]\)-pentane-2,3-diol$", result), result
 
-    # Test I-03 -- ascending locant ordering verification,)
+    # Test I-03 -- ascending locant ordering verification
     def test_descriptors_emitted_in_ascending_locant_order(self):
         # 2,3-dihydroxypentane (atoms in canonical order)
         mol = Chem.MolFromSmiles("C[C@H](O)[C@@H](O)CC")
@@ -203,7 +203,7 @@ class TestInjectStereoFromLocantMap:
         rdCIPLabeler.AssignCIPLabels(mol)
         atom_to_locant = {0: 0, 1: 0, 3: 0, 4: 0}
         result = inject_stereo_from_locant_map("butan-2-ol", mol, atom_to_locant)
-        # a phase-02 fix: all-zero locant map is now a no-op .
+        # a phase-02 fix: all-zero locant map is now a no-op.
         assert result == "butan-2-ol", (
             f"WR-02 fix expects all-zero locant map to be a no-op, got {result!r}"
         )
@@ -216,7 +216,7 @@ class TestInjectStereoFromLocantMap:
         rdCIPLabeler.AssignCIPLabels(mol)
         atom_to_locant = {0: 1, 1: 2, 2: 3, 3: 4, 4: 5, 5: 6}
         # No CIP set on either atom or bond after assign -> predicate False
-        # already short-circuits. The injector should simply return the name.
+        # already short-circuits.  The injector should simply return the name.
         result = inject_stereo_from_locant_map(
             "cyclohex-1-ene", mol, atom_to_locant
         )
@@ -233,24 +233,24 @@ class TestInjectStereoFromLocantMap:
         assert first == second
 
     # Test I-13 -- locant outside parent_size dropped silently (inherited
-    # from validate_stereo_locants). We use parent_size 4 (max locant in map)
-    # and supply an out-of-bounds locant 99 for the stereocenter. The validator
+    # from validate_stereo_locants).  We use parent_size 4 (max locant in map)
+    # and supply an out-of-bounds locant 99 for the stereocenter.  The validator
     # filters all locants > parent_size; since 99 IS the parent_size here,
-    # the validator does not drop it. We use the OPPOSITE direction:
-    # parent_size 4 with locant 99 (only via mismatch). Use a separate
+    # the validator does not drop it.  We use the OPPOSITE direction:
+    # parent_size 4 with locant 99 (only via mismatch).  Use a separate
     # mol with parent_size from a small map and stereocenter at high locant.
     def test_locant_above_parent_size_dropped(self):
         mol = Chem.MolFromSmiles("C[C@@H](O)CC")
         rdCIPLabeler.AssignCIPLabels(mol)
         # parent_size is computed as max(int_locants); we keep stereocenter
-        # at locant 5 but the rest at 1..4 so parent_size=5. Now flip:
+        # at locant 5 but the rest at 1..4 so parent_size=5.  Now flip:
         # to test the validator firing, we need a locant > parent_size.
         # Add an extra high locant on a non-stereo atom to set parent_size
-        # high, then place the stereocenter ABOVE it. RDKit indices: 0,1,3,4.
+        # high, then place the stereocenter ABOVE it.  RDKit indices: 0,1,3,4.
         atom_to_locant = {0: 1, 1: 50, 3: 3, 4: 4}
         # parent_size = max(1, 50, 3, 4) = 50; stereocenter locant 50 -> kept.
         # To trigger the validator we need locant > parent_size, which by
-        # construction never happens since parent_size = max(values). This
+        # construction never happens since parent_size = max(values).  This
         # test therefore validates that validate_stereo_locants does NOT
         # spuriously drop the only stereocenter when its locant equals
         # parent_size -- complementing I-09.
@@ -258,7 +258,7 @@ class TestInjectStereoFromLocantMap:
             "butan-2-ol", mol, atom_to_locant
         )
         # The output must include the supplied locant (50) verbatim -- no
-        # atom-index fallback, no silent re-numbering .
+        # atom-index fallback, no silent re-numbering.
         assert re.match(r"^\(50[RS]\)-butan-2-ol$", result), (
             f"injector must use supplied locant verbatim: {result!r}"
         )
@@ -266,7 +266,7 @@ class TestInjectStereoFromLocantMap:
 
 @pytest.mark.unit
 class TestRingAtomToLocantFromOriented:
-    """Tests for the shared {idx: pos+1} helper ."""
+    """Tests for the shared {idx: pos+1} helper."""
 
     # Test R-01
     def test_empty_ring_returns_empty_dict(self):
@@ -292,7 +292,7 @@ class TestRingAtomToLocantFromOriented:
 
 @pytest.mark.unit
 class TestP91FormatCompliance:
-    """ explicit format-compliance gate (/)."""
+    """explicit format-compliance gate (/)."""
 
     def test_emits_paren_R_paren_dash_form(self):
         # (R)-butan-2-ol type prefix: starts with `(`, contains `R)-`
@@ -333,7 +333,7 @@ class TestP91FormatCompliance:
         block = block_match.group(1)
         # Should contain at least one R/S letter
         assert re.search(r"[RS]", block), result
-        # Should contain at least one E/Z letter (near-parent E/Z,
+        # Should contain at least one E/Z letter (near-parent E/Z)
         assert re.search(r"[EZ]", block), result
 
 
@@ -342,20 +342,20 @@ class TestP91FormatCompliance:
 # ----------------------------------------------------------------------
 
 def test_gate_real_coverage_blocks_partial_fragment():
-    """G-01 : The Tier-A injection guard MUST measure REAL atom
+    """G-01: The Tier-A injection guard MUST measure REAL atom
     coverage from CandidateName.parent_atom_indices (POST-HOC contract,
-    ``CandidatePool.add``), NOT the ratio_score fallback in
+    ``CandidatePool.add()``), NOT the ratio_score fallback in
     coverage_scoring.py:434-437.
 
     Test contract: when a synthetic CandidateName has parent_atom_indices
     covering only PART of the molecule's heavy atoms (real coverage < 0.99),
     the gate expression as inlined at composer.py:1593-1610 must evaluate to
     False. This test pins the gate MECHANISM. The complementary G-02 below
-    pins the full-coverage allow path end-to-end via name_compound.
+    pins the full-coverage allow path end-to-end via name_compound().
 
     Note: pre-fix, the gate used ``best.factors['atom_coverage']`` which fell
     back to ratio_score (a name-length proxy) per coverage_scoring.py:434-437
-    because pool.add never forwarded parent_atom_indices into
+    because pool.add() never forwarded parent_atom_indices into
     compute_confidence. Therefore short candidate names trivially passed even
     when real coverage was poor. We verify the new gate is decoupled from
     factors['atom_coverage'] and instead reads parent_atom_indices.
@@ -423,7 +423,7 @@ def test_gate_real_coverage_blocks_partial_fragment():
 
 
 def test_cycloalkane_no_exocyclic_ez_misattribution():
-    """G-03 : The cycloalkane / cycloalkene Tier-A wiring at
+    """G-03: The cycloalkane / cycloalkene Tier-A wiring at
     composer.py:1808-1825 must pass include_near_parent_ez=False when the
     molecule has heavy atoms outside the named ring.
 
@@ -541,7 +541,7 @@ def test_gate_real_coverage_allows_full_name():
 def test_inject_stereo_skip_on_all_zero_locants():
     """W-02 (fix): an atom_to_locant map of all-zero locants is
     degenerate (locants are 1-indexed in IUPAC) and must be a no-op per
-     ("better a missing stereo block than a wrong one"). Pre-fix
+    ("better a missing stereo block than a wrong one"). Pre-fix
     behaviour was to silently emit '(0R)-name' garbage."""
     mol = Chem.MolFromSmiles("C[C@@H](O)CC")
     rdCIPLabeler.AssignCIPLabels(mol)
@@ -655,7 +655,7 @@ class TestCompositeLocantSortKey:
             ('3a', 'R'), ('7a', 'S')
         ]
 
-    # Test C-01c -- mixed int/str sort per IUPAC: 3 < '3a' < 4.
+    # Test C-01c -- mixed int/str sort per IUPAC 3 < '3a' < 4.
     def test_sort_mixed_int_and_composite(self):
         items = [(4, 'S'), ('3a', 'R'), (3, 'R')]
         assert sorted(items, key=_composite_locant_sort_key) == [
@@ -675,7 +675,7 @@ class TestCompositeLocantSortKey:
     # Test C-03 -- two-letter suffix corner case locks ValueError raising.
     def test_str_locant_with_two_letter_suffix_raises(self):
         # '12bb' has TWO trailing alpha chars. The current parse pattern
-        # consumes only the LAST char via locant[-1].isalpha / locant[:-1].
+        # consumes only the LAST char via locant[-1].isalpha() / locant[:-1].
         # int('12b'[:-1]) is well-defined ONLY if the residue is purely
         # numeric, so '12bb' will raise ValueError on int('12b') because
         # '12b' is not a pure integer. We lock that ValueError so a future
@@ -847,7 +847,7 @@ from orthonym.rules.stereochemistry import collect_stereodescriptors
 class TestRingStrainFilter:
     """a phase: parametrized verification of the existing E/Z
     ring-strain filter at rules/stereochemistry.py:85-95. The filter
-    REJECTS ring sizes < 8 and ACCEPTS ring sizes >= 8 Sep 2024
+    REJECTS ring sizes < 8 and ACCEPTS ring sizes >= 8 (Sep 2024
     errata makes E/Z mandatory for >= 8). a phase ships TESTS, not new
     filter code (-- the existing filter is correct).
     """

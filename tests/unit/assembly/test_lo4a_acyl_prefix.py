@@ -5,12 +5,12 @@ carbon of a chain as a detachable prefix, so '-CO-CH(OH)-CH3' on a ring was '2-h
 valid name that is never the preferred one: the default tier declined every molecule that carried one,
 whatever its ring (the pteridine row of the record, ``CC(O)C(=O)C1=NC2C(=O)NC(N)=NC2NC1``, is one).
 
- (the Blue Book, heading Acyl groups derived from carboxylic acids with
+(the Blue Book, heading Acyl groups derived from carboxylic acids with
 names retained only for general nomenclature): "substitution on acyl groups is identical to that of
-acids... Preferred IUPAC names are systematic substitutive names", with 'propanoyl (preferred prefix)'
-and '1-oxopropyl' as the alternative that is not preferred (:30562). Printed substituted acyl prefixes:
-'3-chloropropanoyl' (:33117), '2-methylidenebutanoyl' (:31400), 'oxoacetyl' (:30516) and, with the one
-possible locant omitted, 'chloroacetyl' ((chloroacetyl)oxyl (PIN),:40694; (:3031)
+acids ... Preferred IUPAC names are systematic substitutive names", with 'propanoyl (preferred prefix)'
+and '1-oxopropyl' as the alternative that is not preferred. Printed substituted acyl prefixes:
+'3-chloropropanoyl', '2-methylidenebutanoyl', 'oxoacetyl' and, with the one
+possible locant omitted, 'chloroacetyl' ((chloroacetyl)oxyl (PIN)
 "All locants are omitted for parent compounds when all substitutable hydrogen atoms have the same
 locant").
 """
@@ -36,7 +36,7 @@ PIN_ROWS = [
     # the other LO3 row: its builder name carried the acyl too (so it was not offered) and the older
     # namer's descriptor spelling of pteridine ('pyrazino[2,3-d]pyrimidine') was not recorded as non-PIN
     # (fused_rings._retained_name_of_skeleton read only PIN_PARENT_NAMES; Table 2.8 (7) 'pteridine (PIN)',
-    #:11547)
+    #)
     ("CC(O)C(=O)C1=Nc2c([nH]c(=O)[nH]c2=O)NC1",
      "6-(2-hydroxypropanoyl)-7,8-dihydropteridine-2,4(1H,3H)-dione"),
     ("Cc1cn(CCO)c2nc(=O)[nH]c(=O)c-2n1", "8-(2-hydroxyethyl)-6-methylpteridine-2,4(3H,8H)-dione"),
@@ -83,10 +83,10 @@ def test_the_fragment_namer_gives_the_acyl_name(smiles, expected):
 
 @pytest.mark.parametrize("smiles,expected", [
     # two different prefixes on the one carbon of an acetyl group need the enclosing marks of
-    #: the older spelling stays (a recorded non-PIN name, so the default tier declines)
+    # the older spelling stays (a recorded non-PIN name, so the default tier declines)
     ("OC(Cl)C(=O)c1ccccc1", "2-chloro-2-hydroxy-1-oxoethyl"),
     # an acyl group on a nitrogen is an acylamino prefix, whose spelling (amido or acylamino,
-    # is not chosen here
+    #) is not chosen here
     ("CC(O)C(=O)N1CCCC1", "2-hydroxy-1-oxopropyl"),
 ])
 def test_the_older_spelling_stays(smiles, expected):

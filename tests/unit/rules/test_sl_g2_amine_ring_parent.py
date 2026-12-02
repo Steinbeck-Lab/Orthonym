@@ -1,9 +1,9 @@
 """SL lane G, G2: the ring is the parent of an amine whose nitrogen is bonded to a ring and a chain.
 
- "Selection of the principal chain or senior ring system in secondary and tertiary amines"
+"Selection of the principal chain or senior ring system in secondary and tertiary amines"
 (the Blue Book): "When a choice for parent hydride is possible between a ring and a chain, the
-ring is preferred." Its examples: 'N-cyclohexylaniline (PIN)' (:26288), 'N-butylcyclopropanamine (PIN)'
-(:26292, not 'N-cyclopropylbutan-1-amine'). (:19340): within one class a ring is senior to a
+ring is preferred." Its examples: 'N-cyclohexylaniline (PIN)', 'N-butylcyclopropanamine (PIN)'
+(not 'N-cyclopropylbutan-1-amine').: within one class a ring is senior to a
 chain. The nitrogen is bonded to a carbon of each parent it can have, so each carries the amine as its
 characteristic group and the ring wins.
 
@@ -30,7 +30,7 @@ pytestmark = pytest.mark.opsin_gate
 
 # The count of the groups a parent holds reads the nitrogen, not the one carbon the perceived match kept
 # (lane M, SL-M1: ``parent_selection.bridging_group_reaches``). The chain name never ships as a PIN
-# (NOT_PIN_ROWS: the spelling check of.
+# (NOT_PIN_ROWS: the spelling check of).
 
 PIN_ROWS = [
     # the headline row of the brief: a ring on the nitrogen, a substituted chain
@@ -59,8 +59,8 @@ PIN_ROWS = [
     ("C1CCCCC1NC(C)C", "N-(propan-2-yl)cyclohexanamine"),
     ("CC(C)Nc1cccnc1", "N-(propan-2-yl)pyridin-3-amine"),
     # unchanged: the book's own PINs and their neighbours
-    ("CCCCNC1CC1", "N-butylcyclopropanamine"),                       #:26292
-    ("c1ccc(NC2CCCCC2)cc1", "N-cyclohexylaniline"),                  #:26288
+    ("CCCCNC1CC1", "N-butylcyclopropanamine"),                       #
+    ("c1ccc(NC2CCCCC2)cc1", "N-cyclohexylaniline"),                  #
     ("c1ccccc1Nc1cccnc1", "N-phenylpyridin-3-amine"),                # heteroring over benzene
     ("CCCCNc1ccccc1", "N-butylaniline"),
     ("CCC(CO)Nc1ccccc1", "2-anilinobutan-1-ol"),                     # the alcohol is the senior group
@@ -101,11 +101,11 @@ def test_a_chain_that_holds_a_ring_of_its_own_is_named_at_the_default_tier_only_
 
 # a performance pass of the review: a chain on the nitrogen that holds another amine or a group senior to the amine
 # makes the chain the parent, never the aniline. "The senior parent structure has the maximum
-# number of substituents corresponding to the principal characteristic group (suffix)..." (:18875);
-# "Complex polyamines... The senior parent amine structure is chosen in accordance with the
-# choice of a principal chain or a senior ring or ring system, as described in " (:26375), whose example
+# number of substituents corresponding to the principal characteristic group (suffix) ...";
+# "Complex polyamines ... The senior parent amine structure is chosen in accordance with the
+# choice of a principal chain or a senior ring or ring system, as described in ", whose example
 # 'N1-(aminomethyl)ethane-1,2-diamine (PIN)' puts the diamine first; the class of the principal group comes
-# before the ring-over-chain rule of,:18162: the alcohols and the hydroperoxides rank
+# before the ring-over-chain rule of (: the alcohols and the hydroperoxides rank
 # above the amines). Each row below read back exactly and shipped as pin_verified with the wrong parent.
 CHAIN_IS_THE_PARENT_ROWS = [
     ("NCCNc1ccccc1", "N-(2-aminoethyl)aniline"),                         # PIN: N1-phenylethane-1,2-diamine
@@ -133,7 +133,7 @@ def test_a_chain_that_holds_another_amine_or_a_senior_group_is_never_named_as_a_
 
 
 def test_the_hydroperoxy_chain_keeps_the_peroxol_for_the_parent():
-    """The hydroperoxide ranks above the amine,:18162, class 18 before 19), so 2-anilinoethane-1-peroxol is
+    """The hydroperoxide ranks above the amine (class 18 before 19), so 2-anilinoethane-1-peroxol is
     the PIN. The row was in the list above with 'N-(2-hydroperoxyethyl)aniline' as the wrong name, the PIN being
     unbuilt: the peroxol suffix was no host of a one-carbon-chain hydroperoxide until the hydroperoxide was a
     skeletal suffix (rules.parent_selection.SKELETAL_SUFFIX_PGS), and the name is now the PIN (OPSIN reads it back)."""

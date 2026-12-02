@@ -1,13 +1,13 @@
 """DT4 F2b: the '-yl' prefix of a fused ring system that carries its own prefixes and stereodescriptors
 (``bridged_fused_pin.build_fused_decorated_substituent``, `internal notes`).
 
-Governing text (the Blue Book): ``## **** GENERAL METHODOLOGY FOR NAMING SUBSTITUENT GROUPS`` (:15800);
-``### **** Five-membered ring requirement`` (:23708), "Fusion nomenclature gives preferred IUPAC names only
-to compounds having at least two rings of at least five or more members" (:23710), so such a system keeps its fusion
-name as a substituent too; ``****`` NAMING OF STEREOISOMERS (:44639), "When they relate to substituent groups,
-they are cited at the front of the corresponding prefix" (:44643; '[(1R)-1-chloropropyl]benzene (PIN)':44668);
-``### **** NUMBERING`` (f) (:3301) "detachable alphabetized prefixes, all considered together in a series of
-increasing numerical order". cyclopenta[a]phenanthrene keeps its traditional numbering,:12493).
+Governing text (the Blue Book): ``## GENERAL METHODOLOGY FOR NAMING SUBSTITUENT GROUPS``;
+``### Five-membered ring requirement``, "Fusion nomenclature gives preferred IUPAC names only
+to compounds having at least two rings of at least five or more members", so such a system keeps its fusion
+name as a substituent too; ```` NAMING OF STEREOISOMERS, "When they relate to substituent groups,
+they are cited at the front of the corresponding prefix" ('[(1R)-1-chloropropyl]benzene (PIN)');
+``### NUMBERING`` (f) "detachable alphabetized prefixes, all considered together in a series of
+increasing numerical order". cyclopenta[a]phenanthrene keeps its traditional numbering.
 
 Every name is read back by OPSIN 2.9.0 to the input's full standard InChIKey (``name_is_rt_exact``), outside the
 engine.
@@ -63,7 +63,7 @@ def _attach_and_outside(smiles):
 
 def test_a_stereocentre_on_the_substituent_side_outside_the_ring_is_cited_by_its_prefix():
     # NPL 2026-11-01 (was: the builder declines): the (1R)-1-hydroxyethyl on C-3 is a stereogenic unit of a prefix of
-    # the ring system; its namer cites the descriptor at the front of that prefix, the Blue Book,
+    # the ring system; its namer cites the descriptor at the front of that prefix (the Blue Book,
     # "When they relate to substituent groups, they are cited at the front of the corresponding prefix") and the
     # builder's name is read back with the whole molecule. The same branch without the stereocentre keeps its name
     # (atoms 0-6: the pentanoic acid side). The whole name reads back by OPSIN 2.9.0 to the input's full InChIKey.
@@ -81,7 +81,7 @@ def test_a_stereocentre_on_the_substituent_side_outside_the_ring_is_cited_by_its
 
 def test_every_prefix_counts_for_p14_4_f():
     # {4,4,5} is lower than {4,5,5}: the gem pair cites its locant twice (a set of atoms tied the two numberings
-    # and (g) then gave the first-cited hydroxy the 4)
+    # and then gave the first-cited hydroxy the 4)
     smiles = "OC(=O)CCC12C(C)(C)CCCC1CCCC2O"
     row = _pin(smiles)
     assert row["name"] == "3-(5-hydroxy-4,4-dimethyloctahydronaphthalen-4a(2H)-yl)propanoic acid", row

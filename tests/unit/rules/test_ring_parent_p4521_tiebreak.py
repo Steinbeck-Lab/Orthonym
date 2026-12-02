@@ -2,11 +2,11 @@
 
 When >=2 candidate parent ring systems tie on the ring_system_score, the
 senior parent is the one carrying the MAXIMUM number of substituents cited as
-prefixes (the Blue Book,. Before this, select_principal_ring_system
+prefixes (the Blue Book). Before this, select_principal_ring_system
 broke the tie by list order (ring_systems[0]).
 
 NARROWED to non-aromatic ALL-CARBON tied rings: the aromatic path already applies
-, and rings with skeletal heteroatoms (e.g. a glycoside's pyranose) are
+and rings with skeletal heteroatoms (e.g. a glycoside's pyranose) are
 owned by other conventions where an exocyclic-bond count is not the prefix count.
 
 All tests run with the OPSIN gate disabled (no JVM) so they are deterministic and

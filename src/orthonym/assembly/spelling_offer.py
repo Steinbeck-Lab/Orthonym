@@ -5,13 +5,13 @@ The spelling checks (``validation.pin_spelling``) run on a name that would be la
 a name already below the PIN is never read by them, so a chain-parent name of a secondary or tertiary
 amine that was malformed, and labelled ``systematic_verified`` for another reason, shipped as it was:
 ``3-(5-chlorofuran-2-yl)-N-2-methoxyethylprop-2-en-1-amine`` (a compound prefix without its enclosing
-marks,, the Blue Book), ``N,N-dimethyl(diphenyl)methanamine`` (the multiplicative prefix
-inside the parentheses,,:7272), a name with the stereodescriptors of a substituent at its front
-,:44643). The parent of such an amine is the chain since counts the nitrogen for every
+marks, the Blue Book)``N,N-dimethyl(diphenyl)methanamine`` (the multiplicative prefix
+inside the parentheses), a name with the stereodescriptors of a substituent at its front
+. The parent of such an amine is the chain since counts the nitrogen for every
 chain it is bonded to (``parent_selection.bridging_group_reaches``); before, the ring was chosen by the
 order of the atoms and the ring-parent producers gave a clean name.
 
-The pool of parents is an offer (``p44_scorer.select_parent_unified``, ``_offer_rank``): the chain is
+The pool of parents is an offer (``p44_scorer.select_parent_unified````_offer_rank``): the chain is
 ``ranked[0]``, the rings are the junior members. When the name of ``ranked[0]`` breaks a spelling rule, the
 junior members are named in turn, and the first whose name breaks none, reads back to the input, and has a label
 not below the label of the chain-parent name replaces it (never ``pin_verified``: a junior parent is not the PIN
@@ -48,7 +48,7 @@ def note_amine_chain_parent(features) -> None:
 
 
 def name_tiered_with_offer(namer, smiles: str, run) -> dict:
-    """``run(smiles)``, the tiered naming of the molecule, then:func:`prefer_clean_name` on its row and, for a
+    """``run(smiles)``, the tiered naming of the molecule, then :func:`prefer_clean_name` on its row and, for a
     best-effort abstention, ``default_tier_offer.offer_default_tier_row``. The flag and the held names of an
     earlier naming are cleared first, so what the row is offered never depends on what was named before it. A
     molecule a producer named in a lower class than the PIN tier may gets the PIN tier's row when that is a PIN read

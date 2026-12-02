@@ -2,11 +2,11 @@
 
 A group whose central atom is phosphorus or sulfur and that carries a terminal ``=O``
 (``=S`` on phosphorus) is cited as a substituent prefix built from the acyl group of the
-acid and the prefixes of its ligands "Compound and complex substituent
-groups", the Blue Book;,:36484; "Substituent groups derived
-from polyacids",:36937). The central atom is never a skeletal 'a' atom of a chain: a
+acid and the prefixes of its ligands ("Compound and complex substituent
+groups", the Blue Book;; "Substituent groups derived
+from polyacids"). The central atom is never a skeletal 'a' atom of a chain: a
 phosphate or sulfonate written as '2-oxa-1-phosphaethyl' is a valid but unpreferred
-spelling,:6465: a chain is not terminated by O).
+spelling (: a chain is not terminated by O).
 
 ``oxoacid_group_prefix(mol, frag_atoms, attach_idx, name_r)`` returns the prefix or ``None``
 (fail closed: every atom of ``frag_atoms`` must be consumed by the group and the R
@@ -14,24 +14,24 @@ subtrees its ligands carry).
 
 Acyl groups built (central atom X, ligands L):
 
-    S(=O)(=O)(OH) sulfo S(=O)(=O)(O-) sulfonato
-    S(=O)(OH) sulfino S(=O)(O-) sulfinato
-    S(=O)(=O)(NH2) sulfamoyl S(=O)(=O)(OR) (alkoxy)sulfonyl
-    S(=O)(=O)(hal) (halo)sulfonyl S(=O)(OR) (alkoxy)sulfinyl
-    P(=O)(OH)2 phosphono P(=O)(O-)2 phosphonato
-    P(=O)(L)(L') L(L')phosphoryl P(=S)(L)(L') L(L')phosphorothioyl
+    S(=O)(=O)(OH)   sulfo                    S(=O)(=O)(O-)   sulfonato
+    S(=O)(OH)       sulfino                  S(=O)(O-)       sulfinato
+    S(=O)(=O)(NH2)  sulfamoyl                S(=O)(=O)(OR)   (alkoxy)sulfonyl
+    S(=O)(=O)(hal)  (halo)sulfonyl           S(=O)(OR)       (alkoxy)sulfinyl
+    P(=O)(OH)2      phosphono                P(=O)(O-)2      phosphonato
+    P(=O)(L)(L')    L(L')phosphoryl          P(=S)(L)(L')    L(L')phosphorothioyl
 
-The nitrogen of a sulfamoyl group carries its substituents "in the normal way",
-the Blue Book;,:32928, for carbamoyl): carbon groups,
+The nitrogen of a sulfamoyl group carries its substituents "in the normal way" (
+the Blue Book;, for carbamoyl): carbon groups,
 a hydroxy or alkoxy group ('methoxy(methyl)sulfamoyl') or one ylidene group
 ('[(dimethylamino)methylidene]sulfamoyl'). A nitrogen that carries a second nitrogen is the
-hydrazide group, 'hydrazinesulfonyl' and 'hydrazinesulfinyl',:33980), with the
+hydrazide group, 'hydrazinesulfonyl' and 'hydrazinesulfinyl', with the
 locants of its substituents ('2,2-dimethylhydrazine-1-sulfonyl').
 
 The attachment may be the central atom (the acyl prefix itself) or an O or NH that links it
 to the parent ('sulfooxy', 'phosphonooxy', '[(methoxysulfonyl)oxy]', 'sulfoamino'). A ligand
-that is an -O-P or -O-S group is cited as that group's acyl prefix plus 'oxy'
-method (1),:36943).
+that is an -O-P or -O-S group is cited as that group's acyl prefix plus 'oxy' (
+method (1)).
 """
 from __future__ import annotations
 
@@ -180,7 +180,7 @@ def _alkoxy(yl: Optional[str]) -> Optional[str]:
 
 class _Lig(NamedTuple):
     """One ligand prefix: its ``token``, whether it is a compound prefix (enclosed and
-    multiplied with bis/tris,, the Blue Book;,:7232) and, for an
+    multiplied with bis/tris, the Blue Book) and, for an
     N-substituted amino ligand, the ``nsub`` string that goes in front of 'sulfamoyl'. A
     hydrazine ligand carries ``hydrazine``, the hydrazine with its substituents and locants
     ('hydrazine', '2,2-dimethylhydrazine'), the head of the acyl name 'hydrazinesulfonyl'."""
@@ -198,7 +198,7 @@ def _simple_word(tok: str) -> bool:
 def _lig_of(tok: str) -> _Lig:
     """A ligand token with its compound flag: the fixed one-word ligands are simple, any
     other token is compound when the shared predicate says it takes enclosing marks
-    ('ethoxycarbonyl', '(dimethylamino)methylidene';, the Blue Book)."""
+    ('ethoxycarbonyl', '(dimethylamino)methylidene'; the Blue Book)."""
     from ..assembly.naming_utils import enclose_if_compound
     if _simple_word(tok):
         return _Lig(tok, False)
@@ -235,7 +235,7 @@ def _ylidene_prefix(ctx: _Ctx, n_idx: int, c_idx: int, atoms: Set[int]) -> Optio
     """The ylidene prefix of the group ``atoms`` joined at ``c_idx`` to the nitrogen ``n_idx``
     by a double bond, with the geometry of that bond at its front when it is defined
     ('(E)-(dimethylamino)methylidene': "When they relate to substituent groups, they are cited
-    at the front of the corresponding prefix",, the Blue Book). A one-carbon
+    at the front of the corresponding prefix", the Blue Book). A one-carbon
     group has no locant to cite; the geometry of any other ylidene group is not built."""
     yl = _yl(ctx, atoms, c_idx, 2)
     if yl is None:
@@ -329,7 +329,7 @@ def _amino_ligand(ctx: _Ctx, x_idx: int, lig_idx: int, on_p: bool, depth: int
 def _hydrazine_ligand(ctx: _Ctx, n1: int, bonds: List[int], depth: int) -> Optional[_Lig]:
     """The hydrazine ligand N1-N2 of a sulfonyl or sulfinyl group, N1 being the atom bonded
     to the centre: ``hydrazine`` and the substituents of its two nitrogen atoms with their
-    locants ('2,2-dimethylhydrazine';, the Blue Book). Only single-bonded
+    locants ('2,2-dimethylhydrazine'; the Blue Book). Only single-bonded
     carbon, hydroxy and alkoxy substituents are built."""
     mol = ctx.mol
     n2s = [k for k in bonds if mol.GetAtomWithIdx(k).GetSymbol() == "N"]
@@ -373,7 +373,7 @@ def _ligand(ctx: _Ctx, x_idx: int, lig_idx: int, depth: int) -> Optional[_Lig]:
     on_p = mol.GetAtomWithIdx(x_idx).GetSymbol() == "P"
     if z in _HAL and a.GetDegree() == 1 and a.GetFormalCharge() == 0:
         ctx.used.add(lig_idx)
-        ctx.preferred = ctx.preferred and not on_p      # phosphorodichloridoyl,:36166
+        ctx.preferred = ctx.preferred and not on_p      # phosphorodichloridoyl
         return _lig_of(_HAL[z])
     if a.GetSymbol() == "O":
         heavy = [n.GetIdx() for n in a.GetNeighbors() if n.GetIdx() != x_idx]
@@ -401,7 +401,7 @@ def _ligand(ctx: _Ctx, x_idx: int, lig_idx: int, depth: int) -> Optional[_Lig]:
             if acyl is None:
                 return None
             if nxt.GetSymbol() == "P":
-                ctx.preferred = False                   # method (1) of (:36949)
+                ctx.preferred = False                   # method (1) of
             return _Lig(_oxy(acyl), True)
         if nxt.GetSymbol() == "C":
             sub = _subtree(mol, heavy[0], lig_idx, ctx.frag)
@@ -416,7 +416,7 @@ def _ligand(ctx: _Ctx, x_idx: int, lig_idx: int, depth: int) -> Optional[_Lig]:
     if a.GetSymbol() == "N":
         if a.GetFormalCharge() != 0 or a.IsInRing():
             return None
-        ctx.preferred = ctx.preferred and not on_p      # phosphoramidoyl forms,:36178
+        ctx.preferred = ctx.preferred and not on_p      # phosphoramidoyl forms
         return _amino_ligand(ctx, x_idx, lig_idx, on_p, depth)
     if (a.GetSymbol() == "S" and a.GetDegree() == 2 and a.GetFormalCharge() == 0
             and a.GetTotalNumHs() == 0 and mol.GetAtomWithIdx(x_idx).GetSymbol() == "P"):
@@ -438,8 +438,8 @@ def _ligand(ctx: _Ctx, x_idx: int, lig_idx: int, depth: int) -> Optional[_Lig]:
         ctx.used.add(lig_idx)
         return _lig_of("sulfanyl")
     if a.GetSymbol() == "C":
-        # P-C: a phosphonoyl / phosphinoyl group, not the preferred spelling (:36244); S-C: an
-        # 'R-sulfonyl' prefix (the sulfonamide named from its N side),
+        # P-C: a phosphonoyl / phosphinoyl group, not the preferred spelling; S-C: an
+        # 'R-sulfonyl' prefix (the sulfonamide named from its N side)
         sub = _subtree(mol, lig_idx, x_idx, ctx.frag)
         if sub is None:
             return None
@@ -467,9 +467,9 @@ def _oxy(acyl: str) -> str:
 def _join_ligands(ligs: List[_Lig]) -> Optional[str]:
     """Ligand prefixes in alphanumerical order, identical ones multiplied: simple ones
     with di/tri/tetra, compound ones with bis/tris/tetrakis and enclosing marks; every
-    compound prefix is enclosed, the first one included, the Blue Book:
-    'bis(dimethylamino) (preferred prefix)';,:7232). A simple prefix after the
-    first is enclosed too ('hydroxy(sulfanyl)phosphorothioyl',:36337). ``None`` when a
+    compound prefix is enclosed, the first one included (the Blue Book:
+    'bis(dimethylamino) (preferred prefix)'). A simple prefix after the
+    first is enclosed too ('hydroxy(sulfanyl)phosphorothioyl'). ``None`` when a
     multiplicity has no multiplier."""
     from ..assembly.naming_utils import alpha_sort_key
     # A ligand is identified by what its prefix says, not by the atom it was read from: two
@@ -561,7 +561,7 @@ def _acyl(ctx: _Ctx, x_idx: int, from_idx: Optional[int], depth: int) -> Optiona
                 from ..assembly.naming_utils import is_substituted_substituent
                 from ..assembly.prefix_derivation import built
                 # a stem whose R group is substituted ('4-methylbenzene-1-sulfonyl') is a
-                # substituted prefix: 'bis' (c), the Blue Book)
+                # substituted prefix: 'bis' (the Blue Book)
                 return built(stem, substituted=is_substituted_substituent(lig.token))
         if len(oxo) == 2:
             if lig.nsub is not None:
@@ -593,10 +593,10 @@ def _acyl(ctx: _Ctx, x_idx: int, from_idx: Optional[int], depth: int) -> Optiona
     if joined is None:
         return None
     if thio and toks == ["hydroxy", "hydroxy"]:
-        ctx.preferred = False                           # thiophosphono,
+        ctx.preferred = False                           # thiophosphono
     if any(l.token in ("hydroxy", "oxido") for l in lg):
         # an acid function left on the centre: whether the group may be cited as a prefix
-        # depends on the parent's principal group,:36327), which this
+        # depends on the parent's principal group, which this
         # producer does not see
         ctx.preferred = False
     return joined + ("phosphorothioyl" if thio else "phosphoryl")
@@ -620,10 +620,10 @@ def oxoacid_group_prefix_ex(mol, frag_atoms, attach_idx: int,
     ``preferred`` is False when the spelling is not the preferred one, so the caller
     labels a name that holds it below the PIN (``record_non_pin_label``): a P-C, P-halogen
     or P-N ligand (phosphonoyl, phosphinoyl, phosphorodichloridoyl, phosphoramidoyl
-    prefixes, -.5,:36166,:36178,:36244), a thio-ester ligand, '-P(S)(OH)2'
-    (thiophosphono), method (1) of where method (2) applies (:36949), and an
+    prefixes, -.5), a thio-ester ligand, '-P(S)(OH)2'
+    (thiophosphono), method (1) of where method (2) applies, and an
     acid function left on the centre of a compound prefix (whether such a group may be a
-    prefix depends on the parent's principal group,,:36327).
+    prefix depends on the parent's principal group).
 
     ``stereo_ok``: the caller cites the descriptor of a stereogenic centre of the group (the S
     of a sulfinamide) at the front of the prefix, so a group with such a centre is built, and
@@ -634,7 +634,7 @@ def oxoacid_group_prefix_ex(mol, frag_atoms, attach_idx: int,
         return None, True
     if chiral:
         # the caller cites the descriptor of the centre at the front of the prefix
-        #, the Blue Book: '[(S)-aminosulfinyl]'); the enclosing marks go around both
+        # (the Blue Book: '[(S)-aminosulfinyl]'); the enclosing marks go around both
         return tok, preferred
     if tok in _CONTRACTED or (tok[0] in "([{" and _fully_enclosed(tok)):
         return tok, preferred
@@ -693,7 +693,7 @@ def _group_prefix(mol, frag_atoms, attach_idx: int,
                 return None, True, False
             if a.GetSymbol() == "O" and _has_anhydride_ligand(mol, inner[0], attach_idx):
                 # (the Blue Book): method (2), the diphosphoxane parent, is
-                # the PIN (:36949 '3-[(1,3,3-trihydroxy-1,3-dioxo-1lambda5,3lambda5-
+                # the PIN ('3-[(1,3,3-trihydroxy-1,3-dioxo-1lambda5,3lambda5-
                 # diphosphoxan-1-yl)oxy]propanoic acid (PIN)'); method (1) below is the
                 # alternative the book prints beside it
                 from .phosphorus import name_phosphoxane_oxy_substituent

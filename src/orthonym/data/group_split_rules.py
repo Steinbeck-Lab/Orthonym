@@ -3,7 +3,7 @@
 Loads ``group_split_rules.json`` — the locked, TOPOLOGY-ONLY split-decomposition
 table (internal notes /) — into a ``Dict[str, SplitRule]`` keyed by ``fg_name``.
 
-The split fires at the ``polyfunctional.py:get_fg_prefix_form`` /
+The split fires at the ``polyfunctional.py:get_fg_prefix_form()`` /
 ``substituent_no_prefix_form`` site (internal notes /F2 — a coarse string path,
 NOT an IR tree visitor). When a
 non-principal composite functional group has no clean strict-IUPAC prefix and
@@ -15,7 +15,7 @@ decomposition TOPOLOGY — which sub-fragments (chalcogen / heteroatom linker) t
 composite splits into, and a ``resolves_via`` pointer naming the existing
 ``fg_name`` / dispatcher key whose ``seniority.PREFIX_FORMS`` /
 ``assembly.substituent_prefix_forms`` entry supplies the prefix STRING at
-runtime. The prefix output strings (``oxo``, the alkoxy/sulfanyl forms,...) are
+runtime. The prefix output strings (``oxo``, the alkoxy/sulfanyl forms, ...) are
 NEVER stored here — duplicating them would fork the authority and invite drift.
 
 Frozen-dataclass discipline mirrors a phase SACRED + a phase's
@@ -31,7 +31,7 @@ Self-contained loader (PATTERNS NOTE): the Phase-168 seed precedent uses its OWN
 module, NOT a ``data/__init__.py`` merge — this module mirrors that path and does
 not touch ``data/__init__.py``.
 
-Source: 169-internal notes,,,; internal notes section "The #1
+Source: 169-internal notes; internal notes section "The #1
 Gate" + "Code Examples"; internal notes "data/group_split_rules.json + loader".
 """
 

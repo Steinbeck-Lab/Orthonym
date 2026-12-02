@@ -26,7 +26,7 @@ class TestSaturatedCages:
 class TestMancudeRefused:
     # -A: von-Baeyer is non-PIN for mancude/aromatic systems; the engine
     # fail-closes on them (their PIN is a fused/retained parent + added/indicated
-    # H, /, a future G5-B build). Emitting von-Baeyer polyene cages
+    # H, /a future G5-B build). Emitting von-Baeyer polyene cages
     # here ships non-PIN strings and — with oxo — invalid names (the caffeine
     # oxo/ene valence-clash class).
     @pytest.mark.parametrize("smi", [

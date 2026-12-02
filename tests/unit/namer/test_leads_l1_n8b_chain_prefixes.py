@@ -1,10 +1,10 @@
 """Leads item N8b: the chain of a chain parent with a ring on one of two equal chains.
 
- 'Maximum number of substituents cited as prefixes' (the Blue Book): "The
+'Maximum number of substituents cited as prefixes' (the Blue Book): "The
 preferred IUPAC name is based on the senior parent structure that has the maximum number of
 substituents cited as prefixes (other than hydro/dehydro) to the parent structure"; its example
-(4),:21624, 'N,N,2-trimethyl-3-{...}propanamide (PIN)', counts the ring substituent of the
-parent chain; (:21698) and (:21791) then compare locants and order of citation.
+(4), 'N,N,2-trimethyl-3-{...}propanamide (PIN)', counts the ring substituent of the
+parent chain; and then compare locants and order of citation.
 
 ``Orthonym._classify`` handed parent selection the chain of ``find_principal_chain`` with the
 ring atoms left out of the prefix count, so two chains of one length bearing one prefix each
@@ -133,7 +133,7 @@ ESTER_CASES = [
 
 @pytest.mark.parametrize("smiles, pin", ESTER_CASES)
 def test_every_atom_order_of_an_ester_gives_the_pin(smiles, pin, strict):
-    # the ester's producer takes the acid chain of chains.p45_acid_chain, the Blue Book:
+    # the ester's producer takes the acid chain of chains.p45_acid_chain (the Blue Book:
     # 21604), not the first longest path of its breadth-first walk: 'methyl 2-benzylpropanoate'
     # was built for 7 of 20 orders of the first molecule
     assert opsin_key(pin) == rdkit_key(smiles)
@@ -180,15 +180,15 @@ def test_the_n_substituent_chain_of_a_secondary_amide_is_no_senior_chain():
 
 @pytest.mark.parametrize("smiles", ["CC(=O)NC(=O)Cc1ccccc1", "CC(=O)NNC(=O)Cc1ccccc1"])
 def test_a_chain_without_the_principal_group_atoms_of_the_default_chain_is_not_taken(smiles):
-    #: the chain holds the principal characteristic group before is reached. The selector counts an
+    # the chain holds the principal characteristic group before is reached. The selector counts an
     # imide or a hydrazide for any chain that holds a carbon of its match, so the chain of the other acyl group (the
     # phenylacetyl, with the ring prefix) ties with the acetyl chain and wins on its prefixes; that chain holds no atom
     # of the group the default chain holds, and is not taken.
     f, default = _features(smiles)
     assert f.principal_group in ("imide", "hydrazide")
-    # the senior chain of the ring-prefix count is the other one...
+    # the senior chain of the ring-prefix count is the other one ...
     assert set(chains.principal_chain_with_ring_prefixes(f)) != set(default)
-    #... and the selector keeps the chain it was given
+    # ... and the selector keeps the chain it was given
     assert chains.p45_principal_chain(f, default) == default
 
 

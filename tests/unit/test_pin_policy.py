@@ -262,10 +262,10 @@ class TestDemoteRegressionGuards:
         assert name_compound("CC(=O)O", style="pin") == "acetic acid"
         assert name_compound("CCO", style="pin") == "ethanol"
         assert name_compound("OC(=O)c1ccccc1", style="pin") == "benzoic acid"
-        # a review RISK 7: bare anisole IS the PIN (the Blue Book / the Blue Book).
+        # a review RISK 7: bare anisole IS the PIN (the Blue Book).
         assert name_compound("COc1ccccc1", style="pin") == "anisole"
-        # PS lane 1: 'furfural' is not a PIN, the Blue Book: "Systematic names
-        # are the preferred IUPAC names"; the Blue Book '5-(hydroxymethyl)furan-2-carbaldehyde (PIN)...
+        # PS lane 1: 'furfural' is not a PIN (the Blue Book: "Systematic names
+        # are the preferred IUPAC names"; the Blue Book '5-(hydroxymethyl)furan-2-carbaldehyde (PIN) ...
         # [not 5-(hydroxymethyl)furfural]'). The row was 'furfural'; OPSIN 2.9.0 reads the new name back
         # to the same InChIKey. Only the Blue Book-listed bare parents stay retained here.
         assert name_compound("O=Cc1ccco1", style="pin") == "furan-2-carbaldehyde"
@@ -282,8 +282,8 @@ class TestDemoteRegressionGuards:
 class TestC6HomoRingDemotions:
     """C6-medring-leaks: six non-PIN 'homo-' ring-expansion trivial names must
     be demoted to pin:false so the systematic Hantzsch-Widman PIN is returned.
-    BB refs:,,,,
-    
+    BB refs:
+
     """
 
     def test_homopiperidine_demoted_to_azepane(self):
@@ -302,9 +302,9 @@ class TestC6HomoRingDemotions:
 
     def test_homomorpholine_demoted_fail_closed(self):
         """C1CNCCOC1 must NOT yield homomorpholine; PIN is 1,4-oxazepane.
-        The HW locant-elision bug STILL_WRONG) means the
+        The HW locant-elision bug (STILL_WRONG) means the
         systematic builder currently emits a wrong-isomer name and
-        catches it as unknown. Either 'unknown organic compound' or
+        catches it as unknown.  Either 'unknown organic compound' or
         '1,4-oxazepane' are acceptable (fail-closed better than wrong name)."""
         result = name_compound("C1CNCCOC1", style="pin")
         assert result != "homomorpholine", (
@@ -336,15 +336,15 @@ class TestC6HomoRingDemotions:
     # --- control cases: 6-membered retained-PIN rings must be UNCHANGED ---
 
     def test_piperidine_unchanged(self):
-        """C1CCNCC1 must still yield piperidine (retained PIN per."""
+        """C1CCNCC1 must still yield piperidine (retained PIN per)."""
         assert name_compound("C1CCNCC1", style="pin") == "piperidine"
 
     def test_morpholine_unchanged(self):
-        """C1COCCN1 must still yield morpholine (retained PIN per."""
+        """C1COCCN1 must still yield morpholine (retained PIN per)."""
         assert name_compound("C1COCCN1", style="pin") == "morpholine"
 
     def test_piperazine_unchanged(self):
-        """C1CNCCN1 must still yield piperazine (retained PIN per."""
+        """C1CNCCN1 must still yield piperazine (retained PIN per)."""
         assert name_compound("C1CNCCN1", style="pin") == "piperazine"
 
     def test_azocane_unchanged(self):

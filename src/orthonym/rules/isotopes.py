@@ -1,9 +1,9 @@
-"""Isotopically substituted compound names (IUPAC +.
+"""Isotopically substituted compound names (IUPAC +).
 
 Fail-closed decorator layer. Orthonym's core pipeline strips isotope labels
 (RDKit perception ignores GetIsotope for skeleton naming), so a labeled mol
 would otherwise emit the UNLABELED name — a wrong PIN. This module runs as an
-EARLY branch in Orthonym.name: it strips the labels, names the skeleton in
+EARLY branch in Orthonym.name(): it strips the labels, names the skeleton in
 systematic style (locanted parents), then re-derives the isotopic descriptor
 by an INTERNAL ORACLE (OPSIN-parse a candidate name; compare rdkit canonical
 SMILES — with isotopes — to the original). If no candidate round-trips, it
@@ -12,7 +12,7 @@ returns None and the label is never mis-placed.
 BB (the Blue Book): the nuclide symbol(s) in parentheses,
 preceded by any necessary locant(s), are inserted before the isotopically
 substituted part; polysubstitution count is a right subscript to the symbol.
-BB /.4.2/.4.3 (the Blue Book-22232): lowest locants to modified
+BB (the Blue Book): lowest locants to modified
 positions; then to higher atomic number; then to higher mass number.
 """
 from __future__ import annotations
@@ -34,7 +34,7 @@ from . import isotope_slots as _slots
 from .isotope_compare import RADICAL_READING as _RADICAL_READING
 from .isotope_compare import radical_centres_agree, tautomer_accepted
 from .isotope_licence import apply_unit_licences, unit_has_no_free_position
-#:func:`_isotope_round_trips_once` once per top-level naming for one candidate, structure and reading state
+# :func:`_isotope_round_trips_once` once per top-level naming for one candidate, structure and reading state
 from .isotope_memos import _smiles_of, round_trips_memoised as _isotope_round_trips, skeleton_naming_memoised
 from .isotope_offsets import restrict_offsets, search_space
 from .isotope_phane_locants import composite_sort_key, composite_tokens as _phane_tokens
@@ -46,7 +46,7 @@ from .adducts import isotopes_only_in_hydrogen_components as labels_in_named_hyd
 from .isotope_locant_map import decorate_by_locant_map as _decorate_by_locant_map
 
 #: One locant of a replacement or Hantzsch-Widman stem: a number, a letter, and the lambda number the
-#: lambda convention attaches to it: '5λ5-azaspiro', '1λ6,2λ4-disulfane').
+#: lambda convention attaches to it ('5λ5-azaspiro', '1λ6,2λ4-disulfane').
 _LOCANT_TOKEN = r"\d+[a-z]?(?:" + _LAMBDA + r"\d+)?'*"
 
 
@@ -105,7 +105,7 @@ def _max_atoms_at_position(atom: Chem.Atom) -> int:
     UNMODIFIED parent -- the "polysubstitution at a single position"
     quantity that decides whether the count subscript is shown.
 
-    A labelled HEAVY atom (13C, 18O, 15N, 131I,...) IS a skeleton position and a
+    A labelled HEAVY atom (13C, 18O, 15N, 131I, ...) IS a skeleton position and a
     covalent position holds exactly one such atom -> 1. A labelled H (D/T) shares
     its single heavy neighbour with every other H that neighbour can bear, so the
     governing quantity is that neighbour's total-H capacity in the parent
@@ -128,7 +128,7 @@ def format_isotope_descriptor(groups, force_show: bool = False,
                               letter_once: bool = False) -> str:
     """Build the parenthesized isotopic descriptor from grouped labels.
 
-    ``bracket=True`` (FIX-F, / renders the SPECIFICALLY-LABELLED
+    ``bracket=True`` (FIX-F, /) renders the SPECIFICALLY-LABELLED
     form ``[2H1]`` / ``[13C]`` in square brackets instead of the substituted
     form ``(2H1)`` / ``(13C)``. It is OPT-IN and OFF on the default single-call
     path by design: a labelled compound is STRUCTURALLY IDENTICAL to its
@@ -151,16 +151,16 @@ def format_isotope_descriptor(groups, force_show: bool = False,
 
     ``letter_once=True`` cites the element-letter locant of a lone nuclide group once, however
     many atoms it labels: '(N-2H2)' where the shared-position form repeats it, '(N,N-2H2)'.
-     (heading NAMES, the Blue Book) prints '(N-2H2)aniline (PIN)' (:43830),
-    while an integer locant is repeated per atom,:44208: '(1,1,1,3,3-2H5)pentan-2-one').
+    (heading NAMES, the Blue Book) prints '(N-2H2)aniline (PIN)',
+    while an integer locant is repeated per atom (: '(1,1,1,3,3-2H5)pentan-2-one').
     OPSIN 2.9.0 reads only the repeated letter, so the once-cited spelling is checked through its
     twin (``validation.twin_spellings``). Only a single capital letter on a single nuclide group
     is cited once: the shape the twin rule rewrites.
 
     ``groups`` = list of (locant, mass, element, count[, max_at_pos]):
-      locant None -> no leading locant (single-position parent / front
+      locant None  -> no leading locant (single-position parent / front
                       descriptor, e.g. (2H3)methoxybenzene, (12C)methane).
-      locant int -> the count locants are repeated then hyphen-joined to the
+      locant int   -> the count locants are repeated then hyphen-joined to the
                       nuclide, e.g. (2,2,2-2H3), (2-14C).
       max_at_pos -> OPTIONAL 5th field, the polysubstitution quantity
                       (:func:`_max_atoms_at_position`). Absent (legacy 4-tuple) ->
@@ -169,9 +169,9 @@ def format_isotope_descriptor(groups, force_show: bool = False,
                       the omission.
 
     Multiple groups at (possibly) the same place are cited alphabetically by
-    element then by mass number /; groups are comma-joined.
+    element then by mass number (/); groups are comma-joined.
 
-     (the Blue Book-43720): the count subscript is shown "when polysubstitution
+    (the Blue Book): the count subscript is shown "when polysubstitution
     at a single position is possible". So it is emitted iff ``count > 1`` (more
     than one atom of the nuclide is cited together) OR ``max_at_pos > 1`` (the
     single position could carry a second atom of that element) -- e.g. a lone D on
@@ -191,7 +191,7 @@ def format_isotope_descriptor(groups, force_show: bool = False,
         if letter_once and len(groups) == 1 and count > 1 and re.fullmatch(r"[A-Z]", str(locant)):
             return f"{locant}-{sym}{sub}"
         if isinstance(locant, (tuple, list)):
-            #: a nuclide labelled at several DISTINCT positions cites each
+            # a nuclide labelled at several DISTINCT positions cites each
             # locant once, ascending -> (2,4-2H2). (A scalar locant instead repeats
             # once per substituted atom at ONE shared position -> (2,2,2-2H3).) The
             # tuple form is what the mixed-descriptor builder passes for a count>1
@@ -214,7 +214,7 @@ def format_isotope_descriptor(groups, force_show: bool = False,
             return loc[0] if loc else -1
         return loc
 
-    #: alphabetical by element symbol, then by mass number, then locant.
+    # alphabetical by element symbol, then by mass number, then locant.
     ordered = sorted(groups, key=lambda g: (g[2], g[1], _loc_sort_val(g[0])))
     inner = ",".join(_one(g) for g in ordered)
     open_mark, close_mark = ("[", "]") if bracket else ("(", ")")
@@ -225,7 +225,7 @@ def format_isotope_descriptor(groups, force_show: bool = False,
 # / — internal-oracle isotopic-descriptor placement
 # ---------------------------------------------------------------------------
 # The skeleton name fixes the parent numbering, but Orthonym does NOT expose a
-# reliable atom->locant map for acyclic parents (retrieve_confidence
+# reliable atom->locant map for acyclic parents (retrieve_confidence()
 # ['atom_to_locant'] is None for CCO). Rather than re-perceive the chain
 # independently (which risks diverging from the name's own numbering — a
 # fail-closed violation), the decorator treats the skeleton name's locant space
@@ -233,7 +233,7 @@ def format_isotope_descriptor(groups, force_show: bool = False,
 # placements, OPSIN-parses each candidate, and accepts the one whose relabeled
 # structure is rdkit-canonical-identical (isotopes retained) to the original.
 # Because OPSIN itself renumbers to give the isotope its lowest legal locant,
-# the round-trip test IS the / (i) implementation — the
+# the round-trip test IS the / implementation — the
 # wrong-locant candidate simply fails to reproduce the structure.
 
 _ELEMENT_Z = {  # atomic numbers for tie-break
@@ -244,7 +244,7 @@ _ELEMENT_Z = {  # atomic numbers for tie-break
 
 def _opsin_parse(candidate_name: str) -> Optional[str]:
     """Parse ``candidate_name`` to SMILES via the repo's shared OPSIN CLI
-    helper (validation.opsin_roundtrip.opsin_parse — the SAME loader the name
+    helper (validation.opsin_roundtrip.opsin_parse — the SAME loader the name()
     validity gate uses), with ``-r`` when the decorator names a radical
     (``_RADICAL_READING``). Fail-closed (None) on any error / no JAR."""
     try:
@@ -276,7 +276,7 @@ def _twin_parse(candidate_name: str, original: Optional[Chem.Mol] = None) -> Opt
 def _hydrogen_needs_locant(original: Chem.Mol, skel: str, off: int) -> bool:
     """True at the default tier when the one labelled hydrogen of ``original``, cited without count at
     ``off`` of ``skel``, needs a locant: its unit holds hydrogens that are not all alike (a possibility of
-    isomers, or its unmodified name cites locants; ``rules.isotope_licence``). The
+    isomers) or its unmodified name cites locants (``rules.isotope_licence``). The
     placement then goes on to the locanted spellings."""
     from .isotope_licence import needs_locant
     return needs_locant(original, skel, off)
@@ -397,9 +397,9 @@ def heavy_label_on_delocalized_atoms(mol: Chem.Mol) -> bool:
     resonance structure (the oxygens of a nitro group, of a carboxylate, the nitrogens of a
     guanidinium).
 
-     DELOCALIZED RADICALS AND IONS (the Blue Book), "Delocalization in names involving
+    DELOCALIZED RADICALS AND IONS (the Blue Book), "Delocalization in names involving
     one radical or ionic center in an otherwise conjugated double bonds structure is denoted by
-    the appropriate suffix without locants" (:43542): the compound is one species whatever atom a
+    the appropriate suffix without locants": the compound is one species whatever atom a
     drawing puts the charge on, so the descriptor '(18O)' of '(18O)nitrobenzene' has no position
     to cite. OPSIN reads such a descriptor as ambiguous ('Position of isotope on nitr'). A label
     that moves to a symmetric partner without changing the molecule is another case
@@ -441,17 +441,17 @@ def _kekule_forms_of_one_compound(a: Chem.Mol, b: Chem.Mol) -> bool:
     distinct compounds: a 4n circuit -- cycloocta-1,3,5,7-tetraene (8 atoms), the
     [4n]annulenes, the pentalene and heptalene peripheries (8, 12) -- has two
     bond-shift isomers, which a name cites by its ene locants: 'cycloocta-1,3,5,7-
-    tetraene (PIN)', the Blue Book, "In monocyclic homogeneous
+    tetraene (PIN)' (the Blue Book, "In monocyclic homogeneous
     unsaturated compounds, one double or triple bond is always allocated the locant
-    '1'";:16554), 'cyclododeca-1,3,5,7,9,11-hexaene (PIN)' for [12]annulene
-    ,:8081). There '1-methyl(2-2H)cycloocta-1,3,5,7-tetraene' (D on the
+    '1'"), 'cyclododeca-1,3,5,7,9,11-hexaene (PIN)' for [12]annulene
+    . There '1-methyl(2-2H)cycloocta-1,3,5,7-tetraene' (D on the
     carbon double-bonded to C1) is not the input '1-methyl(8-2H)...' (D on the
     carbon single-bonded to C1), although the fixed-H InChIs are equal.
 
     A delocalized charge is one species whatever atom a drawing puts it on:
-    DELOCALIZED RADICALS AND IONS (:43540), "Delocalization in names involving one
+    DELOCALIZED RADICALS AND IONS, "Delocalization in names involving one
     radical or ionic center in an otherwise conjugated double bonds structure is
-    denoted by the appropriate suffix without locants" (:43542). So the 18O of
+    denoted by the appropriate suffix without locants". So the 18O of
     '[18O-][N+](=O)c1ccccc1' and of '[18O]=[N+]([O-])c1ccccc1' is one label of
     one nitrobenzene, and a D-tropylium with the charge drawn at another carbon is
     the same cation. The two drawings then differ by an alternating PATH of an even
@@ -560,7 +560,7 @@ def _isotope_round_trips_once(candidate_name: str, original_mol: Chem.Mol,
 
     ``stereo_blind=True`` compares CONSTITUTION only (stereochemistry stripped
     from both sides, InChIKey layer not consulted). Used by the isotope-induced
-    stereocentre path (FIX-D, to find the descriptor placement that
+    stereocentre path (FIX-D) to find the descriptor placement that
     reproduces the connectivity before the stereodescriptor prefix is chosen --
     the full-stereo compare is then re-applied to the prefixed candidate, so no
     isotopologue or stereoisomer is ever shipped on a stereo-blind pass alone.
@@ -628,8 +628,8 @@ _BRACKET_INDICATED_H_RE = re.compile(r"[(\[{]\d+H-")
 #: An interior sub-parent introduced by its OWN locant set, e.g. the ``-1,4-`` of
 #: ``3,6-dimethyl-1,4-dioxane-2,5-dione`` or the ``-1,3-`` of
 #: ``2,4-dioxo-1,3-diazaspiro[4.7]dodecane``. A nuclide ON that sub-parent puts its
-#: descriptor immediately before the sub-parent: "inserted before the
-#: part... that is isotopically substituted"), replacing the introducing hyphen:
+#: descriptor immediately before the sub-parent ("inserted before the
+#: part ... that is isotopically substituted"), replacing the introducing hyphen:
 #: ``3,6-dimethyl`` + ``(2H2)`` + ``-1,4-dioxane-2,5-dione``. That slot begins with
 #: a digit, so it was covered by neither the alphabetic-start rule nor the
 #: indicated-H rules, and a labelled interior ring failed closed. More targeted
@@ -645,8 +645,8 @@ _INTERIOR_LOCANT_STEM_RE = re.compile(r"-(?=[\d," + _LAMBDA + r"]+-[a-z])")
 #: followed by a principal group suffix or a cumulative suffix") puts the whole
 #: ring-assembly stem in brackets when a suffix follows, so the slot "before the
 #: part of the compound that is isotopically substituted" is the
-#: bracket itself: ``[(2',3',4',5',6'-2H5)[1,1'-biphenyl]-4-yl]``,
-#::7469: those brackets are ignored in the nesting order of the enclosing marks).
+#: bracket itself: ``[(2',3',4',5',6'-2H5)[1,1'-biphenyl]-4-yl]`` (
+#:: those brackets are ignored in the nesting order of the enclosing marks).
 #: The stem begins with a locant set, not a letter, and the
 #: bracket follows ``(`` or ``-``, so none of the rules above offered it and a
 #: labelled ring of a biphenyl-yl prefix failed closed (PubChem 1M: five
@@ -655,7 +655,7 @@ _RING_ASSEMBLY_STEM_RE = re.compile(r"\[(?=\d+'*(?:[,:]\d+'*)+-[a-z])")
 
 #: A ring-assembly parent that stands unbracketed after its prefixes, e.g. the ``-2,2'-`` of
 #: ``4-(trifluoromethoxy)-2,2'-bi-1,3-thiazole``. A nuclide on the assembly puts its descriptor before the
-#: whole assembly name, locants included, the Blue Book, "before the part of the compound
+#: whole assembly name, locants included (the Blue Book, "before the part of the compound
 #: that is isotopically substituted"), replacing the introducing hyphen:
 #: ``4-(trifluoromethoxy)(5-2H)-2,2'-bi-1,3-thiazole``. OPSIN reads no descriptor between the primed locants
 #: and the multiplying stem (``2,2'-(5-2H)bi-1,3-thiazole``), and ``_INTERIOR_LOCANT_STEM_RE`` does not take a
@@ -666,7 +666,7 @@ _RING_ASSEMBLY_PARENT_RE = re.compile(
 
 #: The bracket of heteroatom locants that opens a fused parent after a letter ('7,14-methano[1,3]benzimidazolo
 #: [1,2-b]...', 'dihydro[1,2,4]triazolo...'): a slot OPSIN reads. After a hydro prefix it is the one the book
-#: prints ('2,3-dihydro(15N)-1H-indole (PIN)',, the Blue Book); after a bridge prefix
+#: prints ('2,3-dihydro(15N)-1H-indole (PIN)', the Blue Book); after a bridge prefix
 #: the book prints no descriptor, so a name that uses the slot there is recorded below the PIN
 #: (``_unprinted_slot``, at the placement that uses it). After the closing mark of a prefix
 #: ('2-(propan-2-yl)[1,3]thiazolo[4,5-c]pyridine') the slot is the one before the parent, where
@@ -688,23 +688,23 @@ def _unprinted_slot(skel: str, off: int) -> bool:
 #: A SUFFIX that names a labelled HETEROATOM whose nuclide is placed immediately
 #: BEFORE the suffix it modifies (``propane-1-(34S)thiol``), rather than floated to
 #: the front of the parent -- "position not normally denoted by a locant"
-#: / ``the Blue Book Blue Book`` ("Specific positions of nuclides
-#: must be indicated... preceding the nuclide symbol"). Matched narrowly at a token
+#: / the Blue Book ("Specific positions of nuclides
+#: must be indicated ... preceding the nuclide symbol"). Matched narrowly at a token
 #: boundary: a hyphen must introduce the suffix (``skel[off-1] == "-"``, so
 #: ``hexan|oic acid`` is NOT a slot; the locant-free ``-XH`` suffixes that follow a
 #: stem directly are ``_STEM_ADJACENT_CHALCOGEN_OL_RE``) and a non-letter must
 #: follow the stem (so the ``ol`` inside ``indole`` is not a slot).
 #:
 #: ``-ol`` (alcohol O) takes the suffix-adjacent slot like its chalcogen analogues
-#: ``-thiol`` (S), ``-selenol`` (Se) and ``-tellurol`` (Te): (the Blue Book:
+#: ``-thiol`` (S)``-selenol`` (Se) and ``-tellurol`` (Te): (the Blue Book:
 #: 43718, the nuclide symbols go "before the part of the compound that is
-#: isotopically substituted"; '1-(aminomethyl)cyclopentan-1-(18O)ol (PIN)',:43744),
-#: ('(1-2H1)ethan-1-(2H)ol (PIN)',:44214). (``propane-1-(34S)thiol``,
+#: isotopically substituted"; '1-(aminomethyl)cyclopentan-1-(18O)ol (PIN)'),
+#: ('(1-2H1)ethan-1-(2H)ol (PIN)'). (``propane-1-(34S)thiol``,
 #: ``propane-1-(77Se)selenol``, ``propane-1-(125Te)tellurol``; all OPSIN-round-trip.)
 #:
 #: ⚠ ``-amine`` (amine N) is DELIBERATELY EXCLUDED: a co-labelled amine N must
 #: COMBINE with a positional carbon nuclide into one front descriptor --
-#: ``C[13CH2][15NH2]`` -> ``(1-13C,15N)ethan-1-amine``, ``:44202``; gold
+#: ``C[13CH2][15NH2]`` -> ``(1-13C,15N)ethan-1-amine`` (gold
 #: V47-/03), which the suffix-adjacent split ``(1-13C)ethan-1-(15N)amine``
 #: broke. Placing the ``amine`` nuclide at a distinct suffix slot let
 #: ``_decorate_multi_position`` emit that split instead of falling through to the
@@ -716,26 +716,26 @@ _HETEROATOM_SUFFIX_STEM_RE = re.compile(
 
 #: The ``-XH`` chalcogen suffixes (``ol``, ``thiol``, ``selenol``, ``tellurol``) of a
 #: name whose unlabelled spelling cites no locant: they follow the parent-hydride
-#: stem directly, with the final 'e' elided before ``ol`` (a)) and kept
+#: stem directly, with the final 'e' elided before ``ol`` and kept
 #: before a consonant -- ``ethan|ol``, ``methan|ol``, ``silan|ol``,
-#: ``cyclohexan|ol``, ``methane|thiol``. (the Blue Book) keeps
+#: ``cyclohexan|ol````methane|thiol``. (the Blue Book) keeps
 #: that locant-free spelling when the label needs no locant, and the nuclide
-#: still goes before the suffix: 'ethan(2H)ol (PIN) (as in ethanol)' (:44184),
-#: 'methan(2H,18O)ol (PIN)' (:43840).
+#: still goes before the suffix: 'ethan(2H)ol (PIN) (as in ethanol)',
+#: 'methan(2H,18O)ol (PIN)'.
 #:
 #: A RETAINED one-word name that ends in '-ol' is not a parent-hydride stem plus a
 #: suffix, so it offers no slot before its 'ol': 'phen|ol' is not 'ethen|ol'.
 #: (the Blue Book): "In a name consisting of one word, the isotopic
 #: descriptor is placed before the name, with an appropriate locant. This method is
 #: preferred to that of placing the descriptor before the implied name of the
-#: characteristic group." ('(N-2H2)aniline (PIN)',:43830); the descriptor stands
+#: characteristic group." ('(N-2H2)aniline (PIN)'); the descriptor stands
 #: immediately before the retained name, after any substituent prefix
-#: ('2-methoxy(3,4,5,6-3H4)phenol (PIN)',:44168), and the one oxygen takes no
-#: locant,:44190): '(18O)phenol', '4-methyl(18O)phenol'. The names are
+#: ('2-methoxy(3,4,5,6-3H4)phenol (PIN)'), and the one oxygen takes no
+#: locant: '(18O)phenol', '4-methyl(18O)phenol'. The names are
 #: the one-word names of the engine's retained-name tables whose 'ol' follows an
 #: 'an' / 'en' / 'yn' stem that is not itself a parent-hydride name of those
 #: tables ('methan|ol', 'ethan|ol', 'cetan|ol' keep the slot); 'phenol' is the one
-#: retained for PINs,:26764).
+#: retained for PINs.
 _RETAINED_ONE_WORD_OL_NAMES = frozenset({
     "phenol", "eugenol", "isoeugenol", "androstenol", "campestanol",
     "estratetraenol", "pantothenol", "piaselenol",
@@ -752,12 +752,12 @@ _STEM_ADJACENT_CHALCOGEN_OL_RE = re.compile(
 #: 'benzenehexol', 'benzene-1,2-dithiol'). A nuclide on one of its chalcogens is
 #: not cited before the multiplied suffix in a PIN: copies modified in different
 #: ways are split, the labelled one staying the suffix and the others becoming
-#: prefixes, the Blue Book, "the isotopically modified
+#: prefixes (the Blue Book, "the isotopically modified
 #: characteristic group with the greater number of modifications is chosen as the
 #: principal characteristic group to be cited as a suffix; the other characteristic
 #: is then cited as a prefix"), and copies modified in the same way carry the
 #: descriptor inside the multiplied suffix ('cyclohexane-1,1-di[(14C)carboxylic
-#: acid] (PIN)',:43774). Neither form is built here.
+#: acid] (PIN)'). Neither form is built here.
 _MULTIPLIED_XH_SUFFIX_RE = re.compile(
     r"(?:di|tri|tetra?|penta?|hexa?|hepta?|octa?|nona?|deca?)"
     r"(?:ol|thiol|selenol|tellurol)(?![a-z])"
@@ -798,16 +798,16 @@ def _slot_precedes_substituent_locant(skel: str, off: int) -> bool:
     DETACHABLE substituent prefix (the slot before ``-2-phenyl`` in
     ``...-2-phenyl-1-benzofuran``, or the front of ``3-phenylpropanoic acid``)?
 
-     (the Blue Book): the nuclide symbols, "preceded by any necessary
+    (the Blue Book): the nuclide symbols, "preceded by any necessary
     locant(s)", go "before the part of the compound that is isotopically
     substituted". A substituent prefix's attachment locant belongs to the parent it
     locates, not to the prefix, so a descriptor for the prefix's own atoms follows
-    that locant: '4-(2-14C)ethylbenzoic acid (PIN)' (:43818), '2-(13C)methyl-3-
-    methylpyridine (PIN)' (:43764), '1-(13C)methyl(2-13C)benzene (PIN)' (:43736);
+    that locant: '4-(2-14C)ethylbenzoic acid (PIN)', '2-(13C)methyl-3-
+    methylpyridine (PIN)', '1-(13C)methyl(2-13C)benzene (PIN)';
     and a descriptor for the parent's atoms goes before the parent stem, after the
-    prefixes: '1-phenyl(1,2-13C2)ethan-1-one (PIN)' (:43732). The slot before a
+    prefixes: '1-phenyl(1,2-13C2)ethan-1-one (PIN)'. The slot before a
     locant is right only when that locant belongs to the labelled part itself -- an
-    indicated hydrogen ('(15N)-1H-indole (PIN)',:43790), the heteroatom locants of
+    indicated hydrogen ('(15N)-1H-indole (PIN)'), the heteroatom locants of
     a replacement or Hantzsch-Widman parent ('...(2H2)-1,4-dioxane', the
     ``_INTERIOR_LOCANT_STEM_RE`` slot).
 
@@ -872,26 +872,26 @@ def _slot_precedes_substituent_locant(skel: str, off: int) -> bool:
 def _insertion_offsets(skel: str) -> List[int]:
     """Offsets in ``skel`` at which an isotopic descriptor may be inserted.
 
-    : the descriptor "is inserted before the part of the compound that is
-    isotopically substituted". The enumeration does not parse the skeleton's
+    the descriptor "is inserted before the part of the compound that is
+    isotopically substituted".  The enumeration does not parse the skeleton's
     grammar -- it offers every plausible offset and lets the OPSIN round-trip
     oracle pick the one that is right -- so the only thing that matters here is
     that no legal placement is left out of the candidate set.
 
-    Alphabetic starts cover a bare parent stem. They do NOT cover a parent
+    Alphabetic starts cover a bare parent stem.  They do NOT cover a parent
     carrying an indicated hydrogen: the slot before ``1H-pyrrole`` begins with a
     digit, so a labelled molecule that also has substituent prefixes had nowhere
     legal to put the descriptor and failed closed -- ``[2H]C1=C(N(C=C1)C)[N+](=O)[O-]``
     named nothing at all, though its unlabelled skeleton names fine.
 
-     prints the construction four times, every one a PIN
-    (``the Blue Book Blue Book``-``:43796``)::
+    prints the construction four times, every one a PIN
+    (the Blue Book-)::
 
         (15N)-1H-indole (PIN)
         2,3-dihydro(15N)-1H-indole (PIN)
         2,3-dihydro(2,3-2H2,15N)-1H-indole (PIN)
 
-    -- descriptor, then a hyphen, then the indicated-hydrogen prefix. So the
+    -- descriptor, then a hyphen, then the indicated-hydrogen prefix.  So the
     descriptor replaces the hyphen that introduces that prefix, and the offset to
     offer is the hyphen's own index: ``1-methyl-2-nitro`` + ``(3-2H1)`` +
     ``-1H-pyrrole``.
@@ -949,7 +949,7 @@ def _p4542_p4543_key(groups) -> tuple:
     chosen so as to give lowest locants to the modified atoms or groups considered together as a set in
     increasing numerical order. If a choice still remains, the lower locant is given to the nuclide of
     higher atomic number. In the case of different nuclides of the same element, the lower locant is
-    assigned to the nuclide of higher mass number" (the same in,:44172, and,:21516).
+    assigned to the nuclide of higher mass number" (the same in, and).
 
     The first sentence is the set of the cited locants, which the callers compare; this is the rest: for each
     atom taken in the order of its locant, ``(-Z, -mass)``, and the smallest key is the preferred numbering,
@@ -985,7 +985,7 @@ def _bracket_depth(skel: str, off: int) -> int:
 def _is_heteroatom_suffix_slot(skel: str, off: int) -> bool:
     """True when ``off`` is the slot immediately before a hyphen-introduced
     heteroatom SUFFIX (the ``ol`` of ``cyclopentan-1-ol``), i.e. the place a
-    locant-free O/N descriptor belongs /. Narrow: the
+    locant-free O/N descriptor belongs (/). Narrow: the
     suffix must be hyphen-introduced (``methanol``/``phenol``/``hexanoic acid``
     are excluded, their stem does not follow a ``-``) and the stem must end at a
     token boundary (the ``ol`` inside ``indole`` is excluded).
@@ -1002,8 +1002,8 @@ def _is_heteroatom_suffix_slot(skel: str, off: int) -> bool:
     The locant-free ``-XH`` chalcogen suffix of a name that cites no locant
     (``ethan|ol``, ``methane|thiol``) also follows a letter: it is recognised by
     ``_STEM_ADJACENT_CHALCOGEN_OL_RE`` ('ethan(2H)ol (PIN)', the Blue Book;
-    'methan(2H,18O)ol (PIN)',:43840). A retained one-word name (``phenol``)
-    offers no such slot: its descriptor goes before the name,:43824;
+    'methan(2H,18O)ol (PIN)'). A retained one-word name (``phenol``)
+    offers no such slot: its descriptor goes before the name (
     ``_RETAINED_ONE_WORD_OL_NAMES``)."""
     if off <= 0:
         return False
@@ -1016,7 +1016,7 @@ def _is_heteroatom_suffix_slot(skel: str, off: int) -> bool:
 
 
 #: A name part opening with a skeletal replacement ('a') prefix or a
-#: Hantzsch-Widman stem (the (c) set of ``naming_utils``).
+#: Hantzsch-Widman stem (the set of ``naming_utils``).
 from ..assembly.naming_utils import _REPLACEMENT_FRONT_RE as _REPLACEMENT_PART_RE  # noqa: E402
 
 
@@ -1037,7 +1037,7 @@ def _replacement_locant_follows(rest: str) -> bool:
 
 def _placement_quality(skel: str, off: int, locant_free: bool = False,
                        oxoacid_centre: bool = False) -> int:
-    """ placement rank for an isotope descriptor spliced at ``off``:
+    """placement rank for an isotope descriptor spliced at ``off``:
     ``-1`` when the descriptor is a locant-free label sitting directly before the
     heteroatom SUFFIX it modifies (``cyclopentan-1-(18O)ol``); ``0`` when it sits
     directly before the AFFIX / parent name it modifies (an alphabetic character,
@@ -1056,10 +1056,10 @@ def _placement_quality(skel: str, off: int, locant_free: bool = False,
     skeletal-replacement locant, ``_front_hyphen_candidate``, is scored 0
     explicitly by its caller -- it is the parent-scope placement.)
 
-    The ``-1`` suffix-adjacent rank is the / fix: a heteroatom
+    The ``-1`` suffix-adjacent rank is the /fix: a heteroatom
     named by a suffix is "not normally denoted by a locant", so its (locant-free)
     descriptor is spliced immediately before the suffix -- ``(1²H₁)ethan-1-(²H)ol
-    (PIN)`` ``the Blue Book Blue Book`` -- rather than floated to the front
+    (PIN)`` the Blue Book -- rather than floated to the front
     of the parent. That slot is ALREADY offered by the alphabetic-start rule (the
     suffix begins with a letter), so both ``…-1-(18O)ol`` and the front-detached
     ``(18O)…-1-ol`` round-trip; the front splice used to win only because it has the
@@ -1075,9 +1075,9 @@ def _placement_quality(skel: str, off: int, locant_free: bool = False,
     # A replacement ('a') prefix or Hantzsch-Widman stem carries its heteroatom
     # locants as part of its own name ('2-azatricyclo[...]', '1,4-dioxane',
     # '1-oxaethan-1-yl'): the descriptor goes before that locant set, hyphen-joined
-    #, the Blue Book, "when the name, or a part of a name, includes
+    # (the Blue Book, "when the name, or a part of a name, includes
     # a preceding locant, a hyphen is inserted"; the slot of '(15N)-1H-indole
-    # (PIN)',:43790). Splicing it between the locants and the prefix
+    # (PIN)'). Splicing it between the locants and the prefix
     # ('2-(2H8)azatricyclo') detaches the locants from what they locate.
     # (Not at the hyphen after a stereodescriptor block, which stays:
     # '(2R,4S)-(2-2H)-3-oxatricyclo[...]'.)
@@ -1090,7 +1090,7 @@ def _placement_quality(skel: str, off: int, locant_free: bool = False,
     rest = skel[off:]
     if rest[:1].isupper() and _LEADING_LOCANT_SET_RE.match(rest):
         # An italic element locant ('N-methyl', 'N,N-dimethyl', 'S-methyl') is a
-        # locant, not the affix: the descriptor follows it,
+        # locant, not the affix: the descriptor follows it
         # (the Blue Book, nuclide symbols "preceded by any necessary
         # locant(s)"): 'N-(2H3)methylbenzamide', not '(2H3)N-methylbenzamide'.
         return 1
@@ -1119,7 +1119,7 @@ def _element_scope(mol: Chem.Mol, start: int, el: str) -> set:
     one named unit (one substituent or one parent). Two boundaries stop the run:
 
       * a heteroatom -- so the O-methyl of ``methyl acetate`` scopes to its lone
-        carbon (``(13C)methyl``,, and an ester's alkyl stays clear of
+        carbon (``(13C)methyl``), and an ester's alkyl stays clear of
         the acyl (``(1-14C)ethyl propanoate``);
       * an EXOCYCLIC bond onto a ring (a substituent-attachment bond) -- so the
         ``aminomethyl`` CH2 of ``1-[amino(14C)methyl]cyclopentan-1-ol`` scopes to
@@ -1177,7 +1177,7 @@ def _single_label_is_immaterial(original: Chem.Mol, mass: int, el: str,
     The stripped-parent orbit test alone omits ``(1-2H1)`` from
     ``(2R)-(1-2H1)propan-2-ol``, because C1 and C3 (the two methyls) are one
     orbit in achiral propan-2-ol. But labelling ONE of them makes C2 a
-    stereocentre "possibility of isomers": the C1 and C3 labellings
+    stereocentre ("possibility of isomers": the C1 and C3 labellings
     are enantiomers), so the locant must be cited. That induced desymmetrisation
     is invisible to ``FindPotentialStereo`` on the stripped parent, so it is
     caught here by actually moving the label. Cheap: reached only in the rare
@@ -1219,8 +1219,8 @@ def _single_label_is_immaterial(original: Chem.Mol, mass: int, el: str,
 
 def _split_yields_distinct_isomer(original: Chem.Mol, mass: int, el: str,
                                   carrier: int, orbit: set) -> bool:
-    """ ("Locants are not omitted when there is a possibility of
-    isomers", ``the Blue Book Blue Book``): True iff SPLITTING a
+    """("Locants are not omitted when there is a possibility of
+    isomers", the Blue Book): True iff SPLITTING a
     count>=2 nuclide group that all sits on ONE carrier across its symmetric
     orbit -- moving one nuclide to a symmetric partner (1,1 -> 1,2) -- yields
     an isotopomer with a DISTINCT isotope-aware ``InChIKey`` from the
@@ -1238,7 +1238,7 @@ def _split_yields_distinct_isomer(original: Chem.Mol, mass: int, el: str,
 
     A count-1 group cannot be split (there is nothing to move partially), so this
     returns False for it and the caller's whole-move test governs the single-label
-    case. Heavy nuclides (13C, 18O,...) hold one atom per position, so their
+    case. Heavy nuclides (13C, 18O, ...) hold one atom per position, so their
     carrier count is 1 and this is likewise a no-op for them. RDKit only (no OPSIN).
     """
     try:
@@ -1278,7 +1278,7 @@ def _split_yields_distinct_isomer(original: Chem.Mol, mass: int, el: str,
 def _placement_unambiguous(original: Chem.Mol,
                            complete_sub_omission: bool = False,
                            slot: Optional[Tuple[str, int]] = None) -> bool:
-    """: may the isotope descriptor's position-locant(s) be OMITTED?
+    """may the isotope descriptor's position-locant(s) be OMITTED?
 
     ``slot`` is the skeleton name and the offset where the descriptor would stand. When the
     unit it modifies, a substituent group between enclosing marks, cites a locant in its
@@ -1290,7 +1290,7 @@ def _placement_unambiguous(original: Chem.Mol,
     complete-substitution omission (``(2H3)acetonitrile``). It is True ONLY on the
     single-descriptor whole-molecule enumeration; the multi-position path leaves it
     False, because a name carrying several isotope descriptors must cite ALL locants
-    once ANY is required whole-molecule: the per-D-glycine alpha keeps
+    once ANY is required (whole-molecule: the per-D-glycine alpha keeps
     ``(2,2-2H2)``), and the masked mol it evaluates cannot see the other descriptors.
 
     This is a FORMAL rule, not the structural-ambiguity test the prior version
@@ -1301,33 +1301,33 @@ def _placement_unambiguous(original: Chem.Mol,
     hydride, not one of a symmetric set. That over-omission dropped the locant on
     the whole Sub-pattern-A class (``…(2-2H1)ethane``, ``2-methoxy(3,4,5,6-3H4)phenol``).
 
-    Per " Omission of locants" (``the Blue Book Blue Book``),
+    Per "Omission of locants" (the Blue Book),
     evaluated per nuclide group within the group's NAMED-UNIT scope
     (:func:`_element_scope` -- "a unit of structure as defined by its
-    appropriate enclosing marks"); the deny default is (``:44202``
+    appropriate enclosing marks"); the deny default is (
     "Locants are not omitted when there is a possibility of isomers"):
 
-      * ** clause 1** (``:44182`` "locants are omitted if no locants are
+      * clause 1** ("locants are omitted if no locants are
         necessary in unmodified names"): a single label on a symmetric multi-atom
         orbit whose placement is immaterial (:func:`_single_label_is_immaterial`)
         -- any choice gives one molecule, so no locant is necessary
         (``(2H1)benzene``, ``(2H1)methane``); a label that instead DESYMMETRISES
         the orbit (``(2R)-(1-2H1)propan-2-ol``) keeps its locant.
-      * **** (``:44190`` "only one atom of a given element"): the scope
+      * ("only one atom of a given element"): the scope
         holds exactly one atom of the carrier's element (``(15N)…indole``,
         ``(13C)methyl acetate``, the ``(81Br)`` of a bromo group).
-      * **** (``:44196`` "all positions... completely isotopically
+      * ("all positions ... completely isotopically
         substituted or modified in the same way"): the labelled carriers are one
         complete canonical-rank orbit (size >= 2) of the stripped parent, entirely
         labelled (``(2H6)benzene``, the ``(2H3)methoxy`` methyl).
 
     Returns True (omit) iff EVERY nuclide group qualifies; otherwise the whole
-    descriptor keeps its locants deny-by-default). Symmetry is read from
+    descriptor keeps its locants (deny-by-default). Symmetry is read from
     the STRIPPED parent (a labelled and an unlabelled equivalent atom share a
     rank); ``AddHs`` normalises H so a partly-labelled methyl's carrier is a
     genuine orbit member, and preserves ``original``'s heavy-atom indices so the
     labels read straight off ``original`` map into the ranked mol. The OPSIN
-    round-trip in:func:`_find_best_placement` remains the 0-wrong gate; this
+    round-trip in :func:`_find_best_placement` remains the 0-wrong gate; this
     predicate only decides omit-vs-cite.
     """
     # Labelled atoms of ``original`` grouped by (mass, element).
@@ -1389,9 +1389,9 @@ def _placement_unambiguous(original: Chem.Mol,
         labelled_ranks = {ranks[c] for c in carriers}
         if len(host_ranks) > 1 and host_ranks != labelled_ranks:
             return False                          # possibility of isomers -> cite
-        if len(scope) == 1:                       #: sole atom in scope
+        if len(scope) == 1:                       # sole atom in scope
             continue
-        # (the Blue Book "all positions... completely isotopically
+        # (the Blue Book "all positions ... completely isotopically
         # substituted"): a SINGLE labelled-H carrier whose EVERY hydrogen is the
         # nuclide, and which is the sole hydrogen-bearing atom of its element in
         # the scope, is a position completely substituted -- the count fills the
@@ -1416,7 +1416,7 @@ def _placement_unambiguous(original: Chem.Mol,
                 for nb in orig_h.GetAtomWithIdx(carrier).GetNeighbors()
                 if nb.GetSymbol() == "H")
             # An implied group's O-H / N-H ('(2H3)acetic acid', '(2H3)acetamide') is a second host
-            # of the count: / (the Blue Book,:43828), then cites the locants.
+            # of the count: /(the Blue Book), then cites the locants.
             from .isotope_licence import implied_group_hydrogens
             if (scope_h_carbons == {carrier} and carrier_h_all_labelled
                     and not (slot is not None and implied_group_hydrogens(
@@ -1452,12 +1452,12 @@ def _placement_unambiguous(original: Chem.Mol,
 
 
 def _element_singleton_in(mol: Chem.Mol, el: str) -> bool:
-    """ (``the Blue Book Blue Book``, heading "Locants are
+    """(the Blue Book, heading "Locants are
     omitted when there is only one atom of a given element"): True iff element
     ``el`` occurs EXACTLY ONCE in ``mol`` — the whole-parent scope of a front
     descriptor. With only one atom of the element the nuclide can go nowhere else,
     so its locant is omitted even inside a COMBINED descriptor whose other groups
-    cite locants (verbatim PIN ``(2,4-2H2,15N)pyridine``, ``:44194``: the sole ring
+    cite locants (verbatim PIN ``(2,4-2H2,15N)pyridine``,: the sole ring
     N drops its locant while the two D keep ``2,4-``).
 
     Read per nuclide GROUP by the mixed-descriptor builder; a group whose element
@@ -1476,7 +1476,7 @@ def _element_singleton_in(mol: Chem.Mol, el: str) -> bool:
 #: ``3-`` of ``3-oxatricyclo…`` or ``1-`` of ``1-azabicyclo…``, optionally behind
 #: leading stereo / configuration prefixes (``(2R,4S)-``, ``rel-``, ``rac-``). The
 #: isotope descriptor for the WHOLE parent goes at the front, hyphen-joined to that
-#: locant: "inserted before the part … isotopically substituted") --
+#: locant ("inserted before the part … isotopically substituted") --
 #: ``(2R,4S)-(2-2H1)-3-oxatricyclo…``, NOT the mid-parent ``…-3-(2-2H1)oxa…`` a
 #: pure alpha-offset splice yields. The ``\dH`` indicated-H opening is EXCLUDED --
 #: ``_INDICATED_H_PREFIX_RE`` already reuses that hyphen.
@@ -1565,7 +1565,7 @@ _PARENT_NUMBERS_ITS_NITROGENS_RE = re.compile(
 
 
 def _parent_numbers_its_nitrogens(skeleton: Optional[str]) -> bool:
-    """: does the skeleton's parent cite more than one nitrogen of its own
+    """does the skeleton's parent cite more than one nitrogen of its own
     characteristic groups (so each needs its numbered ``N1`` / ``N2`` locant)?
 
     ``None`` (no skeleton known) keeps the old answer, True, for a caller that
@@ -1589,7 +1589,7 @@ def _letter_locant_candidates(original: Chem.Mol, label_map: Dict[int, int],
     so a spurious offer (a D on a nitrogen the parent does NOT letter-locant) is
     discarded, never shipped.
 
-     (``the Blue Book Blue Book``, "Italicized nuclide symbols and/or
+    (the Blue Book, "Italicized nuclide symbols and/or
     italic capital letters are used to distinguish between different nuclides of the
     same element"): the two oxygens of a carboxylic acid -- the carbonyl ``=O`` and
     the hydroxyl ``-OH`` -- are the same element in one suffix, so an ``18O`` on the
@@ -1605,13 +1605,13 @@ def _letter_locant_candidates(original: Chem.Mol, label_map: Dict[int, int],
     ``4-methyl-2-propyl(O-18O)pentanoic acid``) by the enumeration's insertion
     offsets. (Isotope path only; no non-isotope name is reached here.)
 
-     / (Task 7b): when the parent carries MORE THAN ONE atom of
+    / (Task 7b): when the parent carries MORE THAN ONE atom of
     that element, the bare letter locant ``N`` is ambiguous (the diamine
     ``propane-1,2-diamine`` has two nitrogens) and the SPECIFIC numbered locant the
     parent assigns must be cited -- ``N1`` for the D on the nitrogen borne by C1,
     exactly as the non-isotope substituent path spells ``N1-methylpropane-1,2-
-    diamine``: a numeral distinguishes among several like heteroatoms;
-    a single one keeps the bare italic letter,. The OPSIN round-trip
+    diamine`` (a numeral distinguishes among several like heteroatoms;
+    a single one keeps the bare italic letter). The OPSIN round-trip
     gate is BLIND to ``N`` vs ``N1`` (both denote the same nuclide position, so both
     reproduce the structure), so the numeral is NOT resolved by the gate but chosen
     BY CONSTRUCTION here: for a multi-nitrogen parent we drop the bare ``N`` and
@@ -1634,8 +1634,8 @@ def _letter_locant_candidates(original: Chem.Mol, label_map: Dict[int, int],
     substituent made the lone amide nitrogen of an acetamide '(N1,2,2-2H3)
     acetamide'. (the Blue Book, "In a name consisting of one word,
     the isotopic descriptor is placed before the name, with an appropriate
-    locant") writes that nitrogen '(N-2H1)acetamide (PIN)' (:43828), and
-    (:7739) numbers the nitrogens of di- and polyamines, -imines and -amides only.
+    locant") writes that nitrogen '(N-2H1)acetamide (PIN)', and
+    numbers the nitrogens of di- and polyamines, -imines and -amides only.
     So the numbered forms are offered only when the SKELETON's parent cites several
     nitrogens of its own groups (``_parent_numbers_its_nitrogens``); otherwise the
     bare ``N`` alone. And a RING nitrogen is a skeletal atom of the ring, located
@@ -1645,7 +1645,7 @@ def _letter_locant_candidates(original: Chem.Mol, label_map: Dict[int, int],
     """
     n_count = sum(1 for a in original.GetAtoms() if a.GetSymbol() == "N")
     numbered = n_count > 1 and _parent_numbers_its_nitrogens(skeleton)
-    # A bare letter only where ``rules.isotope_letters`` allows it,,: the
+    # A bare letter only where ``rules.isotope_letters`` allows it: the
     # atoms it could denote are one symmetry class (a possibility of isomers otherwise); else the numbered form.
     from .isotope_letters import acid_hydroxyl_takes_letter, bare_letter_allowed, geminal_nitrogen_letters
     from .isotope_letters import nitrogen_letter_offer
@@ -1661,7 +1661,7 @@ def _letter_locant_candidates(original: Chem.Mol, label_map: Dict[int, int],
         if (nbrs and nbrs[0].GetSymbol() == "N" and not nbrs[0].GetIsAromatic()
                 and not nbrs[0].IsInRing()):
             out.extend(nitrogen_letter_offer(skeleton, numbered, bare_n, n_pos, out))
-    out.extend(geminal_nitrogen_letters(skeleton, out))     # N, N' of a geminal parent,
+    out.extend(geminal_nitrogen_letters(skeleton, out))     # N, N' of a geminal parent
     # italic ``O`` locant: a labelled O on the HYDROXYL oxygen of a
     # carboxyl group (the single-bonded, degree-1 ``-OH``, NOT the ``=O``). It is
     # the same element as the carbonyl O in one suffix, so the bare descriptor is
@@ -1685,7 +1685,7 @@ def _letter_locant_candidates(original: Chem.Mol, label_map: Dict[int, int],
     # places the D on a CARBON, so the position is cited by the italic ``O`` letter locant (the Blue Book
     # ``(O-2H, 18O)acetic acid`` -- "the O is a locant"). OPSIN resolves a bare ``O`` to the LOWEST-locant
     # oxygen, so the round-trip gate cannot tell ``(O-2H)`` from ``(O1-2H)``: bare vs numbered is chosen
-    # BY CONSTRUCTION (``rules.isotope_letters``: the Blue Book, the Blue Book,
+    # BY CONSTRUCTION (``rules.isotope_letters``: the Blue Book
     # the Blue Book). The bare letter when the hydroxyl oxygens are one symmetry class, the other labels kept
     # (ethane-1,2-diol, a mono-ol, butanedioic acid); ``O1..O(n_pos)`` otherwise, ascending
     # (propane-1,2-diol, pentanedioic acid with a 13C in the chain), the numeral's VALUE RT-resolved
@@ -1738,10 +1738,10 @@ def _promote_isotope_to_parent_chain(
     skel: str, keys, original: Chem.Mol, n_pos: int,
     current_best: str, stereo_blind: bool = False,
 ) -> Optional[str]:
-    """ criterion (k) (``the Blue Book Blue Book``, heading
-    " The senior ring, ring system, or principal chain that has one or
+    """criterion (k) (the Blue Book, heading
+    "The senior ring, ring system, or principal chain that has one or
     more isotopically modified atoms [criterion (k) in ]"; the decisive
-    sentence ``:21477``): "The senior parent structure contains the
+    sentence): "The senior parent structure contains the
     greater number of isotopically modified atoms or groups."
 
     The skeleton is named from the isotope-STRIPPED molecule, so chain selection
@@ -1785,7 +1785,7 @@ def _promote_isotope_to_parent_chain(
         return None
     parent_off = pre + m.end()
     # Re-place the SAME nuclide at the parent-stem slot, exactly as
-    # _find_best_placement builds a descriptor lowest-locant-first: the
+    # _find_best_placement builds a descriptor (lowest-locant-first: the
     # locant-free form first, then integer locants ascending). Every candidate is
     # OPSIN-RT gated, so only a symmetry-equivalent (criterion-k tie) parent atom
     # can win; anything else fails closed.
@@ -1798,8 +1798,8 @@ def _promote_isotope_to_parent_chain(
         for desc in variants:
             candidate = skel[:parent_off] + desc + skel[parent_off:]
             if _isotope_round_trips(candidate, original, stereo_blind=stereo_blind):
-                #: only OMIT the locant when the position is genuinely
-                # unambiguous (or the unit is completely labelled,;
+                # only OMIT the locant when the position is genuinely
+                # unambiguous (or the unit is completely labelled);
                 # otherwise fall through to the explicit-locant form.
                 if (locant is None and not _placement_unambiguous(original, True)
                         and not _unit_completely_labelled(
@@ -1816,13 +1816,13 @@ def _promote_isotope_to_parent_chain(
 
 
 def _nitrogen_hydrogen_needs_locant(original: Chem.Mol, skel: str, off: int) -> bool:
-    """ (the Blue Book, "Locants are not omitted when there is a
+    """(the Blue Book, "Locants are not omitted when there is a
     possibility of isomers") for a hydrogen nuclide on a NITROGEN of the parent: a
     locant-free descriptor at the parent level (enclosing-mark depth 0) is ambiguous
     when the parent unit of that nitrogen -- its ring system for a ring nitrogen,
     the nitrogen and the carbon chain or ring it is bonded to for an amine or amide
     nitrogen -- has another hydrogen-bearing position. '(N-2H1)acetamide (PIN)'
-    ,:43828), '(N-2H2)aniline (PIN)' (:43830); the ring nitrogen takes its
+    , '(N-2H2)aniline (PIN)'; the ring nitrogen takes its
     ring numeral ('(1-2H)piperidine'). OPSIN puts a locant-free D on an N-H by
     default, so the round trip cannot see the ambiguity.
 
@@ -1885,11 +1885,11 @@ def _locant_names_the_labelled_position(skel: str, off: int, locant, keys,
     """Does the shared locant of a hydrogen-isotope descriptor with count >= 2
     ('(1,1,1-2H3)') name the position that carries the labels?
 
-    A descriptor cites one locant per nuclide at that position,
+    A descriptor cites one locant per nuclide at that position (
     the Blue Book, "all locants are placed before the nuclide that is
     multiplied"), so the position must hold that many hydrogens. OPSIN 2.9.0 reads
     '(1,1,1-2H3)ethylbenzene' leniently as the CD3 compound although C1 of ethyl,
-    the atom with the free valence (1),:15813), bears two hydrogens only;
+    the atom with the free valence, bears two hydrogens only;
     the PIN is '(2,2,2-2H3)ethylbenzene'. Checked by reading the same slot with ONE
     nuclide at that locant: it must label an atom equivalent to the input's
     labelled carrier. True when the check does not apply or cannot be made."""
@@ -1941,7 +1941,7 @@ def _slot_opens_substituent_prefix(skel: str, off: int) -> bool:
     shared prefix vocabulary recognises and that is followed by more name
     ('(2H5)ethylbenzene', '2-(2H5)phenyl-1-benzofuran', '(2H5)ethyl acetate')?
     A component that only begins a stem ('oxo' in 'oxolane') is not a prefix, as
-    in:func:`_slot_precedes_substituent_locant`."""
+    in :func:`_slot_precedes_substituent_locant`."""
     if off < 0 or off >= len(skel):
         return False
     if _bracket_depth(skel, off) > 0:
@@ -2030,12 +2030,12 @@ def _complete_unit_spelling_unreadable(skel: str, off: int, keys,
 
 def _unit_completely_labelled(skel: str, off: int, keys,
                               original: Chem.Mol) -> bool:
-    """: does the unit that a locant-free descriptor spliced at
+    """does the unit that a locant-free descriptor spliced at
     ``off`` modifies hold no further position for any of its nuclides?
 
     "Locants are omitted in compounds or substituent groups in which all
     positions are completely isotopically substituted or modified in the same
-    way.", the Blue Book; '(2H6)benzene (PIN)',:44200.)
+    way." (the Blue Book; '(2H6)benzene (PIN)',.)
     :func:`_placement_unambiguous` reads symmetry classes of the graph, so a
     unit whose positions fall in SEVERAL classes and are all labelled
     ('(2H5)ethyl': CH2 and CH3) fails it although nothing is left to place.
@@ -2045,11 +2045,11 @@ def _unit_completely_labelled(skel: str, off: int, keys,
     '(2H5)') must not describe the input's constitution. When it does, the unit
     had a free position, the candidate fills it only partly, and a possibility
     of isomers remains ("Locants are not omitted when there is a possibility of
-    isomers",,:44202): the caller then cites the locants.
+    isomers"): the caller then cites the locants.
     '(2H5)ethylbenzene' passes (ethyl has five hydrogen atoms); a phenyl-d5 of
     '1,1'-biphenyl' or of 'benzyl' does not (ten and seven). A hydrogen on a
     chalcogen atom counts as a position, as in '(2-2H1)acetic acid (PIN)'
-    (:43804), so a fully labelled ethyl of ethanol keeps its locants.
+    , so a fully labelled ethyl of ethanol keeps its locants.
 
     The rule names two kinds of unit, "compounds or substituent groups": the
     whole compound, when every position of the nuclide's element in it is
@@ -2057,8 +2057,8 @@ def _unit_completely_labelled(skel: str, off: int, keys,
     descriptor opens a substituent prefix (:func:`_slot_opens_substituent_prefix`).
     The parent of a substituted compound is neither: a fully labelled acetamide
     parent keeps its locants, '2-(pyridin-4-yl)-N-phenyl(N,2,2-2H3)acetamide',
-    as the unmodified analogue cites 'N,2,2-trichloro' "as in
-    unmodified names";,:3007, omits locants only in compounds or
+    as the unmodified analogue cites 'N,2,2-trichloro' ("as in
+    unmodified names";, omits locants only in compounds or
     substituent groups that are completely substituted).
 
     A control parse of the candidate's own count, with its subscript shown,
@@ -2080,7 +2080,7 @@ def _is_held_locant_free(original: Chem.Mol, skel: str, off: int, candidate: str
     places on one of several hydrogens, or a single hydrogen nuclide that needs a locant here
     (``rules.isotope_licence``). It is kept below the preferred names, for want of a locanted one.
     Only for hydrogen: a heavy nuclide on equivalent atoms (the oxygens of a nitro
-    group, of a carboxylate) is one species whatever the position, the Blue Book),
+    group, of a carboxylate) is one species whatever the position (the Blue Book),
     and OPSIN warns there too."""
     return (_nitrogen_hydrogen_needs_locant(original, skel, off)
             or _hydrogen_needs_locant(original, skel, off)
@@ -2090,7 +2090,7 @@ def _is_held_locant_free(original: Chem.Mol, skel: str, off: int, candidate: str
 
 def _opsin_reads_ambiguously(name: str) -> bool:
     """Does OPSIN read ``name`` with the warning APPEARS_AMBIGUOUS? A locant-free descriptor
-    that OPSIN places on one of several atoms has not specified its position,
+    that OPSIN places on one of several atoms has not specified its position (
     the Blue Book), although its round trip can match. False when OPSIN cannot say."""
     from ..jvm_bridge import OpsinUnavailable, opsin_warnings
     try:
@@ -2133,7 +2133,7 @@ def _find_best_placement(
     masked ``original``) share ONE oracle-driven search, instead of two
     independently-maintained copies that could drift apart.
 
-    ``loc_rank`` is -1 when the winning descriptor needs NO locant
+    ``loc_rank`` is -1 when the winning descriptor needs NO locant (
     lowest-locant-first: the locant-free form is tried before any integer),
     else the locant that turned out to be required.
 
@@ -2145,9 +2145,9 @@ def _find_best_placement(
 
     ``multi_descriptor`` is True for the multi-attachment caller. There
     ``original`` is a masked copy carrying one group's labels only, so the
-     unit licence (:func:`_unit_completely_labelled`) cannot see the
+    unit licence (:func:`_unit_completely_labelled`) cannot see the
     other descriptors of the name, and a name with several descriptors cites
-    every locant once any is required, the Blue Book); the
+    every locant once any is required (the Blue Book); the
     licence is not consulted then.
     """
     offs, n_pos = search_space(skel, original, _insertion_offsets(skel), n_pos)
@@ -2201,7 +2201,7 @@ def _find_best_placement(
                     continue
                 candidate = skel[:off] + desc + skel[off:]
                 if _isotope_round_trips(candidate, original, stereo_blind=stereo_blind):
-                    #: a locant-free descriptor may only be OMITTED when
+                    # a locant-free descriptor may only be OMITTED when
                     # its position is genuinely unambiguous. A round-trip alone is
                     # not proof -- OPSIN's default placement can coincidentally match
                     # the true atom on an asymmetric parent. Verify uniqueness at this
@@ -2253,10 +2253,10 @@ def _find_best_placement(
                     # adjacent to the part it modifies, so it is quality 0.
                     won.append((p4542, locant, sub_rank, 0, fh[0], desc, fh[1]))
         if won:
-            #: the first locant-form that yields ANY round-tripper is
+            # the first locant-form that yields ANY round-tripper is
             # the lowest-locant form; do not consider higher-locant forms.
             break
-    from .isotope_letters import mixed_carboxyl_candidate    # '(O-2H,18O)acetic acid (PIN)',
+    from .isotope_letters import mixed_carboxyl_candidate    # '(O-2H,18O)acetic acid (PIN)'
     _mixed = mixed_carboxyl_candidate(skel, keys, original)
     if _mixed and _isotope_round_trips(_mixed, original, stereo_blind=stereo_blind):
         return _mixed, 0, _mixed[:_mixed.index(')') + 1], 'O'
@@ -2265,12 +2265,12 @@ def _find_best_placement(
         won, below_pin = held, True
     if not won:
         return None, None, None, None
-    # Tie-break order: /.3 (w[0]) -> locant (w[1]) -> subscript form (w[2]) -> placement quality
+    # Tie-break order: (w[0]) -> locant (w[1]) -> subscript form (w[2]) -> placement quality
     # (w[3], adjacent-to-affix beats front-detached) -> locant of the modified group -> insertion offset.
     won.sort(key=functools.partial(placement_order, equivalent_site=nuclide_has_equivalent_site(original)))
     _, loc_rank, _sub_rank, _q, off, desc, candidate = won[0]
     # (the Blue Book "1,2-di[(13C)methyl]benzene"): a descriptor spliced INSIDE a substituent's own enclosing
-    # marks makes that substituent compound, so the marks step up  ->  -> { } ('1-(amino(14C)methyl)cyclopentan-
+    # marks makes that substituent compound, so the marks step up ( ) -> [ ] -> { }  ('1-(amino(14C)methyl)cyclopentan-
     # 1-ol' -> '1-[amino(14C)methyl]cyclopentan-1-ol'). Escalate for THIS
     # single-descriptor placement; the multi-attachment caller
     # (:func:`_decorate_multi_position`) discards this candidate and runs its own
@@ -2288,7 +2288,7 @@ def _find_best_placement(
     # the bare form (the front-hyphen candidates above already carry their '-').
     # The same holds inside a name: a descriptor spliced in front of a
     # substituent or parent part that opens with a locant ('[(2H11)-9,24-
-    # dioxahexacyclo[...]...-6-yl]'), (:43718, "when the name, or a
+    # dioxahexacyclo[...]...-6-yl]'), ("when the name, or a
     # part of a name, includes a preceding locant, a hyphen is inserted").
     _end = off + len(desc) if desc else -1
     if (desc and candidate[off:_end] == desc
@@ -2297,30 +2297,30 @@ def _find_best_placement(
         if _isotope_round_trips(hyphenated, original, stereo_blind=stereo_blind):
             candidate = hyphenated
     # Below the PIN: a locant-free form kept for want of a locanted one OPSIN reads; a letter locant repeated for one
-    # heteroatom ('(N,N-2H2)aniline', BB '(N-2H2)aniline (PIN)':43830, a form OPSIN 2.9.0 cannot parse).
+    # heteroatom ('(N,N-2H2)aniline', BB '(N-2H2)aniline (PIN)', a form OPSIN 2.9.0 cannot parse).
     # And a count subscript the preferred form omits ('ethan-1-(2H1)ol' where the
-    # Blue Book writes 'ethan(2H)ol (PIN)',, the Blue Book, and
-    # '(1-2H1)ethan-1-(2H)ol (PIN)' when a locant is required,:44214): the
+    # Blue Book writes 'ethan(2H)ol (PIN)', the Blue Book, and
+    # '(1-2H1)ethan-1-(2H)ol (PIN)' when a locant is required): the
     # always-show form is only the fallback for an omitted spelling OPSIN 2.9.0
     # cannot parse, so the name it builds is labelled below the PIN.
     # And a descriptor in front of a D/L configurational affix: "Stereochemical
     # affixes (for example D and L) are added according to the rules of special
-    # classes" and precede the descriptor, 'L-(4-13C,35S)methionine',
-    # the Blue Book-44128), a spelling OPSIN 2.9.0 does not read; the
+    # classes" and precede the descriptor, 'L-(4-13C,35S)methionine' (
+    # the Blue Book), a spelling OPSIN 2.9.0 does not read; the
     # readable '(3-13C)L-alanine' is kept below the PIN.
     # And a completely labelled substituent group whose locant-free spelling
-    #,:44196) OPSIN 2.9.0 misreads keeps its locants, below the PIN
+    # OPSIN 2.9.0 misreads keeps its locants, below the PIN
     # ('(1,1,2,2,3,3,3-2H7)propylbenzene').
     # And a nuclide on a chalcogen of a multiplied '-XH' suffix cited anywhere but
     # in front of that suffix's own part: the PIN splits the copies or cites the
-    # descriptor inside the multiplied suffix, the Blue Book;
-    # 'cyclohexane-1,1-di[(14C)carboxylic acid] (PIN)',:43774), neither of which
+    # descriptor inside the multiplied suffix (the Blue Book;
+    # 'cyclohexane-1,1-di[(14C)carboxylic acid] (PIN)'), neither of which
     # is built ('(18O)ethane-1,2-diol', PIN '2-hydroxyethan-1-(18O)ol').
     # And one letter locant cited both for a hydrogen nuclide and for a nuclide
     # of the element the letter names ('(O-2H,O-18O)phenol'): the Blue Book
     # gives that heteroatom nuclide no locant, '(O-2H,18O)acetic acid (PIN)'
-    #, the Blue Book) and '(18O-2H,18O)acetic acid (PIN)'
-    # (:43810): the search shares one locant across the descriptor (the first is built above, the second is not).
+    # (the Blue Book) and '(18O-2H,18O)acetic acid (PIN)'
+    #: the search shares one locant across the descriptor (the first is built above, the second is not).
     # And a nuclide of an oxoacid centre cited anywhere but before its suffix (``rules.isotope_oxoacid``).
     if (below_pin or _sub_rank == 1 or (desc and _unprinted_slot(skel, off))
             or (isinstance(loc_rank, str) and desc
@@ -2367,7 +2367,7 @@ def _descriptor_fragment(name: str, desc: str) -> str:
 def _mask_isotopes(mol: Chem.Mol, keep_indices) -> Chem.Mol:
     """A COPY of ``mol`` with every isotope label cleared except at
     ``keep_indices``. Used to test ONE attachment-group's placement in
-    isolation -- see:func:`_decorate_multi_position`.
+    isolation -- see :func:`_decorate_multi_position`.
 
     A cleared D/T is an EXPLICIT plain-1H atom (same reasoning as
     ``strip_isotopes``): left alone, its canonical SMILES prints a literal
@@ -2395,15 +2395,15 @@ def _partition_by_attachment(
 ) -> List[Dict[int, int]]:
     """Partition ``label_map`` into groups that share ONE skeleton attachment
     point, so each group's descriptor can be placed at its OWN insertion
-    offset independently: the descriptor is inserted "before the
+    offset independently (the descriptor is inserted "before the
     part of the compound that is isotopically substituted" -- different
     PARTS of the compound take different insertion points).
 
     An explicit-H label (D/T, ``strip_isotopes`` never removes them from
     ``label_map`` even though ``RemoveHs`` collapses the STRIPPED copy) is
     attached to exactly one heavy neighbour; every D/T sharing that neighbour
-    (the two D's of an NH2, the two of a CH2,...) is one group. A labelled
-    HEAVY atom (13C, 18F, 11C,...) is its own attachment point.
+    (the two D's of an NH2, the two of a CH2, ...) is one group. A labelled
+    HEAVY atom (13C, 18F, 11C, ...) is its own attachment point.
 
     A single-group molecule (everything shares one neighbour, or there is
     only one labelled atom) returns a length-1 list, so the existing
@@ -2426,7 +2426,7 @@ def _partition_by_attachment(
 
 def _enclosing_pairs(name: str) -> List[Tuple[int, int]]:
     """Every matched enclosing-mark pair ``(open_idx, close_idx)`` in ``name``,
-    across ````, ```` and ``{}`` alike (they interleave by nesting level, not
+    across ``()``, ``[]`` and ``{}`` alike (they interleave by nesting level, not
     by type). Unmatched marks are ignored -- a name string is always balanced by
     construction."""
     stack: List[int] = []
@@ -2444,9 +2444,9 @@ _BARE_HYDROGEN_NUCLIDE_RE = re.compile(r"[(,][23]H[,)]")
 
 
 def _escalate_marks_for_descriptor(name: str, desc_start: int) -> str:
-    """: an isotope descriptor spliced INSIDE a substituent's
+    """an isotope descriptor spliced INSIDE a substituent's
     existing enclosing marks makes that substituent compound, so its marks must
-    step up ```` -> ```` -> ``{}`` (the Blue Book ``1,2-di[(13C)methyl]benzene``).
+    step up ``()`` -> ``[]`` -> ``{}`` (the Blue Book ``1,2-di[(13C)methyl]benzene``).
 
     ``desc_start`` is where the descriptor's own ``(`` now sits in ``name``. The
     immediately-enclosing detachable pair (the one with the largest open index
@@ -2504,7 +2504,7 @@ def _parent_carries_positional_isotope(mol: Optional[Chem.Mol]) -> bool:
     and breaks its monosubstituted symmetry, exactly as a ¹³C on that carbon would;
     but a D on a substituent methyl (``[2H]C([2H])([2H])c1ccccc1`` -> ``(2H3)toluene``)
     leaves the ring symmetric and must NOT restore a ring locant. The ring-neighbour
-    test captures precisely that boundary (v52 a phase Task N2,."""
+    test captures precisely that boundary (v52 a phase Task N2)."""
     if mol is None:
         return False
     for a in mol.GetAtoms():
@@ -2523,10 +2523,10 @@ def _parent_carries_positional_isotope(mol: Optional[Chem.Mol]) -> bool:
 
 @contextlib.contextmanager
 def _isotope_locant_scopes(original: Chem.Mol):
-    """Enter ``forced_locant_scope``, every re-render), when the parent skeleton itself
-    carries a positional isotope ALSO ``isotope_parent_positional_scope``, the
+    """Enter ``forced_locant_scope`` (every re-render), when the parent skeleton itself
+    carries a positional isotope ALSO ``isotope_parent_positional_scope`` (the
     parent-own-locant licences), and when a retained two-carbon parent holds the label
-    ``isotope_retained_c2_unit_scope``,."""
+    ``isotope_retained_c2_unit_scope``."""
     from ..assembly.locant_omission import (
         forced_locant_scope, isotope_labelled_original_scope,
         isotope_parent_positional_scope, isotope_retained_c2_unit_scope)
@@ -2544,7 +2544,7 @@ def _forced_locant_skeleton(namer, stripped_smiles: Optional[str],
                             original: Chem.Mol, skeleton: str) -> str:
     """Re-render the isotope-STRIPPED skeleton with its -omitted
     substituent locants RESTORED, when (and only when) the parent skeleton itself
-    carries a positional isotope, "possibility of isomers"): a ring D /
+    carries a positional isotope ("possibility of isomers"): a ring D /
     ¹³C / ¹⁵N that breaks the monosubstituted parent's symmetry restores the
     substituent's own locant (``1-bromo(2,4-2H2)benzene``, not
     ``bromo(2,4-2H2)benzene``). Returns ``skeleton`` unchanged when the parent is
@@ -2569,7 +2569,7 @@ def _decorate_multi_position(
     merge_collisions: bool = False,
 ) -> Optional[str]:
     """Place ONE descriptor per attachment GROUP, each at its own insertion
-    offset + /.2/.3 -- different labelled parts of a
+    offset (+ -- different labelled parts of a
     compound each get their own descriptor scoped to that part, e.g. BB's own
     ``benzene(13C)carbonitrile`` / ``3-[ethyl(2-34S)trisulfanyl]propanoic
     acid`` pattern of several independently-scoped parenthetical descriptors
@@ -2580,7 +2580,7 @@ def _decorate_multi_position(
     atoms sitting at MORE than one structurally distinct position -- e.g.
     per-deuterated glycine has D on the amino N, the alpha C, and the
     carboxyl O, three unrelated "parts". Each group's own winning
-    ``(offset, descriptor)`` is found INDEPENDENTLY by:func:`_find_best_placement`
+    ``(offset, descriptor)`` is found INDEPENDENTLY by :func:`_find_best_placement`
     against an isotope-MASKED copy of ``original`` carrying ONLY that group's
     labels -- valid because OPSIN scopes each parenthesized descriptor to the
     substring it precedes, independent of any other descriptor elsewhere in
@@ -2613,7 +2613,7 @@ def _decorate_multi_position(
                  for (mass, el) in by_key),
                 key=lambda kv: (kv[0][1], kv[0][0]))
             masked = _mask_isotopes(original, group.keys())
-            # letter locants (italic ``O`` on a labelled hydroxyl/carboxyl oxygen, ``N`` on an
+            # letter locants (italic ``O`` on a labelled hydroxyl/carboxyl oxygen``N`` on an
             # amide/amine D) scoped to THIS group's own atoms, so a group whose only legal position is a
             # letter locant is placed -- an 18O on the carboxyl -OH beside a 34S inside a trisulfanyl
             # substituent (``3-[ethyl(1-34S)trisulfanyl](O-18O)propanoic acid``). Each group offers only the
@@ -2640,8 +2640,8 @@ def _decorate_multi_position(
         in the name they are cited first in alphabetical order and then by their
         mass number" -- one descriptor for that place, citing every labelled
         position of the part: the D of a CD2 (locant 2) and of the amide NH (locant
-        N) of one acetamide give '(N,2,2-2H3)acetamide',:43824, with its
-        PIN '(N-2H1)acetamide',:43828; locant order,:3195, "Italic
+        N) of one acetamide give '(N,2,2-2H3)acetamide' (with its
+        PIN '(N-2H1)acetamide'; locant order, "Italic
         capital and lower-case letter locants are lower than Greek letter locants,
         which, in turn, are lower than numerals"). The labels of one nuclide pool
         their locants (a scalar locant once per atom at it); different nuclides stay
@@ -2700,7 +2700,7 @@ def _decorate_multi_position(
             out = skel
             for off, ins in sorted(inserts, key=lambda p: -p[0]):
                 out = out[:off] + ins + out[off:]
-            #: step up the enclosing marks of any substituent that just
+            # step up the enclosing marks of any substituent that just
             # received a descriptor INSIDE its own marks (``(1-bromopropyl)`` +
             # ``(81Br)`` -> ``[1-(81Br)bromopropyl]``). The final start index of each
             # descriptor in ``out`` is its own offset plus the total length of every
@@ -2715,7 +2715,7 @@ def _decorate_multi_position(
                     from ..metrics.provenance import record_non_pin_fragment
                     record_non_pin_fragment(out)
                 # One merged descriptor for a completely labelled substituent group
-                # whose locant-free spelling, the Blue Book) OPSIN
+                # whose locant-free spelling (the Blue Book) OPSIN
                 # 2.9.0 misreads: the locanted name ships below the PIN
                 # ('(1,1,2,2,3,3,3-2H7)propylbenzene').
                 if len(placements) == 1:
@@ -2772,14 +2772,14 @@ def _decorate_distinct_multi_locant(
     skeleton: str, keys, original: Chem.Mol,
     label_map: Dict[int, int], n_pos: int,
 ) -> Optional[str]:
-    """ /: ONE nuclide labelled at MULTIPLE structurally
+    """/ ONE nuclide labelled at MULTIPLE structurally
     DISTINCT positions on ONE parent -> a single ascending multi-locant
     descriptor, e.g. D at cage/ring positions 1,3,7 -> ``(1,3,7-2H3)``.
 
     Neither existing path expresses this. ``_find_best_placement`` (the single
     combined enumeration) repeats ONE shared locant ``count`` times
     (``2,2,2-2H3`` -- three atoms all at position 2, via
-    :func:`format_isotope_descriptor`), and:func:`_decorate_multi_position`
+    :func:`format_isotope_descriptor`), and :func:`_decorate_multi_position`
     splits by distinct ATTACHMENT GROUP, not by distinct position within one
     parent. So a partially-labelled von Baeyer cage or a multiply-labelled ring
     (the residual isotope-abstain mass, measured 2026-09-08) fell through to
@@ -2857,10 +2857,10 @@ def _decorate_distinct_multi_locant(
     ri = original.GetRingInfo()
     if any(ri.NumAtomRings(a) >= 2 for a in range(original.GetNumAtoms())):
         loc_tokens += [f"{base}a" for base in range(1, n + 1)]
-    composites = {str(t): t for t in _phane_tokens(skeleton, original)}      #: the atoms of a phane amplificant
+    composites = {str(t): t for t in _phane_tokens(skeleton, original)}      # the atoms of a phane amplificant
     loc_tokens += list(composites)
     reach = LocantReach(skeleton, n, lambda locant: f"({locant}-{sym}1)")
-    #: a slot in front of a substituent prefix's attachment locant is not
+    # a slot in front of a substituent prefix's attachment locant is not
     # a place the Blue Book puts a descriptor (``_slot_precedes_substituent_
     # locant``), but OPSIN reads it back, and the first offset that round-trips
     # wins below. Try those slots last (stable), so the Blue Book slot -- after
@@ -2931,7 +2931,7 @@ def _decorate_distinct_multi_locant(
             candidate_sets.append(tuple(locs))
         # lowest-locant-first, unprimed before primed
         candidate_sets.sort(key=lambda s: [_locant_sort_key(t) for t in s])
-        # /: a descriptor spliced immediately before a locant
+        # / a descriptor spliced immediately before a locant
         # digit (a front skeletal locant '1,1'-biphenyl', or a bracketed/leading
         # indicated-H '1H-indol-...') is hyphen-separated from it:
         # '(2,4',5-2H3)-1,1'-biphenyl', '(15N)-1H-indole'. Try the hyphenated form
@@ -2948,7 +2948,7 @@ def _decorate_distinct_multi_locant(
                     if _isotope_round_trips(cand, original):
                         cand = _escalate_marks_for_descriptor(cand, off)
                         # A completely labelled substituent group cites no locants
-                        #, the Blue Book); when OPSIN 2.9.0 misreads
+                        # (the Blue Book); when OPSIN 2.9.0 misreads
                         # that spelling ('(2H7)propylbenzene' as the propan-2-yl
                         # isomer) the locanted name ships below the PIN.
                         if _complete_unit_spelling_unreadable(skeleton, off, keys,
@@ -2964,9 +2964,9 @@ def _decorate_distinct_multi_locant(
 
 
 def _locant_sort_key(tok: str) -> tuple:
-    """ (the Blue Book) locant order: 'Primed locants are placed
+    """(the Blue Book) locant order: 'Primed locants are placed
     immediately after the corresponding unprimed locants in a set arranged in
-    ascending order; locants consisting of a number and a lower-case letter...
+    ascending order; locants consisting of a number and a lower-case letter ...
     are placed immediately after the corresponding numeric locant'.
 
     So order by NUMERIC value first, then by (letter-suffix, prime-count) as a
@@ -2974,7 +2974,7 @@ def _locant_sort_key(tok: str) -> tuple:
     4' immediately after 4. Key = (base_number, has_letter, letter, nprime).
     ``"2"`` -> (2,0,'',0); ``"4'"`` -> (4,0,'',1); ``"3a"`` -> (3,1,'a',0);
     ``"4'a"`` -> (4,1,'a',1)."""
-    composite = composite_sort_key(tok)         #: a phane locant '1^4' is ordered by its primary locant
+    composite = composite_sort_key(tok)         # a phane locant '1^4' is ordered by its primary locant
     if composite is not None:
         return composite
     nprime = tok.count("'")
@@ -3027,7 +3027,7 @@ def _systematic_parent_fallback(
     Two modes, selected by whether the isotope-label context is supplied:
 
     * **Label-context mode** (``original`` and ``label_map`` given) — the
-       (the Blue Book) ring-carbon parent for a nuclide that sits on a
+      (the Blue Book) ring-carbon parent for a nuclide that sits on a
       position a RETAINED name does not number (see
       :func:`_ring_carbon_systematic_parent`). Consulted PRE-emptively by the
       decorator, because such a retained name (``benzonitrile``) still
@@ -3148,14 +3148,14 @@ def _aldehyde_carbon_for_label(
 def _ring_carbon_systematic_parent(
         original: Chem.Mol, label_map: Dict[int, int],
         retained_name: Optional[str], namer=None) -> Optional[str]:
-    """ (the Blue Book): the systematic ring-carbon parent spelling for a
+    """(the Blue Book): the systematic ring-carbon parent spelling for a
     nuclide that sits on a position a RETAINED name does not number.
 
-    Verbatim, under the heading " Location of nuclides on positions not
-    normally denoted by locants": "**** When the nuclide is located at
+    Verbatim, under the heading "Location of nuclides on positions not
+    normally denoted by locants": "When the nuclide is located at
     a position in a retained name that is not numbered a systematic name that
     identifies separately the relevant atom is used for the IUPAC preferred
-    name." The BB PIN examples (the Blue Book-44259) are ``benzene(13C)carbonitrile``
+    name." The BB PIN examples (the Blue Book) are ``benzene(13C)carbonitrile``
     (not ``(cyano-13C)benzonitrile``), ``benzene(13C)carboxylic acid`` and
     ``[phenyl(13C)methyl]hydrazine``.
 
@@ -3189,7 +3189,7 @@ def _ring_carbon_systematic_parent(
         # ANY of the three gets no locant and yields an unlocanted,
         # BB-illegitimate ``(13C)benzaldehyde`` that nonetheless round-trips.
         # Switch to the systematic ring-carbon parent ``benzenecarbaldehyde``
-        #, the Blue Book), which numbers that carbon, so the descriptor
+        # (the Blue Book), which numbers that carbon, so the descriptor
         # lands before the suffix -> ``benzene(13C)carbaldehyde``. Checked before
         # the ``C``-only guard below because the labelled atom may be the -CHO
         # oxygen (``(18O)``) or its D/T. RT-gated at the call site, fired ONLY
@@ -3278,7 +3278,7 @@ def _scoped_parent(original: Chem.Mol, retained_name: Optional[str], namer) -> O
 _MULT_TO_COUNT = {"di": 2, "tri": 3, "tetra": 4, "penta": 5, "hexa": 6}
 _COUNT_TO_MULT = {v: k for k, v in _MULT_TO_COUNT.items()}
 
-#: A repeated IDENTICAL letter locant (``N``, ``O``,...) followed by one of
+#: A repeated IDENTICAL letter locant (``N``, ``O``, ...) followed by one of
 #: the simple multiplier stems, e.g. the ``N,N,N-tri`` of
 #: ``N,N,N-trimethylethanaminium``. Anchored to start-of-string or a
 #: preceding hyphen so it cannot match mid-word.
@@ -3289,17 +3289,17 @@ _LETTER_MULT_RE = re.compile(
 
 def _decorate_letter_multiplier(skeleton, keys, original, stripped,
                                 stereo_blind: bool = False) -> Optional[str]:
-    """ de-multiplication for a REPEATED-LETTER-LOCANT substituent
+    """de-multiplication for a REPEATED-LETTER-LOCANT substituent
     cluster (e.g. ``N,N,N-trimethyl``), found ANYWHERE in the skeleton -- not
     only a leading multiplier at the very front of the whole name (that
-    narrower shape, with a NUMERIC locant list, is:func:`_decorate_demultiplied`).
+    narrower shape, with a NUMERIC locant list, is :func:`_decorate_demultiplied`).
 
-    A letter locant (``N``, ``O``,...) cites several substituents on the
+    A letter locant (``N``, ``O``, ...) cites several substituents on the
     SAME heteroatom; unlike a numeric gem-locant pair there is no alternative
     numbered position to disambiguate, so the copies are chemically
     INTERCHANGEABLE before labelling -- splitting off any ONE of them for the
     label yields the unique labelled structure, and no permutation search
-    (unlike:func:`_decorate_demultiplied`'s distinct-numeric-position search)
+    (unlike :func:`_decorate_demultiplied`'s distinct-numeric-position search)
     is needed.
 
     Scoped to a single labelled copy of a single nuclide (the verified
@@ -3348,7 +3348,7 @@ def _decorate_letter_multiplier(skeleton, keys, original, stripped,
             # preferred alphabetically to the unmodified substituent").
             candidate = (f"{prefix}{letter}-{desc}{base}"
                          f"{('-' + bare_seg[:-1]) if bare_seg else ''}{tail}")
-            # ``stereo_blind`` caller): compare CONSTITUTION only so the
+            # ``stereo_blind`` (caller): compare CONSTITUTION only so the
             # stereodescriptor-less split reproduces the connectivity; the caller
             # re-gates the stereodescriptor-prefixed candidate full-InChIKey. The
             # intermediate ``unlabelled_split`` probe stays FULL (it locates the
@@ -3365,16 +3365,16 @@ def _decorate_demultiplied(skeleton, keys, original, stripped,
     Split a leading-locant simple multiplier (e.g. ``1,2-dimethoxyethane``) and
     scope a DISTINCT nuclide descriptor to each labeled copy, leaving at most one
     copy bare. Handles both:
-      * single-group — one labeled copy among bare copies
-                         +, e.g. 1-(13C1)methoxy-2-methoxyethane)
-      * mixed — DISTINCT nuclides on DISTINCT copies, where — because the
+      * single-group  — one labeled copy among bare copies
+                        (+ e.g. 1-(13C1)methoxy-2-methoxyethane)
+      * mixed         — DISTINCT nuclides on DISTINCT copies, where — because the
                         parent is symmetric — BOTH numbering directions round-trip
-                        and /.4.3 must choose (e.g.
+                        and must choose (e.g.
                         1-(18O1)methoxy-2-(13C1)methoxyethane: 18O Z=8 > 13C Z=6).
 
     Every candidate is OPSIN-RT gated with isotopes retained; among the
     round-trippers, (lowest locants to the modified copies) then
-    /.4.3 (higher atomic number then higher mass number at the lower
+    (higher atomic number then higher mass number at the lower
     locant) selects deterministically. The single-combined-descriptor enumeration
     in decorate_isotopic_name CANNOT place distinct nuclides on distinct copies,
     and would exhaust its JVM-per-candidate search fruitlessly on a de-mult
@@ -3463,7 +3463,7 @@ def _decorate_demultiplied(skeleton, keys, original, stripped,
                 # (the Blue Book): "The isotopically modified
                 # substituent is preferred alphabetically to the unmodified
                 # substituent": the labelled copies are cited first ('N-[7-(131I)
-                # iodo-6-iodo-9H-fluoren-2-yl]acetamide (PIN)',:43762).
+                # iodo-6-iodo-9H-fluoren-2-yl]acetamide (PIN)').
                 lab_segs, bare_segs = [], []
                 for L in locs:
                     if L in loc_to_label:
@@ -3474,7 +3474,7 @@ def _decorate_demultiplied(skeleton, keys, original, stripped,
                     else:
                         bare_segs.append(f"{L}-{base}")
                 cand = "-".join(lab_segs + bare_segs) + parent
-                # ``stereo_blind`` caller): compare CONSTITUTION only so a
+                # ``stereo_blind`` (caller): compare CONSTITUTION only so a
                 # de-multiplied constitution that lacks the stereodescriptor still
                 # passes; the caller re-gates the stereo-prefixed candidate on the
                 # full InChIKey. The ``bare`` vs ``stripped`` probe above stays FULL
@@ -3487,7 +3487,7 @@ def _decorate_demultiplied(skeleton, keys, original, stripped,
                     winners.append((p4541, _p4542_p4543_key(groups), k, cand))
     if not winners:
         return None
-    # (lowest locants to modified copies) then /.4.3; the
+    # (lowest locants to modified copies) then the
     # trailing candidate STRING term (w[3]) makes the winner fully deterministic
     # regardless of assignment-iteration order -- it is load-bearing, not a
     # decorative tiebreak. Do not drop it.
@@ -3496,24 +3496,24 @@ def _decorate_demultiplied(skeleton, keys, original, stripped,
 
 
 #: The multiplied first word of a functional-class name ('dimethyl sulfate', 'triethyl phosphate',
-#:: a multiplier, a simple alkyl or aryl word, then the next word.
+#:): a multiplier, a simple alkyl or aryl word, then the next word.
 _FC_MULTIPLIED_WORD_RE = re.compile(r"^(?P<mult>di|tri)(?P<unit>[a-z]+yl) (?P<rest>[a-z(].*)$")
 _FC_MULTIPLIER = {1: "", 2: "di", 3: "tri"}
 
 
 def _decorate_functional_class_multiplier(skeleton, keys, original) -> Optional[str]:
-    """ on the multiplied first word of a functional-class name: one copy labelled.
+    """on the multiplied first word of a functional-class name: one copy labelled.
 
     'Different isotopic modifications on otherwise identical substituents' (the Blue Book):
     "When two substituent groups are isotopically modified in different ways so that they cannot be
     combined together using multiplicative terms such as 'di-', 'bis-', etc., they are cited
     separately. The isotopically modified substituent is preferred alphabetically to the unmodified
-    substituent" (:43758). The de-multiplication paths above split a locanted multiplier that opens a
+    substituent". The de-multiplication paths above split a locanted multiplier that opens a
     substitutive name ('1,2-dimethoxyethane'); the words of a functional-class name carry no locants,
     so 'dimethyl sulfate' with one CH2D group had no place for its label. The labelled copy is cited
     first and the bare copies keep their multiplier: '(2H1)methyl methyl sulfate'. Only a methyl copy
     takes a descriptor without a locant (one carbon); every candidate is OPSIN-read-back gated. Called
-    from:func:`_decorate_reduced_multiplier`, whose reduction this is for a word that cites no locants."""
+    from :func:`_decorate_reduced_multiplier`, whose reduction this is for a word that cites no locants."""
     m = _FC_MULTIPLIED_WORD_RE.match(skeleton)
     if not m:
         return None
@@ -3533,8 +3533,8 @@ def _decorate_functional_class_multiplier(skeleton, keys, original) -> Optional[
 
 def _decorate_reduced_multiplier(skeleton, keys, original, stripped,
                                  stereo_blind: bool = False) -> Optional[str]:
-    """ de-multiplication that RE-COLLECTS the unlabelled copies under a
-    REDUCED multiplier — the "different name shape":func:`_decorate_demultiplied`
+    """de-multiplication that RE-COLLECTS the unlabelled copies under a
+    REDUCED multiplier — the "different name shape" :func:`_decorate_demultiplied`
     declines by design.
 
     :func:`_decorate_demultiplied` splits a leading-locant simple multiplier
@@ -3544,7 +3544,7 @@ def _decorate_reduced_multiplier(skeleton, keys, original, stripped,
     benzene``.
 
     Numbering — "Priority between isotopically substituted and unmodified
-    atoms or groups" (``the Blue Book Blue Book``): "the starting point and
+    atoms or groups" (the Blue Book): "the starting point and
     the direction of numbering of the analogous isotopically substituted compound
     are chosen so as to give lowest locants to the modified atoms or groups
     considered together in one series in increasing numerical order." Verbatim
@@ -3552,21 +3552,21 @@ def _decorate_reduced_multiplier(skeleton, keys, original, stripped,
     round-trip oracle accepts, the LABELLED copy takes the LOWEST locant of the
     parent's fixed locant set — NOT the highest. On a NON-symmetric parent only the
     physically-correct assignment round-trips, so 's fixed numbering
-    (``:44149``, "Numbering... is not changed from that of... the unmodified
+    ("Numbering ... is not changed from that of ... the unmodified
     compound") is honoured automatically.
 
-    Citation order — (``:43758``): "The isotopically modified
+    Citation order —: "The isotopically modified
     substituent is preferred alphabetically to the unmodified substituent", so the
     labelled segment is cited first whatever its locant ('N-[7-(131I)iodo-6-iodo-
-    9H-fluoren-2-yl]acetamide (PIN)', ``:43762``).
+    9H-fluoren-2-yl]acetamide (PIN)').
 
     Scope (bounded, PIN-safe, isotope-path only): ONE labelled copy of ONE nuclide
     with TWO OR MORE bare copies. Every candidate is OPSIN-RT gated (0-wrong);
     anything outside this scope, or that does not round-trip, fails closed to None
     (→ the row keeps abstaining, never a wrong or non-PIN name). Repeated locants
     (gem copies a locant-keyed split cannot distinguish) also fail closed. The
-    0-bare / 1-bare shapes belong to:func:`_decorate_demultiplied` and the
-    all-labelled uniform shape to:func:`_decorate_uniform_multiplier`; both run
+    0-bare / 1-bare shapes belong to :func:`_decorate_demultiplied` and the
+    all-labelled uniform shape to :func:`_decorate_uniform_multiplier`; both run
     ahead of this so their behaviour is unchanged.
     """
     import re
@@ -3619,7 +3619,7 @@ def _decorate_reduced_multiplier(skeleton, keys, original, stripped,
         bare_seg = f"{render_locants(bare_locs)}-{_RED[len(bare_locs)]}{base}"
         # (the Blue Book): "The isotopically modified substituent
         # is preferred alphabetically to the unmodified substituent", whatever the
-        # locants ('N-[7-(131I)iodo-6-iodo-9H-fluoren-2-yl]acetamide (PIN)',:43762).
+        # locants ('N-[7-(131I)iodo-6-iodo-9H-fluoren-2-yl]acetamide (PIN)').
         return f"{lab_seg}-{bare_seg}{parent}"
 
     # Enumerate the labelled copy over the parent's fixed locant set; RT-gate each;
@@ -3650,8 +3650,8 @@ _MULT_GROUP_RE = re.compile(
 
 
 def _group_locant_key(tok: str) -> tuple:
-    """ (the Blue Book) order of the locants of one group: "Italic
-    capital and lower-case letter locants are lower than... numerals"; primes
+    """(the Blue Book) order of the locants of one group: "Italic
+    capital and lower-case letter locants are lower than ... numerals"; primes
     follow the unprimed locant."""
     primes = tok.count("'")
     core = tok.replace("'", "")
@@ -3664,15 +3664,15 @@ def _group_locant_key(tok: str) -> tuple:
 
 def _decorate_one_labelled_copy(skeleton, keys, original, stripped,
                                 stereo_blind: bool = False) -> Optional[str]:
-    """: a multiplied prefix group ONE of whose copies carries every
+    """a multiplied prefix group ONE of whose copies carries every
     label is cited as two groups, the labelled copy first.
 
     "When two substituent groups are isotopically modified in different ways so
     that they cannot be combined together using multiplicative terms such as
     'di-', 'bis-', etc., they are cited separately. The isotopically modified
     substituent is preferred alphabetically to the unmodified substituent."
-    , the Blue Book; '2-(13C)methyl-3-methylpyridine (PIN)',
-    :43764; 'N-[7-(131I)iodo-6-iodo-9H-fluoren-2-yl]acetamide (PIN)',:43762.)
+    (the Blue Book; '2-(13C)methyl-3-methylpyridine (PIN)',
+    ; 'N-[7-(131I)iodo-6-iodo-9H-fluoren-2-yl]acetamide (PIN)',.)
 
     The splitters above take a group at the front of the name with numeral
     locants and one nuclide atom per copy. This one takes the group anywhere
@@ -3680,9 +3680,9 @@ def _decorate_one_labelled_copy(skeleton, keys, original, stripped,
     ('N2,N4-dimethyl', "N,N'-dimethyl", 'N,N-dimethyl') and any number of labels
     on the one copy ('(2H5)phenyl', '(2H3)methyl'). The copy's descriptor carries
     no locant, which is licensed only when the copy is completely labelled
-    ,:func:`_unit_completely_labelled`); otherwise it declines. The
+    (:func:`_unit_completely_labelled`); otherwise it declines. The
     other copies keep a reduced multiplier. Among the numberings OPSIN reads back,
-    the labelled copy takes the lowest locant,:44172). Every candidate
+    the labelled copy takes the lowest locant. Every candidate
     is OPSIN-RT gated against the input (0-wrong); nothing that does not read back
     is returned."""
     from ..assembly.naming_utils import _SIMPLE_PREFIX_VOCABULARY
@@ -3726,7 +3726,7 @@ def _decorate_one_labelled_copy(skeleton, keys, original, stripped,
     return winners[0][1]
 
 
-#: Bounds of the per-unit search of:func:`_decorate_uniform_multiplier`, like the
+#: Bounds of the per-unit search of :func:`_decorate_uniform_multiplier`, like the
 #: ``_MULTI_LOCANT`` caps above: the highest unit locant tried, the number of locant
 #: specifications tried per (multiplier, substituent word) slot, and the OPSIN parses
 #: one call may spend in all. Beyond a bound the call fails closed (None).
@@ -3765,7 +3765,7 @@ def _escalate_for_unit_descriptor(name: str, desc_start: int, desc: str) -> str:
 
 def _unit_locant_choices(el: str, u: int, k_max: int):
     """The locant specifications of ONE nuclide's ``u`` labels per unit, in the order
-     prefers (no locant, then the lowest locants): None; one position shared
+    prefers (no locant, then the lowest locants): None; one position shared
     by all ``u`` (the repeated locant of '(2,2,2-2H3)') for a hydrogen nuclide or a
     single label; and ``u`` distinct positions ('(1,2-13C2)', '(2,4-2H2)')."""
     from itertools import combinations
@@ -3853,7 +3853,7 @@ def _decorate_uniform_multiplier_ex(skeleton, keys, original, stripped,
             _multiplied_unit_slots(skeleton)):
         # UNIFORM scope: every nuclide's labels split evenly over the copies. A
         # single labelled copy among bare ones, or an uneven split, is another shape
-        # (_decorate_demultiplied / _decorate_reduced_multiplier, and
+        # (_decorate_demultiplied / _decorate_reduced_multiplier) and
         # would not read back as this name.
         if not keys or any(count % copies for _k, count, _m in keys):
             continue
@@ -3865,7 +3865,7 @@ def _decorate_uniform_multiplier_ex(skeleton, keys, original, stripped,
 
         def build(desc: str, off: int, _head=head, _base=base, _tail=tail) -> str:
             # The substituent is enclosed in plain parentheses first and the marks are
-            # stepped up from its own nesting, the Blue Book: the
+            # stepped up from its own nesting (the Blue Book: the
             # descriptor's parentheses count), the primitive every descriptor
             # placement uses.
             name = f"{_head}({_base[:off]}{desc}{_base[off:]}){_tail}"
@@ -3873,9 +3873,9 @@ def _decorate_uniform_multiplier_ex(skeleton, keys, original, stripped,
                 name, len(_head) + 1 + off, desc)
 
         def licenses_omission(i: int, combo, off: int) -> bool:
-            """ / for the locant-free descriptor of nuclide
+            """/ for the locant-free descriptor of nuclide
             ``i`` of the candidate ``combo``: the unit holds no further position for
-            it. Asked of OPSIN as:func:`_unit_completely_labelled` does: the unit with
+            it. Asked of OPSIN as :func:`_unit_completely_labelled` does: the unit with
             ONE more nuclide of that kind must not read as the input's constitution
             (OPSIN refuses '(14C2)methyl' and '(2H4)methyl', not '(14C2)ethyl' or
             '(14C2)hexadecanoyloxy'), and the control with its own count must."""
@@ -3941,7 +3941,7 @@ def _decorate_uniform_multiplier_ex(skeleton, keys, original, stripped,
 
 def _decorate_uniform_multiplier(skeleton, keys, original, stripped,
                                  stereo_blind: bool = False) -> Optional[str]:
-    """ + + -- a UNIFORM multiplied substituent: every
+    """+ + -- a UNIFORM multiplied substituent: every
     copy of a multiplied substituent carries the SAME isotope descriptor, cited once
     inside the multiplier's marks.
 
@@ -3961,12 +3961,12 @@ def _decorate_uniform_multiplier(skeleton, keys, original, stripped,
       included ('dimethyl sulfate', 'diethyl oxalate');
     * each nuclide's labels must split evenly over the copies; the per-unit count is
       ``count / copies`` and the descriptor is that of ONE copy (the search over the
-      locants of the unit's own numbering::func:`_unit_locant_choices`);
+      locants of the unit's own numbering: :func:`_unit_locant_choices`);
     * the locant is omitted only under ("only one atom of a given element")
-      or ("all positions... completely isotopically substituted"), i.e.
+      or ("all positions ... completely isotopically substituted"), i.e.
       where the unit holds no further position for the nuclide
       (``licenses_omission``), and never because OPSIN's default placement happens to
-      match,:44202, "Locants are not omitted when there is a possibility
+      match ("Locants are not omitted when there is a possibility
       of isomers"): '1,2-di[(1-13C)ethyl]benzene', not '1,2-di[(13C)ethyl]benzene';
     * the marks step up from the descriptor's own parentheses by the shared
       ``_escalate_marks_for_descriptor``, with a stand-in descriptor so that a
@@ -3975,7 +3975,7 @@ def _decorate_uniform_multiplier(skeleton, keys, original, stripped,
     Every candidate is OPSIN-RT gated against the full original (isotopes retained),
     so a wrong split, an uneven labelling or a wrong unit fails closed. The search is
     bounded by ``_UNIT_LOCANT_SWEEP_CAP``, ``_UNIT_LOCANT_COMBO_CAP`` and
-    ``_UNIT_PARSE_BUDGET``. ``stereo_blind`` caller): constitution-only gate;
+    ``_UNIT_PARSE_BUDGET``. ``stereo_blind`` (caller): constitution-only gate;
     the caller re-gates the stereo-prefixed candidate on the full InChIKey.
     """
     return _decorate_uniform_multiplier_ex(
@@ -3988,11 +3988,11 @@ _MIXED_LOCANT_COMBO_CAP = 256  # bound on the per-group locant-spec product; fai
 def _decorate_mixed_locant(skeleton: str, keys, original: Chem.Mol,
                            n_pos: int, stripped_smiles: str,
                            namer) -> Optional[str]:
-    """ / mixed descriptor: a multi-nuclide label whose
+    """/ mixed descriptor: a multi-nuclide label whose
     groups take DIFFERENT locant policies. Two shapes neither prior path builds:
 
       * ``C[13CH2][15NH2]`` -> ``(1-13C,15N)`` — ¹³C ambiguous among the two
-        carbons (cites), ¹⁵N the sole nitrogen, omits);
+        carbons (cites), ¹⁵N the sole nitrogen (omits);
       * ``[2H]c1cc[15n]c([2H])c1`` -> ``(2,4-2H2,15N)pyridine`` — the two D sit at
         DISTINCT ring positions 2 and 4, so the H group needs the multi-locant
         token ``2,4-2H2`` (which ``_find_best_placement`` cannot build — it shares
@@ -4000,8 +4000,8 @@ def _decorate_mixed_locant(skeleton: str, keys, original: Chem.Mol,
 
     Per nuclide GROUP the locant policy is decided by the omission
     predicate (:func:`_element_singleton_in`, heading "Locants are omitted when
-    there is only one atom of a given element", ``the Blue Book``; verbatim PIN
-    ``(2,4-2H2,15N)pyridine`` ``:44194``): a group whose element occurs once in the
+    there is only one atom of a given element", the Blue Book; verbatim PIN
+    ``(2,4-2H2,15N)pyridine``): a group whose element occurs once in the
     parent omits its locant even inside a combined descriptor whose other groups
     cite. Every non-singleton group CITES; its locant(s) are found by the OPSIN
     round-trip oracle — a single locant for count 1, and a candidate SET of
@@ -4012,8 +4012,8 @@ def _decorate_mixed_locant(skeleton: str, keys, original: Chem.Mol,
 
     Every candidate stays OPSIN-RT gated (0-wrong). Candidate locant SETS are
     tried lowest-first and, within the first set that round-trips, the
-     adjacent-to-affix placement is preferred over a front-detached one
-    (:func:`_placement_quality`), exactly as:func:`_find_best_placement`.
+    adjacent-to-affix placement is preferred over a front-detached one
+    (:func:`_placement_quality`), exactly as :func:`_find_best_placement`.
     Bounded / fail-closed on a large product.
 
     Isolated fallback: only reached from the ``best is None`` cascade AFTER the
@@ -4033,14 +4033,14 @@ def _decorate_mixed_locant(skeleton: str, keys, original: Chem.Mol,
     if skel_forced and "unknown" not in skel_forced.lower():
         skeleton = skel_forced
 
-    # Per-group candidate locant-specs. A spec is None omit) or a tuple
+    # Per-group candidate locant-specs. A spec is None (omit) or a tuple
     # of ``count`` locants (ascending); a count-1 cite group is a 1-tuple.
     n = min(n_pos, _MULTI_LOCANT_SWEEP_CAP)
     positions = list(range(1, n + 1))
     per_group_specs = []
     for (mass, el), count, _maxpos in keys:
         if _element_singleton_in(original, el):
-            per_group_specs.append([None])              #: omit locant
+            per_group_specs.append([None])              # omit locant
         elif count == 1:
             per_group_specs.append([(L,) for L in positions])
         else:
@@ -4070,7 +4070,7 @@ def _decorate_mixed_locant(skeleton: str, keys, original: Chem.Mol,
     def _combo_cited(combo):
         return sorted(L for spec in combo if spec is not None for L in spec)
 
-    #: try candidate locant SETS lowest-first; the first set that yields ANY round-tripper is the
+    # try candidate locant SETS lowest-first; the first set that yields ANY round-tripper is the
     # answer, and within it the best-placement (lowest placement_quality, then lowest offset) candidate is
     # emitted. The combinations that cite the same set of locants are the equivalent numberings of
     # criterion (i): all of them are tried, and the one that gives the lower locant to the nuclide of higher
@@ -4119,16 +4119,16 @@ def _decorate_mixed_locant(skeleton: str, keys, original: Chem.Mol,
 #
 # It was built and wired here, and it REGRESSED a correct name, so it is recorded rather
 # than kept. It asked "can this nuclide multiset be placed on the skeleton in more than
-# one non-isomorphic way?" and forced a locant when so. That ignores ****
-# (``:44182``, verbatim): the descriptor is inserted *"before the part of the compound
+# one non-isomorphic way?" and forced a locant when so. That ignores
+# (verbatim): the descriptor is inserted *"before the part of the compound
 # that is isotopically substituted"* -- so the descriptor's POSITION carries its scope,
 # and ambiguity has to be judged inside that scope, not over the whole molecule.
 #
 # The witness that refuted it: ``[13CH3]OC(C)=O`` -> ``(13C1)methyl acetate``. Methyl
 # acetate has three distinct carbons, so a whole-molecule test says "ambiguous" and forces
 # ``(1-13C1)methyl acetate``. But the descriptor sits before ``methyl``, whose scope is a
-# single carbon, so the name is already unique. ``:7492`` settles it:
-# ``1,2-di[(13C)methyl]benzene (PIN. `` -- descriptor inside the brackets,
+# single carbon, so the name is already unique. settles it:
+# ``1,2-di[(13C)methyl]benzene (PIN. )`` -- descriptor inside the brackets,
 # scoped to ``methyl``, no locant on the label.
 #
 # Judging scope correctly needs awareness of the name's grammar, which this module does
@@ -4150,24 +4150,24 @@ def _decorate_mixed_locant(skeleton: str, keys, original: Chem.Mol,
 #: (PIN)`` with ``(α,2-13C2)-toluene`` shown only as the GENERAL-nomenclature form.
 #: This gate is consulted ONLY by the isotope decorator (a label is always present),
 #: so the non-isotope namer that emits plain ``toluene`` is untouched.
-#: The xylenes are the same case, the Blue Book "xylene (1,2-, 1,3-, and
+#: The xylenes are the same case (the Blue Book "xylene (1,2-, 1,3-, and
 #: 1,4-isomers, PINs) (no substitution)"): their methyl positions are not numbered, so the systematic
-#: spelling is the PIN spelling of a labelled xylene ('1,2-di[(13C)methyl]benzene (PIN)',:43734) and is not
+#: spelling is the PIN spelling of a labelled xylene ('1,2-di[(13C)methyl]benzene (PIN)') and is not
 #: recorded as a non-PIN fragment of the uniform-multiplier pass (``drop_retained``).
 _ISOTOPE_NONSUBSTITUTABLE_RETAINED = frozenset({
     "toluene", "1,2-xylene", "1,3-xylene", "1,4-xylene"})
 
 
 def _decorate_isotope_stereo(*args) -> Optional[str]:
-    """: the descriptors of an isotope-INDUCED stereocentre for one skeleton spelling
+    """the descriptors of an isotope-INDUCED stereocentre for one skeleton spelling
     (``rules.isotope_induced.decorate_isotope_stereo``)."""
     from .isotope_induced import decorate_isotope_stereo
     return decorate_isotope_stereo(*args)
 
 
 def decorate_isotopic_name(smiles: str, style: str, namer) -> Optional[str]:
-    """Fail-closed isotopic-substitution PIN +: strip the isotopes (none: None), name the skeleton
-    (locanted parents), accept the first candidate descriptor (lowest locants first, whose OPSIN round-trip
+    """Fail-closed isotopic-substitution PIN (+): strip the isotopes (none: None), name the skeleton
+    (locanted parents), accept the first candidate descriptor (lowest locants first) whose OPSIN round-trip
     reproduces the input, else None. A labelled mixture at best-effort is named part by part first
     (``rules.isotope_components.parts_first``).
 
@@ -4196,8 +4196,8 @@ def decorate_isotopic_name(smiles: str, style: str, namer) -> Optional[str]:
         return found
 
     # A phane skeleton name carries the descriptor where the phane producers cite it (a substituted cyclophane:
-    # '1^2-(2H3)methyl-1,4(1,4)-dibenzenacyclohexaphane', (1)), so the decorator runs as the namer runs
-    # first; a skeleton whose phane name takes no descriptor (a linear phane, (2)) gives None there, and
+    # '1^2-(2H3)methyl-1,4(1,4)-dibenzenacyclohexaphane'), so the decorator runs as the namer runs
+    # first; a skeleton whose phane name takes no descriptor (a linear phane) gives None there, and
     # the passes run again with the phane names withheld: the name of the skeleton that a descriptor can enter.
     name = _passes()
     if name is None:
@@ -4226,20 +4226,20 @@ def _decorate_labelled(smiles, style, namer, original, stripped, label_map,
     """The strategies of the decorator on ``original``: the name the first one that reads back builds.
     ``finish`` completes that name inside the ambient scopes (None declines it); ``composer`` False leaves
     out the scope composer."""
-    # (``:44180``). Everything below names the isotope-STRIPPED molecule, so no structural test further down
-    # can see that a label exists -- measured: at the substituent licences every ``GetIsotope`` in scope reads 0
+    #. Everything below names the isotope-STRIPPED molecule, so no structural test further down
+    # can see that a label exists -- measured: at the substituent licences every ``GetIsotope()`` in scope reads 0
     # even for a 13C input. Declare it ambiently instead, UNCONDITIONALLY, so a licence about to empty a scope of all its
     # locants can decline. This is deliberately weaker than ``forced_locant_scope`` (entered further down only once a
-    # locant is known to be REQUIRED): the weaker flag must not gag the omissions that stay correct under,
+    # locant is known to be REQUIRED): the weaker flag must not gag the omissions that stay correct under
     # i.e. ``(13C1)benzenehexol`` and ``(2H6)benzene``.
     #
-    # (``:44190``, "Locants are omitted when there is only one atom of a
+    # ("Locants are omitted when there is only one atom of a
     # given element"): when EVERY labelled nuclide is the only atom of its element in
     # the molecule, the descriptor can never "require a locant to specify its
     # position", so the second sentence of never applies and the skeleton
     # keeps the omissions of its unmodified name -- ``(13C)methyltrisulfane``, not
     # ``1-(13C)methyltrisulfane`` (the lone carbon is the methyl; the trisulfane's
-    # ``1-`` is omitted in the unmodified PIN,. No ambient declaration then.
+    # ``1-`` is omitted in the unmodified PIN). No ambient declaration then.
     from ..assembly.locant_omission import isotopic_naming_scope, isotopic_skeleton_scope
     _label_elements = {original.GetAtomWithIdx(i).GetSymbol() for i in label_map}
     from .isotope_hydro_locants import scope_reason
@@ -4289,17 +4289,17 @@ def _decorate_labelled(smiles, style, namer, original, stripped, label_map,
                 result = compose_last_resort(sink, original, label_map)
             if result is None and sink:
                 # every strategy on the retained spellings declined: name the skeleton again with the systematic
-                # spelling where a retained name does not number a label, ``rules.isotope_unnumbered``)
+                # spelling where a retained name does not number a label (``rules.isotope_unnumbered``)
                 from .isotope_unnumbered import decorate_with_systematic_unnumbered_parents
                 result = decorate_with_systematic_unnumbered_parents(
                     smiles, style, namer, original, stripped, label_map, sink,
                     composer and getattr(namer, "_general_fallback_unverified", False))
             if result is None and sink and composer and getattr(namer, "_general_fallback_unverified", False):
-                # carboxy groups labelled in different ways: one suffix, the rest prefixes,
+                # carboxy groups labelled in different ways: one suffix, the rest prefixes (
                 # ``rules.isotope_suffix_split``); best-effort tier only, below the PIN
                 from .isotope_suffix_split import decorate_with_one_suffix
                 result = decorate_with_one_suffix(namer, original, sink.get("skeleton"))
-            from .isotope_suffix_split import mark_label_on_one_of_multiplied_groups   #, label only
+            from .isotope_suffix_split import mark_label_on_one_of_multiplied_groups   # label only
             mark_label_on_one_of_multiplied_groups(result, original, sink.get("skeleton"))
             if result is not None and finish is not None:
                 result = finish(result)
@@ -4309,8 +4309,8 @@ def _decorate_labelled(smiles, style, namer, original, stripped, label_map,
             # A fused mancude parent names no ene locants, so for the drawing whose lower-locant name reads back
             # as its bond-shift isomer the name has a higher locant ('(3-2H)pentalene' against '(1-2H)'), and the
             # PIN of that drawing carries a Delta descriptor, "Localized double bonds"
-            # (the Blue Book,:14597 "this differentiation is indicated by the use of the Greek letter
-            # Delta"; '1,6-dimethyl-Delta1(10a)-heptalene (PIN)':14601), which OPSIN 2.9.0 cannot read. The name
+            # (the Blue Book, "this differentiation is indicated by the use of the Greek letter
+            # Delta"; '1,6-dimethyl-Delta1(10a)-heptalene (PIN)'), which OPSIN 2.9.0 cannot read. The name
             # is kept and labelled below the PIN.
             from ..metrics.provenance import record_non_pin_fragment
             record_non_pin_fragment(result)
@@ -4327,7 +4327,7 @@ def _has_fused_localized_alternation(mol: Chem.Mol) -> bool:
     that carries a ring double bond RDKit does not perceive as aromatic: a mancude
     fused parent named by fusion nomenclature, which cites no ene locants
     (pentalene, heptalene, s-indacene). A monocycle cites its ene locants
-    ('cycloocta-1,3,5,7-tetraene', and is not such a system."""
+    ('cycloocta-1,3,5,7-tetraene') and is not such a system."""
     try:
         ri = mol.GetRingInfo()
         rings = [set(r) for r in ri.BondRings()]
@@ -4366,11 +4366,11 @@ def _decorate_with_identical_prefixes_apart(smiles, style, namer, original, stri
     """The decoration of a skeleton named with its identical prefixes of different
     atoms cited apart, when the grouped skeleton could not carry the labels.
 
-     'Different isotopic modifications on otherwise identical
+    'Different isotopic modifications on otherwise identical
     substituents' (the Blue Book): "When two substituent groups are
     isotopically modified in different ways so that they cannot be combined
     together using multiplicative terms such as 'di-', 'bis-', etc., they are cited
-    separately" (:43758). The skeleton is named without its labels, so an
+    separately". The skeleton is named without its labels, so an
     N-substituent and a ring prefix of one name form one group ('N,N,6-triphenyl-
     ...-9H-carbazol-3-amine'), and a label on one member ('6-(2H5)phenyl') has no
     place in it. Inside ``identical_prefixes_cited_apart`` the producers cite each
@@ -4399,7 +4399,7 @@ def _decorate_with_identical_prefixes_apart(smiles, style, namer, original, stri
 
 
 #: The skeleton namings of one decorator call that were begun again under a fresh hang budget (a
-#: list holding the count, set by:func:`decorate_isotopic_name`; None outside a decorator call).
+#: list holding the count, set by :func:`decorate_isotopic_name`; None outside a decorator call).
 _SKELETON_NAMINGS: "contextvars.ContextVar[Optional[list]]" = contextvars.ContextVar(
     "isotope_skeleton_namings", default=None)
 _SKELETON_NAMING_CAP = 5
@@ -4411,7 +4411,7 @@ def _name_skeleton(naming, smiles: str) -> str:
 
     The decorator names the isotope-stripped molecule several times (the PIN and the
     systematic spelling, a forced-locant re-render, the spelling with identical prefixes
-    cited apart), all inside the one ``name`` budget of the labelled molecule; a parent that
+    cited apart), all inside the one ``name()`` budget of the labelled molecule; a parent that
     spends half the ceiling in one naming left the next naming no room, and the
     ``PerfBudgetExceeded`` of the second ended the molecule before a placement was tried. A
     naming that runs out is begun again with a fresh ceiling
@@ -4442,9 +4442,9 @@ def _flagged_systematic_namer(namer):
     """A fresh ``style="systematic"`` engine that INHERITS the caller's best-effort
     flags.
 
-     (p4-trace): the isotope decorator named the isotope-STRIPPED skeleton with a
+    (p4-trace): the isotope decorator named the isotope-STRIPPED skeleton with a
     FLAG-LESS ``Orthonym(style="systematic")``. The default top-level style is
-    ``"pin"``, so the flag-carrying ``namer.name`` path below is bypassed and this
+    ``"pin"``, so the flag-carrying ``namer.name()`` path below is bypassed and this
     fresh engine ran WITHOUT the caller's ``general_fallback`` /
     ``general_fallback_unverified`` / ``allow_aromatic_general`` — so a skeleton the
     general engine could only name at the best-effort tier returned
@@ -4483,10 +4483,10 @@ def _is_xh_chalcogen(original: Chem.Mol, idx: int) -> bool:
 def _labels_only_on_xh_chalcogens(original: Chem.Mol, label_map) -> bool:
     """True when every labelled atom is the chalcogen of an ``-XH`` group
     (:func:`_is_xh_chalcogen`). Such a nuclide needs no locant when the unlabelled
-    name cites none (one such group,, the Blue Book "Locants are
+    name cites none (one such group, the Blue Book "Locants are
     omitted when there is only one atom of a given element"), so
-    (:44180) keeps the locant-free spelling: 'ethan(2H)ol (PIN) (as in ethanol)'
-    (:44184).
+    keeps the locant-free spelling: 'ethan(2H)ol (PIN) (as in ethanol)'
+    .
 
     At the default tier a hydrogen nuclide counts at the atom that bears it (the chalcogen
     of ``[2H]OCC``), which is how 'ethan(2H)ol' reaches its locant-free skeleton; a wider tier
@@ -4508,7 +4508,7 @@ def _is_same_parent_locanted(retained_skel: str, systematic_skel: str) -> bool:
     differing ONLY by locants (``ethanol`` / ``ethan-1-ol``), not a different
     parent word (``acetic acid`` / ``ethanoic acid``).
 
-     decides between a retained and a systematic parent by WHERE the
+    decides between a retained and a systematic parent by WHERE the
     nuclide sits, not by spelling: its converse keeps the retained PIN when the
     label is on a numbered position (``(2-2H1)acetic acid``, ``(2H3)acetonitrile``
     the Blue Book). But 's own example (the Blue Book) shows a retained *shorthand*
@@ -4528,12 +4528,12 @@ def _carry_skeleton_status(skeleton: str, decorated: str) -> None:
     """Pass the uncertified-PIN record of ``skeleton`` to ``decorated``, a name built on it
     by a descriptor that needs NO locant.
 
-     (the Blue Book, under ' Omission of locants':44178): "In
+    (the Blue Book, under 'Omission of locants'): "In
     preferred IUPAC names, locants are omitted if no locants are necessary in unmodified
     names. However, if isotopic modification requires a locant to specify its position,
     then all locants must be specified and none are omitted." So when the descriptor
     needs no locant, the locants of the PIN are those of the unmodified PIN
-    ('{[(2H1)methoxy(2H2)methyl]sulfanyl}methaneperoxol (PIN)',:44188), and the
+    ('{[(2H1)methoxy(2H2)methyl]sulfanyl}methaneperoxol (PIN)'), and the
     decorated name is the PIN only if ``skeleton`` is. A skeleton recorded by
     ``record_uncertified_pin_name`` (a dichalcogane with one kind of substituent on
     unequal bonding numbers cited with its locants, named here under the isotopic scope)
@@ -4541,23 +4541,23 @@ def _carry_skeleton_status(skeleton: str, decorated: str) -> None:
     contains the recorded '1,2-dimethyl-1λ6,2λ4-disulfane-1,1,2-trione', so without this
     it was labelled pin_verified. A descriptor that needs a locant does not pass the
     record on: every locant is then cited ('1-(13C)methyl-2-methyl-...', two different
-    substituents,:43758), the form the record was about."""
+    substituents), the form the record was about."""
     from ..metrics.provenance import record_derived_uncertified_pin_name
     record_derived_uncertified_pin_name(skeleton, decorated)
 
 
 def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
                                   label_map, sink=None) -> Optional[str]:
-    """Body of:func:`decorate_isotopic_name`, run inside the ambient isotopic scope."""
+    """Body of :func:`decorate_isotopic_name`, run inside the ambient isotopic scope."""
     stripped_smiles = Chem.MolToSmiles(stripped)
     from ..errors import is_failure_name
-    # ── Skeleton selection and its converse) ─────────────────────────
+    # ── Skeleton selection (and its converse) ─────────────────────────
     # The descriptor is spliced into a SKELETON named from the isotope-STRIPPED mol.
     # Which spelling is PREFERRED is a question: a retained name is
     # abandoned for a systematic one ONLY when the nuclide sits on a position the
     # retained name does not number. Its CONVERSE -- the label IS on a numbered
     # position -- keeps the retained PIN (``(2H3)acetonitrile (PIN)`` the Blue Book;
-    # ``(2-2H1)acetic acid`` by /. So the retained/PIN spelling
+    # ``(2-2H1)acetic acid`` by /). So the retained/PIN spelling
     # (``namer.name`` at the caller's style, e.g. ``acetic acid``) is tried FIRST,
     # and the always-locanted SYSTEMATIC spelling (``ethanoic acid``) is the
     # guaranteed fallback with UNCHANGED behaviour when the retained parent places
@@ -4606,7 +4606,7 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
     # skeleton runs the unchanged systematic path. ``is_pin_pass`` gates the
     # re-render's parent-switch (see ``_place_on_skeleton``).
     #
-    # (the Blue Book, ``(2-13C)ethan-1-ol [not (2-13C)ethanol]``): when the
+    # (the Blue Book``(2-13C)ethan-1-ol [not (2-13C)ethanol]``): when the
     # retained/PIN spelling is the SAME PARENT as the systematic one and differs from
     # it ONLY by an elided locant (``ethanol`` vs ``ethan-1-ol``), an isotopic
     # modification withdraws that omission licence -- the locanted spelling is
@@ -4617,8 +4617,8 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
     # keeps its PIN pass. Every candidate stays OPSIN-RT gated (0-wrong).
     # The converse holds when the label needs NO locant: a nuclide on the chalcogen
     # of the one ``-XH`` group a locant-free suffix names ('ethan(2H)ol (PIN) (as in
-    # ethanol)', the Blue Book; 'methan(2H,18O)ol (PIN)',:43840) keeps the
-    # unlocanted spelling,:44180, "locants are omitted if no locants are
+    # ethanol)', the Blue Book; 'methan(2H,18O)ol (PIN)') keeps the
+    # unlocanted spelling ("locants are omitted if no locants are
     # necessary in unmodified names"): ``CC[18OH]`` -> ``ethan(18O)ol``. A label that
     # does need a locant on that spelling is re-rendered on the locanted parent by
     # ``_place_on_skeleton`` below (``loc_rank >= 1``).
@@ -4653,7 +4653,7 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
 
     n_pos = stripped.GetNumHeavyAtoms()
 
-    # Alphabetical by element then mass citation order).
+    # Alphabetical by element then mass (citation order).
     keys = sorted(
         (((mass, el), by_key[(mass, el)], maxpos_by_key[(mass, el)])
          for (mass, el) in by_key),
@@ -4661,7 +4661,7 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
 
     # The insertion-offset / locant enumeration, reused per skeleton spelling.
     #
-    #: the descriptor "is inserted before the part of the compound that
+    # the descriptor "is inserted before the part of the compound that
     # is isotopically substituted". For a whole-parent label that is the front of
     # the name; for a labeled part after substituent prefixes (the labeled C of
     # trichloro(12C1)methane) it sits before the parent stem. Orthonym does not
@@ -4670,10 +4670,10 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
     # ONE offset round-trips per (structure, descriptor)). Front (0) is tried
     # first so the front placement is preferred when it is valid.
     #
-    # Locant-form order /: the no-locant form (None) is
+    # Locant-form order (/): the no-locant form (None) is
     # tried first — locants are omitted when the position is unambiguous; then
     # integer locants ascending (lowest-locant-first). Among round-trippers,
-    # /.4.3 (higher Z then higher mass at the lower locant) breaks ties.
+    # (higher Z then higher mass at the lower locant) breaks ties.
     # (A3: the search itself now lives in the module-level
     # ``_find_best_placement`` so the multi-attachment path below can reuse it
     # unchanged; this closure is a thin adapter preserving the existing
@@ -4685,7 +4685,7 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
         ``loc_rank`` is -1 when the winning descriptor needs NO locant, else the
         locant. That value is the trigger: see below.
         """
-        # The letter locants depend on the skeleton spelled: numbered
+        # The letter locants depend on the skeleton spelled (numbered
         # N locants only for a parent citing several nitrogens of its own groups).
         candidate, _off, _desc, loc_rank = _find_best_placement(
             skel, keys, original, n_pos, allow_front_hyphen=True,
@@ -4714,7 +4714,7 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
         if demux is not None:
             return demux
 
-        # + +: a UNIFORM multiplied substituent, every copy
+        # + + a UNIFORM multiplied substituent, every copy
         # carrying the SAME descriptor (which _decorate_demultiplied declines by design --
         # identical copies stay grouped under the multiplier). Keep the multiplier and scope
         # ONE per-unit descriptor to the repeated word, bracket-stepped, for every multiplied
@@ -4733,7 +4733,7 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
             from ..metrics.provenance import (
                 record_derived_non_pin_fragment, record_non_pin_fragment)
             record_derived_non_pin_fragment(skeleton, uniform)
-            #... and a name built on a spelling other than the PIN spelling of the
+            # ... and a name built on a spelling other than the PIN spelling of the
             # skeleton is not the PIN either: 'dimethyl sulfoxide' (the systematic
             # engine's functional-class name) against the PIN '(methanesulfinyl)methane'
             #, so 'di[(2H3)methyl] sulfoxide' is a valid name below the PIN.
@@ -4768,7 +4768,7 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
                     return uniform2
             return uniform
 
-        # A3 Task 3, letter-locant class): a repeated IDENTICAL
+        # A3 Task 3 (letter-locant class): a repeated IDENTICAL
         # letter-locant multiplier ANYWHERE in the skeleton (e.g. the
         # ``N,N,N-trimethyl`` of a quaternary ammonium salt cation) -- distinct
         # from the numeric leading-multiplier shape ``_decorate_demultiplied``
@@ -4777,7 +4777,7 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
         if letter_demux is not None:
             return letter_demux
 
-        # +: ONE labelled copy among the copies of a simple
+        # + ONE labelled copy among the copies of a simple
         # multiplied substituent, with >= 2 copies left bare. The bare copies must
         # regroup under a REDUCED multiplier (1,3,5-trimethylbenzene + one 13C ->
         # 1-(13C)methyl-3,5-dimethylbenzene) -- the "different name shape"
@@ -4813,20 +4813,20 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
         # necessary in unmodified names. However, if isotopic modification requires a locant
         # to specify its position, then all locants must be specified and none are omitted."
         # Its own example prints the elided form as the REJECTED one (the Blue Book):
-        # 13CH3-CH2-OH (2-13C)ethan-1-ol [not (2-13C)ethanol]
+        #     13CH3-CH2-OH   (2-13C)ethan-1-ol   [not (2-13C)ethanol]
         #
         # `loc_rank >= 1` is precisely "the isotopic modification requires a locant": the
         # enumeration tries the locant-FREE descriptor first, so a locant is only reached
         # when the locant-free form failed to round-trip -- i.e. when the position genuinely
         # has to be stated. When `loc_rank == -1` no locant was needed, the condition in the
         # rule is not met, and the parent keeps its licensed omission. That is what makes
-        # `(13C1)benzenehexol` correct, the Blue Book -- all six ring positions are one
+        # `(13C1)benzenehexol` correct (the Blue Book -- all six ring positions are one
         # orbit, so there is only one isotopomer) while `(13C2)benzenehexol` is not.
         #
         # The skeleton above was named from the isotope-STRIPPED molecule, so the
         # licences could not see the label and elided freely. Re-name it inside the ambient
         # scope so they decline, then re-enumerate against the locanted spelling.
-        # A letter locant amide ``N``) is a non-int ``loc_rank``; it is
+        # A letter locant (amide ``N``) is a non-int ``loc_rank``; it is
         # already forced INTO the descriptor, so the parent-relocanting re-render below
         # (which handles integer positions on the parent chain/ring) does not apply --
         # skip it for non-int ranks.
@@ -4894,7 +4894,7 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
             if rc_multi is not None:
                 return rc_multi
 
-    # Retained/PIN skeleton first, systematic second converse). Every
+    # Retained/PIN skeleton first, systematic second (converse). Every
     # candidate is OPSIN-RT-gated inside ``_place_on_skeleton`` (0-wrong).
     for _skel, _is_pin_pass in specs:
         restore_provenance(_prov_pin if _skel == pin_name else _prov_systematic)
@@ -4908,16 +4908,16 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
     # one), i.e. the same parent the pre-loop code fell back to.
     skeleton = specs[-1][0]
     restore_provenance(_prov_pin if skeleton == pin_name else _prov_systematic)
-    # A3 Task 1 + multi-position placement): the single
+    # A3 Task 1 (+ multi-position placement): the single
     # combined descriptor above shares ONE locant across every labelled
     # atom of a nuclide, which cannot express labels sitting at more than
     # one structurally distinct position (per-D-glycine: D on the amino
     # N, the alpha C, AND the carboxyl O). Try, in order:
-    # (a) one descriptor per attachment group, on THIS skeleton;
-    # (b) if the skeleton itself has no slot at all for some part of
-    # the label (a retained parent with an unnumbered position,
-    #, retry every placement strategy against a MORE
-    # fully systematic alternate parent.
+    #   (a) one descriptor per attachment group, on THIS skeleton;
+    #   (b) if the skeleton itself has no slot at all for some part of
+    #       the label (a retained parent with an unnumbered position,
+    #), retry every placement strategy against a MORE
+    #       fully systematic alternate parent.
     groups = _partition_by_attachment(original, label_map)
     if len(groups) > 1:
         multi = _decorate_multi_position(
@@ -4928,7 +4928,7 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
     # (b') ONE nuclide at several DISTINCT positions on this parent
     # (1,3,7-2H3 on a von Baeyer cage / a multiply-labelled ring) -- neither
     # the single-shared-locant enumeration nor the attachment-group split
-    # above expresses it.: when the parent skeleton itself carries the
+    # above expresses it. when the parent skeleton itself carries the
     # positional label (a ring D breaking the monosubstituted symmetry), restore
     # its substituent locant too -- ``1-bromo(2,4-2H2)benzene`` -- by re-placing on
     # the forced-locant re-render first; RT-gated, falling back to the free skeleton.
@@ -4982,7 +4982,7 @@ def _decorate_isotopic_name_inner(smiles, style, namer, original, stripped,
         return stereo
     # Last resort: one descriptor per attachment group as in (a), with the groups
     # that land at the same insertion slot merged into one descriptor for that
-    # part: nuclide symbols "at the same place in the name" are cited
+    # part (nuclide symbols "at the same place in the name" are cited
     # together) -- a CD2 and the amide ND of one acetamide, '(N,2,2-2H3)acetamide'
     # (PubChem 1M). Tried after every other strategy so no name they build
     # changes; RT-gated like every candidate.

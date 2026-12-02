@@ -1,4 +1,4 @@
-""" mancude-ring exocyclic imine suffix (W2F p4).
+"""mancude-ring exocyclic imine suffix (W2F p4).
 BB (the Blue Book): 'naphthalen-2(1H)-imine (PIN)'. The
 added-indicated-H engine is suffix-agnostic; a ring bare =NH takes '-imine' with
 the identical (nH) numbering as '-one'. Imine is the LAST seniority class, so a
@@ -26,9 +26,9 @@ class TestRingImine:
 
     def test_n_substituted_ring_imine(self):
         # v52-p04 extended the imine suffix to N-substituted ring imines (=N-R):
-        # a single imine N is cited with the bare italic 'N' locant;
+        # a single imine N is cited with the bare italic 'N' locant (
         # cf. BB N-methylethanimine PIN at the Blue Book), on the
-        # naphthalen-2(1H)-imine parent (BB PIN:26536). The bare-=NH detector
+        # naphthalen-2(1H)-imine parent (BB PIN). The bare-=NH detector
         # (degree-1 only) still declines the degree-2 N; the N-substituted branch
         # (include_nsub=True) handles it and renders the N-locant prefix.
         from rdkit import Chem
@@ -49,14 +49,14 @@ class TestRingImine:
     # --- Phase-4 a review defects D1/D2/D3 (fail-closed / spelling) ---------------
 
     def test_d3_hyphen_before_digit_initial_parent(self):
-        # D3 (a), the Blue Book): an N-substituent prefix that
+        # D3 (the Blue Book): an N-substituent prefix that
         # precedes a DIGIT-initial parent ('1H-inden-1-imine') needs the hyphen
         # separator. At HEAD the render glued them: 'N-methyl1H-inden-1-imine'.
         assert (orthonym.name_compound("CN=C1C=Cc2ccccc21", style="pin")
                 == "N-methyl-1H-inden-1-imine")
 
     def test_d1_acyl_n_substituent_producer_fails_closed(self):
-        # D1: amide class 11 is SENIOR to imine class 20;
+        # D1 (amide class 11 is SENIOR to imine class 20;
         # the Blue Book): an ACYL N-substituent (=N-C(=O)R) is an
         # N-ylidene amide, not an N-imine prefix. The imine producer must decline
         # (None) so it never emits the false PIN 'N-acetyl1H-inden-1-imine'.

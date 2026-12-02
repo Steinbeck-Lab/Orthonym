@@ -13,14 +13,14 @@ from typing import Dict, List, Set, Tuple
 from rdkit import Chem
 from .molcache import atoms_of, bonds_of
 
-# SMARTS patterns ordered by IUPAC seniority to
+# SMARTS patterns ordered by IUPAC seniority (to)
 # First match = highest priority = principal group
 FUNCTIONAL_GROUP_SMARTS = {
     # === CHARGED CHARACTERISTIC GROUPS (functional-group perception fix/, 169.7: classes 4/6) ===
     # Added so the NEUTRAL FG layer can PERCEIVE ionic groups too — a charged molecule
     # that reaches this detector with a residual charge (the mis-route exposure) no
     # longer silently loses its group. The normal charged path neutralizes BEFORE this
-    # detector runs (charged_router re-enters Orthonym.name on the neutral form), so
+    # detector runs (charged_router re-enters Orthonym().name on the neutral form), so
     # these fire only on the mis-route case. Every pattern requires a formal charge, so
     # NEUTRAL molecules never match. Suffixes: (anions) / (cations).
     "carboxylate": "[#6][CX3](=O)[O-]",            # (-oate)
@@ -31,23 +31,23 @@ FUNCTIONAL_GROUP_SMARTS = {
     "ammonium": "[NX4+]",                          # (protonated/quaternary N+)
     # === ACIDS (highest priority) ===
     "carboxylic_acid": "[CX3](=O)[OX2H1]",
-    # Peroxy acid R-C(=O)-OOH / Table 4.3 'peroxoic acid'); the [#6]
+    # Peroxy acid R-C(=O)-OOH (/ Table 4.3 'peroxoic acid'); the [#6]
     # guard keeps OOC(=O)O routing to the exact-SMILES carbonoperoxoic entry.
     "peroxy_acid": "[CX3;$([CX3]([#6])(=[OX1])[OX2][OX2H1])](=[OX1])[OX2][OX2H1]",
-    # Thiocarboxylic acids (IUPAC -- rank just below carboxylic acid
+    # Thiocarboxylic acids (IUPAC) -- rank just below carboxylic acid
     "thioic_S_acid": "[CX3](=O)[SX2H1]",    # R-C(=O)-SH -> thioic S-acid
     "thioic_O_acid": "[CX3](=S)[OX2H1]",    # R-C(=S)-OH -> thioic O-acid
     "dithioic_acid": "[CX3](=S)[SX2H1]",    # R-C(=S)-SH -> dithioic acid
     # a phase Tier FRN-A: chalcogen-on-acid -- additive per internal notes
-    "selenoic_Se_acid": "[CX3](=O)[SeX2H1]",     # R-C(=O)-SeH; AUDIT-FRN)
-    "selenoic_O_acid": "[CX3](=[SeX1])[OX2H1]",  # R-C(=Se)-OH; AUDIT-FRN)
-    "diselenoic_acid": "[CX3](=[SeX1])[SeX2H1]", # R-C(=Se)-SeH; AUDIT-FRN)
-    "telluroic_Te_acid": "[CX3](=O)[TeX2H1]",    # R-C(=O)-TeH parallel; AUDIT-FRN)
-    "telluroic_O_acid": "[CX3](=[TeX1])[OX2H1]", # R-C(=Te)-OH parallel; AUDIT-FRN)
-    "ditelluroic_acid": "[CX3](=[TeX1])[TeX2H1]",# R-C(=Te)-TeH parallel; AUDIT-FRN)
-    # Carbamic acid (IUPAC: N-C(=O)-OH (free acid, not ester)
+    "selenoic_Se_acid": "[CX3](=O)[SeX2H1]",     # R-C(=O)-SeH (AUDIT-FRN)
+    "selenoic_O_acid": "[CX3](=[SeX1])[OX2H1]",  # R-C(=Se)-OH (AUDIT-FRN)
+    "diselenoic_acid": "[CX3](=[SeX1])[SeX2H1]", # R-C(=Se)-SeH (AUDIT-FRN)
+    "telluroic_Te_acid": "[CX3](=O)[TeX2H1]",    # R-C(=O)-TeH (parallel; AUDIT-FRN)
+    "telluroic_O_acid": "[CX3](=[TeX1])[OX2H1]", # R-C(=Te)-OH (parallel; AUDIT-FRN)
+    "ditelluroic_acid": "[CX3](=[TeX1])[TeX2H1]",# R-C(=Te)-TeH (parallel; AUDIT-FRN)
+    # Carbamic acid (IUPAC): N-C(=O)-OH (free acid, not ester)
     # Wave2 T3d: the amino N must NOT itself bear a second N — else N-N-C(=O)-OH
-    # (a hydrazinecarboxylic acid, is mis-read as carbamic acid and the
+    # (a hydrazinecarboxylic acid) is mis-read as carbamic acid and the
     # senior carbamic path DROPS the terminal N (wrong structure). The negated
     # recursive keeps ordinary carbamic acids (NC(=O)O / CNC(=O)O — N has no N-neighbour).
     # W3-P05: the amino N must be a NEUTRAL amine N with NO oxygen
@@ -57,18 +57,18 @@ FUNCTIONAL_GROUP_SMARTS = {
     # ``!$([NX3]~[OX1])`` excludes any N bearing a terminal =O/[O-] (nitro, N-oxide).
     # Both constraints are inside atom-1's brackets, so the 4-atom match tuple is
     # unchanged. Nitroformic acid is named by its own exact-SMILES @40 key.
-    # R1, the Blue Book + the Blue Book): a carbamic N that is a RING atom is
+    # R1 (the Blue Book): a carbamic N that is a RING atom is
     # excluded (``!R``). A -C(=O)-OH on a ring nitrogen is a ring-N carboxylic acid
     # (``pyrrolidine-1-carboxylic acid (PIN)``), and "the carboxylic acid is senior
     # to the carbonic acid derivative" (the Blue Book). Acyclic carbamic acids (the
     # carbamate free-acid class) keep the carbamic name; only a ring N is reclaimed.
     "carbamic_acid": "[NX3;+0;!R;!$([NX3][NX3]);!$([NX3]~[OX1])][CX3](=O)[OX2H1]",  # R2N-C(=O)-OH -> carbamic acid
-    # functional-group perception fix/ (169.7): require a C neighbour on S/P: sulfonic/phosphonic
+    # functional-group perception fix/ (169.7): require a C neighbour on S/P (sulfonic/phosphonic
     # are CARBON acids). Recursive-env `$(...)` adds the constraint WITHOUT changing the
     # match-tuple arity, so inorganic oxoacids (sulfamic NS(=O)(=O)O, phosphoric OP(=O)(O)O)
     # stop false-matching while C-attached acids still match. Free inorganic oxoacids are
-    # perceived by their own keys below and named as functional parents /.
-    # R2, the Blue Book + Table 6.2, the Blue Book): a sulfonic acid whose S is
+    # perceived by their own keys below and named as functional parents (/).
+    # R2 (the Blue Book + Table 6.2, the Blue Book): a sulfonic acid whose S is
     # linked to a RING nitrogen is a ring-N substitutive sulfonic acid
     # (``piperidine-1-sulfonic acid``), parallel to the ring-N carboxylic acid
     # (the Blue Book). Widen the C-neighbour guard to ``C OR ring-N`` so the ring-N
@@ -76,37 +76,37 @@ FUNCTIONAL_GROUP_SMARTS = {
     # acid) is a NONCARBON oxoacid whose whole molecule has no carbon, so
     # it keeps the noncarbon-oxoacid framework, not a substitutive sulfonic name.
     "sulfonic_acid": "[SX4;$([SX4][#6]),$([SX4][#7;R])](=O)(=O)[OX2H1]",
-    # W3-P04 / /: FRN-modified sulfur-oxo-acid
+    # W3-P04 (/ /): FRN-modified sulfur-oxo-acid
     # suffix acids. Each is a C-attached ([#6] guard) sulfonic/sulfinic acid whose
     # -OH oxygen or =O is functionally replaced, so the generic sulfonic_acid/
     # sulfinic_acid SMARTS above CANNOT match (their [OX2H1] must sit DIRECTLY on S).
     # Checked (and suppressed over the generics) in the disambiguation resolver below.
-    # -SO2-OOH sulfonoperoxoic acid; BB). Match tuple
+    # -SO2-OOH sulfonoperoxoic acid (BB). Match tuple
     # (S, =O, =O, inner-O, hydroperoxy-OH). The inner O is on S (not C), so the
     # hydroperoxide SMARTS [OX2H][OX2][#6] cannot claim the -OOH either.
     "sulfonoperoxoic_acid": "[SX4;$([SX4][#6])](=O)(=O)[OX2][OX2H1]",
-    # -SO2-SH sulfonothioic S-acid; BB, preselected suffix).
+    # -SO2-SH sulfonothioic S-acid (BB, preselected suffix).
     # The -OH of sulfonic acid is replaced by -SH. Match tuple (S, =O, =O, S-H).
     # The thiol SMARTS [SX2H][#6] cannot claim the -SH (its S is on S, not C).
     "sulfonothioic_S_acid": "[SX4;$([SX4][#6])](=O)(=O)[SX2H1]",
-    # -S(=NH)-OH sulfinimidic acid; BB, =NH replacement of the
+    # -S(=NH)-OH sulfinimidic acid (BB, =NH replacement of the
     # sulfinic-acid =O). SX3 (sulfinic-derived). Match tuple (S, =NH, -OH). The
     # required [OX2H1] keeps this from stealing sulfinimidamide -S(=NH)-NH2 (the
     # third neighbour is N, not OH there).
     "sulfinimidic_acid": "[SX3;$([SX3][#6])](=[NX2])[OX2H1]",
-    # -S(=O)(=NH)-OH sulfonimidic acid; BB, one =O of the
+    # -S(=O)(=NH)-OH sulfonimidic acid (BB, one =O of the
     # sulfonic acid replaced by =NH). SX4 (sulfonic-derived). Match tuple
     # (S, =O, =NH, -OH). Required [OX2H1] keeps it from stealing sulfonimidamide
     # -S(=O)(=NH)-NH2. The N may itself bear an -OH (=N-OH): that is the
     # N-hydroxy hydroximic derivative, handled downstream.
     "sulfonimidic_acid": "[SX4;$([SX4][#6])](=O)(=[NX2])[OX2H1]",
-    # R2, the Blue Book + Table 6.2, the Blue Book): ring-N sulfinic acid
+    # R2 (the Blue Book + Table 6.2, the Blue Book): ring-N sulfinic acid
     # (``piperidine-1-sulfinic acid``) — widen the C-neighbour guard to
     # ``C OR ring-N`` exactly as for sulfonic_acid above; an acyclic N stays
-    # excluded (noncarbon-oxoacid,, a sulfinamide by the required [OX2H1].
+    # excluded (noncarbon-oxoacid), a sulfinamide by the required [OX2H1].
     "sulfinic_acid": "[SX3;$([SX3][#6]),$([SX3][#7;R])](=O)[OX2H1]",
     "sulfenic_acid": "[SX2]([OX2H])[#6]",  #: IUPAC R-S-OH
-    # a phase / Table 6.2): selenium & tellurium analogues of the
+    # a phase (/ Table 6.2): selenium & tellurium analogues of the
     # sulfonic/sulfinic suffix acids, C-attached (parallel [#6] guard) so the
     # free chalcogen oxoacids are not mis-claimed -> ethaneselenonic acid etc.
     "selenonic_acid": "[SeX4;$([SeX4][#6])](=O)(=O)[OX2H1]",  # R-Se(=O)2-OH
@@ -117,10 +117,10 @@ FUNCTIONAL_GROUP_SMARTS = {
     # Phosphinic acid: R2P(=O)(OH) - two C attached to P
     "phosphinic_acid": "[PX4](=O)([OX2H1])([#6])[#6]",
     # --- organo-oxoacids of the heavier pnictogens (As, Sb) -------------
-    # Exact analogues of the two phosphorus patterns above. BB L36051-36054
+    # Exact analogues of the two phosphorus patterns above. the Blue Book
     # gives all four as PRESELECTED names:
-    # AsH(O)(OH)2 arsonic acid AsH2(O)OH arsinic acid
-    # SbH(O)(OH)2 stibonic acid SbH2(O)OH stibinic acid
+    #   AsH(O)(OH)2 arsonic acid   AsH2(O)OH arsinic acid
+    #   SbH(O)(OH)2 stibonic acid  SbH2(O)OH stibinic acid
     # These are NOT organometallics -- never applies to them. The
     # `$([...][#6])` carbon guard mirrors phosphonic_acid and is what keeps the
     # FREE inorganic oxoacids (arsoric acid As(O)(OH)3 / stiboric acid, which
@@ -132,13 +132,13 @@ FUNCTIONAL_GROUP_SMARTS = {
     "stibinic_acid": "[SbX4](=O)([OX2H1])([#6])[#6]",
     # --- trivalent -ous organo-oxoacids of P, As, Sb (a phase) --
     # The trivalent (X3, NO =O) analogues of the -onic/-inic block above. BB gives
-    # the free parents as PRESELECTED (BB L35499-35507, L35413-35443):
-    # HP(OH)2 phosphonous acid H2P(OH) phosphinous acid
-    # HAs(OH)2 arsonous acid H2As(OH) arsinous acid
-    # HSb(OH)2 stibonous acid H2Sb(OH) stibinous acid
+    # the free parents as PRESELECTED (the Blue Book):
+    #   HP(OH)2  phosphonous acid   H2P(OH)  phosphinous acid
+    #   HAs(OH)2 arsonous acid      H2As(OH) arsinous acid
+    #   HSb(OH)2 stibonous acid     H2Sb(OH) stibinous acid
     # and the substituent-prefix PINs verbatim: (C6H5)2As(OH) diphenylarsinous
-    # acid (BB L35465), C6H5-Sb(OH)2 phenylstibonous acid (BB L35467),
-    # (naphthalene-2,6-diyl)bis(phosphonous acid) (BB L35472). The `$([...][#6])`
+    # acid (the Blue Book), C6H5-Sb(OH)2 phenylstibonous acid (the Blue Book),
+    # (naphthalene-2,6-diyl)bis(phosphonous acid) (the Blue Book). The `$([...][#6])`
     # carbon guard on -onous (and the two literal [#6] on -inous) is what keeps the
     # FREE inorganic -ous oxoacids -- phosphorous P(OH)3, arsorous As(OH)3, stiborous
     # Sb(OH)3 (separate preselected names, tabled in inorganic_acids.py) -- out of
@@ -169,7 +169,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # AUDIT DECISION (AUDIT-FRN): [NX2H1] only (=NH form); N-substituted iminoesters
     # (R-C(=NR')-O-R'') deferred to a phase per Open Question 4. Free imidic acid form
     # (R-C(=NH)-OH) deferred per internal notes. Cyclic imidates deferred per RESEARCH
-    "iminoester": "[CX3](=[NX2H1])[OX2][#6]",     # R-C(=NH)-O-R'; "alkyl alkanimidate")
+    "iminoester": "[CX3](=[NX2H1])[OX2][#6]",     # R-C(=NH)-O-R' ("alkyl alkanimidate")
     # W2F-P6: N-substituted carbamimidate ester
     # R''2N-C(=NR')-O-R -> "R N'-R'-N,N-R''2-carbamimidate". A DEDICATED pattern
     # (imino N-substitution ALLOWED, plus a REQUIRED second amino N) so the
@@ -177,7 +177,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # AUDIT-FRN 2.4 =NH guard holds). Atom order: (central_C, imino_N, amino_N,
     # ester_O, alkyl_C).
     "carbamimidate": "[CX3](=[NX2])([NX3])[OX2][#6]",  # R''2N-C(=NR')-O-R
-    # Imidic acid R-C(=NH)-OH / Table 4.3 'imidic acid'). W3-P02-1
+    # Imidic acid R-C(=NH)-OH (/ Table 4.3 'imidic acid'). W3-P02-1
     #: the imidic C may bear an H (methanimidic HC(=NH)-OH, PIN
     # 'methanimidic acid'), so the third neighbour is NO LONGER required to be
     # [#6] — it may be H or C. The `!$([CX3]([#7,#8])...)` guard still keeps
@@ -185,7 +185,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # inorganic-acid entries (third neighbour = O/N -> excluded). Match tuple
     # stays (C, imino-N, hydroxyl-O).
     "imidic_acid": "[CX3;$([CX3](=[NX2H1])[OX2H1]);!$([CX3]([#7,#8])(=[NX2H1])[OX2H1])](=[NX2H1])[OX2H1]",
-    # Hydrazonic acid R-C(=N-NH2)-OH / Table 4.3 'hydrazonic acid'),
+    # Hydrazonic acid R-C(=N-NH2)-OH (/ Table 4.3 'hydrazonic acid'),
     # the =O -> =N-NH2 replacement analogue of imidic acid. W3-P02-3. The
     # geminal C-OH (sp2 C) is NOT perceived by the [OX2H][CX4] alcohol pattern,
     # so without this FG the group mis-reads as a plain hydrazone and the -OH is
@@ -205,32 +205,32 @@ FUNCTIONAL_GROUP_SMARTS = {
     # any hydroxyimino-carbonic hybrid).
     # The acid chalcogen may also be S, Se or Te: the PIN is then the N-hydroxy
     # derivative of the imidothioic / imidoselenoic / imidotelluroic acid,
-    # 'N-hydroxycyclohexanecarboximidoselenoic acid (PIN)',
+    # 'N-hydroxycyclohexanecarboximidoselenoic acid (PIN)' (
     # the Blue Book); for those the third C neighbour is H or carbon only.
     "hydroximic_acid": ("[CX3;!$([CX3]([#7,#8])(=[NX2][OX2H1])[OX2H1]);"
                         "!$([CX3]([!#6;!#1])(=[NX2][OX2H1])[#16,#34,#52;X2H1])]"
                         "(=[NX2][OX2H1])[#8,#16,#34,#52;X2H1]"),
-    # An imidic acid whose N carries a carbon group, R-C(=N-R')-XH (X = O, S, Se, Te;,
-    # the Blue Book; 'N-sulfanylcyclopentanecarboximidic acid (PIN)',,:30271;
-    # 'N-ethyl-N-methylcarbamimidic acid (PIN)',,:30764): the N-substituted derivative of the
+    # An imidic acid whose N carries a carbon group, R-C(=N-R')-XH (X = O, S, Se, Te;
+    # the Blue Book; 'N-sulfanylcyclopentanecarboximidic acid (PIN)';
+    # 'N-ethyl-N-methylcarbamimidic acid (PIN)'): the N-substituted derivative of the
     # imidic, imidothioic, imidoselenoic or imidotelluroic acid of the chalcogen X, as the hydroximic acid is
     # the N-hydroxy one. Without it the -XH reads as a thiol / selenol and the =N-R as an imine, so the
-    # acid is named as a thiol ('1-(methylimino)ethane-1-thiol'), which the acid outranks
-    # class 7a,:18172,:18190). The acid carbon has H or carbon beside the group (a heteroatom there is a
+    # acid is named as a thiol ('1-(methylimino)ethane-1-thiol'), which the acid outranks (
+    # class 7a). The acid carbon has H or carbon beside the group (a heteroatom there is a
     # carbonic acid derivative); the N is not a ring atom (a ring N is a lactim, named as a ring) and has a
-    # carbon or a terminal SH, SeH, TeH on it ('N-sulfanylcyclopentanecarboximidic acid (PIN)',:30271; the
+    # carbon or a terminal SH, SeH, TeH on it ('N-sulfanylcyclopentanecarboximidic acid (PIN)'; the
     # N-OH is the hydroximic acid, the N-NH2 the hydrazonic acid). Match tuple (C, imino N, XH): the group
     # on the N is not an atom of the match.
     "n_substituted_imidic_acid": ("[CX3;H1,$([CX3][#6])](=[NX2;!R;$([NX2][#6,$([SX2H1,SeX2H1,TeX2H1])])])"
                                   "[#8,#16,#34,#52;X2H1]"),
     # Imidic and hydrazonic acids whose -OH is replaced by -SH, -SeH or -TeH
-    #, the Blue Book;,:18537-:18538
+    # (the Blue Book
     # '-C(=NH)-SH carboximidothioic acid', '-C(=NH)-SeH carboximidoselenoic acid'):
-    # 'propanimidothioic acid (PIN)' (:30267), 'butanehydrazonoselenoic acid (PIN)'
-    # (:30269). Without these the -SH / -SeH reads as a thiol / selenol suffix and
+    # 'propanimidothioic acid (PIN)', 'butanehydrazonoselenoic acid (PIN)'
+    #. Without these the -SH / -SeH reads as a thiol / selenol suffix and
     # the =NH as an 'imino' prefix. The third C neighbour is H or carbon, as for
     # imidic_acid (a heteroatom there makes a carbonic acid derivative,
-    # 'carbamimidothioic acid',. Match tuples (C, imino-N, chalcogen)
+    # 'carbamimidothioic acid'). Match tuples (C, imino-N, chalcogen)
     # and (C, imino-N, amino-N, chalcogen).
     "imidothioic_acid": "[CX3;!$([CX3]([!#6;!#1])(=[NX2H1])[SX2H1])](=[NX2H1])[SX2H1]",
     "imidoselenoic_acid": "[CX3;!$([CX3]([!#6;!#1])(=[NX2H1])[SeX2H1])](=[NX2H1])[SeX2H1]",
@@ -239,10 +239,10 @@ FUNCTIONAL_GROUP_SMARTS = {
     "hydrazonoselenoic_acid": "[CX3;!$([CX3]([!#6;!#1])(=[NX2][NX3])[SeX2H1])](=[NX2][NX3H2])[SeX2H1]",
     "hydrazonotelluroic_acid": "[CX3;!$([CX3]([!#6;!#1])(=[NX2][NX3])[TeX2H1])](=[NX2][NX3H2])[TeX2H1]",
     "thioester": "[CX3](=O)[SX2][#6]",
-    # a phase Tier FRN-E: chalcogen-ester ester extension) -- additive per internal notes
-    "selenoester": "[CX3](=O)[SeX2][#6]",         # R-C(=O)-Se-R'; Se-alkyl alkaneselenoate)
-    "telluroester": "[CX3](=O)[TeX2][#6]",        # R-C(=O)-Te-R'; Te-alkyl alkanetelluroate)
-    # W3-P07 /: PSEUDOESTER — a carboxylic acid whose
+    # a phase Tier FRN-E: chalcogen-ester (ester extension) -- additive per internal notes
+    "selenoester": "[CX3](=O)[SeX2][#6]",         # R-C(=O)-Se-R' (Se-alkyl alkaneselenoate)
+    "telluroester": "[CX3](=O)[TeX2][#6]",        # R-C(=O)-Te-R' (Te-alkyl alkanetelluroate)
+    # W3-P07 (/): PSEUDOESTER — a carboxylic acid whose
     # ester oxygen carries a Group-13/14/15 organyl (Si/Ge/Sn/Pb/B/Al/Ga/In/Tl/
     # P/As/Sb/Bi) instead of carbon (CH3-CO-O-Si(CH3)3 -> 'trimethylsilyl
     # acetate'). The generic 'ester' pattern requires [#6] on the ester O and
@@ -253,7 +253,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     "pseudoester": "[CX3](=O)[OX2][Si,Ge,Sn,Pb,B,Al,Ga,In,Tl,P,As,Sb,Bi]",
     # (the Blue Book) lists "N(cyclic)" too: an open ester O on a neutral ring N is a traditional
     # ester ('2,5-dioxopyrrolidin-1-yl cyclohexanecarboxylate', as 'borinan-1-yl acetate (PIN)'); an open-chain N is
-    # not ('1-[(dimethylamino)oxy]ethan-1-one (PIN)',:32068), nor a ring O on N (a cyclic hydroxamate). Kept apart from
+    # not ('1-[(dimethylamino)oxy]ethan-1-one (PIN)'), nor a ring O on N (a cyclic hydroxamate). Kept apart from
     # 'pseudoester' (no principal-group rank): the ring_n_pseudoester handler offers the ester name ahead of the ring
     # producers, which keep their name when it cannot be built. Match tuple as 'pseudoester'.
     "ring_n_pseudoester": "[CX3](=O)[OX2;!R][#7;R;+0]",
@@ -270,7 +270,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     "acid_bromide": "[CX3](=O)[Br]",
     "acid_fluoride": "[CX3](=O)[F]",
     "acid_iodide": "[CX3](=O)[I]",  #: IUPAC
-    # W3-P11 / /: acid halide of a sulfonic /
+    # W3-P11 (/ /): acid halide of a sulfonic /
     # sulfinic acid — R-SO2-X / R-S(=O)-X (X = F,Cl,Br,I). Named by the two-word
     # functional-class grammar '{stem}sulfonyl {halide}' / '{stem}sulfinyl
     # {halide}' (BB 'ethanesulfonyl chloride', 'propane-1-sulfonyl
@@ -282,14 +282,14 @@ FUNCTIONAL_GROUP_SMARTS = {
     # 'unknown'. Match tuples: sulfonyl (S, =O, =O, X); sulfinyl (S, =O, X).
     "sulfonyl_halide": "[SX4;$([SX4][#6])](=[OX1])(=[OX1])[F,Cl,Br,I]",
     "sulfinyl_halide": "[SX3;$([SX3][#6])](=[OX1])[F,Cl,Br,I]",
-    # -3, the Blue Book 'CH3-SO2-CN methanesulfonyl cyanide
+    # -3 (the Blue Book 'CH3-SO2-CN methanesulfonyl cyanide
     # (PIN)'): the cyanide of a sulfonic acid, named by functional class because
     # a nitrile cannot be expressed substitutively over a sulfonyl centre. The -C#N
     # replaces the -OH. Match tuple (S, =O, =O, cyanide-C, N).
     #
     # The same cyanide of the sulfinic, selenonic, seleninic, telluronic and tellurinic
-    # acids, the Blue Book "Cyanides corresponding to the sulfur, selenium, and
-    # tellurium acids";:34813 'C6H5-SeO-CN benzeneseleninyl cyanide (PIN)'). Without a group of its
+    # acids (the Blue Book "Cyanides corresponding to the sulfur, selenium, and
+    # tellurium acids"; 'C6H5-SeO-CN benzeneseleninyl cyanide (PIN)'). Without a group of its
     # own the -E(=O)-C#N unit was read as a nitrile on a sulfoxide / selenoxide / selenone /
     # telluroxide / tellurone, named '(benzenesulfinyl)methanenitrile', which is not the PIN. Match
     # tuples: (E, =O, cyanide-C, N) for the -inyl groups, (E, =O, =O, cyanide-C, N) for the -onyl
@@ -297,13 +297,13 @@ FUNCTIONAL_GROUP_SMARTS = {
     #
     # The guard of every group needs, besides the cyanide carbon, a SECOND neighbour of E that is a
     # carbon (the organyl R of R-EOx-CN) or a ring nitrogen: the acid is then named by its suffix on a
-    # parent hydride, (:31160 "Sulfonic, sulfinic, etc., acids are named substitutively by
-    # adding an appropriate suffix... to the name of a parent hydride"), and a ring nitrogen is a
-    # position of a parent hydride that takes it: 'pyrrolidine-1-sulfonamide (PIN)',
-    # "Sulfonamides, sulfinamides, and related selenium and tellurium amides" (:32744,:32758). (The
+    # parent hydride, ("Sulfonic, sulfinic, etc., acids are named substitutively by
+    # adding an appropriate suffix ... to the name of a parent hydride"), and a ring nitrogen is a
+    # position of a parent hydride that takes it: 'pyrrolidine-1-sulfonamide (PIN)'
+    # "Sulfonamides, sulfinamides, and related selenium and tellurium amides". (The
     # cyanide carbon alone satisfied the old $([SX4][#6]) guard of 'sulfonyl_cyanide', so a sulfamoyl,
     # sulfonate or thiosulfonate cyanide was claimed too and left to fail at the acid name.) An E on
-    # an acyclic N, O or S is another class: sulfamic, sulfonic ester ('sulfurocyanidic acid',:35650).
+    # an acyclic N, O or S is another class: sulfamic, sulfonic ester ('sulfurocyanidic acid').
     "sulfonyl_cyanide": "[SX4;$([SX4]([#6,$([#7;R])])[#6])](=[OX1])(=[OX1])[CX2]#[NX1]",
     "sulfinyl_cyanide": "[SX3;$([SX3]([#6,$([#7;R])])[#6])](=[OX1])[CX2]#[NX1]",
     "seleninyl_cyanide": "[SeX3;$([SeX3]([#6,$([#7;R])])[#6])](=[OX1])[CX2]#[NX1]",
@@ -314,7 +314,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # carboxylic acid — R-C(=NH)-X (imidoyl), R-C(=S)-X (carbothioyl), R-C(=Se)-X
     # (carboselenoyl). Named by the two-word functional class '{parent}carbo{imidoyl
     # |thioyl|selenoyl} {halide}' for a ring parent, or '{chain-stem}{imidoyl|thioyl}
-    # {halide}' for a chain (BB 31438 'cyclohexanecarboximidoyl chloride (PIN)',
+    # {halide}' for a chain (the Blue Book 'cyclohexanecarboximidoyl chloride (PIN)',
     # 31442 'cyclohexanecarbothioyl chloride (PIN)'). The $([CX3][#6]) carbon guard
     # keeps this to a genuine C-acyl halide (excludes carbonimidoyl/carbamimidoyl
     # halides, whose acyl C bears N/O, and the 1-carbon methanimidoyl edge). The
@@ -323,15 +323,15 @@ FUNCTIONAL_GROUP_SMARTS = {
     "imidoyl_halide": "[CX3;$([CX3][#6])](=[NX2])[F,Cl,Br,I]",
     "carbothioyl_halide": "[CX3;$([CX3][#6])](=[SX1])[F,Cl,Br,I]",
     "carboselenoyl_halide": "[CX3;$([CX3][#6])](=[SeX1])[F,Cl,Br,I]",
-    # Wave2 T6c: acyl PSEUDOhalides — functional-class PINs
+    # Wave2 T6c: acyl PSEUDOhalides (— functional-class PINs
     # 'butanoyl azide' / 'propanoyl cyanide' / 'acetyl isocyanate'). Without
     # these the bare azido/isocyanate/nitrile SMARTS claim only the tail and
     # the acyl C=O is DROPPED (1-azidobutane / isocyanatoethane — wrong
     # constitution). class-10 pseudohalogen seniority: N3 > CN > NCO.
     "acyl_azide": "[CX3](=[OX1])[NX2]=[NX2,NX3+]=[NX1-]",
     "acyl_cyanide": "[CX3;!$([CX3][OX2]);!$([CX3][NX3])](=[OX1])[CX2]#[NX1]",
-    # the acyl carbon of an ester, an anhydride, an acid or a thioester ([OX2], [SX2]...) is no acyl carbon of
-    # a pseudohalide, as in acyl_cyanide: 'ethyl isothiocyanatomethanoate' is an ester, and (:31474)
+    # the acyl carbon of an ester, an anhydride, an acid or a thioester ([OX2], [SX2] ...) is no acyl carbon of
+    # a pseudohalide, as in acyl_cyanide: 'ethyl isothiocyanatomethanoate' is an ester, and
     # keeps the carbamoyl groups (a carbon with N) as the class
     "acyl_isocyanate": "[CX3;!$([CX3][OX2,SX2,SeX2,TeX2])](=[OX1])[NX2]=[CX2]=[OX1]",
     "acyl_isothiocyanate": "[CX3;!$([CX3][OX2,SX2,SeX2,TeX2])](=[OX1])[NX2]=[CX2]=[SX1]",
@@ -345,17 +345,17 @@ FUNCTIONAL_GROUP_SMARTS = {
     # hydrazide). Cascade-suppresses thioamide + hydrazine_fg on its atoms.
     "thiohydrazide": "[CX3](=S)[NX3][NX3]",
     "imide": "[CX3](=O)[NX3][CX3](=O)",
-    # a phase Tier FRN-B: chalcogen-on-amide + -- additive per internal notes
+    # a phase Tier FRN-B: chalcogen-on-amide (+) -- additive per internal notes
     # AUDIT DECISION (AUDIT-FRN): single-permissive [NX3] (NOT 3-way primary/secondary/tertiary
     # split) captures all 3 N-substitution levels per Open Question 2 + RESEARCH line 265.
     # CR-fix (post-merge regression closure): require explicit C neighbor on the chalcogen-carbonyl
     # carbon so thiocarbamates (R-O-C(=S)-N-, R-S-C(=S)-N-) and chalcogen-ureas (N-C(=S)-N) route
     # through their own pathways rather than over-matching as thio-/seleno-/telluro-amides.
-    # Task 3 (v52 P3,: admit R=H (the C1 case, H-C(=S)-NH2 = methanethioamide).
+    # Task 3 (v52 P3): admit R=H (the C1 case, H-C(=S)-NH2 = methanethioamide).
     # First attempt dropped the positive carbon-neighbor requirement entirely and relied only on
     # the two negative $(...) guards below -- that also admitted a halogen/hetero-substituted
     # acyl C (Cl-C(=S)-NH2 etc.), a false PIN: those are acid halides of thiocarbamic acid
-    #, senior to amides per, not thioamides, and must abstain as before.
+    # (senior to amides per), not thioamides, and must abstain as before.
     # Fix a performance pass: require the acyl C be EITHER H1 (atom's own total-H count, which correctly
     # counts an implicit H -- unlike a bonded-neighbor "[#1]" branch, which needs an explicit H
     # atom object and never matches implicit H) OR carbon-substituted ($([CX3][#6])); a
@@ -364,7 +364,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # (an ether/thioether O or S neighbor).
     "thioamide": "[CX3;H1,$([CX3][#6]);!$([CX3]([NX3])[NX3]);!$([CX3]([OX2,SX2])[NX3])](=[SX1])[NX3]",  # R-C(=S)-N(H,R), R=C or H
     "selenoamide": "[CX3;$([CX3]([#6])(=[SeX1])[NX3])](=[SeX1])[NX3]",  # R-C(=Se)-N, R=C only
-    "telluroamide": "[CX3;$([CX3]([#6])(=[TeX1])[NX3])](=[TeX1])[NX3]", # R-C(=Te)-N, R=C only parallel)
+    "telluroamide": "[CX3;$([CX3]([#6])(=[TeX1])[NX3])](=[TeX1])[NX3]", # R-C(=Te)-N, R=C only (parallel)
 
     # === SULFONAMIDES ===
     "primary_sulfonamide": "[SX4](=O)(=O)[NX3H2]",
@@ -374,18 +374,18 @@ FUNCTIONAL_GROUP_SMARTS = {
     # sulfonic acid. The carbonyl-based hydrazide SMARTS above never matches a
     # sulfonyl S; mirror primary_sulfonamide but with the second N.
     "sulfonohydrazide": "[SX4](=O)(=O)[NX3][NX3]",
-    # Wave2 item 20): sulfonimidamide -S(=O)(=NH)-NH2,
-    # a preselected suffix ranked just below sulfonamide (BB 18773). The whole
+    # Wave2 (item 20): sulfonimidamide -S(=O)(=NH)-NH2,
+    # a preselected suffix ranked just below sulfonamide (the Blue Book). The whole
     # group used to drop (CS(=O)(=N)N -> 'unknown'). SMARTS mirrors
     # primary_sulfonamide with one =O replaced by the imido =NH. On sulfur, so
     # NO overlap with the carbon-based imine/oxime/hydrazone SMARTS (the
     # composite-N carbon families that need the perception-priority prototype).
     "sulfonimidamide": "[SX4](=[OX1])(=[NX2])[NX3H2]",
-    # Task Y, Table 6.1 item 24): sulfinamide -SO-NH2, a
+    # Task Y (Table 6.1 item 24): sulfinamide -SO-NH2, a
     # PRESELECTED suffix -- "Sulfonamides, sulfinamides, and the analogous
     # selenium and tellurium amides are named substitutively using the following
-    # suffixes:... -SO-NH2 sulfinamide (preselected suffix)" (/),
-    # with the worked PIN `butane-2-sulfinamide` . The whole class used
+    # suffixes: ... -SO-NH2 sulfinamide (preselected suffix)" (/),
+    # with the worked PIN `butane-2-sulfinamide`. The whole class used
     # to be unnameable (CS(=O)N -> 'unknown organic compound').
     #
     # Mirrors the primary/secondary/tertiary split of sulfonamide above, and the
@@ -408,18 +408,18 @@ FUNCTIONAL_GROUP_SMARTS = {
     "primary_sulfinamide": "[SX3;$([SX3][#6])](=[OX1])[NX3H2]",
     "secondary_sulfinamide": "[SX3;$([SX3][#6])](=[OX1])[NX3H1][#6]",
     "tertiary_sulfinamide": "[SX3;$([SX3][#6])](=[OX1])[NX3]([#6])[#6]",
-    # Wave2 item 25): sulfinimidamide -S(=NH)-NH2 = the
+    # Wave2 (item 25): sulfinimidamide -S(=NH)-NH2 = the
     # shipped sulfonimidamide with the S(=O) removed (SX4->SX3, one fewer O).
     # SX3-vs-SX4 makes it disjoint from every shipped SMARTS -> no suppression.
     "sulfinimidamide": "[SX3](=[NX2])[NX3H2]",
-    # Wave-2 P1AM, BB 34173): Se analogues named "similarly" --
+    # Wave-2 P1AM (the Blue Book): Se analogues named "similarly" --
     # -seleninimidamide (preselected) / -selenonimidamide. Te analogues are
     # DEFERRED until an OPSIN oracle exists for the -telluron- form
     # (methanetellurinimidamide parses; the selenon/telluron =O forms were
     # only OPSIN-verified for Se during planning). Fail-closed by absence.
     "seleninimidamide": "[SeX3](=[NX2])[NX3H2]",
     "selenonimidamide": "[SeX4](=[OX1])(=[NX2])[NX3H2]",
-    #: -S(=N-NH2)-NH-NH2 (cannot collide with sulfinimidamide --
+    # -S(=N-NH2)-NH-NH2 (cannot collide with sulfinimidamide --
     # the S-NH- nitrogen here is H1, not the [NX3H2] amide N).
     "sulfinohydrazonohydrazide": "[SX3](=[NX2][NX3])[NX3][NX3]",
 
@@ -427,7 +427,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     "carbamate": "[NX3][CX3](=O)[OX2][#6]",
 
     # === UREA (must check before amides -- N-C(=O)-N is more specific) ===
-    # R1, the Blue Book + the Blue Book parallel): both urea nitrogens must be
+    # R1 (the Blue Book parallel): both urea nitrogens must be
     # NON-ring (``!R``). A -C(=O)-NH2 (or -C(=O)-NR2) on a ring nitrogen is a ring-N
     # carboxamide (``piperidine-1-carboxamide (PIN)``), senior to the urea (carbonic
     # diamide) re-framing — exactly as the ring-N carboxylic acid is senior to
@@ -435,14 +435,14 @@ FUNCTIONAL_GROUP_SMARTS = {
     # are unchanged; a ring-N urea reframes to the ring-carboxamide suffix instead.
     "urea": "[NX3;!R][CX3](=O)[NX3;!R]",
 
-    # === THIOUREA (Wave-2 completion,: thio-analogue of urea,
+    # === THIOUREA (Wave-2 completion): thio-analogue of urea,
     # N-C(=S)-N. Prefix form 'carbamothioylamino' (mirror of urea's
     # carbamoylamino). More specific than thioamide (which requires a C
     # neighbour) and primary_amine — suppresses those on its atoms below.
     #
     # R3: broadened from [SX1] to the whole chalcogen set.
-    # (" Chalcogen analogues of urea and isourea", the Blue Book
-    #:33439): "Chalcogen analogues of urea are named by functional replacement
+    # ("Chalcogen analogues of urea and isourea", the Blue Book
+    #): "Chalcogen analogues of urea are named by functional replacement
     # nomenclature using the prefixes 'thio', 'seleno', and 'telluro'." The
     # section's own worked example is a Se compound — ':33451'
     # "N-(butan-2-yl)selenourea (PIN)". Before the broadening the Se/Te
@@ -457,14 +457,14 @@ FUNCTIONAL_GROUP_SMARTS = {
     # === GUANIDINE (must check before imines -- N-C(=N)-N is more specific) ===
     "guanidine": "[NX3][CX3](=[NX2])[NX3]",
 
-    # === CYANAMIDE (,: H2N-C#N and its N-substituted
+    # === CYANAMIDE (): H2N-C#N and its N-substituted
     # derivatives use 'cyanamide' as the retained parent ((propan-2-yl)cyanamide,
     # dimethylcyanamide). ACYCLIC amine N only ([NX3;!R]) — a ring N-C#N stays
     # 'piperidine-1-carbonitrile'. Collision resolver below suppresses the
     # nitrile + amine reads on these atoms so principal_group becomes None. ===
     "cyanamide": "[NX3;!R][CX2]#[NX1]",
 
-    # === AMIDINE (IUPAC: C(=N)N, less specific than guanidine) ===
+    # === AMIDINE (IUPAC C(=N)N, less specific than guanidine) ===
     # D1: broadened from [CX3](=[NX2H])[NX3H2] (both N unsubstituted) to
     # [CX3](=[NX2])[NX3] so N-/N'-substituted amidines are classified too. This
     # matches the benzene handler's proven SMARTS (benzene.py). The broadened
@@ -480,18 +480,18 @@ FUNCTIONAL_GROUP_SMARTS = {
     # never carry an oxygen, so no amidine regresses. Match-tuple arity unchanged
     # (C, imino_N, amino_N).
     "amidine": "[CX3](=[NX2])[NX3;!$([NX3]~[OX1])]",  # / D1 / W3-P15
-    # Wave2, BB Table 6.1 items 17-18): amidrazone / hydrazonamide
+    # Wave2 (BB Table 6.1 items 17-18): amidrazone / hydrazonamide
     # R-C(=N-NH2)-NH2 — an amidine whose imido =NH is a hydrazono =N-NH2. The
     # =[NX2][NX2,NX3] (imino N bonded to another N) is the discriminant vs plain
     # amidine (=NH, no N-neighbour). Ranks just below amidine; cascade-suppresses
     # amidine/hydrazone/primary_amine on its atoms.
     "hydrazonamide": "[CX3](=[NX2][NX2,NX3])[NX3]",
-    # Wave2, BB 34574): hydrazidine / hydrazonohydrazide
+    # Wave2 (the Blue Book): hydrazidine / hydrazonohydrazide
     # R-C(=N-NH2)-NH-NH2 — the [NX3][NX3] hydrazido side is the discriminant vs
     # amidrazone's single [NX3]. Cascade-suppresses hydrazone/amidine/hydrazonamide/
     # hydrazine_fg on its atoms.
     "hydrazidine": "[CX3](=[NX2][NX3])[NX3][NX3]",
-    # Wave-2 P1AM Task 7, BB 34430): the R-C(=NH)-NH-NH2
+    # Wave-2 P1AM Task 7 (the Blue Book): the R-C(=NH)-NH-NH2
     # amidrazone tautomer -> 'imidohydrazide' suffix. Terminal =NH (D1)
     # distinguishes it from hydrazonamide (C=N-N) and hydrazidine
     # (C=N-N + N-N). Cascade-suppresses amidine/hydrazine_fg.
@@ -504,7 +504,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # === N-OXIDES ===
     "n_oxide_aromatic": "[n+][O-]",
     "n_oxide_aliphatic": "[NX4+]([#6])([#6])([#6])[O-]",
-    # W4-I4 /: imine (nitrone) N-oxide — an sp2 N+ double-
+    # W4-I4 (/): imine (nitrone) N-oxide — an sp2 N+ double-
     # bonded to C and single-bonded to a terminal O- (named '<imine> N-oxide').
     "n_oxide_imine": "[NX2,NX3;+](=[#6])[OX1-]",
 
@@ -524,12 +524,12 @@ FUNCTIONAL_GROUP_SMARTS = {
     "thioketone": "[#6][CX3](=S)[#6]",
     # a phase Tier FRN-C: chalcogen-on-aldehyde/ketone -- additive per internal notes
     "selenoaldehyde": "[CX3H1](=[SeX1])",         # R-C(=Se)H
-    "telluroaldehyde": "[CX3H1](=[TeX1])",        # R-C(=Te)H parallel)
+    "telluroaldehyde": "[CX3H1](=[TeX1])",        # R-C(=Te)H (parallel)
     "selenoketone": "[#6][CX3](=[SeX1])[#6]",     # R-C(=Se)-R'; selone PIN suffix form
-    "telluroketone": "[#6][CX3](=[TeX1])[#6]",    # R-C(=Te)-R' parallel); tellone PIN suffix form
+    "telluroketone": "[#6][CX3](=[TeX1])[#6]",    # R-C(=Te)-R' (parallel); tellone PIN suffix form
 
     # === ALCOHOLS AND ANALOGS ===
-    # Generic catch-all: any OH on sp3 carbon (IUPAC
+    # Generic catch-all: any OH on sp3 carbon (IUPAC)
     # Complements specific sub-type patterns below; ensures detection of
     # OH on carbons with non-carbon neighbors (halogens, nitrogen, sulfur)
     "alcohol": "[OX2H][CX4]",  #: generic catch-all per
@@ -549,11 +549,11 @@ FUNCTIONAL_GROUP_SMARTS = {
     # === HYDROPEROXIDES ===
     "hydroperoxide": "[OX2H][OX2][#6]",
     "peroxide": "[#6][OX2][OX2][#6]",
-    # === CHALCOGEN HYDROPEROXOL ANALOGUES (DD2 Fix C, Phase D: / (3)) ===
+    # === CHALCOGEN HYDROPEROXOL ANALOGUES (DD2 Fix C, Phase D: /) ===
     # The -OOH (peroxol) sulfur/mixed analogues. Each is BOTH a suffix-capable
     # principal group (-SO-/-OS-/dithioperoxol) and, when demoted, a substituent
     # prefix (hydroxysulfanyl / sulfanyloxy / disulfanyl). The -S-OH key REPLACES
-    # the Blue-Book-retired `sulfenic_acid` PIN verbatim, the Blue Book
+    # the Blue-Book-retired `sulfenic_acid` PIN (verbatim, the Blue Book
     # line ~24326: `CH3-S-OH -> methane-SO-thioperoxol (PIN) (not methanesulfenic
     # acid)`); the collision resolver below suppresses `sulfenic_acid` on its atoms.
     # W3-P03-4: the leading [#6] must be a NON-acyl carbon. An acyl
@@ -563,10 +563,10 @@ FUNCTIONAL_GROUP_SMARTS = {
     # fails those closed (-> 'unknown') until the peroxoic-acid FRN suffix path
     # gains S/Se-infix + italic OS/SO letter-locants (OPSIN has no oracle for that
     # word-form). Genuine sp3 R-O-SH / R-S-OH (CCOS / CCSO) still match.
-    "so_thioperoxol": "[#6;!$([CX3]=[OX1]);!$([CX3]=[SX1])][SX2][OX2H]",   # R-S-OH -> -SO-thioperoxol (was retired sulfenic acid)
-    "os_thioperoxol": "[#6;!$([CX3]=[OX1]);!$([CX3]=[SX1])][OX2][SX2H]",   # R-O-SH -> -OS-thioperoxol
-    "dithioperoxol": "[#6][SX2][SX2H]",    # R-S-SH -> dithioperoxol (suffix) / disulfanyl (prefix)
-    # the selenium and tellurium analogues of Table 6.1, the Blue Book): '-diselenoperoxol' -SeSeH
+    "so_thioperoxol": "[#6;!$([CX3]=[OX1]);!$([CX3]=[SX1])][SX2][OX2H]",   # R-S-OH  -> -SO-thioperoxol (was retired sulfenic acid)
+    "os_thioperoxol": "[#6;!$([CX3]=[OX1]);!$([CX3]=[SX1])][OX2][SX2H]",   # R-O-SH  -> -OS-thioperoxol
+    "dithioperoxol": "[#6][SX2][SX2H]",    # R-S-SH  -> dithioperoxol (suffix) / disulfanyl (prefix)
+    # the selenium and tellurium analogues of Table 6.1 (the Blue Book): '-diselenoperoxol' -SeSeH
     # and '-ditelluroperoxol' -TeTeH, demoted to 'diselanyl' / 'ditellanyl'
     "diselenoperoxol": "[#6][SeX2][SeX2H]",
     "ditelluroperoxol": "[#6][TeX2][TeX2H]",
@@ -580,10 +580,10 @@ FUNCTIONAL_GROUP_SMARTS = {
     # free (implicit H for R-NH-OH, or a 2nd C for R2N-OH) — so it matches BOTH forms.
     "hydroxylamine": "[OX2H1][NX3;!$([NX3][CX3]=[OX1,SX1,SeX1,TeX1]);!$([NX3]=*)][#6]",
     # Wave2 T2b: -O-NH2 on carbon = 'aminooxy' preselected prefix
-    #; BB PIN '2-(aminooxy)ethan-1-amine'; no o-elision).
+    # (BB PIN '2-(aminooxy)ethan-1-amine'; no o-elision).
     # NX3H2 pins the terminal unsubstituted N (its only heavy neighbour is the
     # O), so N-substituted forms R'-NH-O-R stay unperceived → fail-closed
-    # (their PIN is O-substituted-hydroxylamine territory,.
+    # (their PIN is O-substituted-hydroxylamine territory).
     "aminooxy": "[NX3H2][OX2][#6]",
     # W3-P11: -O-NO2 nitrooxy preselected prefix (ester of nitric
     # acid, named by concatenating the acyl 'nitro' onto 'oxy'). BB verbatim
@@ -595,7 +595,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # mirroring aminooxy. Only the O/N heteroatoms enter get_chain_excluded_atoms.
     "nitrooxy": "[OX1-][NX3+](=[OX1])[OX2][#6]",
     # Wave2 T2b: -NH-X N-haloamines → compound prefixes fluoroamino/
-    # chloroamino/bromoamino/iodoamino; BB verbatim '-NH-Cl
+    # chloroamino/bromoamino/iodoamino (BB verbatim '-NH-Cl
     # chloroamino (preselected prefix)'). NX3H1 with the halogen + one C pins
     # the mono-halo N-H form; N,N-dihalo and N-halo-N-alkyl stay unperceived
     # → fail-closed.
@@ -623,7 +623,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # skeletal feature of the ring parent (kekulized azirine/dihydroazine
     # rings must NOT gain an imine FG); the $-exclusions keep oxime
     # (C=N-OH), oxime ethers (C=N-OR), hydrazones (C=N-N<) and N-halo
-    # imines: named as amides) out — each is its own class.
+    # imines (named as amides) out — each is its own class.
     "imine": "[CX3]=[NX2;!R;!$([NX2][OX2]);!$([NX2][NX2]);!$([NX2][NX3]);!$([NX2][F,Cl,Br,I])]",
     "oxime": "[CX3]=[NX2][OX2H]",
     "hydrazone": "[CX3]=[NX2][NX3]",
@@ -638,7 +638,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # Named selenoether/telluroether to match (and make LIVE) the dead resolver refs
     # at lines ~284-285 (audit Dim-02 #2). Prefix form = (alkyl)selanyl/tellanyl.
     "selenoether": "[SeX2]([#6])[#6]",   # R-Se-R'; selanyl prefix
-    "telluroether": "[TeX2]([#6])[#6]",  # R-Te-R' parallel); tellanyl prefix
+    "telluroether": "[TeX2]([#6])[#6]",  # R-Te-R' (parallel); tellanyl prefix
     "disulfide": "[#6][SX2][SX2][#6]",  #:
 
     # === PHOSPHORUS COMPOUNDS (check more specific first) ===
@@ -661,7 +661,7 @@ FUNCTIONAL_GROUP_SMARTS = {
     # (1-cyano-1-isocyanoethyl)phosphonate). Phosphonate diesters were otherwise
     # unperceived; the free-acid 'phosphonic_acid' row (2 OH) does not match.
     "phosphonate_diester": "[PX4;$([PX4][#6])](=O)([OX2][#6])[OX2][#6]",
-    # a review class 9): the phosphinic/arsinic/stibinic
+    # a review (class 9): the phosphinic/arsinic/stibinic
     # acid ESTER R2E(=O)(OR') -- TWO E-C bonds, one =O, one ester -O-C. This is the
     # exact shape the multiplicative pnictogen guard declines (two identical/aryl
     # C-E bonds), so declining the multiplicative name (1,1'-(methoxyphosphoryl)-
@@ -673,12 +673,12 @@ FUNCTIONAL_GROUP_SMARTS = {
     "arsinate_ester": "[AsX4]([#6])([#6])(=O)[OX2][#6]",
     "stibinate_ester": "[SbX4]([#6])([#6])(=O)[OX2][#6]",
     # v50 B2: esters of sulfuric acid H2SO4 (a mononuclear noncarbon
-    # oxoacid, -- R-O-SO2-O-R' / R-O-SO2-OH. The S(VI) bears two =O and
+    # oxoacid) -- R-O-SO2-O-R' / R-O-SO2-OH. The S(VI) bears two =O and
     # its remaining single bonds are all to O; there is NO S-C bond (an S-C bond
     # is a sulfonate ester 'ethyl benzenesulfonate', already owned by
     # 'sulfonic_ester' above). Diester = two ester -O-C (0 free -OH) -> 'dialkyl
     # sulfate'; monoester = one ester -O-C + one free -OH -> 'alkyl hydrogen
-    # sulfate' (BB:35968 'methyl hydrogen sulfate'). These shapes were UNPERCEIVED
+    # sulfate' (the Blue Book 'methyl hydrogen sulfate'). These shapes were UNPERCEIVED
     # (pg=None -> abstain / a garbage skeletal-replacement name). name_sulfate_ester
     # (rules/sulfur_oxoacid.py) is the functional-class namer they reach.
     "sulfate_diester": "[SX4](=O)(=O)([OX2][#6])[OX2][#6]",
@@ -695,8 +695,8 @@ FUNCTIONAL_GROUP_SMARTS = {
     "sulfone": "[SX4](=[OX1])(=[OX1])([#6])[#6]",
     # Sulfoxide: S with 1 =O and 2 C neighbors (R-SO-R')
     "sulfoxide": "[SX3](=[OX1])([#6])[#6]",
-    # -6I, the Blue Book): Se/Te analogues of sulfone/sulfoxide.
-    # the Blue Book "selenium and tellurium... named in the same way" (class names
+    # -6I (the Blue Book): Se/Te analogues of sulfone/sulfoxide.
+    # the Blue Book "selenium and tellurium ... named in the same way" (class names
     # selenoxide/selenone, telluroxide/tellurone). SeX4/TeX4 = R-Se(=O)2-R'
     # (selenonyl), SeX3/TeX3 = R-Se(=O)-R' (seleninyl). Two carbons are required
     # so the free seleninic/selenonic acids (one C + OH) are not mis-claimed.
@@ -715,17 +715,17 @@ FUNCTIONAL_GROUP_SMARTS = {
     "bromo": "[BrX1][#6]",
     "iodo": "[IX1][#6]",
 
-    # === HYDROXAMIC ACIDS (: ===
+    # === HYDROXAMIC ACIDS (:) ===
     "hydroxamic_acid": "[CX3](=O)[NX3;H1][OX2H]",  # R-C(=O)-NH-OH: free hydroxamic acid only
 
-    # === CYANATES / THIOCYANATES (: ===
+    # === CYANATES / THIOCYANATES (:) ===
     "cyanate": "[OX2][CX2]#[NX1]",
     "thiocyanate": "[SX2][CX2]#[NX1]",
 
-    # === AZO (: ===
+    # === AZO (:) ===
     "azo": "[#6][NX2]=[NX2][#6]",
-    # Wave2 T2b: terminal HN=N- = 'diazenyl' preselected prefix;
-    # BB 'diazenyl (preselected prefix; see ', ledger 8-diazenyl-
+    # Wave2 T2b: terminal HN=N- = 'diazenyl' preselected prefix (
+    # BB 'diazenyl (preselected prefix; see)', ledger 8-diazenyl-
     # octanoic acid). NX2H1 pins the terminal =N-H (its only heavy neighbour
     # is the other N); internal R-N=N-R' stays 'azo' (C on both ends, above).
     "diazenyl": "[NX2H1]=[NX2][#6]",
@@ -735,10 +735,10 @@ FUNCTIONAL_GROUP_SMARTS = {
     # match-tuple arity is unchanged; stops nitrate ESTERS (R-O-NO2, CCO[N+](=O)[O-]) from
     # false-matching as nitro. Aliphatic + aromatic C both satisfy [#6].
     "nitro": "[NX3+;$([NX3+][#6])](=O)[O-]",
-    # -05 : [#6] C-attachment guard, uniform with the sibling `nitro`.
+    # -05: [#6] C-attachment guard, uniform with the sibling `nitro`.
     # Without it the N=O of a nitrite ester (R-O-N=O) false-matched `nitroso` and
     # won the collision -> `nitrosoethane` for ethyl nitrite. The guard limits
-    # `nitroso` to a genuine C-nitroso (N bonded to carbon,.
+    # `nitroso` to a genuine C-nitroso (N bonded to carbon).
     "nitroso": "[NX2;$([NX2][#6])]=[OX1]",
     "azido": "[N;+0]=[N+]=[N-]",  # /C2: organic azide R-N=[N+]=[N-] (attach N is NX2 neutral; the old [NX1]=... never matched RDKit canonical azides)
     "diazo": "[#6]=[NX2+]=[NX1-]",  #: diazo group
@@ -782,7 +782,7 @@ _ELEM_RE = _re.compile(r"(Cl|Br|Si|Se|Te|As|Ge|Sn|Pb|Sb|Bi|Al|Ga|In|Tl|[BCNOPSFI
 
 
 def _strip_recursive_smarts(s: str) -> str:
-    """Remove every ``$(...)`` group (balanced parentheses), whatever its sign."""
+    """Remove every ``$( ... )`` group (balanced parentheses), whatever its sign."""
     out = []
     i = 0
     while i < len(s):
@@ -839,45 +839,45 @@ def _mol_elements(mol) -> _FrozenSet[int]:
     return frozenset(a.GetAtomicNum() for a in atoms_of(mol))
 
 
-# W3-P06 / /: anhydride BRIDGE variants whose bridge
+# W3-P06 (/ /): anhydride BRIDGE variants whose bridge
 # is NOT the carbon/O-only single O of the base ANHYDRIDE_SMARTS
 # ([CX3](=O)[OX2][CX3](=O)). Each match is FOLDED into the 'anhydride'
-# functional-group bucket in detect_functional_groups (below) so
-# get_principal_group returns 'anhydride' and rules.anhydrides.name_anhydride
+# functional-group bucket in detect_functional_groups() (below) so
+# get_principal_group() returns 'anhydride' and rules.anhydrides.name_anhydride
 # (which re-detects the bridge type on the mol) produces the functional-class PIN.
 # Kept SEPARATE from FUNCTIONAL_GROUP_SMARTS so the base-FG count contract and the
 # per-FG collision resolver are untouched; the folded tuples are shape-heterogeneous
 # but every 'anhydride' consumer (get_anhydride_consumed_atoms, _filter_consumed,
 # the resolver) iterates atoms only.
 _ANHYDRIDE_BRIDGE_SMARTS = {
-    # sulfonic anhydride R-SO2-O-SO2-R'; BB 32247 'benzenesulfonic anhydride')
+    # sulfonic anhydride R-SO2-O-SO2-R' (the Blue Book 'benzenesulfonic anhydride')
     "sulfonic_anhydride": "[SX4](=O)(=O)[OX2][SX4](=O)(=O)",
     # mixed anhydride of a sulfonic or sulfinic acid with a sulfinic or carboxylic acid R-S(O)x-O-CO-R',
-    # R-SO2-O-SO-R' "Mixed anhydrides", the Blue Book 'benzenesulfinic ethanesulfonic anhydride
-    # (PIN)',:32270 'chloroacetic 4-nitrobenzene-1-sulfonic anhydride (PIN)'). Without the fold the acyl side
+    # R-SO2-O-SO-R' ("Mixed anhydrides", the Blue Book 'benzenesulfinic ethanesulfonic anhydride
+    # (PIN)', 'chloroacetic 4-nitrobenzene-1-sulfonic anhydride (PIN)'). Without the fold the acyl side
     # reads as the organyl of a sulfonate ester ('acetyl methanesulfonate'). The acyl carbon bears carbon or
     # hydrogen only (a carboxylic or formic acid, as for the nitric anhydride below)
     "sulfur_mixed_anhydride":
         "[$([SX4]([#6])(=O)=O),$([SX3]([#6])=O)][OX2]"
         "[$([SX3]([#6])=O),$([CX3;$([CX3]([#6])(=O)O),$([CH1](=O)O)]=O)]",
-    # chalcogen-bridge anhydride R-CO-X-CO-R', X = S/Se/Te; BB 32292
+    # chalcogen-bridge anhydride R-CO-X-CO-R', X = S/Se/Te (the Blue Book
     # 'benzoic thioanhydride'). The bridge is S/Se/Te, not O, so the base core misses it.
     "chalcogen_anhydride": "[CX3](=O)[SX2,SeX2,TeX2][CX3](=O)",
-    # peroxy anhydride R-CO-OO-CO-R'; BB 32344 'acetic peroxyanhydride').
+    # peroxy anhydride R-CO-OO-CO-R' (the Blue Book 'acetic peroxyanhydride').
     # The -O-O- bridge cannot match the single-O base core (no single O bonded to
     # both carbonyls), so this NEVER double-fires as a plain anhydride.
     "peroxy_anhydride": "[CX3](=O)[OX2][OX2][CX3](=O)",
-    # (the Blue Book): -SS-, -SeSe-, -TeTe- junctions ('acetic dithioperoxyanhydride (PIN)':32354);
+    # (the Blue Book): -SS-, -SeSe-, -TeTe- junctions ('acetic dithioperoxyanhydride (PIN)');
     # the mixed ones (-OS-, 'thioperoxyanhydride') OPSIN 2.9.0 does not read
     "chalcogen_peroxy_anhydride": "[CX3;$([CX3]=[O,S,Se,Te]),$([CX3](=[NX2H1])[NX3])](=[O,S,Se,Te,NX2])[$([SX2]-[SX2]),$([SeX2]-[SeX2]),$([TeX2]-[TeX2])]-[SX2,SeX2,TeX2][CX3;$([CX3]=[O,S,Se,Te]),$([CX3](=[NX2H1])[NX3])]=[O,S,Se,Te,NX2]",
-    # W8-P4 /: mixed organic/cyanic(-thio) acid anhydride
-    # R-CO-O-C#N / R-CO-S-C#N (BB 30979/32279 'CH3-CO-O-CN acetic cyanic
+    # W8-P4 (/): mixed organic/cyanic(-thio) acid anhydride
+    # R-CO-O-C#N / R-CO-S-C#N (the Blue Book 'CH3-CO-O-CN acetic cyanic
     # anhydride (PIN)'). Neither side is a second carbonyl, so the base
     # ANHYDRIDE_SMARTS never matches this; without folding it into 'anhydride'
     # the molecule perceives as ester+cyanate/thiocyanate and mis-names.
     "cyanic_anhydride": "[CX3](=O)[OX2][CX2]#[NX1]",
     "thiocyanic_anhydride": "[CX3](=O)[SX2][CX2]#[NX1]",
-    # mixed anhydride of a carboxylic acid and nitric acid R-CO-O-NO2,
+    # mixed anhydride of a carboxylic acid and nitric acid R-CO-O-NO2 (
     # the Blue Book, "Mixed anhydrides with carbonic acid, cyanic acid, and
     # inorganic acids are named as anhydrides"): 'acetic nitric anhydride'. Without
     # the fold the acyl-O-NO2 reads as the 'nitrooxy' prefix on a chain. The acyl
@@ -887,20 +887,20 @@ _ANHYDRIDE_BRIDGE_SMARTS = {
     "nitric_anhydride":
         "[CX3;$([CX3]([#6])(=O)O),$([CH1](=O)O)](=O)[OX2][NX3+](=[OX1])[OX1-]",
     # the same with nitrous acid HO-N=O, R-CO-O-N=O ('acetic nitrous anhydride';
-    #,:32272 "... and inorganic acids are named as anhydrides"; an
-    # '-ous' inorganic acid as in 'benzoic phosphinous anhydride (PIN)',:32280)
+    # "... and inorganic acids are named as anhydrides"; an
+    # '-ous' inorganic acid as in 'benzoic phosphinous anhydride (PIN)')
     "nitrous_anhydride":
         "[CX3;$([CX3]([#6])(=O)O),$([CH1](=O)O)](=O)[OX2][NX2]=[OX1]",
-    # R-SO2-S-C(=S)-R' ('benzenecarbothioic ethanesulfonic thioanhydride (PIN)',:32296)
+    # R-SO2-S-C(=S)-R' ('benzenecarbothioic ethanesulfonic thioanhydride (PIN)')
     "sulfonyl_acyl_chalcogenoanhydride":
         "[$([SX4]([#6])(=O)=O),$([SX3]([#6])=O)][SX2,SeX2,TeX2][CX3;$([CX3][#6]),$([CH1])]=[O,S,Se]",
-    # R2E-O-O-ER2 of monobasic noncarbon acids ('dimethylborinic peroxyanhydride (PIN)',:36000)
+    # R2E-O-O-ER2 of monobasic noncarbon acids ('dimethylborinic peroxyanhydride (PIN)')
     "noncarbon_peroxy_anhydride": "[P,As,Sb,B;!R]([#6])[OX2][OX2][P,As,Sb,B;!R][#6]",
-    # an acyl-O-halogen: the anhydride of a hypohalous acid ('benzoic hypoiodous anhydride (PIN)',:35998)
+    # an acyl-O-halogen: the anhydride of a hypohalous acid ('benzoic hypoiodous anhydride (PIN)')
     "hypohalous_anhydride": "[CX3;$([CX3]([#6])(=O)O),$([CH1](=O)O)](=O)[OX2][F,Cl,Br,I;X1]",
-    # D /.2/.3, /.3): thio/seleno-ACYL anhydrides
+    # D: thio/seleno-ACYL anhydrides
     # R-C(=X1)-Y-C(=X2)-R' where an acyl chalcogen X1/X2 is S or Se (a
-    # '...thioic'/'...selenoic' acid component, BB 32451/32455/32467), with an
+    # '...thioic'/'...selenoic' acid component, the Blue Book), with an
     # O bridge ('propanethioic anhydride') or an S/Se/Te bridge
     # ('ethanethioic propanethioic thioanhydride'). The existing bridge SMARTS
     # all require [CX3](=O) acyls, so the C(=S)/C(=Se) case is missed entirely
@@ -933,7 +933,7 @@ for _bk, _bsmarts in _ANHYDRIDE_BRIDGE_SMARTS.items():
 
 def _add_resonance_twin_matches(mol, results: Dict[str, List[Tuple[int, ...]]]) -> None:
     """ADD the resonance-shifted twins of ``azido``/``diazo`` that the fixed
-    single-bond-order SMARTS above (:568-569) cannot see (a phase a trace,
+    single-bond-order SMARTS above cannot see (a phase a trace,
     `internal notes` Q1/Q2/Q3). Purely
     additive: the existing SMARTS matches are kept untouched, and a chain the
     SMARTS already found is skipped here (atom-set dedup), so canonical-
@@ -989,7 +989,7 @@ def _detect_functional_groups_impl(mol) -> Dict[str, List[Tuple[int, ...]]]:
         Each tuple contains the indices of atoms in one instance of that group.
 
     Example:
-        >>> mol = Chem.MolFromSmiles("CC(=O)O") # acetic acid
+        >>> mol = Chem.MolFromSmiles("CC(=O)O")  # acetic acid
         >>> groups = detect_functional_groups(mol)
         >>> "carboxylic_acid" in groups
         True
@@ -1015,7 +1015,7 @@ def _detect_functional_groups_impl(mol) -> Dict[str, List[Tuple[int, ...]]]:
     # the acyclic R2C=N-NH2). Drop hydrazone matches whose C=N AND N-N bonds are
     # BOTH ring bonds, so the ring namer (not the hydrazone PCG path) handles
     # them. Acyclic hydrazones keep their match; aromatic azoles never match the
-    # explicit-'=' SMARTS. ring features vs hydrazone PCG.)
+    # explicit-'=' SMARTS. (ring features vs hydrazone PCG.)
     if results.get("hydrazone"):
         kept = []
         for match in results["hydrazone"]:
@@ -1031,7 +1031,7 @@ def _detect_functional_groups_impl(mol) -> Dict[str, List[Tuple[int, ...]]]:
         else:
             del results["hydrazone"]
 
-    # W3-P06 /.3/.4): fold anhydride bridge-variant matches into the
+    # W3-P06: fold anhydride bridge-variant matches into the
     # 'anhydride' bucket so principal_group -> 'anhydride' (name_anhydride
     # re-detects the bridge type). Run BEFORE the collision resolver so the
     # ('anhydride', [...]) suppression rule clears the sub-component reads
@@ -1042,7 +1042,7 @@ def _detect_functional_groups_impl(mol) -> Dict[str, List[Tuple[int, ...]]]:
     # carboxylic acid — ranked above 'anhydride' in SENIORITY_ORDER) is NOT a
     # 'carboxylic anhydride': the senior acid owns the suffix and the linkage is
     # expressed substitutively (in-chain acyl C -> oxo, acyl-S -> acylsulfanyl,
-    #. So SKIP the chalcogen-anhydride fold when a senior-to-anhydride
+    #). So SKIP the chalcogen-anhydride fold when a senior-to-anhydride
     # group is present; the underlying thio/seleno/telluro-ester base FG then
     # survives the (atom-scoped) collision resolver and the existing thioester
     # group-split emits e.g. '9-(acetylsulfanyl)-9-oxononanoic acid'. Genuine
@@ -1089,7 +1089,7 @@ def _detect_functional_groups_impl(mol) -> Dict[str, List[Tuple[int, ...]]]:
     # O=C1NC(=O)O1, which actually round-trips to a different structure). The
     # Blue Book lists this exact shape, 1,3-oxazetidine-2,4-dione, as an IMIDE
     # example directly beside pyrrolidine-2,5-dione and 1H-pyrrole-2,5-dione
-    #, the Blue Book) -- not as an anhydride. Drop the anhydride match
+    # (the Blue Book) -- not as an anhydride. Drop the anhydride match
     # whenever a base 'imide' match (5-tuple C1,O,N,C2,O) shares its
     # carbonyl-carbon pair with it; imide then wins seniority unopposed. A
     # genuine cyclic anhydride (malonic/succinic/glutaric/...) has its second
@@ -1111,10 +1111,10 @@ def _detect_functional_groups_impl(mol) -> Dict[str, List[Tuple[int, ...]]]:
     # Post-processing: remove generic FG matches that overlap with more-specific FGs (N-imidic acid: scoped)
     results = _resolve_fg_collisions(scope_n_substituted_imidic_acids(mol, results))
 
-    # +: a ring-carbon exocyclic =O on a MANCUDE ring
+    # (+): a ring-carbon exocyclic =O on a MANCUDE ring
     # (residual unsaturation) is a heterone — the senior principal-characteristic
-    # group: "Ketones, pseudoketones and heterones... are senior to
-    #... amines, and imines in the seniority order of classes"). The ketone
+    # group ("Ketones, pseudoketones and heterones ... are senior to
+    # ... amines, and imines in the seniority order of classes"). The ketone
     # SMARTS "[#6][CX3](=O)[#6]" needs two C neighbours, so a ring c=O adjacent to
     # a ring heteroatom (pyridinone/pyrimidinone/quinolinone/...) is missed and the
     # amine wrongly wins the principal-group slot. Register it here (AFTER the
@@ -1128,7 +1128,7 @@ def _detect_functional_groups_impl(mol) -> Dict[str, List[Tuple[int, ...]]]:
     _ri = mol.GetRingInfo()
     _ring_atoms = set(a for r in _ri.AtomRings() for a in r)
     if _ring_atoms:
-        # The chalcogen analogues of the heterone rank after it, ketones,
+        # The chalcogen analogues of the heterone rank after it (ketones,
         # pseudoketones and heterones "in the order O, S, Se, Te") and are senior to
         # amines in the same way: a ring c=S beside a ring heteroatom is a thione
         # (pyrimidine-2(1H)-thione), not a 'sulfanylidene' prefix on an amine parent.
@@ -1179,15 +1179,15 @@ def _detect_functional_groups_impl(mol) -> Dict[str, List[Tuple[int, ...]]]:
                     if not _het_matches:
                         continue
                     if _sym == 'O':
-                        # Ketones, pseudoketones and heterones are ONE class,
+                        # Ketones, pseudoketones and heterones are ONE class (
                         # the Blue Book, 'There is no seniority order difference
                         # between ketones and pseudoketones'): the class holds the SMARTS
                         # ketones AND the ring heterones, each carbonyl carbon once. A
                         # heterone was registered only when no SMARTS ketone existed, so
                         # beside a chain ketone the ring C=O was dropped, the parent
                         # selection counted one ketone (on the chain) and none on the ring,
-                        # and the chain won over a ring that carries ring C=O,
-                        #:24096, 'a ring is always selected as the parent hydride').
+                        # and the chain won over a ring that carries ring C=O (
+                        #, 'a ring is always selected as the parent hydride').
                         if _cls not in results:
                             results[_cls] = _het_matches
                         else:
@@ -1228,12 +1228,12 @@ _BELOW_CARBOXAMIDE = ("thioamide", "selenoamide", "telluroamide", "primary_sulfo
 
 
 def _hydroxamic_acids_beside_amides(mol, results) -> None:
-    """``## ****...`` (the Blue Book): "Hydroxamic acids have the generic structure R-CO-NH-OH
+    """``## ...`` (the Blue Book): "Hydroxamic acids have the generic structure R-CO-NH-OH
     and are named as *N*-hydroxy amides". Beside another amide the hydroxamic acid is one more amide group of the
-    principal class, the parent with the most principal groups: 'N1-hydroxy-N4-methylbutanediamide'), and so
+    principal class (the parent with the most principal groups: 'N1-hydroxy-N4-methylbutanediamide'), and so
     is a second hydroxamic acid ('N1,N4-dihydroxybutanediamide'); its
     match (C, =O, N, O on N) has the shape of a ``secondary_amide`` match (C, =O, N, the N substituent). Alone it keeps
-    its own class and handler ('N-hydroxyacetamide (PIN)',:30148), and so does one that shares no carbon parent with
+    its own class and handler ('N-hydroxyacetamide (PIN)'), and so does one that shares no carbon parent with
     another amide group: behind an amide nitrogen it stands in that amide's N-substituent, whose prefix names it
     ('N-[7-(hydroxyamino)-7-oxoheptyl]pyrimidine-5-carboxamide'). Mutates ``results`` in place."""
     hydroxamic = results.get("hydroxamic_acid") or []
@@ -1258,7 +1258,7 @@ def _carbon_reach(mol, start: int) -> Set[int]:
 
 
 def _reclassify_ring_heterols(mol, results) -> None:
-    """ (Heterols) / (Hydroperoxides): an -OH or -OOH attached to a
+    """(Heterols) / (Hydroperoxides): an -OH or -OOH attached to a
     RING heteroatom is a suffix-eligible hydroxy/hydroperoxy compound
     (``piperidin-1-ol``, ``pyrrolidine-1-peroxol``, ``3,4,5,6-tetrahydro-1λ4,2-thiazin-
     1-ol``), NOT the non-suffix ``hydroxylamine`` / ``sulfinimidic_acid`` functional
@@ -1273,8 +1273,8 @@ def _reclassify_ring_heterols(mol, results) -> None:
         return mol.GetAtomWithIdx(idx).IsInRing()
 
     # (a) hydroxylamine [OX2H1][NX3...][#6] where the N is a RING atom -> heterol -ol.
-    # alcohol tuple is (O, bearer); attachment index 1 = the ring N (PG_ATTACHMENT
-    # ['alcohol'] == [1]).
+    #     alcohol tuple is (O, bearer); attachment index 1 = the ring N (PG_ATTACHMENT
+    #     ['alcohol'] == [1]).
     if 'hydroxylamine' in results:
         keep, moved = [], []
         for m in results['hydroxylamine']:
@@ -1291,8 +1291,8 @@ def _reclassify_ring_heterols(mol, results) -> None:
                 del results['hydroxylamine']
 
     # (b) sulfinimidic_acid [SX3](=[NX2])[OX2H1] where S and N are BOTH ring atoms
-    # (intra-ring S=N) -> the -OH on the ring S is a heterol -ol. Match is
-    # (S, N, O); build the alcohol tuple (O, S).
+    #     (intra-ring S=N) -> the -OH on the ring S is a heterol -ol. Match is
+    #     (S, N, O); build the alcohol tuple (O, S).
     if 'sulfinimidic_acid' in results:
         keep, moved = [], []
         for m in results['sulfinimidic_acid']:
@@ -1309,8 +1309,8 @@ def _reclassify_ring_heterols(mol, results) -> None:
                 del results['sulfinimidic_acid']
 
     # (c) -OOH on a ring heteroatom (no carbon-only SMARTS covers it) -> hydroperoxide
-    # -peroxol. Detect structurally: a terminal O(H)-O- whose inner O is bonded to
-    # a ring N/S/... heteroatom. hydroperoxide tuple is (O_outer, O_inner, bearer).
+    #     -peroxol. Detect structurally: a terminal O(H)-O- whose inner O is bonded to
+    #     a ring N/S/... heteroatom. hydroperoxide tuple is (O_outer, O_inner, bearer).
     for atom in atoms_of(mol):
         if atom.GetSymbol() != 'O' or atom.GetTotalNumHs() != 1 or atom.IsInRing():
             continue
@@ -1352,7 +1352,7 @@ def detect_functional_groups(mol) -> Dict[str, List[Tuple[int, ...]]]:
     tuples. Each tuple contains the indices of atoms in one instance of that group.
 
     Example:
-        >>> mol = Chem.MolFromSmiles("CC(=O)O") # acetic acid
+        >>> mol = Chem.MolFromSmiles("CC(=O)O")  # acetic acid
         >>> groups = detect_functional_groups(mol)
         >>> "carboxylic_acid" in groups
         True
@@ -1420,7 +1420,7 @@ def detect_features(mol) -> Dict[str, List[Tuple[int, ...]]]:
 
 
 # functional-group perception fix/ (a phase): prefix-only characteristic groups whose heteroatoms
-# (N/O) are NOT skeletal/parent-chain atoms / /. They must never be
+# (N/O) are NOT skeletal/parent-chain atoms (/ /). They must never be
 # walked into an aza/oxa chain (e.g. azidomethane CN=[N+]=[N-] -> wrong '2,3-diazabutane').
 _CHAIN_EXCLUDED_FG = frozenset({
     "azido", "diazo", "nitroso", "nitrite", "nitro",
@@ -1486,8 +1486,8 @@ _CHALCOGEN_IMIDIC_COLLISIONS = [
     ('hydrazonoselenoic_acid', ['hydrazone', 'imine', 'selenol']),
     ('hydrazonotelluroic_acid', ['hydrazone', 'imine', 'tellurol']),
     ('hydroximic_acid', ['thiol', 'selenol', 'tellurol']),
-    # (:29980): the C=N-R of an N-substituted imidic acid matches the imine SMARTS and its -XH the alcohol,
-    # enol, thiol... patterns; the group owns the whole geminal C(=N-R)(XH) unit (the carbon group on the N is not an
+    #: the C=N-R of an N-substituted imidic acid matches the imine SMARTS and its -XH the alcohol,
+    # enol, thiol ... patterns; the group owns the whole geminal C(=N-R)(XH) unit (the carbon group on the N is not an
     # atom of the match and keeps its own groups)
     ('n_substituted_imidic_acid', ['imine', 'alcohol', 'primary_alcohol', 'secondary_alcohol', 'tertiary_alcohol',
                                    'enol', 'thiol', 'selenol', 'tellurol']),
@@ -1531,7 +1531,7 @@ def _resolve_fg_collisions(results):
         # FG is non-principal and has no substitutive prefix form, so the substituent
         # layer must fall back to the atom-level 'chloro' + 'imino'/'sulfanylidene'
         # prefixes ('5-chloro-5-iminopentanoic acid') rather than drop the group and
-        # abstain essential-substituent citation; degrade, never silence).
+        # abstain (essential-substituent citation; degrade, never silence).
         # In the principal case the handler builds the whole name and ignores these
         # co-present reads, so keeping them is harmless there.
         ('acyl_azide', ['azido', 'ketone', 'aldehyde', 'imine', 'azo']),
@@ -1573,9 +1573,9 @@ def _resolve_fg_collisions(results):
         # a phase Tier FRN-B: chalcogen-amide suppressions (AUDIT-FRN + RESEARCH).
         # Single-permissive [NX3] match captures =[S,Se,Te]-N(H,R) at all 3 N-degrees;
         # downstream N-degree inspection happens at assembly time.
-        # Task 3 (v52 P3): thioamide SMARTS now admits R=H (methanethioamide,;
+        # Task 3 (v52 P3): thioamide SMARTS now admits R=H (methanethioamide);
         # that H-substituted acyl C also matches the broad thioaldehyde SMARTS [CX3H1](=S),
-        # so suppress thioaldehyde here -- mirrors 'primary_amide' -> 'aldehyde' at:1353
+        # so suppress thioaldehyde here -- mirrors 'primary_amide' -> 'aldehyde' at
         # on the oxygen side.
         ('thioamide', ['thioketone', 'thioaldehyde', 'primary_amine', 'secondary_amine', 'tertiary_amine']),
         ('selenoamide', ['selenoketone', 'primary_amine', 'secondary_amine', 'tertiary_amine']),
@@ -1622,7 +1622,7 @@ def _resolve_fg_collisions(results):
         # derivatives (formates, formamides, etc.); suppress aldehyde on overlap
         ('carboxylic_acid', ['aldehyde']),
         ('ester', ['aldehyde']),
-        # W3-P06 /.4): a chalcogen-bridge anhydride folded into
+        # W3-P06: a chalcogen-bridge anhydride folded into
         # 'anhydride' also matches thio/seleno/telluro-ester (CO-X-CO); a peroxy
         # anhydride (CO-OO-CO) matches 'peroxide' on its bridge. Suppress those
         # sub-component reads (+ defensively ketone) so the whole bridge unit is
@@ -1689,9 +1689,9 @@ def _resolve_fg_collisions(results):
                                        'hydrazone', 'imine', 'primary_amine']),
         # Wave2 composite-N precedence (ORDER LOAD-BEARING — the resolver
         # applies top-to-bottom on live results):
-        # 1. hydrazidine (R-C(=N-NH2)-NH-NH2, the most specific: 2-N hydrazido
-        # side) clears hydrazonamide/hydrazone/amidine/hydrazine_fg/primary_amine/
-        # imine on its atoms.
+        #  1. hydrazidine (R-C(=N-NH2)-NH-NH2, the most specific: 2-N hydrazido
+        #     side) clears hydrazonamide/hydrazone/amidine/hydrazine_fg/primary_amine/
+        #     imine on its atoms.
         # Wave-2 P1AM Task 7: the imidohydrazide tautomer
         # R-C(=NH)-NH-NH2 -- terminal =NH (D1) -- clears the amidine (the
         # C=NH + first NH) and hydrazine_fg (the NH-NH2) matches on its atoms.
@@ -1699,24 +1699,24 @@ def _resolve_fg_collisions(results):
         ('imidohydrazide', ['amidine', 'hydrazine_fg', 'imine']),
         ('hydrazidine', ['hydrazonamide', 'hydrazone', 'amidine',
                          'hydrazine_fg', 'primary_amine', 'imine']),
-        # 2. hydrazonamide (amidrazone, 1-N amino side) clears amidine/hydrazone/
-        # primary_amine. Placed BEFORE ('guanidine',['hydrazonamide']) so on the
-        # carbonic-diamide NC(=NN)N it strips amidine/hydrazone first, THEN
-        # guanidine strips hydrazonamide -> guanidine cleanly wins.
+        #  2. hydrazonamide (amidrazone, 1-N amino side) clears amidine/hydrazone/
+        #     primary_amine. Placed BEFORE ('guanidine',['hydrazonamide']) so on the
+        #     carbonic-diamide NC(=NN)N it strips amidine/hydrazone first, THEN
+        #     guanidine strips hydrazonamide -> guanidine cleanly wins.
         ('hydrazonamide', ['amidine', 'hydrazone', 'primary_amine']),
-        # 3. guanidine (3-N carbon) owns the carbonic-diamide case.
+        #  3. guanidine (3-N carbon) owns the carbonic-diamide case.
         ('guanidine', ['hydrazonamide', 'hydrazidine']),
         # + Wave2 T3d: amidine suppresses imine/primary_amine, AND oxime
         # (the amidoxime -C(=N-OH)-NH2 is a N'-hydroxy amidine, NOT an
         # oxime; atom-scoped so standalone oximes CC=NO are untouched).
         ('amidine', ['imine', 'primary_amine', 'oxime']),
-        # W3-P02-7 /: an N-acyl amidine R-C(=NH)-N(R')-C(=O)-R''
+        # W3-P02-7 (/): an N-acyl amidine R-C(=NH)-N(R')-C(=O)-R''
         # is a carboxAMIDE bearing an N-imidoyl substituent, NOT a free amidine —
         # carboxamide is SENIOR to carboximidamide. When an amidine's
         # amino-N is (also) an amide nitrogen (secondary/tertiary amide match
         # shares that N and/or the imidoyl C), suppress the amidine so the amide
         # is the sole principal group and the C(=NH)- becomes the N-'{stem}animidoyl'
-        # substituent (BB 30462: 'N-ethanimidoyl-N-methylacetamide'). Atom-overlap-
+        # substituent (the Blue Book: 'N-ethanimidoyl-N-methylacetamide'). Atom-overlap-
         # scoped: a genuinely separate amidine elsewhere is untouched. Placed AFTER
         # the amidine rule above so amidine's own imine/oxime suppressions fire first.
         ('secondary_amide', ['amidine']),
@@ -1727,7 +1727,7 @@ def _resolve_fg_collisions(results):
         ('acid_iodide', ['aldehyde']),
         #: disulfide suppresses thioether if S atoms overlap
         ('disulfide', ['thioether']),
-        # DD2 Fix C (Phase D, /: the chalcogen hydroperoxol
+        # DD2 Fix C (Phase D, /): the chalcogen hydroperoxol
         # analogues supersede the legacy/retired generics on their atoms.
         # -S-OH (`so_thioperoxol`) REPLACES the Blue-Book-retired `sulfenic acid`
         # PIN; it also pre-empts any `thiol`/`thioether` read on its divalent S.
@@ -1768,7 +1768,7 @@ def _resolve_fg_collisions(results):
         # carboxylic acid).
         ('carbonic_acid', ['carboxylic_acid', 'ester']),
         # functional-group perception fix (169.7): free inorganic oxoacids suppress the (now [#6]-tightened)
-        # carbon-acid + ester generics on their atoms for robustness parents).
+        # carbon-acid + ester generics on their atoms for robustness (parents).
         ('phosphoric_acid', ['phosphonic_acid', 'phosphate_monoester',
                              'phosphate_diester', 'phosphate_triester']),
         ('sulfuric_acid', ['sulfonic_acid']),
@@ -1790,7 +1790,7 @@ def _resolve_fg_collisions(results):
         ('sulfinimidic_acid', ['sulfinic_acid', 'imine', 'alcohol',
                                'primary_alcohol', 'secondary_alcohol',
                                'tertiary_alcohol']),
-        # W3-P04 /: the =NH-modified sulfonic acid owns
+        # W3-P04 (/): the =NH-modified sulfonic acid owns
         # its R-S(=O)(=NH)-OH unit; suppress the generic sulfonic/sulfone read
         # and any imine (S=N) / oxime (=N-OH, the N-hydroxy variant) /
         # hydroxylamine / alcohol reads on its atoms.
@@ -1799,7 +1799,7 @@ def _resolve_fg_collisions(results):
                                'primary_alcohol', 'secondary_alcohol',
                                'tertiary_alcohol']),
         ('nitric_acid', ['nitro', 'nitroso']),
-        # -05 : a nitrite ester (R-O-N=O) suppresses any residual
+        # -05: a nitrite ester (R-O-N=O) suppresses any residual
         # `nitroso` on its atoms — makes the O-vs-C precedence explicit/robust on
         # top of the [#6] guard above.
         ('nitrite', ['nitroso']),

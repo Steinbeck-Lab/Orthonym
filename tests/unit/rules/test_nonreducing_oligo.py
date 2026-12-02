@@ -88,7 +88,7 @@ def test_nonreducing_declines_under_three_units():
 # module's own `_detect_sugar_units_links`): the single dominant, well-defined
 # scale cap on real >=3-ring backlog witnesses is that `name_branched_
 # oligosaccharide`'s reducing-terminus detection REQUIRED a free hemiacetal
-# -OH (`GetTotalNumHs > 0`) with no relaxation at all -- `_oligo_topology`
+# -OH (`GetTotalNumHs() > 0`) with no relaxation at all -- `_oligo_topology`
 # (used only by the LINEAR namer) already had an alkyl/aryl-capped-terminus
 # relaxation (Engine-2 fix (b)), but it was never generalized to the
 # BRANCHED namer, so ANY branched tree sitting behind a capped root (the

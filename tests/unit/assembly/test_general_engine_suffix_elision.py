@@ -1,9 +1,9 @@
 """The general engine elides the terminal 'a' of a multiplier before a vowel-initial suffix.
 
- (c) (the Blue Book, under ELISION OF VOWELS:7591): vowels are elided in
+(the Blue Book, under ELISION OF VOWELS): vowels are elided in
 "the terminal letter 'a' in the names of numerical multiplicative prefixes when followed by a
-suffix beginning with 'a' or 'o'"; '[1,1'-biphenyl]-3,3',4,4'-tetramine (PIN, '
-(:7623), 'benzenehexol (PIN, (not benzenehexaol)' (:7625). The other name builders
+suffix beginning with 'a' or 'o'"; '[1,1'-biphenyl]-3,3',4,4'-tetramine (PIN)'
+, 'benzenehexol (PIN) (not benzenehexaol)'. The other name builders
 join through naming_utils._join_multiplied_suffix; the general engine's chain and ring suffix
 helpers concatenated the multiplier and spelled 'hexane-1,2,3,4,5-pentaol' and
 'cyclohexane-1,2,3,4-tetraol' at best-effort. OPSIN reads both spellings, so the spelling
@@ -43,9 +43,9 @@ def test_the_general_engine_spells_the_elided_suffix(smiles, ending):
     # The engine itself, called the way the best-effort tier calls it (allow_aromatic_general).
     # The PIN path now names these witnesses first: since PIN class program batch 2
     # the nitrogen side of C=N-OCH3 under a senior suffix is one enclosed
-    # '(methoxyimino)' prefix, the Blue Book, "The prefix 'imino' for =NH is
-    # used in presence of characteristic groups having seniority over imines";,
-    #:7232; 'methyl [(methylimino)silyl]acetate (PIN)',:26578). So the shipped row comes
+    # '(methoxyimino)' prefix (the Blue Book, "The prefix 'imino' for =NH is
+    # used in presence of characteristic groups having seniority over imines";
+    #; 'methyl [(methylimino)silyl]acetate (PIN)'). So the shipped row comes
     # from the PIN path and no longer from the engine, and the engine is asked directly to
     # keep its own suffix helpers under test.
     mol = Chem.MolFromSmiles(smiles)

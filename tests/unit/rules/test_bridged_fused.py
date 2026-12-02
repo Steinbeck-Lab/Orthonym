@@ -1,5 +1,5 @@
 """
-Unit tests for bridged fused nomenclature .
+Unit tests for bridged fused nomenclature.
 
 Tests naming rules for systems that are part fused and part bridged,
 such as 1,4-methanonaphthalene (naphthalene with a methano bridge).

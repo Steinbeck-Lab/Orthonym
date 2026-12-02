@@ -1,7 +1,7 @@
 """Dispiro return-arc (segment ``d``) numbering direction — QM9 Class B fix.
 
- "Linear polyspiro alicyclic ring systems"
-(``the Blue Book Blue Book``): the von Baeyer spiro descriptor is cited
+"Linear polyspiro alicyclic ring systems"
+(the Blue Book): the von Baeyer spiro descriptor is cited
 "...proceeding consecutively, always by the shorter path, to the other terminal
 ring through each spiro atom **and then back to the first spiro atom**." The
 first middle-ring arc (descriptor segment ``b``) is numbered forward from the
@@ -78,8 +78,8 @@ def test_bare_dispiro_descriptor_consistent_locant():
     """The bare (no exocyclic group) witness pins the exact defect: the O must
     take the descriptor-consistent locant 8, not the old 9 (a different
     molecule). ``[2.0.3^4.2^3]`` is the Blue Book descriptor (smaller terminal ring
-    first,; low spiro locants,; the superscript locants of the
-    spiro atoms reached a second time,, the Blue Book)."""
+    first, low spiro locants, the superscript locants of the
+    spiro atoms reached a second time, the Blue Book)."""
     smi = "C1CC11COC11CCC1"
     name = _besteffort(smi)
     assert name == "8-oxadispiro[2.0.3^4.2^3]nonane", name

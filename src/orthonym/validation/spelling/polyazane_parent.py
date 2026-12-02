@@ -1,27 +1,27 @@
-""": the molecules whose senior parent hydride is a hydrazine or a diazene.
+"""the molecules whose senior parent hydride is a hydrazine or a diazene.
 
 One home of the structural question "is the hydrazine (or the diazene) unit the parent hydride of
 this molecule?", asked by the producer that names the polyazane (``rules.polyazane``) and by the
 spelling check that declines a 'hydrazinyl' ('diazenyl') prefix for such a molecule
-(``validation.spelling.checks_parent``,. Asked in one place, the producer names exactly the
+(``validation.spelling.checks_parent``). Asked in one place, the producer names exactly the
 molecules for which the check calls the prefix name wrong, and no others.
 
- "Seniority of classes": "The senior parent structure, whether cyclic or acyclic, has the
-senior atom in accordance with the seniority of classes (see expressed by the following
+"Seniority of classes": "The senior parent structure, whether cyclic or acyclic, has the
+senior atom in accordance with the seniority of classes expressed by the following
 decreasing element order: N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl > O > S >
 Se > Te > C. This criterion is applied to select the senior atom in parents and to choose between
-rings and chains" (the Blue Book);: "A single senior atom is sufficient to give
-seniority to the parent hydride" (:18919), with '1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine (PIN)
-(N > Si > O)' (:18950). class 21 (:18197): "Nitrogen compounds: heterocycles,
+rings and chains" (the Blue Book); "A single senior atom is sufficient to give
+seniority to the parent hydride", with '1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine (PIN)
+(N > Si > O)'. class 21: "Nitrogen compounds: heterocycles,
 polyazanes, hydrazines (except for hydrazides), diazenes, hydroxylamines, azanes (except for
 amides, amines, and imines)". A hydrazine unit is therefore the parent hydride of a molecule with no
 characteristic group of the classes 1 to 20 and no nitrogen ring (a heterocycle precedes it in class
-21): 'phenylhydrazine (PIN)' (:38535). A diazene unit is in the same class, and is the parent of an azo
-compound that carries no such group: "Symmetrical monoazo compounds" (:38759) names it
-"by substituting the parent diazene, HN=NH, by the appropriate substituent groups" (:38761), '(3-chlorophenyl)
-(4-chlorophenyl)diazene (PIN)' (:38774), and (:38778) "Method (1) leads to preferred IUPAC
-names" (:38783) for the unsymmetrical ones; with a principal characteristic group the group is the suffix and
-the azo unit a 'diazenyl' prefix ('4-(phenyldiazenyl)benzene-1-sulfonic acid (PIN)',:38798).
+21): 'phenylhydrazine (PIN)'. A diazene unit is in the same class, and is the parent of an azo
+compound that carries no such group: "Symmetrical monoazo compounds" names it
+"by substituting the parent diazene, HN=NH, by the appropriate substituent groups", '(3-chlorophenyl)
+(4-chlorophenyl)diazene (PIN)', and "Method (1) leads to preferred IUPAC
+names" for the unsymmetrical ones; with a principal characteristic group the group is the suffix and
+the azo unit a 'diazenyl' prefix ('4-(phenyldiazenyl)benzene-1-sulfonic acid (PIN)').
 
 RDKit only: no naming code, no OPSIN. The module is in the spelling package because the checks of that
 package read RDKit and the name only (``tests/unit/validation/test_pin_spelling_interface.py``); the
@@ -33,25 +33,25 @@ _NN_UNIT = Chem.MolFromSmarts("[#7;!R]-[#7;!R]")
 _NN_DOUBLE = Chem.MolFromSmarts("[#7;!R]=[#7;!R]")
 _RING_N = Chem.MolFromSmarts("[#7;R]")
 _N_THREE = Chem.MolFromSmarts("[#7]~[#7]~[#7]")
-#: groups that are no characteristic group of the classes 1 to 20 of (:18162-:18219):
-#: * the nitro group and the nitroso group on carbon, which are prefixes only: (:25607) "Diazo compounds,
-#: nitro and nitroso compounds... are also included in this Section", with the characteristic groups "denoted,
-#: in substitutive nomenclature, only as prefixes" (:25609), and (:25933) "Compounds containing the
-#: -NO2 or -NO group are named by means of the prefixes 'nitro' and 'nitroso'" (the nitroso group on N or O is
-#: a derivative of nitrous acid,, and is not read here);
-#: * the sulfoxide and the sulfone, which are classes 41 (:18217);
+#: groups that are no characteristic group of the classes 1 to 20 of:
+#: * the nitro group and the nitroso group on carbon, which are prefixes only: "Diazo compounds,
+#:   nitro and nitroso compounds ... are also included in this Section", with the characteristic groups "denoted,
+#: in substitutive nomenclature, only as prefixes", and "Compounds containing the
+#:   -NO2 or -NO group are named by means of the prefixes 'nitro' and 'nitroso'" (the nitroso group on N or O is
+#: a derivative of nitrous acid, and is not read here);
+#: * the sulfoxide and the sulfone, which are classes 41;
 #: * the peroxide R-O-O-R' and its chalcogen analogues, R-S-S-R', R-Se-Se-R', R-Te-Te-R' and the mixed ones
-#: R-O-S-R'...: class 42 (:18218) "Peroxides, then chalcogen analogues with the greater number of the senior
-#: chalcogen atom, where O > S > Se > Te", below the class of nitrogen, 21 (:18197). A chain of more than two
-#: chalcogen atoms and a chalcogen atom with a hydrogen (-OOH is class 18, a hydroperoxide) are no such group
+#: R-O-S-R' ...: class 42 "Peroxides, then chalcogen analogues with the greater number of the senior
+#: chalcogen atom, where O > S > Se > Te", below the class of nitrogen, 21. A chain of more than two
+#:   chalcogen atoms and a chalcogen atom with a hydrogen (-OOH is class 18, a hydroperoxide) are no such group
 _NO_CLASS_GROUPS = [Chem.MolFromSmarts(x) for x in (
     "[#6][NX3](=O)=O", "[#6][N+](=O)[O-]", "[#6][NX2;+0]=[OX1;+0]",
     "[#6][SX3](=O)[#6]", "[#6][SX4](=O)(=O)[#6]",
     "[#6][O,S,Se,Te;X2;+0][O,S,Se,Te;X2;+0][#6]")]
 #: B, Al, Si, P, Ga, Ge, As, In, Sn, Sb, Tl, Pb, Bi: the atoms of a parent hydride (a borane, a silane, a
-#: phosphane, a stannane, a ring of them), which the class of nitrogen outranks in: "N > P > As >
-#: Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl > O > S > Se > Te > C" (:18917), and (:18919)
-#: '1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine (PIN) (N > Si > O)' (:18950). They are no characteristic group
+#: phosphane, a stannane, a ring of them), which the class of nitrogen outranks in "N > P > As >
+#: Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl > O > S > Se > Te > C", and
+#: '1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine (PIN) (N > Si > O)'. They are no characteristic group
 #: while they have single (or aromatic) bonds to carbon, to hydrogen and to one another only
 _PARENT_HYDRIDE_ATOMS = frozenset({5, 13, 14, 15, 31, 32, 33, 49, 50, 51, 81, 82, 83})
 
@@ -147,8 +147,8 @@ def hydrazine_is_senior_parent(mol) -> bool:
 def diazene_is_senior_parent(mol) -> bool:
     """True when ``mol`` is one component whose only nitrogen atoms are the two of ONE acyclic azo unit
     R-N=N-R' (carbon on both), with no nitrogen ring, no N-N-N chain and no characteristic group of the
-    classes 1 to 20: the diazene is then the parent hydride;,:38759). A
-    molecule with two azo groups is the bis(azo) case of (:38815), which is not decided
+    classes 1 to 20: the diazene is then the parent hydride. A
+    molecule with two azo groups is the bis(azo) case of, which is not decided
     here."""
     if (not mol.HasSubstructMatch(_NN_DOUBLE) or mol.HasSubstructMatch(_RING_N)
             or mol.HasSubstructMatch(_N_THREE) or len(Chem.GetMolFrags(mol)) != 1

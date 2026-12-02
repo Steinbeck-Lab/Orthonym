@@ -1,5 +1,5 @@
 """Added-carbon multi-suffix parent naming (DD1 Fix 2, Blue Book /
- /.
+/).
 
 When **three or more** carboxylic-acid / carboxamide / carbonitrile groups are
 present on an acyclic skeleton they cannot all be expressed as chain-terminal
@@ -8,16 +8,16 @@ so the PIN names the **parent hydride formed by removing the carbonyl/nitrile
 carbons** and appends a multiplied ``carbo*`` *added-carbon* suffix, citing one
 locant per attachment atom::
 
-    NC(=O)C(C(=O)N)C(=O)N -> methanetricarboxamide
-    CCCC(C#N)(C#N)C#N -> butane-1,1,1-tricarbonitrile
-    OC(=O)CC(C(=O)O)CC(=O)O -> propane-1,2,3-tricarboxylic acid
+    NC(=O)C(C(=O)N)C(=O)N      -> methanetricarboxamide
+    CCCC(C#N)(C#N)C#N          -> butane-1,1,1-tricarbonitrile
+    OC(=O)CC(C(=O)O)CC(=O)O    -> propane-1,2,3-tricarboxylic acid
 
 Why ``n >= 3`` and NOT geminal-2: two such groups can ALWAYS be routed as the two
 termini of a single chain (``HOOC-CH2-COOH`` -> propanedioic acid, the carbonyl
 carbons + the bridging carbon form a 3-atom chain), so the chain-suffix form wins
 for n<=2. Only at n>=3 does the chain run out of ends, forcing the
 added-carbon form that expresses the maximum number of groups as the suffix
-: maximum number of skeletal/principal groups expressed as suffix).
+(maximum number of skeletal/principal groups expressed as suffix).
 
 The namer is deliberately SCOPED to a clean acyclic carbon parent (every parent
 carbon's only non-chain heavy neighbours are the added carbons). A decorated
@@ -165,10 +165,10 @@ def _whole_name_stereo_ok(mol, name: str) -> bool:
 
 
 def _takes_enclosing_marks(prefix: str) -> bool:
-    """: enclosing marks around a compound or complex prefix. The shared rule
+    """enclosing marks around a compound or complex prefix. The shared rule
     (``naming_utils.needs_brackets``) also knows the compound prefixes with no digit or hyphen, such as
-    '(nitrosooxy)': '-O-NO nitrosooxy (preselected prefix', the Blue Book);
-    '2-(tert-butylimino)-3-methyl-3-(nitrooxy)butanoic acid (PIN)',:25963)."""
+    '(nitrosooxy)': '-O-NO nitrosooxy (preselected prefix' (the Blue Book);
+    '2-(tert-butylimino)-3-methyl-3-(nitrooxy)butanoic acid (PIN)'."""
     from ..assembly.naming_utils import is_complex_substituent, needs_brackets
     return is_complex_substituent(prefix) or needs_brackets(prefix)
 
@@ -286,7 +286,7 @@ def name_added_carbon_parent(features: Any, style: str = "pin") -> Optional[str]
 
     # NUMBERING (L3219): lowest locants to (c) the added-carbon (suffix)
     # attachments, then (f) all substituents as a set, then (g) the substituent cited
-    # FIRST in alphanumerical order (g), BB: "1-methyl-4-nitronaphthalene, not
+    # FIRST in alphanumerical order (BB: "1-methyl-4-nitronaphthalene, not
     # 4-methyl-1-nitro..."). Without (g) the PIN depended on SMILES atom order.
     # (Not -- that section is von Baeyer parent hydrides, L16619.)
     pos = {atom_idx: i for i, atom_idx in enumerate(chain)}
@@ -295,7 +295,7 @@ def name_added_carbon_parent(features: Any, style: str = "pin") -> Optional[str]
         p = pos[atom_idx]
         return (length - 1 - p) + 1 if reverse else p + 1
 
-    # Stereo — computed BEFORE numbering so (j) can break a locant tie (a review
+    # Stereo — computed BEFORE numbering so can break a locant tie (a review
     # review of a4240802). The core is saturated (unsaturation rejected above), so this
     # is R/S CHAIN stereocentres. Fail CLOSED if any DEFINED stereocentre is off the
     # parent chain (would live inside a substituent), is unassignable, is pseudo-
@@ -349,14 +349,14 @@ def name_added_carbon_parent(features: Any, style: str = "pin") -> Optional[str]
 
     def key_for(reverse: bool):
         suf = sorted(loc(attach[ac], reverse) for ac in added)
-        ene = ene_locants(reverse)          # (e)(i): ene after suffix (c)
+        ene = ene_locants(reverse)          # (i): ene after suffix
         sub = sorted(loc(ca, reverse) for ca, _ in named_subs)
-        # (g): the (name, locant) entries in alphanumerical order, so the
+        # the (name, locant) entries in alphanumerical order, so the
         # first-cited name's LOWEST locant decides first. A plain locant list in
         # alphabetical-name order kept identical names (two 'chloro') in INPUT order, so
         # [2,4] vs [4,2] decided the direction by SMILES spelling before (j).
         alpha = sorted((alpha_sort_key(nm), loc(ca, reverse)) for ca, nm in named_subs)
-        # (j) (the Blue Book): lowest locants to the preferred
+        # (the Blue Book): lowest locants to the preferred
         # stereodescriptor; R/S and E/Z descriptors ordered together by locant.
         # The LOCANTS are part of the key (naming_utils.cip_locant_rank_key, shared
         # with the ring and chain numberings): ranking the codes alone tied
@@ -379,8 +379,8 @@ def name_added_carbon_parent(features: Any, style: str = "pin") -> Optional[str]
         st_bits.sort()
         stereo_prefix = "(" + ",".join(f"{lc}{d}" for lc, d in st_bits) + ")-"
 
-    # Assemble the substituent-prefix string enclosure, alpha
-    # order, multipliers). (a): the locant '1' is omitted for a
+    # Assemble the substituent-prefix string (enclosure, alpha
+    # order, multipliers). the locant '1' is omitted for a
     # substituted MONONUCLEAR (methane) parent hydride.
     prefix_str = ""
     if named_subs:
@@ -400,7 +400,7 @@ def name_added_carbon_parent(features: Any, style: str = "pin") -> Optional[str]
             else:
                 locstr = render_locants(locs)
                 parts.append(f"{locstr}-{_mc(len(locs), nm, disp)}")
-        #: hyphen-join the ordered prefix fragments.
+        # hyphen-join the ordered prefix fragments.
         prefix_str = "-".join(parts) if len(parts) > 1 else parts[0]
         # the parent stem starts with a letter, so no hyphen needed after prefix_str.
 
@@ -416,7 +416,7 @@ def name_added_carbon_parent(features: Any, style: str = "pin") -> Optional[str]
         from ..assembly.composition_primitives import bond_locant_omitted_on_dinuclear_chain
         if bond_locant_omitted_on_dinuclear_chain(stem, elocs, []):
             # Dinuclear chain: the double bond can only be 1-2, so its locant is omitted
-            # (d), the shared primitive's decision). BB writes ethene-1,1,2-triyl /
+            # (the shared primitive's decision). BB writes ethene-1,1,2-triyl /
             # ethene-1,2-diyl even when substituted, and `eth-1-ene` 0 times -> "ethene".
             # A stereogenic dinuclear C=C keeps its DESCRIPTOR locant, e.g. BB
             # `(1E)-...ethene-1,2-diyl`, which stereo_prefix already carries.

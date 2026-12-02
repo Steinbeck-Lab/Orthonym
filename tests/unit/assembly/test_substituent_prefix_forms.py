@@ -54,7 +54,7 @@ class TestAlkoxycarbonyl:
         assert result == "ethoxycarbonyl", f"got {result!r}"
 
     def test_compound_alkoxy_is_enclosed(self):
-        """ "Parentheses" (the Blue Book): "Parentheses are used around compound...
+        """ "Parentheses" (the Blue Book): "Parentheses are used around compound ...
         prefixes": 'pentyloxy' is one, 'butoxy' is contracted and stays bare."""
         for smiles, expected in (("CCCCCOC(=O)C", "(pentyloxy)carbonyl"), ("CCCCOC(=O)C", "butoxycarbonyl"),
                                  ("CCCCCCCCCCCCCCCCCCCCCCOC(=O)C", "(docosyloxy)carbonyl")):
@@ -139,8 +139,8 @@ class TestPhenoxycarbonyl:
 
 
 # ====================================================================
-# Row 15 : iminoester (imidate) - get_alkoxycarbonimidoyl_prefix
-# per IUPAC /: -C(=NH)-O-R -> R-oxycarbonimidoyl.
+# Row 15: iminoester (imidate) - get_alkoxycarbonimidoyl_prefix
+# per IUPAC / -C(=NH)-O-R -> R-oxycarbonimidoyl.
 # Exact mirror of the ester row's guards; N-unsubstituted only (SMARTS
 # [NX2H1]), so N-substituted imidates are never perceived here.
 # ====================================================================
@@ -149,10 +149,10 @@ class TestPhenoxycarbonyl:
 class TestAlkoxycarbonimidoyl:
     """Row 15: -C(=NH)OR -> C-{alkoxy}carbonimidoyl per IUPAC.
 
-    The italic ``C-`` locant is REQUIRED, BB 33425) to prevent
+    The italic ``C-`` locant is REQUIRED (the Blue Book) to prevent
     ambiguity with N-substitution; every BB substituted-carbonimidoyl prefix
     carries it (the (PIN) example ``4-(C-hydroxycarbonimidoyl)benzoic acid``,
-    BB 30033). The OR is named by the audited composed primitive, never a carbon
+    the Blue Book). The OR is named by the audited composed primitive, never a carbon
     count, so branched / compound-alkoxy OR fails closed rather than mis-naming.
     """
 
@@ -220,7 +220,7 @@ class TestAlkoxycarbonimidoyl:
         assert result is None
 
     def test_dispatcher_routes_iminoester(self):
-        """get_substituent_prefix_form('iminoester',...) reaches the generator."""
+        """get_substituent_prefix_form('iminoester', ...) reaches the generator."""
         mol = Chem.MolFromSmiles("CCC(=N)OC")
         atoms = _match_atoms(mol, "iminoester")
         result = get_substituent_prefix_form(
@@ -298,8 +298,8 @@ class TestNAlkylCarbamoyl:
     """Row 4: -C(=O)NHR -> (alkyl)carbamoyl per IUPAC.
 
     The carbamoyl N is the sole substitutable locus, so its italic N-locant is
-    OMITTED. BB PINs: 'methylcarbamoyl', 'phenylcarbamoyl' (:30396),
-    '(4-nitrophenyl)carbamoyl' (:30400); the italic-N form is nowhere in the BB.
+    OMITTED. BB PINs: 'methylcarbamoyl', 'phenylcarbamoyl',
+    '(4-nitrophenyl)carbamoyl'; the italic-N form is nowhere in the BB.
     """
 
     def test_n_methylcarbamoyl_positive_minimal(self):
@@ -342,7 +342,7 @@ class TestNNDialkylCarbamoyl:
     Italic N-locants OMITTED. A MIXED pair is alphabetized and the
     second substituent is enclosed per -- BB PIN witness
     'methyl(phenyl)carbamoyl' in '5-methyl-2-[methyl(phenyl)carbamoyl]benzoic
-    acid' (:32957).
+    acid'.
     """
 
     def test_n_n_dimethylcarbamoyl_positive_minimal(self):
@@ -421,7 +421,7 @@ class TestSulfinyl:
     """Row 7: -S(=O)R -> R-sulfinyl per IUPAC."""
 
     def test_methylsulfinyl_positive_minimal(self):
-        """-S(=O)CH3 -> methanesulfinyl (Wave2 T3b: PIN acid-stem form, BB 18284)."""
+        """-S(=O)CH3 -> methanesulfinyl (Wave2 T3b: PIN acid-stem form, the Blue Book)."""
         mol = Chem.MolFromSmiles("CS(=O)CC")  # ethyl methyl sulfoxide
         atoms = _match_atoms(mol, "sulfoxide")
         result = get_sulfinyl_prefix(mol, atoms, principal_chain=None)
@@ -461,7 +461,7 @@ class TestSulfonyl:
     """Row 8: -S(=O)(=O)R -> R-sulfonyl per IUPAC."""
 
     def test_methylsulfonyl_positive_minimal(self):
-        """-S(=O)(=O)CH3 -> methanesulfonyl (Wave2 T3b: PIN acid-stem, BB 28150)."""
+        """-S(=O)(=O)CH3 -> methanesulfonyl (Wave2 T3b: PIN acid-stem, the Blue Book)."""
         mol = Chem.MolFromSmiles("CS(=O)(=O)CC")  # ethyl methyl sulfone
         atoms = _match_atoms(mol, "sulfone")
         result = get_sulfonyl_prefix(mol, atoms, principal_chain=None)
@@ -528,7 +528,7 @@ class TestSulfanyl:
 
 
 class TestAlkoxy:
-    """Row 10: -OR -> R-oxy / alkoxy per IUPAC,."""
+    """Row 10: -OR -> R-oxy / alkoxy per IUPAC."""
 
     def test_methoxy_positive_minimal(self):
         """-OCH3 -> methoxy per."""
@@ -841,7 +841,7 @@ class TestWR05PrefixFormCacheThreadSafe:
         """The lock object is an actual ``threading.Lock`` / ``RLock``."""
         import threading
         from orthonym.assembly import substituent_prefix_forms as spf
-        # threading.Lock returns a _thread.lock instance — check via the
+        # threading.Lock() returns a _thread.lock instance — check via the
         # public sentinel methods (locked / acquire / release).
         assert hasattr(spf._PREFIX_FORM_CACHE_LOCK, "locked")
         assert callable(spf._PREFIX_FORM_CACHE_LOCK.locked)
@@ -896,7 +896,7 @@ class TestWR05PrefixFormCacheThreadSafe:
 
 @pytest.mark.unit
 class TestAlkoxycarbonylChainMembership:
-    """W2F-P2 Task 1 method (1), BB 31958-31962): a CHAIN-MEMBER
+    """W2F-P2 Task 1 (method (1), the Blue Book): a CHAIN-MEMBER
     ester carbonyl is expressed as oxo + alkoxy (group split), never as
     R-oxycarbonyl — that spelling double-counts the carbonyl carbon
     ('4-methoxycarbonylbutanoic acid' OPSIN-parses to monomethyl GLUTARATE,
@@ -930,7 +930,7 @@ class TestAlkoxycarbonylChainMembership:
         assert result is None
 
     def test_carbonyl_adjacent_but_off_chain_keeps_prefix(self):
-        # BB 31950 shape: the carbonyl is ATTACHED to the parent, not a member.
+        # the Blue Book shape: the carbonyl is ATTACHED to the parent, not a member.
         # Ethyl propanoate CCC(=O)OCC with a chain stopping before the carbonyl.
         mol, m = self._ester_match("CCC(=O)OCC")
         assert m[0] == 2  # carbonyl C
@@ -946,7 +946,7 @@ class TestAlkoxycarbonylChainMembership:
 
 @pytest.mark.unit
 class TestAcylOnChalcogenSulfanyl:
-    """W2F-P2 Task 4 BB 18128 +: CH3-CO-S- is
+    """W2F-P2 Task 4 (the Blue Book +): CH3-CO-S- is
     'acetylsulfanyl'. The alkyl counter previously collapsed the acyl C=O into
     the alkyl count ('ethylsulfanyl' = a constitutionally different molecule).
     v1 scope: unsubstituted LINEAR alkanoyl (retained formyl/acetyl +
@@ -1002,15 +1002,15 @@ class TestAcylOnChalcogenSulfanyl:
         # asserted None while only the v1 unsubstituted-acyl writer existed ('acetyl' is
         # substitutable, so the refusal was a gap, not a rule). Now the acyl is named by
         # the shared acyl-prefix authority and enclosed:
-        # 'Acyl groups' (the Blue Book,:17764): "acetyl (preferred
-        # prefix) (full substitution allowed except that the carbon chain cannot be
-        # extended...)"; the acid is 'hydroxyacetic acid (PIN)',:29854);
-        # the acyl on a chalcogen is a compound prefix, '(chloroacetyl)oxyl (PIN)'
-        #,:40677; example:40694), and (:7232) "Parentheses are used around
-        # compound... prefixes".
+        # 'Acyl groups' (the Blue Book): "acetyl (preferred
+        #   prefix) (full substitution allowed except that the carbon chain cannot be
+        # extended ...)"; the acid is 'hydroxyacetic acid (PIN)';
+        #   the acyl on a chalcogen is a compound prefix, '(chloroacetyl)oxyl (PIN)'
+        # (example), and "Parentheses are used around
+        #   compound ... prefixes".
         # OPSIN 2.9.0 reads the whole name '3-[(hydroxyacetyl)sulfanyl]propanoic acid' back
         # to the input's full InChIKey (tests/integration/test_polyfunctional_split.py
-        #::TestAcylSulfanylWholeMolecule::test_substituted_acyl_on_sulfur_names_the_molecule).
+        # ::TestAcylSulfanylWholeMolecule::test_substituted_acyl_on_sulfur_names_the_molecule).
         # Mutation: with the 263d27eaa hunk of get_sulfanyl_prefix reverted this returns None.
         mol, m = self._thioether_atoms("OCC(=O)SCCC(=O)O")
         result = get_sulfanyl_prefix(mol, m, principal_chain=[5, 6])
@@ -1025,8 +1025,8 @@ class TestAcylOnChalcogenSulfanyl:
     def test_branched_acyl_is_an_enclosed_compound_prefix(self):
         # change-asserted-value (leads program L6, item 43a, merged in 263d27eaa): asserted
         # None (v1 refused a branched acyl); the acyl of '2-methylpropanoic acid (PIN)'
-        #,:29846) is '2-methylpropanoyl' by (:30608) "changing
-        # the ending 'oic acid' to 'oyl'", a compound prefix enclosed by (:7232).
+        # is '2-methylpropanoyl' by "changing
+        # the ending 'oic acid' to 'oyl'", a compound prefix enclosed by.
         # OPSIN 2.9.0 reads '3-[(2-methylpropanoyl)sulfanyl]propanoic acid' back to the
         # input's full InChIKey. Mutation: reverting the 263d27eaa hunk returns None.
         mol, m = self._thioether_atoms("CC(C)C(=O)SCCC(=O)O")

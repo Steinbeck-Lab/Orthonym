@@ -46,7 +46,7 @@ def test_the_name_and_label_at_both_tiers(row_id):
     assert_default_tier_declines(row["smiles"])
     result = name_breadth(row["smiles"])
     assert result.get("name") == row["expected_name"], result
-    assert result.get("tier") == "systematic_verified", result      # NPL 2026-11-01:, no PIN for the chapter
+    assert result.get("tier") == "systematic_verified", result      # NPL 2026-11-01: no PIN for the chapter
     assert name_is_rt_exact(result["name"], row["smiles"]), result
 
 
@@ -69,12 +69,12 @@ def test_the_hook_asks_the_catalogue_before_the_porphyrin_producer():
 
 # Two of the declined molecules do change, each by a mechanism other than the producer, each exact:
 # * the 13C-labelled methyl row: the producer declines it (``isotope``), but the isotope layer of the
-# namer names the unlabelled molecule and re-anchors the label, so the name reaches the route through
-# its unlabelled graph: both tiers now name it (before: ``UNNAMEABLE`` and a von Baeyer name);
+#   namer names the unlabelled molecule and re-anchors the label, so the name reaches the route through
+#   its unlabelled graph: both tiers now name it (before: ``UNNAMEABLE`` and a von Baeyer name);
 # * the neutral porphyrin with a free [Zn+2]: the whole molecule is declined (``fragments``, default tier
-# unchanged), but the best-effort composite names its ligand component on its own, and that component
-# is a free-base porphyrin (risk R4 of the plan): the ligand part of ``<ligand>--zinc(2+) (1/1)`` is the
-# porphyrin name now, and the composite reads back to the full InChIKey of the input.
+#   unchanged), but the best-effort composite names its ligand component on its own, and that component
+#   is a free-base porphyrin (risk R4 of the plan): the ligand part of ``<ligand>--zinc(2+) (1/1)`` is the
+#   porphyrin name now, and the composite reads back to the full InChIKey of the input.
 CHANGES = {
     "isotope_13C_methyl": {"default": "5-(13C)methyl-10,15,20-triphenylporphyrin",
                            "best_effort": "5-(13C)methyl-10,15,20-triphenylporphyrin"},

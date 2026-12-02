@@ -35,13 +35,13 @@ DEFAULT_TIER_DECLINES = frozenset({
     # first run now (the decorated ring-yl fold at every tier) and ship pin_verified:
     # (the Blue Book) lactams as heterocyclic pseudoketones
     # "Method (1) generates preferred IUPAC names"; 'benzylidene' unsubstituted is a
-    # preferred prefix,:16304).
+    # preferred prefix.
     "COc1cccc2c1C(=O)/C(=C(\\CO)[C@@H]1OC(=O)C[C@@H]1C)O2",
     "C[C@@H](CN(C[C@@H]1CCC=CC1)C)O",
     "C[C@H](CN(C[C@@H]1CCC=CC1)C[C@@H](C)O)O",
     # (PB lane R, T5) the four uracil-yl rows 'N[C@@H](Cn1ccc(=O)[nH]c1=O)C(=O)O',
     # 'OC(=O)Cc1c[nH]c(=O)[nH]c1=O', 'OC(=O)Cn1cc(C)c(=O)[nH]c1=O' and 'OC(=O)Cn1ccc(=O)[nH]c1=O' left this
-    # list: the azine ring-yl is built by ``assembly.strict_ring_prefix``, the Blue Book,
+    # list: the azine ring-yl is built by ``assembly.strict_ring_prefix`` (the Blue Book,
     # 'pyridin-1(2H)-yl (preferred prefix)'), so the default tier ships them at pin_verified (section O).
     "O=C(CCc1cccc(OS(=O)(=O)O)c1)c1ccc(O)c(O)c1",
     "O=C(O)CC/C=C\\CC[C@H]1[C@@H](OCc2ccc(-c3ccccc3)cc2)CC(=O)[C@@H]1N1CCOCC1",
@@ -52,13 +52,13 @@ DEFAULT_TIER_DECLINES = frozenset({
     # '([1,1':4',1''-terphenyl]-4-yl)methanol': an assembly of three rings numbered
     # with primed locants is not the PIN. (the Blue Book) "The
     # preferred numbering for ring assemblies composed of three or more identical
-    # cyclic systems uses composite locants rather than primed locants (see ".
+    # cyclic systems uses composite locants rather than primed locants ".
     "OCc1ccc(-c2ccc(-c3ccccc3)cc2)cc1",
     "c1ccc(-c2ccc(-c3ccc(CO)cc3)cc2)cc1",
 })
-#... whose best-effort name is another one (it reads back exactly)
+# ... whose best-effort name is another one (it reads back exactly)
 BEST_EFFORT_NAMES_IT_OTHERWISE = frozenset({
-    # the best-effort tier offers the functional class name of the sulfate ester over the ketone, class 9
+    # the best-effort tier offers the functional class name of the sulfate ester over the ketone (class 9
     # above class 16, item 12 of lane l17), the strict path the sulfooxy prefix name
     "O=C(CCc1cccc(OS(=O)(=O)O)c1)c1ccc(O)c(O)c1",
     "c12c(C/C=C(/CO)C)c(cc(O)c2C(=O)C[C@@H](c2cc(c(cc2)O)O)O1)O",
@@ -85,7 +85,7 @@ def _carbon_free(smiles):
 
 def _row(smiles, tier):
     # a carbon-free compound has a preselected name at most (user decision 2026-11-02; PREFERRED IUPAC NAMES,
-    # the Blue Book,:2058): the default tier declines it, so the strict path's row is asserted
+    # the Blue Book): the default tier declines it, so the strict path's row is asserted
     if (tier == "pin" and (smiles in DEFAULT_TIER_DECLINES or _carbon_free(smiles))
             and default_tier_rule_applies()):
         return _declined_pin_row(smiles)
@@ -96,15 +96,15 @@ def _row(smiles, tier):
 
 # ---------------------------------------------------------------------------
 # A. A name only the PIN tier's promotion re-run builds is not certified as the
-# PIN: pin_unverified, is_pin False, at the PIN tier and (through the strict
-# twin, which no longer runs the re-run) at best-effort. Names unchanged.
-# Paper, tier labels: "The label pin_unverified means a name in PIN form that
-# only a breadth producer built". The re-run's producers are the best-effort
-# composition branches (allow_mancude), and its names include right-molecule
-# non-PINs: '4-(1-sulfanylideneethyl)benzoic acid' for '4-(ethanethioyl)benzoic
-# acid (PIN)', the Blue Book); '...methyl]sulfinyl}' for
-# '...methanesulfinyl',:28090-28094); an oxolan-2-one parent beside a
-# senior 1-benzopyran-4-one,:29628; (d)).
+#    PIN: pin_unverified, is_pin False, at the PIN tier and (through the strict
+#    twin, which no longer runs the re-run) at best-effort. Names unchanged.
+#    Paper, tier labels: "The label pin_unverified means a name in PIN form that
+#    only a breadth producer built". The re-run's producers are the best-effort
+#    composition branches (allow_mancude), and its names include right-molecule
+#    non-PINs: '4-(1-sulfanylideneethyl)benzoic acid' for '4-(ethanethioyl)benzoic
+# acid (PIN)' (the Blue Book); '...methyl]sulfinyl}' for
+# '...methanesulfinyl'; an oxolan-2-one parent beside a
+# senior 1-benzopyran-4-one ().
 # ---------------------------------------------------------------------------
 
 RERUN_ONLY = [
@@ -121,7 +121,7 @@ RERUN_ONLY = [
 ]
 
 # A CH2 between a ring and the sulfur of a sulfinyl group is the parent of that group: the prefix is
-# 'methanesulfinyl', the Blue Book-28094) and the strict first run names the molecule
+# 'methanesulfinyl' (the Blue Book) and the strict first run names the molecule
 # (rules.parent_selection.single_carbon_hosts_suffix), so the re-run is not needed and the name is the PIN.
 # Before, the first run spelled '...methyl]sulfinyl}' (the ring's methyl, a name of the same molecule that is
 # not the PIN) and only the re-run built '...methanesulfinyl'. change-asserted-value: above; read back
@@ -147,7 +147,7 @@ def test_a_sulfinyl_ch2_is_the_parent_and_the_name_is_the_pin(smiles, expected, 
 # systematic_verified means a correct systematic name that is not the PIN"): a
 # re-run name that also carries a part the code records as not the PIN is
 # systematic_verified. The dev2000 row's name cites '(sulfooxy)', the ester prefix of
-# a noncarbon oxoacid under a class junior to esters "Esters of
+# a noncarbon oxoacid under a class junior to esters ("Esters of
 # mononuclear noncarbon oxoacids", the Blue Book). The other re-run names
 # stay pin_unverified.
 _RERUN_KNOWN_NON_PIN = {"O=S(=O)(O)OC/C=C/c1ccc(O)cc1"}
@@ -202,15 +202,15 @@ def test_a_a_first_run_name_keeps_pin_verified():
 
 # ---------------------------------------------------------------------------
 # B. The PIN tier's result no longer depends on ORTHONYM_MEMO. A rejected
-# promotion rolled its provenance back, including the name-scoped non-PIN
-# record '(R)-(cyclohex-3-en-1-yl)meth', while the scope memo kept the strings
-# its computation made; a later memo hit shipped the recorded spelling as if
-# nothing had been recorded (memo on: a name; memo off / verify: abstain).
-# `restore_provenance` now keeps the non-PIN records made since the snapshot,
+#    promotion rolled its provenance back, including the name-scoped non-PIN
+#    record '(R)-(cyclohex-3-en-1-yl)meth', while the scope memo kept the strings
+#    its computation made; a later memo hit shipped the recorded spelling as if
+#    nothing had been recorded (memo on: a name; memo off / verify: abstain).
+#    `restore_provenance` now keeps the non-PIN records made since the snapshot,
 # and the ring-yl builds the descriptor itself: '[(1R)-cyclohex-3-en-1-
-# yl]methyl' (the Blue Book "preceded by a numerical or letter locant...
-# when such locants are present"; the free valence of a carbocyclic monocycle
-# is locant 1, (c):3256, 'cyclohex-3-en-1-yl (preferred prefix)':3268).
+# yl]methyl' (the Blue Book "preceded by a numerical or letter locant ...
+#    when such locants are present"; the free valence of a carbocyclic monocycle
+# is locant 1, 'cyclohex-3-en-1-yl (preferred prefix)').
 # ---------------------------------------------------------------------------
 
 MEMO_ROWS = [
@@ -299,14 +299,14 @@ def test_b_a_memo_hit_after_a_rejected_promotion_still_meets_its_record():
 
 # ---------------------------------------------------------------------------
 # C. The PIN tier's promotion re-run: its cost and its budget trip.
-# (1) The re-run runs only when it can change the result: the first run
-# reached a site whose behaviour the re-run changes and, when the only such
-# sites were promotion calls, a preview of their promoted producers keeps a
-# name (``rules.pin_vocabulary.promotion_could_change``). Otherwise the
-# re-run would repeat the first run (same path, same failure).
-# (2) The pure namespaces are not keyed apart in the re-run.
-# (3) A budget trip in the re-run is "no second name": raise_on_limit=True still
-# raises OrthonymLimitError (it returned the failure label instead).
+#    (1) The re-run runs only when it can change the result: the first run
+#        reached a site whose behaviour the re-run changes and, when the only such
+#        sites were promotion calls, a preview of their promoted producers keeps a
+#        name (``rules.pin_vocabulary.promotion_could_change``). Otherwise the
+#        re-run would repeat the first run (same path, same failure).
+#    (2) The pure namespaces are not keyed apart in the re-run.
+#    (3) A budget trip in the re-run is "no second name": raise_on_limit=True still
+#        raises OrthonymLimitError (it returned the failure label instead).
 # ---------------------------------------------------------------------------
 
 def _count_reruns(monkeypatch):
@@ -402,14 +402,14 @@ def test_c_a_real_budget_trip_still_raises(monkeypatch):
 
 
 # ---------------------------------------------------------------------------
-# D. An ester of ONE polyacid is 'dimethyl...dioate',
+# D. An ester of ONE polyacid is 'dimethyl ...dioate' (
 # the Blue Book "Fully esterified acids derived from a single acid are
-# systematically named by placing the name(s) of the hydroxylic component...
-# in front of the name of the acid component";:31775 'dimethyl butanedioate
-# (PIN)';:18875). A name that makes one ester the functional-class
-# ester and cites the other as '(methoxycarbonyl)' is labelled below the PIN
-# (structural: the two acid carbons share one parent); the polyester is built
-# from its acid component where the strict path names that acid.
+#    systematically named by placing the name(s) of the hydroxylic component ...
+# in front of the name of the acid component"; 'dimethyl butanedioate
+# (PIN)'). A name that makes one ester the functional-class
+#    ester and cites the other as '(methoxycarbonyl)' is labelled below the PIN
+#    (structural: the two acid carbons share one parent); the polyester is built
+#    from its acid component where the strict path names that acid.
 # ---------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,expected", [
@@ -428,7 +428,7 @@ def test_d_a_mono_ester_name_of_a_polyacid_ester_is_not_the_pin(smiles, expected
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    ("COC(=O)CC(C)C(=O)OC", "dimethyl methylbutanedioate"),   #:2939
+    ("COC(=O)CC(C)C(=O)OC", "dimethyl methylbutanedioate"),   #
     ("CCOC(=O)C(C)C(C)C(=O)OCC", "diethyl 2,3-dimethylbutanedioate"),
     ("COC(=O)/C=C/C(=O)OC", "dimethyl (2E)-but-2-enedioate"),
     ("CCOC(=O)CC(Cc1ccccc1)C(=O)OCC", "diethyl 2-benzylbutanedioate"),
@@ -442,7 +442,7 @@ def test_d_the_polyester_of_one_acid_is_built_from_its_acid(smiles, expected):
 
 def test_d_different_organyl_groups_are_cited_alphanumerically():
     # dev2000; "different organyl groups are cited in alphanumerical
-    # order (see " -- 'butyl' before '2-ethylhexyl' (e before b only in the
+    # order " -- 'butyl' before '2-ethylhexyl' (e before b only in the
     # plain string order that counted the locant)
     smiles = "CCCCC(CC)COC(=O)c1ccccc1C(=O)OCCCC"
     row = _row(smiles, "pin")
@@ -451,7 +451,7 @@ def test_d_different_organyl_groups_are_cited_alphanumerically():
 
 
 def test_d_a_substituted_propanedioate_is_not_built_with_locants():
-    # (:3031): C-2 is the only substitutable carbon of propanedioic acid,
+    #: C-2 is the only substitutable carbon of propanedioic acid,
     # so its PIN cites no locant; the acid composer would ('2-methyl-2-phenyl...')
     smiles = "CCOC(=O)C(C)(C(=O)OCC)c1ccccc1"
     row = _row(smiles, "pin")
@@ -475,7 +475,7 @@ def test_d_the_shared_acid_parent_predicate():
     assert shares("COC(=O)c1ccccc1C(=O)OC")
     assert shares("COC(=O)C(=O)OC")
     # a ring acid and a side-chain acid, an ether-linked pair: two acid parents
-    # ('methyl 4-(2-methoxy-2-oxoethyl)benzoate',:31698)
+    # ('methyl 4-(2-methoxy-2-oxoethyl)benzoate')
     assert not shares("COC(=O)Cc1ccc(C(=O)OC)cc1")
     assert not shares("COC(=O)COCC(=O)OC")
 
@@ -483,16 +483,16 @@ def test_d_the_shared_acid_parent_predicate():
 # ---------------------------------------------------------------------------
 # E. Salts. (1) The acid-salt anion words are two words, as the phosphate and
 # carbonate rows already were: (the Blue Book) method (2),
-# 'sodium hydrogen carbonate (PIN)' (:31623), with the Note that only inorganic
-# nomenclature writes 'hydrogen' directly in front of the anion;
-# (:43566) '*N*,*N*-diethylethanaminium hydrogen sulfate (PIN)';:7150
-# "hydrogensulfate is an inorganic name for HSO4-". (2) A wholly inorganic
-# compound (no carbon) has a preselected name at most, never a PIN: changed
-# asserted labels (user decision 2026-11-02, "decide what the Blue Book says",
+# 'sodium hydrogen carbonate (PIN)', with the Note that only inorganic
+# nomenclature writes 'hydrogen' directly in front of the anion
+# '*N*,*N*-diethylethanaminium hydrogen sulfate (PIN)'
+#    "hydrogensulfate is an inorganic name for HSO4-". (2) A wholly inorganic
+#    compound (no carbon) has a preselected name at most, never a PIN: changed
+#    asserted labels (user decision 2026-11-02, "decide what the Blue Book says",
 # which replaces the paper-run label pin_verified of 2026-09-30).
-# PREFERRED IUPAC NAMES (:2056) "... and that also contain at least one carbon
-# atom in their structure";:2058 "... the label 'preselected name' is added to
-# appropriate names". Label only; names unchanged.
+# PREFERRED IUPAC NAMES "... and that also contain at least one carbon
+# atom in their structure"; "... the label 'preselected name' is added to
+#    appropriate names". Label only; names unchanged.
 # ---------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,expected,tier", [
@@ -515,8 +515,8 @@ def test_e_hydrogen_sulfate_is_two_words(smiles, expected, tier):
 @pytest.mark.parametrize("smiles,expected", [
     # A cation that states its charge fixes the ratio, so the binary name takes no
     # stoichiometric prefixes ("binary names formed by citing the name of the cation
-    # followed by that of the anion", SALTS DERIVED FROM ALCOHOLS...,
-    # the Blue Book); not a PIN,:4667).
+    # followed by that of the anion", SALTS DERIVED FROM ALCOHOLS ...,
+    # the Blue Book); not a PIN.
     ("[Fe+3].[Cl-].[Cl-].[Cl-]", "iron(III) chloride"),
     ("[Hg+2].[Cl-].[Cl-]", "mercury(II) chloride"),
     ("[Na+].[Cl-]", "sodium chloride"),
@@ -532,11 +532,11 @@ def test_e_a_wholly_inorganic_metal_compound_is_below_the_pin(smiles, expected):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    ("[Na+].OC([O-])=O", "sodium hydrogen carbonate"),   # (PIN):31623
-    ("CC(=O)[O-].[Na+]", "sodium acetate"),              #:4712
+    ("[Na+].OC([O-])=O", "sodium hydrogen carbonate"),   # (PIN)
+    ("CC(=O)[O-].[Na+]", "sodium acetate"),              #
     # 'tetrachlorosilane' moved to tests/integration/test_texts_labels_spelling.py:
-    # a carbon-free compound has a preselected name at most,
-    # the Blue Book; 'tetrachlorosilane (preselected name)',:35758),
+    # a carbon-free compound has a preselected name at most (
+    # the Blue Book; 'tetrachlorosilane (preselected name)'),
     # so it is systematic_verified (texts, labels and spelling, 2026-09-29).
 ])
 def test_e_salts_with_carbon_keep_their_label(smiles, expected):
@@ -548,12 +548,12 @@ def test_e_salts_with_carbon_keep_their_label(smiles, expected):
 
 # ---------------------------------------------------------------------------
 # F. An O-attached ester of a sulfur or phosphorus oxoacid ('sulfooxy',
-# 'phosphonooxy', a '(hydroxy)phosphoryl...oxy' link) cited as a prefix beside a
+#    'phosphonooxy', a '(hydroxy)phosphoryl...oxy' link) cited as a prefix beside a
 # suffix junior to acids and esters is not the PIN form:
-# (the Blue Book) and (:36327) allow the prefix only when
-# "another substituent having priority... for citation as principal group" is
-# present ('3-(sulfooxy)propanoic acid (PIN)',:36488); otherwise
-# (:35916-35918, 'methyl hydrogen sulfate (PIN)':35968). Label only.
+# (the Blue Book) and allow the prefix only when
+#    "another substituent having priority ... for citation as principal group" is
+# present ('3-(sulfooxy)propanoic acid (PIN)'); otherwise
+# ('methyl hydrogen sulfate (PIN)'). Label only.
 # ---------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles", [
@@ -573,9 +573,9 @@ def test_f_an_oxoacid_ester_beside_a_hydroxy_group_is_the_functional_class_pin()
     """change-asserted-value (lane l17 suite fix, item 12 054d0fac9d): '8-hydroxyquinolin-2-yl hydrogen sulfate' is the
     functional class name of the ester, and the sulfooxy-prefix name ('2-(sulfooxy)quinolin-8-ol') that this test used to
     label non-PIN is no longer built for the row. Primary source: SENIORITY ORDER FOR CLASSES, Table 4.1,
-    "9 Esters (functional class names are given to noncyclic esters;...)" (the Blue Book) ranks above "17 Hydroxy
-    compounds" (:18190), so the hydroxy group is cited as a prefix of the organyl group of the ester, and "Esters
-    of mononuclear noncarbon oxoacids" (:35916) names 'methyl hydrogen sulfate (PIN)'. Independent check: ``assert_full_rt``
+    "9 Esters (functional class names are given to noncyclic esters; ...)" (the Blue Book) ranks above "17 Hydroxy
+    compounds", so the hydroxy group is cited as a prefix of the organyl group of the ester, and "Esters
+    of mononuclear noncarbon oxoacids" names 'methyl hydrogen sulfate (PIN)'. Independent check: ``assert_full_rt``
     reads the name back with OPSIN to the full InChIKey. Mutation: the test fails at a48b8c0345, the parent of 054d0fac9d,
     which names '2-(sulfooxy)quinolin-8-ol' at best-effort and nothing at the PIN tier."""
     smiles = "O=S(=O)(O)Oc1ccc2cccc(O)c2n1"
@@ -601,11 +601,11 @@ def test_f_the_guard_form():
 
 # ---------------------------------------------------------------------------
 # G. A ring whose every double bond is exocyclic is saturated, although RDKit's
-# aromaticity model flags the 3,6-bis(ylidene) diketopiperazine: its ring ketone
-# takes the saturated parent and the retained saturated name ('piperazine-2,5-
-# dione', as the mono-ylidene already had;:16928, ':28267
-# piperidin-2-one (PIN)', ':29344 1,3-diazinane-2,4,6-trione (PIN)
-# pyrimidine-2,4,6(1H,3H,5H)-trione'), and (g) (:3307) numbers it.
+#    aromaticity model flags the 3,6-bis(ylidene) diketopiperazine: its ring ketone
+#    takes the saturated parent and the retained saturated name ('piperazine-2,5-
+# dione', as the mono-ylidene already had; ':28267
+#    piperidin-2-one (PIN)', ':29344 1,3-diazinane-2,4,6-trione (PIN)
+# pyrimidine-2,4,6(1H,3H,5H)-trione'), and numbers it.
 # ---------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,expected", [
@@ -630,9 +630,9 @@ def test_g_a_bis_ylidene_diketopiperazine_is_a_piperazinedione(smiles, expected)
 
 # ---------------------------------------------------------------------------
 # H. Indicated hydrogen on a six-membered azine parent ('1H-pyrimidin-3-yl') is no
-# PIN form: mancude pyridine / pyrimidine / pyrazine / pyridazine need none
-#, the Blue Book); a free valence there takes added hydrogen,
-# (:24695) 'pyridin-1(2H)-yl (preferred prefix)'. Label only.
+#    PIN form: mancude pyridine / pyrimidine / pyrazine / pyridazine need none
+# (the Blue Book); a free valence there takes added hydrogen,
+# 'pyridin-1(2H)-yl (preferred prefix)'. Label only.
 # ---------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles", [
@@ -640,7 +640,7 @@ def test_g_a_bis_ylidene_diketopiperazine_is_a_piperazinedione(smiles, expected)
     "OC(=O)Cn1ccc(=O)[nH]c1=O",             # minimal analogue
 ])
 def test_h_uracil_1_yl_is_named_with_added_hydrogen_not_indicated_hydrogen(smiles):
-    # (PB lane R, T5) the name is the added-hydrogen form, the Blue Book), no
+    # (PB lane R, T5) the name is the added-hydrogen form (the Blue Book), no
     # '1H-pyrimidin-3-yl'; the PIN tier ships it at pin_verified and best-effort reads it back
     row = _row(smiles, "pin")
     assert "1H-pyrimidin" not in row["name"] and "1(2H)-yl" in row["name"], row
@@ -671,13 +671,13 @@ def test_h_the_uracil_control_is_unchanged():
 
 # ---------------------------------------------------------------------------
 # I. A ketone on a hydro fused core takes the core's indicated hydrogen at the
-# ketone position, also when the core's stem opens with its own locant
+#    ketone position, also when the core's stem opens with its own locant
 # ('1-benzopyran'): (the Blue Book) "the indicated hydrogen
-# atoms are placed at peripheral atoms that will accommodate these principal
-# characteristic groups... Locants for hydro prefixes are those of the
-# saturated positions" -- '2,3-dihydro-4H-1-benzopyran-4-one', never
-# '3,4-dihydro-2H-1-benzopyran-4-one' 's '3,4-dihydro-2H-1-benzopyran
-# (PIN)',:24641, is the parent hydride's spelling).
+#    atoms are placed at peripheral atoms that will accommodate these principal
+#    characteristic groups ... Locants for hydro prefixes are those of the
+#    saturated positions" -- '2,3-dihydro-4H-1-benzopyran-4-one', never
+# '3,4-dihydro-2H-1-benzopyran-4-one' ('s '3,4-dihydro-2H-1-benzopyran
+# (PIN)', is the parent hydride's spelling).
 # ---------------------------------------------------------------------------
 
 def test_i_a_flavanone_on_the_fused_core_carries_4h_at_the_ketone():
@@ -702,12 +702,12 @@ def test_i_the_plain_chromanone_is_unchanged():
 # ---------------------------------------------------------------------------
 # J. A lactone ring is not the parent beside a senior ring ketone:
 # (the Blue Book) "There is no seniority order difference between ketones
-# and pseudoketones. When necessary, the maximum number of carbonyl groups...
-# and between rings and ring systems, are considered"; (d) (:19414)
-# more rings. The ketone-parent name is built where the partial-saturation
-# producer reads it back ('2-(5-oxooxolan-2-yl)-2,3-dihydro-4H-1-benzopyran-4-
-# one'); otherwise the oxolan-2-one name is labelled below the PIN. ':29650
-# 4-(4-oxocyclohexyl)oxolan-2-one (PIN)' stays the PIN.
+#    and pseudoketones. When necessary, the maximum number of carbonyl groups ...
+# and between rings and ring systems, are considered"
+#    more rings. The ketone-parent name is built where the partial-saturation
+#    producer reads it back ('2-(5-oxooxolan-2-yl)-2,3-dihydro-4H-1-benzopyran-4-
+#    one'); otherwise the oxolan-2-one name is labelled below the PIN. ':29650
+#    4-(4-oxocyclohexyl)oxolan-2-one (PIN)' stays the PIN.
 # ---------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,expected,tier", [
@@ -758,7 +758,7 @@ def test_j_a_lactone_name_that_stays_is_labelled_below_the_pin():
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    ("O=C1CC(C2CCC(=O)CC2)CO1", "4-(4-oxocyclohexyl)oxolan-2-one"),   # BB:29648
+    ("O=C1CC(C2CCC(=O)CC2)CO1", "4-(4-oxocyclohexyl)oxolan-2-one"),   # the Blue Book
     ("O=C1CCC(C2CCCC2=O)O1", "5-(2-oxocyclopentyl)oxolan-2-one"),
 ])
 def test_j_a_lactone_senior_to_a_carbocyclic_ketone_keeps_the_pin(smiles, expected):
@@ -785,10 +785,10 @@ def test_j_a_label_only_record_does_not_drop_a_rerun_name():
 
 # ---------------------------------------------------------------------------
 # K. The ring carboxamide is assembled from its structural parts
-# (``rules.amides.ring_amide_parts``: ring hydride, suffix, N-substituents),
-# not by cutting name_amide's emitted string apart and splicing '-1-' into it.
+#    (``rules.amides.ring_amide_parts``: ring hydride, suffix, N-substituents),
+#    not by cutting name_amide's emitted string apart and splicing '-1-' into it.
 # Names unchanged: (the Blue Book) one alphanumerical series of N-
-# and ring prefixes; (:2869) the suffix locant with a ring prefix.
+# and ring prefixes; the suffix locant with a ring prefix.
 # ---------------------------------------------------------------------------
 
 def test_k_ring_amide_parts():
@@ -817,7 +817,7 @@ def test_k_ring_amide_parts():
     ("NC(=O)C1CCC(C)CC1", "4-methylcyclohexane-1-carboxamide"),
     ("CNC(=O)c1ccc(Cl)cc1", "4-chloro-N-methylbenzamide"),
     # the N- and the ring methyl are one multiplied prefix and the suffix keeps its
-    # locant (b), the Blue Book;,:2869; ':32879
+    # locant (the Blue Book;; ':32879
     # N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)'), now built by the strict path
     ("CNC(=O)C1CCC(C)CC1", "N,4-dimethylcyclohexane-1-carboxamide"),
 ])
@@ -830,9 +830,9 @@ def test_k_ring_amide_names_unchanged(smiles, expected):
 # ---------------------------------------------------------------------------
 # L. A ring-assembly prefix is numbered per whatever the input atom
 # order (the Blue Book "Low locants are assigned to ring junctions, then
-# to free valences"; '[1,1'-biphenyl]-4-yl (preferred prefix)':16118): the
-# free valence sits on the unprimed ring. One dev2000 molecule came out '4-yl'
-# or "4'-yl" by its SMILES spelling, both certified by the PIN tier's re-run.
+# to free valences"; '[1,1'-biphenyl]-4-yl (preferred prefix)'): the
+#    free valence sits on the unprimed ring. One dev2000 molecule came out '4-yl'
+#    or "4'-yl" by its SMILES spelling, both certified by the PIN tier's re-run.
 # ---------------------------------------------------------------------------
 
 BIPHENYL_SPELLINGS = [
@@ -866,12 +866,12 @@ def test_l_ring_assembly_prefix_spellings(smiles, expected):
 
 # ---------------------------------------------------------------------------
 # M. Best-effort names that depended on the input's atom order. (1) A decorated
-# von Baeyer cage core is re-mapped through its own automorphisms at every tier
-# (Kekule-preserving on an unsaturated core), so the free valence, then the
-# substituents, take the lowest locants the cage allows (c) then (f),
-# the Blue Book,:3301). (2) The clean-first offer's fresh-memo run names
-# the canonical spelling of the molecule. Also: the bornyl formate's best-effort
-# name is now the PIN tier's '1,7,7-trimethylbicyclo[2.2.1]heptan-2-yl'.
+#    von Baeyer cage core is re-mapped through its own automorphisms at every tier
+#    (Kekule-preserving on an unsaturated core), so the free valence, then the
+# substituents, take the lowest locants the cage allows (then (f),
+# the Blue Book). (2) The clean-first offer's fresh-memo run names
+#    the canonical spelling of the molecule. Also: the bornyl formate's best-effort
+#    name is now the PIN tier's '1,7,7-trimethylbicyclo[2.2.1]heptan-2-yl'.
 # ---------------------------------------------------------------------------
 
 def _spellings(smiles, n=3):
@@ -908,7 +908,7 @@ PIPERAZINE_THIOUREA = "C1C[C@@H](OC1)CNC(=S)N2CCN(CC2)S(=O)(=O)C3=CC=CC=C3"
 
 def test_m_the_ordering_sort_key_memo_is_keyed_by_the_naming_context(monkeypatch):
     # milestone1500. The ordering names of the two prefixes of the 1,4-disubstituted
-    # piperazine (g) the Blue Book,:3477) were memoised without the
+    # piperazine (the Blue Book) were memoised without the
     # naming context, so the clean fall-through read the best-effort context's entries: four of
     # five spellings gave one orientation of the two prefixes and the fifth the other, and
     # ORTHONYM_MEMO=verify raised MemoMismatch (the floor name shipped instead). One name for
@@ -916,8 +916,8 @@ def test_m_the_ordering_sort_key_memo_is_keyed_by_the_naming_context(monkeypatch
     # sulfonic acid, Acyl groups derived from sulfonic, sulfinic, etc. acids
     # (the Blue Book): "the preferred prefixes are enclosed in parentheses even though they
     # are simple prefixes". NUMBERING (the Blue Book), criterion (g) "lowest locants
-    # for the substituent cited first as a prefix in the name" (:3307): 'benzenesulfonyl' begins
-    # with 'b' and the other prefix with 'o',:3477), so the sulfonyl group takes
+    # for the substituent cited first as a prefix in the name": 'benzenesulfonyl' begins
+    # with 'b' and the other prefix with 'o', so the sulfonyl group takes
     # locant 1. The clean context names the thiocarbamoyl prefix only for the engine that cites
     # it (``allow_mancude``), so its ordering name is asked the same way
     # (``engine_prefix_ordering``): the canonical ranks no longer decide the orientation.
@@ -943,7 +943,7 @@ def test_m_the_ordering_sort_key_memo_is_keyed_by_the_naming_context(monkeypatch
     # dev2000
     # change-asserted-value (lane l17 suite fix, item 7, 83a5e16318): the amide is the parent, not a 'carboxamido' prefix of
     # the morpholine. Primary source: SENIORITY ORDER FOR CLASSES, Table 4.1, "11 Amides" (the Blue Book) ranks
-    # above "19 Amines" (:18192), and N-Substitution (:32774) cites the substituent of the amide nitrogen with
+    # above "19 Amines", and N-Substitution cites the substituent of the amide nitrogen with
     # the locant N. Independent check: ``assert_full_rt`` reads the name back with OPSIN to the full InChIKey. Mutation:
     # the row fails at 113d76c6ce, the parent of 83a5e16318, which names the morpholine parent.
     ("Cc1c(C(=O)Nc2ccc(N3C[C@@H](C)O[C@@H](C)C3)nc2)cccc1-c1ccc(OC(F)(F)F)cc1",
@@ -978,11 +978,11 @@ def test_m_a_saturated_cage_prefix_is_numbered_as_the_pin_at_best_effort():
 
 # ---------------------------------------------------------------------------
 # N. The chain of an acyclic substituent prefix is chosen among the equally long
-# ones by the chain criteria, not by the input's atom order: more multiple
-# bonds, the Blue Book), then more substituents cited as
-# prefixes,:21604), then lower locants,:21698) --
-# '4-hydroxy-3-methylbut-2-en-1-yl' (two prefixes), not '3-(hydroxymethyl)but-
-# 2-en-1-yl' (one). The same dev2000 molecule got both by its spelling.
+#    ones by the chain criteria, not by the input's atom order: more multiple
+# bonds (the Blue Book), then more substituents cited as
+# prefixes, then lower locants --
+#    '4-hydroxy-3-methylbut-2-en-1-yl' (two prefixes), not '3-(hydroxymethyl)but-
+#    2-en-1-yl' (one). The same dev2000 molecule got both by its spelling.
 # ---------------------------------------------------------------------------
 
 FLAVANONE_SPELLINGS = [
@@ -1015,9 +1015,9 @@ def test_n_the_chain_key():
 # ---------------------------------------------------------------------------
 # O. The added-hydrogen prefix of a six-membered azine ring ketone is built:
 # (the Blue Book) 'pyridin-1(2H)-yl (preferred prefix)'; hydro
-# prefixes at the saturated positions,:24766 "Locants for hydro
-# prefixes are those of the saturated positions"), cited next to the parent;
-# no indicated hydrogen on a mancude azine,:24641).
+# prefixes at the saturated positions ("Locants for hydro
+#    prefixes are those of the saturated positions"), cited next to the parent;
+# no indicated hydrogen on a mancude azine.
 # ---------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,expected", [

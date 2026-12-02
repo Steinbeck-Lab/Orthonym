@@ -70,7 +70,7 @@ class TestLocantAssignment:
     def test_2_phenylethanoic_acid_locant(self):
         """Phenyl at position 2 of acetic acid (the only substitutable carbon: no locant)."""
         result = name_compound('c1ccc(CC(=O)O)cc1')
-        # (the Blue Book); example:6694 'phenylacetic acid (PIN)'.
+        # (the Blue Book); example 'phenylacetic acid (PIN)'.
         assert result == 'phenylacetic acid'
 
 class TestEdgeCases:
@@ -86,7 +86,7 @@ class TestEdgeCases:
 class TestP441ParentCorrections:
     """a phase E2E tests: verify parent selection corrections for ring+chain compounds.
 
-    These tests validate that the cascade (chain length,
+    These tests validate that the cascade (chain length
     multiple bonds) and (PG proximity) changes produce correct naming
     for compounds that previously had wrong parent selection.
     """
@@ -97,9 +97,9 @@ class TestP441ParentCorrections:
         OC1CCCCC1CCCCO: cyclohexanol (ring) + butan-1-ol chain. The number of principal
         characteristic groups ties (one -OH each), and 'Systems composed of
         rings and chains' (the Blue Book): "(1) Within the same class, a ring or
-        ring system has seniority over a chain." (:19340); 'Selection between a ring
-        and a chain as parent hydride' (:24092): "a ring is always selected as the parent
-        hydride to construct a preferred IUPAC name" (:24096). The chain-length premise of
+        ring system has seniority over a chain."; 'Selection between a ring
+        and a chain as parent hydride': "a ring is always selected as the parent
+        hydride to construct a preferred IUPAC name". The chain-length premise of
         the original test is the 1979 rule (method (2) of is for general
         nomenclature).
         """

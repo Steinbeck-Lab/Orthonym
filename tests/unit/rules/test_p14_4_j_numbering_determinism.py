@@ -1,31 +1,31 @@
-""" (j) numbering and determinism at the PIN tier (fix a performance pass, wp2).
+"""numbering and determinism at the PIN tier (fix a performance pass, wp2).
 
-``### **** NUMBERING`` clause (j) (the Blue Book): "the lower locant is
+``### NUMBERING`` clause (j) (the Blue Book): "the lower locant is
 assigned to CIP stereodescriptors Z, R, M, and r (pseudoasymmetry) that are
 preferred to E, S, P, and s, respectively". The numbering keys used to rank the
 descriptor CODES only and drop their locants, so a lone descriptor tied across
 every numbering and the SMILES atom order decided: '(1r)-', '(3r)-' and
 '(5r)-1,3,5-trimethylcyclohexane' for one molecule. Several numbering sites had
 no (j) tier (cycloalkene, heteromonocycle, von Baeyer) or no (g) tier ("lowest
-locants for the substituent cited first as a prefix",:3307), and the citation
-order had no descriptor tier (:22606). The carbocycle (g) tier named
+locants for the substituent cited first as a prefix"), and the citation
+order had no descriptor tier. The carbocycle (g) tier named
 hydrocarbon prefixes only ('3-chloro-1-methylcyclohexane'). Every witness below is named in
 six SMILES spellings (the input plus five RDKit random spellings that keep the
 stereo); each spelling must give the one expected name.
 
 Blue Book rows the key reproduces: '(2Z,4S,8R,9E)-undeca-2,9-diene-4,8-diol
-(PIN)' (:3403, "the choice is between 'E' and 'Z' for position '2'"),
-'(1Z,3E)-cyclododeca-1,3-diene (PIN)' (:3366), '1-[(2R)-butan-2-yl]-3-[(2S)-
+(PIN)' ("the choice is between 'E' and 'Z' for position '2'"),
+'(1Z,3E)-cyclododeca-1,3-diene (PIN)', '1-[(2R)-butan-2-yl]-3-[(2S)-
 butan-2-yl]benzene (PIN)' (:3390ff), '1-[(1R)-1-bromoethyl]-1-[(1S)-1-bromo-
-ethyl]cyclopentane (PIN)' (:22609), hexachlorocyclohexane isomer 2
-'(1R,2R,3r,4S,5S,6s)' (:48131). Isomers 3 and 4 (:48135,:48147) are NOT used:
+ethyl]cyclopentane (PIN)', hexachlorocyclohexane isomer 2
+'(1R,2R,3r,4S,5S,6s)'. Isomers 3 and 4 are NOT used:
 no single numbering order reproduces both (see the wp2 report).
 
 Names OPSIN 2.9.0 can parse were checked by an independent full-InChIKey round
 trip; the lowercase r/s names (OPSIN parses none) by a stereo-stripped round
 trip plus a check that each r/s locant lands on an input atom with that code.
 
- wp7 (verification panel NIT, re-derived): the single-descriptor targets
+wp7 (verification panel NIT, re-derived): the single-descriptor targets
 '(1r)-1,3,5-trimethylcyclohexane', '(1r)-cyclohexane-1,3,5-triol', '(1r)-1,3,5-
 trichlorocyclohexane' and '(2r)-2,4,6-trimethyl-1,3,5-trioxane' are NOT all-cis C3v
 molecules (the panel's premise, repeated here by an earlier wp7 edit). Each is the
@@ -33,12 +33,12 @@ cis,trans ('r,c,t') isomer, which has exactly ONE stereogenic centre: inverting 
 of the two other substituted centres gives back the same compound (identical standard
 InChI), because the ring can be turned over; only the centre on the mirror plane is
 stereogenic, and it is pseudoasymmetric. "In preferred IUPAC names, stereodescriptors,
-preceded by a locant, must be cited to specify each stereogenic unit",
+preceded by a locant, must be cited to specify each stereogenic unit" (
 the Blue Book), so one unit takes one descriptor, as C-5 of '(2R,3s,4S,6R)-2,6-
 dichloro-5-[(1R)-1-chloroethyl]-3-[(1S)-1-chloroethyl]heptan-4-ol (PIN)' takes none
-("'C-5' is a nonstereogenic center",:45465/:45469). The all-cis isomer has three
+("'C-5' is a nonstereogenic center"). The all-cis isomer has three
 stereogenic centres and cites all three, like '(2r,4r,6r,8r)-...-tetrabenzena-
-cyclooctaphane-... (PIN)' (:49682): '(1s,3s,5s)-1,3,5-trimethylcyclohexane' (ALL_CIS
+cyclooctaphane-... (PIN)': '(1s,3s,5s)-1,3,5-trimethylcyclohexane' (ALL_CIS
 below). Both premises are asserted structurally (test_stereogenic_unit_count), and each
 descriptor set picks out exactly one of the two stereoisomers (RDKit CIP labeller:
 r,c,t -> ('r',), all-cis -> ('s','s','s')).
@@ -107,8 +107,8 @@ RINGS = [
 ]
 
 # wp7: the all-cis isomers of the four (1r)/(2r) rows above. Three stereogenic
-# centres, so three descriptors the Blue Book; '(2r,4r,6r,8r)-...
-# (PIN)':49682 cites each of its four equivalent centres). Verified outside the
+# centres, so three descriptors (the Blue Book; '(2r,4r,6r,8r)-...
+# (PIN)' cites each of its four equivalent centres). Verified outside the
 # engine: OPSIN 2.9.0 parses the stereo-stripped name to the input constitution, and
 # of the two stereoisomers only the all-cis one carries ('s','s','s') (RDKit CIP
 # labeller); OPSIN parses no lowercase r/s name.
@@ -208,7 +208,7 @@ DESCRIPTORS_IN_PREFIXES = [
     ('[C@H](C1([C@@H](Cl)C)CCCC1)(C)Cl', '1-[(1R)-1-chloroethyl]-1-[(1S)-1-chloroethyl]cyclopentane'),
 ]
 
-# (g) on carbocycles: the legacy position-1 heuristic named hydrocarbon prefixes
+# on carbocycles: the legacy position-1 heuristic named hydrocarbon prefixes
 # only, so any heteroatom prefix (and '-ylidene') sorted last: '3-chloro-1-methyl-
 # cyclohexane' and '4-chloro-1-fluorocyclohexane' shipped pin_verified.
 CYCLOALKANE_FIRST_CITED = [
@@ -376,7 +376,7 @@ def test_all_cis_isomer_cites_every_stereogenic_centre(smiles, expected):
 def _stereogenic_centres(smiles):
     """Centres whose inversion changes the compound (standard InChI), independent of
     the engine: a centre that can be inverted to the SAME compound is not a
-    stereogenic unit and takes no descriptor, the Blue Book)."""
+    stereogenic unit and takes no descriptor (the Blue Book)."""
     from rdkit import Chem
     from rdkit.Chem import inchi
     mol = Chem.MolFromSmiles(smiles)

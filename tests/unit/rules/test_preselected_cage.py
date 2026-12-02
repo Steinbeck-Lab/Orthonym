@@ -1,14 +1,14 @@
 """The preselected name of a von Baeyer or spiro system of one noncarbon element.
 
- "Heterocyclic noncarbon von Baeyer and spiro compounds" (the Blue Book), (:23614):
+"Heterocyclic noncarbon von Baeyer and spiro compounds" (the Blue Book),:
 "Preselected names for von Baeyer compounds and for spiro compounds having only monocyclic components and
 consisting entirely of heteroatoms of the same kind are names formed by citing the appropriate prefix, such
 as 'bicyclo', 'spiro', etc., and descriptor enclosed within square brackets followed by a numerical prefix for
 the total number of heteroatoms and the name of the mononuclear parent hydride; alternative names for use in
 general nomenclature are formed by skeletal replacement ('a') nomenclature". The book prints
-'bicyclo[4.2.1]nonasilane (preselected name)' beside 'nonasilabicyclo[4.2.1]nonane' (:23618, and
-HOMOGENEOUS HETEROCYCLIC VON BAEYER PARENT HYDRIDES,:9810) and 'tricyclo[5.3.1.1^2,6]dodecasilane
-(preselected name)' beside 'dodecasilatricyclo[5.3.1.1^2,6]dodecane' (:23626,:9814).
+'bicyclo[4.2.1]nonasilane (preselected name)' beside 'nonasilabicyclo[4.2.1]nonane' (and
+HOMOGENEOUS HETEROCYCLIC VON BAEYER PARENT HYDRIDES) and 'tricyclo[5.3.1.1^2,6]dodecasilane
+(preselected name)' beside 'dodecasilatricyclo[5.3.1.1^2,6]dodecane'.
 
 OPSIN has no grammar for 'bicyclo[4.2.1]nonasilane'; the PIN tier ships it through its twin, the 'a' name
 (``validation.preselected_cage_twin``). The 'a' name is a name for general nomenclature, so it is the name of
@@ -27,11 +27,11 @@ SI9_BICYCLO_421 = "[SiH2]1[SiH2][SiH2][SiH]2[SiH2][SiH2][SiH]([SiH2]1)[SiH2]2"
 SI12_TRICYCLO = "[SiH2]1[SiH2][SiH]2[SiH2][SiH]([SiH2]1)[SiH]1[SiH2][SiH2][SiH2][SiH]2[SiH2]1"
 
 PREFERRED = [
-    # the two examples of the book (:23618,:23626)
+    # the two examples of the book
     (SI9_BICYCLO_421, "bicyclo[4.2.1]nonasilane"),
     (SI12_TRICYCLO, "tricyclo[5.3.1.1^2,6]dodecasilane"),
     # the same construction for the other elements the book names a mononuclear hydride of: 'germane',
-    # 'stannane', 'plumbane', 'arsane', 'stibane', 'bismuthane', Table 2.1)
+    # 'stannane', 'plumbane', 'arsane', 'stibane', 'bismuthane' (Table 2.1)
     ("[SiH2]1[SiH2][SiH]2[SiH2][SiH2][SiH]1[SiH2]2", "bicyclo[2.2.1]heptasilane"),
     ("[GeH2]1[GeH2][GeH]2[GeH2][GeH2][GeH]1[GeH2]2", "bicyclo[2.2.1]heptagermane"),
     ("[SnH2]1[SnH2][SnH]2[SnH2][SnH2][SnH]1[SnH2]2", "bicyclo[2.2.1]heptastannane"),
@@ -54,7 +54,7 @@ def test_pin_tier_gives_the_preselected_name(smiles, preselected):
     """Changed asserted label (2026-11-02, user decision "decide what the Blue Book says"; was pin_verified and
     shipped at the PIN tier): a preselected name is no PIN. PREFERRED IUPAC NAMES (the Blue Book):
     the label 'PIN' goes to names of compounds "that also contain at least one carbon atom in their structure";
-    :2058 "... the label 'preselected name' is added to appropriate names". The PIN tier declines it; the strict
+    "... the label 'preselected name' is added to appropriate names". The PIN tier declines it; the strict
     path still builds exactly that name (the emission rule switched off), labelled systematic_verified."""
     assert_default_tier_declines(smiles)
     row = strict_path_row(smiles)
@@ -74,8 +74,8 @@ def test_the_book_examples_are_read_back_through_their_twin(smiles):
 
 @pytest.mark.opsin_gate
 def test_the_wider_tier_gives_the_preselected_name_below_the_pin():
-    """ (:23614): the preselected name is the selected one, the 'a' name only the alternative 'for use in
-    general nomenclature'. A compound without carbon has no PIN, the Blue Book), so the wider tier gives
+    """(): the preselected name is the selected one, the 'a' name only the alternative 'for use in
+    general nomenclature'. A compound without carbon has no PIN (the Blue Book), so the wider tier gives
     the preselected name as systematic_verified, read back through its 'a' twin."""
     from orthonym.validation.preselected_cage_twin import preselected_cage_twin
     from tests.support.rt_assert import assert_full_rt, name_best_effort
@@ -85,7 +85,7 @@ def test_the_wider_tier_gives_the_preselected_name_below_the_pin():
     assert_full_rt(preselected_cage_twin(be["name"]), SI9_BICYCLO_421, what="best-effort twin: ")
 
 
-# a group on the cage, a nonstandard bonding number (a lambda5 spiro atom), boron,:7992, 'other than
+# a group on the cage, a nonstandard bonding number (a lambda5 spiro atom), boron ('other than
 # boron hydrides') and a stereo-specified cage have no preselected name here
 NO_PREFERRED_NAME = [
     ("C[SiH]1[SiH2][SiH]2[SiH2][SiH2][SiH]1[SiH2]2", "methyl on the cage"),

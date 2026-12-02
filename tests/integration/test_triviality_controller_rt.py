@@ -7,7 +7,7 @@ benzhydryl never introduced).
 
 HONEST NOTE (internal notes honest-RT-framing #1): the controller fires 0 times end-to-end on the current
 IR (the structured IR fraction is disjoint from the seed targets, which are coarse-handled). So the
- RT-reject path is not exercised end-to-end here (it is unit-tested via OpsinOracle in Plan-02);
+RT-reject path is not exercised end-to-end here (it is unit-tested via OpsinOracle in Plan-02);
 the RT-pass corpus confirms the controller introduces no RT regression (ON output round-trips,
 identical to OFF).
 

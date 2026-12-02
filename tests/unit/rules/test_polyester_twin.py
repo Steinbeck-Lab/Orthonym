@@ -1,4 +1,4 @@
-"""Functional-class polyol polyester names method (1)): read back through the acyloxy twin.
+"""Functional-class polyol polyester names (method (1)): read back through the acyloxy twin.
 
 OPSIN 2.9.0 has no grammar for the multi-anion form 'propane-1,2,3-triyl 1,3-diacetate 2-propanoate', and
 the name used to ship with no read-back (the ``polyol_polyester`` grammar-gap carve-out): it carried the
@@ -11,26 +11,26 @@ The rules:
 * (the Blue Book) "When anions are different, two methods are used: (1) names of anions
   are cited in alphanumerical order preceded by a locant, when required; multiplicative prefixes are used to
   denote a multiplicity of identical anionic components; (2) one anion is chosen as principal anion and all
-  other ester groups are expressed as prefixes in the name of the organyl group." (:31833-:31834); "Method (1)
+  other ester groups are expressed as prefixes in the name of the organyl group."; "Method (1)
   generates preferred IUPAC names but names formed by using method (2) are acceptable in general
-  nomenclature." (:31836); 'propane-1,2,3-triyl 1,2-diacetate 3-propanoate (PIN)' (:31840).
-* (:31842) 'propane-1,2,3-triyl 2-acetate 1-hexadecanoate 3-[(9Z)-octadec-9-enoate] (PIN)'
-  (:31846) and, with the configuration of C-2, '(2S)-propane-1,2,3-triyl 2-acetate 1-hexadecanoate
-  3-[(9Z)-octadec-9-enoate]' (:55113).
-* (:31968): "Substitutive nomenclature is senior to functional class nomenclature for preferred
+  nomenclature."; 'propane-1,2,3-triyl 1,2-diacetate 3-propanoate (PIN)'.
+* 'propane-1,2,3-triyl 2-acetate 1-hexadecanoate 3-[(9Z)-octadec-9-enoate] (PIN)'
+  and, with the configuration of C-2, '(2S)-propane-1,2,3-triyl 2-acetate 1-hexadecanoate
+  3-[(9Z)-octadec-9-enoate]'.
+* "Substitutive nomenclature is senior to functional class nomenclature for preferred
   IUPAC for esters": the acyloxy spelling names the same ester ('4-(acetyloxy)benzoic acid (PIN)').
-* Partial esters of polybasic acids and their salts (:31935): "(1) substitutively on the basis of
-  the anion, the free acid group(s) and the ester group(s) being cited as prefixes" (:31937); "Method (1)
-  generates preferred IUPAC names." (:31941); Acid esters of organic acids (:40993): "Preferred
+* Partial esters of polybasic acids and their salts: "(1) substitutively on the basis of
+  the anion, the free acid group(s) and the ester group(s) being cited as prefixes"; "Method (1)
+  generates preferred IUPAC names."; Acid esters of organic acids: "Preferred
   IUPAC names of acid esters of 'organic acids' as discussed in are formed substitutively [...] rather
-  than by the method of 'hydrogen salts'" ('5-carboxypentanoate (PIN)',:40997). A half ester is named as the
+  than by the method of 'hydrogen salts'" ('5-carboxypentanoate (PIN)'). A half ester is named as the
   acid: the dianion word states no acid hydrogen.
-* (:31819): "When anions are identical functional class multiplicative nomenclature is used. Names
+* "When anions are identical functional class multiplicative nomenclature is used. Names
   are formed by citing the multivalent group, the multiplicative prefix, and the multiplied anionic component name.
   Multiplicative prefixes 'di', 'tri', etc. are used when anions are unsubstituted; when substituted, prefixes
   'bis', 'tris', etc. are used"; 'ethane-1,2-diyl diacetate (PIN)' and 'propane-1,3-diyl bis(chloroacetate) (PIN)'
-  (:31825). 'dichloroacetate' is the anion of dichloroacetic acid, so two chloroacetate anions are 'bis(chloroacetate)'.
-* (:7255): "Parentheses are used around simple substituent prefixes (see to separate
+  . 'dichloroacetate' is the anion of dichloroacetic acid, so two chloroacetate anions are 'bis(chloroacetate)'.
+* "Parentheses are used around simple substituent prefixes to separate
   locants of the same type referring to different structural elements": an anion that starts with a locant of
   its own is enclosed after the attachment locant, '2-(4-hydroxybutanoate)'.
 """
@@ -46,13 +46,13 @@ from tests.support.rt_assert import _canon, _independent_parse, assert_full_rt, 
 # (smiles, the name the producer gives, the twin) -- the first two are the Blue Book's printed PINs
 BB_ROWS = [
     ("CC(=O)OCC(OC(=O)C)COC(=O)CC", "propane-1,2,3-triyl 1,2-diacetate 3-propanoate",
-     "1,2-bis[acetyloxy]-3-[propanoyloxy]propane"),                                             #:31840
+     "1,2-bis[acetyloxy]-3-[propanoyloxy]propane"),                                             #
     ("CC(=O)OC(COC(=O)CCCCCCCCCCCCCCC)COC(=O)CCCCCCC/C=C\\CCCCCCCC",
      "propane-1,2,3-triyl 2-acetate 1-hexadecanoate 3-[(9Z)-octadec-9-enoate]",
-     "2-[acetyloxy]-1-[hexadecanoyloxy]-3-[(9Z)-octadec-9-enoyloxy]propane"),                   #:31846
+     "2-[acetyloxy]-1-[hexadecanoyloxy]-3-[(9Z)-octadec-9-enoyloxy]propane"),                   #
     ("CC(=O)O[C@@H](COC(=O)CCCCCCCCCCCCCCC)COC(=O)CCCCCCC/C=C\\CCCCCCCC",
      "(2S)-propane-1,2,3-triyl 2-acetate 1-hexadecanoate 3-[(9Z)-octadec-9-enoate]",
-     "(2S)-2-[acetyloxy]-1-[hexadecanoyloxy]-3-[(9Z)-octadec-9-enoyloxy]propane"),              #:55113
+     "(2S)-2-[acetyloxy]-1-[hexadecanoyloxy]-3-[(9Z)-octadec-9-enoyloxy]propane"),              #
     ("CC(=O)OCC(COC(=O)C)OC(=O)CC", "propane-1,2,3-triyl 1,3-diacetate 2-propanoate",
      "1,3-bis[acetyloxy]-2-[propanoyloxy]propane"),
     ("CC(=O)OCC(COC(C)=O)OC(=O)C(Cl)C", "propane-1,2,3-triyl 1,3-diacetate 2-(2-chloropropanoate)",
@@ -65,7 +65,7 @@ BB_ROWS = [
      "propane-1,2,3-triyl 1,3-didodecanoate 2-[4-(formyloxy)butanoate]",
      "1,3-bis[dodecanoyloxy]-2-[4-(formyloxy)butanoyloxy]propane"),
 ]
-# a half ester of a polybasic acid: (smiles, the name it used to get, the substitutive PIN, (1))
+# a half ester of a polybasic acid: (smiles, the name it used to get, the substitutive PIN)
 HALF_ESTERS = [
     ("CC(=O)OCC(COC(=O)C)OC(=O)CCC(=O)O", "propane-1,2,3-triyl 1,3-diacetate 2-butanedioate",
      "4-{[1,3-bis(acetyloxy)propan-2-yl]oxy}-4-oxobutanoic acid"),
@@ -130,7 +130,7 @@ def test_a_locant_that_moves_an_acid_is_not_read_back():
 @pytest.mark.parametrize("smiles,old,pin", HALF_ESTERS)
 def test_a_half_ester_gets_no_functional_class_name(smiles, old, pin):
     """The dianion word of a half ester ('2-pentanedioate') states no acid hydrogen: the glyceride
-    assembler no longer builds the functional-class form (1),:31937)."""
+    assembler no longer builds the functional-class form."""
     from orthonym.rules.lipids import name_lipid
     assert name_lipid(Chem.MolFromSmiles(smiles)) is None
 
@@ -158,7 +158,7 @@ def test_the_old_half_ester_name_has_no_acyloxy_twin_opsin_reads(smiles, old, pi
 @pytest.mark.opsin_gate
 def test_a_free_carboxy_in_the_acyl_chain_is_a_half_ester_too():
     """[1-(carboxymethyl)cyclopropyl]acetate states its free carboxy as a prefix, but the acid is the senior
-    class (1)): no functional-class polyester name at the default tier, the acid at best-effort."""
+    class: no functional-class polyester name at the default tier, the acid at best-effort."""
     smiles = "CCCCCCCC(=O)OCC(COC(=O)CCCCCCC)OC(=O)CC1(CC(=O)O)CC1"
     row = default_tier_row(smiles)
     assert not (row["name"] or "").startswith("propane-1,2,3-triyl"), row
@@ -198,7 +198,7 @@ def test_the_twin_is_pure_and_not_rewritten_again():
 
 
 # ---------------------------------------------------------------------------------------------------------
-# a SUBSTITUTED anion takes bis/tris,:31819); an unsubstituted one di/tri
+# a SUBSTITUTED anion takes bis/tris; an unsubstituted one di/tri
 # ---------------------------------------------------------------------------------------------------------
 SUBSTITUTED_ROWS = [
     ("ClCC(=O)OCC(OC(=O)C)COC(=O)CCl", "propane-1,2,3-triyl 2-acetate 1,3-bis(chloroacetate)",
@@ -272,12 +272,12 @@ AMINO_ACID_HALF_ESTERS = [
 def test_a_retained_dianion_word_of_a_half_ester_is_not_read_back(smiles, name):
     """OPSIN reads the twin ('glutamyloxy') to the structure of the input, a monovalent acyl with a free COOH:
     the read-back alone would verify the word. The input holds a free carboxylic acid, so its residue is that
-    of a polybasic acid whose PIN is the acid (1),:31937,:31941)."""
+    of a polybasic acid whose PIN is the acid."""
     twin = polyester_twin(name)
     assert twin != name
     parsed = _independent_parse(twin, smiles)
-    assert parsed is not None and _canon(parsed) == _canon(smiles)      # the structure is the same...
-    assert twin_round_trip(name, smiles) is None                         #... and the name is not shipped
+    assert parsed is not None and _canon(parsed) == _canon(smiles)      # the structure is the same ...
+    assert twin_round_trip(name, smiles) is None                         # ... and the name is not shipped
 
 
 @pytest.mark.opsin_gate

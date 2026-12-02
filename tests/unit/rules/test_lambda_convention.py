@@ -1,6 +1,6 @@
 """Unit tests for the shared λ-convention module (a phase).
 
- / Table 2.8 standard bonding numbers + the fail-closed
+/ Table 2.8 standard bonding numbers + the fail-closed
 "is this valence non-standard?" decision, promoted from spiro.py so spiro,
 acyclic skeletal-replacement and the mononuclear-hydride namers share one
 implementation.
@@ -87,24 +87,24 @@ class TestFormatLambdaToken:
 
 
 class TestLambdaHeteroatomNumberingTier:
-    """T12 fix round 3 (BB-measure loss P-23.6.2). The λ low-locant rule is part
+    """ fix a performance pass (BB-measure loss). The λ low-locant rule is part
     of the ring parent hydride's own numbering, so it decides before the suffix,
     ene, prefix, (g), (j) and canonical-rank tiers.
 
-    von Baeyer, P-23.6.2 ('## P-23.6 HETEROCYCLIC POLYALICYCLIC PARENT HYDRIDES
-    HAVING HETEROATOMS WITH NONSTANDARD BONDING NUMBERS', BlueBookV2.md:9873):
+    von Baeyer, ('## HETEROCYCLIC POLYALICYCLIC PARENT HYDRIDES
+    HAVING HETEROATOMS WITH NONSTANDARD BONDING NUMBERS', the Blue Book):
     "When there is a choice for numbering, low locants are assigned to heteroatoms
     with nonstandard bonding numbers expressed by the λn symbol in order of
     decreasing numerical value of the bonding number; for example, in the case of
     arsenic, the lower locant is given to a λ5 arsenic atom" -- "2λ5,3-diarsa
-    bicyclo[2.2.1]heptane (PIN)" (:9877). c10268e95 sent this full tie to the
+    bicyclo[2.2.1]heptane (PIN)". c10268e95 sent this full tie to the
     canonical ranks, which gave '2,3λ5-'.
 
-    Spiro, P-24.8.1.1 (:10841) "Heteroatoms having nonstandard bonding numbers
+    Spiro, "Heteroatoms having nonstandard bonding numbers
     receive lowest locants in accordance with the numbering of the corresponding
-    spiro ring system" and P-24.8.1.2 (:10857) "If there is a choice, lower
+    spiro ring system" and "If there is a choice, lower
     locants are assigned to heteroatoms with the higher bonding number" --
-    "2λ6,4λ4-dithiaspiro[5.5]undecane (PIN)" (:10863), which the engine spelled
+    "2λ6,4λ4-dithiaspiro[5.5]undecane (PIN)", which the engine spelled
     '2λ4,4λ6-' before and after the branch (same missing tier)."""
 
     @pytest.mark.opsin_gate

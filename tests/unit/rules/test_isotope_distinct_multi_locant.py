@@ -1,4 +1,4 @@
-""" /: ONE nuclide labelled at MULTIPLE DISTINCT positions on
+"""/ ONE nuclide labelled at MULTIPLE DISTINCT positions on
 one parent -> a single ascending multi-locant descriptor (1,4-2H2 / 1,3,5-2H3 /
 1,4-13C2). Before ``_decorate_distinct_multi_locant`` the placement search only
 enumerated a SINGLE shared locant (2,2,2-2H3 -- all at one position) and the

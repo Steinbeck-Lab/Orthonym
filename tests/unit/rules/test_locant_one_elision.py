@@ -1,7 +1,7 @@
 """
 Unit tests for centralized locant-1 elision logic.
 
-Tests the should_omit_locant_one function from naming_utils.py,
+Tests the should_omit_locant_one() function from naming_utils.py,
 which is the single source of truth for all locant-1 omission
 decisions per IUPAC.
 """
@@ -114,7 +114,7 @@ class TestPrefixContext:
     def test_monosubstituted_ethane_at_pos1_omits(self):
         """Monosubstituted ETHANE (chain_length==2): omit locant — both carbons are
         equivalent so there is a single monosubstitution product (chloroethane).
-         (a phase)."""
+        (a phase)."""
         assert should_omit_locant_one(
             context="prefix",
             is_ring=False,
@@ -125,8 +125,8 @@ class TestPrefixContext:
     def test_monosubstituted_longer_chain_at_pos1_cites(self):
         """Monosubstituted chain length >= 3 at position 1: CITE the locant. The
         terminal position is distinguishable from interior positions
-        (1-chloropropane != 2-chloropropane; 1-chloropentane is the PIN). P-14.3.4
-        (Phase 171 DEF-4 — the old `chain_length > 1` rule wrongly elided these)."""
+        (1-chloropropane != 2-chloropropane; 1-chloropentane is the PIN).
+        (a phase — the old `chain_length > 1` rule wrongly elided these)."""
         assert should_omit_locant_one(
             context="prefix",
             is_ring=False,
@@ -166,7 +166,7 @@ class TestBondContext:
         assert should_omit_locant_one(context="bond", chain_length=2) is True
 
     def test_three_carbon_chain_omits_bond_locant(self):
-        """Wave2 (d)): callers pass chain_length=3 ONLY for an
+        """Wave2: callers pass chain_length=3 ONLY for an
         unsubstituted trinuclear parent, which omits the bond locant
         (propene/propyne PINs). Substituted propene never reaches here with
         chain_length=3 (composition_primitives gates on
@@ -223,12 +223,12 @@ class TestTerminalFGTypes:
         """TERMINAL_FG_TYPES must contain all terminal group types.
 
         Pre-Phase-163: 13 entries. a phase + 163.1 added 9 chalcogen-replacement
-        terminal groups per IUPAC +:
+        terminal groups per IUPAC +
           - chalcogen acids (6): selenoic_Se_acid, selenoic_O_acid, diselenoic_acid,
             telluroic_Te_acid, telluroic_O_acid, ditelluroic_acid
           - chalcogen amides (3): thioamide, selenoamide, telluroamide
           - chalcogen aldehydes (3): thioaldehyde, selenoaldehyde, telluroaldehyde
-         D-FOLLOWON item 8 added 'amidine': imidamide C is terminal).
+        D-FOLLOWON item 8 added 'amidine' (imidamide C is terminal).
         Total: 13 + 12 + 1 = 26 entries.
         """
         expected = {
@@ -251,10 +251,10 @@ class TestTerminalFGTypes:
             "hydrazide",
             # Wave2 T3d: the amidrazone (hydrazonamide) / hydrazidine
             # (hydrazonohydrazide) / thiohydrazide characteristic carbon is
-            # likewise always chain-terminal / /.
+            # likewise always chain-terminal (/ /).
             "hydrazonamide", "hydrazidine", "thiohydrazide",
-            # Wave2 completion B4: peroxy acid, propaneperoxoic acid)
-            # + imidic acid, ethanimidic acid) -- the acid carbon
+            # Wave2 completion B4: peroxy acid (propaneperoxoic acid)
+            # + imidic acid (ethanimidic acid) -- the acid carbon
             # is always chain-terminal.
             "peroxy_acid", "imidic_acid",
             # W3-P02-3: hydrazonic acid, the =N-NH2 analogue of
@@ -266,10 +266,10 @@ class TestTerminalFGTypes:
             # suffix locant elides (cyclohexanecarboximidohydrazide,
             # ethanediimidohydrazide).
             "imidohydrazide",
-            # PIN class program Task 12, the Blue Book): the
+            # PIN class program Task 12 (the Blue Book): the
             # S/Se/Te analogues of the imidic and hydrazonic acids, whose acid
             # carbon is likewise chain-terminal ('propanimidothioic acid (PIN)',
-            #:30267; 'butanehydrazonoselenoic acid (PIN)',:30269).
+            #; 'butanehydrazonoselenoic acid (PIN)').
             "imidothioic_acid", "imidoselenoic_acid", "imidotelluroic_acid",
             "hydrazonothioic_acid", "hydrazonoselenoic_acid",
             "hydrazonotelluroic_acid",
@@ -282,20 +282,20 @@ class TestTerminalFGTypes:
 
     def test_terminal_count_after_phase_163(self):
         """TERMINAL_FG_TYPES count: 13 baseline + 12 chalcogen (a phase) + 1 amidine
-        (D-FOLLOWON item 8) + 1 hydrazide (Wave 1 R8a, + 3 Wave2 T3d
+        (D-FOLLOWON item 8) + 1 hydrazide (Wave 1 R8a) + 3 Wave2 T3d
         (hydrazonamide/hydrazidine/thiohydrazide) + 2 Wave2-completion-B4
-        (peroxy_acid/imidic_acid, / + 1 W3-P02
-        (hydrazonic_acid, + 1 -Phase-11
-        (imidohydrazide, + 6 PIN-class-program Task 12 (the S/Se/Te
-        imidic and hydrazonic acids, = 40 entries."""
+        (peroxy_acid/imidic_acid, /) + 1 W3-P02
+        (hydrazonic_acid) + 1 -Phase-11
+        (imidohydrazide) + 6 PIN-class-program Task 12 (the S/Se/Te
+        imidic and hydrazonic acids) = 40 entries."""
         assert len(TERMINAL_FG_TYPES) == 40
 
 
 # ============================================================================
 # End-to-end: mononuclear (single-carbon 'methane') parent locant omission in
-# the polyfunctional path. (a) /: on a one-carbon parent
+# the polyfunctional path. / on a one-carbon parent
 # every position is trivially locant '1', so BOTH prefix and suffix locants are
-# omitted. BB verbatim: 'chloromethanol' (Cl-CH2-OH, line 5110) — a methane
+# omitted.  BB verbatim: 'chloromethanol' (Cl-CH2-OH, line 5110) — a methane
 # parent with a chloro prefix AND an -ol suffix, neither carrying a '1'.
 # ============================================================================
 
@@ -309,7 +309,7 @@ class TestMononuclearPolyfunctionalNaming:
         # CH3-O-CH2-NH-CH3: amine principal (suffix), methoxy substituent, both
         # on the single carbon -> '1-methoxy-N-methylmethanamine' (not
         # '1-methoxy-N-methylmethan-1-amine'): the amine N-H is a further
-        # substitutable position, so the C-prefix cites '1', the Blue Book;
+        # substitutable position, so the C-prefix cites '1' (the Blue Book;
         # '1-hydrazinylmethanamine (PIN)', the Blue Book; PIN class program Task 11).
         # Also a determinism pair.
         from orthonym import name_compound

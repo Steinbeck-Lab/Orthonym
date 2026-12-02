@@ -1,12 +1,12 @@
 """The free N-substituted thio acids of carbamic acid, R2N-C(=S)-SH, R2N-C(=S)-OH, R2N-C(=O)-SH: 'diethylcarbamodithioic acid'.
 
- (the Blue Book): "Functional replacement in carbonic acid and carbamic acid names by -OO-, -S-, -Se-, and
+(the Blue Book): "Functional replacement in carbonic acid and carbamic acid names by -OO-, -S-, -Se-, and
 -Te- is expressed by the infixes 'peroxo', 'thio', 'seleno', and 'telluro'", "Tautomeric groups in mixed chalcocarbonic acids
 ... are distinguished by prefixing italic element symbols, such as 'S' or 'O', respectively, to the term 'acid'":
-'H2N-CS-OH carbamothioic O-acid (PIN)' (:30774), 'H2N-CO-SH carbamothioic S-acid (PIN)' (:30826); (:30756):
+'H2N-CS-OH carbamothioic O-acid (PIN)', 'H2N-CO-SH carbamothioic S-acid (PIN)';:
 "Substitution of formic acid is not recommended for generation of these names", so '(diethylamino)methane(dithioic acid)' is
 not the PIN. The N-substituents are cited in front of the acid word with no italic N, as for 'dimethylcarbamic acid (PIN)'
- :30762) and 'diethylcarbamothioic di(propan-2-yl)stibinous thioanhydride (PIN)':35996).
+and 'diethylcarbamothioic di(propan-2-yl)stibinous thioanhydride (PIN)'.
 
 Perception reads these acids as 'dithioic_acid', 'thioic_O_acid' or 'thioic_S_acid' on a carbon that bears an amine nitrogen;
 the carbamic acid handler (``handlers.carbamic_acid``) names them here when that acid is the principal group. The italic locant
@@ -45,7 +45,7 @@ def carbamothioic_unit(features: Any) -> Optional[tuple]:
     if len(n_atoms) != 1 or n_atoms[0] not in allowed:
         return None
     core = set(matches[0]) | {n_atoms[0]}
-    # (the Blue Book-:18174): carboxylic acids and their chalcogen analogues ('7a') outrank a carbonic
+    # (the Blue Book): carboxylic acids and their chalcogen analogues ('7a') outrank a carbonic
     # acid ('7b'), and this module ranks no other acid against it: beside any other acid group it names nothing
     for key, found in (getattr(features, 'functional_groups', None) or {}).items():
         if 'acid' in key and any(not set(m) <= core for m in found):

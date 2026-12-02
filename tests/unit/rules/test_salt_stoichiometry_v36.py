@@ -50,12 +50,12 @@ def test_needs_enclosing_multiplier_startswith_endswith_branches(name, expected)
     ("D-gluconate", 2, "bis(D-gluconate)"),        # composite -> bis, wrapped
     ("2-hydroxypropanoate", 2, "bis(2-hydroxypropanoate)"),
     # nesting (the Blue Book); stereodescriptor parentheses count
-    #,:7478), so the multiplied ion takes brackets
+    #, so the multiplied ion takes brackets
     ("(2R)-2-hydroxybutanedioate", 3, "tris[(2R)-2-hydroxybutanedioate]"),
     ("2-[4-(2-methylpropyl)phenyl]propanoate", 2,
      "bis{2-[4-(2-methylpropyl)phenyl]propanoate}"),
-    # a word that begins with a multiplying prefix / is substituted (c),
-    #:7104; (c),:7035)
+    # a word that begins with a multiplying prefix / is substituted (
+    #)
     ("trifluoroacetate", 2, "bis(trifluoroacetate)"),
     ("dichloroacetate", 2, "bis(dichloroacetate)"),
 ])
@@ -64,11 +64,11 @@ def test_apply_stoichiometric_prefix(name, count, expected):
 
 
 # Texts, labels and spelling (2026-09-29): an ORGANIC cation word (from the organic
-# cation namer) with a cumulative cationic suffix (Table 7.4; (1),
-# the Blue Book; (c),:7110) or a substituted parent cation
-# (c),:7035) takes bis/tris: (:43564) 'bis(methanaminium)
-# sulfate (PIN)'. Retained name + 'ium' keeps 'di' (d)); a metal / element
-# word is not an organic cation ('disodium carbonate (PIN)',:31579).
+# cation namer) with a cumulative cationic suffix (Table 7.4;
+# the Blue Book) or a substituted parent cation
+# takes bis/tris: 'bis(methanaminium)
+# sulfate (PIN)'. Retained name + 'ium' keeps 'di'; a metal / element
+# word is not an organic cation ('disodium carbonate (PIN)').
 @pytest.mark.parametrize("name,count,organic,expected", [
     ("methanaminium", 2, True, "bis(methanaminium)"),
     ("ethanaminium", 3, True, "tris(ethanaminium)"),

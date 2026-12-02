@@ -1,13 +1,13 @@
-""" -- the cyanides of the sulfonic, sulfinic, selenonic, seleninic, telluronic and
+"""-- the cyanides of the sulfonic, sulfinic, selenonic, seleninic, telluronic and
 tellurinic acids are named by functional class, ``<acyl> cyanide``, and that name is the PIN.
 
-Governing rule, the Blue Book, heading " Cyanides corresponding to the sulfur,
+Governing rule, the Blue Book, heading "Cyanides corresponding to the sulfur,
 selenium, and tellurium acids": "Cyanides formally formed by replacing the -OH group of sulfonic
 acids, sulfinic acids, and similar Se and Te acids are named by functional class nomenclature."
-Its two examples are ``CH3-SO2-CN methanesulfonyl cyanide (PIN)`` (:34811) and
-``C6H5-SeO-CN benzeneseleninyl cyanide (PIN)`` (:34813). The grammar of the name is
-"Acyl pseudohalides from suffix acids" (:31460: the name of the acyl group, then ``cyanide`` as a
-separate word) and the acyl group is (:31260: "changing the 'ic acid' ending of the
+Its two examples are ``CH3-SO2-CN methanesulfonyl cyanide (PIN)`` and
+``C6H5-SeO-CN benzeneseleninyl cyanide (PIN)``. The grammar of the name is
+"Acyl pseudohalides from suffix acids" (: the name of the acyl group, then ``cyanide`` as a
+separate word) and the acyl group is (: "changing the 'ic acid' ending of the
 suffix to 'yl'").
 
 Before this class the -E(=O)-C#N unit of every member but the sulfonyl one was read as a nitrile on
@@ -42,7 +42,7 @@ _BB_VERBATIM = [
      'P-66.5.1.3.2 "Cyanides corresponding to the sulfur, selenium, and tellurium acids", :34813'),
 ]
 
-# The rest of the class: the rule's "similar Se and Te acids" with the acyl name of (:31260).
+# The rest of the class: the rule's "similar Se and Te acids" with the acyl name of.
 _CLASS = [
     ("N#CS(=O)c1ccccc1", "benzenesulfinyl cyanide"),
     ("CS(=O)C#N", "methanesulfinyl cyanide"),
@@ -55,7 +55,7 @@ _CLASS = [
     ("N#CS(=O)c1ccccn1", "pyridine-2-sulfinyl cyanide"),
     ("CC(C)[Se](=O)(=O)C#N", "propane-2-selenonyl cyanide"),
     ("N#CCCS(=O)C#N", "2-cyanoethane-1-sulfinyl cyanide"),
-    # the sulfonyl members keep their names,:34811)
+    # the sulfonyl members keep their names
     ("N#CS(=O)(=O)c1ccccc1", "benzenesulfonyl cyanide"),
     ("CCS(=O)(=O)C#N", "ethanesulfonyl cyanide"),
 ]
@@ -73,7 +73,7 @@ _STEREO = [
     ("N#C[S@](=O)c1ccc(Cl)cc1", "(R)-4-chlorobenzene-1-sulfinyl cyanide"),
 ]
 
-# Several cyanide groups: (:31460) "followed by the name(s) of the class(es) as separate words,
+# Several cyanide groups: "followed by the name(s) of the class(es) as separate words,
 # preceded by a multiplicative prefix, as needed" -- the acid carries the multiplied suffix ('benzene-1,4-disulfinic
 # acid') and so does the acyl group.
 _MULTIPLIED = [
@@ -154,7 +154,7 @@ def test_unbuilt_shapes_do_not_ship_a_pin(smiles):
     ("C[34S](=O)C#N", "[(34S)methanesulfinyl]methanenitrile"),
 ])
 def test_a_labelled_unit_keeps_a_name_below_the_pin(smiles, best_effort_name):
-    """ (the Blue Book): the nuclide descriptor stands "before the part of the compound that is
+    """(the Blue Book): the nuclide descriptor stands "before the part of the compound that is
     isotopically substituted"; the class word 'cyanide' has no place for the label of the cyanide carbon or
     nitrogen, and 'methanesulfinyl cyanide' none for a nuclide of S at its 'sulfinyl'. The handler therefore
     builds no functional-class name for a labelled unit (it sees the labelled molecule through the decorator's
@@ -184,7 +184,7 @@ def test_a_label_on_the_organyl_group_keeps_the_pin():
 @pytest.mark.unit
 def test_the_handler_reads_one_table_of_endings():
     """The halide and the cyanide branches and the substituent-prefix route read the one table
-    ,:31260)."""
+    ."""
     from orthonym.rules import sulfur
     assert set(ACID_ACYL_ENDINGS) == {"sulfonyl_halide", "sulfinyl_halide"} | set(OXOACID_CYANIDE_GROUPS)
     for group, (acid, acyl) in ACID_ACYL_ENDINGS.items():
@@ -194,9 +194,9 @@ def test_the_handler_reads_one_table_of_endings():
 
 @pytest.mark.unit
 def test_seniority_of_the_acid_halides_and_cyanides_follows_p_41():
-    """ class 10 (the Blue Book): "Acid halides and pseudohalides [first in the order of the
-    corresponding acid given above, then in the order of the halogen atoms...; then... pseudohalogen groups";
-    class 7a (:18172): the acids "carboxylic..., sulfonic, sulfinic, selenonic, seleninic, telluronic,
+    """class 10 (the Blue Book): "Acid halides and pseudohalides [first in the order of the
+    corresponding acid given above, then in the order of the halogen atoms ...; then ... pseudohalogen groups";
+    class 7a: the acids "carboxylic ..., sulfonic, sulfinic, selenonic, seleninic, telluronic,
     tellurinic". The halide and the cyanide of one acid are adjacent, the halide first."""
     order = [g for g in SENIORITY_ORDER if g in ACID_ACYL_ENDINGS]
     assert order == [
@@ -219,9 +219,9 @@ def test_seniority_of_the_acid_halides_and_cyanides_follows_p_41():
     ("N#C[Se](=O)N1CCCCC1", "seleninyl_cyanide"),
 ])
 def test_a_ring_nitrogen_is_a_parent_hydride_position(smiles, group):
-    """ (:31160) names the acids by a suffix on a parent hydride; a ring nitrogen takes it:
+    """() names the acids by a suffix on a parent hydride; a ring nitrogen takes it:
     'pyrrolidine-1-sulfonamide (PIN)', "Sulfonamides, sulfinamides, and related selenium and
-    tellurium amides" (:32744,:32758)."""
+    tellurium amides"."""
     assert len(_groups(smiles)[group]) == 1
 
 
@@ -261,8 +261,8 @@ def test_nitrile_spelling_of_a_cyanide_is_flagged(smiles, name, rule):
     ("N#CCC#N", "propanedinitrile"),
     # a 'nitrile' that belongs to another group: the acid cyanide is a prefix, no spelling check speaks
     ("N#CCCS(=O)C#N", "3-(cyanosulfinyl)propanenitrile"),
-    # a ring atom is a position of a heterocycle: (the Blue Book) "-carbonitrile... attached
-    # to a ring or ring system"; the cyclic esters are named as heterocycles, (:32177)
+    # a ring atom is a position of a heterocycle: (the Blue Book) "-carbonitrile ... attached
+    # to a ring or ring system"; the cyclic esters are named as heterocycles
     ("C1CCP(=O)(C#N)C1", "1-oxo-1\u03bb5-phospholane-1-carbonitrile"),
     ("N#CP1(=O)CCCCC1", "1-oxo-1\u03bb5-phosphinane-1-carbonitrile"),
     ("O=P1(C#N)OCCO1", "2-oxo-1,3,2\u03bb5-dioxaphospholane-2-carbonitrile"),
@@ -277,9 +277,9 @@ def test_other_names_are_not_flagged(smiles, name):
 # --- the cyanides on a boron or silicon parent hydride ---------------------------------------------
 
 # (the Blue Book): "The suffix 'carbonitrile' is always used to name nitriles having the -CN
-# group attached to a ring or ring system or to an acyclic heteroatom" ('silanecarbonitrile (PIN)',:34722);
-# "Suffix nomenclature" (:37387): "Suffixes containing a carbon atom generate preferred IUPAC names",
-# 'H2B-CN boranecarbonitrile (PIN)' (:37393); (:35706): the pseudohalides of the boron acids and of
+# group attached to a ring or ring system or to an acyclic heteroatom" ('silanecarbonitrile (PIN)');
+# "Suffix nomenclature": "Suffixes containing a carbon atom generate preferred IUPAC names",
+# 'H2B-CN boranecarbonitrile (PIN)';: the pseudohalides of the boron acids and of
 # silicic acid "are formed on the basis of the parent hydride names borane and silane".
 _HUB_NITRILES = [
     ("N#C[BH2]", "boranecarbonitrile"),
@@ -301,8 +301,8 @@ def test_carbonitrile_on_a_boron_or_silicon_parent_hydride(smiles, expected):
 @pytest.mark.unit
 @pytest.mark.opsin_gate
 def test_nitrosyl_cyanide_is_not_a_pin():
-    """NC-N=O is the cyanide of nitrous acid (HO-NO, 'preselected name',,:35431): by
-    (:35706) an acid pseudohalide ('nitrous cyanide'), senior to a nitrile classes 10 and 14); the book
+    """NC-N=O is the cyanide of nitrous acid (HO-NO, 'preselected name'): by
+    an acid pseudohalide ('nitrous cyanide'), senior to a nitrile (classes 10 and 14); the book
     prints no example and the engine builds none, so 'nitrosomethanenitrile' is a valid name below the PIN."""
     row = Orthonym().name_tiered("N#CN=O")
     assert row["tier"] != "pin_verified"
@@ -314,10 +314,10 @@ def test_nitrosyl_cyanide_is_not_a_pin():
     "OC(=O)CS(=O)C#N", "OC(=O)C[Se](=O)C#N", "CCOC(=O)CS(=O)C#N", "COC(=O)c1ccc(S(=O)C#N)cc1",
 ])
 def test_demoted_cyanide_is_not_a_pin(smiles):
-    """ "Acyl halides and pseudohalides as substituent groups" (:31517): with a carboxylic acid
+    """ "Acyl halides and pseudohalides as substituent groups": with a carboxylic acid
     present the cyanide is a prefix, (1) acid-derived ('2-sulfurocyanidoylcyclohexane-1-carboxylic
-    acid (PIN)',:31535) or (2) a halo + divalent-acyl compound prefix ('(cyanosulfonyl)', same line; cf.
-     "Acyl groups",:36474 '-SO2-CN cyanosulfonyl (preferred prefix) sulfurocyanidoyl').
+    acid (PIN)') or (2) a halo + divalent-acyl compound prefix ('(cyanosulfonyl)', same line; cf.
+    "Acyl groups", '-SO2-CN cyanosulfonyl (preferred prefix) sulfurocyanidoyl').
     This engine builds neither for the sulfinyl / seleninyl / tellurinyl groups: the demoted group has no
     prefix form (fails closed, like 'sulfonyl_cyanide'), so the old 'cyano(sulfinyl)acetic acid', which
     is neither of the two, is no longer labelled a PIN."""
@@ -411,7 +411,7 @@ def test_acid_and_acyl_endings_follow_p_65_3_2_2_2():
     ("C1CC[As](=O)(C#N)C1", "1-oxo-1\u03bb5-arsolane-1-carbonitrile"),
 ])
 def test_ring_carbonitrile_keeps_its_pin_label(smiles, ring_pin):
-    """The spelling check does not demote the -carbonitrile of a ring atom,:34720)."""
+    """The spelling check does not demote the -carbonitrile of a ring atom."""
     row = Orthonym().name_tiered(smiles)
     assert row["name"] == ring_pin and row["tier"] == "pin_verified"
 

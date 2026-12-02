@@ -1,11 +1,11 @@
-""" (g): the prefix cited first in the name takes the lowest locant, and the
+"""the prefix cited first in the name takes the lowest locant, and the
 prefix cited first is the first one in alphanumerical order as the assembler cites
 them (``alpha_sort_key``), not the first one in the order of the plain lowercased
 string.
 
-``_first_cited_prefix_key`` used to order the prefix names by ``n.lower``, while the
+``_first_cited_prefix_key`` used to order the prefix names by ``n.lower()``, while the
 assembler (``_assemble_fused_heterocycle_name``) cites them in ``alpha_sort_key`` order
-: ``tert-`` and ``sec-`` are italicised, a leading locant is not part of the
+(``tert-`` and ``sec-`` are italicised, a leading locant is not part of the
 name, so ``tert-butyl`` sorts under ``b`` and ``4-methylphenyl`` under ``m``). The two
 disagreed whenever a name began with ``tert-``, ``sec-``, a locant or ``bis``, and a
 tie between two numberings then took the lowest locant for the wrong prefix.

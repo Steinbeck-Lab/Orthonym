@@ -1,9 +1,9 @@
 """The main ring of a ring system of 16 or more rings, found as a longest cycle (``rules/main_ring_cycles.py``).
 
- "Selection of the main ring" (``the Blue Book Blue Book``): "The main ring of a polycyclic
+"Selection of the main ring" (the Blue Book): "The main ring of a polycyclic
 hydrocarbon ring system is selected so as to include as many skeletal atoms of the structure as possible";
- "Selection of the main bridge" (``:9603``): "The main bridge is selected so as to be as large as
-possible"; "Selection of the main bridge and secondary bridges", rule (``:9661``):
+"Selection of the main bridge": "The main bridge is selected so as to be as large as
+possible"; "Selection of the main bridge and secondary bridges", rule:
 "The main ring must be divided as symmetrically as possible by the main bridge".
 
 The path search lists the paths between every pair of bridgeheads and runs the budget out on a system of

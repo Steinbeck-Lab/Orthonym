@@ -1,8 +1,8 @@
 """A ligand of a metal admitted to bonded names and named directly, at the best-effort tier
 (``rules.organometallics._bonded_metal_ligand_name``).
 
- "Definitions of terms" (the Blue Book): "names for substituent groups as defined in Section can
-also be used as ligand names";: ligands "cited in alphanumerical order", identical ligands multiplied
+"Definitions of terms" (the Blue Book): "names for substituent groups as defined in Section can
+also be used as ligand names"; ligands "cited in alphanumerical order", identical ligands multiplied
 ('trichlorido(methyl)titanium'). The metal's oxidation number as drawn must be one of its charges in
 ``data/metal_scope.py`` (``perception.metals.bonded_valence_ok``). No PIN.
 """
@@ -27,13 +27,13 @@ def test_ligand_named_directly(smiles, expected):
 
 
 def test_ligands_in_alphanumerical_order():
-    #: the locants of '3,3-difluoropropyl' do not count; 'chlorido' sorts before 'difluoropropyl'
+    # the locants of '3,3-difluoropropyl' do not count; 'chlorido' sorts before 'difluoropropyl'
     assert name_best_effort("FC(F)CC[Ti](Cl)(Cl)Cl")["name"] == "trichlorido(3,3-difluoropropyl)titanium"
 
 
 def test_valence_outside_the_table_gets_no_metal_name():
     """Aluminium(1) is not one of its charges, so no organometallic name; the drawing is a radical on Al, named on
-    its parent hydride "General method", the Blue Book, '-ylidene' with elision of the final 'e')."""
+    its parent hydride ("General method", the Blue Book, '-ylidene' with elision of the final 'e')."""
     assert name_best_effort("C(C[Al])C(F)F")["name"] == "(3,3-difluoropropyl)alumanylidene"
 
 

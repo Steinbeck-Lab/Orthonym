@@ -60,7 +60,7 @@ class TestFusedHeterocycleNaming:
         assert not _has_vb_notation(name)
 
     def test_beta_carboline(self):
-        # 'beta-carboline' is no retained name in (the Blue Book-11718): the PIN is the
+        # 'beta-carboline' is no retained name in (the Blue Book): the PIN is the
         # fusion name (data/fused_heterocycles.py marks the catalog name non_pin)
         name = name_compound("c1ccc2c(c1)[nH]c1cnccc12")
         assert name == "9H-pyrido[3,4-b]indole"
@@ -110,7 +110,7 @@ class TestFlavonoidNaming:
         name = name_compound("O=c1cc(-c2ccccc2)oc2ccccc12")
         # PIN per R19: "(d) Systematic 'benzo' names, for example 2H-1-benzopyran, are preferred
         # IUPAC names for chromene, isochromene, chromane, isochromane" the Blue Book
-        # (under "11. Polycyclic ring systems"); Table 2.8 "the PIN is 2H-1-benzopyran":11656;
+        # (under "11. Polycyclic ring systems"); Table 2.8 "the PIN is 2H-1-benzopyran";
         # the ketone replaces the 4H >CH2 as in test_chromone.
         # OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
         # The unlowered name is compared (ledger carry: a lowered compare breaks the mutation check).
@@ -121,12 +121,12 @@ class TestFlavonoidNaming:
         name = name_compound("O=C1CC(c2ccccc2)Oc2ccccc21")
         # PIN per R19: "(d) Systematic 'benzo' names, for example 2H-1-benzopyran, are preferred
         # IUPAC names for chromene, isochromene, chromane, isochromane" the Blue Book
-        # (under "11. Polycyclic ring systems"); Table 2.8 "the PIN is 2H-1-benzopyran":11656;
+        # (under "11. Polycyclic ring systems"); Table 2.8 "the PIN is 2H-1-benzopyran";
         # the ketone replaces the 4H >CH2 as in test_chromone.
         # Hydro prefixes: "In names, they are cited immediately before the name of
         # the parent compound, after those of detachable substituent prefixes arranged in
-        # alphanumerical order.":25364; cf. "3-imino-2,3-dihydro-1H-isoindol-1-one (PIN)"
-        #:29609 and test_chromanone's "2,3-dihydro-4H-1-benzopyran-4-one".
+        # alphanumerical order."; cf. "3-imino-2,3-dihydro-1H-isoindol-1-one (PIN)"
+        # and test_chromanone's "2,3-dihydro-4H-1-benzopyran-4-one".
         # OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
         # The unlowered name is compared (ledger carry: a lowered compare breaks the mutation check).
         assert name == "2-phenyl-2,3-dihydro-4H-1-benzopyran-4-one", f"Got {name}"
@@ -136,7 +136,7 @@ class TestFlavonoidNaming:
         name = name_compound("O=c1c(-c2ccccc2)coc2ccccc12")
         # PIN per R19: "(d) Systematic 'benzo' names, for example 2H-1-benzopyran, are preferred
         # IUPAC names for chromene, isochromene, chromane, isochromane" the Blue Book
-        # (under "11. Polycyclic ring systems"); Table 2.8 "the PIN is 2H-1-benzopyran":11656;
+        # (under "11. Polycyclic ring systems"); Table 2.8 "the PIN is 2H-1-benzopyran";
         # the ketone replaces the 4H >CH2 as in test_chromone.
         # OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8).
         # The unlowered name is compared (ledger carry: a lowered compare breaks the mutation check).
@@ -145,14 +145,14 @@ class TestFlavonoidNaming:
 
     def test_chromanone(self):
         #: PIN is 2,3-dihydro-4H-1-benzopyran-4-one (cyclic-oxo engine;
-        # the 4-one substitutes the 4H >CH2,. 'chromanone' is non-PIN.
+        # the 4-one substitutes the 4H >CH2). 'chromanone' is non-PIN.
         name = name_compound("O=C1CCOc2ccccc21")
         assert name == "2,3-dihydro-4H-1-benzopyran-4-one", f"Got {name}"
         assert not _has_vb_notation(name)
 
     def test_chromone(self):
         #: PIN is 4H-1-benzopyran-4-one (1-benzopyran is the PIN ring parent
-        # per (d); ketone = substitution of the 4H >CH2).
+        # per ketone = substitution of the 4H >CH2).
         name = name_compound("O=c1ccoc2ccccc12")
         assert name == "4H-1-benzopyran-4-one", f"Got {name}"
         assert not _has_vb_notation(name)

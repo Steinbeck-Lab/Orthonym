@@ -9,9 +9,9 @@ the book: parent, numbering, order of prefixes). Governing rule of the esters: "
 names for esters are named by functional class nomenclature" (the Blue Book).
 
 The class guard (``assembly.pin_rerun.rerun_class_guard``) keeps the re-run from shipping a name for the
-molecules the book gives no PIN "INTRODUCTION",:50943: not identified for Chapter compounds), or a
+molecules the book gives no PIN ("INTRODUCTION",: not identified for Chapter compounds), or a
 name that breaks a spelling rule of the PIN: a phospholipid, a glycoside, a boronic acid whose descriptors sit
-at the front of the name "NAMING OF STEREOISOMERS",:44643).
+at the front of the name ("NAMING OF STEREOISOMERS").
 """
 import pytest
 from rdkit import Chem
@@ -42,7 +42,7 @@ STAY_DECLINED = [
     ("glycoside", "C=C(C)[C@@H]1CC=C(CO[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)CC1"),
     ("boronic acid", "B(/C=C/C[C@H](C)O)(O)O"),
     # atropine left this list with DT4 F2: the first run builds its functional-class ester name on the von Baeyer
-    # ring, a fully systematic name, the Blue Book), not a stereoparent name
+    # ring, a fully systematic name (the Blue Book), not a stereoparent name
     ("Boc-peptide ester",      # peptide-like: the substitutive name is not promoted (DT3 lead decision 1)
      "CCOC(=O)/C=C/[C@H](C[C@@H]1CCNC1=O)NC(=O)[C@H](CC(C)C)NC(=O)[C@@H](NC(=O)[C@H](CO)NC(=O)OC(C)(C)C)C(C)C"),
 ]
@@ -109,7 +109,7 @@ def test_first_run_declined_reads_the_default_tier_rule_on_the_first_name(monkey
     monkeypatch.setattr(pin_rerun, "first_run_declined", spy)
     assert name_compound("COc1ccc2[nH]cc(CCNC(C)=O)c2c1", emit_tier="pin") == \
         "N-[2-(5-methoxy-1H-indol-3-yl)ethyl]acetamide"
-    # The first run's name was 'N-[2-(5-methoxy-1H-indol-3-yl)ethan-1-yl]acetamide', one the tier declines,
+    # The first run's name was 'N-[2-(5-methoxy-1H-indol-3-yl)ethan-1-yl]acetamide', one the tier declines (
     # the Blue Book: the locant 1 of a saturated chain is omitted, 'ethyl'), and the re-run gave the PIN. Lane/l17
     # item 10: the split's N-substituent keeps the free valence as the alcohol rule does, so the first run is the PIN and
     # the tier declines nothing; the verdict is still read, on that first name.
@@ -170,7 +170,7 @@ def test_the_class_guard_names_its_reason(smiles, name, reason):
     ("OC(=O)CNC(=O)CN1CCCC1", False),
 ])
 def test_a_ring_nitrogen_outside_the_alpha_carbon_is_no_residue_of_a_peptide(smiles, residues):
-    """ INTRODUCTION (the Blue Book): the amino acids of Chapter are "the building blocks of peptides
+    """INTRODUCTION (the Blue Book): the amino acids of Chapter are "the building blocks of peptides
     and proteins"; the name of '(4-methylpiperazin-1-yl)acetylglycine' is the method (1) name of the acetic acid."""
     from orthonym.rules.peptides import peptide_of_residues
     assert peptide_of_residues(Chem.MolFromSmiles(smiles)) is residues

@@ -1,14 +1,14 @@
 """The spelling check of reads (g) and (j) apart (``validation/spelling/models.py``).
 
-``### **** NUMBERING`` (``the Blue Book``): (g) (``:3307``) is decided by, which leaves the
-stereodescriptors out (``:3446``), so two prefixes that differ only in R and S are one prefix to it; the choice between
-them is (j) (``:3346``), "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r... preferred to E, S, P,
+``### NUMBERING`` (the Blue Book): (g) is decided by which leaves the
+stereodescriptors out, so two prefixes that differ only in R and S are one prefix to it; the choice between
+them is (j), "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r ... preferred to E, S, P,
 and s", the descriptors of the parent and of the prefixes together, in order of locant, at the first point of difference
-(``(2Z,4S,8R,9E)-undeca-2,9-diene-4,8-diol (PIN)``, ``:3403``, "the choice is between 'E' and 'Z' for position '2', not
-between 'R' and 'S' for position '4'", ``:3405``; ``1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)``, ``:3399``).
+(``(2Z,4S,8R,9E)-undeca-2,9-diene-4,8-diol (PIN)``, "the choice is between 'E' and 'Z' for position '2', not
+between 'R' and 'S' for position '4'"``1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)``).
 The check is the only guard that keeps a name with the S prefix at the lower locant out of ``pin_verified``: each pair
 below is the name that is right and the same molecule's name with a numbering that gives S, or E, the lower locant.
-A unit with an isotopic descriptor has no model, so the check abstains on it ((i), ``:3336``, comes before (j)).
+A unit with an isotopic descriptor has no model, so the check abstains on it ((i), comes before (j)).
 """
 import pytest
 from rdkit import Chem
@@ -64,7 +64,7 @@ def test_the_name_with_the_other_descriptor_at_the_lower_locant_fails(why, smile
 
 
 def test_prefixes_of_identical_letters_and_other_own_locants_are_two_prefixes_to_g():
-    """``****`` (``the Blue Book``): prefixes of identical letters are ordered by the locants inside their
+    """```` (the Blue Book): prefixes of identical letters are ordered by the locants inside their
     names: '1-chloropropoxy' is cited before '2-chloropropoxy' and takes the lower locant, whatever the descriptors say
     ((g) comes before (j))."""
     smiles = "CC[C@H](Cl)OCC(O)COC[C@@H](C)Cl"
@@ -74,22 +74,22 @@ def test_prefixes_of_identical_letters_and_other_own_locants_are_two_prefixes_to
 
 
 def test_a_numbering_a_higher_criterion_fixes_is_not_failed_for_its_descriptors():
-    """The suffix at 1 and the prefix locants {2,4} (c), (f),:3256,:3301) are before (j): R is cited first
-    at the higher locant (``****``, ``the Blue Book``)."""
+    """The suffix at 1 and the prefix locants {2,4} ((f)) are before (j): R is cited first
+    at the higher locant (````, the Blue Book)."""
     assert _failures("CC[C@@H](C)C1CCC(=O)C([C@@H](C)CC)C1",
                      "4-[(2R)-butan-2-yl]-2-[(2S)-butan-2-yl]cyclohexan-1-one") == []
 
 
 def test_a_unit_with_an_isotopic_descriptor_is_not_judged_by_it():
-    """(i) (:3336) is before (j) and is not modelled: the label's numbering decides, whatever the twins say."""
+    """(i) is before (j) and is not modelled: the label's numbering decides, whatever the twins say."""
     assert _failures("c1([C@H](C)Cl)cc([C@@H](C)Cl)c([2H])cc1",
                      "3-[(1R)-1-chloroethyl]-1-[(1S)-1-chloroethyl](4-2H)benzene") == []
 
 
 def test_the_descriptor_order_of_the_check_is_the_one_of_the_numbering():
     """The checks import no naming code, so the (j) key is held twice: the check's and ``naming_utils``'s. They rank
-    the same descriptors the same way (the table of ``the Blue Book``, then chiral before pseudoasymmetric,
-    ``:45465``)."""
+    the same descriptors the same way (the table of the Blue Book, then chiral before pseudoasymmetric,
+    )."""
     import itertools
     import random
 

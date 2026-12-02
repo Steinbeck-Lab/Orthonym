@@ -31,7 +31,7 @@ class TestGlycerides:
         Book's own example "Specification of configuration in compounds with
         multiple stereogenic units" (the Blue Book) is
         '(2R)-3-hydroxypropane-1,2-diyl di[(3E,5E)-hepta-3,5-dienoate] (PIN)'. 'tris' is for a
-        name that would be ambiguous with 'tri' "Use of multiplicative prefixes
+        name that would be ambiguous with 'tri' ("Use of multiplicative prefixes
         'bis', 'tris', etc.", the Blue Book), which this is not."""
         from orthonym.rules.lipids import name_lipid  # noqa: F401
         smiles = ("CCCCCCCC/C=C\\CCCCCCCC(=O)OCC("
@@ -110,7 +110,7 @@ class TestGlycoLipids:
 
     def test_glyco_glycerolipid(self):
         """3-O-β-D-galactopyranosyl-1,2-di-O-octadecanoyl-sn-glycerol →
-        (2S)-3-(β-D-galactopyranosyloxy)propane-1,2-diyl dioctadecanoate (Blue Book P-107.4.2)."""
+        (2S)-3-(β-D-galactopyranosyloxy)propane-1,2-diyl dioctadecanoate (Blue Book)."""
         from orthonym.rules.lipids import name_lipid  # noqa: F401
         smiles = ("CCCCCCCCCCCCCCCCCC(=O)OC[C@@H](OC(=O)CCCCCCCCCCCCCCCCC)"
                   "CO[C@@H]1O[C@H](CO)[C@H](O)[C@H](O)[C@H]1O")
@@ -119,7 +119,7 @@ class TestGlycoLipids:
 
 
 # ---------------------------------------------------------------------------
-# Hard-gate negatives  — must NOT be claimed by the lipid path
+# Hard-gate negatives — must NOT be claimed by the lipid path
 # ---------------------------------------------------------------------------
 
 class TestHardGateNegatives:

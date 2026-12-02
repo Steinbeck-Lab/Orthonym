@@ -1,16 +1,16 @@
-"""Boron-oxygen (and boron-carbon) fused-ring parents fusion +
+"""Boron-oxygen (and boron-carbon) fused-ring parents (fusion +
 Hantzsch-Widman skeletal-replacement 'bora').
 
 New FUSED_HETEROCYCLE_DATA entries for the mancude boron-heterocyclic parents
 that were fail-closed ('unknown organic compound') at HEAD (there were 0 boron
 entries in the catalog):
 
-  * 2H-1,3,2-benzodioxaborole (6-5 ortho-fused, O-B-O 5-ring on benzene)
-  * 6H-dibenzo[d,f][1,3,2]dioxaborepine (6-7-6, O-B-O bridge across a biphenyl)
+  * 2H-1,3,2-benzodioxaborole            (6-5 ortho-fused, O-B-O 5-ring on benzene)
+  * 6H-dibenzo[d,f][1,3,2]dioxaborepine  (6-7-6, O-B-O bridge across a biphenyl)
   * 2H-naphtho[1,8-de][1,3,2]dioxaborinine (peri-fused O-B-O on naphthalene)
   * 5H-phenanthro[4,5-def][1,3,2]dioxaborepine (O-B-O bridge across a phenanthrene bay)
-  * 5H-dibenzo[b,d]borole (dibenzoborole; the fluorene-boron skeleton)
-  * 10H-dibenzo[b,e][1,4]oxaborinine (6-6-6 dibenzo-1,4-oxaborine; the largest
+  * 5H-dibenzo[b,d]borole                (dibenzoborole; the fluorene-boron skeleton)
+  * 10H-dibenzo[b,e][1,4]oxaborinine     (6-6-6 dibenzo-1,4-oxaborine; the largest
                                           fused-boron class in the 1M corpus, 1,196)
 
 These join the SAME lookup that already names the carbocyclic mancude parents
@@ -18,7 +18,7 @@ These join the SAME lookup that already names the carbocyclic mancude parents
 addition, no rule change (the fused-core matcher accepts a boron ring atom
 unchanged; verified by these tests).
 
-Indicated hydrogen, the Blue Book; heading "Citation of
+Indicated hydrogen (the Blue Book; heading "Citation of
 indicated hydrogen", the Blue Book): a preferred IUPAC name built by fusion
 nomenclature MUST cite every indicated H. The boron is the single sp3 (saturated)
 atom the mancude O-B-O / C-B / O-B ring needs, so its locant carries the cited
@@ -30,9 +30,9 @@ verbatim BB PIN '2-phenyl-2H,4H-[1,3,2]dioxaborolo[4,5-d]imidazole' (the Blue Bo
 keeps its 2H under a 2-phenyl.
 
 Ring names: the O,O,B five-/six-/seven-membered rings are Hantzsch-Widman
-'dioxaborole/-inine/-epine' HW; 'oxa' O + 'bora' B, the 'a'-prefix
+'dioxaborole/-inine/-epine' (HW; 'oxa' O + 'bora' B, the 'a'-prefix
 for boron per Table 2.8; heteroatom order O before B by seniority
-O >... > B), fused onto benzo/naphtho/phenanthro components by fusion
+O > ... > B), fused onto benzo/naphtho/phenanthro components by fusion
 nomenclature. The '1,3,2' set = O(1),O(3),B(2). 5H-dibenzo[b,d]borole is a
 benzo-fused borole with a second benzo on the [b] and [d] edges (the Blue Book
 PIN for the fluorene-boron skeleton, preferred over the 'bora'-replacement

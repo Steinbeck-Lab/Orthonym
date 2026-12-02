@@ -1,10 +1,10 @@
 """1,2-Diacylhydrazines: the senior hydrazide substituted by the other acyl group.
 
- "Substituted hydrazides", (the Blue Book): "Acyl, diacyl, and triacyl derivatives of
+"Substituted hydrazides", (the Blue Book): "Acyl, diacyl, and triacyl derivatives of
 hydrazides are named by substituting the senior hydrazide by the appropriate acyl groups (the senior hydrazide is
-the one derived from the senior acid)." The senior acid is a ring before a chain (1),:19340) and,
+the one derived from the senior acid)." The senior acid is a ring before a chain and,
 between chains, the longer one. The Blue Book rows (66.3.3.3) are byte-identical; the two dev2000 rows are
-d1330 and d1706 (the acetyl prefix of a substituted acetic acid carries no locant,:40694; there is no (2E) on
+d1330 and d1706 (the acetyl prefix of a substituted acetic acid carries no locant; there is no (2E) on
 d1706 because the input has no double-bond stereo).
 """
 import pytest
@@ -27,7 +27,7 @@ ROWS = [
     # the senior acid decides the parent
     ("CC(=O)NNC(=O)c1ccccc1", "N'-acetylbenzohydrazide"),          # ring before chain
     ("CCC(=O)NNC(C)=O", "N'-acetylpropanehydrazide"),              # the longer chain
-    ("CC(=O)NNC(C)=O", "N'-acetylacetohydrazide"),                 #:33940, two identical acyls
+    ("CC(=O)NNC(C)=O", "N'-acetylacetohydrazide"),                 # two identical acyls
 ]
 
 

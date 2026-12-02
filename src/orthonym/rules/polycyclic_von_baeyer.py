@@ -15,11 +15,11 @@ yields InChI L1 == input on every named in-scope row. Coverage invariant
 
 This module therefore wraps VonBaeyerAnalyzer rather than re-implementing.
 
-IUPAC Reference: Blue Book 2013 (tricyclic and higher),
+IUPAC Reference: Blue Book 2013 (tricyclic and higher)
 (numbering cascade), (heteroatom 'a'-prefix replacement).
 
 Source:
- - internal notes (,,,,,,).
+ - internal notes ().
  - internal notes §"Existing Code Audit", §"Risk Landmines".
  - internal notes verdict THIN_WRAPPER.
  - internal notes (symmetric-ring locant
@@ -47,7 +47,7 @@ logger = logging.getLogger(__name__)
 # THIN_WRAPPER verdict means we don't currently invoke it directly: the
 # unit-test suite (test_polycyclic_von_baeyer.py::TestNoParallelComparator)
 # verifies its presence as a structural lock per internal notes /.
-# Future (a) tiebreak refinement will use it.
+# Future tiebreak refinement will use it.
 from .locants import compare_locant_sets  # noqa: F401
 
 # Engine — VonBaeyerAnalyzer (audit verdict THIN_WRAPPER per internal notes-A.md).
@@ -171,7 +171,7 @@ def name_higher_polycyclo(mol) -> Optional[str]:
         descriptor = result.descriptor_string
         total_atoms = result.total_atoms
         numbering = result.numbering
-        # Legality floor : the descriptor STRING must rebuild this
+        # Legality floor: the descriptor STRING must rebuild this
         # exact cage, or a name like ``tetracyclo[5.1.1.2^3,6]dodecane`` (11
         # bracketed atoms, ``dodecane`` = 12) gets built here. Both OPSIN gates
         # are documented FAIL-OPEN with no Java, so this must not rely on them.
@@ -181,8 +181,8 @@ def name_higher_polycyclo(mol) -> Optional[str]:
         # rather than replaced by the flag: it is the guard this module's own
         # tests exercise, it re-proves against the ring-atom set THIS function
         # chose, and it is idempotent. (The rule the atom count comes from is
-        # at ``:9651``; this comment cited, which is
-        # the ring-count-WORD rule at ``:9645``.)
+        # at; this comment cited which is
+        # the ring-count-WORD rule at.)
         if not audit_von_baeyer_descriptor(
                 mol, ring_atoms, numbering, descriptor):
             logger.info(

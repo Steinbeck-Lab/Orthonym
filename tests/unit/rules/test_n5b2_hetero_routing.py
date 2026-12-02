@@ -1,6 +1,6 @@
 """Every tier names a fused ring system with ring heteroatoms by fusion nomenclature (lane N5b step 2).
 
- (the Blue Book, "Five-membered ring requirement"): a von Baeyer descriptor is
+(the Blue Book, "Five-membered ring requirement"): a von Baeyer descriptor is
 never the preferred name of an ortho- or ortho- and peri-fused system with two rings of five or
 more members, with or without ring heteroatoms. The default tier ships the fusion name as a
 certified PIN and best-effort gives the same name; both read back to the input's full InChIKey.
@@ -13,7 +13,7 @@ from tests.support.default_tier import assert_default_tier_declines, default_tie
 from tests.support.rt_assert import assert_full_rt, name_best_effort
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 
 pytestmark = [pytest.mark.opsin_gate, pytest.mark.usefixtures("np_producer_only")]
 
@@ -66,7 +66,7 @@ def test_names_that_were_right_stay_byte_identical(smiles, expected):
     assert name_best_effort(smiles)["name"] == expected
 
 
-# the natural-product route parents,:50943 "Preferred IUPAC names (PINs) are not
+# the natural-product route (parents, "Preferred IUPAC names (PINs) are not
 # identified for the compounds in this Chapter") builds these names (the PIN tier declines the list names)
 NATURAL_PRODUCT_PARENTS = [
     ("CC[C@H]1C[C@H]2c3[nH]c4ccccc4c3CCN2C[C@@H]1CC", "corynan"),
@@ -108,11 +108,11 @@ def test_a_retained_non_pin_name_still_comes_first(smiles, retained):
 # LO3 (rules/fused_pin_offer.py): where the older producer's retained name is recorded as not a
 # PIN and the builder names the molecule, the builder's name is offered and ships.
 # (the Blue Book): "Retained fusion names are used for the fully unsaturated compounds (see
-#; they are the preferred IUPAC names. Preferred IUPAC names for the partially saturated
-# and fully saturated compounds are formed by using 'hydro' prefixes."; (:17024),
-#:17026: "Total hydrogenation is indicated by the appropriate multiplicative prefixes... but
+#); they are the preferred IUPAC names. Preferred IUPAC names for the partially saturated
+# and fully saturated compounds are formed by using 'hydro' prefixes.";,
+#: "Total hydrogenation is indicated by the appropriate multiplicative prefixes ... but
 # locants are omitted"; 'quinolizidine' / 'pyrrolizidine' have no hit in the book. The
-# indicated-hydrogen spelling of a ketone on the saturated ring follows (:24768)
+# indicated-hydrogen spelling of a ketone on the saturated ring follows
 # 'tetrahydro-4H-pyran-4-one (PIN)'. OPSIN 2.9.0 reads both names back to the input.
 @pytest.mark.parametrize("smiles,pin", [
     ("OC1CCC2CCCCN2C1", "octahydro-2H-quinolizin-3-ol"),
@@ -154,8 +154,8 @@ def test_declined_classes_never_get_a_wrong_name(smiles):
 
 
 def test_a_ring_assembly_of_identical_hetero_ring_systems_is_not_named_by_one_component():
-    """ (the Blue Book): identical ring systems joined by a bond are a ring assembly,
-    a parent of its own,:19461): '2'H-1,2'-biindole (PIN)'. The fusion name of one
+    """(the Blue Book): identical ring systems joined by a bond are a ring assembly,
+    a parent of its own: '2'H-1,2'-biindole (PIN)'. The fusion name of one
     component with the other as a prefix ('1-(2H-indol-2-yl)-1H-indole') is not the PIN, so the
     builder does not name it and the default tier does not label it pin_verified."""
     from rdkit import Chem
@@ -172,10 +172,10 @@ def test_a_ring_assembly_of_identical_hetero_ring_systems_is_not_named_by_one_co
 
 # The assembly test is scoped to the ring system being named: a phenyl on a benzene ring, or a
 # hetero ring elsewhere in the molecule, does not stop the fusion name of a carbocyclic system
-#, the Blue Book); the fusion name of the prefix stands. The benzene ring that
-# carries the phenyl is a member of a biphenyl assembly, which is the senior parent
-# "Retained names",:27722-27724: '[not 1-methoxy-4-phenylbenzene; the biphenyl ring system is
-# senior to a single benzene ring]';,:19461), so these benzene-parent names are kept at
+# (the Blue Book); the fusion name of the prefix stands. The benzene ring that
+# carries the phenyl is a member of a biphenyl assembly, which is the senior parent (
+# "Retained names",: '[not 1-methoxy-4-phenylbenzene; the biphenyl ring system is
+# senior to a single benzene ring]'), so these benzene-parent names are kept at
 # every tier below the PIN and the default tier declines them (lane W2, item 26).
 SCOPED = [
     ("OC(=O)c1cc(-c2ccccc2)cc(C2CC3CCCCC3C2)c1N1CCOCC1",
@@ -223,7 +223,7 @@ def test_a_lone_pair_stereocentre_in_the_ring_system_keeps_the_older_producers()
     assert build_fused(Chem.MolFromSmiles(smiles)) is None
     be = name_best_effort(smiles)
     assert "cyclohexa-1,3,5-trien-1-yl" not in be["name"] and "oxapropan" not in be["name"], be
-    # the book-spelled name of the older route, '[(propan-2-yl)oxy]' for '(1-methylethoxy)', the Blue Book,
+    # the book-spelled name of the older route, '[(propan-2-yl)oxy]' for '(1-methylethoxy)' (the Blue Book,
     # '(CH3)2CH-O- isopropoxy 1-methylethoxy (propan-2-yl)oxy (preferred prefix)'), the P-substituent cited first
     # because the order ('3-phenyl' first) does not read back (RDKit's reading of OPSIN's SMILES of a lone-pair
     # centre, ``universal_substituent._prefix_order_fallback``); read back below. HEAD spells '1-methylethoxy'.

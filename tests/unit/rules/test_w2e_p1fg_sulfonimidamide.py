@@ -1,5 +1,5 @@
-""" (BB 34346): "-S(O)(=NH)-NH2 S-aminosulfonimidoyl
-(preselected prefix)"; table BB 55487. Aryl parent per seniority.py
+"""(the Blue Book): "-S(O)(=NH)-NH2 S-aminosulfonimidoyl
+(preselected prefix)"; table the Blue Book. Aryl parent per seniority.py
 comment (benzenesulfonimidamide) and family.
 
 HEAD divergence: the benzene SUFFIX_FG + SMARTS for sulfonimidamide were

@@ -6,7 +6,7 @@ Covers ``substituent_naming._add_substituent_stereo``:
   correct form — this is what STEREO-06's mononuclear parent reuses at the
   handler level).
 - Multi-centre branch uses the substituent's OWN threaded numbering, never the
-  raw atom-index positions of the bug . When the substituent's own
+  raw atom-index positions of the bug. When the substituent's own
   numbering cannot be threaded, NO stereo block is emitted (: missing > wrong).
 
 These tests are RED until Task 2 replaces the raw-index block.
@@ -82,14 +82,14 @@ class TestMultiCentreThreadedViaAcyclicAlkyl:
     """ a phase L3-2a: when ``attach_idx`` IS known and the fragment is a
     plain (optionally hydroxy/halogen/amino-decorated) ACYCLIC alkyl chain,
     ``_acyclic_alkyl_located_stereo_name`` (the SAME deriver the single-centre
-    branch already trusts) exposes the substituent's own /.12
+    branch already trusts) exposes the substituent's own
     chain-position map, so the multi-centre branch can now thread it instead
     of unconditionally falling back to 's 'missing beats wrong'.
 
     Root cause + measured 7-row bucket: this is the class that made the T4
     floor omit real defined stereo on a decorated glycoside/lipid/steroid
     side-chain substituent ('1,2,3-trihydroxypropyl', '2,3,4-trihydroxybutyl',
-    '5-(propan-2-yl)heptan-2-yl'...), which fails full-InChIKey RT and is
+    '5-(propan-2-yl)heptan-2-yl' ...), which fails full-InChIKey RT and is
     voided by the L3-1 offer gate.
     """
 

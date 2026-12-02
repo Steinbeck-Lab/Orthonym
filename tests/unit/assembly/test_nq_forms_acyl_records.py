@@ -2,13 +2,13 @@
 decided from the acyl group's atoms; no vocabulary or character test decides them.
 
 * (the Blue Book) marks around compound and complex prefixes:
-  '(chloroacetyl)oxyl (PIN)' (:40694), '2-(acetyloxy)ethane-1-sulfonic acid (PIN)'
-  (:31713), '2-[(methylcarbamoyl)amino]...' (:33354);
-* the suffix 'carbonyl' on a ring,:30624) is enclosed but simple:
-  '4-(cyclohexanecarbonyl)benzene-1-carbothioic acid (PIN)' (:7322),
-  'N,N-di(cyclohexanecarbonyl)cyclohexanecarboxamide (PIN)' (:33115);
+  '(chloroacetyl)oxyl (PIN)', '2-(acetyloxy)ethane-1-sulfonic acid (PIN)'
+  , '2-[(methylcarbamoyl)amino]...';
+* the suffix 'carbonyl' on a ring is enclosed but simple:
+  '4-(cyclohexanecarbonyl)benzene-1-carbothioic acid (PIN)',
+  'N,N-di(cyclohexanecarbonyl)cyclohexanecarboxamide (PIN)';
 * the retained 'benzoyl' and the alkanoyls are bare: '3-(benzoyloxy)propanoic acid (PIN)'
-  (:31711); 'acetyl (preferred prefix)' (:30442).
+  ; 'acetyl (preferred prefix)'.
 """
 import pytest
 from rdkit import Chem
@@ -65,7 +65,7 @@ def test_fg_enclose_reads_the_record():
 
 
 def test_the_urea_composer_reads_the_record():
-    # HEAD: 'methylcarbamoylurea' (the character test saw no mark);:7232
+    # HEAD: 'methylcarbamoylurea' (the character test saw no mark)
     from orthonym.assembly.composer import _build_n_substituted_name
     from orthonym.assembly.prefix_derivation import built
     name = built("methylcarbamoyl", substituted=True, enclosed=True)
@@ -93,11 +93,11 @@ def _row(smiles, tier):
     ("OC(=O)CCCCOC(=O)CCl", "best-effort", "5-[(chloroacetyl)oxy]pentanoic acid"),
     # lane TI2: an N-acyl group beside a thioester, the principal group, is the amido prefix, method (1) of
     # "Substituents of the types -NH-CO-R and -NH-SO2-R" (the Blue Book, "Method (1) generates preferred IUPAC
-    # names", '4-formamidobenzoic acid (PIN)':33000); the best-effort tier gave method (2), '(acetylamino)', which
+    # names", '4-formamidobenzoic acid (PIN)'); the best-effort tier gave method (2), '(acetylamino)', which
     # the engine itself recorded as never the PIN (``_located_fg_hetero_root``). Read back to the input by OPSIN 2.9.0
-    # below. The N,N-disubstituted amide has its amido form too, '(N-methylacetamido)' (lane/l17 item 12,:32991 and
-    # '2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)':33040; change-asserted-value, mutation: the row names
-    # 'S-{2-[acetyl(methyl)amino]ethyl}...' at lane/l17 4cadfc641a): the marks of this test are the marks round it.
+    # below. The N,N-disubstituted amide has its amido form too, '(N-methylacetamido)' (lane/l17 item 12, and
+    # '2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)'; change-asserted-value, mutation: the row names
+    # 'S-{2-[acetyl(methyl)amino]ethyl} ...' at lane/l17 4cadfc641a): the marks of this test are the marks round it.
     ("CC(=O)NCCSC(=O)/C=C/CCC[C@H](O)/C=C/CC(C)O", "best-effort",
      "S-(2-acetamidoethyl) (2E,7S,8E)-7,11-dihydroxydodeca-2,8-dienethioate"),
     ("CC(=O)N(C)CCSC(=O)/C=C/CCC[C@H](O)/C=C/CC(C)O", "best-effort",

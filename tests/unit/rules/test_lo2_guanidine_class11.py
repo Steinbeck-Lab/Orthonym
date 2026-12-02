@@ -1,17 +1,17 @@
 """LO2: an acyclic guanidine is a class-11 parent, senior to the groups from hydrazides down.
 
- SENIORITY ORDER FOR CLASSES, Table 4.1 "General compound classes listed in decreasing
+SENIORITY ORDER FOR CLASSES, Table 4.1 "General compound classes listed in decreasing
 order of seniority" (the Blue Book): ":18184 11 Amides [in the order of the
-corresponding acids...]", ":18187 14 Nitriles", ":18188 15 Aldehydes", ":18189 16 Ketones",
+corresponding acids ...]", ":18187 14 Nitriles", ":18188 15 Aldehydes", ":18189 16 Ketones",
 ":18190 17 Hydroxy compounds", ":18192 19 Amines". under "
-Guanidine and its derivatives" (:34240): "In the presence of a characteristic group having
-seniority over guanidine (see item 11 in, the following prefixes are used" (:34266), so
-guanidine itself stands at item 11, as urea does:33320, the PIN class
+Guanidine and its derivatives": "In the presence of a characteristic group having
+seniority over guanidine (see item 11 in), the following prefixes are used", so
+guanidine itself stands at item 11, as urea does (the PIN class
 program's task 13). A guanidine therefore outranks a nitrile, aldehyde, ketone, hydroxy
 compound, thiol and amine, and its PIN is 'N-(2-hydroxyethyl)guanidine', not
 '2-[(diaminomethylidene)amino]ethan-1-ol'; an acid, ester, carboxamide or amidine stays
-senior ('4-[(diaminomethylidene)amino]butanoic acid (PIN)',:34276; 'N-carbamimidoylurea
-(PIN)',:34292 puts urea above it).
+senior ('4-[(diaminomethylidene)amino]butanoic acid (PIN)'; 'N-carbamimidoylurea
+(PIN)', puts urea above it).
 
 Before this lane the molecule's principal group was read as the amine/alcohol/ketone (guanidine
 is not in ``SENIORITY_ORDER``: listing it there loses names on every path that reads the list,
@@ -65,7 +65,7 @@ NOT_PIN_ROWS = [
 CONTROL_ROWS = [
     ("NC(=O)CN=C(N)N", "2-[(diaminomethylidene)amino]acetamide"),           # 11 carboxamide
     ("OC(=O)CN=C(N)N", "[(diaminomethylidene)amino]acetic acid"),           # 7a acid
-    ("NC(N)=NCCCC(=O)O", "4-[(diaminomethylidene)amino]butanoic acid"),     #:34276 (PIN)
+    ("NC(N)=NCCCC(=O)O", "4-[(diaminomethylidene)amino]butanoic acid"),     # (PIN)
     ("N=C(N)NO", "N-hydroxyguanidine"),                                     # hydroxylamine handler
     ("N=C(N)NCc1ccccc1", "N-benzylguanidine"),
     ("COc1ccc(CCN=C(N)N)cc1", "N-[2-(4-methoxyphenyl)ethyl]guanidine"),     # an ether is no group
@@ -83,12 +83,12 @@ def test_guanidine_prefix_name_is_not_the_pin(smiles, non_pin):
 
 
 # The two rows of the item: a ring amidine -NH2 (an amine, class 19) beside an acyclic guanidine.
-# Primary amines (the Blue Book; 'quinolin-4-amine (PIN)',:26199) makes the ring
+# Primary amines (the Blue Book; 'quinolin-4-amine (PIN)') makes the ring
 # -NH2 an amine, junior to the guanidine; 'N-[2-(2-aminoquinolin-6-yl)ethyl]guanidine' is the
 # guanidine-parent name. Lane DT5 (2026-11-01, change-asserted-value): the row was pin_unverified at the
 # best-effort tier and declined at the default tier, because the quinolinyl prefix was a breadth producer's: the
 # fused '-yl' builder (DT4 F2b) declined it for the bare -NH2 of the ring. A ring that is itself a substituent
-# cites its -OH, -SH and -NH2 as prefixes, the Blue Book: the free valence is the 'suffix'), 'amino'
+# cites its -OH, -SH and -NH2 as prefixes (the Blue Book: the free valence is the 'suffix'), 'amino'
 # here, so the prefix is built and the name is certified at both tiers, as the dihydroquinolinyl row below.
 # Independent check: OPSIN 2.9.0 and main read the name back (``name_is_rt_exact``); mutation: with
 # ``bridged_fused_pin._assemble`` called without ``bare_prefixes`` the best-effort label is pin_unverified again.
@@ -108,7 +108,7 @@ def test_ring_amidine_amine_beside_guanidine_names_the_guanidine(smiles, parent_
 
 def test_a_dihydroquinolinyl_arm_is_built_by_the_fusion_builder_and_the_guanidine_name_is_the_pin():
     # the partly hydrogenated ring prefix is now built by the PIN tier's fused '-yl' builder (DT4 F2b, NPL 2026-11-01;
-    #,, so the guanidine-parent name is certified at both tiers
+    #), so the guanidine-parent name is certified at both tiers
     smiles = "NC1=Nc2cc(CCN=C(N)N)ccc2CC1"
     pin = "N-[2-(2-amino-3,4-dihydroquinolin-7-yl)ethyl]guanidine"
     assert name_is_rt_exact(pin, smiles), pin
@@ -133,9 +133,9 @@ def test_ring_name_of_the_guanidine_arm_the_builder_cannot_spell_is_labelled_bel
 
 def test_nitrile_junior_to_guanidine_is_named_on_the_guanidine_at_both_tiers():
     """Parity with urea ('N-(2-cyanoethyl)-N'-methylurea', test_pin_class_t13_carbonic.py): guanidine ranks with the
-    amides class 11, the Blue Book) above the nitriles (class 14), (:34266), and
-    the nitrile is its prefix 'cyano',:34734: "the -CN group is designated by the preferred prefix
-    'cyano'") on the substituent group '2-cyanoethyl' ('S-(2-cyanoethyl) cyclohexanesulfinothioate (PIN)',:31765).
+    amides (class 11, the Blue Book) above the nitriles (class 14), and
+    the nitrile is its prefix 'cyano' (: "the -CN group is designated by the preferred prefix
+    'cyano'") on the substituent group '2-cyanoethyl' ('S-(2-cyanoethyl) cyclohexanesulfinothioate (PIN)').
 
     change-asserted-value (lane/l17 fix a performance pass): the PIN-tier substituent namer did not name the 2-cyanoethyl arm, so
     the guanidine name shipped at the best-effort tier only (pin_unverified) and the default tier declined; the
@@ -176,16 +176,16 @@ def test_p41_spelling_check_reads_guanidine(smiles, name, flagged):
 # Fix a performance pass: an acyclic imide is an amide, a hydrazide arm is not spelled by the builder.
 #
 # IMIDES, (the Blue Book): "Acyclic imides are N-acyl derivatives of primary
-# amides and are named as such (see. Cyclic imides are preferably named as heterocyclic
+# amides and are named as such. Cyclic imides are preferably named as heterocyclic
 # pseudoketones." So an acyclic -CO-NH-CO- (an N-acylurea too, 'N-carbamoyl-2-phenylacetamide
-# (PIN)',:33364) is an amide, class 11 of (:18184), and stays senior to guanidine
-# (ASSUMED as the other 7a amides are); only the cyclic imide ranks below it (:18186 "13 Imides").
+# (PIN)') is an amide, class 11 of, and stays senior to guanidine
+# (ASSUMED as the other 7a amides are); only the cyclic imide ranks below it ("13 Imides").
 # The guanidine builder named such a molecule 'N-[3-(carbamoylamino)-3-oxopropyl]guanidine'
 # pin_verified at both tiers (the perceived principal group 'imide' was read as class 13).
 #
-# HYDRAZIDES, (:34014): "When the -CO-NHNH2 group is at the end of a chain the use
+# HYDRAZIDES,: "When the -CO-NHNH2 group is at the end of a chain the use
 # of the prefixes 'hydrazinyl' and 'oxo' generates preferred IUPAC names" ('3-hydrazinyl-3-oxo
-# propanoic acid (PIN)',:34018); (:34020) gives the substituted hydrazide arms their own
+# propanoic acid (PIN)'); gives the substituted hydrazide arms their own
 # prefixes ('acetohydrazido', 'acylhydrazinyl'). The substituent namer the guanidine builder cites
 # its arms through spells -CO-NH-NH2 '(aminoamino)...oxo', so a hydrazide principal group, junior
 # to guanidine (class 12), is not named on the guanidine: the default tier declines and the name
@@ -205,7 +205,7 @@ ACYCLIC_IMIDE_ROWS = [
 ]
 
 HYDRAZIDE_ROWS = [
-    # 'acetohydrazide', not 'ethanehydrazide': (the Blue Book-33944); still below the PIN
+    # 'acetohydrazide', not 'ethanehydrazide': (the Blue Book); still below the PIN
     # (the guanidine, class 11, outranks the hydrazide, class 12), read back by name_is_rt_exact below.
     ("N=C(N)NCC(=O)NN", "N-[2-(aminoamino)-2-oxoethyl]guanidine",
      "2-(carbamimidoylamino)acetohydrazide"),
@@ -214,11 +214,11 @@ HYDRAZIDE_ROWS = [
     ("N=C(N)NCCCC(=O)NNC", "N-{4-[(methylamino)amino]-4-oxobutyl}guanidine",
      "4-(carbamimidoylamino)-1-[(methylamino)amino]-1-oxobutane"),
     # the best-effort name was '1-(acetamidoamino)-3-(carbamimidoylamino)-1-oxopropane' (a replacement-chain
-    # name); the diacylhydrazine now has its hydrazide name, 'N'-acetyl-...propanehydrazide',
+    # name); the diacylhydrazine now has its hydrazide name, 'N'-acetyl-...propanehydrazide' (
     # the Blue Book, "Acyl, diacyl, and triacyl derivatives of hydrazides are named by substituting the
     # senior hydrazide"). change-asserted-value: independent check = the read-back assert below
     # (name_is_rt_exact); mutation = tests/unit/rules/test_diacylhydrazides.py. It stays below the PIN and
-    # the default tier still declines: the guanidine (class 11) outranks the hydrazide (class 12,:18184).
+    # the default tier still declines: the guanidine (class 11) outranks the hydrazide (class 12).
     ("N=C(N)NCCC(=O)NNC(C)=O", "N-[3-(acetamidoamino)-3-oxopropyl]guanidine",
      "N'-acetyl-3-(carbamimidoylamino)propanehydrazide"),
     ("N=C(N)NCCCC(=O)NN", "N-[4-(aminoamino)-4-oxobutyl]guanidine",
@@ -241,14 +241,14 @@ def test_acyclic_imide_and_hydrazide_are_not_named_on_the_guanidine(smiles, wron
 
 def test_acylurea_aryl_row_keeps_its_amide_pin():
     """An N-carbamoyl benzamide beside a guanidine: the amide is the parent, the guanidine the
-    'carbamimidoylamino' prefix (:34290 'N-carbamimidoylformamide (PIN)'). START named it so at
+    'carbamimidoylamino' prefix ('N-carbamimidoylformamide (PIN)'). START named it so at
     both tiers; the first version of this class rank read the acyl urea as class 13 and the default
     tier declined it."""
     assert_pin_at_both_tiers("N=C(N)Nc1ccc(cc1)C(=O)NC(N)=O",
                              "4-(carbamimidoylamino)-N-carbamoylbenzamide")
 
 
-# A CYCLIC imide is a pseudoketone,:33580), class 16 or 13 of Table 4.1: junior to guanidine,
+# A CYCLIC imide is a pseudoketone, class 16 or 13 of Table 4.1: junior to guanidine,
 # whose builder spells these ring arms ('2,5-dioxopyrrolidin-1-yl', 'pyrrolidine-2,5-dione (PIN)').
 @pytest.mark.parametrize("smiles,pin", [
     ("N=C(N)NCCN1C(=O)CCC1=O", "N-[2-(2,5-dioxopyrrolidin-1-yl)ethyl]guanidine"),
@@ -277,11 +277,11 @@ def test_urea_beside_an_acyclic_imide_is_not_labelled_below_the_pin():
     """The same reading in the urea rank: ``urea_parent_expected`` took the acyclic imide of
     'N-acetyl-4-[(methylcarbamoyl)amino]benzamide' for a class 13 group (junior to urea) and
     labelled the amide name below the PIN; the amide is senior to urea ('N-carbamoyl-2-phenylacetamide
-    (PIN)',:33364), so that name keeps the label the producer earned. A cyclic imide stays junior.
+    (PIN)'), so that name keeps the label the producer earned. A cyclic imide stays junior.
 
-    Lane/l17 item 12 (change-asserted-value; quote:, the Blue Book, acyclic imides "are named as
-    N-acyl derivatives of the senior primary amide", and,:33338, '2-[(methylcarbamoyl)amino]naphthalene-1-
-    carboxylic acid (PIN)':33354; independent check: OPSIN reads the name back to the input; mutation: lane/l17 4cadfc641a
+    Lane/l17 item 12 (change-asserted-value; quote: the Blue Book, acyclic imides "are named as
+    N-acyl derivatives of the senior primary amide", and, '2-[(methylcarbamoyl)amino]naphthalene-1-
+    carboxylic acid (PIN)'; independent check: OPSIN reads the name back to the input; mutation: lane/l17 4cadfc641a
     labels it pin_unverified): the urea prefix of a ring is the amino prefix that carries the carbamoyl prefix, built
     and not read from the engine's general namer, so the name earns pin_verified."""
     b = name_breadth("CNC(=O)Nc1ccc(cc1)C(=O)NC(=O)C")

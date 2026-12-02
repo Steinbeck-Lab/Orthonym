@@ -77,7 +77,7 @@ def last_t4_was_floor_substitute() -> bool:
     """True iff the most recent ``name_t4_complete`` call in this context returned
     the universal floor standing in for a rung candidate that failed the full-
     InChIKey round trip (``_prefer_verified_floor``). Such a rung candidate is the
-    mark of a degraded naming context (the recovery inside ``name``; see
+    mark of a degraded naming context (the recovery inside ``name()``; see
     ``namer._try_besteffort_clean_general_fallthrough``), where a clean context can
     still build the engine's own verified name."""
     return _LAST_FLOOR_SUBSTITUTE.get()
@@ -249,7 +249,7 @@ def _clone_features_with(features, **overrides):
     The caller owns ``features`` and reuses it (namer.py's dispatch), so it
     is never mutated in place -- exactly the ``_copy.copy(features)`` + reassign
     pattern ``general_engine._name_terminal_ring_assembly`` uses to suppress a
-    principal group. Reassigning ``principal_group_atoms`` to a fresh ````
+    principal group. Reassigning ``principal_group_atoms`` to a fresh ``[]``
     (never mutating the shared list) keeps the original object intact.
     """
     import copy as _copy
@@ -298,8 +298,8 @@ def _prefer_verified_floor(mol, candidate: "_Candidate", features=None) -> "_Can
     (``ring_ylidene_stereo``) the order is: the floor's ladder as it was (its ring=ring rung
     suspended); then the rung name completed with the input's stereo
     (``namer._try_compose_input_stereo``, the stereo-omission reclaim); only then the floor with
-    its ring=ring rung. The floor's parent is not the senior one 'General criteria
-    (other than phanes)', the Blue Book-19413: a heterocycle, one with a nitrogen atom,
+    its ring=ring rung. The floor's parent is not the senior one ('General criteria
+    (other than phanes)', the Blue Book: a heterocycle, one with a nitrogen atom,
     first -- a displaced thiazole parent came back as a benzene parent), so the floor does not
     displace a rung name that the stereo compose completes, and a molecule that a floor spelling
     named before keeps that name. Every other molecule behaves as before.
@@ -717,7 +717,7 @@ def _best_effort_candidate(mol, features) -> Optional[_Candidate]:
     # polyol chain (the composer names a plain polyol, but an ester's
     # seniority makes the composer commit to the ester and LINEARISE the polyol
     # -- a wrong 'tricosyl 2-methylpropanoate' suppresses). This producer
-    # supplies the degrade method 2): choose the polyol chain as
+    # supplies the degrade (method 2): choose the polyol chain as
     # the parent, cite free -OH as the -ol suffix, and DEMOTE every ester to an
     # (Racyloxy) prefix. It is coverage-complete by construction and, carrying no
     # result_obj, is verified by the downstream round-trip (the 0-wrong
@@ -735,7 +735,7 @@ def _best_effort_candidate(mol, features) -> Optional[_Candidate]:
     # first. A fixed, bounded list -- no unbounded recursion.
     cascade = (
         # rung 1: ring-first -- demote chain_is_parent so a ring parent is
-        # chosen and the acyl-oxy is cited as an...oyloxy/acetyloxy prefix.
+        # chosen and the acyl-oxy is cited as an ...oyloxy/acetyloxy prefix.
         dict(principal_group=None, principal_group_atoms=[],
              chain_is_parent=False),
         # rung 2: keep the perceived parent, PG suppressed (ring-less /

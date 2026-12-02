@@ -4,7 +4,7 @@ Corrects the 4782742f over-reach (a zwitterion shipped its NON-PIN neutral name
 on the DEFAULT/PIN path) and builds the IONIC PIN instead: the ANION
 is the parent (keeps its -oate/... suffix) and each PROTONATED-amine cation is an
 `azaniumyl` prefix (two or more of the same kind -> `bis(azaniumyl)` /
-`tris(azaniumyl)`,. Extends the namer to NET-CHARGED mixed-sign species
+`tris(azaniumyl)`). Extends the namer to NET-CHARGED mixed-sign species
 (protonated diamino-acids) via a new Tier-1 dispatch door
 (`routing.dispatch_table._is_mixed_sign_zwitterion`, priority 302) -- those have
 net charge != 0, so `detect_species_type` buckets them as 'ion' and ZWITTERION@300
@@ -85,8 +85,8 @@ def test_netzero_aa_zwitterion_names_and_roundtrips(smi):
 @pytest.mark.opsin_gate
 def test_leucine_zwitterion_is_the_azaniumyl_name_at_every_tier():
     # "Zwitterionic amino acids are named in two ways" (the Blue Book): method (1) prefixes the
-    # cationic substituent group to the anionic parent,:42473); the example at:54561 is 'azaniumylacetate'.
-    #:50943 gives no PIN in Chapter for the retained name 'leucine', which names the neutral acid, so
+    # cationic substituent group to the anionic parent; the example at is 'azaniumylacetate'.
+    # gives no PIN in Chapter for the retained name 'leucine', which names the neutral acid, so
     # the retained name no longer stands in front of the zwitterion name (ruling R6, RULINGS-ANION.md). Read back
     # by OPSIN to the input's full InChIKey (D-leucine is the R enantiomer).
     from orthonym.cli import _emit_tier_flags

@@ -1,15 +1,15 @@
 """The class of an adduct component that has no principal characteristic group, and the order it gives.
 
- Organic adducts (the Blue Book): "the individual components are cited in the order of seniority of classes
-(see ". A component with no suffix class (an acid, an amine...) belongs to a class "denoted by the senior atom in
-heterane nomenclature" of (:18158): 21 nitrogen compounds ("heterocycles, polyazanes, hydrazines...,
-diazenes, hydroxylamines, azanes",:18197), 22 to 34 the compounds of P, As, Sb, Bi, Si (26, "silanes",:18202), Ge, Sn,
-Pb, B, Al, Ga, In, Tl, 35 to 38 the compounds of O, S, Se, Te ("heterocycles, polyoxidanes... but not peroxides or
-ethers",:18211), 40 "Carbon compounds: rings, chains" (:18216), 41 "Ethers, then sulfides, sulfoxides, sulfones" (:18217)
-and 42 peroxides (:18218). Within a class the heterocycles and carbocycles stand before the chains, and the rings by
- (a)-(g) (:19408), then, when those tie, by "The senior ring, ring system or principal chain has the
-greater number of multiple bonds;... mancude rings or ring systems are considered as consisting of noncumulative double
-bonds" (:21033), which puts 'benzene' before 'cyclohexane'.
+Organic adducts (the Blue Book): "the individual components are cited in the order of seniority of classes
+". A component with no suffix class (an acid, an amine ...) belongs to a class "denoted by the senior atom in
+heterane nomenclature" of: 21 nitrogen compounds ("heterocycles, polyazanes, hydrazines ...,
+diazenes, hydroxylamines, azanes"), 22 to 34 the compounds of P, As, Sb, Bi, Si (26, "silanes"), Ge, Sn,
+Pb, B, Al, Ga, In, Tl, 35 to 38 the compounds of O, S, Se, Te ("heterocycles, polyoxidanes ... but not peroxides or
+ethers"), 40 "Carbon compounds: rings, chains", 41 "Ethers, then sulfides, sulfoxides, sulfones"
+and 42 peroxides. Within a class the heterocycles and carbocycles stand before the chains, and the rings by
+-(g), then, when those tie, by "The senior ring, ring system or principal chain has the
+greater number of multiple bonds; ... mancude rings or ring systems are considered as consisting of noncumulative double
+bonds", which puts 'benzene' before 'cyclohexane'.
 """
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from typing import List, Set
 
 from rdkit import Chem
 
-#: the skeletal atoms of classes 21 to 38 of (:18158), in the order of the classes
+#: the skeletal atoms of classes 21 to 38 of, in the order of the classes
 _HETERO_ORDER = ("N", "P", "As", "Sb", "Bi", "Si", "Ge", "Sn", "Pb", "B", "Al", "Ga", "In", "Tl", "O", "S", "Se", "Te")
 _CLASS = {sym: 21 + i for i, sym in enumerate(_HETERO_ORDER)}
 _CARBON, _ETHER, _PEROXIDE, _NONE = 40, 41, 42, 99
@@ -41,7 +41,7 @@ def _ring_systems(mol) -> List[Set[int]]:
 
 def _acyclic_parent_classes(mol, ring_atoms: Set[int]) -> List[int]:
     """The classes of the acyclic heteroatom parents of ``mol``: a neutral nitrogen bonded to a neutral nitrogen (a
-    hydrazine, a diazene), a neutral atom of P... Tl (a phosphane, a silane, a borane), and for the chalcogens 41
+    hydrazine, a diazene), a neutral atom of P ... Tl (a phosphane, a silane, a borane), and for the chalcogens 41
     where one links two atoms that are not chalcogens (an ether, a sulfide), 42 for a peroxide."""
     classes: List[int] = []
     for atom in mol.GetAtoms():
@@ -75,7 +75,7 @@ def _multiple_bonds(mol, system: Set[int]) -> int:
 
 def component_class_key(frag_mol) -> tuple:
     """The key of an organic component that has no principal characteristic group (smaller = cited first):
-    ``(class of, 0 for a ring parent and 1 for none, the ring key)``. An ion stands first, ``(-1,)``: the
+    ``(class of 0 for a ring parent and 1 for none, the ring key)``. An ion stands first``(-1,)``: the
     cations (class 6) before the neutral classes, ordered by size as before."""
     from .bridged_fused_pin.selection import p44_2_1_key
     if Chem.GetFormalCharge(frag_mol):

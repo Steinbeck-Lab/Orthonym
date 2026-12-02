@@ -1,11 +1,11 @@
 """The amide split a molecule is named from when two of its amides tie as parent structures.
 
 ``engine._split_parent_amide_is_junior`` declines an amide split whose parent is strictly junior to another amide
-(``rules.amide_parent``:,,,, and, and says nothing of a tie.
+(``rules.amide_parent``: and), and says nothing of a tie.
 A tie is decided by the names of the prefixes (``rules.amide_tie_names``): "the lower locant set for substituent
-groups in order of citation in the name" (the Blue Book, " CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT
-GROUPS",:21596) and "The preferred IUPAC name is the name that is earlier in alphanumerical order" (:22234,
-" CRITERIA RELATED TO ALPHANUMERICAL ORDER OF NAMES"), so that the first split that was cleaved
+groups in order of citation in the name" (the Blue Book, "CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT
+GROUPS") and "The preferred IUPAC name is the name that is earlier in alphanumerical order" (
+"CRITERIA RELATED TO ALPHANUMERICAL ORDER OF NAMES"), so that the first split that was cleaved
 ('N-ethyl-2-[2-(methylamino)acetamido]acetamide') is a PIN only when its parent is the amide those criteria choose.
 
 ``resolved_amide_split_name`` is asked of the name of one amide split, after the split has been named:

@@ -1,14 +1,14 @@
 """ a phase — a GATE REJECTION re-enters the dispatch cascade.
 
 `_name_impl`'s cascade already falls through when a handler returns ``None``. But
-the OPSIN/ gates run out in ``name``, AFTER the cascade has exited, so a
+the OPSIN/ gates run out in ``name()``, AFTER the cascade has exited, so a
 handler that produced a name the gate then rejected aborted the whole molecule with
 no retry. a phase closes that: "keep the first that clears both gates, fall through
 instead of aborting the molecule."
 
 ★ THE ROADMAP NAMED THE WRONG MECHANISM, and this test file exists partly to record
 it. a phase's text describes filtering over ``CandidatePool``. Measured 2026-07-31:
-the pool holds **one** candidate in **158 of 158** traced ``best`` calls over 120
+the pool holds **one** candidate in **158 of 158** traced ``best()`` calls over 120
 a dev split rows. The pool is not the generator of
 alternatives — the DISPATCH CASCADE is, and a phase works with it directly.
 
@@ -33,7 +33,7 @@ from orthonym.errors import _DESCRIPTIVE_FALLBACK_NAMES
 # test here is green-but-blind — and worse, ``CC(=O)N(CC1CO1)C(C)C`` then SHIPS
 # `(5-carbamoylpentyl)oxirane`, a different molecule, because nothing suppresses
 # it. The marker re-enables the gate, and additionally SKIPS if the OPSIN jar is
-# absent — without a jar the gate fails OPEN  and these tests would be
+# absent — without a jar the gate fails OPEN and these tests would be
 # blind a second way. See ``tests/unit/test_opsin_gate_test_harness.py``.
 pytestmark = pytest.mark.opsin_gate
 
@@ -98,7 +98,7 @@ def test_it_still_abstains_when_no_class_can_clear_the_gate(monkeypatch):
 class TestNoOrderDependence:
     """The exclusion set is per-molecule scratch state on the instance, which is
     exactly the shape that caused a real cross-molecule contamination bug before
-    (the stereo/confidence thread-locals — see the reset block in `name`). These
+    (the stereo/confidence thread-locals — see the reset block in `name()`). These
     three properties are the ones that would break if it leaked."""
 
     def test_idempotent_on_one_instance(self):

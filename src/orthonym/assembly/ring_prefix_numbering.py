@@ -3,15 +3,15 @@
 ``substituent_enumerator._recursive_fragment_substituent_name`` numbers a ring core by the
 criteria it models (heteroatoms, free valence, ene/yne, the prefix locants taken together). Several
 numberings can tie on all of them (the ring of ``2,3-dihydroxy-4,5,6-tris(...)cyclohexyl`` runs
-either way round from C-1). the Blue Book, " NUMBERING" (:3219), decides the tie in this order:
+either way round from C-1). the Blue Book, "NUMBERING", decides the tie in this order:
 
 (f) "detachable alphabetized prefixes, all considered together in a series of increasing numerical
-order" (:3300; the caller's key);
-(g) "lowest locants for the substituent cited first as a prefix in the name" (:3307; the examples
+order" (the caller's key);
+(g) "lowest locants for the substituent cited first as a prefix in the name" (the examples
 ``4-methyl-5-nitrooctanedioic acid (PIN)``, ``1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-
 nitronaphthalene)``);
 (j) "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r (pseudoasymmetry) that are
-preferred to E, S, P, and s" (:3346).
+preferred to E, S, P, and s".
 
 Without this step the first of the tied numberings found decided, and that is the order of the atoms
 in the input.
@@ -85,13 +85,13 @@ def stereo_atoms(mol, core) -> List[int]:
 def fusion_atom_locants(mol, core, attach_idx, carriers, pos) -> Dict[int, str]:
     """``{atom: lettered locant}`` of the fusion atoms of the fusion name of a fused core
     (``rules.fused_forms.fused_system_form``), on the numbering ``pos`` (the form's numbering composed with an
-    automorphism of the core, as the ties of (g) are resolved above), or ``{}``.
+    automorphism of the core, as the ties of are resolved above), or ``{}``.
 
     ``pos`` holds the numbered atoms only; the fusion atoms of a fused ring ('3a', '7a' of indene) have no entry
     in it, so the descriptors of their stereocentres were never cited. "Numbering of peripheral
     skeletal atoms" (the Blue Book): "Each fusion carbon atom is given the same number as the immediately
-    preceding nonfusion skeletal atom, modified by a Roman letter 'a', 'b', 'c', 'd', etc.";
-    (:44624) cites every stereogenic unit. Every automorphism that reproduces ``pos`` must give the same letters,
+    preceding nonfusion skeletal atom, modified by a Roman letter 'a', 'b', 'c', 'd', etc."
+    cites every stereogenic unit. Every automorphism that reproduces ``pos`` must give the same letters,
     else ``{}``."""
     from ..rules.fused_forms import fused_system_form
     try:
@@ -123,7 +123,7 @@ def with_fusion_locants(mol, core, attach_idx, carriers, pos):
 def citation_key(name):
     """The order in which the groups of a ring prefix are cited: (alphanumerical order) and then, for
     groups that tie on it because leaves the descriptors out (``(6R)-...`` and ``(6S)-...``), R before S
-    , ``:22603``, under ``### **** CRITERIA RELATED ONLY TO CONFIGURATION``; see
+    (under ``### CRITERIA RELATED ONLY TO CONFIGURATION``; see
     ``naming_utils.alpha_sort_key_total``). The order is a total one: a ``sorted`` that stops at the
     alphanumerical key keeps the order its input had, which for a set of names is the order of their hashes
     (the hash seed's) and for the groups of a prefix the order of the atoms of the input."""
@@ -132,7 +132,7 @@ def citation_key(name):
 
 
 def g_key(numbering, named):
-    """ (g): the locants of the prefixes in the order they are cited (``citation_key``)."""
+    """the locants of the prefixes in the order they are cited (``citation_key``)."""
     names = sorted({nm for _, nm in named}, key=citation_key)
     return tuple(tuple(sorted(numbering[ra] for ra, nm in named if nm == n)) for n in names)
 
@@ -148,7 +148,7 @@ def g_winners(mol, core, attach_idx, pos, named) -> List[Dict[int, int]]:
 
 
 def j_key(mol, core, numbering):
-    """ (j): ``(locants of the Z/R centres and bonds, locants of the E/S ones)``; lower is
+    """``(locants of the Z/R centres and bonds, locants of the E/S ones)``; lower is
     preferred. A stereogenic ring double bond is cited at the lower locant of its two ends (the higher
     when it closes the ring). Only the CIP labels the molecule carries are read."""
     n = len(core)

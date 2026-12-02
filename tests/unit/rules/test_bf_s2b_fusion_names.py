@@ -2,14 +2,14 @@
 (``bridged_fused_pin.fusion_names``): the book's own names of the class as the spelling gold,
 one test per rule step, and the numbering taken from OPSIN's reading of the name.
 
- (the Blue Book) a parent component and prefixed attached components;
- (:11968) [n]annulene parent components "starts at n = 7"; (b)
-(:12163) "a component containing the greater number of rings", (c) (:12234) "A component
+(the Blue Book) a parent component and prefixed attached components;
+[n]annulene parent components "starts at n = 7"
+"a component containing the greater number of rings", (c) "A component
 containing the larger ring at the first point of difference when comparing rings in order of
-decreasing size"; (:11911) the parent sides lettered "beginning with a for the side
-numbered '1,2'", "the letter as early in the alphabet as possible"; (:12000) the
-monocyclic prefixes; (:13970) locants omitted; Note (:11909) no elision;
- (:23710) two rings of five or more members."""
+decreasing size"; the parent sides lettered "beginning with a for the side
+numbered '1,2'", "the letter as early in the alphabet as possible"; the
+monocyclic prefixes; locants omitted; Note no elision;
+two rings of five or more members."""
 import pytest
 from rdkit import Chem
 
@@ -23,17 +23,17 @@ def _skeleton(smiles):
 #: every two-ring or three-ring carbocyclic two-component name the book prints as a PIN or as
 #: the fused ring system of a PIN (the rules study's 212-system table), on OPSIN's structure
 BOOK_NAMES = [
-    ("C1C=CC=C2C1=CC=CC=C2", "benzo[7]annulene"),                      #:17032
-    ("C1=CC=CC2=C1C=CC=CC=C2", "benzo[8]annulene"),                    #:19564
-    ("C1C=CC=C2C1=CC=CC=CC=C2", "benzo[9]annulene"),                   #:14661
-    ("C1C=CC=C2C1=CC=CC=CC=CC=CC=C2", "benzo[13]annulene"),            #:23875
-    ("C1=CC=CC2=C1C=CC=CC=CC=CC=CC=C2", "benzo[14]annulene"),          #:23839
-    ("C1C=CC2=C1C=CC=CC=C2", "cyclopenta[8]annulene"),                 #:13974
-    ("C1=CC2C1=CC=1C=CC=CC21", "cyclobuta[a]indene"),                  #:14267
-    ("C1=CC=C2C1=CC=1C=CC=CC21", "cyclopenta[a]indene"),               #:19829
-    ("C1C=CC=2C1=C1C=CC=CC1=CC2", "cyclopenta[a]naphthalene"),         #:24822
-    ("C1=CC=C2C1=CC1=CC=CC=C1C2", "cyclopenta[b]naphthalene"),         #:24748
-    ("C1=C2CC=3C(=C2C=C1)C=CC3", "cyclopenta[a]pentalene"),            #:24790
+    ("C1C=CC=C2C1=CC=CC=C2", "benzo[7]annulene"),                      #
+    ("C1=CC=CC2=C1C=CC=CC=C2", "benzo[8]annulene"),                    #
+    ("C1C=CC=C2C1=CC=CC=CC=C2", "benzo[9]annulene"),                   #
+    ("C1C=CC=C2C1=CC=CC=CC=CC=CC=C2", "benzo[13]annulene"),            #
+    ("C1=CC=CC2=C1C=CC=CC=CC=CC=CC=C2", "benzo[14]annulene"),          #
+    ("C1C=CC2=C1C=CC=CC=C2", "cyclopenta[8]annulene"),                 #
+    ("C1=CC2C1=CC=1C=CC=CC21", "cyclobuta[a]indene"),                  #
+    ("C1=CC=C2C1=CC=1C=CC=CC21", "cyclopenta[a]indene"),               #
+    ("C1C=CC=2C1=C1C=CC=CC1=CC2", "cyclopenta[a]naphthalene"),         #
+    ("C1=CC=C2C1=CC1=CC=CC=C1C2", "cyclopenta[b]naphthalene"),         #
+    ("C1=C2CC=3C(=C2C=C1)C=CC3", "cyclopenta[a]pentalene"),            #
 ]
 
 
@@ -55,7 +55,7 @@ def test_three_rings_the_two_ring_component_with_the_larger_ring_is_the_parent(s
 
 
 def test_the_letter_is_as_early_as_possible():
-    # (:11911): a seven-membered ring on naphthalene side 1,2 is 'a' (angular), on
+    #: a seven-membered ring on naphthalene side 1,2 is 'a' (angular), on
     # side 2,3 'b' (linear); side 3,4 would be 'c', the same side read from the other end
     assert fusion_names.two_component_name(_skeleton("C1CCC2CCC3CCCCC3C2CC1")) == "cyclohepta[a]naphthalene"
     assert fusion_names.two_component_name(_skeleton("C1CCC2CC3CCCCC3CC2CC1")) == "cyclohepta[b]naphthalene"
@@ -68,7 +68,7 @@ def test_the_letter_is_as_early_as_possible():
     ("C1CCCCC2CCCCCC2C1", "cyclohepta[8]annulene"),
 ])
 def test_two_rings_the_larger_ring_is_the_parent_and_no_letter_is_cited(smiles, name):
-    # (c) and (:13970) "made of two monocyclic hydrocarbons"
+    # and "made of two monocyclic hydrocarbons"
     assert fusion_names.two_component_name(_skeleton(smiles)) == name
 
 
@@ -96,7 +96,7 @@ def test_outside_the_class_is_declined(smiles, why):
     ("C1=CC=C2C=C3C=CC=CC=C3C=C2C=C1", "7-6-7: benzo[1,2:4,5]di[7]annulene"),
 ])
 def test_three_components_are_declined_by_the_rules(smiles, why):
-    # a middle ring that forms no two-ring hydrocarbon component, the
+    # a middle ring that forms no two-ring hydrocarbon component (the
     # polyalenes) with either outer ring: the name has three components, outside
     # the class; the rule layer declines it whether or not a table holds the skeleton
     assert fusion_names._rule_name(_skeleton(smiles)) is None, why

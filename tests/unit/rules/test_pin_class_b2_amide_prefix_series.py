@@ -9,15 +9,15 @@ ordered with the acyl prefixes and a stereodescriptor set ended up behind it:
 parent) added members with a double bond in the N-substituent:
 'N-[2-(cyclohex-1-en-1-yl)ethyl]-2,2,2-trichloroacetamide' (milestone1500).
 
- (the Blue Book): "Simple prefixes (i.e., those describing atoms and
+(the Blue Book): "Simple prefixes (i.e., those describing atoms and
 unsubstituted substituents) are arranged alphabetically; multiplicative prefixes, if
 necessary, are then inserted and do not alter the alphabetical order already established."
- (:3477): "The name of a prefix for a substituent is considered to begin with the
+: "The name of a prefix for a substituent is considered to begin with the
 first letter of its complete name." An N-substituent is one of the prefixes:
-'2-hydroxy-N-methylpropanamide (PIN)',:32730), '3-chloro-N-(2-chlorophenyl)
-naphthalene-2-sulfonamide (PIN)',:32881); one named like an acyl prefix joins
-it in one multiplied group, 'N,N,2-trimethyl-3-{...}propanamide (PIN)',:21624).
- (:4826): "Stereodescriptors placed at the front of the complete name or name
+'2-hydroxy-N-methylpropanamide (PIN)', '3-chloro-N-(2-chlorophenyl)
+naphthalene-2-sulfonamide (PIN)'; one named like an acyl prefix joins
+it in one multiplied group, 'N,N,2-trimethyl-3-{...}propanamide (PIN)'.
+: "Stereodescriptors placed at the front of the complete name or name
 fragment to which they apply".
 
 Every PIN below reads back to the input's full InChIKey (OPSIN 2.9.0).
@@ -113,9 +113,9 @@ def test_render_failure_fallback_is_not_labelled_pin(monkeypatch, caplog):
 @pytest.mark.parametrize("fragments,n_subs,expected", [
     # no acyl prefix, no stereodescriptor: the N-prefix is the whole series
     ([("parent", "but"), ("suffix", "enamide")], [{"name": "methyl"}], True),
-    # a stereodescriptor goes in front of the complete name,:4826)
+    # a stereodescriptor goes in front of the complete name
     ([("stereo", "(2E)"), ("parent", "but")], [{"name": "methyl"}], False),
-    # 'butyl' sorts before 'chloro',:3477): N-first is the series order
+    # 'butyl' sorts before 'chloro': N-first is the series order
     ([("prefix", "chloro"), ("parent", "but")], [{"name": "butyl"}], True),
     # 'propyl' sorts after 'chloro': not the series order
     ([("prefix", "chloro"), ("parent", "but")], [{"name": "propyl"}], False),

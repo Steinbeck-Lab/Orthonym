@@ -1,17 +1,17 @@
 """The substitutive N-hydroxy imine is the PIN of a configured oxime and of a bis-oxime.
 
- 'Oximes' (the Blue Book): "In these recommendations preferred IUPAC names for oximes are
+'Oximes' (the Blue Book): "In these recommendations preferred IUPAC names for oximes are
 generated substitutively as N-hydroxy derivatives of imines rather than by functional class nomenclature as
 in previous recommendations" (':38468 N-hydroxypentan-2-imine (PIN)', ':38472 N2,N3-dihydroxybutane-2,3-diimine
 (PIN)', ':47668 (2E,3Z)-N2,N3-dihydroxypentane-2,3-diimine (PIN)'). The builder used to leave an oxime with a
 configured C=N, a stereocentre or a second oxime group to the functional class name, which is not the PIN
 (``test_oxime_pin_label``).
 
-The descriptor of the C=N stands at the front of the name,:44643): "preceded by a numerical or letter
+The descriptor of the C=N stands at the front of the name: "preceded by a numerical or letter
 locant to describe the position of the stereogenic unit when such locants are present". The name cites a locant
-for the carbon of '(2Z)-N-hydroxybutan-2-imine' and '(1E)-N-hydroxy-1-phenylmethanimine' (:50452 prints
+for the carbon of '(2Z)-N-hydroxybutan-2-imine' and '(1E)-N-hydroxy-1-phenylmethanimine' (prints
 '(1E)-1-[...]methanimine') and none for that of ethanimine: '(E)-N-hydroxyethanimine', as the book prints
-'(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)' (:47666).
+'(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)'.
 
 The standard InChIKey sees the configuration of the C=N of an oxime (the four configurations of the
 bis-oxime below have four keys), so the full-key read-back of the engine catches a flipped descriptor; the
@@ -101,10 +101,10 @@ def test_a_parent_the_builder_does_not_cite_stays_below_the_pin(smiles):
 
 
 #: A one-carbon parent whose carbon holds no hydrogen cites its prefixes without locants, and
-#: 'N-hydroxy' stands among them in alphanumerical order. ALPHANUMERICAL ORDER (:3440): "Alphanumerical order
-#: is used to establish the order of citation of detachable substituent prefixes... Nonitalic Roman letters are
-#: considered first, unless used as locants... for example, 'N'": 'N-hydroxy' sorts under 'h'. The book prints this
-#: oxime with 'N-hydroxy' first (:47666), against its own rule; the order of is the one the imine producer
+#: 'N-hydroxy' stands among them in alphanumerical order. ALPHANUMERICAL ORDER: "Alphanumerical order
+#: is used to establish the order of citation of detachable substituent prefixes ... Nonitalic Roman letters are
+#: considered first, unless used as locants ... for example, 'N'": 'N-hydroxy' sorts under 'h'. The book prints this
+#: oxime with 'N-hydroxy' first, against its own rule; the order of is the one the imine producer
 #: writes ('(4-chlorophenyl)-N-methyl(phenyl)methanimine'), and the one ruled on 2026-11-01. A bare prefix after
 #: 'N-hydroxy' takes enclosing marks, so that it is not read as part of it.
 UNLOCANTED = [

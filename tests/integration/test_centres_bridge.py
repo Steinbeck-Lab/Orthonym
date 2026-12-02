@@ -4,11 +4,11 @@
 Covers:
   * centres-ON: with the jar present + Java available, the CIP validation
     suite scores 281/290 via the centres engine (1.2.1 tagged release).
-  * graceful RDKit fallback: when _find_centres_jar returns None (monkeypatch)
+  * graceful RDKit fallback: when _find_centres_jar() returns None (monkeypatch)
     OR Java is absent, centres_label_batch returns None so the caller falls
-    back to RDKit -- a missing JVM never hard-fails .
+    back to RDKit -- a missing JVM never hard-fails.
   * both-endpoint -> RDKit-bond mapping: centres' per-atom E/Z labels at both
-    endpoints are applied onto the correct DOUBLE bond's _CIPCode .
+    endpoints are applied onto the correct DOUBLE bond's _CIPCode.
   * label parsing: tetrahedral single label + both-endpoint E/Z token lists.
 
 Tests that need the live jar skip cleanly when Java / the jar is absent.
@@ -42,7 +42,7 @@ def _engine_available() -> bool:
 
 @pytest.mark.integration
 def test_find_centres_jar_is_the_pinned_jar():
-    """_find_centres_jar resolves the pinned centres 1.2.1 jar (orthonym.jars).
+    """_find_centres_jar() resolves the pinned centres 1.2.1 jar (orthonym.jars).
 
     CIP-UPDATE (2026-09-07): engine reverted 1.5-SNAPSHOT -> 1.2.1 (tagged
     release). The jar is no longer vendored: it is pinned to one version and
@@ -91,7 +91,7 @@ def test_parse_centres_labels_empty():
 
 
 # ---------------------------------------------------------------------------
-# Bond mapping  -- no JVM needed (synthetic label map)
+# Bond mapping -- no JVM needed (synthetic label map)
 # ---------------------------------------------------------------------------
 
 
@@ -137,7 +137,7 @@ def test_apply_labels_diene_targets_specific_bond():
 
 
 # ---------------------------------------------------------------------------
-# Graceful fallback  -- monkeypatched jar-absent, no JVM needed
+# Graceful fallback -- monkeypatched jar-absent, no JVM needed
 # ---------------------------------------------------------------------------
 
 
@@ -166,7 +166,7 @@ def test_mol_label_returns_false_when_jar_absent(monkeypatch):
 
 @pytest.mark.integration
 def test_batch_returns_none_when_no_jvm_at_all(monkeypatch):
-    """Engine unavailable -> centres_label_batch returns None .
+    """Engine unavailable -> centres_label_batch returns None.
 
     There are now TWO ways to reach a JVM, so both must be absent for the engine
     to count as unavailable: the in-process JVM (``jvm_bridge``, JPype) and the
@@ -190,7 +190,7 @@ def test_batch_returns_none_when_no_jvm_at_all(monkeypatch):
 def test_batch_works_without_java_binary_when_inprocess_jvm_available(monkeypatch):
     """An in-process JVM needs no ``java`` BINARY on PATH.
 
-    JPype loads libjvm into this process, so ``_java_available`` -- which shells
+    JPype loads libjvm into this process, so ``_java_available()`` -- which shells
     out to ``java -version`` -- stopped being the operative availability test. This
     locks the intended new behaviour and would catch a regression that silently
     reintroduced a per-call `java` process launch as a precondition.

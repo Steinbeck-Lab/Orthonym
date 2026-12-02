@@ -1,8 +1,8 @@
 """Esters of nitric and nitrous acid as ligands and prefixes (2026-11-20).
 
- "Substituent groups derived from esters of nitric acid and nitrous acid" (the Blue Book): they "are
+"Substituent groups derived from esters of nitric acid and nitrous acid" (the Blue Book): they "are
 named by concatenation by adding the acyl groups 'nitro' for -NO2 and 'nitroso' for -NO to the prefix 'oxy'";
-'-O-NO2 nitrooxy (preselected prefix)' (:36405). The substituent namer spelled the -O-NO2 branch 'nitroyloxy', which no
+'-O-NO2 nitrooxy (preselected prefix)'. The substituent namer spelled the -O-NO2 branch 'nitroyloxy', which no
 reader reads, and inside a naming call its capped piece got no name at all, so ChEBI's phenylmercury nitrate had no
 name. The ligand names are no PIN: coordination nomenclature for Groups 3 through 12.
 """

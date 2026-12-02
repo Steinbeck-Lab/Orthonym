@@ -102,7 +102,7 @@ class TestWrongIsomerRegressionLocks:
                 )
 
     def test_quinuclidine_is_not_a_pin_headline(self):
-        """the Blue Book / the Blue Book: general nomenclature only."""
+        """the Blue Book: general nomenclature only."""
         from orthonym.data import ALL_RETAINED_NAMES, GENERAL_RETAINED_NAMES
 
         canon = Chem.CanonSmiles(REF["quinuclidine"])

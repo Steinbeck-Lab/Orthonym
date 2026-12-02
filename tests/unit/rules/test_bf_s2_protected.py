@@ -13,66 +13,66 @@ from orthonym.rules.bridged_fused import name_bridged_fused_pin
 from orthonym.rules.bridged_fused_pin import build, selection
 
 BB_MATCH_ROWS = [
-    ("c1ccc2c3c4ccccc4c(c2c1)CC3", "9,10-ethanoanthracene"),                      #:14183
-    ("c1ccc2c3ccc(o3)c2c1", "1,4-epoxynaphthalene"),                              #:14227
-    ("c1c2cc3cc4c5ccc(o5)c4cc3c1C2", "5,8-epoxy-1,3-methanoanthracene"),          #:14229
-    ("C1=C2CC(=C1)c1cc3c4ccc(c3cc12)CC4", "1,4-ethano-5,8-methanoanthracene"),    #:14235
-    ("C1=C2CC(=C1)c1c2c2ccc1o2", "1,4-epoxy-5,8-methanonaphthalene"),             #:14237
-    ("C1=CC23C=CC=CC2(C=C1)CC3", "4a,8a-ethanonaphthalene"),                      #:14249
-    ("c1ccc2c(c1)C1CCN2c2ccccc21", "9H-9,10-ethanoacridine"),                     #:14251
-    ("C1=CC2CCC1c1cc3ccccc3cc12", "1,4-dihydro-1,4-ethanoanthracene"),            #:14399
-    ("c1ccc2c3ccc(c2c1)CC3", "1,4-ethanonaphthalene"),                            #:14407
+    ("c1ccc2c3c4ccccc4c(c2c1)CC3", "9,10-ethanoanthracene"),                      #
+    ("c1ccc2c3ccc(o3)c2c1", "1,4-epoxynaphthalene"),                              #
+    ("c1c2cc3cc4c5ccc(o5)c4cc3c1C2", "5,8-epoxy-1,3-methanoanthracene"),          #
+    ("C1=C2CC(=C1)c1cc3c4ccc(c3cc12)CC4", "1,4-ethano-5,8-methanoanthracene"),    #
+    ("C1=C2CC(=C1)c1c2c2ccc1o2", "1,4-epoxy-5,8-methanonaphthalene"),             #
+    ("C1=CC23C=CC=CC2(C=C1)CC3", "4a,8a-ethanonaphthalene"),                      #
+    ("c1ccc2c(c1)C1CCN2c2ccccc21", "9H-9,10-ethanoacridine"),                     #
+    ("C1=CC2CCC1c1cc3ccccc3cc12", "1,4-dihydro-1,4-ethanoanthracene"),            #
+    ("c1ccc2c3ccc(c2c1)CC3", "1,4-ethanonaphthalene"),                            #
     ("c1cc2cc3ccc4cc5ccc6cc7ccc8cc9ccc%10cc1c1cc%10c9cc8c7cc6c5cc4c3cc21",
-     "12,19:13,18-di(metheno)dinaphtho[2,3-a:2',3'-o]pentaphene"),               #:14527
-    ("C1=CC23CCC2(C=C1)c1ccc3o1", "1,4-epoxy-4a,8a-ethanonaphthalene"),           #:14587
-    ("C1=C2CC(=C1)c1ccccc12", "1,4-methanonaphthalene"),                          #:19479
-    ("c1ccc2c3cc(cc2c1)C3", "1,3-methanonaphthalene"),                            #:19863
-    ("c1ccc2c(c1)C1CCC2C2CCCCC12", "1,2,3,4,4a,9,9a,10-octahydro-9,10-ethanoanthracene"),  #:19964
+     "12,19:13,18-di(metheno)dinaphtho[2,3-a:2',3'-o]pentaphene"),               #
+    ("C1=CC23CCC2(C=C1)c1ccc3o1", "1,4-epoxy-4a,8a-ethanonaphthalene"),           #
+    ("C1=C2CC(=C1)c1ccccc12", "1,4-methanonaphthalene"),                          #
+    ("c1ccc2c3cc(cc2c1)C3", "1,3-methanonaphthalene"),                            #
+    ("c1ccc2c(c1)C1CCC2C2CCCCC12", "1,2,3,4,4a,9,9a,10-octahydro-9,10-ethanoanthracene"),  #
     ("C1=CC2C(C=C1)C1C=CC2C2CCCCC12",
-     "1,2,3,4,4a,8a,9,9a,10,10a-decahydro-9,10-ethenoanthracene"),               #:19966
-    ("c1cc2oc1-c1coc3occ-2c13", "2,3,9-trioxa-5,8-methanocyclopenta[cd]azulene"),  #:14501
+     "1,2,3,4,4a,8a,9,9a,10,10a-decahydro-9,10-ethenoanthracene"),               #
+    ("c1cc2oc1-c1coc3occ-2c13", "2,3,9-trioxa-5,8-methanocyclopenta[cd]azulene"),  #
 ]
 
 #: boundary rows (the design spec, section 8) where the PIN is not a bridged fused name.
 #: Two rings: a bridged fused ring system has at least three (a fused ring system of two or
-#: more rings plus the rings its bridges create,, the Blue Book), so every
+#: more rings plus the rings its bridges create, the Blue Book), so every
 #: entry declines these at its ring-count guard, before any selection rule runs. The rules
 #: named are the book's reasons for their PINs.
 TWO_RING_BOUNDARY_ROWS = [
-    "C12=CC=CC=C2C1",            #:23718 bicyclo[4.1.0]hepta-1,3,5-triene (PIN),:23710
-    "C12=CC=CC=C2C=C1",          #:23725 bicyclo[4.2.0]octa-1,3,5,7-tetraene (PIN)
+    "C12=CC=CC=C2C1",            # bicyclo[4.1.0]hepta-1,3,5-triene (PIN)
+    "C12=CC=CC=C2C=C1",          # bicyclo[4.2.0]octa-1,3,5,7-tetraene (PIN)
     "C1CCCCCCCCCCCCCCCc2cccc1c2",
-    #:23847 1(1,3)-benzenacycloheptadecaphane (PIN; a phane name); OPSIN 2.9.0 reads the
-    # book's von Baeyer name of the same compound,:23851 'bicyclo[16.3.1]docosa-1(22),18,20-
+    # 1(1,3)-benzenacycloheptadecaphane (PIN; a phane name); OPSIN 2.9.0 reads the
+    # book's von Baeyer name of the same compound, 'bicyclo[16.3.1]docosa-1(22),18,20-
     # triene', to this SMILES's full InChIKey (it cannot read phane names)
 ]
 
 #: boundary rows of three or more rings, which the selection reaches, with the reason it
 #: declines each one
 BOUNDARY_ROWS = [
-    # (:23710) "Fusion nomenclature gives preferred IUPAC names only to compounds
+    # "Fusion nomenclature gives preferred IUPAC names only to compounds
     # having at least two rings of at least five or more members": both ortho-fused readings
-    # (rings 3+6 and 3+5) fail it.:48763 '(1S,2R,4R,5S)-3,6,8-trioxatricyclo[3.2.1.0^2,4]
+    # (rings 3+6 and 3+5) fail it. '(1S,2R,4R,5S)-3,6,8-trioxatricyclo[3.2.1.0^2,4]
     # octane (PIN)'; OPSIN 2.9.0 reads that name to this SMILES
     ("[C@@H]12[C@H]3O[C@H]3[C@@H](OC1)O2", "five-membered ring rule"),
-    # no reading leaves an ortho-fused ring system (:23863,:23873 "A fusion name is not
-    # possible")::23867 tricyclo[9.3.1.1^4,8]hexadecane (PIN);:23857
+    # no reading leaves an ortho-fused ring system ("A fusion name is not
+    # possible"): tricyclo[9.3.1.1^4,8]hexadecane (PIN)
     # 1(1,3)-benzena-4(1,3)-cyclohexanacyclohexaphane (PIN, a phane name), whose von Baeyer
-    # name:23861 'tricyclo[9.3.1.1^4,8]hexadeca-1(15),11,13-triene' OPSIN 2.9.0 reads to
+    # name 'tricyclo[9.3.1.1^4,8]hexadeca-1(15),11,13-triene' OPSIN 2.9.0 reads to
     # this SMILES
     ("C12CCC3CCCC(CCC(CCC1)C2)C3", "no fused reading"),
     ("C1=2CCC3CCCC(CCC(=CC=C1)C2)C3", "no fused reading"),
-    #:23895 3,7-dithia-1(1,7),5(7,1)-dinaphthalenacyclooctaphane (PIN); the bridged fused
+    # 3,7-dithia-1(1,7),5(7,1)-dinaphthalenacyclooctaphane (PIN); the bridged fused
     # name (II) '5,7,14,16-tetrahydro-1,17:8,10-diethenodibenzo[c,j][1,8]dithiacyclo-
-    # tetradecine' reads back but is not the PIN (:23897 "A phane name is senior to a
+    # tetradecine' reads back but is not the PIN ("A phane name is senior to a
     # bridged fused ring name"). The builder computes no phane seniority. Until LO4c it
     # declined because that one fused reading's parent (rings 14, 6, 6: three components,
     # slice S2c-2) had no name; since S2c-1 the readings with three bridges have a parent
-    # (2,11-benzodithiacyclohexadecine), but (a) (most rings) ranks the
+    # (2,11-benzodithiacyclohexadecine), but (most rings) ranks the
     # two-bridge reading first. Since LO4c (``poly_fusion``, 'dibenzo') that
-    # parent is named as the book names it (:23897 'dibenzo[c,j][1,8]dithiacyclotetradecine')
-    # and the reading is declined as a cyclophane by ``selection.phane_reading``
-    # (1):23828, on a produced parent), the book's own reason (:23895 "A phane name is senior")
+    # parent is named as the book names it ('dibenzo[c,j][1,8]dithiacyclotetradecine')
+    # and the reading is declined as a cyclophane by ``selection.phane_reading`` (
+    # (1), on a produced parent), the book's own reason ("A phane name is senior")
     ("C12=CC=CC=3CSCC4=CC5=C(CSCC(=CC31)C=C2)C=CC=C5C=C4", "phane reading"),
 ]
 
@@ -128,7 +128,7 @@ def test_boundary_rows_get_no_bridged_fused_name(smiles, reason):
     elif reason == "phane reading":
         fewest = min(len(combo) for combo, _, _ in fused)
         names = {selection._parent_name(mol, res) for combo, res, _ in fused if len(combo) == fewest}
-        assert names == {"dibenzo[c,j][1,8]dithiacyclotetradecine"}          #:23897 (II)
+        assert names == {"dibenzo[c,j][1,8]dithiacyclotetradecine"}          # (II)
         splits = selection.best_splits(mol, system)
         assert splits and all(selection.phane_reading(mol, sp) for sp in splits)
         assert build(mol) is None

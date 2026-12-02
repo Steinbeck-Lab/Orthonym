@@ -6,7 +6,7 @@ the ugly replacement name. Under the best-effort tier, recurse `name_substituent
 and wrap 'amino' — mirroring the O-rooted alkoxy path (`cyclohexyloxy`). That intercept
 gates on allow_mancude and only fires after `_name_amino_branch` declines; at the PIN
 tier the -NH- of an undecorated ring-yl is the bare connective of `ring_substituents`
-('cyclohexylamino',, and every other row still declines there.
+('cyclohexylamino'), and every other row still declines there.
 """
 import pytest
 from rdkit import Chem
@@ -39,7 +39,7 @@ def test_best_effort_names_n_rooted_ring_amino(smi, expected):
 
 
 #: An -NH- joining an undecorated ring-yl to the parent is the compound prefix '(R)amino' at the
-#: PIN tier too, the Blue Book "Preferred IUPAC names for prefixes
+#: PIN tier too (the Blue Book "Preferred IUPAC names for prefixes
 #: corresponding to -NHR, -NRR', or -NR2 are formed by prefixing the names of the groups R and
 #: R' to the prefix 'amino'"; the bare connective of ``ring_substituents``). The other rows keep
 #: the PIN-tier decline: a carbon carrier, or a ring that carries a group of its own.
@@ -92,7 +92,7 @@ def test_disubstituted_n_ring_amino(smi, expected):
 # j7 (TRIAGE g7 C09): the three heteroatom-rooted branches come back as skeletal-
 # replacement chains that END on N or O ('1,2-diazaethyl', '3-oxa-1,2-diazaprop-2-
 # en-1-yl', '2-oxa-1-azapropyl'), which (the Blue Book, "The chain
-# must be terminated by a C atom or one of... P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al,
+# must be terminated by a C atom or one of ... P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al,
 # Ga, In, or Tl") does not allow. Strict xfail until the producers cover them.
 _C09_REASON = ("TRIAGE g7 C09 (j7, measured): the last-resort rules.terminal_fragment names heteroatom-rooted / heteroatom-terminated branches as skeletal-replacement chains that end on N/O/S ('1,2-diazaethyl', '2-oxa-1-azapropyl', '2-oxaethyl', '6-oxahex-5-en-1-yl'), which P-15.4.3.1 (BlueBookV2.md:6465) does not allow. Refusing them there alone (tried: both ends, trimmed far end, free-valence end only) reroutes 44-71 m1500 best-effort names through the universal floor with worse spellings and drops 2 PIN-tier names; the fix needs the chain composer / amino-oxy-hydrazinyl producers to cover these branches first. TRIAGE.md 'Suite fix -- j7-defects-misc', remaining.")
 
@@ -109,7 +109,7 @@ def test_deferred_shapes_fail_closed(smi):
 
 def test_acyl_branch_takes_the_amido_prefix():
     """The acyl branch (formerly in the deferred list) is named by the amido
-    family's own producer: 'cyclohexanecarboxamido' method (1),
+    family's own producer: 'cyclohexanecarboxamido' (method (1),
     the Blue Book "changing the suffixes 'amide' and 'carboxamide' into
     'amido' and 'carboxamido'"); '3-(cyclohexanecarboxamido)propanoic acid' is
     OPSIN full-InChIKey exact. j7, TRIAGE g7 C09 (stale expectation)."""

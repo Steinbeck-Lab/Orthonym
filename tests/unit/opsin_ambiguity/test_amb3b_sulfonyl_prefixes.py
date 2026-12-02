@@ -1,20 +1,20 @@
 """A sulfonyl or sulfinyl group is one acyl prefix, never an 'a' chain through its sulfur.
 
- "Substituent groups formed by concatenation" (the Blue Book): "The name
-sulfamoyl for H2N-SO2- is a retained name used as a preferred IUPAC name" (:31316); the acyl
+"Substituent groups formed by concatenation" (the Blue Book): "The name
+sulfamoyl for H2N-SO2- is a retained name used as a preferred IUPAC name"; the acyl
 groups -SO2- 'sulfonyl' and -SO- 'sulfinyl' take the prefixes of their ligands ('methoxysulfonyl',
-:31322). "Substituents of the types -SO2-NH2, -SO-NH2" (:32971): "For -SO2-NH2,
-method (2) generates preferred IUPAC names" (:32978, '2-(dimethylsulfamoyl)benzene-1-sulfonic acid
-(PIN)',:32982); the carbamoyl group of "may be substituted in the normal way"
-(:32928, '5-methyl-2-[methyl(phenyl)carbamoyl]benzoic acid (PIN)',:32957).
-"Substituent groups derived from hydrazides" (:33980): 'hydrazinesulfonyl' is the preferred prefix
-of -SO2-NH-NH2 (:33996). "Names for acyl groups derived from sulfonic, sulfinic, etc.
-acids" (:31260): the preferred acyl prefix is formed "directly from the name of the sulfonic acid,
+). "Substituents of the types -SO2-NH2, -SO-NH2": "For -SO2-NH2,
+method (2) generates preferred IUPAC names" ('2-(dimethylsulfamoyl)benzene-1-sulfonic acid
+(PIN)'); the carbamoyl group of "may be substituted in the normal way"
+('5-methyl-2-[methyl(phenyl)carbamoyl]benzoic acid (PIN)').
+"Substituent groups derived from hydrazides": 'hydrazinesulfonyl' is the preferred prefix
+of -SO2-NH-NH2. "Names for acyl groups derived from sulfonic, sulfinic, etc.
+acids": the preferred acyl prefix is formed "directly from the name of the sulfonic acid,
 sulfinic acid, etc., as in 'benzenesulfonyl', instead of the traditional method of concatenation
-as in 'phenylsulfonyl'" (:31262). "Naming of stereoisomers" (:44639): "When they relate to
-substituent groups, they are cited at the front of the corresponding prefix" (:44643).
-(:6465): the chain of a skeletal replacement name "must be terminated by a C atom or one of the
-following heteroatoms", and (:23348) allows the 'a' chain "when none of the heteroatoms
+as in 'phenylsulfonyl'". "Naming of stereoisomers": "When they relate to
+substituent groups, they are cited at the front of the corresponding prefix".
+: the chain of a skeletal replacement name "must be terminated by a C atom or one of the
+following heteroatoms", and allows the 'a' chain "when none of the heteroatoms
 constitute all or part of the principal characteristic group", so a chain that runs through the S of
 a sulfonamide ('2-methyl-1,1-dioxo-3-oxa-1λ6-thia-2-azabutyl') is not the name of the group.
 """
@@ -49,20 +49,20 @@ def _group(smiles, attach_map=1, parent_map=2):
 
 # (group SMILES, attachment atom mapped 1 and its parent-side neighbour mapped 2; the prefix)
 GROUPS = [
-    #: the N-substituents of sulfamoyl in the normal way, cited alphanumerically
-    # without N locants, as 'methyl(phenyl)carbamoyl' (:32957)
+    # the N-substituents of sulfamoyl in the normal way, cited alphanumerically
+    # without N locants, as 'methyl(phenyl)carbamoyl'
     ("C[C:2][S:1](=O)(=O)NOC", "(methoxysulfamoyl)"),
     ("C[C:2][S:1](=O)(=O)NO", "(hydroxysulfamoyl)"),
     ("C[C:2][S:1](=O)(=O)N(C)OC", "methoxy(methyl)sulfamoyl"),
     ("C[C:2][S:1](=O)(=O)N(C)O", "hydroxy(methyl)sulfamoyl"),
     ("C[C:2][S:1](=O)(=O)N(CC)OC", "ethyl(methoxy)sulfamoyl"),
     # an N-ylidene group replaces both hydrogens of the nitrogen; its C=N geometry is cited at
-    # the front of the ylidene prefix,:44643), without a locant for a one-carbon group
+    # the front of the ylidene prefix, without a locant for a one-carbon group
     ("C[C:2][S:1](=O)(=O)N=CN(C)C", "[(dimethylamino)methylidene]sulfamoyl"),
     ("C[C:2][S:1](=O)(=O)/N=C/N(C)C", "[(E)-(dimethylamino)methylidene]sulfamoyl"),
     ("C[C:2][S:1](=O)(=O)/N=C\\N(C)C", "[(Z)-(dimethylamino)methylidene]sulfamoyl"),
-    # method (1): 'hydrazinesulfonyl', 'hydrazinesulfinyl' (:33996); a substituent
-    # on the hydrazine cites its locant,:2869) with the free valence on N-1
+    # method (1): 'hydrazinesulfonyl', 'hydrazinesulfinyl'; a substituent
+    # on the hydrazine cites its locant with the free valence on N-1
     ("C[C:2][S:1](=O)(=O)NN", "(hydrazinesulfonyl)"),
     ("C[C:2][S:1](=O)NN", "(hydrazinesulfinyl)"),
     ("C[C:2][S:1](=O)(=O)NN(C)C", "(2,2-dimethylhydrazine-1-sulfonyl)"),
@@ -100,8 +100,8 @@ def test_enclosed_amino_branch_is_not_enclosed_again():
     ) == "bis(methylsulfamoyl)amino"
 
 
-# (b) (the Blue Book): the basic numerical prefixes 'di', 'tri',... multiply simple
-# substituent prefixes ('dimethyl'); (a) (:7104): 'bis' multiplies compound prefixes
+# (the Blue Book): the basic numerical prefixes 'di', 'tri', ... multiply simple
+# substituent prefixes ('dimethyl');: 'bis' multiplies compound prefixes
 # ('bis(dimethylamino)'). Two ligands that are the same group on one centre are one prefix with a
 # multiplier, whatever atom each was read from.
 @pytest.mark.parametrize("smiles,expected", [
@@ -146,17 +146,17 @@ ROWS = [
     ("Cc1cc(F)ccc1S(=O)(=O)NNS(C)(=O)=O", "2-(methanesulfonyl)hydrazine-1-sulfonyl"),
     # the sulfamoyl group on the nitrogen of an acetamide keeps its marks in second place
     ("CNS(=O)(=O)N(C(C)=O)C(c1ccccc1)c1ccccc1", "acetyl(methylsulfamoyl)amino"),
-    # an acid-stem prefix with a substituent is a substituted prefix: 'bis' (c),
+    # an acid-stem prefix with a substituent is a substituted prefix: 'bis' (
     # the Blue Book); the unsubstituted one takes 'di'
     ("Cc1ccc(S(=O)(=O)N2CCN(S(=O)(=O)c3ccc(C)cc3)CC2)cc1", "1,4-bis(4-methylbenzene-1-sulfonyl)"),
     # a sulfonate ester on a methyl group is a branch of that group. The row was 'COS(=O)(=O)CC1CCC1', whose
-    # PIN is the ester itself, 'methyl cyclobutylmethanesulfonate' class 9, the ring-bearing CH2 is
+    # PIN is the ester itself, 'methyl cyclobutylmethanesulfonate' (class 9, the ring-bearing CH2 is
     # the parent: rules.parent_selection.single_carbon_hosts_suffix); the branch needs a senior group beside it.
     ("COS(=O)(=O)CC1CCC1C(=O)O", "[(methoxysulfonyl)methyl]"),
     # the centre of a sulfamide is never a skeletal atom of a chain, however many heteroatoms
-    # the chain holds, the Blue Book;,:23348). The row was the 3-cyanophenyl one, whose
+    # the chain holds (the Blue Book). The row was the 3-cyanophenyl one, whose
     # PIN is the carbamate itself ('ethyl {[(3-cyanophenyl)methyl](methyl)sulfamoyl}carbamate': class 9
-    # esters,:18182, rank above class 14 nitriles,:18187); the branch needs a senior group beside it, here the acid
+    # esters, rank above class 14 nitriles); the branch needs a senior group beside it, here the acid
     ("CCOC(=O)NS(=O)(=O)N(C)Cc1cccc(C(=O)O)c1", "{[(ethoxycarbonyl)sulfamoyl](methyl)amino}methyl"),
     # the descriptor of a stereogenic sulfinyl centre stands at the front of its prefix
     ("COc1ccc([S@@](N)=O)cc1C", "[(S)-aminosulfinyl]"),

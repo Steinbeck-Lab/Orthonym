@@ -5,7 +5,7 @@ two sulfuric-acid ester variants (di / mono) via principal_group membership,
 mirroring ``handlers/phosphate_ester.py`` for the phosphorus analogue.
 
 IUPAC cite: (esters of mononuclear noncarbon oxoacids;
-``the Blue Book Blue Book``; PIN example ``methyl hydrogen sulfate``:35968).
+the Blue Book; PIN example ``methyl hydrogen sulfate``).
 
 References:
 - handlers/phosphate_ester.py — the phosphorus template.

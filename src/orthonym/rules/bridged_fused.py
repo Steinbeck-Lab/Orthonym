@@ -1,5 +1,5 @@
 """
-Bridged fused nomenclature  - systems that are part fused and part bridged.
+Bridged fused nomenclature - systems that are part fused and part bridged.
 
 Implements IUPAC 2013 rules for naming systems like 1,4-methanonaphthalene
 where a fused core (naphthalene) has additional bridges across non-adjacent positions.
@@ -61,7 +61,7 @@ HETEROATOM_BRIDGE_PREFIXES: Dict[str, str] = {
     'N': 'epimino',
 }
 
-#: (the Blue Book-14110): these bridge prefixes are general nomenclature;
+#: (the Blue Book): these bridge prefixes are general nomenclature;
 #: the preselected (PIN) prefixes are 'sulfano', 'disulfano', 'selano', 'tellano' and 'azano',
 #: so a name that uses one of these is never certified a PIN.
 GENERAL_ONLY_BRIDGE_PREFIXES = frozenset({'epithio', 'epidithio', 'episeleno', 'epitelluro', 'epimino'})
@@ -107,12 +107,12 @@ def detect_bridged_fused(mol) -> bool:
         True if molecule is a bridged fused system, False otherwise
 
     Examples:
-        >>> mol = Chem.MolFromSmiles("c1ccc2ccccc2c1") # naphthalene
+        >>> mol = Chem.MolFromSmiles("c1ccc2ccccc2c1")  # naphthalene
         >>> detect_bridged_fused(mol)
-        False # pure fused, no bridges
-        >>> mol = Chem.MolFromSmiles("C1CC2CCC1C2") # norbornane
+        False  # pure fused, no bridges
+        >>> mol = Chem.MolFromSmiles("C1CC2CCC1C2")  # norbornane
         >>> detect_bridged_fused(mol)
-        False # pure bridged, no fused core
+        False  # pure bridged, no fused core
     """
     if mol is None:
         return False
@@ -316,7 +316,7 @@ def identify_fused_core(mol) -> Optional[Dict[str, Any]]:
         Or None if no fused core found
 
     Examples:
-        >>> mol = Chem.MolFromSmiles("c1ccc2ccccc2c1") # naphthalene
+        >>> mol = Chem.MolFromSmiles("c1ccc2ccccc2c1")  # naphthalene
         >>> core = identify_fused_core(mol)
         >>> len(core['core_atoms'])
         10
@@ -471,10 +471,10 @@ def identify_bridges(mol, fused_core_atoms: Set[int]) -> List[Dict[str, Any]]:
         - 'heteroatom': Heteroatom type if not all carbon
 
     Examples:
-        >>> mol = Chem.MolFromSmiles("c1ccc2ccccc2c1") # naphthalene
+        >>> mol = Chem.MolFromSmiles("c1ccc2ccccc2c1")  # naphthalene
         >>> bridges = identify_bridges(mol, set(range(10)))
         >>> len(bridges)
-        0 # No bridges in pure naphthalene
+        0  # No bridges in pure naphthalene
     """
     if mol is None or not fused_core_atoms:
         return []
@@ -591,7 +591,7 @@ def get_bridge_prefix(bridge_info: Dict[str, Any]) -> str:
         key = (length, het)
         if key in BRIDGE_PREFIXES:
             return BRIDGE_PREFIXES[key]
-        # A heteroatom bridge without a tabulated prefix (-SiH2-, -Se-, -PH-,...)
+        # A heteroatom bridge without a tabulated prefix (-SiH2-, -Se-, -PH-, ...)
         # has no name here; the carbon table below would name it 'methano', a
         # different molecule, so return no prefix and let the caller decline.
         return ''
@@ -621,7 +621,7 @@ def name_bridged_fused_system(mol):
     """
     Generate the IUPAC name for a bridged fused system.
 
-    Name format : [locants]-[bridge_prefix][fused_parent_name]
+    Name format: [locants]-[bridge_prefix][fused_parent_name]
     Examples:
     - 1,4-methanonaphthalene
     - 1,4:5,8-dimethanonaphthalene
@@ -638,9 +638,9 @@ def name_bridged_fused_system(mol):
         discover substituents), or None if not a bridged fused system.
 
     Examples:
-        >>> mol = Chem.MolFromSmiles("c1ccc2ccccc2c1") # naphthalene
+        >>> mol = Chem.MolFromSmiles("c1ccc2ccccc2c1")  # naphthalene
         >>> name_bridged_fused_system(mol)
-        None # Not bridged fused
+        None  # Not bridged fused
     """
     if mol is None:
         return None
@@ -749,10 +749,10 @@ def is_bridged_fused(mol) -> bool:
 # Bridged fused PIN entry points
 # ============================================================================
 #
-# A bridged fused ring system, the Blue Book) is a fused parent ring
+# A bridged fused ring system (the Blue Book) is a fused parent ring
 # system plus one or more bridges across it. The bridged fused PIN builder (``rules/bridged_fused_pin``) selects
-# the parent and the bridges by (the Blue Book-:14395), numbers the
-# system by and, and spells substituents, suffixes and
+# the parent and the bridges by (the Blue Book), numbers the
+# system by and and spells substituents, suffixes and
 # stereodescriptors on that numbering. It returns None for anything it cannot name; the
 # caller then keeps the von Baeyer name or fails closed (G0).
 
@@ -774,21 +774,21 @@ def name_bridged_fused_pin(mol):
     ri = mol.GetRingInfo()
     rings = [set(r) for r in ri.AtomRings()]
     # A bridged fused ring system has at least three rings: a fused ring system of two or
-    # more rings plus the rings its bridges create, the Blue Book).
+    # more rings plus the rings its bridges create (the Blue Book).
     if len(rings) < 3:
         return None
     # Every bridged fused system goes to the bridged fused PIN builder, which ranks every
-    # reading of the ring system by (a)-(j) (the Blue Book-:14395). The
+    # reading of the ring system by -(j) (the Blue Book). The
     # bare-system excisions this function ran before slice S2 named a naphthalene parent
     # wherever one existed and so missed (b) "include the maximum number of skeletal atoms"
-    # (:14271): '1,2,3,4-tetrahydro-1,4-propanonaphthalene' is
+    #: '1,2,3,4-tetrahydro-1,4-propanonaphthalene' is
     # '6,7,8,9-tetrahydro-5H-5,9-ethanobenzo[7]annulene'. They were removed.
     return _package_pin(mol)
 
 
 def name_fused_carbocycle_pin(mol):
     """The fusion name of ``mol`` whose ring system is an ortho- or ortho- and peri-fused
-    system, carbocyclic or with ring heteroatoms, with at least two rings of five or more members,
+    system, carbocyclic or with ring heteroatoms, with at least two rings of five or more members (
     the Blue Book), from ``bridged_fused_pin.build_fused``: the complex-ring tuple
     ``(name, ring_atoms, atom_to_locant, True)`` (the builder spells every prefix, suffix and
     stereodescriptor on its own numbering), or None when the builder declines. An internal
@@ -803,8 +803,8 @@ def name_fused_carbocycle_pin(mol):
 
 def joins_identical_hetero_ring_systems(mol, system) -> bool:
     """True when ``system`` (the ring atoms being named) has a ring heteroatom and a bond joins it
-    to another ring system of ``mol`` with the same skeleton: a ring assembly,
-    the Blue Book) is a parent of its own,:19461) and takes the assembly name
+    to another ring system of ``mol`` with the same skeleton: a ring assembly (
+    the Blue Book) is a parent of its own and takes the assembly name
     ('2'H-1,2'-biindole'), so a name with one component as the parent is not the PIN
     (``ring_assembly_screen``). The test is scoped to the ring system being named: a hetero ring
     elsewhere in the molecule, or a phenyl on a benzene ring, does not decide for a carbocyclic
@@ -865,7 +865,7 @@ def builder_declining_on_error(entry, *args):
 
 def has_aromatic_mancude_bridge(mol) -> bool:
     """True when a FULLY-AROMATIC-perceived ring system is actually a mancude
-    bridged fused ring system that the bridged fused PIN builder names
+    bridged fused ring system that the bridged fused PIN builder names (
     etheno bridges: RDKit's extended aromaticity marks the -CH=CH- bridge aromatic,
     so the von-Baeyer gate's all-aromatic skip would otherwise strand it, as in
     1,4-ethenonaphthalene and 4,7-ethenoazulene). Used only to EXEMPT this class
@@ -884,7 +884,7 @@ def has_aromatic_mancude_bridge(mol) -> bool:
 
 def has_aromatic_chalcogen_bridge(mol) -> bool:
     """True when a divalent O/S ring atom is a genuine BRIDGE that RDKit's
-    extended aromaticity model hides (Wave-2 completion, (a)):
+    extended aromaticity model hides (Wave-2 completion):
     its two neighbours share a ring that does NOT contain the chalcogen, at
     NON-ADJACENT positions of that ring (1,4-epoxynaphthalene). A fusion
     chalcogen (dibenzofuran O) shares only its own ring with its neighbours

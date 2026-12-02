@@ -1,7 +1,7 @@
 """Two replacement terms of a chain parent are separated by a hyphen (found 2026-11-09 by a scan of all eval names).
 
- / hyphen rule: a name part is separated from a following locant by a hyphen, as in
-'3,12-dioxa-6-thia-9-azatetradecane' (the Blue Book) and '1-oxa-4,8,11-triazacyclotetradecane (PIN)' (:8842).
+/ hyphen rule: a name part is separated from a following locant by a hyphen, as in
+'3,12-dioxa-6-thia-9-azatetradecane' (the Blue Book) and '1-oxa-4,8,11-triazacyclotetradecane (PIN)'.
 ``_handler_shared._generate_chain_parent`` joined the terms bare: '4,5-dithia3,6-diazaoctane'.
 """
 import pytest

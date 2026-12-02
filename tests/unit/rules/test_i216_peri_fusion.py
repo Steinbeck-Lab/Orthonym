@@ -1,15 +1,15 @@
 """Fusion names of bare ortho- and peri-fused ring systems of two first-order components (issue 216).
 
- "LIMITATIONS OF FUSION NOMENCLATURE: THREE COMPONENTS ORTHO- AND PERI-FUSED TOGETHER" (the Blue Book):
+"LIMITATIONS OF FUSION NOMENCLATURE: THREE COMPONENTS ORTHO- AND PERI-FUSED TOGETHER" (the Blue Book):
 "It is important to recall that benzo heterocycles are considered as one component, thus permitting the construction
-of names that would not otherwise be possible." (:11938): "All letters referring to the parent component
-are cited, but only locants of the nonfused atoms of the attached component are indicated." (:14472):
+of names that would not otherwise be possible.": "All letters referring to the parent component
+are cited, but only locants of the nonfused atoms of the attached component are indicated.":
 "When the fusion principles discussed in through do apply, no skeletal replacement ('a') name is
 recommended", so `4,8-dioxacyclopenta[def]fluorene` is not the PIN of the issue molecule.
 
 The expected names other than the issue molecule's are printed in the Blue Book: naphtho[2,1,8-def]quinoline and
-quinolizino[4,5,6-bc]quinazoline (:14003-14005,, naphtho[2,1,8-mna]acridine (:11948),
-naphtho[1,8-cd][1,2]oxathiole, indeno[7,1-bc]furan (:14347, the fusion parent of a bridged PIN).
+quinolizino[4,5,6-bc]quinazoline (), naphtho[2,1,8-mna]acridine,
+naphtho[1,8-cd][1,2]oxathiole, indeno[7,1-bc]furan (the fusion parent of a bridged PIN).
 """
 import pytest
 from rdkit import Chem
@@ -41,8 +41,8 @@ def test_issue_216_molecule_is_a_pin():
     assert (row["name"], row["tier"]) == ("[1]benzofuro[4,3,2-bcd][1]benzofuran", "pin_verified")
 
 
-# Substituted members, on the numbering of interior atom '3a^1', never cited) with the added
-# hydrogen of: naphthalimide and ellagic acid.
+# Substituted members, on the numbering of (interior atom '3a^1', never cited) with the added
+# hydrogen of naphthalimide and ellagic acid.
 _SUBSTITUTED = [
     ("O=C1NC(=O)c2cccc3cccc1c23", "1H-benzo[de]isoquinoline-1,3(2H)-dione"),
     ("CN1C(=O)c2cccc3cccc(c23)C1=O", "2-methyl-1H-benzo[de]isoquinoline-1,3(2H)-dione"),
@@ -71,7 +71,7 @@ def test_out_of_scope_is_not_named_here(smiles):
 
 
 def test_ene_prefix_replaces_the_final_e():
-    # (:11905): "replacing the last letter 'e' by 'o'... i.e., indeno from indene"
+    #: "replacing the last letter 'e' by 'o' ... i.e., indeno from indene"
     assert get_fusion_prefix("indene") == "indeno"
     assert get_fusion_prefix("azulene") == "azuleno"
     assert get_fusion_prefix("naphthalene") == "naphtho"
@@ -84,13 +84,13 @@ def test_ene_prefix_replaces_the_final_e():
     ("c1ccc2c(c1)cnc1ccccc12", 2),                # phenanthridine
 ])
 def test_rings_in_a_horizontal_row(smiles, rows):
-    # (g): "the greatest number of rings in a horizontal row"; acridine is senior to phenanthridine
+    # "the greatest number of rings in a horizontal row"; acridine is senior to phenanthridine
     m = Chem.MolFromSmiles(smiles)
     assert _horizontal_row_count(m, [tuple(r) for r in m.GetRingInfo().AtomRings()]) == rows
 
 
 @pytest.mark.parametrize("smiles, expected", [
-    #: indicated hydrogen is cited when the mancude parent takes it; OPSIN reads the bare name with its own
+    # indicated hydrogen is cited when the mancude parent takes it; OPSIN reads the bare name with its own
     # default hydrogen and the standard InChIKey cannot see where it sits, so the bare name is never shipped for it
     ("c1ccc2c(c1)[nH]c1cccc3ccnc2c13", "7H-pyrido[4,3,2-kl]acridine"),
     ("c1cnc2cccc3[nH]ccc1c23", "6H-benzo[ij][2,7]naphthyridine"),
@@ -105,7 +105,7 @@ def test_ester_outside_the_ring_system_is_not_cited_as_a_prefix():
 
 
 @pytest.mark.parametrize("smiles, expected", [
-    # (b) (:12163): acridine (3 rings) is the parent, not quinoline; the naphtho name of the 4-ring
+    #: acridine (3 rings) is the parent, not quinoline; the naphtho name of the 4-ring
     # generate-and-test producer is valid but not the PIN, so the PIN path offers 'benzo[c]acridine'
     ("c1ccc2c(c1)ccc1cc3ccccc3nc12", "benzo[c]acridine"),
     ("c1ccc2c(c1)ccc1nc3ccccc3cc12", "benzo[a]acridine"),

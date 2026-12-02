@@ -1,12 +1,12 @@
 """The Roman letters that compares are read as every other key reads them.
 
- (the Blue Book, ``## **** CRITERIA RELATED TO ALPHANUMERICAL ORDER OF
+(the Blue Book, ``## CRITERIA RELATED TO ALPHANUMERICAL ORDER OF
 NAMES``): "all Roman letters are considered before any italic letters, unless the latter are
 used as locants or are a part of a compound or composite locant, for example, 'N' and '4a'";
- (:3442,:3446) leaves out Greek letters and isotopic and stereochemical descriptors;
- (:3495) considers 'sec' and 'tert' after the Roman letters, their absence first
-('3-(as-indacen-3-yl)-5-(s-indacen-1-yl)pyridine (PIN)',:3513). The chain check read
-``str.islower`` letters instead: 'tert-butyl' gave 'tertbutyl', a compound locant '4a' gave
+leaves out Greek letters and isotopic and stereochemical descriptors;
+considers 'sec' and 'tert' after the Roman letters, their absence first
+('3-(as-indacen-3-yl)-5-(s-indacen-1-yl)pyridine (PIN)'). The chain check read
+``str.islower()`` letters instead: 'tert-butyl' gave 'tertbutyl', a compound locant '4a' gave
 'a', a Greek letter 'λ'.
 """
 import pytest
@@ -63,8 +63,8 @@ def test_the_senior_chain_is_built_and_certified():
     # (ring branches counted as prefixes), so this row is the PIN and is certified; it was the
     # name below the PIN ('3-hydroxy-2-[(3-nitrophenyl)methyl]propanenitrile') and not certified
     # while the ring atoms were left out of the prefix count. (the Blue Book,
-    # '**** The preferred IUPAC name is based on the senior parent structure that has the
-    # lower locant or set of locants for substituents cited as prefixes... in their order of
+    # 'The preferred IUPAC name is based on the senior parent structure that has the
+    # lower locant or set of locants for substituents cited as prefixes ... in their order of
     # citation in the name'): the two chains hold two prefixes at {2,3}, and the order of
     # citation gives (2,3) for 'hydroxymethyl' then 'nitrophenyl' against (3,2) for 'hydroxy'
     # then '(nitrophenyl)methyl'.

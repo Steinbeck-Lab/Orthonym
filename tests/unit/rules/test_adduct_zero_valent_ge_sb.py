@@ -1,7 +1,7 @@
 """A neutral germanium or antimony atom beside ions is cited with the oxidation number zero (``metal_scope.ZERO_VALENT``).
 
 User decision 2026-10-30: literal 'metal(0)' names for PubChem's neutral-metal drawings, at best-effort, never a PIN
-, the Blue Book); a reader of the name without the zero balances the charges itself. Germanium and
+(the Blue Book); a reader of the name without the zero balances the charges itself. Germanium and
 antimony joined the zero-valent metals on 2026-11-25; their organic compounds keep their parent-hydride names.
 """
 import pytest

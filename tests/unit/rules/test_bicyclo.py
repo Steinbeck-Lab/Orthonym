@@ -76,7 +76,7 @@ def spiro_45_decane():
 def quinuclidine():
     """Quinuclidine, 1-azabicyclo[2.2.2]octane (InChIKey SBYHFKPVCBCYGV).
 
-     fix a performance pass (wp6-tests), TEST-BUG: the fixture was "C1CC2CCC1CN2", which is
+    fix a performance pass (wp6-tests), TEST-BUG: the fixture was "C1CC2CCC1CN2", which is
     2-azabicyclo[2.2.2]octane (isoquinuclidine, KPUSZZFAYGWAHZ), the wrong-structure
     key whose retained-name row was deleted on purpose (data/bicyclo_systems.py, PA1
     R6)."""
@@ -84,7 +84,7 @@ def quinuclidine():
 
 
 # ============================================================================
-# Tests for is_bicyclo_system
+# Tests for is_bicyclo_system()
 # ============================================================================
 
 class TestIsBicycloSystem:
@@ -128,7 +128,7 @@ class TestIsBicycloSystem:
 
 
 # ============================================================================
-# Tests for find_true_bridgeheads
+# Tests for find_true_bridgeheads()
 # ============================================================================
 
 class TestFindTrueBridgeheads:
@@ -168,7 +168,7 @@ class TestFindTrueBridgeheads:
 
 
 # ============================================================================
-# Tests for find_bridge_paths
+# Tests for find_bridge_paths()
 # ============================================================================
 
 class TestFindBridgePaths:
@@ -206,7 +206,7 @@ class TestFindBridgePaths:
 
 
 # ============================================================================
-# Tests for get_bridge_lengths
+# Tests for get_bridge_lengths()
 # ============================================================================
 
 class TestGetBridgeLengths:
@@ -249,7 +249,7 @@ class TestGetBridgeLengths:
 
 
 # ============================================================================
-# Tests for generate_bicyclo_descriptor
+# Tests for generate_bicyclo_descriptor()
 # ============================================================================
 
 class TestGenerateBicycloDescriptor:
@@ -304,7 +304,7 @@ class TestGenerateBicycloDescriptor:
 
 
 # ============================================================================
-# Tests for name_bicyclo_system
+# Tests for name_bicyclo_system()
 # ============================================================================
 
 class TestNameBicycloSystem:
@@ -313,7 +313,7 @@ class TestNameBicycloSystem:
     @pytest.mark.unit
     def test_norbornane_systematic_name(self, norbornane):
         """Bicyclo[2.2.1]heptane has no retained PIN: only adamantane and cubane do."""
-        # PIN per R11: "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES" the Blue Book "The retained names adamantane and cubane are used in general nomenclature and as preferred IUPAC names."; "bicyclo[2.2.1]heptane (PIN)":2038; OPSIN RT exact.
+        # PIN per R11: "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES" the Blue Book "The retained names adamantane and cubane are used in general nomenclature and as preferred IUPAC names."; "bicyclo[2.2.1]heptane (PIN)"; OPSIN RT exact.
         name = name_bicyclo_system(norbornane)
         assert name == "bicyclo[2.2.1]heptane"
 
@@ -341,10 +341,10 @@ class TestNameBicycloSystem:
         """Quinuclidine is NOT a PIN: the hydrocarbon bicyclo namer declines the
         heterobicycle, and the engine gives the von Baeyer 'a' name.
 
-         fix a performance pass (wp6-tests), TEST-BUG + change-asserted-value (was
+        fix a performance pass (wp6-tests), TEST-BUG + change-asserted-value (was
         'quinuclidine'): (the Blue Book) "The name quinuclidine is
         retained for general nomenclature only"; "quinuclidine
-        1-azabicyclo[2.2.2]octane (PIN)" (:9893). OPSIN 2.9.0 full-InChIKey exact.
+        1-azabicyclo[2.2.2]octane (PIN)". OPSIN 2.9.0 full-InChIKey exact.
         The test id is kept."""
         assert name_bicyclo_system(quinuclidine) is None
         from orthonym import name_compound
@@ -366,7 +366,7 @@ class TestNameBicycloSystem:
 
     @pytest.mark.unit
     def test_norbornane_correct_carbon_count(self, norbornane):
-        """Norbornane has 7 carbons, so systematic name would be...heptane."""
+        """Norbornane has 7 carbons, so systematic name would be ...heptane."""
         # The formula: x + y + z + 2 = 2 + 2 + 1 + 2 = 7
         # Since it uses retained name, we verify the carbon count indirectly
         ring_atoms = get_bicyclo_ring_atoms(norbornane)
@@ -383,7 +383,7 @@ class TestRetainedNames:
     @pytest.mark.unit
     def test_norbornane_canonical_lookup(self):
         """Bicyclo[2.2.1]heptane is NOT in the retained table."""
-        # PIN per R11: "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES" the Blue Book "The retained names adamantane and cubane are used in general nomenclature and as preferred IUPAC names."; "bicyclo[2.2.1]heptane (PIN)":2038; OPSIN RT exact.
+        # PIN per R11: "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES" the Blue Book "The retained names adamantane and cubane are used in general nomenclature and as preferred IUPAC names."; "bicyclo[2.2.1]heptane (PIN)"; OPSIN RT exact.
         canonical = "C1CC2CCC1C2"
         name = get_retained_bicyclo_name(canonical)
         assert name is None
@@ -392,7 +392,7 @@ class TestRetainedNames:
     def test_quinuclidine_canonical_lookup(self):
         """Quinuclidine is not in the PIN retained-bicyclo table, under either key.
 
-         fix a performance pass (wp6-tests), TEST-BUG: the old key "C1CC2CCC1CN2" is
+        fix a performance pass (wp6-tests), TEST-BUG: the old key "C1CC2CCC1CN2" is
         2-azabicyclo[2.2.2]octane, and its 'quinuclidine' row was deleted on purpose
         (data/bicyclo_systems.py, PA1 R6: wrong structure, and
         the Blue Book retains quinuclidine for general nomenclature only)."""
@@ -402,7 +402,7 @@ class TestRetainedNames:
     @pytest.mark.unit
     def test_is_retained_false_for_norbornane(self):
         """is_retained_bicyclo is False for bicyclo[2.2.1]heptane."""
-        # PIN per R11: "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES" the Blue Book "The retained names adamantane and cubane are used in general nomenclature and as preferred IUPAC names."; "bicyclo[2.2.1]heptane (PIN)":2038; OPSIN RT exact.
+        # PIN per R11: "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES" the Blue Book "The retained names adamantane and cubane are used in general nomenclature and as preferred IUPAC names."; "bicyclo[2.2.1]heptane (PIN)"; OPSIN RT exact.
         assert is_retained_bicyclo("C1CC2CCC1C2") is False
 
     @pytest.mark.unit
@@ -417,21 +417,21 @@ class TestRetainedNames:
 
     @pytest.mark.unit
     def test_bornane_canonical_lookup(self):
-        """Bornane should be found by canonical SMILES ."""
+        """Bornane should be found by canonical SMILES."""
         canonical = "CC12CCC(CC1)C2(C)C"
         name = get_retained_bicyclo_name(canonical)
         assert name == "bornane"
 
     @pytest.mark.unit
     def test_pinane_canonical_lookup(self):
-        """Pinane should be found by canonical SMILES ."""
+        """Pinane should be found by canonical SMILES."""
         canonical = "CC1CCC2CC1C2(C)C"
         name = get_retained_bicyclo_name(canonical)
         assert name == "pinane"
 
     @pytest.mark.unit
     def test_bornane_e2e_naming(self):
-        """'bornane' is a parent, no PIN INTRODUCTION, the Blue Book; the table at:2037-2038 sets
+        """'bornane' is a parent, no PIN (INTRODUCTION, the Blue Book; the table at sets
         'bornane' beside 'bicyclo[2.2.1]heptane (PIN)'); NPL 2026-11-01: the systematic name comes first."""
         from orthonym import name_compound
         name = name_compound("CC12CCC(CC1)C2(C)C")
@@ -439,7 +439,7 @@ class TestRetainedNames:
 
     @pytest.mark.unit
     def test_pinane_e2e_naming(self):
-        """'pinane' is a parent, no PIN INTRODUCTION, the Blue Book); NPL 2026-11-01: the
+        """'pinane' is a parent, no PIN (INTRODUCTION, the Blue Book); NPL 2026-11-01: the
         systematic name comes first."""
         from orthonym import name_compound
         name = name_compound("CC1CCC2CC1C2(C)C")
@@ -521,7 +521,7 @@ class TestBicycloNamingIntegration:
         descriptor = generate_bicyclo_descriptor(norbornane)
         assert descriptor == "bicyclo[2.2.1]"
 
-        # Full name (systematic; no retained PIN per:9881, R11)
+        # Full name (systematic; no retained PIN per R11)
         name = name_bicyclo_system(norbornane)
         assert name == "bicyclo[2.2.1]heptane"
 
@@ -580,10 +580,10 @@ class TestSUB02NegativeCanary:
         # ring systems, bridged fused systems, or von Baeyer systems are preferred IUPAC
         # names" (the Blue Book), with the seniority order "cyclic phane systems >
         # fused ring systems > bridged fused systems > non-fused bridged systems"
-        # (:23843) and the worked example 'hexadecahydro-1H-8,12-methanobenzo[13]annulene
+        # and the worked example 'hexadecahydro-1H-8,12-methanobenzo[13]annulene
         # (PIN) (a bridged ring fused name)' against 'tricyclo[12.3.1.0^5,10]octadecane
         # (a von Baeyer name)': "the bridged fused ring name is preferred to the von
-        # Baeyer name" (:23875-:23883). Both names read back to the same cage with OPSIN
+        # Baeyer name". Both names read back to the same cage with OPSIN
         # 2.9.0 (full an InChIKey).
         assert name_compound("C1CC2CCC3CCC1C2C3") == \
             "octahydro-1H-1,6-ethanoindene"
@@ -610,7 +610,7 @@ class TestSUB02Camphor:
     # None for every name and `assert out is not None` was what failed. The
     # xfail therefore attributed a fixture bug to a nomenclature cause.
     # Measured now: camphor emits
-    # '(1R,4R)-1,7,7-trimethylbicyclo[2.2.1]heptan-2-one'
+    #     '(1R,4R)-1,7,7-trimethylbicyclo[2.2.1]heptan-2-one'
     # — locant 2, the PIN — and the stereo-free InChI round-trips exactly.
     def test_camphor_opsin_roundtrips(self, opsin_to_smiles):
         from rdkit import Chem
@@ -627,12 +627,12 @@ class TestSUB02Camphor:
 class TestBicycloDiketoneSuffix:
     """ + (code review 2026-06-02): a bicyclic DIKETONE must emit BOTH
     carbonyl locants with the 'di' multiplier, and keep the parent's terminal 'e'
-    before the consonant-initial '-dione' (IUPAC."""
+    before the consonant-initial '-dione' (IUPAC)."""
 
     def test_bicyclo_diketone_names_both_carbonyls(self):
         # Both carbonyls emitted with the 'di' multiplier; terminal 'e' RETAINED
-        # before the consonant-initial '-dione' (/ (a) elision rule).
-        # a phase : von Baeyer numbering now obeys, giving the
+        # before the consonant-initial '-dione' (/ elision rule).
+        # a phase: von Baeyer numbering now obeys giving the
         # carbonyls the LOWEST locants {2,6} (compare_locant_sets([2,6],[3,8]) < 0).
         # The prior '3,8-dione' was the topology-only numbering the audit flagged
         # (RT-valid but non-PIN). Verified: 'bicyclo[2.2.2]octane-2,6-dione'
@@ -644,7 +644,7 @@ class TestBicycloDiketoneSuffix:
 
     def test_bicyclo_monoketone_elides_e(self):
         # A single ring ketone elides the 'e' before the vowel-initial '-one'.
-        # a phase : numbering gives the ketone the lowest
+        # a phase: numbering gives the ketone the lowest
         # locant (2, not the prior topology-only 3). This is the gold target
         # (benchmarks/the gold set/gold_pins.json) — PIN 'bicyclo[2.2.1]heptan-2-one'.
         name = name_compound("O=C1CC2CCC1C2")

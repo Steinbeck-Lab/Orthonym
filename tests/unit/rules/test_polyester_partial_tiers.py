@@ -1,8 +1,8 @@
 """A partial ester of a polyol with different acids at the wider tiers (``rules.lipids``, ``opsin_capabilities``).
 
- "When anions are different, two methods are used:" (the Blue Book): "Method (1) generates preferred
+"When anions are different, two methods are used:" (the Blue Book): "Method (1) generates preferred
 IUPAC names but names formed by using method (2) are acceptable in general nomenclature" ('propane-1,2,3-triyl
-1,2-diacetate 3-propanoate (PIN)',:31840). A free hydroxy group is a prefix of the organyl group, as in the
+1,2-diacetate 3-propanoate (PIN)'). A free hydroxy group is a prefix of the organyl group, as in the
 identical-anion name '2-hydroxypropane-1,3-diyl diacetate'. OPSIN 2.9.0 reads no multi-anion name, so the wider tiers
 ship the ester-family name it reads; an OPSIN that reads it (dan2097/opsin#354) gets the PIN at every tier.
 """
@@ -37,7 +37,7 @@ def test_an_opsin_that_reads_the_multi_anion_name_gives_every_tier_the_pin(smile
 @needs_polyester_opsin
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles, name", [
-    ("CC(=O)OCC(OC(=O)C)COC(=O)CC", "propane-1,2,3-triyl 1,2-diacetate 3-propanoate"),     #:31840
+    ("CC(=O)OCC(OC(=O)C)COC(=O)CC", "propane-1,2,3-triyl 1,2-diacetate 3-propanoate"),     #
     ("CC(=O)OCC(OC(=O)CCl)COC(C)=O", "propane-1,2,3-triyl 1,3-diacetate 2-chloroacetate"),
 ])
 def test_an_opsin_that_reads_the_multi_anion_name_reads_the_pin_without_the_twin(smiles, name):

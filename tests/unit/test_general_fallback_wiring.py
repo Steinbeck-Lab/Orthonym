@@ -1,5 +1,5 @@
 # tests/unit/test_general_fallback_wiring.py
-"""v25 G1: general_fallback flag — default OFF byte-identity, ON recovery."""
+""": general_fallback flag — default OFF byte-identity, ON recovery."""
 from unittest import mock
 
 import pytest
@@ -68,7 +68,7 @@ def test_late_recovery_replaces_suppressed_wrong_name():
     out_on = nm_on.name(smi)
     # With the flag OFF nothing changes (byte-identity)...
     assert nm_off.name(smi) != engine_name
-    #...with it ON, the abstention/suppression is recovered (or, if the
+    # ...with it ON, the abstention/suppression is recovered (or, if the
     # ungated legacy path ships its wrong candidate here because is
     # disabled in unit tests, the flag must still not corrupt it).
     assert out_on in (engine_name, nm_off.name(smi))
@@ -105,9 +105,9 @@ def test_flag_propagates_into_recursion():
     # sentinel. The name is no longer the von Baeyer 'tricyclo[...]' spelling: since
     # 7ea3918e4 (2026-10-07, "all-carbon fused systems are named by fusion nomenclature
     # before the von Baeyer path") this benzonorbornadiene is the bridged fused name
-    # '9-methyl-1,4-dihydro-1,4-methanonaphthalene', the Blue Book;
-    # "fused ring systems > bridged fused systems > non-fused bridged systems":23843;
-    # '1,4-methanonaphthalene (PIN)':19479), which OPSIN reads back to the input's
+    # '9-methyl-1,4-dihydro-1,4-methanonaphthalene' (the Blue Book;
+    # "fused ring systems > bridged fused systems > non-fused bridged systems";
+    # '1,4-methanonaphthalene (PIN)'), which OPSIN reads back to the input's
     # full InChIKey (an InChIKey).
     assert out == "unknown organic compound" or (
         "methano" in out and name_is_rt_exact(out, smi)), out
@@ -132,7 +132,7 @@ def test_best_effort_no_java_never_ships_valence_illegal():
 # ---------------------------------------------------------------------------
 # task-JAR-ABSENT (a review 0-wrong hole): the general-engine RECOVERY lanes
 # (`_try_general_engine_recovery` late-recovery ladder + the inline-G1 lane in
-# `name`) previously shipped a best-effort candidate UNVERIFIED when the OPSIN
+# `name()`) previously shipped a best-effort candidate UNVERIFIED when the OPSIN
 # jar is absent -- there was no `else: return None`, so control fell through to
 # the emit with opsin_status="unverified" and ZERO verification. The fix routes
 # both lanes through the OPSIN-free reconstructor oracle `verify_or_none`, which
@@ -239,7 +239,7 @@ def test_jar_absent_besteffort_ships_only_when_reconstructor_confirms():
 @pytest.mark.opsin_gate
 def test_jar_present_witnesses_unchanged_by_fix():
     """Jar-PRESENT regression: the fix ONLY narrows a jar-ABSENT branch (both
-    edited branches are unreachable when `_validity_gate_jar_present` is True),
+    edited branches are unreachable when `_validity_gate_jar_present()` is True),
     so with a live jar + the validity gate ON the witnesses behave exactly as
     before -- best-effort ships a POSITIVELY round-tripping (correct) name, or
     abstains; NEVER a wrong molecule. `opsin_gate` marker => real gate (skipped

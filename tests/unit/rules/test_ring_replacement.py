@@ -16,7 +16,7 @@ the mode this whole module runs in.
 The spiro sibling was NOT "already failing closed" (a premise this module
 disproves): ``spiro.py::_build_hetero_prefix`` reaches
 ``polycyclic_bridged.get_heteroatom_prefix``, whose fallback is
-``symbol.lower + 'a'`` -- so an off-table element got an INVENTED morpheme
+``symbol.lower() + 'a'`` -- so an off-table element got an INVENTED morpheme
 (``3-znaspiro[5.5]undecane``, ``3-feaspiro[…]``, ``3-alaspiro[…]``) instead of
 being dropped. A different failure mode, equally unsound.
 
@@ -29,7 +29,7 @@ the sound floor: the 14 in-table elements keep working BYTE-IDENTICALLY, and
 everything else refuses instead of lying.
 
 (The name ``rules/skeletal_replacement.py`` was already taken by the ACYCLIC
- chain namer, hence ``ring_replacement``.)
+chain namer, hence ``ring_replacement``.)
 """
 import pytest
 from rdkit import Chem
@@ -66,7 +66,7 @@ pytestmark = pytest.mark.unit
 # REBASELINE (2026-08-24): the 25 rows below were re-captured after
 # (58209798, analyze_cage_universal) corrected the von-Baeyer heteroatom
 # numbering to give the LOWEST locant set. The pre- captures
-# (3-oxa, 3-oxa-5-aza, 2,4,7-trioxa, 3lambda3-tellura...) put heteroatoms at
+# (3-oxa, 3-oxa-5-aza, 2,4,7-trioxa, 3lambda3-tellura ...) put heteroatoms at
 # NON-minimal locants; a valid lower-locant numbering exists for each (OPSIN
 # round-trips the new full name to the input InChIKey), so the old values
 # VIOLATED the lowest-locant rule and were non-preferred. New values are
@@ -121,14 +121,14 @@ BASELINE = [
     ("[PH]12CCC(CC1)C2", "1λ4-phospha"),
     ("[SbH]12CCC(CC1)C2", "1λ4-stiba"),
     # --- lambda is SUPPRESSED (bridgehead valence forced by skeletal degree, so
-    # an explicit lambda there is redundant and rejected) ---
+    #     an explicit lambda there is redundant and rejected) ---
     ("[TeH]12CCC(CC1)C2", "1-tellura"),
     ("[SeH]12CCC(CC1)C2", "1-selena"),
     ("[SH]12CCC(CC1)C2", "1-thia"),
     ("[SnH]12CCC(CC1)C2", "1-stanna"),
     # --- suppressed on one atom, cited on others, in one prefix ---
     # The two cited lambda atoms are bonded to each other, and all seven atoms are tellurium, so only
-    # (h) (the Blue Book, section `` NUMBERING``) chooses between the numberings:
+    # (the Blue Book, section ``NUMBERING``) chooses between the numberings:
     # "the one in a nonstandard valence state is assigned the lower locant", which is {1,2}, not {3,4}.
     # Recorded 1,2,3lambda3,4lambda3 before the cage numbering carried (h); it took the input atom order.
     ("[TeH]1[Te][TeH]2[Te][Te][Te]1[Te]2",
@@ -151,14 +151,14 @@ LAMBDA_SUPPRESSED = [
 # (bicyclo[3.3.0]) whose stem counts 8 atoms.
 #
 # Two DIFFERENT reasons to refuse, both covered here (-T2b):
-# * Hg/Zn/Fe -- in no replacement table at all; no morpheme exists.
-# * At/Po -- Table 1.5 rows with a real morpheme (``astata``/``polona``) that
+#   * Hg/Zn/Fe -- in no replacement table at all; no morpheme exists.
+#   * At/Po    -- Table 1.5 rows with a real morpheme (``astata``/``polona``) that
 # and/or do not rank, so there is no sanctioned von Baeyer
-# citation position or numbering rank. See ``ring_replacement.VB_INADMISSIBLE``.
-# (Iodine, the halogen lane L3 admitted, is no longer here; its names are asserted
-# in ``test_unnamed_l3_iodine_rings``. RDKit refuses a neutral F/Cl/Br ring atom with a
-# bonding number of three (``[BrH]``), so no neutral cage holds them; the ring ``[Br+]``
-# is writable and is declined the same way, ``test_universal_halane``.)
+#     citation position or numbering rank. See ``ring_replacement.VB_INADMISSIBLE``.
+#     (Iodine, the halogen lane L3 admitted, is no longer here; its names are asserted
+#     in ``test_unnamed_l3_iodine_rings``. RDKit refuses a neutral F/Cl/Br ring atom with a
+#     bonding number of three (``[BrH]``), so no neutral cage holds them; the ring ``[Br+]``
+#     is writable and is declined the same way, ``test_universal_halane``.)
 # ``[AlH]`` was in this list until T2b, which made Al emittable (``alumina``);
 # the Al cases now assert the SPELLING, in test_v29_table_1_5_completion.
 OFF_TABLE_CAGES = [
@@ -200,8 +200,8 @@ def _off_table_ring_atoms(mol, ring_atoms):
 
 # ---------------------------------------------------------------------------
 # 1. Byte-identity: the primitive AND the retained wrapper reproduce the
-# captured strings exactly. A single character of drift here breaks the
-# 1630/1630 PIN gold, so this is the hard requirement of the task.
+#    captured strings exactly. A single character of drift here breaks the
+#    1630/1630 PIN gold, so this is the hard requirement of the task.
 # ---------------------------------------------------------------------------
 @pytest.mark.parametrize("smiles,expected", BASELINE)
 def test_primitive_prefix_is_byte_identical(smiles, expected):
@@ -220,7 +220,7 @@ def test_wrapper_prefix_is_byte_identical(smiles, expected):
         # a cage of one noncarbon element: the PIN wrapper refuses its 'a' name. "Heterocyclic
         # noncarbon von Baeyer and spiro compounds" (the Blue Book): "alternative names for use in general
         # nomenclature are formed by skeletal replacement ('a') nomenclature"; the preselected name is
-        # 'bicyclo[4.2.1]nonasilane' (:23618), built by ``rules.preselected_cage``.
+        # 'bicyclo[4.2.1]nonasilane', built by ``rules.preselected_cage``.
         assert got is None
         return
     assert got == expected
@@ -251,7 +251,7 @@ def test_lambda_suppressed_when_connectivity_forces_the_valence(smiles, expected
 
 
 def test_prefix_never_carries_a_trailing_hyphen():
-    """P-23.3.1: the 'a'-prefix attaches DIRECTLY to the descriptor
+    """the 'a'-prefix attaches DIRECTLY to the descriptor
     (``2-oxabicyclo[2.2.2]octane``). Callers concatenate, so a trailing '-'
     would spell ``3-oxa-bicyclo…``."""
     for smiles, expected in BASELINE:
@@ -298,7 +298,7 @@ def test_unexpressed_reports_a_heteroatom_with_no_locant():
 
 # ---------------------------------------------------------------------------
 # 3. ``per_atom``: one entry per EXPRESSED heteroatom, carrying the morpheme
-# that spells it (consumed by the per-token proof bindings).
+#    that spells it (consumed by the per-token proof bindings).
 # ---------------------------------------------------------------------------
 @pytest.mark.parametrize("smiles,_expected", BASELINE)
 def test_per_atom_covers_exactly_the_expressed_heteroatoms(smiles, _expected):
@@ -320,16 +320,16 @@ def test_per_atom_covers_exactly_the_expressed_heteroatoms(smiles, _expected):
 #: prefix past 20 is a composed word (UN lane U1), not the digits the old table fallback spelled
 #: (``1,...,22-22sila``, which OPSIN cannot read): "Derivation of basic numerical terms"
 #: (the Blue Book) "composite numerical terms are formed systematically by citing the basic
-#: terms in the order opposite to that of the constituent digits in the arabic numbers" (:2813).
+#: terms in the order opposite to that of the constituent digits in the arabic numbers".
 #:
 #: The 'a' name is NOT the preferred name of a cage of one noncarbon element: "Heterocyclic
-#: noncarbon von Baeyer and spiro compounds" (:23614) "Preselected names for von Baeyer compounds...
+#: noncarbon von Baeyer and spiro compounds" "Preselected names for von Baeyer compounds ...
 #: consisting entirely of heteroatoms of the same kind are names formed by citing the appropriate
 #: prefix, such as 'bicyclo', 'spiro', etc., and descriptor enclosed within square brackets followed
 #: by a numerical prefix for the total number of heteroatoms and the name of the mononuclear parent
 #: hydride; alternative names for use in general nomenclature are formed by skeletal replacement
-#: ('a') nomenclature (see and ", with the printed example
-#: ``bicyclo[4.2.1]nonasilane (preselected name)`` (:9810). So the builder spells the 'a' name
+#: ('a') nomenclature (see and)", with the printed example
+#: ``bicyclo[4.2.1]nonasilane (preselected name)``. So the builder spells the 'a' name
 #: (best-effort, ``systematic_verified``), and the PIN callers refuse it (``preselected_only``); the
 #: PIN tier gives the preselected name (``rules.preselected_cage``), read back through its twin.
 #:
@@ -361,7 +361,7 @@ def test_preselected_only_is_the_same_kind_noncarbon_polycycle_or_a_long_ring():
     (their 'a' names are unchanged at the PIN callers); it holds for a von Baeyer or spiro skeleton of one
     noncarbon element of any size: "Heterocyclic noncarbon von Baeyer and spiro compounds"
     (the Blue Book), 'bicyclo[4.2.1]nonasilane (preselected name)' beside 'nonasilabicyclo[4.2.1]nonane'
-    (:23618), and (:23573) for the monocycle."""
+    , and for the monocycle."""
     for smiles in ("O1CC2CNC1C2", "[SiH2]1CC2COC1C2"):
         mol, numbering, ring_atoms = _vb(smiles)
         assert not build_replacement_prefix(mol, numbering, ring_atoms).preselected_only
@@ -387,10 +387,10 @@ def test_analyze_cage_universal_names_multiplicity_past_twenty():
 @pytest.mark.parametrize("smiles,preselected", [
     (SILA22, "bicyclo[10.9.1]docosasilane"), (SILA21, "bicyclo[10.8.1]henicosasilane")], ids=["22Si", "21Si"])
 def test_same_kind_noncarbon_cage_past_twenty_is_named_by_its_preselected_name(smiles, preselected):
-    """ (:23614): the strict path and the best-effort tier give the preselected name (the 'a' name is
+    """(): the strict path and the best-effort tier give the preselected name (the 'a' name is
     only the alternative 'for use in general nomenclature'), below the PIN, read back through its 'a' twin. Since 2026-11-02 (user decision "decide what the Blue Book says") the PIN tier declines
-    the preselected name: it is no PIN PREFERRED IUPAC NAMES, the Blue Book, "... and that also
-    contain at least one carbon atom in their structure";:2058 "... the label 'preselected name' is added to
+    the preselected name: it is no PIN (PREFERRED IUPAC NAMES, the Blue Book, "... and that also
+    contain at least one carbon atom in their structure"; "... the label 'preselected name' is added to
     appropriate names"); the name is asserted on the strict path, unchanged."""
     from tests.support.default_tier import assert_default_tier_declines, strict_path_row
     from tests.support.rt_assert import assert_full_rt, name_best_effort
@@ -445,7 +445,7 @@ def test_result_is_frozen():
 
 # ---------------------------------------------------------------------------
 # 4. The contract at the two callers: refuse, never a stem that counts an atom
-# no morpheme spells.
+#    no morpheme spells.
 # ---------------------------------------------------------------------------
 @pytest.mark.parametrize("smiles", OFF_TABLE_CAGES)
 @pytest.mark.parametrize("allow_mancude", [False, True])
@@ -473,7 +473,7 @@ def test_analyze_cage_universal_still_names_in_table(
 def test_analyze_spiro_universal_refuses_off_table(smiles):
     """The sibling analyzer adopts the SAME rule. Before this task it emitted an
     invented morpheme (``3-zna``, ``3-fea``, ``3-ala``) from
-    ``get_heteroatom_prefix``'s ``symbol.lower + 'a'`` fallback."""
+    ``get_heteroatom_prefix``'s ``symbol.lower() + 'a'`` fallback."""
     mol = Chem.MolFromSmiles(smiles)
     assert analyze_spiro_universal(mol) is None
 

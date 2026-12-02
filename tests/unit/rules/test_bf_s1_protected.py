@@ -13,16 +13,16 @@ from orthonym.jvm_budget import jvm_slots
 from orthonym.rules.bridged_fused import name_bridged_fused_pin
 
 BB_MATCH_ROWS = [
-    ("c1ccc2c3c4ccccc4c(c2c1)CC3", "9,10-ethanoanthracene"),                      #:14183
-    ("c1ccc2c3ccc(o3)c2c1", "1,4-epoxynaphthalene"),                              #:14227
-    ("c1c2cc3cc4c5ccc(o5)c4cc3c1C2", "5,8-epoxy-1,3-methanoanthracene"),          #:14229
-    ("C1=C2CC(=C1)c1cc3c4ccc(c3cc12)CC4", "1,4-ethano-5,8-methanoanthracene"),    #:14235
-    ("C1=C2CC(=C1)c1c2c2ccc1o2", "1,4-epoxy-5,8-methanonaphthalene"),             #:14237
-    ("c1ccc2c(c1)C1CCN2c2ccccc21", "9H-9,10-ethanoacridine"),                     #:14251
-    ("C1=CC2CCC1c1cc3ccccc3cc12", "1,4-dihydro-1,4-ethanoanthracene"),            #:14399
-    ("c1ccc2c3ccc(c2c1)CC3", "1,4-ethanonaphthalene"),                            #:14407
-    ("c1ccc2c3cc(cc2c1)C3", "1,3-methanonaphthalene"),                            #:19863
-    ("C1=C2CC(=C1)c1ccccc12", "1,4-methanonaphthalene"),                          #:19479
+    ("c1ccc2c3c4ccccc4c(c2c1)CC3", "9,10-ethanoanthracene"),                      #
+    ("c1ccc2c3ccc(o3)c2c1", "1,4-epoxynaphthalene"),                              #
+    ("c1c2cc3cc4c5ccc(o5)c4cc3c1C2", "5,8-epoxy-1,3-methanoanthracene"),          #
+    ("C1=C2CC(=C1)c1cc3c4ccc(c3cc12)CC4", "1,4-ethano-5,8-methanoanthracene"),    #
+    ("C1=C2CC(=C1)c1c2c2ccc1o2", "1,4-epoxy-5,8-methanonaphthalene"),             #
+    ("c1ccc2c(c1)C1CCN2c2ccccc21", "9H-9,10-ethanoacridine"),                     #
+    ("C1=CC2CCC1c1cc3ccccc3cc12", "1,4-dihydro-1,4-ethanoanthracene"),            #
+    ("c1ccc2c3ccc(c2c1)CC3", "1,4-ethanonaphthalene"),                            #
+    ("c1ccc2c3cc(cc2c1)C3", "1,3-methanonaphthalene"),                            #
+    ("C1=C2CC(=C1)c1ccccc12", "1,4-methanonaphthalene"),                          #
     ("c1cc2cc3ccc4cc5ccc6cc7ccc8cc9ccc%10cc1c1cc%10c9cc8c7cc6c5cc4c3cc21",
      "12,19:13,18-di(metheno)dinaphtho[2,3-a:2',3'-o]pentaphene"),               #
     ("c1cc2oc1-c1coc3occ-2c13", "2,3,9-trioxa-5,8-methanocyclopenta[cd]azulene"),  #

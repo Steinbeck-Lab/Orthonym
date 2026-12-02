@@ -4,8 +4,8 @@ of the pi bonds.
 
 the contributor guide core principle 4 "Determinism": a cation whose +1 sits on one of several nitrogen atoms is one species whatever
 SMILES draws it, and the name is built from the hydron site: "General rule for systematically naming cationic
-centers in parent hydrides" (the Blue Book),:41368: "A cation derived formally by adding one or more hydrons to
-any position of a neutral parent hydride... is named by replacing the final letter 'e' of the parent hydride name, if
+centers in parent hydrides" (the Blue Book),: "A cation derived formally by adding one or more hydrons to
+any position of a neutral parent hydride ... is named by replacing the final letter 'e' of the parent hydride name, if
 any, by the suffix 'ium'". RDKit builds every bond-order arrangement of a conjugated group (about x3 to x8 for each
 linked ring); no cap stops it and the C++ call holds the GIL, so a molecule above the bound never reaches it. A matching
 that cannot decide names the input as drawn; it never asks RDKit. The oracle for the forms above the bound is RDKit's
@@ -239,7 +239,7 @@ def test_a_carbene_ladder_has_no_second_form_on_either_side_of_the_bound(n):
 
 @pytest.mark.parametrize("n", [5, 6, 9])
 def test_n_azide_ladder_above_the_bound_has_no_form(n):
-    # the +1 of an azido group does not move (``charge_shift.azide_atoms``,: the matching above the bound
+    # the +1 of an azido group does not move (``charge_shift.azide_atoms``): the matching above the bound
     # still builds its candidates and builds no supplier, and the filter takes none of them
     smiles = n_azide_ladder(n)
     assert pi_atoms(Chem.MolFromSmiles(smiles)) > BOUND
@@ -273,10 +273,10 @@ def test_rows_at_or_below_the_bound_still_use_rdkit():
 @pytest.mark.parametrize("row", rows("n_azides.tsv"), ids=lambda r: r["id"])
 def test_n_azide_has_no_form_and_is_named_as_drawn(row):
     # The +1 of an azido group does not move (``charge_shift.azide_atoms``): the input is named as it is drawn, with the
-    # prefix 'azido' "AZIDES", the Blue Book). It used to get a second form, 'C[N+](C)=NN=[N-]' (the +1 on
+    # prefix 'azido' ("AZIDES", the Blue Book). It used to get a second form, 'C[N+](C)=NN=[N-]' (the +1 on
     # the amine nitrogen), and the pin_verified name of THAT drawing, '4,4-dimethyltetraaz-1,3-dien-4-ium-1-ide', which a
     # fresh OPSIN call reads to other atoms than the azide's (tests/unit/rules/test_n_azides.py). The name is the
-    # preferred N-azido amine name, ``rules/n_hetero_amines.py``), at both tiers. ASSUMED, not verified
+    # preferred N-azido amine name (``rules/n_hetero_amines.py``), at both tiers. ASSUMED, not verified
     # against the book: it prints no N-azido amine (the ``basis`` column of the fixture says so); the assertion
     # of the form (none) and of the 'azido' reading is the one this test is about.
     jar_or_skip()

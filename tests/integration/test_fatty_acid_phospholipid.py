@@ -24,10 +24,10 @@ from orthonym.perception.functional_groups import detect_functional_groups
 class TestFattyAcidLookups:
     """Fatty acid retained names in acylate and acyloxy tables.
 
-    NOTE : these assert a SPELLING conversion, stem -> acyl word,
+    NOTE: these assert a SPELLING conversion, stem -> acyl word,
     and are NOT an endorsement of the trivial name as a PIN.
     (the Blue Book) retains these "for general nomenclature with
-    functionalization... the formation of esters leads to names such as methyl
+    functionalization ... the formation of esters leads to names such as methyl
     butyrate", so the conversion itself is legitimate general nomenclature.
     The PIN decision belongs at the STEM PRODUCER, not here: no PIN-path
     producer hands 'palmitic' to this table any more. See
@@ -96,21 +96,21 @@ class TestFattyAcidEsterNaming:
     use trivial acid names" -- and so codified a non-PIN emission as the spec.
     Corrected by.
 
-     "Retained names as preferred IUPAC names" (the Blue Book)
+    "Retained names as preferred IUPAC names" (the Blue Book)
     -- "Only the following five carboxylic acids retained names and are also
     preferred IUPAC names": formic, oxalic, acetic, benzoic, oxamic. No fatty
     acid is among them.
 
-     "Systematic names" (heading:29858, rule:29860) -- "Except for
-    formic acid, acetic acid, oxalic acid (see, and oxamic acid
-    (see, systematically formed names are preferred IUPAC names;
+    "Systematic names" (heading, rule) -- "Except for
+    formic acid, acetic acid, oxalic acid, and oxamic acid
+    , systematically formed names are preferred IUPAC names;
     the names given in are retained names for use in general
     nomenclature."
 
-    The book prints the marker on the systematic side::29787 "palmitic acid
-    hexadecanoic acid (PIN)",:29791 "stearic acid octadecanoic acid (PIN)".
+    The book prints the marker on the systematic side: "palmitic acid
+    hexadecanoic acid (PIN)", "stearic acid octadecanoic acid (PIN)".
 
-     (:31659) -- "All preferred IUPAC names for esters are named by
+    -- "All preferred IUPAC names for esters are named by
     functional class nomenclature" -- takes the acyl word from the PIN acid,
     which is why it prints "ethyl methyl butanedioate (PIN)" and not
     "succinate" even though succinic acid is a retained name.

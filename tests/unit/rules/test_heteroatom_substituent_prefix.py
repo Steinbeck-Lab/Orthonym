@@ -8,8 +8,8 @@ substituted amine, so the fragment fell to `parent_to_prefix` string-surgery whi
 this test pins the general-engine (best-effort) path to the same composer.
 
 Targets verified by OPSIN round-trip:
-  CNCC1=CC=CO1 -> 1-(furan-2-yl)-N-methylmethanamine (amine suffix since SL-M1)
-  OC(=O)c1ccc(CCN(CC)CC)cc1 ->...[2-(diethylamino)ethyl]... (benzenecarboxylic-acid form ok)
+  CNCC1=CC=CO1               -> 1-(furan-2-yl)-N-methylmethanamine (amine suffix since SL-M1)
+  OC(=O)c1ccc(CCN(CC)CC)cc1  -> ...[2-(diethylamino)ethyl]... (benzenecarboxylic-acid form ok)
 """
 from orthonym import Orthonym
 from orthonym.cli import _emit_tier_flags
@@ -38,9 +38,9 @@ def test_diethylaminoethyl_prefix_is_composed():
 def test_methylaminomethyl_furan_no_longer_abstains():
     # SL-M1 (2026-10-16): the amine parent count now sees the nitrogen, so the best-effort tier
     # gives the amine-suffix name instead of the composed `(methylamino)methyl` prefix form. The
-    # amine is the principal characteristic group "SENIORITY ORDER FOR CLASSES", the Blue Book "19 Amines"; no
+    # amine is the principal characteristic group ("SENIORITY ORDER FOR CLASSES", the Blue Book "19 Amines"; no
     # senior group here) and the parent is the methanamine chain, `1-` kept because the N still
-    # carries an H (cf. `1-hydrazinylmethanamine (PIN)`:38535). The composed-prefix path stays
+    # carries an H (cf. `1-hydrazinylmethanamine (PIN)`). The composed-prefix path stays
     # pinned by test_diethylaminoethyl_prefix_is_composed.
     nm = _best_effort_name("CNCC1=CC=CO1")
     assert nm is not None, "should emit a name, not abstain"

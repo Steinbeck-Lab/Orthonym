@@ -1,10 +1,10 @@
 """The acyl prefix of a carboxylic acid whose =O is replaced by =S, =Se or =Te: 'ethanethioyl'.
 
- Acyl groups derived from carboxylic acids modified by functional replacement,
+Acyl groups derived from carboxylic acids modified by functional replacement
 (the Blue Book): "Names of acyl groups derived from carboxylic acids modified by functional
-replacement are all denoted by the ending 'oyl'"; (:30626): "the suffix 'carbothioic acid' is
-changed to 'carbothioyl'": 'propanethioyl (preferred prefix)' (:30620), 'sulfanyl(sulfanylidene)ethanethioyl
-(preferred prefix)' (:30604), '4-(ethanethioyl)benzoic acid (PIN)' (:30246). The acid of an acyl group
+replacement are all denoted by the ending 'oyl'";: "the suffix 'carbothioic acid' is
+changed to 'carbothioyl'": 'propanethioyl (preferred prefix)', 'sulfanyl(sulfanylidene)ethanethioyl
+(preferred prefix)', '4-(ethanethioyl)benzoic acid (PIN)'. The acid of an acyl group
 R-C(=X)- (-OH added) is the X-acid 'R...thioic O-acid'.
 """
 import re

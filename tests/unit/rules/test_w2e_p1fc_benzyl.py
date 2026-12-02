@@ -1,4 +1,4 @@
-"""W2E-P1FC Task 3 — (BB 16270): unsubstituted -CH2-C6H5 is the
+"""W2E-P1FC Task 3 — (the Blue Book): unsubstituted -CH2-C6H5 is the
 preferred prefix 'benzyl', not 'phenylmethyl'.
 "The traditional prefixes benzyl, benzylidene, benzylidyne are retained
 preferred prefixes" — 2-benzylpyridine (PIN), not 2-(phenylmethyl)pyridine.
@@ -21,7 +21,7 @@ class TestP2961Benzyl:
         # different types of free valencies" (the Blue Book): the =CH- methine
         # double-bonds cyclohexane and single-bonds benzene, and the Blue Book names it
         # '(cyclohexylidenemethyl)benzene (PIN) [not (phenylmethylidene)cyclohexane;
-        # benzene is senior to cyclohexane (see ]' (:6390-6392). Benzene is the
+        # benzene is senior to cyclohexane ]'. Benzene is the
         # parent, so the retained 'benzylidene' is not cited here. (W2E-D2 once
         # asserted 'benzylidenecyclohexane': the senior ring was not allowed to be the
         # parent because its ring-ylidene prefix had no producer; see

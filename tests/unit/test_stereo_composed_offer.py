@@ -7,8 +7,8 @@ input composed on it in OPSIN's numbering, when OPSIN reads the composed name ba
 The expected names below are the composed names the engine gives; what is checked independently of the engine is
 the read-back (``assert_full_rt``: a fresh OPSIN call, the full key, the radical graph) and the label. The Blue
 Book has no PIN for these molecules and the composed name is not one: NAMING OF STEREOISOMERS
-(the Blue Book), sentence:44643, "In preferred IUPAC names, stereodescriptors are placed immediately at the
-front of the part of the name to which they relate... They are preceded by a numerical or letter locant to describe
+(the Blue Book), sentence, "In preferred IUPAC names, stereodescriptors are placed immediately at the
+front of the part of the name to which they relate ... They are preceded by a numerical or letter locant to describe
 the position of the stereogenic unit". The composed name cites every descriptor at the front of the complete name, so
 a substituent's descriptor can repeat a locant of the parent. A repeated locant does not give the position of a
 stereogenic unit: ``(3S,3R,...)`` is read to the input and ``(3R,3S,...)`` to a diastereomer, so such a name is
@@ -46,7 +46,7 @@ _SULFOOXY_NAME = (
     "1,4-bis{bis[4,5,6-tris(sulfooxy)cyclohex-2-en-1-yl]amino}benzene")
 # PubChem CID140605103: two stereo units, two locants, no repeat
 _AZANIDE = "C1CC[C@H]([C@@H](C1)NC2=NC3=C(S2)C=C(C=C3)CN4C5=CC=CC=C5N=C4[NH-])O"
-# the two centres are in the cyclohexyl prefix: their block stands at its front, the Blue Book, "When
+# the two centres are in the cyclohexyl prefix: their block stands at its front (the Blue Book, "When
 # they relate to substituent groups, they are cited at the front of the corresponding prefix"); was
 # '(1R,2R)-[1-(...)...]azanide', where the parent azanide has no locant 1 or 2 (independent check: the old block is
 # impossible on the parent; OPSIN reads the new name back to the full key)

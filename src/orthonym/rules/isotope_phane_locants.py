@@ -1,20 +1,20 @@
 """The locants of an isotope descriptor that cite an atom of a phane amplificant are composite locants.
 
- Numbering, Numbering of phane parent hydrides, (the Blue Book): "locants for
+Numbering, Numbering of phane parent hydrides, (the Blue Book): "locants for
 amplificant atoms are constructed by citing the actual locants of the amplificant as superscripts to the locant
 of the superatom that represents the amplificant in the simplified skeleton" (``1^4``: atom 4 of the amplificant
-at superatom 1). (:15115): "The seniority of a composite locant is determined first on the basis of its
-primary locants,... and, if these locants are identical, on the basis of the complete composite locant itself".
- Letter and/or numeral locants (:44208): "Specific positions of nuclides must be indicated in the isotopic
+at superatom 1).: "The seniority of a composite locant is determined first on the basis of its
+primary locants, ... and, if these locants are identical, on the basis of the complete composite locant itself".
+Letter and/or numeral locants: "Specific positions of nuclides must be indicated in the isotopic
 descriptor by appropriate locants".
 
-The placement search of ``rules.isotopes`` writes every locant as an integer (1... the number of heavy atoms) and lets
+The placement search of ``rules.isotopes`` writes every locant as an integer (1 ... the number of heavy atoms) and lets
 OPSIN say which one reads back as the labelled atom. OPSIN reads ``14`` as ``1^4`` in a phane name, so the integer
 spelling reads back, but only where no node of the simplified skeleton has that number: in a skeleton of 12 or more
 nodes ``12`` and ``13`` are nodes, the search never reaches ``1^2`` and ``1^3``, and the lowest composite locant
- is skipped. So the search is offered the composite locants of the amplificants of the skeleton name
+is skipped. So the search is offered the composite locants of the amplificants of the skeleton name
 (:func:`composite_tokens`, the superatom locants of its amplification blocks, ``1,7(1),3,5(1,4)-tetrabenzena``,
-,, with the amplificant locants 1... n), before the integers, in the order of: the
+with the amplificant locants 1 ... n), before the integers, in the order of the
 strategies that cite one locant, or one locant per distinct position, take them (``_find_best_placement``,
 ``_decorate_distinct_multi_locant``), and every candidate is read back like any other.
 
@@ -36,7 +36,7 @@ from rdkit import Chem
 from ..data.locant_text import render_locants
 
 #: ``1,7(1)`` and ``3,5(1,4)`` of ``1,7(1),3,5(1,4)-tetrabenzenaheptaphane``: superatom locants and the attachment locants
-#: of their amplificant in parentheses,.
+#: of their amplificant in parentheses.
 _AMPLIFICATION_RE = re.compile(r"(?<![\w^'])(\d+(?:,\d+)*)\(\d+[a-z]?(?:,\d+[a-z]?)*\)")
 
 _NUCLIDE = r"\d+[A-Z][a-z]?\d*"
@@ -50,7 +50,7 @@ _FIRST_COLLISION = 11
 
 class CompositeLocant(int):
     """A composite locant of an atom of a phane amplificant (``1^4``) as the placement search carries it: an integer
-    that orders as (:15115) orders composite locants (the primary locant first, then the superscript, a
+    that orders as orders composite locants (the primary locant first, then the superscript, a
     letter after its number) and is written as the composite locant. It is above every integer locant of a molecule."""
 
     def __new__(cls, primary: int, number: int, letter: str = ""):
@@ -101,7 +101,7 @@ def _amplificant_shape(original: Chem.Mol) -> Tuple[int, bool]:
 
 def composite_tokens(skel: str, original: Chem.Mol) -> List[CompositeLocant]:
     """The composite locants of the atoms of the amplificants of the phane skeleton name ``skel``, in the
-    order of: for each superatom locant of its amplification blocks the amplificant locants 1... the atoms
+    order of for each superatom locant of its amplification blocks the amplificant locants 1 ... the atoms
     of the largest ring system of ``original``, with the lettered locants of a fusion atom when a ring system is
     fused. Empty for a name that is no phane name."""
     if "phan" not in skel:
@@ -115,7 +115,7 @@ def composite_tokens(skel: str, original: Chem.Mol) -> List[CompositeLocant]:
 
 
 def skeleton_node_count(name: str) -> Optional[int]:
-    """The number of nodes of the simplified skeleton of the phane name ``name``: ``tridecaphane`` 13), the
+    """The number of nodes of the simplified skeleton of the phane name ``name`` (``tridecaphane`` 13), the
     largest when the name has several; None when no skeleton word is found."""
     from .phane import _phane_node_multiplier
     spans = []
@@ -158,7 +158,7 @@ def _descriptor_locant_lists(name: str):
 
 
 def _seniority(locant: str) -> Optional[tuple]:
-    """: the primary locant first, then the superscript; None for a locant of another kind."""
+    """the primary locant first, then the superscript; None for a locant of another kind."""
     return (int(locant), 0, "") if locant.isdigit() else _composite_parts(locant)
 
 
@@ -186,7 +186,7 @@ def _sorted_in_seniority(name: str) -> str:
 
 def composite_locants(name: str, reads_back: Callable[[str], bool]) -> str:
     """``name`` with every integer locant of its isotope descriptors that cites an atom of an amplificant spelt as
-    a composite locant; ``reads_back(candidate)`` says whether OPSIN reads ``candidate`` as the labelled
+    a composite locant``reads_back(candidate)`` says whether OPSIN reads ``candidate`` as the labelled
     molecule. ``name`` itself when it has no amplification block, no such locant, or no spelling reads back."""
     if "phan" not in name:
         return name

@@ -1,9 +1,9 @@
 """Ions and radicals of homogeneous parent-hydride chains (ChEBI C1, 2026-11-19).
 
- "Ionic centers in the same parent structure" (the Blue Book) cites the ionic suffixes in the order
-'ium', 'ylium', 'ide', 'uide'; "Radical ions derived from parent hydrides" (:43430) cites the radical suffixes
-after them ('ethan-2-id-1-yl', 'boranuidyl', 'methyliumyl'). Two 'ylium' suffixes are 'bis(ylium)',
-:7114). Every name is carbon-free, so it ships at the best-effort tier as systematic_verified and the PIN tier
+"Ionic centers in the same parent structure" (the Blue Book) cites the ionic suffixes in the order
+'ium', 'ylium', 'ide', 'uide'; "Radical ions derived from parent hydrides" cites the radical suffixes
+after them ('ethan-2-id-1-yl', 'boranuidyl', 'methyliumyl'). Two 'ylium' suffixes are 'bis(ylium)' (
+). Every name is carbon-free, so it ships at the best-effort tier as systematic_verified and the PIN tier
 declines it."""
 import pytest
 from rdkit import Chem
@@ -22,17 +22,17 @@ CASES = [
     ("[S][S-]", "disulfan-2-id-1-yl"),
     ("[NH-][NH-]", "hydrazine-1,2-diide"),
     ("[H][N-][N-2]", "hydrazine-1,1,2-triide"),
-    ("[N-]=N", "diazenide"),             # (b): one centre on two atoms, no locant
+    ("[N-]=N", "diazenide"),             # one centre on two atoms, no locant
     ("[H][N+2]", "azanebis(ylium)"),
     ("[H][B-2]", "boranediide"),
     ("[H][Al+]([H])[H]", "alumaniumyl"),
     ("[H][F+]", "fluoraniumyl"),
     ("[H][O+2]([H])([H])[H]", "oxidanediium"),
     ("[H][Si+]([H])[Si]([H])([H])[H]", "disilanylium"),
-    ("[S-]S[SH2-]", "trisulfan-3-id-1-uide"),   #: anions first, then 'uide'
-    ("[SH2+]S[S+]", "trisulfan-3-ium-1-ylium"),  #: cations first, then 'ylium'
+    ("[S-]S[SH2-]", "trisulfan-3-id-1-uide"),   # anions first, then 'uide'
+    ("[SH2+]S[S+]", "trisulfan-3-ium-1-ylium"),  # cations first, then 'ylium'
     ("[SiH2+2]", "silanebis(ylium)"),            # 'ane' is cut only before one 'yl' or 'ylium'
-    ("[OH+]", "oxidanylium"),                    #: lone pairs, no radical
+    ("[OH+]", "oxidanylium"),                    # lone pairs, no radical
     ("[H][S]([H])[H]", "λ4-sulfanyl"),
     ("[H][Bi-]([H])[H]", "bismuthanuidyl"),      # bismuth: PARENT_HYDRIDE_IONS (data/metal_scope.py, 2026-11-19)
     ("[H][Bi+]([H])([H])[H]", "bismuthanium"),

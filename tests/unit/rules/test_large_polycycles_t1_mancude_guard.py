@@ -122,9 +122,9 @@ def test_pendant_aromatic_ring_on_a_cage_is_not_the_cage(monkeypatch):
 
 @pytest.mark.unit
 @pytest.mark.parametrize("label,expected", [
-    ("B04_14methanonaphthalene_ctrl", "1,4-methanonaphthalene"),          # BB:19479 "(PIN)"
+    ("B04_14methanonaphthalene_ctrl", "1,4-methanonaphthalene"),          # the Blue Book "(PIN)"
     ("B03_1458dimethanonaphthalene_ctrl", "1,4:5,8-dimethanonaphthalene"),
-    ("A01_adamantane_ctrl", "adamantane"),                                 # BB:9885
+    ("A01_adamantane_ctrl", "adamantane"),                                 # the Blue Book
 ])
 def test_negative_controls_keep_their_pin(label, expected):
     r = pin(L[label])

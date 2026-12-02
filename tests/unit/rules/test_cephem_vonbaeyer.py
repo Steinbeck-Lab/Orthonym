@@ -19,7 +19,7 @@ explicitly reverses that segment); ``_legacy_bicyclo_numbering`` does not.
 
 For most existing molecules this invisible bug never surfaces: either the
 enumerate-based candidate already wins the numbering tie-break on an earlier
- tier (heteroatoms / principal-group suffix / ene), or the secondary
+tier (heteroatoms / principal-group suffix / ene), or the secondary
 bridge carries no distinguishing substituent so which specific atom gets
 locant N vs N+1 does not change the emitted name. The ceph-3-em core is the
 first case on record where (a) legacy ties the correct candidate on
@@ -89,7 +89,7 @@ def test_cephem_acid_core_is_not_seven_oxo():
 # --------------------------------------------------------------------------
 
 VONBAEYER_REGRESSION = [
-    ("C1CC2CCC1C2", "bicyclo[2.2.1]heptane"),  # R11 (2026-09-25, pre-existing-failures plan, Task 5)::9881, only adamantane/cubane are retained; "bicyclo[2.2.1]heptane (PIN)":2038
+    ("C1CC2CCC1C2", "bicyclo[2.2.1]heptane"),  # R11 (2026-09-25, pre-existing-failures plan, Task 5): only adamantane/cubane are retained; "bicyclo[2.2.1]heptane (PIN)"
     ("O=C1CC2CCC1C2", "bicyclo[2.2.1]heptan-2-one"),
     ("C1CC2CCCC1CC2", "bicyclo[3.2.2]nonane"),
     ("C1=CC2CC1CC2", "bicyclo[2.2.1]hept-2-ene"),

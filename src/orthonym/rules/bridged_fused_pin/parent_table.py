@@ -2,15 +2,15 @@
 parent tables do not number: name -> (the Blue Book line, OPSIN input name, OPSIN SMILES,
 OPSIN locants in SMILES atom order).
 
- (the Blue Book): fused mancude systems "that have no accepted retained or
+(the Blue Book): fused mancude systems "that have no accepted retained or
 systematic name described in sections and are named by prefixing to the name
 of a component ring or ring system (the parent component) designations of the other
 component(s)". Each name below is printed in the book as a PIN, or as the fused ring system
 of a PIN (the line cited holds it): retained and systematic names of /
 (Tables 2.7, 2.8, 2.9, the series, the heteranthrenes and pheno...ines), the
- benzo names, and the fused ring systems of the PIN-marked fusion names (a name
+benzo names, and the fused ring systems of the PIN-marked fusion names (a name
 printed only inside a larger PIN, as 'naphtho[2,3-c][1]benzazocine' in
-'1,4-methano-10,13-pentanonaphtho[2,3-c][1]benzazocine (PIN)':19904, or with a suffix or a
+'1,4-methano-10,13-pentanonaphtho[2,3-c][1]benzazocine (PIN)', or with a suffix or a
 lambda-convention locant, cites that line). A name is used only for the element-aware
 skeleton OPSIN 2.9.0 builds from it; the structure and the numbering are OPSIN's own
 (``<name> -o extendedsmi``, its ``$_AV`` locants), as for the catalogue maps of
@@ -18,18 +18,18 @@ skeleton OPSIN 2.9.0 builds from it; the structure and the numbering are OPSIN's
 every entry back with OPSIN.
 
 Fourteen entries rest on the isomer notes of Table 2.8, not on a line that marks the isomer
-itself as a PIN::11523 "1,7-isomer shown; the PIN is 1,7-phenanthroline; other isomers are:
-1,8-; 1,9-; 1,10-; 2,7-; 2,8-; 2,9-; 3,7-; 3,8-; 4,7-" and:11563 "(1,5-isomer shown; the PIN
+itself as a PIN: "1,7-isomer shown; the PIN is 1,7-phenanthroline; other isomers are:
+1,8-; 1,9-; 1,10-; 2,7-; 2,8-; 2,9-; 3,7-; 3,8-; 4,7-" and "(1,5-isomer shown; the PIN
 is 1,5-naphthyridine; other isomers are 1,6-; 1,7-; 1,8-; 2,6-; 2,7-)". They are read as the
- (:11505) retained name, "used for parent components", with the isomer's locants (of
-the fourteen, only 2,6-naphthyridine is also printed in a PIN,:42288).
+retained name, "used for parent components", with the isomer's locants (of
+the fourteen, only 2,6-naphthyridine is also printed in a PIN).
 
-Kept out: systems with an interior atom,:12658: interior atoms take the
+Kept out: systems with an interior atom (: interior atoms take the
 locant of the nearest peripheral atom with a superscript, a numbering OPSIN 2.9.0 does
 not give), names OPSIN 2.9.0 cannot read, skeletons the older tables already name, and a
 two-ring 'benzo[x]' fusion name of a heterocycle, whose PIN is the benzo name
-(:11815).:32546 marks both 'hexahydro-2-benzothiophene-1,3-dione (PIN)' and
-'hexahydrobenzo[c]thiophene-1,3-dione (PIN)';:32553 marks only
+. marks both 'hexahydro-2-benzothiophene-1,3-dione (PIN)' and
+'hexahydrobenzo[c]thiophene-1,3-dione (PIN)'; marks only
 '3-sulfanylidene-2-benzothiophen-1-one (PIN)'; the table keeps '2-benzothiophene'.
 """
 from typing import Dict, Tuple

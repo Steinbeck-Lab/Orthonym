@@ -15,7 +15,7 @@ those 8 assertions had been RED since the ring-N producer was corrected. The
 italic 'N' is for a nitrogen that receives NO numeral; a ring nitrogen inside the
 ring numbering takes its numeral. (`the Blue Book`): italic
 letter locants "are used to designate substitution on nitrogen atoms that are not
-amide linkages for which numerical locants are used." Per-name citations are on
+amide linkages for which numerical locants are used."  Per-name citations are on
 each row. Two committed gold PIN-oracle rows (`benchmarks/the gold set/gold_pins.json`,
 `bluebook_ref: `, `category: target`) independently assert the same thing and
 were curated without this code path: `1,1-dimethylpiperidin-1-ium` ("both methyls

@@ -2,7 +2,7 @@
 
 - A substituent prefix that opens with a primed locant set, '(9,9'-spirobi[fluoren]-4-yl)', had no slot in front of
   the set (``rules.isotope_scopes._candidate_offsets``): a label on the primed component is cited there, as for a
-  parent, the Blue Book), '[(2'-2H)-9,9'-spirobi[fluoren]-4-yl]'.
+  parent (the Blue Book), '[(2'-2H)-9,9'-spirobi[fluoren]-4-yl]'.
 - The decorator is given a second skeleton when the first takes no descriptor (``rules.isotope_alternative``): a
   hydrocarbon-series member OPSIN draws in the other Kekule set ('tetraphenylen-2-yl') and a senior mononuclear hub
   whose like substituents the labels make unlike ('bis[...]di(phenyl)silane') give their place to the next producer.
@@ -46,7 +46,7 @@ def test_the_labelled_molecule_is_named(smiles, expected):
 
 
 def test_the_nuclide_of_higher_mass_number_takes_the_lower_parent_locant():
-    """ (the Blue Book): "The preferred IUPAC name is based on the senior parent structure that has the
+    """(the Blue Book): "The preferred IUPAC name is based on the senior parent structure that has the
     lowest locant(s) for nuclides of higher mass number", '4-[2-13C]ethyl-2-(2-[2-14C]ethylpentyl)heptan-1-ol (PIN)
     [not 4-[2-14C]ethyl-2-(2-[2-13C]ethylpentyl)heptan-1-ol]'. The two readings of the symmetric skeleton cite the
     same locants inside their descriptors; the one with 14C in the prefix at 2 wins (``isotope_scopes._reading_key``)."""

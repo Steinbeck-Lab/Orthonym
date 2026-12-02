@@ -1,9 +1,9 @@
 """Labels that make the identical units of a multiplicative name unlike (program 22, 2026-11-10).
 
- (the Blue Book): "Isotopically modified atoms or groups that are not identically modified in equivalent
+(the Blue Book): "Isotopically modified atoms or groups that are not identically modified in equivalent
 positions are expressed separately." No spelling of '4,4'-(propane-2,2-diyl)diphenol' carries a label on one phenol
 only, so the labelled molecule got no name. The isotope decorator's second skeleton (``rules.isotope_alternative``)
-now withholds the multiplicative producer, and the next producer names the units apart. (:21477) makes
+now withholds the multiplicative producer, and the next producer names the units apart. makes
 the unit with the modified atoms the senior parent, which the spliced descriptor does not decide, so the name is
 ``systematic_verified``, never a PIN.
 """

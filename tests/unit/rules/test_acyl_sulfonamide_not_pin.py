@@ -1,8 +1,8 @@
 """An N-carboacyl sulfonamide named with the 'sulfonamide' suffix is not the PIN.
 
- 'Secondary and tertiary amides' (the Blue Book): amides "(R-CO)2NH, (R-SO2)2NH, etc.... are named as
-N-acyl derivatives of the senior primary amide" ('N-acetylbenzamide (PIN)',:33111); amides rank "in the order of the
-corresponding acids",:18184), carboxylic before sulfonic (:18172), so the carboxamide is the parent.
+'Secondary and tertiary amides' (the Blue Book): amides "(R-CO)2NH, (R-SO2)2NH, etc. ... are named as
+N-acyl derivatives of the senior primary amide" ('N-acetylbenzamide (PIN)'); amides rank "in the order of the
+corresponding acids", carboxylic before sulfonic, so the carboxamide is the parent.
 Rule-derived: the book prints no acyl sulfonamide. Sulfonylureas and sulfonyl carbamates (carbonic acid, class 7b)
 keep their names (rules.pin_vocabulary.acyl_sulfonamide_named_as_sulfonamide).
 """
@@ -31,7 +31,7 @@ def test_acyl_sulfonamide_is_not_labelled_pin(smiles):
     ("COC(=O)NS(=O)(=O)c1ccc(N)cc1", "methyl (4-aminobenzene-1-sulfonyl)carbamate"),
     ("CNS(=O)(=O)c1ccccc1", "N-methylbenzenesulfonamide"),
     ("CC(=O)Nc1ccc(S(N)(=O)=O)cc1", "N-(4-sulfamoylphenyl)acetamide"),
-    # the acyl sulfonamide as a prefix under a senior group keeps its preferred prefix,:33019)
+    # the acyl sulfonamide as a prefix under a senior group keeps its preferred prefix
     ("CS(=O)(=O)NC(=O)CC(=O)OC", "methyl 3-(methanesulfonamido)-3-oxopropanoate"),
 ])
 def test_other_sulfonamides_keep_the_pin(smiles, name):

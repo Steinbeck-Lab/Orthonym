@@ -194,7 +194,7 @@ class TestCandidateLocantsMixedTuple:
     """ #40: _candidate_locants must not TypeError on mixed int/tuple
     fusion locants (Tier-5 non-crash). Naphthalene ring_info carries int
     locants (1-8) and (int,str) fusion tuples ((4,'a'),(8,'a')); the raw
-    fast-path fed sorted a mixed list -> '<' not supported tuple vs int."""
+    fast-path fed sorted() a mixed list -> '<' not supported tuple vs int."""
 
     def test_mixed_int_tuple_locants_no_typeerror(self):
         from orthonym.rules.p44_scorer import _candidate_locants, ParentCandidate
@@ -230,7 +230,7 @@ class TestCandidateLocantsMixedStrInt:
     ``ring_info['iupac_locants']`` DIRECTLY (``pos = iupac``), bypassing
     `_build_ring_pos`'s legacy-string filter (`parent_selection.py:172`,
     ``isinstance(locant, (int, tuple))``) that would otherwise drop a bare
-    string locant like ``'3a'`` before it ever reaches `sorted`. Because
+    string locant like ``'3a'`` before it ever reaches `sorted()`. Because
     the pre-existing homogenisation guard only tests
     ``any(isinstance(v, tuple) for v in locs)``, a str-and-int mix with NO
     tuple present at all skips that guard entirely and reaches plain
@@ -252,7 +252,7 @@ class TestCandidateLocantsMixedStrInt:
         out = _candidate_locants(mol, cand, [3, 4, 5, 9], ring_info=ring_info)
         # Must not raise, and must be a DETERMINISTIC total order: every
         # int-typed locant sorts before every (uncoerced) string locant,
-        # each bucket internally sorted the same way plain sorted always
+        # each bucket internally sorted the same way plain sorted() always
         # gave it (ints numerically, strings lexicographically).
         assert out == [4, 5, '4a', '8a']
 
@@ -268,14 +268,14 @@ class TestCandidateLocantsMixedStrInt:
 
     def test_homogeneous_int_list_byte_identical(self):
         """Guard: a plain-int list (the common case) sorts EXACTLY as
-        bare `sorted` always did -- the fix must not perturb it."""
+        bare `sorted()` always did -- the fix must not perturb it."""
         from orthonym.rules.p44_scorer import _locant_sort_key
         locs = [5, 1, 3, 2, 4]
         assert sorted(locs, key=_locant_sort_key) == sorted(locs) == [1, 2, 3, 4, 5]
 
     def test_homogeneous_tuple_list_byte_identical(self):
         """Guard: a plain (int, str)-tuple list also sorts EXACTLY as
-        bare `sorted` always did."""
+        bare `sorted()` always did."""
         from orthonym.rules.p44_scorer import _locant_sort_key
         locs = [(4, 'a'), (4, ''), (8, 'a'), (5, '')]
         assert (sorted(locs, key=_locant_sort_key) == sorted(locs)

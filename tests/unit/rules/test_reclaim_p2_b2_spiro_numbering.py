@@ -23,17 +23,17 @@ abstain -> correct emission at zero precision cost.
 
 Governing rules (heading + sentence, per the project's citation convention):
 
-* ** "Numbering" item (a)** (``the Blue Book Blue Book``): *"when the
+* "Numbering" item (a)** (the Blue Book): *"when the
   numbering of a system is fixed, for example in purine, anthracene, and
   phenanthrene, this numbering must be used, both in PINs and in general
   nomenclature"*. Isoindole is a retained fused system with fixed numbering:
   C1 bonds C7a, C3 bonds C3a.
-* ** item (3)** (``the Blue Book Blue Book``): *"if there is
-  still a choice, low locants are selected considering all locants... as a
+* item (3)** (the Blue Book): *"if there is
+  still a choice, low locants are selected considering all locants ... as a
   set"* — the tie-break between the two mirror numberings once the fixed
   adjacency is respected.
-* ** "Monospiro ring systems with different ring components"**
-  (``the Blue Book Blue Book``): the spiro assembly of the two components.
+* "Monospiro ring systems with different ring components"**
+  (the Blue Book): the spiro assembly of the two components.
 
 0-wrong (Guard G4/G5): these rows abstain today, so every emission is net-new; a
 wrong numbering cannot ship because the SAME shipped gate re-evaluates the
@@ -78,7 +78,7 @@ def _declined_strict_name(smiles):
     """The name the strict path builds for ``smiles`` (the name the default tier
     used to return). The isoindolone rows cite their lactam C=O as
     an 'oxo' prefix on the spiro parent; that is not the PIN (the principal characteristic
-    group is a suffix,; 'spiro[4.5]decane-1,7-dione (PIN)', the Blue Book),
+    group is a suffix, 'spiro[4.5]decane-1,7-dione (PIN)', the Blue Book),
     so the default (PIN) tier declines it with NO_VERIFIED_PIN and the best-effort
     tier names it, read back exactly (``tests/support/default_tier.py``)."""
     from tests.support.default_tier import declined_pin_row
@@ -101,15 +101,15 @@ def _name_in_fresh_subprocess(smiles):
         capture_output=True, text=True, timeout=180,
     )
     assert proc.returncode == 0, proc.stderr[-2000:]
-    # The child prints repr of a str or None; parse it safely (no eval).
+    # The child prints repr() of a str or None; parse it safely (no eval).
     return ast.literal_eval(proc.stdout.strip())
 
 
 # ---------------------------------------------------------------------------
 # (a) Reclaim: benzo-substituted isoindole-spiro rows now full-round-trip.
-# Real census rows (same_atoms_diff_skeleton), each carrying a substituent
-# on a benzo-ring position (4/5/6) whose locant depends on the fixed
-# isoindole numbering the catalog swap used to corrupt.
+#     Real census rows (same_atoms_diff_skeleton), each carrying a substituent
+#     on a benzo-ring position (4/5/6) whose locant depends on the fixed
+#     isoindole numbering the catalog swap used to corrupt.
 # ---------------------------------------------------------------------------
 RECLAIM_ROWS = [
     # (cid, smiles) — expected name asserted only for the grounded case below.
@@ -137,10 +137,10 @@ def test_isoindole_spiro_reclaims_and_full_roundtrips(cid, smiles):
 # second defect). Byte-identity locks the fixed isoindole numbering (C1 bonds
 # C7a, C3 bonds C3a) with the spiro atom at the low locant 1: the gem-dimethyl
 # lands at 3 and the Cl at 7. The isoindoline component is cited as its mancude
-# parent with the hydro prefixes in front, the Blue Book;
+# parent with the hydro prefixes in front (the Blue Book;
 # '4'a,5',6',7',8',8'a-hexahydro-1'H-spiro[imidazolidine-4,2'-quinoxaline] (PIN)',
-#:17050); low locants go first to the spiro junction,:16761; the
-# set '2,9'' before '3,9'',,:10280). Was
+#); low locants go first to the spiro junction (the
+# set '2,9'' before '3,9''). Was
 # '4-chloro-1,1,2-trimethylspiro[2,3-dihydro-1H-isoindole-3,4'-piperidine]'.
 GROUNDED_SMILES = "CC1(C2=C(C(=CC=C2)Cl)C3(N1C)CCNCC3)C"
 GROUNDED_NAME = "7-chloro-2,3,3-trimethyl-2,3-dihydrospiro[isoindole-1,4'-piperidine]"
@@ -154,7 +154,7 @@ def test_grounded_numbering_byte_identity():
 
 # ---------------------------------------------------------------------------
 # (b) Determinism: the corrected numbering is atom-order-invariant. Name in a
-# fresh subprocess three times and require an identical name each time.
+#     fresh subprocess three times and require an identical name each time.
 # ---------------------------------------------------------------------------
 DETERMINISM_ROWS = [
     "C1CNCCC12C3=C(C=C(C=C3F)N4CCOCC4)C(=O)N2",             # 138613923
@@ -184,13 +184,13 @@ def test_numbering_is_deterministic_across_fresh_processes(smiles):
 
 # ---------------------------------------------------------------------------
 # (c) 0-wrong: rows that still carry an independent second defect (or a wholly
-# different mechanism) must ABSTAIN — never ship a wrong isomer/constitution.
-# * CID 143635820: core numbering is now correct, but the adamantan-2-yl
-# N-substituent cannot be built -> Guard G5 abstain.
-# * CID 11172275: a benzo[b]pyrazine-spiro. These 23 rows never touch the
-# B2 catalog path (match_fused_heterocycle_core returns None); they fail
-# on a systematic indicated-H/imine mechanism (B1 territory) — the B2 fix
-# does not and must not silently mis-name them.
+#     different mechanism) must ABSTAIN — never ship a wrong isomer/constitution.
+#       * CID 143635820: core numbering is now correct, but the adamantan-2-yl
+#         N-substituent cannot be built -> Guard G5 abstain.
+#       * CID 11172275: a benzo[b]pyrazine-spiro. These 23 rows never touch the
+#         B2 catalog path (match_fused_heterocycle_core returns None); they fail
+#         on a systematic indicated-H/imine mechanism (B1 territory) — the B2 fix
+#         does not and must not silently mis-name them.
 # ---------------------------------------------------------------------------
 ZERO_WRONG_ROWS = [
     ("143635820", "CC1(C2=C(C(=CC=C2)Cl)C3(N1C4C5CC6CC(C5)CC4C6)CCNCC3)C"),

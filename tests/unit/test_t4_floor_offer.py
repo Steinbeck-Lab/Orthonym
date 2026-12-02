@@ -154,7 +154,7 @@ class TestStereoOnlyFloorCompletenessL3_2a:
 class TestByteIdentityUnderPin:
     """ a phase L3-1 guard: best-effort ONLY -- structurally impossible to
     reach `name_t4_complete` from `_finish` under `--emit-tier pin` (the
-    default `Orthonym` constructor)."""
+    default `Orthonym()` constructor)."""
 
     def test_simple_alcohol_unchanged(self):
         nm = Orthonym()
@@ -172,7 +172,7 @@ class TestByteIdentityUnderPin:
         appended -- that is `_general_fallback_unverified`-gated), so
         best-effort can never alter the PIN-default output.
 
-         re-baseline: this row's input is stereo-UNDEFINED
+        re-baseline: this row's input is stereo-UNDEFINED
         (`CC(O)C(N)...`, no `@`), so the old expected `threonylcysteine` was
         itself a 0-wrong DEFECT -- that retained name implies L-stereo the input
         does not carry, and full-InChIKey RT-mismatches. The primary now emits

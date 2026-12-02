@@ -1,16 +1,16 @@
 """Slice S2c-1 targets, each a strict xfail until the task that makes it live lands.
 
-- Task S2c1.3 (h), the Blue Book;:12403 'pyrazino[2,3-d]pyridazine (PIN)
+- Task S2c1.3 (the Blue Book; 'pyrazino[2,3-d]pyridazine (PIN)
   (locants '1,2' of pyridazine preferred to locants '1,4' of pyrazine)'): the same molecule in
   every SMILES spelling, today 'pyridazino[4,5-b]pyrazine' for two of the four.
-- Task S2c1.4 (the catalogue's PIN spellings): (:11982) "The Hantzsch-Widman
+- Task S2c1.4 (the catalogue's PIN spellings): "The Hantzsch-Widman
   names 1,2-thiazole, 1,2-oxazole, 1,3- thiazole, and 1,3-oxazole, respectively, must be used;
-  the locants are enclosed in square brackets in the completed fusion name";
-  (:11815) "for preferred IUPAC names locants must be cited";:11628 "the PIN is
-  1H-pyrrolizine"; (:11903) no fusion name for a system with a retained name
-  ('3H-pyrrolizine', not '3H-pyrrolo[1,2-a]pyrrole'); (:6936) no hyphen between a
+  the locants are enclosed in square brackets in the completed fusion name"
+  "for preferred IUPAC names locants must be cited"; "the PIN is
+  1H-pyrrolizine"; no fusion name for a system with a retained name
+  ('3H-pyrrolizine', not '3H-pyrrolo[1,2-a]pyrrole'); no hyphen between a
   word and an opening bracket ('6-methyl[1,3]thiazolo[5,4-b]pyridine', as
-  'octahydro[1,4]dioxocino[2,3-c][1,6]dioxecine-2,5,9,12-tetrone (PIN)':32191).
+  'octahydro[1,4]dioxocino[2,3-c][1,6]dioxecine-2,5,9,12-tetrone (PIN)').
 - Task S2c1.6 (the two-component heterocyclic fusion names and benzo names of the bridged
   fused parents no table holds, numbered by OPSIN and cross-checked by the grid fusion
   numbering of Task S2c1.2): the real-data sample's sole-blocker rows of the S2c-1 class (the
@@ -93,7 +93,7 @@ SPELLING_TARGETS = [
                  '6-phenylimidazo[2,1-b][1,3]thiazole'),
     pytest.param('OCc1cn2ccsc2n1',
                  '(imidazo[2,1-b][1,3]thiazol-6-yl)methanol'),
-    # the 1H tautomer: lane L1a respelled the catalogue entry (Table 2.8,:11628 "the PIN is
+    # the 1H tautomer: lane L1a respelled the catalogue entry (Table 2.8, "the PIN is
     # 1H-pyrrolizine"), so these two rows hold from the start, beside the 3H tautomer below
     pytest.param('C1C=CN2C=CC=C12', '1H-pyrrolizine'),
     pytest.param('CC1=CCC2=CC=CN12', '3-methyl-1H-pyrrolizine'),

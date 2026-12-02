@@ -2,7 +2,7 @@
 
 The class: a cation drawn beside a NEUTRAL inorganic oxoacid, with no anion (a
 metal ion or an organic cation with carbonic, sulfuric, phosphoric or perchloric
-acid; net charge > 0). name used to deprotonate the acid before naming, so the
+acid; net charge > 0). name() used to deprotonate the acid before naming, so the
 salt name ('sodium hydrogen carbonate') was checked against the rewritten, balanced
 structure and shipped as verified although OPSIN reads it back as a different
 protonation state: [Na+].OC(=O)O has the full an InChIKey,
@@ -10,7 +10,7 @@ the name's parse C(O)([O-])=O.[Na+] has an InChIKey.
 
 The drawn species is a mixed adduct of the cation and the acid. "Mixed
 organic - inorganic adducts" (the Blue Book): "preferred IUPAC names cannot be
-assigned to mixed adducts... names are formed by citing the names of individual
+assigned to mixed adducts ... names are formed by citing the names of individual
 compounds, connected by long (em) dashes (—). The proportions of the components are
 indicated after the name by an arabic number(s) separated by a solidus enclosed in
 parentheses". So the PIN tier abstains and the best-effort tier gives the adduct

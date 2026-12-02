@@ -1,8 +1,8 @@
 """Fix round of the merged lane/l17 (item 12): the N-substituted sulfonamido and urea prefixes of an acyclic parent.
 
- (the Blue Book) 'Method (1) generates preferred IUPAC names': '(N-cyclopropylmethanesulfonamido)acetic acid'
-(:33029); (:33338) the urea prefixes are formed systematically: '2-[(methylcarbamoyl)amino]naphthalene-1-carboxylic
-acid (PIN)' (:33354). The PIN tier had no name for the N-substituted forms on a chain parent: the chain walk
+(the Blue Book) 'Method (1) generates preferred IUPAC names': '(N-cyclopropylmethanesulfonamido)acetic acid'
+; the urea prefixes are formed systematically: '2-[(methylcarbamoyl)amino]naphthalene-1-carboxylic
+acid (PIN)'. The PIN tier had no name for the N-substituted forms on a chain parent: the chain walk
 (``composer._check_for_acylamino``) spelled an -N(R')-SO2-R branch '(methylamino)' (the alkylamino fallback counts the carbon
 branches of the nitrogen and has no place for the sulfonyl), and the urea prefix of the functional-group loop dropped the group of
 the proximal nitrogen ('3-(carbamoylamino)propanoic acid' for the N-methyl urea); the gate suppressed both, as names of another
@@ -30,9 +30,9 @@ _ACYCLIC_PINS = [
 
 @pytest.mark.parametrize("smiles,name", _ACYCLIC_PINS)
 def test_the_n_substituted_sulfonamido_and_urea_prefixes_of_an_acyclic_parent(smiles, name):
-    """ (:32991) 'Method (1) generates preferred IUPAC names': '(N-cyclopropylmethanesulfonamido)acetic acid'
-    (:33029); (:33338) the urea prefixes are formed systematically: '2-[(methylcarbamoyl)amino]naphthalene-1-
-    carboxylic acid (PIN)' (:33354), the groups of both nitrogens cited on the amino prefix, 'carbamoyl(methyl)amino'. The
+    """() 'Method (1) generates preferred IUPAC names': '(N-cyclopropylmethanesulfonamido)acetic acid'
+    ; the urea prefixes are formed systematically: '2-[(methylcarbamoyl)amino]naphthalene-1-
+    carboxylic acid (PIN)', the groups of both nitrogens cited on the amino prefix, 'carbamoyl(methyl)amino'. The
     name that held no sulfonyl ('3-(methylamino)propanoic acid') and the one that dropped the methyl of the proximal
     nitrogen ('3-(carbamoylamino)propanoic acid') described another molecule and never shipped."""
     for tier in ("pin", "best-effort"):

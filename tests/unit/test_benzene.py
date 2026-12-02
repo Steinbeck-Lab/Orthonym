@@ -67,23 +67,23 @@ class TestMonosubstitutedBenzene:
 class TestDisubstitutedBenzene:
     """Test disubstituted benzenes - all three isomers.
 
-    The xylenes are retained PINs with no substitution, the Blue Book, 'xylene
+    The xylenes are retained PINs with no substitution (the Blue Book, 'xylene
     (1,2-, 1,3-, and 1,4-isomers, PINs)'); the multiplied-prefix path of a disubstituted benzene
     is pinned on the diethylbenzenes."""
 
     @pytest.mark.unit
     def test_xylene_1_2(self):
-        """ortho-xylene is the retained PIN 1,2-xylene, the Blue Book)."""
+        """ortho-xylene is the retained PIN 1,2-xylene (the Blue Book)."""
         assert name_compound("Cc1ccccc1C") == "1,2-xylene"
 
     @pytest.mark.unit
     def test_xylene_1_3(self):
-        """meta-xylene is the retained PIN 1,3-xylene, the Blue Book)."""
+        """meta-xylene is the retained PIN 1,3-xylene (the Blue Book)."""
         assert name_compound("Cc1cccc(C)c1") == "1,3-xylene"
 
     @pytest.mark.unit
     def test_xylene_1_4(self):
-        """para-xylene is the retained PIN 1,4-xylene, the Blue Book)."""
+        """para-xylene is the retained PIN 1,4-xylene (the Blue Book)."""
         assert name_compound("Cc1ccc(C)cc1") == "1,4-xylene"
 
     @pytest.mark.unit

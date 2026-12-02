@@ -20,7 +20,7 @@ KEY_TWINS = [
     ("[CH2]C=CC", "C=C[CH]C"),                      # but-2-en-1-yl vs but-3-en-2-yl
     ("C=C", "[CH2][CH2]"),                          # closed-shell input, radical parse
     # p-block metal radicals (fix a performance pass): names them ('stannyl'
-    # the Blue Book, 'plumbyl':38069, 'alumanyl':15900), and the key
+    # the Blue Book, 'plumbyl', 'alumanyl'), and the key
     # cannot place the radical on the right metal atom.
     ("[SnH2][SnH2][SnH3]", "[SnH3][SnH][SnH3]"),    # tristannan-1-yl vs -2-yl
     ("[SnH3][Sn][SnH3]", "[SnH2]=[SnH][SnH3]"),     # tristannane-2,2-diyl vs tristannene

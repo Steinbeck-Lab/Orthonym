@@ -238,8 +238,8 @@ def test_a_junior_naming_that_ran_out_of_a_hang_budget_adds_nothing_to_the_seed(
 #: spelling failure, so the offer names them again with a junior parent (1 and 2 junior namings). 2026-10-26 (PINB
 #: lane): the sulfolane row is the 2-oxo one: 'CCN(CC)CCCC(C)NC1CCS(=O)(=O)C1' (3-{[5-(diethylamino)pentan-2-yl]amino}-
 #: 1,1-dioxothiolane) is named '3-{[5-(diethylamino)pentan-2-yl]amino}-1λ6-thiolane-1,1-dione' by the ring heterone
-#: producer now, the Blue Book: the ring -SO2- is the suffix 'dione' of the lambda heterocycle, senior to
-#: the amine of,:18158), a name with no spelling failure, so the offer has no junior naming to make; the
+#: producer now (the Blue Book: the ring -SO2- is the suffix 'dione' of the lambda heterocycle, senior to
+#: the amine of), a name with no spelling failure, so the offer has no junior naming to make; the
 #: ring ketone keeps the '1,1-dioxo' prefix (a ketone beside the heterone is not a case of it) and the row reaches the
 #: junior namings (1 and 2) as the replaced row did
 OFFERED_ROWS = ["CN(C)CCCNC(=O)OCC1(CCCCC1)COC(=O)NC2CCCCC2", "CCN(CC)CCCC(C)NC1CCS(=O)(=O)C1=O"]
@@ -305,7 +305,7 @@ def test_a_hit_of_the_acid_fragment_memo_charges_no_hang_budget(monkeypatch):
         for _ in range(5):
             lipids._name_fragment("O=C(O)CCC(=O)O")                  # five hits
         assert (10_000 - fn._fragment_guard.perf_budget, 100 - fn._fragment_guard.analysis_budget,
-                100 - fn._fragment_guard.work_budget) == spent       #... charge nothing
+                100 - fn._fragment_guard.work_budget) == spent       # ... charge nothing
     finally:
         fn._fragment_guard.perf_budget = fn._fragment_guard.analysis_budget = fn._fragment_guard.work_budget = None
         pv.clear_provenance()

@@ -1,13 +1,13 @@
 """A 'cycloalkane' parent is built only for a WHOLE monocyclic ring system.
 
- "Saturated monocyclic hydrocarbons" (the Blue Book): "The names of
+"Saturated monocyclic hydrocarbons" (the Blue Book): "The names of
 saturated monocyclic hydrocarbons are formed by attaching the nondetachable prefix
 'cyclo' to the name of the acyclic saturated unbranched hydrocarbon with the same
 number of carbon atoms." A ring that shares atoms with other rings is part of a
-polycyclic ring system, which is named as a whole von Baeyer, spiro,
- fusion; for ortho-fused systems the PIN is the hydro-fusion name,
+polycyclic ring system, which is named as a whole (von Baeyer, spiro,
+fusion; for ortho-fused systems the PIN is the hydro-fusion name
 "Fused ring systems and mancude ring assemblies composed of fused ring systems",
-:24221, "decahydronaphthalene (PIN) bicyclo[4.4.0]decane").
+, "decahydronaphthalene (PIN) bicyclo[4.4.0]decane").
 
 Before the fix, the general_acyclic catch-all took ONE ring of a fused polycycle as
 a 'cyclo' parent and named the other rings' atoms as open-chain substituents, so
@@ -47,7 +47,7 @@ def test_is_monocyclic_ring_system(smiles, size, expected):
 
 # Rows of the pre-existing-failures triage (TRIAGE.csv / TRIAGE_calls.csv) whose
 # gate-off PIN name was a monocycle + open chain. Each is a fused polycycle; the
-# best-effort tier names it RT-exact (a von Baeyer name, not the PIN:,
+# best-effort tier names it RT-exact (a von Baeyer name, not the PIN:),
 # and the PIN tier may only fail closed or ship an RT-exact name.
 _FUSED_POLYCYCLES = [
     # row 19, CHEBI:177888 (was '...-6-nonylcyclonona-1,5-diene')

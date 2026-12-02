@@ -4,25 +4,25 @@ Both were absent from ``rules/benzene.py``'s ``_SUFFIX_PRIORITY`` and from its
 suffix-FG detector, so each group was demoted to a prefix (or fell through to a trivial
 name) and we shipped a non-PIN:
 
-====================== ========================= =====================================
-SMILES was PIN
-====================== ========================= =====================================
-``Sc1ccccc1`` ``sulfanylbenzene`` ``benzenethiol``
-``OOC(=O)c1ccccc1`` ``perbenzoic acid`` ``benzenecarboperoxoic acid``
-====================== ========================= =====================================
+======================  =========================  =====================================
+SMILES                  was                        PIN
+======================  =========================  =====================================
+``Sc1ccccc1``           ``sulfanylbenzene``        ``benzenethiol``
+``OOC(=O)c1ccccc1``     ``perbenzoic acid``        ``benzenecarboperoxoic acid``
+======================  =========================  =====================================
 
 AUTHORITY, verified verbatim:
 
-* ``:6656`` and ``:27292`` -- ``C6H5-SH benzenethiol (PIN) (not thiophenol)``, printed
+* and -- ``C6H5-SH benzenethiol (PIN) (not thiophenol)``, printed
   TWICE.
-* ``:30178`` -- ``C6H5-CO-OOH benzenecarboperoxoic acid (PIN) peroxybenzoic acid
-  perbenzoic acid``; ``:29797`` prints the same pair reversed. Independently ``:3009``
+* -- ``C6H5-CO-OOH benzenecarboperoxoic acid (PIN) peroxybenzoic acid
+  perbenzoic acid``; prints the same pair reversed. Independently
   states *"The prefix 'per-' is no longer recommended"*, so ``perbenzoic`` was doubly
   non-preferred.
-* Existing grain proving benzene DOES take locant-free suffixes: ``:31163``
-  ``benzenesulfonic acid (PIN)`` and ``:7625`` ``benzenehexol (PIN)``.
+* Existing grain proving benzene DOES take locant-free suffixes:
+  ``benzenesulfonic acid (PIN)`` and ``benzenehexol (PIN)``.
 
-★ NEITHER WAS A LOCANT DEFECT, which is why the (c) licence could never have
+★ NEITHER WAS A LOCANT DEFECT, which is why the licence could never have
 produced the right name: the group was not being chosen as a suffix at all.
 
 ★ AND DENYING THE TRIVIAL NAME WAS NOT ENOUGH. Adding a ``pin: false`` row for
@@ -46,7 +46,7 @@ class TestNewSuffixForms:
         ("Sc1ccc(S)cc1", "benzene-1,4-dithiol"),
     ])
     def test_multiplied_thiol_keeps_locants(self, namer, smiles, expected):
-        """Two suffixes => no licence => locants cited,:2869)."""
+        """Two suffixes => no licence => locants cited."""
         assert namer.name(smiles) == expected
 
 
@@ -69,7 +69,7 @@ class TestSeniorityGuard:
         ("Sc1ccc(O)cc1", "4-sulfanylphenol", "same, para"),
         ("OC(=O)c1ccc(S)cc1", "4-sulfanylbenzoic acid",
          "carboxylic acid (0) outranks both"),
-        # locant cited beside the prefix, the Blue Book; the Blue Book)
+        # locant cited beside the prefix (the Blue Book)
         ("Nc1ccc(S)cc1", "4-aminobenzene-1-thiol", "-thiol (94) outranks -amine (102+)"),
     ])
     def test_senior_group_claims_the_suffix(self, namer, smiles, expected, why):
@@ -126,7 +126,7 @@ class TestUnchangedControls:
 
 
 class TestKnownAdjacentDefect:
-    # Was a strict xfail under-citation, the Blue Book; the Blue Book
+    # Was a strict xfail (under-citation, the Blue Book
     # '4-methylbenzene-1,3-disulfonic acid (PIN)'); fixed in breadth job 3 --
     # 'sodium 4-methylbenzene-1-thiolate (PIN)' (the Blue Book).
     def test_substituted_benzenethiol_cites_its_locant(self, namer):

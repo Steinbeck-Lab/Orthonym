@@ -17,7 +17,7 @@ from orthonym import name_compound
 @pytest.mark.unit
 class TestCompositeNSuffixes:
     @pytest.mark.parametrize("smiles,expected", [
-        # sulfinimidamide item 25) — SX3, disjoint from SX4 sulfonimidamide
+        # sulfinimidamide (item 25) — SX3, disjoint from SX4 sulfonimidamide
         ("CS(=N)N", "methanesulfinimidamide"),
         ("CCS(=N)N", "ethanesulfinimidamide"),
         # amidrazone / hydrazonamide
@@ -42,7 +42,7 @@ class TestCompositeNSuffixes:
 @pytest.mark.unit
 class TestHydrazideNNPrefixes:
     @pytest.mark.parametrize("smiles,expected", [
-        # (the Blue Book-33944): 'acetohydrazide (PIN)... can be substituted in the same way
+        # (the Blue Book): 'acetohydrazide (PIN) ... can be substituted in the same way
         # as corresponding amides'; the two rows spelled 'ethanehydrazide' and shipped it as pin_verified.
         # change-asserted-value: Blue Book row 66.3.3.1 'N-methylacetohydrazide' (benchmarks/bb_conformance);
         # independent check = tests/unit/rules/test_acetohydrazide_spelling.py (OPSIN read-back); mutation =
@@ -70,16 +70,16 @@ class TestAmidineAsPrefix:
         assert name_compound(smiles) == expected
 
     @pytest.mark.parametrize("smiles,expected", [
-        # RING-attached amidine stays carbamimidoyl (PIN for ring/off-chain, BB 34332)
+        # RING-attached amidine stays carbamimidoyl (PIN for ring/off-chain, the Blue Book)
         ("N=C(N)c1ccc(C(=O)O)cc1", "4-carbamimidoylbenzoic acid"),
-        #, BB 34338): chain-terminal amidine -> amino+imino
+        # (the Blue Book): chain-terminal amidine -> amino+imino
         ("N=C(N)CCC(=O)O", "4-amino-4-iminobutanoic acid"),
         # amido family unaffected (C=O branch)
         ("CC(=O)Nc1ccc(C(=O)O)cc1", "4-acetamidobenzoic acid"),
         # Schiff base (imino N on ring) must NOT be captured as imidamido. R-CH=N- joined through
-        # nitrogen is '(R-ylidene)amino' "Substitutive names for imines",
+        # nitrogen is '(R-ylidene)amino' ("Substitutive names for imines",
         # the Blue Book '4-{[(4-chlorophenyl)methylidene]amino}aniline (PIN)'); '-iminyl' is
-        # the suffix of a radical,:40620, Table 7.2:40622), so 'ethaniminyl' is not it
+        # the suffix of a radical (Table 7.2), so 'ethaniminyl' is not it
         ("CC=Nc1ccc(C(=O)O)cc1", "4-(ethylideneamino)benzoic acid"),
         # guanidine must NOT be captured (aryl guanidino demoted to the PIN
         # prefix carbamimidoylamino per / BBv2 L1700; Wave-3 heal)

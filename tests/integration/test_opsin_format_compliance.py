@@ -47,7 +47,7 @@ class TestBicycloHeteroatomFix:
     """Test that heterocyclic bicyclo compounds use correct total atom count
     and heteroatom replacement prefixes (oxa, aza, thia).
 
-    Root cause: get_complete_bicyclo_data was counting only carbon atoms
+    Root cause: get_complete_bicyclo_data() was counting only carbon atoms
     for the parent name suffix, producing e.g. 'bicyclo[4.1.0]hexane' (6C)
     instead of '7-oxabicyclo[4.1.0]heptane' (7 total atoms including O).
     """
@@ -113,7 +113,7 @@ class TestVBNotationFormat:
         """tricyclo descriptors use PIN superscript locants for secondary bridges.
 
         13B(d): secondary-bridge attachment locants are now cited in the PIN
-        superscript form ``<len>^<lo>,<hi>`` /, e.g.
+        superscript form ``<len>^<lo>,<hi>`` (/), e.g.
         ``tricyclo[6.3.0.0^2,6]``, replacing the older ``0(2,6)`` parenthesis
         form. OPSIN parses both, so this is a typography upgrade only.
         """
@@ -157,7 +157,7 @@ class TestSteroidSuffixOrdering:
     """Test that steroid names have correct IUPAC suffix ordering:
     unsaturation BEFORE principal group (e.g., 'trien-3-one', not 'an-3-one-trien').
 
-    Also tests IUPAC: terminal 'a' added to stem when
+    Also tests IUPAC terminal 'a' added to stem when
     multiple unsaturation locants are cited (cholesta-5,7-dien, not cholest-5,7-dien).
     """
 
@@ -218,7 +218,7 @@ class TestNBracketWrapping:
     Root cause: N-prefix construction sites (composer.py, fragment_assembly.py,
     engine.py, amides.py, benzene.py, etc.) previously produced f"N-{name}"
     without checking for parentheses. Now all sites route through
-    _wrap_n_substituent which applies bracket escalation.
+    _wrap_n_substituent() which applies bracket escalation.
     """
 
     # ---- Unit-level tests for _wrap_n_substituent ----
@@ -278,7 +278,7 @@ class TestNBracketWrapping:
 
     def test_nn_dimethylformamide_no_brackets(self):
         """N,N-dimethylacetamide must NOT get unnecessary brackets. (The formamide of
-        this test is 'dimethylformamide (PIN)' without locants,,
+        this test is 'dimethylformamide (PIN)' without locants,
         the Blue Book; acetamide's C-2 is substitutable, so its N locants stay.)"""
         name = name_compound("CN(C)C(C)=O")
         assert "N,N-dimethyl" in name, f"Expected N,N-dimethyl: {name}"
@@ -298,11 +298,11 @@ class TestNBracketWrapping:
 
         The SMILES is Pro-Ala-Ala. Its -NH-CO-R groups are named by the
         '-amido' / '-carboxamido' prefixes: (the Blue Book,
-        'Substituents of the types -NH-CO-R and -NH-SO2-R'),:32998 "Method (1)
+        'Substituents of the types -NH-CO-R and -NH-SO2-R'), "Method (1)
         generates preferred IUPAC names", not an 'N-[...acyl]' form. Each
         stereo-bearing prefix is enclosed: '[(2S)-pyrrolidine-2-carboxamido]'
-        inside '{(2S)-2-[...]propanamido}',:7232, "Parentheses are
-        used around compound... and complex... prefixes").
+        inside '{(2S)-2-[...]propanamido}' ("Parentheses are
+        used around compound ... and complex ... prefixes").
         """
         smiles = "C[C@H](NC(=O)[C@H](C)NC(=O)[C@@H]1CCCN1)C(=O)O"
         name = name_compound(smiles)
@@ -363,8 +363,8 @@ class TestMalformedSuffixFixes:
 
     # change-asserted-value (lane l17 suite fix, item 7, 113d76c6ce), the two tests on the benzamide compound below.
     # The molecule holds two ring carboxamides, a fluorobenzamide and a 2,2-difluoro-1,3-benzodioxole-5-carboxamide, and the
-    # parent is the amide on the senior ring system: "SENIORITY ORDER ONLY FOR RINGS AND RING SYSTEMS",
-    # "The senior ring or ring system: (a) is a heterocycle" (the Blue Book,:19408), so the dioxole ring system
+    # parent is the amide on the senior ring system: "SENIORITY ORDER ONLY FOR RINGS AND RING SYSTEMS"
+    # "The senior ring or ring system: (a) is a heterocycle" (the Blue Book), so the dioxole ring system
     # outranks the benzene ring. The name that ships is
     # on that amide ('...-3-carboxamide', the dioxole ring as the general engine writes it), no longer on the benzamide, so
     # 'benzam' and 'benzoyl' are not in it. The tests ask the shipped configuration (OPSIN validity gate on): with the gate
@@ -438,10 +438,10 @@ class TestFormatEdgeFixes:
     N-locant comma format, and benzene-vs-phenyl in substituent context.
 
     Root causes:
-    - Missing separator: _assemble_amide_name concatenated non-N prefixes
+    - Missing separator: _assemble_amide_name() concatenated non-N prefixes
       directly with base_name that starts with an N-prefix (e.g., "2-methylN-methyl"
       instead of "2-methyl-N-methyl"). Fixed by inserting hyphen before "N" prefix.
-    - Extra comma: _assemble_amine_name used f"N,{'N,' * (count-1)}" which
+    - Extra comma: _assemble_amine_name() used f"N,{'N,' * (count-1)}" which
       produces "N,N,di..." instead of "N,N-di...". Fixed by using
       ",".join(["N"] * count) + "-" for correct IUPAC N-locant format.
     - benzene-vs-phenyl: decomposition fragment assembly used "benzene" parent
@@ -452,7 +452,7 @@ class TestFormatEdgeFixes:
     def test_no_missing_separator_before_n_prefix(self):
         """Prefix + N-prefix must have hyphen separator, not direct concatenation."""
         # the two methyl prefixes are one multiplied prefix with the locant set 'N,2'
-        # (b), the Blue Book; ':21624 N,N,2-trimethyl-...propanamide
+        # (the Blue Book; ':21624 N,N,2-trimethyl-...propanamide
         # (PIN)'), so there is no second prefix to separate: the check is that no
         # N-locant is glued to a preceding word (never '...methylN-...')
         smiles = "CC(CC)C(=O)NC"

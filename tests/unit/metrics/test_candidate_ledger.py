@@ -21,7 +21,7 @@ from orthonym.metrics import candidate_ledger as cl
 @pytest.fixture(autouse=True)
 def _clean_ledger():
     """Every test starts and ends with the ledger off — it is thread-local state
-    and a leaked ``enable`` would make a later test pass for the wrong reason."""
+    and a leaked ``enable()`` would make a later test pass for the wrong reason."""
     cl.disable()
     yield
     cl.disable()

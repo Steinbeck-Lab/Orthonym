@@ -1,8 +1,8 @@
 """Sulfur acid groups as the suffix of a fused ring parent: 'quinoline-8-sulfonyl chloride'.
 
- 'Substitutive nomenclature, suffix mode, for sulfonic, sulfinic, etc., acids' (the Blue Book),
- sulfonamides (:32744), acyl halides from suffix acids (:31412); seniority
-(:18162). The fused ring producer had no sulfur suffix, so these rings had no name at the PIN tier
+'Substitutive nomenclature, suffix mode, for sulfonic, sulfinic, etc., acids' (the Blue Book),
+sulfonamides, acyl halides from suffix acids; seniority
+. The fused ring producer had no sulfur suffix, so these rings had no name at the PIN tier
 (rules.fused_sulfur_suffix).
 """
 import pytest
@@ -29,7 +29,7 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
     ("O=S(=O)(Cl)n1ccc2ccccc21", "1H-indole-1-sulfonyl chloride"),
     ("NS(=O)(=O)c1ccc2nc(N)sc2c1", "2-amino-1,3-benzothiazole-6-sulfonamide"),
     ("O=S(=O)(O)c1ccc2c(c1)C(=O)c1ccccc1C2=O", "9,10-dioxo-9,10-dihydroanthracene-2-sulfonic acid"),
-    # an N-substituted sulfonamide: the N groups are italic-N prefixes,:32744)
+    # an N-substituted sulfonamide: the N groups are italic-N prefixes
     ("CNS(=O)(=O)c1ccc2c(c1)CCN2", "N-methyl-2,3-dihydro-1H-indole-5-sulfonamide"),
     ("CNS(=O)(=O)c1cccc2cccnc12", "N-methylquinoline-8-sulfonamide"),
     ("O=S(=O)(Nc1ccccc1)c1ccc2[nH]ccc2c1", "N-phenyl-1H-indole-5-sulfonamide"),
@@ -46,8 +46,8 @@ def test_fused_sulfur_suffix_pins(smiles, name):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    # a carboxamide outranks a sulfonamide, N-hydroxy and N-alkoxy amides included, the Blue Book
-    # "11 Amides [in the order of the corresponding acids]";:17568 N-hydroxy amides), though the perception ranks the
+    # a carboxamide outranks a sulfonamide, N-hydroxy and N-alkoxy amides included (the Blue Book
+    # "11 Amides [in the order of the corresponding acids]"; N-hydroxy amides), though the perception ranks the
     # sulfonamide first (rules.fused_sulfur_suffix.amide_rival)
     ("NS(=O)(=O)c1ccc2[nH]ccc2c1C(=O)NOC", "N-methoxy-5-sulfamoyl-1H-indole-4-carboxamide"),
     ("NS(=O)(=O)c1ccc2occc2c1C(=O)NO", "N-hydroxy-5-sulfamoyl-1-benzofuran-4-carboxamide"),
@@ -60,7 +60,7 @@ def test_carboxamide_class_keeps_the_suffix(smiles, name):
 
 
 @pytest.mark.parametrize("smiles", [
-    "NNS(=O)(=O)c1ccc2[nH]ccc2c1",        # a sulfonohydrazide,:33932), never 'N-amino...sulfonamide'
+    "NNS(=O)(=O)c1ccc2[nH]ccc2c1",        # a sulfonohydrazide, never 'N-amino...sulfonamide'
     "CC(=O)NS(=O)(=O)c1ccc2[nH]ccc2c1",   # an N-acyl sulfonamide: the acyl amide is senior
 ])
 def test_no_n_amino_or_n_acyl_sulfonamide_pin(smiles):

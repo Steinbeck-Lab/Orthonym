@@ -1,5 +1,5 @@
 """"Parentheses are placed also around prefixes denoting simple substituent groups qualified by locants"
-(the Blue Book; '(pyridin-2-yl)oxy (preferred prefix)',:27641; '(propan-2-yl)cyanamide (PIN)',:33535). A
+(the Blue Book; '(pyridin-2-yl)oxy (preferred prefix)'; '(propan-2-yl)cyanamide (PIN)'). A
 locanted '-yl' / '-ylidene' prefix joined bare to the next part is no PIN (validation/spelling/checks_marks.py).
 """
 import pytest
@@ -28,12 +28,12 @@ def test_a_bare_locanted_prefix_is_flagged(name):
     "[(1,3-thiazol-2-yl)amino]acetic acid",
     "N'-(propan-2-yl)benzohydrazide",
     "(cyclopenta-2,4-dien-1-ylidene)methanone",
-    "propan-2-yl thiocyanate",                           #:32033, an ester word
-    "naphthalen-3-yl-1(2H)-ylidene",                     #:17612, a composite free valence
+    "propan-2-yl thiocyanate",                           #, an ester word
+    "naphthalen-3-yl-1(2H)-ylidene",                     #, a composite free valence
     "1-methylpyridin-1-ium",
     "cyclohexylamino",                                   # no locant
-    "2-[di(butan-2-yl)amino]butan-2-ol",                 #:28170
-    "3-(1-yloethyl)cyclopentyl",                         #:40833, a radical '-ylo' prefix
+    "2-[di(butan-2-yl)amino]butan-2-ol",                 #
+    "3-(1-yloethyl)cyclopentyl",                         #, a radical '-ylo' prefix
 ])
 def test_other_names_pass(name):
     assert locanted_simple_prefix_enclosure_check(None, name) is None, name

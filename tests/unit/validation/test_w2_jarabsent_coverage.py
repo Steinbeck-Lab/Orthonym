@@ -85,7 +85,7 @@ _GUARD = {
     "CC(C)O": "propan-2-ol",
     "CN1CCCC1": "1-methylpyrrolidine",
     "OC(=O)C1CCCN1": "pyrrolidine-2-carboxylic acid",   # proline: SAME string,
-    # here it is CORRECT
+    #                                                     here it is CORRECT
     "Cc1ccccn1": "2-methylpyridine",
     "Cc1ccc(=O)[nH]c1": "5-methylpyridin-2(1H)-one",
     "C1CCNCC1": "piperidine",
@@ -135,7 +135,7 @@ def test_captopril_surviving_name_is_atom_complete_jar_absent(monkeypatch):
     surviving name here was ``N-2-methyl-3-sulfanylpropanoylproline``, atom-COMPLETE
     but OPSIN-UNPARSEABLE as written (its acyl substituent lacked enclosing marks).
     Since decision A part 1 (2026-09-26) the engine's N-acyl float adds them
-    , the Blue Book) and the name is
+    (the Blue Book) and the name is
     ``N-(2-methyl-3-sulfanylpropanoyl)proline``, which parses to the captopril
     skeleton but reads 'proline' as L while CAPTOPRIL here is stereo-free. Since
     decision A part 2 (2026-09-27) the heterocycle producer names the ring-N acyl

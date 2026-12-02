@@ -1,17 +1,17 @@
 """A mono-anion whose centre is a hydroxy or thiol group is named on that group, however senior a
 neutral group of the molecule is (``rules.charged_router.olate_with_senior_neutral_group``).
 
- "SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1: class 4 'Anions' is senior to
+"SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1: class 4 'Anions' is senior to
 class 7 'Acids' and to every class below it. The anion is the parent, its group the principal
 characteristic group, and the senior neutral group is cited as a prefix, as in '5-carboxypentanoate
-(PIN)' (:40997). "Anions derived from hydroxy compounds" (:41011): the centre is named
+(PIN)'. "Anions derived from hydroxy compounds": the centre is named
 by the suffix 'olate' or 'thiolate'. "Partial salts of polyols and their chalcogen
-analogues are named substitutively on the basis of the corresponding anion" (:28203): 'sodium
+analogues are named substitutively on the basis of the corresponding anion": 'sodium
 3-hydroxypropan-1-olate (PIN)', 'sodium 2-sulfanylbenzene-1-thiolate (PIN)'.
 
 The charged route names the neutral form and gives its suffix the ending of the anion. Since an
-oxoacid with a substitutable hydrogen became a functional parent "Substitution of
-mononuclear noncarbon oxoacids with hydrogen atoms attached to the central atom",:35453), the
+oxoacid with a substitutable hydrogen became a functional parent ("Substitution of
+mononuclear noncarbon oxoacids with hydrogen atoms attached to the central atom"), the
 neutral form of a phenolate with an arsonous acid group is '(4-hydroxy-3-nitrophenyl)arsonous acid',
 which does not end in 'ol', and the phenolate lost its name. Every name below is read back by an
 independent OPSIN call (``tests.support.rt_assert.name_is_rt_exact``: the full standard InChIKey).
@@ -30,7 +30,7 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
 
 #: the lost row, its sibling without the nitro group, and the class members whose neutral form
 #: has another senior group: the oxoacids of C, S, P, As and Sb, an amide, a nitrile, an aldehyde,
-#: a ketone, an acid halide and an amino acid, on a chain, on benzene (the ester too,,
+#: a ketone, an acid halide and an amino acid, on a chain, on benzene (the ester too,
 #: the Blue Book: 'alkoxycarbonyl' on a ring), on an aliphatic ring and on a heteroaromatic
 #: ring, with a thiol centre as well as a hydroxy one
 PIN_ROWS = [
@@ -52,7 +52,7 @@ PIN_ROWS = [
     ("[O-]c1ccc(C#N)cc1", "4-cyanophenolate"),
     ("O=[N+]([O-])c1cc(C(=O)O)ccc1[O-]", "4-carboxy-2-nitrophenolate"),
     ("[O-]c1ccc(OC)cc1C(=O)O", "2-carboxy-4-methoxyphenolate"),
-    # phosphonic, arsonic and stibonic acid groups ('arsono' and 'stibono':
+    # phosphonic, arsonic and stibonic acid groups ('arsono' and 'stibono':)
     ("[O-]c1ccc(cc1)P(=O)(O)O", "4-phosphonophenolate"),
     ("[O-]c1ccc([As](=O)(O)O)cc1", "4-arsonophenolate"),
     ("[O-]c1ccc([Sb](=O)(O)O)cc1", "4-stibonophenolate"),
@@ -115,7 +115,7 @@ def test_the_name_is_the_one_the_helper_builds(smiles, pin):
 
 
 def test_the_neutral_phenol_is_still_named_on_its_oxoacid():
-    # an oxoacid with a substitutable hydrogen is senior to a hydroxy compound,
+    # an oxoacid with a substitutable hydrogen is senior to a hydroxy compound (
     # class 7c over class 17): the neutral form keeps the acid as the parent; only the anion
     # (class 4) reverses the order
     for smiles, name in [("Oc1ccc([As](O)O)cc1", "(4-hydroxyphenyl)arsonous acid"),
@@ -212,9 +212,9 @@ def test_the_pnictogen_oxoacid_prefix(smiles, name):
     assert pnictogen_oxoacid_prefix(mol, _bfs_substituent_atoms(mol, centre, ring), centre) == name
 
 
-# Named since lane L7 (they were DECLINED_ROWS): the ester beside a senior group as 'alkoxy...oxo',
-# the Blue Book, ``assembly.ester_oxo_prefix``), the -P(OH)2 and -As(OH)2 prefixes ('dihydroxyphosphanyl
-# (preselected prefix)',:36247; ``phosphorus.pnictogen_group_prefix``). A group senior to OH keeps 'olate'.
+# Named since lane L7 (they were DECLINED_ROWS): the ester beside a senior group as 'alkoxy...oxo' (
+# the Blue Book``assembly.ester_oxo_prefix``), the -P(OH)2 and -As(OH)2 prefixes ('dihydroxyphosphanyl
+# (preselected prefix)'``phosphorus.pnictogen_group_prefix``). A group senior to OH keeps 'olate'.
 NAMED_SINCE_L7 = [
     ("[O-]CCC(=O)OC", "3-methoxy-3-oxopropan-1-olate"),
     ("[O-]c1ccc(P(O)O)cc1", "4-(dihydroxyphosphanyl)phenolate"),

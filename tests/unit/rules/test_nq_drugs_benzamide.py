@@ -2,21 +2,21 @@
 benzene parent with its N-aryl and N-heteroaryl groups as italic-N prefixes; ring-yl ethers
 are '(R)oxy' prefixes named whole.
 
-- (the Blue Book) amides are class 11; (:18875) the parent carries the
-  principal characteristic group; 'benzamide (PIN)',:32691,:32695).
-- (:32774) N-substituents are prefixes with the locant N; (:32849)
+- (the Blue Book) amides are class 11; the parent carries the
+  principal characteristic group; 'benzamide (PIN)'.
+- N-substituents are prefixes with the locant N
   "names expressing N-substitution by a phenyl group on an amide are preferred IUPAC names";
-  'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)' (:32879).
-- (:7446) nesting order of enclosing marks {[({})]}.
-- '2-[(pyridin-3-yl)oxy]pyrazine (PIN)',:27772): an O-linked ring is '(ring-yl)oxy';
+  'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)'.
+- () nesting order of enclosing marks {[({[( )]})]}.
+- '2-[(pyridin-3-yl)oxy]pyrazine (PIN)': an O-linked ring is '(ring-yl)oxy';
   a ring is never a carbon-count chain ('pentyloxy' for -O-(pyridin-2-yl), main) and the
   free valence of an O-ring is read from the structure, not the ring size ('(oxan-2-yl)oxy' for
   -O-(oxan-4-yl), main).
-- The benzene ring is not the parent of a ring assembly:15542;:19461;
-  '(1P)-2',5'-dimethoxy-6-nitro[1,1'-biphenyl]-2-carboxylic acid (PIN)',:49805), mancude and
-  saturated forms of one ring alike ('1,2,3,4,5,6-hexahydro-2,2'-bipyridine (PIN)',
-  :24153,:24159; the two-ring benzene + cyclohexane assembly is the exception, 'cyclohexylbenzene
-  (PIN)',:24157), nor where a linear phane name may be the PIN (2),:23829): the new
+- The benzene ring is not the parent of a ring assembly (
+  '(1P)-2',5'-dimethoxy-6-nitro[1,1'-biphenyl]-2-carboxylic acid (PIN)'), mancude and
+  saturated forms of one ring alike ('1,2,3,4,5,6-hexahydro-2,2'-bipyridine (PIN)'
+  ; the two-ring benzene + cyclohexane assembly is the exception, 'cyclohexylbenzene
+  (PIN)'), nor where a linear phane name may be the PIN: the new
   routes decline there, and the O-ring ether branch keeps its ring-size name only below the PIN.
 """
 import pytest
@@ -71,8 +71,8 @@ def test_nilotinib_is_a_benzamide_at_every_public_tier(tier):
     ("OC(=O)c1ccc(Oc2ncccn2)cc1", "4-[(pyrimidin-2-yl)oxy]benzoic acid"),
     ("OC(=O)c1ccc(Sc2ccccn2)cc1", "4-[(pyridin-2-yl)sulfanyl]benzoic acid"),
     ("OCCc1ccc(Nc2ncccn2)cc1", "2-{4-[(pyrimidin-2-yl)amino]phenyl}ethan-1-ol"),
-    # one benzene ring and one cyclohexane ring: substitutive:24153, 'cyclohexylbenzene
-    # (PIN)':24157), so the benzamide parent is the PIN
+    # one benzene ring and one cyclohexane ring: substitutive ('cyclohexylbenzene
+    # (PIN)'), so the benzamide parent is the PIN
     ("O=C(Nc1ccccn1)c1ccc(cc1)C1CCCCC1", "4-cyclohexyl-N-(pyridin-2-yl)benzamide"),
 ])
 def test_the_drug_lane_pins(smiles, pin):
@@ -87,7 +87,7 @@ def test_the_drug_lane_pins(smiles, pin):
     ("CN(C(=O)c1ccccc1)c1ccccc1", "N-methyl-N-phenylbenzamide"),
     ("ONC(=O)c1ccccc1", "N-hydroxybenzamide"),
     # a stereocentre in the N-substituent: the amide producers of rules.amides cite it inside
-    # the prefix,:44643)
+    # the prefix
     ("O=C(N[C@@H]1CCCNC1)c1ccccc1", "N-[(3R)-piperidin-3-yl]benzamide"),
     ("OC(=O)c1ccc(OC2CCCCO2)cc1", "4-[(oxan-2-yl)oxy]benzoic acid"),
     ("Cc1ccc(Oc2ncccn2)cc1", "2-(4-methylphenoxy)pyrimidine"),
@@ -107,13 +107,13 @@ def _amide_n_substituents(smiles):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    (NILOTINIB, [["3-(4-methyl-1H-imidazol-1-yl)-5-(trifluoromethyl)phenyl"]]),   # main: []
+    (NILOTINIB, [["3-(4-methyl-1H-imidazol-1-yl)-5-(trifluoromethyl)phenyl"]]),   # main: [[]]
     ("CN(C(=O)c1ccc(C)cc1)c1ccc(cc1)-n1ccnc1", [["4-(1H-imidazol-1-yl)phenyl", "methyl"]]),
     ("O=C(Nc1ccccc1)c1ccccc1", [["phenyl"]]),
     # left out, as on main: a stereocentre in the branch, a branch rooted at O
     ("O=C(N[C@@H]1CCCNC1)c1ccccc1", [[]]),
     ("CON(C)C(=O)c1ccccc1", [["methyl"]]),
-    # left out: the acyl ring is one ring of a ring assembly (main: [])
+    # left out: the acyl ring is one ring of a ring assembly (main: [[]])
     ("O=C(Nc1ccccn1)c1ccc(cc1)-c1ccccc1", [[]]),
 ])
 def test_amide_n_substituents(smiles, expected):
@@ -162,7 +162,7 @@ RING_ASSEMBLY_ROWS = [
     ("OC(=O)c1ccc(Oc2ncccn2)cc1-c1ccccc1", "2-phenyl-4-[(pyrimidin-2-yl)oxy]benzoic acid"),
     ("OC(=O)c1ccc(OC2CCOCC2)cc1-c1ccccc1", "4-[(oxan-4-yl)oxy]-2-phenylbenzoic acid"),
     ("NC(=O)c1ccc(Sc2ccccn2)cc1-c1ccccc1", "2-phenyl-4-[(pyridin-2-yl)sulfanyl]benzamide"),
-    # hydro ring assemblies,:24153;:24159,:17083): each was pin_verified at every
+    # hydro ring assemblies (): each was pin_verified at every
     # public tier while the screen compared rings with their bond orders (review a performance pass); the
     # PINs "2',3',4',5'-tetrahydro-N-(pyridin-2-yl)[1,1'-biphenyl]-4-carboxamide",
     # "4-{[1',2',3',4',5',6'-hexahydro[3,4'-bipyridin]-6-yl]amino}benzoic acid" and its oxy
@@ -171,8 +171,8 @@ RING_ASSEMBLY_ROWS = [
     ("OC(=O)c1ccc(Nc2ccc(cn2)C2CCNCC2)cc1",
      "4-{[5-(piperidin-4-yl)pyridin-2-yl]amino}benzoic acid"),
     ("OC(=O)c1ccc(Oc2ccc(cn2)C2CCNCC2)cc1", "4-{[5-(piperidin-4-yl)pyridin-2-yl]oxy}benzoic acid"),
-    # a biphenyl assembly with a principal group on one ring "Retained names",
-    # the Blue Book-27724: '[not 1-methoxy-4-phenylbenzene; the biphenyl ring system is
+    # a biphenyl assembly with a principal group on one ring ("Retained names",
+    # the Blue Book: '[not 1-methoxy-4-phenylbenzene; the biphenyl ring system is
     # senior to a single benzene ring]'): the benzene writer records the label (lane W2, item 26)
     ("O=C(Nc1ccccc1)c1ccc(cc1)-c1ccccc1", "N,4-diphenylbenzamide"),
 ]
@@ -188,14 +188,14 @@ def test_a_ring_assembly_is_never_certified_as_a_benzene_parent(tier, smiles, no
 
 
 @pytest.mark.parametrize("smiles,non_pin", [
-    # the hydro ring assembly is one unit of the PIN,:24153,:24159): PINs
+    # the hydro ring assembly is one unit of the PIN: PINs
     # 'N-(1',2',3',4',5',6'-hexahydro[3,4'-bipyridin]-6-yl)benzamide' and
     # "1',2',3',4',5',6'-hexahydro[2,4'-bipyridin]-5-amine" (FULL). Leads L2 (item 32 part A): the
     # spelling check (``validation/spelling/checks_assembly.py``) declines these names, which
     # take the assembly apart (these rows were xfail(strict) 'residual R4' before it)
     ("O=C(Nc1ccc(cn1)C1CCNCC1)c1ccccc1", "N-[5-(piperidin-4-yl)pyridin-2-yl]benzamide"),
     ("Nc1ccc(nc1)C1CCNCC1", "6-(piperidin-4-yl)pyridin-3-amine"),
-    # joined at a ring nitrogen, '2H-1,2'-bipyridine (PIN)':15634): PINs
+    # joined at a ring nitrogen ('2H-1,2'-bipyridine (PIN)'): PINs
     # "3,4,5,6-tetrahydro-2H-1,2'-bipyridine" and
     # "N-(3,4,5,6-tetrahydro-2H-[1,3'-bipyridin]-6'-yl)benzamide" (FULL)
     ("c1ccc(nc1)N1CCCCC1", "2-(piperidin-1-yl)pyridine"),
@@ -208,7 +208,7 @@ def test_a_hydro_ring_assembly_is_not_taken_apart_in_a_pin(smiles, non_pin):
 @release_opsin_only
 def test_a_phane_class_molecule_gets_no_pin_through_a_ring_yl_ether(monkeypatch):
     # four ring systems and seven nodes on one chain, the acid off it: a phane name may be the
-    # PIN (2),:23829), so no tier certifies the substitutive name
+    # PIN, so no tier certifies the substitutive name
     smiles = "OC(=O)c1ccc(Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cn2)cc1"
     non_pin = "4-{[5-(4-phenoxyphenoxy)pyridin-2-yl]oxy}benzoic acid"
     assert linear_phane_screen.phane_may_be_pin(Chem.MolFromSmiles(smiles)) is True
@@ -221,9 +221,9 @@ def test_a_phane_class_molecule_gets_no_pin_through_a_ring_yl_ether(monkeypatch)
 
 
 #: an oxan-2-yl ether on a molecule whose PIN may have another parent, a ring assembly (rows
-#: 1 and 3;:15542; row 4, a pyridine bonded to the nitrogen of a piperidine,
-#::15634 with:24153, PIN "4-[(oxan-2-yl)oxy]-2-(3,4,5,6-tetrahydro-2H-[1,3'-bipyridine]-
-#: 6'-carboxamido)benzoic acid", FULL) or a linear phane (row 2; (2):23829): the group
+#: 1 and 3; row 4, a pyridine bonded to the nitrogen of a piperidine
+#: with PIN "4-[(oxan-2-yl)oxy]-2-(3,4,5,6-tetrahydro-2H-[1,3'-bipyridine]-
+#: 6'-carboxamido)benzoic acid", FULL) or a linear phane (row 2): the group
 #: keeps its ring-size name, recorded as a label-only non-PIN part, so the PIN tier declines and
 #: the other tiers keep the name, labelled below the PIN (on main: the same names, pin_verified
 #: at every public tier)
@@ -237,7 +237,7 @@ O_RING_BELOW_THE_PIN_ROWS = [
 ]
 
 
-#: the two rows with four ring systems on one chain are linear phanes (2),:23829): an OPSIN that reads
+#: the two rows with four ring systems on one chain are linear phanes: an OPSIN that reads
 #: phane names gets their phane PIN, so the test of the name below the PIN describes OPSIN 2.9.0 for them
 _LINEAR_PHANE_ROWS = {O_RING_BELOW_THE_PIN_ROWS[1][0], O_RING_BELOW_THE_PIN_ROWS[3][0]}
 
@@ -257,7 +257,7 @@ def test_an_o_ring_ether_keeps_its_name_below_the_pin(tier, smiles, name):
 
 def test_the_label_record_is_what_lowers_the_o_ring_ether(monkeypatch):
     # known positive: without the record the same name is certified, as on main. Row 1 is a biphenyl
-    # taken apart ('2-phenylbenzoic acid',:15542), which the spelling check (leads L2,
+    # taken apart ('2-phenylbenzoic acid'), which the spelling check (leads L2,
     # item 32 part A) lowers on its own: it is switched off here so that the record alone decides
     from orthonym.metrics import provenance
     monkeypatch.setattr(provenance, "record_non_pin_label", lambda fragment: None)

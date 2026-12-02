@@ -1,11 +1,11 @@
 """Esters of nitric acid, functional-class names ('<organyl> nitrate').
 
- (heading 'Esters of mononuclear noncarbon oxoacids',
-the Blue Book),:35918: "Esters of mononuclear noncarbon acids are named in
-the same way as esters of organic acids (see. Alkyl groups, aryl
+(heading 'Esters of mononuclear noncarbon oxoacids',
+the Blue Book),: "Esters of mononuclear noncarbon acids are named in
+the same way as esters of organic acids. Alkyl groups, aryl
 groups, etc. are cited as separate words, in alphanumerical order when more than
 one, and followed by the name of the appropriate anion." Sibling PIN: 'pentyl
-nitrite (PIN)' (:35922). The group's prefix 'nitrooxy',:36405) is
+nitrite (PIN)'. The group's prefix 'nitrooxy' is
 kept where a senior class names the parent.
 
 The PIN tier used to decline these (the only name built was the substitutive
@@ -59,7 +59,7 @@ def test_nitrite_esters_unchanged(smiles, expected):
 # Outside the producer: a senior class names the parent and keeps the prefix
 # ('3-(nitrooxy)propanoic acid', 'ethyl 3-(nitrooxy)propanoate'), and a polyol
 # ester, whose PIN names the alcohol component by a multivalent group
-#,:31815), keeps its best-effort name.
+#, keeps its best-effort name.
 SENIOR_PARENT = {
     "acid": ("OC(=O)CCO[N+](=O)[O-]", "3-(nitrooxy)propanoic acid"),
     "ester": ("CCOC(=O)CCO[N+](=O)[O-]", "ethyl 3-(nitrooxy)propanoate"),
@@ -75,7 +75,7 @@ def test_senior_parent_keeps_the_nitrooxy_prefix(smiles, expected):
 
 # A polyol ester with another group (a free OH) is not claimed. The clean polyol
 # ester '[O-][N+](=O)OCCO[N+](=O)[O-]' is: 'ethane-1,2-diyl dinitrate'
-#, the Blue Book; tests/unit/rules/test_polyol_identical_anions.py).
+# (the Blue Book; tests/unit/rules/test_polyol_identical_anions.py).
 @pytest.mark.parametrize("smiles", [
     "OCC(O[N+](=O)[O-])CO[N+](=O)[O-]",
 ])
@@ -94,7 +94,7 @@ def test_polyol_ester_is_not_claimed(smiles):
 # still names the parent. Two different anions on one alcohol component make it
 # method (2) of (the Blue Book: "Method (1) generates
 # preferred IUPAC names"), so the name ships at best-effort, below the PIN, and
-# the prefix carries its locant ('2-(nitrooxy)ethyl',.
+# the prefix carries its locant ('2-(nitrooxy)ethyl').
 @pytest.mark.parametrize("smiles,acid_word", [
     ("CC(=O)OCCO[N+](=O)[O-]", "acetate"),
     ("C1=CC=C(C(=C1)CC(=O)OCCO[N+](=O)[O-])NC2=C(C=CC=C2Cl)Cl", "acetate"),
@@ -108,11 +108,11 @@ def test_alcohol_part_of_a_carboxylic_ester_keeps_the_prefix(smiles, acid_word):
 
 
 # An acyl group on the nitrate oxygen makes a mixed anhydride of nitric acid, not
-# an ester: (the Blue Book, 'Mixed anhydrides'),:32272 "Mixed
+# an ester: (the Blue Book, 'Mixed anhydrides'), "Mixed
 # anhydrides with carbonic acid, cyanic acid, and inorganic acids are named as
-# anhydrides."; 'CH3-CO-O-CN acetic cyanic anhydride (PIN)' (:32276); the acids
-# are cited in alphabetical order (:32255). names an alcohol
-# component ("Alkyl groups, aryl groups, etc.",:35918), not an acyl group.
+# anhydrides."; 'CH3-CO-O-CN acetic cyanic anhydride (PIN)'; the acids
+# are cited in alphabetical order. names an alcohol
+# component ("Alkyl groups, aryl groups, etc."), not an acyl group.
 ACYL_NITRATES = {
     "acetyl": ("CC(=O)O[N+](=O)[O-]", "acetic nitric anhydride"),
     "propanoyl": ("CCC(=O)O[N+](=O)[O-]", "nitric propanoic anhydride"),
@@ -161,7 +161,7 @@ def test_predicate():
     assert not _is_nitrate_ester(_F({"nitrooxy": one}, pg="ester"))
     assert not _is_nitrate_ester(_F({"nitrooxy": one, "nitrite": [(5, 6, 7, 8)]}))
     # several nitrate groups reach the producer, which names only a clean polyol
-    # ester ('ethane-1,2-diyl dinitrate',, the Blue Book)
+    # ester ('ethane-1,2-diyl dinitrate', the Blue Book)
     assert _is_nitrate_ester(_F({"nitrooxy": one + [(5, 6, 7, 8, 9)]}))
     assert not _is_nitrate_ester(_F({}))
 

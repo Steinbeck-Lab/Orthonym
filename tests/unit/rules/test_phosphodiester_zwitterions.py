@@ -1,15 +1,15 @@
 """The zwitterion of a phosphoric diester with a quaternary ammonium group in one of its groups
 (``rules.ester_zwitterions``).
 
- "Acid esters of organic acids" (the Blue Book): acid esters of inorganic acids are named by the
+"Acid esters of organic acids" (the Blue Book): acid esters of inorganic acids are named by the
 method of 'hydrogen salts'; the anion of a diester is the name of the diester without 'hydrogen' ('diethyl phosphate').
- "Anionic and cationic centers on different parent structures" (:42462): the cationic part is cited as a prefix to
+"Anionic and cationic centers on different parent structures": the cationic part is cited as a prefix to
 the anionic parent, here inside the name of the group that holds it. The groups are cited in alphanumerical order
 : '(2S,3R)-2-amino-3-hydroxyoctadecyl' before '2-(N,N-dimethylmethanaminiumyl)ethyl'.
 
-The nitrogen with three methyl groups is the '-aminiumyl' PIN prefix of the book's own example,:42296;
-'(N,N-dimethylmethanaminiumyl)acetate (PIN)',:42473): the default tier spells it so and verifies the name through its twin
-'2-(trimethylazaniumyl)ethyl...', the spelling OPSIN reads (``validation.twin_spellings``, ``aminiumyl_azaniumyl``; the
+The nitrogen with three methyl groups is the '-aminiumyl' PIN prefix of the book's own example (
+'(N,N-dimethylmethanaminiumyl)acetate (PIN)'): the default tier spells it so and verifies the name through its twin
+'2-(trimethylazaniumyl)ethyl ...', the spelling OPSIN reads (``validation.twin_spellings``, ``aminiumyl_azaniumyl``; the
 maintainers' ruling of 2026-11-01), so the name is a PIN. The best-effort tier spells the form OPSIN reads, 'azaniumyl', a
 systematic name.
 

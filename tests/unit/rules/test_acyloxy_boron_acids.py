@@ -1,8 +1,8 @@
 """Anhydrides of boric acid with carboxylic acids (``rules/acyloxy_boron_acids.py``).
 
-, the acid is senior to the anhydride: '(propanoyloxy)boronic acid (PIN)' (the Blue Book, not 'boric
-propanoic monoanhydride'), 'bis(acetyloxy)borinic acid (PIN; acid is senior to anhydride)' (:32382).
-"Anhydrides of mononuclear noncarbon oxoacids" (:35982): 'acetic boric trianhydride (PIN)' (:35994).
+the acid is senior to the anhydride: '(propanoyloxy)boronic acid (PIN)' (the Blue Book, not 'boric
+propanoic monoanhydride'), 'bis(acetyloxy)borinic acid (PIN; acid is senior to anhydride)'.
+"Anhydrides of mononuclear noncarbon oxoacids": 'acetic boric trianhydride (PIN)'.
 """
 import pytest
 
@@ -12,13 +12,13 @@ pytestmark = pytest.mark.opsin_gate
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    ("CCC(=O)OB(O)O", "(propanoyloxy)boronic acid"),                    #:37003
+    ("CCC(=O)OB(O)O", "(propanoyloxy)boronic acid"),                    #
     ("CC(=O)OB(O)O", "(acetyloxy)boronic acid"),
-    ("CC(=O)OB(O)OC(C)=O", "bis(acetyloxy)borinic acid"),               #:32382
+    ("CC(=O)OB(O)OC(C)=O", "bis(acetyloxy)borinic acid"),               #
     ("CC(=O)OB(O)OC(=O)CC", "(acetyloxy)(propanoyloxy)borinic acid"),
     ("O=C(OB(O)O)c1ccc(O)cc1", "[(4-hydroxybenzoyl)oxy]boronic acid"),
-    ("CC(=O)OB(OC(C)=O)OC(C)=O", "acetic boric trianhydride"),          #:35994
-    ("CC(=O)OB(C)C", "acetic dimethylborinic anhydride"),               #:35992, the monobasic acid, unchanged
+    ("CC(=O)OB(OC(C)=O)OC(C)=O", "acetic boric trianhydride"),          #
+    ("CC(=O)OB(C)C", "acetic dimethylborinic anhydride"),               #, the monobasic acid, unchanged
 ])
 def test_pin(smiles, expected):
     row = tier_row(smiles, "pin")
@@ -26,7 +26,7 @@ def test_pin(smiles, expected):
 
 
 @pytest.mark.parametrize("smiles", [
-    # takes "the senior acid as parent" (:35990): a sulfo, phosphono or carboxy group outranks the boron acid
+    # takes "the senior acid as parent": a sulfo, phosphono or carboxy group outranks the boron acid
     "OS(=O)(=O)CC(=O)OB(O)O",
     "OS(=O)(=O)c1ccc(cc1)C(=O)OB(O)O",
     "OP(=O)(O)CC(=O)OB(O)O",

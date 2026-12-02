@@ -1,12 +1,12 @@
 """
 Wave2 Tier 5c — acyl branch as prefix on a senior benzene parent
-: ketones expressed as acyl prefixes when a senior characteristic
-group takes the suffix; retained acyl prefixes.
+(ketones expressed as acyl prefixes when a senior characteristic
+group takes the suffix; retained acyl prefixes).
 
 Reproduce-first: 4-acetylbenzoic acid & co. were fail-closed 'unknown' at
 HEAD (the benzene path's `_identify_substituent` had amido and acyloxy
 recognizers but no ketone-acyl branch, and the generic fallback's carbonyl
-guard correctly blocks carbonyl carbons). benzanilide -> N-phenylbenzamide
+guard correctly blocks carbonyl carbons).  benzanilide -> N-phenylbenzamide
 was ALREADY CORRECT (stale plan claim).
 
 Fix (scoped, fail-closed): a new acyl-branch recognizer in benzene's
@@ -34,7 +34,7 @@ from orthonym import name_compound
         ("CC(=O)c1ccc(C=O)cc1", "4-acetylbenzaldehyde"),
         ("CC(=O)c1ccc(C(=O)O)cc1C", "4-acetyl-3-methylbenzoic acid"),
         # a substituted aryl acyl: "Acyl groups" (the Blue Book), "benzoyl (preferred prefix)
-        # (full substitution, see "; was fail-closed (deferred) here
+        # (full substitution, see)"; was fail-closed (deferred) here
         ("OC(=O)c1ccc(C(=O)c2ccc(C)cc2)cc1", "4-(4-methylbenzoyl)benzoic acid"),
     ],
 )

@@ -1,4 +1,4 @@
-"""W2E-P1FC Task 8 — (BB 16250): concatenated complex substituent
+"""W2E-P1FC Task 8 — (the Blue Book): concatenated complex substituent
 groups (3+ components) with enclosing-mark escalation.
 Expected PIN OPSIN-RT verified at authoring time (2026-07-09):
 4-[(benzylsulfanyl)methyl]benzoic acid -> C(C1=CC=CC=C1)SCC1=CC=C(C(=O)O)C=C1
@@ -19,6 +19,6 @@ class TestP2952ConcatenatedComplex:
     def test_oxy_analog_unchanged(self):
         # The oxy concatenation encloses each compound prefix:
         # (the Blue Book) parentheses around compound prefixes, nested by
-        # (:7446); '(benzyloxy)carbonyl (preferred prefix)' (:18116).
+        #; '(benzyloxy)carbonyl (preferred prefix)'.
         assert name_compound("OC(=O)c1ccc(COCc2ccccc2)cc1") == \
             "4-[(benzyloxy)methyl]benzoic acid"

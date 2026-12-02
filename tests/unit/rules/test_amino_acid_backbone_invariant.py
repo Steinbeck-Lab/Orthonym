@@ -7,13 +7,13 @@ exactly one constitution:
 
 ...an unbranched, fully saturated carbon backbone, one terminal NH2 on C2, and no
 other heteroatom anywhere. Historically the stem came from a whole-molecule carbon
-count (`sum(1 for atom in mol.GetAtoms if atom.GetSymbol == 'C')`) guarded by a
+count (`sum(1 for atom in mol.GetAtoms() if atom.GetSymbol() == 'C')`) guarded by a
 growing DENY-LIST of SMARTS. A deny-list can only ever exclude the holes somebody
 already found, and every hole it misses emits a name for a DIFFERENT MOLECULE:
 
-  * an in-chain secondary N (`CNCC(=O)O`, sarcosine) -> `2-aminopropanoic acid` (alanine)
-  * an in-chain ether O (`COCC(N)C(=O)O`) -> `2-aminobutanoic acid`
-  * a C=C / C#C in the chain (`C=CCC(N)C(=O)O`) -> `2-aminopentanoic acid`
+  * an in-chain secondary N   (`CNCC(=O)O`, sarcosine)  -> `2-aminopropanoic acid` (alanine)
+  * an in-chain ether O       (`COCC(N)C(=O)O`)         -> `2-aminobutanoic acid`
+  * a C=C / C#C in the chain  (`C=CCC(N)C(=O)O`)        -> `2-aminopentanoic acid`
 
 Each of those heteroatoms/unsaturations is silently CONTRACTED: its flanking carbons
 are counted into the backbone and the heteroatom vanishes from the name.
@@ -86,8 +86,8 @@ def test_distinct_molecules_never_collapse_onto_one_name():
         ("CCCCCC(N)C(=O)O", "2-aminoheptanoic acid"),
         ("CC(N)C(=O)O", "2-aminopropanoic acid"),          # alanine (systematic)
         # glycine: the producer leaves the two-carbon acid to the general pipeline, which says
-        # 'aminoacetic acid' -- "Acids" (the Blue Book), 'acetic acid (PIN)...
-        # ethanoic acid'; Table 10.4 (:54202) 'aminoacetic acid'
+        # 'aminoacetic acid' -- "Acids" (the Blue Book), 'acetic acid (PIN) ...
+        # ethanoic acid'; Table 10.4 'aminoacetic acid'
         ("NCC(=O)O", None),
     ],
 )

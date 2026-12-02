@@ -94,7 +94,7 @@ def test_blocker2_gold_row_byte_identical():
     byte-identical -- the override never fires there (``relative_override is
     None``), so the pseudoasymmetric ``(1r,4r)-`` block is preserved.
 
-    BB 48117 cites ``bis[(1r,4r)-4-methylcyclohexyl]phosphane``; this gold row
+    the Blue Book cites ``bis[(1r,4r)-4-methylcyclohexyl]phosphane``; this gold row
     exercises the identical ``(1r,4r)-4-methylcyclohexyl`` construction."""
     assert name_compound("C[C@@H]1CC[C@H](CC1)c1ccccc1", emit_tier="pin") == \
         "[(1r,4r)-4-methylcyclohexyl]benzene"

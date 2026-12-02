@@ -50,7 +50,7 @@ def test_the_omission_check_reads_the_large_molecule_without_an_exception():
 ])
 def test_a_labelled_hydrogen_ion_is_no_one_hydrogen_group(smiles):
     """The licence for a count-less descriptor before 'methylidene' reads the one labelled hydrogen of the molecule
-    and the carbon it is bonded to; a hydrogen ion is bonded to nothing, and ``GetNeighbors[0]`` raised
+    and the carbon it is bonded to; a hydrogen ion is bonded to nothing, and ``GetNeighbors()[0]`` raised
     IndexError for 2 rows of the run. The licence is not given then (the descriptor shows its count)."""
     RDLogger.DisableLog("rdApp.*")
     assert stands_before_a_one_hydrogen_group(Chem.MolFromSmiles(smiles), "methylidene", 0) is False

@@ -2,7 +2,7 @@
 Integration tests for fused heterocycle prefix wiring into substituent pipeline.
 
 a phase Plan 02 — Verifies that fused heterocycle ring fragments on chain parents
-produce correct IUPAC prefix names via get_fused_heterocycle_prefix routing.
+produce correct IUPAC prefix names via get_fused_heterocycle_prefix() routing.
 """
 
 import pytest

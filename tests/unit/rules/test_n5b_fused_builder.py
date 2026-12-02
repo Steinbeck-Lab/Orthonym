@@ -1,15 +1,15 @@
 """The fusion name of an all-carbon ortho- or ortho- and peri-fused ring system
 (``bridged_fused_pin.build_fused``), in any hydrogenation state (lane N5b step 1).
 
- "Five-membered ring requirement" (the Blue Book-23710): "Fusion nomenclature
+"Five-membered ring requirement" (the Blue Book): "Fusion nomenclature
 gives preferred IUPAC names only to compounds having at least two rings of at least five or more
 members. [...] When fusion names are not allowed, unsaturated von Baeyer ring system names are
-preferred IUPAC names". The numbering is "NUMBERING" (:3219): (b) indicated hydrogen
-(:3246), (c) principal characteristic groups (:3256), (e) hydro prefixes (:3288), (f) detachable
-prefixes (:3301), (g) the prefix cited first (:3307). Hydro prefixes stand directly before the
-parent hydride,:16872); total hydrogenation omits their locants,
-:17024-:17026); indicated hydrogen accommodates a suffix,:24766; added hydrogen
-,:24689). Every name is read back by a fresh OPSIN call to the input's full InChIKey."""
+preferred IUPAC names". The numbering is "NUMBERING": (b) indicated hydrogen
+, (c) principal characteristic groups, (e) hydro prefixes, (f) detachable
+prefixes, (g) the prefix cited first. Hydro prefixes stand directly before the
+parent hydride; total hydrogenation omits their locants (
+); indicated hydrogen accommodates a suffix (added hydrogen
+). Every name is read back by a fresh OPSIN call to the input's full InChIKey."""
 import pytest
 from rdkit import Chem
 
@@ -50,7 +50,7 @@ NAMED = [
     ("OC1CCC2CCCC3CCCC1C23", "dodecahydro-1H-phenalen-1-ol"),
     ("C1CCC2CCCCCC2C1", "decahydro-1H-benzo[7]annulene"),
     # an eight-membered ring: "Prefixes for attached components" (the Blue Book)
-    # "There is no upper ring-size limit";:23831 (dodecahydrobenzo[14]annulene (PIN)).
+    # "There is no upper ring-size limit"; (dodecahydrobenzo[14]annulene (PIN)).
     # Was in DECLINED while a ring of more than seven members was left to the von Baeyer name.
     ("C1CCCC2CCCCC2CC1", "dodecahydrobenzo[8]annulene"),
 ]
@@ -82,7 +82,7 @@ def test_the_builder_spells_the_names_the_engine_already_builds(smiles, expected
 
 
 DECLINED = [
-    "C1CCC2CCC2C1",                    # bicyclo[4.2.0]octane: one ring of five or more,
+    "C1CCC2CCC2C1",                    # bicyclo[4.2.0]octane: one ring of five or more
     "C1CC2CCC1C2",                     # bridged, not fused
     "OC1CCC2(CC1)CCCC2",               # spiro
     "C[n+]1ccc2ccccc2c1",              # a ring cation: declined with every ring atom of nonstandard

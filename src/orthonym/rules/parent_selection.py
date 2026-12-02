@@ -1,5 +1,5 @@
 """
-Parent selection logic for ring vs chain compounds (IUPAC.
+Parent selection logic for ring vs chain compounds (IUPAC).
 
 This module implements the IUPAC 2013 rules for selecting between a ring
 and a chain as the parent structure in organic compound naming.
@@ -40,7 +40,7 @@ SKELETAL_SUFFIX_PGS = {
     "thioketone",
     "selenoketone",
     "telluroketone",
-    # Wave2 /: the -ol/-thiol/-selenol/-tellurol/
+    # Wave2 (/): the -ol/-thiol/-selenol/-tellurol/
     # -amine/-imine suffixes likewise decorate a skeletal atom — there is no
     # exocyclic-carbon form (no "-carbinol"). An exocyclic carbon bearing one
     # of these can never be expressed as a ring suffix, so "on ring" is
@@ -59,9 +59,9 @@ SKELETAL_SUFFIX_PGS = {
     "secondary_amine",
     "tertiary_amine",
     "imine",
-    # (the Blue Book), Table 6.1 (:27972): '-SO-thioperoxol' (-S-OH), '-OS-thioperoxol'
+    # (the Blue Book), Table 6.1: '-SO-thioperoxol' (-S-OH), '-OS-thioperoxol'
     # (-O-SH) and 'dithioperoxol' (-S-SH) are 'peroxol' (-OOH) modified by functional replacement
-    #,:17460): the suffix is the chalcogen group, bonded straight to the skeletal atom, with no
+    #: the suffix is the chalcogen group, bonded straight to the skeletal atom, with no
     # exocyclic-carbon form. Their SMARTS lead with that carbon, so no PG_ATTACHMENT_INDICES entry is due.
     # Left out, the CH2 between a ring and the group was no host of the suffix, the ring was the parent and
     # the CH2 was dropped ('cyclopropane-1-SO-thioperoxol' for C1CC1CSO).
@@ -70,16 +70,16 @@ SKELETAL_SUFFIX_PGS = {
     "dithioperoxol",
     "diselenoperoxol",
     "ditelluroperoxol",
-    # "Hydroperoxides" (:27935): the suffix 'peroxol' for -OOH is 'ol' with one more oxygen: it
-    # decorates a skeletal atom ('pyrrolidine-1-peroxol (PIN)':27959, '1,2,3,4-tetrahydronaphthalene-1-peroxol
-    # (PIN)':27948), with no exocyclic-carbon form. The SMARTS leads with the hydroxy oxygen, so
+    # "Hydroperoxides": the suffix 'peroxol' for -OOH is 'ol' with one more oxygen: it
+    # decorates a skeletal atom ('pyrrolidine-1-peroxol (PIN)', '1,2,3,4-tetrahydronaphthalene-1-peroxol
+    # (PIN)'), with no exocyclic-carbon form. The SMARTS leads with the hydroxy oxygen, so
     # PG_ATTACHMENT_INDICES (seniority.py) points at the carbon. Left out, the CH2 between a ring and the group
     # was no host of the suffix, the ring was the parent and the CH2 was dropped ('cyclopropane-1-peroxol'
     # for C1CC1COO).
     "hydroperoxide",
 }
 
-# /: the suffixes of the sulfonic and sulfinic acids and of their amides name the
+# / the suffixes of the sulfonic and sulfinic acids and of their amides name the
 # chalcogen's group, and the chalcogen is bonded straight to the skeletal carbon ('benzenesulfonic
 # acid', 'methanesulfonamide'); there is no exocyclic-carbon form of them. A one-carbon chain whose
 # carbon is bonded to the ring and to the sulfur ('phenylmethanesulfonic acid') therefore holds the
@@ -106,11 +106,11 @@ BRIDGING_HETEROATOM_PGS = frozenset({
 def bridging_group_reaches(mol, principal_group, pg_atoms, atoms) -> bool:
     """True when the secondary/tertiary amine ``pg_atoms`` has its nitrogen bonded to a carbon of ``atoms``.
 
-     "SENIORITY ORDER FOR PARENT STRUCTURES" (the Blue Book): "The senior parent structure
+    "SENIORITY ORDER FOR PARENT STRUCTURES" (the Blue Book): "The senior parent structure
     has the maximum number of substituents corresponding to the principal characteristic group
     (suffix)". The amine nitrogen is one group, and it is a suffix of every parent candidate it is
     bonded to: of the chain through each of its carbons and of each ring it is bonded to
-    ,:26249 "Selection of the principal chain or senior ring system in secondary and
+    ("Selection of the principal chain or senior ring system in secondary and
     tertiary amines"). The perceived match keeps ONE bearing carbon (``seniority._normalize_pcg_match``:
     the most heavy neighbours, then the lowest index), so a count that reads only that carbon
     gives 0 for a candidate through another carbon of the same nitrogen: 'CN(C)Cc1ccccc1' (the
@@ -205,9 +205,9 @@ def _build_ring_pos(ring_set: Set[int], ring_info: dict = None) -> dict:
         coverage falls through to sorted-int fallback (back-compat).
 
     Source: https://iupac.qmul.ac.uk/BlueBook/P4.html +
-    Source: https://iupac.qmul.ac.uk/BlueBook/P1.html,
+    Source: https://iupac.qmul.ac.uk/BlueBook/P1.html
     Source: a phase internal notes (tuple encoding), (back-compat),
-            RESEARCH Risk 3 (min hazard at:416 site).
+            RESEARCH Risk 3 (min() hazard at site).
     """
     if ring_info and ring_info.get("iupac_locants"):
         iupac = ring_info["iupac_locants"]
@@ -224,7 +224,7 @@ def _build_ring_pos(ring_set: Set[int], ring_info: dict = None) -> dict:
         if len(ring_pos) == len(ring_set):
             # a phase: enforce homogeneity invariant. If any tuple
             # locant is present, coerce all int values to (n, '') tuples
-            # so downstream min/sort operations on ring_pos values
+            # so downstream min()/sort() operations on ring_pos values
             # never TypeError on mixed int/tuple comparison.
             if any(isinstance(v, tuple) for v in ring_pos.values()):
                 ring_pos = {
@@ -293,7 +293,7 @@ def is_principal_group_on_ring(
         ring_atoms: Set of atom indices in the ring
         principal_group_atoms: List of tuples, each tuple is a SMARTS match
         principal_group: Optional FG name; when provided, attachment lookup
-                         honours ``PG_ATTACHMENT_INDICES`` .
+                         honours ``PG_ATTACHMENT_INDICES``.
 
     Returns:
         True if principal group is directly attached to ring
@@ -370,9 +370,9 @@ def is_principal_group_on_ring(
 def single_carbon_hosts_suffix(mol, principal_group, principal_group_atoms, single, ring_atoms) -> bool:
     """True when the one-carbon chain ``single``, bonded to a ring, still holds the principal group.
 
-    Wave2: the skeletal suffixes (-ol, -amine, -imine, -thiol,...) decorate the
+    Wave2: the skeletal suffixes (-ol, -amine, -imine, -thiol, ...) decorate the
     chain carbon itself, so a ring-attached CH2 carries them when it IS the attachment atom and
-    no attachment atom is a ring atom. The sulfonic/sulfinic acid and amide suffixes,
+    no attachment atom is a ring atom. The sulfonic/sulfinic acid and amide suffixes (
     ``CHALCOGEN_SUFFIX_PGS``) are held by the chain carbon bonded to the suffix sulfur when
     that sulfur is bonded to no ring atom. ``principal_group_atoms`` are the SMARTS matches.
     """
@@ -407,7 +407,7 @@ def is_principal_group_on_chain(
         chain_atoms: List of atom indices in the principal chain
         principal_group_atoms: List of tuples, each tuple is a SMARTS match
         principal_group: Optional FG name; when provided, attachment lookup
-                         honours ``PG_ATTACHMENT_INDICES`` .
+                         honours ``PG_ATTACHMENT_INDICES``.
 
     Returns:
         True if principal group is on the chain
@@ -460,7 +460,7 @@ def _count_multiple_bonds(mol, atom_set: Set[int]) -> int:
 def _get_largest_individual_ring_size(mol, ring_system_atoms: Set[int]) -> int:
     """Get size of largest individual SSSR ring in a ring system.
 
-    Per, ring-vs-chain comparison uses individual ring size,
+    Per ring-vs-chain comparison uses individual ring size,
     not total fused system atom count.
 
     Args:
@@ -491,13 +491,13 @@ def _compare_pg_locants(
     ring_info: dict = None,
     principal_group: Optional[str] = None,
 ) -> int:
-    """(f): Lowest locants for principal groups.
+    """Lowest locants for principal groups.
 
     Compares the locant sets for principal characteristic group attachment
     points on the chain versus on the ring, using first-point-of-difference
-    comparison (IUPAC.
+    comparison (IUPAC).
 
-    Locants are 1-indexed IUPAC-style positions (per:
+    Locants are 1-indexed IUPAC-style positions (per):
     - Chain: position along the chain list (atom at index 0 -> locant 1).
     - Ring: IUPAC ring numbering when available (via ring_info), otherwise
       sorted atom indices mapped to 1-indexed positions as fallback.
@@ -514,7 +514,7 @@ def _compare_pg_locants(
         principal_group_atoms: List of tuples of atom indices from SMARTS matches
         ring_info: Optional dict with 'iupac_locants' for IUPAC ring numbering
         principal_group: Optional FG name; when provided, attachment lookup
-                         honours ``PG_ATTACHMENT_INDICES`` .
+                         honours ``PG_ATTACHMENT_INDICES``.
 
     Returns:
         1 if chain has lower PG locants (chain wins)
@@ -523,7 +523,7 @@ def _compare_pg_locants(
     """
     chain_set = set(chain)
 
-    # Build 1-indexed position maps (IUPAC: locants start at 1)
+    # Build 1-indexed position maps (IUPAC locants start at 1)
     chain_pos = {atom_idx: i + 1 for i, atom_idx in enumerate(chain)}
     ring_pos = _build_ring_pos(ring_set, ring_info=ring_info)
 
@@ -582,10 +582,10 @@ def _compare_multiple_bond_locants(
     mol, chain: List[int], ring_set: Set[int],
     ring_info: dict = None
 ) -> int:
-    """(g): Lowest locants for multiple bonds.
+    """Lowest locants for multiple bonds.
 
     Compares the locant sets for double and triple bonds on the chain
-    versus on the ring, using first-point-of-difference (IUPAC.
+    versus on the ring, using first-point-of-difference (IUPAC).
 
     For chain: bond between chain positions i and i+1 gets locant i+1
     (1-indexed, using the lower position per IUPAC convention).
@@ -637,9 +637,9 @@ def _compare_multiple_bond_locants(
     # Use compare_locant_sets for first-point-of-difference comparison
     # compare_locant_sets returns: -1 (a preferred), 0 (tie), 1 (b preferred)
     # We pass chain as a, ring as b:
-    # -1 (chain preferred) -> return 1 (chain wins)
-    # 1 (ring preferred) -> return -1 (ring wins)
-    # 0 -> return 0
+    #   -1 (chain preferred) -> return 1 (chain wins)
+    #    1 (ring preferred)  -> return -1 (ring wins)
+    #    0                   -> return 0
     cmp = compare_locant_sets(chain_bond_locants, ring_bond_locants)
     return -cmp
 
@@ -648,10 +648,10 @@ def _compare_substituent_locants(
     mol, chain: List[int], ring_set: Set[int],
     ring_info: dict = None
 ) -> int:
-    """(i): Lowest locants for substituents (detachable prefixes).
+    """Lowest locants for substituents (detachable prefixes).
 
     Compares the locant sets for substituent attachment points on the chain
-    versus on the ring, using first-point-of-difference (IUPAC.
+    versus on the ring, using first-point-of-difference (IUPAC).
 
     A substituent is any non-hydrogen atom bonded to a chain/ring atom
     but NOT itself part of the chain/ring.
@@ -772,7 +772,7 @@ def select_parent(
     default-to-ring) was root-cause-replaced by ONE pooled Blue Book
     comparator over ring+chain candidates -- see
     ``rules/p44_scorer.select_parent_unified`` for the rule cascade
-     PG count -> senior class -> ring>chain
+    (PG count -> senior class -> ring>chain
     -> among rings / among chains -> tiebreaks) and
     the preserved pre-empts (single-carbon PCG chain, admission).
 
@@ -799,8 +799,8 @@ def select_parent(
 def ring_system_with_most_groups(mol, ring_systems, senior, principal_group_atoms,
                                  principal_group: Optional[str] = None):
     """The ring system that holds more principal characteristic groups than the senior one, when
-    exactly one does, else None. ``### **** SENIORITY ORDER FOR PARENT STRUCTURES`` (the Blue Book),
-    **** (:18875): "The senior parent structure has the maximum number of substituents corresponding to
+    exactly one does, else None. ``### SENIORITY ORDER FOR PARENT STRUCTURES`` (the Blue Book),
+    : "The senior parent structure has the maximum number of substituents corresponding to
     the principal characteristic group (suffix)" comes before the seniority of rings,. Offered only when
     the senior system bears a group itself: a molecule whose groups all sit on other ring systems is decided
     by the callers that exist for it. '2-(2-hydroxydecahydronaphthalen-1-yl)benzene-1,3-diol': two hydroxy
@@ -916,11 +916,11 @@ def _count_pg_on_chain(
 
 
 def _ring_system_substituent_alpha_key(mol, system) -> tuple:
-    """ / alphanumeric tiebreak key for a candidate ring-system
+    """/ alphanumeric tiebreak key for a candidate ring-system
     parent: the sorted tuple of ``alpha_sort_key`` of every substituent borne by
     the ring system. Lexicographically-lower = the ring system whose substituent
     citation is alphanumerically first (the deterministic PIN choice when two ring
-    systems tie through all earlier / criteria). Built robustly (any naming
+    systems tie through all earlier /criteria). Built robustly (any naming
     failure -> a neutral 'zzz' placeholder) so it never perturbs the reachable
     non-tie cases, where the (score, -pg_attachments) sort resolves before this key
     is consulted. D-FOLLOWON item 12 — replaces the bare RDKit-ring-enumeration
@@ -966,7 +966,7 @@ def _select_best_ring_system(
     only the most senior ring system should be the parent. Others become
     substituents.
 
-    Uses ring_system_score from ring_selection.py to compare.
+    Uses ring_system_score() from ring_selection.py to compare.
     Tiebreaker: prefer the ring system with more principal group attachment points.
 
     Args:
@@ -974,7 +974,7 @@ def _select_best_ring_system(
         ring_systems: List of sets of atom indices for each ring system
         principal_group_atoms: Optional list of FG atom tuples for tiebreaking
         principal_group: Optional FG name; when provided, attachment lookup
-                         honours ``PG_ATTACHMENT_INDICES`` .
+                         honours ``PG_ATTACHMENT_INDICES``.
 
     Returns:
         Tuple of (best_ring_system_atoms, other_ring_systems)
@@ -1012,7 +1012,7 @@ def _select_best_ring_system(
                             break
                 pg_attachments += instance_weight
 
-        # Append negative pg_attachments so min prefers more attachments
+        # Append negative pg_attachments so min() prefers more attachments
         scored.append((score, -pg_attachments, i))
 
     scored.sort()

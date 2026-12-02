@@ -1,10 +1,10 @@
 """Esters of one 'alcoholic' component with two different anions, and the locant of a substituted
 chain prefix.
 
- (the Blue Book): "When anions are different, two methods are used"; "Method
+(the Blue Book): "When anions are different, two methods are used"; "Method
 (1) generates preferred IUPAC names but names formed by using method (2) are acceptable in general
-nomenclature" (:31836); '(1) methylene acetate formate (PIN) (2) (formyloxy)methyl acetate'
-(:31840). Esters of noncarbon acids "are named in the same way",:35918). The method
+nomenclature"; '(1) methylene acetate formate (PIN) (2) (formyloxy)methyl acetate'
+. Esters of noncarbon acids "are named in the same way". The method
 (1) names are not read by OPSIN 2.9.0, so they are not built; the method (2) names ('(formyloxy)
 methyl acetate', the book's own, with the acetate as the parent whichever way the atoms are written;
 '2-(nitrosooxy)ethyl acetate') shipped pin_verified and now ship at best-effort labelled
@@ -12,7 +12,7 @@ systematic_verified, the default tier declining.
 
 The string converter parent_to_prefix turned the capped name '(nitrooxy)ethane' into
 '(nitrooxy)ethyl' (no locant for the 2-position) and '1-(nitrooxy)propane' into '1-(nitrooxy)propyl'
-(the other end, a different molecule): /, the free valence takes locant 1 and the
+(the other end, a different molecule): / the free valence takes locant 1 and the
 prefixes are numbered from it. It declines a prefixed stem of two or more carbons now; the located
 chain namers number it ('2-(nitrooxy)ethyl', '3-(nitrooxy)propyl'). Names read back by OPSIN 2.9.0
 to the input's full InChIKey.
@@ -31,7 +31,7 @@ pytestmark = pytest.mark.opsin_gate
     ("CC(=O)OCCCO[N+](=O)[O-]", "3-(nitrooxy)propyl acetate"),
     ("CC(=O)OCCON=O", "2-(nitrosooxy)ethyl acetate"),
     # "When anions are different, two methods are used" (the Blue Book): the book's
-    # own example of method (2) is 'HCO-O-CH2-O-CO-CH3... (2) (formyloxy)methyl acetate' (:31840). The
+    # own example of method (2) is 'HCO-O-CH2-O-CO-CH3 ... (2) (formyloxy)methyl acetate'. The
     # molecule has two names that read back (acetate or formate as the parent); the engine named it by
     # the order its atoms were written in ('(acetyloxy)methyl formate' for this string, '(formyloxy)methyl
     # acetate' for its canonical spelling) and now names it as the book does, for every spelling.
@@ -80,7 +80,7 @@ def test_the_string_converter_keeps_plain_and_one_carbon_stems(capped, prefix):
 
 
 # (the Blue Book): "Systematic names for the higher members of this series consist
-# of a numerical term (see Table 1.4) followed by the ending 'ane'"; (:2807): "The
+# of a numerical term (see Table 1.4) followed by the ending 'ane'";: "The
 # numerical term for the number '11' is 'undeca'", and '2' in association is 'do'. The 'un'/'do'/
 # 'tri'... of an unbranched chain stem is its numerical term, not a substituent prefix.
 @pytest.mark.parametrize("capped,prefix", [

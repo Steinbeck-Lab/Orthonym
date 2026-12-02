@@ -7,13 +7,13 @@ is 'unavailable' (a timeout on a loaded host). Under that outage these shipped a
 pin_verified although each denotes a different molecule (OPSIN 2.9.0 -r parses,
 independent batch call):
 
-  NC(=O)CC[NH] '3-aminopropanamidyl' -> NCCC(=O)[NH] (radical on the amide N)
-  C[Si](C)(C)[O] 'oxyl' -> [OH]
-  [SH3] 'sulfanyl' -> [SH]
-  O=[C]C(=O)O 'acetyl' -> C[C]=O
-  [NH]C[C@H](C)[NH] '(propane-1,2-diyl)bis(aminyl)' -> stereo lost
+  NC(=O)CC[NH]        '3-aminopropanamidyl'  -> NCCC(=O)[NH] (radical on the amide N)
+  C[Si](C)(C)[O]      'oxyl'                 -> [OH]
+  [SH3]               'sulfanyl'             -> [SH]
+  O=[C]C(=O)O         'acetyl'               -> C[C]=O
+  [NH]C[C@H](C)[NH]   '(propane-1,2-diyl)bis(aminyl)' -> stereo lost
 
- (the Blue Book, 'benzenaminyl (PIN)'): the radical suffix goes on
+(the Blue Book, 'benzenaminyl (PIN)'): the radical suffix goes on
 the nitrogen that carries the radical. Invariant: a name OPSIN does not parse back
 to the input is never pin_verified.
 """
@@ -51,7 +51,7 @@ def test_heteroatom_radical_producer_never_ships_an_unverified_name(smi):
     ("[SH3]", "λ4-sulfanyl"),
     ("[PH4]", "λ5-phosphanyl"),
     ("C[NH]", "methanaminyl"),
-    ("[NH]CC[NH]", "(ethane-1,2-diyl)bis(aminyl)"),   # BB:40660 (PIN)
+    ("[NH]CC[NH]", "(ethane-1,2-diyl)bis(aminyl)"),   # the Blue Book (PIN)
 ])
 def test_heteroatom_radical_producer_keeps_verified_names(smi, expected):
     m, sites = _mol_sites(smi)

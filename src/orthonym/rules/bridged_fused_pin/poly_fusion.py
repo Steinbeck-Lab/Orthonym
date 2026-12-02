@@ -10,51 +10,51 @@ components are attached components. A component attached directly to the parent 
 called a 'first-order attached component'". This module builds the names of that class, and only
 that class; a component that is not fused to the parent (a second-order one) declines.
 
-1. Parent component. (:12956) "When there are two or more locations for a parent
+1. Parent component. "When there are two or more locations for a parent
    component in a fused ring structure, the following criteria are applied sequentially":
-   (b) (:12970) "the location that results in a name that does not require attached components
-   higher than first-order" (only such readings are built), (c) (:12976) "the location that
-   results in the maximum number of first-order attached components", (d) (:12984) "a location
+   (b) "the location that results in a name that does not require attached components
+   higher than first-order" (only such readings are built), (c) "the location that
+   results in the maximum number of first-order attached components", (d) "a location
    that permits the expression of the maximum number of identical attached components with
    multiplicative prefixes". The parent is the senior component of the whole skeleton by
-    (``hetero_fusion._senior``).
-2. Attached components. Identical ones fused to the parent are multiplied: (:12909)
+   (``hetero_fusion._senior``).
+2. Attached components. Identical ones fused to the parent are multiplied:
    "A multiplicity of components that are identical and are all fused to a parent component or an
-   attached component is indicated by the use of the prefix 'di', 'tri', etc.... The multiplying
-   prefix is not considered in determining the alphabetical order of attached components... A
+   attached component is indicated by the use of the prefix 'di', 'tri', etc. ... The multiplying
+   prefix is not considered in determining the alphabetical order of attached components ... A
    colon separates the sets of locants, and a comma is used when letters only are present"
    ('dibenzo[c,g]phenanthrene', 'dipyrano[2,3-b:3',4',5'-de]quinoline'). A single benzene ring
    fused to a heteromonocycle of five or more members is one component with it, a benzo name
-    :13437, ``hetero_fusion._merged``), which a reading with one benzo prefix would
-   disrupt: declined. Two or more benzo prefixes stay, (:13437) "this approach is not
-   used if it disrupts... the use of multiplicative prefixes (see ". A ring of the
+   (``hetero_fusion._merged``), which a reading with one benzo prefix would
+   disrupt: declined. Two or more benzo prefixes stay, "this approach is not
+   used if it disrupts ... the use of multiplicative prefixes ". A ring of the
    parent's own size and elements elsewhere in the skeleton may make a multiparent name
-   ,:13530;:13451 "A multiparent name is preferred to a fused ring system,
+   ("A multiparent name is preferred to a fused ring system,
    when there is a choice"): declined (``_multiparent_risk``, ``hetero_fusion._multi``).
-3. Citation. (:13040) "All attached components are cited in front of the parent
-   component... If there are two or more different components... attached to a lower order
+3. Citation. "All attached components are cited in front of the parent
+   component ... If there are two or more different components ... attached to a lower order
    component, they are cited in alphabetical order" ('furo[3,2-b]thieno[2,3-e]pyridine (PIN)'
-   :13044); (:13070) "If two or more groups of components only differ by virtue of
+   ); "If two or more groups of components only differ by virtue of
    heteroatom locants, these locants are used to determine the order; lower locant sets are cited
-   earlier" ('[1,2]oxazolo[5,4-c][1,3]oxazolo[3,2-a]pyridine (PIN)':13074).
-4. Locants. The parent's peripheral sides are lettered:11911) and the attached
+   earlier" ('[1,2]oxazolo[5,4-c][1,3]oxazolo[3,2-a]pyridine (PIN)').
+4. Locants. The parent's peripheral sides are lettered and the attached
    component's attachment locants are "as low as is consistent with the numbering of the compound
    and their order conforms to the direction of lettering of the parent component". When the
-   numbering of the parent offers a choice, (:13076) "the lower letters or numbers
-   are selected in accordance with the following criteria,... in order": (a) (:13080) "parent
+   numbering of the parent offers a choice, "the lower letters or numbers
+   are selected in accordance with the following criteria, ... in order": (a) "parent
    component letters as a set" ('furo[3,2-h]pyrrolo[3,4-a]carbazole (PIN)', not 'furo[2,3-b]
-   pyrrolo[3,4-i]carbazole'; a,h is lower than b,i), (b) (:13088) "Parent component letters in
+   pyrrolo[3,4-i]carbazole'; a,h is lower than b,i), (b) "Parent component letters in
    order of citation" ('furo[3,4-b]thieno[2,3-e]pyrazine (PIN)', not 'furo[3,4-e]thieno[2,3-b]
-   pyrazine'), (c) (:13102) "Set of locants of the first-order attached components for fusion to
-   the parent component", (d) (:13403) "First-order attached component locants for fusion to the
+   pyrazine'), (c) "Set of locants of the first-order attached components for fusion to
+   the parent component", (d) "First-order attached component locants for fusion to the
    parent component in order of citation".
 
 Second-order attached components (DT4-A, ``_tree_name``): when no reading with first-order components
 only exists, a component fused to a first-order attached component is second-order.
-(:12718) "numerical locants are used instead of letters and the two sets of locants are separated by a
-colon. The locants of second-order attached components are primed"; (:13040) "Each
+"numerical locants are used instead of letters and the two sets of locants are separated by a
+colon. The locants of second-order attached components are primed"; "Each
 second-order attached component is cited in front of the first-order attached component to which it is
-fused"; (e)-(h) (:13417-:13433) order the locants of the lower-order components for fusion to
+fused"; -(h) order the locants of the lower-order components for fusion to
 higher-order ones, then those of the higher-order ones. See ``_tree_name`` for the class and its limits.
 
 Declined: a hydrocarbon (``fusion_names``), peri-fusion and interior atoms, third-order and higher
@@ -70,7 +70,7 @@ from rdkit import Chem
 from . import fusion_components as fc
 from . import hetero_fusion as hf
 
-#: /: the skeleton has three to this many rings (``hetero_fusion.rule_name``'s bound)
+#: / the skeleton has three to this many rings (``hetero_fusion.rule_name``'s bound)
 MAX_RINGS = 6
 _MULT = fc._MULT
 
@@ -94,7 +94,7 @@ def _first_order_only(rings, base: fc.Component, parts: Sequence[fc.Component]) 
 
 
 def _benzo_policy_ok(km, base: fc.Component, parts: Sequence[fc.Component]) -> bool:
-    """ (:13437): one benzene part on a heteromonocycle of five or more members is a benzo
+    """(): one benzene part on a heteromonocycle of five or more members is a benzo
     name, built by ``hetero_fusion``; two or more benzene parts are multiplied ('dibenzo')."""
     n_benzo = sum(1 for p in parts if p.kind == "carbo" and len(p.atoms) == 6)
     return not (n_benzo == 1 and base.kind == "hetero" and len(base.atoms) >= 5)
@@ -105,7 +105,7 @@ def _ring_signature(km, ring) -> Tuple[int, Tuple[int, ...]]:
 
 
 def _multiparent_risk(km, rings, base: fc.Component) -> bool:
-    """A ring outside the parent with the parent's size and elements:13530)."""
+    """A ring outside the parent with the parent's size and elements."""
     if len(base.rings) != 1:
         return False
     sig = _ring_signature(km, rings[next(iter(base.rings))])
@@ -188,7 +188,7 @@ def _descriptor(km, rings, base: fc.Component, parts: Sequence[fc.Component]):
         letters_cited = tuple(m[0] for g in per_group for m in g)
         locs = [fc._loc_key(x) for g in per_group for m in g if m[1] for x in m[1]]
         locs_cited = tuple(fc._loc_key(x) for g in per_group for m in g if m[1] for x in m[1])
-        # (a) letters as a set, (b) in order of citation, (c) locants as a set, (d) in order
+        # letters as a set, (b) in order of citation, (c) locants as a set, (d) in order
         key = (letters_set, letters_cited, tuple(sorted(locs)), locs_cited)
         pieces = []
         for gkey, members in zip(order, per_group):
@@ -203,7 +203,7 @@ def _descriptor(km, rings, base: fc.Component, parts: Sequence[fc.Component]):
             if members[0][1] is None:
                 pieces.append(f"{mult}{pf}[{','.join(m[0] for m in members)}]")
             else:
-                # (:13467): "the locants of the second component are primed..., the third
+                #: "the locants of the second component are primed ..., the third
                 # double primed, and so on": member i takes i primes
                 sets = [f"{lc[0] + chr(39) * i},{lc[1] + chr(39) * i}-{letter}"
                         for i, (letter, lc) in enumerate(members)]
@@ -229,7 +229,7 @@ _PRIME = "'"   # the engine's spelling of the prime (as the multiplied prefixes 
 
 def _numberings(km, rings, comp: fc.Component, leaf: bool) -> List[Optional[Dict[int, str]]]:
     """Every numbering of ``comp`` for the descriptor. A carbocyclic leaf cites no locants of its own
-     :13970: the numbers are omitted for 'benzo' and the monocyclic hydrocarbon prefixes), so
+    (the numbers are omitted for 'benzo' and the monocyclic hydrocarbon prefixes), so
     it has none (``None``); a carbocycle that carries a second-order component takes every numbering of
     its ring, the lowest locants being chosen by."""
     if comp.kind != "carbo":
@@ -273,9 +273,9 @@ def _tree_of(rings, base: fc.Component, part: Sequence[fc.Component]):
 
 
 def _benzo_unit_risk(km, rings, base: fc.Component, pieces: Sequence[fc.Component]) -> bool:
-    """ (:13437): a benzene component fused to a heteromonocycle component of five or more members
+    """(): a benzene component fused to a heteromonocycle component of five or more members
     is one component with it (a benzo name), which this module does not build. The one pair that stays
-    separate is two or more benzene components on the parent ('dibenzo',:13467)."""
+    separate is two or more benzene components on the parent ('dibenzo')."""
     benz = [p for p in pieces if p.kind == "carbo" and len(p.atoms) == 6]
     het = [p for p in pieces if p.kind == "hetero" and len(p.atoms) >= 5]
     for b in benz:
@@ -291,7 +291,7 @@ def _benzo_unit_risk(km, rings, base: fc.Component, pieces: Sequence[fc.Componen
 def _tree_readings(km, rings, comps):
     """The (parent, {id: parent component}, parts) readings with second-order attached components, or
     None when the class does not apply (a first-order-only reading exists, whether or not the
-    multiparent and benzo policies keep it: (b):12970 "the location that results in a name
+    multiparent and benzo policies keep it: "the location that results in a name
     that does not require attached components higher than first-order")."""
     allr = frozenset(range(len(rings)))
     seniors = hf._senior(km, rings, list(comps.values()))
@@ -319,7 +319,7 @@ def _tree_readings(km, rings, comps):
 
 
 def _levels(base: fc.Component, tree, part):
-    """[first-order components, second-order components,...] of a reading."""
+    """[first-order components, second-order components, ...] of a reading."""
     depth = {id(base): 0}
 
     def d(c):
@@ -336,8 +336,8 @@ def _levels(base: fc.Component, tree, part):
 
 
 def _choose_reading(km, rings, found):
-    """ (c) (:12976) the maximum number of first-order, then second-order,...
-    attached components; (a) the senior component of each order. None when a tie is left
+    """() the maximum number of first-order, then second-order, ...
+    attached components; the senior component of each order. None when a tie is left
     between readings that the remaining text comparison cannot be trusted to settle."""
     lev = [(r, _levels(r[0], r[1], r[2])) for r in found]
     top = max(tuple(len(x) for x in lv) for _, lv in lev)
@@ -362,17 +362,17 @@ def _prime(loc: str, n: int) -> str:
     return loc + _PRIME * n
 
 
-#: the deepest order built; the key of (e)-(h) is the book's for two orders and read the same way for more
-MAX_ORDER = 3   # the book's one third-order example (:13433) is rebuilt exactly; none of fourth order is printed
+#: the deepest order built; the key of -(h) is the book's for two orders and read the same way for more
+MAX_ORDER = 3   # the book's one third-order example is rebuilt exactly; none of fourth order is printed
 
 
 def _chain_options(km, rings, chain: Sequence[fc.Component], prefixes: Sequence[str], letter: str, uv):
     """Every numbering of the components of one chain (a first-order component and the single component
     fused to each, outwards), as (parent locants of the first, [locants of each component for fusion to the
     next], [own locants of each higher-order component], text). Text: the deepest component is cited
-    first, (:13040); the locants of the order-n component are primed n-1 times, those of the
-    lower-order component it is fused to n-2 times, (:12718); a carbocyclic leaf cites only the
-    lower-order locants:13970), 'cyclopenta[4,5]oxepino'."""
+    first; the locants of the order-n component are primed n-1 times, those of the
+    lower-order component it is fused to n-2 times; a carbocyclic leaf cites only the
+    lower-order locants, 'cyclopenta[4,5]oxepino'."""
     out = []
     k = len(chain)
 
@@ -381,7 +381,7 @@ def _chain_options(km, rings, chain: Sequence[fc.Component], prefixes: Sequence[
         if i == k:
             first = nums[0]
             f_par = None if first is None else (first[uv[0]], first[uv[1]])
-            # the direction of the pair of locants of a higher-order bond is free: (f) (:13423)
+            # the direction of the pair of locants of a higher-order bond is free:
             # 'pyrrolo[3',2':4,5]cyclohepta[1,2-b]quinoline (PIN) (not pyrrolo[2',3':5,4]...; the locant set
             # '4,5' is lower than '5,4')'; both directions are offered and the key chooses
             for flips in product((False, True), repeat=k - 1):
@@ -424,7 +424,7 @@ def _chain_options(km, rings, chain: Sequence[fc.Component], prefixes: Sequence[
 
 def _tree_descriptor(km, rings, base: fc.Component, tree, part):
     """(key, name) of one tree reading (first- and higher-order attached components), the lowest
-    descriptor by (a)-(h) over every numbering, or None. Shapes built: every first-order
+    descriptor by -(h) over every numbering, or None. Shapes built: every first-order
     component distinct, each carrying a chain of single higher-order components (no carbocycle with a
     component of order two or more fused to it)."""
     firsts = [c for c in part if tree[id(c)] is base]
@@ -480,11 +480,11 @@ def _tree_descriptor(km, rings, base: fc.Component, tree, part):
         for pick in product(*per_set):
             letters = tuple(o[0] for o in pick)
             c_list = [o[1] for o in pick]
-            # (a):13080 letters as a set, (b):13088 in order of citation, (c):13102 locants of the
-            # first-order components for fusion to the parent as a set, (d):13403 in order; then order by order
-            # outwards, for the fusion of order n to order n+1: (e):13417 locants of the lower-order components as
-            # a set, (f):13423 in order of citation, (g):13427 locants of the higher-order components as a set,
-            # (h):13433 in order ('pyrano[2'',3'':6',7']thiepino[4',5':4,5]furo[3,2-c]pyrazole (PIN) (not
+            # letters as a set, (b) in order of citation, (c) locants of the
+            # first-order components for fusion to the parent as a set, (d) in order; then order by order
+            # outwards, for the fusion of order n to order n+1: (e) locants of the lower-order components as
+            # a set, (f) in order of citation, (g) locants of the higher-order components as a set,
+            # (h) in order ('pyrano[2'',3'':6',7']thiepino[4',5':4,5]furo[3,2-c]pyrazole (PIN) (not
             # pyrano[3'',2'':2',3']thiepino[5',4':4,5]...; the locant set '4',5'' is lower than '5',4'')': the
             # first fusion decides before the second is looked at)
             key = [tuple(sorted(letters)), letters, tuple(sorted(flat(c_list))), flat(c_list)]
@@ -507,8 +507,8 @@ def _tree_name(key_mol, rings, comps) -> Optional[str]:
     """The name of a skeleton whose attached components are not all first-order (DT4-A), or None.
 
     Built: one parent, first-order attached components that are all different, and at most
-    a chain of higher-order attached components on each; named ``X[g,g':c,c]Y[c,c-b]parent``:12718),
-    the sets cited alphabetically:13040). Declined: any skeleton that has a first-order-only
+    a chain of higher-order attached components on each; named ``X[g,g':c,c]Y[c,c-b]parent``,
+    the sets cited alphabetically. Declined: any skeleton that has a first-order-only
     reading (``_tree_readings``), multiparent names, benzo units, identical first-order
     components, third order, and a tie the rules leave open."""
     found = _tree_readings(key_mol, rings, comps)
@@ -517,9 +517,9 @@ def _tree_name(key_mol, rings, comps) -> Optional[str]:
     chosen = _choose_reading(key_mol, rings, found)
     if not chosen:
         return None
-    # readings left are the same components at other locations of the parent; (b), (c) (:13003,
-    #:13020 'naphtho[2',1':3,4]phenanthro[1,2-b]thiophene (PIN) (not... phenanthro[2,1-b]thiophene...)') "the
-    # location that has lowest locants... for fusion to the parent component", as the key of the descriptor
+    # readings left are the same components at other locations of the parent; (c) (
+    # 'naphtho[2',1':3,4]phenanthro[1,2-b]thiophene (PIN) (not ... phenanthro[2,1-b]thiophene ...)') "the
+    # location that has lowest locants ... for fusion to the parent component", as the key of the descriptor
     named = []
     for base, tree, part in chosen:
         d = _tree_descriptor(key_mol, rings, base, tree, part)
@@ -547,8 +547,8 @@ def rule_name(key_mol, carbocyclic: bool = False) -> Optional[str]:
     ``fusion_names.retained_parent_name`` documents is built (a retained polycyclic hydrocarbon parent
     and monocyclic hydrocarbon attached components, every one fused to the parent); the heterocyclic
     skeletons are left to the call without it, and the other carbocycles to ``fusion_names``. The parent
-    is the senior component of the whole skeleton by (b):12163, (c):12234, (g):12317 "the
-    greatest number of rings in a horizontal row" and (j):12418 (``hetero_fusion._senior``). A skeleton
+    is the senior component of the whole skeleton by (c), (g) "the
+    greatest number of rings in a horizontal row" and (j) (``hetero_fusion._senior``). A skeleton
     with a tetravalent fusion atom (the angular triquinane 'cyclopenta[c]pentalene') is declined: its
     numbering (OPSIN's, checked only for a periphery walk, ``fc.periphery_numbering_ok``) is not
     derived by here, and the von Baeyer name stands."""
@@ -559,7 +559,7 @@ def rule_name(key_mol, carbocyclic: bool = False) -> Optional[str]:
         return None
     if carbocyclic and fc.tetravalent_fusion_atoms(key_mol, rings):
         return None
-    # (:23710)
+    #
     if sum(1 for r in rings if len(r) >= 5) < 2:
         return None
     comps = hf._stage1_components(key_mol, rings)
@@ -576,13 +576,13 @@ def rule_name(key_mol, carbocyclic: bool = False) -> Optional[str]:
         if d is None:
             return None
         texts.add(d[1])
-    # readings at different locations of the parent are told apart by (:13000), which
+    # readings at different locations of the parent are told apart by, which
     # is not applied: they must all give one name
     return texts.pop() if len(texts) == 1 else None
 
 
 def polycomponent_name(key_mol) -> Optional[str]:
-    """``rule_name`` for a skeleton no parent table names:11903 puts every retained,
+    """``rule_name`` for a skeleton no parent table names (puts every retained,
     systematic or Blue Book name first), as ``hetero_fusion.hetero_component_name``."""
     from ...data import get_retained_name
     from .parents import _IH, _mancude, _table_index, is_pin_parent_name

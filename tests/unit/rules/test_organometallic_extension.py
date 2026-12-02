@@ -49,7 +49,7 @@ _CONTROLS = [
     ("CC[Zn]CC", "diethylzinc"),
     ("C[Mg]Cl", "methylmagnesium chloride"),
     # (the Blue Book): the Group 13 metals are named on their preselected hydrides,
-    # "trimethylalumane for (CH3)3Al" (:1671,:2901)
+    # "trimethylalumane for (CH3)3Al"
     ("C[Al](C)C", "trimethylalumane"),
     ("C[Na]", "methylsodium"),
     ("C[Hg]C", "dimethylmercury"),
@@ -57,10 +57,10 @@ _CONTROLS = [
 ]
 
 # Hard tail -- must STAY abstained (0-wrong: never forced to a wrong name).
-# * the bridged bimetallic acetylide (2 Mg, fused rings) is multinuclear ->
-# out of Phase-161 scope (is_multimetal);
-# (MgCl2 drawn with bonds is named through its ionic drawing since magnesium is admitted to that mechanism:
-# 'magnesium dichloride', systematic_verified -- test_the_bonded_magnesium_chloride_is_named_through_its_ions.)
+#  * the bridged bimetallic acetylide (2 Mg, fused rings) is multinuclear ->
+#    out of Phase-161 scope (is_multimetal);
+#  (MgCl2 drawn with bonds is named through its ionic drawing since magnesium is admitted to that mechanism:
+#  'magnesium dichloride', systematic_verified -- test_the_bonded_magnesium_chloride_is_named_through_its_ions.)
 _HARD_TAIL = [
     "C1#C[Mg]C#CC2OC3C#C[Mg]C#CC=3OC1=2",
 ]

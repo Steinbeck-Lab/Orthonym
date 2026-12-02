@@ -64,10 +64,10 @@ def get_ring_count(mol) -> int:
         Number of rings (cycle rank)
         
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2') # norbornane
+        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2')  # norbornane
         >>> get_ring_count(mol)
         2
-        >>> mol = Chem.MolFromSmiles('C1C2CC3CC1CC(C2)C3') # adamantane
+        >>> mol = Chem.MolFromSmiles('C1C2CC3CC1CC(C2)C3')  # adamantane
         >>> get_ring_count(mol)
         3
     """
@@ -114,10 +114,10 @@ def classify_bridged_system(mol) -> Optional[str]:
         Classification string, or None if not a bridged polycyclic
         
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2') # norbornane
+        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2')  # norbornane
         >>> classify_bridged_system(mol)
         'bicyclo'
-        >>> mol = Chem.MolFromSmiles('C1C2CC3CC1CC(C2)C3') # adamantane
+        >>> mol = Chem.MolFromSmiles('C1C2CC3CC1CC(C2)C3')  # adamantane
         >>> classify_bridged_system(mol)
         'tricyclo'
     """
@@ -153,7 +153,7 @@ def is_tricyclo_system(mol) -> bool:
         True if molecule has exactly 3 rings in bridged configuration
         
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1C2CC3CC1CC(C2)C3') # adamantane
+        >>> mol = Chem.MolFromSmiles('C1C2CC3CC1CC(C2)C3')  # adamantane
         >>> is_tricyclo_system(mol)
         True
     """
@@ -182,11 +182,11 @@ def find_all_bridgeheads(mol) -> Set[int]:
         Set of atom indices that are bridgeheads
         
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2') # norbornane
+        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2')  # norbornane
         >>> len(find_all_bridgeheads(mol))
         2
-        >>> mol = Chem.MolFromSmiles('C1C2CC3CC1CC(C2)C3') # adamantane
-        >>> len(find_all_bridgeheads(mol))
+        >>> mol = Chem.MolFromSmiles('C1C2CC3CC1CC(C2)C3')  # adamantane
+        >>> len(find_all_bridgeheads(mol))  
         4
     """
     # /: delegate to the SINGLE consolidated predicate. The former
@@ -376,7 +376,7 @@ def analyze_polycyclic_system(mol) -> Optional[PolycyclicInfo]:
         PolycyclicInfo namedtuple or None if not a valid polycyclic
         
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1C2CC3CC1CC(C2)C3') # adamantane
+        >>> mol = Chem.MolFromSmiles('C1C2CC3CC1CC(C2)C3')  # adamantane
         >>> info = analyze_polycyclic_system(mol)
         >>> info.system_type
         'tricyclo'
@@ -459,9 +459,9 @@ def get_heteroatom_prefix(symbol: str) -> Optional[str]:
 
     Why there is no fallback
     -----------------------
-    This function used to end ``return prefixes.get(symbol, symbol.lower+'a')``
+    This function used to end ``return prefixes.get(symbol, symbol.lower()+'a')``
     over a local 7-entry dict, i.e. it *generated* a prefix for every element it
-    did not know. The Blue Book's 'a'-prefix set is a CLOSED list:
+    did not know. The Blue Book's 'a'-prefix set is a CLOSED list (
     "Those related to these recommendations are listed in Table 1.5"), not a
     derivation rule, so a generated prefix is fabricated nomenclature. It is not
     even close for the elements that matter: the fallback spelled ``asa``,
@@ -484,10 +484,10 @@ def get_heteroatom_prefix(symbol: str) -> Optional[str]:
     Do not merge the two.
 
     Args:
-        symbol: Element symbol (O, N, S,...)
+        symbol: Element symbol (O, N, S, ...)
 
     Returns:
-        The IUPAC replacement prefix (oxa, aza, thia,...), or ``None`` when the
+        The IUPAC replacement prefix (oxa, aza, thia, ...), or ``None`` when the
         element is off-table and the caller must refuse.
     """
     from .ring_replacement import HETEROATOM_PREFIXES

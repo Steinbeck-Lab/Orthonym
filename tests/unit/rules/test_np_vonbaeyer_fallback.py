@@ -1,7 +1,7 @@
 """ giants Engine 3: best-effort von-Baeyer downgrade of a retained
 natural-product parent hydride.
 
-The stereoparents (`ursane`, `hopane`, `cevane`,...) ARE
+The stereoparents (`ursane`, `hopane`, `cevane`, ...) ARE
 the PIN, and `namer._final_opsin_validity_gate` whitelists them (its
 `np_stereoparent` carve-out) because OPSIN 2.9.0 cannot parse a single one of
 them. Correct for the PIN tiers -- but on the best-effort path it costs a
@@ -32,7 +32,7 @@ from orthonym.data.natural_products import (
 )
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 pytestmark = [pytest.mark.opsin_gate, pytest.mark.usefixtures("np_producer_only")]
 
 # SMILES are read from the shipped table, keyed by the retained name, so a test
@@ -65,8 +65,8 @@ def _best_effort_namer():
                      allow_aromatic_general=True)
 
 
-#: parents whose bridged fused PIN the strict path builds (slice S4;
-#: the Blue Book,:23843): the default path emits that PIN
+#: parents whose bridged fused PIN the strict path builds (slice S4
+#: the Blue Book): the default path emits that PIN
 BRIDGED_FUSED_PINS = {"gibbane": "(7S,9aR,10aS)-dodecahydro-1H-7,9a-methanobenzo[a]azulene"}
 
 
@@ -74,7 +74,7 @@ BRIDGED_FUSED_PINS = {"gibbane": "(7S,9aR,10aS)-dodecahydro-1H-7,9a-methanobenzo
 def test_default_path_still_emits_the_retained_pin(retained):
     """The PIN/default path is byte-identical -- Engine 3 is best-effort-only. Since 2026-11-02 (user decision
     "decide what the Blue Book says") the PIN tier declines an exact-match list name, which is no PIN:
-     INTRODUCTION (the Blue Book): "Preferred IUPAC names (PINs) are not identified for the
+    INTRODUCTION (the Blue Book): "Preferred IUPAC names (PINs) are not identified for the
     compounds in this Chapter". The strict path (the emission rule switched off) still builds the
     list name, unchanged."""
     smiles = _BY_NAME[retained]
@@ -110,9 +110,9 @@ def test_best_effort_emits_a_round_tripping_systematic_name(retained):
 # `germacrane` is a name of the natural-product list (NAME_EXACT_NP_PARENTS), matched
 # by the exact structure: (the Blue Book) "Semisystematic names of
 # recommended parent structures are listed in Table 10.1", Table 10.1 (c) terpenes
-# (:51413) lists 'germacrane'. Its systematic form, '(1R,4s,7S)-1,7-dimethyl-4-
+# lists 'germacrane'. Its systematic form, '(1R,4s,7S)-1,7-dimethyl-4-
 # (propan-2-yl)cyclodecane' (the BB's '13-norgermacrane (1R,4s,7S)-4-ethyl-1,7-
-# dimethylcyclodecane',:51471), cannot round-trip: OPSIN 2.9.0 reads no lowercase
+# dimethylcyclodecane'), cannot round-trip: OPSIN 2.9.0 reads no lowercase
 # pseudoasymmetric descriptor, and it reads 'germacrane' neither. The paper's run
 # (f67429619, before 594f8a788 withheld it at the general tiers on 2026-09-25)
 # emitted `germacrane` at best-effort, labelled pin_verified (the paper, Methods,
@@ -120,7 +120,7 @@ def test_best_effort_emits_a_round_tripping_systematic_name(retained):
 # 2026-09-30: the list names OPSIN cannot read are emitted at the wider tiers again
 # (verified 'identity', the exact structure match); their label is now systematic_verified,
 # not pin_verified (lead decision 2026-10-17, delegated by the user to the Blue Book):
-# INTRODUCTION (:50939), ":50943" "Preferred IUPAC names (PINs) are not identified for
+# INTRODUCTION, ":50943" "Preferred IUPAC names (PINs) are not identified for
 # the compounds in this Chapter." Read-back of the
 # structure: OPSIN reads '(1R,7S)-1,7-dimethyl-4-(propan-2-yl)cyclodecane' (the
 # systematic name without the pseudoasymmetric descriptor) to the input's
@@ -150,7 +150,7 @@ def test_converted_row_provenance_is_general_engine(retained="cevane"):
     DT4-A: ``test_converted_yohimban_row_is_pin_path_and_round_trips``) is a converter whose
     systematic name is von Baeyer (general engine); `ursane`'s is the fusion name
     of a carbon-only ortho-fused system, "Five-membered ring
-    requirement" (the Blue Book-23710), which the PIN path builds, so its
+    requirement" (the Blue Book), which the PIN path builds, so its
     row is `pin_path` (test below), as `hopane`'s and `lupane`'s now are
     (cyclopenta[a]chrysene, DT4 F1; they stood here as von Baeyer converters)."""
     from tests.support.rt_assert import assert_full_rt
@@ -163,7 +163,7 @@ def test_converted_row_provenance_is_general_engine(retained="cevane"):
 @pytest.mark.parametrize("retained", ["hopane", "lupane"])
 def test_converted_cyclopentachrysene_row_is_pin_path_and_round_trips(retained):
     """`hopane` and `lupane` convert to a cyclopenta[a]chrysene fusion name through the PIN path
-    (``fusion_names.retained_parent_name``, (b):12163: chrysene, four rings, is the
+    (``fusion_names.retained_parent_name``, chrysene, four rings, is the
     parent); the name reads back to the input's full InChIKey."""
     from tests.support.rt_assert import assert_full_rt
     r = _best_effort_namer().name_tiered(_BY_NAME[retained])

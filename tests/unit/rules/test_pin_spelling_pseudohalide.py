@@ -1,6 +1,6 @@
 """Spelling check (validation/spelling/checks_pseudohalide.py): 'cyanooxy', 'cyanosulfanyl' and
 'cyanoselanyl' for -O-CN, -S-CN and -Se-CN, where 'cyanato', 'thiocyanato' and 'selenocyanato' are the
-preferred prefixes (the Blue Book, "Cyanic acid"; '3-(thiocyanato)propanoic acid (PIN)':31013).
+preferred prefixes (the Blue Book, "Cyanic acid"; '3-(thiocyanato)propanoic acid (PIN)').
 
 Precision 1.0 by measurement (2026-10-16): 0 hits on the 3,243 Blue Book PIN names, on the 1,969 gold and
 pack PINs, and on 10,384 distinct (structure, name) pairs the engine emitted for the 4,000-row sample and the

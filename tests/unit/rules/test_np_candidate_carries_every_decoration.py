@@ -1,6 +1,6 @@
 """A stereoparent candidate names every decoration of the input, or the producer declines.
 
- (the Blue Book, "SUBSTITUTIVE NOMENCLATURE"): every substituent is cited as a prefix or
+(the Blue Book, "SUBSTITUTIVE NOMENCLATURE"): every substituent is cited as a prefix or
 a suffix. Two producer paths dropped decorations and returned the name of a different molecule,
 which only the exit round trip stopped:
 - a scaffold without a numbering map returned its bare name for a decorated input

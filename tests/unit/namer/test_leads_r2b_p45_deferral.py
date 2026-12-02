@@ -1,6 +1,6 @@
 """a performance pass, lane R2B: the chain comparison runs after parent selection, for a chain parent only.
 
- 'Maximum number of substituents cited as prefixes' (the Blue Book): "The preferred
+'Maximum number of substituents cited as prefixes' (the Blue Book): "The preferred
 IUPAC name is based on the senior parent structure that has the maximum number of substituents
 cited as prefixes (other than 'hydro/dehydro') to the parent structure." The comparison picks one
 of two chains of one length, and it only matters when the chain is the parent.
@@ -15,7 +15,7 @@ The comparison now runs after the first selection and only when the chain was ch
 made again, with the same arguments, when the chain it returns differs from the one passed. That
 changes no name. ``p44_scorer.compare_with_reason`` ranks a chain against a ring on the count of
 principal groups it holds, its atom class and then 'ring senior to chain'
- 'Systems composed of rings and chains (exclusive of linear phanes)', the Blue Book:
+('Systems composed of rings and chains (exclusive of linear phanes)', the Blue Book:
 "Within the same class, a ring or ring system has seniority over a chain"). The senior chain holds
 the same principal-group atoms and has the same length as the default one (``p45_principal_chain``),
 so none of the three tells them apart.
@@ -33,7 +33,7 @@ from tests.unit.namer.leads_l1_support import opsin_key, rdkit_key
 
 pytestmark = pytest.mark.opsin_gate
 
-# ring parent (the ring and the chain both hold a principal group: (1) makes the ring the
+# ring parent (the ring and the chain both hold a principal group: makes the ring the
 # parent), a chain of two or more carbons with a ring on one of two chains of one length for the
 # first four, so that the comparison used to change the chain and to leave the parent alone
 RING_PARENTS = [
@@ -136,7 +136,7 @@ def _features(smiles):
 @pytest.mark.parametrize("smiles", [s for s, _ in RING_PARENTS[:4] + CHAIN_PARENTS])
 def test_the_parent_does_not_depend_on_which_of_the_two_chains_is_passed(smiles):
     # the premise of the deferral: two chains of one length that hold the same principal-group atoms
-    # are ranked the same way against every ring,,, so the choice
+    # are ranked the same way against every ring, so the choice
     # between ring and chain is the same for either, and the ring parent's atoms too
     from orthonym.rules.parent_selection import select_parent
     f = _features(smiles)
@@ -160,11 +160,11 @@ def test_the_parent_does_not_depend_on_which_of_the_two_chains_is_passed(smiles)
 
 def test_a_comparison_does_not_start_inside_the_naming_of_the_branches_of_another():
     # The comparison names the whole branches of the chains that tie on every count and locant
-    #, the Blue Book: order of citation), to put them in order. Those names are
+    # (the Blue Book: order of citation), to put them in order. Those names are
     # sort keys, and a comparison that starts inside one is not made (it answers None, 'undecided',
     # for the chain and the acid chain of an ester): without that the comparison of a macrocycle
     # re-enters itself through every branch and runs the rescue ladders of a whole naming at each
-    # level (994 name calls and 323 s under a profiler for the cobyrinate of test_m25_workbudget,
+    # level (994 name() calls and 323 s under a profiler for the cobyrinate of test_m25_workbudget,
     # 2 calls and 3.6 s for the release, which made no such comparison).
     import orthonym.assembly.substituent_enumerator as se
     ester = Chem.MolFromSmiles("COC(=O)C(C)Cc1ccccc1")

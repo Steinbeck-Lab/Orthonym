@@ -10,9 +10,9 @@ the molecules were declined. Rules cited:
 * "Amic acids" (the Blue Book): "The combination of the prefixes 'amino'
   and 'oxo' is used for describing the -CO-NH2 at the end of an acyclic chain in preferred
   IUPAC names" ('4-amino-4-oxobutanoic acid (PIN)', '3-carbamoylpropanoic acid' is not).
-* (:38644) and (:34548): hydrazine branches are written
+* and: hydrazine branches are written
   '2-carbamoylhydrazin-1-yl' / '...hydrazido', never '[(carbamoylamino)amino]'.
-* (:33308): 'urea' is the preferred IUPAC name; 'N-(propan-2-ylidene)urea (PIN)' (:33332), never
+* 'urea' is the preferred IUPAC name; 'N-(propan-2-ylidene)urea (PIN)', never
   '1-(propan-2-ylideneamino)formamide' (a urea is not named on 'formamide').
 """
 from __future__ import annotations
@@ -44,7 +44,7 @@ def _features(smiles, chain=(), amides=()):
 
 @pytest.mark.unit
 class TestDoubleSpelling:
-    SMILES = "NC(CS)C(=O)NC(C)C(=O)O"  # Cys-Ala; atoms 0 N, 1 C, 2 C, 3 S, 4 C, 5 O, 6 N,...
+    SMILES = "NC(CS)C(=O)NC(C)C(=O)O"  # Cys-Ala; atoms 0 N, 1 C, 2 C, 3 S, 4 C, 5 O, 6 N, ...
 
     def test_strict_subset_is_dropped(self):
         branch = _frag("2-(2-amino-3-sulfanylpropanamido)", range(0, 7), (2,))
@@ -66,7 +66,7 @@ class TestDoubleSpelling:
         assert [f.text for f in out] == ["sulfanyl", "thio", "hydroxy"]
 
     def test_hydrazine_branch_leaves_the_list_unchanged(self):
-        smiles = "NC(=O)NNCCC(=O)O"  # atoms 0 N, 1 C, 2 O, 3 N, 4 N,...
+        smiles = "NC(=O)NNCCC(=O)O"  # atoms 0 N, 1 C, 2 O, 3 N, 4 N, ...
         branch = _frag("3-[(carbamoylamino)amino]", (0, 1, 2, 3, 4), (3,))
         dup = _frag("carbamoyl", (0, 1, 2))
         prefixes = [branch, dup]
@@ -83,7 +83,7 @@ class TestDoubleSpelling:
         ("OC(=O)CC(CN=C=O)C", (5, 6, 7, 8), (6, 7, 8), (1, 3, 4, 9)),
     ])
     def test_pseudohalide_prefix_is_not_dropped(self, smiles, branch_atoms, group_atoms, chain):
-        """ (the Blue Book): 'thiocyanato' for -S-CN, 'cyanato' for -O-CN; the branch
+        """(the Blue Book): 'thiocyanato' for -S-CN, 'cyanato' for -O-CN; the branch
         namer's '(cyanosulfanyl)methyl' is not the preferred spelling, so the list stays as built."""
         branch = _frag("3-[(cyanosulfanyl)methyl]", branch_atoms, (3,))
         group = _frag("thiocyanato", group_atoms)
@@ -186,7 +186,7 @@ def test_default_tier_names_the_pin_and_not_the_old_wrong_name(smiles, pin, old)
 # reconciliation must not unlock (the branch namer spells their N-N link
 # '[(carbamoylamino)amino]', the Blue Book '2-carbamoylhydrazin-1-yl' / '...hydrazido').
 NEGATIVE_CONTROLS = [
-    # ('CC(=S)c1ccc(C(=O)O)cc1' left this list: '4-(ethanethioyl)benzoic acid', the Blue Book) is
+    # ('CC(=S)c1ccc(C(=O)O)cc1' left this list: '4-(ethanethioyl)benzoic acid' (the Blue Book) is
     # built by the strict path, test_pin_class_t12_acid_suffixes.py)
     "O=[N+]([O-])c1cnc2cc(Sc3ccc4c([N+](=O)[O-])c(Cl)cnc4c3)ccc2c1Cl",
     "N#CS(=O)(=O)C1CCCCC1C(=O)O",
@@ -195,7 +195,7 @@ NEGATIVE_CONTROLS = [
     "N=CNNCCC(=O)O",             # bb2661, PIN 3-(methanimidohydrazido)propanoic acid
     "COC(=O)CNNC(C)=N",          # bb2796, PIN methyl (ethanimidohydrazido)acetate
     "CC(C)=NC(N)=O",             # bb3060, PIN N-(propan-2-ylidene)urea
-    "OC(=O)CC(CSC#N)CC([N+](=O)[O-])C",  #: thiocyanato, not '(cyanosulfanyl)methyl'
+    "OC(=O)CC(CSC#N)CC([N+](=O)[O-])C",  # thiocyanato, not '(cyanosulfanyl)methyl'
 ]
 
 

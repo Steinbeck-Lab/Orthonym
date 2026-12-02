@@ -1,19 +1,19 @@
 """SF lane E, fix round: 'oxophosphanyl' is the prefix of a heterone only in the presence of a more
 senior characteristic group.
 
- "HETERONES" (the Blue Book): "Compounds containing the -PO, -PO2, -AsO or -AsO2 are
-called heterones (see,. In the presence of a more senior characteristic group
-they are described by the compound prefixes oxophosphanyl,...". (:18162, item 16
-:18189): 'ketones, pseudoketones and heterones' rank below radicals, ions, acids, anhydrides, esters,
+"HETERONES" (the Blue Book): "Compounds containing the -PO, -PO2, -AsO or -AsO2 are
+called heterones. In the presence of a more senior characteristic group
+they are described by the compound prefixes oxophosphanyl, ...". (item 16
+): 'ketones, pseudoketones and heterones' rank below radicals, ions, acids, anhydrides, esters,
 acid halides, amides, hydrazides, imides, nitriles and aldehydes and above hydroxy compounds (17),
-hydroperoxides (18), amines (19) and imines (20). (:29390): a heterone takes the suffix
-'one' ('phenylphosphanone (PIN)',:28291), so '{4-[(oxophosphanyl)oxy]phenyl}methanol' is not the
-PIN; it is '[4-(hydroxymethyl)phenoxy]phosphanone'. Ties inside class 16: (:29628) "no
-seniority order difference between ketones and pseudoketones... the maximum number of carbonyl
-groups or doubly bonded oxygen atoms",:18875), then (:18917) "N > P >... > O >
+hydroperoxides (18), amines (19) and imines (20).: a heterone takes the suffix
+'one' ('phenylphosphanone (PIN)'), so '{4-[(oxophosphanyl)oxy]phenyl}methanol' is not the
+PIN; it is '[4-(hydroxymethyl)phenoxy]phosphanone'. Ties inside class 16: "no
+seniority order difference between ketones and pseudoketones ... the maximum number of carbonyl
+groups or doubly bonded oxygen atoms", then "N > P > ... > O >
 S > Se > Te > C": the phosphanone is the parent of a ketone on a carbon, oxygen or sulfur parent;
 a ketone whose parent holds nitrogen, or two or more ketone groups, keeps the prefix.
- "Pseudoketones" (:28258): '(a) 1,3-dioxan-2-one (PIN)': a lactone and a cyclic carbonate
+"Pseudoketones": '(a) 1,3-dioxan-2-one (PIN)': a lactone and a cyclic carbonate
 are class-16 pseudoketones on an oxygen ring, so they do not keep it either.
 
 The label is lowered, never the name: the best-effort tier ships the name as
@@ -92,7 +92,7 @@ def _declines(smiles, name=PRESENT):
 
 
 @pytest.mark.parametrize("smiles", [
-    "O=C1CCCC(=O)C1OP=O",            # two ketone groups on one ring:, the count
+    "O=C1CCCC(=O)C1OP=O",            # two ketone groups on one ring: the count
     "O=C1C=CC(=O)C=C1OP=O",          # a quinone
     "CC(=O)OCCOP=O", "OC(=O)CCOP=O", "CC(C)(C)c1cc(OP=O)ccc1C=O", "N#CCCOP=O",
     "O=S(=O)(N)c1ccc(OP=O)cc1", "C[N+](C)(C)CCOP=O", "OC(=O)CC(=O)OCCOP=O",

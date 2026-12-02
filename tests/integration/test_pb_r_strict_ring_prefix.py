@@ -7,9 +7,9 @@ is the PIN by construction. A name every piece of which that producer or the str
 piece was kept). The rows are dev2000 witnesses (ids in the comments of the plan, never a holdout split rows); each
 expected name is read back by a fresh OPSIN call (``tests.support.rt_assert``) and was derived by hand:
 
-* NUMBERING (the Blue Book): (c) the free valence before (e) the ene locants (:3289) before (f)
-  the prefixes as a set (:3301); ``cyclohex-3-en-1-yl (preferred prefix)``:3268.
-* Prefix nomenclature (:24862): a ring C=O is the prefix 'oxo' of a hydro form
+* NUMBERING (the Blue Book): (c) the free valence before (e) the ene locants before (f)
+  the prefixes as a set``cyclohex-3-en-1-yl (preferred prefix)``.
+* Prefix nomenclature: a ring C=O is the prefix 'oxo' of a hydro form
   ('4-oxo-4,5-dihydro-1H-imidazol-5-yl').
 """
 import random
@@ -114,17 +114,17 @@ def test_t1_mutation_without_the_producer_the_row_is_declined(monkeypatch, rid, 
 # ---------------------------------------------------------------------------------------------
 
 NEGATIVE = [
-    # (the thioyl acyl prefix row, BB '4-(ethanethioyl)benzoic acid':30246, left this list: the strict
+    # (the thioyl acyl prefix row, BB '4-(ethanethioyl)benzoic acid' left this list: the strict
     # path builds its PIN, asserted at both tiers in test_pin_class_t12_acid_suffixes.py)
-    # BB '3-chloro-7-[(4-chloro-3-nitroquinolin-7-yl)sulfanyl]-4-nitroquinoline' (:22088)
+    # BB '3-chloro-7-[(4-chloro-3-nitroquinolin-7-yl)sulfanyl]-4-nitroquinoline'
     ("identical ring halves", "O=[N+]([O-])c1cnc2cc(Sc3ccc4c([N+](=O)[O-])c(Cl)cnc4c3)ccc2c1Cl"),
     # BB '2-sulfurocyanidoylcyclohexane-1-carboxylic acid'
     ("sulfurocyanidoyl", "N#CS(=O)(=O)C1CCCCC1C(=O)O"),
-    # BB '3-propanoylphosphepan-2-one': the ring ketone is the parent:19340)
+    # BB '3-propanoylphosphepan-2-one': the ring ketone is the parent
     ("ring-ketone parent", "CCC(=O)C1CCCCPC1=O"),
-    # a ring assembly is a parent of its own:15542)
+    # a ring assembly is a parent of its own
     ("bi-indole", "Oc1cc2[nH]cc(-c3c[nH]c4cc(O)c(O)cc34)c2cc1O"),
-    # carbohydrate rings are named by carbohydrate nomenclature:52681)
+    # carbohydrate rings are named by carbohydrate nomenclature
     ("ribotide", "NC(=O)c1ncn([C@@H]2O[C@H](COP(=O)([O-])[O-])[C@@H](O)[C@H]2O)c1N"),
 ]
 
@@ -137,7 +137,7 @@ def test_negative_controls_never_reach_pin_verified(label, smiles):
 
 def test_a_lactone_beside_a_ring_ketone_ships_only_the_ketone_parent():
     # (the Blue Book) "There is no seniority order difference between ketones and
-    # pseudoketones... the seniority order between rings and ring systems" and (d) (:19414)
+    # pseudoketones ... the seniority order between rings and ring systems" and
     # more rings: the benzopyranone is the parent. The oxolan-2-one parent with the benzopyranone as a
     # prefix (the route the re-run leaves) is never the shipped name
     smiles = "O=C1CC(C2CCC(=O)O2)Oc2ccccc21"
@@ -148,7 +148,7 @@ def test_a_lactone_beside_a_ring_ketone_ships_only_the_ketone_parent():
 
 
 # ---------------------------------------------------------------------------------------------
-# T2: (g) "lowest locants for the substituent cited first as a prefix in the name"
+# T2: "lowest locants for the substituent cited first as a prefix in the name"
 # (the Blue Book): the ring-yl is numbered the same way whatever the order of the input atoms
 # ---------------------------------------------------------------------------------------------
 
@@ -176,10 +176,10 @@ def test_t2_a_tie_that_moves_the_descriptors_is_left_to_the_breadth_path():
 
 # ---------------------------------------------------------------------------------------------
 # T3: a decorated FUSED ring-yl named by the fusion forms (retained and fusion names with hydro
-# prefixes and indicated hydrogen: (b) (e),:24862,:24872
-# '5,8-dioxo-5,6,7,8-tetrahydronaphthalene-2-carboxylic acid (PIN)',:29471
+# prefixes and indicated hydrogen: (e)
+# '5,8-dioxo-5,6,7,8-tetrahydronaphthalene-2-carboxylic acid (PIN)'
 # '9,10-dioxo-9,10-dihydroanthracene-2-carboxylic acid (PIN)') where a fusion name is allowed
-#,:23708: at least two rings of five or more members)
+# (: at least two rings of five or more members)
 # ---------------------------------------------------------------------------------------------
 
 T3_ROWS = [
@@ -219,8 +219,8 @@ def test_t3_the_default_tier_ships_the_pin(rid, smiles, expected):
 
 
 def test_t3_a_glycoside_is_declined_at_the_default_tier():
-    # d200 left T3_ROWS relabel 2026-10-31): the 'α-L-rhamnopyranosyloxy' prefix is a name and
-    #:50943 gives no PIN in Chapter, so the default tier declines; the best-effort tier gives the name
+    # d200 left T3_ROWS (relabel 2026-10-31): the 'α-L-rhamnopyranosyloxy' prefix is a name and
+    # gives no PIN in Chapter so the default tier declines; the best-effort tier gives the name
     smiles = 'C[C@@H]1O[C@@H](Oc2cccc3c2C(=O)c2ccc(C[C@@](C)(O)CC(=O)O)c(O)c2C3=O)[C@H](O)[C@H](O)[C@H]1O'
     name = ('(3R)-3-hydroxy-4-[1-hydroxy-5-(α-L-rhamnopyranosyloxy)-9,10-dioxo-9,10-dihydroanthracen-2-yl]'
             '-3-methylbutanoic acid')
@@ -247,7 +247,7 @@ def test_t3_a_benzopyranyl_methyl_prefix_of_a_lactone():
 @pytest.mark.parametrize("smiles", [
     "O=[N+]([O-])c1cnc2cc(Sc3ccc4c([N+](=O)[O-])c(Cl)cnc4c3)ccc2c1Cl",   # identical ring skeletons, no principal group
     "CC(=O)NC1CCS(=O)(=O)C1",                                              # a ring sulfone: lambda convention
-    #: the benzimidazole is the senior ring on the amine nitrogen, so it is the parent; the
+    # the benzimidazole is the senior ring on the amine nitrogen, so it is the parent; the
     # re-run used to cite it as a prefix of a piperidin-4-amine
     "CN1CCC(CC1)N(C)C2=CC3=C(C=C2)N=C(N3)C4=NNC5=C4C=C(C=C5)OCC6=CC=CC=C6",
     # a urea carbon on a ring nitrogen: the ring is the parent of a carboxamide (PIN piperidine-1-carboxamide)
@@ -260,9 +260,9 @@ def test_t3_controls_never_reach_pin_verified(smiles):
 
 # ---------------------------------------------------------------------------------------------
 # T4: a von Baeyer core with no fusion name (the Blue Book "Numbering bicyclic alicyclic
-# hydrocarbons":9589: numbering starts at a bridgehead, the longer segment first, the main bridge last;
-#:16697: low locants to the heteroatoms of an 'a' name, in accord with the fixed numbering of
-# the system, then to unsaturated sites; (c):3256 the free valence next)
+# hydrocarbons": numbering starts at a bridgehead, the longer segment first, the main bridge last;
+# low locants to the heteroatoms of an 'a' name, in accord with the fixed numbering of
+# the system, then to unsaturated sites; the free valence next)
 # ---------------------------------------------------------------------------------------------
 
 T4_ROWS = [
@@ -272,9 +272,9 @@ T4_ROWS = [
      '(2S)-2-azaniumyl-3-[(1R,2S,6R)-5-oxo-7-oxabicyclo[4.1.0]heptan-2-yl]propanoate'),
     ('d897', '[NH3+][C@@H](C[C@@H]1CC[C@@H](O)[C@@H]2O[C@H]12)C(=O)[O-]',
      '(2S)-2-azaniumyl-3-[(1R,2S,5R,6S)-5-hydroxy-7-oxabicyclo[4.1.0]heptan-2-yl]propanoate'),
-    # (:9885) 'adamantane (PIN)'; 'adamantan-2-yl (preferred prefix)' (:16374, 'also 1-isomer')
+    # 'adamantane (PIN)'; 'adamantan-2-yl (preferred prefix)' ('also 1-isomer')
     ('adamantane', 'C1C2CC3CC1CC(C2)(C3)COC(=O)CCl', '(adamantan-1-yl)methyl chloroacetate'),
-    # the Blue Book's own PIN (the Blue Book,: 9-borabicyclo[3.3.1]nonane, boron at the
+    # the Blue Book's own PIN (the Blue Book): 9-borabicyclo[3.3.1]nonane, boron at the
     # one-atom bridge, on a stannolane
     ('bb68.1.5.2.3', '[CH3][Sn]1([CH3])[CH2]CC(B2C3CCCC2CCC3)[CH2]1',
      '3-(9-borabicyclo[3.3.1]nonan-9-yl)-1,1-dimethylstannolane'),
@@ -312,9 +312,9 @@ def test_t4_mutation_without_the_cage_branch_the_row_is_declined(monkeypatch, ri
 @pytest.mark.parametrize("label,smiles", [
     # a sugar of unspecified configuration: no cited rule makes the systematic oxane parent the PIN
     ("d418 unspecified sugar", "CC1(C)OC2(C)CCC1CC2OC1OC(CO)C(O)C(O)C1O"),
-    # two five-membered rings share a bond: a bridged fused name is preferred,:23831)
+    # two five-membered rings share a bond: a bridged fused name is preferred
     ("tricyclo core", "OC(=O)CC1CC(O)C2C1C1CCC2C1"),
-    # a ring double bond: (c) before (e); 'bicyclo[2.2.1]hept-2-en-5-yl' would be wrong
+    # a ring double bond: before (e); 'bicyclo[2.2.1]hept-2-en-5-yl' would be wrong
     ("ring double bond", "OC(=O)CC1C(O)C2C=CC1C2"),
     # d1414: two six-membered rings share a bond, so a bridged fused name is preferred to the cage name
     ("d1414 bridged fused", "C=C1CCC2C3C(C(C)(C)O)CCC2(C)C13"),
@@ -326,10 +326,10 @@ def test_t4_controls_never_reach_pin_verified(label, smiles):
 
 # ---------------------------------------------------------------------------------------------
 # T5: a six-membered azine ring ketone takes added hydrogen and hydro prefixes. the Blue Book
-# "'Added indicated hydrogen'" (:24687): "This method is preferred over the use of nondetachable hydro
-# prefixes for preferred IUPAC names."; (:24695) 'pyridin-1(2H)-yl (preferred
-# prefix)', 'naphthalen-1(2H)-one (PIN)'; (:24766) hydro prefixes take the locants of the
-# saturated positions; 1-ethyl-2-oxopyridin-1-ium-1(2H)-yl (PIN) (:43483) against the nondetachable-hydro
+# "'Added indicated hydrogen'": "This method is preferred over the use of nondetachable hydro
+# prefixes for preferred IUPAC names."; 'pyridin-1(2H)-yl (preferred
+# prefix)', 'naphthalen-1(2H)-one (PIN)'; hydro prefixes take the locants of the
+# saturated positions; 1-ethyl-2-oxopyridin-1-ium-1(2H)-yl (PIN) against the nondetachable-hydro
 # '1-ethyl-2-oxo-1,2-dihydropyridin-1-ium-1-yl'.
 # ---------------------------------------------------------------------------------------------
 
@@ -368,7 +368,7 @@ def test_t5_mutation_without_the_azine_kind_the_row_is_declined(monkeypatch):
 
 
 def test_t5_a_ring_ketone_beside_a_ketone_stays_the_parent():
-    # class 16 beside class 16:18189): the ring ketone competes for the parent,
+    # class 16 beside class 16: the ring ketone competes for the parent,
     # so the oxo is not a prefix; the strict first run names the dione and this producer is not asked
     smiles = "CC(=O)Cn1ccc(=O)[nH]c1=O"
     row = _row(smiles)
@@ -413,7 +413,7 @@ def test_t6_mutation_a_twin_without_the_rerun_leaves_the_best_effort_label_below
 
 
 def test_t6_a_name_with_a_breadth_piece_stays_below_the_pin_at_best_effort():
-    # (PB merge) the sulfinylbenzimidazole used before is named by the strict first run since lane P ('methanesulfinyl',; the dihydropyridazinyl prefix below is still a breadth piece; (lane rdc) its
+    # (PB merge) the sulfinylbenzimidazole used before is named by the strict first run since lane P ('methanesulfinyl'); the dihydropyridazinyl prefix below is still a breadth piece; (lane rdc) its
     # aminoethanol is certified now (an 'amino' unit counts as covered), so the witness carries a methylene
     row = _best_effort_row("CN(CCO)CC1=CNNC=C1")
     assert row["tier"] == "pin_unverified" and not row["is_pin"], row
@@ -424,7 +424,7 @@ def test_t6_a_name_with_a_breadth_piece_stays_below_the_pin_at_best_effort():
 # ---------------------------------------------------------------------------------------------
 
 def test_fix1_an_n_yl_takes_added_hydrogen():
-    # (the Blue Book) + (:24687): 'hexahydropyrrolo[1,2-a]pyrazin-2(1H)-yl', the form
+    # (the Blue Book) +: 'hexahydropyrrolo[1,2-a]pyrazin-2(1H)-yl', the form
     # of the bare core, not 'octahydropyrrolo[1,2-a]pyrazin-2-yl'
     smiles = "CC1CN2CCCC2CN1C(C)C(=O)C3=CC=C(S3)Cl"
     row = _row(smiles)
@@ -436,11 +436,11 @@ def test_fix1_an_n_yl_takes_added_hydrogen():
 
 @pytest.mark.parametrize("label,smiles", [
     # '2-methyl-1,2,3,4-tetrahydroquinolin-1-yl' (the retained-hydro catalogue); the PIN prefix is
-    # '2-methyl-3,4-dihydroquinolin-1(2H)-yl' (:7467,:29376,:33131)
+    # '2-methyl-3,4-dihydroquinolin-1(2H)-yl'
     ("F3 tetrahydroquinolin-1-yl", "CC1CCc2ccccc2N1c1ccc(C(C)NC)nc1"),
-    # (:21698): two pyridines tie on the amine nitrogen; the lower prefix locants decide
+    #: two pyridines tie on the amine nitrogen; the lower prefix locants decide
     ("F2 tied pyridines", "CN1C(=C(C(=N1)Br)[N+](=O)[O-])N2CCC(CC2)N(C3=CN=C(C=C3)OC(F)F)C4=C(C=CN=C4)OC"),
-    # the PIN of an azo compound with no senior group is a diazene (:38829)
+    # the PIN of an azo compound with no senior group is a diazene
     ("F5 azo", "c1ccc(N=Nc2ccc3ccc(N=Nc4ccc5cc6ccccc6cc5c4)cc3c2)cc1"),
 ])
 def test_fix1_the_default_tier_declines(label, smiles):
@@ -450,12 +450,12 @@ def test_fix1_the_default_tier_declines(label, smiles):
 
 def test_fix1_the_sulfolane_row_is_named_by_its_ring_heterone():
     """2026-10-26 (PINB lane), change-asserted-value: row 'F4 sulfolane' was a decline (the ring sulfone written
-    '1,1-dioxothiolan' lacks the lambda,,:2756). The ring producer of (the Blue Book: "When
+    '1,1-dioxothiolan' lacks the lambda). The ring producer of (the Blue Book: "When
     a group -SO- or -SO2- is part of a ring system, oxygen atom(s) are expressed substitutively by the suffix '-one'
-    added to the name of the heterocycle in which the sulfur atoms are designated as lambda4 or lambda6 atoms...
+    added to the name of the heterocycle in which the sulfur atoms are designated as lambda4 or lambda6 atoms ...
     This method generates preferred IUPAC names") names it with the heterone as the suffix, which stands above the
-    alcohol and the amine in (Table 4.1,:18158); the prefix cited first, '(2,3-dimethylthiomorpholin-4-yl)'
-    ('d'), takes the lower locant (g),:3307;,:3477 "first letter of its complete name")."""
+    alcohol and the amine in (Table 4.1); the prefix cited first, '(2,3-dimethylthiomorpholin-4-yl)'
+    ('d'), takes the lower locant ("first letter of its complete name")."""
     smiles = "CC1C(SCCN1C2CS(=O)(=O)CC2O)C"
     row = _row(smiles)
     assert row["name"] == "3-(2,3-dimethylthiomorpholin-4-yl)-4-hydroxy-1λ6-thiolane-1,1-dione", row

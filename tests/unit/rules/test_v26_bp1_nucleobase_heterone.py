@@ -40,7 +40,7 @@ def test_heterone_and_nucleobase_pins(namer_pin, smiles, expected):
     ("NC1CCC(=O)CC1", "4-aminocyclohexan-1-one"),   # carbocyclic ketone > amine (already correct)
     ("O=C1CCCCN1", "piperidin-2-one"),               # saturated lactam
     ("O=C1CCCO1", "oxolan-2-one"),                   # saturated lactone
-    ("O=C1CCCCC1", "cyclohexanone"),                 # saturated ketone; (c), the Blue Book
+    ("O=C1CCCCC1", "cyclohexanone"),                 # saturated ketone; the Blue Book
     ("O=c1ccc2ccccc2o1", "2H-1-benzopyran-2-one"),   # coumarin (heterone already handled)
     ("O=c1ccoc2ccccc12", "4H-1-benzopyran-4-one"),   # chromone
     ("O=c1ccc2ccccc2[nH]1", "quinolin-2(1H)-one"),   # quinolinone

@@ -8,7 +8,7 @@ invariant (a producer returns the right name or declines), not a spelling, and c
 invariant on the molecules the class was measured on plus controls it must keep naming.
 
   * ``name_polyfunctional`` -- (a) a suffix is cited only for principal-group instances on
-    the principal chain, the Blue Book, under "SENIORITY ORDER FOR
+    the principal chain (the Blue Book, under "SENIORITY ORDER FOR
     PARENT STRUCTURES"); (b) a substituent branch is skipped as "named by the functional-
     group loop" only when that loop emitted a prefix for it; (c) a carbon-free branch no
     functional group covers refuses the handler instead of vanishing; (d) the same-class
@@ -80,8 +80,8 @@ POLYFUNCTIONAL_CONTROLS = {
     # the suffix group is -P(O)O: its match holds no chain atom, it is bonded to one
     # (the 'suffix groups sit on the parent' decline must not read it as off-chain)
     # lane/l17 item 12 (change-asserted-value; quote: "Names of substituted fundamental acyl groups derived from mononuclear
-    # noncarbon oxoacids" (the Blue Book), 'methylphosphonic acid (PIN)':36062, the substituent prefix 'methyl' on the
-    # 'phosphonic acid' parent, and:32991 for the amido prefix;
+    # noncarbon oxoacids" (the Blue Book), 'methylphosphonic acid (PIN)', the substituent prefix 'methyl' on the
+    # 'phosphonic acid' parent, and for the amido prefix;
     # independent check: ``name_is_rt_exact`` of the producer's return; mutation: lane/l17 4cadfc641a returns
     # '(2-aminoacetamido)methanephosphonous acid', a name the book has no pattern for): the chain substituent
     # '(2-aminoacetamido)methyl' is a prefix of the 'phosphonous acid'
@@ -127,7 +127,7 @@ def test_polyfunctional_controls_still_named(poly_calls, smiles, expected):
 
 
 def test_polyfunctional_union_class_alcohol_not_cited_twice():
-    """ (the Blue Book): both OH of the diol are the suffix; the ester-demoted
+    """(the Blue Book): both OH of the diol are the suffix; the ester-demoted
     path used to cite the secondary OH again as '4-hydroxy' (a gem-diol to OPSIN)."""
     smiles = "C#CCCCCCCCCCCCC(O)CC(CO)OC(C)=O"
     name = name_compound(smiles)
@@ -230,9 +230,9 @@ def test_cage_producer_declines_a_branch_it_cannot_spell(smiles):
     ("NC12CC3CC(CC(C3)C1)C2", "tricyclo[3.3.1.1^3,7]decan-1-amine"),
     ("C=CC12CC3CC(CC(C3)C1)C2", "1-ethenyltricyclo[3.3.1.1^3,7]decane"),
     # chloro and nitro vanished once and were declined; the cage collector now names a
-    # heteroatom-bearing branch through the shared cascade, the Blue Book, section
-    # " HALOGEN COMPOUNDS": "named in two ways: (1) by substitutive nomenclature, using the
-    # prefixes 'bromo', 'chloro', 'fluoro', and 'iodo'";,:25935, section " NITRO AND
+    # heteroatom-bearing branch through the shared cascade (the Blue Book, section
+    # "HALOGEN COMPOUNDS": "named in two ways: (1) by substitutive nomenclature, using the
+    # prefixes 'bromo', 'chloro', 'fluoro', and 'iodo'";, section "NITRO AND
     # NITROSO COMPOUNDS": "named by means of the prefixes 'nitro' and 'nitroso'")
     ("ClC12CC3CC(CC(C3)C1)C2", "1-chlorotricyclo[3.3.1.1^3,7]decane"),
     ("O=[N+]([O-])C12CC3CC(CC(C3)C1)C2", "1-nitrotricyclo[3.3.1.1^3,7]decane"),
@@ -257,8 +257,8 @@ def test_cage_producer_keeps_naming_the_branches_it_can_spell(smiles, expected):
 ])
 def test_n_substituted_acylamino_prefix_is_the_method_1_amido(smiles, expected):
     """ 'Substituents of the types -NH-CO-R and -NH-SO2-R' (the Blue Book):
-    'Method (1) generates preferred IUPAC names.' (:32997); '2-(N-methylpropanamido)benzene-1-
-    sulfonic acid (PIN)' (:33039). Never the method-(2) '(acetyl)(methyl)amino' spelling."""
+    'Method (1) generates preferred IUPAC names.'; '2-(N-methylpropanamido)benzene-1-
+    sulfonic acid (PIN)'. Never the method-(2) '(acetyl)(methyl)amino' spelling."""
     assert name_compound(smiles) == expected
     assert name_is_rt_exact(expected, smiles)
 
@@ -274,8 +274,8 @@ N_SUBSTITUTED_ACYLAMINO_PIN = {
     "CC(=O)N(C)CCC(=O)O": "3-(N-methylacetamido)propanoic acid",
     # task A9 (change-asserted-value; these three were declined with 'the strict amido builder spells only an unbranched
     # saturated acyl'): a branched, a ring and an unsaturated acyl are the amide name of the whole group with its final
-    # 'e' changed to 'o', the Blue Book, "Method (1) generates preferred IUPAC names"; the book's
-    # own amide names 'N-methylprop-2-enamide (PIN)',:32726). OPSIN reads each back to the input's full InChIKey
+    # 'e' changed to 'o' (the Blue Book, "Method (1) generates preferred IUPAC names"; the book's
+    # own amide names 'N-methylprop-2-enamide (PIN)'). OPSIN reads each back to the input's full InChIKey
     # (name_is_rt_exact below, a fresh parse); with the decorated-acyl builder removed the three decline again.
     "CC(C)C(=O)N(C)CC(=O)O": "(N,2-dimethylpropanamido)acetic acid",
     "O=C(c1ccccc1)N(C)CC(=O)O": "(N-methylbenzamido)acetic acid",
@@ -286,8 +286,8 @@ N_SUBSTITUTED_ACYLAMINO_PIN = {
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,expected", sorted(N_SUBSTITUTED_ACYLAMINO_PIN.items()))
 def test_default_tier_ships_the_method_1_pin_for_an_n_substituted_acylamino(smiles, expected):
-    """ (the Blue Book) 'Method (1) generates preferred IUPAC names.' (:32997),
-    example '2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)' (:33039)."""
+    """(the Blue Book) 'Method (1) generates preferred IUPAC names.',
+    example '2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)'."""
     from tests.support.default_tier import default_tier_row
     row = default_tier_row(smiles)
     assert row["is_pin"] is True and row["name"] == expected, row
@@ -305,10 +305,10 @@ def test_default_tier_ships_the_method_1_pin_for_an_n_substituted_acylamino(smil
 # get_sulfanyl_prefix returned None and the handler was refused) is gone: the decomposition
 # fallback now cites an acylated non-suffix nitrogen as the acylamino prefix instead of gluing
 # 'N-acetyl<systematic name>', and a substituted acyl on sulfur is an enclosed compound prefix.
-# (the Blue Book) 'Method (1) generates preferred IUPAC names.' (:32998)
-# -> the 'acetamido' prefix; (:7232) "Parentheses are used around compound...
-# prefixes" -> '[(2,3-dihydroxypropanoyl)sulfanyl]'; (:17758,:17764) 'acyl groups,
-# full substitution allowed'.
+# (the Blue Book) 'Method (1) generates preferred IUPAC names.'
+# -> the 'acetamido' prefix; "Parentheses are used around compound ...
+# prefixes" -> '[(2,3-dihydroxypropanoyl)sulfanyl]'; 'acyl groups,
+#   full substitution allowed'.
 # Names now (both read back by OPSIN 2.9.0 to the input's full InChIKey, independently of the
 # engine): 'CC(=O)N[C@@H](CSC(=O)C(O)CO)C(=O)O' is
 # '(2R)-2-acetamido-3-[(2,3-dihydroxypropanoyl)sulfanyl]propanoic acid' (pin_verified at both

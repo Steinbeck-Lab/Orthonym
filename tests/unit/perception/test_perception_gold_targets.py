@@ -1,4 +1,4 @@
-"""a phase functional-group perception fix — RED gold-target tripwires .
+"""a phase functional-group perception fix — RED gold-target tripwires.
 
 These are the executable form of internal notes: "flip exactly these gold target
 rows to MATCH". Each is the 3 perception targets from the PIN-strict gold
@@ -12,9 +12,9 @@ NO band-aids: these assert exact-string equality against the Blue-Book-cited PIN
 There is no string post-processing here — the fix is upstream in perception.
 
 Gold rows (def_id / SMILES / expected PIN / Blue Book rule):
-    CCCNO -> N-propylhydroxylamine
-    CN=[N+]=[N-] -> azidomethane
-    CCC[Se]C -> 1-(methylselanyl)propane
+  CCCNO -> N-propylhydroxylamine
+  CN=[N+]=[N-] -> azidomethane
+  CCC[Se]C -> 1-(methylselanyl)propane
 """
 
 import pytest
@@ -27,13 +27,13 @@ def test_propylhydroxylamine_perceived(namer):
     # against the ORIGINAL defect (the N-O silently dropped -> 'propane',
     # a wrong molecule) -- structure-correctness only.
     #
-    # v52 P2, BB:38308/:38314) supersedes this row's
+    # v52 P2 (the Blue Book) supersedes this row's
     # original expected string: R-NH-OH is named as an N-derivative of the
     # SENIOR AMINE, not the functional-class 'N-propylhydroxylamine' the
     # gold row asserted under the more general citation --
     # BB verbatim for the CH3 case, 'N-hydroxymethanamine (PIN)
     # N-methylhydroxylamine'. benchmarks/the gold set/gold_pins.json's
-    # row (def_id, bluebook_ref carries the SAME stale
+    # row (def_id, bluebook_ref) carries the SAME stale
     # value and needs the identical correction -- flagged to the team lead
     # rather than edited here (shared gate-controlling file, outside this
     # task's file list).
@@ -42,7 +42,7 @@ def test_propylhydroxylamine_perceived(namer):
 
 @pytest.mark.unit
 def test_azidomethane_not_diazabutane(namer):
-    #: azide is a prefix-only characteristic group /;
+    #: azide is a prefix-only characteristic group (/);
     # its N's must NOT be absorbed into the skeletal/parent chain. FIXED in 169.7
     # Plan-03 (structural chain-exclusion + prefix-only get_principal_group skip).
     # Permanent green tripwire.

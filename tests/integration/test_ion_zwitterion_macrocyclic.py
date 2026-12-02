@@ -39,11 +39,11 @@ class TestIonRecursionGuard:
         """Propane-1,3-diammonium should not crash; it keeps both charges (bis(aminium))."""
         result = self.namer.name('[NH3+]CCC[NH3+]')
         assert result
-        # (1) (the Blue Book): the cationic suffix 'aminium' is "used with
-        # the multiplying prefixes 'bis', 'tris', etc. to denote multiplicity";
-        # 'CHOICE OF A PARENT STRUCTURE' (:42340) '2-(piperidin-1-ium-3-yl)propane-1,2-
+        # (the Blue Book): the cationic suffix 'aminium' is "used with
+        # the multiplying prefixes 'bis', 'tris', etc. to denote multiplicity"
+        # 'CHOICE OF A PARENT STRUCTURE' '2-(piperidin-1-ium-3-yl)propane-1,2-
         # bis(aminium) (PIN)'. A neutral '...diamine' name would drop the charges.
-        # Commits eeb54c92b (poly-aminium bis, and 4cceedcf8 (bis-suffix
+        # Commits eeb54c92b (poly-aminium bis) and 4cceedcf8 (bis-suffix
         # multiplication for poly-cations).
         assert result == 'propane-1,3-bis(aminium)'
 
@@ -58,7 +58,7 @@ class TestIonRecursionGuard:
         """Ethane-1,2-diammonium should not crash; it keeps both charges (bis(aminium))."""
         result = self.namer.name('[NH3+]CC[NH3+]')
         assert result
-        # (1) (the Blue Book) and (:42340): see
+        # (the Blue Book) and: see
         # test_diammonium_propane. A neutral '...diamine' name would drop the charges.
         assert result == 'ethane-1,2-bis(aminium)'
 

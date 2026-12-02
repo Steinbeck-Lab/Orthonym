@@ -3,7 +3,7 @@
 A reader balances the charges of the components of an adduct name itself: OPSIN reads 'acetate—cobalt (2/1)' as
 cobalt(2+) and 'acetate—cobalt(0) (2/1)' as acetic acid beside the neutral atom. The drawing (two acetate ions and a
 neutral cobalt atom) has the name '1-oxido-1-oxoethane—cobalt(0) (2/1)', whose 'oxido' prefix OPSIN does not
-neutralise (``rules.adducts._zero_metal_drawn_name``). An adduct name is no PIN, the Blue Book), so
+neutralise (``rules.adducts._zero_metal_drawn_name``). An adduct name is no PIN (the Blue Book), so
 these names ship at the best-effort tier only, each read back by OPSIN to the drawn structure.
 
 The f-block metals, technetium and the superheavy metals take the zero as well ('curium(0)': ``data/metal_scope.py``

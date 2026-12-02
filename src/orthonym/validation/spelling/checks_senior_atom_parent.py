@@ -1,17 +1,17 @@
 """An acyclic heteroatom parent hydride beside a ring with a senior atom is no PIN parent.
 
- (the Blue Book): "The senior parent structure, whether cyclic or acyclic, has the senior atom in
-accordance with the seniority of classes... N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl > O > S >
+(the Blue Book): "The senior parent structure, whether cyclic or acyclic, has the senior atom in
+accordance with the seniority of classes ... N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl > O > S >
 Se > Te > C. This criterion is applied to select the senior atom in parents and to choose between rings and chains";
-'1-(trimethylsilyl)-1H-imidazole (PIN) (N is senior to Si)' (:18940). (1) (:19340): "When a ring and a chain
+'1-(trimethylsilyl)-1H-imidazole (PIN) (N is senior to Si)'.: "When a ring and a chain
 contain the same senior element, the ring is chosen as parent." So 'trimethyl[(pyridin-2-yl)oxy]silane' (PIN
 '2-[(trimethylsilyl)oxy]pyridine') and 'diphenyl(pyridin-2-yl)phosphane' (PIN '2-(diphenylphosphanyl)pyridine') are
-correct names that are not the PIN; 'tert-butyldi(methyl)(oxiranylmethoxy)silane (PIN) (Si is senior to O)' (:18930)
+correct names that are not the PIN; 'tert-butyldi(methyl)(oxiranylmethoxy)silane (PIN) (Si is senior to O)'
 and 'trimethyl(phenyl)silane' keep their label.
 
 Only a one-word name on an acyclic parent hydride of Si, Ge, Sn, Pb, B, Al, Ga, In, Tl, P, As, Sb or Bi is read. A
 group that can be cited as a suffix, an amine nitrogen, a charge, an isotope, a radical, a second fragment or a primed
-name leaves the label as it was decides first, or the structure is out of this check's reach).
+name leaves the label as it was (decides first, or the structure is out of this check's reach).
 """
 from __future__ import annotations
 
@@ -54,7 +54,7 @@ def _parent_element(name):
 @register('P-44.1.2')
 def senior_atom_parent_check(mol, name):
     """A name on an acyclic heteroatom parent hydride when a ring of the molecule holds an atom of the same or a
-    senior class,:18917; (1),:19340)."""
+    senior class ()."""
     el = _parent_element(name)
     if el is None:
         return None

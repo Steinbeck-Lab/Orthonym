@@ -1,5 +1,5 @@
 """
-Tests for the style parameter in name_compound.
+Tests for the style parameter in name_compound().
 
 The style parameter controls whether retained names or systematic names are returned:
 - style="pin" (default): Use retained names when available (IUPAC 2013 preferred)
@@ -11,7 +11,7 @@ from orthonym import name_compound
 
 
 class TestStyleParameter:
-    """Test the style parameter in name_compound."""
+    """Test the style parameter in name_compound()."""
 
     @pytest.mark.unit
     def test_default_style_uses_retained_names(self):

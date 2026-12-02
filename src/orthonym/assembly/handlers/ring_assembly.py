@@ -47,7 +47,7 @@ def name_ring_assembly(
     if not assembly_info:
         return None
 
-    # /: three to six identical cyclic systems take composite locants in the PIN; offered
+    # / three to six identical cyclic systems take composite locants in the PIN; offered
     # first where the OPSIN in use reads them (and kept only when it reads the name back), else the primed name.
     from ...rules.composite_assembly import composite_assembly_name
     assembly_name = (composite_assembly_name(features.mol, assembly_info)
@@ -64,9 +64,9 @@ def name_ring_assembly(
 
     pool = get_current_pool()
     pool.add(assembly_name, "ring_assembly", features)
-    # composer.py:993 inline: _inject_stereo_if_missing(features, pool.best.name)
+    # composer.py:993 inline: _inject_stereo_if_missing(features, pool.best().name)
     final_name = _inject_stereo_if_missing(features, pool.best().name)
-    #: a biaryl axis of the caller's input is cited at the front of the assembly name, '(1M)-' (kept only
+    # a biaryl axis of the caller's input is cited at the front of the assembly name, '(1M)-' (kept only
     # when OPSIN reads it back to the input's axis, validation/axis_identity.py)
     from ...validation.axis_identity import caller_axis_decorated
     final_name = caller_axis_decorated(features.mol, final_name) or final_name

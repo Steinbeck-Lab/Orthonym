@@ -9,14 +9,14 @@ classes; a single closed 3-set of six ``(bond_orders, charges)`` vectors over
 the ordered attach->terminal nitrogen chain distinguishes all of them
 (a phase a trace, `internal notes` Q3):
 
-    class | drawing | bond_orders | charges
+    class      | drawing                        | bond_orders | charges
     -----------|---------------------------------|-------------|------------------
-    azido | R-N=[N+]=[N-] (canonical) | (1, 2, 2) | (0, 0, +1, -1)
-    azido | R-[N-]-[N+]#N (charge-sep. alt) | (1, 1, 3) | (0, -1, +1, 0)
-    diazonium | R-N+#N (canonical) | (1, 3) | (0, +1, 0)
-    diazonium | R-N=N+ (charge-on-terminal alt) | (1, 2) | (0, 0, +1)
-    diazo | R2C=[N+]=[N-] (canonical) | (2, 2) | (0, +1, -1)
-    diazo | R2[C-]-[N+]#N (carbanion alt) | (1, 3) | (-1, +1, 0)
+    azido      | R-N=[N+]=[N-] (canonical)       | (1, 2, 2)   | (0, 0, +1, -1)
+    azido      | R-[N-]-[N+]#N (charge-sep. alt) | (1, 1, 3)   | (0, -1, +1, 0)
+    diazonium  | R-N+#N (canonical)              | (1, 3)      | (0, +1, 0)
+    diazonium  | R-N=N+ (charge-on-terminal alt) | (1, 2)      | (0, 0, +1)
+    diazo      | R2C=[N+]=[N-] (canonical)       | (2, 2)      | (0, +1, -1)
+    diazo      | R2[C-]-[N+]#N (carbanion alt)   | (1, 3)      | (-1, +1, 0)
 
 Resonance-template table (independent implementation) --
 a per-cell shape: ``key`` / ``bond_orders`` / ``charges`` as
@@ -130,7 +130,7 @@ def chain_vector(mol, chain: Tuple[int, ...]
 
 def _walk_n_chain(mol, attach_idx: int, first_n_idx: int,
                    max_n: int = 3) -> Optional[Tuple[int, ...]]:
-    """Ordered ``(attach_idx, n1, n2,...)`` linear chain of consecutive
+    """Ordered ``(attach_idx, n1, n2, ...)`` linear chain of consecutive
     nitrogen atoms starting at ``first_n_idx`` (bonded to ``attach_idx``),
     stopping at the first atom with no further heavy neighbour (the true
     terminal atom of the group).
@@ -180,7 +180,7 @@ def find_resonance_chains(mol) -> List[Tuple[str, Tuple[int, ...]]]:
 
 
 def _find_resonance_chains_impl(mol) -> List[Tuple[str, Tuple[int, ...]]]:
-    """Scan ``mol`` for every linear ``(non-N attach) -> N ->...`` chain and
+    """Scan ``mol`` for every linear ``(non-N attach) -> N -> ...`` chain and
     classify it against the closed 3-set.
 
     Returns a list of ``(class_key, chain)`` where ``chain`` is

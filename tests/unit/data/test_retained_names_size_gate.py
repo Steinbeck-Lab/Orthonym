@@ -16,7 +16,7 @@ def test_all_retained_names_at_least_900():
     """ + G5 hard gate: ALL_RETAINED_NAMES must not drop below its floor
     (900 at a phase close, 293 now -- see the assertion message for the history).
 
-    Source: https://iupac.qmul.ac.uk/BlueBook/P2.html retained-name PIN tier).
+    Source: https://iupac.qmul.ac.uk/BlueBook/P2.html (retained-name PIN tier).
     Source: 150-internal notes + G5 +.
     """
     from orthonym.data import ALL_RETAINED_NAMES

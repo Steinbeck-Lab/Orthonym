@@ -1,7 +1,7 @@
-"""Append-only candidate ledger (, the ``audit`` instrument's recorder).
+"""Append-only candidate ledger (the ``audit`` instrument's recorder).
 
 Every oracle this project owns answers *"does the EMITTED name denote the right
-molecule?"* — round-trip,, E1, ``bb_conformance``. None answers **"was a
+molecule?"* — round-trip, E1``bb_conformance``. None answers **"was a
 correct name ever BUILT, and if so what threw it away?"**, which is the question
 that defeated PB task 5 and: three correct fixes moved a dev split by ~0
 because hand-picked target lists kept landing off the mass.
@@ -27,7 +27,7 @@ differences, each forced by a measurement (`internal notes`
   file every one under "wrong" and manufacture a large fake producer-correctness
   class, so consumers filter on ``scope == 'molecule'``.
 
-**OFF BY DEFAULT.** ``enable`` must be called explicitly, so the production
+**OFF BY DEFAULT.** ``enable()`` must be called explicitly, so the production
 naming path carries nothing but a single ``if not _enabled`` test. The naming
 output must be byte-identical with the ledger on and off; that contract is what
 makes this an instrument rather than a behaviour change, and it is asserted in
@@ -58,7 +58,7 @@ class Stage:
     PRODUCED = "produced"
     #: A pool/confidence gate declined it (``CandidatePool.add`` returned None).
     GATE_REJECTED = "gate_rejected"
-    #: A correctness gate suppressed it (, OPSIN validity, coverage downgrade).
+    #: A correctness gate suppressed it (OPSIN validity, coverage downgrade).
     SUPPRESSED = "suppressed"
     #: A later producer replaced it without any gate firing.
     SUPERSEDED = "superseded"
@@ -151,10 +151,10 @@ def record_candidate(
     scope: Optional[str] = None,
     detail: Optional[str] = None,
 ) -> None:
-    """Append one event. No-op unless ``enable`` was called on this thread.
+    """Append one event. No-op unless ``enable()`` was called on this thread.
 
     ``scope=None`` (the default) resolves scope and depth from the current naming
-    depth via:func:`resolve_scope`; pass an explicit scope only to override that,
+    depth via :func:`resolve_scope`; pass an explicit scope only to override that,
     as the substituent-cascade hook does (it knows it produced a fragment name
     regardless of the depth it was called at).
 

@@ -6,28 +6,28 @@ bonds with the ring's own locants (``cyclohex-2-ene``, ``cyclohexa-2,4-diene``):
 name each row with a full read-back (full InChIKey + radical identity + protonation site, a fresh
 OPSIN call).
 
-Governing rules (the Blue Book Blue Book):
+Governing rules (the Blue Book):
 * 'Monospiro ring systems with different ring components at least one being a polycyclic
   ring and at least one ring component requiring the use of skeletal replacement ('a') nomenclature'
-  (:10272), Explanation (:10291): "The spiro atom of the monocyclic hydrocarbon component is given
+  , Explanation: "The spiro atom of the monocyclic hydrocarbon component is given
   preference for low locant." The spiro atom of the ring is locant 1.
-* 'Spiro compounds composed of unsaturated rings', (:16715): "Low locants are
+* 'Spiro compounds composed of unsaturated rings',: "Low locants are
   assigned to double bonds in accordance with the fixed numbering of the spiro compound."
 * 'Unbranched polyspiro ring systems with different ring components one being a polycyclic
-  ring system' (:10705), (:10719): "If there is a choice of locants, the lowest set of locants
+  ring system',: "If there is a choice of locants, the lowest set of locants
   for all spiro atoms is selected when compared in increasing numerical order and, if there is still a
   choice, in order of their citation in the name". The ring between two spiro atoms numbers the junction
   toward the earlier-cited component 1, whatever the atom order of the input.
-* NUMBERING (:3219), (c) 'principal characteristic groups and free valences (suffixes)' (:3256),
-  (e) 'saturation/unsaturation' (:3288) and (f) "detachable alphabetized prefixes, all considered
-  together in a series of increasing numerical order" (:3301): taken in that order after the spiro
+* NUMBERING, (c) 'principal characteristic groups and free valences (suffixes)',
+  (e) 'saturation/unsaturation' and (f) "detachable alphabetized prefixes, all considered
+  together in a series of increasing numerical order": taken in that order after the spiro
   atoms; (f) also decides which of two terminal components with one name is cited first.
-* (:16497): "when the endings 'ene' and 'yne' are preceded by a multiplying prefix and a
+* "when the endings 'ene' and 'yne' are preceded by a multiplying prefix and a
   locant the letter 'a' is inserted": ``cyclohexa-2,4-diene``.
 
 PIN track: none (best-effort only). The Blue Book spells a monocyclic spiro component with a double
-bond with the 'ene' ending after the closing bracket, 'Spiro compounds' (:17042), the
-example (:17052) '4,5-dihydro-3H-spiro[[1]benzofuran-2,1'-cyclohexan]-2'-ene (PIN)'. OPSIN 2.9.0
+bond with the 'ene' ending after the closing bracket, 'Spiro compounds', the
+example '4,5-dihydro-3H-spiro[[1]benzofuran-2,1'-cyclohexan]-2'-ene (PIN)'. OPSIN 2.9.0
 has no grammar for that spelling (it reads ``spiro[indene-1,1'-cyclohex-2-ene]``), the PIN builder
 (``_monospiro_component_state``) does not write it, and no twin spelling covers it, so the names of
 this lane are not PINs: the default tier must not claim one for any row below.
@@ -51,7 +51,7 @@ pytestmark = pytest.mark.opsin_gate
 
 # ---------------------------------------------------------------------------------------------
 # 1. The rows: real PubChem rows that main did not name (the lead's trace: the name is built by
-# ``_name_side_ring``, 'cyclohexene' with no locant), and rows of the unnamed panel of the same class.
+#    ``_name_side_ring``, 'cyclohexene' with no locant), and rows of the unnamed panel of the same class.
 # ---------------------------------------------------------------------------------------------
 ROWS = [
     # (cid, smiles)
@@ -158,7 +158,7 @@ def test_a_saturated_ring_keeps_its_name():
 
 def test_tie_between_directions_goes_to_the_lowest_substituent_locant():
     """cyclopent-3-ene reads the same both ways round; the methyl atom gets locant 2 whatever the
-    atom order of the input (f),:3301): the two spellings below are one molecule."""
+    atom order of the input: the two spellings below are one molecule."""
     for smiles in ("CC1C=CCC12CCCC2", "C1C=CC(C)C12CCCC2"):
         m = Chem.MolFromSmiles(smiles)
         s = _spiro_atom(m)
@@ -170,7 +170,7 @@ def test_tie_between_directions_goes_to_the_lowest_substituent_locant():
 
 
 def test_a_ring_with_two_spiro_atoms_numbers_the_second_spiro_atom_before_the_double_bond():
-    """ (:10719): the lowest locants for the spiro atoms first, then the rest. The ring
+    """(): the lowest locants for the spiro atoms first, then the rest. The ring
     s1, CH2, s2, CH=CH, CH2 closes at s1: round via CH2 the junction s2 is 3 and the double bond
     4 (cyclohex-4-ene); the other way the double bond would be 3 but s2 would be 5."""
     m = Chem.MolFromSmiles("C1CCC2(C1)CC1(CCCC1)C=CC2")
@@ -183,7 +183,7 @@ def test_a_ring_with_two_spiro_atoms_numbers_the_second_spiro_atom_before_the_do
 
 
 def test_a_suffix_atom_is_numbered_before_the_double_bond():
-    """ (c) (:3256) comes before (e) (:3288): the direction that gives the ring atom with the
+    """() comes before (e): the direction that gives the ring atom with the
     principal characteristic group its lowest locant wins over the one that gives the double bond
     its lowest locant. The ring is C(=O), CH2, CH=CH, CH2, spiro: double bond first gives
     cyclohex-3-ene with the C=O at 6, suffix first gives cyclohex-4-ene with the C=O at 2."""
@@ -216,14 +216,14 @@ def _permuted(smiles, seed):
 
 # (cid, smiles, the one name, why)
 CHAINS = [
-    #: the ring between the two spiro atoms numbers the junction toward the earlier-cited
+    # the ring between the two spiro atoms numbers the junction toward the earlier-cited
     # component 1 (3,1'), the other junction 2' (the lowest set), the hydroxyl 3' and the ene 4'. Another
     # atom order used to give 3,2'-cyclopent-3-ene-1',1'' with 5'-hydroxy.
     ("11709529", "C1=CC2=C3C(=C1)OC4(C=CC(C45C(=O)C=CC5=O)O)OC3=CC=C2",
      "3'-hydroxy-2'',5''-dioxodispiro[2,4-dioxatricyclo[7.3.1.0^5,13]trideca-1(12),5(13),6,8,10-pentaene-"
      "3,1'-cyclopent-4-ene-2',1''-cyclopent-3-ene]"),
     # the two spiro atoms are adjacent: 1',2' and not 2',1'; the two terminals are the same component, so
-    # the one with the substituent at the lowest locant is cited first (f)): 1-methyl, not 1''-methyl
+    # the one with the substituent at the lowest locant is cited first: 1-methyl, not 1''-methyl
     ("177654730", "CN1C2=CC=CC=C2C3(C1=O)CC=CCC34C5=CC=CC=C5NC4=O",
      "1-methyl-2,2''-dioxodispiro[2,3-dihydro-1H-indole-3,1'-cyclohex-4-ene-2',3''-2,3-dihydro-1H-indole]"),
     # spiro locants 1',3' (the junction of the second component at 3', not 5')
@@ -244,7 +244,7 @@ def test_polyspiro_chain_is_named_the_same_in_every_atom_order(cid, smiles, name
 
 # ---------------------------------------------------------------------------------------------
 # 3. The spiro parents the engine builds from a component with a double bond (no OPSIN), and the
-# whole small molecule, read back.
+#    whole small molecule, read back.
 # ---------------------------------------------------------------------------------------------
 
 # (smiles, the parent name_mixed_spiro_fused builds, the whole name best-effort gives)

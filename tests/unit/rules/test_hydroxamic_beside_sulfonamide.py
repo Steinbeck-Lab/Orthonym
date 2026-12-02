@@ -1,8 +1,8 @@
 """An N-hydroxy amide beside a sulfonamide, sulfinamide, thioamide or hydrazide is the principal group.
 
- 'Hydroxamic acids' (the Blue Book): "Hydroxamic acids have the generic structure R-CO-NH-OH and are
-named as *N*-hydroxy amides" ('N-hydroxyacetamide (PIN)',:30148). Amides rank "in the order of the corresponding
-acids" class 11,:18184; carboxylic before carbothioic and sulfonic acids), and hydrazides follow as
+'Hydroxamic acids' (the Blue Book): "Hydroxamic acids have the generic structure R-CO-NH-OH and are
+named as *N*-hydroxy amides" ('N-hydroxyacetamide (PIN)'). Amides rank "in the order of the corresponding
+acids" (class 11; carboxylic before carbothioic and sulfonic acids), and hydrazides follow as
 class 12, so the carboxamide is the parent and the sulfonamide is cited as a prefix. The perception order put the
 hydroxamic acid below these classes, which gave '3-(hydroxyamino)-3-oxopropane-1-sulfonamide' a PIN label.
 """

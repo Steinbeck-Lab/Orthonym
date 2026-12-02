@@ -2,7 +2,7 @@
 
 The deriver is a PURE transform: ``List[NameFragment] -> NameTreeNode``. It
 mirrors the ``_assemble_fragments`` classification loop
-(``_handler_shared.py:779-787``) and unsaturation unpacking (``:877-880``),
+(``_handler_shared.py:779-787``) and unsaturation unpacking,
 populating the structured ``NameTreeNode`` fields for SCORE-02 / a phase
 while ALSO carrying ``fragment_legacy`` (the pre-assembled final string) so
 ``name_tree_to_string`` round-trips byte-identically (dual-carry).

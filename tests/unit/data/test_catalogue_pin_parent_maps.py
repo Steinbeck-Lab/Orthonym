@@ -3,7 +3,7 @@
 cites for its maps (``data/fused_heterocycles.py``). (the Blue Book): the
 periphery is numbered "including fusion heteroatoms but not fusion carbon atoms. Each fusion
 carbon atom is given the same number as the immediately preceding nonfusion skeletal atom,
-modified by a Roman letter"; (:12493) names the traditional exceptions, and
+modified by a Roman letter"; names the traditional exceptions, and
 phenanthridine and the phenanthrolines are not among them."""
 import re
 import subprocess
@@ -18,7 +18,7 @@ from orthonym.validation.opsin_roundtrip import _find_opsin_jar
 _AV = re.compile(r"^(\S+)\s+\|\$_AV:(.*)\$\|\s*$")
 
 #: maps that are not OPSIN's numbering: none. The four the S2 TRIAGE recorded (decision 7)
-#: -- the lettered fusion nitrogen of 4H-quinolizine and pyrrolizine numbers
+#: -- the lettered fusion nitrogen of 4H-quinolizine and pyrrolizine (numbers
 #: fusion heteroatoms) and the thianthrene and phenoxathiine maps whose sources disagreed --
 #: follow OPSIN's numbering of each name since the quick-wins catalogue maps (QW.8)
 KNOWN = set()
@@ -62,7 +62,7 @@ def test_pin_parent_maps_are_opsins_numbering():
 
 
 def test_phenanthridine_fusion_carbons_follow_the_nitrogen():
-    # 4a, N5, 6, 6a... 10, 10a, 10b: the fusion carbon after C6 is 6a, not phenanthrene's 4b
+    # 4a, N5, 6, 6a ... 10, 10a, 10b: the fusion carbon after C6 is 6a, not phenanthrene's 4b
     data = FUSED_HETEROCYCLE_DATA["c1ccc2c(c1)cnc1ccccc12"]["iupac_locants"]
     assert {v for v in data.values() if isinstance(v, str)} == {"4a", "6a", "10a", "10b"}
     mol = Chem.MolFromSmiles("c1ccc2c(c1)cnc1ccccc12")
@@ -73,7 +73,7 @@ def test_phenanthridine_fusion_carbons_follow_the_nitrogen():
 
 
 def test_phenanthridine_is_a_bridged_fused_parent():
-    # Table 2.8 (:11537) 'phenanthridine (PIN)': with the map corrected, the catalogue, the
+    # Table 2.8 'phenanthridine (PIN)': with the map corrected, the catalogue, the
     # Blue Book table and the fusion numbering agree, so the parent source names it
     mol = Chem.MolFromSmiles("c1ccc2c(c1)cnc1ccccc12")
     fp = parents.fused_parent(mol, set(range(mol.GetNumAtoms())))

@@ -11,14 +11,14 @@ ion). All four sub-types share the same body (the inner switch on
 ``features.species_type`` is preserved verbatim).
 
 IUPAC cites:
-- / / + / (salts: cation word(s) + anion)
+- / / + /(salts: cation word(s) + anion)
   (: corrected 169.6-04 — the old conjunctive-nomenclature cite was wrong)
 - (zwitterions)
 - (radicals)
 - + (anions / cations)
 
 Byte-identical contract: the inline pre-pool call site at composer.py:
-751-768 stays IDENTICAL — those 4 ``if species_type...`` blocks are the
+751-768 stays IDENTICAL — those 4 ``if species_type ...`` blocks are the
 actual control-flow paths in production. The inner-dispatch registration
 of ion_dispatch at priority 50 is structurally complete (so future
 architectural reviewers see ion_dispatch in the table) but unreachable

@@ -5,11 +5,11 @@ phane producers (``rules.phane_pin``) cite no isotopic modification, so with an 
 skeleton came back as a phane name that no descriptor can be written into, and the labelled molecule had no name at
 any tier (UNNAMEABLE), where OPSIN 2.9.0, which reads no phane name, named it by the substitutive name of the skeleton.
 
- (2) "linear phanes consist of four or more rings or ring systems, two of which must be terminal, and
+"linear phanes consist of four or more rings or ring systems, two of which must be terminal, and
 together with acyclic atoms or chains must consist of at least seven nodes": the phane name is the PIN of the
 unlabelled structure. (isotopically modified compounds, the descriptor cited in front of the name part it
 modifies): the labelled structure is named by the descriptor on a name of its skeleton. The phane-form PIN with the
-descriptor is not built (left open), so the substitutive name ships below the PIN gives the phane PIN).
+descriptor is not built (left open), so the substitutive name ships below the PIN (gives the phane PIN).
 """
 import pytest
 
@@ -36,13 +36,13 @@ def test_withheld_scope_switches_phane_off(monkeypatch):
 
 @pytest.mark.skipif(not caps.phane_enabled(), reason="needs an OPSIN that reads phane names (OPSIN main)")
 def test_unlabelled_structure_keeps_its_phane_name():
-    """ (2) with: the unlabelled structure is still named by its linear phane name."""
+    """with the unlabelled structure is still named by its linear phane name."""
     assert "heptaphan" in name_compound(PLAIN, emit_tier="best-effort")
 
 
 @pytest.mark.skipif(not caps.phane_enabled(), reason="needs an OPSIN that reads phane names (OPSIN main)")
 def test_labelled_structure_is_named_at_best_effort():
-    """: the labelled structure gets a name with its descriptors (never the empty name)."""
+    """the labelled structure gets a name with its descriptors (never the empty name)."""
     from orthonym import Orthonym
     r = Orthonym().name_tiered(LABELLED)
     name = name_compound(LABELLED, emit_tier="best-effort")
@@ -50,7 +50,7 @@ def test_labelled_structure_is_named_at_best_effort():
     assert r.get("tier") != "pin_verified"      # the phane PIN with the descriptor is not built (left open)
 
 
-# (1): a cyclic phane with its descriptor stays the PIN; the phane skeleton name takes the descriptor,
+# a cyclic phane with its descriptor stays the PIN; the phane skeleton name takes the descriptor,
 # so withholding phane names (for a linear phane that takes none) happens only when the first pass finds none.
 CYCLOPHANES = [
     ("[2H]C([2H])([2H])c1cc2ccc1CCc1ccc(cc1)CC2", "1^2-(2H3)methyl-1,4(1,4)-dibenzenacyclohexaphane"),

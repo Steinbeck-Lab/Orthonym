@@ -170,7 +170,7 @@ def external_bond_cips(mol, frag_atoms) -> tuple:
 
 
 def key_parts(mol, frag_atoms, attach_idx):
-    """The structural half of the ``name_substituent`` memo key (see:func:`structural_parts`): from the scope's cache
+    """The structural half of the ``name_substituent`` memo key (see :func:`structural_parts`): from the scope's cache
     where the molecule is cached there, else computed as it always was."""
     if caches(mol):
         return structural_parts(mol, frag_atoms, attach_idx)

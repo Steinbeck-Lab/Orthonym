@@ -1,7 +1,7 @@
 """Wave-2 completion Tier 2: data/catalog additive wins.
 
 thiourea + pentazolidine retained parents; catenated Group-14/bridge hydrides
-/. All OPSIN-RT probed at build time.
+(/). All OPSIN-RT probed at build time.
 """
 
 import pytest
@@ -49,12 +49,12 @@ def test_catenated_hydride_e2e(smiles, expected):
     assert _name(smiles) == expected
 
 
-# (BB 26243/23547/16015): a NITROGEN-bridged Group-14 a(ba)n chain is
+# (the Blue Book): a NITROGEN-bridged Group-14 a(ba)n chain is
 # NOT named as an '-azane' parent hydride ('disilazane'/'trisilazane' are non-PIN;
 # "disilazane is not a recommended parent hydride, see "). It is named
 # substitutively as an amine on the Group-14 hydride 'silane'/'germane':
-# SiH3-NH-SiH3 -> N-silylsilanamine (preselected name, BB 26243)
-# SiH3-NH-SiH2-NH-SiH3 -> N,N'-disilylsilanediamine (BB 23547)
+# SiH3-NH-SiH3 -> N-silylsilanamine (preselected name, the Blue Book)
+# SiH3-NH-SiH2-NH-SiH3 -> N,N'-disilylsilanediamine (the Blue Book)
 NITROGEN_BRIDGED = [
     ("[SiH3]N[SiH3]", "N-silylsilanamine"),
     ("[SiH3]N[SiH2]N[SiH3]", "N,N'-disilylsilanediamine"),

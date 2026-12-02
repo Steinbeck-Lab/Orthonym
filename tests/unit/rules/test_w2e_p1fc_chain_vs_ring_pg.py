@@ -1,4 +1,4 @@
-"""W2E-P1FC Task 11 — (BB 25207): PG in both chain and ring; the
+"""W2E-P1FC Task 11 — (the Blue Book): PG in both chain and ring; the
 portion with the GREATER number of the PG is the parent; tie -> ring.
 BB Example 2: 4-(2-oxobutyl)cyclopentane-1,2-dione (PIN) — ring has 2 ketones
 (dione) vs chain 1 ketone, so ring wins; chain ketone -> 2-oxobutyl prefix.

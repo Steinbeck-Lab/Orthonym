@@ -43,7 +43,7 @@ def test_replacement_prefix_before_spiro_locant_hyphen():
 
 # --- Group A #32: isotope front-descriptor -> indicated-H locant hyphen --------
 # the Blue Book "(15N)-1*H*-indole (PIN)": the parenthetical descriptor at the front
-# of a locant-initial parent is hyphen-joined, the Blue Book).
+# of a locant-initial parent is hyphen-joined (the Blue Book).
 @pytest.mark.opsin_gate
 def test_isotope_front_descriptor_indicated_h_hyphen():
     assert name_compound("c1ccc2[15nH]ccc2c1") == "(15N)-1H-indole"
@@ -51,7 +51,7 @@ def test_isotope_front_descriptor_indicated_h_hyphen():
 
 # --- Group C #16: isotope nested descriptor -> enclosing-mark escalation -------
 # the Blue Book: a descriptor spliced INSIDE a substituent's marks makes
-# it compound, so the outer '' escalates to ''.
+# it compound, so the outer '( )' escalates to '[ ]'.
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smi,expected", [
     ("N[14CH2]C1(O)CCCC1", "1-[amino(14C)methyl]cyclopentan-1-ol"),
@@ -75,7 +75,7 @@ def test_imidohydrazide_suffix_locant_omission(smi, expected):
 
 
 def test_imidohydrazide_essential_locant_kept_when_substituted():
-    #: a second substituent restores the essential ring locant.
+    # a second substituent restores the essential ring locant.
     assert (name_compound("N=C(NN)C1CCC(C)CC1")
             == "4-methylcyclohexane-1-carboximidohydrazide")
 

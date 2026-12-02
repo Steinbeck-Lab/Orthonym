@@ -1,5 +1,5 @@
 """W2F-P1 Tasks 6, 8, 9 — α-substituted benzyl prefixes + the
-/ citation-layer escalation both this class and the
+/citation-layer escalation both this class and the
 asymmetric benzylic ether (Task 7) require.
 
 BB (the Blue Book): 'bromo(4-methylphenyl)methyl (preferred
@@ -49,7 +49,7 @@ class TestCitationLayerEscalation:
             "1-(chloromethyl)"
 
     def test_fusion_brackets_not_escalated(self):
-        #: fusion brackets are nesting-IGNORED -> plain parens
+        # fusion brackets are nesting-IGNORED -> plain parens
         from orthonym.assembly.naming_utils import format_substituent_prefix
         assert format_substituent_prefix("furo[3,2-b]pyridin-2-yl", [4], 1) == \
             "4-(furo[3,2-b]pyridin-2-yl)"
@@ -57,14 +57,14 @@ class TestCitationLayerEscalation:
 
 @pytest.mark.unit
 class TestAlphaHaloBenzylEndToEnd:
-    """Task 8: research §3.D buildable rows (all OPSIN-verified)."""
+    """Task 8: research D buildable rows (all OPSIN-verified)."""
 
     def test_curated_target(self):
         assert name_compound("Brc1ccc(C(Br)c2ccccc2)cc1") == \
             "1-bromo-4-[bromo(phenyl)methyl]benzene"
 
     def test_pcg_parent_benzoic_acid(self):
-        #: the acid fixes the parent outright — no ring-choice question
+        # the acid fixes the parent outright — no ring-choice question
         assert name_compound("OC(=O)c1ccc(C(Cl)c2ccccc2)cc1") == \
             "4-[chloro(phenyl)methyl]benzoic acid"
 
@@ -75,7 +75,7 @@ class TestAlphaHaloBenzylEndToEnd:
 
     def test_interleave_ring_yl_first_keeps_parens(self):
         # '(4-bromophenyl)' sorts as 'bromophenyl' < 'chloro' -> cited FIRST
-        # but LOCANT-BEARING so it KEEPS its parens "unless it
+        # but LOCANT-BEARING so it KEEPS its parens ("unless it
         # includes a locant")
         assert name_compound("OC(=O)c1ccc(C(Cl)c2ccc(Br)cc2)cc1") == \
             "4-[(4-bromophenyl)(chloro)methyl]benzoic acid"
@@ -108,14 +108,14 @@ class TestAlphaHaloBuilderDirect:
     def test_builder_undecorated_byte_identical(self):
         from orthonym.rules.ring_substituents import name_ring_system_substituent
         mol = Chem.MolFromSmiles("C(c1ccccc1)c1ccccn1")
-        # retained-benzyl gate (:1294) untouched for bare-phenyl fragments
+        # retained-benzyl gate untouched for bare-phenyl fragments
         assert name_ring_system_substituent(mol, [0, 1, 2, 3, 4, 5, 6], 0) == \
             "benzyl"
 
 
 @pytest.mark.unit
 class TestAlphaBenzylFailClosedAndGuards:
-    """Task 9: research §3.D fail-closed + adjacent-class guard rows."""
+    """Task 9: research D fail-closed + adjacent-class guard rows."""
 
     def test_alpha_nitro_stays_unknown_or_verified_heal(self):
         # nitro NOT in the v1 halogen whitelist (zwitterion-mask adjacency);
@@ -126,24 +126,24 @@ class TestAlphaBenzylFailClosedAndGuards:
     def test_identical_units_gem_dichloro_is_multiplicative(self):
         # THE leak hazard (research F): '[dichloro(phenyl)methyl]benzene' is RT-valid but
         # non-PIN; the PIN is the multiplicative 1,1'-(dichloromethylene)dibenzene. The general
-        # multiplicative detector builds it now (a substituted central group,,
+        # multiplicative detector builds it now (a substituted central group,
         # the Blue Book: 'chloromethylene (preferred prefix; a compound multiplicative
-        # group)',:5214), so the in-builder identical-units decline has nothing left to refuse.
+        # group)'), so the in-builder identical-units decline has nothing left to refuse.
         from tests.support.rt_assert import name_is_rt_exact
         pin = "1,1'-(dichloromethylene)dibenzene"
         assert name_compound("ClC(Cl)(c1ccccc1)c1ccccc1", on_failure="label") == pin
         assert name_is_rt_exact(pin, "ClC(Cl)(c1ccccc1)c1ccccc1")
 
     def test_identical_units_sibling_multiplicative_untouched(self):
-        #: identical units -> multiplicative@900 stays senior
+        # identical units -> multiplicative@900 stays senior
         assert name_compound("c1ccccc1C(Br)c1ccccc1") == \
             "1,1'-(bromomethylene)dibenzene"
 
     def test_alpha_oh_stays_with_methanol_parent(self):
         # α-OH = PCG -> carbinol/methanol path owns it; the halogen
         # whitelist excludes O by construction. HEAD emits the RT-OK
-        # '(4-bromophenyl)(phenyl)methanol' (the second prefix enclosed,,
-        # the Blue Book, 'cyclopropyl(phenyl)methanol (PIN)',:7302); this test pins only the parent.
+        # '(4-bromophenyl)(phenyl)methanol' (the second prefix enclosed,
+        # the Blue Book, 'cyclopropyl(phenyl)methanol (PIN)'); this test pins only the parent.
         out = name_compound("OC(c1ccccc1)c1ccc(Br)cc1")
         assert out.endswith("methanol")
 

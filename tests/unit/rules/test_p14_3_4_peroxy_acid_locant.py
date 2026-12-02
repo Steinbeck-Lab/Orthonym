@@ -1,21 +1,21 @@
-""" — the ring peroxy-acid suffix locant (Phase C tranche B, Task 2).
+"""— the ring peroxy-acid suffix locant (Phase C tranche B, Task 2).
 
 We shipped ``cyclohexane-1-carboperoxoic acid`` against the verbatim Blue Book PIN.
 
-AUTHORITY, all verified verbatim in ``the Blue Book Blue Book``:
+AUTHORITY, all verified verbatim in the Blue Book:
 
-* ``:30184`` — ``cyclohexanecarboperoxoic acid (PIN)``
-* ``:30178`` — ``C6H5-CO-OOH benzenecarboperoxoic acid (PIN) peroxybenzoic acid
-  perbenzoic acid`` (and ``:29797`` prints the same pair the other way round)
-* ``:30174`` ``ethaneperoxoic acid (PIN)``, ``:30176`` ``hexaneperoxoic acid (PIN)``
-* the licence is **(c)**, ``:2891`` *"The locant '1' is omitted:"* + ``:2913``
+* — ``cyclohexanecarboperoxoic acid (PIN)``
+* — ``C6H5-CO-OOH benzenecarboperoxoic acid (PIN) peroxybenzoic acid
+  perbenzoic acid`` (and prints the same pair the other way round)
+* ``ethaneperoxoic acid (PIN)````hexaneperoxoic acid (PIN)``
+* the licence is *"The locant '1' is omitted:"* +
   *"(c) in monosubstituted homogeneous monocyclic rings;"*
-* the answer to "but the suffix spans several heavy atoms" is ****, ``:2939``
+* the answer to "but the suffix spans several heavy atoms" is
   *"The locant is omitted in monosubstituted symmetrical parent hydrides or parent
   compounds where there is only one kind of substitutable hydrogen."* — whose own
-  example block contains ``:2949`` ``pyrazinecarboxylic acid (PIN)``, a multi-atom acid
+  example block contains ``pyrazinecarboxylic acid (PIN)``, a multi-atom acid
   suffix on a monocycle with the locant omitted.
-* it is **NOT** (``:2877``), which is scoped to *"mono- and dicarboxylic acids
+* it is **NOT**, which is scoped to *"mono- and dicarboxylic acids
   derived from ACYCLIC hydrocarbons"* and enumerates its derivative classes — cyclohexane
   is not acyclic and peroxy acids are not in the list.
 
@@ -49,7 +49,7 @@ class TestTheTwoTablesAgree:
         # cannot see a substituent on the suffix heteroatom (the hole that shipped
         # `N-hydroxycyclohexanimine`). Documented, not accidental.
         #
-        # v52 P1 (c)): `imidic_acid` and `hydrazonic_acid` were MOVED
+        # v52 P1: `imidic_acid` and `hydrazonic_acid` were MOVED
         # into TERMINAL_GROUPS. Their perception requires an UNsubstituted suffix
         # nitrogen (functional_groups.py: `imidic_acid` demands `=[NX2H1]`,
         # `hydrazonic_acid` demands a terminal `[NX3H2]`), so the N-substituted
@@ -84,7 +84,7 @@ class TestLicensedOmission:
 
 
 class TestDenyByDefault:
-    """ (:2869) is deny-by-default: one essential locant in a scope restores
+    """() is deny-by-default: one essential locant in a scope restores
     every locant in that scope. Each row asserts the WHOLE name (a project rule)."""
 
     def test_ring_substituent_restores_the_locant(self, namer):
@@ -147,7 +147,7 @@ class TestKnownAdjacentDefects:
         ``_generate_suffix``'s terminal ring branch already implements. So this was a
         CONSISTENCY fix across four sibling suffix classes, not new policy.
 
-        BB corroboration for a substituted ring acid citing its 1: the Blue Book and the Blue Book,
+        BB corroboration for a substituted ring acid citing its 1: the Blue Book,
         ``4,4'-oxydi(cyclohexane-1-carboxylic acid) (PIN)``."""
         assert namer.name("N#CC1CCC(C)CC1") == "4-methylcyclohexane-1-carbonitrile"
 
@@ -179,7 +179,7 @@ class TestKnownAdjacentDefects:
     # The N-substituted ring amide: formerly a strict xfail ('4-methyl-N-methyl
     # cyclohexanecarboxamide', the ring locant missing and the N- and ring methyl cited
     # apart); fixed by the integration round's suffix-first numbering and grouping of
-    # identical prefixes (b), the Blue Book;,:2869; ':32879
+    # identical prefixes (the Blue Book;; ':32879
     # N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)').
     def test_n_substituted_ring_amide(self, namer):
         assert namer.name("CNC(=O)C1CCC(C)CC1") == \

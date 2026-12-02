@@ -7,10 +7,10 @@ prefixes is that the chain finder includes non-principal terminal FG carbons
 in the principal chain, inflating chain length and preventing prefix emission.
 
 IUPAC references:
-  (e) cyano prefix
-  (f) carbamoyl prefix
-  (c) carbamoyl as subordinate
-  (b) cyano as subordinate
+  cyano prefix
+  carbamoyl prefix
+  carbamoyl as subordinate
+  cyano as subordinate
 """
 from orthonym import name_compound
 

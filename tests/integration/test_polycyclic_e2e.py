@@ -5,11 +5,11 @@ Tests validate:
 - Von Baeyer nomenclature (tricyclo, tetracyclo, pentacyclo+)
 - Heteroatom replacement nomenclature (oxa-, aza-, thia-)
 - Polycyclic lactone naming
-- Bridged fused  nomenclature
+- Bridged fused nomenclature
 - Stereodescriptors on polycyclic frameworks
 - Regression testing for existing naming (bicyclo, fused, simple cycles)
 
-Uses name_compound as the single entry point, testing the full pipeline
+Uses name_compound() as the single entry point, testing the full pipeline
 from SMILES to IUPAC name.
 """
 import pytest
@@ -17,7 +17,7 @@ from orthonym.namer import name_compound
 
 
 class TestVonBaeyerE2E:
-    """Full pipeline tests for Von Baeyer nomenclature (SMILES -> name_compound)."""
+    """Full pipeline tests for Von Baeyer nomenclature (SMILES -> name_compound())."""
 
     def test_norbornene_existing_naming(self):
         """Norbornene: existing unsaturation naming preserved."""
@@ -66,7 +66,7 @@ class TestHeteroatomReplacementE2E:
         Task 12 fix a performance pass (wp6-tests): the non-strict xfail marker ('Bicyclo
         heteroatom naming uses bicyclo module') was stale -- the test XPASSed. It
         now asserts the name: the von Baeyer numbering is fixed by the hydrocarbon
-        and the heteroatom takes the one-atom bridge, 7, the Blue Book
+        and the heteroatom takes the one-atom bridge, 7 (the Blue Book
         "Numbering is determined first by the fixed numbering of the hydrocarbon
         system"). OPSIN 2.9.0 full-InChIKey exact."""
         result = name_compound('C1CC2CCC1O2')
@@ -97,9 +97,9 @@ class TestPolycyclicLactoneE2E:
 
         Task 12 fix a performance pass (wp6-tests): the non-strict xfail marker was stale (the
         test XPASSed). It now asserts the name: heteroatoms take the lowest
-        locants the fixed numbering allows, the Blue Book "Low
+        locants the fixed numbering allows (the Blue Book "Low
         locants are assigned to the heteroatoms considered together as a set"; cf.
-        '2-oxabicyclo[2.2.1]hept-5-ene (PIN)':16705), so O is 2 and the suffix 3.
+        '2-oxabicyclo[2.2.1]hept-5-ene (PIN)'), so O is 2 and the suffix 3.
         OPSIN 2.9.0 full-InChIKey exact."""
         result = name_compound('O=C1OC2CCC1CC2')
         assert result == '2-oxabicyclo[2.2.2]octan-3-one', result
@@ -110,13 +110,13 @@ class TestBridgedFusedE2E:
     def test_methanonaphthalene(self):
         """1,4-methanonaphthalene: bridged fused AROMATIC system.
 
-         Phase G0 (DD7 S1): this molecule (10 aromatic atoms) was previously
+        Phase G0 (DD7 S1): this molecule (10 aromatic atoms) was previously
         named as a von-Baeyer `tricyclo[…]` cage that DROPS the benzo
         aromaticity — a structurally WRONG name (it re-parses to a different,
         over-saturated molecule). The old assertion ACCEPTED that wrong 'cyclo'
         name as "fused recognition". G0 now fails closed (von Baeyer cannot
         represent aromaticity); the correct bridged-fused PIN
-        (1,4-dihydro-1,4-methanonaphthalene, is a Phase-G1 build.
+        (1,4-dihydro-1,4-methanonaphthalene) is a Phase-G1 build.
         Acceptable outcomes: a fail-closed refusal, OR a real fused-system
         name (when G1 lands) — but NEVER the de-aromatised von-Baeyer cage.
         """
@@ -271,7 +271,7 @@ class TestClassificationFixes:
             "Norbornane must still be classified as bicyclo"
 
     def test_pentacyclic_reaches_polycyclic_path(self):
-        """Pentacyclic lactone must be recognized by is_polycyclic_system."""
+        """Pentacyclic lactone must be recognized by is_polycyclic_system()."""
         from rdkit import Chem
         from orthonym.rules.polycyclic import is_polycyclic_system
         mol = Chem.MolFromSmiles(
@@ -327,8 +327,8 @@ class TestPolycyclicFunctionalGroups:
 class TestOPSINCompatibleVBFormat:
     """Regression tests ensuring VB descriptors use an OPSIN-parseable format.
 
-    The secondary-bridge locants are superscripts, the Blue Book:
-    "cited as a pair of superscript arabic numbers... separated by a comma"),
+    The secondary-bridge locants are superscripts (the Blue Book:
+    "cited as a pair of superscript arabic numbers ... separated by a comma"),
     written in plain text with a caret: '1^3,7'. OPSIN parses it (and the older
     parenthesized '1(3,7)' as well; both give an InChIKey for
     adamantane's descriptor). This class guards against the LaTeX '^{...}' form.
@@ -364,7 +364,7 @@ class TestOPSINCompatibleVBFormat:
         assert len(secondary) == 1, f"Expected 1 secondary bridge, got {len(secondary)}"
         # Task 12 fix a performance pass (wp6-tests), change-asserted-value (was the
         # parenthesized '(3,7)' and 'no caret', the phase-28 form of e418b259c):
-        # the superscript pair is written '^3,7', the Blue Book),
+        # the superscript pair is written '^3,7' (the Blue Book),
         # the project's plain-text superscript that other passing tests assert
         # ('tricyclo[3.3.1.1^3,7]decane-1-carboxylate'); OPSIN 2.9.0 parses it.
         assert desc.descriptor_string == 'tricyclo[3.3.1.1^3,7]', desc.descriptor_string

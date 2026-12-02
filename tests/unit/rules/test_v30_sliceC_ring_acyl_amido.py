@@ -7,7 +7,7 @@ the wrong '(pentanoylamino)' — suppressed to 'unknown' by. Two root-cause fixe
 
   (1) walk the WHOLE acyl fragment (ring heteroatoms included) so it is not linearized;
   (2) when the retained acid name does not convert to an amido ('proline' -> None), retry
-      with the SYSTEMATIC acid name ('pyrrolidine-2-carboxylic acid' ->...carboxamido),
+      with the SYSTEMATIC acid name ('pyrrolidine-2-carboxylic acid' -> ...carboxamido),
       threaded via name_fragment_recursively(style='systematic'). method (1);
       the peptide 'prolyl' form implies L and breaks RT (the Blue Book), so systematic is required.
 """
@@ -63,7 +63,7 @@ class TestRingAcylAmidoPIN:
         # proline N-ring: tests ring-walk + systematic retry
         ("OC(=O)CNC(=O)C1CCCN1", "(pyrrolidine-2-carboxamido)acetic acid"),
         # nesting: a compound amido prefix that itself contains marks
-        # escalates -> (a review review of cbb28539).
+        # escalates ()->[] (a review review of cbb28539).
         ("OC(=O)CNC(=O)Cc1ccncc1", "[2-(pyridin-4-yl)acetamido]acetic acid"),
     ])
     def test_exact_pin(self, smiles, expected):

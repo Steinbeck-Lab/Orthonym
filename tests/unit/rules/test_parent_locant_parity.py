@@ -5,20 +5,20 @@ returns locants byte-equivalent to what the corresponding ring-type handler
 orient function (or stored authoritative numbering) produces.
 
 Source: https://iupac.qmul.ac.uk/BlueBook/P4.html
-Source: https://iupac.qmul.ac.uk/BlueBook/P1.html (g),
-Source: https://iupac.qmul.ac.uk/BlueBook/P2.html,
+Source: https://iupac.qmul.ac.uk/BlueBook/P1.html
+Source: https://iupac.qmul.ac.uk/BlueBook/P2.html
 Source: AUTONOM-1990 (Wisniewski et al., J. Chem. Inf. Comput. Sci. 30, 324-332)
         — criterion order (a)-(f) for symmetric-ring numbering.
-Source: a phase internal notes,,,.
+Source: a phase internal notes,.
 
 Per a phase the criterion order applied within each handler orient
-function matches AUTONOM (a)-(f) AND IUPAC /:
+function matches AUTONOM (a)-(f) AND IUPAC /
   (a) lowest locants for principal characteristic group
-  (b) lowest locants for indicated hydrogens /
-  (c) lowest locants for multiple bonds /
-  (d) maximum number of substituents secondary)
+  (b) lowest locants for indicated hydrogens (/)
+  (c) lowest locants for multiple bonds (/)
+  (d) maximum number of substituents (secondary)
   (e) lowest locants for substituents
-  (f) lowest locants for substituents in alphabetical citation order (g))
+  (f) lowest locants for substituents in alphabetical citation order
 """
 import pytest
 from rdkit import Chem
@@ -38,14 +38,14 @@ from orthonym.namer import (
 def test_benzene_toluene_substituent_locant_1():
     """Toluene (Cc1ccccc1): the methyl-bearing ring C gets locant 1.
 
-    Criterion: AUTONOM (e) lowest substituent locants; (g) lowest
+    Criterion: AUTONOM (e) lowest substituent locants; lowest
     locants for substituents in alphabetical citation order. With a single
     substituent the only constraint is "place it at C1" — orient_benzene
     gives the substituent-bearing aromatic C the locant 1 and the dispatch
     helper consumes that result via _build_ring_info_for_parent_selection
     branch 3 (fix).
 
-    Source: https://iupac.qmul.ac.uk/BlueBook/P1.html (g)
+    Source: https://iupac.qmul.ac.uk/BlueBook/P1.html
     Source: AUTONOM-1990 (e)-(f).
     Source: a phase internal notes branch 3, (a)-(f), Plan 02.
     """
@@ -123,7 +123,7 @@ def test_morpholine_heteroatom_locants_1_and_4():
 
     Criterion: AUTONOM — heteroatom seniority/anchor + lowest heteroatom
     locant set. heteroatom seniority for ring numbering ranks
-    O > N (the order is F, Cl, Br, I, O, S, Se, Te, N, P,...), so when
+    O > N (the order is F, Cl, Br, I, O, S, Se, Te, N, P, ...), so when
     both O and N are present in the same ring the higher-priority O gets
     locant 1. The locant set {1, 4} is the lowest possible for a six-
     membered ring with two heteroatoms separated by two carbons.
@@ -174,7 +174,7 @@ def test_naphthalene_fusion_tuples_present():
     system rule. Per PAH numbering is FIXED, not reoriented per
     substituents. Per Plan 01 homogeneity coercion, the ring_pos dict
     is fully (int, str) tuples when ANY fusion atom appears — peripheral
-    locants are coerced from int N to (N, '') so downstream min/sort
+    locants are coerced from int N to (N, '') so downstream min()/sort()
     operations stay type-safe (RESEARCH Risk 3).
 
     Source: https://iupac.qmul.ac.uk/BlueBook/P2.html
@@ -488,7 +488,7 @@ class TestMixedSpiroFused:
     @pytest.mark.unit
     def test_mixed_indoline_cyclohexane_cascade(self):
         """spiro[indoline-2,1'-cyclohexane]: Branch 5b fires with full
-        coverage on AUTONOM §4 canonical input."""
+        coverage on AUTONOM canonical input."""
         mol = Chem.MolFromSmiles('C12(CCCCC1)CNC1=CC=CC=C12')
         features = compute_features(mol)
         ring_info = _build_ring_info_for_parent_selection(features)

@@ -1,21 +1,21 @@
-"""Acylhydrazones R'2C=N-NH-C(=O)-R -> N'-({ylidene}){acyl}hydrazide (PIN).
+"""Acylhydrazones  R'2C=N-NH-C(=O)-R  ->  N'-({ylidene}){acyl}hydrazide (PIN).
 
 Governing rules (the Blue Book):
 - (the Blue Book) "Substituted hydrazides": substituents on the nitrogen
   atoms of a hydrazide take the locants 'N' for -NH- and 'N'' for -NH2. The
   =CR'2 group replaces the two H of the terminal (former -NH2) nitrogen, so it
   is an N'-ylidene substituent.
-- (the Blue Book-38962) gives the verbatim (PIN) for exactly this class:
+- (the Blue Book) gives the verbatim (PIN) for exactly this class:
       CH3-CO-NH-N=CH-N=N-C6H5
       N'-[(phenyldiazenyl)methylidene]acetohydrazide (PIN)
-  The acyl group makes the hydrazide the senior parent carboxamide
+  The acyl group makes the hydrazide the senior parent (carboxamide
   family), so an acylhydrazone is NOT named as an 'ylidene'-hydrazine
-  (that is the bare-hydrazone class, nor as a functional-class
+  (that is the bare-hydrazone class) nor as a functional-class
   hydrazone.
 
 The class is OPEN over the ylidene R' (any aldehyde/ketone-derived fragment the
 substituent pipeline names as an '-ylidene') and over an UNsubstituted acyl-R
-hydrazide parent (acetohydrazide, benzohydrazide,...).
+hydrazide parent (acetohydrazide, benzohydrazide, ...).
 
 Every assertion pins the exact derived PIN AND round-trips the emitted name
 through OPSIN back to the input's full InChIKey (0-wrong: the name must denote
@@ -47,7 +47,7 @@ def _assert_pin_and_roundtrip(smiles, expected_pin):
 @pytest.mark.unit
 class TestAcylhydrazone:
     def test_acetaldehyde_acetylhydrazone(self):
-        # CH3-CO-NH-N=CH-CH3 (C4H8N2O, formula-verified by the lead)
+        # CH3-CO-NH-N=CH-CH3  (C4H8N2O, formula-verified by the lead)
         _assert_pin_and_roundtrip("CC=NNC(=O)C", "N'-ethylideneacetohydrazide")
 
     def test_ethylidene_benzohydrazide(self):

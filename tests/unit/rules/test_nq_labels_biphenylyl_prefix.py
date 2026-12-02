@@ -1,11 +1,11 @@
 """A benzene ring that carries a phenyl group and a ring-bearing oxy group is the ring assembly
 '[1,1'-biphenyl]-n-yl', never '4-...-2-phenylphenyl' (lane W, item 21).
 
- "Substituent prefixes derived from ring assemblies" (the Blue Book): a substituent
+"Substituent prefixes derived from ring assemblies" (the Blue Book): a substituent
 group derived from a ring assembly is '[1,1'-biphenyl]-4-yl (preferred prefix)'; the appendix table
 "DETACHABLE PREFIXES USED FOR SUBSTITUTIVE NOMENCLATURE" lists '[1,1'-biphenyl]-4-yl (not
-4-phenylphenyl)' (:55597). "Ring
-assemblies with a single bond junction" (:15560) names two identical rings joined by a single
+4-phenylphenyl)'. "Ring
+assemblies with a single bond junction" names two identical rings joined by a single
 bond as an assembly. ``_decorated_biphenylyl_substituent_name`` asked for exactly two rings in the
 fragment, so a decoration with its own ring (an oxanyloxy, a benzyloxy) sent the fragment to the
 single-ring producer, which cited the second ring as 'phenyl' and the name was labelled pin_verified."""

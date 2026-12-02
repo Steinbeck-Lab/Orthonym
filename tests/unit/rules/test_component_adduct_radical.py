@@ -1,11 +1,11 @@
-"""Adducts with a radical component "Organic adducts", the Blue Book: "the individual components are
-cited in the order of seniority of classes (see "; radicals head, so the radical is cited first).
+"""Adducts with a radical component ("Organic adducts", the Blue Book: "the individual components are
+cited in the order of seniority of classes "; radicals head so the radical is cited first).
 
 OPSIN reads a radical component only as the LAST component and reads any other position as a substituent prefix of
 the next one. Where the OPSIN in use reads adducts with a radical component (``opsin_capabilities.radical_adduct_enabled``;
 OPSIN 2.9.0 reads none), the name ships in the order OPSIN reads, one component moved to the end
-(``rules.adducts.readable_component_order``): an adduct name is no PIN,:4667; "these 'adduct
-names' are not PINs",:37556), and a name no reader reads left these rows unnamed. The order twins
+(``rules.adducts.readable_component_order``): an adduct name is no PIN ("these 'adduct
+names' are not PINs"), and a name no reader reads left these rows unnamed. The order twins
 (``validation.twin_spellings``) still prove the structure of a name built in the class order.
 """
 import pytest
@@ -133,7 +133,7 @@ def test_readable_order_needs_the_radical_adduct_reader(monkeypatch):
 
 
 def test_readable_spelling_respells_hydrogen_deuteride_without_the_radical_reader(monkeypatch):
-    """The binary names 'hydrogen deuteride' and 'hydrogen tritide', the Blue Book) read on
+    """The binary names 'hydrogen deuteride' and 'hydrogen tritide' (the Blue Book) read on
     OPSIN 2.9.0 too, so the respelling needs no radical adduct reader; the order moves still do."""
     A = _stub_reader(monkeypatch, {"ethanol—hydrogen deuteride (1/1)", "hydrogen tritide—water (1/2)"})
     monkeypatch.setattr(caps, "radical_adduct_enabled", lambda: False)

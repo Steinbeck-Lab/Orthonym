@@ -1,6 +1,6 @@
 """Phosphatidylinositols and inositol phosphate esters (ChEBI C3, 2026-11-19).
 
- "Phosphatidylinositols" (the Blue Book) names them substitutively, the inositol as a
+"Phosphatidylinositols" (the Blue Book) names them substitutively, the inositol as a
 '2,3,4,5,6-pentahydroxycyclohexyl' group inside the phosphoryloxy prefix of the glycerol diester:
 '(2R)-3-[(hydroxy{[(1s,2R,3R,4s,5S,6S)-2,3,4,5,6-pentahydroxycyclohexyl]oxy}phosphoryl)oxy]propane-1,2-diyl
 dihexadecanoate'. OPSIN 2.9.0 cannot assign the CIP stereo of the inositol ring, so the name reads back through the
@@ -31,9 +31,9 @@ def test_inositol_phosphate_esters_are_named(smiles, name):
 
 
 def test_a_phosphatidylinositol_keeps_its_name_below_the_pin_label():
-    """: the diacyl phosphatidylinositol, both acyl groups the same. Changed asserted value (ABE 2026-11-27; user:
-    decide by the Blue Book): its free P-OH is senior to the carboxylic esters,:18162, acids 7 above esters
-    9), and (:50943) gives no PIN for the name, so it is kept at best-effort with no PIN label
+    """the diacyl phosphatidylinositol, both acyl groups the same. Changed asserted value (ABE 2026-11-27; user:
+    decide by the Blue Book): its free P-OH is senior to the carboxylic esters (acids 7 above esters
+    9), and gives no PIN for the name, so it is kept at best-effort with no PIN label
     (validation/spelling/checks_acid_beside_ester.py, read on the lipid route); the PIN tier declines it."""
     smiles = "CCCCCCCCCCCCCCCC(=O)OC[C@H](COP(=O)(O)" + _INOSITYL[0] + _INOSITYL[1:] + ")OC(=O)CCCCCCCCCCCCCCC"
     name = ("(2R)-3-[(hydroxy{[(1S,2R,3R,4S,5S,6R)-2,3,4,5,6-pentahydroxycyclohexyl]oxy}phosphoryl)oxy]propane-1,2-diyl "
@@ -75,14 +75,14 @@ def test_a_word_block_is_not_read_in_another_word(name, smiles):
 
 
 def test_a_retained_inositol_name_has_no_group_form():
-    """'myo-inositol' names a hexol; no parser reads 'myo-inosityl' gives no group form)."""
+    """'myo-inositol' names a hexol; no parser reads 'myo-inosityl' (gives no group form)."""
     from orthonym.decomposition.fragment_assembly import _alcohol_to_alkyl
     assert _alcohol_to_alkyl("myo-inositol") == "myo-inositol"
     assert _alcohol_to_alkyl("ethanol") == "ethyl"
 
 
 def test_the_anion_of_a_phosphatidylinositol_is_named_on_its_phosphate():
-    """ ranks anions (class 4) above esters (class 9): the phosphate anion is the principal group, not an
+    """ranks anions (class 4) above esters (class 9): the phosphate anion is the principal group, not an
     'oxido' prefix on the glycerol diester. The substituent namer cites the glycerol centre without its locant here
     ('(R)-2,3-bis(...)propyl', a documented limit of assembly/substituent_naming._add_substituent_stereo_text), so the
     name ships below the PIN and the PIN tier declines."""

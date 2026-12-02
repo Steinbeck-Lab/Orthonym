@@ -4,7 +4,7 @@
 one ('N-(1-phenylethyl)') was left out, so the name described a molecule with that centre undefined. The OPSIN
 validity gate withdraws such a name, and the molecule abstained at every tier (a secondary amine with a chiral
 N-substituent) and, named through its neutral form with the gate off, as an anion or a salt. The descriptor is
-cited with the substituent, the Blue Book: stereodescriptors of a substituent group are cited with
+cited with the substituent (the Blue Book: stereodescriptors of a substituent group are cited with
 it; ``_add_substituent_stereo`` as for every other substituent). The locant of a centre in a substituent name that
 carries locants is not derived ('[(R)-1-phenylethyl]' is the round-trip-verified form below the PIN,
 substituent_naming._add_substituent_stereo_text), so the default tier still declines these. The suite runs with
@@ -36,7 +36,7 @@ def test_anion_with_a_chiral_n_substituent():
     assert res["name"] and name_is_rt_exact(res["name"], smiles), res
 
 
-# (the Blue Book): "descriptors... are placed at the front of the complete name when related to the
+# (the Blue Book): "descriptors ... are placed at the front of the complete name when related to the
 # parent structure": the descriptor of a diamine parent stands before the prefixes, not after them.
 @pytest.mark.parametrize("smiles,expected", [
     ("CN(C)C[C@@H](NC(C)C)c1ccccc1", "(2S)-N1,N1-dimethyl-2-phenyl-N2-(propan-2-yl)ethane-1,2-diamine"),

@@ -192,7 +192,7 @@ class TestCationSubstituentPrefix:
                 if nb.GetIdx() not in visited:
                     stack.append(nb.GetIdx())
         result = name_substituent_fragment(mol, frag, o_idx, parent_c)
-        # the '-aminiumyl' PIN spelling,:42473), read through its twin '2-(trimethylazaniumyl)ethoxybenzene'
+        # the '-aminiumyl' PIN spelling, read through its twin '2-(trimethylazaniumyl)ethoxybenzene'
         assert result == "2-(N,N-dimethylmethanaminiumyl)ethoxy", result
 
     def test_out_of_scope_remote_charge_still_fails_closed(self):

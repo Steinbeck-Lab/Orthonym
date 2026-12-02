@@ -1,13 +1,13 @@
 """A ring cation nitrogen with an exocyclic anionic nitrogen (the N-imide ylides): the anion is the parent.
 
- "Anionic and cationic centers on different parent structures" (the Blue Book): zwitterions "may be
+"Anionic and cationic centers on different parent structures" (the Blue Book): zwitterions "may be
 named by prefixing the name of the cationic center or the parts of the structure containing the cationic centers
-to the name of the anionic parent structure". "CATIONIC PREFIX NAMES" (:42290), method (1) "leads to
+to the name of the anionic parent structure". "CATIONIC PREFIX NAMES", method (1) "leads to
 preferred IUPAC names": "all prefix names are formed by adding the suffixes 'yl', 'ylidene', etc. to the cation
-name", 'pyridin-1-ium-1-yl (preferred prefix)'. "'Ylides'" (:42499): an anionic site attached directly
+name", 'pyridin-1-ium-1-yl (preferred prefix)'. "'Ylides'": an anionic site attached directly
 to a heteroatom X+ is named "(1) as zwitterionic compounds", '2-(trimethylphosphaniumyl)propan-2-ide (PIN)'
-(:42526). The anionic nitrogen is the azanide "Anionic centers on other characteristic groups",
-'acetylazanide (PIN)',:41079) and the cited group goes beside the ring cation,:7272). The Blue
+. The anionic nitrogen is the azanide ("Anionic centers on other characteristic groups",
+'acetylazanide (PIN)') and the cited group goes beside the ring cation. The Blue
 Book has no example of a ring N-imide, so the labels are below the PIN.
 
 Every name is read back by a FRESH OPSIN call to the canonical SMILES of the input, charges included: the full
@@ -33,7 +33,7 @@ ROWS = [
      "[3,4-dibutyl-2,5-bis(3,4,5-tripropylphenyl)-1H-pyrrol-1-ium-1-ylidene]azanide"),
     ("C1CC[N+](C1)=[N-]", "(pyrrolidin-1-ium-1-ylidene)azanide"),
     ("C1CCC[N+](C1)=[N-]", "(piperidin-1-ium-1-ylidene)azanide"),
-    # -N(-)-R: the ring cation as the '-yl' prefix, the group beside it (alphabetical order,
+    # -N(-)-R: the ring cation as the '-yl' prefix, the group beside it (alphabetical order)
     ("C1=CC=[N+](C=C1)[NH-]", "(pyridin-1-ium-1-yl)azanide"),
     ("CC1=C[N+](=CC=C1)[NH-]", "(3-methylpyridin-1-ium-1-yl)azanide"),
     ("C1(=CC=CC=C1)[N-][N+]1=CC=CC=C1", "phenyl(pyridin-1-ium-1-yl)azanide"),
@@ -46,7 +46,7 @@ ROWS = [
     # The two shapes that this builder declined before lane ION2 (a ring with an exocyclic double bond, an azole whose
     # other nitrogen carries a group). method (1), the Blue Book: "all prefix names are formed by adding
     # the suffixes 'yl', 'ylidene', etc. to the cation name", the cation name being the parent hydride and a hydron
-    #,:41366), here '3H-pyrrol-1-ium' and '1-methyl-1H-imidazol-3-ium'; the source gives no ring N-imide
+    #, here '3H-pyrrol-1-ium' and '1-methyl-1H-imidazol-3-ium'; the source gives no ring N-imide
     # example. Independent check: the fresh OPSIN read below (2.9.0 and the dev pin both read these names) puts the
     # charges on the atoms of the input. Mutation: ``test_the_fused_cation_fallback_is_what_names_them``.
     ("CCCCC=C1C(CCCC)=C(c2ccccc2)[N+]([NH-])=C1c1ccccc1",
@@ -109,7 +109,7 @@ def test_the_fused_cation_fallback_is_what_names_them(monkeypatch, smiles):
 
 
 def test_the_hydrazine_zwitterion_keeps_its_pin():
-    """ "Amine imides" (:43023) method (1): the acyclic amine imide, based on hydrazine."""
+    """ "Amine imides" method (1): the acyclic amine imide, based on hydrazine."""
     from orthonym import Orthonym
     jar_or_skip()
     res = Orthonym(style="pin").name_tiered("C[N-][N+](C)(C)C")

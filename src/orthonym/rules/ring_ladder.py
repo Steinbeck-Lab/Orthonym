@@ -5,10 +5,10 @@ namers in turn (catalogued parent, fusion carbocycle, ortho-fused bicycle, bridg
 declines, the ladder goes on here instead of ending in ``ring_system_unnameable``:
 
 1. Fusion names are not allowed for a PIN when fewer than two rings have five or more members.
-    "Five-membered ring requirement" (the Blue Book): "Fusion nomenclature gives preferred
-   IUPAC names only to compounds having at least two rings of at least five or more members.... When
+   "Five-membered ring requirement" (the Blue Book): "Fusion nomenclature gives preferred
+   IUPAC names only to compounds having at least two rings of at least five or more members. ... When
    fusion names are not allowed, unsaturated von Baeyer ring system names are preferred IUPAC names (see
-   ." The book's rows: 'bicyclo[4.2.0]octa-1,3,5,7-tetraene (PIN)' for cyclobutabenzene,
+   )." The book's rows: 'bicyclo[4.2.0]octa-1,3,5,7-tetraene (PIN)' for cyclobutabenzene,
    'bicyclo[4.1.0]hepta-1,3,5-triene (PIN)' for 1H-cyclopropabenzene. Such a skeleton (an epoxide pair on
    a macrocycle, two cyclopropane or cyclobutane rings on a six-membered ring) is named by the von Baeyer
    namer (``polycyclic.name_polycyclic_complete``), which the 'ortho-fused' route never reached.
@@ -21,7 +21,7 @@ from rdkit import Chem
 
 def fusion_name_not_allowed(mol) -> bool:
     """True when the largest ring system of ``mol`` is an ortho- or ortho- and peri-fused system with fewer
-    than two rings of five or more members: its PIN is a von Baeyer name). Only the largest ring
+    than two rings of five or more members (its PIN is a von Baeyer name). Only the largest ring
     system is read; in a molecule with two polycyclic systems the other one is not tested here."""
     from .bridged_fused_pin import selection
     system = selection.ring_system(mol)

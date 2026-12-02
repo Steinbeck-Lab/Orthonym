@@ -1,5 +1,5 @@
 """R2(c): the DFS must enumerate the SAME paths in the SAME order from a precomputed
-adjacency list as from live RDKit GetNeighbors calls (path order decides ties in
+adjacency list as from live RDKit GetNeighbors() calls (path order decides ties in
 _best_disjoint_pair), and the expansion cap must fire at the same expansion."""
 import pytest
 from rdkit import Chem

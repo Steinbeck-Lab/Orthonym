@@ -5,7 +5,7 @@ These deep NP cages emit a whole-molecule oxa-von-Baeyer ``complex_ring`` candid
 skeleton numbering is correct (audit 0 diff edges vs OPSIN) but whose name string does not
 OPSIN-parse, so the engine abstains (0-wrong). F2 is the dominant blocker: a ring double
 bond spanning a bridge (its two locants are non-consecutive) must be cited with the
-(1) compound locant ``15(36)``; the current path emits a bare ``15`` which OPSIN
+compound locant ``15(36)``; the current path emits a bare ``15`` which OPSIN
 reads as the 15=16 bond, and 16 is a carbonyl → cumulated ketene → ``C valency: 5``.
 
 Building the whole-cage candidate for a 53-atom cage takes ~90 s with the macrocycle-hang
@@ -87,7 +87,7 @@ def _capture(site, smiles):
 @pytest.mark.unit
 @pytest.mark.slow
 def test_f2_ring_double_bond_uses_compound_locant():
-    """ F2 (1)): the built whole-cage parent name cites a ring double bond
+    """ F2: the built whole-cage parent name cites a ring double bond
     whose end-locants are NOT consecutive as ``lo(hi)``, not a bare ``lo``. The bare form
     makes OPSIN read the wrong bond and raise ``C valency: 5``.
 
@@ -104,7 +104,7 @@ def test_f2_ring_double_bond_uses_compound_locant():
 @pytest.mark.unit
 @pytest.mark.slow
 def test_f1_compound_substituent_prefix_is_enclosed():
-    """ F1 /: a COMPOUND substituent prefix on the whole-cage
+    """ F1 (/): a COMPOUND substituent prefix on the whole-cage
     candidate (e.g. the ylidene ``3-methoxy-3-oxopropan-2-ylidene``) is cited in
     enclosing marks — ``20-(3-methoxy-3-oxopropan-2-ylidene)`` — not bare. The bare form
     leaves OPSIN unable to assign the substituent's internal locants.
@@ -124,7 +124,7 @@ def test_f1_compound_substituent_prefix_is_enclosed():
 
 @pytest.mark.unit
 def test_f3b_hydroperoxy_token_is_parseable():
-    """v41 F3b (P-21.2.2 / P-29.3.3): a hydroperoxy substituent ``-OOH`` (parent
+    """ F3b (/): a hydroperoxy substituent ``-OOH`` (parent
     ``dioxidane``) names as the OPSIN-parseable ``dioxidanyl``, not the malformed
     ``dioxidyl`` (which drops the ``-an-`` of the heteroatom mononuclear-hydride stem).
     Fast — no cage naming."""
@@ -134,9 +134,9 @@ def test_f3b_hydroperoxy_token_is_parseable():
     # direct: the hydride family keeps its 'an' stem
     assert parent_to_prefix("dioxidane", 2, attach_locant=None) == "dioxidanyl"
     assert parent_to_prefix("oxidane", 1, attach_locant=None) == "oxidanyl"
-    # end to end: -OOH on a ring -> the prefix 'hydroperoxy' Hydroperoxides, the Blue Book: "The
+    # end to end: -OOH on a ring -> the prefix 'hydroperoxy' (Hydroperoxides, the Blue Book: "The
     # prefix 'hydroperoxy' is formed by concatenation to describe the group -OOH as a substituent"; the book's PINs
-    # cite it, '2-hydroperoxyethan-1-ol (PIN)',:28013; 2026-11-01, was the hydride prefix 'dioxidanyl'), parseable
+    # cite it, '2-hydroperoxyethan-1-ol (PIN)'; 2026-11-01, was the hydride prefix 'dioxidanyl'), parseable
     m = Chem.MolFromSmiles("OOC1CCCCC1")
     ring = set()
     for r in m.GetRingInfo().AtomRings():

@@ -1,19 +1,19 @@
 """Hydroximic acids: the N-hydroxy derivatives of the imidic acids.
 
- "Substitutive nomenclature, suffix mode" (the Blue Book,:30096): "Acids in which the
+"Substitutive nomenclature, suffix mode" (the Blue Book): "Acids in which the
 carbonyl oxygen atom of a carboxylic acid group has been replaced by =N-OH are named as *N*-hydroxy
 derivatives of imidic acids named as described in. This method is used to generate preferred
-IUPAC names." ('N-hydroxyethanimidic acid (PIN)',:30106; 'N-hydroxybenzenecarboximidic acid (PIN)',:30108.)
-The acid chalcogen may be S, Se or Te, (:30208): 'N-hydroxycyclohexanecarboximidoselenoic acid
-(PIN)' (:30273), so the suffix is that of the imidic, imidothioic, imidoselenoic or imidotelluroic acid of
+IUPAC names." ('N-hydroxyethanimidic acid (PIN)'; 'N-hydroxybenzenecarboximidic acid (PIN)',.)
+The acid chalcogen may be S, Se or Te,: 'N-hydroxycyclohexanecarboximidoselenoic acid
+(PIN)', so the suffix is that of the imidic, imidothioic, imidoselenoic or imidotelluroic acid of
 the same chalcogen (:func:`suffix_group`) and the N-hydroxy is a PREFIX, cited with the others in one
-alphanumerical series 'ALPHANUMERICAL ORDER',:3436,:3440; 'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)',:32879, puts the
-italic N and the numbers in one list). Its italic locant is essential "Citation of locants",
-:2869), so no licence withholds a locant beside it (``n_substituted_acids.n_italic_locant_cited``), and a
-'hydroxy' the parent also carries is one multiplied prefix with it (b),:7067): 'N,2-dihydroxy-
+alphanumerical series ('ALPHANUMERICAL ORDER'; 'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)', puts the
+italic N and the numbers in one list). Its italic locant is essential ("Citation of locants",
+), so no licence withholds a locant beside it (``n_substituted_acids.n_italic_locant_cited``), and a
+'hydroxy' the parent also carries is one multiplied prefix with it: 'N,2-dihydroxy-
 propanimidic acid'. The group demoted by a senior one is the compound prefix 'C,N-dihydroxycarbonimidoyl'
-on a ring (1),:30131; '4-(C,N-dihydroxycarbonimidoyl)benzoic acid (PIN)',:30138) and
-'hydroxy' with 'hydroxyimino' at the end of a chain (:30132).
+on a ring ('4-(C,N-dihydroxycarbonimidoyl)benzoic acid (PIN)') and
+'hydroxy' with 'hydroxyimino' at the end of a chain.
 
 The group used to be built by one handler that put 'N-hydroxy' in front of the finished name of the imidic
 acid, which is right only when that name has no prefix of its own: a substituted acyl group got
@@ -21,8 +21,8 @@ acid, which is right only when that name has no prefix of its own: a substituted
 fragment assembly of ``general_acyclic`` and ``polyfunctional`` for a chain or a saturated ring, the benzene
 namer for a benzene ring. This module holds what those producers share. Not built, and left to the
 producers that name every structure: two hydroximic groups on one parent (their N locants carry the
-parent's numbers, 'N1,N4-dihydroxybutanediimidic acid',:30112), a ring that is neither benzene nor a
-saturated carbocycle ('N2-hydroxy-1H-pyrrole-2-carboximidic acid (PIN)',:30121 numbers the N with its ring
+parent's numbers, 'N1,N4-dihydroxybutanediimidic acid'), a ring that is neither benzene nor a
+saturated carbocycle ('N2-hydroxy-1H-pyrrole-2-carboximidic acid (PIN)', numbers the N with its ring
 position), and the S, Se and Te analogues demoted on a ring (the book gives them no prefix).
 
 The standard InChIKey does not see the configuration of the C=N of -C(=N-OH)-XH (its mobile hydrogen):
@@ -51,11 +51,11 @@ def junior_to(principal_group: Optional[str], mol, match) -> bool:
     """True when the hydroximic acid ``match`` is junior to ``principal_group``: the principal group is
     strictly senior to the imidic acid it is the N-hydroxy derivative of.
 
-     (the Blue Book): the prefixes are used "When another group is present that has
+    (the Blue Book): the prefixes are used "When another group is present that has
     seniority for citation as principal group". A plain imidic acid has none over an N-hydroxy imidic acid
-    (both are imidic-acid suffixes:,:18875, "the maximum number of substituents corresponding
+    (both are imidic-acid suffixes:, "the maximum number of substituents corresponding
     to the principal characteristic group", 'N1,N'4-dihydroxybenzene-1,4-dicarboximidic acid (PIN)',
-    :30125), and a hydrazonic acid or an imidothioic acid is junior to it (class 7a,:18172)."""
+    ), and a hydrazonic acid or an imidothioic acid is junior to it (class 7a)."""
     from .seniority import seniority_index
     try:
         return seniority_index(principal_group) < seniority_index("hydroximic_acid", mol, [match])
@@ -84,9 +84,9 @@ def with_n_group_fragments(features: Any, fragments: list) -> Optional[list]:
     the name cannot be built.
 
     A descriptor that relates to the parent structure is "placed at the front of the complete name", "preceded by
-    a numerical or letter locant... when such locants are present", the Blue Book). The carbon of
+    a numerical or letter locant ... when such locants are present" (the Blue Book). The carbon of
     the suffix of 'cyclohexanecarboximidic acid' is not an atom of the ring and has none, so the descriptor is
-    bare, as for the one-carbon parent of '(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)' (:47666):
+    bare, as for the one-carbon parent of '(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)':
     '(E)-N-hydroxycyclohexanecarboximidic acid'. (A chain parent numbers the carbon: ``_generate_stereodescriptors``
     cites '(1E)-'.) Another descriptor at the front would need one block with a bare member, which the book does
     not print: the name is not built. Unchanged for every other group."""
@@ -109,7 +109,7 @@ def with_n_group_fragments(features: Any, fragments: list) -> Optional[list]:
 
 def ring_stereodescriptors(features: Any, descriptors: list) -> Optional[list]:
     """``descriptors`` (``(locant, label)`` of the parent's stereogenic units) with the bare descriptor of the C=N of
-    a principal hydroximic acid on a ring parent (see:func:`with_n_group_fragments`), or None where another
+    a principal hydroximic acid on a ring parent (see :func:`with_n_group_fragments`), or None where another
     descriptor stands at the front too. Unchanged for every other group."""
     matches = features.principal_group_atoms or []
     if features.principal_group not in CN_GROUPS or len(matches) != 1:
@@ -124,11 +124,11 @@ def ring_stereodescriptors(features: Any, descriptors: list) -> Optional[list]:
 # A ring-attached group demoted by a senior one (polyfunctional ring parents)
 # ---------------------------------------------------------------------------------------------------------
 
-#: (1) (the Blue Book) and (1) (:30131): the compound prefix of the group
-#: bonded to a ring ('2-(C-hydroxycarbonimidoyl)cyclopentane-1-carboxylic acid (PIN)',:30029;
-#: '2-(C,N-dihydroxycarbonimidoyl)cyclopentane-1-carboxylic acid (PIN)',:30134)
+#: (the Blue Book) and: the compound prefix of the group
+#: bonded to a ring ('2-(C-hydroxycarbonimidoyl)cyclopentane-1-carboxylic acid (PIN)';
+#: '2-(C,N-dihydroxycarbonimidoyl)cyclopentane-1-carboxylic acid (PIN)')
 # Substituted substituent prefixes ('hydroxy' on 'carbonimidoyl'), so the multiplicative forms 'bis', 'tris'
-# "General methodology" (c),:7035;,:2826): '3,5-bis(C-hydroxycarbonimidoyl)benzoic acid'.
+# ("General methodology" (c),): '3,5-bis(C-hydroxycarbonimidoyl)benzoic acid'.
 # Each is built with its writer's record (``assembly.prefix_derivation``), which ``is_substituted_substituent``
 # reads, and descriptor-bearing forms are built the same way.
 def _compound_prefix(text: str) -> str:
@@ -144,15 +144,15 @@ def ring_acyl_prefixes(features, fg_name: str, matches, ring_set, atom_to_locant
                        principal_group: Optional[str]):
     """The formatted ring prefixes of the imidic or hydroximic acids ``matches`` bonded to a ring, or None where
     one of them cannot be cited (its carbon is a ring atom, it has no single ring neighbour, or it has no
-    compound prefix::func:`ring_prefix_ok`).
+    compound prefix: :func:`ring_prefix_ok`).
 
-    The compound prefix of the group bonded to the ring, 'C-hydroxycarbonimidoyl' (1), the Blue Book)
-    or 'C,N-dihydroxycarbonimidoyl' (1),:30131). A descriptor of the C=N of the hydroximic acid
-    relates to the substituent group, so it "is cited at the front of the corresponding prefix",:44639),
+    The compound prefix of the group bonded to the ring, 'C-hydroxycarbonimidoyl' (the Blue Book)
+    or 'C,N-dihydroxycarbonimidoyl'. A descriptor of the C=N of the hydroximic acid
+    relates to the substituent group, so it "is cited at the front of the corresponding prefix",
     within its enclosing marks, and without a locant, for the carbon of the acyl group has none ('1-[(Z)-ethylidene]-
-    3-[(E)-ethylidene]cyclopentane',:48292; '(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)',:47666):
+    3-[(E)-ethylidene]cyclopentane'; '(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)'):
     '4-[(E)-C,N-dihydroxycarbonimidoyl]benzoic acid'. Groups of one configuration are one multiplied prefix,
-    'bis[(E)-C,N-dihydroxycarbonimidoyl]' (c),:7035); groups of two are two prefixes."""
+    'bis[(E)-C,N-dihydroxycarbonimidoyl]'; groups of two are two prefixes."""
     from .polyfunctional import format_fg_prefix
     mol = features.mol
     labels = cn_labels(mol) if fg_name == "hydroximic_acid" else {}
@@ -174,7 +174,7 @@ def ring_acyl_prefixes(features, fg_name: str, matches, ring_set, atom_to_locant
 def ring_prefix_ok(fg_name: str, mol, match, principal_group: Optional[str]) -> bool:
     """False for a group that has no compound prefix on a ring: a hydroximic acid that is not junior to the
     principal group (:func:`junior_to`: two imidic acids of one rank are a dicarboximidic acid with an
-    N-hydroxy,:30125, not built) or whose acid chalcogen is not O (the book gives the S, Se and Te
+    N-hydroxy, not built) or whose acid chalcogen is not O (the book gives the S, Se and Te
     analogues none)."""
     return (fg_name != "hydroximic_acid"
             or (len(match) >= 4 and mol.GetAtomWithIdx(match[3]).GetSymbol() == "O"
@@ -185,16 +185,16 @@ def chain_end_prefixes(mol, matches, chain_set, atom_to_locant, principal_group:
     """The prefixes of the hydroximic acids ``matches`` demoted at the end of a chain: ``(prefixes, atoms)``;
     None where the group is not at a chain end (the caller goes on as before).
 
-     (2) (the Blue Book): "the combination of the prefixes 'hydroxy' and 'hydroxyimino'
+    (the Blue Book): "the combination of the prefixes 'hydroxy' and 'hydroxyimino'
     at the end of a carbon chain is used in preferred IUPAC names rather than the prefix
-    'dihydroxycarbonimidoyl'" ('5-hydroxy-5-(hydroxyimino)pentanoic acid (PIN)',:30140); the S, Se and Te
-    analogues give 'sulfanyl' and so on for the 'hydroxy',:30208). 'hydroxyimino' is a compound
+    'dihydroxycarbonimidoyl'" ('5-hydroxy-5-(hydroxyimino)pentanoic acid (PIN)'); the S, Se and Te
+    analogues give 'sulfanyl' and so on for the 'hydroxy'. 'hydroxyimino' is a compound
     prefix, parenthesised. A match is (C, imino N, O on N, acid X).
 
     The prefixes are the PIN's only under a principal group that is strictly senior (:func:`junior_to`). Under an
     acid of the group's own rank the name ('4-hydroxy-4-(hydroxyimino)butanimidic acid') still describes the
     structure (a read-back holds) but is not the PIN, which is the dicarboximidic acid with an N-hydroxy
-    (:30125, not built): it is recorded as a non-PIN part (``record_non_pin_label``), so the default tier
+    (not built): it is recorded as a non-PIN part (``record_non_pin_label``), so the default tier
     declines it and the best-effort tier ships it below the PIN, never deletes it."""
     from .polyfunctional import _acid_chalcogen_prefix, format_fg_prefix
     units = {}
@@ -231,7 +231,7 @@ _CHALCOGEN_ACIDS = ("carboximidic acid", "carboximidothioic acid", "carboximidos
 #: The N-substituted imidic acids (``n_substituted_acids``) are the same classes with a carbon group on the N in
 #: place of the OH: 'N-substituted' stands for the group in the suffix name, the name of the group is the
 #: record's ``n_substituents``. They have no prefix on the ring (the book prints none for a carbon group on the N,
-#: (1),:30020), so they are claimed only as the principal group (:func:`claims_benzene_group`).
+#:), so they are claimed only as the principal group (:func:`claims_benzene_group`).
 BENZENE_SUFFIX_NAMES = {
     f"{descriptor}N-{kind}{imidic}": imidic
     for kind in ("hydroxy", "substituted ") for imidic in _CHALCOGEN_ACIDS for descriptor in ("", "(E)-", "(Z)-")
@@ -255,8 +255,8 @@ ACID_SUFFIX_SMARTS = {key: Chem.MolFromSmarts(smarts) for key, _, smarts in _BEN
 _SUFFIX_OF_KEY = {key: name for key, name, _ in _BENZENE_ROWS}
 _N_SUBSTITUTED_KEYS = frozenset(key for key, _, _ in _N_SUBSTITUTED_BENZENE_ROWS)
 IMIDIC_DEMOTED_PREFIX = _RING_ACYL_PREFIX["imidic_acid"]
-#: (1) (:30138); the S, Se and Te analogues have no prefix and are claimed only as the suffix. The prefix
-#: of a configured group carries its descriptor at its front,:44639; ``ring_acyl_prefixes``).
+#:; the S, Se and Te analogues have no prefix and are claimed only as the suffix. The prefix
+#: of a configured group carries its descriptor at its front (``ring_acyl_prefixes``).
 DEMOTED_PREFIX = {f"{d}N-hydroxycarboximidic acid": _compound_prefix(f"{d}C,N-dihydroxycarbonimidoyl")
                   for d in ("", "(E)-", "(Z)-")}
 
@@ -304,18 +304,18 @@ def name_imidic_on_benzene(chosen_suffix: str, suffix_groups: Dict[str, List[int
 
     Suite fix j6 (TRIAGE g8 C23): (the Blue Book) 'benzenecarboximidic acid (PIN)' (bare,
     no locant); with other substituents the PIN cites '-1-' on the group: '2-(propanimidoylselanyl)benzene-1-
-    carboximidic acid (PIN)' (:32013).
+    carboximidic acid (PIN)'.
 
-    A hydroximic acid is the N-hydroxy derivative,:30096): 'N-hydroxybenzenecarboximidic acid
-    (PIN)' (:30108), and with other ring prefixes the suffix keeps its locant, 'N-hydroxy-4-methylbenzene-1-
-    carboximidic acid', as '4-methylbenzene-1-carboximidic acid' does,:2869). Position 1 is the carbon
-    of the group. The N-hydroxy and a ring 'hydroxy' are ONE multiplied prefix, (b) ('N,2-dihydroxy-
-    benzene-1-carboximidic acid'), and the whole set is alphanumerically ordered,:3440), as
+    A hydroximic acid is the N-hydroxy derivative: 'N-hydroxybenzenecarboximidic acid
+    (PIN)', and with other ring prefixes the suffix keeps its locant, 'N-hydroxy-4-methylbenzene-1-
+    carboximidic acid', as '4-methylbenzene-1-carboximidic acid' does. Position 1 is the carbon
+    of the group. The N-hydroxy and a ring 'hydroxy' are ONE multiplied prefix, ('N,2-dihydroxy-
+    benzene-1-carboximidic acid'), and the whole set is alphanumerically ordered, as
     ``_name_substituted_benzamide`` does for the italic N of an amide. The configuration of its C=N is the
     descriptor at the front of the name ('(E)-N-hydroxybenzenecarboximidic acid'; ``with_n_group_fragments``),
     in the one block with no other: ring ``stereo_descriptors`` (none, or not established) are not built beside it.
     One group only: two would need the N locants to carry the ring numbers of their groups ('N1,N4-dihydroxy-
-    benzene-1,4-dicarboximidic acid',:30125), and so would a plain imidic acid or a hydroximic acid of another
+    benzene-1,4-dicarboximidic acid'), and so would a plain imidic acid or a hydroximic acid of another
     configuration beside it (one rank: a dicarboximidic acid with an N-hydroxy on one of its N, not an imidic acid
     with a 'C,N-dihydroxycarbonimidoyl' prefix). Every other group on the ring must be one the name cites as a
     prefix."""
@@ -357,7 +357,7 @@ def name_imidic_on_benzene(chosen_suffix: str, suffix_groups: Dict[str, List[int
 # ---------------------------------------------------------------------------------------------------------
 
 #: C(=N-OH)(XH) and C(=N-R)(XH), R a carbon: the groups whose C=N has a mobile hydrogen (the group is a tautomer of
-#: the amide, thioamide... of the same atoms, so the key is one for both, and for both configurations)
+#: the amide, thioamide ... of the same atoms, so the key is one for both, and for both configurations)
 _CN_GROUP = Chem.MolFromSmarts(
     "[CX3](=[NX2;!R;$([NX2][#6,$([OX2H1,SX2H1,SeX2H1,TeX2H1])])])[#8,#16,#34,#52;X2H1]")
 
@@ -389,9 +389,9 @@ def cn_configuration_verdict(input_smiles: Optional[str], opsin_smiles: Optional
     the same for both configurations ('C/C(O)=N/O' and 'C/C(O)=N\\O' share an InChIKey) and
     no gate that compares keys sees a descriptor that is flipped, or one that is missing. The configurations are
     compared group by group, both ways: a name that states one the input does not carry, one that is not the
-    input's, or none where the input configures one,:44718: "In preferred IUPAC names, all stereogenic
+    input's, or none where the input configures one (: "In preferred IUPAC names, all stereogenic
     units must be specified, unless an omission is allowed according to ", which allows it for the double
-    bonds of three- to seven-membered alicyclic rings only,:44637). The reading, not the string of the name, says
+    bonds of three- to seven-membered alicyclic rings only). The reading, not the string of the name, says
     what the name states. Cheap: nothing is parsed unless a SMILES configures a double bond."""
     if not input_smiles or not opsin_smiles:
         return "ok"

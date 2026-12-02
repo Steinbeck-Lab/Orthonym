@@ -52,12 +52,12 @@ def name_sulfoxide(
     # When the molecule has atoms beyond that unit, the functional-class
     # walk silently dropped them ('CSCCS(=O)C' -> 'ethyl methyl sulfoxide',
     # -S-CH3 lost). Decline so the polyfunctional path names the whole
-    # structure (1-(methanesulfinyl)-2-(methylsulfanyl)ethane, BB 18284).
+    # structure (1-(methanesulfinyl)-2-(methylsulfanyl)ethane, the Blue Book).
     if not chalcogen_oxide_fc_covers_molecule(features.mol, matches[0]):
         return None
 
     # Wave2: substitutive is the PIN — '(methanesulfinyl)methane'
-    # (BB 46154), '1-(ethanesulfinyl)butane' (28094), "1,1'-sulfinyldibenzene"
+    # (the Blue Book), '1-(ethanesulfinyl)butane' (28094), "1,1'-sulfinyldibenzene"
     # (28110). Functional class stays for --trivial and as the fallback for
     # shapes the substitutive builder declines (fail-open to a valid name).
     name = None

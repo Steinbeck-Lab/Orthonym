@@ -46,11 +46,11 @@ def name_isocyanate(
         _name_isocyanate,
     )
 
-    # 'ISOCYANATES' (the Blue Book),:26001: "Preferred IUPAC names
+    # 'ISOCYANATES' (the Blue Book),: "Preferred IUPAC names
     # are generated substitutively using the prefix 'isocyanato' attached
     # directly to a parent hydride. Previously, functional class names were
     # recommended for this class." (BB VERBATIM 'isocyanatocyclohexane (PIN)
-    # cyclohexyl isocyanate':26007). The functional-class 'R isocyanate' form is
+    # cyclohexyl isocyanate'). The functional-class 'R isocyanate' form is
     # general nomenclature only, so this handler declines under PIN style for
     # EVERY attachment and the generic prefix path (NO_SENIORITY_GROUPS) emits
     # 'isocyanatoethane', 'isocyanatobenzene', '1-chloro-4-isocyanatobenzene';

@@ -1,12 +1,12 @@
 """
- a phase Step 2 -- the assembly WEAVER (internal notes).
+a phase Step 2 -- the assembly WEAVER (internal notes).
 
-Step 1  made every fragment of a multi-linkage molecule name
+Step 1 made every fragment of a multi-linkage molecule name
 successfully, but the whole molecule still abstained because the flat
 weaver (`fragment_assembly.py`'s `_assemble_by_bond_type` / the
 `_assemble_multi_*` star assemblers) can only combine fragments whose
 STANDALONE names happen to carry a matching suffix (an acid, an alcohol, an
-amine,...). A T4-rescued or seniority-demoted fragment often carries none
+amine, ...). A T4-rescued or seniority-demoted fragment often carries none
 (a ring parent with every group demoted to a prefix), so the converter
 returns ``None`` and the fragment is either silently dropped or space-joined
 -- OPSIN then sees disconnected components and rejects the name.
@@ -37,7 +37,7 @@ Scope (v1, FAILS CLOSED outside it -- never guesses, never ships a partial):
   `name_substituent` (an ordinary alkoxy substituent) or via the narrow
   charged-onium-arm builder below (Part B -- e.g. choline). Any other shape
   on a core atom (a non-oxygen substituent, a charged/anionic phosphate,
-  more than one free valence per position,...) declines the WHOLE
+  more than one free valence per position, ...) declines the WHOLE
   molecule -- never a partial name.
 
 Part B (narrow, PC-family): a cut quaternary-ammonium/onium arm reached via
@@ -398,7 +398,7 @@ def _phosphoryloxy_name(mol, core_set: Set[int], p_idx: int, near_o_idx: int) ->
         return None
     # '[(2-aminoethoxy)hydroxyphosphoryl]oxy' (the Blue Book) -- the head is
     # enclosed in front of the 'hydroxyphosphoryl' unit and the marks ESCALATE
-    # past any inside it,:7446): '[2-(methylamino)ethoxy]', never
+    # past any inside it: '[2-(methylamino)ethoxy]', never
     # '(2-(methylamino)ethoxy)' (TRIAGE row 65).
     from ..assembly.naming_utils import _is_fully_enclosed, apply_enclosing_marks
     head = head_name if _is_fully_enclosed(head_name) else apply_enclosing_marks(head_name, -1)
@@ -455,11 +455,11 @@ def _classify_attachment(mol, core_atom: int, core_set: Set[int], first_o,
 # ---------------------------------------------------------------------------
 
 def _isotope_cip_key(mol, pos: Dict[int, int], prefix_on: Dict[int, List[str]]) -> tuple:
-    """ (i) then (j) (the Blue Book,:3346, under '### **** NUMBERING') for one numbering
+    """then (j) (the Blue Book, under '### NUMBERING') for one numbering
     ``pos`` of the core: the lowest locants to the isotopically modified atoms, then the CIP
     stereodescriptors of the core and those cited inside its prefixes, together, at their locants. (g)
-    leaves the descriptors out,:3446), so two prefixes that differ only in R and S tie there, and
-    "isotopic modifications have seniority for low locants over stereodescriptors described in (j)" (:3346)."""
+    leaves the descriptors out, so two prefixes that differ only in R and S tie there, and
+    "isotopic modifications have seniority for low locants over stereodescriptors described in (j)"."""
     from ..assembly.locant_omission import isotope_locant_key
     from ..assembly.naming_utils import numbering_cip_key
     parent: list = []
@@ -480,7 +480,7 @@ def _number_parent(parent: List[int], suffix_carbons: Set[int],
         pos = {a: i + 1 for i, a in enumerate(order)}
         suf = sorted(pos[a] for a in suffix_carbons)
         pre = sorted(pos[a] for a in prefix_on)
-        # (g) (the Blue Book): then "lowest locants for the
+        # (the Blue Book): then "lowest locants for the
         # substituent cited first as a prefix in the name" (and so on down the
         # citation order) -- without it a tie kept the input's chain direction.
         alpha = sorted((alpha_sort_key(t), pos[a])
@@ -498,14 +498,14 @@ def _prefix_string(groups: Dict[str, List[int]]) -> Optional[str]:
     multiplier."""
     parts: List[str] = []
     from ..assembly.naming_utils import _is_fully_enclosed, apply_enclosing_marks
-    # R before S whatever the locants: (the Blue Book), (:45465)
+    # R before S whatever the locants: (the Blue Book)
     for tok in sorted(groups, key=alpha_sort_key_rs):
         locs = sorted(groups[tok])
         compound = tok[:1] in '([{'
         # A composed prefix whose marks do not cover it whole ('[(...)
         # hydroxyphosphoryl]oxy') is enclosed as one unit when cited, the marks
-        # escalated past those inside /, the Blue Book):
-        # '3-{[(2-aminoethoxy)hydroxyphosphoryl]oxy}' (:55180), never the bare
+        # escalated past those inside (/ the Blue Book):
+        # '3-{[(2-aminoethoxy)hydroxyphosphoryl]oxy}', never the bare
         # '3-[(...)hydroxyphosphoryl]oxy-2-...'.
         if compound and not _is_fully_enclosed(tok):
             tok_cited = apply_enclosing_marks(tok, -1)
@@ -545,7 +545,7 @@ def _assemble(mol, parent: List[int], numbering: Dict[int, int],
     else:
         suffix = ""
 
-    # (a) (the Blue Book): the parent's final 'e' is elided before a suffix
+    # (the Blue Book): the parent's final 'e' is elided before a suffix
     # beginning with a vowel -- 'propan-1-ol', but 'propane-1,2-diol' (the
     # multiplier keeps it). The weave used to write 'propane-1-ol'/'propane-2-ol'.
     base = f"{stem}an" if suffix and not ol_mult else f"{stem}ane"
@@ -574,20 +574,20 @@ def _assemble_ester_form(mol, core_order: List[int], arms: List[dict],
                          suffix_carbons: Set[int]) -> Optional[str]:
     """The name of a core with a carboxylic ester arm as that ester: '<yl> <acylate>'.
 
-     (the Blue Book) ranks esters (class 9,:18182) above alcohols (17,
-    :18190) and ethers, so a core bearing an acyloxy arm is not named on the polyol
+    (the Blue Book) ranks esters (class 9) above alcohols (17,
+    ) and ethers, so a core bearing an acyloxy arm is not named on the polyol
     ('1-{[...]oxy}-3-(acyloxy)propan-2-ol'): the ester is the principal group, cited
     as the functional class name of its alkyl group and its acid. Under
-    "Phosphatidylethanolamine" (the Blue Book, example name at:55180) the diacyl
+    "Phosphatidylethanolamine" (the Blue Book, example name at) the diacyl
     phospho lipid is
     '(2R)-3-{[(2-aminoethoxy)hydroxyphosphoryl]oxy}propane-1,2-diyl dihexadecanoate':
     the ester is the parent and the phosphoric acid diester is a prefix.
 
     The acid of the principal ester is the one with the greater number of skeletal
-    atoms, as ``name_polyfunctional_diester_free_hydroxy`` applies it); every
+    atoms (as ``name_polyfunctional_diester_free_hydroxy`` applies it); every
     other ester is an acyloxy prefix and every free hydroxyl a hydroxy prefix, all
-    cited on the 'yl' word, method (2): the Blue Book "two
-    methods are used";:31836 "names formed by using method (2) are acceptable in
+    cited on the 'yl' word (method (2): the Blue Book "two
+    methods are used"; "names formed by using method (2) are acceptable in
     general nomenclature", so a name with more than one ester is recorded below the
     PIN). The attachment atom takes the lowest locant on the 'yl' word, then
     the prefixes the lowest locants, then the first cited in alphanumerical order.
@@ -683,7 +683,7 @@ def _assemble_ester_form(mol, core_order: List[int], arms: List[dict],
     name = f"{yl_word} {acylate}"
     # The phosphoryloxy prefix is rendered head first, which is the alphanumerical
     # order of its two substituents only when the head sorts before 'hydroxy'
-    #; tests/unit/rules/test_v38_drop23_phosphodiester.py), and a name with
+    # (tests/unit/rules/test_v38_drop23_phosphodiester.py), and a name with
     # more than one ester is method (2) of. The name is valid and
     # round-trip verified, and it is recorded below the PIN, as the polyol name of
     # these arms was not.
@@ -781,14 +781,14 @@ def _build_from_core(mol, core_set: Set[int], acyl_carbons: Set[int]) -> Optiona
     if name and acyloxy_arm and not phosphoryloxy_arm:
         # An ester of the core polyol cited as an 'acyloxy' prefix on the bare
         # hydride (or beside the junior '-ol' suffix) is not the PIN.
-        # (the Blue Book) ranks esters (class 9,:18182) above alcohols
-        # (17,:18190) and ethers; (:31698) cites an ester as a
+        # (the Blue Book) ranks esters (class 9) above alcohols
+        # (17) and ethers; cites an ester as a
         # prefix only "when [...] another group is present that has priority for
         # citation as the principal group or when all ester groups cannot be
         # described by the methods prescribed for naming esters", and a polyol
-        # ester has such a method: (:31836) "Method (1) generates
+        # ester has such a method: "Method (1) generates
         # preferred IUPAC names" ('propane-1,2,3-triyl 1,2-diacetate
-        # 3-propanoate (PIN)',:31840). The name is valid and round-trip verified,
+        # 3-propanoate (PIN)'). The name is valid and round-trip verified,
         # so it still ships; the name-scoped record keeps it off pin_verified
         # (the twin, polyfunctional._record_el02_ester_prefix_name).
         # A phosphoryloxy arm (a phosphoric acid diester with its own acidic

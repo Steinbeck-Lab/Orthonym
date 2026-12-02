@@ -8,7 +8,7 @@ conservation guard first killed the leak (fail-closed); the FULL-Tier-3 build
 plus the both-ends-branched free-valence tie-break ((2-methylpentan-3-yl)benzene)
 and the benzenyl->phenyl guard.
 
- (additive coverage): sulfonimidamide -S(=O)(=NH)-NH2 is a preselected
+(additive coverage): sulfonimidamide -S(=O)(=NH)-NH2 is a preselected
 suffix (BB Table 6.1 item 20, ranked just below sulfonamide). SX4 on sulfur,
 disjoint from the carbon C=N families. (The composite-N CARBON families now
 live in test_tier3d_composite_n.py.)

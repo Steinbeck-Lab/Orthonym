@@ -1,7 +1,7 @@
-"""Spelling checks of locants and numbering,,; registered with
+"""Spelling checks of locants and numbering (registered with
 :func:`orthonym.validation.pin_spelling.register`).
 
-All read the name lexically against the numbering models of:mod:`.models`; no naming code, no
+All read the name lexically against the numbering models of :mod:`.models`; no naming code, no
 OPSIN.
 """
 from __future__ import annotations
@@ -15,15 +15,15 @@ from .units import MULT, STEM_RE, STEMS, split_simple
 
 @register('P-14.4')
 def numbering_check(mol, name):
-    """ (:3221) low locants in the order (a) heteroatoms, (b) indicated hydrogen, (c)
+    """() low locants in the order (a) heteroatoms, (b) indicated hydrogen, (c)
     principal characteristic groups and free valences, (d) added hydrogen, (e) hydro/ene/yne
     together then double bonds, (f) detachable prefixes together, (g) the prefix cited first. For a
     unit whose parent's numbering symmetries are known, the name fails when another numbering is
     lower at the first point of difference.
 
     The book ranks an element locant against a numeral both ways: italic letters are lower
-    ,:3195,:3215 "N,α,1,2 is lower than 1,2,4,6"), but the PIN
-    'N4,2-dimethylpentane-2,4-diamine' (:26371) is lowest only with numerals first. The check
+    ("N,α,1,2 is lower than 1,2,4,6"), but the PIN
+    'N4,2-dimethylpentane-2,4-diamine' is lowest only with numerals first. The check
     fails a name only when a lower numbering exists under both rankings."""
     if P10.search(name):
         return None
@@ -73,11 +73,11 @@ def _subst_count(p):
 
 @register('P-14.3.4')
 def locant_omission_check(mol, name):  # noqa: C901 -- one branch per subrule
-    """ (:2877) no terminal locants for acyclic mono- and dicarboxylic acids and their
-    derivatives; (:2891) locant '1' omitted in substituted mononuclear parents and
-    monosubstituted two-atom chains and homogeneous monocycles; (:2939) monosubstituted
-    symmetric parents; (:3007) "All locants are omitted in compounds or substituent
-    groups in which all substitutable positions are completely substituted"; (:3031)
+    """() no terminal locants for acyclic mono- and dicarboxylic acids and their
+    derivatives; locant '1' omitted in substituted mononuclear parents and
+    monosubstituted two-atom chains and homogeneous monocycles; monosubstituted
+    symmetric parents; "All locants are omitted in compounds or substituent
+    groups in which all substitutable positions are completely substituted"
     acetic acid and parents whose substitutable hydrogens share one locant."""
     if P10.search(name):
         return None
@@ -97,13 +97,13 @@ def locant_omission_check(mol, name):  # noqa: C901 -- one branch per subrule
         unsat = any(UNSAT.match(t or '') for _, t, _ in p.endings)
         homo_mono = re.fullmatch(r"cyclo(?:" + STEM_RE + r")(?:an|ane)?|benzen|benzene|ethan|ethane|methan|methane|"
                                  r"silan|silane", par)
-        # imines are left out, as in the engine's own (c) licence (no verbatim book row)
+        # imines are left out, as in the engine's own licence (no verbatim book row)
         if homo_mono and nsub == 1 and allocs == ['1'] and not unsat and not p.hydro and not p.ih \
                 and not any((t or '').endswith('imine') for _, t, _ in p.endings):
             return SpellingFailure('P-14.3.4.2', f"locant '1' cited on monosubstituted '{par}' in "
                                                  f"'{show(p.unit.text)[:60]}'")
         # with a stereodescriptor on the unit the book prints both forms: '(R)-{bis[...]amino}{...}acetic
-        # acid (PIN)' (:45731) and '(2R)-2-chloro-2-{4-[...]phenyl}acetic acid (PIN)' (:46729)
+        # acid (PIN)' and '(2R)-2-chloro-2-{4-[...]phenyl}acetic acid (PIN)'
         if re.fullmatch(r"acetic|acetate|acetyl|acetonitrile|acetaldehyde", par) and p.prefixes and \
                 any(pr.locs for pr in p.prefixes) and not p.stereo and \
                 not any(loc.startswith(('N', 'O')) for pr in p.prefixes for loc in pr.locs):
@@ -122,7 +122,7 @@ def locant_omission_check(mol, name):  # noqa: C901 -- one branch per subrule
             if not p.repl and re.fullmatch(r"(?:" + STEM_RE + r")an(?:e)?", par) and \
                     re.fullmatch(r"(?:di)?(?:oic|oate|al|nitrile|amide|oyl|oyl chloride|ohydrazide)", txt or ''):
                 n_c = STEMS[re.fullmatch(r"(" + STEM_RE + r")ane?", par).group(1)]
-                # (:2869) all or none: another ending with a locant keeps the terminal one
+                # all or none: another ending with a locant keeps the terminal one
                 others = [l2 for l2, t2, _ in p.endings if (l2, t2) != (locs, txt) and l2]
                 if set(locs) <= {'1', str(n_c)} and not others:
                     return SpellingFailure('P-14.3.4.1', f"terminal locants cited for "
@@ -146,7 +146,7 @@ _CHAIN_SUFFIX_UNLOCANTED = re.compile(
     r"(ol|thiol|selenol|peroxol|amine|imine|one|thione)$")
 
 
-#: simple prefixes multiplied by 'di', 'tri',... (b),:7067): halo, alkyl, and the
+#: simple prefixes multiplied by 'di', 'tri', ...: halo, alkyl, and the
 #: common characteristic-group prefixes
 _MULTIPLIABLE = re.compile(r"fluoro|chloro|bromo|iodo|nitro|nitroso|amino|hydroxy|oxo|imino|cyano|"
                            r"methoxy|ethoxy|propoxy|butoxy|phenoxy|phenyl|methylidene|sulfanylidene|"
@@ -159,15 +159,15 @@ def _numeric(locs):
 
 @register('P-14.3.3')
 def locant_citation_check(mol, name):
-    """ (:2869) "if any locants are essential for defining the structure of the parent
+    """() "if any locants are essential for defining the structure of the parent
     structure or of a unit of structure as defined by its appropriate enclosing marks, then all
     locants must be cited for the parent structure or that structural unit. For example, the
-    omission of the locant '1' in 2-chloroethanol... is not allowed in preferred IUPAC names, thus
+    omission of the locant '1' in 2-chloroethanol ... is not allowed in preferred IUPAC names, thus
     the name 2-chloroethan-1-ol is the PIN". A unit that cites a numeric locant for a prefix or a
     hydro prefix but writes its suffix without one, on a carbon chain (other than the mononuclear
     methane and the acids and their derivatives) or a carbocyclic monocycle; the book
     writes 'cyclohexane-1-carboxylic acid', 'benzene-1-sulfonic acid', 'ethan-1-ol' beside other
-    locants (:35009,:31174,:28156). And a multiplied simple prefix whose locants do not match its
+    locants. And a multiplied simple prefix whose locants do not match its
     multiplying prefix ('2-dichloro', '4-dimethylamino')."""
     if P10.search(name):
         return None
@@ -182,7 +182,7 @@ def locant_citation_check(mol, name):
             continue
         toks = p.unit.toks
         for i, t in enumerate(toks[1:], 1):
-            # a multiplied simple prefix ('di', 'tri'...) after a locant set of another size;
+            # a multiplied simple prefix ('di', 'tri' ...) after a locant set of another size;
             # a divalent prefix of a multiplicative name ('1,1'-oxydibenzene') has no multiplier,
             # and a prefix with an inherent multiplying syllable ('trioxidanyl') is not read
             if t.kind != 'TXT' or toks[i - 1].kind != 'LOC' or toks[i - 1].enc:

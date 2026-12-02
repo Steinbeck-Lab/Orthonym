@@ -1,15 +1,15 @@
 """Read back an adduct name with a hydrogen component that OPSIN does not read.
 
- "Names for hydrogen atoms and ions", Table 8.1 (the Blue Book) names the hydrogen cation 'hydron'
+"Names for hydrogen atoms and ions", Table 8.1 (the Blue Book) names the hydrogen cation 'hydron'
 (natural composition), 'proton' (1H), 'deuteron' (2H) and 'triton' (3H), and the anion 'hydride', 'protide',
 'deuteride' and 'tritide'. The isotopically modified dihydrogens take the nuclide descriptors of
-("nuclide descriptors", 'dichloro(2H2)methane (PIN)',:43728) on 'dihydrogen': '(2H1)dihydrogen', '(2H2)dihydrogen'
+("nuclide descriptors", 'dichloro(2H2)methane (PIN)') on 'dihydrogen': '(2H1)dihydrogen', '(2H2)dihydrogen'
 (the book gives no name of its own for them). OPSIN reads none of these words, and a dihydrogen beside a radical
 component makes it read the whole adduct as one component.
 
-A adduct name ("Organic adducts",:3765) is the names of its individual compounds joined by em dashes, with
+A adduct name ("Organic adducts") is the names of its individual compounds joined by em dashes, with
 the proportions after them. Its structure is the structure of each component, so the reader here reads each
-component on its own: a hydrogen word from:data:`HYDROGEN_WORDS`, every other component by OPSIN (the radical setting
+component on its own: a hydrogen word from :data:`HYDROGEN_WORDS`, every other component by OPSIN (the radical setting
 on, as the validity gate reads). The name ships through this reader only when it reproduces the drawn structure
 exactly, every hydrogen an atom (:func:`hydrogen_word_round_trip`): a standard InChIKey does not see a hydron (it
 goes into the protonation layer: 'acetate—hydron (1/1)' and acetic acid share one key).
@@ -154,7 +154,7 @@ def read_back_with_hydrogen_words(name: str) -> Optional[str]:
 
 
 def hydrogen_word_round_trip(name: str, smiles: Optional[str]) -> Optional[str]:
-    """:data:`HYDROGEN_WORDS_RULE` when OPSIN does not read ``name`` and:func:`read_back_with_hydrogen_words` gives
+    """:data:`HYDROGEN_WORDS_RULE` when OPSIN does not read ``name`` and :func:`read_back_with_hydrogen_words` gives
     exactly the drawn structure ``smiles`` (the same graph with every hydrogen an atom: the same atoms, charges,
     isotopes, radical electrons and component counts); else None."""
     if not smiles:

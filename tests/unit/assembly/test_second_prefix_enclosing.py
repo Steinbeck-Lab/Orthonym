@@ -1,17 +1,17 @@
-""": the second and further prefixes of a mononuclear group are enclosed.
+"""the second and further prefixes of a mononuclear group are enclosed.
 
- (the Blue Book, section " Parentheses"), (:7272): "For
+(the Blue Book, section "Parentheses"),: "For
 mononuclear parent hydrides with two or more substituents the first cited substituent never has
 enclosing marks unless it includes a locant. The second and further substituents are each enclosed
-with parentheses even for simple substituents." (:7304) extends it to a parent with one
-substitutable position: 'cyclopropyl(phenyl)methanol (PIN)' (:7302), 'bromo(nitro)(phenyl)acetic acid
-(PIN)' (:7312). A first prefix that carries a locant or marks of its own is cited as it is and the
+with parentheses even for simple substituents." extends it to a parent with one
+substitutable position: 'cyclopropyl(phenyl)methanol (PIN)', 'bromo(nitro)(phenyl)acetic acid
+(PIN)'. A first prefix that carries a locant or marks of its own is cited as it is and the
 later ones are enclosed all the same: '(cyclopenta-1,4-dien-1-yl)(hydroxy)methyl' in
-'3-[(S)-(cyclopenta-1,4-dien-1-yl)(hydroxy)methyl]cyclopenta-2,4-dien-1-ide (PIN)' (:44964),
-'(Z)-(4-chlorophenyl)(phenyl)methanone oxime' (:47666).
+'3-[(S)-(cyclopenta-1,4-dien-1-yl)(hydroxy)methyl]cyclopenta-2,4-dien-1-ide (PIN)',
+'(Z)-(4-chlorophenyl)(phenyl)methanone oxime'.
 
- (:7446) gives the marks their order '{[({})]}'; the parentheses of a stereodescriptor
-count,:7488), so a ring prefix with its own descriptor is '[(1S)-cyclohex-2-en-1-yl]'
+() gives the marks their order '{[({[( )]})]}'; the parentheses of a stereodescriptor
+count, so a ring prefix with its own descriptor is '[(1S)-cyclohex-2-en-1-yl]'
 and the group that holds it is cited in braces.
 
 Every name asserted here is read back by a FRESH OPSIN call (``assert_full_rt``, full InChIKey).
@@ -34,12 +34,12 @@ def _best_effort(smiles):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # the first prefix has a locant: the second is enclosed (:44964)
+    # the first prefix has a locant: the second is enclosed
     ("OC(C1C=CCCC1)" + PYRROLIDINONE,
      "5-[(cyclohex-2-en-1-yl)(hydroxy)methyl]-5-methyl-2-oxopyrrolidine"),
     ("OC(c1ccc(Cl)cc1)" + PYRROLIDINONE,
      "5-[(4-chlorophenyl)(hydroxy)methyl]-5-methyl-2-oxopyrrolidine"),
-    # a nitrile is senior to the lactam, a pseudoketone (Table 4.1 classes 14 and 16, the Blue Book-18189)
+    # a nitrile is senior to the lactam, a pseudoketone (Table 4.1 classes 14 and 16, the Blue Book)
     ("N#CC(c1ccc(Cl)cc1)" + PYRROLIDINONE,
      "(4-chlorophenyl)(2-methyl-5-oxopyrrolidin-2-yl)acetonitrile"),
     # the second and the third prefix, each enclosed
@@ -87,15 +87,15 @@ def test_the_substituent_of_an_omuralide_type_ring_cites_the_second_prefix_in_pa
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # (:7304): methanone, methanol: the second prefix is enclosed, the first with its
+    #: methanone, methanol: the second prefix is enclosed, the first with its
     # locant stays as it is
     ("O=C(c1ccccc1)c1ccc(Cl)cc1", "(4-chlorophenyl)(phenyl)methanone"),
     ("OC(c1ccccc1)c1ccc(Cl)cc1", "(4-chlorophenyl)(phenyl)methanol"),
     ("OC(c1ccccc1)C1CC=CCC1", "(cyclohex-3-en-1-yl)(phenyl)methanol"),
     ("O=C(c1ccccc1)c1cc(C)n(C)n1", "(1,5-dimethyl-1H-pyrazol-3-yl)(phenyl)methanone"),
-    # 'cyclopropyl(phenyl)methanol (PIN)' (:7302): both prefixes simple, unchanged
+    # 'cyclopropyl(phenyl)methanol (PIN)': both prefixes simple, unchanged
     ("OC(c1ccccc1)C1CC1", "cyclopropyl(phenyl)methanol"),
-    # a multiplied prefix keeps its multiplier outside the marks (:7272, last sentence)
+    # a multiplied prefix keeps its multiplier outside the marks (last sentence)
     ("OC(c1ccc(Cl)cc1)(c1ccc(Cl)cc1)C1CC1", "bis(4-chlorophenyl)(cyclopropyl)methanol"),
     # unchanged: two prefixes of a retained parent, 'bromo(chloro)fluoromethane'-type lists
     ("OC(=O)C(O)(c1ccccc1)c1ccc(Cl)cc1", "(4-chlorophenyl)(hydroxy)(phenyl)acetic acid"),

@@ -3,20 +3,20 @@
 ``H2N-NH-`` is the retained PREFERRED substituent prefix **hydrazinyl**.
 The ring-substituent collector (``rules/heterocycles.py::_identify_hetero_substituent``)
 used to flag a ring-borne ``-NH-NH2`` as *unnameable*, so the whole heterocycle
-candidate declined and the molecule abstained. BB 19376 ``2-hydrazinylpyridine``
+candidate declined and the molecule abstained. the Blue Book ``2-hydrazinylpyridine``
 (PIN) is the target.
 
 ## Seniority scope — the load-bearing guard
 
 Hydrazine's senior skeletal element is **N** (top of the order
-``N >... > O > S >... > C``). A ring is the senior parent over the 2-N hydrazine
+``N > ... > O > S > ... > C``). A ring is the senior parent over the 2-N hydrazine
 chain ONLY when it also holds N -- then 's ring-senior-to-chain tie-break
 fires (pyridine / pyrimidine / pyrrole / dihydroimidazole -> ``2-hydrazinyl<ring>``).
 A ring whose senior element is JUNIOR to N is junior to the hydrazine chain, so
 hydrazine stays the PARENT and the PIN is ``<ring-yl>hydrazine``:
 
-  * all-carbon benzene -> ``phenylhydrazine`` (retained PIN,, and
-  * BB 18950 ``1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine`` (PIN) keeps hydrazine
+  * all-carbon benzene -> ``phenylhydrazine`` (retained PIN), and
+  * the Blue Book ``1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine`` (PIN) keeps hydrazine
     the parent even against two O/Si heterocyclic ring substituents.
 
 So the fix is gated on a nitrogen in the parent ring system; an S/O heterocycle
@@ -34,10 +34,10 @@ from orthonym.namer import name_compound
 @pytest.mark.unit
 class TestHydrazinylOnNitrogenHeterocycle:
     """The fix: an N-heterocycle bearing ``-NH-NH2`` names it as a hydrazinyl
-    prefix at the ring locant (BB 19376 `2-hydrazinylpyridine` (PIN))."""
+    prefix at the ring locant (the Blue Book `2-hydrazinylpyridine` (PIN))."""
 
     def test_2_hydrazinylpyridine(self):
-        # The BB 19376 (PIN) target row. Was: abstain (unknown organic compound).
+        # The the Blue Book (PIN) target row. Was: abstain (unknown organic compound).
         assert name_compound("NNc1ccccn1") == "2-hydrazinylpyridine"
 
     def test_2_hydrazinyl_dihydroimidazole(self):
@@ -68,7 +68,7 @@ class TestHydrazineParentUnchanged:
 
 @pytest.mark.unit
 class TestSeniorityScopeGuard:
-    """ seniority: an S/O heterocycle is JUNIOR to the hydrazine chain, so it
+    """seniority: an S/O heterocycle is JUNIOR to the hydrazine chain, so it
     must NOT be spelled `2-hydrazinyl<ring>` (hydrazine is the parent). The gate
     keys on a nitrogen in the ring; without it these ship the wrong PIN."""
 

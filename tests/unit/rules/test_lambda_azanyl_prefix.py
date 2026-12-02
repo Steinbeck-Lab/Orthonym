@@ -1,4 +1,4 @@
-"""(2): oxo-λ5-azanyl prefixes for an N-oxide on a substituent N.
+"""oxo-λ5-azanyl prefixes for an N-oxide on a substituent N.
 
 The full-molecule expected PIN is the Blue Book example verbatim;
 OPSIN-2.9.0 parses the Greek-λ spelling back to the input structure

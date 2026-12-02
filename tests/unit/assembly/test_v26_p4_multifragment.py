@@ -68,13 +68,13 @@ pytestmark = pytest.mark.unit
 COVERAGE_CASES = [
     ("[SiH3]c1ccccn1.O", "2-silylpyridine—water (1/1)"),
     # change-asserted-value: the aza-cage heteroatom takes the LOWEST locant
-    # heteroatoms-lowest over the equal-bridge bicyclo[4.4.0]). Here N
+    # (heteroatoms-lowest over the equal-bridge bicyclo[4.4.0]). Here N
     # is adjacent to a bridgehead, so it attains locant 2 and the silyl carbon 3;
     # the old `4-silyl-5-aza` was a stale higher-locant numbering. Engine now
     # emits `3-silyl-2-aza…` (deterministic; OPSIN round-trips). The pyridine
     # component (monocyclic) is unchanged.
     # Roadmap N5b (name-quality lane L2): the fusable system takes its fusion name
-    #, the Blue Book). Was '3-silyl-2-azabicyclo[4.4.0]deca-1(10),
+    # (the Blue Book). Was '3-silyl-2-azabicyclo[4.4.0]deca-1(10),
     # 2,4,6,8-pentaene—2-silylpyridine (1/1)'.
     ("[SiH3]c1ccccn1.[SiH3]c1ccc2ccccc2n1",
      "2-silylquinoline—2-silylpyridine (1/1)"),
@@ -92,7 +92,7 @@ BYTE_IDENTICAL_CASES = [
 # rows (shipped by both the PIN tier and complete). "Retained names" (the Blue Book): the name 'water'
 # "is used in these recommendations but its use as a preferred IUPAC name is deferred pending publication of
 # recommendations for the selection of preferred inorganic names; thus, no PIN label will be assigned in names including
-# them (see ". The PIN tier declines the hydrate; the complete tier gives the same name, read back by OPSIN
+# them ". The PIN tier declines the hydrate; the complete tier gives the same name, read back by OPSIN
 # (``test_emitted_names_roundtrip``).
 HYDRATE_CASES = [
     ("c1ccccc1.O", "benzene—water (1/1)"),
@@ -101,13 +101,13 @@ HYDRATE_CASES = [
 
 # FAIL-CLOSED: neither pin nor complete emits a name -- P4 must NEVER ship a
 # wrong/partial joined name.
-# - a 3-fragment charged mixture (name_adduct's own charge != 0 refusal;
-# the salt router also can't resolve NH4+/Cl-/benzene, so late recovery
-# IS invoked and correctly declines rather than joining a partial name);
-# - a neutral-but-unnameable component (diphenyliron has no organoiron
-# support anywhere in the pipeline -- 'iron compound (not supported)' --
-# so `_name_component` fails closed and `name_adduct` refuses the WHOLE
-# adduct rather than dropping/placeholder-ing the Fe component).
+#  - a 3-fragment charged mixture (name_adduct's own charge != 0 refusal;
+#    the salt router also can't resolve NH4+/Cl-/benzene, so late recovery
+#    IS invoked and correctly declines rather than joining a partial name);
+#  - a neutral-but-unnameable component (diphenyliron has no organoiron
+#    support anywhere in the pipeline -- 'iron compound (not supported)' --
+#    so `_name_component` fails closed and `name_adduct` refuses the WHOLE
+#    adduct rather than dropping/placeholder-ing the Fe component).
 FAIL_CLOSED_CASES = [
     ("[NH4+].[Cl-].c1ccccc1", "unknown organic compound"),
     # [Fe]c1ccccc1.O used to be here: see COMPLETE_NAMES_PIN_DECLINES.
@@ -216,7 +216,7 @@ def test_pin_matches_expected(smiles, expected, production_gate):
 def test_identical_components_are_named_only_below_the_pin(production_gate):
     # 'ethane-1,2-diol ethane-1,2-diol' (identical components joined by a space) is a
     # correct systematic name, not a PIN: the Blue Book has no construction that
-    # repeats a name, the Blue Book, adducts of SEPARATE molecular
+    # repeats a name (the Blue Book, adducts of SEPARATE molecular
     # entities). The PIN path declines it; the complete configuration keeps it. (It
     # used to be a BYTE_IDENTICAL_CASES row shipped by both.)
     smi = Chem.CanonSmiles("OCCO.OCCO")

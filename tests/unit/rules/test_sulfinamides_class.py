@@ -2,27 +2,27 @@
 
 Blue Book authority
 -------------------
-**** "Sulfonamides, sulfinamides, and related selenium and tellurium
-amides" (``the Blue Book Blue Book``) — the section heading names the
-class, and the suffix table at ``:32746`` reads:
+"Sulfonamides, sulfinamides, and related selenium and tellurium
+amides" (the Blue Book) — the section heading names the
+class, and the suffix table at reads:
 
     "Sulfonamides, sulfinamides, and the analogous selenium and tellurium amides
     are named substitutively using the following suffixes: -SO2-NH2 sulfonamide
-    (preselected suffix) **-SO-NH2 sulfinamide (preselected suffix)**..."
+    (preselected suffix) **-SO-NH2 sulfinamide (preselected suffix)** ..."
 
-**Table 6.1 item 24** (``:18782``) ``| 24. Sulfinamides | -SO-NH2 | sulfinamide |``
+**Table 6.1 item 24** ``| 24. Sulfinamides | -SO-NH2 | sulfinamide |``
 places it below sulfonamide (19) / sulfonimidamide (20) and above
 sulfinimidamide (25).
 
 Worked ``(PIN)`` examples, each re-opened at write time:
 
-* ``butane-2-sulfinamide (PIN)`` (``:32754``) — a 4-carbon chain CITES its
+* ``butane-2-sulfinamide (PIN)`` — a 4-carbon chain CITES its
   suffix locant.
-* ``N-hydroxypropane-1-sulfinamide (PIN)`` (``:31236``) — 3 carbons, locant cited.
-* ``3-[(aminosulfinyl)oxy]propanoic acid (PIN)`` (``:36500``), printed against
+* ``N-hydroxypropane-1-sulfinamide (PIN)`` — 3 carbons, locant cited.
+* ``3-[(aminosulfinyl)oxy]propanoic acid (PIN)``, printed against
   "[not 3-(sulfinamidoyloxy)propanoic acid; the name sulfinamidic acid is not an
   approved name]" — which is also why the SMARTS must exclude H2N-S(=O)-OH.
-* ``aminosulfinyl* (not sulfinamoyl) | H2N-S(O)- | `` (``:55485``) —
+* ``aminosulfinyl* (not sulfinamoyl) | H2N-S(O)- | `` —
   the prefix form is ``aminosulfinyl``; ``sulfinamoyl`` is named as NOT preferred.
 
 These tests assert at the DATA/PRODUCER level (the SMARTS, ``SENIORITY_ORDER``,
@@ -155,7 +155,7 @@ def test_table_6_1_ordering_sulfonimidamide_then_sulfinamide_then_sulfinimidamid
 @pytest.mark.unit
 @pytest.mark.parametrize("key", SULFINAMIDES)
 def test_suffix_word_is_sulfinamide_for_both_chain_and_ring(key):
-    """BB:32746 — one word for either parent: methanesulfinamide / benzenesulfinamide."""
+    """the Blue Book — one word for either parent: methanesulfinamide / benzenesulfinamide."""
     assert SUFFIX_FORMS[key] == ("sulfinamide", "sulfinamide")
 
 
@@ -179,7 +179,7 @@ def test_two_carbon_parent_elides_the_suffix_locant(key):
     """``ethanesulfinamide``, not ``ethane-1-sulfinamide``.
 
     The symmetric 2-carbon parent has only one distinguishable position, so
-     lets the locant go. A 3+ carbon chain KEEPS it, which the Blue
+    lets the locant go. A 3+ carbon chain KEEPS it, which the Blue
     Book's own PINs require: ``butane-2-sulfinamide`` (the Blue Book) and
     ``N-hydroxypropane-1-sulfinamide`` (the Blue Book).
     """

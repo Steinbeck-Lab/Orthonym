@@ -68,7 +68,7 @@ def test_the_key_of_an_organozinc_cation_with_its_anion_is_the_key_of_the_bonded
 def test_an_ionic_organozinc_halide_gets_the_name_of_its_bonded_drawing(ionic, bonded):
     a, b = tier_row(ionic, "best-effort"), tier_row(bonded, "best-effort")
     assert a["name"] and a["name"] == b["name"]                       # one molecule, one name
-    assert a["tier"] == "systematic_verified" and a["is_pin"] is False   #,
+    assert a["tier"] == "systematic_verified" and a["is_pin"] is False   #
     assert_full_rt(a["name"], ionic)                                  # the key of the ionic input
     for drawing in (ionic, bonded):                                   # the default tier declines, with a reason
         declined = tier_row(drawing, "pin")
@@ -212,7 +212,7 @@ CARBANION_HALIDES = [
 def test_a_carbanion_beside_a_halozinc_cation_is_named_as_a_salt_of_zinc(smiles):
     row = tier_row(smiles, "best-effort")
     assert row["name"].startswith("zinc ") and "—" not in row["name"]
-    assert row["tier"] == "systematic_verified" and row["is_pin"] is False   #: a compound of the transition metals
+    assert row["tier"] == "systematic_verified" and row["is_pin"] is False   # a compound of the transition metals
     assert_full_rt(row["name"], smiles)
     assert tier_row(smiles, "pin")["tier"] == "abstain"                          # the default tier declines it
 

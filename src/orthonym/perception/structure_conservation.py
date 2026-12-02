@@ -6,7 +6,7 @@ naming path emits a name for a DIFFERENT molecule than the input (atom-drop,
 charge-drop) and only OPSIN's constitutional gate
 (``namer._final_opsin_validity_gate`` / ``_self_consistency_decision``) would
 otherwise have caught it. FAILS OPEN when no JAR is present
-(``_validity_gate_jar_present`` returns False), so in a no-Java deployment
+(``_validity_gate_jar_present()`` returns False), so in a no-Java deployment
 these leaks ship as confidently-wrong names. The functions here are called
 UNCONDITIONALLY from ``namer.py::Orthonym._name_impl`` -- i.e. NOT gated by
 ``self._disable_opsin_validity_gate`` -- so they protect the raw path too.
@@ -37,14 +37,14 @@ def input_invariants(mol: Chem.Mol) -> Tuple[int, int, int]:
 
     Returns ``(heavy_atom_count, dou, bond_order_sum)``:
 
-    - ``heavy_atom_count``: ``mol.GetNumHeavyAtoms`` (authoritative).
+    - ``heavy_atom_count``: ``mol.GetNumHeavyAtoms()`` (authoritative).
     - ``dou``: rings + sum(bond_order - 1) over heavy-heavy bonds. A pure
       GRAPH invariant, deliberately NOT the classical H-count
       degree-of-unsaturation formula (which conflates formal charges/
       radicals and would misfire on ions/radicals). Using the SUM of
       (order - 1) rather than a discrete count of "multiple bonds" is what
       makes this exact for aromatic rings too: RDKit reports an aromatic
-      bond's order as 1.5 (``GetBondTypeAsDouble``), so each contributes
+      bond's order as 1.5 (``GetBondTypeAsDouble()``), so each contributes
       0.5 -- benzene's 6 aromatic C-C bonds contribute 6*0.5=3, plus 1 ring,
       for the expected DoU of 4 (matching the Kekule double-bond count).
     - ``bond_order_sum``: rounded sum of heavy-heavy bond orders -- a coarse
@@ -80,44 +80,44 @@ def net_formal_charge(mol: Chem.Mol) -> int:
 # Closes the P5-family leak class: a substituted / hypervalent-at-the-charged-
 # atom anion whose charge-bearing route fails internally and falls through to
 # a charge-blind naming path, silently dropping the formal charge:
-# [I-](CCO)c1ccccc1 -> raw 'iodobenzenylethan-1-ol' (neutral; charge on a
-# substituted lambda3-iodanuide iodine, degree 2)
-# C[Si-](C)(C)[H] -> raw 'trimethylsilane' (neutral; charge on silicon)
-# [B-](CCO)(C)(C)C -> raw '2-(trimethylboryl)ethan-1-olate' (charge on
-# boron dropped, BUT the name coincidentally ends in a
-# real anion suffix '-olate' belonging to the terminal
-# CH2-OH -- so the NAME-shape check cannot catch it; it
-# stays a DOCUMENTED, intentional gap. See the phase
-# report and the unit test named
-# test_charge_dropped_known_limitation_boron_olate.)
+#   [I-](CCO)c1ccccc1  -> raw 'iodobenzenylethan-1-ol' (neutral; charge on a
+#                          substituted lambda3-iodanuide iodine, degree 2)
+#   C[Si-](C)(C)[H]    -> raw 'trimethylsilane' (neutral; charge on silicon)
+#   [B-](CCO)(C)(C)C   -> raw '2-(trimethylboryl)ethan-1-olate' (charge on
+#                          boron dropped, BUT the name coincidentally ends in a
+#                          real anion suffix '-olate' belonging to the terminal
+#                          CH2-OH -- so the NAME-shape check cannot catch it; it
+#                          stays a DOCUMENTED, intentional gap. See the phase
+#                          report and the unit test named
+#                          test_charge_dropped_known_limitation_boron_olate.)
 #
 # TWO independent guards, both required to fire (precision over recall):
 #
 # 1. NAME-shape: the shipped name lacks any ionic suffix. This alone is a
-# NAME check (NOT a dispatch-class check) because a live probe showed
-# CORRECT charged names ship through EVERY class_id -- 'benzenediazonium',
-# 'ethylsulfanylium', 'ethane-1,2-bis(aminium)' are all class_id=GENERAL --
-# so class-based gating would over-veto them.
+#    NAME check (NOT a dispatch-class check) because a live probe showed
+#    CORRECT charged names ship through EVERY class_id -- 'benzenediazonium',
+#    'ethylsulfanylium', 'ethane-1,2-bis(aminium)' are all class_id=GENERAL --
+#    so class-based gating would over-veto them.
 #
 # 2. CHARGE-CENTRE atom scope: the veto fires only when a charge-bearing atom
-# is a p-block MAIN-GROUP metalloid / heavy-p-block element (Groups 13-15
-# excluding C and N) OR a HYPERVALENT/substituted halogen (degree >= 2).
-# These are exactly the centres whose charged routing Orthonym does not yet
-# fully cover, so a fall-through silently neutralizes them. The routine
-# ionic centres are DELIBERATELY excluded, because they have dedicated
-# charged routes that emit a correct ionic-suffixed name:
-# - N+ (ammonium / choline / carnitine / aminium): would over-veto
-# every quaternary-ammonium functional-class name -- CONFIRMED risk on
-# a corpus probe (choline phospholipids named '...enol', charge on N+).
-# - O- (carboxylate / alkoxide / phenolate), C- (carbanide -> '...ide'),
-# S/Se/Te (thiolate / sulfonium): all routine, all correctly suffixed.
-# A correct main-group charged name (methylsilanuide, tetramethyl-
-# phosphanuide, silylium, phosphanium,...) always carries its ionic suffix,
-# so guard 1 already spares it even though its centre is in-scope -- the two
-# guards together fire ONLY on a genuine main-group charge drop.
-# B3: added 'ite' /'s OTHER acid-anion suffix pair,
+#    is a p-block MAIN-GROUP metalloid / heavy-p-block element (Groups 13-15
+#    excluding C and N) OR a HYPERVALENT/substituted halogen (degree >= 2).
+#    These are exactly the centres whose charged routing Orthonym does not yet
+#    fully cover, so a fall-through silently neutralizes them. The routine
+#    ionic centres are DELIBERATELY excluded, because they have dedicated
+#    charged routes that emit a correct ionic-suffixed name:
+#      - N+  (ammonium / choline / carnitine / aminium): would over-veto
+#        every quaternary-ammonium functional-class name -- CONFIRMED risk on
+#        a corpus probe (choline phospholipids named '...enol', charge on N+).
+#      - O-  (carboxylate / alkoxide / phenolate), C- (carbanide -> '...ide'),
+#        S/Se/Te (thiolate / sulfonium): all routine, all correctly suffixed.
+#    A correct main-group charged name (methylsilanuide, tetramethyl-
+#    phosphanuide, silylium, phosphanium, ...) always carries its ionic suffix,
+#    so guard 1 already spares it even though its centre is in-scope -- the two
+#    guards together fire ONLY on a genuine main-group charge drop.
+# B3: added 'ite' (/'s OTHER acid-anion suffix pair,
 # '-ous acid' -> '-ite', sibling to '-ic acid' -> '-ate' -- chlorite,
-# nitrite, sulfite, phosphite, hypochlorite,...). Missing it meant a
+# nitrite, sulfite, phosphite, hypochlorite, ...). Missing it meant a
 # genuinely-ionic HALOGEN-centred retained name ending in '-ite' (chlorite,
 # for the hypervalent-Cl+ shape `_has_main_group_charge_centre` already
 # flags in-scope) read as "does not look ionic" and was wrongly suppressed
@@ -139,19 +139,19 @@ _HALOGENS = frozenset({9, 17, 35, 53, 85})  # F, Cl, Br, I, At
 
 def looks_like_ionic_name(name: str) -> bool:
     """Coarse recognizer: does ``name`` textually encode ionic character via
-    a recognised / charge suffix?
+    a recognised /charge suffix?
 
     Deliberately LENIENT (broad match), because a false NEGATIVE here (a
     correctly-charged name this regex fails to recognise) only means a leak
     is missed -- safe, per precision-over-recall. Every currently-shipping
     net-charged PIN this task could enumerate -- the ~45 net-charged rows of
-    ``benchmarks/the gold set/gold_pins.json`` (azanylium, silylium,...anium,
-    ...ide,...ate, bis(...ide)/bis(...ate)/bis(...ium) forms) -- matches this
+    ``benchmarks/the gold set/gold_pins.json`` (azanylium, silylium, ...anium,
+    ...ide, ...ate, bis(...ide)/bis(...ate)/bis(...ium) forms) -- matches this
     pattern.
 
     Cation suffixes ('-ium', '-ylium', '-anium', '-onium') all end in the
     literal substring "ium". Anion suffixes ('-ide', '-uide', '-ate',
-    '-oate', '-olate', '-thiolate', '-aminide',...) all end in "ide" or
+    '-oate', '-olate', '-thiolate', '-aminide', ...) all end in "ide" or
     "ate". A trailing ``)`` is allowed for a multiplied bis(...)/tris(...)
     form (e.g. ``ethane-1,2-bis(aminium)``).
     """
@@ -197,7 +197,7 @@ def charge_dropped(mol: Chem.Mol, name: str) -> bool:
 
     Scope: NET charge only -- a genuinely charged single ion (or an ionic
     assembly whose charges do not cancel). A net-ZERO zwitterion (nitro,
-    N-oxide, amino-acid zwitterion, sulfonium/ammonium ylide,...) never
+    N-oxide, amino-acid zwitterion, sulfonium/ammonium ylide, ...) never
     reaches this check (``net_formal_charge(mol) == 0`` short-circuits), so
     the entire (large) neutral-by-charge-separation naming surface is
     untouched by construction. The main-group-centre guard further excludes
@@ -207,7 +207,7 @@ def charge_dropped(mol: Chem.Mol, name: str) -> bool:
 
     Callers MUST exclude an already-descriptive-fallback ``name`` (see
     ``errors.is_failure_name``) before calling this -- an honest abstention
-    ('unknown organic compound', '<metal> compound (not supported)',...) is
+    ('unknown organic compound', '<metal> compound (not supported)', ...) is
     not a "dropped charge" and must not be double-suppressed.
     """
     if not name:
@@ -253,7 +253,7 @@ def partial_sat_sp3_substituent_drop(mol: Chem.Mol, name: str) -> bool:
     The hand-off that premise described was itself the defect. It derived a
     SECOND numbering (placing tetralin's 2-methyl at locant 1) and it split one
     substituent set across two prefix formatters (``2-methyl-6-methyl-`` where
-     requires ``2,6-dimethyl-``). Both faults are fixed by making the
+    requires ``2,6-dimethyl-``). Both faults are fixed by making the
     producer the single speller of every ring substituent prefix, so ``bare``
     NOW encodes sp3-ring substituents, and the old test would false-veto every
     correct name in the class.
@@ -276,7 +276,7 @@ def partial_sat_sp3_substituent_drop(mol: Chem.Mol, name: str) -> bool:
     broader version of this check (using ``sat_set`` alone, without this
     guard) FALSE-VETOED 17 of 25 real hits on a corpus sweep of
     ``benchmark_multi_corpus_results.csv`` -- all of them mixed alkene/hydro
-    systems (hexahydro-/octahydronaphthalene, hydroazulene,...) whose
+    systems (hexahydro-/octahydronaphthalene, hydroazulene, ...) whose
     substituents are, in fact, already correctly spelled by
     ``_partial_sat_substituent_prefix`` and which this function must not
     second-guess. Narrowing to the clean
@@ -515,7 +515,7 @@ def oxo_ene_valence_illegal(name: str) -> bool:
     Fail-closed on the cumulated-carbon edge (an oxo carbon truly cannot also
     hold a ring double bond).
 
-     M4: SCOPE-AWARE. The collision must be within ONE numbering scope --
+    M4: SCOPE-AWARE. The collision must be within ONE numbering scope --
     the old whole-string union falsely flagged an oxo cited inside a substituent
     (or in a different salt component) against a parent-ring ene, suppressing 33
     valid salt/decorated names. Split into salt words then substituent scopes
@@ -524,7 +524,7 @@ def oxo_ene_valence_illegal(name: str) -> bool:
     OPSIN-round-trip gated downstream so 0-wrong is unchanged.
 
     The components of a adduct are separate compounds, each with its own
-    numbering, the Blue Book, "Names are formed by citing the names
+    numbering (the Blue Book, "Names are formed by citing the names
     of individual compounds in the order of the formula connected by long (em)
     dashes"), so the em dash separates scopes exactly as the space between salt
     words does: the '6-en' of one component and the '3-oxo' of the next are not

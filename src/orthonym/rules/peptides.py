@@ -1,23 +1,23 @@
 """
 Peptide naming using the acylamino convention.
 
-IUPAC: Linear peptides are named using amino acid nomenclature:
+IUPAC Linear peptides are named using amino acid nomenclature:
 1. Detecting peptide bonds (-C(=O)-NH-)
 2. Walking the chain to extract residue SMILES
 3. Identifying each residue by trivial name
 4. Adding L-/D- stereo prefixes based on CIP labels
 5. Assembling: acyl forms for N-terminal residues, full name for C-terminal
 
-IUPAC: peptide naming convention uses N->C direction,
+IUPAC peptide naming convention uses N->C direction,
 with acyl (glycyl, alanyl...) forms for all residues except C-terminal.
 
-Examples omits the L descriptor for Table-10.4 amino acids):
-    Gly-Gly -> glycylglycine
-    L-Ala-Gly -> alanylglycine
+Examples (omits the L descriptor for Table-10.4 amino acids):
+    Gly-Gly         -> glycylglycine
+    L-Ala-Gly       -> alanylglycine
     Gly-L-Ala-L-Leu -> glycylalanylleucine
-    D-Ala-Gly -> D-alanylglycine (D IS cited)
+    D-Ala-Gly       -> D-alanylglycine   (D IS cited)
 
- a phase (breadth, phase2e a trace -- internal notes):
+a phase (breadth, phase2e a trace -- internal notes):
 two ADDITIVE fallbacks, tried only when the flat acylamino convention above
 declines, and gated behind an explicit OPSIN round-trip (``_rt_verified``) so
 a table/topology miss degrades to abstention, never a wrong or atom-dropping
@@ -37,20 +37,20 @@ name (0-wrong ABSOLUTE):
   non-retained continuing acyl word (a trace-verified) and a bare 'glutamyl'
   shorthand imposes an L-configuration OPSIN does not know is undefined.
 
- a phase L3-2e (stereo honesty): "The stereodescriptors 'D'
+a phase L3-2e (stereo honesty): "The stereodescriptors 'D'
 and 'L'" (the Blue Book) -- "The stereodescriptor 'xi' (Greek letter
-xi) indicates unknown configuration" -- and itself (:54715) --
+xi) indicates unknown configuration" -- and itself --
 "A residue of unknown configuration is indicated by the prefix xi". A bare
 retained residue name is therefore NOT a safe default for an undefined
 alpha-carbon: the flat acylamino path (``_identify_residues`` with
 ``strict_stereo=True``, via ``_alpha_stereo_undefined``) now DECLINES the
 whole chain rather than silently applying the L-omission convention
- to a residue whose configuration the input never defined. Lever
+to a residue whose configuration the input never defined. Lever
 B's donor-residue recovery is deliberately exempt: it builds its own
 locant-based descriptor and already treats an unresolved centre as "omit the
 descriptor" with no implied configuration.
 
- a phase: Task 2.0 (dispatch SMARTS fix) + Task 2.1 (Lever C, capped
+a phase: Task 2.0 (dispatch SMARTS fix) + Task 2.1 (Lever C, capped
 termini -- ``_try_capped_termini``) closed the two largest decline buckets.
 Task 2.2 adds ``_try_backbone_substitutive``, the general BACKBONE-
 SUBSTITUTIVE producer for the residual (giant / non-standard-residue
@@ -82,7 +82,7 @@ from ..perception.smarts_cache import compiled as _compiled_smarts
 # bond; H0 also admits the TERTIARY amide formed when a cyclic imino acid (proline,
 # hydroxyproline) is the AMINE component — its ring N loses its only H on bonding,
 # so `[NX3;H1]` alone missed every X-Pro / X-Pro-Y peptide (`alanyl-L-proline`,
-# `Glu-Pro-Phe`,...). Proline as the ACYL (N-terminal) residue already worked.
+# `Glu-Pro-Phe`, ...). Proline as the ACYL (N-terminal) residue already worked.
 # Broadening to H0 is safe: `_is_alpha_carboxyl_bond` still requires the bond be
 # alpha on BOTH sides, and `_extract_residues`/`_identify_residues` fail closed
 # unless every cleaved fragment reconstructs to a STANDARD amino acid — so an
@@ -113,7 +113,7 @@ _DIPEPTIDE_UNIT = Chem.MolFromSmarts("[NX3][CX4;H1,H2][CX3](=O)[NX3;H1][CX4;H1,H
 
 def peptide_like(mol) -> bool:
     """True when the molecule holds a dipeptide unit (``_DIPEPTIDE_UNIT``): "AMINO ACIDS AND PEPTIDES"
-    (the Blue Book) is a chapter whose compounds (:50943) gives no PIN."""
+    (the Blue Book) is a chapter whose compounds gives no PIN."""
     return mol.HasSubstructMatch(_DIPEPTIDE_UNIT)
 
 
@@ -134,7 +134,7 @@ def peptide_of_residues(mol) -> bool:
 
 # The retained names of Table 10.4 ('common' alpha-amino acids, the Blue Book).
 # STANDARD_AMINO_ACIDS holds exactly the Table 10.4 set; NON_STANDARD_AMINO_ACIDS and
-# the OPSIN-imported entries (ornithine, sarcosine, dopa,...) are NOT in it. Used by
+# the OPSIN-imported entries (ornithine, sarcosine, dopa, ...) are NOT in it. Used by
 # ``_assemble_peptide_name``: the licence to omit 'L' belongs to a peptide
 # composed ONLY of these.
 _TABLE_10_4_AMINO_ACID_NAMES = frozenset(STANDARD_AMINO_ACIDS.values())
@@ -183,9 +183,9 @@ def _aa_inchikey1_map() -> Dict[str, str]:
 
 def retained_residue_name_applies(mol) -> bool:
     """True when ``mol`` is a peptide with a free N-terminus whose every residue has a retained name (Tables 10.4,
-    10.5; 'D' residues included,:54717): the shape the flat acylamino convention names,
-    "Higher peptides are named similarly, e.g. alanylleucyltryptophan" (:54698). A non-standard residue or an acyl
-    cap leaves it out: such a residue takes a systematic substitutive name,:54251)."""
+    10.5; 'D' residues included): the shape the flat acylamino convention names
+    "Higher peptides are named similarly, e.g. alanylleucyltryptophan". A non-standard residue or an acyl
+    cap leaves it out: such a residue takes a systematic substitutive name."""
     try:
         if mol is None or not _is_valid_peptide(mol):
             return False
@@ -446,7 +446,7 @@ def _extract_residues(mol) -> Optional[List[str]]:
             return None
 
         cside_labels = set()  # labels on THIS residue's carbonyl C (its C-terminus)
-        nside_labels = set()  # labels on THIS residue's amide N (its N-terminus)
+        nside_labels = set()  # labels on THIS residue's amide N  (its N-terminus)
         for atom in frag.GetAtoms():
             if atom.GetAtomicNum() != 0:  # dummy only
                 continue
@@ -642,9 +642,9 @@ def _identify_residues(
             # Non-standard residue: cannot name with acylamino convention
             return None
 
-        # STEREO HONESTY "The stereodescriptors 'D' and 'L'",
+        # STEREO HONESTY ("The stereodescriptors 'D' and 'L'",
         # the Blue Book, + "Indication of configuration in
-        # peptides",:54715): a bare retained residue name asserts a SPECIFIC
+        # peptides"): a bare retained residue name asserts a SPECIFIC
         # configuration -- 's own text: "A residue of unknown
         # configuration is indicated by the prefix xi (Greek letter xi)".
         # Orthonym does not emit xi-prefixed names, so a residue whose
@@ -686,7 +686,7 @@ def _alpha_stereo_undefined(mol: Chem.Mol, aa_name: str) -> bool:
     ALWAYS a genuine stereocentre; glycine is the sole achiral exception and
     is excluded by name up front. A ``True`` result means: naming this
     residue with its bare retained name (which asserts L, or D if flagged --
-     would assert a configuration the structure does not have.
+    ) would assert a configuration the structure does not have.
 
     Root cause this guards: ``_get_stereo_prefix`` looks up ``_CIPCode`` and
     falls back to ``""`` whenever it is absent, whether that is because the
@@ -783,36 +783,36 @@ def _assemble_peptide_name(named_residues: List[Dict[str, str]]) -> str:
     - C-terminal (last) residue: use full amino acid name
     - All other residues: use acyl form (e.g., glycyl-, alanyl-)
     - 'Indication of configuration in peptides' (the Blue Book),
-      :54717, verbatim: "The stereodescriptor 'L' is not indicated in the names nor in
+      , verbatim: "The stereodescriptor 'L' is not indicated in the names nor in
       the symbolic representation of peptides composed of amino acids listed in
       Table 10.4. In contrast, the stereodescriptor 'D' is indicated at the front of
       the acyl group or name of each component having that configuration." The
       licence to omit 'L' is a property of the PEPTIDE ("peptides composed of amino
-      acids listed in Table 10.4", Table 10.4:54186), not of a residue. The BB's own
-      example (:54721), 'L-leucyl-D-glutamyl-L-allothreonyl-D-valyl-L-leucine',
+      acids listed in Table 10.4", Table 10.4), not of a residue. The BB's own
+      example, 'L-leucyl-D-glutamyl-L-allothreonyl-D-valyl-L-leucine',
       cites EVERY 'L', including the two leucines; it is a peptide that contains
-      allothreonine, which is in Table 10.5 (:54220), not Table 10.4, so the
+      allothreonine, which is in Table 10.5, not Table 10.4, so the
       licence does not apply to it (the reading adopted here). So: when every
       residue is a Table 10.4 amino acid only 'D' is cited;
-      when any residue is outside Table 10.4 (ornithine, sarcosine, dopa,... --
+      when any residue is outside Table 10.4 (ornithine, sarcosine, dopa, ... --
       ``get_amino_acid_name`` also returns the NON_STANDARD_AMINO_ACIDS names) both
       'L-' and 'D-' are cited on every chiral residue.
     - Hyphen ONLY before a residue that carries a cited descriptor.
     - The residue's true config is preserved in res['stereo']; the L-omission is a
       display rule applied here, so a standalone amino acid still shows L.
 
-    Examples /:
-        glycyl + glycine -> glycylglycine
-        L-alanyl + glycine -> alanylglycine
-        glycyl + L-alanine -> glycylalanine
-        L-alanyl + L-alanine -> alanylalanine
+    Examples (/):
+        glycyl + glycine        -> glycylglycine
+        L-alanyl + glycine      -> alanylglycine
+        glycyl + L-alanine      -> glycylalanine
+        L-alanyl + L-alanine    -> alanylalanine
         L-valyl+L-tyrosyl+L-Ile -> valyltyrosylisoleucine
-        D-alanyl + glycine -> D-alanylglycine
-        glycyl + D-alanine -> glycyl-D-alanine
+        D-alanyl + glycine      -> D-alanylglycine
+        glycyl + D-alanine      -> glycyl-D-alanine
         L-glutamyl + L-ornithine (ornithine is not in Table 10.4)
                                 -> L-glutamyl-L-ornithine
     """
-    #: the omission licence holds only for a peptide composed of Table 10.4
+    # the omission licence holds only for a peptide composed of Table 10.4
     # amino acids alone (see the docstring).
     # The amino acid is what Table 10.4 lists: a Lever C C-terminal 'valinamide' keeps
     # its amino acid ('valine') under 'amino_acid'.
@@ -829,7 +829,7 @@ def _assemble_peptide_name(named_residues: List[Dict[str, str]]) -> str:
         else:
             base = res['acyl']
 
-        #: suppress the 'L-' descriptor for display only when the whole
+        # suppress the 'L-' descriptor for display only when the whole
         # peptide is composed of Table 10.4 amino acids; keep 'D-' (and the achiral
         # "" for glycine). res['stereo'] retains the true configuration.
         display_stereo = "" if (l_omitted and res['stereo'] == "L-") else res['stereo']
@@ -1054,7 +1054,7 @@ def _try_n_acyl_cap(mol) -> Optional[str]:
 # Table 10.4 -- mapped to the carbon-chain LENGTH from that side-chain
 # carboxyl (counted as C1) to the alpha carbon (inclusive of both ends).
 # Glutamic acid: C(=O)-CH2-CH2-CH(NH2)(COOH) -> 4 carbons ('butan-').
-# Aspartic acid: C(=O)-CH2-CH(NH2)(COOH) -> 3 carbons ('propan-').
+# Aspartic acid: C(=O)-CH2-CH(NH2)(COOH)      -> 3 carbons ('propan-').
 _OMEGA_CARBOXYL_CHAIN_LENGTH = {"glutamic acid": 4, "aspartic acid": 3}
 
 # The leading, ADDRESSABLE 'amino' substituent prefix of a parent/residue acid
@@ -1093,12 +1093,12 @@ def _match_amino_prefix(name: str) -> Optional[Tuple[str, int]]:
 
 def _swap_amino_for_amido(name: str, amido_group: str) -> Optional[str]:
     """Replace the leading 'amino' substituent prefix in ``name`` with the
-    enclosed ``amido_group`` at the same locant complex-substituent
+    enclosed ``amido_group`` at the same locant (complex-substituent
     enclosure), e.g. '1-aminocyclopropane...' + '4-amino-4-carboxybutanamido'
     -> '1-(4-amino-4-carboxybutanamido)cyclopropane...', and (with a stereo
     descriptor on both sides) '(2S)-2-aminohexanoic acid' +
     '(2S)-2-aminopropanamido' -> '(2S)-2-[(2S)-2-aminopropanamido]hexanoic
-    acid'. The enclosing marks escalate (-> [ -> { when ``amido_group`` itself
+    acid'. The enclosing marks escalate ( -> [ -> { when ``amido_group`` itself
     already carries brackets (a stereodescriptor's parentheses), per
     . Declines (returns None) when ``name`` has no addressable
     leading 'amino' -- ambiguous, so never guessed."""
@@ -1235,12 +1235,12 @@ def _try_gamma_link_whole(mol) -> Optional[str]:
 # internal notes sec.3 -- 71% of the true-
 # peptide backlog is exactly one or both of these, the single dominant
 # blocker):
-# - a C-TERMINAL PRIMARY AMIDE (``-C(=O)NH2``) instead of the free
-# ``-COOH`` the acylamino convention assumes -- rendered as the standard
-# amino-acid-amide suffix ("...amide", e.g. ``glycinamide``).
-# - a mono-N-METHYLATED (free, non-acylated) N-terminus -- rendered as an
-# "N-methyl" substituent prefix on the whole assembled name (the same
-# convention as the well-known ``N-methyl-D-aspartic acid``).
+#   - a C-TERMINAL PRIMARY AMIDE (``-C(=O)NH2``) instead of the free
+#     ``-COOH`` the acylamino convention assumes -- rendered as the standard
+#     amino-acid-amide suffix ("...amide", e.g. ``glycinamide``).
+#   - a mono-N-METHYLATED (free, non-acylated) N-terminus -- rendered as an
+#     "N-methyl" substituent prefix on the whole assembled name (the same
+#     convention as the well-known ``N-methyl-D-aspartic acid``).
 # Both caps are stripped from an ISOLATED COPY of just the one residue
 # fragment they live on (never the whole molecule) -- ``_extract_residues``
 # already walks the backbone and hands back each residue's OWN reconstructed
@@ -1436,8 +1436,8 @@ def _try_capped_termini(mol) -> Optional[str]:
 # has declined. See internal notes and the
 # plan's a phase Task 2.2 for the derivation.
 #
-# Mechanism generalised to a non-standard/mixed chain): the
-# C-TERMINAL residue's own free acid is the parent senior principal
+# Mechanism (generalised to a non-standard/mixed chain): the
+# C-TERMINAL residue's own free acid is the parent (senior principal
 # group); every OTHER residue, walking N-terminal-ward one at a time, is
 # folded onto whatever has been built so far EXACTLY the way the ordinary
 # flat convention already works -- a standard residue's tabulated acyl form
@@ -1450,7 +1450,7 @@ def _try_capped_termini(mol) -> Optional[str]:
 # word the same way.
 #
 # The one extra wrinkle a non-standard residue introduces: its OWN acid name
-# carries a VISIBLE, addressable leading 'amino' substituent
+# carries a VISIBLE, addressable leading 'amino' substituent (
 # alphanumeric order almost always puts it first). Once such a word is
 # itself prepended onto the chain, that visible 'amino' token is the new
 # attachment point for whatever comes next -- so the NEXT residue must be
@@ -1574,7 +1574,7 @@ def _systematic_amido_form(smi: str) -> Optional[str]:
 
 def _name_ester_parent_systematic(parent_frag) -> Optional[str]:
     """Fully SYSTEMATIC name of a C-terminal ESTER parent (exactly one
-    -C(=O)-O-C ester and NO free -COOH) as '<alkyl>...oate', with an
+    -C(=O)-O-C ester and NO free -COOH) as '<alkyl> ...oate', with an
     addressable leading '(stereo)-N-amino' splice point exposed. Built by
     reconstructing the parent's OWN free acid, naming it systematically, and
     re-esterifying with the ester's O-alkyl word (taken from the ordinary
@@ -1706,7 +1706,7 @@ def _try_backbone_substitutive(mol) -> Optional[str]:
     # Parent scope: the C-terminal residue is the parent skeleton and must
     # carry EXACTLY one senior acid-class group -- either one free carboxylic
     # acid, OR (no free acid at all) exactly one carboxylic-ESTER C-terminus
-    # (a 'methyl...oate' parent). An aldehyde / primary-amide / dual-acid
+    # (a 'methyl ...oate' parent). An aldehyde / primary-amide / dual-acid
     # C-terminus is out of THIS producer's scope (never guess a different
     # principal group / parent skeleton); it declines here and the RT-gate is
     # the final backstop for anything that slips through.

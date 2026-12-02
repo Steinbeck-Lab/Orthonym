@@ -4,7 +4,7 @@ ring/chain the parent (a phase residual / general-engine).
 Root cause (measured): ``rules/polyfunctional.py::_name_ring_as_parent_polyfunctional``
 Step 6 unconditionally added EVERY non-principal FG match's off-ring atoms to
 ``consumed_atoms`` -- including ``secondary_amide``/``tertiary_amide``, whose
-``get_prefix`` is ``None`` (seniority.py:916-917, "Named via acylamino pathway
+``get_prefix()`` is ``None`` (seniority.py:916-917, "Named via acylamino pathway
 in universal pipeline") so Step 5 never actually emits a prefix for them. That
 orphaned the acyl R-group carbon (its only path back to the ring runs through
 the now-"parent" amide N/C=O atoms), so the universal substituent walker could

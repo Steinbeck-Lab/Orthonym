@@ -12,11 +12,11 @@ def test_nitrophenoxymethyl_oxirane_names(namer):
     # (`l3_one_kind_of_substitutable_h`), independent of what decorates the
     # substituent, so no "2-" is cited here either.
     #
-    # Brackets: NESTED, not collapsed. `4-nitrophenoxy` keeps the
+    # Brackets: NESTED, not collapsed. `4-nitrophenoxy` (keeps the
     # retained CONTRACTED "phenoxy" spelling even when the ring is substituted
     # -- BB verbatim `(4-chlorophenoxy)benzene`, `(2-nitrophenoxy)borane`) is
     # itself a LOCANT-BEARING (compound) sub-component of the larger
-    # substituent prefix `{oxy}methyl`, so per / it takes its own
+    # substituent prefix `{oxy}methyl`, so per /it takes its own
     # enclosing marks BEFORE concatenating "methyl", exactly parallel to the
     # analogous (X-phenyl)+methyl/methoxy sub-component pattern the Blue Book
     # prints verbatim: `[(3-chlorophenyl)methyl]benzene`,
@@ -24,7 +24,7 @@ def test_nitrophenoxymethyl_oxirane_names(namer):
     # The retained contraction changes the SPELLING of the atomic unit
     # ("phenoxy" vs "(phenyl)oxy"), not whether a decorated, LOCANTED version
     # of it needs its own marks as a sub-component. The outer citation on
-    # oxirane then escalates (-> [ over the inner marks. The decision is
+    # oxirane then escalates ( -> [ over the inner marks. The decision is
     # keyed on `starts_with_locant` (does the oxy prefix CITE a locant), not
     # on `is_complex_substituent`/`enclose_if_compound` -- those flag
     # 'benzyloxy'/'cyclohexyloxy' as compound two-morpheme prefixes even
@@ -61,9 +61,9 @@ def test_plain_aryloxymethyl_unchanged(namer, smi, expected):
     # 'benzyloxymethyl'/'cyclohexyloxymethyl'. Only the contracted
     # prefixes are simple ("considered as simple prefixes", the Blue Book:
     # methoxy, ethoxy, propoxy, butoxy, phenoxy, tert-butoxy); 'benzyloxy' and
-    # 'cyclohexyloxy' are concatenations and so compound, and (:7232)
+    # 'cyclohexyloxy' are concatenations and so compound, and
     # encloses them inside another prefix -- '(benzyloxy)carbonyl (preferred
-    # prefix)' (:18116), '(cyclohexyloxy)benzene (PIN)' (:27768). Gold row
+    # prefix)', '(cyclohexyloxy)benzene (PIN)'. Gold row
     # W2F-P1-P01 corrected in the same commit. OPSIN 2.9.0 full-key exact.
     ("Oc1ccc(COCc2ccccc2)cc1", "4-[(benzyloxy)methyl]phenol"),
     ("Clc1ccc(COC2CCCCC2)cc1", "1-chloro-4-[(cyclohexyloxy)methyl]benzene"),

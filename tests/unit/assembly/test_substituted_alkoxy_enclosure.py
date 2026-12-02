@@ -1,15 +1,15 @@
 """A substituent prefix on a retained contracted alkoxy prefix makes a compound prefix.
 
- (the Blue Book): 'methoxy', 'ethoxy', 'propoxy', 'butoxy' and 'phenoxy' "are
+(the Blue Book): 'methoxy', 'ethoxy', 'propoxy', 'butoxy' and 'phenoxy' "are
 fully substitutable (with the exception of tert-butoxy) and are considered as simple
-prefixes". One of them carrying a substituent prefix is a compound prefix,:15762),
-and (:7232) "Parentheses are used around compound (see and complex (see
- prefixes": '1-(chloromethoxy)-4-nitrobenzene (PIN)' (:27711), '[2-(carboxymethoxy)
-ethoxy]acetic acid' (:23112). Without a locant the digit test did not see it, so the bridged
+prefixes". One of them carrying a substituent prefix is a compound prefix,
+and "Parentheses are used around compound and complex (see
+) prefixes": '1-(chloromethoxy)-4-nitrobenzene (PIN)', '[2-(carboxymethoxy)
+ethoxy]acetic acid'. Without a locant the digit test did not see it, so the bridged
 fused, the partially hydrogenated fused and the cyclohexane prefix paths cited
 'methoxymethoxy' and 'chloromethoxy' bare. The substituent prefix in front of the stem may
 itself be enclosed: the prefix producers pass '(methylsulfanyl)methoxy', which takes the next
-mark around it ('[(4-methylphenyl)methoxy]benzene',,:21618). OPSIN reads both
+mark around it ('[(4-methylphenyl)methoxy]benzene'). OPSIN reads both
 spellings, so the spelling rests on this test; every name below was read back by OPSIN 2.9.0
 to the input's full InChIKey (S3 planning notes, fix pass; the nested row in the S3 fix round
 1 ledger)."""

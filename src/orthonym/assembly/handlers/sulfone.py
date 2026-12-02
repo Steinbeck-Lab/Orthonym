@@ -52,7 +52,7 @@ def name_sulfone(
         return None
 
     # Wave2: substitutive PIN — '(ethanesulfonyl)ethane'
-    # (BB 28115), "1,1'-sulfonyldibenzene". Functional class stays for
+    # (the Blue Book), "1,1'-sulfonyldibenzene". Functional class stays for
     # --trivial / builder-declined shapes.
     name = None
     if style == "pin":

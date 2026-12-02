@@ -1,16 +1,16 @@
 """P and S oxoacid groups are substituent prefixes at the wider tiers (lane nq-forms-ps).
 
- "Compound and complex substituent groups" (the Blue Book): a group built on
+"Compound and complex substituent groups" (the Blue Book): a group built on
 P, attached through O, S or N to a compound with a senior group, "is named by a compound or
-complex prefix built from prefixes described above": '(phosphonooxy)acetic acid (PIN)' (:36333),
-'3-[(dimethoxyphosphoryl)sulfanyl]propanoic acid (PIN)' (:36335),
-'3-{[hydroxy(sulfanyl)phosphorothioyl]amino}propanoic acid (PIN)' (:36337).
-(:36484): '3-(sulfooxy)propanoic acid (PIN)' (:36488), '3-(sulfamoyloxy)propanoic acid (PIN)'
-(:36494). (:36937) method (1): '3-{[hydroxy(phosphonooxy)phosphoryl]oxy}propanoic
-acid'. (:41211,:41213): 'sulfonato', 'phosphonato' are the preselected prefixes of
+complex prefix built from prefixes described above": '(phosphonooxy)acetic acid (PIN)',
+'3-[(dimethoxyphosphoryl)sulfanyl]propanoic acid (PIN)',
+'3-{[hydroxy(sulfanyl)phosphorothioyl]amino}propanoic acid (PIN)'.
+: '3-(sulfooxy)propanoic acid (PIN)', '3-(sulfamoyloxy)propanoic acid (PIN)'
+. method (1): '3-{[hydroxy(phosphonooxy)phosphoryl]oxy}propanoic
+acid'.: 'sulfonato', 'phosphonato' are the preselected prefixes of
 the anions. A skeletal 'a' chain ending on O ('1,1-dioxo-2-oxa-1lambda6-thiaethyl') is not
-one of these: (:6465) "The chain must be terminated by a C atom or one of the
-following heteroatoms: P, As, Sb,...".
+one of these: "The chain must be terminated by a C atom or one of the
+following heteroatoms: P, As, Sb, ...".
 """
 import pytest
 from rdkit import Chem
@@ -59,8 +59,8 @@ GROUPS = [
     ("C[C:2][S:1]P(=S)(OC)OC", "(dimethoxyphosphorothioyl)sulfanyl"),
     ("C[C:2][P:1](=O)(O)OC", "hydroxy(methoxy)phosphoryl"),
     ("C[C:2][S:1](=O)(=O)N(C)CC", "ethyl(methyl)sulfamoyl"),
-    # compound ligands: enclosed, the first included, and multiplied with bis,
-    # the Blue Book 'bis(dimethylamino) (preferred prefix)';:26318;:18116)
+    # compound ligands: enclosed, the first included, and multiplied with bis (
+    # the Blue Book 'bis(dimethylamino) (preferred prefix)';)
     ("C[C:2][O:1]P(=O)(NC)NC", "[bis(methylamino)phosphoryl]oxy"),
     ("C[C:2][O:1]P(=O)(N(C)C)N(C)C", "[bis(dimethylamino)phosphoryl]oxy"),
     ("C[C:2][O:1]P(=O)(SCC)SCC", "[bis(ethylsulfanyl)phosphoryl]oxy"),
@@ -133,17 +133,17 @@ def test_one_shape_predicate_for_the_spine_exclusion_and_the_namer(smiles, atom,
 
 
 @pytest.mark.parametrize("smiles,preferred", [
-    ("C[C:2][O:1]S(=O)(=O)O", True),                               # sulfooxy,:31342
-    ("C[C:2][O:1]P(=O)(O)O", True),                                # phosphonooxy,:36333
-    ("c1cccc[c:2]1[S:1](=O)(=O)[O-]", True),                       # sulfonato,:41211
-    ("C[C:2][S:1](=O)(=O)Cl", True),                               # (chlorosulfonyl),:36492
-    ("C[C:2][S:1](=O)(=O)OC", True),                               # (methoxysulfonyl),:36540
-    ("C[C:2][S:1]P(=S)(OC)OC", True),                              # (dimethoxyphosphoryl)sulfanyl,:36335
+    ("C[C:2][O:1]S(=O)(=O)O", True),                               # sulfooxy
+    ("C[C:2][O:1]P(=O)(O)O", True),                                # phosphonooxy
+    ("c1cccc[c:2]1[S:1](=O)(=O)[O-]", True),                       # sulfonato
+    ("C[C:2][S:1](=O)(=O)Cl", True),                               # (chlorosulfonyl)
+    ("C[C:2][S:1](=O)(=O)OC", True),                               # (methoxysulfonyl)
+    ("C[C:2][S:1]P(=S)(OC)OC", True),                              # (dimethoxyphosphoryl)sulfanyl
     ("C[C:2][O:1]P(=O)(OC)OC", True),
-    ("C[C:2][O:1]P(=O)(O)OP(=O)(O)O", True),                       # method (2),:36949
-    ("C[C:2][P:1](=O)(O)c1ccccc1", False),                         # hydroxy(phenylphosphonoyl),:36244
-    ("C[C:2][P:1](=O)(Cl)Cl", False),                              # phosphorodichloridoyl,:36166
-    ("C[C:2][P:1](=O)(N(C)C)N(C)C", False),                        # phosphoramidoyl,:36178
+    ("C[C:2][O:1]P(=O)(O)OP(=O)(O)O", True),                       # method (2)
+    ("C[C:2][P:1](=O)(O)c1ccccc1", False),                         # hydroxy(phenylphosphonoyl)
+    ("C[C:2][P:1](=O)(Cl)Cl", False),                              # phosphorodichloridoyl
+    ("C[C:2][P:1](=O)(N(C)C)N(C)C", False),                        # phosphoramidoyl
     ("C[C:2][P:1](=S)(O)O", False),                                # thiophosphono
     ("C[C:2][O:1]P(=O)(O)OCC", False),                             # acid function left on the centre
     ("C[C:2][O:1]P(=O)([O-])O", False),                            # monoanion

@@ -47,7 +47,7 @@ class TestNameSalt:
         """Test alkali metal with alkoxide anion.
 
         169.6-04: the anion now routes through route_charged, which emits the
-        IUPAC-2013 PIN -olate form (``methanolate``, rather than the
+        IUPAC-2013 PIN -olate form (``methanolate``) rather than the
         retained ``methoxide``. Both are valid (the Blue Book lists ``sodium
         methoxide`` (PIN) AND ``sodium methanolate``); ``lithium methanolate``
         round-trips in OPSIN to C[O-].[Li+] (RT-verified strict equivalent)."""
@@ -77,7 +77,7 @@ class TestNameZwitterion:
     def test_glycine_zwitterion_systematic(self):
         """Test glycine zwitterion with systematic naming.
 
-         charged Slice B: with style='systematic' the retained-name
+        charged Slice B: with style='systematic' the retained-name
         lookup is skipped and route_charged GUARD 4 ->
         ``_name_primary_amine_azaniumyl_zwitterion`` produces the ionic anion-is-
         parent form -- the anion (``acetate``) is the parent, the protonated amine
@@ -159,7 +159,7 @@ class TestStoichiometricPrefix:
 
 
 # ============================================================================
-# a phase / — zwitterion inner salt) naming (Wave 0)
+# a phase / — zwitterion (inner salt) naming (Wave 0)
 #
 # Retained amino-acid zwitterions (glycine/betaine) MUST stay (assert NOW).
 # Non-retained zwitterions currently strip the charge and name the neutral
@@ -175,17 +175,17 @@ class TestSUB01ZwitterionNegativeCanary:
     """Retained / structured zwitterion names."""
 
     def test_glycine_zwitterion_is_azaniumylacetate(self):
-        """ "Zwitterionic amino acids are named in two ways" (the Blue Book, example:54561
-        'azaniumylacetate glycine zwitterion'): the zwitterion is named by prefixing the cationic group to the anionic
-        parent,:42473). The retained 'glycine' names the neutral acid and:50943 gives it no PIN, so
+        """ "Zwitterionic amino acids are named in two ways" (the Blue Book, example
+        'azaniumylacetate  glycine zwitterion'): the zwitterion is named by prefixing the cationic group to the anionic
+        parent. The retained 'glycine' names the neutral acid and gives it no PIN, so
         it no longer pre-empts the structured name (ruling R6, RULINGS-ANION.md). OPSIN reads the name to the input."""
         assert name_compound("[NH3+]CC(=O)[O-]") == "azaniumylacetate"
 
 class TestSUB01Zwitterion:
-    """Non-retained zwitterion -> whole-skeleton azaniumyl...oate ."""
+    """Non-retained zwitterion -> whole-skeleton azaniumyl...oate."""
 
     def test_gaba_zwitterion_whole_skeleton(self):
         # 4-aminobutanoate zwitterion -> 4-azaniumylbutanoate (both centres): (the Blue Book,
-        # example:54561); the deferred row of 169.5 is built since ruling R6 (RULINGS-ANION.md).
+        # example); the deferred row of 169.5 is built since ruling R6 (RULINGS-ANION.md).
         name = name_compound("[NH3+]CCCC(=O)[O-]")
         assert name == "4-azaniumylbutanoate"

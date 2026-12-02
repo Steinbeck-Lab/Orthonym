@@ -1,25 +1,25 @@
 """Acid salts of polybasic acids: the name keeps the charge on the ionized group.
 
- "Acid salts of polybasic organic acids are named in two ways"
+"Acid salts of polybasic organic acids are named in two ways"
 (the Blue Book):
-  :31593 "(1) by substitutive nomenclature in which the free acid is cited as a
+  "(1) by substitutive nomenclature in which the free acid is cited as a
           prefix to the name of the anion;"
-  :31594 "(2) in the same way as the neutral salts, the remaining acid hydrogen
-          atom(s) being indicated by the word 'hydrogen'..."
-  :31596 "Method (1) generates preferred IUPAC names, except when the structure of
+  "(2) in the same way as the neutral salts, the remaining acid hydrogen
+          atom(s) being indicated by the word 'hydrogen' ..."
+  "Method (1) generates preferred IUPAC names, except when the structure of
           the acid salt is unknown."
-The anion is senior to the acid "SENIORITY ORDER FOR CLASSES", Table 4.1,
-'4 Anions':18167 before '7 Acids':18170), and "CHOICE OF AN ANIONIC PARENT
-STRUCTURE" (:41261) takes "(a) parent with the maximum number of anionic centers"
-(:41265). So for the salt of the CH2 carboxylate of 2-(carboxymethyl)benzoic acid
+The anion is senior to the acid ("SENIORITY ORDER FOR CLASSES", Table 4.1,
+'4 Anions' before '7 Acids'), and "CHOICE OF AN ANIONIC PARENT
+STRUCTURE" takes "(a) parent with the maximum number of anionic centers"
+. So for the salt of the CH2 carboxylate of 2-(carboxymethyl)benzoic acid
 the parent is the acetate: 'sodium (2-carboxyphenyl)acetate'. The name that used
 to ship, 'sodium 2-(carboxymethyl)benzoate', makes the RING carboxylate the anion:
 a different species with the same standard InChIKey.
 
 The Blue Book draws its method (2) examples with the hydron as a bare H+ beside the
 fully ionized anion (the structure of the acid salt unknown):
-  :31610 "(2) sodium hydrogen 2-(carboxylatomethyl)benzoate (PIN)"
-  :31612 "(2) potassium sodium hydrogen propane-1,2,3-tricarboxylate (PIN)"
+  "(2) sodium hydrogen 2-(carboxylatomethyl)benzoate (PIN)"
+  "(2) potassium sodium hydrogen propane-1,2,3-tricarboxylate (PIN)"
 
 Every name here is read back by a FRESH OPSIN call (tests/support/rt_assert.
 _independent_parse), and for a known site its fixed-H InChI (RDKit) must be the
@@ -101,10 +101,10 @@ def test_method_2_needs_a_remaining_anionic_site():
 @pytest.mark.parametrize("smiles,name", [
     # the hydrocarbyl group before 'hydrogen': (the Blue Book)
     # "the components present are cited in the order, cation, hydrocarbyl group,
-    # hydrogen, anion";:35944 "sodium methyl hydrogen phosphate (PIN)"
+    # hydrogen, anion"; "sodium methyl hydrogen phosphate (PIN)"
     ("[Na+].[H+].[O-]P(=O)([O-])OC", "sodium methyl hydrogen phosphate"),
     ("[K+].[H+].[O-]P(=O)([O-])OCC", "potassium ethyl hydrogen phosphate"),
-    #:31625 "CH3-P(O)(O-)2 K+ H+ potassium hydrogen methylphosphonate (PIN)"
+    # "CH3-P(O)(O-)2 K+ H+ potassium hydrogen methylphosphonate (PIN)"
     ("[K+].[H+].CP(=O)([O-])[O-]", "potassium hydrogen methylphosphonate"),
 ])
 def test_bare_hydron_on_one_oxoacid_centre(smiles, name):
@@ -117,14 +117,14 @@ def test_bare_hydron_on_one_oxoacid_centre(smiles, name):
 
 
 def test_diphosphonate_acid_salt_keeps_a_salt_name():
-    """ (the Blue Book): an organic derivative of a polybasic
+    """(the Blue Book): an organic derivative of a polybasic
     inorganic oxoacid takes method (2); the 'dihydrogen' word does not place the
     hydrons among the two equivalent phosphonic acid groups. The anion is the
-    multiplicative one: the phosphonic acid is not a suffix Note
-    :35457;:35461 "ethylphosphonic acid (PIN) (not ethanephosphonic acid)"), two
-    of them on one linking group are multiplied (:5854 "[azanediylbis(methylene)]-
-    bis(phosphonic acid) (PIN)",:7148 'bis(phosphonic acid)'), and -CH2- is
-    'methylene' (:5188). The best-effort tier gives the same salt name, never the
+    multiplicative one: the phosphonic acid is not a suffix (Note
+    ; "ethylphosphonic acid (PIN) (not ethanephosphonic acid)"), two
+    of them on one linking group are multiplied ("[azanediylbis(methylene)]-
+    bis(phosphonic acid) (PIN)", 'bis(phosphonic acid)'), and -CH2- is
+    'methylene'. The best-effort tier gives the same salt name, never the
     adduct form."""
     jar_or_skip()
     from tests.support.rt_assert import _independent_parse
@@ -144,9 +144,9 @@ def test_diphosphonate_acid_salt_keeps_a_salt_name():
     ("[Na+].OP(=O)([O-])CP(=O)(O)O", "sodium trihydrogen methylenebis(phosphonate)"),
 ])
 def test_linked_phosphonic_acids_are_multiplied(smiles, name):
-    """ (the Blue Book) with: identical phosphonic acid
-    parents joined by one linking group (:35472 "(naphthalene-2,6-diyl)bis-
-    (phosphonous acid) (PIN)"; 'benzene-1,4-diyl' is not recommended,:16282)."""
+    """(the Blue Book) with identical phosphonic acid
+    parents joined by one linking group ("(naphthalene-2,6-diyl)bis-
+    (phosphonous acid) (PIN)"; 'benzene-1,4-diyl' is not recommended)."""
     jar_or_skip()
     from tests.support.rt_assert import _independent_parse
     r = _pin(smiles)
@@ -168,14 +168,14 @@ def test_method_2_where_method_1_has_no_parent(smiles, name):
     strict path's name, labelled systematic_verified ("a correct systematic name that
     is not the PIN"), is the best-effort tier's name (tests/support/default_tier.py).
 
-    A one- or two-carbon parent is the retained formate / acetate,
+    A one- or two-carbon parent is the retained formate / acetate (
     the Blue Book), which does not take its own suffix group as a prefix:
-     :4969 "A suffix explicitly or implicitly present cannot be
-    expressed as a prefix",:4973 "propanedioic acid (PIN) malonic acid (not
+    "A suffix explicitly or implicitly present cannot be
+    expressed as a prefix", "propanedioic acid (PIN) malonic acid (not
     2-carboxyacetic acid)". The decline is structural (the chain length from the
     ionized carboxy carbon), so a substituted stem ('2-carboxy-2-chloroethanoate')
     declines too. The method (2) name is right and reads back with the input's
-    hydrons, but it is not the PIN for a drawn site (:31596), so it ships below."""
+    hydrons, but it is not the PIN for a drawn site, so it ships below."""
     jar_or_skip()
     from tests.support.default_tier import declined_pin_row
     from tests.support.rt_assert import _independent_parse
@@ -187,8 +187,8 @@ def test_method_2_where_method_1_has_no_parent(smiles, name):
 
 def test_benzene_ring_takes_method_1_with_the_retained_benzoate_as_parent():
     """A benzene ring with one ionized carboxy group has the retained benzoic acid as its parent
-    , the Blue Book), which takes the free acid as a 'carboxy' prefix like any
-    other parent: 'potassium 2-carboxybenzoate' is the PIN (1),:31593,:31596), so
+    (the Blue Book), which takes the free acid as a 'carboxy' prefix like any
+    other parent: 'potassium 2-carboxybenzoate' is the PIN, so
     the default tier ships it (rules/acid_salt_anions.py). It used to be built only as the method
     (2) name below the PIN, 'potassium hydrogen benzene-1,2-dicarboxylate'."""
     jar_or_skip()
@@ -215,7 +215,7 @@ def test_chain_parent_length_is_structural():
 def test_anion_word_with_a_carboxylate_suffix_cites_no_acid_hydron():
     """The 'hydrogen' word is added unless the anion word cites the acid hydrons
     itself: the free-acid prefix 'carboxy' does, the '-carboxylate' suffix and the
-    'carboxylato' prefix do not,:31593-:31597)."""
+    'carboxylato' prefix do not."""
     from orthonym.rules.salts import _anion_word_expresses_acid_hydrons
     assert _anion_word_expresses_acid_hydrons("6-carboxyhexanoate")
     assert _anion_word_expresses_acid_hydrons("dihydrogen phosphate")
@@ -242,7 +242,7 @@ def test_best_effort_keeps_the_salt_form(smiles):
 
 # --- the surrogate of a linked phosphonic acid is named only when a sulfonic acid can be its parent -------------
 # "SENIORITY ORDER FOR CLASSES", Table 4.1 (the Blue Book): "7a 'Suffix' acids in the order carboxylic
-# (not including carbonic or polycarbonic acids...), sulfonic, sulfinic,...": a surrogate that also carries a
+# (not including carbonic or polycarbonic acids ...), sulfonic, sulfinic, ...": a surrogate that also carries a
 # carboxy group is a carboxylic acid and its name does not end in 'sulfonic acid' (``_SULFONIC_SUFFIX_RE``), so
 # the multiplicative name of the phosphonic acids is not built.
 

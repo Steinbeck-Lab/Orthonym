@@ -64,7 +64,7 @@ release_refusals_only = pytest.mark.skipif(
 
 def release_capabilities(monkeypatch) -> None:
     """The engine as it is with OPSIN 2.9.0, whichever OPSIN is in use: no phane name is built (the producers read
-    ``opsin_capabilities["phane"]``; no ring assembly name has composite locants (``composite_assembly``); the
+    ``opsin_capabilities()["phane"]``; no ring assembly name has composite locants (``composite_assembly``); the
     ``halogen_uide`` entry is set too, so the capability set is the release's, though no producer reads it). For a
     test of a naming path that a phane name outranks when the OPSIN in use reads phane names (a von Baeyer budget, an
     amido prefix), or of the primed names of a ring assembly of three or more rings: the path stays under test with

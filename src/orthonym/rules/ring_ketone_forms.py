@@ -3,7 +3,7 @@
 A ring atom with a double bond to an atom outside the ring (a ring C=O, C=S, C=N: the 'oxo',
 'sulfanylidene' and 'imino' prefixes) has no ring double bond, so the ring is not the bare mancude
 parent: the name cites added or indicated hydrogen and hydro prefixes, "'Added indicated
-hydrogen'" (the Blue Book) and (:24695), 'pyridin-1(2H)-yl (preferred prefix)'.
+hydrogen'" (the Blue Book) and, 'pyridin-1(2H)-yl (preferred prefix)'.
 '(4-oxoquinazolin-3(4H)-yl)acetic acid' and '3-(4-chlorophenyl)-4-oxo-3,4-dihydroquinazolin-2-yl',
 not the catalogue's mancude stems '4-oxoquinazolin-3-yl' and '4-oxoquinazolin-2-yl'. The fusion name of
 the ring as drawn is ``rules.fused_forms.fused_system_form``'s; this module routes such a ring to it

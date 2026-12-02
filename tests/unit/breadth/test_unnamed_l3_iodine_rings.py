@@ -9,41 +9,41 @@ ring 'a' ('ioda') spelling that the von Baeyer, spiro and monocycle replacement 
 (``rules/ring_replacement``), so every polycycle with an iodine void; and, for the rest, small gates.
 
 Governing rules (the Blue Book, section headings with the line):
-* "Heterogeneous heterocyclic von Baeyer systems" (:9763,:9765): the replacement ('a') prefixes
-  "are placed in front of the name of the corresponding hydrocarbon..., cited in the order: F > Cl > Br > I > O
-  > S >... > Tl" -- iodine has its citation position. (:9789) ranks eighteen elements for a numbering
+* "Heterogeneous heterocyclic von Baeyer systems": the replacement ('a') prefixes
+  "are placed in front of the name of the corresponding hydrocarbon ..., cited in the order: F > Cl > Br > I > O
+  > S > ... > Tl" -- iodine has its citation position. ranks eighteen elements for a numbering
   tie and no halogen: an admitted halogen takes the rank of the citation order (ahead of oxygen), and a name
   that carries it is recorded as not the PIN.
 * "Heterocyclic polyalicyclic parent hydrides having heteroatoms with nonstandard bonding numbers"
-  (:9867): "The symbol is placed before the appropriate 'a' prefix"; (:6448): "placed immediately after
+  : "The symbol is placed before the appropriate 'a' prefix";: "placed immediately after
   the locant". A ring iodine has two or more ring bonds and the standard bonding number is 1, so the symbol is
   always cited.
-* "Heteromonocyclic hydrides named by skeletal replacement ('a') nomenclature" (:8478): rings of ten or
-  fewer members take the Hantzsch-Widman name,:9158, the lambda form), so the 'a' monocycle name
+* "Heteromonocyclic hydrides named by skeletal replacement ('a') nomenclature": rings of ten or
+  fewer members take the Hantzsch-Widman name (the lambda form), so the 'a' monocycle name
   of ``terminal_ring`` stands aside where those namers name the ring and is the name of the rings they cannot
   name (a cumulated ring, two atoms of one halogen). The ring-closure double bond of a replacement monocycle is
-  cited with the compound locant '1(n)' criterion (1),:16635, OPSIN reads it).
-* "Anions formed by addition of hydride ions" (:41089), method (2): "by adding the suffix 'ide' to a
+  cited with the compound locant '1(n)' (criterion (1), OPSIN reads it).
+* "Anions formed by addition of hydride ions", method (2): "by adding the suffix 'ide' to a
   parent hydride in which the bonding number at the anionic site is higher than the standard bonding number and is
-  expressed by the lambda-convention" ('diphenyl-lambda3-iodanide',:41110): the ring iodanuide centre is the
+  expressed by the lambda-convention" ('diphenyl-lambda3-iodanide'): the ring iodanuide centre is the
   'ide' of the lambda3 hydride ('1lambda3-iodinan-1-ide'), with two fluorines the lambda5 one.
-* "Application of the lambda-convention with the suffix 'ylium'" (:41694): "Cationic heterocycle having a
+* "Application of the lambda-convention with the suffix 'ylium'": "Cationic heterocycle having a
   cationic center on a heteroatom that has one more skeletal bonds than it has in the corresponding neutral
   heterocycle is named by adding the suffix 'ylium' to the name of the neutral parent hydride for which the
   lambda-convention has been used to describe a nonstandard bonding state of the heteroatom"
-  ('1lambda3-benziodol-1-ylium (PIN)',:41708): the ring iodonium centre is the 'ylium' of the lambda3 hydride,
-  '1lambda3-iodinan-1-ylium'. It is not the 'ium' of (:41366), which adds a hydron to a hydride
-  ('diphenyliodanium (PIN)',:41362): 'iodinan-1-ium' is the [IH2+] of one hydrogen pair more, which the
+  ('1lambda3-benziodol-1-ylium (PIN)'): the ring iodonium centre is the 'ylium' of the lambda3 hydride,
+  '1lambda3-iodinan-1-ylium'. It is not the 'ium' of, which adds a hydron to a hydride
+  ('diphenyliodanium (PIN)'): 'iodinan-1-ium' is the [IH2+] of one hydrogen pair more, which the
   standard InChIKey cannot tell from the cation.
-* (:11813) and (2) (:15814) for the benzoheterocycle as a substituent
-  ('2-(1H-1lambda3-benziodol-1-yl)ethan-1-amine'); (:18162): amines (class 19,:18192) are senior
+* and for the benzoheterocycle as a substituent
+  ('2-(1H-1lambda3-benziodol-1-yl)ethan-1-amine');: amines (class 19) are senior
   to the heterocycle, so the amine is the suffix of the chain and the ring a substituent.
 
 Every name below is a best-effort name read back through a FRESH OPSIN 2.9.0 call to the full InChIKey of the
 input (``assert_full_rt``); none is a PIN, and the default tier declines each (NO_VERIFIED_PIN), except the
 lane-D parents whose ring system the book prints (``data/halogen_ring_parents``). The hand-checked name
 facts, each with its locant rule:
-* single-heteroatom ring systems take the lowest locant for the heteroatom,:9777), so
+* single-heteroatom ring systems take the lowest locant for the heteroatom, so
   '2lambda3-iodabicyclo[3.3.0]octane' and not '3lambda3-';
 * a ring iodine cited with its lambda before 'ioda' ('2lambda3-ioda-3,5,7-triazabicyclo[4.3.0]nona-...'), iodine
   first in the citation order.
@@ -65,8 +65,8 @@ L = "λ"  # the lambda of the book's spelling
 # 1. The names, by class. (smiles, the best-effort name). A PubChem row where the class has one.
 # ---------------------------------------------------------------------------------------------
 POLYCYCLES = [
-    # CID163418152: a pyrrole ring on a six-membered ring of one iodine and two nitrogens: 'ioda' before
-    # 'aza'; the heteroatom locants {2,3,5,7} are the lowest set,
+    # CID163418152: a pyrrole ring on a six-membered ring of one iodine and two nitrogens ('ioda' before
+    # 'aza'; the heteroatom locants {2,3,5,7} are the lowest set)
     ("C1=CNC2=C1I=NC=N2", f"2{L}3-ioda-3,5,7-triazabicyclo[4.3.0]nona-1(6),2,4,8-tetraene"),
     # CID164151012: an imidazo-fused six-membered ring with the iodine at the position next to a ring fusion
     ("CC1=CN2C=IC=CC2=N1", f"8-methyl-3{L}3-ioda-1,7-diazabicyclo[4.3.0]nona-2,4,6,8-tetraene"),
@@ -84,17 +84,17 @@ POLYCYCLES = [
 
 MONOCYCLES = [
     # CID154529533: the iodine is numbered 1 and one of its double bonds closes the ring: the compound locant
-    # '1(7)' criterion (1),:16635), a cumulated I=C=C pair no mancude parent holds
+    # '1(7)' (criterion (1)), a cumulated I=C=C pair no mancude parent holds
     ("C1=CC=NI=C=C1", f"1{L}3-ioda-2-azacyclohepta-1(7),2,4,6-tetraene"),
     # CID163919246: the same cumulated pair in a five-membered ring, with two substituents
     ("CC1=C(I=C=C1)C", f"4,5-dimethyl-1{L}3-iodacyclopenta-1,2,4-triene"),
-    # CID142695052 shape: two iodine atoms in one ring: the Hantzsch-Widman lambda namer refuses
+    # CID142695052 shape: two iodine atoms in one ring (the Hantzsch-Widman lambda namer refuses
     # two atoms of one element, so the 'a' name is the one there is)
     ("C1=CI=CC=I1", f"1{L}3,4{L}3-diiodacyclohexa-1,3,5-triene"),
 ]
 
 IONS = [
-    # the iodanuide centre of a ring: 'ide' of the lambda3 hydride method (2),:41089)
+    # the iodanuide centre of a ring: 'ide' of the lambda3 hydride (method (2))
     ("C1CC[I-]CC1", f"1{L}3-iodinan-1-ide"),
     ("C1=CC=C[I-]C=C1", f"1H-1{L}3-iodepin-1-ide"),                          # CID163685007 shape
     ("C1C[I-]1", f"1{L}3-iodiran-1-ide"),
@@ -102,17 +102,17 @@ IONS = [
     # with two fluorines on the iodine: the lambda5 hydride, the fluorines as prefixes of its locant
     ("F[I-]1(F)CCCCC1", f"1,1-difluoro-1{L}5-iodinan-1-ide"),
     ("c1ccc2c(c1)[I-]2(F)F", f"7,7-difluoro-7{L}5-iodabicyclo[4.1.0]hepta-1,3,5-trien-7-ide"),   # CID178177482
-    # the iodonium centre of a ring: 'ylium' of the lambda3 hydride,:41694); the indicated hydrogen
-    # that stands on the centre goes with the hydride ion ('1lambda3-benziodol-1-ylium (PIN)',:41708)
+    # the iodonium centre of a ring: 'ylium' of the lambda3 hydride; the indicated hydrogen
+    # that stands on the centre goes with the hydride ion ('1lambda3-benziodol-1-ylium (PIN)')
     ("C1CC[I+]CC1", f"1{L}3-iodinan-1-ylium"),
     ("C1=CC=C[I+]C=C1", f"1{L}3-iodepin-1-ylium"),
     ("C1CC2CC1[I+]2", f"5{L}3-iodabicyclo[2.1.1]hexan-5-ylium"),
-    ("c1ccc2c(c1)[I+]C=C2", f"1{L}3-benziodol-1-ylium"),     # the book's own example,:41708
+    ("c1ccc2c(c1)[I+]C=C2", f"1{L}3-benziodol-1-ylium"),     # the book's own example
     ("c1ccc2c(c1)[I-]C=C2", f"1H-1{L}3-benziodol-1-ide"),    # the fusion name of the hydride, 'ide' of it
     ("c1ccc2c(c1)[I+]CC2", f"2,3-dihydro-1{L}3-benziodol-1-ylium"),
     # diphenyleneiodonium, a real cation: the von Baeyer name of its three rings, 'ylium' at the iodine
     ("c1ccc2c(c1)[I+]c1ccccc1-2", f"8{L}3-iodatricyclo[7.4.0.0^2,7]trideca-1(13),2,4,6,9,11-hexaen-8-ylium"),   # CID89022182
-    # the ring ion is the parent whatever the principal group of the chain on it: the ionic centre)
+    # the ring ion is the parent whatever the principal group of the chain on it (the ionic centre)
     ("CCCC(C1C[I-]1)N", f"2-(1-aminobutyl)-1{L}3-iodacyclopropan-1-ide"),   # CID148631374
     ("CCCC(C1C[I+]1)N", f"2-(1-aminobutyl)-1{L}3-iodacyclopropan-1-ylium"),
 ]
@@ -123,10 +123,10 @@ SUBSTITUENTS = [
     ("OC(=O)CC1CC[IH]CC1", f"(1{L}3-iodinan-4-yl)acetic acid"),
     # the free valence on the iodine: no Hantzsch-Widman substituent builder, the 'a' name of the ring
     ("NCCI1CCCCC1", f"2-(1{L}3-iodacyclohexan-1-yl)ethan-1-amine"),
-    # a benzene ring on the iodine ring: the benzoheterocycle name of the substituent, (2))
+    # a benzene ring on the iodine ring: the benzoheterocycle name of the substituent
     ("NCCI1C=Cc2ccccc12", f"2-(1H-1{L}3-benziodol-1-yl)ethan-1-amine"),
     ("NCCI1OC(C)(C)c2ccccc12", f"2-(3,3-dimethyl-1{L}3,2-benziodoxol-1(3H)-yl)ethan-1-amine"),
-    # (:16558): "In rings modified by skeletal replacement ('a') nomenclature, low locants are assigned
+    #: "In rings modified by skeletal replacement ('a') nomenclature, low locants are assigned
     # first to heteroatoms and then to unsaturated sites": the iodine of the ring is 1 and the free valence has the
     # lowest locant that leaves (the attachment is 4, not the iodine 4 of a ring numbered from the attachment)
     ("c1cc(ncc1)C1CC[I-]CC1", f"2-(1{L}3-iodacyclohexan-1-id-4-yl)pyridine"),
@@ -196,7 +196,7 @@ def test_the_hantzsch_widman_parent_keeps_its_name_and_its_label(smiles, name):
 # ---------------------------------------------------------------------------------------------
 
 def test_a_hypervalent_iodine_in_a_chain_is_still_a_lambda_iodane_not_a_chain_replacement_atom():
-    """ (:39660): the iodine of '-I(OH)2' is the parent hydride 'lambda3-iodane'. The ring table
+    """(): the iodine of '-I(OH)2' is the parent hydride 'lambda3-iodane'. The ring table
     admits the halogen as a RING atom only: before the guard, the terminal-fragment chain writer took 'ioda'
     for the iodine of a chain and the name was '(1-hydroxy-1lambda3-ioda-2-oxaethyl)benzene'."""
     smiles = "OI(O)c1ccccc1"
@@ -306,7 +306,7 @@ def test_the_macrocycle_builder_does_not_take_the_ring_iodine():
     ("C1=CC=C[I+]C=C1C", f"3-methyl-1{L}3-iodepin-1-ylium"),
 ])
 def test_the_ylium_takes_the_indicated_hydrogen_that_stands_on_its_own_atom(smiles, name):
-    """ (:41694), the example '1lambda3-benziodol-1-ylium (PIN)' (:41708): the hydride '1H-1lambda3-
+    """(), the example '1lambda3-benziodol-1-ylium (PIN)': the hydride '1H-1lambda3-
     benziodole' loses its hydride ion from the very atom that carries the indicated hydrogen, and the cation
     has none to cite. The 'ide' of the same hydride is not an example of the book and keeps the symbol."""
     res = name_best_effort(smiles)
@@ -316,7 +316,7 @@ def test_the_ylium_takes_the_indicated_hydrogen_that_stands_on_its_own_atom(smil
 
 
 def test_an_indicated_hydrogen_on_another_atom_stays_with_the_ylium():
-    """'3H-1lambda4-thiophen-1-ylium (PIN)' (:41692): the hydrogen that is not on the cationic centre is cited."""
+    """'3H-1lambda4-thiophen-1-ylium (PIN)': the hydrogen that is not on the cationic centre is cited."""
     from orthonym.assembly.halogen_ring_ions import _drop_ylium_indicated_hydrogen
     mol = Chem.MolFromSmiles("C1CC[I+]CC1")
     idx = next(a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "I")

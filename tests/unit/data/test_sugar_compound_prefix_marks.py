@@ -1,8 +1,8 @@
 """A compound amido prefix or acylate word on a monosaccharide name is enclosed.
 
- "Parentheses" (the Blue Book), (:7232): "Parentheses are used around compound... and complex
+"Parentheses" (the Blue Book),: "Parentheses are used around compound ... and complex
 ... prefixes"; a compound anion word of a sugar ester is enclosed too ('D-glucopyranose 6-(dihydrogen phosphate)',
-:53209). (:3477): a compound prefix is alphabetized by its complete name ('deoxy' before
+).: a compound prefix is alphabetized by its complete name ('deoxy' before
 '(2-hydroxyacetamido)'). The sugar producers (data/sugar_names.py) cited both bare; a single compound acylate word
 now declines the functional-class sugar ester, so the systematic ester name (the PIN) is built.
 """

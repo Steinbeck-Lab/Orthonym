@@ -1,4 +1,4 @@
-"""Tests for assembly coverage guard fixes (,).
+"""Tests for assembly coverage guard fixes ().
 
 : Lactone/lactam coverage guard relaxed from ring_size + 4 to ring_size + 8.
 : Hard 20 HA fragment size gate removed; quality filters handle garbled names.

@@ -2,9 +2,9 @@
 it. Every name read back by OPSIN to the input's full key.
 
 * '1,8-di(bicyclo[3.2.1]octan-3-yl)anthracene (PIN)' (the Blue Book);
-* '3,5-di([1,1'-biphenyl]-3-yl)pyridine (PIN)' (:23913;:7469: the brackets
+* '3,5-di([1,1'-biphenyl]-3-yl)pyridine (PIN)' (the brackets
   of a ring assembly are ignored for nesting);
-* (a) (:7104): a substituted prefix takes 'bis' on every writer path.
+* a substituted prefix takes 'bis' on every writer path.
 """
 import pytest
 
@@ -17,9 +17,9 @@ PYR_HPM = "OC(=O)c1cc(C(O)c2ccccc2)nc(C(O)c2ccccc2)c1"
 
 
 @pytest.mark.parametrize("name,expected", [
-    ("bicyclo[3.2.1]octan-3-yl", "1,8-di(bicyclo[3.2.1]octan-3-yl)"),   #:19430
-    ("spiro[4.5]decan-8-yl", "1,8-di(spiro[4.5]decan-8-yl)"),            # (f)
-    ("(13C)methyl", "1,8-di[(13C)methyl]"),                              #:7492
+    ("bicyclo[3.2.1]octan-3-yl", "1,8-di(bicyclo[3.2.1]octan-3-yl)"),   #
+    ("spiro[4.5]decan-8-yl", "1,8-di(spiro[4.5]decan-8-yl)"),            #
+    ("(13C)methyl", "1,8-di[(13C)methyl]"),                              #
 ])
 def test_brackets_alone_never_decide_the_multiplier(name, expected):
     assert format_substituent_prefix(name, [1, 8], 2) == expected
@@ -43,11 +43,11 @@ PIN_ROWS = [
     # unchanged rows (the record must not move them)
     ("Cc1cccc(C)n1", "2,6-dimethylpyridine"),
     ("ClCc1ccc(CCl)nc1", "2,5-bis(chloromethyl)pyridine"),
-    ("CC(C)C1CCC(CC1)C(C)C", "1,4-di(propan-2-yl)cyclohexane"),          #:25719
+    ("CC(C)C1CCC(CC1)C(C)C", "1,4-di(propan-2-yl)cyclohexane"),          #
     # properfix a performance pass (review I1): a ring assembly is a simple component
-    # (f)); the record must survive the merge path.
+    #; the record must survive the merge path.
     ("OC(c1cccc(-c2ccccc2)c1)c1cccc(-c2ccccc2)c1",
-     "di([1,1'-biphenyl]-3-yl)methanol"),                                 #:23913
+     "di([1,1'-biphenyl]-3-yl)methanol"),                                 #
 ]
 
 

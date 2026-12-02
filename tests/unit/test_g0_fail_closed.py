@@ -11,13 +11,13 @@ correctly:
     the fused ring system, so the leftover fused ring is mis-named as an acyclic
     substituent (difuropyridine -> '7-ethoxyfuro[3,2-b]pyridine');
   * and the two-metal species that CRASHED with
-    'NoneType object has no attribute name' through the direct.name /
+    'NoneType object has no attribute name' through the direct .name() /
     raise_on_limit API.
 
 Per guardrail A8 these test the OUTPUT/behaviour for the rule FAMILY (any
 aromatic-in-cage / partial-fused-core / unnameable-acyclic molecule), not literal
-canary rows. The correct PINs (bridged-fused, polycomponent fusion
-, spirobi are Phase-G1+ builds; until then refusal is the
+canary rows. The correct PINs (bridged-fused polycomponent fusion
+spirobi) are Phase-G1+ builds; until then refusal is the
 correct, honest behaviour.
 """
 import pytest
@@ -29,12 +29,12 @@ from orthonym.rules.polycyclic import vonbaeyer_cage_has_aromaticity
 
 
 def _is_refused(smiles: str) -> bool:
-    """Default-path fail-closed signal: the descriptive 'unknown...' fallback."""
+    """Default-path fail-closed signal: the descriptive 'unknown ...' fallback."""
     return is_failure_name(name_compound(smiles))
 
 
 # --------------------------------------------------------------------------- #
-# Family 1 — von-Baeyer / bicyclo cage that would drop aromaticity #
+# Family 1 — von-Baeyer / bicyclo cage that would drop aromaticity            #
 # --------------------------------------------------------------------------- #
 # NOTE (Phase G1, DD7): the three single-bridge naphthalene systems
 # G0 refused (benzonorbornadiene / 1,4-epoxy- / 1,4-ethano-) are now named
@@ -45,7 +45,7 @@ def _is_refused(smiles: str) -> bool:
 # D-b): the spirobi-indane (DD7-spiro-1) left the family too -- it is now named
 # "1',2,3,3'-tetrahydro-1,2'-spirobi[indene]" (pin_verified, OPSIN 2.9.0
 # full-InChIKey exact; the Blue Book, component indicated hydrogen not
-# cited, cf. '1,1'-spirobi[indene] (PIN)':10164), asserted below. The veto keeps
+# cited, cf. '1,1'-spirobi[indene] (PIN)'), asserted below. The veto keeps
 # two witnesses that still reach it (trace 2026-09-26, fresh process per input:
 # vonbaeyer_cage_has_aromaticity returns True on the naming path, and the default
 # path refuses with UNSUPPORTED_RING_SYSTEM): triptycene (PIN
@@ -54,9 +54,9 @@ def _is_refused(smiles: str) -> bool:
 #
 # The benzo-fused bicyclo[2.2.2]octadiene left the family with the bridged fused
 # builder: it is named '1,4-dihydro-1,4-ethanonaphthalene' (pin_verified, OPSIN
-# 2.9.0 full-InChIKey exact), the pattern of (j) (the Blue Book,
+# 2.9.0 full-InChIKey exact), the pattern of (the Blue Book,
 # '1,4-dihydro-1,4-ethanoanthracene (PIN) (not 1,2,3,4-tetrahydro-1,4-
-# ethenoanthracene)',:14399), asserted below.
+# ethenoanthracene)'), asserted below.
 AROMATIC_IN_CAGE = [
     "c1ccc2c(c1)C1c3ccccc3C2c2ccccc21",  # triptycene
 ]
@@ -115,8 +115,8 @@ def test_spirobi_indane_is_named_exactly_and_deterministically():
 
 def test_benzo_bicyclooctadiene_is_named_exactly_and_deterministically():
     """The benzo-fused bicyclo[2.2.2]octadiene left the fail-closed family: every
-    spelling gives one name, the (j) bridged fused PIN (more
-    noncumulative double bonds in the fused parent, the Blue Book,:14399), and
+    spelling gives one name, the bridged fused PIN (more
+    noncumulative double bonds in the fused parent, the Blue Book), and
     that name round-trips to the input's full InChIKey. This replaces the three
     refusal assertions it had (test_aromatic_in_cage_*[C1=CC2CCC1c1ccccc12])."""
     from tests.support.jars import jar_or_skip
@@ -134,9 +134,9 @@ def test_benzo_bicyclooctadiene_is_named_exactly_and_deterministically():
 # Family 2 — polycomponent fused: matched core covers only PART of the system. #
 # G0 (2026-06-18) made these fail closed to kill the phantom 'ethoxy'. #
 # Phase G1b (2026-06-20) SUPERSEDES the outcome for the *unsubstituted* parents:#
-# the polycomponent ortho-fusion constructor now names them CORRECTLY. The G0 #
-# coverage veto remains the backstop for partial-core systems G1b cannot name #
-# (SUBSTITUTED variants — G1b refuses substituted -> still fail closed). #
+# the polycomponent ortho-fusion constructor now names them CORRECTLY. The G0   #
+# coverage veto remains the backstop for partial-core systems G1b cannot name   #
+# (SUBSTITUTED variants — G1b refuses substituted -> still fail closed).        #
 # --------------------------------------------------------------------------- #
 PARTIAL_FUSED_CORE_NAMED = [
     ("c1cc2nc3ccoc3cc2o1", "difuro[3,2-b:2',3'-e]pyridine"),     # gold DD7-S1-safety-2
@@ -228,7 +228,7 @@ def test_general_acyclic_empty_pool_returns_none_not_crash(monkeypatch):
     full-InChIKey exact; D-b), and no other input was found that does (a line
     trace, fresh process, over 8 metal/noble-gas candidates: 0 hits on the
     empty-pool return; the tracer itself was validated on 3 inputs that reach the
-    check). So the branch is exercised directly: a pool whose best is None, as
+    check). So the branch is exercised directly: a pool whose best() is None, as
     when RATIO_REJECT_FLOOR refuses the only candidate. The molecule-level half
     keeps the old witness's no-crash intent and asserts its exact round trip."""
     from tests.support.jars import jar_or_skip
@@ -258,12 +258,12 @@ def test_general_acyclic_empty_pool_returns_none_not_crash(monkeypatch):
 
 
 # --------------------------------------------------------------------------- #
-# Protect — fixes must NOT over-fire on correctly-nameable systems #
+# Protect — fixes must NOT over-fire on correctly-nameable systems            #
 # --------------------------------------------------------------------------- #
 PROTECT = {
     "C1C2CC3CC1CC(C2)C3": "adamantane",
     "C1CCC2CCCCC2C1": "decahydronaphthalene",
-    "C1CC2CCC1C2": "bicyclo[2.2.1]heptane",  # R11 (2026-09-25, pre-existing-failures plan, Task 5)::9881, only adamantane/cubane are retained; "bicyclo[2.2.1]heptane (PIN)":2038
+    "C1CC2CCC1C2": "bicyclo[2.2.1]heptane",  # R11 (2026-09-25, pre-existing-failures plan, Task 5): only adamantane/cubane are retained; "bicyclo[2.2.1]heptane (PIN)"
     "C1CC2CC1C=C2": "bicyclo[2.2.1]hept-2-ene",
     "c1ccc2ncccc2c1": "quinoline",
     "Cc1ccc2ccccc2n1": "2-methylquinoline",
@@ -304,7 +304,7 @@ def test_pendant_aromatic_larger_than_cage_not_refused():
 
 
 # --------------------------------------------------------------------------- #
-# Helper unit — aromaticity checked over the EXACT cage atom set  #
+# Helper unit — aromaticity checked over the EXACT cage atom set #
 # --------------------------------------------------------------------------- #
 def test_helper_checks_exact_cage_atoms():
     # An aromatic atom in the passed cage set -> True (benzo carbons are aromatic)

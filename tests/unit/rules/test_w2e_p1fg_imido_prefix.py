@@ -1,5 +1,5 @@
-""" (BB 33859): imide-derived prefixes are systematic preferred
-prefixes; table BB 55900: '1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl* =
+"""(the Blue Book): imide-derived prefixes are systematic preferred
+prefixes; table the Blue Book: '1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl* =
 phthalimido'. two-layer build; evidence SMILES is the 5-isomer,
 corrected PIN OPSIN-verified (DEFERRED doc line 167).
 

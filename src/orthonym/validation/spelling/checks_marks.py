@@ -1,7 +1,7 @@
 """Spelling checks of enclosing marks, multiplying prefixes, hyphens and the order of prefixes
-,,,; registered with:func:`orthonym.validation.pin_spelling.register`).
+(registered with :func:`orthonym.validation.pin_spelling.register`).
 
-All read the name lexically (:mod:`.lexer`,:mod:`.units`); no naming code, no OPSIN.
+All read the name lexically (:mod:`.lexer`, :mod:`.units`); no naming code, no OPSIN.
 """
 from __future__ import annotations
 
@@ -18,12 +18,12 @@ _CYCLE = ['(', '[', '{']
 
 @register('P-16.5')
 def enclosing_marks_check(mol, name):
-    """ (:7220) "Enclosing marks must not be omitted from preferred IUPAC names"; the marks
-    must pair. (:7446) nesting order ``{[({})]}``: the level of a counted mark is one
+    """() "Enclosing marks must not be omitted from preferred IUPAC names"; the marks
+    must pair. nesting order ``{[({[( )]})]}``: the level of a counted mark is one
     more than the highest level among its counted descendants; the parentheses of added indicated
     hydrogen and the brackets of fusion, spiro, ring-assembly and von Baeyer descriptors are
-    ignored /.2,:7465,:7469); (:7509) consecutive marks of one level
-    take the next level. (:7368) "Parentheses are used to enclose terms modified by the
+    ignored; consecutive marks of one level
+    take the next level. "Parentheses are used to enclose terms modified by the
     numerical prefixes 'bis', 'tris', 'tetrakis', etc."."""
     s = normalise(name)
     try:
@@ -79,11 +79,11 @@ _DIVALENT = {'oxy', 'dioxy', 'peroxy', 'carbonyl', 'sulfonyl', 'sulfinyl', 'carb
 
 @register('P-16.5.1.1')
 def compound_prefix_enclosure_check(mol, name):
-    """ (:7232) parentheses around compound and complex prefixes. A run of three or more
+    """() parentheses around compound and complex prefixes. A run of three or more
     simple components in which a divalent component follows the first is a compound prefix
     whose leading part is not enclosed ('pentyloxycarbonyl' for '(pentyloxy)carbonyl':
-    (:27667) keeps only methoxy, ethoxy, propoxy, butoxy, phenoxy and tert-butoxy as simple alkoxy
-    prefixes; '(benzyloxy)carbonyl (preferred prefix)':18116); one locant in front of three
+    keeps only methoxy, ethoxy, propoxy, butoxy, phenoxy and tert-butoxy as simple alkoxy
+    prefixes; '(benzyloxy)carbonyl (preferred prefix)'); one locant in front of three
     concatenated components is a locant of the second ('2-methoxyethylsulfamoyl')."""
     if P10.search(name):
         return None
@@ -128,10 +128,10 @@ def _inner_locs(raw):
 
 @register('P-14.5')
 def alphanumerical_order_check(mol, name):
-    """ (:3448) simple prefixes are arranged alphabetically, multiplying prefixes do not
-    alter the order; (:3477) a substituent prefix begins with the first letter of its
-    complete name; (:3517) with identical letters, the lower locants at the first point
-    of difference come first; (:16872) hydro prefixes are cited after the alphabetized
+    """() simple prefixes are arranged alphabetically, multiplying prefixes do not
+    alter the order; a substituent prefix begins with the first letter of its
+    complete name; with identical letters, the lower locants at the first point
+    of difference come first; hydro prefixes are cited after the alphabetized
     prefixes."""
     if P10.search(name):
         return None
@@ -152,7 +152,7 @@ def alphanumerical_order_check(mol, name):
                 ia = re.findall(r"(?:^|[-(\[{])(as|s|sec|tert|cis|trans|N|O|S)-", normalise(a.raw))
                 ib = re.findall(r"(?:^|[-(\[{])(as|s|sec|tert|cis|trans|N|O|S)-", normalise(b.raw))
                 if ia != ib:
-                    continue        #: italic letters decide before locants
+                    continue        # italic letters decide before locants
                 la, lb = _inner_locs(a.raw), _inner_locs(b.raw)
                 if la is not None and lb is not None and len(la) == len(lb) and la != lb and la > lb:
                     return SpellingFailure('P-14.5.4', f"'{a.raw}' cited before '{b.raw}': same letters, "
@@ -166,11 +166,11 @@ def alphanumerical_order_check(mol, name):
 # ------------------------------------------------------------------ 'bis' for substituted prefixes
 @register('P-16.3.5')
 def multiplying_prefix_check(mol, name):
-    """ (a) (:7104) "The numerical prefixes 'bis', 'tris', 'tetrakis', etc. are used to
+    """() "The numerical prefixes 'bis', 'tris', 'tetrakis', etc. are used to
     indicate a multiplicity of: (a) compound or complex (i.e. substituted) prefixes", e.g.
-    'bis(2-chloropropan-2-yl)'; (c) (:7035) "any component which is substituted
+    'bis(2-chloropropan-2-yl)'; "any component which is substituted
     automatically requires use of the multiplicative forms 'bis', 'tris', etc."; hydro prefixes
-    count ('bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN)':38232). 'di', 'tri',... before
+    count ('bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN)'). 'di', 'tri', ... before
     an enclosure whose unit carries a detachable prefix fails; 'di([4-2H]benzoyl)' (an isotope
     descriptor) and 'di(1H-imidazol-1-yl)' (indicated hydrogen) are simple."""
     if P10.search(name):
@@ -192,13 +192,13 @@ def multiplying_prefix_check(mol, name):
 
 @register('P-16.3.4')
 def bis_before_simple_component_check(mol, name):
-    """ (f) (:7104) parentheses with 'di', 'tri',... enclose "simple components
+    """() parentheses with 'di', 'tri', ... enclose "simple components
     containing brackets": 'di(bicyclo[3.2.1]octan-3-yl) (preferred prefix)', '3,5-di([1,1'-
-    biphenyl]-3-yl)pyridine (PIN)' (:23913); 'bis', 'tris',... are for substituted components
-     (a)) and the ambiguities of (:7134). 'bis' before an unsubstituted
+    biphenyl]-3-yl)pyridine (PIN)'; 'bis', 'tris', ... are for substituted components
+    and the ambiguities of. 'bis' before an unsubstituted
     component whose brackets are a ring-assembly, von Baeyer or spiro descriptor fails, unless
-    the component carries skeletal replacement ('a') prefixes (c)), a fusion
-    descriptor (d)) or begins with a multiplying prefix (e))."""
+    the component carries skeletal replacement ('a') prefixes, a fusion
+    descriptor or begins with a multiplying prefix."""
     if P10.search(name):
         return None
     res = read_units(name)
@@ -220,8 +220,8 @@ def bis_before_simple_component_check(mol, name):
     return None
 
 
-#: parents with one substitutable position or a mononuclear parent hydride /.2,
-#::7272,:7304): every substituent prefix but the first is enclosed
+#: parents with one substitutable position or a mononuclear parent hydride (
+#:): every substituent prefix but the first is enclosed
 _ONE_POSITION_PARENTS = re.compile(
     r"^(?:methane|silane|germane|stannane|plumbane|borane|phosphane|arsane|stibane|bismuthane|"
     r"methanol|methanethiol|methanone|methanethione|silanol|silanecarboxylic|acetonitrile|acetic|"
@@ -234,11 +234,11 @@ def one_position_parent_enclosure_check(mol, name):
     """On a mononuclear parent or a parent with one substitutable position, the leading run of
     letters of the name splits into two or more substituent prefixes and ends in a group that
     carries the earlier ones ('methyldiselanyl(methylsulfanyl)methane' for the PIN
-    '(methyldiselanyl)(methylsulfanyl)methane',:18278): a compound prefix without its
-    parentheses,:7232) or a second substituent without them,:7272,
+    '(methyldiselanyl)(methylsulfanyl)methane'): a compound prefix without its
+    parentheses or a second substituent without them (
     '(chloromethyl)(methyl)silane (PIN)', 'chloro(methyl)silane (PIN)'). A run of terminal
     prefixes ('bromodichlorofluoromethane') is not read: the book prints both
-    'bromo(chloro)fluoromethane (PIN)' (:44645) and the form."""
+    'bromo(chloro)fluoromethane (PIN)' and the form."""
     if P10.search(name):
         return None
     res = read_units(name)
@@ -261,13 +261,13 @@ def one_position_parent_enclosure_check(mol, name):
     return None
 
 
-# ------------------------------------------------------------------ (b) hyphen after an enclosing mark
+# ------------------------------------------------------------------ hyphen after an enclosing mark
 _CLOSE_THEN_LOCANT = re.compile(r"[)\]}](?=\d)")
 
 
 @register('P-16.2.4.1')
 def hyphen_after_enclosure_check(mol, name):
-    """ (b) (:6944): hyphens are used "after parentheses, if the closing parenthesis is
+    """(): hyphens are used "after parentheses, if the closing parenthesis is
     followed by a locant" ('1-(chloromethyl)-4-nitrobenzene (PIN)'). A closing mark directly
     followed by a digit has lost it ('N-{...}1H-indazole-3-carboxamide'). Fusion and von Baeyer
     brackets are followed by letters, superscripts by ']'."""
@@ -282,11 +282,11 @@ def hyphen_after_enclosure_check(mol, name):
 # ------------------------------------------------------------------ 'bi' before 'cyclo'
 @register('P-28.2.1')
 def assembly_component_enclosure_check(mol, name):
-    """ (heading:15560) "Ring assemblies with a single bond junction",:15564 "(1) by
-    placing the prefix 'bi' (see before the name of the corresponding parent hydride
+    """(heading) "Ring assemblies with a single bond junction", "(1) by
+    placing the prefix 'bi' before the name of the corresponding parent hydride
     enclosed in parentheses, if necessary. Parentheses are used to avoid confusion with von Baeyer
-    names": '1,1'-bi(cyclohexane)', '[1,1'-bi(cyclohexan)]-4-yl-4'-ylidene' (:16122),
-    '4,4'-dimethyl[1,1'-bi(cyclohexan)]-2-ol (PIN)' (:49838). 'bi' set directly before 'cyclo'
+    names": '1,1'-bi(cyclohexane)', '[1,1'-bi(cyclohexan)]-4-yl-4'-ylidene',
+    '4,4'-dimethyl[1,1'-bi(cyclohexan)]-2-ol (PIN)'. 'bi' set directly before 'cyclo'
     reads as the von Baeyer prefix 'bicyclo', and a von Baeyer name always has its descriptor
     ('bicyclo[2.2.1]heptane'): 'bicyclo' not followed by '[' is the assembly of a cycloalkane
     without its parentheses ('[1,1'-bicyclohexane]-4-ol'), not a PIN. Lexical only."""
@@ -300,15 +300,15 @@ def assembly_component_enclosure_check(mol, name):
 #: a simple substituent prefix qualified by a locant and joined bare to the next part of the name: 'pyridin-2-ylamino',
 #: 'N-propan-2-ylbenzohydrazide', 'cyclopenta-2,4-dien-1-ylidenemethanone'. Not: an ester or salt word (a space
 #: follows), a composite free valence ('naphthalen-3-yl-1(2H)-ylidene', a locant follows), '-ylium', '-ylene', '-ylidyne'
-#: (nor a radical '-ylo' prefix, '3-(1-yloethyl)cyclopentyl (PIN)',:40833; '-yloxy', '-yloxolane', '-yloxane' are read)
+#: (nor a radical '-ylo' prefix, '3-(1-yloethyl)cyclopentyl (PIN)'; '-yloxy', '-yloxolane', '-yloxane' are read)
 _BARE_LOCANTED_YL = re.compile(r"\d'*-(?:yl(?!idene|ium|idyne|ene|o(?!x))|ylidene)(?=[a-z]|-[A-Za-z])")
 
 
 @register('P-16.5.1.3')
 def locanted_simple_prefix_enclosure_check(mol, name):
-    """ (the Blue Book): "Parentheses are placed also around prefixes denoting simple substituent groups
-    qualified by locants"; '(pyridin-2-yl)oxy (preferred prefix)' (:27641), '2-[di(butan-2-yl)amino]butan-2-ol (PIN)'
-    (:28170), '(propan-2-yl)cyanamide (PIN)' (:33535). A locanted '-yl' / '-ylidene' prefix joined bare to the next part
+    """(the Blue Book): "Parentheses are placed also around prefixes denoting simple substituent groups
+    qualified by locants"; '(pyridin-2-yl)oxy (preferred prefix)', '2-[di(butan-2-yl)amino]butan-2-ol (PIN)'
+    , '(propan-2-yl)cyanamide (PIN)'. A locanted '-yl' / '-ylidene' prefix joined bare to the next part
     of the name is no PIN spelling."""
     if not name or P10.search(name):
         return None

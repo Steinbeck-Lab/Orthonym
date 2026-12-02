@@ -1,4 +1,4 @@
-"""Cyclic phane parent hydride nomenclature (IUPAC.
+"""Cyclic phane parent hydride nomenclature (IUPAC).
 
 Detects molecules whose topology fits the IUPAC "cyclic phane"
 class (two or more disjoint small rings linked by acyclic chain
@@ -8,11 +8,11 @@ fused, and multiplicative cases).
 
 Public API:
 
-* ``is_cyclophane(mol) -> bool`` -- topology gate
-* ``name_cyclophane(mol) -> Optional[str]`` -- top-level handler
-* ``_classify_phane_topology(mol) -> PhaneTopology`` -- sub-class enum
+* ``is_cyclophane(mol) -> bool``                           -- topology gate
+* ``name_cyclophane(mol) -> Optional[str]``                -- top-level handler
+* ``_classify_phane_topology(mol) -> PhaneTopology``       -- sub-class enum
 * ``_build_composite_locant(ring_idx, ring_locant, style)``-- composite-locant emitter
-* ``PhaneTopology`` -- enum
+* ``PhaneTopology``                                         -- enum
 
 Source:
 
@@ -94,14 +94,14 @@ def is_cyclophane(mol: Optional[Chem.Mol]) -> bool:
     1. >= 2 disjoint SSSR rings of size <= 8 (small / linker rings).
     2. >= 1 macrocyclic SSSR ring of size > 8.
     3. Shortest atom-disjoint chain between two small rings has
-       >= 2 intermediate atoms minimum bridge length).
+       >= 2 intermediate atoms (minimum bridge length).
     4. The chain shares atoms with at least one macrocyclic SSSR ring
        (i.e., the linkage closes a cycle, not an acyclic substituent).
     5. Mutual exclusion: NOT pure single-bond ring assembly (a phase
        territory; canonical helper reuse via
        ``multiplicative._is_pure_single_bond_assembly``).
     6. At least one of the two rings meets the macrocycle along more than one bond
-       (is attached at nonadjacent positions): (1), see the loop below.
+       (is attached at nonadjacent positions): see the loop below.
 
     Returns False for None input.
 
@@ -150,8 +150,8 @@ def is_cyclophane(mol: Optional[Chem.Mol]) -> bool:
     if len(small_rings) < 2 or not macro_rings:
         return False
 
-    # The ring SYSTEM each small ring belongs to: (1) speaks of "a mancude
-    # system attached... at nonadjacent ring positions", and a naphthalene joined at its
+    # The ring SYSTEM each small ring belongs to: speaks of "a mancude
+    # system attached ... at nonadjacent ring positions", and a naphthalene joined at its
     # peri positions 1 and 8 meets the macrocycle in three atoms of the system, though in
     # two of each of its rings.
     systems = _fused_systems(small_rings)
@@ -184,14 +184,14 @@ def is_cyclophane(mol: Optional[Chem.Mol]) -> bool:
             # non-cyclophane topologies (internal notes).
             for macro in macro_rings:
                 if chain_atoms <= macro:
-                    # (1) (the Blue Book): a cyclophane has "at least one
+                    # (the Blue Book): a cyclophane has "at least one
                     # ring or ring system of which must be a mancude system attached to
                     # adjacent atoms or chains at NONADJACENT ring positions". A macrocycle
                     # that meets a mancude ring system along one bond only (two atoms) is
                     # ortho-fused to it, and "Mancude systems attached to
-                    # adjacent atoms of an alicyclic large ring" (:23833) names such a system
+                    # adjacent atoms of an alicyclic large ring" names such a system
                     # by fusion nomenclature: "A cyclophane name is not allowed". A
-                    # polyphenylene of five or more benzene rings (decaphenylene,...) is that
+                    # polyphenylene of five or more benzene rings (decaphenylene, ...) is that
                     # case. A macrocycle whose joined rings are not mancude keeps the reading
                     # this gate always gave it.
                     ends = [(systems[k], len(macro & systems[k])) for k in (i, j)]
@@ -266,7 +266,7 @@ def _shortest_chain_path(
                 continue
             if ni in ring_b:
                 # Direct ring_a -> ring_b bond = ring assembly territory; no
-                # intermediate atoms on the chain. Return None (not ) so
+                # intermediate atoms on the chain. Return None (not []) so
                 # callers that distinguish "no chain found" from "empty chain
                 # found" treat direct adjacency as a non-cyclophane signal
                 # (matches _shortest_chain_path_via_anchor's contract;
@@ -400,7 +400,7 @@ def _all_linkers_are_carbocyclic_benzene(
 
 def _ordered_ring_atoms(mol: Chem.Mol, ring: List[int]) -> List[int]:
     """Return ring atoms ordered along the cyclic walk (RDKit-canonical for SSSR)."""
-    # AtomRings ordering is already cyclic per RDKit convention; preserve it.
+    # AtomRings() ordering is already cyclic per RDKit convention; preserve it.
     return list(ring)
 
 
@@ -526,9 +526,9 @@ def _build_composite_locant(
     digit superscripts.
 
     Args:
-      ring_idx: ring index in the phane parent enumeration (1-based).
-      ring_locant: atom locant within the ring (1-based).
-      style: ``"ascii"`` (default; production) or ``"superscript"``.
+      ring_idx:     ring index in the phane parent enumeration (1-based).
+      ring_locant:  atom locant within the ring (1-based).
+      style:        ``"ascii"`` (default; production) or ``"superscript"``.
 
     Raises:
       ValueError on unknown style.
@@ -547,7 +547,7 @@ def _build_composite_locant(
 # ---------------------------------------------------------------------------
 #
 # Replaces the semi-systematic bracket-prefix composer below (`[m.n]para-
-# cyclophane`) with the IUPAC /.3/.4 "simplified skeletal name" PIN
+# cyclophane`) with the IUPAC "simplified skeletal name" PIN
 # (`1,4(1,4)-dibenzenacyclohexaphane`). Scope THIS PHASE (Task 8.7): monocyclic
 # skeleton, all amplificants IDENTICAL benzene rings, no substituents, no
 # skeletal ('a') heteroatom replacement, no indicated hydrogen. Every other
@@ -562,7 +562,7 @@ def _build_composite_locant(
 
 
 class SkeletonClass(Enum):
-    """ simplified-skeleton structural class. Deliberately separate
+    """simplified-skeleton structural class. Deliberately separate
     from ``PhaneTopology`` (the legacy para/meta/ortho sub-class enum used by
     the semi-systematic composer / `is_cyclophane` gate) to avoid churn in
     `test_phane.py`."""
@@ -579,9 +579,9 @@ class SkeletonClass(Enum):
 
 
 def _amplification_prefix(parent_name: str) -> str:
-    """ (the Blue Book): final 'e' -> 'a', else append 'a'.
+    """(the Blue Book): final 'e' -> 'a', else append 'a'.
     Bracketed locant prefixes (e.g. '[1,2]oxazole') keep their brackets
-     note,:15048). ``parent_name`` is the OPSIN-parseable PIN
+    (note). ``parent_name`` is the OPSIN-parseable PIN
     parent-hydride name of the amplificant ring/ring system."""
     if parent_name.endswith("e"):
         return parent_name[:-1] + "a"
@@ -595,13 +595,13 @@ def _amplification_prefix(parent_name: str) -> str:
 
 def _phane_node_multiplier(n: int) -> str:
     """Multiplying affix for the TOTAL skeleton node count (superatoms +
-    bridge atoms), per: the shared multiplying prefix, composed above 20
-    (BB `cyclotetratriacontaphane`, example,:15165) -- no duplication."""
+    bridge atoms), per the shared multiplying prefix, composed above 20
+    (BB `cyclotetratriacontaphane`, example) -- no duplication."""
     return multiplying_prefix(n)
 
 
 def _simplified_skeletal_name(n: int, skeleton_class: "SkeletonClass") -> Optional[str]:
-    """ (the Blue Book): simplified-skeleton name = structure
+    """(the Blue Book): simplified-skeleton name = structure
     prefix ('cyclo' for monocyclic; none for acyclic) + multiplying affix
     (node count, INCLUDING superatoms) + 'phane'.
 
@@ -621,7 +621,7 @@ def _simplified_skeletal_name(n: int, skeleton_class: "SkeletonClass") -> Option
 
 # A prefix "begins with a multiplying prefix" if it starts with
 # a bracketed locant set (heterocycle, e.g. '[1,3]dioxola') or a von-Baeyer /
-# ring-assembly / spiro name component ('bicyclo', 'tricyclo', 'spiro',...).
+# ring-assembly / spiro name component ('bicyclo', 'tricyclo', 'spiro', ...).
 # Fuzzy per the Blue Book's own "or a name component that could take one"
 # clause (Task 8.4 open question) -- every amplificant buildable THIS phase
 # is a bare benzene/pyridine-family prefix, so this never fires in practice;
@@ -631,10 +631,10 @@ _COMPLEX_AMPLIFICANT_PREFIX_RE = re.compile(r"^(?:\[|spiro|(?:bi|tri|tetra)cyclo
 
 
 def _multiplied_amplificant(prefix: str, count: int) -> Optional[str]:
-    """: 'di'/'tri'/'tetra' before a SIMPLE amplification prefix
-    ,:14930 -- 'dibenzena', 'tripyridina'); 'bis'/'tris' +
+    """'di'/'tri'/'tetra' before a SIMPLE amplification prefix
+    (-- 'dibenzena', 'tripyridina'); 'bis'/'tris' +
     parenthesization when the prefix begins with a multiplying prefix or
-    bracketed locants,:14932 -- 'bis(bicyclo[2.2.1]heptana)',
+    bracketed locants (-- 'bis(bicyclo[2.2.1]heptana)',
     'bis([1,3]dioxola)'). Returns None if ``count`` has no multiplier in the
     reused tables (not reachable this phase)."""
     if count <= 1:
@@ -668,7 +668,7 @@ class Amplificant:
       atoms: frozenset of atom indices making up the amplificant ring.
       ring_atoms_ordered: the RDKit SSSR cyclic-order atom-index tuple for
         this ring (needed for `_ring_distance` to compute the amplificant's
-        OWN attachment-locant set,.
+        OWN attachment-locant set).
       parent_name: the OPSIN-parseable PIN parent-hydride name of the
         isolated ring (e.g. "benzene"). Task 8.1 scope this phase: benzene
         only -- any other ring makes `_simplify` return None (fail closed;
@@ -746,8 +746,8 @@ def _walk_cycle(
 def _simplify(mol: Optional[Chem.Mol]) -> Optional["PhaneStructure"]:
     """Task 8.1: perceive amplificants + build the simplified-skeleton graph.
 
-    BB rule: -.1.6 (:14809-14837); allowed amplificant parents
-     (:14904) -- THIS PHASE restricted to benzene (mancude
+    BB rule: -.1.6; allowed amplificant parents
+    -- THIS PHASE restricted to benzene (mancude
     carbocyclic 6-ring, all-carbon, aromatic); anything else fails closed
     (heteroaryl/fused amplificants + the full disallowed-parent
     gate are future-phase work once a general isolated-ring PIN namer is
@@ -757,7 +757,7 @@ def _simplify(mol: Optional[Chem.Mol]) -> Optional["PhaneStructure"]:
     amplificants, 4 bridge CH2 atoms, 6-node monocyclic skeleton.
 
     Returns None (fail closed) for: non-cyclophane topology; < 2 small
-    rings; any non-benzene small ring; fused/shared-atom small rings
+    rings; any non-benzene small ring; fused/shared-atom small rings (
     fused-amplificant collapse -- future phase); a direct ring-to-ring bond
     (0-atom bridge, ring-assembly territory); any skeleton node whose degree
     != 2 (branch/substituent atoms, heteroatom bridges with extra valence,
@@ -855,7 +855,7 @@ def _simplify(mol: Optional[Chem.Mol]) -> Optional["PhaneStructure"]:
 
 
 def _tied_numberings(struct: "PhaneStructure") -> List[Dict[Tuple[str, int], int]]:
-    """ (:14935) + (:14969): every numbering of the simplified
+    """() +: every numbering of the simplified
     skeleton that gives the superatoms the LOWEST locant set, in a fixed order
     (start amplificant, then direction).
 
@@ -865,7 +865,7 @@ def _tied_numberings(struct: "PhaneStructure") -> List[Dict[Tuple[str, int], int
     first point of difference) -- and keep the candidates whose sorted
     superatom-locant tuple is lexicographically lowest. "When because of skeletal
     symmetry, these rules leave alternatives" the alternatives left
-    are the ones the multiple bonds choose among "in accordance with the
+    are the ones the multiple bonds choose among ("in accordance with the
     fixed numbering of the phane parent hydride").
 
     Representative case: 6-node monocycle, 2 superatoms 2 bridge atoms apart
@@ -897,7 +897,7 @@ def _tied_numberings(struct: "PhaneStructure") -> List[Dict[Tuple[str, int], int
 
 
 def _number_skeleton(struct: "PhaneStructure") -> Optional[Dict[Tuple[str, int], int]]:
-    """The first of the:func:`_tied_numberings` (the one the saturated phane is named
+    """The first of the :func:`_tied_numberings` (the one the saturated phane is named
     from: every alternative names it alike), or None."""
     tied = _tied_numberings(struct)
     return tied[0] if tied else None
@@ -912,7 +912,7 @@ def _attachment_locants(
     struct: "PhaneStructure",
     skeleton_locants: Dict[Tuple[str, int], int],
 ) -> Optional[List[Tuple[int, Tuple[int, int]]]]:
-    """ (:14939) + (:14957): each amplificant's own
+    """() +: each amplificant's own
     attachment-locant set, FIRST-cited locant adjacent to the LOWER skeleton
     locant.
 
@@ -1004,12 +1004,12 @@ def _phane_formula_veto(struct: Optional["PhaneStructure"], mol: Optional[Chem.M
 # ---------------------------------------------------------------------------
 #
 # Phane parent hydrides, Double bonds in amplificants and in simplified
-# phane skeletons (the Blue Book,:16793): "The presence of one or more double or triple
+# phane skeletons (the Blue Book): "The presence of one or more double or triple
 # bonds in an otherwise saturated phane parent hydride, except in amplificants with
 # Hantzsch-Widman names, is denoted by changing the final letter 'e' of the phane parent hydride
 # name to 'ene' or 'yne', with appropriate multiplying prefixes to indicate the multiplicity of
 # each kind of unsaturated site"; "Low locants are allocated for double or triple bonds in
-# accordance with the fixed numbering of the phane parent hydride" (:16795). The saturated
+# accordance with the fixed numbering of the phane parent hydride". The saturated
 # bridge name ('1,4(1,4)-dibenzenacyclohexaphane') is the name of another molecule when a bridge
 # holds a double or a triple bond (TRIAGE: 40 of the 66 names of the audit sample, 2026-10-17).
 
@@ -1117,12 +1117,12 @@ def _multiple_bond_locants(numbering, multiple):
 
 
 def _numbering_for_multiple_bonds(struct: "PhaneStructure", multiple):
-    """``(numbering, doubles, triples)`` of the numbering among the:func:`_tied_numberings` that the
+    """``(numbering, doubles, triples)`` of the numbering among the :func:`_tied_numberings` that the
     multiple bonds prefer, or None. (the Blue Book) "Double and triple bonds in a
     phane structure are described by the method of. Low locants are allocated to double and
     triple bonds first when considered together as a set in ascending order and, if a choice is still
-    needed, to double bonds"; (:16675) (1) "lower locants are assigned to multiple bonds as
-    a set", (2) "lower locants are assigned to double bonds". Then NUMBERING (j) (:3346): "the lower
+    needed, to double bonds"; (1) "lower locants are assigned to multiple bonds as
+    a set", (2) "lower locants are assigned to double bonds". Then NUMBERING (j): "the lower
     locant is assigned to CIP stereodescriptors Z, R, M, and r (pseudoasymmetry) that are preferred to E, S,
     P, and s", read as the other numberings of the naming functions read it
     (``naming_utils.cip_locant_rank_key``), so that the numbering does not depend on the atom order of the
@@ -1147,7 +1147,7 @@ def _numbering_for_multiple_bonds(struct: "PhaneStructure", multiple):
 def _double_bond_descriptors(multiple, locants, total_nodes: int):
     """``{locant: 'Z' | 'E'}`` of the double bonds the input defines and the name has to cite, or None
     when the name cannot state the input's configuration. Specification of double bonds
-    (the Blue Book,:49686): "The omission of stereodescriptors 'E' and 'Z' to denote the configuration of
+    (the Blue Book): "The omission of stereodescriptors 'E' and 'Z' to denote the configuration of
     double bonds in cyclophanes is related to the total number of nodes in the system; for up to seven
     nodes, no descriptor is necessary. When more than seven nodes are present, all descriptors are must
     be cited". Up to seven nodes the configuration is the cis one the ring allows, so an input that
@@ -1179,10 +1179,10 @@ def _unsaturated_phane_name(skeletal_name: str, doubles, triples) -> Optional[st
     ``'cyclotridecaphan-4-en-2-yne'``: the final 'e' of 'phane' becomes the endings ('ene' before
     'yne' loses its 'e'), the multiplying prefixes 'di', 'tri' count each kind, and the 'e' of 'phane'
     is elided before a vowel only: (the Blue Book) "In names, the ending 'ene' always
-    precedes 'yne', with elision of the final letter 'e' in 'ene'", (:16497) "There is no
+    precedes 'yne', with elision of the final letter 'e' in 'ene'", "There is no
     elision of the final letter 'a' of a multiplying prefix before 'ene' or 'yne'"; the Blue Book
-    prints 'cyclohexadecaphan-2-ene' (:16821), 'cyclohexaphane-2,5-diene' (:49692) and
-    'cyclotridecaphan-4-en-2-yne' (:16829)."""
+    prints 'cyclohexadecaphan-2-ene', 'cyclohexaphane-2,5-diene' and
+    'cyclotridecaphan-4-en-2-yne'."""
     from ..assembly.naming_utils import SIMPLE_MULTIPLIERS
 
     if not (skeletal_name.endswith("phane") and (doubles or triples)):
@@ -1208,14 +1208,14 @@ def build_phane_pin(mol: Optional[Chem.Mol]) -> Optional[str]:
     """Assemble the simplified-skeletal PIN for ``mol``, or None.
 
     Task 8.7 scope: MONOCYCLIC skeleton, all amplificants IDENTICAL benzene
-    rings sharing the SAME attachment-locant set contraction).
+    rings sharing the SAME attachment-locant set (contraction).
     Every other class (mixed amplificants, von Baeyer/spiro skeletons,
     substituents, 'a'-replacement) is fail-closed this phase -- see the
     module docstring above Task 8.1 and Tasks 8.9-8.11.
 
-    Source: BB /.2.2.1/.2.3/.3.1/.3.2/.3.2.1/.4.1.1; anchor
-    `1,4(1,4)-dibenzenacyclohexaphane`,:14947); meta homolog
-    `1,4(1,3)-dibenzenacyclohexaphane`,:15024).
+    Source: BB anchor
+    `1,4(1,4)-dibenzenacyclohexaphane`; meta homolog
+    `1,4(1,3)-dibenzenacyclohexaphane`.
     """
     struct = _simplify(mol)
     if struct is None:
@@ -1244,10 +1244,10 @@ def build_phane_pin(mol: Optional[Chem.Mol]) -> Optional[str]:
         return None
     shared_attach = next(iter(attach_sets))
 
-    # (1) (the Blue Book): for a PIN, a cyclophane needs "at
+    # (the Blue Book): for a PIN, a cyclophane needs "at
     # least one ring or ring system of which must be a mancude system attached
-    # to adjacent atoms or chains at NONADJACENT ring positions";
-    # (:23835-23841): "Mancude systems attached to adjacent atoms of an
+    # to adjacent atoms or chains at NONADJACENT ring positions"
+    #: "Mancude systems attached to adjacent atoms of an
     # alicyclic ring are either fused systems or bridged fused systems [...]
     # A cyclophane name is not allowed." Every amplificant here shares one
     # attachment set, so ortho (1,2) attachment on all of them means no
@@ -1295,7 +1295,7 @@ def build_phane_pin(mol: Optional[Chem.Mol]) -> Optional[str]:
 
 
 def _composite_locant_sort_key(locant: str) -> Tuple[int, int]:
-    """/.3.3 (:15093/:15101): composite-locant citation order --
+    """(): composite-locant citation order --
     primary (skeleton) locant first (ascending); a PLAIN locant (no
     amplificant superscript) sorts before any composite locant sharing the
     same primary; composite locants then sort by ascending superscript.
@@ -1324,15 +1324,15 @@ def _apply_skeletal_replacement(
     heteroatom_locants: Dict[int, str],
     base_name: str,
 ) -> str:
-    """ (:15155 `(PIN)`): nondetachable 'a'-replacement prefixes for
+    """(`(PIN)`): nondetachable 'a'-replacement prefixes for
     skeleton heteroatoms, cited by ascending locant then BB element order
-    (O>S>Se>Te>N>P>As>Sb>Bi>Si>Ge>Sn>Pb>B>Al>Ga>In>Tl,:15228),
+    (O>S>Se>Te>N>P>As>Sb>Bi>Si>Ge>Sn>Pb>B>Al>Ga>In>Tl),
     prepended to the hydrocarbon phane ``base_name``.
 
     ``heteroatom_locants`` maps skeleton locant -> element symbol (e.g.
     ``{2: "S", 4: "S", 6: "S"}``). Elements are grouped by their nondetachable
     stem (thia/oxa/aza/...) via the shared `skeletal_replacement.REPLACEMENT_TERMS`
-    table -- reused, not duplicated); a single element's locant list is
+    table (-- reused, not duplicated); a single element's locant list is
     contracted with a multiplying prefix + hyphen, e.g. ``"2,4,6-trithia-"``.
     Different-element groups cite in BB seniority order (reuses
     `skeletal_replacement._A_CITATION_ORDER`).
@@ -1369,18 +1369,18 @@ def _phane_amplificant_seniority_key(
     ring_score: tuple,
     attachment_locants: Tuple[int, ...],
 ) -> Tuple[tuple, Tuple[int, ...]]:
-    """ (:14990) + (:15044): when >=2 DIFFERENT
+    """() +: when >=2 DIFFERENT
     amplificants compete for the lower superatom locant, the MOST SENIOR
-    ring, lower ``ring_system_score`` = more senior -- see
+    ring (lower ``ring_system_score`` = more senior -- see
     ``rules.ring_selection.ring_system_score``) gets the lower locant;
     residual ties broken by the lower attachment-locant set.
 
     Sorting a list of ``(ring_score, attachment_locants)`` ascending and
     assigning superatom locants in that order reproduces the BB worked
     example `1(8,5)-quinolina-4(1,4)-phenanthrena-7(1,4)-naphthalena-
-    cyclononaphane` (:14998): quinoline is N-heterocyclic (senior to any
-    carbocycle on (a)/(b)) -> locant 1; phenanthrene (3 rings) is
-    senior to naphthalene (2 rings) on (d) -> locant 4 vs 7.
+    cyclononaphane`: quinoline is N-heterocyclic (senior to any
+    carbocycle on /(b)) -> locant 1; phenanthrene (3 rings) is
+    senior to naphthalene (2 rings) on -> locant 4 vs 7.
     """
     return (ring_score, attachment_locants)
 
@@ -1394,7 +1394,7 @@ def name_cyclophane(mol: Optional[Chem.Mol]) -> Optional[str]:
     """Emit the IUPAC simplified-skeletal PIN for ``mol``, or None.
 
     Wave-8 P8: delegates to `build_phane_pin` (Task 8.7), which builds the
-    /.3/.4 simplified-skeleton PIN (`1,4(1,4)-dibenzenacyclohexaphane`)
+    simplified-skeleton PIN (`1,4(1,4)-dibenzenacyclohexaphane`)
     for the monocyclic all-benzene-homophane class. Falls back to the legacy
     semi-systematic bracket-prefix composer (`[m.n]paracyclophane`) ONLY for
     topologies `build_phane_pin` doesn't (yet) cover, so `is_cyclophane`-
@@ -1575,7 +1575,7 @@ def _shortest_chain_path_via_anchor(
         if ni == anchor_b:
             # Direct anchor-to-anchor adjacency = no intermediate chain atoms,
             # which is ring-assembly territory, not cyclophane.
-            # Return None (not ) so _collapse_bridge_count's
+            # Return None (not []) so _collapse_bridge_count's
             # `if path is None: continue` guard correctly drops the degenerate
             # entry instead of recording it as a 0-length bridge that would
             # later emit `[0.X]paracyclophane` (internal notes).
@@ -1616,9 +1616,9 @@ def _shortest_chain_path_via_anchor(
 # BB (the Blue Book): "Phane names are preferred IUPAC names
 # rather than ring assembly names when seven or more rings or ring systems are
 # present." The full linear-phane amplification/simplification engine
-#, >= 7 nodes) is NOT built in Wave-2 P2. This module owns only the
+# (>= 7 nodes) is NOT built in Wave-2 P2. This module owns only the
 # CYCLOphane class above. The [n]cyclophane / large-ring-assembly path
-# is p1_chains_b territory extended ASSEMBLY_MULTIPLIERS; INTERNAL
+# is p1_chains_b territory (extended ASSEMBLY_MULTIPLIERS; INTERNAL
 # oracle since OPSIN cannot parse e.g. [5]paracyclophane). The guard below is
 # the fail-closed seam: it detects the >= 7-ring-assembly trigger but ALWAYS
 # declines, so Orthonym never emits a WRONG phane name for this class.
@@ -1648,7 +1648,7 @@ def is_seven_plus_ring_assembly(mol) -> bool:
 def linear_phane_scope_guard(mol) -> "Optional[str]":
     """Fail-closed boundary for linear-phane PIN generation.
 
-    ALWAYS returns None: the linear-phane amplification engine,
+    ALWAYS returns None: the linear-phane amplification engine (
     >= 7 nodes) is not implemented in Wave-2 P2. Present so (a) the boundary is
     contract-tested and (b) a future engine has a named seam. Never emits a
     (possibly wrong) phane name. BB (the Blue Book)."""

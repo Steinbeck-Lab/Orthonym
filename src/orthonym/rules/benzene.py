@@ -81,14 +81,14 @@ _SUFFIX_PRIORITY = [
     # (rank 15), so it sits here. 'carbothioic S-acid' (rank 2) is not in this
     # list; _assemble_benzene_with_suffix hands the suffix to a co-occurring
     # thioic S-acid rather than let the junior imidic acid win.
-    # (the Blue Book-:18523): '-CS-SH carbodithioic acid'
+    # (the Blue Book): '-CS-SH carbodithioic acid'
     # follows the carbothioic O-/S-acids and precedes the carboximidic acid (the
     # S-acid is handed the suffix in _assemble_benzene_with_suffix, as above).
     'carbodithioic acid',
     'carboximidic acid', *BENZENE_SUFFIX_NAMES,   # the N-hydroxy imidic acids rank with the imidic acid
     'sulfonic acid',
     # D-FOLLOWON item 5: P/Se/Te + sulfinic ring oxoacids, junior to carboxylic
-    # acid and sulfonic acid acid seniority C-acids > S > Se/Te/P oxoacids) so
+    # acid and sulfonic acid (acid seniority C-acids > S > Se/Te/P oxoacids) so
     # a co-occurring -COOH stays principal and these demote to their prefixes.
     'sulfinic acid',
     'phosphonic acid',
@@ -100,23 +100,23 @@ _SUFFIX_PRIORITY = [
     'telluronic acid',
     'tellurinic acid',
     # (the Blue Book): class 9 acid halides, then class 11 amides "in the order of the
-    # corresponding acids" (:18184;,:33559 "within the amide class, amides rank in the same order as the
+    # corresponding acids" ("within the amide class, amides rank in the same order as the
     # corresponding acid"), then class 12 hydrazides in that order; Table 6.1 items 16-24 (carboxamide, carbothioamide,
     # carboximidamide, carbohydrazonamide, then sulfonamide, sulfonimidamide, sulfinamide). The sulfonamide used to
     # outrank the carboxamide here: 'N-methyl-4-(methylcarbamoyl)benzene-1-sulfonamide' shipped pin_verified, PIN
     # 'N-methyl-4-(methylsulfamoyl)benzamide'.
     'carbonyl chloride',
-    'carboxamide', 'carbothioamide',   #: the S-analogue follows its O-amide
-    'carboximidamide',                 #: amidine below the amides of the same acid
-    'carbohydrazonamide',              #: amidrazone below the amidine
+    'carboxamide', 'carbothioamide',   # the S-analogue follows its O-amide
+    'carboximidamide',                 # amidine below the amides of the same acid
+    'carbohydrazonamide',              # amidrazone below the amidine
     'sulfonamide',
-    'sulfonimidamide',                 #, Table 6.1 item 20
-    'sulfinamide',                     #, Table 6.1 item 24
-    'carbohydrazide',                  #: class 12 hydrazides, below every amide
+    'sulfonimidamide',                 # Table 6.1 item 20
+    'sulfinamide',                     # Table 6.1 item 24
+    'carbohydrazide',                  # class 12 hydrazides, below every amide
     'carbothiohydrazide',              #
     'carbohydrazonohydrazide',         #
     'sulfonohydrazide',                #
-    'sulfinohydrazonohydrazide',       #, Table 6.1 item 41
+    'sulfinohydrazonohydrazide',       # Table 6.1 item 41
     'carbonitrile',
     'carbaldehyde',
     # C- (V-2): chalcogen analogues of the aldehyde-on-ring suffix
@@ -136,11 +136,11 @@ _SUFFIX_PRIORITY = [
     'tellurol',
     # class 18, hydroperoxides, junior to the hydroxy compounds and their chalcogen analogues (class
     # 17) and senior to the amines (class 19): 'C6H5-OOH' is 'benzeneperoxol' as 'CH3-CH2-OOH' is 'ethaneperoxol (PIN)'
-    # THE SUFFIX 'PEROXOL', FOR –OOH, the Blue Book); the -OOH reaches the ring as the 'hydroperoxy'
+    # (THE SUFFIX 'PEROXOL', FOR –OOH, the Blue Book); the -OOH reaches the ring as the 'hydroperoxy'
     # prefix and is promoted
-    # (``benzene_prefix_suffix_promotion``); -SSH/-SeSeH/-TeTeH likewise ('ethanedithioperoxol (PIN)',:28007)
+    # (``benzene_prefix_suffix_promotion``); -SSH/-SeSeH/-TeTeH likewise ('ethanedithioperoxol (PIN)')
     'peroxol', 'dithioperoxol', 'diselenoperoxol', 'ditelluroperoxol',
-    # C4 /: amine is JUNIOR to alcohol and all C/S/Se/Te/P
+    # C4 (/): amine is JUNIOR to alcohol and all C/S/Se/Te/P
     # acids, amides, nitriles, aldehydes, ketones. It MUST be the LAST entry so
     # it only becomes the ring parent suffix ('aniline') when nothing more
     # senior is present; any co-present senior group keeps the amine demoted to
@@ -174,17 +174,17 @@ _SUFFIX_TO_PREFIX = {
     'sulfonohydrazide': 'hydrazinesulfonyl',  # C1
     'carbonyl chloride': 'carbonochloridoyl',
     'carboxamide': 'carbamoyl',
-    'carbothioamide': 'carbamothioyl',  # R7 / BB 55681)
+    'carbothioamide': 'carbamothioyl',  # R7 (/ the Blue Book)
     'carbohydrazide': 'hydrazinecarbonyl',  # C1
     'carbohydrazonohydrazide': 'hydrazinecarbohydrazonoyl',  # Wave2
     'carbothiohydrazide': 'hydrazinecarbothioyl',  # Wave2
     'carboximidamide': 'carbamimidoyl',  # C2
-    # Suite fix j6: '4-(C-hydroxycarbonimidoyl)benzoic acid (PIN)',
+    # Suite fix j6: '4-(C-hydroxycarbonimidoyl)benzoic acid (PIN)' (
     # the Blue Book).
-    'carboximidic acid': IMIDIC_DEMOTED_PREFIX, **DEMOTED_PREFIX,   # (1), the Blue Book
-    #: 'HS-CS- dithiocarboxy (preferred prefix) sulfanylcarbonothioyl'
+    'carboximidic acid': IMIDIC_DEMOTED_PREFIX, **DEMOTED_PREFIX,   # the Blue Book
+    # 'HS-CS- dithiocarboxy (preferred prefix) sulfanylcarbonothioyl'
     # (the Blue Book), enclosed "to avoid the possibility of ambiguity"
-    #,:30217) as in '5-(thiocarboxy)pentanoic acid (PIN)' (:30248)
+    # as in '5-(thiocarboxy)pentanoic acid (PIN)'
     'carbodithioic acid': '(dithiocarboxy)',
     'carbohydrazonamide': 'carbamohydrazonoyl',  # Wave2
     'carbonitrile': 'cyano',
@@ -203,11 +203,11 @@ _SUFFIX_TO_PREFIX = {
 # evidence the table is REACHED" in its exact shape, so ``_assert_registry_keys``
 # below now fails at import if a member is not a detector key, and the dead keys are
 # gone rather than repaired: azides must NOT block the promotion.
-# §** "AZIDES"** (``the Blue Book Blue Book``) states *"Compounds
-# containing a -N3... group attached to a parent hydride, are named using
+# (the Blue Book) states *"Compounds
+# containing a -N3 ... group attached to a parent hydride, are named using
 # substitutive nomenclature and the prefix 'azido'. This method gives preferred
 # IUPAC names rather than names based on the class name 'azido' in functional class
-# nomenclature"*, and ``:25997`` gives the decisive worked PIN
+# nomenclature"*, and gives the decisive worked PIN
 # ``3-azidonaphthalene-2-sulfonic acid (PIN)`` -- azido cited as a detachable prefix
 # while a SUFFIX governs the parent. So ``6-azidobenzene-1,2,3,4,5-pentol`` is the
 # PIN and the dead key was accidentally producing the right answer for the wrong
@@ -215,10 +215,10 @@ _SUFFIX_TO_PREFIX = {
 #
 # ⚠ KNOWN RESIDUAL DEFECT, derived but deliberately NOT changed here (it is a
 # suffix-SELECTION question, outside this task's numbering scope): by the same
-# argument the remaining members are wrong too. ``:1710`` item (p) records that
+# argument the remaining members are wrong too. item (p) records that
 # *"The -N=C=O group, its chalcogen analogues, and the -NC group have been added to
 # the list of characteristic groups that are always cited as prefixes in
-# substitutive nomenclature"*, ``:26003`` repeats it for isocyanates, and ``:26014``
+# substitutive nomenclature"*, repeats it for isocyanates, and
 # gives ``4-isocyanatobenzene-1-sulfonyl chloride (PIN)`` -- isocyanato as a prefix
 # with a suffix on the parent. A group that can never BE a suffix cannot outrank
 # -ol, so ``Oc1c(O)c(O)c(O)c(O)c1N=C=O`` should be
@@ -235,7 +235,7 @@ _FUNCTIONAL_CLASS_FGS = frozenset({
 # not block the -ol promotion.
 #
 # ⚠ Phase C Task 9b: two comments used to claim this set was "shared with the
-# (c) anchor", which was FALSE -- the anchor never referenced it. The claim is
+# anchor", which was FALSE -- the anchor never referenced it. The claim is
 # now TRUE rather than deleted: it is read by ``benzene_prefix_suffix_promotion``
 # below, which is the single authority both the anchor and the promotion consult.
 _OL_JUNIOR_SUFFIXES = frozenset({'thiol', 'selenol', 'tellurol', 'amine'})
@@ -290,7 +290,7 @@ def benzene_prefix_suffix_promotion(
     1. ``name_substituted_benzene`` -- which prefix does the NAME promote to the
        suffix? (a ring -OH is perceived as the prefix ``hydroxy`` and only becomes
        ``-ol`` here; likewise a promotable amine becomes ``-amine``/aniline.)
-    2. ``principal_group_ring_atoms`` -- which ring atoms may criterion (c)
+    2. ``principal_group_ring_atoms`` -- which ring atoms may criterion
        therefore minimise the locants of?
 
     ⚠ Phase C Task 9b, root cause of C-2: (2) used to answer *"the principal
@@ -309,16 +309,16 @@ def benzene_prefix_suffix_promotion(
             ``amine_candidate`` payload ``_identify_nitrogen_group`` sets.
         principal_group: the molecule's principal group (``features.principal_group``). Where
             it is a hydroxy group the ring -OH is the suffix whatever suffix groups the ring
-            also holds: they are demoted to prefixes 'SENIORITY ORDER FOR CLASSES',
+            also holds: they are demoted to prefixes ('SENIORITY ORDER FOR CLASSES',
             the Blue Book: 'Anions' are senior to 'Acids', so the carboxy group of
             '2-carboxyphenolate' is a prefix of the anion's parent); where it is a group that
             is a junior one ('thiol') that already holds the suffix slot it stays the suffix.
 
     Returns:
-        ``(promoted_suffix, promoted_prefix_names)``. ``(None, frozenset)`` when
+        ``(promoted_suffix, promoted_prefix_names)``. ``(None, frozenset())`` when
         no promotion happens. For the amine promotion the prefix set is empty
         because the promoted atoms are identified by the ``amine_candidate`` marker
-        (the prefix may be ``amino``, ``(N-methylamino)``,...), not by one name.
+        (the prefix may be ``amino``, ``(N-methylamino)``, ...), not by one name.
     """
     if _has_functional_class_fg(detected_fgs):
         return None, frozenset()
@@ -335,7 +335,7 @@ def benzene_prefix_suffix_promotion(
     if amine_takes_suffix(_own, has_amine_candidates, suffix_names, _SUFFIX_TO_PREFIX):   # a forced amine: anilinium
         return 'amine', frozenset()
 
-    #: the guard is "no suffix SENIOR to -ol", not "no suffix at all" -- a
+    # the guard is "no suffix SENIOR to -ol", not "no suffix at all" -- a
     # junior -thiol holding the slot is demoted to `sulfanyl` instead of blocking.
     senior_to_ol = {s for s in suffix_names if s not in _OL_JUNIOR_SUFFIXES}
     if 'hydroxy' in prefix_names and not senior_to_ol:
@@ -363,7 +363,7 @@ _BENZENE_FG_SMARTS = {
     # the carbon to carry the H ([OX2H1]), and in a peroxy acid that O is bonded to a
     # second O instead. Checked first anyway, so the intent is explicit.
     'peroxy_acid': Chem.MolFromSmarts('[CX3](=O)[OX2][OX2H1]'),
-    # Phase C: aryl THIOL -SH -> '-thiol'. / the Blue Book + the Blue Book both print
+    # Phase C: aryl THIOL -SH -> '-thiol'. / the Blue Book both print
     # 'C6H5-SH benzenethiol (PIN) (not thiophenol)'.
     'ring_thiol': Chem.MolFromSmarts('[SX2H1]'),
     'hydroxamic': Chem.MolFromSmarts('[CX3](=O)[NX3;H1][OX2H]'),
@@ -407,11 +407,11 @@ _BENZENE_FG_SMARTS = {
     'thioamide': Chem.MolFromSmarts('[CX3](=[SX1])[NX3H2]'),
     'acid_cl': Chem.MolFromSmarts('[CX3](=O)[Cl]'),
     'thio_acid': Chem.MolFromSmarts('[CX3](=O)[SX2H1]'),
-    # a phase Group A / Table 4.3): ring-attached hydrazonic acid
-    # -C(=N-NH2)-OH -> '-carbohydrazonic acid'. Perception already fires
+    # a phase Group A (/ Table 4.3): ring-attached hydrazonic acid
+    # -C(=N-NH2)-OH -> '-carbohydrazonic acid'.  Perception already fires
     # (`hydrazonic_acid` FG), but the benzene ring handler had no suffix routing,
-    # so `NN=C(O)c1ccccc1` fell to systematic. =N-NH2 (not =O / not single N) is
-    # disjoint from amide/hydrazide/amidine here. No italic chalcogen locant
+    # so `NN=C(O)c1ccccc1` fell to systematic.  =N-NH2 (not =O / not single N) is
+    # disjoint from amide/hydrazide/amidine here.  No italic chalcogen locant
     # (hydrazonic acid has a single acid oxygen).
     'hydrazonic_acid': Chem.MolFromSmarts('[CX3](=[NX2][NX3H2])[OX2H1]'),
     'sulfonamide': Chem.MolFromSmarts('[SX4](=O)(=O)[NX3H2]'),
@@ -420,12 +420,12 @@ _BENZENE_FG_SMARTS = {
     # (NX3H2) above and matched only after it. The italic-N substituents are named
     # by _detect_sulfonamide_n_substituents and merged with the ring locants.
     'n_sub_sulfonamide': Chem.MolFromSmarts('[SX4](=O)(=O)[NX3;!H2;!$([NX3]~[!#6;!S])]'),
-    # Task Y): ring-attached sulfinamide -S(=O)-NH2. SX3 (one
+    # Task Y: ring-attached sulfinamide -S(=O)-NH2. SX3 (one
     # fewer O) keeps it disjoint from every SX4 pattern here; the carbon guard
     # parallels sulfinic_acid and excludes H2N-S(=O)-OH ("the name
     # sulfinamidic acid is not an approved name").
     'sulfinamide': Chem.MolFromSmarts('[SX3;$([SX3][#6])](=[OX1])[NX3H2]'),
-    # Wave-2 P1AM, BB 34173): ring-attached sulfonimidamide
+    # Wave-2 P1AM (the Blue Book): ring-attached sulfonimidamide
     # -S(=O)(=NH)-NH2. The imido =N breaks the sulfonamide (=O)(=O) SMARTS so
     # there is no overlap; checked BEFORE sulfonamide (more specific).
     'sulfonimidamide': Chem.MolFromSmarts('[SX4](=[OX1])(=[NX2])[NX3H2]'),
@@ -438,7 +438,7 @@ _BENZENE_FG_SMARTS = {
     'sulfinohydrazonohydrazide':
         Chem.MolFromSmarts('[SX3](=[NX2][NX3])[NX3][NX3]'),
     'sulfonic': Chem.MolFromSmarts('[SX4](=O)(=O)[OX2H1]'),
-    # D-FOLLOWON item 5 /: the P/Se/Te ring oxoacids + ring
+    # D-FOLLOWON item 5 (/): the P/Se/Te ring oxoacids + ring
     # sulfinic acid as demotable suffix FGs (mirrors the sulfonic/borono ring path;
     # the Phase-9a fix was the acyclic CHAIN path only). The attach atom is at
     # match[0] (guarded == start_idx downstream). Each pattern matches ONLY the
@@ -447,7 +447,7 @@ _BENZENE_FG_SMARTS = {
     'phosphonic': Chem.MolFromSmarts('[PX4](=O)([OX2H1])[OX2H1]'),
     'selenonic': Chem.MolFromSmarts('[SeX4](=O)(=O)[OX2H1]'),
     'telluronic': Chem.MolFromSmarts('[TeX4](=O)(=O)[OX2H1]'),
-    # W3-P11 Se/Te -inic acids): the SeX3/TeX3 seleninic/tellurinic ring
+    # W3-P11 (Se/Te -inic acids): the SeX3/TeX3 seleninic/tellurinic ring
     # oxoacids (R-Se(=O)-OH / R-Te(=O)-OH), the -inic analogues of the SeX4/TeX4
     # -onic acids above. The chain path already names ethaneseleninic acid; only
     # the benzene ring-suffix handler lacked the SeX3/TeX3 pattern -> the target
@@ -461,7 +461,7 @@ def is_benzene_ring(mol, ring_atoms: Tuple[int, ...]) -> bool:
     """
     Check if a ring is a benzene ring (6-membered aromatic carbocycle on its own).
 
-     "MONOCYCLIC HYDROCARBONS", (the Blue Book,:8073): "Benzene is the
+    "MONOCYCLIC HYDROCARBONS", (the Blue Book): "Benzene is the
     retained name for C6H6". A six-membered aromatic carbocycle that shares an atom with another
     ring is a ring of a polycyclic system (a fused or bridged ring system, a peri-fused one such
     as corannulene), never the monocyclic parent hydride, so a ring whose atoms lie in a second
@@ -492,7 +492,7 @@ def is_benzene_ring(mol, ring_atoms: Tuple[int, ...]) -> bool:
 
 
 def didehydro_benzene_name(mol, ring_atoms) -> Optional[str]:
-    """ (Wave-2 completion): a bare benzene ring in which 2 (or 4)
+    """(Wave-2 completion): a bare benzene ring in which 2 (or 4)
     ring carbons carry NO hydrogen (RDKit perceives benzyne as an aromatic C6
     ring with a triple bond) is the didehydrobenzene parent:
     '1,2-didehydrobenzene' (BB verbatim; was 'benzene' -> unknown).
@@ -584,7 +584,7 @@ def get_benzene_substituents(mol, ring_atoms: Tuple[int, ...],
     """
     from ..perception.rings import get_containing_ring_system
 
-    # Use the complete ring system as BFS boundary (IUPAC
+    # Use the complete ring system as BFS boundary (IUPAC)
     # Prevents walking into fused partner rings
     ring_set = set(get_containing_ring_system(mol, ring_atoms))
     substituents: Dict[int, List[Dict]] = defaultdict(list)
@@ -685,7 +685,7 @@ def _identify_suffix_fg_on_benzene(
         # peroxybenzoic acid perbenzoic acid'. Before this, benzene had NO peroxy-acid
         # suffix form at all, so the group fell through and the molecule was named from
         # the OPSIN-import trivial name 'perbenzoic acid' -- itself doubly non-preferred
-        # (BB prints the PIN beside it at:30178 and:29797, and the Blue Book states "The
+        # (BB prints the PIN beside it at and, and the Blue Book states "The
         # prefix 'per-' is no longer recommended"). Denying that trivial name alone
         # produced an ABSTENTION, not the PIN -- session a project rule -- which is why the
         # suffix form had to be built rather than the name merely denied.
@@ -731,7 +731,7 @@ def _identify_suffix_fg_on_benzene(
 
         # Hydroxamic acid: C(=O)(NH-OH) — checked BEFORE primary/secondary amide
         # because N has H1 bonded to O (not H2 or NHC), so neither 'amide' nor
-        # 'sec_amide' SMARTS would match. n_substituents=['hydroxy'] propagates
+        # 'sec_amide' SMARTS would match.  n_substituents=['hydroxy'] propagates
         # through the existing _name_substituted_benzamide machinery unchanged.
         for match in mol.GetSubstructMatches(_BENZENE_FG_SMARTS['hydroxamic']):
             if match[0] == start_idx:
@@ -770,7 +770,7 @@ def _identify_suffix_fg_on_benzene(
                     'n_substituents': n_subs,
                 }
 
-        # Tertiary amide: C(=O)(NR2); on a ring N a 'hidden amide',:33127), the acyl prefix under a senior acid
+        # Tertiary amide: C(=O)(NR2); on a ring N a 'hidden amide', the acyl prefix under a senior acid
         for match in mol.GetSubstructMatches(_BENZENE_FG_SMARTS['tert_amide']):
             if match[0] == start_idx and not (mol.GetAtomWithIdx(match[2]).IsInRing() and _below_acid(mol)):
                 n_subs = _detect_n_substituents(mol, match, ring_atoms)
@@ -819,7 +819,7 @@ def _identify_suffix_fg_on_benzene(
             )
             if is_guanidino:
                 continue
-            # D1 /: detect N/N'-substituents so the
+            # D1 (/): detect N/N'-substituents so the
             # already-wired _build_amidine_n_prefix (ring-suffix path) and the
             # demotion path can cite them. Fail-closed: on any non-nameable
             # N-substituent the detector returns None -> emit the bare suffix and
@@ -831,7 +831,7 @@ def _identify_suffix_fg_on_benzene(
             }
             if n_subs:
                 result['n_substituents'] = n_subs
-            # (BB 34490/34496, plan P1AM Task 6): ring-attached
+            # (the Blue Book, plan P1AM Task 6): ring-attached
             # -C(=NH)-NH-NH2 is 'hydrazinecarboximidoyl' (PIN) when demoted;
             # plain carbamimidoyl would DROP the hydrazino N (structure-wrong).
             # Detect: the amidine C's single-bonded N carries exactly one
@@ -853,7 +853,7 @@ def _identify_suffix_fg_on_benzene(
                 if (len(_sgl_heavy) == 1
                         and mol.GetAtomWithIdx(_sgl_heavy[0]).GetSymbol() == 'N'
                         and mol.GetAtomWithIdx(_sgl_heavy[0]).GetDegree() == 1):
-                    #: 'hydrazinecarboximidoyl' is a compound
+                    # 'hydrazinecarboximidoyl' is a compound
                     # substituent prefix -> enclose in parentheses so it
                     # alphabetises on its complete name and cites cleanly
                     # ('3-(hydrazinecarboximidoyl)benzoic acid').
@@ -918,11 +918,11 @@ def _identify_suffix_fg_on_benzene(
 
     # Sulfur-based suffix FGs
     if symbol == 'S':
-        # Phase C tranche C: ring -SH -> '-thiol'. the Blue Book and the Blue Book BOTH print
+        # Phase C tranche C: ring -SH -> '-thiol'. the Blue Book BOTH print
         # 'C6H5-SH benzenethiol (PIN) (not thiophenol)'. We emitted 'sulfanylbenzene'
         # because benzene had no thiol SUFFIX form, so the SH was demoted to a
         # 'sulfanyl' prefix -- a missing suffix, not a locant defect, which is why the
-        # (c) licence alone could never have produced the right name.
+        # licence alone could never have produced the right name.
         # Placed FIRST in this branch but guarded on SX2H1, which is disjoint from every
         # oxidised-sulfur pattern below (all SX3/SX4).
         # Seniority: thiol is rank 94 in SENIORITY_ORDER, between the alcohols (88-91)
@@ -956,7 +956,7 @@ def _identify_suffix_fg_on_benzene(
                     'is_suffix': True, 'atoms': sub_atoms,
                 }
 
-        # Wave-2 P1AM, BB 34173): ring-attached sulfonimidamide
+        # Wave-2 P1AM (the Blue Book): ring-attached sulfonimidamide
         # -S(=O)(=NH)-NH2 -> '-sulfonimidamide'. Checked BEFORE sulfonamide
         # (the imido =N makes it disjoint from the sulfonamide (=O)(=O) SMARTS).
         for match in mol.GetSubstructMatches(_BENZENE_FG_SMARTS['sulfonimidamide']):
@@ -1022,7 +1022,7 @@ def _identify_suffix_fg_on_benzene(
                 }
 
     # Phosphorus / selenium / tellurium ring oxoacids (D-FOLLOWON item 5,
-    # /. Demote to phosphono / selenono / tellurono when a
+    # /). Demote to phosphono / selenono / tellurono when a
     # senior carboxylic acid is the principal group; emit benzenephosphonic /
     # benzeneselenonic / benzenetelluronic acid as the bare principal suffix.
     if symbol in ('P', 'Se', 'Te'):
@@ -1052,25 +1052,25 @@ def _detect_n_substituents(mol, amide_match: Tuple[int, ...],
                            ring_atoms: Set[int]) -> List[str]:
     """Names of the substituents on an amide nitrogen (the italic-N prefixes).
 
-     (the Blue Book): R-CO-NHR' is named by citing R' as a
+    (the Blue Book): R-CO-NHR' is named by citing R' as a
     prefix with the locant N; an N-aryl group is such a prefix in a PIN
     ('names expressing N-substitution by a phenyl group on an amide are
-    preferred IUPAC names',,:32849; 'N,4-dimethyl-N-(3-methyl
-    phenyl)benzamide (PIN)',:32879). A pure alkyl branch is named as before; any
+    preferred IUPAC names'; 'N,4-dimethyl-N-(3-methyl
+    phenyl)benzamide (PIN)'). A pure alkyl branch is named as before; any
     other carbon-rooted branch (an aryl or heteroaryl ring with its own
     substituents, 'N-[3-(4-methyl-1H-imidazol-1-yl)-5-(trifluoromethyl)phenyl]')
     is named whole by the amide N-substituent namer of rules.amides, so a ring
     amide and a benzamide name their N-substituents the same way.
 
-    A hydrocarbon branch cites its descriptors at the front of its prefix,
-    :44643, 'N-[(1R)-1-phenylethyl]', ``cite_n_substituent_stereo``). A branch this
+    A hydrocarbon branch cites its descriptors at the front of its prefix (
+    , 'N-[(1R)-1-phenylethyl]'``cite_n_substituent_stereo``). A branch this
     function does not name is left out: one that is not carbon-rooted, that loops back
     into the parent ring or the carbonyl carbon, a ring-bearing one with a stereocentre
     ('N-[(3R)-piperidin-3-yl]benzamide (PIN)' is built by the amide producers of
     rules.amides), that sits in a molecule whose PIN may be a linear
-    phane name (2), ``linear_phane_screen``) or that joins two
-    identical ring systems by a bond (a ring assembly,:15542, which is
-    then the parent,:19461: 'N-(pyridin-2-yl)[1,1'-biphenyl]-4-
+    phane name (``linear_phane_screen``) or that joins two
+    identical ring systems by a bond (a ring assembly, which is
+    then the parent, 'N-(pyridin-2-yl)[1,1'-biphenyl]-4-
     carboxamide', not '4-phenyl-N-(pyridin-2-yl)benzamide';
     ``ring_assembly_screen``), or that the namer declines. The name built from
     such a list does not cover the molecule and the other amide producers name
@@ -1082,7 +1082,7 @@ def _detect_n_substituents(mol, amide_match: Tuple[int, ...],
         ring_atoms: Set of ring atom indices of the parent
 
     Returns:
-        Sorted list of N-substituent prefix names ( for none named).
+        Sorted list of N-substituent prefix names ([] for none named).
     """
     from ..assembly.substituent_naming import name_substituent_fragment
     from ..assembly.n_substituent_stereo import cite_n_substituent_stereo
@@ -1169,7 +1169,7 @@ def _detect_sulfonamide_n_substituents(
     * the N is in a ring (a sultam is a ring parent, 1-(arenesulfonyl)…), or
       charged / isotopically labelled;
     * an N-substituent is a heteroatom (N-hydroxy / N-amino / N-N is
-       territory, a different construction);
+      territory, a different construction);
     * an N-substituent branch loops back into the ring or the sulfur;
     * a branch cannot be named by the shared fragment namer;
     * more than two N-substituents (a trivalent amide N cannot carry three).
@@ -1251,14 +1251,14 @@ def _identify_boron_group(
 
 def _identify_ring_heteroatom_fg(mol, start_idx: int,
                                  ring_atoms: Set[int]) -> Optional[Dict]:
-    """Wave-2 completion ring-FG root): recognize a small closed set of
+    """Wave-2 completion (ring-FG root): recognize a small closed set of
     hypervalent-iodine / oxophosphanyl ring substituents that the plain-symbol
     branches would otherwise mis-name or drop. Returns the prefix dict or None
     (fail-closed -> the caller continues its normal per-symbol dispatch).
 
     Handled (all OPSIN-RT verified):
       * iodine with one terminal =O -> 'iodosyl'
-      * iodine with two terminal =O -> 'iodyl'
+      * iodine with two terminal =O  -> 'iodyl'
       * phosphorus with one terminal =O (bare -PH=O) -> 'oxophosphanyl'
     """
     atom = mol.GetAtomWithIdx(start_idx)
@@ -1294,17 +1294,17 @@ def _identify_ring_heteroatom_fg(mol, start_idx: int,
 
 def _nitrile_oxide_prefix(mol, start_idx: int,
                           ring_atoms: Set[int]) -> Optional[Dict]:
-    """ lambda-branch: ring substituent -C#[N+]-[O-] (nitrile
+    """lambda-branch: ring substituent -C#[N+]-[O-] (nitrile
     oxide, ON#C-) -> preferred prefix '(oxo-λ5-azanylidyne)methyl'
     (not isofulminato).
 
     Three-state return:
-      * prefix dict — pattern matched AND the fragment being named is an
+      * prefix dict  — pattern matched AND the fragment being named is an
         ANION (net formal charge < 0): class-2 anion parent outranks the
         zwitterionic nitrile oxide, so the prefix form is the PIN (BB
         'sodium 4-[(oxo-λ5-azanylidyne)methyl]benzoate', 34897).
       * {'name': None} — pattern matched in a NON-anion context: the nitrile
-        oxide itself is senior zwitterion) and the PIN is the
+        oxide itself is senior (zwitterion) and the PIN is the
         functional-class '...nitrile oxide' SUFFIX form, unbuilt -> the
         caller must FAIL CLOSED (today's walker silently mis-names the group).
       * None — pattern absent: continue normal dispatch.
@@ -1353,30 +1353,30 @@ def _chalcogen_linked_carbon_substituent(
     """R-E- on the ring, E a neutral divalent chalcogen (O, S, Se, Te) joined by
     single bonds to the ring and to one carbon atom of R.
 
-     (the Blue Book), method (1) (:27808): "by prefixing the names of
+    (the Blue Book), method (1): "by prefixing the names of
     the substituent groups R'-S-, R'-Se-, or R'-Te-, i.e., R'-sulfanyl, R'-selanyl,
     and R'-tellanyl, respectively, to that of the parent hydride, RH"; "Method (1),
-    substitutive nomenclature, gives preferred IUPAC names" (:27817).
-    '(cyclopentylselanyl)benzene (PIN)' (:27834), '1-chloro-4-[(chloromethyl)
-    selanyl]benzene (PIN)' (:27850); for R-O-, '1-(chloromethoxy)-4-nitrobenzene
-    (PIN)',:27711). The prefix is R's substituent name with the
+    substitutive nomenclature, gives preferred IUPAC names".
+    '(cyclopentylselanyl)benzene (PIN)', '1-chloro-4-[(chloromethyl)
+    selanyl]benzene (PIN)'; for R-O-, '1-(chloromethoxy)-4-nitrobenzene
+    (PIN)'. The prefix is R's substituent name with the
     chalcogen's linker, built by the shared substituent namer from the whole
-    R-E- fragment, and it is enclosed by the rule (:7232) "Parentheses
-    are used around compound... and complex... prefixes".
+    R-E- fragment, and it is enclosed by the rule "Parentheses
+    are used around compound ... and complex ... prefixes".
 
     The dedicated O and S branches build the plain-alkyl R (and the other R-O-
     shapes they recognise) first; this covers the R they decline and every R-Se- /
     R-Te-. Declines (None) when R holds an aromatic atom and the carbon of R bonded
     to E is not a ring atom: a second benzene ring in R raises the
-    multiplicative choice (1,1'-sulfanediyldibenzene (PIN),:27826), which the
+    multiplicative choice (1,1'-sulfanediyldibenzene (PIN)), which the
     multiplicative producer decides, not this collector. An R whose carbon bonded
     to E is a ring atom is a ring-yl ('(R)oxy', '(R)sulfanyl'), named whole by the
     shared namer. For such an R that holds an aromatic atom this collector
     declines when the PIN may have another parent than the benzene ring, a ring
-    assembly:15542, ``ring_assembly_screen``) or a linear phane
-     (2), ``linear_phane_screen``), and when R holds a stereocentre or
+    assembly (``ring_assembly_screen``) or a linear phane
+    (``linear_phane_screen``), and when R holds a stereocentre or
     a stereogenic double bond, whose descriptor the outer emitter would cite in
-    front of the whole name:44643 cites it "at the front of the
+    front of the whole name (cites it "at the front of the
     corresponding prefix").
     """
     e_atom = mol.GetAtomWithIdx(e_idx)
@@ -1396,7 +1396,7 @@ def _chalcogen_linked_carbon_substituent(
         if not others[0].IsInRing():
             return None
         # An R whose carbon bonded to E is a ring atom is a ring-yl: '(R)oxy',
-        # '(R)sulfanyl' ('2-[(pyridin-3-yl)oxy]pyrazine (PIN)',,
+        # '(R)sulfanyl' ('2-[(pyridin-3-yl)oxy]pyrazine (PIN)',
         # the Blue Book), named whole by the shared namer below, which
         # does not choose the parent: declined where a ring assembly or a
         # linear phane may be the PIN parent, or R holds a stereo element.
@@ -1433,7 +1433,7 @@ def _identify_substituent(mol, start_idx: int, ring_atoms: Set[int], principal_g
     start_atom = mol.GetAtomWithIdx(start_idx)
     symbol = start_atom.GetSymbol()
 
-    # Wave-2 completion ring-FG root): explicit hypervalent-iodine and
+    # Wave-2 completion (ring-FG root): explicit hypervalent-iodine and
     # oxophosphanyl ring substituents, recognized BEFORE the plain-halogen
     # branch so a =O-bearing iodine is not mis-emitted as bare 'iodo' (which
     # would drop the oxide and name a different molecule). O=I- -> iodosyl,
@@ -1443,7 +1443,7 @@ def _identify_substituent(mol, start_idx: int, ring_atoms: Set[int], principal_g
     if _ring_fg is not None:
         return _ring_fg
 
-    #: nitrile oxide -C#[N+]-[O-]. Must run BEFORE the generic C
+    # nitrile oxide -C#[N+]-[O-]. Must run BEFORE the generic C
     # branches, which mis-name the group (silent structure loss). Prefix form
     # is PIN only in anion context; neutral context fails closed.
     _no = _nitrile_oxide_prefix(mol, start_idx, ring_atoms)
@@ -1467,7 +1467,7 @@ def _identify_substituent(mol, start_idx: int, ring_atoms: Set[int], principal_g
         if suffix_fg:
             return suffix_fg
 
-    # DD2 Fix B (Phase D, (1)): a peroxy (-O-O-R) / disulfanyl (-S-S-R) /
+    # DD2 Fix B (Phase D): a peroxy (-O-O-R) / disulfanyl (-S-S-R) /
     # thioperoxol (-S-O-R, -O-S-R) substituent on the ring. The attach atom is a
     # divalent (all-single-bond, neutral) chalcogen bonded outside the ring to a
     # second divalent chalcogen — the peroxide/disulfide linkage. Route through the
@@ -1509,12 +1509,12 @@ def _identify_substituent(mol, start_idx: int, ring_atoms: Set[int], principal_g
     if symbol == 'S':
         return ring_group14_chalcogen_substituent(mol, start_idx, ring_atoms) or _identify_sulfur_group(mol, start_idx, ring_atoms)
 
-    # Selanyl / tellanyl ethers R-Se- / R-Te- method (1)); the oxoacid
+    # Selanyl / tellanyl ethers R-Se- / R-Te- (method (1)); the oxoacid
     # suffixes on Se/Te were recognised above.
     if symbol in ('Se', 'Te'):
         return dichalcoganyl_prefix(mol, start_idx, ring_atoms) or _chalcogen_linked_carbon_substituent(mol, start_idx, ring_atoms)
 
-    # Boron-based groups: the borono prefix -B(OH)2 preselected
+    # Boron-based groups: the borono prefix -B(OH)2 (preselected
     # substituent prefix). HEAD dropped the whole boron unit on ring parents
     # (4-boronobenzoic acid -> 'benzoic acid', a different molecule) because no
     # 'B' branch existed here — only the acyclic chain path emitted borono.
@@ -1538,7 +1538,7 @@ def _identify_substituent(mol, start_idx: int, ring_atoms: Set[int], principal_g
             # is_complex_substituent (silyl-with-prefixes is now complex).
             return {'name': g14, 'atoms': sub_atoms}
 
-    # Phosphorus-based groups: generate phosphanyl prefix (IUPAC
+    # Phosphorus-based groups: generate phosphanyl prefix (IUPAC)
     if symbol == 'P':
         from ..rules.phosphorus import (
             get_phosphanyl_prefix, name_acyl_prefix_substituent)
@@ -1585,16 +1585,16 @@ def _identify_substituent(mol, start_idx: int, ring_atoms: Set[int], principal_g
         if nitrile_result:
             return nitrile_result
 
-        # +: a co-present ESTER decoration -C(=O)-O-R on a
+        # + a co-present ESTER decoration -C(=O)-O-R on a
         # benzene whose PRINCIPAL group is a senior ACID demotes to the
         # alkoxycarbonyl prefix (methoxycarbonyl / ethoxycarbonyl /
         # phenoxycarbonyl). Acids are class 7 in the seniority order
-        # (:18170), esters class 9 (:18182), so a free acid always owns the
-        # suffix word ("an acid is senior to an ester",:36540). The
+        #, esters class 9, so a free acid always owns the
+        # suffix word ("an acid is senior to an ester"). The
         # aliphatic-ring collector already does this
         # (rules/ring_substituents.py:3726); the benzene collector had NO
         # ester branch, so '2-(methoxycarbonyl)benzoic acid' fell to the
-        # carbonyl-guarded universal fallback (:1417) -> 'unnameable'
+        # carbonyl-guarded universal fallback -> 'unnameable'
         # sentinel -> abstain. Gated on a co-present acid so it never fires
         # when the ester itself is (or would be) the PCG (methyl benzoate,
         # dimethyl phthalate); fail-closed via get_alkoxycarbonyl_prefix
@@ -1612,7 +1612,7 @@ def _identify_substituent(mol, start_idx: int, ring_atoms: Set[int], principal_g
         # Wave2: ketone-acyl branch DEMOTED to a retained/
         # systematic acyl prefix — ONLY when another branch on this ring bears
         # a SENIOR suffix FG (acid/amide/nitrile/... — all senior to ketone,
-        #, so the ketone can never be the PCG here: 4-acetylbenzoic
+        #), so the ketone can never be the PCG here: 4-acetylbenzoic
         # acid, 4-acetylbenzamide. Without a senior suffix (acetophenone
         # class) the gate is False and the chain-parent ketone PIN
         # (1-phenylethan-1-one) keeps ownership. Fail-closed: branched/
@@ -1642,12 +1642,12 @@ def _identify_substituent(mol, start_idx: int, ring_atoms: Set[int], principal_g
         #
         # Guards:
         # 1. Carbonyl guard: if start C has C=O, it's a carbonyl carbon
-        # (ester C(=O)OR, ketone C(=O)R). These are FG features handled
-        # by dedicated handlers; naming them as benzene substituents causes
-        # routing regressions. All suffix-type carbonyls (acid, amide,
-        # aldehyde, acid chloride) are already caught by suffix FG check.
+        #    (ester C(=O)OR, ketone C(=O)R). These are FG features handled
+        #    by dedicated handlers; naming them as benzene substituents causes
+        #    routing regressions. All suffix-type carbonyls (acid, amide,
+        #    aldehyde, acid chloride) are already caught by suffix FG check.
         # 2. Size guard: fragments larger than 10 atoms are major structural
-        # features (fused systems, long chains), not genuine substituents.
+        #    features (fused systems, long chains), not genuine substituents.
         if sub_atoms:
             # Check if start carbon is a carbonyl (has C=O bond)
             _is_carbonyl = False
@@ -1695,8 +1695,8 @@ def _ring_bears_senior_suffix(
     mol, ring_atoms: Set[int], exclude_branch_start: int, principal_group: Optional[str] = None
 ) -> bool:
     """True iff ANOTHER exocyclic branch of this ring is a suffix-forming FG
-    (carboxylic acid / carboxamide / carbonitrile / sulfonic acid... — every
-    record `_identify_suffix_fg_on_benzene` emits is senior to ketone,.
+    (carboxylic acid / carboxamide / carbonitrile / sulfonic acid ... — every
+    record `_identify_suffix_fg_on_benzene` emits is senior to ketone).
     Gates the Wave2 acyl-prefix demotion so a lone aryl ketone (the PCG
     case, acetophenone class) never routes here.
 
@@ -1726,17 +1726,17 @@ def _ring_bears_acid_suffix(
 ) -> bool:
     """True iff ANOTHER exocyclic branch of this ring is a suffix-forming FG
     of the ACID class (carboxylic / sulfonic / sulfinic / phosphonic /
-    selenonic / carbothioic S-acid / carboperoxoic... — every acid the
+    selenonic / carbothioic S-acid / carboperoxoic ... — every acid the
     benzene suffix detector emits carries the word 'acid' in its
     ``suffix_name``).
 
     Narrower than ``_ring_bears_senior_suffix`` on purpose: that helper gates
     the KETONE-acyl demotion and fires on ANY suffix (amide / nitrile /
     aldehyde included), which is correct because a ketone is junior to all of
-    them. An ESTER, by contrast, is class 9 in 's order (:18182) and is
+    them. An ESTER, by contrast, is class 9 in 's order and is
     SENIOR to amides (11), nitriles (12) and aldehydes (13) — it only demotes
-    to a prefix when a class-7 ACID (:18170) owns the parent word ("an acid is
-    senior to an ester",:36540). So the ester-demotion gate must see an acid
+    to a prefix when a class-7 ACID owns the parent word ("an acid is
+    senior to an ester"). So the ester-demotion gate must see an acid
     specifically, not merely any suffix. Also True where the principal group is a hydroxy
     or thiol group (``benzene_prefix_forms.hydroxy_is_principal``)."""
     if hydroxy_is_principal(principal_group):
@@ -1763,7 +1763,7 @@ def _identify_ester_as_alkoxycarbonyl(
     """Recognize a ring-attached ester branch -C(=O)-O-R and, when a senior
     ACID owns the ring's suffix word, return its alkoxycarbonyl PREFIX
     record ('methoxycarbonyl', 'ethoxycarbonyl', 'phenoxycarbonyl',
-    '(benzyloxy)carbonyl'; IUPAC.
+    '(benzyloxy)carbonyl'; IUPAC).
 
     Anchored on the KNOWN ester carbonyl carbon (never a scanned atom set):
     the attach carbon must carry exactly one terminal C=O and exactly one
@@ -1836,10 +1836,10 @@ def _identify_ester_as_alkoxycarbonyl(
 
 def _identify_acyl_group(mol, start_idx: int, ring_atoms: Set[int]) -> Optional[Dict]:
     """Recognize a ring-attached ketone-acyl branch -C(=O)-R and return its
-    retained/systematic acyl PREFIX record (Wave2 T5c, /:
+    retained/systematic acyl PREFIX record (Wave2 T5c, /):
 
       R = unbranched saturated all-C chain -> acetyl / propanoyl / {stem}anoyl
-      R = plain (unsubstituted) benzene -> benzoyl
+      R = plain (unsubstituted) benzene    -> benzoyl
 
     Fail-closed None for everything else (branched / unsaturated / hetero /
     substituted-aryl acyls, formyl [aldehyde suffix territory], esters/acids
@@ -1874,7 +1874,7 @@ def _identify_acyl_group(mol, start_idx: int, ring_atoms: Set[int]) -> Optional[
             start_idx, r0.GetIdx()).GetBondTypeAsDouble() != 1.0:
         return None
 
-    # R = plain benzene -> benzoyl (retained acyl prefix,
+    # R = plain benzene -> benzoyl (retained acyl prefix)
     if r0.GetIsAromatic() and r0.IsInRing():
         r_ring = None
         for ring in mol.GetRingInfo().AtomRings():
@@ -2103,7 +2103,7 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
                         'is_complex': _complex,
                     }
 
-    if h_count + len(neighbors) == 2:  # (the Blue Book method (1) is the PIN,:33040): '(N-phenylacetamido)', no anilino; (:33354) urea
+    if h_count + len(neighbors) == 2:  # (the Blue Book method (1) is the PIN): '(N-phenylacetamido)', no anilino; urea
         from ..assembly.n_acyl_amido import acylated_n_group
         if (_acyl_n := acylated_n_group(mol, n_idx, ring_atoms)) is not None:
             return _acyl_n
@@ -2129,10 +2129,10 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
     # is cited as an 'N-(2,4-dibromophenyl)' substituent (via the shared
     # decorated-ring core namer), promoting the CURRENT benzene ring to the
     # 'aniline' parent (the parent-vs-N-aryl choice runs through parent selection,
-    #. Only a carbocyclic benzene N-ring is handled: a BARE phenyl gives
+    #). Only a carbocyclic benzene N-ring is handled: a BARE phenyl gives
     # None here (nothing to decorate) and falls through to the 'anilino'/
     # 'N-phenyl' path below, and a heteroaryl N-ring is left to the parent-
-    # selection pipeline (the heterocycle may be the senior parent,.
+    # selection pipeline (the heterocycle may be the senior parent).
     # Fail closed when the core cannot be built.
     if (h_count == 1 and len(neighbors) == 1
             and neighbors[0].GetSymbol() == 'C'
@@ -2208,11 +2208,11 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
                             'suffix_name': 'amine', 'n_substituents': ['phenyl'],
                         },
                     }
-                # Amino prefixes cite the N-substituent without 'N-';
+                # Amino prefixes cite the N-substituent without 'N-' (
                 # '4,4-bis(methylamino)butanoic acid (PIN)', the Blue Book;
-                # '6-[(methylamino)sulfinyl]naphthalene-2-carboxylic acid (PIN)',:32989);
+                # '6-[(methylamino)sulfinyl]naphthalene-2-carboxylic acid (PIN)');
                 # a compound alkyl prefix is enclosed ('2-[di(butan-2-yl)amino]butan-2-ol
-                # (PIN)',:28170).
+                # (PIN)').
                 from ..assembly.naming_utils import enclose_if_compound
                 return {
                     'name': f'({enclose_if_compound(alkyl_name)}amino)',
@@ -2224,11 +2224,11 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
                     },
                 }
 
-    # (BB 18108, W2E-P1FC Task 6): complex substituent prefix by
+    # (the Blue Book, W2E-P1FC Task 6): complex substituent prefix by
     # SUBSTITUTION — an -NH-R amino whose R is a compound/substituted prefix
     # (e.g. -NH-CH2Cl chloromethyl) is the complex prefix '(chloromethyl)amino'.
     # The N-monoalkyl branch above only handles a PURE (all-carbon) alkyl via
-    # _collect_pure_alkyl; a substituted branch (halomethyl, alkoxyalkyl,...)
+    # _collect_pure_alkyl; a substituted branch (halomethyl, alkoxyalkyl, ...)
     # skips it and previously mis-parsed as separate amino + chloromethyl. Name
     # the WHOLE N-substituent branch with the universal substituent namer and
     # wrap it as '({branch}amino)'. Fail-closed: decline (fall through) if the
@@ -2238,7 +2238,7 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
         _branch_atoms = [a for a in _branch_atoms if a != n_idx]
         # Fail-closed guard: this LOCAL complex-prefix build is only safe when the branch is a plain
         # acyclic substituted alkyl (-CH2Cl), or an alkyl chain that holds rings as its own prefixes
-        # (-CH(CH3)CH2SPh,, the Blue Book). A ring ON the nitrogen or an acyl group
+        # (-CH(CH3)CH2SPh, the Blue Book). A ring ON the nitrogen or an acyl group
         # with a ring is a parent-hydride SENIORITY competition for the parent-selection
         # pipeline: decline (N-phenylpyridin-4-amine, not [(pyridin-4-yl)amino]benzene).
         _branch_has_ring = (any(mol.GetAtomWithIdx(a).IsInRing() for a in _branch_atoms)
@@ -2250,7 +2250,7 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
                 list(ring_atoms | {n_idx}),
             )
             if _bname and ' ' not in _bname:
-                #: the inner substituted prefix ('chloromethyl') is
+                # the inner substituted prefix ('chloromethyl') is
                 # itself enclosed in parentheses, then concatenated with the
                 # 'amino' compound prefix -> '(chloromethyl)amino'. Mark complex
                 # so the outer composer escalates the enclosing marks to square
@@ -2260,10 +2260,10 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
                 # enclose_if_compound).
                 from ..assembly.naming_utils import apply_enclosing_marks, enclose_if_compound
                 # The inner prefix is enclosed when compound: (the Blue Book)
-                # parentheses "around compound... prefixes", (:7416) "Brackets enclose
-                # substituent prefixes in which parentheses have already been used",
-                # (:7436) braces -- '4-{[(methylsulfanyl)methyl]amino}benzoic acid'. The mark
-                # escalates past the inner name's own marks,:7444; suite fix j6, TRIAGE
+                # parentheses "around compound ... prefixes", "Brackets enclose
+                # substituent prefixes in which parentheses have already been used"
+                # braces -- '4-{[(methylsulfanyl)methyl]amino}benzoic acid'. The mark
+                # escalates past the inner name's own marks (suite fix j6, TRIAGE
                 # g5 C11: '[(2R)-3-oxobutan-2-yl]'). enclose_if_compound is the union the
                 # monosubstituted-benzene branch uses; is_complex_substituent alone reads a name
                 # that opens with a mark ('(methylsulfanyl)methyl') as enclosed and left it bare.
@@ -2275,11 +2275,11 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
                 # only wraps-if-unwrapped) yields '4-[(chloromethyl)amino]-...'.
                 # A SIMPLE inner prefix ('cyano') still makes 'cyanoamino' a
                 # compound prefix, and (the Blue Book)
-                # "Parentheses are used around compound... prefixes" -- the
+                # "Parentheses are used around compound ... prefixes" -- the
                 # formatter only wraps-if-unwrapped, so an unwrapped
                 # 'cyanoamino' shipped as '4-cyanoaminobenzoic acid' at
-                # pin_verified; '(methylamino)' (:21624), '(carbamoylamino)acetic
-                # acid' (:33382). Both shapes are enclosed here.
+                # pin_verified; '(methylamino)', '(carbamoylamino)acetic
+                # acid'. Both shapes are enclosed here.
                 _wrapped = apply_enclosing_marks(_complex_prefix, -1)
                 return {
                     'name': _wrapped,
@@ -2290,7 +2290,7 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
 
     # (the Blue Book) N,N-disubstituted ANILINO. -N(R)-C6H5 takes the
     # PREFERRED prefix 'N-<R>anilino': the Blue Book verbatim
-    # '3-(N-methylanilino)phenol (PIN) 3-[methyl(phenyl)amino]phenol'
+    #   '3-(N-methylanilino)phenol (PIN)   3-[methyl(phenyl)amino]phenol'
     # so the general-nomenclature column is the methyl(phenyl)amino family, and
     # HEAD's third spelling '(N-methyl-N-phenylamino)' is non-PIN by
     # (the Blue Book — a PIN requires the names of its COMPONENTS to be preferred names
@@ -2363,7 +2363,7 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
             for cn in c_neighbors:
                 alkyl_atoms, carbon_count = _collect_pure_alkyl(mol, cn.GetIdx(), ring_atoms | {n_idx})
                 if alkyl_atoms is None or carbon_count == 0:
-                    #: a chain that holds more than alkyl is a prefix of the ring parent
+                    # a chain that holds more than alkyl is a prefix of the ring parent
                     alkyl_atoms, carbon_count = acyclic_branch_on_nitrogen(mol, cn, ring_atoms | {n_idx})
                     if alkyl_atoms is None:
                         break
@@ -2381,8 +2381,8 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
                 # mononuclear parent, (the Blue Book) 'the first cited substituent
                 # never has enclosing marks unless it includes a locant. The second and further
                 # substituents are each enclosed with parentheses'; 'bis(dimethylamino)',
-                # '4-(dimethylamino)-2-methylbutane-2-peroxol (PIN)' (:27955), '5-methyl-2-[methyl(phenyl)
-                # carbamoyl]benzoic acid (PIN)' (:32957). The ONE amino-prefix assembler owns order and marks.
+                # '4-(dimethylamino)-2-methylbutane-2-peroxol (PIN)', '5-methyl-2-[methyl(phenyl)
+                # carbamoyl]benzoic acid (PIN)'. The ONE amino-prefix assembler owns order and marks.
                 alkyl_names_list.sort()
                 from ..assembly.composer import _assemble_decorated_amino_prefix
                 prefix_name = _assemble_decorated_amino_prefix(
@@ -2409,7 +2409,7 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
                 'atoms': [n_idx, neighbors[0].GetIdx()]
             }
 
-    # Wave-2 completion /: azido -N=[N+]=[N-] on the ring.
+    # Wave-2 completion (/): azido -N=[N+]=[N-] on the ring.
     # The ring-attached N is neutral with a single N neighbour (=[N+]); the
     # chain is exactly three N atoms. -> 'azido' (azidobenzene, OPSIN-RT).
     if h_count == 0 and len(neighbors) == 1 and neighbors[0].GetSymbol() == 'N':
@@ -2429,7 +2429,7 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
                 and c_nbr.GetFormalCharge() == -1):
             return {'name': 'isocyano', 'atoms': [n_idx, c_nbr.GetIdx()]}
 
-    # W2E-D2 /: mixed additive-prefix N-substituents whose
+    # W2E-D2 (/): mixed additive-prefix N-substituents whose
     # attach atom is a heteroatom centre — (alkoxy)sulfinyl [-S(=O)-OR] and
     # [bis(sulfanyl)phosphoryl] [-P(=O)(SH)n]. The single N-neighbour is the S or
     # P (not a carbon), so the C/O/N branches above all decline. Name the whole
@@ -2451,7 +2451,7 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
             if _mixed:
                 _sub_atoms = _bfs_substituent_atoms(mol, n_idx, ring_atoms)
                 return {
-                    'name': f'({_mixed}amino)',   # no 'N-' in an amino prefix (:26318)
+                    'name': f'({_mixed}amino)',   # no 'N-' in an amino prefix
                     'atoms': _sub_atoms,
                     'is_complex': True,
                     # Promote to 'N-<prefix>aniline' when the amine is principal.
@@ -2461,7 +2461,7 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
                 }
 
     # W3-P15: ring-attached hydroxylamine -NH-OH -> the
-    # 'hydroxyamino' preselected prefix (BB 38428 '4-(hydroxyamino)phenol').
+    # 'hydroxyamino' preselected prefix (the Blue Book '4-(hydroxyamino)phenol').
     # The prefix generator already exists (substituent_prefix_forms.get_prefix
     # returns 'hydroxyamino' for an unsubstituted -NH-OH); wire it here so the
     # co-perceived hydroxylamine FG is demoted to its prefix when a senior PCG
@@ -2484,7 +2484,7 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
                         'is_complex': True}
 
     # Fallback: complex N-substituent (non-alkyl chains, heteroatom-containing
-    # groups like guanidino, ureido, etc.). Collect all atoms via BFS and try
+    # groups like guanidino, ureido, etc.).  Collect all atoms via BFS and try
     # recursive naming.
     if neighbors:
         sub_atoms = _bfs_substituent_atoms(mol, n_idx, ring_atoms)
@@ -2641,7 +2641,7 @@ def _identify_oxygen_group(mol, o_idx: int, ring_atoms: Set[int]) -> Optional[Di
                         return None
                     return {'name': oxy_name, 'atoms': [o_idx] + alkyl_atoms}
 
-            # /: _collect_pure_alkyl declines when the R
+            # / _collect_pure_alkyl declines when the R
             # side carries an INTERIOR ether O / thioether S
             # (-O-CH2CH2-O-CH3). The Case-4 carbon count below would DROP that
             # heteroatom (constitutionally WRONG -> 'propoxy'). Name the R side
@@ -2749,7 +2749,7 @@ def _identify_oxygen_group(mol, o_idx: int, ring_atoms: Set[int]) -> Optional[Di
                             # the systematic 'ethanoyloxy' AND 'acetoxy'; formyloxy
                             # for HCO-O-). get_acyloxy_prefix consults the retained-
                             # acyl table, falling back to systematic '<stem>anoyloxy'
-                            # for C>=3 (propanoyloxy,...). acyl_atoms_list already
+                            # for C>=3 (propanoyloxy, ...). acyl_atoms_list already
                             # includes the carbonyl C; add the carbonyl O so the acid
                             # fragment is named as the free acid.
                             from .esters import (
@@ -2823,8 +2823,8 @@ def _identify_oxygen_group(mol, o_idx: int, ring_atoms: Set[int]) -> Optional[Di
                                     'is_complex': True,
                                 }
                             # The shared namer does not choose the parent:
-                            # where a ring assembly,:15542;,
-                            #:24153) or a linear phane (2)) may be
+                            # where a ring assembly (
+                            #) or a linear phane may be
                             # the PIN parent, it is not called. The group keeps
                             # its ring-size name where that name fits, and says
                             # that the benzene parent built around it may not be
@@ -2844,9 +2844,9 @@ def _identify_oxygen_group(mol, o_idx: int, ring_atoms: Set[int]) -> Optional[Di
                                 return ring_size_group
                         break
 
-            # An R that carries other atoms (a halogen,...) is named whole by
+            # An R that carries other atoms (a halogen, ...) is named whole by
             # the shared substituent namer: '1-(chloromethoxy)-4-nitrobenzene
-            # (PIN)', the Blue Book).
+            # (PIN)' (the Blue Book).
             _linked = _chalcogen_linked_carbon_substituent(mol, o_idx, ring_atoms)
             if _linked is not None:
                 return _linked
@@ -2918,7 +2918,7 @@ def _identify_oxygen_group(mol, o_idx: int, ring_atoms: Set[int]) -> Optional[Di
                 # which OPSIN cannot parse. Caller skips None gracefully.
                 return None
 
-            # O-S neighbors: the ester of a sulfonic/sulfinic acid '[(methanesulfonyl)oxy]', sulfooxy...
+            # O-S neighbors: the ester of a sulfonic/sulfinic acid '[(methanesulfonyl)oxy]', sulfooxy ...
             if nbr_symbol == 'S':
                 from ..assembly.sulfur_acid_ester_prefixes import ring_sulfur_acid_oxy
                 s_atom, _sx = nbr, ring_sulfur_acid_oxy(mol, o_idx, ring_atoms, sub_atoms)
@@ -2930,13 +2930,13 @@ def _identify_oxygen_group(mol, o_idx: int, ring_atoms: Set[int]) -> Optional[Di
                     and mol.GetBondBetweenAtoms(s_atom.GetIdx(), nb.GetIdx()).GetBondType() == Chem.BondType.DOUBLE
                 )
                 if s_double_o == 0:
-                    # -O-S-: sulfanyloxy (IUPAC
+                    # -O-S-: sulfanyloxy (IUPAC)
                     return {'name': 'sulfanyloxy', 'atoms': sub_atoms}
                 elif s_double_o == 1:
                     return {'name': 'sulfinyloxy', 'atoms': sub_atoms}
                 elif s_double_o >= 2:
                     # -O-SO2-OH is the preselected prefix 'sulfooxy'
-                    #, the Blue Book;:31342 "HO-SO2-O- sulfooxy
+                    # (the Blue Book; "HO-SO2-O- sulfooxy
                     # (preselected prefix)"); 'sulfonyloxy' is -O-SO2- with a
                     # free valence on S, a different molecule, so an aryl
                     # hydrogen sulfate beside an -OH was refused
@@ -2955,7 +2955,7 @@ def _identify_oxygen_group(mol, o_idx: int, ring_atoms: Set[int]) -> Optional[Di
                         return {'name': 'sulfooxy', 'atoms': sub_atoms}
                     return {'name': 'sulfonyloxy', 'atoms': sub_atoms}
 
-            # O-P neighbors: phosphonooxy (IUPAC
+            # O-P neighbors: phosphonooxy (IUPAC)
             if nbr_symbol == 'P':
                 return {'name': 'phosphonooxy', 'atoms': sub_atoms}
 
@@ -2986,7 +2986,7 @@ def _identify_sulfur_group(mol, s_idx: int, ring_atoms: Set[int]) -> Optional[Di
     if h_count >= 1 and len(neighbors) == 0:
         return {'name': 'sulfanyl', 'atoms': [s_idx]}
     if (_halo := halosulfur_oxide_prefix(mol, s_idx, neighbors)) is not None:
-        return _halo                                     # 'chlorosulfonyl' method (2))
+        return _halo                                     # 'chlorosulfonyl' (method (2))
 
     # Classify sulfur oxidation state by counting =O neighbors (non-ring)
     # Sulfoxide: S with 1 =O; Sulfone: S with 2 =O; Thioether: S with 0 =O
@@ -3058,7 +3058,7 @@ def _identify_sulfur_group(mol, s_idx: int, ring_atoms: Set[int]) -> Optional[Di
         if other_s.GetTotalNumHs() >= 1:
             return {'name': 'disulfanyl', 'atoms': [s_idx, other_s.GetIdx()]}
 
-    # R-S- whose R carries other atoms ('[(chloromethyl)sulfanyl]',
+    # R-S- whose R carries other atoms ('[(chloromethyl)sulfanyl]'
     # method (1), the Blue Book): R is named whole by the shared namer.
     _linked = _chalcogen_linked_carbon_substituent(mol, s_idx, ring_atoms)
     if _linked is not None:
@@ -3207,7 +3207,7 @@ def _get_alkyl_name(mol, start_idx: int, carbon_count: int, ring_atoms: Set[int]
     """
     Get the name for an alkyl substituent.
 
-    Uses name_substituent_fragment for branched/complex substituents,
+    Uses name_substituent_fragment() for branched/complex substituents,
     falls back to the carbon-count name of a straight chain (``straight_alkyl_name``).
 
     Args:
@@ -3281,7 +3281,7 @@ def _identify_functionalized_chain(mol, start_idx: int, ring_atoms: Set[int]) ->
     if not functional_group:
         return None
 
-    # Wave2 constitution-conservation guard safety): the name
+    # Wave2 constitution-conservation guard (safety): the name
     # below is generated from carbon_count ALONE, so it is only honest when
     # the collected branch IS a linear, unbranched, acyclic, saturated
     # all-C chain bearing exactly one terminal FG. Anything else used to be
@@ -3339,7 +3339,7 @@ def _identify_functionalized_chain(mol, start_idx: int, ring_atoms: Set[int]) ->
         return None
 
     # Wrap MARKLESS compound substituent names in parentheses per IUPAC
-    #: "hydroxymethyl" -> "(hydroxymethyl)". w2f p1 (research C.6):
+    # "hydroxymethyl" -> "(hydroxymethyl)". w2f p1 (research C.6):
     # a name that ALREADY carries an enclosing mark ('(4-bromophenyl)(chloro)
     # methyl', '(oxan-2-yl)oxy') must NOT take plain parens here — the naive
     # startswith('(')/endswith(')') test misfires on interior/trailing-stem
@@ -3384,19 +3384,19 @@ _FG_SUB_PREFIX = {
         1: "formyl",             # -CHO
         # Moving-base-atom: the -CHO carbon is absorbed into the chain and expressed
         # as 'oxo' at the terminal carbon (= chain length, opposite the attachment).
-        # '1-oxo...yl' (oxo at the acyl carbon) is the disfavoured CAS form note m).
+        # '1-oxo...yl' (oxo at the acyl carbon) is the disfavoured CAS form (note m).
         2: "2-oxoethyl",         # -CH2CHO
         3: "3-oxopropyl",        # -(CH2)2CHO
     },
     'alcohol': {
-        # The hydroxy is numbered from the free valence: the attachment is
+        # The hydroxy is numbered from the free valence (the attachment is
         # locant 1, so -OH on the far carbon of an N-carbon chain is locant N). The
         # 1-carbon form elides the locant (hydroxymethyl). single-FG-substituent
         # fix: this map mirrors the structure-based namer (_name_polyfunctional_
         # acyclic_substituent, now single-FG) — the Phase-172 NOTE deferred the
         # locant because the sibling parent_to_prefix path dropped it too; that path
         # is now fixed (Tier 1.96 / Step 2c-poly), so both are consistently located.
-        1: "hydroxymethyl",      # -CH2OH (1-carbon: locant elided)
+        1: "hydroxymethyl",      # -CH2OH        (1-carbon: locant elided)
         2: "2-hydroxyethyl",     # -CH2CH2OH
         3: "3-hydroxypropyl",    # -(CH2)2CH2OH
     },
@@ -3425,7 +3425,7 @@ def _name_functionalized_chain_substituent(carbon_count: int, functional_group: 
             return "carboxy"
         # The carboxy carbon is NOT a backbone carbon, so the backbone is
         # (N-1) carbons; the carboxy sits on the carbon farthest from the attachment
-        # = backbone locant (N-1), numbered from the free valence).
+        # = backbone locant (N-1) (numbered from the free valence).
         backbone = carbon_count - 1
         alkyl = _CHAIN_SUB_STEMS.get(backbone)
         if alkyl:
@@ -3446,7 +3446,7 @@ def _name_functionalized_chain_substituent(carbon_count: int, functional_group: 
         alkyl = _CHAIN_SUB_STEMS.get(carbon_count)
         if alkyl:
             # Moving-base-atom: -CHO carbon absorbed -> 'oxo' at the terminal carbon
-            # (= carbon_count). '1-oxo...yl' acyl form is non-PIN note m).
+            # (= carbon_count). '1-oxo...yl' acyl form is non-PIN (note m).
             return f"{carbon_count}-oxo{alkyl}"
 
     # Cannot name this chain
@@ -3558,7 +3558,7 @@ def principal_group_ring_atoms(
     principal_group: Optional[str] = None,
     detected_fgs: Optional[Dict] = None,
 ) -> Set[int]:
-    """(c): the ring atoms bearing the PRINCIPAL characteristic group.
+    """the ring atoms bearing the PRINCIPAL characteristic group.
 
     This is the input to ``orient_benzene``'s criterion-0 tier. §
     "NUMBERING" (heading at the Blue Book) states at the Blue Book: "When several structural
@@ -3594,14 +3594,14 @@ def principal_group_ring_atoms(
     are present, never on where -- which is what lets it be consulted BEFORE the
     ring is numbered.
 
-     is respected: only the SENIOR group is the principal characteristic
+    is respected: only the SENIOR group is the principal characteristic
     group. ``principal_group`` is the molecule-level answer from
     ``seniority.get_principal_group``, so a ring carrying both -ol and -thiol
     yields the -ol atoms only (matching the emitted ``2-sulfanylphenol``, whose
     numbering hint previously contradicted the name by anchoring the thiol).
 
     FAILS TOWARD CURRENT BEHAVIOUR: whenever the answer is not available (no
-    principal group, no ring suffix for it, nothing promoted,...) this returns the
+    principal group, no ring suffix for it, nothing promoted, ...) this returns the
     legacy ``is_suffix`` union, so the change is a strict improvement rather than a
     coin flip. In particular a ring with NO
     principal characteristic group -- ``Cc1c(C)c(C)c(C)c(C)c1Cl`` -- has
@@ -3665,7 +3665,7 @@ def principal_group_ring_atoms(
         return legacy
 
     # Already spelled as a suffix at orientation time: take THAT group's atoms
-    # only -- a co-occurring junior suffix is not the principal group).
+    # only (-- a co-occurring junior suffix is not the principal group).
     if pg_ring_suffix in suffix_atoms:
         return set(suffix_atoms[pg_ring_suffix])
 
@@ -3687,7 +3687,7 @@ def principal_group_ring_atoms(
 
     if promoted_suffix == 'amine':
         # Identified by the promotion marker, not by a prefix name: the prefix may
-        # be 'amino', '(N-methylamino)', 'anilino',... and only the marked ones
+        # be 'amino', '(N-methylamino)', 'anilino', ... and only the marked ones
         # are promoted.
         return set(amine_candidate_atoms)
 
@@ -3702,20 +3702,20 @@ def benzene_prefix_citation_locants(
     substituents: Dict[int, List[Dict]],
     principal_group_positions: Optional[Set[int]] = None,
 ) -> Tuple[Tuple[int, ...], ...]:
-    """(g): the per-prefix locant sets, in alphabetical CITATION order.
+    """the per-prefix locant sets, in alphabetical CITATION order.
 
-    §** "NUMBERING"** (``the Blue Book Blue Book``) criterion
-    **(g)** (``:3307``) reads verbatim:
+    (the Blue Book) criterion
+    **(g)** reads verbatim:
 
         (g) lowest locants for the substituent cited first as a prefix in the
         name;
 
-    worked at ``:3315`` ``4-methyl-5-nitrooctanedioic acid (PIN)`` and, decisively
-    for a ring, at ``:3317`` ``1-methyl-4-nitronaphthalene (PIN) (not
+    worked at ``4-methyl-5-nitrooctanedioic acid (PIN)`` and, decisively
+    for a ring, at ``1-methyl-4-nitronaphthalene (PIN) (not
     4-methyl-1-nitronaphthalene)``. The same rule is stated a second time, with a
-    *benzene* worked example, as §** "Low locants are assigned to the
-    prefix cited first in the name"** (``:26085``): ``1-bromo-2-chloroethane
-    (PIN)`` and ``1-azido-4-isocyanatobenzene (PIN)`` (``:26094``).
+    *benzene* worked example, as "Low locants are assigned to the
+    prefix cited first in the name"**: ``1-bromo-2-chloroethane
+    (PIN)`` and ``1-azido-4-isocyanatobenzene (PIN)``.
 
     "Cited first" is the alphanumerical order, so the sequence is keyed
     on the shared ``alpha_sort_key`` (di/tri ignored, iso/neo/cyclo/sec/tert
@@ -3756,7 +3756,7 @@ def _canonical_orbit_key(mol, oriented: List[int]) -> Tuple[int, ...]:
     invariant -- verified invariant under ``RenumberAtoms`` -- so this key depends
     only on the STRUCTURE, which is what a numbering cascade must terminate in. A
     cascade that ends in candidate-enumeration order is not an implementation of
-    : it is a coin flip that happens to agree on the molecules tested, and
+    it is a coin flip that happens to agree on the molecules tested, and
     that is exactly how the same molecule came to be named
     ``6-chloro-2-methylphenol`` from one SMILES and ``2-chloro-6-methylphenol``
     from another.
@@ -3789,27 +3789,27 @@ def orient_benzene(
     """
     Orient benzene ring to give lowest locants to substituents.
 
-    §** "NUMBERING"** (``the Blue Book Blue Book``) is an ORDERED
-    cascade. Benzene has no fixed numbering (a, ``:3227``), no indicated hydrogen
-    (b, ``:3246``), no added indicated hydrogen (d, ``:3270``), no
-    saturation/unsaturation choice (e, ``:3288``) and no skeletal atom in a
-    nonstandard valence state (h, ``:3320``), so the applicable criteria are
+    (the Blue Book) is an ORDERED
+    cascade. Benzene has no fixed numbering (a), no indicated hydrogen
+    (b), no added indicated hydrogen (d), no
+    saturation/unsaturation choice (e) and no skeletal atom in a
+    nonstandard valence state (h), so the applicable criteria are
     exactly (c), (f), (g) -- and the cascade must then TERMINATE IN THE STRUCTURE,
     never in the order RDKit happened to enumerate the ring:
 
-    0. **(c)** ``:3256`` *principal characteristic groups and free valences
+    0. **(c)** *principal characteristic groups and free valences
        (suffixes)* -- lowest locant SET for the principal characteristic group,
        four places above (f). Applied only when ``principal_group_positions`` is
        supplied; ``None`` disables the tier.
-    1. **(f)** ``:3301`` *detachable alphabetized prefixes, all considered
-       together in a series of increasing numerical order*, worked at ``:3305``
+    1. **(f)** *detachable alphabetized prefixes, all considered
+       together in a series of increasing numerical order*, worked at
        (*"the locant set '4,5,8' is lower than '4,7,8'"*) -- first point of
        difference over the substituted positions.
-    2. **(g)** ``:3307`` *lowest locants for the substituent cited first as a
-       prefix in the name*, worked at ``:3315`` and ``:3317``
+    2. **(g)** *lowest locants for the substituent cited first as a
+       prefix in the name*, worked at and
        (``1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-nitronaphthalene)``);
-       restated as § ``:26085`` with the benzene PIN
-       ``1-azido-4-isocyanatobenzene`` (``:26094``). See
+       restated as §with the benzene PIN
+       ``1-azido-4-isocyanatobenzene``. See
        ``benzene_prefix_citation_locants``.
     3. **last resort** canonical symmetry-class orbits
        (``_canonical_orbit_key``) -- a structure-derived invariant, so the answer
@@ -3832,7 +3832,7 @@ def orient_benzene(
         ring_atoms: Tuple of atom indices in the benzene ring (ordered)
         substituents: Dict from get_benzene_substituents
         principal_group_positions: Optional set of ring atom indices bearing the
-            principal characteristic group (c)). Default None = no PCG
+            principal characteristic group. Default None = no PCG
             tier.
 
     Returns:
@@ -3866,7 +3866,7 @@ def orient_benzene(
             oriented = _build_oriented_ring(ring_list, start_pos, direction)
             candidates.append((oriented, _calculate_locants(oriented, substituents)))
 
-    # --- Criterion 0 (c)): principal characteristic group lowest locant ---
+    # --- Criterion 0: principal characteristic group lowest locant ---
     # Keep only the orientations giving the PCG its lowest locant set, BEFORE the
     # substituent-set tier below. No-op (byte-identical) when no PCG is supplied.
     if principal_group_positions:
@@ -3883,7 +3883,7 @@ def orient_benzene(
         if best_pcg is not None:
             candidates = [c for c in candidates if _pcg_locants(c[0]) == best_pcg]
 
-    # --- Criterion (f), the Blue Book, worked at:3305): the detachable
+    # --- Criterion (f) (the Blue Book, worked at): the detachable
     # alphabetized prefixes considered TOGETHER, first point of difference.
     # Criterion (c) above has already fixed the suffix locant set, so minimising
     # the substituted positions as one series is (f) over what remains -- and when
@@ -3901,7 +3901,7 @@ def orient_benzene(
     if len(best_candidates) == 1:
         return best_candidates[0]
 
-    # --- Criterion (g) (the Blue Book, worked at:3315/:3317; restated
+    # --- Criterion (g) (the Blue Book, worked at; restated
     # the Blue Book with the benzene PIN '1-azido-4-isocyanatobenzene' the Blue Book):
     # lowest locants for the substituent cited first as a prefix in the name.
     # Compared lexicographically over the alphabetical citation sequence, so a tie
@@ -3918,7 +3918,7 @@ def orient_benzene(
         return best_candidates[0]
 
     # --- (i) (the Blue Book) the lowest locants to the isotopically modified atoms, then (j) (the Blue Book) the CIP
-    # stereodescriptors cited inside the prefixes: (g) leaves R and S out, the Blue Book), and "isotopic
+    # stereodescriptors cited inside the prefixes: (g) leaves R and S out (the Blue Book), and "isotopic
     # modifications have seniority for low locants over stereodescriptors described in (j) below" (the Blue Book).
     from .benzene_prefix_ties import narrow_by_isotopes_and_descriptors
     best_candidates = narrow_by_isotopes_and_descriptors(
@@ -3998,7 +3998,7 @@ def name_substituted_benzene(
     """The name of ``_name_substituted_benzene``, recorded as a label-only non-PIN name
     when a group of the ring says that the benzene parent may not be the PIN
     (``'parent_may_not_be_pin'``: the group's writer found a ring assembly or a linear phane
-    that may be the senior parent, the Blue Book, (2)). Two
+    that may be the senior parent, the Blue Book). Two
     records: the whole name this composer built (``record_non_pin_label``, the candidate
     pool's provenance: the acid keeps 'systematic_verified' below the PIN) and the whole-call
     flag (``record_general_ring_prefix``) for the names that later composers rewrite from it
@@ -4018,9 +4018,9 @@ def name_substituted_benzene(
         # this molecule built on this benzene parent is not certified as the PIN
         record_general_ring_prefix()
     elif name and assembly_label:
-        # The parent ring is one member of a biphenyl or polyphenyl assembly:15542):
+        # The parent ring is one member of a biphenyl or polyphenyl assembly:
         # the assembly has more rings than the benzene ring and is the senior parent
-        #:19461;:27722-27724 'not 1-methoxy-4-phenylbenzene; the
+        # ('not 1-methoxy-4-phenylbenzene; the
         # biphenyl ring system is senior to a single benzene ring'). The assembly handler names
         # a molecule only when every ring system of it joins the assembly, so a molecule that
         # holds a further ring (benzyloxy, pyridinylmethyl) reaches this writer: its name is
@@ -4145,7 +4145,7 @@ def _name_substituted_benzene(
     # and per (the Blue Book) it must not be. The remaining members are a KNOWN
     # RESIDUAL DEFECT recorded with citations at _FUNCTIONAL_CLASS_FGS.
     # Phase C Task 9b: the promotion decision itself now comes from the SHARED
-    # authority ``benzene_prefix_suffix_promotion``, which the (c) numbering
+    # authority ``benzene_prefix_suffix_promotion``, which the numbering
     # anchor also reads. Before this, the anchor computed its own answer from the
     # seniority tables and agreed with this block only for hydroxy -- see C-2 in
     # `internal notes`.
@@ -4184,7 +4184,7 @@ def _name_substituted_benzene(
     # When a suffix SENIOR to -ol is present (acid, aldehyde, etc.), hydroxyl stays
     # as prefix "hydroxy" -- correct per IUPAC seniority rules.
 
-    # --- C4 /: the amine is the '-amine' (aniline) SUFFIX when it IS the principal group:
+    # --- C4 (/): the amine is the '-amine' (aniline) SUFFIX when it IS the principal group:
     # nothing else holds the suffix, or it is the forced amine of a cation ('4-carboxyanilinium'). ---
     if _promoted_suffix == 'amine':
         if not demote_suffixes_below_amine(suffix_groups, prefix_groups, n_substituents_map,
@@ -4226,7 +4226,7 @@ def _name_substituted_benzene(
             atom_to_locant, oriented_ring, demoted_prefix_overrides, principal_suffix=_promoted_suffix,
             # Phase C tranche B: the licence is evaluated PER SCOPE, and a
             # stereodescriptor in this scope is an essential locant that restores every
-            # other one, the Blue Book). The suffix assembler could not see them.
+            # other one (the Blue Book). The suffix assembler could not see them.
             stereo_descriptors=stereo_descriptors,
         )
         if name and stereo_descriptors:
@@ -4298,13 +4298,13 @@ def _name_substituted_benzene(
     )
 
     # Build prefix strings in citation order. Uses the shared TOTAL order
-    # rather than the raw `alpha_sort_key` string: (:3442) compares
+    # rather than the raw `alpha_sort_key` string: compares
     # nonitalic Roman letters FIRST and only then locants, and a single key
     # string conflates the two because it still carries digits. That is what
     # cited `4-[(1R)-1-chloroethyl]phenoxy` (key `1-chloroethylphenoxy`, leading
     # '1' = ASCII 49) ahead of `chloroethyl`. The citation order here must agree
     # with `benzene_prefix_citation_locants`, which assigns the locants under
-    # (g) -- if the two disagree the name's order and its numbering come
+    # -- if the two disagree the name's order and its numbering come
     # from different rules.
     prefixes = []
     for name in sorted(prefix_groups.keys(), key=prefix_citation_sort_key):
@@ -4318,16 +4318,16 @@ def _name_substituted_benzene(
             prefix_str = format_substituent_prefix(name, [], count)
         elif _omit:
             # Monosubstituted: no locant. A compound or complex prefix takes
-            # enclosing marks, the Blue Book) by the same rule as
+            # enclosing marks (the Blue Book) by the same rule as
             # the polysubstituted branch below (format_substituent_prefix):
             # enclose_if_compound, the union of needs_brackets,
             # is_complex_substituent and an inner enclosing mark, escalated by the
-            # marks already inside it,:7444; '(2-methylbut-2-en-1-yl)
+            # marks already inside it ('(2-methylbut-2-en-1-yl)
             # benzene', '[2-(nitromethyl)propyl]benzene', '[(methoxymethoxy)methyl]
             # benzene'); a fully enclosed name ('(2-methylpropyl)') is unchanged.
             # is_complex_substituent alone cited a chalcogen prefix on a ring
             # substituent bare ('cyclohexylsulfanylbenzene'), against
-            # '(cyclopentylselanyl)benzene (PIN)',:27834).
+            # '(cyclopentylselanyl)benzene (PIN)'.
             from ..assembly.naming_utils import enclose_if_compound
             prefix_str = enclose_if_compound(name)
         else:
@@ -4439,7 +4439,7 @@ def _assemble_benzene_with_suffix(
         # prepend the N/N' prefix to the base 'carbamimidoyl'. The resulting
         # hyphenated name is 'complex' (format_substituent_prefix wraps it); bare carbamimidoyl stays plain.
         if sfx_name == 'carboximidamide':
-            # (BB 34490/34496, plan P1AM Task 6): a hydrazino-
+            # (the Blue Book, plan P1AM Task 6): a hydrazino-
             # bearing ring amidine demotes to 'hydrazinecarboximidoyl', not the
             # N-dropping 'carbamimidoyl'. The override carries no N/N' subs
             # (decorated hydrazino forms are fail-closed at detection).
@@ -4452,9 +4452,9 @@ def _assemble_benzene_with_suffix(
                 from .amidine_stereo import amidine_prefix_descriptor
                 if n_prefix:
                     prefix_form = f"{amidine_prefix_descriptor(mol)}{n_prefix}{prefix_form}"
-        #,: a demoted N-substituted sulfonamide or carboxamide is the
-        # '{N-substituents}sulfamoyl' / '...carbamoyl' prefix (N-substituents without the italic N: BB:32982
-        # 'dimethylsulfamoyl',:32957 '[methyl(phenyl)carbamoyl]'); the bare word would DROP them. One group only (the
+        #: a demoted N-substituted sulfonamide or carboxamide is the
+        # '{N-substituents}sulfamoyl' / '...carbamoyl' prefix (N-substituents without the italic N: the Blue Book
+        # 'dimethylsulfamoyl', '[methyl(phenyl)carbamoyl]'); the bare word would DROP them. One group only (the
         # map keeps the N-substituents of one group per suffix); the caller re-anchors the whole name.
         if sfx_name in ('sulfonamide', 'carboxamide') and n_substituents_map.get(sfx_name):
             prefix_form = (_build_n_substituted_sulfamoyl_prefix(n_substituents_map[sfx_name], _AMIDE_PREFIX_WORD[sfx_name])
@@ -4485,7 +4485,7 @@ def _assemble_benzene_with_suffix(
             multiplied = _join_multiplied_suffix(mult, 'ol')
             # (the Blue Book): when every substitutable ring position bears the
             # SAME decoration the locants are omitted -- 'benzenehexol' (PIN) the Blue Book.
-            # Deny by default, the Blue Book): any prefix, any stereodescriptor,
+            # Deny by default (the Blue Book): any prefix, any stereodescriptor,
             # any partial substitution and the locants all come back.
             if _benzene_l5_uniform_licence(
                 mol, oriented_ring, {'ol': ol_locants}, remaining_prefix_groups,
@@ -4531,12 +4531,12 @@ def _assemble_benzene_with_suffix(
             atom_to_locant, oriented_ring
         )
 
-    # W3-P04 /: single sulfonic/sulfinic acid on benzene.
-    # Bare -> 'benzenesulfonic acid' (no locant,). With ANY other
+    # W3-P04 (/): single sulfonic/sulfinic acid on benzene.
+    # Bare -> 'benzenesulfonic acid' (no locant). With ANY other
     # ring substituent the systematic ring suffix MUST cite its locant per the
-    # Blue Book PINs: '4-aminobenzene-1-sulfonic acid' ,
-    # '2-(dimethylsulfamoyl)benzene-1-sulfonic acid' ,
-    # '4-benzamidobenzene-1-sulfonic acid' . The general path below drops
+    # Blue Book PINs: '4-aminobenzene-1-sulfonic acid',
+    # '2-(dimethylsulfamoyl)benzene-1-sulfonic acid',
+    # '4-benzamidobenzene-1-sulfonic acid'. The general path below drops
     # this '-1-' (emitting the valid-but-non-PIN 'sulfanilic'-style form), so a
     # substituted case is intercepted here and re-anchored to the acid (position
     # 1). Sulfinic follows the identical pattern.
@@ -4578,7 +4578,7 @@ def _assemble_benzene_with_suffix(
     if chosen_suffix in ('sulfonamide', 'carboxamide') and n_substituents_map.get(chosen_suffix) and chosen_count > 1:
         return None
 
-    # Task Y): single sulfinamide on benzene ->
+    # Task Y: single sulfinamide on benzene ->
     # 'benzenesulfinamide'. Mirrors the sulfonimidamide rule immediately below:
     # only the unsubstituted parent is built, because a ring substituent would
     # need the merged N/numeric prefix list and N-substitution is not built for
@@ -4588,7 +4588,7 @@ def _assemble_benzene_with_suffix(
             return None
         return "benzenesulfinamide"
 
-    # Wave-2 P1AM, BB 34173): single sulfonimidamide on benzene ->
+    # Wave-2 P1AM (the Blue Book): single sulfonimidamide on benzene ->
     # 'benzenesulfonimidamide'. Only the unsubstituted parent is built here;
     # ANY additional ring substituent (or N/N' substitution, which carries
     # N/N' locant semantics not yet built) -> fail closed (return None).
@@ -4679,7 +4679,7 @@ def _assemble_benzene_with_suffix(
     locant_str = render_locants(chosen_locants)
 
     # Build prefix part from remaining groups.
-    # W3-P04 /: the general multi-suffix path must PRESERVE
+    # W3-P04 (/): the general multi-suffix path must PRESERVE
     # prefix locants — remaining_prefix_groups is already keyed by the final ring
     # locants (same numbering as chosen_locants), so a locant-free prefix builder
     # would drop e.g. the '4-' on sulfo ('sulfobenzene-1,2-dicarboxylic acid' ->
@@ -4691,15 +4691,15 @@ def _assemble_benzene_with_suffix(
 
     # Assemble: {prefix}benzene-{locants}-{multiplier}{suffix}
     if chosen_count > 1 and suffix_takes_derived_multiplier(chosen_suffix):
-        # a 'bis' suffix is enclosed: 'benzene-1,4-bis(dithioperoxol)', as 'ethanebis(dithioic acid)' (b))
+        # a 'bis' suffix is enclosed: 'benzene-1,4-bis(dithioperoxol)', as 'ethanebis(dithioic acid)'
         return f"{prefix_part}benzene-{locant_str}-{multiplier}({chosen_suffix})"
     if chosen_count > 1:
         return f"{prefix_part}benzene-{locant_str}-{multiplier}{chosen_suffix}"
     elif prefix_part:
         # A single systematic suffix beside a prefix cites its locant:
         # (the Blue Book) omits the '1' only where no locant is needed, and
-        # the PINs print it -- 'sodium 4-methylbenzene-1-thiolate (PIN)' (:43599),
-        # '3-[(4-sulfanylphenyl)disulfanyl]benzene-1-thiol (PIN)' (:27593), as the
+        # the PINs print it -- 'sodium 4-methylbenzene-1-thiolate (PIN)',
+        # '3-[(4-sulfanylphenyl)disulfanyl]benzene-1-thiol (PIN)', as the
         # sulfonic-acid branch above does ('4-aminobenzene-1-sulfonic acid').
         # '4-methylbenzenethiol' was shipped for the first.
         return f"{prefix_part}benzene-{locant_str}-{chosen_suffix}"
@@ -4782,12 +4782,12 @@ def _name_substituted_aniline(
     oriented_ring: List[int],
     n_substituents: List[str],
 ) -> str:
-    """Name substituted aniline derivatives (C4,.
+    """Name substituted aniline derivatives (C4).
 
     Uses 'aniline' as the retained base name. Position 1 is the amine-bearing
     carbon. Ring substituents get locants relative to it; N-substituents are
     cited with italic-N locants and are alphabetized TOGETHER with the ring
-    substituents detachable-prefix ordering — the N-locant is not a
+    substituents (detachable-prefix ordering — the N-locant is not a
     numeral, so ordering is by the substituent base name).
 
     Models _name_substituted_phenol (ring prefixes + renumbering) plus the
@@ -4809,16 +4809,16 @@ def _name_substituted_aniline(
     from ..assembly.naming_utils import _wrap_n_substituent, enclose_if_compound
 
     # (the Blue Book): a substituent the ring and the nitrogen both carry is one
-    # multiplied prefix, the italic N cited before the numerals,:3195):
+    # multiplied prefix, the italic N cited before the numerals:
     # 'N,4-dimethylaniline', not '4-methyl-N-methylaniline'.
     renumbered_groups = _renumber_relative_to(prefix_groups, amine_locant)
     renumbered_groups, n_substituents, shared_entries = shared_prefix_entries(
         renumbered_groups, n_substituents)
 
     # Build the individual N-substituent prefix strings (with N/N,N locants).
-    #: a COMPOUND N-substituent (e.g. '3-methylbutyl') takes its own
+    # a COMPOUND N-substituent (e.g. '3-methylbutyl') takes its own
     # enclosing marks BEFORE the 'N-' locant is prefixed -- enclose_if_compound
-    # adds the base '(...)' (and escalates -> when the name already carries a
+    # adds the base '(...)' (and escalates ()->[] when the name already carries a
     # mark); _wrap_n_substituent then deliberately only escalates further. Without
     # the enclose step the prefix read 'N-3-methylbutylaniline' instead of
     # 'N-(3-methylbutyl)aniline' (matches the polyfunctional N-substituent path).
@@ -4826,7 +4826,7 @@ def _name_substituted_aniline(
     if n_substituents:
         if len(n_substituents) == 2 and n_substituents[0] == n_substituents[1]:
             # The shared primitive joins the multiplier ('N,N-di(dodecyl)',
-            # (c), the Blue Book).
+            # the Blue Book).
             from ..assembly.naming_utils import multiplied_component
             _nm = n_substituents[0]
             rendered = (f"N,N-"
@@ -4850,7 +4850,7 @@ def _name_substituted_aniline(
     # Alphabetize N- and ring-substituents together.
     all_entries = n_prefix_entries + ring_prefix_entries + shared_entries
     # `e[1]` is an already-RENDERED prefix string, so its leading locants are
-    # PARENT locants -> parent_locants=True compares a prefix's OWN
+    # PARENT locants -> parent_locants=True (compares a prefix's OWN
     # locants, and a parent locant is assigned BY this very order). `[1:]` keeps
     # the total-order tier so an exact tie cannot fall through to list order.
     all_entries.sort(key=lambda e: (e[0], prefix_citation_sort_key(
@@ -4867,7 +4867,7 @@ def _name_substituted_benzenediamine(
 ) -> str:
     """Name a benzene poly-amine (>=2 -NH2/-NHR/-NR2) as the
     'benzene-<locants>-<mult>amine' PIN, citing N-substituents on any
-    N-substituted nitrogen as italic-N prefixes (C4b, /.
+    N-substituted nitrogen as italic-N prefixes (C4b, /).
 
     C4 promoted every amine to the diamine suffix but silently dropped the
     N-substituent, producing e.g. 'benzene-1,4-diamine' for
@@ -4886,7 +4886,7 @@ def _name_substituted_benzenediamine(
     N-substituent citation: the lowest-locant substituted nitrogen is cited
     with a bare 'N' (or 'N,N-' for a disubstituted single nitrogen); any
     additional substituted nitrogen is cited with its numeric ring locant
-    ('N<locant>-', OPSIN-valid,. Ring and N prefixes are
+    ('N<locant>-', OPSIN-valid). Ring and N prefixes are
     alphabetized together.
 
     Args:
@@ -4930,7 +4930,7 @@ def _name_substituted_benzenediamine(
                 for loc, names in n_by_locant.items()
             }
             tiebreak = (tuple(new_amines), tuple(new_n_locs), ring_key)
-            key = (tuple(new_amines), ring_key, tuple(new_n_locs), tiebreak)   # (f): 'N4,2-dimethyl':26371
+            key = (tuple(new_amines), ring_key, tuple(new_n_locs), tiebreak)   # 'N4,2-dimethyl'
             if best is None or key < best[0]:
                 best = (key, new_amines, new_ring, new_n_map)
 
@@ -4939,10 +4939,10 @@ def _name_substituted_benzenediamine(
     # --- N-substituent prefix entries (alpha_key, rendered) ---
     # (the Blue Book): "Superscript arabic numbers, which are the
     # locants of the parent structure, are used to differentiate the nitrogen
-    # atoms of di- and polyamines... except for geminal amines" -- so EVERY
+    # atoms of di- and polyamines ... except for geminal amines" -- so EVERY
     # substituted N of a benzene poly-amine carries its ring locant, e.g.
-    # 'N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine (PIN)' (:26404),
-    # 'N4-(7-chloroquinolin-4-yl)-N1,N1-diethylpentane-1,4-diamine' (:4675).
+    # 'N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine (PIN)',
+    # 'N4-(7-chloroquinolin-4-yl)-N1,N1-diethylpentane-1,4-diamine'.
     # Identical names are multiplied across the N atoms: 'N1,N4-dimethyl', 'N1,N1-dimethyl'; a compound
     # substituent takes its own enclosing marks first: benzene_polyamide.n_locant_prefix_part.
     # --- Parent suffix: benzene-<locants>-<mult>amine ---
@@ -4955,14 +4955,14 @@ def _name_substituted_benzenediamine(
 
 
 def _detect_amidine_n_substituents(mol, c_idx: int, parent_atoms: Set[int]):
-    """D1 /: detect N/N'-substituents on an amidine C.
+    """D1 (/): detect N/N'-substituents on an amidine C.
 
     Given the amidine carbon ``c_idx`` and the set of ``parent_atoms`` (the ring
     or chain atoms that carry the amidine, excluded so they are never walked into
     a substituent), return a list of ``(nlocant, name)`` tuples where:
 
-      * ``nlocant == 'N'`` -> the amino (SINGLE-bonded, -NH-) nitrogen, and
-      * ``nlocant == "N'"`` -> the imino (DOUBLE-bonded, =N-) nitrogen,
+      * ``nlocant == 'N'``   -> the amino (SINGLE-bonded, -NH-) nitrogen, and
+      * ``nlocant == "N'"``  -> the imino (DOUBLE-bonded, =N-) nitrogen,
 
     per OPSIN amidine suffixRule labels /N1 (single) and /N2 (double). Each
     substituent is named through the existing ``name_substituent_fragment``
@@ -4970,7 +4970,7 @@ def _detect_amidine_n_substituents(mol, c_idx: int, parent_atoms: Set[int]):
 
     Fail-closed: returns ``None`` if any N-substituent is NOT a nameable pure
     fragment (so the caller keeps the bare form and stays honest). An
-    unsubstituted amidine returns ```` (empty list).
+    unsubstituted amidine returns ``[]`` (empty list).
     """
     from ..assembly.substituent_naming import name_substituent_fragment
     c_atom = mol.GetAtomWithIdx(c_idx)
@@ -5020,7 +5020,7 @@ def _detect_amidine_n_substituents(mol, c_idx: int, parent_atoms: Set[int]):
                 # A non-carbon substituent on the amidine N (e.g. N-N) is not
                 # a plain N-alkyl/aryl amidine -> fail closed.
                 return None
-            #, BB 30468): an N-substituent that is itself an
+            # (the Blue Book): an N-substituent that is itself an
             # imidoyl carbon R-C(=NH)- is the '{stem}animidoyl' prefix
             # ('ethanimidoyl' for CH3-C(=NH)-, 'methanimidoyl' for HC(=NH)-).
             # Detect: sub C with exactly one DOUBLE bond to a terminal, neutral,
@@ -5073,13 +5073,13 @@ def _build_amidine_n_prefix(n_substituents) -> str:
     C2/D1: amidine N-substituent locants are N (the amino,
     single-bonded nitrogen) and N' (the imino, =N nitrogen). Entries are
     (nlocant, name) tuples where nlocant is 'N' or "N'". Identical substituent
-    names are collapsed onto a shared multiplier /:
-      [('N','methyl')] -> "N-methyl"
-      [("N'",'methyl')] -> "N'-methyl"
-      [('N','methyl'),("N'",'methyl')] -> "N,N'-dimethyl"
-      [('N','methyl'),('N','methyl')] -> "N,N-dimethyl"
-      [('N','ethyl'),("N'",'methyl')] -> "N-ethyl-N'-methyl" (alpha: ethyl<methyl)
-      [('N','methyl'),("N'",'ethyl')] -> "N'-ethyl-N-methyl" (alpha: ethyl<methyl)
+    names are collapsed onto a shared multiplier (/):
+      [('N','methyl')]                  -> "N-methyl"
+      [("N'",'methyl')]                 -> "N'-methyl"
+      [('N','methyl'),("N'",'methyl')]  -> "N,N'-dimethyl"
+      [('N','methyl'),('N','methyl')]   -> "N,N-dimethyl"
+      [('N','ethyl'),("N'",'methyl')]   -> "N-ethyl-N'-methyl"  (alpha: ethyl<methyl)
+      [('N','methyl'),("N'",'ethyl')]   -> "N'-ethyl-N-methyl"  (alpha: ethyl<methyl)
     Citation order is ALPHANUMERICAL by substituent NAME; the italic-N
     locant is only a tie-break, NEVER the primary key (the Blue Book dicarboximidamide
     PIN 'N''1-ethyl-N1,N1-dimethyl...' cites ethyl before dimethyl across N''1>N1).
@@ -5150,36 +5150,36 @@ def _name_substituted_benzamide(
     renumbered_groups = _renumber_relative_to(prefix_groups, amide_locant)
 
     # ------------------------------------------------------------------ #
-    # (:7038) clause (b) (:7067) -- ONE multiplying prefix per #
-    # substituent NAME, over the WHOLE locant set. #
+    # clause (b) -- ONE multiplying prefix per #
+    # substituent NAME, over the WHOLE locant set.                        #
     # ------------------------------------------------------------------ #
     # The N-substituents used to be spelled into their own string and glued in
     # front of the ring-prefix string. That produced TWO distinct defects, both
     # of which round-tripped cleanly through OPSIN + InChIKey (a round trip
     # proves the STRUCTURE, never the SPELLING):
     #
-    # MERGE CNC(=O)c1ccc(C)cc1 -> N-methyl-4-methylbenzamide
-    # PIN N,4-dimethylbenzamide (:32879)
-    # ORDER CNC(=O)c1cccc(Cl)c1 -> N-methyl-3-chlorobenzamide
-    # PIN 3-chloro-N-methylbenzamide (:32881)
+    #   MERGE  CNC(=O)c1ccc(C)cc1  -> N-methyl-4-methylbenzamide
+    # PIN N,4-dimethylbenzamide
+    #   ORDER  CNC(=O)c1cccc(Cl)c1 -> N-methyl-3-chlorobenzamide
+    # PIN 3-chloro-N-methylbenzamide
     #
     # They are NOT one defect. `chloro` and `methyl` are different names and can
     # never merge -- that one is purely alphanumerical ORDER, and the
     # Blue Book settles the direction with a sulfonamide PIN that cites the
-    # parent's `3-chloro` BEFORE the N-prefix (:32881).
+    # parent's `3-chloro` BEFORE the N-prefix.
     #
     # Both vanish under one structural change: multiplicity is a property of the
-    # substituent NAME, not of which atom carries it (b), whose own
+    # substituent NAME, not of which atom carries it (whose own
     # example list prints `dimethyl`), so an N-methyl and a ring 4-methyl are ONE
     # group of two. Put the N-substituents in the SAME name-keyed bucket carrying
     # the italic locant 'N', and `_build_prefix_string_with_locants` then does the
     # merging (name-keyed dict + count) and the alphanumerical ordering
     # (alpha_sort_key) that it already did for ring substituents alone.
     #
-    # "Citation of locants" (:2869) is deny-by-default, so the whole
+    # "Citation of locants" is deny-by-default, so the whole
     # merged set is cited: `N,4-`. The Blue Book's own mixed italic/numeral sets
-    # confirm the rendering -- `N,N,N,1-tetramethyl...` (:42213) and
-    # `N,1,4-triphenyl...` (:42460) -- and `format_substituent_prefix` already
+    # confirm the rendering -- `N,N,N,1-tetramethyl...` and
+    # `N,1,4-triphenyl...` -- and `format_substituent_prefix` already
     # reproduces both byte-exactly, so NO new prefix formatter is added here.
     #
     # This is the same move `rules/heterocycles.py` makes for ring-N substituents
@@ -5238,7 +5238,7 @@ def _build_n_substituted_sulfamoyl_prefix(
 ) -> Optional[str]:
     """: the '{N-substituents}sulfamoyl' substituent prefix, and its carboxamide analogue
     '{N-substituents}carbamoyl'. The N-substituents are cited WITHOUT the italic N (the Blue Book
-    ``dimethylsulfamoyl``,:32985 ``phenylsulfamoyl``,:32957 ``[methyl(phenyl)carbamoyl]``), through the ONE
+    ``dimethylsulfamoyl````phenylsulfamoyl````[methyl(phenyl)carbamoyl]``), through the ONE
     N-prefix assembler (``composer._assemble_decorated_amino_prefix``, with ``word`` as its head). One or two
     N-substituents; None otherwise. The caller re-anchors the whole name, so a fragment-namer mis-spelling is
     caught regardless.
@@ -5263,14 +5263,14 @@ def _name_substituted_benzenesulfonamide(
     Uses "benzenesulfonamide" as the base name. Position 1 is the sulfonamide
     position. Two Blue Book rules are applied here:
 
-    * **(c) / ** (``the Blue Book`` / ``:2869``): the
+    * / (the Blue Book /): the
       suffix locant ``1`` is omitted ONLY on a MONOSUBSTITUTED homogeneous
       monocyclic ring. A RING substituent makes the ring DI-substituted, so the
       ``1`` is cited — ``4-methylbenzene-1-sulfonamide`` — exactly as the
       sulfonic-acid sibling path already emits ``4-methylbenzene-1-sulfonic
       acid``. An N-substituent alone does not substitute the RING, so the bare
       ``N-methylbenzenesulfonamide`` keeps no ``1``.
-    * ** + ** (``:32879`` ``N,4-dimethyl…benzamide (PIN)``):
+    * + ( ``N,4-dimethyl…benzamide (PIN)``):
       the italic-``N`` substituents and the ring numerals form ONE merged,
       alphanumerically ordered prefix list. This is the identical structural move
       ``_name_substituted_benzamide`` makes — the N-substituents go into the
@@ -5323,7 +5323,7 @@ def _name_substituted_benzaldehyde(
     Uses 'benzaldehyde' as retained base per IUPAC.
     Position 1 = CHO-bearing carbon.
 
-    Pattern follows _name_substituted_benzoic_acid.
+    Pattern follows _name_substituted_benzoic_acid().
 
     Args:
         prefix_groups: Non-aldehyde substituent groups
@@ -5356,14 +5356,14 @@ def _name_substituted_chalcogen_carbaldehyde(
     """
     Name a benzene bearing a single chalcogen aldehyde (-CH=S/Se/Te).
 
-     C- (V-2). Unlike benzaldehyde, the chalcogen analogues have no
+    C- (V-2). Unlike benzaldehyde, the chalcogen analogues have no
     retained base name, so the systematic 'benzenecarbo*aldehyde'
     base is used:
 
       - unsubstituted: ``benzenecarboselenaldehyde``
-      - substituted: ``4-methylbenzene-1-carboselenaldehyde`` (the principal
+      - substituted:   ``4-methylbenzene-1-carboselenaldehyde`` (the principal
         group takes locant 1 and is cited because other prefixes are present,
-        
+        )
 
     Args:
         prefix_groups: Non-suffix substituent groups.
@@ -5397,13 +5397,13 @@ def _renumber_relative_to(
     ``orient_benzene`` uses, or the two paths would disagree about the identical
     molecule:
 
-    * **(f)** ``the Blue Book Blue Book`` *detachable alphabetized prefixes,
+    * **(f)** the Blue Book *detachable alphabetized prefixes,
       all considered together in a series of increasing numerical order* (worked at
-      ``:3305``);
-    * **(g)** ``:3307`` *lowest locants for the substituent cited first as a prefix
-      in the name* (worked at ``:3315``, and at ``:3317``
+      );
+    * **(g)** *lowest locants for the substituent cited first as a prefix
+      in the name* (worked at, and at
       ``1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-nitronaphthalene)``;
-      restated as § ``:26085``).
+      restated as §).
 
     ⚠ Phase C Task 9b: (g) is new here. Without it a tie on (f) silently kept
     ``direction = 1`` -- the direction ``orient_benzene`` happened to hand over,
@@ -5463,7 +5463,7 @@ _BENZENE_PARENT_HYDRIDE_CACHE = []
 def _benzene_parent_hydride():
     """The parent hydride benzene, C6H6, atom ``i`` <-> ring locant ``i + 1``.
 
-     speaks of the substitutable positions of the PARENT, so the licence must
+    speaks of the substitutable positions of the PARENT, so the licence must
     be evaluated against the undecorated ring: on the input molecule a fully
     substituted ring carbon has zero hydrogens, and the count that decides the licence
     would be lost. Benzene's six carbons each carry exactly one substitutable H, which
@@ -5483,10 +5483,10 @@ def _benzene_l5_uniform_licence(
     prefix_groups: Optional[Dict[str, List[int]]],
     stereo_descriptors: Optional[List] = None,
 ) -> bool:
-    """ (the Blue Book): may this benzene ring omit ALL of its locants?
+    """(the Blue Book): may this benzene ring omit ALL of its locants?
 
-     Phase C tranche B Task 1. **DENY BY DEFAULT** -- "Citation of locants"
-    (the Blue Book) says *"if any locants are essential... then all locants must be cited
+    Phase C tranche B Task 1. **DENY BY DEFAULT** -- "Citation of locants"
+    (the Blue Book) says *"if any locants are essential ... then all locants must be cited
     for the parent structure or that structural unit"*, so this returns True only when
     the ring is completely substituted **in the same way**, and False for everything it
     cannot positively establish.
@@ -5533,7 +5533,7 @@ def _benzene_l5_uniform_licence(
     # (the Blue Book) ambient scope -- see locant_omission.forced_locant_scope.
     # The isotope path names an isotope-STRIPPED molecule, so this function's own
     # `has_isotope` test is structurally unreachable-True there (measured: a trace recorded
-    # isotopes_seen_in_mol= for a 13C input). MEASURED consequence:
+    # isotopes_seen_in_mol=[] for a 13C input). MEASURED consequence:
     # `Cc1c(C)c(C)c(C)c(C)[13c]1C` shipped `hexamethyl(13C1)benzene` against
     # (the Blue Book). Conditional by construction: the decorator enters the scope only after
     # establishing that the label needs a locant, so `(13C1)benzenehexol` -- correct per
@@ -5627,12 +5627,12 @@ def _build_prefix_string_with_locants(
 
     prefixes = []
     # Names that tie in (they differ only in configuration) are cited R before S whatever the locants
-    # they are attached at: (:22603), (:45465), alpha_sort_key_rs.
+    # they are attached at:, alpha_sort_key_rs.
     for name in sorted(prefix_groups.keys(), key=alpha_sort_key_rs):
-        # (:2869): the whole locant set of the group is cited, in order.
+        #: the whole locant set of the group is cited, in order.
         # A MERGED group may hold italic ('N') and numeric locants together, and
         # sorted(['N', 4]) raises TypeError -- locant_sort_key puts the italic
-        # letters first, matching `N,N,N,1-tetramethyl...` (:42213).
+        # letters first, matching `N,N,N,1-tetramethyl...`.
         locants = sorted(prefix_groups[name], key=locant_sort_key)
         count = len(locants)
 
@@ -5711,7 +5711,7 @@ def _name_substituted_benzonitrile(
     # `4-(1E)-3-hydroxyprop-1-en-1-ylbenzonitrile`; siblings via
     # format_substituent_prefix bracketed correctly.)
     prefixes = []
-    for name in sorted(best_groups.keys(), key=alpha_sort_key_rs):  # R before S, (:22603)
+    for name in sorted(best_groups.keys(), key=alpha_sort_key_rs):  # R before S
         locants = best_groups[name]
         count = len(locants)
         prefixes.append(format_substituent_prefix(name, locants, count))
@@ -5753,9 +5753,9 @@ def _join_benzene_prefixes(prefixes: List[str]) -> str:
             # Hyphen needed between alpha/closing-mark and a following LOCANT
             # e.g. "1-(N,N-dimethylamino)" + "4-amino" needs a hyphen after ")";
             # likewise after a bracket/brace-closed complex prefix
-            # ("1-[4-(1-chloroethyl)phenoxy]" + "4-methyl",.
+            # ("1-[4-(1-chloroethyl)phenoxy]" + "4-methyl").
             #
-            # The test used to be `first_char.isdigit`, which misses an ITALIC
+            # The test used to be `first_char.isdigit()`, which misses an ITALIC
             # locant because it starts with a LETTER: "3-chloro" + "N-methyl"
             # glued into "3-chloroN-methylbenzamide". OPSIN parsed that to the
             # correct InChIKey, so no structural oracle could catch it.
@@ -5773,7 +5773,7 @@ def _select_benzene_parent_ring(mol, principal_group_atoms=None,
                                 principal_group=None) -> Optional[Tuple[int, ...]]:
     """Deterministically select the benzene ring to use as the parent.
 
-     C- (V-3): ``get_benzene_ring`` returns the FIRST benzene ring in SSSR
+    C- (V-3): ``get_benzene_ring`` returns the FIRST benzene ring in SSSR
     order, which is SMILES-atom-order-dependent. For a molecule with two benzene
     rings connected by a bridge (an aralkyl ether, e.g. benzyl phenyl ether
     ``c1ccccc1COc1ccccc1``) the choice of parent flipped with the input spelling
@@ -5851,7 +5851,7 @@ def _benzene_parent_candidates(mol) -> List[Tuple[int, ...]]:
 
     A single-benzene molecule returns its lone ring (so naming is byte-identical
     to the old single-parent path). When two or more benzene rings tie — the
-     diaryl-linked-by-heteroatom class (e.g. a stereo-differing diaryl
+    diaryl-linked-by-heteroatom class (e.g. a stereo-differing diaryl
     ether) — ALL tied rings are returned so ``name_benzene_derivative`` can name
     each candidate and select the preferred parent by the alphanumerical order of
     the complete names with the 'R' < 'S' tie-break. The
@@ -5895,12 +5895,12 @@ _STEREO_PAREN_BLOCK_RE = re.compile(r'\((\d*[RSEZ*](?:,\d*[RSEZ*])*)\)')
 
 
 def _alphanumerical_name_key(name: str):
-    """ / preference key for choosing between candidate parent
+    """/ preference key for choosing between candidate parent
     names of a diaryl-linked scaffold.
 
     Returns ``(letters, locants, stereo)`` so ``min`` selects the preferred PIN:
       * ``letters`` — the Roman letters in order of appearance, lowercased, with
-        stereodescriptor blocks removed / line 3446: stereodescriptors are
+        stereodescriptor blocks removed (/ line 3446: stereodescriptors are
         NOT part of the alphanumerical comparison) — primary;
       * ``locants`` — the numeric locants in order of appearance —
         secondary (compared only when the letters are identical);
@@ -5921,11 +5921,11 @@ def _alphanumerical_name_key(name: str):
 def _preferred_benzene_parent_ring(mol):
     """Name each candidate parent benzene ring and return the (ring, name) whose
     complete name is preferred by (alphanumerical order) with the
-     'R' < 'S' tie-break. Single-benzene molecules return their lone
+    'R' < 'S' tie-break. Single-benzene molecules return their lone
     (ring, name). Returns None when no benzene ring can be named.
 
     This is the single authority for the diaryl-linked-by-heteroatom parent
-    choice /: both ``name_benzene_derivative`` and the main
+    choice (/): both ``name_benzene_derivative`` and the main
     namer dispatch consult it, so the pipeline names exactly the ring this
     selects. The comparison is over the NAME STRINGS (structure-derived, so
     deterministic — never atom-order-dependent).
@@ -5942,7 +5942,7 @@ def _preferred_benzene_parent_ring(mol):
         if not substituents:
             nm = "benzene"
         else:
-            # W3-P04 (c)): anchor the principal characteristic group to
+            # W3-P04: anchor the principal characteristic group to
             # the lowest locant before detachable substituents (mirrors the
             # composer._assemble_benzene_name path and namer.py Branch 3, so the
             # NAME and locant HINT agree).
@@ -5994,7 +5994,7 @@ def name_benzene_derivative(mol) -> Optional[str]:
     Returns:
         IUPAC name string, or None if not a benzene derivative
     """
-    # Preferred parent benzene ring / for diaryl scaffolds;
+    # Preferred parent benzene ring (/ for diaryl scaffolds;
     # the lone ring for a single-benzene molecule).
     preferred = _preferred_benzene_parent_ring(mol)
     if preferred is None:

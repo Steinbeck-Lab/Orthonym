@@ -1,8 +1,8 @@
 """Three-ring fusion names: the parent component follows in full.
 
- fix a performance pass (wp4-ring-suffix), research items F11a/F11b/F11c. The bounded
+fix a performance pass (wp4-ring-suffix), research items F11a/F11b/F11c. The bounded
 generate-and-test namer (``fused_rings._name_ortho_fused_generate_and_test``)
-ranked parent components by (a) and (b) only, could take a fusion-named
+ranked parent components by and (b) only, could take a fusion-named
 pair ('thieno[3,2-b]thiophene') as the parent component, and never offered the
 indicated-hydrogen or '[1,3]oxazolo' candidates the PIN needs. Every expected name
 below is an OPSIN 2.9.0 round trip to the input's full standard InChIKey, and for the
@@ -11,19 +11,19 @@ not fix which ring atom carries the mobile hydrogen); both checks are made here 
 the engine (``tests/support/rt_assert.py`` fresh parse).
 
 Rules (the Blue Book), "Seniority criteria for selecting the parent
-component" (:12133): "(a) a component containing at least one of the heteroatoms
-occurring earlier in the following order: N > F >..." (:12139); "(b) a component
-containing the greater number of rings" (:12163); "(c) A component containing the
+component": "(a) a component containing at least one of the heteroatoms
+occurring earlier in the following order: N > F > ..."; "(b) a component
+containing the greater number of rings"; "(c) A component containing the
 larger ring at the first point of difference when comparing rings in order of
-decreasing size" (:12234, '2H-furo[3,2-b]pyran (PIN) [pyran (6 ring) preferred to
-furan (5 ring)]':12246); "(d) A component containing the greater number of
-heteroatoms of any kind" (:12260); "(h) A component with the lower locants for
-heteroatoms" (:12336, 'pyrazino[2,3-d]pyridazine (PIN)'). (:11907): the
+decreasing size" ('2H-furo[3,2-b]pyran (PIN) [pyran (6 ring) preferred to
+furan (5 ring)]'); "(d) A component containing the greater number of
+heteroatoms of any kind"; "(h) A component with the lower locants for
+heteroatoms" ('pyrazino[2,3-d]pyridazine (PIN)').: the
 heteroatom locants of a component are "enclosed within square brackets".
-(:11885): the parent component is one ring or ring system ("Its name is never
+: the parent component is one ring or ring system ("Its name is never
 modified"), so a fused pair named with a fusion descriptor is not a component; the
 PIN of such a system needs primed higher-order locants, which this
-namer does not build. row (2) (:11521-11523): the phenanthrolines
+namer does not build. row (2): the phenanthrolines
 are retained names ("the PIN is 1,7-phenanthroline; other isomers are: 1,8-; 1,9-;
 1,10-; 2,7-; 2,8-; 2,9-; 3,7-; 3,8-; 4,7-").
 """
@@ -63,21 +63,21 @@ PIN_ROWS = [
     ("c1cnc2cc3scnc3cc2c1", "[1,3]thiazolo[4,5-g]quinoline"),
     # (h): quinoline (N at 1) over isoquinoline (N at 2); was 'pyrido[2,3-g]isoquinoline'
     ("c1cnc2cc3ccncc3cc2c1", "pyrido[3,4-g]quinoline"),
-    # (:11911) "To the letter... are prefixed, if necessary, the numbers
+    # "To the letter ... are prefixed, if necessary, the numbers
     # of the positions of attachment": never for benzo ('benzo[g]isoquinoline',
-    #:11909); were 'benzo[1,2-f]isoquinoline', '1H-benzo[1,2-g]indole',...
+    #); were 'benzo[1,2-f]isoquinoline', '1H-benzo[1,2-g]indole', ...
     ("c1ccc2c(c1)ccc1cnccc12", "benzo[f]isoquinoline"),
     ("c1ccc2c(c1)ccc1cc[nH]c12", "1H-benzo[g]indole"),
     ("c1ccc2c(c1)ccc1ccnnc12", "benzo[h]cinnoline"),
-    # (:13435,:13437) a benzoheterocycle is a component only "in which the
+    # a benzoheterocycle is a component only "in which the
     # benzene ring is not part of a system having a retained name such as quinoline
     # or naphthalene"; "Retained names are senior to names of
-    # benzoheterocycles" (:13455). Were '3H-benzo[1,2-e]benzimidazole', 'benzo[1,2-g]
+    # benzoheterocycles". Were '3H-benzo[1,2-e]benzimidazole', 'benzo[1,2-g]
     # [1]benzofuran', 'benzo[1,2-e][1,3]benzoxazole'
     ("c1ccc2c(c1)ccc1[nH]cnc12", "3H-naphtho[1,2-d]imidazole"),
     ("c1ccc2c(c1)ccc1ccoc12", "naphtho[1,2-b]furan"),
     ("c1ccc2c(c1)ccc1ocnc12", "naphtho[1,2-d][1,3]oxazole"),
-    # (:13439) a benzoheterocycle as the parent, 'thieno[3,2-f][2,1]
+    # a benzoheterocycle as the parent, 'thieno[3,2-f][2,1]
     # benzothiazole (PIN)': O > S, so [1]benzofuran over [1]benzothiophene
     ("c1cc2cc3ccsc3cc2o1", "thieno[3,2-f][1]benzofuran"),
     ("c1cnc2sc3ccsc3c2c1", "thieno[2',3':4,5]thieno[2,3-b]pyridine"),
@@ -104,13 +104,13 @@ def test_fusion_parent_component(smiles, pin):
 
 
 # F11b (moved to PIN_ROWS by DT4-A): the PIN of these three needs primed higher-order locants, which
-# ``poly_fusion._tree_name`` now builds. ``### **** Fusion names composed of first- and higher-order
+# ``poly_fusion._tree_name`` now builds. ``### Fusion names composed of first- and higher-order
 # attached components`` (the Blue Book): "numerical locants are used instead of letters and the two sets of
 # locants are separated by a colon. The locants of second-order attached components are primed"; the parent is
-# pyridine (a), nitrogen), one location, so (b) offers no first-order-only reading. Each name is
+# pyridine (nitrogen), one location, so offers no first-order-only reading. Each name is
 # read back by OPSIN 2.9.0 to the molecule's full InChIKey by ``test_fusion_parent_component``.
 NOT_PIN_ROWS = [
-    # (:13451) "A multiparent name is preferred to a fused ring system,
+    # "A multiparent name is preferred to a fused ring system,
     # when there is a choice": 'benzo[1,2-b:4,5-c']difuran (PIN) (not furo[3,4-f]
     # [1]benzofuran'; the multiparent name is not built here
     ("c1cc2cc3ccoc3cc2o1", "furo[3,2-f][1]benzofuran"),

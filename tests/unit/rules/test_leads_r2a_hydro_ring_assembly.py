@@ -1,27 +1,27 @@
 """Leads R2A: a ring assembly of two identical skeletons that differ in hydrogenation is named with
 'hydro' prefixes (``rules.ring_assemblies.detect_hydro_ring_assembly``).
 
-``### **** Ring assemblies composed of monocyclic components`` (the Blue Book),
-(a):17079: "Low locants are assigned to 'hydro' prefixes in accordance with the fixed numbering of each
+``### Ring assemblies composed of monocyclic components`` (the Blue Book),
+(a): "Low locants are assigned to 'hydro' prefixes in accordance with the fixed numbering of each
 assembly. In biphenyl and polyphenyl assemblies, one benzene ring must remain in the assembly;
 otherwise, the starting parent hydride is the saturated assembly and the ending 'ene' is used to denote
-unsaturation (see. Furthermore, when a modified ring assembly of two rings consists of a
-benzene ring and a cyclohexane ring substitutive nomenclature is preferred (see.", example
-:17083 "2,3-dihydro-1,1'-biphenyl (PIN)... (cyclohexa-1,3-dien-1-yl)benzene"; (b):17112 "Low locants are
+unsaturation. Furthermore, when a modified ring assembly of two rings consists of a
+benzene ring and a cyclohexane ring substitutive nomenclature is preferred.", example
+"2,3-dihydro-1,1'-biphenyl (PIN) ... (cyclohexa-1,3-dien-1-yl)benzene"; (b) "Low locants are
 assigned to junctions between rings, then to indicated hydrogen, if any, and finally to 'hydro'
-prefixes" and ``### **** Ring assemblies composed of polycyclic compounds`` (:17153),
-:17161 "1,2',3',4-tetrahydro-2,2'-binaphthalene (PIN)"; ``## **** UNSATURATION IN RING ASSEMBLIES
-COMPOSED OF MONOCYCLIC MANCUDE AND SATURATED RINGS`` (:24151),:24153 "When assemblies of otherwise
+prefixes" and ``### Ring assemblies composed of polycyclic compounds``,
+"1,2',3',4-tetrahydro-2,2'-binaphthalene (PIN)"; ``## UNSATURATION IN RING ASSEMBLIES
+COMPOSED OF MONOCYCLIC MANCUDE AND SATURATED RINGS``, "When assemblies of otherwise
 identical rings contain both mancude and saturated rings, the use of hydro prefixes is preferred, except
-in the case of a two ring assembly consisting of one benzene ring and a cyclohexane ring",:24157
-"cyclohexylbenzene (PIN)",:24159 "1,2,3,4,5,6-hexahydro-2,2'-bipyridine (PIN)"; ``### ****
-NUMBERING`` (:3219) (b) indicated hydrogen, (c) principal characteristic groups, (e)(i) "low locants are
-given to hydro/dehydro prefixes", (f) the detachable alphabetized prefixes; ``****`` (:16872)
+in the case of a two ring assembly consisting of one benzene ring and a cyclohexane ring"
+"cyclohexylbenzene (PIN)", "1,2,3,4,5,6-hexahydro-2,2'-bipyridine (PIN)"; ``###
+NUMBERING`` (b) indicated hydrogen, (c) principal characteristic groups, (e)(i) "low locants are
+given to hydro/dehydro prefixes", (f) the detachable alphabetized prefixes````
 "in names, they are cited immediately at the front of the name of the parent hydride, after alphabetized
-prefixes"; ``### **** General methodology`` (:16878),:16880 "Indicated hydrogen atoms have
+prefixes"``### General methodology``, "Indicated hydrogen atoms have
 priority over 'hydro' prefixes for low locants. If indicated hydrogen atoms are present in a name, the
-'hydro' prefixes precede them."; ``****`` (:15593) the junction positions count for the maximum
-number of noncumulative double bonds ('2H-1,2'-bipyridine (PIN)',:15634).
+'hydro' prefixes precede them."```` the junction positions count for the maximum
+number of noncumulative double bonds ('2H-1,2'-bipyridine (PIN)').
 
 Before this producer a benzene ring joined to a cyclohexene ring was named '(cyclohex-1-en-1-yl)benzene',
 which the check (``validation/spelling/checks_assembly.py``) withdraws from the PIN tier, so the
@@ -32,7 +32,7 @@ The tests of the engine reach the producer through the call of ``detect_hydro_ri
 ``classify_parts.py``.
 
 An isotope-labelled molecule is named through its isotope-stripped skeleton, and the label is spliced into
-the skeleton's name, the Blue Book "before the part of the compound that is isotopically
+the skeleton's name (the Blue Book "before the part of the compound that is isotopically
 substituted"). The splice cannot enter a name of this producer (the labels of the primed component need a
 primed locant, and there is no slot between the hydro prefixes and a locant set that carries a prime), so the
 namer runs the decorator inside ``hydro_assembly_withheld`` and the molecule keeps the producers it had.
@@ -70,24 +70,24 @@ BOOK = [
 
 #: names the same rules give for molecules the book prints no name of (each read back by OPSIN below)
 DERIVED = [
-    # the gold row SUBST-01a: (a):17079 with (e)(i): the hydro prefixes take the lowest locants,
+    # the gold row SUBST-01a: (a) with (i): the hydro prefixes take the lowest locants,
     # {2,3,4,5} (the double bond C1=C6) rather than {3,4,5,6} (C1=C2)
     ("cyclohexenylbenzene", "c1ccccc1C1=CCCCC1", "2,3,4,5-tetrahydro-1,1'-biphenyl"),
-    #:15593 with:15634 '2H-1,2'-bipyridine (PIN)': the junction nitrogen carries no double bond
+    # with '2H-1,2'-bipyridine (PIN)': the junction nitrogen carries no double bond
     ("piperidin-1-yl-pyridine", "c1ccc(N2CCCCC2)nc1", "3,4,5,6-tetrahydro-2H-1,2'-bipyridine"),
-    # (e)(i) before (f): the hydro prefixes {1,2,3,4} (substituent at 6) before {1,4,5,6} (at 2)
+    # (i) before (f): the hydro prefixes {1,2,3,4} (substituent at 6) before {1,4,5,6} (at 2)
     ("butyl-on-hydro-ring", "CCCCC1=CCCCC1c1ccccc1", "6-butyl-1,2,3,4-tetrahydro-1,1'-biphenyl"),
-    #:16872: alphabetized prefixes first, the hydro prefixes right before the parent; the
+    # alphabetized prefixes first, the hydro prefixes right before the parent; the
     # prefixes of the benzene ring (primed) take {2',5'} (not {3',6'})
     ("methoxy-methyl", "CC1=C(C=C(C=C1)OC)C2=CCCCC2", "5'-methoxy-2'-methyl-2,3,4,5-tetrahydro-1,1'-biphenyl"),
     ("chloro", "Clc1ccc(cc1)C1=CCCCC1", "4'-chloro-2,3,4,5-tetrahydro-1,1'-biphenyl"),
-    # the nitro group is a prefix (its charges are RDKit's drawing of it), (f) with (e)(i) as above
+    # the nitro group is a prefix (its charges are RDKit's drawing of it), with (e)(i) as above
     ("nitro", "[O-][N+](=O)c1ccc(cc1)C1=CCCCC1", "4'-nitro-2,3,4,5-tetrahydro-1,1'-biphenyl"),
-    #:15567 "Lowest possible locants must be used to denote the positions of attachment": (3,4')
+    # "Lowest possible locants must be used to denote the positions of attachment": (3,4')
     # before (4,3'), so the pyridine ring is unprimed
     ("3,4'-bipyridine", "c1ccncc1C1CCNCC1", "1',2',3',4',5',6'-hexahydro-3,4'-bipyridine"),
     ("bifuran", "c1ccoc1C1CCCO1", "2,3,4,5-tetrahydro-2,2'-bifuran"),
-    # indicated hydrogen before hydro prefixes (:16880), cited at the front of the assembly (:15593)
+    # indicated hydrogen before hydro prefixes, cited at the front of the assembly
     ("bipyrrole", "c1cc[nH]c1C1CCCN1", "2,3,4,5-tetrahydro-1H,1'H-2,2'-bipyrrole"),
     ("biindole", "c1ccc2[nH]c(C3Cc4ccccc4N3)cc2c1", "2,3-dihydro-1H,1'H-2,2'-biindole"),
     ("biquinoline", "c1ccc2nc(C3CCc4ccccc4N3)ccc2c1", "1,2,3,4-tetrahydro-2,2'-biquinoline"),
@@ -151,7 +151,7 @@ def test_the_name_does_not_depend_on_the_spelling_of_the_smiles(_id, smiles, pin
 
 # ------------------------------------------------------------------ what is declined
 DECLINED = [
-    #:24153,:24157: the one two-ring assembly that is named substitutively, substituted or not
+    # the one two-ring assembly that is named substitutively, substituted or not
     ("cyclohexylbenzene", "C1CCC(CC1)c1ccccc1"),
     ("methylcyclohexylbenzene", "Cc1ccc(cc1)C1CCCCC1"),
     # identical rings: detect_ring_assembly names them
@@ -159,12 +159,12 @@ DECLINED = [
     ("bipyridine", "c1ccc(nc1)-c1ccccn1"),
     # two mancude components, one in an indicated-hydrogen state: the path of detect_ring_assembly
     ("2H-1,2'-bipyridine", "C1C=CC=CN1c1ccccn1"),
-    # no mancude ring left: for rings the saturated assembly and 'ene' (:17079)
+    # no mancude ring left: for rings the saturated assembly and 'ene'
     ("cyclohexene-cyclohexane", "C1=CCCCC1C1CCCCC1"),
-    # different skeletons are no ring assembly:15550)
+    # different skeletons are no ring assembly
     ("cyclohexenylpyridine", "C1=CCCCC1c1ccccn1"),
     ("cyclohexylpyridine", "C1CCCCC1c1ccccn1"),
-    # three ring systems: composite locants:24078), not built here
+    # three ring systems: composite locants, not built here
     ("terphenyl-like", "c1ccc(cc1)C1=CCCCC1c1ccccc1"),
     # no single bond joins two ring systems
     ("spiro", "C1CCC2(CC1)CCCCC2"),
@@ -189,7 +189,7 @@ def test_the_producer_declines(_id, smiles):
 
 @pytest.mark.parametrize("smiles", ["C1CCC(CC1)c1ccccc1", "Cc1ccc(cc1)C1CCCCC1"])
 def test_the_benzene_cyclohexane_exception_does_not_need_aromatic_flags(smiles):
-    # the exception of (:24153) is read from the Kekule structure as well, so a mol without
+    # the exception of is read from the Kekule structure as well, so a mol without
     # aromatic flags is no hexahydro-biphenyl
     mol = Chem.MolFromSmiles(smiles)
     Chem.Kekulize(mol, clearAromaticFlags=True)

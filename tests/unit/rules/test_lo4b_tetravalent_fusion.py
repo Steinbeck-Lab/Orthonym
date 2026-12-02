@@ -6,30 +6,30 @@ around one carbon with four ring bonds. Two of the rings (the imidazoline and th
 at that carbon; the six-membered ring shares a bond with each. The skeleton is purine with a pyrrole ring
 fused on its side c (N3-C4, whose C4 is a fusion atom of purine): 'pyrrolo[1,2-c]purine'.
 
-Blue Book (VERIFIED, ``the Blue Book Blue Book``):
+Blue Book (VERIFIED, the Blue Book):
 
-* (:11865): "Two rings that have only two atoms and one bond in common are said to be
-  *ortho*-fused"; (:11871): a ring "ortho-fused to different sides of two other rings that are
+* "Two rings that have only two atoms and one bond in common are said to be
+  *ortho*-fused";: a ring "ortho-fused to different sides of two other rings that are
   themselves ortho-fused together (i.e. there are three common atoms between the first ring and the other
   two)" is ortho- and peri-fused. The pyrrole ring has two atoms in common with purine (N3 and C4), so it is
   ortho-fused to purine, not peri-fused.
-* Omission of locants in fusion descriptors, (:13996, sentence:14007): "Both terminal fusion atom
-  locants for ortho-fusion must be cited even if one is a fusion atom." Example (:14011): 'naphtho[1,8a-b]
+* Omission of locants in fusion descriptors, (sentence): "Both terminal fusion atom
+  locants for ortho-fusion must be cited even if one is a fusion atom." Example: 'naphtho[1,8a-b]
   azirine (PIN)': the azirine ring is fused on the bond C1-C8a of naphthalene, so C8a has four ring bonds
   and lies in three rings, the topology of the saxitoxin skeleton. The book prints it as a PIN.
-* Five-membered ring requirement (:23710): "Fusion nomenclature gives preferred IUPAC names only
+* Five-membered ring requirement: "Fusion nomenclature gives preferred IUPAC names only
   to compounds having at least two rings of at least five or more members."
-* Limitations to fusion nomenclature (:23757, sentence:23759): "It is not possible by these principles to name a
+* Limitations to fusion nomenclature (sentence): "It is not possible by these principles to name a
   system in which a third component is *ortho*- and *peri*-fused to two components that are themselves
   *ortho*- or *ortho*- and *peri*-fused together", then 'a' replacement nomenclature on a hydrocarbon with a
-  retained name,:23787: '1,3a1,4,9-tetraazaphenalene (PIN)',:23798). The cylindrospermopsin
+  retained name (: '1,3a1,4,9-tetraazaphenalene (PIN)'). The cylindrospermopsin
   skeleton (an interior nitrogen common to a 5-, a 6- and a 6-membered ring, each pair sharing a bond) is such
-  a system, and its interior nitrogen is cited by a superscript locant,:12658) that OPSIN
+  a system, and its interior nitrogen is cited by a superscript locant that OPSIN
   2.9.0 cannot read, so it stays declined (``test_the_peri_fused_interior_nitrogen_skeleton_stays_declined``).
 ASSUMED (the book does not decide): the numbering of a tetravalent skeleton is OPSIN 2.9.0's reading of its
 name (as every fusion numbering of the builder); ``compute_fused_numbering`` has no tetravalent atom in its
-grid, so the one independent check is ``fusion_components.periphery_numbering_ok`` (the locants run 1, 2,...
-round the periphery,,:12501). That OPSIN's locants for saxitoxin (1, 2, 3, 3a, 4, 5, 6, 7, 8, 9,
+grid, so the one independent check is ``fusion_components.periphery_numbering_ok`` (the locants run 1, 2, ...
+round the periphery). That OPSIN's locants for saxitoxin (1, 2, 3, 3a, 4, 5, 6, 7, 8, 9,
 10, 10a: N1 the imidazoline NH, 2 and 6 the amino carbons, 10 the diol carbon) are the ones the saxitoxin
 literature uses is remembered, not read (ASSUMED).
 """
@@ -58,14 +58,14 @@ def _skeleton(smiles):
     return Chem.MolFromSmiles(Chem.MolToSmiles(sk))
 
 
-# The structure OPSIN 2.9.0 reads from the book's 'naphtho[1,8a-b]azirine' (:14011)
+# The structure OPSIN 2.9.0 reads from the book's 'naphtho[1,8a-b]azirine'
 BOOK_AZIRINE = "C1=CC2=CC=CC3=NC23C=C1"
 # saxitoxin without its carbamate and sulfate: the skeleton of the item's rows
 SAXITOXIN_CORE = "NC1=N[C@H]2[C@H](CO)N=C(N)N3CC[C@@H](O)[C@]23N1"
 
 
 def test_the_book_example_names_itself():
-    """ (:14007,:14011): 'naphtho[1,8a-b]azirine (PIN)'; the old code had no fusion name
+    """(): 'naphtho[1,8a-b]azirine (PIN)'; the old code had no fusion name
     for a skeleton with a tetravalent fusion atom."""
     assert name_is_rt_exact("naphtho[1,8a-b]azirine", BOOK_AZIRINE)
     assert build_fused(Chem.MolFromSmiles(BOOK_AZIRINE))[0] == "naphtho[1,8a-b]azirine"
@@ -143,9 +143,9 @@ def test_other_ring_systems_are_still_not_ortho_fused(smiles, why):
 
 def test_the_peri_fused_interior_nitrogen_skeleton_stays_declined():
     """The cylindrospermopsin skeleton: N interior to a 5-, a 6- and a 6-membered ring.
-    (:23759) sends it to skeletal replacement on acenaphthylene, whose interior atom the Blue Book
-    cites with a superscript locant,:12658: '1,3a1,4,9-tetraazaphenalene (PIN)',
-    :23798). OPSIN 2.9.0 cannot read that locant, so no name of it can be checked and the builder
+    sends it to skeletal replacement on acenaphthylene, whose interior atom the Blue Book
+    cites with a superscript locant (: '1,3a1,4,9-tetraazaphenalene (PIN)',
+    ). OPSIN 2.9.0 cannot read that locant, so no name of it can be checked and the builder
     declines (``fused_rings.py`` records the same decision for every interior heteroatom)."""
     from orthonym.validation.opsin_roundtrip import opsin_parse
     smiles = "C[C@H]1[C@@H](OS(=O)(=O)O)C[C@@H]2C[C@H](Cc3cc(=O)[nH]c(=O)[nH]3)NC3=NC[C@H]1N32"
@@ -193,7 +193,7 @@ def test_a_skeleton_without_a_tetravalent_atom_is_not_judged():
 
 
 def test_purine_is_a_parent_with_its_traditional_numbering():
-    """ (:12493): purine keeps its traditional numbering, whose fusion carbons C4 and C5 carry
+    """(): purine keeps its traditional numbering, whose fusion carbons C4 and C5 carry
     plain numbers; the parent was not named by the builder at all before."""
     mol = Chem.MolFromSmiles("c1ncc2[nH]cnc2n1")
     got = parents.fused_parent(mol, set(range(mol.GetNumAtoms())))

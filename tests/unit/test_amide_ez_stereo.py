@@ -2,10 +2,10 @@
 Tests for E/Z stereodescriptors in chain amide naming.
 
 Covers requirements:
--: E/Z descriptors preserved with locants in chain amides
--: Correct unsaturation markers (-en-, -dien-)
--: Multiple E/Z descriptors formatted correctly
--: No R/S vs E/Z collision (coexistence)
+- E/Z descriptors preserved with locants in chain amides
+- Correct unsaturation markers (-en-, -dien-)
+- Multiple E/Z descriptors formatted correctly
+- No R/S vs E/Z collision (coexistence)
 
 Also includes regression guards for ring-attached and saturated amides.
 """
@@ -41,9 +41,9 @@ class TestAmideEZWithNSubstitution:
         The stereo block stands at the front of the complete name, before the
         N-prefix: (the Blue Book) "Stereodescriptors placed at the
         front of the complete name or name fragment to which they apply";
-        '(*Z*)-*N*-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)',
-        :47666), '(*R*)-*N*-benzyl-*N*-methyl-*N*-(prop-2-en-1-yl)anilinium bromide
-        (PIN)',:45986)."""
+        '(*Z*)-*N*-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)' (
+        ), '(*R*)-*N*-benzyl-*N*-methyl-*N*-(prop-2-en-1-yl)anilinium bromide
+        (PIN)'."""
         result = name_compound("CCCCCCCC/C=C\\CCCCCCCC(=O)NC")
         assert "N-methyl" in result, f"Missing N-methyl in: {result}"
         assert "(9Z)" in result, f"Missing (9Z) in: {result}"
@@ -100,6 +100,6 @@ class TestAmideRegressionGuards:
 
     def test_nn_dipropylformamide_unchanged(self):
         """Tertiary formamide: CCCN(C=O)CCC -> dipropylformamide (as 'dimethylformamide
-        (PIN)', (the Blue Book), 'dimethylformamide (PIN)' (:32782); (:3007))"""
+        (PIN)', (the Blue Book), 'dimethylformamide (PIN)')"""
         result = name_compound("CCCN(C=O)CCC")
         assert result == "dipropylformamide", f"Got: {result}"

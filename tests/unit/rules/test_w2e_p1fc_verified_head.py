@@ -1,7 +1,7 @@
-"""W2E-P1FC Task 1 — verify-only pins for (BB 18015).
+"""W2E-P1FC Task 1 — verify-only pins for (the Blue Book).
 
 "Substituents formed by subtracting one or more hydrogen atoms from mono-
-and dinuclear parent hydrides (see, ": systematic sulfanyl
+and dinuclear parent hydrides ": systematic sulfanyl
 (not mercapto), sulfanylidene (not thioxo), selanyl (not selenyl), tellanyl,
 selanylidene. All outputs OPSIN-RT verified at HEAD 2026-07-09.
 """
@@ -24,7 +24,7 @@ class TestP3522SystematicChalcogenPrefixes:
 
 @pytest.mark.unit
 class TestP59218SubstitutedSubstituent:
-    """ (BB 25269): subsidiary substituents named as prefixes;
+    """(the Blue Book): subsidiary substituents named as prefixes;
     attachment point takes the lowest locant. Verified healed at HEAD."""
 
     def test_dichlorocyclohexanecarboxylic_acid(self):

@@ -8,7 +8,7 @@ Root-cause logic under test:
     pin/valid/complete AND best-effort — ABSTAINS on un-completable dropped
     stereo: a stereo-stripped name fails the full-InChIKey round-trip, so it is
     scored a MISS and gains 0 breadth over abstaining while leaking precision
-    : PINs specify every stereogenic unit; is stereo-blind).
+    (PINs specify every stereogenic unit; is stereo-blind).
     Completable stereo still ships FULL descriptors (``general_engine_stereo_
     complete`` → the ``(True, False)`` branch). The old
     ship-a-CONSTITUTION-ONLY-name-flagged-``stereo_unexpressed`` behaviour is

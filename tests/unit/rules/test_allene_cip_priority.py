@@ -127,7 +127,7 @@ class TestCipPriorityKey:
         assert result == (1, 0)
 
     def test_chlorine_distinguished_from_carbon_by_atomic_number(self):
-        """Test 3: Cl (17,...) is distinguished from C (6,...) by primary key."""
+        """Test 3: Cl (17, ...) is distinguished from C (6, ...) by primary key."""
         mol_h, central_idx = _make_allene_mol_h('ClC=C=CC')
         central_atom = mol_h.GetAtomWithIdx(central_idx)
 

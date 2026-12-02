@@ -1,7 +1,7 @@
 """a phase BBR-HYG(e) — needs-parens predicate consolidation tripwire.
 
-The audit  found N divergent "needs-parens / enclosing-mark" predicates:
-  - rules/amides.py:_has_positional_locants (digit-only locant test)
+The audit found N divergent "needs-parens / enclosing-mark" predicates:
+  - rules/amides.py:_has_positional_locants        (digit-only locant test)
   - assembly/naming_utils.py:is_complex_substituent (complex-substituent test)
   - assembly/naming_utils.py:apply_enclosing_marks
 with assembly/naming_utils.py:format_substituent_prefix as the ONE correct reference.
@@ -15,8 +15,8 @@ forcing removal of the marker. NO production behaviour is changed by 169.7 here.
 import pytest
 
 # Audit-cited divergence inputs: substituted substituents with NO digit locant.
-# is_complex_substituent correctly flags them complex (need enclosing marks per
-#, but the digit-only _has_positional_locants does not.
+# is_complex_substituent() correctly flags them complex (need enclosing marks per
+#), but the digit-only _has_positional_locants() does not.
 _DIVERGENCE_INPUTS = ["trifluoromethyl", "tert-butyl", "chloromethyl", "methylsulfanyl"]
 
 

@@ -1,13 +1,13 @@
 """ a phase — amino-acid structure-loss fixes (Tier-2 final).
 
 Covers the three genuine root-cause wins (all OPSIN-RT verified during the phase):
-  - F-THIOETHER-DROP: _name_amino_acid_systematic dropped a C-S-C thioether
+  - F-THIOETHER-DROP  : _name_amino_acid_systematic dropped a C-S-C thioether
                         (counted the S-alkyl carbon as backbone). Now bails to
                         the polyfunctional pipeline via the _EXTRA_FG_SMARTS list.
-  - branched-AA: the carbon-count namer collapsed a branched side chain
+  - branched-AA       : the carbon-count namer collapsed a branched side chain
                         into a too-long straight chain. Now bails on any chain
                         carbon with >2 carbon neighbours.
-  - glycinate anion: _name_carboxylate_systematic dropped the amino group
+  - glycinate anion   : _name_carboxylate_systematic dropped the amino group
                         ('acetate') because the retained name 'glycine' has no
                         convertible '-oic acid' suffix. Now named via
                         _amino_acid_carboxylate + the fallback
@@ -36,7 +36,7 @@ class TestThioetherDrop:
         assert name_compound(smiles) == expected
 
     @pytest.mark.parametrize("smiles,expected", [
-        # catalog C5 methionine (P5), defined stereo: the systematic name since E-AA (2026-10-31), INTRODUCTION (the Blue Book) identifies no PIN for the retained name; 'Systematic substitutive names' (:54247), Table 10.4 (:54186)
+        # catalog C5 methionine (P5), defined stereo: the systematic name since E-AA (2026-10-31), INTRODUCTION (the Blue Book) identifies no PIN for the retained name; 'Systematic substitutive names', Table 10.4
         ("CSCC[C@@H](N)C(=O)O", "(2R)-2-amino-4-(methylsulfanyl)butanoic acid"),
         # a phase (C2b, change-asserted-value, was "S-methylcysteine"): the
         # NON_STANDARD flat key bypassed -07's STANDARD-AA stereo guard; bare
@@ -51,7 +51,7 @@ class TestThioetherDrop:
 
 
 class TestBranchedAminoAcid:
-    """: a branched side chain must not collapse into a straight chain."""
+    """a branched side chain must not collapse into a straight chain."""
 
     @pytest.mark.parametrize("smiles,expected", [
         ("CCCC[C@H](N)C(=O)O", "(2S)-2-aminohexanoic acid"),  # straight chain — unaffected
@@ -62,10 +62,10 @@ class TestBranchedAminoAcid:
 
 
 class TestGlycinateAnion:
-    """ (audit F4): the amino group must not be dropped ('acetate')."""
+    """(audit F4): the amino group must not be dropped ('acetate')."""
 
     def test_glycinate(self):
-        # E-AA (2026-10-31): the systematic anion, INTRODUCTION (the Blue Book) identifies no PIN for the retained name; 'Systematic substitutive names' (:54247), Table 10.4 (:54186) ('aminoacetic acid':54202)
+        # E-AA (2026-10-31): the systematic anion, INTRODUCTION (the Blue Book) identifies no PIN for the retained name; 'Systematic substitutive names', Table 10.4 ('aminoacetic acid')
         assert name_compound("[O-]C(=O)CN") == "aminoacetate"
 
     @pytest.mark.parametrize("smiles,expected", [

@@ -27,34 +27,34 @@ def _guanidine_principal_rank(features: Any) -> Optional[str]:
     arm of that group; 'senior_no_arm' when the guanidine is the parent but the builder cannot
     (a hydrazide principal group, see below); else None.
 
-     "Guanidine and its derivatives" (the Blue Book): "In the presence of a
-    characteristic group having seniority over guanidine (see item 11 in, the following
-    prefixes are used", so guanidine itself ranks at class 11 of (:18162,
-    ':18184' "11 Amides [in the order of the corresponding acids...]"): the amidine of carbonic
+    "Guanidine and its derivatives" (the Blue Book): "In the presence of a
+    characteristic group having seniority over guanidine (see item 11 in), the following
+    prefixes are used", so guanidine itself ranks at class 11 of (
+    ':18184' "11 Amides [in the order of the corresponding acids ...]"): the amidine of carbonic
     acid takes the place of urea, the amide of carbonic acid. The groups it outranks are those
     ``urea_is_senior_to`` lists, the hydrazides and imides (12, 13), nitriles (14) down to amines
     (19) and imines (20); the esters, acid halides, the amides and amidines of the carboxylic and
-    other 7a acids stay senior ('N-carbamimidoylformamide (PIN)',:34290), and 'N-carbamimidoylurea
-    (PIN)' (:34292) puts urea above it.
+    other 7a acids stay senior ('N-carbamimidoylformamide (PIN)'), and 'N-carbamimidoylurea
+    (PIN)' puts urea above it.
 
-    An acyclic imide is not the class 13 group of the table: IMIDES, (:33580)
-    "Acyclic imides are N-acyl derivatives of primary amides and are named as such (see.
+    An acyclic imide is not the class 13 group of the table: IMIDES
+    "Acyclic imides are N-acyl derivatives of primary amides and are named as such.
     Cyclic imides are preferably named as heterocyclic pseudoketones", so a -CO-NH-CO- outside a ring
     (an N-acylurea too) is an amide, kept senior to guanidine (``urea.acyclic_imide_present``).
 
     A hydrazide principal group is junior to guanidine as well (class 12), but the substituent
-    namer spells its -CO-NH-NH2 arm '(aminoamino)...oxo', not the 'hydrazinyl'... 'oxo' of
-     HYDRAZIDES,:34014 "When the -CO-NHNH2 group is at the end of a chain the use of the
-    prefixes 'hydrazinyl' and 'oxo' generates preferred IUPAC names";:34018 "3-hydrazinyl-3-oxo
-    propanoic acid (PIN)"), and the acylhydrazinyl and acetohydrazido arms of:34020 are not built
+    namer spells its -CO-NH-NH2 arm '(aminoamino)...oxo', not the 'hydrazinyl' ... 'oxo' of
+    (HYDRAZIDES, "When the -CO-NHNH2 group is at the end of a chain the use of the
+    prefixes 'hydrazinyl' and 'oxo' generates preferred IUPAC names"; "3-hydrazinyl-3-oxo
+    propanoic acid (PIN)"), and the acylhydrazinyl and acetohydrazido arms of are not built
     at all. Such a molecule is 'senior_no_arm': the guanidine is its parent, the builder declines
     and the name any other handler gives is labelled below the PIN, as for urea (``urea.
     HYDRAZIDE_PRINCIPALS``).
 
     The principal group is read the way the ring systems see it: an amidine or guanidine whose
-    carbon is a ring atom is the ring itself and its one exocyclic -NH2 an amine "Primary
-    amines, R-NH2, are systematically named in the following ways",:26168; 'quinolin-4-amine (PIN)',
-    :26199; ``seniority.ring_skeleton_units_resolved``), so the 'amidine' the perception
+    carbon is a ring atom is the ring itself and its one exocyclic -NH2 an amine ("Primary
+    amines, R-NH2, are systematically named in the following ways"; 'quinolin-4-amine (PIN)',
+    ``seniority.ring_skeleton_units_resolved``), so the 'amidine' the perception
     reports for the 2-amino-3,4-dihydroquinoline ring is the amine class 19, junior to guanidine.
 
     A plain guanidine: no nitrogen of the unit bears another nitrogen (an aminoguanidine, a
@@ -118,7 +118,7 @@ def _is_guanidine(features: Any) -> bool:
     Mirrors composer.py:892 (principal_group None), widened as ``handlers.urea._is_urea`` is:
     a molecule whose other groups all rank below guanidine (``_guanidine_principal_rank``) has a
     guanidine name as its PIN, 'N-(2-hydroxyethyl)guanidine' not '2-[(diaminomethylidene)amino]
-    ethan-1-ol', the Blue Book)."""
+    ethan-1-ol' (the Blue Book)."""
     fg = getattr(features, 'functional_groups', None) or {}
     if not fg.get('guanidine'):
         return False
@@ -160,12 +160,12 @@ def name_guanidine(
         return None
 
     # Guanidine, like urea, has no numbered skeleton: its only locants are the
-    # italic letters N, N', N'', the Blue Book "Guanidine and its
+    # italic letters N, N', N'' (the Blue Book "Guanidine and its
     # derivatives": "the locants N, N' and N'' are used in preferred IUPAC names.
     # The locants 1, 2, and 3 have been used but are no longer recommended").
     # A front-of-name block with NUMERIC locants therefore resolves to nothing in
-    # the parent "Citation of locants", the Blue Book); the stereo of the
-    # N-substituents is cited inside their own prefixes "NAMING OF
+    # the parent ("Citation of locants", the Blue Book); the stereo of the
+    # N-substituents is cited inside their own prefixes ("NAMING OF
     # STEREOISOMERS", the Blue Book), which the substituent namer does. Without the
     # declared scope the ring and chain readings both agreed and the block was
     # prepended: '(1E)-N,N'-di[(1E)-prop-1-en-1-yl]guanidine', which OPSIN rejects.

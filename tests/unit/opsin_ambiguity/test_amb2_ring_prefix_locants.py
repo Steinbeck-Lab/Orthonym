@@ -1,6 +1,6 @@
-"""A ring prefix cites the locant of its free valence with (2)).
+"""A ring prefix cites the locant of its free valence (with).
 
- Citation of locants (the Blue Book): "In preferred IUPAC names, if any locants
+Citation of locants (the Blue Book): "In preferred IUPAC names, if any locants
 are essential for defining the structure of the parent structure or of a unit of structure as
 defined by its appropriate enclosing marks, then all locants must be cited for the parent
 structure or that structural unit."
@@ -39,7 +39,7 @@ def test_get_ring_substituent_name_cites_locant(smiles, ring, attach, expected):
     ("OCC1COC1", "oxetan-3-yl"),
 ])
 def test_flagged_ring_prefixes_are_clean(smiles, must):
-    # (2), the Blue Book (see above): the free-valence locant is cited
+    # the Blue Book (see above): the free-valence locant is cited
     assert_clean(smiles, must_contain=must)
 
 
@@ -53,13 +53,13 @@ def test_flagged_ring_prefixes_are_clean(smiles, must):
     ("c1ccc(C=Nc2ccccn2)cc1", "pyridin-2-yl"),
 ])
 def test_ring_prefix_on_an_amine_nitrogen_cites_locant(smiles, must):
-    # (2), the Blue Book (see above): a ring joined to a nitrogen is a
+    # the Blue Book (see above): a ring joined to a nitrogen is a
     # ring prefix like any other, with the locant of its free valence
     assert_clean(smiles, must_contain=must)
 
 
 def test_polysubstituted_ring_prefixes_are_preferred_names():
-    # (2), the Blue Book (see above); multiplying prefix 'tris' with the
+    # the Blue Book (see above); multiplying prefix 'tris' with the
     # enclosing marks of around a prefix that cites a locant
     row = assert_clean("O=C1C=C(N2CC2)C(=O)C(N2CC2)=C1N1CC1", tier="pin")
     assert row["name"] == "2,3,5-tris(aziridin-1-yl)cyclohexa-2,5-diene-1,4-dione"
@@ -67,7 +67,7 @@ def test_polysubstituted_ring_prefixes_are_preferred_names():
 
 
 def test_ring_on_carbon_branch_fallback_cites_locant():
-    # (2), the Blue Book (see above): the ring atom bonded to the branch
+    # the Blue Book (see above): the ring atom bonded to the branch
     # atom carries the free valence
     from orthonym.assembly.composer import _name_c_attached_ring_substituent_fallback
     mol = Chem.MolFromSmiles("CC(O)C1CN1")
@@ -77,7 +77,7 @@ def test_ring_on_carbon_branch_fallback_cites_locant():
 
 
 def test_single_ring_classification_cites_locant(monkeypatch):
-    # (2), the Blue Book (see above): when the ring-system namer has no name,
+    # the Blue Book (see above): when the ring-system namer has no name,
     # the single-ring lookup still receives the ring atom bonded to the parent
     from orthonym.perception.chains import classify_substituent
     monkeypatch.setattr("orthonym.rules.ring_substituents.name_ring_system_substituent",
@@ -93,7 +93,7 @@ def test_single_ring_classification_cites_locant(monkeypatch):
     ("Nc1ccccc1P(c1ccccc1)c1ccc2ccccc2c1", "(naphthalen-2-yl)(phenyl)phosphanyl"),
 ])
 def test_naphthalene_on_phosphorus_cites_locant(smiles, must):
-    # (2), the Blue Book (see above); 'naphthalen-2-yl (preferred prefix)'
+    # the Blue Book (see above); 'naphthalen-2-yl (preferred prefix)'
     # (the Blue Book). Default tier too: the name is the preferred name.
     assert_clean(smiles, tier="pin", must_contain=must)
 
@@ -107,7 +107,7 @@ def test_naphthalene_on_phosphorus_cites_locant(smiles, must):
 def test_symmetric_rings_keep_locant_free_form(smiles, name):
     # (the Blue Book): "The locant is omitted in monosubstituted symmetrical
     # parent hydrides or parent compounds where there is only one kind of substitutable
-    # hydrogen."; example '(oxiranylmethoxy)silane (PIN)' (:18929)
+    # hydrogen."; example '(oxiranylmethoxy)silane (PIN)'
     assert name_row(smiles)["name"] == name
 
 
@@ -118,11 +118,11 @@ def test_symmetric_rings_keep_locant_free_form(smiles, name):
     ("OCC1OC1[2H]", "oxiran-2-yl"),
 ])
 def test_labelled_ring_never_locant_free(smiles, must):
-    # Letter and/or numeral locants (the Blue Book),:44210: "When locants are
+    # Letter and/or numeral locants (the Blue Book),: "When locants are
     # needed for defining the structure of the parent structure or of a unit of structure as
     # defined by its appropriate enclosing marks, then all locants must be cited for the
     # parent structure or that structural unit." A ring position that carries an isotope label
-    # is its own kind of position, so (:2939) gives the labelled ring no
+    # is its own kind of position, so gives the labelled ring no
     # locant-free prefix ('oxiranyl'): OPSIN reads '(3-13C)oxiranylmethanol' as ambiguous.
     assert_clean(smiles, must_contain=must)
     row = name_row(smiles, tier="pin")
@@ -158,7 +158,7 @@ _STEREO_RING_BOOK_NAME = (
 
 
 def test_stereo_ring_prefix_round_trips():
-    # (2), the Blue Book (see above): the prefix cites its locant. OPSIN reads a
+    # the Blue Book (see above): the prefix cites its locant. OPSIN reads a
     # stereodescriptor wherever it stands, so this test pins the structure and the locant; the
     # placement of the descriptor is pinned by test_stereo_descriptor_precedes_its_ring_prefix.
     row = assert_clean(_STEREO_RING_SMILES, must_contain="oxetan-2-yl")
@@ -167,7 +167,7 @@ def test_stereo_ring_prefix_round_trips():
 
 def test_stereo_ring_book_name_describes_the_input():
     # the book name of the stereo ring prefix (the descriptor '(2S)' at the front of the
-    # oxetan-2-yl prefix, is a name of the input structure: OPSIN reads it without a
+    # oxetan-2-yl prefix) is a name of the input structure: OPSIN reads it without a
     # warning and returns the input's InChIKey
     assert not ambiguity_messages(_STEREO_RING_BOOK_NAME)
     assert round_trips(_STEREO_RING_SMILES, _STEREO_RING_BOOK_NAME)
@@ -181,7 +181,7 @@ _P91_3 = ("P-91.3 NAMING OF STEREOISOMERS (BlueBookV2.md:44639), paragraph 2 (:4
 
 
 def test_stereo_descriptor_precedes_its_ring_prefix():
-    # (see _P91_3); example under (:7489):
+    # (see _P91_3); example under:
     # '10-{[(3S)-1-phosphabicyclo[2.2.2]octan-3-yl]methyl}-10H-phenoxazine (PIN)'.
     # The stereocentre is C-2 of the oxetane, so '(2S)' belongs inside the substituent.
     assert name_row(_STEREO_RING_SMILES)["name"] == _STEREO_RING_BOOK_NAME
@@ -255,7 +255,7 @@ def test_fused_parent_with_a_stereo_oxetane_branch_cites_the_descriptor_in_the_p
 ])
 def test_parent_and_ring_prefix_each_cite_their_own_descriptor(smiles):
     # (see _P91_3): "They are placed at the front of the complete name when related to the
-    # parent structure;... When they relate to substituent groups, they are cited at the front of
+    # parent structure; ... When they relate to substituent groups, they are cited at the front of
     # the corresponding prefix."
     row = assert_clean(smiles, tier="pin")
     assert _descriptors_stand_in_ring_prefixes(row["name"], ring="oxetan|oxolan", parent_block=True), row

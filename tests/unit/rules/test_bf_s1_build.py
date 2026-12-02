@@ -1,5 +1,5 @@
 """The whole bridged fused name from ``rules/bridged_fused_pin.build``: the numbering
-criteria in order (a), (b):14225/:14231; (b)-(g):3246-:3307), the
+criteria in order ((b); -(g)), the
 suffixes the slice spells, the stereodescriptors on the bridged locants, and the cases it
 declines. Every name here was read back by OPSIN 2.9.0 to the input's full InChIKey
 (S1 plan ledger), except the ethanoanthracene diacid (OPSIN cannot place the 9,10
@@ -69,7 +69,7 @@ def test_stereodescriptors_sit_on_the_bridged_locants(smiles, name):
 
 
 def test_a_bridge_atom_descriptor_of_an_ethanoanthracene_sits_on_its_p25_4_4_locant():
-    # C11 is the bridge atom next to C10:14403); the bridgeheads 9 and 10 are
+    # C11 is the bridge atom next to C10; the bridgeheads 9 and 10 are
     # left unspecified in the input, so only C11 carries a descriptor. The label is
     # RDKit's new CIP labeler's, at the builder's locant.
     from rdkit.Chem import rdCIPLabeler
@@ -88,9 +88,9 @@ def test_a_bridge_atom_descriptor_of_an_ethanoanthracene_sits_on_its_p25_4_4_loc
     "O=C(O)[C@@H]1C[C@H]2c3ccccc3[C@@H]1c1ccccc12",
 ])
 def test_descriptors_decided_by_sequence_rules_4_and_5_are_declined(smiles):
-    # (:45443-:45445): the two benzo ligands of C9/C10 have one constitution, so
+    #: the two benzo ligands of C9/C10 have one constitution, so
     # only Sequence Rules 4/5 rank them; OPSIN 2.9.0 cannot place such a descriptor
-    # ("Could not find atom that... 9R appeared to be referring to"). Such a name is
+    # ("Could not find atom that ... 9R appeared to be referring to"). Such a name is
     # declined, never shipped as pin_unverified at the default tier.
     assert _name(smiles) is None
 
@@ -105,7 +105,7 @@ def test_declined(smiles):
 
 def test_a_stereocentre_outside_the_ring_system_is_cited_in_the_prefix():
     # LO4a: this input was declined ("a stereocentre outside the ring system") until the builder
-    # proved its own name. NAMING OF STEREOISOMERS (the Blue Book),:44643: "When they
+    # proved its own name. NAMING OF STEREOISOMERS (the Blue Book),: "When they
     # relate to substituent groups, they are cited at the front of the corresponding prefix"
     # ('[(1R)-1-chloropropyl]benzene (PIN)'). OPSIN 2.9.0 reads the name back to the input's full
     # InChIKey and to its canonical SMILES (``bridged_fused_pin._outside_stereo_spelled``).
@@ -136,7 +136,7 @@ def test_a_tie_between_different_bridges_declines(monkeypatch):
 
 
 def test_a_general_bridge_prefix_is_recorded_as_not_a_pin():
-    # (:14097): a wider tier spells 'epithio', recorded as a part that is never a
+    #: a wider tier spells 'epithio', recorded as a part that is never a
     # PIN, so name_tiered labels any name carrying it below pin_verified; the default tier spells
     # the preselected 'sulfano' and records nothing
     from orthonym.metrics import provenance as pv
@@ -153,7 +153,7 @@ def test_a_general_bridge_prefix_is_recorded_as_not_a_pin():
 
 
 def test_the_prefix_speller_puts_a_letter_locant_after_its_number():
-    # (:3193): "4a... placed immediately after the corresponding numeric locant";
+    #: "4a ... placed immediately after the corresponding numeric locant";
     # polycyclics._partial_sat_substituent_prefix sorted every int before every letter locant
     from orthonym.rules.polycyclics import _partial_sat_substituent_prefix
     mol = Chem.MolFromSmiles("CC1CCC(C)C1")
@@ -161,7 +161,7 @@ def test_the_prefix_speller_puts_a_letter_locant_after_its_number():
 
 
 @pytest.mark.parametrize("smiles", [
-    "c1ccc(nc1)C1CC2CC1c1ccccc12",           # (a): the pyridine ring system is senior
+    "c1ccc(nc1)C1CC2CC1c1ccccc12",           # the pyridine ring system is senior
     "c1ccc2ncc(cc2c1)C1CC2CC1c1ccccc12",     # a heterocyclic ring system elsewhere
 ])
 def test_declined_when_another_ring_system_may_be_senior(smiles):

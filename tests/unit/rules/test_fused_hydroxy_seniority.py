@@ -1,5 +1,5 @@
 """A hydroxy on a fused heteroaromatic parent stays a PREFIX when a SENIOR group is
-present seniority guard for the ``-ol`` promotion).
+present (seniority guard for the ``-ol`` promotion).
 
 The sibling fix ``test_p41_fused_heteroaryl_ol_suffix.py`` promotes a hydroxy that is
 the SOLE principal characteristic group on a fused heteroaromatic parent to the
@@ -10,12 +10,12 @@ via the general substituent-namer). So the gate OVER-FIRED: it promoted hydroxy 
 ``-ol`` even when a group SENIOR to hydroxy was present, asserting the WRONG principal
 characteristic group::
 
-    NC(=O)c1ccc(O)c2ncccc12 -> 5-carbamoylquinolin-8-ol (WRONG principal group)
-                             => 8-hydroxyquinoline-5-carboxamide (PIN)
+    NC(=O)c1ccc(O)c2ncccc12  ->  5-carbamoylquinolin-8-ol   (WRONG principal group)
+                             =>  8-hydroxyquinoline-5-carboxamide  (PIN)
 
 RULE
 ----
- (the Blue Book "Table 4.1 General compound classes listed in
+(the Blue Book "Table 4.1 General compound classes listed in
 decreasing order of seniority") ranks, in DECREASING seniority:
 
     11 Amides (the Blue Book) -- carboxamide
@@ -62,7 +62,7 @@ class TestFusedHydroxySeniorityGuard:
     @pytest.mark.unit
     @pytest.mark.parametrize("smiles,expected", [
         # A2's wins -- hydroxy is the SOLE PCG, still promotes to the -ol suffix.
-        # Verbatim Blue Book PINs (:3942,:3250).
+        # Verbatim Blue Book PINs.
         ("Oc1cccc2cccnc12", "quinolin-8-ol"),
         ("Oc1ccc2cccc3c2c1C=CC3", "1H-phenalen-4-ol"),
     ])

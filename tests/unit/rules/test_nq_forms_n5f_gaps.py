@@ -1,9 +1,9 @@
 """Lane L2 proper fix: locants no isomer needs, in the lane's writers (roadmap N5f).
 
-* (b) (the Blue Book) "in monosubstituted homogeneous chains consisting of
-  only two identical atoms"; 'methoxyethane (PIN)' (:27745).
-* (:2953); 'vinyl (ethenyl)' (:24547); 'ethenylbenzene (PIN)' (:2002);
-  '2-chloroethen-1-yl (preferred prefix)' (:3003).
+* (the Blue Book) "in monosubstituted homogeneous chains consisting of
+  only two identical atoms"; 'methoxyethane (PIN)'.
+*; 'vinyl (ethenyl)'; 'ethenylbenzene (PIN)';
+  '2-chloroethen-1-yl (preferred prefix)'.
 """
 import pytest
 from rdkit import Chem

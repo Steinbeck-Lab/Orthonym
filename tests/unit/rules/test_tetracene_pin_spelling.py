@@ -1,4 +1,4 @@
-"""Tetracene is spelled 'tetracene', never 'naphthacene' "Polyacenes").
+"""Tetracene is spelled 'tetracene', never 'naphthacene' ("Polyacenes").
 
 the Blue Book: "tetracene (PIN) (formerly naphthacene) pentacene (PIN)". The fused-ring
 catalogue named the parent 'naphthacene', so every substituted tetracene shipped as pin_verified

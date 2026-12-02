@@ -6,10 +6,10 @@ on the nitrogen ('(2,6-dichlorophenyl)amino', 'methyl(phenyl)amino') call this m
 that the one rule has one home and a site cannot cite the general-nomenclature form as a
 preferred prefix.
 
- "Retained names" (the Blue Book): "The prefix name 'anilino' is retained as
+"Retained names" (the Blue Book): "The prefix name 'anilino' is retained as
 the preferred prefix for C6H5-NH– with full substitution allowed. The name 'phenylamino' may be
-used in general nomenclature." Its examples (:26153) '4-chloroanilino (preferred prefix)
-(4-chlorophenyl)amino'. (:26298), the nitrogen substituted as well: ':26308'
+used in general nomenclature." Its examples '4-chloroanilino (preferred prefix)
+(4-chlorophenyl)amino'., the nitrogen substituted as well: ':26308'
 '3-(N-methylanilino)phenol (PIN)' against '3-[methyl(phenyl)amino]phenol'.
 """
 from __future__ import annotations
@@ -26,9 +26,9 @@ def anilino_for_branches(mol, n_idx: int,
     group, the prefix name the caller gave it). One group: a benzene ring with its own
     decoration ('anilino', '2,6-dichloroanilino'). Two groups: one of them a benzene ring, the
     other any prefix ('N-methylanilino', 'N-phenylanilino'); the ring decoration and the
-    N-substituent are cited in one alphanumerical sequence ('4-chloro-N-methylanilino',
+    N-substituent are cited in one alphanumerical sequence ('4-chloro-N-methylanilino'
     "full substitution allowed"). A substituted benzene ring on the other group declines: the more
-    substituted ring is the aniline,:21604). ``None`` leaves the composition to the
+    substituted ring is the aniline. ``None`` leaves the composition to the
     caller, so a shape this does not decide is never changed.
     """
     from .ring_substituents import anilino_prefix_from_n_branch

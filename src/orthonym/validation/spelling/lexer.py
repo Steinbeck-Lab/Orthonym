@@ -1,17 +1,17 @@
 """Lexical reader of a substitutive name, for the spelling checks (no naming code, no OPSIN).
 
-*:func:`normalise` -- primes as ``'``, no superscript digits, no markdown marks.
-*:func:`enclosures` -- every pair of enclosing marks, as a tree, each classified as a
+* :func:`normalise` -- primes as ``'``, no superscript digits, no markdown marks.
+* :func:`enclosures` -- every pair of enclosing marks, as a tree, each classified as a
   *counted* mark (a substituent enclosure, a stereodescriptor set, a compound locant, an
   isotope descriptor) or an *integral* one (fusion, von Baeyer, spiro and ring-assembly
   descriptors, added indicated hydrogen), the distinction of -.4
-  (the Blue Book-:7506).
-*:func:`units` -- the words of the name and the content of every substituent enclosure,
+  (the Blue Book).
+* :func:`units` -- the words of the name and the content of every substituent enclosure,
   each read as a token stream with its child enclosures collapsed to placeholders.
-*:func:`letters` -- the nonitalic Roman letters of a prefix for alphanumerical order
-  ,:3442).
+* :func:`letters` -- the nonitalic Roman letters of a prefix for alphanumerical order
+  .
 
-A reader that cannot make sense of a string never guesses::class:`UnbalancedMarksError` is raised
+A reader that cannot make sense of a string never guesses: :class:`UnbalancedMarksError` is raised
 for marks that do not pair, and the checks treat any other unknown shape as an abstention.
 """
 from __future__ import annotations
@@ -42,16 +42,16 @@ _ADDED_IH = re.compile(r"^\d+[a-z]?'*H(?:,\d+[a-z]?'*H)*$")
 #: the locant an added indicated hydrogen follows ('2(1H)', '4a(2H)', "4'(2H)"); a '(2H)' that follows a name
 #: part ('trichloro(2H)methane', 'ethan(2H)ol') is a hydrogen nuclide of an isotope descriptor
 _LOCANT_END = re.compile(r"\d[a-z]?'*$")
-#: an isotope descriptor, the Blue Book; '(N-2H1)acetamide (PIN)':43828): nuclides with their
+#: an isotope descriptor (the Blue Book; '(N-2H1)acetamide (PIN)'): nuclides with their
 #: count, after locants that may be numerals or element locants ('(13C)', '(2-2H1)', '(N-2H1)', '(N,N-2H2)',
 #: '(O-18O)'). Nuclides cited at different positions are groups of their own, each with its locants, in one
-#: descriptor,:43834; '(2,4-2H2,15N)pyridine (PIN)':44194, '(O-2H,18O)acetic acid (PIN)':43808,
-#: '(18O-2H,18O)acetic acid (PIN)':43810, '(1-13C,2,2-2H2)'): ``_ISOTOPE_GROUP`` repeated
+#: descriptor ('(2,4-2H2,15N)pyridine (PIN)', '(O-2H,18O)acetic acid (PIN)',
+#: '(18O-2H,18O)acetic acid (PIN)', '(1-13C,2,2-2H2)'): ``_ISOTOPE_GROUP`` repeated
 _ISOTOPE_LOCANT = r"(?:\d+[a-z]?'*|\d+[A-Z][a-z]?|[A-Z][a-z]?\d*'*)"
 _ISOTOPE_GROUP = (r"(?:" + _ISOTOPE_LOCANT + r"(?:\s*,\s*" + _ISOTOPE_LOCANT + r")*\s*-\s*)?"
                   r"(?:\d+\s*(?:H|C|N|O|S|P|F|Cl|Br|I|Se|B)\s*\d*\s*,?\s*)+")
 _ISOTOPE = re.compile(r"^\s*(?:" + _ISOTOPE_GROUP + r")+$")
-#: a junction locant of a ring assembly: primed ("2'", "4'a") or composite: '2^4', ring then superscript)
+#: a junction locant of a ring assembly: primed ("2'", "4'a") or composite ('2^4', ring then superscript)
 _ASSEMBLY_LOCANT = r"\d+(?:\^\d+[a-z]?)?'*[a-z]?"
 _ASSEMBLY = re.compile(r"^" + _ASSEMBLY_LOCANT + r"," + _ASSEMBLY_LOCANT + r"(?:[:,]" + _ASSEMBLY_LOCANT + r")*-"
                        r"(?:bi(?!s)|ter|quater|quinque|sexi|septi|octi|novi|deci)")
@@ -65,16 +65,16 @@ class Encl:
     end: int            # index of the closing mark
     content: str
     kind: str = ''      # subst | stereo | added_ih | compound_locant | fusion | vonbaeyer | spiro
-    # | assembly | assembly_paren | annulene | component_loc | isotope
-    # | isotope_br | ratio | other_int
+    #                     | assembly | assembly_paren | annulene | component_loc | isotope
+    #                     | isotope_br | ratio | other_int
     children: list = field(default_factory=list)
     parent: object = None
 
     @property
     def counted(self) -> bool:
-        """/.2 (the Blue Book,:7469): the parentheses of added indicated
+        """(the Blue Book): the parentheses of added indicated
         hydrogen and the brackets of fusion, spiro, ring-assembly and von Baeyer descriptors are
-        ignored in the nesting order; /.4 (:7478,:7501): those of compound locants,
+        ignored in the nesting order;: those of compound locants,
         stereodescriptors and isotope descriptors are taken into consideration."""
         return self.kind in ('subst', 'stereo', 'compound_locant', 'isotope')
 
@@ -289,10 +289,10 @@ def units(name: str):
 
 
 def letters(text: str) -> str:
-    """The nonitalic Roman letters of a prefix name for alphanumerical order,:3442):
+    """The nonitalic Roman letters of a prefix name for alphanumerical order:
     locants, italic prefixes, stereodescriptors, indicated hydrogen, isotope descriptors and
     the integral descriptors removed; the letters of enclosed substituent names are kept
-    ,:3477: 'the first letter of its complete name')."""
+    (: 'the first letter of its complete name')."""
     t = normalise(text)
     try:
         encs = enclosures(t)

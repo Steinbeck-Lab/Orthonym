@@ -208,8 +208,8 @@ def test_molecule_components_covers_every_heavy_atom_exactly_once():
 def test_molecule_components_excludes_explicit_isotopic_hydrogens():
     """RDKit keeps isotopic H as explicit graph atoms, unlike implicit H.
 
-    For DMSO-d6-style input GetNumHeavyAtoms and GetAtoms disagree, so a
-    partition over GetAtoms breaks the documented "heavy atoms" contract.
+    For DMSO-d6-style input GetNumHeavyAtoms() and GetAtoms() disagree, so a
+    partition over GetAtoms() breaks the documented "heavy atoms" contract.
     Isotopes are a real, tracked category here, not a hypothetical.
     """
     mol = Chem.MolFromSmiles("[2H]C([2H])([2H])C([2H])([2H])O")
@@ -331,8 +331,8 @@ def test_aggregate_projection_uses_mean_of_powers_not_power_of_mean():
 def test_aggregate_reports_context_loss_separately_from_component_loss():
     """Two distinct loss terms, mapping to different build phases.
 
-    component loss (p < 1) -> ring/fragment naming gaps
-    context loss -> components that name STANDALONE but fail in
+    component loss (p < 1)  -> ring/fragment naming gaps
+    context loss            -> components that name STANDALONE but fail in
                                context (the assembly gap)
     Conflating them hides which phase is responsible for a flat number.
     """
@@ -665,7 +665,7 @@ def test_terminal_attribution_does_not_credit_the_exploratory_producer_codes():
     # the four keep `touched` (hazard 3: the union must survive)
     assert innocent <= set(by_site)
     assert all(by_site[s]["touched"] == 1 for s in innocent)
-    #... and lose every scrap of first/ONLY credit
+    # ... and lose every scrap of first/ONLY credit
     assert all(by_site[s]["first"] == 0 for s in innocent)
     assert all(by_site[s]["only"] == 0 for s in innocent)
 

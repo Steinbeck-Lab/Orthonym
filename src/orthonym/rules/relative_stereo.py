@@ -5,11 +5,11 @@ general name with ``cis`` or ``trans`` in front:
 
     (1r,4r)-cyclohexane-1,4-diol (PIN) trans-cyclohexane-1,4-diol (the Blue Book)
     bis[(1r,4r)-4-methylcyclohexyl]phosphane (PIN)
-                                         bis(trans-4-methylcyclohexyl)phosphane (:48117)
+                                         bis(trans-4-methylcyclohexyl)phosphane
 
- "Achiral cyclic compounds" (``:48103``) gives the lowercase descriptors the PIN
-status; ``### Relative configuration: the stereodescriptors 'cis' and 'trans'``
-(``:48155``) gives the general name: "When one ligand and one hydrogen atom are attached at each
+"Achiral cyclic compounds" gives the lowercase descriptors the PIN
+status``### Relative configuration: the stereodescriptors 'cis' and 'trans'``
+gives the general name: "When one ligand and one hydrogen atom are attached at each
 of two positions of a monocycle, the steric relation (the relative configuration) of the two
 ligands is expressed as 'cis' or 'trans', followed by a hyphen and placed before the name of the
 compound. No locants are required before the stereodescriptors."
@@ -22,7 +22,7 @@ its multiplicity and the stereo units the reading binds to it), never from a loc
 caller audits every candidate: the completeness predicates below, then the full-key round trip.
 
 ``note_withdrawn_name``/``withdrawn_names`` are the slot that hands the withdrawn names from the
-validity gate to the offer builder,:func:`append_relative_stereo_offer`
+validity gate to the offer builder, :func:`append_relative_stereo_offer`
 (``Orthonym._maybe_append_relative_stereo_offer`` calls it).
 """
 import itertools
@@ -79,7 +79,7 @@ def holds_pseudoasymmetric_block(name: str) -> bool:
 
 # --- skeletal replacement chains -----------------------------------------------------------------
 
-#: The skeletal replacement ('a') prefixes of (``oxa``, ``aza``,...).
+#: The skeletal replacement ('a') prefixes of (``oxa````aza``, ...).
 _A_PREFIXES = ("oxa", "thia", "selena", "tellura", "aza", "phospha", "arsa", "stiba", "bisma",
                "sila", "germa", "stanna", "plumba", "bora")
 
@@ -120,7 +120,7 @@ def names_a_replacement_chain(name: str) -> bool:
 # --- the slot ------------------------------------------------------------------------------
 
 def clear_withdrawn_names() -> None:
-    """Empty the slot. Called at the start and at the end of every outermost ``name`` so that
+    """Empty the slot. Called at the start and at the end of every outermost ``name()`` so that
     a naming reads only the names its own run withdrew."""
     _slot.input = None
     _slot.names = []
@@ -129,7 +129,7 @@ def clear_withdrawn_names() -> None:
 def note_withdrawn_name(name: str, smiles: str, caller_input: Optional[str]) -> None:
     """Record that the validity gate withdrew ``name`` for ``smiles`` at the best-effort tier.
 
-    Only a WHOLE-MOLECULE call is recorded: ``smiles`` is the string the outermost ``name``
+    Only a WHOLE-MOLECULE call is recorded: ``smiles`` is the string the outermost ``name()``
     was given (``caller_input``). The cascade also gates the names of fragments of the
     molecule, and the names of other molecules a producer probes; their strings differ and
     they are ignored. Only a name with a lowercase ``r``/``s`` block is kept (the name no
@@ -162,7 +162,7 @@ def withdrawn_names(smiles: str) -> Tuple[str, ...]:
 
 def _pair_ring(mol, ring_info, record):
     """``(a, b, ring_atoms)`` when the descriptor block of ``record`` names the two positions
-    of one monocycle that expresses with ``cis``/``trans``; ``None`` otherwise.
+    of one monocycle that expresses with ``cis``/``trans````None`` otherwise.
 
     "One ligand and one hydrogen atom are attached at each of two positions of a monocycle"
     (the Blue Book): the block binds exactly two stereocentres; they lie in one
@@ -170,7 +170,7 @@ def _pair_ring(mol, ring_info, record):
     (the only rings in which two positions can both be pseudoasymmetric); each of the two
     carries one hydrogen; and they are the only stereocentres of that ring (a third would
     make the word under-specified). The block is cited once (``multiplicity`` 1): a block
-    under a multiplier (``bis[(1r,4r)-...]``, ``:48117``) is not converted."""
+    under a multiplier (``bis[(1r,4r)-...]``) is not converted."""
     if record.multiplicity != 1 or len(record.units) != 2:
         return None
     if any(kind != "a" for kind, _idx in record.units):
@@ -200,9 +200,9 @@ def _pair_ring(mol, ring_info, record):
 
 def convert_pair_blocks(name: str, mol, records: Sequence) -> List[str]:
     """The ``cis``/``trans`` names of ``name``, a name with lowercase ``r``/``s`` descriptor
-    blocks, for the input ``mol``; ```` when the blocks cannot all be converted.
+    blocks, for the input ``mol``; ``[]`` when the blocks cannot all be converted.
 
-    ``records`` are the:class:`validation.stereo_descriptors.StereoBlockUnits` of ``name`` (``text``, ``span``,
+    ``records`` are the :class:`validation.stereo_descriptors.StereoBlockUnits` of ``name`` (``text``, ``span``,
     ``multiplicity``, ``units``), the output of the descriptor check that accepted ``name``
     for this input. Every block with a lowercase code must be a ring pair
     (:func:`_pair_ring`) that is complete for a relative word
@@ -213,7 +213,7 @@ def convert_pair_blocks(name: str, mol, records: Sequence) -> List[str]:
     or ``trans-``, in both senses, rightmost first so that the spans of the blocks to its
     left still hold; the enclosing marks of the groups that held a block, and of
     every group around them, are re-derived after each replacement (the stereo parentheses
-    count toward the nesting order,, the Blue Book, and the word has none:
+    count toward the nesting order, the Blue Book, and the word has none:
     ``[(1r,4r)-4-methylcyclohexyl]acetic acid`` becomes ``(trans-4-methylcyclohexyl)acetic
     acid``, not ``[trans-4-methylcyclohexyl]acetic acid``).
 
@@ -270,18 +270,18 @@ def append_relative_stereo_offer(offers: list, mol, smiles: str, primary_name: s
                                  primary_is_failure: bool, *,
                                  rt_ok: Callable[[str, Optional[str]], bool],
                                  self01_lookup: Callable) -> None:
-    """: append the ``cis``/``trans`` name of a ring pair to ``offers`` as an ``Offer``
+    """append the ``cis``/``trans`` name of a ring pair to ``offers`` as an ``Offer``
     above the systematic floor, IF the primary winner does not already full-RT-pass.
 
     The best-effort tier ships only a name that OPSIN reads, and OPSIN 2.9.0 reads no
     lowercase ``r``/``s`` (BE-STRICT, ``_final_opsin_validity_gate``), so the name of a ring pair
-    that cites them -- ``(1r,4r)-cyclohexane-1,4-diol``, the Blue Book
+    that cites them -- ``(1r,4r)-cyclohexane-1,4-diol``, the Blue Book (
     "Achiral cyclic compounds") -- is withdrawn there and the molecule is left with the floor's
     ``trans-1,4-dihydroxycyclohexane``. The Blue Book gives the same pair a general name,
-    ``trans-cyclohexane-1,4-diol`` "Relative configuration: the stereodescriptors
-    'cis' and 'trans'", ``:48155``).
+    ``trans-cyclohexane-1,4-diol`` ("Relative configuration: the stereodescriptors
+    'cis' and 'trans'").
 
-    The names the gate withdrew for this whole molecule are in:func:`withdrawn_names`, in the
+    The names the gate withdrew for this whole molecule are in :func:`withdrawn_names`, in the
     order they were withdrawn; the cascade builds them (the strict path is one source of them,
     not the only one). A withdrawn name is ELIGIBLE when
 
@@ -291,7 +291,7 @@ def append_relative_stereo_offer(offers: list, mol, smiles: str, primary_name: s
       default tier's stereo-layer carve-out applies) accepts it for this input: every lowercase
       block is one it located, at the front of the name or of a prefix, never in the middle of
       the name, and its r/s descriptors are proven right;
-    *:func:`convert_pair_blocks` converts every lowercase block (a ring pair that both
+    * :func:`convert_pair_blocks` converts every lowercase block (a ring pair that both
       completeness predicates make complete for a relative word) and re-derives the enclosing
       marks; and
     * OPSIN reads a converted name back to the input's full InChIKey (``rt_ok``, which has no

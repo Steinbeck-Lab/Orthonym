@@ -1,6 +1,6 @@
-""" locant ordering + name comparison (Wave-2 P0c Tasks 1-2-4).
+"""locant ordering + name comparison (Wave-2 P0c Tasks 1-2-4).
 
-BB (the Blue Book-3195): primes immediately after unprimed;
+BB (the Blue Book): primes immediately after unprimed;
 number+letter after the bare number; superscripts after letters; italic
 Roman letters < Greek letters < numerals.
 """
@@ -21,9 +21,9 @@ class TestLocantSortKeyP1435:
         ("3", "3a"),        # letter-suffixed after bare number
         ("8a", "8b"),
         ("4'", "4a"),       # prime beats letter suffix
-        ("4a", "4'a"),      # 4a before 4'a (the Blue Book'a, not 4a')
+        ("4a", "4'a"),      # 4a before 4'a (BB: 4'a, not 4a')
         ("1^2", "1^3"),     # superscripts compare numerically
-        ("1^4", "2'"),      # base number decides first (the Blue Book^4 < 2')
+        ("1^4", "2'"),      # base number decides first (BB: 1^4 < 2')
         ("3a", "3a^1"),     # superscript after letters
         ("N", "alpha"),     # italic Roman < Greek
         ("α", "1"),     # Greek < numerals
@@ -118,7 +118,7 @@ class TestLambdaLocantsP4532:
         assert parse_lambda_locant("4a") is None
 
     def test_bb_p4532_example(self):
-        # the Blue Book: '1λ5'... is lower than '2λ5' — the 1λ5 candidate wins.
+        # the Blue Book: '1λ5' ... is lower than '2λ5' — the 1λ5 candidate wins.
         assert compare_lambda_locant_sets(["1λ5"], ["2λ5"]) == -1
         assert compare_lambda_locant_sets(["2λ5"], ["1λ5"]) == 1
 

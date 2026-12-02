@@ -86,9 +86,9 @@ def test_tier4_substituted_numbering(smiles, expected):
 # dibenzo[c,g]phenanthrene, which is its PREFERRED IUPAC NAME. "Pentahelicene"/
 # "[5]helicene" is NOT a retained name: "Polyhelicenes" begins the
 # helicene series at SIX rings ("The series begins with six rings and not five
-# rings...", the Blue Book), so a five-ring helix has no helicene
+# rings ...", the Blue Book), so a five-ring helix has no helicene
 # name and degrades to the fusion PIN. dibenzo[c,g]phenanthrene is marked (PIN)
-# verbatim at the Blue Book [ (c) — phenanthrene base, two benzo
+# verbatim at the Blue Book [— phenanthrene base, two benzo
 # first-order attached components preferred to one naphtho]. The engine now
 # BUILDS this correctly (earlier it over-matched a 4-ring benzo[c]phenanthrene
 # core and had to fail closed); OPSIN round-trips the emitted name to the input
@@ -100,7 +100,7 @@ def test_tier4_substituted_numbering(smiles, expected):
 @pytest.mark.unit
 def test_pentahelicene_names_as_fusion_pin(opsin_gate):
     # PIN = dibenzo[c,g]phenanthrene (round-trip verified, 0-wrong); [5]helicene
-    # has no retained helicene name (series starts at 6 rings,.
+    # has no retained helicene name (series starts at 6 rings).
     assert name_compound("c1ccc2c(c1)ccc1ccc3ccc4ccccc4c3c12") == \
         "dibenzo[c,g]phenanthrene"
 
@@ -119,7 +119,7 @@ def test_pentahelicene_names_as_fusion_pin(opsin_gate):
         ("c1ccc2cc3cc4cc5ccccc5cc4cc3cc2c1", "pentacene"),
         ("C1=CC=C2C=CC3=CC=CC4=CC=C1C2=C34", "pyrene"),
         ("c1ccc2cocc2c1", "2-benzofuran"),
-        #: 1-benzofuran is the PIN, the Blue Book)
+        #: 1-benzofuran is the PIN (the Blue Book)
         ("c1ccc2occc2c1", "1-benzofuran"),
         ("c1ccc2[nH]ccc2c1", "1H-indole"),
         ("c1ccc2ncccc2c1", "quinoline"),

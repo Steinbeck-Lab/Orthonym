@@ -1,6 +1,6 @@
 """Two ring carbonyl systems with one skeleton: the one with more multiple bonds is senior.
 
- (the Blue Book): "The senior ring, ring system or principal chain has the greater number of
+(the Blue Book): "The senior ring, ring system or principal chain has the greater number of
 multiple bonds; for the purpose of this criterion, mancude rings or ring systems are considered as consisting of
 noncumulative double bonds". cannot tell a 4H-1-benzopyran-4-one from a 2,3-dihydro-4H-1-benzopyran-4-one
 (one skeleton), so a name built on the flavanone beside a flavone is not the PIN

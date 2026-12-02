@@ -103,7 +103,7 @@ def test_witness_wrong_molecule_no_longer_ships():
     assert out != WITNESS_BAD_NAME, "the wrong-molecule name still ships"
     # The witness used to end as the honest fallback 'unknown organic compound': the carbamate handler built the right name,
     # 'methyl {2-[(1R,2S,5S)-6,6-dibromobicyclo[3.1.0]hexan-2-yl]ethyl}carbamate', and a front-of-name block '(1S,4S,5R)-'
-    # (numbered in a skeleton a carbamate has not, was put before it, which the gate then rightly suppressed. The
+    # (numbered in a skeleton a carbamate has not) was put before it, which the gate then rightly suppressed. The
     # handler now declares the carbamate a parent with no numbered skeleton (``parent_scope='retained_no_locants'``, as the
     # urea handler does), so the name ships as built. What this test pins is that nothing wrong ships: the name is the
     # one string below and OPSIN reads it back to the input with every stereocentre (checked independently of the engine).
@@ -119,7 +119,7 @@ def test_witness_wrong_molecule_no_longer_ships():
 # ---------------------------------------------------------------------------
 @pytest.mark.unit
 def test_protected_pin_still_ships_end_to_end(monkeypatch):
-    """ gold row /. With the gate ENABLED, ``_SC_MODE = "on"``
+    """ gold row (/). With the gate ENABLED``_SC_MODE = "on"``
     and a REALISTIC stripped-parse stub, the verbatim Blue Book PIN must still
     ship with its stereo descriptors intact. This is the assertion
     test_bbr_gate_stereo.py cannot make (it pins ``_SC_MODE = "off"``)."""
@@ -160,10 +160,10 @@ def test_carveout_suppresses_when_constitution_differs(monkeypatch):
 
 # ---------------------------------------------------------------------------
 # 4. `inconclusive` fails CLOSED (claims conformance R19, 2026-09-27; it used to
-# fail OPEN). A comparison that could not be made verified nothing, and the
-# constitution is the one thing this carve-out must prove , so the name
-# ships only after a full-key round trip passes -- here none can: OPSIN rejects
-# the full stereo name.
+#    fail OPEN). A comparison that could not be made verified nothing, and the
+# constitution is the one thing this carve-out must prove, so the name
+#    ships only after a full-key round trip passes -- here none can: OPSIN rejects
+#    the full stereo name.
 # ---------------------------------------------------------------------------
 @pytest.mark.unit
 @pytest.mark.parametrize("input_smiles,opsin_smiles,why", [
@@ -190,14 +190,14 @@ def test_carveout_ships_when_input_smiles_missing(monkeypatch):
 
 # ---------------------------------------------------------------------------
 # 5. `unavailable` (jar PRESENT, OPSIN timed out) fails CLOSED -- TRIAGE g7 C01
-# (2026-09-27); it used to fail OPEN . No JAR at all  still
-# fails open: test_no_jar_still_fails_open below.
+# (2026-09-27); it used to fail OPEN. No JAR at all still
+#    fails open: test_no_jar_still_fails_open below.
 # ---------------------------------------------------------------------------
 @pytest.mark.unit
 def test_transient_unavailable_fails_closed(monkeypatch):
     """A stereo name whose OPSIN probes all TIMED OUT (after the oracle's retry
     ladder) has had nothing verified -- not its constitution, which is the one
-    thing the carve-out must check  -- so it is suppressed, even though
+    thing the carve-out must check -- so it is suppressed, even though
     this name is the verbatim BB PIN: the gate cannot know that without OPSIN,
     and 0-wrong is absolute. The ladder (OpsinOracle._one_shot) is what keeps a
     slow OPSIN from costing this name; failing open shipped wrong molecules."""
@@ -213,7 +213,7 @@ def test_transient_unavailable_fails_closed(monkeypatch):
 
 @pytest.mark.unit
 def test_no_jar_still_fails_open(monkeypatch):
-    """JAR absent -> the gate is a no-op for a stereo name too .
+    """JAR absent -> the gate is a no-op for a stereo name too.
 
     The oracle underneath is stubbed HOSTILE (everything rejected, no SMILES) so
     the JAR guard is the ONLY thing that can save the name. Without this the test
@@ -232,8 +232,8 @@ def test_no_jar_still_fails_open(monkeypatch):
 
 # ---------------------------------------------------------------------------
 # 6. The D5 decision: OPSIN PARSED the stripped name but emitted SMILES RDKit
-# cannot canonicalise -> UNVERIFIABLE -> suppressed, matching the precedent
-# the same function already set for the non-stereo path (namer.py:650-661).
+#    cannot canonicalise -> UNVERIFIABLE -> suppressed, matching the precedent
+#    the same function already set for the non-stereo path (namer.py:650-661).
 # ---------------------------------------------------------------------------
 @pytest.mark.unit
 def test_d5_parsed_but_uncanonicalisable_is_suppressed(monkeypatch):
@@ -259,8 +259,8 @@ def test_d5_parsed_but_uncanonicalisable_is_suppressed(monkeypatch):
 # ---------------------------------------------------------------------------
 # 7. Tripwire: the carve-out must still be REACHED, i.e. the fix must not have
 # quietly become "suppress every OPSIN-rejected stereo name". If is
-# OFF (the historical mode, and what test_bbr_gate_stereo.py pins) the
-# carve-out must remain a pure pass-through.
+#    OFF (the historical mode, and what test_bbr_gate_stereo.py pins) the
+#    carve-out must remain a pure pass-through.
 # ---------------------------------------------------------------------------
 @pytest.mark.unit
 def test_carveout_is_passthrough_when_self01_off(monkeypatch):
@@ -289,17 +289,17 @@ def test_constitutional_defect_without_stereo_still_suppressed(monkeypatch):
 
 # ---------------------------------------------------------------------------
 # 8. -FOLLOWUP: the STRIPPED probe is three-valued too. `unavailable`
-# means OPSIN could not be consulted -- no evidence against the name, and
-# none for its constitution either. Since TRIAGE g7 C01 (2026-09-27) it fails
-# CLOSED exactly as the primary probe does (it used to fail OPEN and ship the
-# name with nothing checked), with its own counter and abstention detail so
-# telemetry can tell it from a definitive rejection.
+#    means OPSIN could not be consulted -- no evidence against the name, and
+#    none for its constitution either. Since TRIAGE g7 C01 (2026-09-27) it fails
+#    CLOSED exactly as the primary probe does (it used to fail OPEN and ship the
+#    name with nothing checked), with its own counter and abstention detail so
+#    telemetry can tell it from a definitive rejection.
 #
-# WHY `test_transient_unavailable_fails_closed` DOES NOT COVER THIS: it stubs
-# `_validity_gate_status` to "unavailable" for EVERY name, so the PRIMARY
-# probe returns first and the stripped probe is never reached. The stub below
-# is asymmetric on purpose -- the primary name is DEFINITIVELY rejected (as
-# real OPSIN rejects these stereo forms) and only the STRIPPED probe hiccups.
+#    WHY `test_transient_unavailable_fails_closed` DOES NOT COVER THIS: it stubs
+#    `_validity_gate_status` to "unavailable" for EVERY name, so the PRIMARY
+#    probe returns first and the stripped probe is never reached. The stub below
+#    is asymmetric on purpose -- the primary name is DEFINITIVELY rejected (as
+#    real OPSIN rejects these stereo forms) and only the STRIPPED probe hiccups.
 # ---------------------------------------------------------------------------
 def _stub_opsin_3valued(monkeypatch, status_map, smiles_map=None):
     """Enable the gate with ON and a HOSTILE THREE-VALUED OPSIN stub.

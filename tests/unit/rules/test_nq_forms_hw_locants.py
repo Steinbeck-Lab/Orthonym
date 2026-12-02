@@ -1,9 +1,9 @@
 """Lane L2 proper fix: in the Hantzsch-Widman builder, from the heteroatom
 set -- no rewrite of a built name.
 
- (the Blue Book) "All locants are omitted for parent Hantzsch-Widman
+(the Blue Book) "All locants are omitted for parent Hantzsch-Widman
 names if there is only one heteroatom or if there is no ambiguity if locants are
-omitted"; '1H-tetrazole (PIN) (not 1H-1,2,3,4-tetrazole)' (:2989).
+omitted"; '1H-tetrazole (PIN) (not 1H-1,2,3,4-tetrazole)'.
 """
 import pytest
 

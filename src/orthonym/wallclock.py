@@ -5,7 +5,7 @@ The engine bounds its own work with deterministic operation budgets
 in the naming path arms an alarm. The callers add a per-molecule wall-clock limit on
 top, so that one slow molecule costs one row and not the run: the measurement tools
 (``eval/harness.py``, ``scripts/pin_conformance_eval.py``, the naming-scale shard
-workers,...) and the command line's ``--time-limit`` (``orthonym.cli_time_limit``).
+workers, ...) and the command line's ``--time-limit`` (``orthonym.cli_time_limit``).
 
 That limit must be a ``BaseException``. The naming path holds hundreds of
 ``except Exception`` handlers. An ``Exception`` raised from a ``SIGALRM`` handler is
@@ -14,7 +14,7 @@ from a half-finished choice: ``VonBaeyerAnalyzer._choose_lowest_locant_numbering
 keeps its incumbent numbering when its candidate search is cut off, and a molecule
 that abstains in every unloaded run was named in a loaded one. The outcome of a slow
 molecule then depends on the load of the machine, and the tool's TIMEOUT row is never
-written.:class:`WallClockTimeout` passes every ``except Exception`` on its way out
+written. :class:`WallClockTimeout` passes every ``except Exception`` on its way out
 (like ``PerfBudgetExceeded``; the package has no bare ``except:`` and no
 ``except BaseException``), and the tool catches it by name.
 
@@ -26,8 +26,8 @@ Use::
         with wall_clock_limit(30):
             res = namer.name_tiered(smiles)
     except WallClockTimeout:
-        leaked = clear_leaked_naming_state # empty: the limit put the state back
-        row = {"tier": "TIMEOUT",...}
+        leaked = clear_leaked_naming_state()   # empty: the limit put the state back
+        row = {"tier": "TIMEOUT", ...}
 
 Put the ``with`` inside the ``try``: the alarm is then disarmed before the
 ``except`` branch runs, so it can never fire inside the tool's own bookkeeping.
@@ -61,7 +61,7 @@ __all__ = [
 #: the removal callback of a ``WeakKeyDictionary``: the naming then runs on until
 #: the next alarm or its own end (one timeout of 176 in an earlier run was 1.006 s
 #: past a limit of 0.25 s, which is this interval). A caller that cannot afford that
-#: second sets ``refire`` of:class:`wall_clock_limit`.
+#: second sets ``refire`` of :class:`wall_clock_limit`.
 REFIRE_INTERVAL_S = 1.0
 
 
@@ -73,7 +73,7 @@ class WallClockTimeout(BaseException):
     half-finished choice. The tool that armed the limit catches it by name.
 
     ``restored`` names the process-global naming state the interrupted call had
-    changed and the limit put back (see:class:`wall_clock_limit`)."""
+    changed and the limit put back (see :class:`wall_clock_limit`)."""
 
     def __init__(self, seconds: Optional[float] = None):
         self.seconds = seconds
@@ -91,7 +91,7 @@ def can_limit() -> bool:
 
 
 class wall_clock_limit:  # noqa: N801 - used as a function-style context manager
-    """``with wall_clock_limit(seconds):`` raises:class:`WallClockTimeout` in the
+    """``with wall_clock_limit(seconds):`` raises :class:`WallClockTimeout` in the
     body once ``seconds`` of wall-clock time have passed.
 
     * Arms ``ITIMER_REAL`` with a ``SIGALRM`` handler that raises the timeout, and
@@ -107,7 +107,7 @@ class wall_clock_limit:  # noqa: N801 - used as a function-style context manager
       interrupted call changed are put back to their values at entry (the timeout's
       ``restored`` lists them). The engine resets this state in ``finally`` blocks,
       but an alarm that lands inside such a block, or between a ``set`` and the
-      ``try`` that guards it, skips the reset (seen: an alarm in ``name``'s
+      ``try`` that guards it, skips the reset (seen: an alarm in ``name()``'s
       ``finally`` left ``session_depth`` at 1), and every later naming in the
       process would run with it. State of a module first imported during the call
       is left as it is.
@@ -200,7 +200,7 @@ _REGISTRY: Dict[str, object] = {"n_modules": -1, "vars": (), "locals": ()}
 
 def _naming_state_objects():
     """The ContextVars and ``threading.local`` objects at module level in the loaded
-    orthonym modules, as ``((qualified name, object),...)`` pairs; rebuilt when the
+    orthonym modules, as ``((qualified name, object), ...)`` pairs; rebuilt when the
     set of loaded modules has grown."""
     n_modules = len(sys.modules)
     if n_modules != _REGISTRY["n_modules"]:
@@ -281,11 +281,11 @@ def _restore_naming_state(snapshot) -> List[str]:
 # ---------------------------------------------------------------------------
 # The known naming state: what a tool checks after a timeout
 # ---------------------------------------------------------------------------
-# ``Orthonym.name`` publishes four tier ContextVars and the request tier for the
+# ``Orthonym.name()`` publishes four tier ContextVars and the request tier for the
 # length of a top-level call, and the fragment recursion keeps thread-local depth
 # counters and a visited set. The tools and the test suite's isolation guard
 # (``tests/conftest.py``, ``_naming_state_isolation``) also check the rest of the
-# scaffolding ``name`` sets up and tears down (the memo scope, the armed budgets, the lone-pair input scope, the
+# scaffolding ``name()`` sets up and tears down (the memo scope, the armed budgets, the lone-pair input scope, the
 # caller's input) and the re-entry guards of the producers. Each value below is the
 # one it has outside a naming call.
 NAMING_TIER_CTX = ("general_fallback_ctx", "best_effort_ctx",
@@ -358,7 +358,7 @@ def leaked_naming_state() -> Dict[str, object]:
 
 
 def reset_naming_state() -> None:
-    """Put the state:func:`leaked_naming_state` reads back to its value outside a
+    """Put the state :func:`leaked_naming_state` reads back to its value outside a
     naming call."""
     pv = sys.modules.get("orthonym.metrics.provenance")
     if pv is not None:
@@ -390,8 +390,8 @@ def reset_naming_state() -> None:
 
 
 def clear_leaked_naming_state() -> Dict[str, object]:
-    """After a:class:`WallClockTimeout`: return the known naming state still left
-    behind (empty when clean, which it is once:class:`wall_clock_limit` has put the
+    """After a :class:`WallClockTimeout`: return the known naming state still left
+    behind (empty when clean, which it is once :class:`wall_clock_limit` has put the
     state back) and reset it, so the next molecule in this process is named as in a
     fresh one. A tool records a non-empty result on its TIMEOUT row."""
     leaked = leaked_naming_state()

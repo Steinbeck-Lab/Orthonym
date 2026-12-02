@@ -2,7 +2,7 @@
 
 Covers: per-rule split (ester → oxo + R-oxy, thioester → oxo + R-sulfanyl),
 the deny-path (functional-class FGs stay dropped —), the FAIL-CLOSED
-per-split RT reject , and the Stage-A flag-OFF no-op .
+per-split RT reject, and the Stage-A flag-OFF no-op.
 
 Mirrors tests/unit/assembly/test_retained_substitution.py (class-per-concern,
 real-perception inputs — never hand-encoded atom tuples that drift).
@@ -136,7 +136,7 @@ class TestDecomposeChainMembershipGuard:
 @pytest.mark.unit
 class TestDefaultOracle:
     """W2F-P2 Task 2: lazy module-level OpsinOracle for the narrow default-ON
-    split branch (Task 3). Jar-missing -> rt_safe False -> fail-closed ."""
+    split branch (Task 3). Jar-missing -> rt_safe False -> fail-closed."""
 
     def test_singleton_identity(self):
         from orthonym.assembly.group_splitting import _get_default_oracle

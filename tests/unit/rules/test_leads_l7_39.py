@@ -6,23 +6,23 @@ marks of a name from its nesting TREE, independently of the engine (naming_utils
 is not used), and checks the two names, the Blue Book's own examples, and that the checker
 rejects a wrong mark.
 
- 'Multiple types of enclosing marks' (the Blue Book),:7446: the nesting order
-is {[({})]}, i.e. level 1 '(', 2 '[', 3 '{', 4 '(' and so on. (:7478): the
-parentheses of stereodescriptors count. (:7509): "When the nesting order given in
- results in consecutive enclosing marks of the same level, the next level of enclosing
+'Multiple types of enclosing marks' (the Blue Book),: the nesting order
+is {[({[( )]})]}, i.e. level 1 '(', 2 '[', 3 '{', 4 '(' and so on. (): the
+parentheses of stereodescriptors count.: "When the nesting order given in
+results in consecutive enclosing marks of the same level, the next level of enclosing
 mark is used." Siblings keep their own level: '4-(6-{2-[(3-methylphenyl)methylidene]hydrazin-
-1-yl}-2-[2-(pyridin-2-yl)ethoxy]pyrimidin-4-yl)morpholine (PIN)' (:19441; 'General
-methodology':19420) has '{' (level 3) and '[' (level 2) side by side in a level-4 '('.
+1-yl}-2-[2-(pyridin-2-yl)ethoxy]pyrimidin-4-yl)morpholine (PIN)' ('General
+methodology') has '{' (level 3) and '[' (level 2) side by side in a level-4 '('.
 
 Scope of the checker: a name whose brackets are all enclosing marks (no ring-fusion, spiro,
 von Baeyer, ring-assembly or isotope brackets, /.1.4, and no indicated-hydrogen
-parentheses,.
+parentheses).
 """
 import pytest
 
 _OPEN = "([{"
 _CLOSE = ")]}"
-_BY_LEVEL = "([{"  # level k -> _BY_LEVEL[(k - 1) % 3]; the order repeats ([ { ([ {
+_BY_LEVEL = "([{"  # level k -> _BY_LEVEL[(k - 1) % 3]; the order repeats ( [ { ( [ {
 
 
 class _Group:
@@ -56,7 +56,7 @@ def violations(name):
 
     def level_of(g):
         natural = 1 + max((level_of(c) for c in g.children), default=0)
-        #: an opening (or closing) mark that stands directly next to a child's
+        # an opening (or closing) mark that stands directly next to a child's
         # mark of the same level takes the next level. The child's REQUIRED mark is compared,
         # so a wrongly marked child cannot hide a clash.
         adjacent = [c for c in g.children if c.start == g.start + 1 or c.end == g.end - 1]
@@ -85,16 +85,16 @@ STRICT_NAMES = [
     "propanoyl)glycine",
 ]
 BLUE_BOOK_NAMES = [
-    #,:7509ff (with stereochemistry; ring bracket-free)
+    #:7509ff (with stereochemistry; ring bracket-free)
     "(3S)-2-[(2S)-2-{[(2S)-1-ethoxy-1-oxo-4-phenylbutan-2-yl]amino}propanoyl]-1,2,3,4-"
     "tetrahydroisoquinoline-3-carboxylic acid",
-    #,:7509ff (without stereochemistry)
+    #:7509ff (without stereochemistry)
     "2-{2-[(1-ethoxy-1-oxo-4-phenylbutan-2-yl)amino]propanoyl}-1,2,3,4-"
     "tetrahydroisoquinoline-3-carboxylic acid",
-    #,:19441 (sibling levels)
+    # (sibling levels)
     "4-(6-{2-[(3-methylphenyl)methylidene]hydrazin-1-yl}-2-[2-(pyridin-2-yl)ethoxy]"
     "pyrimidin-4-yl)morpholine",
-    #:7446
+    #
     "2,2′-({2-[(carboxymethyl)(2-hydroxyethyl)amino]ethyl}azanediyl)diacetic acid",
 ]
 

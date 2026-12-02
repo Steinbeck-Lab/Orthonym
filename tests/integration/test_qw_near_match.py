@@ -16,7 +16,7 @@ from orthonym import name_compound
 
 # ============================================================================
 # LIPID_SATURATION_FIXES (5 compounds)
-# Root cause: get_acid_fragment_name and get_alkyl_fragment_name in
+# Root cause: get_acid_fragment_name() and get_alkyl_fragment_name() in
 # esters.py returned saturated systematic stems (octadecanoic -> stearoyloxy)
 # for unsaturated fatty acid chains. Fixed by detecting (carbon_count,
 # double_bond_count) and using trivial unsaturated names or extracting the
@@ -27,8 +27,8 @@ LIPID_SATURATION_FIXES = [
     pytest.param(
         r"CCCCC[C@@H](/C=C/C=C\CCCCCCCC(=O)OC)OO",
         # The ester is the principal class (esters are senior to the hydroperoxy
-        # group, /, the Blue Book) and 'hydroperoxy' is the prefix for
-        # -OOH in the presence of a senior group, the Blue Book; '2-hydroperoxy-
+        # group, / the Blue Book) and 'hydroperoxy' is the prefix for
+        # -OOH in the presence of a senior group (the Blue Book; '2-hydroperoxy-
         # 1-phenylethan-1-one (PIN)', the Blue Book). The old '(linoleoyloxy)...peroxol' was
         # a different molecule (a linoleoyl ester), not the methyl ester.
         "methyl (9Z,11E,13S)-13-hydroperoxyoctadeca-9,11-dienoate",
@@ -38,9 +38,9 @@ LIPID_SATURATION_FIXES = [
         r"CCCCC/C=C\C/C=C\CCCCCCCCCC(=O)OC(COC(=O)CCCCCCC/C=C\C/C=C\CCCCC)"
         r"COC(=O)CCCCCCC/C=C\C/C=C\CCCCC",
         # j7 (TRIAGE g5 C12): method (1) of is the PIN (the Blue Book
-        #:31836); a single stereo-bearing anion is enclosed, '3-[(9Z)-octadec-9-
-        # enoate]' (:31846), and a multiplied one is 'di[...]', '(2R)-3-hydroxy-
-        # propane-1,2-diyl di[(3E,5E)-hepta-3,5-dienoate] (PIN)' (:47992). The old
+        #); a single stereo-bearing anion is enclosed, '3-[(9Z)-octadec-9-
+        # enoate]', and a multiplied one is 'di[...]', '(2R)-3-hydroxy-
+        # propane-1,2-diyl di[(3E,5E)-hepta-3,5-dienoate] (PIN)'. The old
         # value was method (2) with trivial acyl names.
         "propane-1,2,3-triyl 2-[(11Z,14Z)-icosa-11,14-dienoate] 1,3-di[(9Z,12Z)-"
         "octadeca-9,12-dienoate]",
@@ -85,9 +85,9 @@ LIPID_SATURATION_FIXES = [
     pytest.param(
         "O=C([O-])/C=C/C(=O)O.[Na+]",
         # j7 (TRIAGE g5 C13): method (1) of is the PIN (the Blue Book,
-        # 'ammonium 3-carboxypropanoate (PIN)':31606); the old 'sodium hydrogen
+        # 'ammonium 3-carboxypropanoate (PIN)'); the old 'sodium hydrogen
         # (2E)-but-2-enedioate' is method (2), general only. (2E) per
-        # (:46740); OPSIN full-InChIKey exact.
+        #; OPSIN full-InChIKey exact.
         "sodium (2E)-3-carboxyprop-2-enoate",
         id="lipid-C14-sodium-fumarate",
     ),
@@ -96,13 +96,13 @@ LIPID_SATURATION_FIXES = [
 
 # ============================================================================
 # METHOXY_FIXES (2 compounds)
-# Root cause: get_polycyclic_substituents in polycyclic.py did not detect
+# Root cause: get_polycyclic_substituents() in polycyclic.py did not detect
 # alkoxy substituents (-OCH3) on ring atoms. Added alkoxy detection that
 # names these as "methoxy", "ethoxy", etc.
 # ============================================================================
 
 # Suite fix j6-breadth (TRIAGE g5 C11): the PIN tier abstains on these two
-# ortho-fused tricycles; their PIN is a fusion name, the Blue Book:
+# ortho-fused tricycles; their PIN is a fusion name (the Blue Book:
 # 23710), so the von Baeyer snapshots below are non-PIN (and the vb-C6 one
 # names a different molecule: '12-ethyl' for a methoxymethyl). Strict xfail;
 # what ships is asserted in tests/unit/rules/test_j6_breadth.py
@@ -117,12 +117,12 @@ METHOXY_FIXES = [
     pytest.param(
         r"COC1CC(=O)C23C(=O)NC(CC(C)C)C2C(C)C(C)=CC3/C=C(\C)CCCC1O",
         # j7 (TRIAGE g5 C17), tier-aware: the von Baeyer name of this ortho-fused
-        # 5/6/11 system is not the PIN the Blue Book, fusion
+        # 5/6/11 system is not the PIN (the Blue Book, fusion
         # nomenclature applies; the cycloundeca[d]isoindole PIN is not built), so it
         # ships labelled best_effort -- see _NON_PIN_ROWS / test_methoxy_fix. The
         # old snapshot was the same non-PIN class plus 'isobutyl' (general only,
-        #, '0(1,15)' and 'dien-2,18-dione' (a)). OPSIN full-InChIKey exact.
-        # DT4-B (2026-11-01): the 11-membered ring fused to the isoindole takes its fusion name,
+        #), '0(1,15)' and 'dien-2,18-dione'. OPSIN full-InChIKey exact.
+        # DT4-B (2026-11-01): the 11-membered ring fused to the isoindole takes its fusion name (
         # the Blue Book), not the von Baeyer form; OPSIN full-InChIKey exact
         "(7E)-12-hydroxy-13-methoxy-4,5,8-trimethyl-3-(2-methylpropyl)-3,3a,4,6a,9,10,11,12,13,14-decahydro-1H-"
         "cycloundeca[d]isoindole-1,15(2H)-dione",
@@ -165,9 +165,9 @@ VB_COUNTING_FIXES = [
 
 # ============================================================================
 # MACROCYCLIC_ESTER_FIXES (1 compound)
-# Root cause: get_alkyl_fragment_name in esters.py counted only carbons
+# Root cause: get_alkyl_fragment_name() in esters.py counted only carbons
 # (ignoring double bonds), producing "pentadecyl" instead of
-# "pentadec-10-en-1-yl". Fixed with _name_alkyl_fragment_with_unsaturation.
+# "pentadec-10-en-1-yl". Fixed with _name_alkyl_fragment_with_unsaturation().
 # ============================================================================
 
 
@@ -281,13 +281,13 @@ def test_methoxy_fix(smiles, expected_name):
 @pytest.mark.opsin_gate
 def test_vb_c8_tier_contract():
     """The best-effort tier names the pentacycle RT-exact, every framework atom counted
-    : the stem is the bracket sum + 2, icosane = 20) and the superscripts as
-    low as possible, the Blue Book); the PIN tier ships nothing that is
+    (the stem is the bracket sum + 2, icosane = 20) and the superscripts as
+    low as possible (the Blue Book); the PIN tier ships nothing that is
     not RT-exact (the von Baeyer name of a fusion-nameable system is never the PIN)."""
     from tests.support.rt_assert import assert_tier_contract
     _pin, be = assert_tier_contract(VB_C8_SMILES)
     # DT4-A (2026-11-01): the bridged fused name with a second-order component is built now, so both tiers give it
-    #, the Blue Book; fused > bridged fused > von Baeyer)
+    # (the Blue Book; fused > bridged fused > von Baeyer)
     assert be == ("(4aR,4bR,5S,6aR,8R,9R,11aS,11bS,13aR)-9-(hydroxymethyl)-2,2,4a,11b-tetramethyltetradecahydro-"
                   "2H,4H-8,11a-methanocyclohepta[5,6]naphtho[2,1-d][1,3]dioxine-5,9-diol")
 

@@ -1,17 +1,17 @@
-"""Spelling check: a halogen on a λ4/λ6 chalcogen written as a substituent prefix
+"""Spelling check a halogen on a λ4/λ6 chalcogen written as a substituent prefix
 ('pentafluoro-λ6-sulfanyl', 'trichloro-λ4-sulfanyl') is a name the Blue Book prints as no PIN
-(registered with:func:`orthonym.validation.pin_spelling.register`).
+(registered with :func:`orthonym.validation.pin_spelling.register`).
 
- "Halogen atoms attached to heteroatoms": the halo prefixes are for halogens on "B, Al, In, Ga,
-Tl, Si, Ge, Sn, Pb, and Bi", the Blue Book); (:25876): "acid halides or
+"Halogen atoms attached to heteroatoms": the halo prefixes are for halogens on "B, Al, In, Ga,
+Tl, Si, Ge, Sn, Pb, and Bi" (the Blue Book);: "acid halides or
 esters of inorganic acids may be created when the halogen atoms are linked to phosphorus or chalcogen
 atoms. Names must be based on the seniority of classes". "Sulfanes, selanes, and tellanes"
-(:39527) names such compounds "on the basis of parent hydrides such as λ4-sulfane, λ6-sulfane, and
+names such compounds "on the basis of parent hydrides such as λ4-sulfane, λ6-sulfane, and
 λ4-selane" ('tetramethoxy-λ4-sulfane (PIN)', not '[(trimethoxy-λ4-sulfanyl)oxy]methane'). The book prints
 no PIN with a halo-λ-sulfanyl, -selanyl or -tellanyl prefix, so a name that writes one is labelled below
 the PIN; the name is kept. The parent spelling ('pentafluoro(methyl)-λ6-sulfane') is not checked: the
 book has neutral halo-λ parents as PINs ('1-hydroxy-1,1-diiodo-1λ4-disulfane-2-carbonitrile (PIN)',
-:36995). Charged centres ('tetrafluoro(methyl)-λ4-sulfanium (PIN)',:41384) and sulfinyl/sulfonyl
+). Charged centres ('tetrafluoro(methyl)-λ4-sulfanium (PIN)') and sulfinyl/sulfonyl
 halides (a double bond on the chalcogen) are not this group. The name side is the prefix word, the
 structure side a neutral, singly bonded S, Se or Te with more than two bonds and a halogen neighbour.
 No naming code, no OPSIN.
@@ -63,7 +63,7 @@ def _prefix_text(name: str, end: int) -> str:
 
 @register('P-61.3.2.2')
 def halo_lambda_chalcogenyl_prefix_check(mol, name):
-    """P-61.3.2.2 (:25876) / P-68.4.3.1 (:39527): the name writes a halogen-bearing λ4/λ6 chalcogen as a
+    """() /: the name writes a halogen-bearing λ4/λ6 chalcogen as a
     halo-λ-chalcogenyl prefix, for which the book prints no PIN."""
     if not name or 'λ' not in name or not _has_halo_lambda_chalcogen(mol):
         return None

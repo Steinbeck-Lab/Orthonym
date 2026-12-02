@@ -1,5 +1,5 @@
-"""A senior thiol, hydroperoxide, alcohol or ketone takes the suffix classes 16-18, the Blue Book;
-,:18875; 'cyclohexanethiol (PIN)',:2917; 'ethaneperoxol (PIN)',:24316). A name that ends in a bare parent
+"""A senior thiol, hydroperoxide, alcohol or ketone takes the suffix (classes 16-18, the Blue Book;
+; 'cyclohexanethiol (PIN)'; 'ethaneperoxol (PIN)'). A name that ends in a bare parent
 hydride and cites the group only as a prefix is correct but no PIN; the spelling check
 (validation/spelling/checks_suffix_class_prefix.py) lowers its label and keeps the name.
 """
@@ -18,10 +18,10 @@ pytestmark = pytest.mark.unit
     ("C1=CC2=C3C(=C1)C(=C(C3=CC=C2)O)O", "1,2-dihydroxyacenaphthylene"),             # a multiplied prefix
     ("O=C1C(=O)C2CCC1C21CC1", "2,3-dioxospiro[bicyclo[2.2.1]heptane-7,1'-cyclopropane]"),
     ("O=C1CC2CCC(C1)C21OCCO1", "3-oxospiro[bicyclo[3.2.1]octane-8,2'-[1,3]dioxolane]"),  # a ketone as 'oxo'
-    # an acyl on a ring N is a pseudoketone "'Hidden' amides",:33125), senior to the alcohol: the PIN is
+    # an acyl on a ring N is a pseudoketone ("'Hidden' amides"), senior to the alcohol: the PIN is
     # '1-[2-(hydroxymethyl)piperidin-1-yl]ethan-1-one' (this row was listed as passing, read as an amide, before)
     ("OCC1CCCCN1C(C)=O", "1-acetyl-2-(hydroxymethyl)piperidine"),
-    # a ring C=O/C=S on a ring heteroatom is a pseudoketone or heterone, class 16,:28267;,:29551)
+    # a ring C=O/C=S on a ring heteroatom is a pseudoketone or heterone, class 16 ()
     ("S=C1NCc2ccccc2O1", "2-sulfanylidene-3,4-dihydro-2H-1,3-benzoxazine"),
     ("O=C1NCCC12CC1CCC2CC1", "2'-oxospiro[bicyclo[2.2.2]octane-2,3'-pyrrolidine]"),
     ("S=C1[Se]c2ccccc2[Se]1", "2-sulfanylidene-2H-1,3-benzodiselenole"),

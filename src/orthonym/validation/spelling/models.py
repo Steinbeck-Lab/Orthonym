@@ -12,7 +12,7 @@ from .units import MULT_RE, REPL_ELEMENT, STEM_RE, STEMS, parse_name
 #: lexical marks of the classes (carbohydrates, nucleosides, stereoparents, amino acids and
 #: peptides, carotenoids, coordination names): the substitutive checks abstain on them. 'osyl' (a glycosyl group:
 #: 'glucosyl', 'fucosyl', 'glycosyl') is not read after 'ic'/'oc'/'ac', which are the alkyl groups 'icosyl', 'docosyl',
-#: 'tetracosyl'... (a long alkyl ester is no carbohydrate), nor the oxo groups 'iodosyl', 'chlorosyl', 'fluorosyl',
+#: 'tetracosyl' ... (a long alkyl ester is no carbohydrate), nor the oxo groups 'iodosyl', 'chlorosyl', 'fluorosyl',
 #: 'bromosyl', 'nitrosyl'; 'psicosyl' is listed on its own, and 'telluronic' is no uronic acid
 P10 = re.compile(r"(pyranos|furanos|psicos|(?<![ioa]c)(?<!iod)(?<!lor)(?<!uor)(?<!rom)(?<!itr)osyl|(?<!ell)uronic|ose\b|osid|glycer|L-|D-|DL-|\bα-|\bβ-|adenosin|guanosin|uridin|cytidin|"
                  r"thymidin|inosin|cholest|androst|pregn|estr|gonan|morphinan|ergolin|abieta|labda|kaura|"
@@ -66,7 +66,7 @@ RINGS = {
 }
 #: (the Blue Book) "their order of citation follows the sequence: F, Cl, Br, I, O, S,
 #: Se, Te, N, P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga, In, Tl. The locant '1' is given to a heteroatom
-#: that occurs first in the seniority sequence"; the same order for 'a' names, (:8484)
+#: that occurs first in the seniority sequence"; the same order for 'a' names
 _SENIOR = ['F', 'Cl', 'Br', 'I', 'O', 'S', 'Se', 'Te', 'N', 'P', 'As', 'Sb', 'Bi', 'Si', 'Ge', 'Sn', 'Pb', 'B',
            'Al', 'Ga', 'In', 'Tl']
 #: retained functional parents with the principal group fixed at C1 of benzene
@@ -106,7 +106,7 @@ def int_locs(locs):
 
 
 #: the symmetry of the fixed numbering of naphthalene (1-8) and anthracene (1-10)
-#:, peripheral nonfusion atoms; read off the book's numbering)
+#: (peripheral nonfusion atoms; read off the book's numbering)
 _FUSED_PERMS = {
     'naphthalene': [{i: i for i in range(1, 9)},
                     {1: 4, 2: 3, 3: 2, 4: 1, 5: 8, 6: 7, 7: 6, 8: 5},
@@ -126,7 +126,7 @@ _ONE_BOND_UNSAT = ('en', 'yn')
 
 def _bare_stem_alkenyl(p, stem):
     """True for an enclosed substituent unit on a bare carbon-chain stem of three or more atoms that carries one
-    double or triple bond and one free valence, each locanted ('[(2E)-3-phenylprop-2-en-1-yl]'):, the
+    double or triple bond and one free valence, each locanted ('[(2E)-3-phenylprop-2-en-1-yl]'): the
     substituent groups of unsaturated acyclic hydrocarbons, 'but-3-en-2-yl (preferred prefix)' (the Blue Book).
     The stem has no euphonic 'a' there because the first ending begins with a vowel; a stem that needs it
     ('hexa-2,4-dien-1-yl') is read through its 'a' tail. A replacement chain ('2-oxa-1-thiaeth-1-en-1-yl') and every
@@ -235,7 +235,7 @@ def ring_or_chain_model(p, is_subst_unit):  # noqa: C901 -- one reading per pare
         # suffixes of two kinds (a cationic and a radical centre, two free valences of different
         # bond order): criterion (c) of holds them as one set, and the book ranks the kinds
         # within it ('4,4-dimethylpiperazin-4-ium-1-ylium (PIN)' the Blue Book,
-        # 'anthracen-9(10H)-yl-10-ylidene (PIN)':24711) by rules this model does not hold
+        # 'anthracen-9(10H)-yl-10-ylidene (PIN)') by rules this model does not hold
         return None
     for locs, _raw in p.hydro:
         il = int_locs(locs)
@@ -285,7 +285,7 @@ _CIP_CODES = ('R', 'S', 'r', 's', 'Z', 'E', 'M', 'P')
 
 def _parent_stereo(blocks):
     """``[(locant, code)]`` of the stereo blocks of a unit ('2R,6S', '2Z,9E'), or None when a descriptor is
-    one the (j) term of:func:`vector` cannot place (a primed or lettered locant, 'rel', 'cis')."""
+    one the (j) term of :func:`vector` cannot place (a primed or lettered locant, 'rel', 'cis')."""
     out = []
     for block in blocks:
         for tok in block.split(','):
@@ -296,7 +296,7 @@ def _parent_stereo(blocks):
     return out
 
 
-#: the rank of a CIP descriptor for (j) (the Blue Book): "Z, R, M, and r (pseudoasymmetry) that are
+#: the rank of a CIP descriptor for (the Blue Book): "Z, R, M, and r (pseudoasymmetry) that are
 #: preferred to E, S, P, and s". The same table and the same key as ``naming_utils.cip_locant_rank_key``, which the
 #: numbering of the names reads; the checks import no naming code (test_pin_spelling_interface), so it is held here
 #: and ``tests/unit/validation/test_pin_spelling_numbering_stereo.py`` holds the two together.
@@ -327,19 +327,19 @@ def _own_locants(raw):
 
 def _stereo_key(items):
     """The (j) key of one numbering: ``(locant, code)`` pairs ranked in order of locant, the first point of
-    difference deciding; at one locant the preferred member of its pair, then (Sequence Rule 4a,:45465) a chiral
-    before a pseudoasymmetric one.  without a descriptor."""
+    difference deciding; at one locant the preferred member of its pair, then (Sequence Rule 4a) a chiral
+    before a pseudoasymmetric one. () without a descriptor."""
     rows = sorted((loc, _J_RANK[code.lower()], 0 if code.isupper() else 1) for loc, code in items)
     return (tuple((loc, rank) for loc, rank, _kind in rows), tuple(kind for _loc, _rank, kind in rows)) if rows else ()
 
 
 def _cip_term(feats, mp, n, kind):
-    """The (j) term of:func:`vector`: the descriptors of the parent and of the prefixes, together, at the
-    locants numbering ``mp`` gives them (``### **** NUMBERING``, the Blue Book; ``(2Z,4S,8R,9E)-undeca-
-    2,9-diene-4,8-diol (PIN)``,:3403; ``1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)``,:3399). A prefix's
-    descriptors stand at the locant it is attached at, after those of the parent at that locant.  when the
+    """The (j) term of :func:`vector`: the descriptors of the parent and of the prefixes, together, at the
+    locants numbering ``mp`` gives them (``### NUMBERING``, the Blue Book; ``(2Z,4S,8R,9E)-undeca-
+    2,9-diene-4,8-diol (PIN)``, ; ``1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)``). A prefix's
+    descriptors stand at the locant it is attached at, after those of the parent at that locant. () when the
     descriptors of the unit cannot all be placed. A unit with an isotopic descriptor has no model
-    (``ring_or_chain_model``): (i), which comes before (j) (:3336,:3346), is not modelled here."""
+    (``ring_or_chain_model``): (i), which comes before (j), is not modelled here."""
     if feats.get('stereo') is None:
         return ()
     items = []
@@ -360,7 +360,7 @@ def _cip_term(feats, mp, n, kind):
 
 
 def prefix_labels(feats):
-    """The labels of the terms of:func:`vector` after:data:`LABELS`: one per prefix (the prefixes of one
+    """The labels of the terms of :func:`vector` after :data:`LABELS`: one per prefix (the prefixes of one
     alphanumerical key and own locants are one), then the stereodescriptors."""
     return [f'prefix {k}' for k, _own in dict.fromkeys(feats['prefix_class'])] + ['stereodescriptors (j)']
 
@@ -373,8 +373,8 @@ def bond_loc(a, b, n, kind):
 
 def vector(feats, mp, n, kind, letters_first=True):
     """The locant sets of a unit under numbering ``mp``, in the order of the criteria.
-    ``letters_first``: an element locant ('N4') ranks below a numeral,:3195); False
-    ranks it above (the order the PIN 'N4,2-dimethylpentane-2,4-diamine':26371 needs)."""
+    ``letters_first``: an element locant ('N4') ranks below a numeral; False
+    ranks it above (the order the PIN 'N4,2-dimethylpentane-2,4-diamine' needs)."""
     def tr(lst):
         return sorted(mp[x] for x in lst)
 
@@ -400,9 +400,9 @@ def vector(feats, mp, n, kind, letters_first=True):
          tr(feats['ih']), tr(feats['suffix']), tr(feats['addedH']),
          sorted(tr(feats['hydro']) + trb(feats['unsat_b'])), trb(feats['double_b']),
          sorted(letters_ + numerals)]
-    # (g) (:3307) compares the prefix cited first: prefixes with one alphanumerical key and the same own locants
-    #,:3517) are one prefix to it. leaves the stereodescriptors out (:3446), so two prefixes that
-    # differ only in R and S are one and their locants one set; the choice between them is (j)'s (:3346), after (i) (:3336), not this vector's.
+    # (g) compares the prefix cited first: prefixes with one alphanumerical key and the same own locants
+    # are one prefix to it. leaves the stereodescriptors out, so two prefixes that
+    # differ only in R and S are one and their locants one set; the choice between them is (j)'s, after (i), not this vector's.
     by_class = {}
     for cls, (_key, lst) in zip(feats['prefix_class'], feats['prefix']):
         by_class.setdefault(cls, []).extend(lst)

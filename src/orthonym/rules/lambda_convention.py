@@ -7,15 +7,15 @@ mononuclear hydride -> ``hexafluoro-lambda6-sulfane`` (SF6).
 
 This module is the single source of truth for the standard-bonding-number table
 and the "is this valence non-standard?" decision. It was promoted verbatim from
-``rules/spiro.py``  so that the spiro numberer, the acyclic
+``rules/spiro.py`` so that the spiro numberer, the acyclic
 skeletal-replacement namer, and the mononuclear-hydride / chalcogen /
 halogen namers all share one fail-closed implementation rather than each
 re-deriving Table 2.8.
 
 References:
-    IUPAC 2013 Blue Book, /3 (standard / nonstandard bonding number)
+    IUPAC 2013 Blue Book, (standard / nonstandard bonding number)
     IUPAC 2013 Blue Book, (λ placement: after the locant, no hyphen)
-    IUPAC 2013 Blue Book, Table 1.5 (standard bonding numbers) [BBv2:6436]
+    IUPAC 2013 Blue Book, Table 1.5      (standard bonding numbers) [BBv2:6436]
     IUPAC 2013 Blue Book, (λ in chains / replacement nomenclature)
     IUPAC 2013 Blue Book, / (mononuclear hydrides bearing λ)
 
@@ -29,7 +29,7 @@ from typing import Optional
 
 from rdkit import Chem
 
-# Greek small letter lambda (IUPAC. The Blue Book spells the
+# Greek small letter lambda (IUPAC). The Blue Book spells the
 # lambda-convention descriptor with the Greek letter (533 occurrences in the
 # 2013 Blue Book text), never the ASCII word "lambda" (0 occurrences inside a
 # name). This is the single source of truth for the on-the-wire spelling;
@@ -74,9 +74,9 @@ def nonstandard_bonding_number(mol, atom_idx: int) -> Optional[int]:
     The bonding number is the total count of skeletal/H bonds (RDKit
     ``GetTotalValence``). It is emitted as ``lambda<n>`` immediately after the
     atom's locant in the 'a'-replacement prefix, e.g. a tetravalent ring sulfur
-    at locant 4 -> ``4lambda4-thia`` spiro example
+    at locant 4 -> ``4lambda4-thia`` (spiro example
     ``4lambda4-thiaspiro[3.5]nonane``), or on a mononuclear hydride parent
-    (no locant) -> ``hexafluoro-lambda6-sulfane`` (SF6, /.
+    (no locant) -> ``hexafluoro-lambda6-sulfane`` (SF6, /).
 
     Fail-closed: only neutral atoms present in ``STANDARD_BONDING_NUMBER`` can
     carry a lambda; charged/exotic atoms return None (no spurious lambda).
@@ -100,10 +100,10 @@ _RADICAL_LAMBDA_STANDARD = {**{sym: n for sym, n in STANDARD_BONDING_NUMBER.item
 def radical_lambda_bonding_number(mol, atom_idx: int) -> Optional[int]:
     """The bonding number ``n`` of the ``λn`` that describes the radical centre at ``atom_idx``, or None.
 
-     "The λ-convention" (the Blue Book, sentence:40562): "Divalent and trivalent radical centers in a parent
+    "The λ-convention" (the Blue Book, sentence): "Divalent and trivalent radical centers in a parent
     hydride formally derived by the removal of two or three hydrogen atoms from the same skeletal atom in its
-    standard valence state may be described by the λ-convention (see. Locants for the radical centers
-    are followed by the symbol λ^n, where 'n' is the bonding number of the skeletal atom (see. This
+    standard valence state may be described by the λ-convention. Locants for the radical centers
+    are followed by the symbol λ^n, where 'n' is the bonding number of the skeletal atom. This
     method is only for general nomenclature." (dichloro-λ2-methane, fluoro-λ1-methane, phenyl-λ1-azane).
     The sentence licenses two and three removed hydrogens only: a monovalent radical centre (one electron)
     has no lambda here and returns None, as does a charged, aromatic or non-listed atom, and an atom whose
@@ -122,7 +122,7 @@ def radical_lambda_bonding_number(mol, atom_idx: int) -> Optional[int]:
 def format_lambda_token(locant, lam: Optional[int]) -> str:
     """Format a locant (+ optional lambda) into the citation token.
 
-    ``format_lambda_token(4, 4)`` -> ``"4λ4"``: the lambda follows
+    ``format_lambda_token(4, 4)`` -> ``"4λ4"`` (the lambda follows
     the locant with no separator); ``format_lambda_token(4, None)`` -> ``"4"``.
     Shared by the spiro numberer and the acyclic skeletal-replacement namer so
     the on-the-wire spelling is identical everywhere.
@@ -130,8 +130,8 @@ def format_lambda_token(locant, lam: Optional[int]) -> str:
     return f"{locant}{LAMBDA}{lam}" if lam is not None else str(locant)
 
 
-# Ring halogens admitted to the lambda-convention of a fused ring system, the Blue Book,
-# and,:39660: "For cyclic and acyclic parent hydrides the lambda convention is used to
+# Ring halogens admitted to the lambda-convention of a fused ring system (the Blue Book,
+# and: "For cyclic and acyclic parent hydrides the lambda convention is used to
 # indicate nonstandard bonding numbers"). One home for the admission, read by the benzo-heterocycle
 # producer (``rules/halogen_ring_fusion.py``), by the mancude-parent valence of the ring-hydrogen
 # rule (``rules/bridged_fused_pin/hydro.py``) and by the ring 'a' table of the von Baeyer, spiro and
@@ -142,7 +142,7 @@ FUSED_RING_LAMBDA_HALOGENS = frozenset({'I'})
 # The ring elements whose ion of the simplest kind (``ring_halogen_ion``) is named from the lambda hydride of its
 # ring atom: the admitted ring halogens, and silicon for the anion R4Si- of a ring ('1,1-dimethyl-1lambda5-silolan-1-ide'
 # is the 'ide' of the lambda5 hydride, method (2), the Blue Book; the book prints
-# 'tetramethyl-λ5-phosphanide' for the phosphorus analogue,:41106, and 'diphenyl-λ3-iodanide',:41110). Silicon is
+# 'tetramethyl-λ5-phosphanide' for the phosphorus analogue, and 'diphenyl-λ3-iodanide'). Silicon is
 # no halogen: the rest of the admission (the ring 'a' table, the mancude valence, the non-PIN record of a halogen
 # name) is the halogens' and stays theirs.
 RING_ION_LAMBDA_ELEMENTS = FUSED_RING_LAMBDA_HALOGENS | frozenset({'Si'})
@@ -153,7 +153,7 @@ def ring_lambda_valence(mol, atom_idx: int) -> Optional[int]:
     state, else None.
 
     The mancude parent of a ring with a lambda halogen counts the atom as a ring atom with its
-    own bonding number (``1H-1lambda3-iodole``,, the Blue Book ``1H-1λ3-benziodole
+    own bonding number (``1H-1lambda3-iodole``, the Blue Book ``1H-1λ3-benziodole
     (PIN)``): a ring double bond or a hydrogen takes the valences its two ring bonds leave.
     ``None`` for every other atom (an acyclic halogen too), so a caller keeps the default valence of the periodic table
     there."""
@@ -173,16 +173,16 @@ def ring_halogen_ion(mol, atom_idx: int) -> Optional[str]:
     Both ions are named from the same ring hydride, the one whose atom has one hydrogen more than the ion has
     bonds, so its bonding number is the number of bonds plus one (3 for two ring bonds, 5 for four), cited
     with the lambda convention. The anion is that hydride less a hydron: the suffix 'ide'
-     method (2), the Blue Book, ``diphenyl-lambda3-iodanide``:41110: "the suffix 'ide' to a parent
+    (method (2), the Blue Book``diphenyl-lambda3-iodanide``: "the suffix 'ide' to a parent
     hydride in which the bonding number at the anionic site is higher than the standard bonding number and is
     expressed by the lambda-convention"; '1lambda3-iodinan-1-ide' and '1,1-difluoro-1lambda5-iodinan-1-ide'
     are read by OPSIN as the ring anions). The cation is that hydride less a hydride ion: the suffix 'ylium'
-     "Application of the lambda-convention with the suffix 'ylium'",:41694: "Cationic heterocycle
+    ("Application of the lambda-convention with the suffix 'ylium'",: "Cationic heterocycle
     having a cationic center on a heteroatom that has one more skeletal bonds than it has in the corresponding
     neutral heterocycle is named by adding the suffix 'ylium' to the name of the neutral parent hydride for which
     the lambda-convention has been used to describe a nonstandard bonding state of the heteroatom, and that
     heteroatom has at least one hydrogen atom in the neutral heterocycle on which the 'ylium' suffix can
-    operate"; the book prints '1lambda3-benziodol-1-ylium (PIN)',:41708; OPSIN reads '1lambda3-iodinan-1-ylium'
+    operate"; the book prints '1lambda3-benziodol-1-ylium (PIN)'; OPSIN reads '1lambda3-iodinan-1-ylium'
     as the ring cation). ``nonstandard_bonding_number`` is ``None`` for both, as it is for every ion; see
     ``ring_halogen_ion_lambda`` for the symbol the name cites."""
     atom = mol.GetAtomWithIdx(atom_idx)
@@ -208,10 +208,10 @@ def ring_halogen_ion_lambda(mol, atom_idx: int) -> Optional[int]:
 
 
 def fused_lambda_entries(mol, ring_atoms, atom_to_locant):
-    """``[(numeric locant, bonding number),...]`` ascending, for the nonstandard-bonding atoms of
+    """``[(numeric locant, bonding number), ...]`` ascending, for the nonstandard-bonding atoms of
     a fused ring system under the numbering ``atom_to_locant``; ``None`` when the name cannot cite
     one: a lambda on skeletal carbon, or on an atom with no numeric locant (a fusion atom, '4a').
-     (the Blue Book): the symbol "follows the locant of the atom with the
+    (the Blue Book): the symbol "follows the locant of the atom with the
     nonstandard bonding number in accordance with the numbering of the fused system"; a name
     without it would denote a different molecule, so the caller declines."""
     entries = []
@@ -229,15 +229,15 @@ def fused_lambda_entries(mol, ring_atoms, atom_to_locant):
 
 
 #: the ring atoms whose =O is a ketone or heterone suffix ('one'): carbon, and the atoms that take the lambda state
-#: with it, HETERONES:29384); a ring nitrogen =O is not a heterone here
+#: with it (HETERONES); a ring nitrogen =O is not a heterone here
 HETERONE_RING_ATOMS = frozenset({'C', 'S', 'Se', 'Te', 'P', 'As', 'Sb', 'Bi', 'I', 'Br', 'Cl'})
 
 
 def merge_lambda_into_benzo_locants(name: str, mol, ring_atoms, atom_to_locant) -> Optional[str]:
     """``name`` with each lambda token cited at its locant in the heteroatom locants that begin a benzo name, or
     None when ``name`` does not begin with such locants or a lambda atom is not among them: '1λ4,5-benzodithiepine
-    (PIN)' (BlueBookV2.md:3326), '2,1λ5-benzoxabismole' (:39307); a bracketed fusion name keeps the tokens at its
-    front (P-25.3.2.5.2, '5λ5-phosphinino[2,1-d]phosphinolizine (PIN)')."""
+    (PIN)' (the Blue Book), '2,1λ5-benzoxabismole'; a bracketed fusion name keeps the tokens at its
+    front ('5λ5-phosphinino[2,1-d]phosphinolizine (PIN)')."""
     import re
     m = re.match(r'(\d+(?:,\d+)*)-(benzo?[a-z])', name)
     entries = fused_lambda_entries(mol, ring_atoms, atom_to_locant)
@@ -263,9 +263,9 @@ def fused_lambda_name_and_prefix(name: str, mol, ring_atoms, atom_to_locant):
 def fused_lambda_prefix(mol, ring_atoms, atom_to_locant) -> Optional[str]:
     """The lambda tokens cited at the beginning of a fused name, ``'1λ4-'`` or ``'1λ4,3λ4-'``;
     ``''`` when no ring atom has a nonstandard bonding number; ``None`` when the name must be
-    declined (see ``fused_lambda_entries``).: the tokens "are cited at the beginning
+    declined (see ``fused_lambda_entries``). the tokens "are cited at the beginning
     of the name of the fused ring system", after any indicated hydrogen (``1H-1λ4-thiophene``,
-    ."""
+    )."""
     entries = fused_lambda_entries(mol, ring_atoms, atom_to_locant)
     if entries is None:
         return None
@@ -280,12 +280,12 @@ def ionic_lambda(atom) -> Optional[int]:
     standard hydride holds its bonds or no λ hydride does.
 
     The ion holds the atom's bonds, hydrogens and radical electrons together; the hydron or hydride ion of 'ium'
-    or 'uide' adds one to the hydride's bonding number, so ``n`` is that count less one. P-14.1.3 "Nonstandard
-    bonding numbers" (BlueBookV2.md:2756) cites a nonstandard ``n`` as λn, and the ion keeps it: P-73.1.1.2
+    or 'uide' adds one to the hydride's bonding number, so ``n`` is that count less one. "Nonstandard
+    bonding numbers" (the Blue Book) cites a nonstandard ``n`` as λn, and the ion keeps it:
     "General rule for systematically naming cationic centers in parent hydrides", 'tetrafluoro(methyl)-
-    λ4-sulfanium (PIN)' (:41384). An anion is the 'uide' of its standard hydride where that holds its bonds
-    (P-72.3 "Anions formed by addition of hydride ions", 'tetramethylphosphanuide (PIN)
-    tetramethyl-λ5-phosphanide', :41106), so ``n`` is above the standard bonding number, by an even count."""
+    λ4-sulfanium (PIN)'. An anion is the 'uide' of its standard hydride where that holds its bonds
+    ("Anions formed by addition of hydride ions", 'tetramethylphosphanuide (PIN)
+    tetramethyl-λ5-phosphanide'), so ``n`` is above the standard bonding number, by an even count."""
     if not atom.GetFormalCharge():
         return None
     standard = STANDARD_BONDING_NUMBER.get(atom.GetSymbol())
@@ -297,10 +297,10 @@ def ionic_lambda(atom) -> Optional[int]:
 
 def lambda_ion_name(atom, block: str, ion: str) -> str:
     """The name ``block`` + ``ion`` of a mononuclear ion (``ion`` 'sulfanium', 'sulfaniumyl', the substituent
-    prefixes ``block``), with the λ of:func:`ionic_lambda` when the atom has one: 'tetramethyl-λ4-sulfaniumyl',
-    the hyphen before the λ as in 'methyl-λ6-sulfane (PIN)',:2761). The book's λ ions have single bonds
+    prefixes ``block``), with the λ of :func:`ionic_lambda` when the atom has one: 'tetramethyl-λ4-sulfaniumyl',
+    the hyphen before the λ as in 'methyl-λ6-sulfane (PIN)'. The book's λ ions have single bonds
     only ('tetrafluoro(methyl)-λ4-sulfanium (PIN)'); with a double bond the cation of a characteristic group takes
-    another hydride ('(1,4-phenylene)bis(dioxo-λ6-sulfanylium) (PIN)',,:42174), so a λ ion with a
+    another hydride ('(1,4-phenylene)bis(dioxo-λ6-sulfanylium) (PIN)'), so a λ ion with a
     multiple bond is recorded as not the PIN."""
     n = ionic_lambda(atom)
     if n is None:

@@ -1,11 +1,11 @@
 """Integration tests for the confidence metadata API (a phase, Task 3).
 
 Verifies:
-1. Orthonym.name_with_confidence returns correct dict shape
+1. Orthonym.name_with_confidence() returns correct dict shape
 2. name_compound(include_confidence=True) returns dict
-3. name_compound default still returns str (backward compat)
+3. name_compound() default still returns str (backward compat)
 4. Confidence values are in valid range
-5. Names match between name and name_with_confidence
+5. Names match between name() and name_with_confidence()
 6. CLI --confidence flag works
 """
 
@@ -15,7 +15,7 @@ from orthonym import name_compound, Orthonym
 
 
 class TestNameWithConfidence:
-    """Tests for Orthonym.name_with_confidence."""
+    """Tests for Orthonym.name_with_confidence()."""
 
     def test_returns_dict(self):
         """name_with_confidence returns a dict with all required keys."""
@@ -30,7 +30,7 @@ class TestNameWithConfidence:
     def test_ethanol_is_named_correctly_and_reports_unverified(self):
         """Ethanol takes an early return, so NOTHING scores its coverage.
 
-         C4 re-derivation. This test used to assert
+        C4 re-derivation. This test used to assert
         ``result['confidence'] == 1.0`` with the comment "Early return path
         for retained names -> confidence 1.0". That was asserting a
         FABRICATION, not a behaviour: ``namer.py:2693-2699`` built a metadata
@@ -72,7 +72,7 @@ class TestNameWithConfidence:
         # scored; a molecule that took no scoring path reports confidence None and
         # factors {} (handler 'unmeasured'), so the 5 factor keys are pinned on a
         # molecule that does go through candidate collection (caffeine; see also
-        # test_calibrated_gate.test_measured_candidate_scores_well). The substituted
+        # test_calibrated_gate.test_measured_candidate_scores_well).  The substituted
         # quinoline this test used to name is now unmeasured.
         result = namer.name_with_confidence(
             "Cn1c(=O)c2c(ncn2C)n(C)c1=O"
@@ -127,7 +127,7 @@ class TestNameCompoundConfidence:
 
 
 class TestAPIParity:
-    """Verify name and name_with_confidence['name'] produce same results."""
+    """Verify name() and name_with_confidence()['name'] produce same results."""
 
     DIVERSE_SMILES = [
         "CCO",                          # ethanol
@@ -144,7 +144,7 @@ class TestAPIParity:
 
     @pytest.mark.parametrize("smiles", DIVERSE_SMILES)
     def test_names_match(self, smiles):
-        """name and name_with_confidence['name'] must agree."""
+        """name() and name_with_confidence()['name'] must agree."""
         namer = Orthonym()
         plain_name = namer.name(smiles)
         conf_result = namer.name_with_confidence(smiles)

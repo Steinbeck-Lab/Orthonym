@@ -1,11 +1,11 @@
 """The group -CO-CO-NH2 on a ring is the 'oxamoyl' prefix.
 
- (the Blue Book): "the group -CO-CO-NH2 is named using the prefixes 'amino' and 'oxo' as in method
-(1) in; by using the name 'oxamoyl' as in method (2)"; (:32928): "method (1) is
-preferred for chains and method (2) for rings and ring systems": '2-oxamoylpyridine-3-carboxylic acid (PIN)' (:32967),
-'4-amino-3,4-dioxobutanoic acid (PIN)' (:32965). assembly.acyl_prefix.oxamoyl_prefix. 'oxamoyl (preferred prefix) (full
-substitution; see ' (:17784): an N-substituted group is '(methyloxamoyl)', '[methyl(phenyl)oxamoyl]'
-(the carbamoyl writer's substituents, '[methyl(phenyl)carbamoyl]':32957), not
+(the Blue Book): "the group -CO-CO-NH2 is named using the prefixes 'amino' and 'oxo' as in method
+(1) in by using the name 'oxamoyl' as in method (2)";: "method (1) is
+preferred for chains and method (2) for rings and ring systems": '2-oxamoylpyridine-3-carboxylic acid (PIN)',
+'4-amino-3,4-dioxobutanoic acid (PIN)'. assembly.acyl_prefix.oxamoyl_prefix. 'oxamoyl (preferred prefix) (full
+substitution; see)': an N-substituted group is '(methyloxamoyl)', '[methyl(phenyl)oxamoyl]'
+(the carbamoyl writer's substituents, '[methyl(phenyl)carbamoyl]'), not
 '[(methylamino)(oxo)acetyl]'.
 """
 import pytest
@@ -37,7 +37,7 @@ def test_oxamoyl_prefix(smiles, name, tier):
     "[15NH2]C(=O)C(=O)c1ccc(C(=O)O)cc1",
 ])
 def test_labelled_group_is_not_oxamoyl(smiles):
-    # a nuclide on the group: 'oxamoyl' numbers none of its atoms, the Blue Book)
+    # a nuclide on the group: 'oxamoyl' numbers none of its atoms (the Blue Book)
     row = tier_row(smiles, "best-effort")
     assert "oxamoyl" not in (row["name"] or ""), row
 
@@ -49,11 +49,11 @@ def test_labelled_group_is_not_oxamoyl(smiles):
     ("CN(c1ccccc1)C(=O)C(=O)c1ccc(C(=O)O)cc1", "4-[methyl(phenyl)oxamoyl]benzoic acid"),
     ("O=C(O)c1ccc(C(=O)C(=O)NCCO)cc1", "4-[(2-hydroxyethyl)oxamoyl]benzoic acid"),
     # a ring-bearing or stereogenic N-substituent is named as an amide N-substituent, with its descriptors
-    #, the Blue Book), on every tier
+    # (the Blue Book), on every tier
     ("O=C(O)c1ccc(C(=O)C(=O)NC2CCN(C)CC2)cc1", "4-[(1-methylpiperidin-4-yl)oxamoyl]benzoic acid"),
     ("O=C(O)c1ccc(C(=O)C(=O)N[C@@H](C)c2ccccc2)cc1", "4-{[(1S)-1-phenylethyl]oxamoyl}benzoic acid"),
     ("O=C(O)c1ccc(C(=O)C(=O)N[C@H]2CCCC[C@@H]2C)cc1", "4-{[(1S,2S)-2-methylcyclohexyl]oxamoyl}benzoic acid"),
-    # a charge or a label on an N-substituent is the substituent's own concerns the oxamoyl atoms)
+    # a charge or a label on an N-substituent is the substituent's own (concerns the oxamoyl atoms)
     ("O=C(O)c1ccc(C(=O)C(=O)Nc2ccc([N+](=O)[O-])cc2)cc1", "4-[(4-nitrophenyl)oxamoyl]benzoic acid"),
     ("O=C(O)c1ccc(C(=O)C(=O)N[13CH3])cc1", "4-[(13C)methyloxamoyl]benzoic acid"),
 ])
@@ -69,7 +69,7 @@ def test_substituted_oxamoyl(smiles, name, tier):
     "O=C(O)c1ccc(C(=O)C(=O)[15NH]C)cc1",
 ])
 def test_label_on_substituted_group_is_not_oxamoyl(smiles):
-    # a nuclide on the oxamoyl atoms themselves: 'oxamoyl' numbers none of them, the Blue Book)
+    # a nuclide on the oxamoyl atoms themselves: 'oxamoyl' numbers none of them (the Blue Book)
     row = tier_row(smiles, "best-effort")
     assert "oxamoyl" not in (row["name"] or ""), row
 

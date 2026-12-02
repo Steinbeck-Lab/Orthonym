@@ -1,23 +1,23 @@
-"""CIP descriptors of a phane name,, (j)).
+"""CIP descriptors of a phane name.
 
 the Blue Book, each line read with ``sed -n``:
 
-* "NAMING OF STEREOISOMERS" (:44639): a descriptor "is preceded by a numerical or letter locant to
+* "NAMING OF STEREOISOMERS": a descriptor "is preceded by a numerical or letter locant to
   describe the position of the stereogenic unit"; descriptors "are placed at the front of the complete name
   when related to the parent structure" and, "when they relate to substituent groups, they are cited at the
   front of the corresponding prefix". A stereogenic unit inside a substituent is therefore named by the
   substituent namer, which cites it in its prefix (``(1R)-1-bromoethyl``); only the units of the skeleton are
   cited here. The round trip of the producer tells whether the whole name describes the input.
-* (:15111): an atom of an amplificant has a composite locant, the locant of its superatom with the
-  locant of the atom in the amplificant as superscript (``5^1S``); the descriptors of the examples at:50787
-  and:50791 are in the order of the primary locants and then of the superscripts: ``(2E,5^1S,5^2R,5^5S,8E,
+* an atom of an amplificant has a composite locant, the locant of its superatom with the
+  locant of the atom in the amplificant as superscript (``5^1S``); the descriptors of the examples at
+  and are in the order of the primary locants and then of the superscripts: ``(2E,5^1S,5^2R,5^5S,8E,
   11E,15^1S,15^2R,15^4R,17E)``.
-* "Specification of double bonds" (:49684): "The omission of stereodescriptors 'E' and 'Z' to denote
+* "Specification of double bonds": "The omission of stereodescriptors 'E' and 'Z' to denote
   the configuration of double bonds in cyclophanes is related to the total number of nodes in the system; for
   up to seven nodes, no descriptor is necessary. When more than seven nodes are present, all descriptors must
   be cited." A cyclic skeleton of seven nodes or fewer with a specified double bond is not named: OPSIN does not
   read the omitted descriptor as the configuration, so no read-back could show that the name is the input's.
-* (j) (:3346): "When there is a choice for lower locants related to the presence of stereogenic centers or
+* "When there is a choice for lower locants related to the presence of stereogenic centers or
   stereoisomers, the lower locant is assigned to CIP stereodescriptors Z, R, M, and r (pseudoasymmetry) that
   are preferred to E, S, P, and s, respectively". The rule is applied by ``numbering``.
 
@@ -40,7 +40,7 @@ from .skeleton import PhaneSkeleton, SkeletonKind
 #: the labels of a stereogenic centre and of a double bond that a descriptor block cites
 _CENTRE_CODES = frozenset({"R", "S", "r", "s"})
 _BOND_CODES = frozenset({"E", "Z"})
-#:: a cyclic skeleton cites the descriptors of its double bonds from eight nodes on
+#: a cyclic skeleton cites the descriptors of its double bonds from eight nodes on
 _MIN_NODES_CITING_BONDS = 8
 
 
@@ -119,9 +119,9 @@ def prefix_codes(name: str) -> List[str]:
 
 
 def rank_key(skel: PhaneSkeleton, pos, chosen, units: Sequence[Unit], extra: Sequence[tuple] = ()) -> tuple:
-    """ (j): the key of one numbering, lower is preferred (see ``cip_locant_rank_key``). ``extra`` are the
+    """the key of one numbering, lower is preferred (see ``cip_locant_rank_key``). ``extra`` are the
     ``(locant, code)`` pairs of the descriptors inside the prefixes, each at the locant of the atom its prefix is attached to
-     (j),:3346 and its example '1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)',:3399: the R prefix has
+    (and its example '1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene (PIN)',: the R prefix has
     the lower locant)."""
     if not units and not extra:
         return ()

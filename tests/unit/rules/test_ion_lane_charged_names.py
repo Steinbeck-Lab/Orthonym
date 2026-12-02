@@ -5,18 +5,18 @@ Every case is named at the best-effort tier and read back through OPSIN independ
 SMILES of it, which carries the charges. Each class is pinned with the rule that governs it:
 
 * the substituted spiro ammonium, SKELETAL REPLACEMENT ('a') NOMENCLATURE FOR CATIONS (the Blue Book):
-  the junction cation is the ylium of the lambda5 hydride, '5λ5-arsaspiro[4.4]nonan-5-ylium (PIN)' (:41802), the
+  the junction cation is the ylium of the lambda5 hydride, '5λ5-arsaspiro[4.4]nonan-5-ylium (PIN)', the
   groups on the rings as prefixes;
 * the -uide anion of a hypervalent chalcogen or phosphorus, 'ANIONS FORMED BY ADDITION OF HYDRIDE IONS'
-  (:41089): 'hexafluoro-λ5-iodanuide (preselected name)' (:41112), 'difluoro(phenyl)sulfanuide (PIN)' (:41108);
-* the zwitterion whose anion is the nitrogen of an amide or sulfonamide, INTRODUCTION (:42411): "anionic
-  centers... become the parent structure, into which the cationic part is substituted";
-* the anion of a ketene imine and of a diazene, 'Anions derived from amines and imines' (:41047,
-  'butaniminide (PIN)') and;
-* the anion of a phosphorus(III) acid, (:40955): the 'ous acid' ending of the acid name becomes 'ite';
-* the zwitterion of a diazene, 'Ionic centers in the same parent structure' (:42415): the suffixes 'ium' and 'ide' of one parent hydride;
-* the diazonium ion on a nitrogen, (:41607): the suffix 'diazonium' on the parent hydride azane;
-* the azinate, / (:25969): 'ethylideneazinic acid (PIN)', 'azinic acid, H2N(O)-OH, a
+  : 'hexafluoro-λ5-iodanuide (preselected name)', 'difluoro(phenyl)sulfanuide (PIN)';
+* the zwitterion whose anion is the nitrogen of an amide or sulfonamide, INTRODUCTION: "anionic
+  centers ... become the parent structure, into which the cationic part is substituted";
+* the anion of a ketene imine and of a diazene, 'Anions derived from amines and imines' (
+  'butaniminide (PIN)') and
+* the anion of a phosphorus(III) acid,: the 'ous acid' ending of the acid name becomes 'ite';
+* the zwitterion of a diazene, 'Ionic centers in the same parent structure': the suffixes 'ium' and 'ide' of one parent hydride;
+* the diazonium ion on a nitrogen,: the suffix 'diazonium' on the parent hydride azane;
+* the azinate, /: 'ethylideneazinic acid (PIN)', 'azinic acid, H2N(O)-OH, a
   preselected name'.
 
 The names of the classes the Blue Book gives no example of are not PINs: the tier of each is below the PIN's.
@@ -40,21 +40,21 @@ def _reads_back(smiles: str, name: str) -> bool:
 
 CASES = [
     # (smiles, name, rule)
-    # -- the groups on the rings of a spiro ammonium, the ylium of the lambda5 hydride,:41802)
+    # -- the groups on the rings of a spiro ammonium, the ylium of the lambda5 hydride
     ("CC1CC[N+]2(C1)CCCC2", "2-methyl-5λ5-azaspiro[4.4]nonan-5-ylium", "P-73.4"),
     ("CC1[N+]2(CCCC2)CCO1", "1-methyl-2-oxa-5λ5-azaspiro[4.4]nonan-5-ylium", "P-73.4"),
     ("CC(=O)OC1CCC[N+]12CCCCC2", "1-(acetyloxy)-5λ5-azaspiro[4.5]decan-5-ylium", "P-73.4"),
-    # -- the -uide anion of a hypervalent centre,:41089)
+    # -- the -uide anion of a hypervalent centre
     ("N=[S-](=O)N", "amino(imino)(oxo)-λ4-sulfanuide", "P-72.3"),
     ("O=[S-](=N)c1ccccc1", "imino(oxo)(phenyl)-λ4-sulfanuide", "P-72.3"),
     ("CN=[S-](=O)N", "amino(methylimino)(oxo)-λ4-sulfanuide", "P-72.3"),
     ("F[S-](F)(F)(F)c1ccccc1", "tetrafluoro(phenyl)-λ4-sulfanuide", "P-72.3"),
     ("C[P-](C)(C)(C)(C)C", "hexamethyl-λ5-phosphanuide", "P-72.3"),
-    # -- a zwitterion whose anion is a sulfonamide nitrogen,:42411)
+    # -- a zwitterion whose anion is a sulfonamide nitrogen
     ("C[NH2+]CC[N-]S(C)(=O)=O", "(methanesulfonyl)[2-(methylazaniumyl)ethyl]azanide", "P-74.0"),
     ("[NH3+]Cc1ccccc1S(=O)(=O)[N-]C", "[2-(azaniumylmethyl)benzene-1-sulfonyl](methyl)azanide", "P-74.0"),
     ("C[NH+](C)CC[N-]S(C)(=O)=O", "[2-(dimethylazaniumyl)ethyl](methanesulfonyl)azanide", "P-74.0"),
-    # -- the anion of a ketene imine,:41047; ketenes,:29292)
+    # -- the anion of a ketene imine (ketenes)
     ("C(=C(C#N)S(=O)(=O)C(F)(F)F)=[N-]", "2-cyano-2-(trifluoromethanesulfonyl)ethen-1-iminide", "P-72.2.2.2.3"),
     ("CC(C)(C)C(=C=[N-])C#N", "2-tert-butyl-2-cyanoethen-1-iminide", "P-72.2.2.2.3"),
     ("N#CC(C#N)=C=[N-]", "2,2-dicyanoethen-1-iminide", "P-72.2.2.2.3"),
@@ -73,13 +73,13 @@ CASES = [
     # -- the zwitterion of a diazene
     ("c1ccccc1[NH+]=[N-]", "1-phenyldiazen-1-ium-2-ide", "P-74.1.1"),
     ("C[N+](C)=[N-]", "1,1-dimethyldiazen-1-ium-2-ide", "P-74.1.1"),
-    # -- the anion of a phosphorus(III) acid: 'ous acid' -> 'ite',:40955)
+    # -- the anion of a phosphorus(III) acid: 'ous acid' -> 'ite'
     ("CCP([O-])[O-]", "ethylphosphonite", "P-72.2.2.2.1.1"),
     ("CP(C)[O-]", "dimethylphosphinite", "P-72.2.2.2.1.1"),
-    # -- the diazonium ion on a nitrogen: the parent hydride of an amino group is azane,:41607)
+    # -- the diazonium ion on a nitrogen: the parent hydride of an amino group is azane
     ("CN(C)[N+]#N", "dimethylazanediazonium", "P-73.2.2.3"),
     ("CC(=O)N(C)[N+]#N", "acetyl(methyl)azanediazonium", "P-73.2.2.3"),
-    # -- the azinate,:25969): a nitrogen cation with two oxides
+    # -- the azinate: a nitrogen cation with two oxides
     ("CC=[N+]([O-])[O-]", "ethylideneazinate", "P-61.5.3"),
     ("C[NH+]([O-])[O-]", "methylazinate", "P-61.5.3"),
     ("c1ccccc1[NH+]([O-])[O-]", "phenylazinate", "P-61.5.3"),
@@ -98,7 +98,7 @@ def test_name_pinned_and_read_back(smiles, expected, rule):
 @pytest.mark.parametrize("smiles", [c[0] for c in CASES if c[2] not in ("P-73.4", "P-72.2.2.2.1.1")])
 def test_class_without_a_blue_book_example_is_no_pin(smiles):
     """The Blue Book gives no example of these anions (the lambda hydride of a substituted centre is a
-    'preselected name' of the parent hydride only,:41112): the name is valid, not preferred."""
+    'preselected name' of the parent hydride only): the name is valid, not preferred."""
     assert name_best_effort(smiles)["tier"] != "pin_verified"
 
 

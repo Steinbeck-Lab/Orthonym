@@ -1,4 +1,4 @@
-""" carotene parent retained names (v47 P2 / A2 slice-1).
+"""carotene parent retained names (v47 P2 / A2 slice-1).
 
 The 28 fundamental C40 carotene parents (all β,γ,ε,κ,φ,χ,ψ end-group pairs) are
 recognized by exact InChIKey (data/natural_products.py::CAROTENE_PARENT_INCHIKEYS)
@@ -18,7 +18,7 @@ from orthonym.validation import opsin_roundtrip_check
 from orthonym.data.natural_products import CAROTENE_PARENT_INCHIKEYS
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 pytestmark = pytest.mark.usefixtures("np_producer_only")
 
 # Representatives across the end-group types (β 6-ring, ε 6-ring, γ exocyclic

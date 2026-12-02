@@ -246,15 +246,15 @@ def test_output_goes_to_the_file_with_a_tier(capsys, tmp_path):
 
 def test_verbose_counts_the_lines_without_a_name_for_a_tier_row(capsys, tmp_path):
     lines = [NAMED, NO_NAME, WIDE]
-    # best-effort names WIDE, so one line is unnamed...
+    # best-effort names WIDE, so one line is unnamed ...
     _, _, err = _batch(capsys, tmp_path, lines, "--emit-tier", "best-effort", "--verbose")
     assert "Processed 3 SMILES, 0 errors, 1 unnamed" in err
     _, _, err = _batch(capsys, tmp_path, lines, "--emit-tier", "best-effort", "--provenance", "--verbose")
     assert "Processed 3 SMILES, 0 errors, 1 unnamed" in err
-    #... the PIN-only tier declines it too...
+    # ... the PIN-only tier declines it too ...
     _, _, err = _batch(capsys, tmp_path, lines, "--emit-tier", "pin", "--provenance", "--verbose")
     assert "Processed 3 SMILES, 0 errors, 2 unnamed" in err
-    #... and the default (the best-effort tier) names it, as best-effort does
+    # ... and the default (the best-effort tier) names it, as best-effort does
     _, _, err = _batch(capsys, tmp_path, lines, "--provenance", "--verbose")
     assert "Processed 3 SMILES, 0 errors, 1 unnamed" in err
     _, _, err = _batch(capsys, tmp_path, lines, "--emit-tier", "best-effort", "--on-failure", "label",

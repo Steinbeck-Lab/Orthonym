@@ -4,12 +4,12 @@ ONE deterministic comparator over a POOLED ring+chain candidate list,
 replacing the staged class-specific ``select_parent`` cascade (the
 root-cause coverage gap: staged branches + fail-open default-to-ring).
 
-Rule grounding (the Blue Book Blue Book, verified 2026-07-19):
+Rule grounding (the Blue Book, verified 2026-07-19):
 - (~18850): max count of principal characteristic group as suffix.
 - (18917): class order N>P>As>Sb>Bi>Si>Ge>Sn>Pb>B>Al>Ga>In>Tl>
   O>S>Se>Te>C; chooses between rings and chains, NOT among rings/'a'-chains.
-- (1) (19340): same class -> ring senior to chain, regardless of
-  hydrogenation (heptylbenzene PIN) or chain length (BB 35011:
+- (19340): same class -> ring senior to chain, regardless of
+  hydrogenation (heptylbenzene PIN) or chain length (the Blue Book:
   2-(7-oxoheptyl)cyclopentane-1-carbaldehyde PIN, ring 5 beats chain 7 on
   a PG tie).
 - (19408): among rings (a) heterocycle (b) has-N (c) earliest
@@ -20,13 +20,13 @@ Rule grounding (the Blue Book Blue Book, verified 2026-07-19):
 - (21016): shared tiebreaks (a) multiple bonds (b) double bonds
   (h) lower suffix locants (j) lower ene/yne locants; mancude rings count
   as noncumulative double bonds.
--: chain skeletal-replacement nomenclature admitted at >= 4
+- chain skeletal-replacement nomenclature admitted at >= 4
   bridging hetero units (candidate ADMISSION gate, not a comparison rule).
 
 Expressibility principle (class rank + hetero criteria): a chain
 heteroatom only counts as SKELETON when the name can express it as such --
-a pure non-carbon hydride chain (silane, phosphane, hydrazine: or a
- replacement-admissible mixed chain. Below that, a mixed C/het chain
+a pure non-carbon hydride chain (silane, phosphane, hydrazine:) or a
+replacement-admissible mixed chain. Below that, a mixed C/het chain
 is a carbon parent with functionalized bridges (a phase semantics) and
 ranks as carbon. Principal-group match atoms are suffix, never skeleton.
 """
@@ -44,7 +44,7 @@ P44_CLASS_ORDER = ['N', 'P', 'As', 'Sb', 'Bi', 'Si', 'Ge', 'Sn', 'Pb',
                    'B', 'Al', 'Ga', 'In', 'Tl', 'O', 'S', 'Se', 'Te', 'C']
 P44_CLASS_RANK = {s: len(P44_CLASS_ORDER) - i for i, s in enumerate(P44_CLASS_ORDER)}
 
-# (c) (the Blue Book) - ring heteroatom seniority.
+# (the Blue Book) - ring heteroatom seniority.
 RING_HETERO_ORDER = ['F', 'Cl', 'Br', 'I', 'O', 'S', 'Se', 'Te', 'P', 'As',
                      'Sb', 'Bi', 'Si', 'Ge', 'Sn', 'Pb', 'B', 'Al', 'Ga', 'In', 'Tl']
 RING_HETERO_RANK = {s: len(RING_HETERO_ORDER) - i for i, s in enumerate(RING_HETERO_ORDER)}
@@ -72,7 +72,7 @@ class ParentCandidate:
 def _ended_by_carbon(mol, chain) -> Tuple[int, ...]:
     """``chain`` without the O, N or S atoms at its ends.
 
-     (the Blue Book, section "Skeletal replacement ('a') nomenclature in acyclic
+    (the Blue Book, section "Skeletal replacement ('a') nomenclature in acyclic
     chains"): "The chain must be terminated by C or one of the following heteroatoms: P, As, Sb, Bi, Si, Ge, Sn, Pb,
     B, Al, Ga, In, or Tl." The skeletal atoms of the chain search are C, N, O and S, so the end of a replacement
     chain is a carbon atom, and an O, N or S that ended the longest path (an ether oxygen bonded to a ring) is a
@@ -97,11 +97,11 @@ def pool_candidates(mol, ring_systems, principal_chain,
     - a longer PG-bearing skeletal hetero chain is admitted ONLY in the
       tied-PG context (PG on BOTH the ring system and the carbon principal
       chain) with a bridging heteroatom - exactly the branch where the
-      legacy staged cascade considered it (a phase / (b)).
+      legacy staged cascade considered it (a phase /).
       Outside that context the skeletal chain must not displace the
       carbon-chain parent (e.g. the secondary-amine C-N-C shape);
     - with no principal group, a longer skeletal chain is admitted at
-      >= 4 bridging hetero units replacement admission).
+      >= 4 bridging hetero units (replacement admission).
     """
     from ..perception.chains import find_longest_skeletal_chain
     from ..perception.functional_groups import get_chain_excluded_atoms
@@ -178,7 +178,7 @@ def _chain_hetero_expressible(mol, atoms) -> bool:
 
 
 def _class_rank(mol, cand: ParentCandidate, principal_group_atoms=None) -> int:
-    """: rank of the most senior EXPRESSIBLE skeletal element."""
+    """rank of the most senior EXPRESSIBLE skeletal element."""
     if cand.kind == 'ring':
         return max((P44_CLASS_RANK.get(mol.GetAtomWithIdx(i).GetSymbol(), 0)
                     for i in cand.atoms), default=0)
@@ -197,8 +197,8 @@ def _class_rank(mol, cand: ParentCandidate, principal_group_atoms=None) -> int:
 def _n_multiple_bonds(mol, atom_set) -> Tuple[int, int]:
     """(multiple, double) bond counts within the candidate skeleton.
 
-    : mancude (aromatic) bonds count as noncumulative double
-    bonds -- GetBondTypeAsDouble returns 1.5 for aromatic, > 1.0 counts.
+    mancude (aromatic) bonds count as noncumulative double
+    bonds -- GetBondTypeAsDouble() returns 1.5 for aromatic, > 1.0 counts.
     """
     n_mult = n_dbl = 0
     for b in bonds_of(mol):
@@ -239,9 +239,9 @@ def _locant_sort_key(v):
     doing that correctly means root-causing the producer that leaks the
     unconverted string in the first place, out of scope for this fix (the
     task brief sanctions the minimal safe fix here). It only guarantees
-    `sorted` cannot raise, matching the project's fail-closed contract.
+    `sorted()` cannot raise, matching the project's fail-closed contract.
 
-    Byte-identical for every list this project has ever fed `sorted`
+    Byte-identical for every list this project has ever fed `sorted()`
     here: a homogeneous-int or homogeneous-(int, str)-tuple list (the
     only two shapes the type contract already allowed) reduces to the
     SAME relative order `sorted(locs)` always gave it, since every
@@ -261,7 +261,7 @@ def _candidate_locants(mol, cand: ParentCandidate, target_atoms,
                        ring_info=None):
     """Lowest-locant set for `target_atoms` on this candidate.
 
-    Chain: try both directions, keep the lower set first point of
+    Chain: try both directions, keep the lower set (first point of
     difference). Ring: use IUPAC locants from ring_info when available for
     THIS ring system, else the deterministic sorted-position fallback
     (`_build_ring_pos` -- same fallback the legacy cascade used).
@@ -325,7 +325,7 @@ def _ring_hetero_rank_vector(mol, atoms):
 
 def _chain_hetero_rank_vector(mol, cand, principal_group_atoms=None):
     """Descending rank vector of EXPRESSIBLE chain skeletal heteroatoms
-    (a)/(c)); suffix (PG-match) heteroatoms never count."""
+    (/(c)); suffix (PG-match) heteroatoms never count."""
     if not _chain_hetero_expressible(mol, cand.atoms):
         return ()
     pg_atoms = _pg_atom_set(principal_group_atoms)
@@ -363,14 +363,14 @@ def compare_with_reason(mol, a: ParentCandidate, b: ParentCandidate, *,
     if r:
         return r, "senior atom class (P-44.1.2)"
 
-    # (1) -- same class: ring senior to chain (also the
+    # -- same class: ring senior to chain (also the
     # ring-on-tie preference of the staged cascade).
     if a.kind != b.kind:
         return ((1 if a.kind == 'ring' else -1),
                 "ring senior to chain (P-44.1.2.2/P-52.2.8)")
 
     if a.kind == 'ring':
-        # (a)..(g)
+        #..(g)
         sa = {mol.GetAtomWithIdx(i).GetSymbol() for i in a.atoms}
         sb = {mol.GetAtomWithIdx(i).GetSymbol() for i in b.atoms}
         r = _cmp(sa != {'C'}, sb != {'C'})
@@ -400,7 +400,7 @@ def compare_with_reason(mol, a: ParentCandidate, b: ParentCandidate, *,
         if r:
             return r, "earlier ring heteroatom set (P-44.2.1.8)"
     else:
-        # (a)..(c)
+        #..(c)
         ha = _chain_hetero_rank_vector(mol, a, principal_group_atoms)
         hb = _chain_hetero_rank_vector(mol, b, principal_group_atoms)
         r = _cmp(len(ha), len(hb))
@@ -452,7 +452,7 @@ def compare_with_reason(mol, a: ParentCandidate, b: ParentCandidate, *,
         if r:
             return r, "lower unsaturation locants (P-44.4.1.10)"
 
-    # Legacy-preserved final criteria (h)/(i) of the staged cascade):
+    # Legacy-preserved final criteria (/(i) of the staged cascade):
     # more substituents, then lower substituent locants.
     pa = _substituent_positions(mol, a)
     pb = _substituent_positions(mol, b)
@@ -497,7 +497,7 @@ def select_parent_unified(
     Pre-empts (admission/priority rules) are preserved from the staged
     implementation; everything else is ONE pooled comparator sort.
 
-     (offer-not-return, a project rule): ``_offer_rank`` selects WHICH
+    (offer-not-return, a project rule): ``_offer_rank`` selects WHICH
     member of the -ranked pool becomes the parent. ``_offer_rank == 0`` (the
     default at every normal call site) commits to ``ranked[0]`` — byte-identical
     to the pre-SP1.3 behaviour for every molecule. A best-effort retry may pass
@@ -518,7 +518,7 @@ def select_parent_unified(
         all_ring_atoms.update(ring)
     ring_tuples = [tuple(sorted(r)) for r in ring_systems]
 
-    # --- Pre-empt 1: no chain -> ring (legacy:735) ---
+    # --- Pre-empt 1: no chain -> ring (legacy) ---
     if not principal_chain:
         return ParentSelectionResult(
             parent_type='ring',
@@ -527,14 +527,14 @@ def select_parent_unified(
             reasoning="P-44.1 unified: no chain provided - ring is parent",
         )
 
-    # --- Pre-empt 2: single-carbon chain (legacy:752-776, verbatim rule) ---
+    # --- Pre-empt 2: single-carbon chain (legacy, verbatim rule) ---
     if len(principal_chain) == 1:
         _single = principal_chain[0]
         _single_ring_attached = any(
             nbr.GetIdx() in all_ring_atoms
             for nbr in mol.GetAtomWithIdx(_single).GetNeighbors()
         )
-        # a skeletal suffix (-ol, -amine,...) or the sulfur suffix of a sulfonic/sulfinic acid or
+        # a skeletal suffix (-ol, -amine, ...) or the sulfur suffix of a sulfonic/sulfinic acid or
         # amide held by this carbon: the ring cannot express the group, the chain does
         _skeletal = (principal_group in SKELETAL_SUFFIX_PGS or single_carbon_hosts_suffix(
             mol, principal_group, principal_group_atoms, _single, all_ring_atoms))

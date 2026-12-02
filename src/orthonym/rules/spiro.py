@@ -12,11 +12,11 @@ IUPAC / rules for spiro naming:
 - Numbering starts at atom adjacent to spiro center in smaller ring
 - Goes around smaller ring, through spiro center, then around larger ring
 
-IUPAC: dispiro/trispiro naming for multiple spiro centers
+IUPAC dispiro/trispiro naming for multiple spiro centers
 - dispiro[a.b.c.d] where a,b,c,d are segment sizes between spiro atoms
 - Numbering starts in terminal ring, proceeds through spiro atoms
 
-IUPAC: heterocyclic spiro compounds use skeletal replacement
+IUPAC heterocyclic spiro compounds use skeletal replacement
 'a' prefixes (oxa, aza, thia, etc.) with locants from spiro numbering
 
 Examples:
@@ -47,7 +47,7 @@ from ..data.chain_names import get_chain_prefix as _get_chain_prefix
 # so reaching into the HW table from a non-HW context is a wrong-prefix bug. The
 # note this comment replaced justified the HW-first order by saying
 # ``get_heteroatom_prefix`` "has typos like Te->'tea'" -- that was not a typo but
-# its ``symbol.lower + 'a'`` fabrication fallback, which is now removed.
+# its ``symbol.lower() + 'a'`` fabrication fallback, which is now removed.
 from ..data.hw_heteroatoms import (
     get_heteroatom_priority,
     sort_heteroatoms_by_priority,
@@ -60,7 +60,7 @@ from ..rules.lambda_convention import (
     LAMBDA as _LAMBDA,
 )
 
-# a phase : the / Table-2.8 lambda-convention logic was promoted
+# a phase: the / Table-2.8 lambda-convention logic was promoted
 # to the shared rules/lambda_convention.py so spiro, acyclic skeletal-replacement
 # and the mononuclear-hydride namers share one fail-closed implementation. The
 # private aliases preserve the spiro public surface (test_spiro_g4.py imports
@@ -198,12 +198,12 @@ def _generate_polyspiro_descriptor(mol, spiro_atoms: Set[int]) -> Optional[str]:
     ri = mol.GetRingInfo()
     all_rings = [list(r) for r in ri.AtomRings()]
 
-    # Wave2 /: tri+ polyspiro descriptors need
+    # Wave2 (/): tri+ polyspiro descriptors need
     # superscript revisit locants and the branched von-Baeyer spiro walk;
     # _reorder_segments_iupac is only correct for dispiro (3 rings). A 4+-ring
     # descriptor in ring-sequential order names a DIFFERENT constitution
     # (OPSIN reparses trispiro[4.2.2.2.2.5]icosane to another molecule).
-    # Wave2 P3- /.3.1/.3.2): build the branched superscript-revisit
+    # Wave2 P3-: build the branched superscript-revisit
     # descriptor. Fail closed (None -> UNSUPPORTED_RING_SYSTEM refusal via the
     # tier_a_ring pure-polyspiro guard) if the branched walk cannot be resolved.
     if len(spiro_atoms) >= 3:
@@ -231,8 +231,8 @@ def _generate_polyspiro_descriptor(mol, spiro_atoms: Set[int]) -> Optional[str]:
     # (the Blue Book): "Each time a spiro atom is reached for the
     # second time its locant, which has already been assigned, is cited as a
     # superscript number to the number of the preceding linking atoms";
-    # 'dispiro[3.2.3^7.2^4]dodecane (PIN)' (:9981), and:9991 recommends the
-    # superscripts for every polyspiro PIN. The walk [t1. b. t2. d] numbers
+    # 'dispiro[3.2.3^7.2^4]dodecane (PIN)', and recommends the
+    # superscripts for every polyspiro PIN. The walk [t1 . b . t2 . d] numbers
     # the first spiro atom t1 + 1 and the second t1 + b + 2 (the order of
     # ``_dispiro_numbering_candidates``), and the walk returns to each of them
     # after the terminal ring t2 and the return arc d. Written '^n', the
@@ -377,7 +377,7 @@ def _branched_spiro_walk(
 def _build_branched_polyspiro(
     mol, spiro_atoms: Set[int]
 ) -> Optional[Tuple[str, Dict[int, int]]]:
-    """ branched polyspiro: superscript-revisit descriptor + numbering.
+    """branched polyspiro: superscript-revisit descriptor + numbering.
 
     Enumerates candidate starts (each non-spiro neighbour of the single spiro
     atom in each smallest terminal ring) and directions, runs the von-Baeyer
@@ -675,8 +675,8 @@ def _walk_ring_between_spiros(
 ) -> List[int]:
     """Walk through a middle ring from entry_spiro to exit_spiro.
 
-     "Linear polyspiro alicyclic ring systems"
-    (``the Blue Book Blue Book``): *"...proceeding consecutively, always
+    "Linear polyspiro alicyclic ring systems"
+    (the Blue Book): *"...proceeding consecutively, always
     by the SHORTER path, to the other terminal ring through each spiro atom
     and then back to the first spiro atom..."* -- the first middle-ring arc
     (numbered right after the first spiro atom) must be the one with FEWER
@@ -806,7 +806,7 @@ def _dispiro_numbering_candidates(
 ) -> List[Dict[int, int]]:
     """Enumerate every -legal numbering of a 3-ring (dispiro) chain.
 
-     fixes the numbering ONLY where the two options actually differ
+    fixes the numbering ONLY where the two options actually differ
     (the smaller terminal ring first; the shorter middle-ring arc first). It
     leaves three genuine free choices unresolved, each a real degree of
     freedom the Blue Book does not break itself:
@@ -816,7 +816,7 @@ def _dispiro_numbering_candidates(
           spiro atom's two ring-neighbours starts the count);
       (3) which middle-ring arc is numbered first, when the two arcs TIE
           in length.
-    Task F  found that leaving these to raw RDKit ring/neighbour
+    Task F found that leaving these to raw RDKit ring/neighbour
     iteration order (rather than enumerating them) made the heteroatom locant
     depend on the input SMILES atom order -- a determinism-gate violation,
     even though every resulting name still round-trips to the same molecule.
@@ -845,7 +845,7 @@ def _dispiro_numbering_candidates(
         t1_traversals = _spiro_ring_traversals(mol, t1, a1)
         t2_traversals = _spiro_ring_traversals(mol, t2, a2)
         for first_mid, second_mid in mid_orders:
-            # (the Blue Book Blue Book): the descriptor is cited
+            # (the Blue Book): the descriptor is cited
             # "...through each spiro atom and then BACK TO THE FIRST spiro atom".
             # The first middle arc (segment ``b``) is numbered forward, a1->a2,
             # right after the first spiro atom; the second/return arc (the last
@@ -878,13 +878,13 @@ def _get_polyspiro_numbering(
     """Generate IUPAC numbering for a polyspiro system.
 
     ``suffix_ring_atoms`` (a phase SUBST-01 parity with ``get_spiro_numbering``,
-    the monospiro sibling): the free valence of a spiro SUBSTITUENT,
+    the monospiro sibling): the free valence of a spiro SUBSTITUENT
     -- ranked after heteroatoms in the lowest-locant tiebreak below, so a
     polyspiro substituent's attachment point gets the lowest locant available
     once the heteroatom placement (if any) is settled.
 
     ``prefix_ring_atoms``, ``rank_full_molecule`` and ``whole_molecule``: as in
-    ``get_spiro_numbering`` (f), then (g) and (j) for a numbering of
+    ``get_spiro_numbering`` (then (g) and (j) for a numbering of
     the whole molecule)."""
     ri = mol.GetRingInfo()
     all_rings = [list(r) for r in ri.AtomRings()]
@@ -930,7 +930,7 @@ def _get_polyspiro_numbering(
         # atoms, ranked after heteroatoms (same order as get_spiro_numbering).
         suffix_locs = sorted(loc for a, loc in mapping.items()
                               if a in suffix_set)
-        # (f) (the Blue Book), as in get_spiro_numbering: empty
+        # (the Blue Book), as in get_spiro_numbering: empty
         # when the caller passes no prefix atoms, so the ordering is unchanged.
         prefix_locs = sorted(mapping[a] for a in prefix_list if a in mapping)
         return (het_locs, het_by_seniority, suffix_locs, prefix_locs)
@@ -946,7 +946,7 @@ def _get_polyspiro_numbering(
 
 
 def _spiro_exocyclic_prefix_atoms(mol, ring_atoms: Set[int]) -> List[int]:
-    """The (f) input read from the molecule itself: each ring atom of the
+    """The input read from the molecule itself: each ring atom of the
     spiro system once for every exocyclic heavy neighbour (a gem-dimethyl carbon
     twice), as ``general_engine._prefix_ring_atoms`` gives the general engine.
     For the substituent-prefix names of ``name_spiro_system``'s callers, which
@@ -960,7 +960,7 @@ def _spiro_exocyclic_prefix_atoms(mol, ring_atoms: Set[int]) -> List[int]:
 
 
 def _spiro_cip_locant_key(mol, mapping: Dict[int, int], prefixes=()) -> tuple:
-    """ (j) key (``naming_utils.numbering_cip_key``) of one spiro
+    """key (``naming_utils.numbering_cip_key``) of one spiro
     numbering: each numbered ring atom's R/S/r/s and each ring double bond's
     Z/E, at its locant (the lower locant of the bond), and the descriptors cited
     inside the ``prefixes`` (``(locant, prefix name)``), together."""
@@ -993,20 +993,20 @@ def _select_spiro_numbering(
     mol, candidates, key, canon_key, ring_set: Set[int], prefix_atoms,
     suffix_set: Set[int], rank_full_molecule: bool, whole_molecule=None,
 ) -> Dict[int, int]:
-    """The numbering with the lowest ``key``; a tie goes to (g), then (j),
+    """The numbering with the lowest ``key``; a tie goes to then (j),
     when the numbering is one of the whole molecule, then to the canonical ranks.
 
-     NUMBERING (the Blue Book): "(g) lowest locants for the
-    substituent cited first as a prefix in the name" (:3307), then "(j) When
+    NUMBERING (the Blue Book): "(g) lowest locants for the
+    substituent cited first as a prefix in the name", then "(j) When
     there is a choice for lower locants related to the presence of stereogenic
     centers or stereoisomers, the lower locant is assigned to CIP
-    stereodescriptors Z, R, M, and r... that are preferred to E, S, P, and s"
-    (:3346); '(5R,7S)-1,8-dioxadispiro[4.1.4^7.2^5]tridecane (PIN)' and
-    '(1S,5R,7S)-1,7-dimethylspiro[4.5]decane (PIN)',:49166,
-    :49172). The prefix names come from ``heterocycles._ring_prefix_names`` (the
+    stereodescriptors Z, R, M, and r ... that are preferred to E, S, P, and s"
+    ; '(5R,7S)-1,8-dioxadispiro[4.1.4^7.2^5]tridecane (PIN)' and
+    '(1S,5R,7S)-1,7-dimethylspiro[4.5]decane (PIN)' (
+    ). The prefix names come from ``heterocycles._ring_prefix_names`` (the
     same (g) source as the heterocycle numbering); when one cannot be named, (g)
     and (j) are both skipped, so a tie (g) would break never goes to (j). (j) is
-    skipped for an isotopically modified molecule, because (i) (:3336) comes
+    skipped for an isotopically modified molecule, because (i) comes
     first and this key does not model it. Only for ``rank_full_molecule``: the
     callers that number a ring-only submolecule would read prefix names and CIP
     labels of a different molecule. Without it the result equals the old
@@ -1035,7 +1035,7 @@ def _select_spiro_numbering(
             isotopic = any(a.GetIsotope() for a in mol.GetAtoms())
 
             def _g_j(mapping: Dict[int, int]):
-                # (g) by, which leaves R and S out (the Blue Book); then (i) (:3336), then (j) (:3346)
+                # (g) by which leaves R and S out (the Blue Book); then (i), then (j)
                 return spiro_tie_key(mol, mapping, names, {_at(a): loc for a, loc in mapping.items()},
                                      whole_molecule is not None, isotopic)
 
@@ -1090,16 +1090,16 @@ def get_spiro_numbering(
     """
     Generate IUPAC numbering for a monospiro system.
 
-    IUPAC /: numbering starts at an atom adjacent to the
+    IUPAC / numbering starts at an atom adjacent to the
     spiro centre in the SMALLER ring, proceeds around that ring, through the
     spiro centre, then around the larger ring.
 
     Among the directional choices (which spiro-neighbour starts each ring, and
     — when the two rings are the same size — which ring is numbered first), the
     chosen numbering gives the LOWEST locants to the heteroatoms considered
-    together, then to the most senior heteroatom /,
+    together, then to the most senior heteroatom (/),
     then — a phase SUBST-01, mirroring ``get_bicyclo_numbering`` — to the
-    ``suffix_ring_atoms`` (the free valence of a spiro SUBSTITUENT,.
+    ``suffix_ring_atoms`` (the free valence of a spiro SUBSTITUENT).
     A spelling-independent canonical-rank tiebreak makes the result fully
     deterministic for symmetric systems (e.g. spiro[5.5] acetals). This both
     fixes the latent SMILES-order dependence in heteroatom locants (a tetra-
@@ -1108,7 +1108,7 @@ def get_spiro_numbering(
     symmetric carbocyclic spiro substituent flipped between equivalent locants
     (spiro[5.5]undecan-3-yl vs -9-yl) by SMILES order.
 
-    ``prefix_ring_atoms`` (f)), ``rank_full_molecule`` and ``whole_molecule`` (then (g),
+    ``prefix_ring_atoms``, ``rank_full_molecule`` and ``whole_molecule`` (then (g),
     and (j) for a numbering of the whole molecule): see ``_select_spiro_numbering``.
 
     Returns a dict mapping atom index to IUPAC locant (1-indexed), or {} when
@@ -1164,7 +1164,7 @@ def get_spiro_numbering(
         ]
         # (1) lowest locants for ALL heteroatoms together
         het_locs = sorted(loc for _a, loc in heteros)
-        # (2) then lowest locants to the most senior heteroatom (O > S >...)
+        # (2) then lowest locants to the most senior heteroatom (O > S > ...)
         het_by_seniority = sorted(
             (get_heteroatom_priority(mol.GetAtomWithIdx(a).GetSymbol()), loc)
             for a, loc in heteros
@@ -1173,9 +1173,9 @@ def get_spiro_numbering(
         # containing atoms with nonstandard bonding numbers'): "Heteroatoms having
         # nonstandard bonding numbers receive lowest locants in accordance with the
         # numbering of the corresponding spiro ring system", and
-        # (:10857): "If there is a choice, lower locants are assigned to
+        #: "If there is a choice, lower locants are assigned to
         # heteroatoms with the higher bonding number" -- '2λ6,4λ4-dithiaspiro[5.5]
-        # undecane (PIN)' (:10863). Part of the parent hydride numbering, so it
+        # undecane (PIN)'. Part of the parent hydride numbering, so it
         # follows the heteroatom tiers, as does for von Baeyer rings
         # (bicyclo.get_bicyclo_numbering). Sorted (locant, -bonding number): the
         # λ atoms' locant set first, then λ6 before λ4 on a positional tie. Empty
@@ -1189,9 +1189,9 @@ def get_spiro_numbering(
         # (after heteroatoms) so a symmetric spiro SUBSTITUENT is minimal AND
         # deterministic (spiro[5.5]undecan-3-yl, never -9-yl).
         suffix_locs = sorted(loc for a, loc in mapping.items() if a in suffix_set)
-        # (3b) Wave2 /.2): lowest locants to ring multiple
+        # (3b) Wave2: lowest locants to ring multiple
         # bonds as a set, then to double bonds. Ranked after heteroatoms
-        # and the free-valence tier: free valence
+        # and the free-valence tier (free valence
         # outranks unsaturated sites); empty for saturated systems, so their
         # ordering is unchanged.
         unsat_all = sorted(
@@ -1202,7 +1202,7 @@ def get_spiro_numbering(
         )
         # (3c) (the Blue Book) "(f) detachable alphabetized prefixes,
         # all considered together in a series of increasing numerical order"
-        # (:3301), after the suffixes and the 'ene'/'yne' endings. ``prefix_ring_atoms``
+        #, after the suffixes and the 'ene'/'yne' endings. ``prefix_ring_atoms``
         # lists each prefix-bearing ring atom once per prefix (empty when the
         # caller has none, so the ordering is unchanged there).
         prefix_locs = sorted(mapping[a] for a in prefix_list if a in mapping)
@@ -1214,7 +1214,7 @@ def get_spiro_numbering(
         seq = [a for a, _loc in sorted(mapping.items(), key=lambda kv: kv[1])]
         return tuple(canon[a] for a in seq)
 
-    # (5) (g) and (j) for a numbering of the whole molecule.
+    # (5) and (j) for a numbering of the whole molecule.
     return _select_spiro_numbering(
         mol, candidates, _key, _canon_key, ring_atom_set, prefix_list,
         suffix_set, rank_full_molecule, whole_molecule)
@@ -1309,7 +1309,7 @@ def _spiro_system_numbering(
     mol, spiro_atoms_set: Set[int], ring_atoms: Set[int],
 ) -> Optional[Dict[int, int]]:
     """The numbering of a pure spiro system inside the whole molecule ``mol``:
-    the numbering with (f) over the exocyclic groups, then (g) and
+    the numbering with over the exocyclic groups, then (g) and
     (j) (``_select_spiro_numbering``)."""
     prefix_atoms = _spiro_exocyclic_prefix_atoms(mol, set(ring_atoms))
     if len(spiro_atoms_set) == 1:
@@ -1375,15 +1375,15 @@ def name_spiro_system(mol):
             ring_atoms_to_check |= ring_set
 
     # Compute IUPAC numbering for the spiro system. The callers cite every
-    # exocyclic group as a substituent prefix on this numbering, so (f)
+    # exocyclic group as a substituent prefix on this numbering, so
     # "detachable alphabetized prefixes, all considered together in a series of
     # increasing numerical order" (the Blue Book) ranks them, then (g) and
-    # (j): '(1S,5R,7S)-1,7-dimethylspiro[4.5]decane (PIN)' (:49172), not
+    # (j): '(1S,5R,7S)-1,7-dimethylspiro[4.5]decane (PIN)', not
     # '4,9-dimethyl'. The direction round each ring is free.
     atom_to_locant = _spiro_system_numbering(
         mol, spiro_atoms_set, ring_atoms_to_check) or {}
 
-    # --- Wave2 T6a: ring unsaturation splice / ---
+    # --- Wave2 T6a: ring unsaturation splice (/) ---
     # Map each ring multiple bond onto the fixed spiro numbering and emit the
     # unsaturated parent stem (spiro[4.5]dec-6-ene). The numbering itself is
     # ene-aware (get_spiro_numbering tier 3b). Anything not expressible with
@@ -1406,7 +1406,7 @@ def name_spiro_system(mol):
         parent_name = _get_alkane_name(total_atoms)
     else:
         if n_spiro != 1 or not atom_to_locant:
-            # Polyspiro unsaturation on a dispiro+ numbering) is
+            # Polyspiro unsaturation (on a dispiro+ numbering) is
             # not implemented — fail closed rather than drop the bond.
             return None
         double_locs: List[int] = []
@@ -1451,14 +1451,14 @@ def name_spiro_system(mol):
 
 
 def name_charged_spiro_system(mol, cation_idx: int) -> str:
-    """ SKELETAL REPLACEMENT ('a') NOMENCLATURE FOR CATIONS (the Blue Book), method (1): the name of a
+    """SKELETAL REPLACEMENT ('a') NOMENCLATURE FOR CATIONS (the Blue Book), method (1): the name of a
     spiro system carrying a single cationic ring HETEROATOM at its junction (a quaternary onium whose four bonds are
     all ring bonds, e.g. a ring N+) as the skeletal-replacement spiro parent with the suffix 'ylium'.
 
-    ``5λ5-arsaspiro[4.4]nonan-5-ylium (PIN)`` (:41802) is the book's example: the junction has four bonds, one above
+    ``5λ5-arsaspiro[4.4]nonan-5-ylium (PIN)`` is the book's example: the junction has four bonds, one above
     the standard bonding number of N, P, As and Sb, and no neutral parent hydride has it, so the cation is the
     hydride ion lost from the λ5 hydride, and "names that do not require designation of the skeletal atom in a
-    nonstandard valence state by the λ-convention are preferred" (:41769) is of no use to it. The builder is
+    nonstandard valence state by the λ-convention are preferred" is of no use to it. The builder is
     ``charged_spiro.name_charged_spiro``; the groups on the rings are cited by the helper of the neutral spiro
     route. Any other junction cation keeps the suffix 'ium'.
 
@@ -1468,7 +1468,7 @@ def name_charged_spiro_system(mol, cation_idx: int) -> str:
     Example (round-trips on the caller's RT gate):
         >>> from rdkit import Chem
         >>> m = Chem.MolFromSmiles('C1CCCC[N+]12CCCCC2')
-        >>> cat = next(a.GetIdx for a in m.GetAtoms if a.GetFormalCharge == 1)
+        >>> cat = next(a.GetIdx() for a in m.GetAtoms() if a.GetFormalCharge() == 1)
         >>> name_charged_spiro_system(m, cat)
         '6λ5-azaspiro[5.5]undecan-6-ylium'
     """
@@ -1493,7 +1493,7 @@ def _build_hetero_prefix(
     Returns the shared ``ring_replacement.ReplacementPrefix``: ``.prefix`` is the
     string (byte-identical to what this builder always returned) and ``.per_atom``
     is ``(atom_idx, morpheme)`` for every heteroatom that string spells, built in
-    the SAME loop that spells it. ``.unexpressed`` is always ```` -- this builder
+    the SAME loop that spells it. ``.unexpressed`` is always ``()`` -- this builder
     REFUSES rather than reporting an inexpressible atom, and the totality gate
     below is what guarantees that.
 
@@ -1511,12 +1511,12 @@ def _build_hetero_prefix(
 
     Why the totality gate is HERE and not only in the callers
     --------------------------------------------------------
-     spiro replacement is a Table-1.5 context, and that table is a CLOSED
+    spiro replacement is a Table-1.5 context, and that table is a CLOSED
     list. This builder has two callers: ``name_spiro_system`` (the PIN spiro
     dispatch, tried BEFORE the general engine) and
     ``vonbaeyer_universal.analyze_spiro_universal``. Only the second one checked
     ``build_replacement_prefix(...).unexpressed``, so the PIN path reached
-    ``polycyclic_bridged.get_heteroatom_prefix``'s ``symbol.lower + 'a'``
+    ``polycyclic_bridged.get_heteroatom_prefix``'s ``symbol.lower() + 'a'``
     fallback and shipped ``2-alaspiro[5.5]undecane`` -- ``ala`` is not a Blue Book
     term. Gating inside the builder makes both callers safe, and any future third
     caller safe by construction, which is what the sibling-drift that caused this
@@ -1535,13 +1535,13 @@ def _build_hetero_prefix(
     if not numbering:
         return None
 
-    # TOTALITY GATE /. The shared primitive owns the
+    # TOTALITY GATE (/). The shared primitive owns the
     # Table-1.5 element set and reports every skeletal atom it cannot spell:
     # an off-table element, or an in-table one the numbering does not reach (no
     # locant to cite). Refuse before spelling anything -- a ring stem must never
     # count an atom that no morpheme in the name spells.
     totality = build_replacement_prefix(mol, numbering, set(ring_atoms))
-    # ``pin``: the PIN spiro dispatch refuses the 'a' name of a spiro system of one noncarbon element,
+    # ``pin``: the PIN spiro dispatch refuses the 'a' name of a spiro system of one noncarbon element (
     # ``ReplacementPrefix.preselected_only``); the general engine still offers it, as a name for general nomenclature.
     if totality.unexpressed or (pin and totality.preselected_only):
         return None
@@ -1574,14 +1574,14 @@ def _build_hetero_prefix(
         by_element.setdefault(symbol, []).append((locant, lam, atom_idx))
 
     # Cite elements in skeletal-replacement seniority order
-    # / hw_heteroatoms: O > S > Se > Te > N > P >... > Si > B),
+    # (/ hw_heteroatoms: O > S > Se > Te > N > P > ... > Si > B),
     # replacing the old hard-coded list (which omitted Te/Ge/As/Sb).
     prefix_parts = []
     per_atom: List[Tuple[int, str]] = []
     for element in sort_heteroatoms_by_priority(list(by_element.keys())):
         # Sort on the LOCANT only. A numbering is a bijection, so no two atoms of
         # one element share a locant and nothing below the first key is ever
-        # compared -- but the old bare ``sorted`` would have compared a
+        # compared -- but the old bare ``sorted()`` would have compared a
         # ``lambda`` of ``None`` against an ``int`` and raised if one ever did.
         entries = sorted(by_element[element], key=lambda e: e[0])
         # Spiro replacement is a **Table 1.5** context, so the prefix
@@ -1671,18 +1671,18 @@ def get_rings_from_spiro_center(
 #
 # Design notes (codified from audit):
 # * lock — `is_spiro_system` body remains byte-identical. Mixed
-# cases are a SEPARATE detector (`is_mixed_spiro_fused`) and a
-# SEPARATE name builder (`name_mixed_spiro_fused`).
+#    cases are a SEPARATE detector (`is_mixed_spiro_fused`) and a
+#    SEPARATE name builder (`name_mixed_spiro_fused`).
 # * + AUTONOM — name_mixed_spiro_fused implements separable
-# parts: identify fused component → name via existing fused-ring
-# pipeline → identify spiro side ring → name algorithmically →
-# recombine with primed locant on the side-ring's spiro-attachment
-# locant only (Q-05 OPSIN preview confirmed parseable).
+#    parts: identify fused component → name via existing fused-ring
+#    pipeline → identify spiro side ring → name algorithmically →
+#    recombine with primed locant on the side-ring's spiro-attachment
+#    locant only (Q-05 OPSIN preview confirmed parseable).
 # * — no postprocessor band-aids. When the algorithm cannot
-# name a fixture, return None and let the caller log to
-# AUTONOM-followups.md.
+#    name a fixture, return None and let the caller log to
+#    AUTONOM-followups.md.
 # * scope: monospiro mixed cases (1 spiro centre joining a fused
-# component to a single side ring). Multi-spiro mixed cases return
+#    component to a single side ring). Multi-spiro mixed cases return
 # None and are logged as follow-ups.
 # ============================================================================
 
@@ -1726,7 +1726,7 @@ def is_mixed_spiro_fused(mol, allow_vonbaeyer: bool = False,
     if restrict_atoms is not None:
         # Task C: name ONE ring system of a molecule that has several disjoint
         # spiro cores (two bridged spiro-hydantoins, a spiro core plus a
-        # spiro-substituent...). Consider only the spiro atoms and rings inside
+        # spiro-substituent ...). Consider only the spiro atoms and rings inside
         # this system, so the sibling spiro core is not miscounted as a second
         # spiro atom (which would void this monospiro-only namer).
         spiro_atoms = {a for a in spiro_atoms if a in restrict_atoms}
@@ -1820,7 +1820,7 @@ def get_spiro_iupac_locants(mol) -> Optional[Dict[int, _Locant]]:
     ring_atoms: Set[int] = set()
     for r in ri.AtomRings():
         ring_atoms.update(r)
-    # The same numbering as name_spiro_system (f), (g), (j) over the
+    # The same numbering as name_spiro_system ((g), (j) over the
     # molecule's exocyclic groups), so every consumer of these locants agrees
     # with the spiro parent name.
     numbering = _spiro_system_numbering(mol, set(spiro_atoms), ring_atoms)
@@ -1987,10 +1987,10 @@ def _name_vonbaeyer_fused_component(
 
     A monospiro atom can join a von-Baeyer bicyclic/tricyclic component
     (``bicyclo[2.2.1]heptane``, ``3-azabicyclo[3.3.0]octane``,
-    ``7-oxabicyclo[4.1.0]heptane``...) to a second ring. Such a component has
+    ``7-oxabicyclo[4.1.0]heptane`` ...) to a second ring. Such a component has
     no ortho-fusion / retained-catalog name, so ``_name_fused_component``'s two
     systematic branches decline and ``name_mixed_spiro_fused`` used to abstain.
-     names the whole thing in the SEPARABLE form
+    names the whole thing in the SEPARABLE form
     ``spiro[bicyclo[...]-x,y'-<comp2>]``; this builds the von-Baeyer half via
     the shared ``analyze_cage_universal`` engine (which numbers the component in
     ORIGINAL-mol indices, so the spiro-junction atom gets its von-Baeyer locant
@@ -2065,7 +2065,7 @@ def _name_fused_component(
     core_match = match_fused_heterocycle_core(frag)
     if core_match is not None:
         core_name, atom_mapping_in_frag, _core_smiles = core_match
-        # atom_mapping_in_frag: Dict[int, int|str] — locants for each frag atom.
+        # atom_mapping_in_frag : Dict[int, int|str] — locants for each frag atom.
         # CP2b: carry a letter-suffixed fusion locant ('9a'/'4a') back as a
         # STRING (not coerced to base int), exactly as the systematic branch does
         # post-`:1704`, so a SUBSTITUENT on a ring-fusion atom is cited with its
@@ -2074,7 +2074,7 @@ def _name_fused_component(
         # spiro DESCRIPTOR locant stays an integer peripheral position: a spiro
         # junction that can only be numbered as a fusion atom is VOIDed
         # (fail-closed) by name_mixed_spiro_fused's guard (`:2268`) — OPSIN
-        # rejects a lettered locant in the spiro slot. (The old int coercion
+        # rejects a lettered locant in the spiro slot. (The old int() coercion
         # here silently mis-lettered fusion-atom decorations; the spirobi hydro
         # path takes uncoerced locants from `_component_raw_catalog_locants`
         # directly, so it is unaffected.)
@@ -2092,9 +2092,9 @@ def _name_fused_component(
                 if base:
                     atom_to_locant_in_orig[frag_to_orig[frag_idx]] = base
         # Orient the catalog numbering by LOWEST locants to the cited positions
-        # / — mirroring the systematic branch's cited-atom
+        # (/) — mirroring the systematic branch's cited-atom
         # orientation below. A symmetric catalog core (quinolizidine's ring-swap
-        # 3<->7, 2<->8,... automorphism) has several equally-established
+        # 3<->7, 2<->8, ... automorphism) has several equally-established
         # numberings, and ``match_fused_heterocycle_core`` returns an arbitrary
         # one, so a spiro/substituent citation would flip locants (e.g. spiro
         # ``3'`` vs ``7'``) with SMILES atom order. Enumerate the component's
@@ -2148,8 +2148,8 @@ def _name_fused_component(
         # N's sit at 1,3 and the spiro carbon necessarily lands on a valid
         # carbon peripheral locant. ``_orient_catalog_numbering`` then picks the
         # automorphism giving the cited atoms (spiro junction + every
-        # substituent-bearing ring atom) the lowest locants /
-        #. Falls back to the legacy walk only if the authority
+        # substituent-bearing ring atom) the lowest locants (/
+        #). Falls back to the legacy walk only if the authority
         # declines (all-carbon systems where both agree anyway).
         cited_orig = {
             a for a in fused_atoms
@@ -2159,21 +2159,21 @@ def _name_fused_component(
         # The right numbering AUTHORITY depends on whether the fused component
         # carries heteroatoms, because the two candidates disagree and each is
         # right for exactly one case:
-        # * HETEROATOM-containing (cyclopenta[d]pyrimidine, benzo[d]pyrimidine,
-        # furo[3,4-b]pyridine...): the heteroatoms have FIXED canonical
-        # locants (N at 1,3 in a pyrimidine). ``_synthesize_fused_locants``'s
-        # peripheral walk IGNORED them and put the spiro CARBON at locant 1 —
-        # a nitrogen position — so OPSIN rejected the descriptor.
-        # ``compute_fused_numbering`` is the authority that spelled the name
-        # (fused_rings.py:293/426) and respects the heteroatom positions, so
-        # the spiro carbon lands on a valid carbon locant consistent with the
-        # stem.
-        # * ALL-CARBON (hexahydronaphthalene, decahydronaphthalene...): there
-        # is no heteroatom constraint; the name-builder oriented the hydro
-        # prefix to the lowest carbon locants and the peripheral walk matches
-        # it, whereas ``compute_fused_numbering`` can pick a DIFFERENT
-        # automorphism (spiro 1 -> 8) that desyncs from the baked-in
-        # ``1,2,3,4,5,6-hexahydro`` prefix. Keep the legacy walk here.
+        #   * HETEROATOM-containing (cyclopenta[d]pyrimidine, benzo[d]pyrimidine,
+        #     furo[3,4-b]pyridine ...): the heteroatoms have FIXED canonical
+        #     locants (N at 1,3 in a pyrimidine). ``_synthesize_fused_locants``'s
+        #     peripheral walk IGNORED them and put the spiro CARBON at locant 1 —
+        #     a nitrogen position — so OPSIN rejected the descriptor.
+        #     ``compute_fused_numbering`` is the authority that spelled the name
+        #     (fused_rings.py:293/426) and respects the heteroatom positions, so
+        #     the spiro carbon lands on a valid carbon locant consistent with the
+        #     stem.
+        #   * ALL-CARBON (hexahydronaphthalene, decahydronaphthalene ...): there
+        #     is no heteroatom constraint; the name-builder oriented the hydro
+        #     prefix to the lowest carbon locants and the peripheral walk matches
+        #     it, whereas ``compute_fused_numbering`` can pick a DIFFERENT
+        #     automorphism (spiro 1 -> 8) that desyncs from the baked-in
+        #     ``1,2,3,4,5,6-hexahydro`` prefix. Keep the legacy walk here.
         # (Any residual mismatch is caught by the offer RT gate — abstain, never
         # a wrong constitution.)
         frag_has_hetero = any(
@@ -2225,7 +2225,7 @@ def _orient_catalog_numbering(
     cited_orig: Set[int],
 ) -> Dict[int, Union[int, str, Tuple[int, str]]]:
     """Choose the LOWEST-locant automorphism numbering of a catalog-matched fused
-    component for the CITED positions, deterministically /.
+    component for the CITED positions, deterministically (/).
 
     ``match_fused_heterocycle_core`` returns ONE of a symmetric ring system's
     equally-established numberings — quinolizidine's ring-swap automorphism maps
@@ -2274,7 +2274,7 @@ def _synthesize_fused_locants(
     shape) that ``name_ortho_fused_bicyclic`` named (``decahydronaphthalene``,
     ``octahydro-1H-indene``, …) but for which it supplied no locant map.
 
-    Numbers per ** / ** (the Blue Book — a fusion
+    Numbers per / (the Blue Book — a fusion
     position takes a LETTER following the preceding peripheral locant):
 
       * peripheral atoms get integers ``1..k`` (``k = total ring atoms - 2``);
@@ -2393,7 +2393,7 @@ def _synthesize_fused_locants(
     def _select_key(locs: Dict[int, Union[int, str]]):
         # (1) lowest locants to the cited positions (spiro atom + substituents);
         # (2) a fully deterministic, atom-order-invariant binding of every
-        # locant to the canonical rank of the atom that received it.
+        #     locant to the canonical rank of the atom that received it.
         cited_key = tuple(sorted(_locant_sort_key(locs[a]) for a in cited))
         bind_key = tuple(sorted(
             (_locant_sort_key(loc), ranks[a]) for a, loc in locs.items()))
@@ -2443,7 +2443,7 @@ def _name_side_ring(
         if not name:
             return None
         # CT.2: for a PARTIALLY-SATURATED mancude heteromonocycle
-        # (thiazoline, dihydropyran,...) ``name_heterocycle`` numbers the ring
+        # (thiazoline, dihydropyran, ...) ``name_heterocycle`` numbers the ring
         # through ``_mancude_hydro_select`` (the authority that owns the hydro /
         # indicated-H locants). The independent ``_walk_side_ring_locants`` walk
         # can DISAGREE with that numbering — e.g. it put the thiazoline spiro
@@ -2465,7 +2465,7 @@ def _name_side_ring(
             }
         else:
             # Task C: a FULLY-SATURATED heteromonocyclic side ring (imidazolidine,
-            # piperidine, pyrrolidine, 1,3-diazinane, oxane...) is NOT mancude, so
+            # piperidine, pyrrolidine, 1,3-diazinane, oxane ...) is NOT mancude, so
             # ``_mancude_hydro_numbering`` declines. The old fallback,
             # ``_walk_side_ring_locants``, numbered the ring by an INDEPENDENT walk
             # from one heteroatom that DISAGREED with the name: for imidazolidine
@@ -2475,7 +2475,7 @@ def _name_side_ring(
             # rejects ``spiro[chromane-4,3'-imidazolidine]`` (a spiro junction on
             # an N) but accepts the name-consistent ``...-4,5'-...`` (the spiro C
             # at a carbon). ``_number_hetero_side_ring`` gives the heteroatoms
-            # their canonical lowest locants, so the stem and the
+            # their canonical lowest locants (so the stem and the
             # numbering agree) and the spiro junction the lowest locant among
             # those, DETERMINISTICALLY (independent of RDKit atom order,
             # unlike ``orient_heterocycle``). (Reached only via
@@ -2520,7 +2520,7 @@ def _number_hetero_side_ring(mol, side_ring: List[int]) -> Optional[Dict[int, in
     """Number a saturated heteromonocyclic spiro side ring DETERMINISTICALLY and
     consistently with its stem name (Task C).
 
-    /.4 give the heteroatoms the lowest locants as a set, then the
+    give the heteroatoms the lowest locants as a set, then the
     most-senior heteroatom the lowest locant; then gives the spiro
     junction the lowest locant among the numberings that still satisfy the
     heteroatom rule. This is the ONE numbering that is (a) consistent with the
@@ -2605,7 +2605,7 @@ def _walk_side_ring_locants(
     For carbocyclic side rings, locant 1 is chosen at the spiro-attached
     atom (i.e., the atom at the spiro centre). For heterocyclic side
     rings, locant 1 is the highest-priority heteroatom (O > S > Se > N >
-    P > Si > B per IUPAC. The walk direction is the one giving
+    P > Si > B per IUPAC). The walk direction is the one giving
     the lowest locant set for the spiro attachment atom (reuse).
 
     Returns Dict[atom_idx -> locant_in_side_ring].
@@ -2626,7 +2626,7 @@ def _walk_side_ring_locants(
     if hetero_first:
         # a phase-04: use canonical IUPAC priority from
         # data.hw_heteroatoms (which includes halogens F < Cl < Br < I <
-        # O < S <... per. The previous local dict was
+        # O < S < ... per). The previous local dict was
         # missing halogen entries, causing F/Cl/Br/I ring atoms to fall
         # through to default priority 99 (least senior) when IUPAC
         # requires them to be MOST senior.
@@ -2643,11 +2643,11 @@ def _walk_side_ring_locants(
     else:
         # Carbocyclic: locant 1 at the spiro centre per spiro-descriptor
         # conventions for the side ring; the caller's ``spiro_start`` (the junction toward
-        # the earlier-cited component, when the ring has two spiro atoms.
+        # the earlier-cited component) when the ring has two spiro atoms.
         start = (spiro_start if spiro_start in ring else
                  spiro_in_ring[0] if spiro_in_ring else ring[0])
 
-    # Walk the ring and assign 1, 2,..., N.
+    # Walk the ring and assign 1, 2, ..., N.
     # Two directions possible — pick the one giving the LOWEST set of
     # spiro-locants (reuse).
     candidates = []
@@ -2687,8 +2687,8 @@ def _walk_side_ring_locants(
 
 
 def _component_alpha_key(name: str) -> str:
-    """Alphanumerical sort key for a spiro ring-component name /
-    . Compare by the ring-component name itself, ignoring a leading
+    """Alphanumerical sort key for a spiro ring-component name (/
+    ). Compare by the ring-component name itself, ignoring a leading
     indicated-hydrogen descriptor — e.g. ``1H-indene`` -> ``indene`` so that
     ``cyclopentane`` (c) sorts before ``indene`` (i), per the Note
     ("the first ring to be cited is determined by alphabetical order and not
@@ -2704,13 +2704,13 @@ def _bracket_component_locants(name: str) -> str:
     brackets: ``1-benzothiophene`` -> ``[1]benzothiophene``, ``1,3-oxazole`` ->
     ``[1,3]oxazole``.
 
-     Note (the Blue Book): "The double set of brackets in this name
+    Note (the Blue Book): "The double set of brackets in this name
     occurs because the spiro name requires them and brackets are used to enclose
-    locants belonging to component names (see ", in
-    '3H,3'H-2,2'-spirobi[[1]benzothiophene] (PIN)' (:10160). (:10295):
+    locants belonging to component names ", in
+    '3H,3'H-2,2'-spirobi[[1]benzothiophene] (PIN)'.:
     "All locants present in bicyclic fused benzo ring component or
     Hantzsch-Widman named component are placed in brackets (without primes for
-    the second component...)".
+    the second component ...)".
 
     Only the heteroatom locants that open a one-word mancude or Hantzsch-Widman
     component name are moved; a name without leading locants (``quinoline``,
@@ -2734,7 +2734,7 @@ def _strip_consumed_indicated_h(component_name: str, spiro_locant) -> str:
     A mancude component such as ``1H-indene`` carries indicated hydrogen to
     place its single sp3 centre. When the quaternary spiro atom occupies that
     centre, the indicated hydrogen is no longer needed in the complete
-    structure /, e.g. spiro at indene C1 -> ``indene``,
+    structure (/), e.g. spiro at indene C1 -> ``indene``,
     giving ``spiro[cyclopentane-1,1'-indene]`` (NOT ``...1H-indene]``).
 
     Conservative: only strips when the indicated-H locant equals the spiro
@@ -2754,7 +2754,7 @@ def _prime_token(base: int, prime: str) -> str:
 def _extract_leading_indicated_h(name: str) -> Tuple[List[int], str]:
     """Split a leading indicated-hydrogen descriptor off a component name.
     ``"1H,3H-benzo[...]"`` -> ``([1, 3], "benzo[...]")``; ``"benzo[...]"`` ->
-    ``(, "benzo[...]")``. Only strips a full ``<loc>H(,<loc>H)*-`` run."""
+    ``([], "benzo[...]")``. Only strips a full ``<loc>H(,<loc>H)*-`` run."""
     import re
     m = re.match(r'^((?:\d+H,)*\d+H)-(.+)$', name)
     if not m:
@@ -2767,7 +2767,7 @@ def _build_lambda_ih_front_prefix(
     mol,
     components: List[Dict],
 ) -> Tuple[str, Dict[int, str]]:
-    """: build the combined front-of-name prefix for a λ / indicated-H
+    """build the combined front-of-name prefix for a λ / indicated-H
     spiro system and return ``(prefix, {component_id: stripped_name})``.
 
     ``components`` is an ordered list of dicts, each with keys:
@@ -2776,7 +2776,7 @@ def _build_lambda_ih_front_prefix(
       spiro atom original indices), ``map`` (orig_idx -> int locant for THIS
       component's own numbering).
 
-    The prefix is ``<indicated-H set>-<lambda set>-`` /.5): the
+    The prefix is ``<indicated-H set>-<lambda set>-``: the
     indicated-H descriptors of every component are front-cited, each locant
     carrying that component's prime, in ascending (prime, locant) order; then
     each λ (nonstandard-valence) spiro atom is cited as ``<loc><prime>lambda<n>``
@@ -2789,7 +2789,7 @@ def _build_lambda_ih_front_prefix(
         stripped[comp['id']] = bare
         prime = comp['prime']
         prime_rank = len(prime)
-        #: indicated-H whose locant COINCIDES with one of this component's
+        # indicated-H whose locant COINCIDES with one of this component's
         # own spiro-junction atoms is CONSUMED at the junction (removed with the
         # component's name), NOT front-cited. Only indicated-H at NON-spiro
         # positions moves to the front. (e.g. 9H-fluorene / 1H-indene spiro'd at
@@ -2872,7 +2872,7 @@ def name_mixed_spiro_fused(
         retained name AND _name_saturated_fused_carbocyclic returns None).
 
     Source: 151-internal notes; AUTONOM-1990-insights.md;
-            IUPAC; Q-05 OPSIN preview (internal notes-B.md).
+            IUPAC Q-05 OPSIN preview (internal notes-B.md).
     """
     allow_vb = allow_vonbaeyer_component or force_vonbaeyer_component
     if not is_mixed_spiro_fused(mol, allow_vonbaeyer=allow_vb,
@@ -2928,7 +2928,7 @@ def name_mixed_spiro_fused(
         # (the Blue Book): each component by its own preferred
         # (mancude) name, in alphanumerical order, with the indicated hydrogen
         # and hydro prefixes of the complete structure cited in front
-        # ('2'H-spiro[cyclopentane-1,1'-isoquinoline] (PIN)',:19607).
+        # ('2'H-spiro[cyclopentane-1,1'-isoquinoline] (PIN)').
         fused_atoms_pin = core_ring_atoms_pin - (side_atoms_pin - {spiro_center})
         st_fused = _monospiro_component_state(
             mol, fused_atoms_pin, spiro_center, fused_name,
@@ -2954,7 +2954,7 @@ def name_mixed_spiro_fused(
     s_loc = side_atom_to_locant.get(spiro_center)
     if f_loc is None or s_loc is None:
         return None
-    # VOID + OPSIN): the spiro-descriptor locants MUST be integer
+    # VOID (+ OPSIN): the spiro-descriptor locants MUST be integer
     # peripheral positions. A lettered fusion locant ('4a') is rejected by OPSIN
     # in the spiro slot, so a spiro junction that can only be numbered as a
     # ring-fusion atom fails closed (abstain) rather than emit a fabricated or
@@ -2963,12 +2963,12 @@ def name_mixed_spiro_fused(
         return None
 
     # Step 5: assemble the nested form.
-    # spiro[<comp1>-<l1>,<l2>'-<comp2>]
+    #   spiro[<comp1>-<l1>,<l2>'-<comp2>]
     # (+ its Note): the two ring components are cited in
     # ALPHANUMERICAL order of the component name — NOT fused-component-first
     # and NOT by ring seniority. The first-cited component is unprimed, the
     # second primed. Indicated hydrogen at the spiro locant is dropped
-    # (consumed by the quaternary spiro junction;.
+    # (consumed by the quaternary spiro junction).
     fused_key = _component_alpha_key(fused_name)
     side_key = _component_alpha_key(side_name)
     fused_primed = fused_key > side_key  # fused cited SECOND iff it sorts later
@@ -3028,7 +3028,7 @@ def name_mixed_spiro_fused(
         return None  # Pitfall 7: partial coverage of the spiro CORE -> None
 
     if _label_old_form is None:
-        # (the Blue Book) / (:10260): the indicated
+        # (the Blue Book) /: the indicated
         # hydrogen and hydro prefixes of the complete structure are cited in
         # front of the spiro name; a component that keeps its own inside the
         # brackets ('spiro[2,3-dihydro-1H-indene-1,1'-cyclohexane]') is not the
@@ -3039,7 +3039,7 @@ def name_mixed_spiro_fused(
     if _label_old_form:
         # The preferred form above could not be built: this name keeps a
         # component's own hydro prefixes / indicated hydrogen inside the
-        # brackets, so it is not the PIN, the Blue Book).
+        # brackets, so it is not the PIN (the Blue Book).
         from ..metrics.provenance import record_non_pin_fragment
         record_non_pin_fragment(name)
     return (name, core_ring_atoms, combined_locants, False)
@@ -3060,7 +3060,7 @@ def _partition_rings_at_spiro(
     mol, spiro_center: int, all_rings: List[List[int]],
 ) -> Optional[Tuple[Set[int], Set[int]]]:
     """Partition ring INDICES into the two fused components meeting at a single
-    spiro atom /. Each component is the set of rings reachable
+    spiro atom (/). Each component is the set of rings reachable
     from one of the spiro atom's two rings via fused edges (>=2 shared atoms),
     never crossing the spiro atom. Returns (comp_a_ring_idxs, comp_b_ring_idxs)
     or None when the topology is not a clean two-sided split (e.g. the two rings
@@ -3181,7 +3181,7 @@ def _assemble_monospiro_from_sides(
     (a single ring -> monocycle namer; a multi-ring fused/bridged system ->
     ``_name_fused_component``, which degrades a saturated von-Baeyer cage through
     ``analyze_cage_universal`` under ``allow_vonbaeyer``), orders the two
-    alphanumerically Note, first-cited unprimed), primes the second and
+    alphanumerically (Note, first-cited unprimed), primes the second and
     returns the ``name_spiro_system`` shape ``(name, core_atoms,
     combined_locants, False)`` or None.
 
@@ -3215,7 +3215,7 @@ def _assemble_monospiro_from_sides(
     if not isinstance(a_loc, int) or not isinstance(b_loc, int):
         return None
 
-    # Alphanumerical component order Note): first-cited unprimed.
+    # Alphanumerical component order (Note): first-cited unprimed.
     a_primed = _component_alpha_key(a_name) > _component_alpha_key(b_name)
     if not a_primed:
         first_name, first_loc, second_name, second_loc = a_name, a_loc, b_name, b_loc
@@ -3428,9 +3428,9 @@ def _fused_components_atoms(mol) -> List[Set[int]]:
 
 def _terminal_orientation_key(mol, comp_atoms: Set[int], locmap, junction: int, ranks):
     """Which of two terminal components that carry the same name is cited first: the lower
-    spiro locant, the Blue Book, "the lowest set of locants for all spiro
-    atoms"), then the lower locants of its ring atoms with an exocyclic substituent (f),
-    :3301), a terminal with none after one with; then the canonical rank, which is the same for
+    spiro locant (the Blue Book, "the lowest set of locants for all spiro
+    atoms"), then the lower locants of its ring atoms with an exocyclic substituent (
+    ), a terminal with none after one with; then the canonical rank, which is the same for
     the same structure in any atom order."""
     def lk(a):
         return _locant_sort_key(locmap[a]) if a in locmap else (10 ** 6, "")
@@ -3627,7 +3627,7 @@ def _canonical_spiro_locant(extracted, loc_map: Dict[int, int], spiro_center: in
     if not candidate_locants:
         return loc_map.get(spiro_center)
     # A component map may now carry letter-suffixed fusion locants ('4a'); sort
-    # via _locant_sort_key so min never compares int with str. The spiro atom
+    # via _locant_sort_key so min() never compares int with str. The spiro atom
     # is a peripheral (integer) position in scope, so the result is an int.
     return min(candidate_locants, key=_locant_sort_key)
 
@@ -3650,7 +3650,7 @@ def _reanchor_locmap_to_canonical_spiro(
     among the component fragment's graph automorphisms, the numbering that (1)
     places the spiro atom at ``canonical_loc`` (the descriptor locant from
     ``_canonical_spiro_locant``) and (2) gives the LOWEST locants to the
-    substituent-bearing ring atoms lowest-locants rule), broken
+    substituent-bearing ring atoms (lowest-locants rule), broken
     deterministically so the emitted name is atom-order independent.
 
     WHY (spiro-hoist). Two coupled defects on the component-spiro path, both
@@ -3765,20 +3765,20 @@ def _reanchor_locmap_to_canonical_spiro(
 #
 # Two consequences drive everything below:
 #
-# 1. The bracket holds the MANCUDE component ring system -- never a hydro form
-# and never the component's own indicated hydrogen. Saturation is expressed
-# by 'hydro' prefixes on the ASSEMBLED name, outside the bracket.
+#   1. The bracket holds the MANCUDE component ring system -- never a hydro form
+#      and never the component's own indicated hydrogen. Saturation is expressed
+#      by 'hydro' prefixes on the ASSEMBLED name, outside the bracket.
 # Template, the Blue Book: 1,3'-dihydro-3H-1lambda6,1'-spirobi[[2,1]benzoxathiole]
-# -> [hydro][indicated-H][spiro locants]-spirobi[mancude component].
-# All ~20 'spirobi' examples in the Blue Book cite indicated hydrogen
-# OUTSIDE the bracket; NONE cites it inside.
+#      -> [hydro][indicated-H][spiro locants]-spirobi[mancude component].
+#      All ~20 'spirobi' examples in the Blue Book cite indicated hydrogen
+#      OUTSIDE the bracket; NONE cites it inside.
 #
-# 2. Because the skeleton is made mancude as a WHOLE, the hydro locants are
-# NOT the component's own hydro locants. The spiro atom has four single
-# ring bonds, so it is sp3 by construction and takes no double bond; the
-# maximum matching over the REMAINING component atoms is the mancude form.
-# Atoms left unmatched are indicated hydrogen; atoms saturated in the real
-# molecule but matched in the mancude form are the 'hydro' positions.
+#   2. Because the skeleton is made mancude as a WHOLE, the hydro locants are
+#      NOT the component's own hydro locants. The spiro atom has four single
+#      ring bonds, so it is sp3 by construction and takes no double bond; the
+#      maximum matching over the REMAINING component atoms is the mancude form.
+#      Atoms left unmatched are indicated hydrogen; atoms saturated in the real
+#      molecule but matched in the mancude form are the 'hydro' positions.
 #
 # Validated against five Blue Book spirobi PINs before use (see the module test):
 # the Blue Book 1,1'-spirobi[indene] (spiro at the sp3, no IH)
@@ -3797,7 +3797,7 @@ def _ring_skeleton_smiles(frag, carbon_skeleton: bool = False) -> str:
     """Canonical SMILES of a ring component's SKELETON: every bond single, no
     aromaticity, no hydrogen, no charge. With ``carbon_skeleton`` every atom is
     also carbon -- the 'saturated bi- or polycyclic alicyclic hydrocarbon' of
-     (the Blue Book) that skeletal replacement ('a') nomenclature
+    (the Blue Book) that skeletal replacement ('a') nomenclature
     starts from."""
     rw = Chem.RWMol()
     for atom in frag.GetAtoms():
@@ -3811,9 +3811,9 @@ def _ring_skeleton_smiles(frag, carbon_skeleton: bool = False) -> str:
 
 
 def _spirobi_locant_key(loc, primes: int = 0) -> Tuple[int, str, int]:
-    """ sort key for a locant of an assembled spiro system.
+    """sort key for a locant of an assembled spiro system.
 
-    ** "Lowest set of locants"** (``the Blue Book Blue Book``):
+    "Lowest set of locants"** (the Blue Book):
     *"Primed locants are placed immediately after the corresponding unprimed
     locants in a set arranged in ascending order; locants consisting of a number
     and a lower-case letter with or without primes as 4a and 4'a (not 4a') are
@@ -3821,9 +3821,9 @@ def _spirobi_locant_key(loc, primes: int = 0) -> Tuple[int, str, int]:
 
     So the order is ``4 < 4' < 4a < 4'a < 5`` -- keyed ``(number, letter,
     primes)``. It is NOT "every unprimed locant before every primed locant":
-    the spirobi worked example ``the Blue Book``
+    the spirobi worked example the Blue Book
     ``2-phospha-3,3'-spirobi[bicyclo[3.3.1]nonane]-6',7-diene (PIN)`` cites
-    ``6'`` BEFORE ``7``, and ``the Blue Book`` ``1'H,2H-1,2'-spirobi[azulene] (PIN)``
+    ``6'`` BEFORE ``7``, and the Blue Book ``1'H,2H-1,2'-spirobi[azulene] (PIN)``
     cites ``1'H`` before ``2H``.
     """
     if isinstance(loc, int):
@@ -3841,7 +3841,7 @@ def _spirobi_locant_display(loc, primes: int = 0) -> str:
     """Render a locant with ``primes`` prime marks: ``(3, 1)`` -> ``3'``.
 
     The prime goes after the NUMBER, not after the whole locant:
-    (``the Blue Book``) spells the primed fusion locant ``4'a`` and says explicitly
+    (the Blue Book) spells the primed fusion locant ``4'a`` and says explicitly
     ``(not 4a')``.
     """
     text = str(loc)
@@ -3853,7 +3853,7 @@ def _spirobi_locant_display(loc, primes: int = 0) -> str:
 
 def _mancude_max_matching(adj, nodes, key_of):
     """Maximum-cardinality matching over ``nodes``; among the maximum matchings,
-    minimise the sorted tuple of UNMATCHED locant keys lowest set).
+    minimise the sorted tuple of UNMATCHED locant keys (lowest set).
 
     Returns ``(pairs, unmatched)``. Each pair becomes one noncumulative double
     bond of the mancude system; each unmatched atom is an indicated-hydrogen
@@ -3986,7 +3986,7 @@ def _component_numberings(frag, orig_to_frag, raw_locants):
     """Every valid numbering of the component ring system, as
     ``{orig_atom: raw_locant}`` maps.
 
-    : *"The established numbering system of the polycyclic ring system
+    *"The established numbering system of the polycyclic ring system
     component is retained"*. Where the ring system is symmetric several
     numberings are equally established (indane positions 1 and 3 are mirror
     images), and the spiro rules then choose between them. The alternatives are
@@ -4027,7 +4027,7 @@ def _component_numberings(frag, orig_to_frag, raw_locants):
 
 def _mancude_component_name(mol, comp_atoms: Set[int], raw_locants) -> Optional[str]:
     """Name the MANCUDE ring system of a spirobi component, with the
-    component's own indicated hydrogen removed: *"Indicated hydrogen
+    component's own indicated hydrogen removed (*"Indicated hydrogen
     of individual components is not cited"*).
 
     The mancude form is BUILT from the component skeleton -- every ring bond
@@ -4086,7 +4086,7 @@ def _mancude_component_name(mol, comp_atoms: Set[int], raw_locants) -> Optional[
 
 def _spirobi_component_saturation(mol, comp_atoms: Set[int], spiro_center: int,
                                   numbering):
-    """ saturation report for ONE spirobi component under ``numbering``.
+    """saturation report for ONE spirobi component under ``numbering``.
 
     Returns ``(hydro_locants, indicated_h_locants)`` -- both as raw locants in
     the component's own numbering -- or None (fail closed).
@@ -4138,7 +4138,7 @@ def _spirobi_component_saturation(mol, comp_atoms: Set[int], spiro_center: int,
 def _spirobi_component_report(mol, comp_atoms: Set[int], spiro_center: int,
                              spiro_locant):
     """Resolve ONE spirobi component: pick the numbering that places the spiro
-    atom at ``spiro_locant`` gives the spiro atom the low locant
+    atom at ``spiro_locant`` (gives the spiro atom the low locant
     first) and, among those, the one with the lowest hydro/indicated-H locant
     set. Returns ``(mancude_name, hydro, indicated_h)`` or None.
     """
@@ -4172,13 +4172,13 @@ def _spirobi_component_report(mol, comp_atoms: Set[int], spiro_center: int,
 
 
 def _spirobi_saturation_prefix(mol, spiro_center: int, components):
-    """ front-of-name prefix for a partially saturated spirobi system.
+    """front-of-name prefix for a partially saturated spirobi system.
 
-    ``components`` is ``[(atoms, spiro_locant, primes),...]`` in citation order
+    ``components`` is ``[(atoms, spiro_locant, primes), ...]`` in citation order
     (unprimed first). Returns ``(front_prefix, mancude_component_name)`` or None
     (fail closed).
 
-    Assembly order is the Blue Book template ``the Blue Book``
+    Assembly order is the Blue Book template the Blue Book
     ``1,3'-dihydro-3H-1lambda6,1'-spirobi[[2,1]benzoxathiole]``: hydro prefix,
     then indicated hydrogen, then the spiro locants.
     """
@@ -4252,9 +4252,9 @@ def _constrained_mancude_matching(adj, nodes, key_of, may_be_unmatched):
     The unmatched nodes are the indicated-hydrogen positions of the mancude
     parent. They must be atoms that really carry that hydrogen, so a node that
     is unsaturated in the molecule must be matched: the lowest-locant choice is
-    made among the descriptions of THIS structure (b), the Blue Book
-    :3246), e.g. 5'H, not 3'H, for the oxazole of
-    '(1R)-5'H-spiro[indene-1,2'-[1,3]oxazole] (PIN)' (:49162)."""
+    made among the descriptions of THIS structure (the Blue Book
+    ), e.g. 5'H, not 3'H, for the oxazole of
+    '(1R)-5'H-spiro[indene-1,2'-[1,3]oxazole] (PIN)'."""
     from functools import lru_cache
 
     node_set = frozenset(nodes)
@@ -4293,7 +4293,7 @@ def _constrained_mancude_matching(adj, nodes, key_of, may_be_unmatched):
 
 def _hoisted_saturation(mol, comp_atoms: Set[int], spiro_center: int,
                         numbering, unsaturated: Set[int]):
-    """ / saturation of ONE component under ``numbering``,
+    """/ saturation of ONE component under ``numbering``,
     described on its mancude parent: ``(hydro_locants, indicated_h_locants)``
     as raw locants, or None.
 
@@ -4327,8 +4327,8 @@ def _hoisted_saturation(mol, comp_atoms: Set[int], spiro_center: int,
 
 def _hoisted_state_rank(mol, numbering, spiro_center, hydro, indicated,
                         prefix_atoms):
-    """Choice among the numberings of one component, the Blue Book
-    :3219): the spiro atom first,:10168), then (b) indicated
+    """Choice among the numberings of one component (the Blue Book
+    ): the spiro atom first, then (b) indicated
     hydrogen, (e) hydro prefixes, (f) the detachable prefixes."""
     return (_spirobi_locant_key(numbering[spiro_center]),
             tuple(sorted(_spirobi_locant_key(x) for x in indicated)),
@@ -4586,7 +4586,7 @@ def _hoisted_hw_monocycle_state(mol, comp_atoms: Set[int], spiro_center: int,
                                 unsaturated: Set[int], prefix_atoms):
     """An unsaturated heteromonocyclic spiro component named by its mancude
     Hantzsch-Widman name ('[1,3]oxazole'), numbered by the heteroatoms first
-    , its own Hantzsch-Widman numbering) and then as in
+    (its own Hantzsch-Widman numbering) and then as in
     ``_hoisted_state_rank`` (saturation hoisted). Returns the state dict or None."""
     name = _mancude_monocycle_name(mol, comp_atoms)
     if not name:
@@ -4650,15 +4650,15 @@ def _component_needs_hoist(mol, comp_atoms: Set[int], spiro_center: int,
 
 
 def _pin_component_alpha_key(name: str) -> Tuple[str, Tuple[int, ...], str]:
-    """ / alphanumerical order of two ring-component names
+    """/ alphanumerical order of two ring-component names
     (the Blue Book): the Roman letters first ('cyclopentane' before
     'isoquinoline', 'indene' before '[1,3]oxazole'); when they are equal, the
     heteroatom locants that open a benzo or Hantzsch-Widman component name, compared
-    as a set,:3191: "compared term by term with other locant sets, each cited
-    in order of increasing value"): '3,1-benzoxazine before 2,3-benzoxazine' (:10318),
-    '1,2-benzo... before 1,3-benzo...' (:10312); then the fusion locants and letters
+    as a set (: "compared term by term with other locant sets, each cited
+    in order of increasing value"): '3,1-benzoxazine before 2,3-benzoxazine',
+    '1,2-benzo... before 1,3-benzo...'; then the fusion locants and letters
     and von Baeyer numbers as written ('thieno[2,3-b]furan' before
-    'thieno[3,2-b]furan',:10310; 'benzo[g]... before benzo[h]...',:10301)."""
+    'thieno[3,2-b]furan'; 'benzo[g]... before benzo[h]...')."""
     import re
     s = name.strip().lower()
     letters = re.sub(r'[^a-z]', '', re.sub(r'\[[^\]]*\]', '', s))
@@ -4668,11 +4668,11 @@ def _pin_component_alpha_key(name: str) -> Tuple[str, Tuple[int, ...], str]:
 
 
 def _assemble_hoisted_monospiro(spiro_center: int, state_a, state_b):
-    """ (the Blue Book) two-component spiro name from two
+    """(the Blue Book) two-component spiro name from two
     component states: the component names in alphanumerical order, the second
     primed, and the hydro prefixes and indicated hydrogen of the complete
     structure in front ('4'a,5',6',7',8',8'a-hexahydro-1'H-spiro[imidazolidine-
-    4,2'-quinoxaline] (PIN)',:17050). Returns ``(front, core, combined_map,
+    4,2'-quinoxaline] (PIN)'). Returns ``(front, core, combined_map,
     unprimed_state, primed_state)`` or None."""
     from .partial_saturation import get_saturation_prefix
     if _pin_component_alpha_key(state_a['name']) <= _pin_component_alpha_key(
@@ -4715,7 +4715,7 @@ def _attach_hoisted_front(front, rest: str) -> str:
     name: hydro prefix, then indicated hydrogen, then the name
     ('4'a,5',6',7',8',8'a-hexahydro-1'H-spiro[...]', the Blue Book;
     '1,2-dihydrospiro[...]'). A hyphen separates a term from a following
-    locant (a), the Blue Book, "to separate locants from words
+    locant (the Blue Book, "to separate locants from words
     or word fragments"); 'hydro' joins a following letter directly."""
     hydro_part, ih_part = front
     out = rest
@@ -4746,7 +4746,7 @@ def _ortho_fused_five_plus(mol, comp_atoms: Set[int]) -> bool:
     bond, no atom in three rings) of rings of five or more members: such a
     system with a double bond is named by fusion nomenclature, as hydro
     derivatives of its mancude parent, not by von Baeyer names
-    : fusion nomenclature for systems with at least two rings of five or
+    (fusion nomenclature for systems with at least two rings of five or
     more members)."""
     rings = [set(r) for r in mol.GetRingInfo().AtomRings()
              if set(r) <= set(comp_atoms)]
@@ -4786,8 +4786,8 @@ def _monospiro_component_state(mol, comp_atoms: Set[int], spiro_center: int,
         if not has_unsat:
             return _plain_component_state(name, numbering, spiro_center)
         if all(mol.GetAtomWithIdx(a).GetAtomicNum() == 6 for a in comp_atoms):
-            # an unsaturated carbocycle: 'ene' after the bracket,
-            # '...spiro[[1]benzofuran-2,1'-cyclohexan]-2'-ene (PIN)',:17052).
+            # an unsaturated carbocycle: 'ene' after the bracket (
+            # '...spiro[[1]benzofuran-2,1'-cyclohexan]-2'-ene (PIN)').
             return None
         return _hoisted_hw_monocycle_state(mol, comp_atoms, spiro_center,
                                            unsaturated, prefix_atoms)
@@ -4805,7 +4805,7 @@ def _monospiro_component_state(mol, comp_atoms: Set[int], spiro_center: int,
 
 
 def is_spirobi(mol) -> bool:
-    """: monospiro ring system with two IDENTICAL (polycyclic)
+    """monospiro ring system with two IDENTICAL (polycyclic)
     components joined at one spiro atom (e.g. 1,1'-spirobi[indene]).
 
     These have ``n_rings > n_spiro + 1`` (each component is itself polycyclic),
@@ -4863,7 +4863,7 @@ def _name_spirobi_core(mol):
     # noncumulative double bonds is added (i.e., the system is made mancude) after
     # construction of the complete skeleton", so the comparison is made on the
     # skeleton (bond orders, aromaticity and hydrogen ignored): the two halves of
-    # '2,4'-spirobi[[1]benzopyran] (PIN)' (:10182) carry their double bonds in
+    # '2,4'-spirobi[[1]benzopyran] (PIN)' carry their double bonds in
     # different places. A different skeleton is a DIFFERENT-component spiro
     #, not spirobi -- decline here.
     ext_a = _extract_subfragment(mol, atoms_a)
@@ -4890,7 +4890,7 @@ def _name_spirobi_core(mol):
     if loc_a is None or loc_b is None:
         return None
 
-    #: the lower number at the spiro atom is unprimed.
+    # the lower number at the spiro atom is unprimed.
     if loc_a <= loc_b:
         lo, hi = loc_a, loc_b
         unprimed_map, primed_map = loc_map_a, loc_map_b
@@ -4900,12 +4900,12 @@ def _name_spirobi_core(mol):
         unprimed_map, primed_map = loc_map_b, loc_map_a
         unprimed_atoms, primed_atoms = atoms_b, atoms_a
 
-    #: a NONSTANDARD (λ) spiro atom carries its λ token on the UNPRIMED
+    # a NONSTANDARD (λ) spiro atom carries its λ token on the UNPRIMED
     # locant (e.g. 2lambda4,2'-spirobi[[1,3,2]benzodioxathiole]).
     lam = _nonstandard_bonding_number(mol, spiro_center)
     lo_tok = f"{lo}{_LAMBDA}{lam}" if lam is not None else str(lo)
 
-    #: a component atom that COULD carry a ring double bond but does not
+    # a component atom that COULD carry a ring double bond but does not
     # is saturation that has to be expressed OUTSIDE the bracket -- as a hydro
     # prefix or as indicated hydrogen. Gating on that predicate (rather than on
     # "is anything sp3") keeps every fully-mancude component -- indene,
@@ -4928,7 +4928,7 @@ def _name_spirobi_core(mol):
         component_name = _bracket_component_locants(component_name)
         name = f"{front}{lo_tok},{hi}'-spirobi[{component_name}]"
     else:
-        # /: indicated hydrogen of the individual component is
+        # / indicated hydrogen of the individual component is
         # not cited when the spiro atom occupies that locant. Each half is named
         # with its own indicated hydrogen ('2H-1-benzopyran', '4H-1-benzopyran'
         # for the halves of '2,4'-spirobi[[1]benzopyran]'); both must reduce to
@@ -4939,9 +4939,9 @@ def _name_spirobi_core(mol):
         if _strip_consumed_indicated_h(primed_name, hi) != component_name:
             return None
         # (the Blue Book): "Indicated hydrogen of individual
-        # components is not cited... If indicated hydrogen is needed, it is cited in front
+        # components is not cited ... If indicated hydrogen is needed, it is cited in front
         # of the spiro atom locants" ('2'H,4H-2,4'-spirobi[[1,3]dioxolo[4,5-c]pyran] (PIN)',
-        #:10172). A component name that still carries indicated hydrogen here (a parent
+        #). A component name that still carries indicated hydrogen here (a parent
         # with two indicated hydrogen positions, '2H,4H-[1,3]dioxolo[4,5-c]pyran', of which
         # the spiro atom takes one) would cite it inside the bracket; this branch has no
         # front citation for it, so it declines.
@@ -4978,7 +4978,7 @@ def name_spirobi(
 
 
 def _name_spiroter_core(mol):
-    """: three IDENTICAL polycyclic components sharing ONE nonstandard
+    """three IDENTICAL polycyclic components sharing ONE nonstandard
     (λ) spiro atom that lies in THREE rings (a λ6 spiroter, e.g.
     ``2lambda6,2',2''-spiroter[[1,3,2]benzodioxathiole]``). Returns
     ``(name, all_ring_atoms, combined_locants)`` or None (fail-closed).
@@ -5060,7 +5060,7 @@ def _name_spiroter_core(mol):
 
 
 def is_spiroter(mol) -> bool:
-    """P-24.8.3: three identical polycyclic components + one λ spiro atom."""
+    """three identical polycyclic components + one λ spiro atom."""
     if mol is None:
         return False
     return _name_spiroter_core(mol) is not None
@@ -5078,7 +5078,7 @@ def name_spiroter(
 
 
 def _spiro_component_alpha_key(name: str) -> str:
-    """Alphanumerical sort key / for a spiro
+    """Alphanumerical sort key (/) for a spiro
     ring-component name. Unlike the shared ``_component_alpha_key`` this ALSO
     removes every bracketed locant/fusion group so the *ring-name* letters drive
     the order: ``[1,3,2]benzodioxathiole`` -> ``benzodioxathiole`` and
@@ -5094,7 +5094,7 @@ def _spiro_component_alpha_key(name: str) -> str:
 
 
 def _name_spiro_named_components_core(mol):
-    """: a monospiro ring system built from THREE ring components (all
+    """a monospiro ring system built from THREE ring components (all
     distinct — two different individual ring systems in the BB example) sharing
     ONE nonstandard (λ) spiro atom that lies in THREE rings.
 
@@ -5114,7 +5114,7 @@ def _name_spiro_named_components_core(mol):
     number; that atom is a cut vertex splitting the ring graph into exactly 3
     components; all three DISTINCT (distinct name AND distinct capped fragment —
     an all-identical triple is spiroter, a 2-identical triple is
-     'bis' which OPSIN 2.9 cannot round-trip); each nameable; the
+    'bis' which OPSIN 2.9 cannot round-trip); each nameable; the
     system unsubstituted; the lowest spiro locant is the UNPRIMED (comp1) one
     (so the derived front token + inter-component pairs match the BB example),
     and no component needs a residual (non-consumed) indicated-H descriptor."""
@@ -5169,7 +5169,7 @@ def _name_spiro_named_components_core(mol):
     if len({t[0] for t in named}) != 3 or len({t[4] for t in named}) != 3:
         return None
 
-    # Residual indicated-H (after the spiro atom consumes its own, is
+    # Residual indicated-H (after the spiro atom consumes its own) is
     # not handled by this targeted build -> fail closed rather than misplace it.
     for nm0, _lmap, loc0, _c, _fc in named:
         stripped = _strip_consumed_indicated_h(nm0, loc0)
@@ -5177,7 +5177,7 @@ def _name_spiro_named_components_core(mol):
         if residual:
             return None
 
-    # Alphanumerical citation order /; deterministic tie-break
+    # Alphanumerical citation order (/); deterministic tie-break
     # by capped-fragment canonical SMILES (the three are distinct).
     named.sort(key=lambda t: (_spiro_component_alpha_key(t[0]), t[4]))
     c0, c1, c2 = named
@@ -5219,7 +5219,7 @@ def _name_spiro_named_components_core(mol):
 
 
 def is_spiro_named_components(mol) -> bool:
-    """P-24.8.4.2: three distinct ring components + one λ spiro atom in 3 rings."""
+    """three distinct ring components + one λ spiro atom in 3 rings."""
     if mol is None:
         return False
     return _name_spiro_named_components_core(mol) is not None
@@ -5237,7 +5237,7 @@ def name_spiro_named_components(
 
 
 def _name_dispiroter_core(mol):
-    """: three IDENTICAL polycyclic components sharing exactly TWO spiro
+    """three IDENTICAL polycyclic components sharing exactly TWO spiro
     atoms -> ``a,a':b',b''-dispiroter[component]`` (e.g.
     ``3,3':6',6''-dispiroter[bicyclo[3.1.0]hexane]``). Returns
     ``(name, all_ring_atoms, combined_locants)`` or None (fail-closed).
@@ -5245,9 +5245,9 @@ def _name_dispiroter_core(mol):
     Fail closed unless: exactly 2 spiro atoms, exactly 3 components (a linear
     chain terminal-middle-terminal where the middle component holds BOTH spiro
     atoms), all three graph-isomorphic and identically named, and the system is
-    unsubstituted.: the lowest spiro-atom locant set is chosen (compare
+    unsubstituted. the lowest spiro-atom locant set is chosen (compare
     the two terminals as unprimed vs double-primed). The 'a'-replacement
-    heterocyclic dispiroter form (b)) is a documented fail-closed
+    heterocyclic dispiroter form is a documented fail-closed
     follow-on."""
     spiro_atoms = get_spiro_atoms(mol)
     if len(spiro_atoms) != 2:
@@ -5398,7 +5398,7 @@ def _name_dispiroter_core(mol):
 
 
 def is_dispiroter(mol) -> bool:
-    """: three identical polycyclic components sharing two spiro atoms."""
+    """three identical polycyclic components sharing two spiro atoms."""
     if mol is None:
         return False
     return _name_dispiroter_core(mol) is not None
@@ -5455,7 +5455,7 @@ def _fused_ring_components(mol) -> List[Tuple[Set[int], Set[int]]]:
 
 def _name_unbranched_polyspiro_different_core(mol, *, allow_substituents: bool = False,
                                               restrict_atoms: Optional[Set[int]] = None):
-    """: unbranched polyspiro with DIFFERENT ring components, >=1 polycyclic, along a LINEAR
+    """unbranched polyspiro with DIFFERENT ring components, >=1 polycyclic, along a LINEAR
     chain. ``(name, all_ring_atoms, combined_locants)`` or None (fail-closed); the builder is
     ``spiro_polyspiro.name_polyspiro_different_core``."""
     from .spiro_polyspiro import name_polyspiro_different_core
@@ -5464,7 +5464,7 @@ def _name_unbranched_polyspiro_different_core(mol, *, allow_substituents: bool =
 
 
 def is_branched_polyspiro(mol) -> bool:
-    """: BRANCHED polyspiro — a central fused-ring component that carries
+    """BRANCHED polyspiro — a central fused-ring component that carries
     THREE OR MORE spiro junctions (a branching node). Detection only: the full
     branched component-name build (heteromonocycle central components,
     3-junction walk) is a documented follow-on, so ``name_branched_polyspiro``
@@ -5491,7 +5491,7 @@ def _number_central_monocycle_branch(
     mol, component_atoms: Set[int], spiro_atoms: List[int],
 ) -> Optional[Tuple[str, Dict[int, int]]]:
     """Number a monocyclic HETEROCYCLIC central branch component (>=2 spiro
-    junctions) so heteroatoms take the lowest locant SET / element
+    junctions) so heteroatoms take the lowest locant SET (/ element
     seniority), then the spiro-junction atoms take the lowest locant SET
     . Returns ``(hw_name, {orig_idx: locant})`` or None (fail-closed)."""
     extracted = _extract_subfragment(mol, component_atoms)
@@ -5563,7 +5563,7 @@ def _number_central_monocycle_branch(
 
 
 def _name_branched_polyspiro_different_core(mol):
-    """: branched polyspiro with a monocyclic-heterocycle CENTRAL branch
+    """branched polyspiro with a monocyclic-heterocycle CENTRAL branch
     node carrying THREE spiro junctions and three DIFFERENT terminal components,
     e.g. ``trispiro[cyclohexane-1,2'-[1,5]dithiocane-6',1''-cyclopentane-4',
     2'''-indene]``. Returns ``(name, all_ring_atoms, combined_locants)`` or None
@@ -5657,7 +5657,7 @@ def _name_branched_polyspiro_different_core(mol):
 def name_branched_polyspiro(
     mol,
 ) -> Optional[Tuple[str, Set[int], Dict[int, _Locant], bool]]:
-    """ branched polyspiro with different terminal components around a
+    """branched polyspiro with different terminal components around a
     monocyclic-heterocycle central branch node. Fail-closed (return None) when
     the topology / components are outside the built class."""
     core = _name_branched_polyspiro_different_core(mol)
@@ -5668,7 +5668,7 @@ def name_branched_polyspiro(
 
 
 def is_lambda_multiring_spiro(mol) -> bool:
-    """P-24.8.1.3 detection: a single spiro atom shared by THREE OR MORE rings
+    """detection: a single spiro atom shared by THREE OR MORE rings
     that carries a NONSTANDARD (λ) bonding number (e.g. a λ6 S in three
     monocyclic rings). ``get_spiro_atoms`` misses it (it requires exactly 2
     rings), so without this the system falls through to a partial monocyclic
@@ -5697,14 +5697,14 @@ def is_lambda_multiring_spiro(mol) -> bool:
 def name_lambda_multiring_spiro(
     mol,
 ) -> Optional[Tuple[str, Set[int], Dict[int, _Locant], bool]]:
-    """ λ spiro atom in >=3 monocyclic rings — FAIL CLOSED (return
+    """λ spiro atom in >=3 monocyclic rings — FAIL CLOSED (return
     None). The λ von-Baeyer-descriptor build is a documented follow-on; refusing
     here prevents a structure-dropping partial monocyclic name."""
     return None
 
 
 def is_unbranched_polyspiro_different(mol) -> bool:
-    """: unbranched polyspiro, different components, >=1 polycyclic."""
+    """unbranched polyspiro, different components, >=1 polycyclic."""
     if mol is None:
         return False
     return _name_unbranched_polyspiro_different_core(mol) is not None
@@ -5793,16 +5793,16 @@ def find_monospiro_separation_atom(
 def _tricyclo_plus_spiro_component(
     mol, component_atoms: Set[int], spiro_atom: Optional[int] = None,
 ) -> Optional[Tuple[str, Dict[int, int]]]:
-    """ spiro component that is a TRIcyclic+ von-Baeyer cage (possibly
+    """spiro component that is a TRIcyclic+ von-Baeyer cage (possibly
     hetero / unsaturated). Names it as the full parent hydride via the audited
     ``analyze_cage_universal`` + ``_spell_ring_analysis``, returning
     ``(name, {orig_idx: locant})`` or None (fail-closed).
 
     ``spiro_atom`` (default None) is the spiro-junction atom index; when passed
     it makes the von-Baeyer numbering give that atom the lowest locant per
-     (:10272;:10289 "the spiro atom... is given preference for low
+    ("the spiro atom ... is given preference for low
     locant"). The spiro-atom locant is read by the caller off the returned map;
-     arbitrates. Callers that use this only as a polycyclic-ness predicate
+    arbitrates. Callers that use this only as a polycyclic-ness predicate
     pass no spiro atom, so the numbering is byte-identical for them."""
     from .terminal_ring import _spell_ring_analysis
     from .vonbaeyer_universal import (
@@ -5829,7 +5829,7 @@ def _tricyclo_plus_spiro_component(
         return None
     if (ring_cluster_scope_active() and res.hetero_prefix and spiro_atom is not None
             and mol.GetAtomWithIdx(spiro_atom).GetAtomicNum() == 6):
-        #: its heteroatoms are cited before 'spiro' (``_name_spiro_vonbaeyer_core``)
+        # its heteroatoms are cited before 'spiro' (``_name_spiro_vonbaeyer_core``)
         from dataclasses import replace
         res = replace(res, hetero_prefix='')
     name = _spell_ring_analysis(res, None)  # full parent hydride (keeps the 'e')
@@ -5848,10 +5848,10 @@ def _name_vonbaeyer_spiro_component(
     Returns ``(name, {orig_idx: locant})`` or None (non-bicyclo cage, tricyclo+,
     or unnamed heteroatom cage -> follow-on, fail-closed).
 
-     /: a von Baeyer cage may carry skeletal heteroatoms
+    / a von Baeyer cage may carry skeletal heteroatoms
     named by 'a'-replacement. The descriptor is that of the corresponding
     all-CARBON cage. Among the admissible von-Baeyer numberings the one giving
-    the LOWEST locant to the spiro atom is chosen '2,9'' locant set),
+    the LOWEST locant to the spiro atom is chosen ('2,9'' locant set),
     then the lowest heteroatom locants — coordinated so the
     result is spelling-independent."""
     from .bicyclo import (
@@ -5867,7 +5867,7 @@ def _name_vonbaeyer_spiro_component(
 
     # Share the ONE heteroatom-seniority table the tricyclo+ spiro branch already
     # uses (VonBaeyerAnalyzer._locant_criteria_key), so both spiro von-Baeyer
-    # branches rank heteroatoms by the same / order (do not
+    # branches rank heteroatoms by the same /order (do not
     # redefine or hard-code it here). Lazy import -- avoids a module-load cycle.
     from .polycyclic import VonBaeyerAnalyzer
     _HETERO_SENIORITY = VonBaeyerAnalyzer._HETERO_SENIORITY
@@ -5900,7 +5900,7 @@ def _name_vonbaeyer_spiro_component(
     if not descriptor:
         return None
 
-    # Ring multiple bonds of the component (mapped to the frag).:
+    # Ring multiple bonds of the component (mapped to the frag).
     # low locants to spiro junction, then heteroatoms, then double bonds.
     frag_multibonds = [
         (b.GetBeginAtomIdx(), b.GetEndAtomIdx())
@@ -5931,7 +5931,7 @@ def _name_vonbaeyer_spiro_component(
                          if spiro_frag is not None else 0)
             het = sorted(a2l[i] for i in hetero_frag if i in a2l)
             # [BBv2:9789]: on a heteroatom locant-SET tie the SENIOR
-            # element (O > S > Se > Te > N > P >...) takes the LOWER locant.
+            # element (O > S > Se > Te > N > P > ...) takes the LOWER locant.
             # Heteroatom locants ORDERED by decreasing element seniority (rank
             # ascending) -> compared as an ordered tuple, never via
             # compare_locant_sets (a set-compare is exactly the SP1.5 bug: it ties
@@ -5951,23 +5951,23 @@ def _name_vonbaeyer_spiro_component(
             if best is None:
                 best = (k, c)
                 continue
-            #: lowest spiro-atom locant.
+            # lowest spiro-atom locant.
             if k[0] != best[0][0]:
                 if k[0] < best[0][0]:
                     best = (k, c)
                 continue
-            #: lowest heteroatom locant SET.
+            # lowest heteroatom locant SET.
             ch = compare_locant_sets(k[1], best[0][1])
             if ch != 0:
                 if ch < 0:
                     best = (k, c)
                 continue
-            #: element-seniority tiebreak (ORDERED vector) on a SET tie.
+            # element-seniority tiebreak (ORDERED vector) on a SET tie.
             if k[2] != best[0][2]:
                 if k[2] < best[0][2]:
                     best = (k, c)
                 continue
-            #: lowest double-bond locants.
+            # lowest double-bond locants.
             if compare_locant_sets(k[3], best[0][3]) < 0:
                 best = (k, c)
         numbering = best[1]
@@ -5985,7 +5985,7 @@ def _name_vonbaeyer_spiro_component(
 
 
 # --- Carbocyclic-PAH numbered templates (a phase(b)) ----------------------
-# A fused CARBOCYCLIC ring system (fluorene,...) is not in the heterocycle
+# A fused CARBOCYCLIC ring system (fluorene, ...) is not in the heterocycle
 # catalog and is not an ortho-fused BICYCLIC, so ``_name_fused_component``
 # declines it. Its IUPAC peripheral numbering is a fixed table; store it as a
 # numbered template (locants from OPSIN ``-o extendedsmi`` $_AV:) and map a
@@ -6000,10 +6000,10 @@ def _carbopah_loc_base(loc) -> int:
 
 # (display_name, template SMILES [atom order == OPSIN locant order], locants).
 _CARBO_PAH_TEMPLATE_SPECS = [
-    # fluorene |$_AV:1;2;3;4;4a;4b;5;6;7;8;8a;9;9a$| (C9 = the sp3 spiro centre)
+    # fluorene  |$_AV:1;2;3;4;4a;4b;5;6;7;8;8a;9;9a$|  (C9 = the sp3 spiro centre)
     ("9H-fluorene", "C1=CC=CC=2C3=CC=CC=C3CC12",
      [1, 2, 3, 4, "4a", "4b", 5, 6, 7, 8, "8a", 9, "9a"]),
-    # 2H-indene |$_AV:1;2;3;3a;4;5;6;7;7a$| (C2 = the sp3 spiro centre)
+    # 2H-indene  |$_AV:1;2;3;3a;4;5;6;7;7a$|  (C2 = the sp3 spiro centre)
     ("2H-indene", "C=1CC=C2C=CC=CC12",
      [1, 2, 3, "3a", 4, 5, 6, 7, "7a"]),
 ]
@@ -6060,20 +6060,20 @@ def _name_carbopah_spiro_component(
 # scope). Locants are (display_name, skeleton SMILES, per-atom IUPAC locants in
 # that SMILES' atom order).
 _FUSED_HET_SPIRO_TEMPLATE_SPECS = [
-    # [1,3,2]benzoxazaphosphole OPSIN 'O1PNC2=C1C=CC=C2' |$_AV:1;2;3;3a;7a;7;6;5;4$|
+    # [1,3,2]benzoxazaphosphole  OPSIN 'O1PNC2=C1C=CC=C2' |$_AV:1;2;3;3a;7a;7;6;5;4$|
     # (P = the λ spiro centre at locant 2). Cited with front indicated-H (3H).
     ("3H-[1,3,2]benzoxazaphosphole", "O1PNC2=C1C=CC=C2",
      [1, 2, 3, "3a", "7a", 7, 6, 5, 4]),
-    # benzo[1,2-c:4,5-c']dithiophene OPSIN 'C1C=2C(CS1)=CC=1C(=CSC1)C2'
+    # benzo[1,2-c:4,5-c']dithiophene  OPSIN 'C1C=2C(CS1)=CC=1C(=CSC1)C2'
     # |$_AV:1;8a;3a;3;2;4;4a;7a;7;6;5;8$| (both S = λ spiro centres at 2 and 6).
     ("1H,3H-benzo[1,2-c:4,5-c']dithiophene", "C1C=2C(CS1)=CC=1C(=CSC1)C2",
      [1, "8a", "3a", 3, 2, 4, "4a", "7a", 7, 6, 5, 8]),
-    # [1,2,3]benzoxadithiole OPSIN 'O1SSC2=C1C=CC=C2' |$_AV:1;2;3;3a;7a;7;6;5;4$|
+    # [1,2,3]benzoxadithiole  OPSIN 'O1SSC2=C1C=CC=C2' |$_AV:1;2;3;3a;7a;7;6;5;4$|
     # (the middle S = the λ spiro centre at locant 2). Component of the
     # target (the Blue Book).
     ("[1,2,3]benzoxadithiole", "O1SSC2=C1C=CC=C2",
      [1, 2, 3, "3a", "7a", 7, 6, 5, 4]),
-    # dibenzo[b,d]thiophene OPSIN 'C1=CC=CC=2SC3=C(C21)C=CC=C3'
+    # dibenzo[b,d]thiophene  OPSIN 'C1=CC=CC=2SC3=C(C21)C=CC=C3'
     # |$_AV:1;2;3;4;4a;5;5a;9a;9b;9;8;7;6$| (S = the λ spiro centre at locant 5).
     # PIN form for the spiro name (the Blue Book); the standalone catalog
     # still uses the short 'dibenzothiophene' — untouched here.
@@ -6154,9 +6154,9 @@ def _component_rings(mol, component_atoms: Set[int]) -> List[List[int]]:
 
 def _hw_bracket_name(heteroatoms: List[Tuple[int, str]], ring_size: int) -> str:
     """Hantzsch-Widman name of a monocyclic heterocycle spiro component with the
-     enclosing-marks convention: a multiplied-locant HW name cites its
+    enclosing-marks convention: a multiplied-locant HW name cites its
     heteroatom locants inside square brackets, grouped by element in HW citation
-    order (O > S > Se > Te > N > P...), each group ascending, e.g.
+    order (O > S > Se > Te > N > P ...), each group ascending, e.g.
     ``[1,5]dithiocane`` and ``[1,3,5,2]triazaphosphinine``.
 
     ``heteroatoms`` is the numbered ``(locant, element)`` set of the chosen ring
@@ -6167,7 +6167,7 @@ def _hw_bracket_name(heteroatoms: List[Tuple[int, str]], ring_size: int) -> str:
     # Saturation: a saturated monocyclic HW component (thiane, dithiocane,...);
     # the mancude/aromatic case is decided by the caller.
     if len(heteroatoms) <= 1:
-        # No bracket, no locant single-heteroatom stems).
+        # No bracket, no locant (single-heteroatom stems).
         return build_hw_name(heteroatoms, ring_size, True, False)
     # Multi-heteroatom: build the plain HW name, then splice the ascending
     # locant prefix into square brackets with element-citation order.
@@ -6194,14 +6194,14 @@ def _name_hw_monocycle_component(
     mol, component_atoms: Set[int], spiro_center: int, *, substituent_tiebreak: bool = False,
     other_spiro_atoms: Tuple[int, ...] = (),
 ) -> Optional[Tuple[str, Dict[int, int]]]:
-    """/.7/.8: name a monocyclic HETEROCYCLIC ring spiro component by its
+    """name a monocyclic HETEROCYCLIC ring spiro component by its
     Hantzsch-Widman name with the enclosing-marks convention (``thiane``,
     ``thiolane``, ``[1,5]dithiocane``, ``[1,3,5,2]triazaphosphinine``). Returns
     ``(name, {orig_idx: locant})`` or None (fail-closed) for a carbocyclic ring
     (handled elsewhere) or any ring whose numbering cannot be resolved
     deterministically.
 
-    Numbering /: heteroatoms take the lowest locant SET
+    Numbering (/): heteroatoms take the lowest locant SET
     first (element seniority tie-break), then among those numberings the spiro
     atom takes the lowest locant. A λ (nonstandard-valence) spiro atom is NOT
     λ-cited inside the component name — the λ descriptor is a front-of-name
@@ -6308,7 +6308,7 @@ def _name_hw_monocycle_component(
             name = plain
     else:
         # retained heterocycle PIN (piperidine, pyrrolidine, morpholine,
-        # piperazine,...) is preferred over the Hantzsch-Widman systematic stem
+        # piperazine, ...) is preferred over the Hantzsch-Widman systematic stem
         # (azinane, azolidine, 1,4-oxazinane, 1,4-diazinane) for a spiro COMPONENT
         # too: names each component by its own preferred ring name, and
         # makes the retained saturated-heterocycle name the PIN. The
@@ -6318,7 +6318,7 @@ def _name_hw_monocycle_component(
         # extracted single saturated ring, so get_retained_name (keyed by exact
         # canonical SMILES over the PIN-gated ALL_RETAINED_NAMES) returns a name ONLY
         # for that ring: oxane/thiane/oxolane/thiolane/azetidine map to their own HW
-        # word (no-op) and non-retained rings (azepane,...) return None (stay HW).
+        # word (no-op) and non-retained rings (azepane, ...) return None (stay HW).
         # Every spiro emission is offer-RT-gated downstream, so a numbering the swap
         # would misstate abstains rather than ships. (a phase, 11C2 #31.)
         name = None
@@ -6340,10 +6340,10 @@ def _name_hw_monocycle_component(
 def _name_skeletal_replacement_monocycle_component(
     mol, component_atoms: Set[int], spiro_center: int,
 ) -> Optional[Tuple[str, Dict[int, int]]]:
-    """: a SATURATED monocyclic ring too large for a Hantzsch-Widman stem
+    """a SATURATED monocyclic ring too large for a Hantzsch-Widman stem
     (ring size > 10) that carries skeletal heteroatoms is a skeletal-replacement
     ('a') component. It is named here as its all-carbon parent (``cyclododecane``,
-    ``cycloundecane``...) — the form that goes INSIDE the spiro bracket — and its
+    ``cycloundecane`` ...) — the form that goes INSIDE the spiro bracket — and its
     ring heteroatoms are returned in the locant map so ``_name_spiro_vonbaeyer_core``
     can hoist them to the front 'a'-prefix (``2',12'-dioxa``) per. This is
     the ``... before skeletal replacement`` two-step: name the hydrocarbon
@@ -6389,7 +6389,7 @@ def _name_skeletal_replacement_monocycle_component(
             fadj[i].append(j)
             fadj[j].append(i)
     # Number from the spiro atom (locant 1); pick the walk direction giving the
-    # lowest heteroatom locant set low-locant preference, applied to the
+    # lowest heteroatom locant set (low-locant preference, applied to the
     # 'a'-prefix locants since the spiro atom is fixed at 1).
     best = None  # (het_locs, pos)
     for first in fadj[spiro_frag]:
@@ -6432,7 +6432,7 @@ def _name_spiro_component(
     xanthene); a fused carbocyclic PAH (template, e.g. fluorene). Returns
     ``(name, {orig_idx: locant})`` or None (fail-closed when none of these name
     the component). ``substituent_tiebreak``: a monocycle whose numberings tie takes the one that
-    gives its substituents the lowest locants (f)), not the first its atom order offers.
+    gives its substituents the lowest locants, not the first its atom order offers.
     ``other_spiro_atoms``: the component's other spiro atoms when the caller knows them (the ring
     perception may not list the spiro atom of a cage), else those ``get_spiro_atoms`` finds."""
     extracted = _extract_subfragment(mol, component_atoms)
@@ -6473,7 +6473,7 @@ def _name_spiro_component(
     # LAST resort: a TRIcyclic+ von-Baeyer cage component (the
     # fused-tricyclic half of a spiro terpenoid / alkaloid) that no retained /
     # catalog fused name above covers. Systematic von Baeyer is the last resort
-    # for a fused system retained names win), so this MUST sit after every
+    # for a fused system (retained names win), so this MUST sit after every
     # catalog namer -- otherwise it intercepts e.g. benzo[1,2-c:4,5-c']dithiophene.
     # Thread the spiro junction so gives it the lowest locant.
     return _tricyclo_plus_spiro_component(
@@ -6523,9 +6523,9 @@ def _splice_cage_ene(component_name: str, int_locs: List[int],
     re-anchored to that component's numbering, per (NOT appended after
     the spiro bracket -- that is OPSIN-grammar-invalid):
 
-        'bicyclo[3.2.1]octane' + [3], '' -> 'bicyclo[3.2.1]oct-3-ene'
+        'bicyclo[3.2.1]octane' + [3], ''  -> 'bicyclo[3.2.1]oct-3-ene'
         'bicyclo[2.2.2]octane' + [2,5],'' -> 'bicyclo[2.2.2]octa-2,5-diene'
-        <cage in the primed component> -> 'bicyclo[..]...-3'-ene' (prime kept)
+        <cage in the primed component>    -> 'bicyclo[..]...-3'-ene' (prime kept)
 
     ``int_locs`` are the component's OWN double-bond locants; ``prime`` is '' for
     the unprimed component or "'" for the primed one. Returns the unchanged name
@@ -6536,7 +6536,7 @@ def _splice_cage_ene(component_name: str, int_locs: List[int],
     head, sep, word = component_name.rpartition(']')
     if not sep or not word.endswith('ane'):
         return None
-    stem = word[:-3]  # strip the 'ane' hydride suffix -> 'oct', 'nonacos',...
+    stem = word[:-3]  # strip the 'ane' hydride suffix -> 'oct', 'nonacos', ...
     toks = ','.join(f"{n}{prime}" for n in int_locs)
     if len(int_locs) == 1:
         ene = f"{stem}-{toks}-ene"
@@ -6571,7 +6571,7 @@ def _name_spiro_vonbaeyer_core(mol):
     from .bicyclo import is_bicyclo_system
     # At least one component must be a von Baeyer cage OR a registered carbo-PAH
     # (fluorene) OR the spiro atom must be a λ (nonstandard-valence) heteroatom
-    # joining two DIFFERENT ring components, e.g. the λ5-P spiro of
+    # joining two DIFFERENT ring components (e.g. the λ5-P spiro of
     # [1,3,2]benzoxazaphosphole + [1,3,5,2]triazaphosphinine); otherwise this is
     # plain spiro / spirobi / mixed-spiro-fused — the existing branches own those
     # and are checked FIRST in the composer dispatch, so this path only sees what
@@ -6627,7 +6627,7 @@ def _name_spiro_vonbaeyer_core(mol):
         locmap_b = _reanchor_locmap_to_canonical_spiro(
             mol, ext_b, locmap_b, spiro_center, loc_b)
 
-    #: ring unsaturation of a von-Baeyer CAGE component is cited INSIDE
+    # ring unsaturation of a von-Baeyer CAGE component is cited INSIDE
     # that component's bracketed name (re-anchored to its own numbering), NOT
     # appended after the spiro brackets. Compute the per-side double-bond locants
     # here (each in its side's numbering) and splice them in as the component
@@ -6649,8 +6649,8 @@ def _name_spiro_vonbaeyer_core(mol):
     # the saturated bi- or polycyclic alicyclic hydrocarbon". Two von Baeyer cages
     # are therefore identical components when their CARBON skeletons are, whatever
     # their heteroatoms ('6-sila-2,2'-spirobi[bicyclo[2.2.1]heptane] (PIN)',
-    #:10201) and double bonds ('2,2'-spirobi[bicyclo[2.2.1]heptan]-5-ene (PIN)',
-    #:16771); any other component must match atom for atom, as before.
+    #) and double bonds ('2,2'-spirobi[bicyclo[2.2.1]heptan]-5-ene (PIN)',
+    #); any other component must match atom for atom, as before.
     _both_cages = a_vb and b_vb
     identical = name_a == name_b and (
         _ring_skeleton_smiles(ext_a[0], carbon_skeleton=True)
@@ -6659,9 +6659,9 @@ def _name_spiro_vonbaeyer_core(mol):
         else Chem.MolToSmiles(ext_a[0]) == Chem.MolToSmiles(ext_b[0]))
     if identical:
         # spirobi multiplicative form for two identical components.
-        # (:10168): "the lower number at the spiro atom is unprimed".
-        # With equal spiro locants, (:10186): "low locants are given to
-        # the spiro atom, then to the heteroatoms", and (:16761):
+        #: "the lower number at the spiro atom is unprimed".
+        # With equal spiro locants,: "low locants are given to
+        # the spiro atom, then to the heteroatoms", and:
         # "low locants are assigned, in order, to spiro junction(s), heteroatoms
         # and double bonds".
         if loc_a == loc_b and _both_cages:
@@ -6684,7 +6684,7 @@ def _name_spiro_vonbaeyer_core(mol):
             _strip_consumed_indicated_h(name_a, lo))
         # (the Blue Book): "Indicated hydrogen of individual
         # components is not cited"; it stands in front of the spiro locants
-        # ('2'H,4H-2,4'-spirobi[[1,3]dioxolo[4,5-c]pyran] (PIN)',:10172). A component that
+        # ('2'H,4H-2,4'-spirobi[[1,3]dioxolo[4,5-c]pyran] (PIN)'). A component that
         # keeps its own inside the bracket ('2H,4H-[1,3]dioxolo[4,5-c]pyran' joined at C2
         # and C4') gives a valid name that is not the PIN.
         if _extract_leading_indicated_h(component)[0]:
@@ -6693,11 +6693,11 @@ def _name_spiro_vonbaeyer_core(mol):
         # multiplicative suffix AFTER the closing bracket (`...nonane]-6,6'-diene`,
         # a Blue-Book PIN form) -- NOT spliced inside (that is the component-name
         # rule, handled in the else branch below). ``_spirobi_trailing``
-        # is appended at the end (after any 'a'-prefix). (:16761):
+        # is appended at the end (after any 'a'-prefix).:
         # "The final letter 'e' of the saturated hydrocarbon name is elided if
         # followed by a vowel" ('...heptan]-5-ene', '...nonane]-6,6'-diene'), and
-        # the locants follow (:3193), primed after the same unprimed
-        # number ('...nonane]-6',7-diene',:16779).
+        # the locants follow, primed after the same unprimed
+        # number ('...nonane]-6',7-diene').
         if ene_unp or ene_pri:
             _tok = sorted(
                 [(_spirobi_locant_key(n, 0), str(n)) for n in ene_unp]
@@ -6723,7 +6723,7 @@ def _name_spiro_vonbaeyer_core(mol):
             unprimed_map, primed_map = locmap_b, locmap_a
             first_ene, second_ene = ene_b, ene_a
         if lambda_spiro:
-            #: the λ spiro atom + any indicated-H are cited at the
+            # the λ spiro atom + any indicated-H are cited at the
             # FRONT of the name (indicated-H set, then λ set); the descriptor
             # cites the components with their leading indicated-H stripped.
             front_prefix, _stripped = _build_lambda_ih_front_prefix(mol, [
@@ -6745,7 +6745,7 @@ def _name_spiro_vonbaeyer_core(mol):
             # (mancude) name, in alphanumerical order, with the indicated
             # hydrogen and hydro prefixes of the complete structure cited in
             # front ('2'H,5H-spiro[thieno[2,3-b]furan-4,3'-thieno[3,2-b]furan]
-            # (PIN)',:10310).
+            # (PIN)').
             st_a = _monospiro_component_state(
                 mol, atoms_a, spiro_center, name_a, locmap_a, is_cage=a_vb)
             st_b = _monospiro_component_state(
@@ -6775,7 +6775,7 @@ def _name_spiro_vonbaeyer_core(mol):
     if not (set(combined_locants.keys()) >= all_ring_atoms):
         return None  # coverage invariant (Pitfall 7)
 
-    #: skeletal heteroatoms of a von-Baeyer CAGE component are cited as
+    # skeletal heteroatoms of a von-Baeyer CAGE component are cited as
     # an 'a'-replacement prefix BEFORE 'spiro'. Heteroatoms belonging to a fused
     # / catalog component (e.g. the O of xanthene) are already implicit in that
     # component's retained name and must NOT be double-cited. Only the atoms of
@@ -6786,7 +6786,7 @@ def _name_spiro_vonbaeyer_core(mol):
     if is_carbon_von_baeyer_name(name_b):
         a_expressible |= atoms_b
 
-    #: a large saturated heteromonocycle component named as its carbon
+    # a large saturated heteromonocycle component named as its carbon
     # parent (`cyclododecane`, from _name_skeletal_replacement_monocycle_component)
     # has its skeletal heteroatoms cited by the SAME front 'a'-prefix as a cage's.
     # Detect it as a `cyclo...`-named component whose ring carries heteroatoms
@@ -6813,7 +6813,7 @@ def _name_spiro_vonbaeyer_core(mol):
         ):
             return None
     elif hetero_prefix:
-        # /: the replacement 'a'-prefix joins the descriptor
+        # / the replacement 'a'-prefix joins the descriptor
         # DIRECTLY when it starts with a letter ('3-thia' + 'spiro[4.5]...' ->
         # '3-thiaspiro[4.5]...'), but a hyphen separates it from a LOCANT-initial
         # descriptor -- a spirobi cites its spiro locants first ('3,3'-spirobi'),
@@ -6827,7 +6827,7 @@ def _name_spiro_vonbaeyer_core(mol):
     # numbering) as the name was assembled -- see ``_cage_side_ene`` /
     # ``_splice_cage_ene`` -- because the old trailing '-3-ene' form is
     # OPSIN-grammar-invalid there (-C1C2C6 Pattern A1). A SPIROBI (identical
-    # cages, instead cites its multiplicative '-6,6'-diene' suffix AFTER
+    # cages) instead cites its multiplicative '-6,6'-diene' suffix AFTER
     # the bracket (a Blue-Book PIN form); that suffix is appended here.
     if _spirobi_trailing:
         name = name + _spirobi_trailing
@@ -6836,8 +6836,8 @@ def _name_spiro_vonbaeyer_core(mol):
     if _non_pin_form:
         # The preferred form could not be built: this name keeps a component's
         # own hydro prefixes / indicated hydrogen inside the brackets or a
-        # component double bond spliced into it, so it is not the PIN,
-        # the Blue Book;,:16761).
+        # component double bond spliced into it, so it is not the PIN (
+        # the Blue Book).
         from ..metrics.provenance import record_non_pin_fragment
         record_non_pin_fragment(name)
     return name, all_ring_atoms, combined_locants
@@ -6848,11 +6848,11 @@ def _spirobi_cage_order_key(mol, first_atoms: Set[int], second_atoms: Set[int],
                             first_ene, second_ene):
     """Locant key of a 'spirobi' von Baeyer system when ``first_atoms`` is the
     unprimed cage: the heteroatom locants as one set, then per heteroatom in the
-    order of (O > S > Se > Te > N >...), then the double-bond
+    order of (O > S > Se > Te > N > ...), then the double-bond
     locants, each compared in the order of (5 < 5' < 6 < 6').
     '5,6'-dioxa-2,2'-spirobi[bicyclo[2.2.2]octane]-7,7'-diene (PIN)'
     (the Blue Book), '6-oxa-6'-thia-2,2'-spirobi[bicyclo[2.2.1]heptane]
-    (PIN)' (:10203)."""
+    (PIN)'."""
     hetero: Dict[str, List[Tuple]] = {}
     all_keys: List[Tuple] = []
     for atoms, amap, primes in ((first_atoms, first_map, 0),
@@ -6890,7 +6890,7 @@ def _spiro_vb_a_prefix(
     This is the THIRD spiro-context speller in the tree (with
     ``_build_hetero_prefix`` and the shared ``build_replacement_prefix``) and it
     carried the same ``get_hw_prefix(...) or get_heteroatom_prefix(...)`` line,
-    hence the same ``symbol.lower + 'a'`` fabrication. It is gated by element
+    hence the same ``symbol.lower() + 'a'`` fabrication. It is gated by element
     membership rather than by the shared primitive because its locants come from
     a primed/unprimed component pair, not from one flat ``numbering`` map, so the
     primitive's signature does not apply here -- the closed-table membership test
@@ -6918,7 +6918,7 @@ def _spiro_vb_a_prefix(
             return None  # off Table 1.5: no morpheme exists -> refuse
         # (the Blue Book): "Primed locants are placed immediately
         # after the corresponding unprimed locants in a set arranged in
-        # ascending order" ('5,6'-dioxa':16775, '2'',7-dioxa':16787).
+        # ascending order" ('5,6'-dioxa', '2'',7-dioxa').
         if a in unprimed_map:
             loc = unprimed_map[a]
             token = str(loc)
@@ -6942,7 +6942,7 @@ def _spiro_vb_a_prefix(
         locs = ','.join(t[0] for t in entries)
         parts.append(f"{locs}-{mult}{prefix_name}")
     # Join the per-element 'a'-prefix terms with a hyphen -- the PIN separator
-    # between replacement-prefix locant-terms /, e.g.
+    # between replacement-prefix locant-terms (/), e.g.
     # ``2-oxa-6-aza``. Sibling spellers ``_build_hetero_prefix`` and
     # ``build_replacement_prefix`` join the same way; this one had diverged to
     # ``''.join`` and emitted ``2-oxa6-aza``. The last term connects directly to
@@ -6952,7 +6952,7 @@ def _spiro_vb_a_prefix(
 
 
 def is_spiro_vonbaeyer(mol) -> bool:
-    """: monospiro system with >=1 von Baeyer (bridged) ring component
+    """monospiro system with >=1 von Baeyer (bridged) ring component
     (e.g. ``spiro[bicyclo[2.2.1]heptane-2,1'-cyclohexane]``,
     ``2,2'-spirobi[bicyclo[2.2.1]heptane]``). Fail-closed (see
     ``_name_spiro_vonbaeyer_core``)."""

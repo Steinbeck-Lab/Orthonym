@@ -1,6 +1,6 @@
 """Wave2 — claimed-atom mask + terminal N-heteroatom prefixes.
 
-Two fixes in one batch / / /:
+Two fixes in one batch (/ / /):
 
 1. CLAIMED-ATOM MASK: FG prefixes that fully name their substituent branch
    (isocyanato, isothiocyanato, isocyano, guanidino) are added to the
@@ -33,7 +33,7 @@ class TestClaimedAtomMask:
         ("O=C=NCCCCCCCC(=O)O", "8-isocyanatooctanoic acid"),
         ("S=C=NCCCCCCCC(=O)O", "8-isothiocyanatooctanoic acid"),
         ("[C-]#[N+]CCCCCCCC(=O)O", "8-isocyanooctanoic acid"),
-        # (the Blue Book-34268): 'carbamimidoylamino (preferred prefix)'; 7. Prefixes (g) (:1700) 'guanidino' is no longer acceptable in PINs
+        # (the Blue Book): 'carbamimidoylamino (preferred prefix)'; 7. Prefixes (g) 'guanidino' is no longer acceptable in PINs
         ("NC(=N)NCCCC(=O)O", "4-(carbamimidoylamino)butanoic acid"),
     ])
     def test_fg_prefix_alone_no_phantom(self, smiles, expected):
@@ -88,12 +88,12 @@ class TestProtectedNeighbors:
         # ureido: the SEPARATE carbamoylamino PIN
         ("NC(=O)NCCC[C@H](N)C(=O)O",
          "(2S)-2-amino-5-(carbamoylamino)pentanoic acid"),
-        #, BB 34338): a chain-terminal amidine carbon stays
+        # (the Blue Book): a chain-terminal amidine carbon stays
         # IN the chain -> amino+imino (was '4-carbamimidoylbutanoic acid'; the
         # new form is OPSIN-RT canonical-equal to the same SMILES).
         ("N=C(N)CCCC(=O)O", "5-amino-5-iminopentanoic acid"),
         # hydroxylamine as PARENT (senior path untouched by the prefix row).
-        # v52 P2, BB:38308/:38314): R-NH-OH is named as
+        # v52 P2 (the Blue Book): R-NH-OH is named as
         # an N-derivative of the senior amine ('N-hydroxymethanamine (PIN)
         # N-methylhydroxylamine' for the CH3 case), not the old
         # functional-class 'N-ethylhydroxylamine' direction.
@@ -108,11 +108,11 @@ class TestProtectedNeighbors:
         # oxime is not stolen by hydroxylamine/diazenyl.
         # Expectation corrected (was unparenthesised): the compound prefix takes
         # enclosing marks, printed verbatim in three PINs --
-        # the Blue Book `3-(hydroxyimino)butan-2-one (PIN)`,:38478
+        # the Blue Book `3-(hydroxyimino)butan-2-one (PIN)`
         # `4-(hydroxyimino)-1-methylcyclohexa-2,5-diene-1-carboxylic acid (PIN)`,
-        #:30140 `5-hydroxy-5-(hydroxyimino)pentanoic acid (PIN)`.
+        # `5-hydroxy-5-(hydroxyimino)pentanoic acid (PIN)`.
         ("ON=CCCC(=O)O", "4-(hydroxyimino)butanoic acid"),
-        # terminal hydrazine stays hydrazinyl sibling, existing)
+        # terminal hydrazine stays hydrazinyl (sibling, existing)
         ("NNCCCC(=O)O", "4-hydrazinylbutanoic acid"),
     ])
     def test_protected(self, smiles, expected):
@@ -127,13 +127,13 @@ class TestSortAndBrackets:
         ("diazenyl", "diazenyl"),   # structural 'di' — NOT stripped
         ("diazo", "diazo"),         # structural 'di' — NOT stripped
         ("diazido", "azido"),       # genuine 2x azido — still strips
-        #: 'dimethylamino' is ONE compound prefix, so its internal 'di'
+        # 'dimethylamino' is ONE compound prefix, so its internal 'di'
         # is part of the complete name and alphabetizes at 'd'. Expectation
         # corrected from 'methylamino' against the Blue Book,
         # `1,5-bis(dimethylamino)-N,N-dimethylpentan-3-amine N-oxide (PIN)`:
         # bis(dimethylamino) is cited BEFORE N,N-dimethyl, which is only possible
         # if it keys at 'd' -- keying at 'm' gives methyl < methylamino and
-        # inverts the PIN. (a) (:7104) independently lists
+        # inverts the PIN. independently lists
         # `bis(dimethylamino)` as a preferred prefix, i.e. a COMPOUND prefix.
         ("dimethylamino", "dimethylamino"),
         ("hydroxyamino", "hydroxyamino"),

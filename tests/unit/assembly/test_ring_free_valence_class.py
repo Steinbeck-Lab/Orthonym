@@ -1,4 +1,4 @@
-""" free-valence class: NO ring family may name ``=CH2`` as ``-yl``.
+"""free-valence class: NO ring family may name ``=CH2`` as ``-yl``.
 
 WHY THIS FILE EXISTS
 --------------------
@@ -25,7 +25,7 @@ comes back out, not about which function was called.
 
 WHY BOTH JVM MODES
 ------------------
- (namer.py) re-perceives the emitted name through OPSIN and suppresses it
+(namer.py) re-perceives the emitted name through OPSIN and suppresses it
 when it encodes a different molecule -- but it is deliberately fail-OPEN when no
 JVM is present (namer.py ``_validity_gate_jar_present``, the guard: a
 no-Java host must not have every name suppressed). The no-JVM path is therefore
@@ -72,7 +72,7 @@ DEFAULT_TIER_DECLINES = frozenset({
 # exocyclic ``=CH2``: the smallest shape that distinguishes ``-ylidene`` from
 # ``-yl``, and the shape whose mis-naming silently ADDS two hydrogens.
 RING_FAMILY_YLIDENES = [
-    # family SMILES expected PIN
+    # family                         SMILES                    expected PIN
     ("monocycle-carbocycle", "C=C1CCCCC1", "methylidenecyclohexane"),
     ("monocycle-heterocycle", "C=C1CCNCC1", "4-methylidenepiperidine"),
     ("bicyclo-bridged", "C=C1CC2CCC1C2", "2-methylidenebicyclo[2.2.1]heptane"),
@@ -99,11 +99,11 @@ RING_FAMILY_YLIDENES = [
 # contains 'methylidene' / 'ethylideneamino'); what is wrong is something else,
 # which is why fixing it belongs to a different phase:
 #
-# (decalin/tetralin used to be listed here: the producer named ONE ring of an
-# ortho-fused pair as the parent and the other ring's atoms as an open
-# 'butan-1-yl' chain. They are fusion-named now, FUSED_YLIDENE_NAMES below.)
-# CC=NCC(=O)O -- the C=N is claimed TWICE, once by the correct
-# 'ethylideneamino' prefix and again as an 'imino'. An atom double-count.
+#   (decalin/tetralin used to be listed here: the producer named ONE ring of an
+#       ortho-fused pair as the parent and the other ring's atoms as an open
+#       'butan-1-yl' chain. They are fusion-named now, FUSED_YLIDENE_NAMES below.)
+#   CC=NCC(=O)O -- the C=N is claimed TWICE, once by the correct
+#       'ethylideneamino' prefix and again as an 'imino'. An atom double-count.
 #
 # Both abstain correctly in production (with a JVM); they escape
 # only on a Java-less host, which is what the no_jvm parameter reproduces.
@@ -223,8 +223,8 @@ def test_exocyclic_ylidene_reaches_its_known_pin(
 
 # Ortho-fused carbocycles with an exocyclic =CH2: the fusion parent (naphthalene, hydro
 # prefixes) carries the 'methylidene' prefix. "Five-membered ring requirement"
-# (the Blue Book-23710): fusion names are the preferred names of ortho-fused systems of
-# rings of five or more members; hydro prefixes; the free valence 2 of =CH2 is
+# (the Blue Book): fusion names are the preferred names of ortho-fused systems of
+# rings of five or more members; hydro prefixes the free valence 2 of =CH2 is
 # 'methylidene'. Were: out-of-class leaks (one ring named as a parent, the other as an
 # open chain). OPSIN 2.9.0 full InChIKey = the input's (assert_full_rt).
 FUSED_YLIDENE_NAMES = [

@@ -1,15 +1,15 @@
 """The substituent on the nitrogen of an imidic, sulfonimidic or hydroxamic acid group is a prefix like the others.
 
- "Substitutive nomenclature, suffix mode" (the Blue Book,:30096): "Acids in which the
+"Substitutive nomenclature, suffix mode" (the Blue Book): "Acids in which the
 carbonyl oxygen atom of a carboxylic acid group has been replaced by =N-OH are named as *N*-hydroxy
 derivatives of imidic acids named as described in." The N-hydroxy of that name is one case of a
 substituent on the N of the group, and the book prints the others: 'N-sulfanylcyclopentanecarboximidic acid
-(PIN)' "Functional replacement in systematic names of carboxylic acids",:30271),
-'N-{[({[(2-oxoethyl)amino]sulfanyl}methyl)amino]oxy}ethanimidothioic acid (PIN)',:30039),
-'N-ethyl-N-methylcarbamimidic acid (PIN)',:30764), and for the acids of sulfur
-'N-hydroxymethanesulfonimidic acid (PIN)' "Hydroximic and hydroxamic acids derived from sulfonic,
-sulfinic, etc. acids",:31230,:31234). A hydroxamic acid is the N-hydroxy amide,:30144;
- "Hydroxamic acids",:32821: 'N-hydroxypropanamide (PIN)', 'N-hydroxycyclohexanecarboxamide (PIN)').
+(PIN)' ("Functional replacement in systematic names of carboxylic acids"),
+'N-{[({[(2-oxoethyl)amino]sulfanyl}methyl)amino]oxy}ethanimidothioic acid (PIN)',
+'N-ethyl-N-methylcarbamimidic acid (PIN)', and for the acids of sulfur
+'N-hydroxymethanesulfonimidic acid (PIN)' ("Hydroximic and hydroxamic acids derived from sulfonic,
+sulfinic, etc. acids"). A hydroxamic acid is the N-hydroxy amide (
+"Hydroxamic acids",: 'N-hydroxypropanamide (PIN)', 'N-hydroxycyclohexanecarboxamide (PIN)').
 The substituent on the N of an imidic acid is a carbon group in the same way ('N-methylethanimidic acid',
 'N-methylethanimidothioic acid': ASSUMED -- the book prints none with a carbon group on the N of a
 carboximidic acid, only the carbamimidic acid above) and, as 'sulfanyl' is, the other terminal chalcogen
@@ -17,10 +17,10 @@ groups.
 
 So each of these groups is written with the suffix of its own parent acid (the imidic acid of the group's
 chalcogen, the amide, the sulfonimidic acid) and the substituent of its N is cited with the other prefixes in
-ONE alphanumerical series "ALPHANUMERICAL ORDER",:3436,:3440; 'N,4-dimethyl-N-(3-methylphenyl)benzamide
-(PIN)',:32879, puts the italic N and the numbers in one list), under the italic locant N, which is essential
- "Citation of locants",:2869) so that no licence withholds a locant beside it, and one that
-the parent also carries is one multiplied prefix (b),:7067): 'N,2-dimethylpropanimidic acid'.
+ONE alphanumerical series ("ALPHANUMERICAL ORDER"; 'N,4-dimethyl-N-(3-methylphenyl)benzamide
+(PIN)', puts the italic N and the numbers in one list), under the italic locant N, which is essential
+("Citation of locants") so that no licence withholds a locant beside it, and one that
+the parent also carries is one multiplied prefix: 'N,2-dimethylpropanimidic acid'.
 
 The groups were named by handlers that put 'N-hydroxy' in front of the finished name of the parent acid
 (``handlers/hydroxamic_acid.py``, ``handlers/sulfonimidic_n_hydroxy.py``), which is right only when that name
@@ -55,8 +55,8 @@ _SHAPE: Dict[str, Tuple[int, Optional[int], Optional[int], Optional[str]]] = {
     "sulfonimidic_acid": (2, None, None, "sulfonimidic_acid"),
     "sulfinimidic_acid": (1, None, None, "sulfinimidic_acid"),
 }
-#: the terminal -XH on the N of a group and its prefix: 'N-hydroxy', the Blue Book) and
-#: 'N-sulfanyl' ('N-sulfanylcyclopentanecarboximidic acid (PIN)',,:30271)
+#: the terminal -XH on the N of a group and its prefix: 'N-hydroxy' (the Blue Book) and
+#: 'N-sulfanyl' ('N-sulfanylcyclopentanecarboximidic acid (PIN)')
 _CHALCOGEN_H_PREFIX = {"O": "hydroxy", "S": "sulfanyl", "Se": "selanyl", "Te": "tellanyl"}
 #: the groups whose N-substituent is cited as a prefix
 N_PREFIX_GROUPS = frozenset(_SHAPE)
@@ -66,11 +66,11 @@ CN_GROUPS = frozenset({"hydroximic_acid", "n_substituted_imidic_acid"})
 
 def suffix_group(mol, fg_name: Optional[str], matches) -> Optional[str]:
     """The group whose suffix ``fg_name`` is written with ('hydroximic_acid' -> 'imidic_acid', 'hydroxamic_acid' ->
-    'primary_amide',...).
+    'primary_amide', ...).
 
     The group's own table row has no suffix (``SUFFIX_FORMS['hydroximic_acid']`` is None: the
-    '-hydroximic acid' suffix is general nomenclature only,:30100; the '-hydroxamic acid' suffix is not
-    used for a PIN,:30144). ``matches`` are the group's atom tuples, of the first of which the chalcogen is
+    '-hydroximic acid' suffix is general nomenclature only; the '-hydroxamic acid' suffix is not
+    used for a PIN). ``matches`` are the group's atom tuples, of the first of which the chalcogen is
     read. Every other group is its own."""
     shape = _SHAPE.get(fg_name or "")
     if shape is None:
@@ -95,7 +95,7 @@ def suffix_group_atoms(fg_name: Optional[str], matches) -> frozenset:
 
 def _acid_centre_ok(mol, centre: int, others: frozenset) -> bool:
     """True when the acid carbon ``centre`` has, beside the group's own atoms, only carbon or hydrogen on it: a
-    heteroatom there is a carbonic acid derivative ('carbamimidic acid',,:30758), named with the
+    heteroatom there is a carbonic acid derivative ('carbamimidic acid'), named with the
     parent acid of its own. The S of a sulfonimidic acid is fixed by the perception pattern."""
     atom = mol.GetAtomWithIdx(centre)
     if atom.GetSymbol() != "C":
@@ -106,7 +106,7 @@ def _acid_centre_ok(mol, centre: int, others: frozenset) -> bool:
 
 def _has_stereo(mol, atoms: FrozenSet[int]) -> bool:
     """True when a stereocentre or a configured double bond lies in or on ``atoms`` (its descriptor would be
-    cited at the front of the name for the parent, where it does not belong:, the Blue Book)."""
+    cited at the front of the name for the parent, where it does not belong: the Blue Book)."""
     from rdkit import Chem
     for a in atoms:
         atom = mol.GetAtomWithIdx(a)
@@ -139,8 +139,8 @@ def _carbon_substituent_atoms(mol, idx: int, n_idx: int, centre: int, group: Fro
 
 def n_substituents(mol, fg_name: str, match, functional_groups: Optional[Dict] = None, *,
                    named: bool = True) -> Optional[List[Tuple[Optional[str], FrozenSet[int]]]]:
-    """``[(name, atoms)]`` of the substituents on the N of the group ``match``; ```` for a group whose N has none
-    ('methanesulfonimidic acid') and for a group that is not one of:data:`N_PREFIX_GROUPS`; None where the group
+    """``[(name, atoms)]`` of the substituents on the N of the group ``match``; ``[]`` for a group whose N has none
+    ('methanesulfonimidic acid') and for a group that is not one of :data:`N_PREFIX_GROUPS`; None where the group
     is not built (see the module docstring).
 
     ``named=False`` reads the structure only: the name of a carbon group is None and the group is not asked of the
@@ -148,7 +148,7 @@ def n_substituents(mol, fg_name: str, match, functional_groups: Optional[Dict] =
     perception, which is cached as a pure function of the molecule (``assembly/memo.py``), stays one. A carbon group
     that the pipeline then cannot name makes the producer decline (:func:`n_plan`).
 
-    The substituent is a terminal OH ('hydroxy') or SH, SeH, TeH ('sulfanyl'...: only the OH on a hydroxamic acid)
+    The substituent is a terminal OH ('hydroxy') or SH, SeH, TeH ('sulfanyl' ...: only the OH on a hydroxamic acid)
     or a hydrocarbon group named from its point of attachment by
     the pipeline that names every substituent (``rules.amides._name_n_substituent``, which the N-substituents
     of an amide are named by). A hydroxamic acid is the OH alone: ``C(=O)N(R)OH`` is a tertiary amide."""
@@ -184,7 +184,7 @@ def n_substituents(mol, fg_name: str, match, functional_groups: Optional[Dict] =
 
 def _second_group_of_the_suffix(features: Any, fg_name: str, parent: Optional[str]) -> bool:
     """True when the molecule has another group of the class the suffix of ``fg_name`` is that of: the amides are one
-    class, so a hydroxamic acid beside another amide is a diamide ('N-hydroxypropanediamide',,
+    class, so a hydroxamic acid beside another amide is a diamide ('N-hydroxypropanediamide',
     the Blue Book); two imidic acids of one parent acid are a diimidic acid. The principal group's own
     match is one of them, so a second is a count above one."""
     fgs = features.functional_groups or {}
@@ -199,8 +199,8 @@ def _second_group_of_the_suffix(features: Any, fg_name: str, parent: Optional[st
 
 
 def n_plan(features: Any) -> Optional[List[Tuple[str, FrozenSet[int]]]]:
-    """``[(name, atoms)]`` of the N-substituents ``features``' principal group cites as prefixes (````: none, or
-    the group is not one of:data:`N_PREFIX_GROUPS`), or None where the group is not built.
+    """``[(name, atoms)]`` of the N-substituents ``features``' principal group cites as prefixes (``[]``: none, or
+    the group is not one of :data:`N_PREFIX_GROUPS`), or None where the group is not built.
 
     One group only: two of them would need the N locants to carry the numbers of their groups
     ('N1,N4-dihydroxybutanediimidic acid', the Blue Book). A sulfonimidic acid several times over with no
@@ -227,7 +227,7 @@ def scope_n_substituted_imidic_acids(mol, functional_groups: Dict) -> Dict:
 
     The group has a name only as the principal group: the book prints no prefix for a carbon group on the N of an
     imidic acid demoted by a senior group (the prefix for the unsubstituted group is 'C-hydroxycarbonimidoyl',
-     (1), the Blue Book, 'hydroxy' with 'imino' at a chain end, (2),:30021), so where another
+    the Blue Book, 'hydroxy' with 'imino' at a chain end, (2)), so where another
     group is senior to it, or of its rank, the imine and the thiol or alcohol keep their own prefixes (the same
     scoping ``_detect_functional_groups_impl`` gives the chalcogen anhydrides under a senior acid). Dropped too: more than one
     such group (:func:`n_plan` builds one), and a group whose N-substituent is not one the producers cite
@@ -259,12 +259,12 @@ def scope_n_substituted_imidic_acids(mol, functional_groups: Dict) -> Dict:
 
 def group_at_rank(mol, functional_groups, fg_name: str):
     """``(group, matches)`` of the hydroximic or N-substituted imidic acids of ``functional_groups`` whose rank is
-    ``fg_name``'s: those whose imidic acid it is; ``(None, )`` for a ``fg_name`` that is not one of the four.
+    ``fg_name``'s: those whose imidic acid it is; ``(None, [])`` for a ``fg_name`` that is not one of the four.
 
-     class 7a (the Blue Book): the 'Suffix' acids are "each followed in turn by the
+    class 7a (the Blue Book): the 'Suffix' acids are "each followed in turn by the
     corresponding peroxy, imidic, and hydrazonic acids. Chalcogen analogues follow each of the
     corresponding oxygen acids". The N-substituted derivative of an imidic acid is that acid for the order
-    of citation as principal group,:30129: the prefix forms are for the case "When another
+    of citation as principal group (: the prefix forms are for the case "When another
     group is present that has seniority for citation as principal group"), so it ranks as the imidic acid of
     its acid chalcogen: with the imidic acid for the O acid, with the imidothioic, imidoselenoic or
     imidotelluroic acid for the S, Se or Te acid, and above the hydrazonic acids."""
@@ -279,7 +279,7 @@ def group_at_rank(mol, functional_groups, fg_name: str):
 
 def rank_group(mol, fg_name: str, matches) -> str:
     """The group in ``SENIORITY_ORDER`` whose place ``fg_name`` has: the imidic acid of its chalcogen for a
-    hydroximic or N-substituted imidic acid class 7a, the Blue Book), the group itself
+    hydroximic or N-substituted imidic acid (class 7a, the Blue Book), the group itself
     for every other."""
     if fg_name in CN_GROUPS:
         return suffix_group(mol, fg_name, matches) if mol is not None and matches else "imidic_acid"
@@ -293,7 +293,7 @@ def render_n_prefix(name: str) -> str:
 
 
 def ring_anchored_atoms(mol, fg_name: Optional[str], matches, ring_atoms) -> Set[int]:
-    """Atoms of the groups ``matches`` of ``fg_name`` (one of:data:`N_PREFIX_GROUPS`) whose acid atom is bonded to an
+    """Atoms of the groups ``matches`` of ``fg_name`` (one of :data:`N_PREFIX_GROUPS`) whose acid atom is bonded to an
     atom of ``ring_atoms``: the suffix of the ring, with the N-substituent the group cites itself.
 
     ``composer.ring_anchored_pg_atoms`` counts a group anchored to a ring only by a CARBON bonded to it (the
@@ -301,7 +301,7 @@ def ring_anchored_atoms(mol, fg_name: Optional[str], matches, ring_atoms) -> Set
     (its S is the atom on the ring) and the group on the N of any of these groups was read as a substituent of
     the ring: a carbon group on the N came out as a stray 'methyl' prefix, and the ring suffix kept its locant
     beside it ('N-methylcyclohexane-1-carboximidic acid', where the book writes no locant for the monosubstituted
-    ring, 'N-sulfanylcyclopentanecarboximidic acid (PIN)',:30271)."""
+    ring, 'N-sulfanylcyclopentanecarboximidic acid (PIN)')."""
     if fg_name not in _SHAPE:
         return set()
     anchored: Set[int] = set()
@@ -313,7 +313,7 @@ def ring_anchored_atoms(mol, fg_name: Optional[str], matches, ring_atoms) -> Set
 
 
 def group_nitrogens(features: Any) -> Set[int]:
-    """The N atoms of the principal group when it is one of:data:`N_PREFIX_GROUPS` that is built, else none: the
+    """The N atoms of the principal group when it is one of :data:`N_PREFIX_GROUPS` that is built, else none: the
     branch that holds such an N is the group's own (its substituent is cited by the group as an italic-N prefix,
     :func:`with_n_prefix_fragments`), so the walk that names the parent's substituents must not name it again
     ('3-hydroxy-N-methyl-1-(methylamino)propanimidic acid')."""
@@ -326,7 +326,7 @@ def group_nitrogens(features: Any) -> Set[int]:
 def n_prefix_strings(features: Any) -> Tuple[Optional[str], List[str]]:
     """``(group the suffix is written with, rendered N prefixes)`` of a molecule's principal group.
 
-    For a group of:data:`N_PREFIX_GROUPS` that is built: its parent acid and ['N-hydroxy'], ['N-methyl']...; for a
+    For a group of :data:`N_PREFIX_GROUPS` that is built: its parent acid and ['N-hydroxy'], ['N-methyl'] ...; for a
     group that is not built, and for every other principal group, the group itself and nothing: the caller
     finds no suffix for 'hydroximic_acid' and declines."""
     group = features.principal_group
@@ -339,13 +339,13 @@ def n_prefix_strings(features: Any) -> Tuple[Optional[str], List[str]]:
 
 
 def n_italic_locant_cited(features: Any, fragments) -> bool:
-    """True when ``features`` is a group of:data:`N_PREFIX_GROUPS` whose name cites an italic N locant: the
+    """True when ``features`` is a group of :data:`N_PREFIX_GROUPS` whose name cites an italic N locant: the
     fragments hold a prefix that starts with it ('N-hydroxy', 'N,2-dimethyl', 'N-(2-chloroethyl)').
 
-     "Citation of locants" (the Blue Book): when any locant is essential all are cited, and an
+    "Citation of locants" (the Blue Book): when any locant is essential all are cited, and an
     italic N says which atom of the parent carries the group, so no position of that parent compound can be
-    left without its locant. Every licence that empties a scope of its locants to
-     declines on it: the isomer a group on N would make is not the one on the carbon, whatever the
+    left without its locant. Every licence that empties a scope of its locants (to
+    ) declines on it: the isomer a group on N would make is not the one on the carbon, whatever the
     rest of the scope looks like. (The licences read the molecule's hydrogens, and the N of this group holds
     none: its substituent is a position of the parent compound, not a decoration of the group.)"""
     import re
@@ -359,10 +359,10 @@ def with_n_prefix_fragments(features: Any, prefixes: list) -> Optional[list]:
     The fragment carries its own locant in its text, as ``_generate_alkyl_prefixes`` does ('2-methyl'), and
     ``text_without_locants`` is the same text: an N locant is essential and no licence withholds it. A prefix
     the chain or ring already carries under the substituent's name is one multiplied prefix with it
-    ('N,2-dimethyl', 'N,2-dihydroxy', (b)); the existing fragment is re-rendered from its own locants,
+    ('N,2-dimethyl', 'N,2-dihydroxy'); the existing fragment is re-rendered from its own locants,
     and only when that re-rendering reproduces what the assembler would have printed for it (a fragment this
     cannot read back is refused, never edited). Unchanged for a group with no N-substituent; None (the caller
-    declines) for a group that is not built (see:func:`n_plan`)."""
+    declines) for a group that is not built (see :func:`n_plan`)."""
     from ..assembly.composer import NameFragment
     from ..assembly.naming_utils import alpha_sort_key
     from .locanted_prefixes import locanted_prefix_block

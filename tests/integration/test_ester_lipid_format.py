@@ -53,13 +53,13 @@ class TestRingEsterPrefixJoining:
         Re-asserted 2026-11-05 (lane/l17 item 5, change-asserted-value). The old value was the acyloxy form on the
         ring ('4-(acetyloxy)-1-(propanoyloxy)benzene'), a name with no ester word: "All preferred IUPAC
         names for esters are named by functional class nomenclature" (the Blue Book). The shipped value is the
-        functional class name of method (2) of (:31831): "Method (1) generates preferred IUPAC names
+        functional class name of method (2) of: "Method (1) generates preferred IUPAC names
         but names formed by using method (2) are acceptable in general nomenclature", with "(2) 4-(acetyloxy)phenyl
-        dichloroacetate" (:31840, the same shape with other anions). Method (1), '1,4-phenylene acetate propanoate',
+        dichloroacetate" (the same shape with other anions). Method (1), '1,4-phenylene acetate propanoate',
         is the PIN and OPSIN 2.9.0 reads it not, so the name is no PIN and the default tier declines it; it ships
         at a wider tier, labelled systematic_verified, read back by OPSIN to the full InChIKey. The anion that stands
         as the word of the name is the propanoate, the one the split of the decomposition engine makes the principal
-        one; (:31856) fixes no other choice for two anions of one ring.
+        one; fixes no other choice for two anions of one ring.
         """
         smiles = "CC(=O)Oc1ccc(OC(=O)CC)cc1"
         result = name_compound(smiles, include_confidence=True)
@@ -74,7 +74,7 @@ class TestRingEsterPrefixJoining:
         Re-asserted 2026-11-05 (lane/l17 item 5, change-asserted-value). The old value only asked for 'acetyloxy' and
         'cyclohexane' in the name ('1,2-bis(acetyloxy)cyclohexane'). (the Blue Book): "When
         anions are identical functional class multiplicative nomenclature is used", 'ethane-1,2-diyl diacetate (PIN)'
-        (:31823), 'propane-1,2,3-triyl triacetate (PIN)' (:31827); the multivalent organyl group of a ring is named as
+        , 'propane-1,2,3-triyl triacetate (PIN)'; the multivalent organyl group of a ring is named as
         the group of one parent. The name is read back by OPSIN to the full InChIKey.
         """
         result = name_compound("CC(=O)OC1CCCCC1OC(C)=O")
@@ -92,21 +92,21 @@ class TestPolyfunctionalEsterDemotion:
         assert result is not None
         assert "oate" not in result, f"Got '-oate' suffix in polyfunctional ester: {result}"
         # PIN per R5: "SENIORITY ORDER FOR CLASSES" (the Blue Book) ranks "9 Esters"
-        # (:18182) above "17 Hydroxy compounds" (:18190), so the ester is the principal class,
+        # above "17 Hydroxy compounds", so the ester is the principal class,
         # not an acyloxy prefix; "When anions are identical functional class
-        # multiplicative nomenclature is used." (:31819); "ethane-1,2-diyl diacetate (PIN)"
-        # (:31823), "propane-1,2,3-triyl triacetate (PIN)" (:31827). OPSIN RT exact
+        # multiplicative nomenclature is used."; "ethane-1,2-diyl diacetate (PIN)"
+        #, "propane-1,2,3-triyl triacetate (PIN)". OPSIN RT exact
         # (TRIAGE.csv; re-checked in Task 7/8).
         assert result == "2-hydroxypropane-1,3-diyl diacetate", result
 
     # 2026-09-25 (pre-existing-failures plan, Task 5, TRIAGE rows 10/11), re-asserted
-    # 2026-11-02 (change-asserted-value). The ester is the principal class,
-    # the Blue Book "9 Esters" above:18190 "17 Hydroxy compounds"), and a
+    # 2026-11-02 (change-asserted-value). The ester is the principal class (
+    # the Blue Book "9 Esters" above "17 Hydroxy compounds"), and a
     # polyester of one 'alcoholic' component with different anions is named by
-    # (:31831) "When anions are different, two methods are used";
+    # "When anions are different, two methods are used";
     # "Method (1) generates preferred IUPAC names but names formed by using method
-    # (2) are acceptable in general nomenclature" (:31836), with the example
-    # 'propane-1,2,3-triyl 1,2-diacetate 3-propanoate (PIN)' (:31833). The PIN tier
+    # (2) are acceptable in general nomenclature", with the example
+    # 'propane-1,2,3-triyl 1,2-diacetate 3-propanoate (PIN)'. The PIN tier
     # now builds the method (1) PIN. OPSIN 2.9.0 has no grammar for it and reads it
     # through its acyloxy twin ('validation.polyester_twin'), so the default tier,
     # which ships a name only when OPSIN reads it directly, keeps the method (2) name;
@@ -119,7 +119,7 @@ class TestPolyfunctionalEsterDemotion:
     @pytest.mark.opsin_gate
     def test_diglyceride_mixed_acids(self):
         """Mixed-acid diglyceride: the PIN tier gives the method (1) PIN of
-        , read back through its twin; the default tier gives the
+        read back through its twin; the default tier gives the
         method (2) name, read back directly."""
         from orthonym import Orthonym
         from orthonym.cli import _emit_tier_flags
@@ -153,22 +153,22 @@ class TestPolyfunctionalEsterDemotion:
     def test_ester_plus_amine(self):
         """Ester + amine: the ester is senior, named by functional class."""
         # PIN per R5: "SENIORITY ORDER FOR CLASSES" (the Blue Book) ranks
-        # "9 Esters" (:18182) above "17 Hydroxy compounds" (:18190) and "19 Amines"
-        # (:18192), so the ester is the principal characteristic group, named by
-        # functional class, e.g. "2-hydroxypropyl (2-aminoethyl)carbamate (PIN)" (:30766);
-        # "acetic acid (PIN)" (:29725) gives the anion word, "ethyl acetate
-        # (PIN)" (:31667). OPSIN RT exact (TRIAGE rows 12-13).
+        # "9 Esters" above "17 Hydroxy compounds" and "19 Amines"
+        #, so the ester is the principal characteristic group, named by
+        # functional class, e.g. "2-hydroxypropyl (2-aminoethyl)carbamate (PIN)";
+        # "acetic acid (PIN)" gives the anion word, "ethyl acetate
+        # (PIN)". OPSIN RT exact (TRIAGE rows 12-13).
         result = name_compound("CC(=O)OCC(N)C")
         assert result == "2-aminopropyl acetate"
 
     def test_ester_plus_alcohol_is_hydroxyalkyl_ester(self):
         """Ester + alcohol: the ester is senior; the OH is a hydroxy prefix."""
         # PIN per R5: "SENIORITY ORDER FOR CLASSES" (the Blue Book) ranks
-        # "9 Esters" (:18182) above "17 Hydroxy compounds" (:18190) and "19 Amines"
-        # (:18192), so the ester is the principal characteristic group, named by
-        # functional class, e.g. "2-hydroxypropyl (2-aminoethyl)carbamate (PIN)" (:30766);
-        # "acetic acid (PIN)" (:29725) gives the anion word, "ethyl acetate
-        # (PIN)" (:31667). OPSIN RT exact (TRIAGE rows 12-13).
+        # "9 Esters" above "17 Hydroxy compounds" and "19 Amines"
+        #, so the ester is the principal characteristic group, named by
+        # functional class, e.g. "2-hydroxypropyl (2-aminoethyl)carbamate (PIN)";
+        # "acetic acid (PIN)" gives the anion word, "ethyl acetate
+        # (PIN)". OPSIN RT exact (TRIAGE rows 12-13).
         result = name_compound("CC(=O)OCCO")
         assert result == "2-hydroxyethyl acetate"
 
@@ -246,7 +246,7 @@ class TestEsterOPSINRoundTrip:
     def test_format_multi_acyloxy_has_parentheses(self):
         """Multi-acyloxy benzene uses parenthesized prefix format.
 
-        The shipped name of the molecule is '4-(acetyloxy)phenyl propanoate' (method (2) of,:31831; see
+        The shipped name of the molecule is '4-(acetyloxy)phenyl propanoate' (method (2) of; see
         TestRingEsterPrefixJoining.test_different_acyloxy_benzene for the 2026-11-05 re-assertion): the acetyloxy prefix
         is parenthesised, and the propanoate is the anion word, not a second prefix.
         """

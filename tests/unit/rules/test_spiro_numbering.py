@@ -4,7 +4,7 @@ Wave-0 RED scaffold. Verifies Plan 151-02 lands the ``compare_locant_sets``
 import in ``spiro.py`` and DOES NOT define a parallel comparator.
 
 Source: 151-02-PLAN.md tasks 1b/2; internal notes-B.md; 151-internal notes
- /.
+/.
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ class TestNoParallelComparator:
 
 
 class TestPureSpiroNumberingSmoke:
-    """ smoke checks — confirm get_spiro_numbering returns
+    """smoke checks — confirm get_spiro_numbering returns
     a complete map for monospiro inputs."""
 
     @pytest.mark.unit
@@ -74,7 +74,7 @@ class TestPureSpiroNumberingSmoke:
 
     @pytest.mark.unit
     def test_spiro_numbering_starts_in_smaller_ring(self):
-        """: numbering starts adjacent to spiro centre in the
+        """numbering starts adjacent to spiro centre in the
         smaller ring."""
         from orthonym.rules.spiro import (
             get_spiro_numbering, get_spiro_atoms,
@@ -120,7 +120,7 @@ class TestPureSpiroNumberingSmoke:
 
     @pytest.mark.unit
     def test_compare_locant_sets_signature(self):
-        """compare_locant_sets is the authoritative comparator ."""
+        """compare_locant_sets is the authoritative comparator."""
         from orthonym.rules.locants import compare_locant_sets
         # Lower locant set (1,2,4) should be preferred over (1,3,4).
         assert compare_locant_sets([1, 2, 4], [1, 3, 4]) < 0

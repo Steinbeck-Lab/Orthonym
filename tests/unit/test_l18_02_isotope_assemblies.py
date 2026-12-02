@@ -4,9 +4,9 @@ saturated fused ring systems), unnamed with OPSIN 2.9.0 and OPSIN main alike.
 * A ring assembly parent stands after its prefixes ('4-(trifluoromethoxy)-2,2'-bi-1,3-thiazole').
   (the Blue Book): the descriptor goes "before the part of the compound that is isotopically substituted", here
   the whole assembly name with its locants: '4-(trifluoromethoxy)(5-2H)-2,2'-bi-1,3-thiazole'.
-* A fully saturated fused ring system is named by the count form of the hydro prefix,:17026, "Total
-  hydrogenation is indicated by the appropriate multiplicative prefixes... but locants are omitted"). OPSIN reads no
-  descriptor on that form when two nuclides sit on one atom ('decahydro(1,1-2H2)naphthalene'). (:44180)
+* A fully saturated fused ring system is named by the count form of the hydro prefix ("Total
+  hydrogenation is indicated by the appropriate multiplicative prefixes ... but locants are omitted"). OPSIN reads no
+  descriptor on that form when two nuclides sit on one atom ('decahydro(1,1-2H2)naphthalene').
   "if isotopic modification requires a locant to specify its position, then all locants must be specified": the
   skeleton is named again with its hydro locants cited, below the PIN.
 """
@@ -69,7 +69,7 @@ def test_single_label_keeps_its_name():
 
 
 def test_scope_of_the_stereo_retry_keeps_the_hydro_locants_of_the_try_it_runs_in():
-    """ (:44180) "all locants must be specified and none are omitted": the retry that cites the locant of a
+    """() "all locants must be specified and none are omitted": the retry that cites the locant of a
     lone stereodescriptor inside the try that cites the hydro locants cites both."""
     assert stereo_scope_reason() == lo.ISOTOPIC_STEREO_LOCANTS
     token = _ACTIVE.set(True)
@@ -93,13 +93,13 @@ def test_scope_of_the_stereo_retry_keeps_the_hydro_locants_of_the_try_it_runs_in
     ("x-2,2'-bicyclo[2.2.1]heptane", []),
 ])
 def test_ring_assembly_parent_slot_is_the_parent_and_not_a_multiplied_prefix(name, expected):
-    """ ring assemblies: ``bi``, ``ter``,... multiply a ring; ``bis(`` and ``tert-`` only begin like them."""
+    """ring assemblies: ``bi````ter``, ... multiply a ring``bis(`` and ``tert-`` only begin like them."""
     assert [m.start() for m in iso._RING_ASSEMBLY_PARENT_RE.finditer(name)] == expected
 
 
 @pytest.mark.opsin_gate
 def test_stereo_retry_inside_the_hydro_try_keeps_the_hydro_locants():
-    """ (:44180): the chain prefix cites the locant of its '(5E)' (the labels sit on its other double bond)
+    """(): the chain prefix cites the locant of its '(5E)' (the labels sit on its other double bond)
     and the saturated ring system cites its hydro locants, in one name; the retry used to leave the hydro scope, so
     the descriptor moved to the front of the name, where its locant 5 reads as one of the ring system."""
     r = Orthonym(general_fallback=True, general_fallback_unverified=True, allow_aromatic_general=True).name_tiered(

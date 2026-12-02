@@ -8,7 +8,7 @@ uronic) it PHYSICALLY idealizes the ring to its parent aldose/ketose skeleton
 ring N -> O), re-runs `rdCIPLabeler.AssignCIPLabels`, looks the idealized
 fingerprint up in `_SKELETON_FINGERPRINT_INDEX` to recover (anomer, config,
 base), then re-applies the modifications as detachable prefixes / the uronic
-suffix with derived locants. It is fail-closed : any out-of-scope ring
+suffix with derived locants. It is fail-closed: any out-of-scope ring
 returns None -> existing pipeline.
 
 WAVE 0 CONTRACT (mirror tests/unit/rules/test_conjugate_controller.py): imports
@@ -22,9 +22,9 @@ idealization, fingerprint recovery, fail-closed None) — never string surgery o
 a derived base name.
 
 Verified this session (OPSIN-RT True, ASCII descriptors per Pitfall 6):
-  deoxy: C[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O -> 6-deoxy-β-D-glucopyranose
-  uronic: O=C(O)[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O -> β-D-glucopyranuronic acid
-  amino: N[C@@H]1[C@@H](O)[C@H](O)O[C@H](CO)[C@H]1O -> 3-amino-3-deoxy-β-D-glucopyranose
+  deoxy  : C[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O   -> 6-deoxy-β-D-glucopyranose
+  uronic : O=C(O)[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O -> β-D-glucopyranuronic acid
+  amino  : N[C@@H]1[C@@H](O)[C@H](O)O[C@H](CO)[C@H]1O    -> 3-amino-3-deoxy-β-D-glucopyranose
            (idealizes to β-D-glucopyranose; NOT in AMINO_SUGAR_NAMES -> Pitfall 3 OK)
 """
 
@@ -40,7 +40,7 @@ RDLogger.DisableLog("rdApp.*")
 # ---------------------------------------------------------------------------
 # 6-deoxy-β-D-glucopyranose (ring-CH3 instead of ring-CH2OH at C6).
 DEOXY_SMILES = "C[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O"
-# β-D-glucopyranuronic acid (C6 oxidized -CH2OH -> -COOH); free acid form .
+# β-D-glucopyranuronic acid (C6 oxidized -CH2OH -> -COOH); free acid form.
 URONIC_SMILES = "O=C(O)[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O"
 # 3-amino-3-deoxy-β-D-glucopyranose: NON-cataloged amino sugar (Pitfall 3).
 # Built from clean β-D-glucopyranose by replacing the C3 exocyclic O with N;
@@ -57,7 +57,7 @@ CLEAN_GLUCOPYRANOSE = "OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O"
 HEPTOSE_ACYCLIC_SMILES = "OC[C@@H](O)[C@H](O)[C@@H](O)[C@H](O)[C@H](O)C=O"
 # W6B-T4: the open-chain aldoheptose now catalogs to its carbohydrate
 # PIN (configurational-prefix name is preferred over the substitutive
-# hexahydroxyheptanal per; OPSIN-RT confirmed.
+# hexahydroxyheptanal per); OPSIN-RT confirmed.
 HEPTOSE_ACYCLIC_HEAD_NAME = "D-glycero-L-gulo-heptose"
 
 
@@ -79,7 +79,7 @@ class TestSystematicMonosaccharide:
         assert "oxane" not in name
 
     def test_uronic_free_acid(self):
-        """Free uronic acid names as the OPSIN-parseable '...pyranuronic acid' ."""
+        """Free uronic acid names as the OPSIN-parseable '...pyranuronic acid'."""
         from orthonym.data.sugar_names import name_monosaccharide_systematic
 
         mol = Chem.MolFromSmiles(URONIC_SMILES)
@@ -89,7 +89,7 @@ class TestSystematicMonosaccharide:
         assert name == "β-D-glucopyranuronic acid"
 
     def test_amino_systematic(self):
-        """A NON-cataloged amino-deoxy sugar names systematically, Pitfall 3)."""
+        """A NON-cataloged amino-deoxy sugar names systematically (Pitfall 3)."""
         from orthonym.data.sugar_names import (
             AMINO_SUGAR_NAMES,
             name_monosaccharide_systematic,
@@ -136,14 +136,14 @@ class TestSystematicMonosaccharide:
     def test_heptose_acyclic_catalog_pin(self):
         """C7 acyclic aldoheptose: W6B- catalogs it to the
         configurational-prefix carbohydrate PIN (preferred over the substitutive
-        hexahydroxyheptanal per; OPSIN-RT confirmed.
+        hexahydroxyheptanal per); OPSIN-RT confirmed.
         """
         from orthonym import name_compound
 
         assert name_compound(HEPTOSE_ACYCLIC_SMILES) == HEPTOSE_ACYCLIC_HEAD_NAME
 
     def test_systematic_mono_fail_closed(self):
-        """Fail-closed : None for a non-sugar and an out-of-scope ring."""
+        """Fail-closed: None for a non-sugar and an out-of-scope ring."""
         from orthonym.data.sugar_names import name_monosaccharide_systematic
 
         # Non-sugar (benzene) -> None.
@@ -219,24 +219,24 @@ class TestCARB03ModifiedMonosaccharides:
 
 @pytest.mark.unit
 class TestSugarPhosphateSulfateEster:
-    """W6-P1 free-sugar mono-phosphate / sulfate esters (BB /.1.3).
+    """W6-P1 free-sugar mono-phosphate / sulfate esters (BB).
 
     The sugar is the parent; the ester is cited as ``<locant>-(dihydrogen
-    phosphate)`` / ``<locant>-sulfate`` after the sugar name (BB 53209/53231).
+    phosphate)`` / ``<locant>-sulfate`` after the sugar name (the Blue Book).
     Mono-ester only; di/bis-phosphate and P-O-P bridges fail closed (183/184).
     Every emitted name is OPSIN-RT gated. Descriptors ASCII (Pitfall 6).
     """
 
-    # BB 53209: D-glucopyranose 6-(dihydrogen phosphate) (acid form -OPO(OH)2, C6).
+    # the Blue Book: D-glucopyranose 6-(dihydrogen phosphate) (acid form -OPO(OH)2, C6).
     GLC6P = "O=P(O)(O)OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O"
     # Corpus: D-mannopyranose 6-(dihydrogen phosphate) (anomer unspecified).
     MAN6P = "O=P(O)(O)OC[C@H]1OC(O)[C@@H](O)[C@@H](O)[C@@H]1O"
-    # BB 53231: sugar 2-sulfate. ACID form -OSO3H -> '2-(hydrogen sulfate)';
+    # the Blue Book: sugar 2-sulfate. ACID form -OSO3H -> '2-(hydrogen sulfate)';
     # BB's bare '2-sulfate' is the ionized -OSO3(-) (its 'sulfonato' alternative).
     GLC2S = "O=S(=O)(O)O[C@@H]1[C@@H](O)[C@H](O)[C@@H](CO)O[C@@H]1O"
-    # Ionized glucose 2-sulfate (-OSO3(-)) -> bare '2-sulfate' (BB 53231 verbatim).
+    # Ionized glucose 2-sulfate (-OSO3(-)) -> bare '2-sulfate' (the Blue Book verbatim).
     GLC2S_ION = "[O-]S(=O)(=O)O[C@@H]1[C@@H](O)[C@H](O)[C@@H](CO)O[C@@H]1O"
-    # BB 53213: glycosyl phosphate at C1. ACID -OPO(OH)2 -> '1-(dihydrogen
+    # the Blue Book: glycosyl phosphate at C1. ACID -OPO(OH)2 -> '1-(dihydrogen
     # phosphate)'; ionized -OPO(O-)2 -> bare '1-phosphate'.
     GLC1P = "O=P(O)(O)O[C@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O"
 
@@ -254,7 +254,7 @@ class TestSugarPhosphateSulfateEster:
 
     def test_protonation_words(self):
         """The ester word is derived in-place from the acid centre's ionization
-        (BB 53199): -OSO3(-) sulfate / -OSO3H hydrogen sulfate; phosphate di-anion
+        (the Blue Book): -OSO3(-) sulfate / -OSO3H hydrogen sulfate; phosphate di-anion
         / mono-anion / acid -> phosphate / hydrogen phosphate / dihydrogen phosphate."""
         from orthonym.data.sugar_names import _find_sugar_oxoacid_ester
 
@@ -312,7 +312,7 @@ class TestW6bMultiPhosphateEster:
 
 class TestW6bDeoxyHeptoseCatalog:
     """Wave 6b Task 4: 2-deoxypentofuranose + open-chain aldoheptose
-     catalogs. The heptose ledger label was mislabeled."""
+    catalogs. The heptose ledger label was mislabeled."""
 
     def test_2_deoxy_erythro_pentofuranose(self):
         from orthonym import name_compound
@@ -387,7 +387,7 @@ class TestW6bUlosonicAcid:
 
 
 class TestW6bAldonateAldarateEster:
-    """Wave 6b Task 8 /.5.3): open-chain aldonate + aldarate
+    """Wave 6b Task 8: open-chain aldonate + aldarate
     partial esters; ordinary esters unaffected."""
 
     def test_propan_2_yl_gluconate(self):
@@ -525,7 +525,7 @@ class TestGlycosylamineAndHalide:
 
 @pytest.mark.unit
 class TestSugarOMethyl:
-    """W6-P3 O-methyl (O-alkyl) ether sugars (BB: n-O-methyl- prefix.
+    """W6-P3 O-methyl (O-alkyl) ether sugars (BB): n-O-methyl- prefix.
 
     Strip-and-name (sugar-ring-oxygen-drop-safe: the residual must be a recognized free
     sugar). The anomeric O-methyl is a GLYCOSIDE (methyl glucopyranoside), NOT an
@@ -609,7 +609,7 @@ class TestW6bSugarAcylEster:
 
 @pytest.mark.unit
 class TestV33Task1p4FreeSugarNAcylDecoration:
-    """.4 (BB /: a STANDALONE free sugar
+    """.4 (BB /): a STANDALONE free sugar
     bearing N-acyl (amide) decoration, or O-acyl COMBINED with N-acyl on the
     same ring -- the two shapes neither ``name_free_sugar`` (no functional-
     class analog for an amide) nor ``name_sugar_ester``'s O-acyl

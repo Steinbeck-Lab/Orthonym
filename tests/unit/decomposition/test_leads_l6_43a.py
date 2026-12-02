@@ -8,18 +8,18 @@ acyl group was floated in front of the whole name:
 
 Blue Book, 'Substituents of the types -NH-CO-R and -NH-SO2-R'
 (the Blue Book): "When a group having preference for citation as a principal
-characteristic group is present, the group R-CO-NH-, or R-SO2-NH-... of an N-substituted amide
+characteristic group is present, the group R-CO-NH-, or R-SO2-NH- ... of an N-substituted amide
 is named in two ways: (1) substitutively, by using a prefix formed by changing the final letter
-'e' in the complete name of the amide to 'o'" (:32993,:32995); "Method (1) generates preferred
-IUPAC names." (:32998). The stereodescriptor goes with the parent: 'Naming of
-stereoisomers' (:44643): "They are placed at the front of the complete name when related to the
+'e' in the complete name of the amide to 'o'"; "Method (1) generates preferred
+IUPAC names.". The stereodescriptor goes with the parent: 'Naming of
+stereoisomers': "They are placed at the front of the complete name when related to the
 parent structure".
 
 ``engine.nacyl_float_as_acylamino`` cites the nitrogen as 'acetamido' at the locant of the
 amine fragment's 'amino' where the rule applies: the amine parent's principal class is senior
 to the amide (an acid: the premise of the rule), each candidate proven by an OPSIN round trip
 against the whole molecule and clean under the registered spelling checks (a prefix that now
-sorts out of its alphanumerical place,, is not offered). The name is labelled below the
+sorts out of its alphanumerical place, is not offered). The name is labelled below the
 PIN (it is built by a string assembler), so the default tier does not claim it. The float stays
 the fallback where no candidate qualifies; an amino sugar or a ceramide, whose amide is the
 principal group ('N-[...]acetamide'), keeps it.
@@ -116,7 +116,7 @@ CERAMIDE_AMINE_NAME = "(2S,3R,4E)-2-amino-15-methylhexadec-4-ene-1,3-diol"
 
 
 def test_a_parent_junior_to_the_amide_keeps_the_float(monkeypatch):
-    """: the amide of a ceramide is senior to the alcohols of its sphingoid base, so it is
+    """the amide of a ceramide is senior to the alcohols of its sphingoid base, so it is
     the principal group ('N-[...]tetracosanamide'); an acylamino PREFIX on the diol parent is
     not what licenses: it opens "When a group having preference for citation as a
     principal characteristic group is present" (the Blue Book), i.e. a group senior to the
@@ -134,8 +134,8 @@ def test_a_parent_junior_to_the_amide_keeps_the_float(monkeypatch):
 
 @pytest.mark.opsin_gate
 def test_a_prefix_that_would_sort_out_of_its_place_is_not_offered():
-    """'acetyloxy' sorts before 'amino', and after 'acetamido': 'acetam' < 'acetyl'): the
-    name 'acetyloxy'... 'acetamido' reads back to the molecule and breaks the alphanumerical
+    """'acetyloxy' sorts before 'amino', and after 'acetamido' ('acetam' < 'acetyl'): the
+    name 'acetyloxy' ... 'acetamido' reads back to the molecule and breaks the alphanumerical
     order, so the float keeps its place. The parent here is an acid (senior to the amide)."""
     parent = "CC(=O)N[C@@H](COC(C)=O)C(=O)O"
     candidate = "(2S)-3-(acetyloxy)-2-acetamidopropanoic acid"
@@ -227,7 +227,7 @@ def test_a_suffix_nitrogen_keeps_its_float():
 @pytest.mark.parametrize("smiles,expected_start", [
     (MERCAPTURATE, MERCAPTURATE_PIN_FORM),
     (GLUCURONIDE, GLUCURONIDE_ACYLAMINO),
-    # NPL 2026-11-01: the ring system is now the fused '-yl' prefix (DT4 F2b;, not the von Baeyer form
+    # NPL 2026-11-01: the ring system is now the fused '-yl' prefix (DT4 F2b), not the von Baeyer form
     (TERPENE_CONJUGATE, "(2R)-2-acetamido-3-[({(1R,2R,3S,4aS,7S,8aS)-2,3,7-trihydroxy-5,5,8a-trimethyl-"),
 ], ids=["mercapturate", "acetaminophen-glucuronide", "terpene-conjugate"])
 def test_the_float_is_gone_from_the_breadth_tier(smiles, expected_start):
@@ -239,7 +239,7 @@ def test_the_float_is_gone_from_the_breadth_tier(smiles, expected_start):
     assert name_is_rt_exact(name, smiles), name
     # pin_verified only where the strict path builds the PIN itself: since the leads integration
     # (L6-acylsulfanyl.patch) the mercapturate's acylsulfanyl prefix is built by the prefix writer,
-    # the ester cited as a prefix of the acid 'Esters cited as prefixes',
+    # the ester cited as a prefix of the acid ('Esters cited as prefixes',
     # the Blue Book), so its PIN form is certified like any other; never an assembled name.
     if res.get("tier") == "pin_verified":
         assert (name, res.get("source")) == (MERCAPTURATE_PIN_FORM, "pin_path"), res

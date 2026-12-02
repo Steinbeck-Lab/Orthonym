@@ -8,7 +8,7 @@ eval/splits/a holdout split.json; small analogues stand in where they reach the 
 code). Every shipped name is read back by an independent OPSIN call to the input's
 full InChIKey (tests/support/rt_assert).
 
-  A multi-component drawings adducts)
+  A multi-component drawings (adducts)
      A1 OPSIN reads the em dash as a hyphen and parses greedily across it, so two
         correct component names can fuse into a word it cannot build
         ('benzene—2-aminopyridine', 'triphenylene—benzene'); the adduct then
@@ -20,7 +20,7 @@ full InChIKey (tests/support/rt_assert).
         compound gets; each component now has the budgets of one compound.
      A3 the oxo / ene valence check read the em dash as part of one word, joining
         the '8-ene' of one component with the '3-oxo' of the next.
-  I isotope-labelled molecules
+  I  isotope-labelled molecules
      I1 no insertion slot before a bracketed ring-assembly stem
         ('([1,1'-biphenyl]-4-yl)') or a bracketed substituent ring that opens with
         skeletal-replacement locants ('[9,24-dioxahexacyclo...');
@@ -32,7 +32,7 @@ full InChIKey (tests/support/rt_assert).
      Review fix: the I2 compare records no bond orders, so it accepted a
         bond-shift isomer of a labelled cyclooctatetraene; a differing parse is
         now accepted only when every alternating circuit has 4n+2 atoms.
-  B speed: the clean-first offer re-derived big peptides from scratch (it is now
+  B  speed: the clean-first offer re-derived big peptides from scratch (it is now
      capped at the naming passes the main path made), and the single-descriptor
      isotope sweep tried every locant for a nuclide that one position cannot bear.
 """
@@ -54,7 +54,7 @@ EM = "—"
 
 
 # --------------------------------------------------------------------------
-# A1 component spellings OPSIN reads back in the adduct
+# A1  component spellings OPSIN reads back in the adduct
 # --------------------------------------------------------------------------
 
 def test_fused_join_is_unreadable_and_the_suffix_form_is_not():
@@ -103,8 +103,8 @@ def test_adduct_rows_name_rt_exact(row_id, smiles):
         assert res.get("tier") != "pin_verified" and not res.get("is_pin")
 
 
-# Eight components, three of them two-word names at HEAD ('ethyl...propanoate',
-# 'tert-butyl...carbamate', 'carbon dioxide'): OPSIN splits the words wrongly.
+# Eight components, three of them two-word names at HEAD ('ethyl ...propanoate',
+# 'tert-butyl ...carbamate', 'carbon dioxide'): OPSIN splits the words wrongly.
 # The largest component is re-spelled first, so 'carbon dioxide' keeps its name
 # (its only other spelling is the floor's '1,3-dioxapropa-1,2-diene').
 EIGHT_ROW = ("CCC(C(=O)OCC)C(=O)OCC."
@@ -125,8 +125,8 @@ def test_small_component_keeps_its_name():
 
 
 def test_adduct_that_reads_back_is_unchanged():
-    """A P-14.8 name that already reads back keeps every component's spelling (the
-    Blue Book example 'benzene—pyridine (1/1)', P-14.8.1)."""
+    """A name that already reads back keeps every component's spelling (the
+    Blue Book example 'benzene—pyridine (1/1)')."""
     from orthonym.rules.adducts import _readable_spellings
     ordered = [("c1ccncc1", 1), ("c1ccccc1", 1)]
     named = [("pyridine", 1), ("benzene", 1)]
@@ -136,12 +136,12 @@ def test_adduct_that_reads_back_is_unchanged():
 
 
 # --------------------------------------------------------------------------
-# A2 each component is named with the hang budgets of one compound
+# A2  each component is named with the hang budgets of one compound
 # --------------------------------------------------------------------------
 
 def test_own_hang_budgets_gives_fresh_budgets_and_restores():
     assert fn.name_scope_depth() == 0
-    with fn.own_hang_budgets():  # outside any name: a no-op
+    with fn.own_hang_budgets():  # outside any name(): a no-op
         assert getattr(fn._fragment_guard, "analysis_budget", None) is None
     fn.enter_name_scope()
     try:
@@ -183,7 +183,7 @@ def test_macrocycle_mixture_names_rt_exact():
 
 
 # --------------------------------------------------------------------------
-# A3 the oxo / ene valence check reads each adduct component on its own
+# A3  the oxo / ene valence check reads each adduct component on its own
 # --------------------------------------------------------------------------
 
 def test_oxo_ene_check_separates_adduct_components():
@@ -197,7 +197,7 @@ def test_oxo_ene_check_separates_adduct_components():
 
 
 # --------------------------------------------------------------------------
-# I isotope-labelled molecules
+# I  isotope-labelled molecules
 # --------------------------------------------------------------------------
 
 ISOTOPE_ANALOGUES = {
@@ -242,9 +242,9 @@ def test_bracketed_replacement_ring_row_names_rt_exact():
     res = name_best_effort(DIOXA_ROW)
     name = assert_full_rt(res.get("name"), DIOXA_ROW)
     # Every hydrogen position of the substituent is labelled: no locants
-    #, the Blue Book, "Locants are omitted in compounds or
+    # (the Blue Book, "Locants are omitted in compounds or
     # substituent groups in which all positions are completely isotopically
-    # substituted"), and a hyphen before the part's own locant,:43718).
+    # substituted"), and a hyphen before the part's own locant.
     assert "[(2H11)-9,24-dioxahexacyclo" in name, name
 
 
@@ -284,17 +284,17 @@ DIHYDROPYRENE_PHENYL_FIRST = f"11-{_DIHYDROPYRENE_FLUORENYL}-2-(2H5)phenyl-{_DIH
 def test_dihydropyrene_row_names_rt_exact():
     """The fluorenyl prefix takes locant 2 and the (2H5)phenyl one 11.
 
-     NUMBERING (the Blue Book), (g) (:3307): "lowest locants for the substituent cited first as a prefix
-    in the name". Citation is alphanumerical,:3436), where "The name of a prefix for a substituent is considered
-    to begin with the first letter of its complete name",:3477) and "the principles of alphanumerical order do
-    not include... isotopic or stereochemical descriptors",:3446). The fluorenyl prefix begins with the 'd' of
+    NUMBERING (the Blue Book), (g): "lowest locants for the substituent cited first as a prefix
+    in the name". Citation is alphanumerical, where "The name of a prefix for a substituent is considered
+    to begin with the first letter of its complete name" and "the principles of alphanumerical order do
+    not include ... isotopic or stereochemical descriptors". The fluorenyl prefix begins with the 'd' of
     ``dihydropyrenyl`` and the labelled phenyl with the 'p' of ``phenyl`` (``(2H5)`` is not a letter of the order), so
     the fluorenyl prefix is cited first and takes the lower locant, 2.
 
     Independent check (no code under test): the two names below describe the same descriptor, the same heteroatom
-    locant, the same ``ene`` locants and the same prefix locant set {2,11}, so (c) to (f) tie, both read back
+    locant, the same ``ene`` locants and the same prefix locant set {2,11}, so to (f) tie, both read back
     to the input (OPSIN, a fresh call), and only (g) separates them. A completely labelled phenyl cites no locants
-    inside its own name,:44196)."""
+    inside its own name."""
     import re
     res = name_best_effort(DIHYDROPYRENE_ROW)
     name = assert_full_rt(res.get("name"), DIHYDROPYRENE_ROW)
@@ -317,15 +317,15 @@ def test_dihydropyrene_row_names_rt_exact():
 # only. The licence ("Locants are omitted in compounds or
 # substituent groups in which all positions are completely isotopically
 # substituted or modified in the same way", the Blue Book, heading
-# ' Omission of locants') asked OPSIN about one more nuclide on that
+# 'Omission of locants') asked OPSIN about one more nuclide on that
 # masked copy; OPSIN read '(3H4)propanoylamino' as another constitution, so the
 # CH3 group was placed without locants and could not be joined to the CH2
 # group's '(2,2-3H2)' at the same slot: the row declined. A name with several
-# isotope descriptors cites every locant once any is required,
-#:44180, "if isotopic modification requires a locant to specify its position,
+# isotope descriptors cites every locant once any is required (
+#, "if isotopic modification requires a locant to specify its position,
 # then all locants must be specified and none are omitted"), and here the
 # locants are required ("Locants are not omitted when there is a possibility
-# of isomers",,:44202; '(3H5)propanoylamino' reads back to a
+# of isomers"; '(3H5)propanoylamino' reads back to a
 # different molecule). PubChem 1M row 168012462 and three rows of its class.
 
 MULTI_DESCRIPTOR_ROWS = {
@@ -393,7 +393,7 @@ def test_multi_descriptor_composition_never_consults_the_unit_licence(monkeypatc
 def test_single_descriptor_stereo_placement_keeps_the_unit_licence():
     """The isotope-induced stereo placement is one descriptor on the whole
     molecule, so a completely labelled ethyl substituent cites no locants
-    ,:44196)."""
+    ."""
     smiles = "CC[C@H](C([2H])([2H])C([2H])([2H])[2H])C(=O)O"
     res = name_best_effort(smiles)
     name = assert_full_rt(res.get("name"), smiles)
@@ -502,7 +502,7 @@ def test_isotope_round_trip_refuses_a_bond_shift_isomer():
 
 
 # --------------------------------------------------------------------------
-# B speed
+# B  speed
 # --------------------------------------------------------------------------
 
 def test_naming_pass_cap_counts_and_restores():
@@ -577,7 +577,7 @@ def test_single_descriptor_sweep_skips_locants_no_position_can_bear(monkeypatch)
 # '[(4R,5S)-4-{[...]carbamoyl}-5-[formyl(hydroxy)amino]hexyl]benzene'.
 # change-asserted-value (lane l17 suite fix, item 7 f60ed2e5d9): the molecule holds two amide groups on different
 # chains, one class, and the parent among them is the chain of the greater number of skeletal atoms.
-# Primary source: "SENIORITY OF ACYCLIC CHAINS (THE PRINCIPAL CHAIN)",: "The principal chain has the
+# Primary source: "SENIORITY OF ACYCLIC CHAINS (THE PRINCIPAL CHAIN)", "The principal chain has the
 # greater number of skeletal atoms [criterion (b) in ]" (the Blue Book): the pentanamide chain (5 atoms,
 # the phenyl on C-5) is senior to the butanamide chain (4 atoms), so the name is the pentanamide and no ring is the
 # parent. Independent check: ``assert_full_rt`` reads the name back with OPSIN to the input's full InChIKey.

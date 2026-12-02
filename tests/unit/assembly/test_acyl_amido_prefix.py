@@ -1,4 +1,4 @@
-"""Wave2 — acyl-nitrogen prefix subsystem (IUPAC.
+"""Wave2 — acyl-nitrogen prefix subsystem (IUPAC).
 
 For R-CO-NH- on a parent with a senior characteristic group, method (1)
 generates the PIN: the amide name with its final 'e' changed to 'o'
@@ -66,7 +66,7 @@ class TestAmidoBuilders:
     def test_linear_builder_rejects_branched_acyl(self):
         """Isobutyryl (branched) must NOT get a linear amido name."""
         mol = Chem.MolFromSmiles("CC(C)C(=O)NCC(=O)O")
-        # atoms: 0=C,1=C,2=C,3=C(=O),4=O,5=N... acyl branch = {0,1,2,3,4}
+        # atoms: 0=C,1=C,2=C,3=C(=O),4=O,5=N ... acyl branch = {0,1,2,3,4}
         sub = [5, 3, 4, 0, 1, 2]
         assert linear_acyl_amido_prefix(mol, 3, 5, sub) is None
 
@@ -114,20 +114,20 @@ class TestAmidoEndToEnd:
         #
         # Expectations corrected (were `2-...ethanoic acid`). `acetic acid` is a
         # RETAINED FUNCTIONAL PARENT and the PIN: the Blue Book prints
-        # "CH3-COOH acetic acid (PIN) ethanoic acid", and:2004 says outright
+        # "CH3-COOH acetic acid (PIN) ethanoic acid", and says outright
         # that "the corresponding systematic alternatives, benzenol and ethanoic
         # acid, may be used in GENERAL IUPAC nomenclature" -- i.e. ethanoic acid
         # is not the preferred form. Substituted acetic acid stays the PIN:
-        #:2039/:2048 `(1H-indol-1-yl)acetic acid (PIN)` and:1868
+        # `(1H-indol-1-yl)acetic acid (PIN)` and
         # `disilylacetic acid`.
         #
         # No locant, either: acetic acid has exactly one substitutable carbon,
-        # so withdraws it -- and:2039's own PIN carries none.
+        # so withdraws it -- and 's own PIN carries none.
         ("OC(=O)CNC(=O)c1ccccc1", "benzamidoacetic acid"),
         ("OC(=O)CNC(=O)c1ccc(C)cc1", "(4-methylbenzamido)acetic acid"),
         ("OC(=O)CNC(=O)c1cccc2ccccc12",
          "(naphthalene-1-carboxamido)acetic acid"),
-        # benzene ring parent Blue Book example verbatim)
+        # benzene ring parent (Blue Book example verbatim)
         ("O=CNc1ccc(C(=O)O)cc1", "4-formamidobenzoic acid"),
         ("CC(=O)Nc1ccc(C(=O)O)cc1", "4-acetamidobenzoic acid"),
         ("CCC(=O)Nc1ccc(C(=O)O)cc1", "4-propanamidobenzoic acid"),
@@ -136,7 +136,7 @@ class TestAmidoEndToEnd:
         assert name_compound(smiles) == expected
 
     def test_alpha_order_hydroxy_before_octadecanamido(self):
-        """: hydroxy ('h') cites before octadecanamido ('o')."""
+        """hydroxy ('h') cites before octadecanamido ('o')."""
         name = name_compound("CCCCCCCCCCCCCCCCCC(=O)N[C@@H](CO)C(=O)O")
         assert name == "(2S)-3-hydroxy-2-octadecanamidopropanoic acid", (
             f"Got '{name}'"
@@ -146,7 +146,7 @@ class TestAmidoEndToEnd:
         # ureido is a SEPARATE preferred prefix — untouched
         ("NC(=O)NCCC(=O)O", "3-(carbamoylamino)propanoic acid"),
         ("NC(=O)NCCCC(N)C(=O)O", "2-amino-5-(carbamoylamino)pentanoic acid"),
-        # amide as the principal group stays a suffix parent
+        # amide as the principal group stays a suffix parent (
         # closing note: never a ring substituent when it is principal)
         ("CC(=O)Nc1ccccc1", "N-phenylacetamide"),
     ])
@@ -174,8 +174,8 @@ class TestAlphaSortChainStemGuard:
         # Expectation corrected. `di` + an acylamido prefix is a form the Blue
         # Book REJECTS: the Blue Book prints "*N*-acetylacetamido
         # (preferred prefix) diacetylamino (not diacetylazanyl) (not
-        # diacetamido)", and:55811 indexes "diacetamido: see
-        # N-acetylacetamido". An acylamido prefix is compound, so (a)
+        # diacetamido)", and indexes "diacetamido: see
+        # N-acetylacetamido". An acylamido prefix is compound, so
         # multiplies it with `bis(...)`, and this engine emits exactly that --
         # `get_multiplier_prefix(2, 'octadecanamido')` is 'bis'. The string
         # `dioctadecanamido` is therefore never produced; when it IS handed to

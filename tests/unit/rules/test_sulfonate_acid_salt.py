@@ -1,7 +1,7 @@
 """An acid salt of a disulfonic or tricarboxylic acid cites the free acid as a 'sulfo' prefix of the anion (method (1)).
 
 IUPAC 2013 Acid salts (the Blue Book), "Method (1) generates preferred IUPAC names":
-'potassium 6-carboxyhexanoate (PIN)' (:31602); the same construction for -SO3H.
+'potassium 6-carboxyhexanoate (PIN)'; the same construction for -SO3H.
 """
 
 import pytest

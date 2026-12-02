@@ -1,35 +1,35 @@
 """An unbranched ring assembly of three to six identical cyclic systems, numbered with composite locants.
 
-``## **** UNBRANCHED RING ASSEMBLIES OF THREE THROUGH SIX IDENTICAL CYCLIC SYSTEMS`` (the Blue Book),
-``****`` (:15653): "Each cyclic system of the assembly is numbered consecutively and each ring or ring system is
-numbered in its usual way. Composite locants (see are formed by citing the locants denoting positions in each
+``## UNBRANCHED RING ASSEMBLIES OF THREE THROUGH SIX IDENTICAL CYCLIC SYSTEMS`` (the Blue Book),
+````: "Each cyclic system of the assembly is numbered consecutively and each ring or ring system is
+numbered in its usual way. Composite locants are formed by citing the locants denoting positions in each
 ring or ring system as superscripts to the locants indicating the position of a cyclic system in the assembly (ref. 26).
 Locants indicating points of attachment are placed before the name of the assembly in ascending order; locants denoting
-junctions are separated by a comma and sets of junction locants are separated by a colon." and (:15655) "This is a new
+junctions are separated by a comma and sets of junction locants are separated by a colon." and "This is a new
 numbering system recommended for ring assemblies consisting of more than two rings or ring systems. The new system, which
 uses composite locants composed of primary locants and superscript numbers attached to them as described above, is
 recommended for preferred IUPAC names. The numbering method using serially primed locants used in earlier recommendations
-(refs. 1 and 2) may be used in general nomenclature." ``### **** Preferred IUPAC names and numbering for ring
-assemblies`` (:24070), ``****`` (:24078): "The preferred numbering for ring assemblies composed of three or more
-identical cyclic systems uses composite locants rather than primed locants (see ". The PINs are
-``1^1,2^1:2^4,3^1-terphenyl (PIN)`` (:20598), ``[1^1,2^1:2^4,3^1-terphenyl]-2^2-ol (PIN)`` (:27220),
-``[1^1,2^1:2^4,3^1-terphenyl]-1^2,1^6,2^3,2^5-tetrol (PIN)`` (:26899) and ``1^2,2^2:2^6,3^2:3^6,4^2-quaterpyridine (PIN)``
-(:15667); ``rules.ring_assemblies`` writes the primed names (``1,1':4',1''-terphenyl``) of general nomenclature and labels
+(refs. 1 and 2) may be used in general nomenclature." ``### Preferred IUPAC names and numbering for ring
+assemblies`` (), ````: "The preferred numbering for ring assemblies composed of three or more
+identical cyclic systems uses composite locants rather than primed locants ". The PINs are
+``1^1,2^1:2^4,3^1-terphenyl (PIN)``, ``[1^1,2^1:2^4,3^1-terphenyl]-2^2-ol (PIN)``,
+``[1^1,2^1:2^4,3^1-terphenyl]-1^2,1^6,2^3,2^5-tetrol (PIN)`` and ``1^2,2^2:2^6,3^2:3^6,4^2-quaterpyridine (PIN)``
+``rules.ring_assemblies`` writes the primed names (``1,1':4',1''-terphenyl``) of general nomenclature and labels
 them below the PIN.
 
-The order of the locants. ``****`` (:15115), under ``### **** Numbering of phane parent hydrides``: "The
-seniority of a composite locant is determined first on the basis of its primary locants... and, if these locants are
+The order of the locants. ````, under ``### Numbering of phane parent hydrides``: "The
+seniority of a composite locant is determined first on the basis of its primary locants ... and, if these locants are
 identical, on the basis of the complete composite locant itself, i.e., the primary locant and its superscripts." So the
 ring of the assembly counts before the position in the ring: 1^9 is lower than 2^1, which is NOT the order of the primed
 locants (2 < 2' < 3; the two orders choose differently for 2',4''-dichloro-1,1':4',1''-terphenyl, which is
-1^4,2^3-dichloro-1^1,2^1:2^4,3^1-terphenyl). The book's tetrol (:26899) is consistent with it: of its two numberings the one
+1^4,2^3-dichloro-1^1,2^1:2^4,3^1-terphenyl). The book's tetrol is consistent with it: of its two numberings the one
 with the locant set 1^2,1^6,2^3,2^5 is the PIN, not 2^2,2^6,3^2,3^6 (the lower set if the superscripts alone were compared).
-The criteria are those of the primed names: the junctions first (``****``,:15567: "Lowest possible locants must be used to denote the
-positions of attachment"; ``### ****``:16109: "Low locants are assigned to ring junctions, then to free valences";
-the tetraphenylterphenyl of:15729 gives the junction set 1^1,2^1:2^2,3^1 before the substituents), the set of the junctions
-and then the junctions in the order they are written ('1^2,2^2:2^6,3^2:3^6,4^2-quaterpyridine',:15667, not 1^2,2^6:2^2,3^6:
-3^2,4^2; ``****``:15663 "the locant set 1^1,2^1:2^2,3^1:3^3,4^1 is lower than the locant set 1^1,2^1:2^3,3^1:3^2,
-4^1"), then the principal characteristic groups (``### **** NUMBERING`` (:3219) (c)), the detachable prefixes together
+The criteria are those of the primed names: the junctions first (````,: "Lowest possible locants must be used to denote the
+positions of attachment"; ``### ``: "Low locants are assigned to ring junctions, then to free valences";
+the tetraphenylterphenyl of gives the junction set 1^1,2^1:2^2,3^1 before the substituents), the set of the junctions
+and then the junctions in the order they are written ('1^2,2^2:2^6,3^2:3^6,4^2-quaterpyridine', not 1^2,2^6:2^2,3^6:
+3^2,4^2; ```` "the locant set 1^1,2^1:2^2,3^1:3^3,4^1 is lower than the locant set 1^1,2^1:2^3,3^1:3^2,
+4^1"), then the principal characteristic groups (``### NUMBERING`` (c)), the detachable prefixes together
 (f) and the prefix cited first in alphanumerical order (g).
 
 The numbering. The ring systems are numbered along the chain, from either end (two orientations); each ring takes a
@@ -44,7 +44,7 @@ own parent hydrides (a benzene or other mancude monocycle or fused system, a sat
 hydrogen and no hydro prefix), with no stereo, charge, isotope or radical, whose substituents are one suffix-expressible
 principal group (``-ol``, ``-amine``, ``-carboxylic acid``, ``-carbaldehyde``, ``-carbonitrile``: the most senior one is
 the suffix and the others its prefixes) and detachable prefixes of the plain kinds (halogen, nitro, alkyl, and the alkoxy
-groups with a retained name,. Every other molecule is declined and keeps the primed name. The name is offered only where the OPSIN in use reads composite
+groups with a retained name). Every other molecule is declined and keeps the primed name. The name is offered only where the OPSIN in use reads composite
 locants (``opsin_capabilities``), and only when that OPSIN reads it back to the full InChIKey of the molecule; with OPSIN
 2.9.0 nothing here runs. Nothing is offered while the isotope decorator names the stripped skeleton of a labelled molecule
 (``ring_assemblies.hydro_assembly_withheld``): its search for the locant of a descriptor tries no composite locant, so a
@@ -59,13 +59,13 @@ from rdkit import Chem
 
 __all__ = ["MAX_RINGS", "MIN_RINGS", "composite_assembly_name"]
 
-#: ```` ("THREE THROUGH SIX IDENTICAL CYCLIC SYSTEMS"): the sizes of an unbranched assembly named here.
+#: ("THREE THROUGH SIX IDENTICAL CYCLIC SYSTEMS"): the sizes of an unbranched assembly named here.
 MIN_RINGS, MAX_RINGS = 3, 6
 #: Automorphisms of one ring system beyond which it is not numbered (declined).
 MAX_AUTOMORPHISMS = 256
 
 
-#: ``### **** Retained names`` (the Blue Book): the contracted names of R-O- groups that are preferred
+#: ``### Retained names`` (the Blue Book): the contracted names of R-O- groups that are preferred
 #: prefixes; any other alkoxy group is cited as '(hexyloxy)', a spelling this module does not write
 _ALKOXY = frozenset({'methoxy', 'ethoxy', 'propoxy', 'butoxy', 'tert-butoxy'})
 
@@ -108,7 +108,7 @@ _NITRO = Chem.MolFromSmarts("[N+](=O)[O-]")
 def _plain(mol, systems: List[Set[int]]) -> bool:
     """One component; every atom neutral (but for the atoms of a nitro group), unlabelled, with no radical electron and
     no stereo; every ring atom belongs to a system of the chain (no other ring: the assembly is the whole ring skeleton,
-    as ``****`` takes it)."""
+    as ```` takes it)."""
     if len(Chem.GetMolFrags(mol)) != 1:
         return False
     charged = {i for match in mol.GetSubstructMatches(_NITRO) for i in match}
@@ -169,7 +169,7 @@ def _component(mol, systems: List[Set[int]]) -> Optional[str]:
 
 def _automorphisms(mol, atoms: List[int]) -> Optional[List[Dict[int, int]]]:
     """Every permutation of ``atoms`` that keeps each atom's element and each bond (its order) among them: the
-    symmetries of the ring system, as ``{atom: image}``; None when there are more than:data:`MAX_AUTOMORPHISMS`."""
+    symmetries of the ring system, as ``{atom: image}``; None when there are more than :data:`MAX_AUTOMORPHISMS`."""
     inside = set(atoms)
     adjacent = {a: {n.GetIdx() for n in mol.GetAtomWithIdx(a).GetNeighbors() if n.GetIdx() in inside} for a in atoms}
     element = {a: mol.GetAtomWithIdx(a).GetAtomicNum() for a in atoms}
@@ -206,7 +206,7 @@ def _automorphisms(mol, atoms: List[int]) -> Optional[List[Dict[int, int]]]:
 def _monocycle_numberings(mol, ring) -> List[Dict[int, int]]:
     """The numberings of a monocycle of the usual kind (``{atom: locant}``): any atom may be 1 and either way round for a
     carbocycle; for a heteromonocycle those that give the heteroatoms the lowest locants as a set and then, in the
-    order O > S > Se > Te > N > P..., the lowest locants to the senior element, Hantzsch-Widman and
+    order O > S > Se > Te > N > P ..., the lowest locants to the senior element (Hantzsch-Widman and
     retained ring names alike: 'pyridine' N1, '1,3-thiazole' S1 and N3)."""
     from ..data.hw_heteroatoms import get_heteroatom_priority
     size = len(ring)
@@ -362,7 +362,7 @@ def _composite_name(mol, info: Dict) -> Optional[str]:
 def _spell(ring_name: str, count: int, order: List[int], junction, numberings, groups: List[_Sub]) -> Optional[str]:
     """The name of the chain read in ``order`` with the numbering of each ring: ``<prefixes>[<junctions>-<multiplier>
     <component>]-<suffix locants>-<suffix>`` with a suffix group, ``<prefixes>-<junctions>-<multiplier><component>``
-    without: no hyphen before an enclosing mark)."""
+    without (no hyphen before an enclosing mark)."""
     from ..assembly.naming_utils import (
         _join_multiplied_suffix,
         alpha_sort_key,

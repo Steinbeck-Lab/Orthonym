@@ -17,7 +17,7 @@ is a different molecule:
 * **A chain amide spelled 'carbamoyl' (S2).** (the Blue Book):
   "The combination of the prefixes 'amino' and 'oxo' is used for describing the
   -CO-NH2 at the end of an acyclic chain in preferred IUPAC names"
-  ('4-amino-4-oxobutanoic acid (PIN)',:30384; '3-carbamoylpropanoic acid' is not).
+  ('4-amino-4-oxobutanoic acid (PIN)'; '3-carbamoylpropanoic acid' is not).
   When the amide carbon is a chain atom the loop cited 'carbamoyl' at that locant,
   one carbon too many ('5-carbamoylpentanoic acid' for glutamine). The matches that
   sit on the chain are respelled 'amino' + 'oxo'; matches inside a branch are claimed
@@ -26,20 +26,20 @@ is a different molecule:
 Carbonic-acid derivatives are left alone as well. A one-carbon chain parent that holds a C=X bond and
 two single-bonded N/O/S (urea, carbamate, carbonate) is named on its functional parent,
 'N-(propan-2-ylidene)urea (PIN)'
-,:33308; example:33332), never as '1-(propan-2-ylideneamino)formamide', which is what the
+(example), never as '1-(propan-2-ylideneamino)formamide', which is what the
 reconciled list would ship for the urea that the urea handler declines.
 
 Pseudohalide groups are left alone too. The branch namer spells -S-C#N '(cyanosulfanyl)methyl', where the
 Blue Book gives "'cyano' for -CN and 'cyanato' for -O-CN, 'thiocyanato' for -S-CN, 'selenocyanato' for -Se-CN"
-as the preferred prefixes "Cyanic acid", the Blue Book; '3-(thiocyanato)propanoic acid (PIN)'
-:31013); dropping the group's own prefix would ship the branch's spelling as a PIN. A dropped prefix that
+as the preferred prefixes ("Cyanic acid", the Blue Book; '3-(thiocyanato)propanoic acid (PIN)'
+); dropping the group's own prefix would ship the branch's spelling as a PIN. A dropped prefix that
 is a cyanate, thiocyanate, selenocyanate, isocyanate or isothiocyanate group leaves the list unchanged, so
 the double spelling keeps the name withheld.
 
 Hydrazine branches are left alone. A branch with an N-N bond is spelled
 '[(carbamoylamino)amino]' by the branch namer where the Blue Book writes
-'2-carbamoylhydrazin-1-yl',:38644) or '...hydrazido',
-:34548); reconciling such a list would turn a withheld name into a shipped non-PIN
+'2-carbamoylhydrazin-1-yl' or '...hydrazido' (
+); reconciling such a list would turn a withheld name into a shipped non-PIN
 name, so the list is returned unchanged and the double spelling keeps the name
 withheld.
 

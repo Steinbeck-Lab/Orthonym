@@ -34,9 +34,9 @@ class TestRingKetoneSuffixLocant:
 
     @pytest.mark.parametrize("smiles,expected", [
         # Phase C tranche A: MONOsubstituted homogeneous monocycles omit the
-        # locant '1' per (c) (``the Blue Book``), worked verbatim as
-        # ``cyclohexanethiol`` at ``:2917``, ``cyclopentanone`` at ``:28394`` and
-        # ``'cyclohexanone' (PIN)`` at ``:14916``. Updated from the ``-1-`` forms,
+        # locant '1' per (the Blue Book), worked verbatim as
+        # ``cyclohexanethiol`` at``cyclopentanone`` at and
+        # ``'cyclohexanone' (PIN)`` at. Updated from the ``-1-`` forms,
         # which that licence makes non-PINs.
         ("O=C1CCCCC1", "cyclohexanone"),
         ("OC1CCCCC1", "cyclohexanol"),

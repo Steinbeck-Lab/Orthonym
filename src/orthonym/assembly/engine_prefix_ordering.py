@@ -1,7 +1,7 @@
 """The ordering name of a prefix is asked the way the general engine names that prefix.
 
 The ring numberings of NUMBERING (the Blue Book) decide a tie by criterion (g), "lowest
-locants for the substituent cited first as a prefix in the name" (:3307), over the alphanumerical
+locants for the substituent cited first as a prefix in the name", over the alphanumerical
 key of each prefix on the ring (``substituent_enumerator.name_substituent_for_ordering``). The
 general engine cites a prefix with ``name_substituent(..., allow_mancude=allow_aromatic_general)``
 while the four propagation flags of the context stay as the clean fall-through resets them

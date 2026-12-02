@@ -1,6 +1,6 @@
 """``naming_utils._splits_at_a_unit_boundary`` is kept per argument for the life of the process.
 
-(c) / (a): a compound prefix is built by concatenating units of the producers' vocabulary; the
+/ a compound prefix is built by concatenating units of the producers' vocabulary; the
 function asks whether a prefix body needs two or more. It reads only its arguments and vocabulary tables that
 never change after import, so the answer for an argument is one answer whenever it is asked. The tests pin that
 claim: the kept answers equal the unkept ones, in any order and from a cold or a warm cache.
@@ -13,7 +13,7 @@ from orthonym.assembly import naming_utils as nu
 
 pytestmark = pytest.mark.unit
 
-# (c) / (a): two units are a substituted (compound) prefix, one unit a simple one
+# / two units are a substituted (compound) prefix, one unit a simple one
 SPLITS = ["methoxymethyl", "pyridin-2-ylmethyl", "acetamidophenyl", "chloropropan-2-yl", "hydroxymethyl",
           "bromomethyl", "2-methylbutyl", "trimethylsilyl", "difluoromethyl", "carbamoyloxy", "ethyl-1-oxabutyl"]
 SIMPLE = ["methyl", "ethyl", "propan-2-yl", "naphthalen-2-yl", "tridecyl", "oxolan-2-yl", "nitroso", "phenyl",
@@ -82,7 +82,7 @@ def test_multiplier_flag_is_part_of_the_argument():
 
 
 def test_substituted_substituent_answers_unchanged():
-    """(c) / (a), the docstring examples of ``is_substituted_substituent``."""
+    """/ the docstring examples of ``is_substituted_substituent``."""
     for name, expected in [("propan-2-yl", False), ("naphthalen-2-yl", False), ("tridecyl", False),
                            ("hydroxymethyl", True), ("2-methylbutyl", True), ("bromomethyl", True)]:
         assert nu.is_substituted_substituent(name) is expected, name

@@ -30,7 +30,7 @@ from tests.support.jars import jar_or_none
 
 
 # ---------------------------------------------------------------------------
-# OPSIN round-trip helpers  — same shape as canary infra.
+# OPSIN round-trip helpers — same shape as canary infra.
 # parents[3]: tests/unit/rules/test_X.py -> project root.
 # ---------------------------------------------------------------------------
 
@@ -182,7 +182,7 @@ class TestPureSpiroContractPreserved:
 # ===========================================================================
 
 class TestSeparablePartsNaming:
-    """name_mixed_spiro_fused implements AUTONOM §4 separable-parts."""
+    """name_mixed_spiro_fused implements AUTONOM separable-parts."""
 
     @pytest.mark.unit
     def test_returns_none_on_pure_spiro(self):
@@ -380,9 +380,9 @@ class TestCT3PendantRingOfferNotReturn:
             "core parent (invariant 18 offer-not-return)."
         )
         name, ring_atoms, _atom_to_locant, _subs = result
-        # (the Blue Book): "Indicated hydrogen... is cited in front
+        # (the Blue Book): "Indicated hydrogen ... is cited in front
         # of the name if needed in the complete structure"; the benzofuran is its
-        # mancude component with bracketed locants,:10295). Was a name
+        # mancude component with bracketed locants. Was a name
         # starting 'spiro[2,3-dihydro-1-benzofuran-...'.
         assert name == "3H-spiro[[1]benzofuran-2,2'-piperazine]", name
         # The pendant phenyl ring atoms must NOT be in the core ring set.

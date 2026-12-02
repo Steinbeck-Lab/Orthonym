@@ -1,13 +1,13 @@
 """
-Von Baeyer format OPSIN compatibility verification .
+Von Baeyer format OPSIN compatibility verification.
 
-Per Research Finding 1 (supersedes internal notes,,):
+Per Research Finding 1 (supersedes internal notes,):
 All 4 VB secondary bridge locant formats (parenthesized, superscript,
 bracket, bare inline) parse successfully in OPSIN 2.8.0 and 2.9.0.
 The current Orthonym parenthesized format is already OPSIN-compatible.
 
 This test confirms that empirically -- no changes to
-polycyclic.py:_build_descriptor are needed.
+polycyclic.py:_build_descriptor() are needed.
 
 The 10 DEEPER VB compounds that fail even without stereo have
 computational bugs (wrong bridge lengths, impossible valencies) and

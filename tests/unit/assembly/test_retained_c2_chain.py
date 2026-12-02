@@ -1,11 +1,11 @@
 """SL lane G, G3: the retained word of a substituted two-carbon chain parent (pure decision).
 
- "Retained names as preferred IUPAC names" (the Blue Book): "All can be functionalized,
-but only acetic acid, benzoic acid, and oxamic acid can be substituted"; row:29725 'CH3-COOH acetic acid
-(PIN) ethanoic acid'. (:34750-:34754) 'CH3-CN acetonitrile (PIN) ethanenitrile', "with
-unlimited substitution"; (:32691) 'acetamide (PIN)'. (:3031): "All locants are
-omitted for parent compounds when all substitutable hydrogen atoms have the same locant";
-(:7304): the second and later substituents are enclosed, 'bromo(chloro)acetic acid (PIN)' (:7312), and
+"Retained names as preferred IUPAC names" (the Blue Book): "All can be functionalized,
+but only acetic acid, benzoic acid, and oxamic acid can be substituted"; row 'CH3-COOH acetic acid
+(PIN) ethanoic acid'. 'CH3-CN acetonitrile (PIN) ethanenitrile', "with
+unlimited substitution"; 'acetamide (PIN)'.: "All locants are
+omitted for parent compounds when all substitutable hydrogen atoms have the same locant"
+: the second and later substituents are enclosed, 'bromo(chloro)acetic acid (PIN)', and
 "locants are required for related compounds where additional substitutable positions are available, for
 example acetamide".
 """
@@ -50,9 +50,9 @@ def test_the_retained_word_replaces_the_systematic_parent(suffix, parts, expecte
     dict(chain_length=3),
     dict(pg_locants=[1, 2]),                        # two suffix groups
     dict(suffix_core="one"),                        # not a retained parent
-    dict(suffix_core="al", prefix_parts=["2-chloro", "2-hydroxy"]),    # enclosing of an aldehyde follows:29852
+    dict(suffix_core="al", prefix_parts=["2-chloro", "2-hydroxy"]),    # enclosing of an aldehyde follows
     dict(prefix_parts=["3-chloro"]),                # a prefix that is not on C-2
-    dict(alkyl_prefix=True),                        # an alkyl on C-2 needs another parent (:7304)
+    dict(alkyl_prefix=True),                        # an alkyl on C-2 needs another parent
 ])
 def test_the_systematic_name_stays_when_the_retained_one_is_not_certain(kwargs):
     args = dict(hydride="ethane", chain_length=2, suffix_core="oic acid", pg_locants=[1],
@@ -73,7 +73,7 @@ def test_the_table_is_the_retained_names_of_the_book():
     ("CCCC(=O)O", "C", True),                     # the chain carbon of a longer alkyl
 ])
 def test_an_alkyl_attachment_is_a_hydrocarbon_carbon_outside_the_rings(smiles, atom_symbol, expected):
-    """ (the Blue Book): "In some cases, such as acetic acid, alkyl substituents are not
+    """(the Blue Book): "In some cases, such as acetic acid, alkyl substituents are not
     allowed as the resulting compound requires a different parent structure"."""
     mol = Chem.MolFromSmiles(smiles)
     first = mol.GetAtomWithIdx(0)

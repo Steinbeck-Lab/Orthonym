@@ -1,6 +1,6 @@
 """A located ring-yl descriptor OPSIN cannot read in a multiplied prefix falls back to the bare '(R)' on the book retry.
 
- (the Blue Book): the descriptor of a substituent group is cited at the front of its prefix with a locant,
+(the Blue Book): the descriptor of a substituent group is cited at the front of its prefix with a locant,
 '[(3R)-pyrrolidin-3-yl]'. OPSIN 2.9.0 reads that spelling in a prefix cited once or twice and rejects it when the
 prefix is multiplied twice ('N4,N6-bis(2,4-bis{[(3R)-pyrrolidin-3-yl]oxy}phenyl)...'), so the name had no round trip and
 the molecule abstained. The located spelling is a book form (assembly.book_prefixes): the row no round trip confirmed is

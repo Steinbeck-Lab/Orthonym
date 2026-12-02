@@ -1,12 +1,12 @@
 """Slice S2 targets: bridged fused PINs on every parent the fused namers can number.
 
 Every expected name was read back by OPSIN 2.9.0 to the input's full InChIKey before it
-was written here (S2 planning notes, ledger). Blue Book rows (the Blue Book)::19855
-'4,7-methanoazulene (PIN)',:14653 '1H-3a,7-ethanoazulene (PIN)',:14253
-'1,5-methanoindole (PIN)',:14648 '2H,7H-4a,7-ethano-1-benzopyran (PIN)',:24653
-'1H,3H-3a,7a-methano-2-benzofuran (PIN)',:14193 '1H-1,4-ethanothioxanthene (PIN)',
-:14187 '1,4:6,9-dimethanooxanthrene (PIN)',:14189 '6,9-epoxy-1,4-methanobenzo[8]annulene
-(PIN)',:19831 '2H-1,4:5,8-dimethanobenzo[7]annulene (PIN)'."""
+was written here (S2 planning notes, ledger). Blue Book rows (the Blue Book):
+'4,7-methanoazulene (PIN)', '1H-3a,7-ethanoazulene (PIN)'
+'1,5-methanoindole (PIN)', '2H,7H-4a,7-ethano-1-benzopyran (PIN)'
+'1H,3H-3a,7a-methano-2-benzofuran (PIN)', '1H-1,4-ethanothioxanthene (PIN)',
+'1,4:6,9-dimethanooxanthrene (PIN)', '6,9-epoxy-1,4-methanobenzo[8]annulene
+(PIN)', '2H-1,4:5,8-dimethanobenzo[7]annulene (PIN)'."""
 import pytest
 
 from orthonym import Orthonym
@@ -39,7 +39,7 @@ DEV_TARGETS = [  # milestone1500 (2) and dev2000 (1); abstain at the PIN tier at
      "octahydro-1H-2,5-methanoinden-8-ol"),
     ("C1CC[C@@]2([C@H](C1)C[C@H]3CCC[C@@H]2[C@H]3O)O",
      # slice S3: the 4a-ol sits on a fusion atom with no hydrogen in the mancude parent,
-     # so it takes 'added indicated hydrogen', the Blue Book)
+     # so it takes 'added indicated hydrogen' (the Blue Book)
      "(4aS,5R,9R,10aR,11S)-decahydro-5,9-methanobenzo[8]annulene-4a,11(2H)-diol"),
     ("CC1(C)CCC[C@]2(C)[C@@H]3[C@H]1[C@@H](O)[C@@]2(C)C[C@H]3O",
      "(1S,3R,3aS,4R,8aR,9R)-1,5,5,8a-tetramethyldecahydro-1,4-methanoazulene-3,9-diol"),

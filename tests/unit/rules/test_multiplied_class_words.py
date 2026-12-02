@@ -1,24 +1,24 @@
 """A multiplied unit that is an acid halide or pseudohalide multiplies its class word too.
 
-Governing rules (``the Blue Book Blue Book``):
+Governing rules (the Blue Book):
 
-* "Acyl halides from suffix acids" (heading:31412, text:31414): the name of the acyl
+* "Acyl halides from suffix acids" (heading, text): the name of the acyl
   group is "followed by the name(s) of the specific class(es) as a separate word(s), in alphabetical
   order, each preceded by a multiplicative prefix, as needed"; examples ``benzene-1,4-dicarbonyl
-  dichloride (PIN)`` (:31450) and ``ethane-1,2-disulfonyl dibromide (PIN)`` (:31452). Table 6.3
-  (:31416) lists the classes.
-* "Acyl pseudohalides from suffix acids" (heading:31458, text:31460): the same for the
-  pseudohalides, ``oxalyl diisothiocyanate (PIN)`` (:31468).
-* (:30608): the acyl group of an 'oic acid' is named by changing 'oic acid' to 'oyl', so
+  dichloride (PIN)`` () and ``ethane-1,2-disulfonyl dibromide (PIN)``. Table 6.3
+  lists the classes.
+* "Acyl pseudohalides from suffix acids" (heading, text): the same for the
+  pseudohalides``oxalyl diisothiocyanate (PIN)``.
+* the acyl group of an 'oic acid' is named by changing 'oic acid' to 'oyl', so
   the acyl group of the multiplied acid ``4,4'-oxydibenzoic acid`` is ``4,4'-oxydibenzoyl``.
-* "Polyester names formed by multiplicative nomenclature" (:31794): the esters of a
-  multiplied acid keep the multiplied acid component, ``dimethyl 3,3'-oxydibenzoate (PIN)`` (:31801).
-* "Assemblies of identical structural units" (:5799) with ``4,4'-oxydi(benzene-1-sulfonic
-  acid) (PIN)`` (:5827) and (e) (:7085): a multiplied functionalized parent hydride with a
+* "Polyester names formed by multiplicative nomenclature": the esters of a
+  multiplied acid keep the multiplied acid component``dimethyl 3,3'-oxydibenzoate (PIN)``.
+* "Assemblies of identical structural units" with ``4,4'-oxydi(benzene-1-sulfonic
+  acid) (PIN)`` and: a multiplied functionalized parent hydride with a
   locant is enclosed, so its acyl group is ``di(benzene-1-sulfonyl)``.
 
 The Blue Book gives no example of the multiplied acyl group of an acyl halide; the expected names are
-the reading of and for it (ASSUMED, as the ester is,.
+the reading of and for it (ASSUMED, as the ester is).
 
 Before this class the producer split the unit 'benzoyl chloride' at its space and multiplied the first
 word alone: ``4,4'-oxydibenzoyl chloride`` cites one halide for two, and was labelled a PIN.
@@ -45,7 +45,7 @@ _ASSEMBLED = [
     (4, "oxy", "benzoyl isocyanate", 2, "4,4'-oxydibenzoyl diisocyanate"),
     (4, "oxy", "benzoyl isothiocyanate", 2, "4,4'-oxydibenzoyl diisothiocyanate"),
     (3, "oxy", "benzoyl chloride", 2, "3,3'-oxydibenzoyl dichloride"),
-    # the unit of a multiplied suffix acid with a locant is enclosed (:5827), so its acyl group is
+    # the unit of a multiplied suffix acid with a locant is enclosed, so its acyl group is
     (4, "oxy", "benzenesulfonyl chloride", 2, "4,4'-oxydi(benzene-1-sulfonyl) dichloride"),
     (4, "oxy", "benzenesulfonyl cyanide", 2, "4,4'-oxydi(benzene-1-sulfonyl) dicyanide"),
     (4, "oxy", "benzenesulfinyl chloride", 2, "4,4'-oxydi(benzene-1-sulfinyl) dichloride"),
@@ -61,7 +61,7 @@ _ASSEMBLED = [
 @pytest.mark.unit
 @pytest.mark.parametrize("locant,bridge,unit,count,expected", _ASSEMBLED)
 def test_the_class_word_is_multiplied_with_the_acyl_group(locant, bridge, unit, count, expected):
-    """ (:31414) / (:31460): acyl group, then the class word 'each preceded by a
+    """() /: acyl group, then the class word 'each preceded by a
     multiplicative prefix'."""
     assert _assemble_multiplicative_name(locant, bridge, unit, count) == expected
 
@@ -81,7 +81,7 @@ def test_a_unit_with_more_than_one_acyl_group_or_class_word_is_declined(unit):
 @pytest.mark.unit
 @pytest.mark.parametrize("unit,expected", [
     ("benzoic acid", "4,4'-oxydibenzoic acid"),
-    ("benzenesulfonic acid", "4,4'-oxydi(benzene-1-sulfonic acid)"),   # BB:5827 verbatim, (PIN)
+    ("benzenesulfonic acid", "4,4'-oxydi(benzene-1-sulfonic acid)"),   # the Blue Book verbatim, (PIN)
     ("benzamide", "4,4'-oxydibenzamide"),
     ("benzonitrile", "4,4'-oxydibenzonitrile"),
     ("benzaldehyde", "4,4'-oxydibenzaldehyde"),
@@ -93,7 +93,7 @@ def test_units_that_are_not_class_word_units_are_unchanged(unit, expected):
 
 @pytest.mark.unit
 def test_the_class_words_are_table_6_3():
-    """Table 6.3 'Acyl halide and pseudohalide classes' (:31416)."""
+    """Table 6.3 'Acyl halide and pseudohalide classes'."""
     assert set(ACYL_CLASS_WORDS) == {
         "fluoride", "chloride", "bromide", "iodide", "azide", "cyanide", "isocyanide", "isocyanate",
         "isothiocyanate", "isoselenocyanate", "isotellurocyanate"}
@@ -142,12 +142,12 @@ def test_the_class_word_count_is_the_number_of_acyl_groups(smiles):
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,expected", [
     ("OC(=O)c1ccc(Oc2ccc(C(O)=O)cc2)cc1", "4,4'-oxydibenzoic acid"),
-    ("OS(=O)(=O)c1ccc(Oc2ccc(S(O)(=O)=O)cc2)cc1", "4,4'-oxydi(benzene-1-sulfonic acid)"),   # BB:5827
-    ("COC(=O)c1ccc(Oc2ccc(C(=O)OC)cc2)cc1", "dimethyl 4,4'-oxydibenzoate"),   #:31794
+    ("OS(=O)(=O)c1ccc(Oc2ccc(S(O)(=O)=O)cc2)cc1", "4,4'-oxydi(benzene-1-sulfonic acid)"),   # the Blue Book
+    ("COC(=O)c1ccc(Oc2ccc(C(=O)OC)cc2)cc1", "dimethyl 4,4'-oxydibenzoate"),   #
     ("NC(=O)c1ccc(Oc2ccc(C(N)=O)cc2)cc1", "4,4'-oxydibenzamide"),
     # the names of the book itself are not multiplicative units
-    ("ClC(=O)c1ccc(C(Cl)=O)cc1", "benzene-1,4-dicarbonyl dichloride"),            #:31450
-    ("BrC(=O)CCC(Cl)=O", "butanedioyl bromide chloride"),                          #:31454
+    ("ClC(=O)c1ccc(C(Cl)=O)cc1", "benzene-1,4-dicarbonyl dichloride"),            #
+    ("BrC(=O)CCC(Cl)=O", "butanedioyl bromide chloride"),                          #
 ])
 def test_the_names_of_the_acids_esters_and_the_book_examples_are_unchanged(smiles, expected):
     row = _tiered_namer("pin", "pin").name_tiered(smiles)
@@ -158,7 +158,7 @@ def test_the_names_of_the_acids_esters_and_the_book_examples_are_unchanged(smile
 @pytest.mark.opsin_gate
 def test_the_sulfinyl_cyanide_unit_is_multiplied_not_declined():
     """It was declined by a decorator of the producer while the class word was not multiplied; the
-    multiplied form is the name of its sulfonyl sibling:34807 with:31460)."""
+    multiplied form is the name of its sulfonyl sibling (with)."""
     from orthonym.rules.multiplicative import name_multiplicative
     smiles = "N#CS(=O)c1ccc(cc1)Oc1ccc(cc1)S(=O)C#N"
     assert name_multiplicative(Chem.MolFromSmiles(smiles)) == "4,4'-oxydi(benzene-1-sulfinyl) dicyanide"
@@ -178,9 +178,9 @@ def test_the_sulfinyl_cyanide_unit_is_multiplied_not_declined():
     ("ClC(=O)CNCC(=O)Cl", "2,2'-azanediyldiacetyl dichloride"),
 ])
 def test_the_acyclic_acid_halide_of_a_multiplied_acid_is_multiplied_like_the_ring_one(smiles, expected):
-    """ "Acyl halides from suffix acids" (:31412): the acyl group of the acid, then the class word
+    """ "Acyl halides from suffix acids": the acyl group of the acid, then the class word
     "each preceded by a multiplicative prefix, as needed"; the acid is the multiplicative PIN '2,2'-oxydiacetic
-    acid',:5848), so its acyl group is '2,2'-oxydiacetyl',:30608), as the ring
+    acid', so its acyl group is '2,2'-oxydiacetyl', as the ring
     acid '4,4'-oxydibenzoic acid' gives '4,4'-oxydibenzoyl dichloride'. Before, the arm was an acid or an
     alcohol only, and the halide was named by the substitutive '(2-chloro-2-oxoethoxy)acetyl chloride'."""
     row = _tiered_namer("pin", "pin").name_tiered(smiles)

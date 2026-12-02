@@ -16,7 +16,7 @@ Coverage:
     two SEPARATE ring systems linked by a chain
   * hard-branch witnesses that abstain TODAY on ``main`` (confirmed by the
     B.1 trace) -- complete coverage + ``verify_or_none`` CONFIRMS
-  * STEREO : the top-level spine's own stereo descriptor block is now
+  * STEREO: the top-level spine's own stereo descriptor block is now
     prepended (mirroring ``general_engine``'s four parent engines) and
     0-wrong-gated through ``verify_or_none`` -- a witness whose stereocentres
     are all on the spine now FULL-InChIKey CONFIRMS; a witness with a
@@ -31,7 +31,7 @@ Coverage:
     substituent on a neutral parent, and the nitroethane-class internally
     charge-separated species (now NAMED, not voided, when spellable+
     verified) reusing ``general_engine``'s own charge-suffix primitives;
-      adds the FG-anion/terminal-cation charged-leaf
+    adds the FG-anion/terminal-cation charged-leaf
     (``oxido``/``sulfido``/``azaniumyl``), so a carboxylate/sulfonate/
     alkoxide anion and an amino-acid-style zwitterion are now NAMED and
     full-InChIKey verified, never voided or mis-named
@@ -114,9 +114,9 @@ def test_hetero_backbone_polyether():
     result, verified = _name_and_verify("COCCOCCOC")
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     assert result.name == "1-methoxy-2-(2-methoxyethoxy)ethane"
     assert verified == result.name
 
@@ -136,7 +136,7 @@ def test_hetero_monocyclic_ring():
     result, verified = _name_and_verify("C1CCOCC1")
     assert verified == result.name
     # roadmap N5d: a heteromonocycle of ten or fewer members takes its
-    # Hantzsch-Widman name, the Blue Book;:23682),
+    # Hantzsch-Widman name (the Blue Book),
     # never '1-oxacyclohexane'
     assert result.name == "oxane"
 
@@ -165,8 +165,8 @@ def test_two_separate_ring_systems_linked_by_a_chain():
     system is discovered as a nested branch, recursively, off the linker."""
     smi = "C1CCCCC1CCC1CCCC1"  # cyclohexane-CH2CH2CH2-cyclopentane
     result, verified = _name_and_verify(smi)
-    # roadmap N5d: 'cyclopentyl', never 'cyclopentan-1-yl' (1),
-    # the Blue Book; (c):2913)
+    # roadmap N5d: 'cyclopentyl', never 'cyclopentan-1-yl' (
+    # the Blue Book)
     assert result.name == "(2-cyclopentylethyl)cyclohexane"
     assert verified == result.name
 
@@ -197,13 +197,13 @@ def test_hard_branch_witness_perindopril_fragment():
     achiral constitution completely."""
     result, verified = _name_and_verify("CCCC(NC(C)C=O)C(=O)OCC")
     assert verified == result.name
-    # Roadmap N5c: three heteroatoms make no 'a' chain, the Blue Book,
-    # "four or more heterounits";:6465, the chain ends on C): the spine is
+    # Roadmap N5c: three heteroatoms make no 'a' chain (the Blue Book,
+    # "four or more heterounits"; the chain ends on C): the spine is
     # the carbon chain, the N roots '(R)amino' and the ester O 'ethoxy'
-    #:27667). The name covers every atom and reads back to the input.
+    #. The name covers every atom and reads back to the input.
     # (the Blue Book): a free valence that does not end the longest chain takes a locant of that
     # chain, so the group is '(1-oxopropan-2-yl)', as the book writes its own '(1-ethoxy-1-oxo-4-phenylbutan-2-yl)amino'
-    # (:7512, section ```` "Multiple types of enclosing marks", the PIN at:7490); it was '1-formylethyl'.
+    # (section "Multiple types of enclosing marks", the PIN at); it was '1-formylethyl'.
     # change-asserted-value: the quote above; the read-back of the name by OPSIN (``verified == result.name``);
     # mutation: HEAD names the group '(1-formylethyl)', so the new value fails there.
     assert result.name == "1-ethoxy-1-oxo-2-[(1-oxopropan-2-yl)amino]pentane"
@@ -215,7 +215,7 @@ def test_hard_branch_witness_perindopril_fragment():
 
 def test_stereo_bearing_witness_now_full_ws_stereo_win():
     """The stereo-bearing ORIGINAL of the sulfooxy/carboxylic-acid witness.
-    STEREO  now prepends the top-level spine's own stereo descriptor
+    STEREO now prepends the top-level spine's own stereo descriptor
     block (mirroring ``general_engine``'s parent engines) and 0-wrong-gates it
     through ``verify_or_none``: BOTH defined descriptors here (the C=C bond
     E/Z is on the chain spine itself) are spine-scoped, so the with-stereo
@@ -223,7 +223,7 @@ def test_stereo_bearing_witness_now_full_ws_stereo_win():
     complete, not merely a safe degrade. Mutation-checked: forcing
     ``general_engine._stereo_prefix`` to ``''`` (as bound in this module)
     reproduces the exact former value (name without the leading ``(5Z)-``
-    block, ``verify_or_none`` -> ``None``) -- see task-STEREO-report.md.
+    block``verify_or_none`` -> ``None``) -- see task-STEREO-report.md.
     Do NOT revert this value without re-deriving it the same way."""
     smi = r"C/C=C(/COS(=O)(=O)O)C(=O)O"
     mol = Chem.MolFromSmiles(smi)
@@ -237,7 +237,7 @@ def test_stereo_bearing_witness_now_full_ws_stereo_win():
 
 
 def test_stereo_bearing_perindopril_now_full_ws_stereo_win():
-    """STEREO : both defined stereocentres are chain-SPINE atoms, so
+    """STEREO: both defined stereocentres are chain-SPINE atoms, so
     the with-stereo candidate FULL-InChIKey CONFIRMS. Mutation-checked (see
     the sibling test above and task-STEREO-report.md)."""
     smi = r"CCC[C@H](N[C@H](C)C=O)C(=O)OCC"
@@ -251,11 +251,11 @@ def test_stereo_bearing_perindopril_now_full_ws_stereo_win():
     # is unaffected; this is a pure spelling correction).
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
-    # the group is '(2R)-1-oxopropan-2-yl':15935; the book's '[(2S)-1-ethoxy-1-oxo-4-phenylbutan-2-yl]amino',
-    #:7490,:7514), it was '(1R)-1-formylethyl'; the read-back below is the independent check
+    # '(R)amino', 'azaniumyl').
+    # the group is '(2R)-1-oxopropan-2-yl' (the book's '[(2S)-1-ethoxy-1-oxo-4-phenylbutan-2-yl]amino',
+    #), it was '(1R)-1-formylethyl'; the read-back below is the independent check
     assert result.name == "(2S)-1-ethoxy-1-oxo-2-{[(2R)-1-oxopropan-2-yl]amino}pentane"
     cov = validate_atom_coverage(mol, result.name)
     assert cov.constitution_match is True
@@ -294,7 +294,7 @@ def test_internally_charged_species_now_named_not_voided():
 # ===========================================================================
 
 def test_m2_azide_terminal_named_not_voided():
-    """M2 inc1: an organic azide ``-N=[N+]=[N-]`` internal, net-0) is
+    """M2 inc1: an organic azide ``-N=[N+]=[N-]`` (internal, net-0) is
     rendered as the ``azido`` prefix (OPSIN-RT-verified: ``azidobenzene`` ->
     the input) rather than voiding on the raw-charge guard. The DOMINANT
     residual centre (~1354 of the M2 class)."""
@@ -324,7 +324,7 @@ def test_m2_azide_on_decorated_backbone():
 
 
 def test_m2_diazo_terminal_named_not_voided():
-    """M2 inc1: a diazo group ``>C=[N+]=[N-]`` / internal,
+    """M2 inc1: a diazo group ``>C=[N+]=[N-]`` (/ internal,
     net-0) is rendered as the ``diazo`` prefix rather than voiding on the
     raw-charge guard. Each emission is full-InChIKey RT-verified (0-wrong)."""
     for smi in ("C=[N+]=[N-]", "CC=[N+]=[N-]", "CC(=[N+]=[N-])C"):
@@ -345,8 +345,8 @@ def test_m2_diazo_composed_backbone_is_zero_wrong():
 
 
 def test_m2_nitrate_ester_named_not_voided():
-    """M2 inc2: a nitrate ester ``R-O-[N+](=O)[O-]`` preselected,
-     internal, net-0) is rendered as the ``nitrooxy`` prefix rather than
+    """M2 inc2: a nitrate ester ``R-O-[N+](=O)[O-]`` (preselected,
+    internal, net-0) is rendered as the ``nitrooxy`` prefix rather than
     voiding on the raw-charge guard. OPSIN-RT-verified (``nitrooxymethane`` ->
     the input); the census's 3rd-largest residual centre (~83 molecules)."""
     for smi in ("CO[N+](=O)[O-]", "CCO[N+](=O)[O-]"):
@@ -368,7 +368,7 @@ def test_m2_nitrate_ester_on_ring_and_backbone_zero_wrong():
 
 
 def test_m2_isocyanide_named_not_voided():
-    """M2 inc3: an isocyanide ``R-[N+]#[C-]`` / internal, net-0 --
+    """M2 inc3: an isocyanide ``R-[N+]#[C-]`` (/ internal, net-0 --
     R-N=C has no uncharged depiction) is rendered as the ``isocyano`` prefix
     rather than the previous charged ``azaethynyl-ium-ide`` monstrosity. Its
     C-/N+ are reclassified internal in ``perception.ions`` (the root cause),
@@ -395,7 +395,7 @@ def test_m2_n_oxide_named_not_voided():
     """M2 inc4: an N-oxide (aromatic or aliphatic amine) ``>[N+]-[O-]`` -- the
     DOMINANT residual centre (~962 net-neutral void molecules) -- is now rendered
     as the substitutive zwitterion ``<n>-oxido...-<n>-ium`` (the O- as ``oxido``,
-    the N+ as ``-ium``, both / internal). OPSIN-RT-verified: the
+    the N+ as ``-ium``, both /internal). OPSIN-RT-verified: the
     kekulized ``1-oxido-1-azacyclohexa-1,3,5-trien-1-ium`` parses back to pyridine
     N-oxide, etc."""
     for smi in ("[O-][n+]1ccccc1", "Cc1cccc[n+]1[O-]", "[O-][n+]1ccc(C)cc1"):
@@ -458,8 +458,8 @@ def test_m2_polynitro_now_named_not_voided():
     degenerate spine -- now composes cleanly (the carbon parent + N nitro leaves),
     full-InChIKey RT-verified. Each nitro group is internal, so 0-wrong holds
     (a shredded/unspellable nitro still voids on the raw-charge guard)."""
-    # roadmap N5f: no locant on a substituted mononuclear parent (a),
-    # the Blue Book, 'CH3Cl chloromethane (PIN)':2897)
+    # roadmap N5f: no locant on a substituted mononuclear parent (
+    # the Blue Book, 'CH3Cl chloromethane (PIN)')
     cases = {
         "C([N+](=O)[O-])[N+](=O)[O-]": "dinitromethane",
         "[O-][N+](=O)CC[N+](=O)[O-]": "1,2-dinitroethane",
@@ -503,15 +503,15 @@ def test_carboxylate_anion_names_via_charged_leaf():
     result, verified = _name_and_verify("CC(=O)[O-]")
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     assert result.name == "1-oxido-1-oxoethane"
     assert verified == result.name  # full-InChIKey RT (constitution + charge)
 
 
 def test_zwitterion_amino_acid_names_via_charged_leaves():
-    """ : the glycine zwitterion ``C(C(=O)[O-])[NH3+]`` (net-0,
+    """: the glycine zwitterion ``C(C(=O)[O-])[NH3+]`` (net-0,
     internally charge-separated) is now NAMED, not voided. Both charged termini
     are rendered as charged substituent prefixes -- the aminium as ``azaniumyl``
     and the carboxylate ``[O-]`` (its ``=O`` threaded into the ``1-oxaprop-1-ene``
@@ -526,9 +526,9 @@ def test_zwitterion_amino_acid_names_via_charged_leaves():
     result, verified = _name_and_verify("C(C(=O)[O-])[NH3+]")
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     assert result.name == "2-azaniumyl-1-oxido-1-oxoethane"
     assert verified == result.name
 
@@ -994,7 +994,7 @@ def test_determinism_across_equivalent_smiles_permutations():
 
     # The specific lowest-locant regression named in the finding. Roadmap N5d:
     # (the Blue Book, "The locant '1' is omitted:") (c) "in
-    # monosubstituted homogeneous monocyclic rings" (:2913) -- never '5-...' and
+    # monosubstituted homogeneous monocyclic rings" -- never '5-...' and
     # never '1-chlorocyclohexane'.
     mol = Chem.MolFromSmiles("ClC1CCCCC1")
     result = name_universal_substitutive(mol)
@@ -1081,7 +1081,7 @@ def test_phase_e_token_in_name_violation_voids(monkeypatch):
 @pytest.mark.parametrize("smi", ["C[N+](C)(C)C", "C[N+](C)(C)[CH2-]"])
 def test_phase_e_charged_species_still_names_no_elision_false_positive(smi):
     """Regression: the charge/ionic suffix elides the parent core's trailing
-    'e' (``2-azapropane`` -> ``...2-azapropan-2-ium``; (a)/,
+    'e' (``2-azapropane`` -> ``...2-azapropan-2-ium``; /),
     which a literal-substring token-in-name check would spuriously reject. The
     FULL ``spine_core`` token is stored (so element_soundness/P1 see the real token); the
     elision is tolerated on the token-in-name axis ALONE inside

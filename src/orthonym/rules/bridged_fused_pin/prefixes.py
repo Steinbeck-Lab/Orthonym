@@ -1,10 +1,10 @@
 """Bridge prefixes and their citation: simple divalent bridges and the one composite
 bridge OPSIN 2.9.0 reads, '(epoxymethano)'.
 
- (the Blue Book): "A divalent acyclic hydrocarbon bridge is named as a
+(the Blue Book): "A divalent acyclic hydrocarbon bridge is named as a
 prefix derived from the corresponding unbranched hydrocarbon name by changing the final
 letter 'e' to 'o'." with the preferred prefixes '-CH2- methano', '-CH2-CH2- ethano',
-'-CH2-CH2-CH2- propano', '-CH=CH- etheno'. (:14095-:14110): '-O-' is 'epoxy'
+'-CH2-CH2-CH2- propano', '-CH=CH- etheno'.: '-O-' is 'epoxy'
 (a preselected prefix); the preselected prefixes of '-S-', '-S-S-' and '-NH-' are 'sulfano',
 'disulfano' and 'azano'; 'epithio', 'epidithio' and 'epimino' are general nomenclature, so a
 name that carries one is recorded as not a PIN (``bridged_fused.GENERAL_ONLY_BRIDGE_PREFIXES``).
@@ -13,10 +13,10 @@ OPSIN 2.9.0 has no grammar for them, so the validity gate reads the name through
 spelling (``validation.twin_spellings``). A wider tier spells the general prefixes, which OPSIN
 reads. A prefix cited more than once is spelled in the general form at both tiers: 'disulfano'
 names the -S-S- bridge, so it cannot stand for two -S- bridges.
- (:14173): "If there is more than one bridge, they are cited in alphabetical
-order... Two or more identical bridges are indicated by the numerical prefixes 'di',
-'tri', etc. with simple bridges... The locant pairs of identical bridges are separated by
-colons." (:14181): the locants of a divalent symmetric bridge "are cited in
+: "If there is more than one bridge, they are cited in alphabetical
+order ... Two or more identical bridges are indicated by the numerical prefixes 'di',
+'tri', etc. with simple bridges ... The locant pairs of identical bridges are separated by
+colons.": the locants of a divalent symmetric bridge "are cited in
 numerical order".
 """
 import re
@@ -28,33 +28,33 @@ from ...data.multipliers import multiplier_table
 from ..bridged_fused import GENERAL_ONLY_BRIDGE_PREFIXES
 from .numbering import loc_key
 
-#: (:14069): the unbranched hydrocarbon name with final 'e' changed to 'o';
+#:: the unbranched hydrocarbon name with final 'e' changed to 'o';
 #: OPSIN 2.9.0 reads up to 'hexano' (a longer bridge is not spelled)
 _ALKANO = {1: "methano", 2: "ethano", 3: "propano", 4: "butano", 5: "pentano", 6: "hexano"}
-#: (:14071,:14073): the unsaturated bridges, keyed by (chain length, double
+#:: the unsaturated bridges, keyed by (chain length, double
 #: bond positions numbered from the end that gives them the lowest locants)
 _ALKENO = {(2, (1,)): "etheno", (3, (1,)): "prop[1]eno", (4, (1,)): "but[1]eno",
            (4, (2,)): "but[2]eno", (4, (1, 3)): "buta[1,3]dieno"}
-#: (:14095-:14118): one-atom heteroatom bridges as a wider tier spells them (the
+#:: one-atom heteroatom bridges as a wider tier spells them (the
 #: preselected 'epoxy', 'silano', 'stannano', 'borano'; the general-nomenclature 'epithio' /
 #: 'epimino', recorded as not a PIN)
 _ONE_ATOM = {"O": "epoxy", "S": "epithio", "N": "epimino", "Si": "silano", "Sn": "stannano",
              "B": "borano"}
-#: the preselected prefixes of the bridges whose general prefix differs (:14103,:14105,:14110)
+#: the preselected prefixes of the bridges whose general prefix differs
 #: and the general prefixes OPSIN reads
 _PRESELECTED = {"epithio": "sulfano", "epidithio": "disulfano", "epimino": "azano"}
 _GENERAL = {v: k for k, v in _PRESELECTED.items()}
 _MULTIPLIER = multiplier_table(4)
 #: (the Blue Book) "The bonding number of a skeletal atom is standard when it
-#: has the value given in Table 1.3" (:2750-:2754): B 3, C Si Sn 4, N 3, O S 2
+#: has the value given in Table 1.3": B 3, C Si Sn 4, N 3, O S 2
 _STANDARD_BONDING = {"B": 3, "C": 4, "Si": 4, "Sn": 4, "N": 3, "O": 2, "S": 2}
 
 
 @dataclass(frozen=True)
 class BridgePrefix:
     """``first`` is the bridgehead whose locant is cited first: None for a symmetric bridge
-     :14181, "cited in numerical order"), else the bridgehead bonded to the
-    first atom of the bridge name:14201, "in the order expressed or implied
+    ("cited in numerical order"), else the bridgehead bonded to the
+    first atom of the bridge name ("in the order expressed or implied
     by the name of the bridge"): the O of '(epoxymethano)', C1 of 'prop[1]eno'."""
     name: str
     is_pin_form: bool
@@ -111,16 +111,16 @@ def bridge_prefix(mol, split, i: int) -> Optional[BridgePrefix]:
     if len(chain) == 1 and symbols[0] in _ONE_ATOM and not unsat[0]:
         return _spelled(_ONE_ATOM[symbols[0]])
     if symbols == ["S", "S"] and not any(unsat):
-        return _spelled("epidithio")                            #:14105
+        return _spelled("epidithio")                            #
     if symbols == ["O", "O"] and not any(unsat):
-        return BridgePrefix("epidioxy", True)                   #:14101 (preselected)
+        return BridgePrefix("epidioxy", True)                   # (preselected)
     if symbols == ["O", "O", "O"] and not any(unsat):
-        return BridgePrefix("epitrioxy", True)                  #:14102 (preselected)
+        return BridgePrefix("epitrioxy", True)                  # (preselected)
     if symbols == ["N", "N"] and all(unsat):
-        return BridgePrefix("diazeno", True)                    #:14112 (preselected)
+        return BridgePrefix("diazeno", True)                    # (preselected)
     if sorted(symbols) == ["C", "O"] and not any(unsat):
-        # (:14146): composite names cite the simple bridges "starting from the
-        # senior prefix", O first (:14148); (:14153) parentheses;:14155
+        #: composite names cite the simple bridges "starting from the
+        # senior prefix", O first; parentheses
         # '–O-CH2– (epoxymethano) (preferred prefix)'
         o_end = chain[0] if symbols[0] == "O" else chain[-1]
         first = heads[0] if o_end == chain[0] else heads[1]
@@ -145,7 +145,7 @@ def bridge_prefix(mol, split, i: int) -> Optional[BridgePrefix]:
 
 
 def citation_key(prefix: str) -> str:
-    """Alphanumerical order of bridge prefixes:14173), parentheses ignored."""
+    """Alphanumerical order of bridge prefixes, parentheses ignored."""
     return prefix.strip("()")
 
 
@@ -174,24 +174,24 @@ def bridge_text(cited: Sequence[Tuple[str, Tuple[Any, Any]]]) -> Optional[str]:
 
 
 #: Names of bridges (the Blue Book): the prefixes that no table of the producer or of the
-#: reader of names holds. (:14069) 'etheno', 'prop[1]eno', 'buta[1,3]dieno';
-#: (:14130) the polyvalent 'metheno' "by changing the ending 'ano'... into 'eno'"; (:14087)
-#: the cyclic hydrocarbon bridges 'benzeno', 'naphthaleno'; (:14095-:14118) the preselected
+#: reader of names holds. 'etheno', 'prop[1]eno', 'buta[1,3]dieno'
+#: the polyvalent 'metheno' "by changing the ending 'ano' ... into 'eno'"
+#: the cyclic hydrocarbon bridges 'benzeno', 'naphthaleno'; the preselected
 #: prefixes of the acyclic heteroatom bridges ('sulfano', 'disulfano', 'selano', 'tellano', 'silano',
 #: 'stannano', 'azano', 'diazano', 'diazeno', 'epitriazano', 'phosphano', 'borano') and 'epitrioxy';
-#: (:14124) the heterocyclic bridges ('furano', 'epoxireno').
+#: the heterocyclic bridges ('furano', 'epoxireno').
 _BRIDGE_WORDS_OF_THE_BOOK = frozenset({
     "etheno", "propeno", "buteno", "butadieno", "metheno", "benzeno", "naphthaleno", "anthraceno", "furano",
     "epoxireno", "sulfano", "disulfano", "selano", "tellano", "silano", "stannano", "azano", "diazano",
     "diazeno", "epitriazano", "epitriazeno", "phosphano", "borano", "epitrioxy", "episeleno", "epitelluro"})
 
 #: the bridge prefixes of the book carry 'epi' (or 'ep' before 'i' or 'o') when they are built on a
-#: substitutive prefix or a fusion prefix: (:14075), (:14095), (:14124)
+#: substitutive prefix or a fusion prefix:
 _EPI_BRIDGE_RE = re.compile(r"ep[io][a-z]*")
 
 #: the end of a name that is a bridge prefix cited with its locants: at least two locants of the fused system
-#::14173 'The locant pairs of identical bridges are separated by colons'), the multiplier, the
-#: prefix, in parentheses when it is composite:14153); a prefix may carry its own locants in
+#: ('The locant pairs of identical bridges are separated by colons'), the multiplier, the
+#: prefix, in parentheses when it is composite; a prefix may carry its own locants in
 #: square brackets ('prop[1]eno', 'buta[1,3]dieno')
 _BRIDGE_TAIL_RE = re.compile(
     r"(?:^|[-(\[\s])\d+[a-z]?'*(?:[,:]\d+[a-z]?'*)+-(?:(?:di|tri|tetra|penta|hexa)(?=\())?\(?"
@@ -216,7 +216,7 @@ def bridge_prefix_words() -> FrozenSet[str]:
 def ends_in_bridge_prefix(text: str) -> bool:
     """True iff ``text`` ends in a bridge prefix cited with its locants ('...-7,14-methano',
     '3,5-(epoxymethano)', '4a,8a-di(metheno)', '1,2-prop[1]eno'): a name part that opens at the end of
-    ``text`` is the fused system the bridge belongs to,:14046: the bridge prefixes are cited in
+    ``text`` is the fused system the bridge belongs to (: the bridge prefixes are cited in
     front of the fused system's name). A word that is a bridge prefix or built on 'epi'; 'dihydro',
     'dimethyl' and the other substituent prefixes are not, and a single locant is not a bridge."""
     m = _BRIDGE_TAIL_RE.search(text)

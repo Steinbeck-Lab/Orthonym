@@ -1,11 +1,11 @@
 """A substituted arsanium, stibanium or bismuthanium cation (the all-organic program, lane S).
 
- (the Blue Book): a cation formed by adding a hydron to a mononuclear parent hydride is named with
+(the Blue Book): a cation formed by adding a hydron to a mononuclear parent hydride is named with
 the suffix 'ium' on the parent hydride name, and its groups are prefixes: '[6-(dimethylsulfaniumyl)hexyl]
-tri(methyl)phosphanium (PIN)' (:42358). The engine names a centre whose groups are all hydrocarbyl
+tri(methyl)phosphanium (PIN)'. The engine names a centre whose groups are all hydrocarbyl
 ('tetramethylarsanium') through ``rules.ions``; a group with a heteroatom ('(2-hydroxyethyl)', '(2-oxobutyl)')
 reached no producer, and the substituent namer cannot name the cation as a prefix of another parent, because the
-cation is the senior class, "6 Cations"). Phosphorus keeps its own routes.
+cation is the senior class ("6 Cations"). Phosphorus keeps its own routes.
 
 The groups are named by the trusted ligand namer (``rules.centre_ligands.centre_name``); the caller ships the name
 only through its full-InChIKey read-back. Built by this program, the name is recorded as no PIN

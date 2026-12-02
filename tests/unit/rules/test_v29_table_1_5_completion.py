@@ -1,6 +1,6 @@
 """Blue Book Table 1.5, whole: which rows we may emit, and why not the rest.
 
- a phase, T2b. Before this change the ring 'a'-replacement table carried 14 of
+a phase, T2b. Before this change the ring 'a'-replacement table carried 14 of
 Table 1.5's 25 rows and the other 11 were simply absent -- sound (they failed
 closed) but undecided, so nobody could tell "not implemented" from "the Blue Book
 gives us no rule". This suite makes the disposition of every one of the 25 rows
@@ -8,17 +8,17 @@ explicit and cited.
 
 The trap this suite locks: THREE orders, THREE different element sets
 ---------------------------------------------------------------------
-============= ============================================ ======== ==========
-rule governs elements citation
-============= ============================================ ======== ==========
-     general / chains, "naming and numbering" **25** [BBv2:6446]
-       citation order INSIDE a von Baeyer name **22** [BBv2:9765]
-     numbering seniority when there IS a choice **18** [BBv2:9789]
-============= ============================================ ======== ==========
+=============  ============================================  ========  ==========
+rule           governs                                       elements  citation
+=============  ============================================  ========  ==========
+general / chains, "naming and numbering" **25** [BBv2:6446]
+citation order INSIDE a von Baeyer name **22** [BBv2:9765]
+numbering seniority when there IS a choice **18** [BBv2:9789]
+=============  ============================================  ========  ==========
 
 Emitting a replacement prefix needs BOTH a citation position and a numbering rank,
 so the emittable set is the intersection: 's eighteen. Reading a
- position for an element never ranks would be inventing a rule,
+position for an element never ranks would be inventing a rule,
 which is why ``At``/``Po``/``C`` fail closed despite having Table 1.5 morphemes.
 
 What actually changed, and what it deliberately did not
@@ -110,7 +110,7 @@ NO_REPLACEMENT_TABLE_AT_ALL = ('Zn', 'Cd', 'Hg', 'Fe', 'U')
 def namer(monkeypatch):
     """A namer with the OPSIN jar made UNAVAILABLE.
 
-     (name -> structure round trip) fails OPEN with no jar -- a supported
+    (name -> structure round trip) fails OPEN with no jar -- a supported
     mode -- so a source-level refusal must hold on its own. Mirrors the fixture in
     ``test_v29_replacement_prefix_totality`` on purpose: an OPSIN-verified name is
     evidence about the WITH-jar path only.
@@ -177,7 +177,7 @@ def test_numbering_seniority_is_p_23_3_2_2_verbatim():
 
 @pytest.mark.unit
 def test_the_three_sets_differ_exactly_as_the_book_does():
-    """At/Po/C absent from; those three AND the halogens from."""
+    """At/Po/C absent from those three AND the halogens from."""
     assert set(TABLE_1_5) - set(VB_CITATION_ORDER) == set(NO_VON_BAEYER_RULE)
     assert (set(VB_CITATION_ORDER) - set(VB_NUMBERING_SENIORITY)
             == set(HALOGENS))
@@ -190,7 +190,7 @@ def test_numbering_order_is_a_subsequence_of_the_citation_order():
     ``HETEROATOM_PREFIXES``'s rank is used as the citation order by
     ``build_replacement_prefix`` and as the numbering rank by the
     numbering consumers. That is sound only because dropping the halogens from
-     leaves in the same relative order.
+    leaves in the same relative order.
     """
     position = {el: i for i, el in enumerate(VB_CITATION_ORDER)}
     assert list(VB_NUMBERING_SENIORITY) == sorted(
@@ -202,7 +202,7 @@ def test_numbering_order_is_a_subsequence_of_the_citation_order():
 # ---------------------------------------------------------------------------
 @pytest.mark.unit
 def test_emittable_set_is_citation_intersect_numbering_plus_the_admitted_halogens():
-    """ ranks 22 elements, eighteen; the emittable set is the eighteen and
+    """ranks 22 elements, eighteen; the emittable set is the eighteen and
     the halogens of ``ADMITTED_HALOGENS`` (iodine), whose rank is the one of the citation order."""
     assert (set(HETEROATOM_PREFIXES)
             == (set(VB_CITATION_ORDER) & set(VB_NUMBERING_SENIORITY)) | set(ADMITTED_HALOGENS))
@@ -218,7 +218,7 @@ def test_ranks_follow_the_numbering_seniority_order_after_the_admitted_halogens(
 @pytest.mark.unit
 @pytest.mark.parametrize('symbol', ADMITTED_HALOGENS)
 def test_an_admitted_halogen_is_emittable_with_the_table_1_5_spelling(symbol):
-    """Iodine: the book's morpheme, the citation position of, a rank before oxygen, no refusal
+    """Iodine: the book's morpheme, the citation position of a rank before oxygen, no refusal
     to explain, and the prefix of every consumer site (``get_heteroatom_prefix``)."""
     assert HETEROATOM_PREFIXES[symbol][0] == BB_TABLE_1_5[symbol][0]
     assert HETEROATOM_PREFIXES[symbol][1] < HETEROATOM_PREFIXES['O'][1]
@@ -258,7 +258,7 @@ def test_inadmissible_rows_are_not_emittable(symbol):
 
 @pytest.mark.unit
 def test_carba_is_ruled_out_by_the_book_not_just_by_the_orders():
-    """ [BBv2:7915]: "The name 'carbane'... is not recommended.\"
+    """[BBv2:7915]: "The name 'carbane' ... is not recommended.\"
 
     Recorded separately because ``C`` is the one inadmissible row with a SECOND,
     independent Blue Book reason -- so a future session that finds a carbon
@@ -404,7 +404,7 @@ def test_lambda_table_omits_carbon_on_purpose():
     ``'C': 4`` would let any neutral carbon this helper is handed acquire a
     spurious lambda -- a radical carbon has total valence 3. Astatine is in the
     table since the astatane parent names its halides ('trifluoro-λ3-astatane',
-    as 'trifluoro-λ3-iodane';, OPSIN reads it as drawn).
+    as 'trifluoro-λ3-iodane'; OPSIN reads it as drawn).
     """
     assert set(TABLE_1_5) - set(STANDARD_BONDING_NUMBER) == {'C'}
 
@@ -481,7 +481,7 @@ def test_the_tricyclo_speller_also_reaches_the_added_rows(symbol, morpheme):
 
 @pytest.mark.unit
 def test_primitive_spells_the_admitted_ring_iodine_with_its_lambda():
-    """ (the Blue Book): the lambda follows the locant; (:9867): "The symbol is
+    """(the Blue Book): the lambda follows the locant;: "The symbol is
     placed before the appropriate 'a' prefix". A ring iodine has two or more ring bonds, so the bonding
     number is never the standard 1 and the symbol is cited whatever the degree forces."""
     result = _ring_prefix('C1CC2CC[IH]C2C1')
@@ -493,10 +493,10 @@ def test_primitive_spells_the_admitted_ring_iodine_with_its_lambda():
 @pytest.mark.unit
 @pytest.mark.parametrize('smiles,lam', [('C1CC[I-]CC1', 3), ('C1CC[I+]CC1', 3)])
 def test_primitive_cites_the_lambda_of_the_hydride_an_iodine_ion_is_named_from(smiles, lam):
-    """An iodanuide centre is named 'ide' from the lambda3 hydride method (2), the Blue Book:
+    """An iodanuide centre is named 'ide' from the lambda3 hydride (method (2), the Blue Book:
     "the suffix 'ide' to a parent hydride in which the bonding number at the anionic site is higher than the
     standard bonding number and is expressed by the lambda-convention"), an iodonium centre 'ylium' from the same
-    hydride "Application of the lambda-convention with the suffix 'ylium'",:41694): both cite the
+    hydride ("Application of the lambda-convention with the suffix 'ylium'"): both cite the
     lambda of the hydride, 3 for the two ring bonds."""
     from orthonym.rules.ring_replacement import vb_lambda_for_atom
     mol = Chem.MolFromSmiles(smiles)
@@ -547,7 +547,7 @@ def test_added_elements_name_end_to_end(smiles, expected, namer):
 ])
 def test_sole_heteroatom_locant_is_omitted_in_a_saturated_macrocycle(
         element, expected):
-    """ [BBv2:8494]: the sole heteroatom's '1' is OMITTED.
+    """[BBv2:8494]: the sole heteroatom's '1' is OMITTED.
 
     Asserted on the ring>10 builder directly, because the defect this locks was
     invisible end to end: ``_build_replacement_name`` emitted ``1-<prefix>`` for
@@ -642,7 +642,7 @@ def test_admitted_ring_iodine_names_with_no_jar_and_never_as_a_hydrocarbon(smile
 
 @pytest.mark.unit
 def test_senior_heteroatom_is_cited_first_even_when_it_holds_the_higher_locant():
-    """ citation order is NOT ascending-locant order.
+    """citation order is NOT ascending-locant order.
 
     Here aluminium holds locant 2 and oxygen locant 7, yet ``oxa`` (rank 1) must
     be cited before ``alumina`` (rank 15). A locant-sorted implementation, or one

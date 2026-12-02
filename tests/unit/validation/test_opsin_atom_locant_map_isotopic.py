@@ -9,11 +9,11 @@ stereo that the best-effort tier composes onto the name of the stereo-free struc
 (``assembly.stereo_composed_offer``, ``namer._try_compose_input_stereo``).
 
 Cited rule (the Blue Book, with its section heading): 'STEREOISOMERIC ISOTOPICALLY SUBSTITUTED
-COMPOUNDS' (:43849): "Two types of stereoisomeric isotopically substituted compounds are possible: (1) those
+COMPOUNDS': "Two types of stereoisomeric isotopically substituted compounds are possible: (1) those
 in which the stereoisomerism results from isotopic modification; (2) those whose analogous unmodified
 compounds are themselves stereoisomers"; its example '(1R)-(1-2H1)ethan-1-ol (PIN)'. The composed names put
 the descriptors at the front of the complete name, in the locants of the stereo-free name, so they are not
-the PIN NAMING OF STEREOISOMERS,:44643: "stereodescriptors are placed immediately at the front of the
+the PIN (NAMING OF STEREOISOMERS,: "stereodescriptors are placed immediately at the front of the
 part of the name to which they relate"); the tier is systematic_verified.
 """
 import pytest
@@ -51,7 +51,7 @@ def test_a_name_without_a_label_has_its_locant_map_as_before():
 @pytest.mark.parametrize("smiles,expected", [
     # two centres a deuterium makes, composed on the stereo-free name
     ("[H][C@@]1(C[C@](CC(C1C2=CC=C(C=C2)OCC)([2H])[2H])([2H])CCC)[2H]",
-     # the two centres are in the cyclohexyl prefix, the Blue Book); benzene has none
+     # the two centres are in the cyclohexyl prefix (the Blue Book); benzene has none
      "1-ethoxy-4-[(4S,6S)-4-propyl(2,2,4,6-2H4)cyclohexyl]benzene"),
     ("[H][C@@]1(C2=C(C3=CC=CC=C3N2)C4(CC4)CN1C(=O)C)[2H]",
      "(1'S)-1-[spiro[cyclopropane-1,4'-(1-2H1)tryptoline]-2'-yl]ethan-1-one"),

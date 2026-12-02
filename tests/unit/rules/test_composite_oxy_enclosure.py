@@ -1,7 +1,7 @@
-""" — compound '-oxy' / heteroatom substituent prefixes take enclosing marks.
+"""— compound '-oxy' / heteroatom substituent prefixes take enclosing marks.
 
 The general-engine enclosure predicate (_is_complex_prefix) did not consult the
-codebase's canonical needs_brackets, so compound heteroatom prefixes were emitted
+codebase's canonical needs_brackets(), so compound heteroatom prefixes were emitted
 bare. Now it delegates, so compound prefixes are enclosed:
 
     nitrooxy -> (nitrooxy) 3-(nitrooxy)butanoic-acid family

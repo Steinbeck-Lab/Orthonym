@@ -1,15 +1,15 @@
 """SL lane G, G1: a substituent cited twice in one scope is one multiplied prefix.
 
- "MULTIPLICATIVE PREFIXES 'DI', 'TRI', ETC. vs. 'BIS', 'TRIS', ETC." (the Blue Book),
- (:7027): "Multiplicative prefixes... are the principal method for describing a
+"MULTIPLICATIVE PREFIXES 'DI', 'TRI', ETC. vs. 'BIS', 'TRIS', ETC." (the Blue Book),
+: "Multiplicative prefixes ... are the principal method for describing a
 multiplicity of identical features of a structure in chemical names." The locants of the group
-are cited together, the italic N before the numerals: "Lowest set of locants" (:3189),
+are cited together, the italic N before the numerals: "Lowest set of locants",
 "Italic capital and lower-case letter locants are lower than Greek letter locants, which, in
-turn, are lower than numerals" (:3195). The group takes the place of its members in the order of
- (:3448): "multiplicative prefixes, if necessary, are then inserted and do not alter the
+turn, are lower than numerals". The group takes the place of its members in the order of
+: "multiplicative prefixes, if necessary, are then inserted and do not alter the
 alphabetical order already established". The Blue Book's own names: 'N,4-dimethyl-N-(3-methyl-
-phenyl)benzamide (PIN)' (:32879), 'N,N,2-trimethyl-3-{...}propanamide (PIN)' (:21624),
-'N,N,N,1-tetramethylquinolin-1-ium-3-aminium (PIN)' (:42213).
+phenyl)benzamide (PIN)', 'N,N,2-trimethyl-3-{...}propanamide (PIN)',
+'N,N,N,1-tetramethylquinolin-1-ium-3-aminium (PIN)'.
 
 Before SL lane G the producers that cite the prefixes of the parent from several sources put the
 sources side by side: the chain and the ring of ``polyfunctional`` ('2-(4-methoxyphenyl)-2-methyl-
@@ -45,7 +45,7 @@ PIN_ROWS = [
     ("CCC1=CC(=CC(=C1NCC)CC)C", "N,2,6-triethyl-4-methylaniline"),
     ("CNc1ccc(NC)cc1C", "N1,N4,2-trimethylbenzene-1,4-diamine"),
     # the ring locant decides the numbering before the N-locant: 'N4,2-dimethylpentane-2,4-diamine (PIN)'
-    #, the Blue Book; its other numbering is 'N2,4-dimethyl'), so not 'N1,3-dimethyl'
+    # (the Blue Book; its other numbering is 'N2,4-dimethyl'), so not 'N1,3-dimethyl'
     ("CNc1cc(C)c(N)cc1", "N4,2-dimethylbenzene-1,4-diamine"),
     # the amide of two fragments (decomposition)
     ("CNC(=O)C(NC(=O)CC)C(C)(C)C", "N,3,3-trimethyl-2-propanamidobutanamide"),
@@ -53,9 +53,9 @@ PIN_ROWS = [
 
 # The marimastat row (d1914). G1 spells its N-block correctly, which let the amide split name a molecule
 # that the default tier used to decline; but the split chooses the monoamide chain as the parent while the
-# molecule holds a butanediamide chain (two amide groups). "Seniority of parent hydrides..." /
+# molecule holds a butanediamide chain (two amide groups). "Seniority of parent hydrides ..." /
 # "The senior parent structure has the maximum number of substituents corresponding to the principal
-# characteristic group (suffix)... in accord with the seniority of classes and the seniority of
+# characteristic group (suffix) ... in accord with the seniority of classes and the seniority of
 # suffixes " (the Blue Book): the name is the right molecule with the wrong parent, so it must
 # never carry pin_verified (the structure-side check ``checks_group_count`` demotes it).
 D1914 = "CNC(=O)[C@@H](NC(=O)[C@H](CC(C)C)[C@H](O)C(=O)NO)C(C)(C)C"

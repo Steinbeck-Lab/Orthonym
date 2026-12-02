@@ -4,7 +4,7 @@ The identifier knew the sulfanyl and alkylsulfanyl branches on a sulfur root and
 ring delegate; any other branch returned None, and its caller skipped it (``continue``), so the name lost the branch and
 only the read-back stopped it: '1-(methanesulfonyl)-N-methyl-1H-indole-5-carboxamide' got no name at the PIN tier.
 The branch is named here by the shared substituent namer (``substituent_enumerator.name_substituent``: 'methanesulfonyl',
-'tert-butoxycarbonyl', acyl groups of sulfonic acids,:31285 '2-(methanesulfonyl)ethan-1-ol (PIN)' form);
+'tert-butoxycarbonyl', acyl groups of sulfonic acids, '2-(methanesulfonyl)ethan-1-ol (PIN)' form);
 its failure placeholder ('substituent', ``errors.CASCADE_PLACEHOLDER``) is no name. At the PIN tier the name is kept only
 through ``pin_vocabulary.promote_at_pin_tier``, as for the ring delegate."""
 from typing import Dict, Optional, Set

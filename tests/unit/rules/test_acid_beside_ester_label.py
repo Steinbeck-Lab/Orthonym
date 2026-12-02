@@ -1,5 +1,5 @@
-"""A free acid group is senior to the esters, the Blue Book; "Esters cited as prefixes",:31696;
-,:31935; 'methyl hydrogen sulfate (PIN)',:35968). An ester name that cites the acid as a prefix is correct
+"""A free acid group is senior to the esters (the Blue Book; "Esters cited as prefixes";
+; 'methyl hydrogen sulfate (PIN)'). An ester name that cites the acid as a prefix is correct
 but no PIN (validation/spelling/checks_acid_beside_ester.py).
 """
 import pytest
@@ -28,7 +28,7 @@ def test_an_acid_prefix_under_an_ester_name_is_flagged(smiles, name):
     ("CCCCCCCCC(CCCCCCCCC(=O)OCCCC)OS(=O)(=O)O", "1-butoxy-1-oxooctadecan-10-yl hydrogen sulfate"),
     ("COC(=O)c1ccc(OP(=O)(O)O)cc1", "4-(methoxycarbonyl)phenyl dihydrogen phosphate"),
     ("COC(=O)CCC(=O)O", "4-methoxy-4-oxobutanoic acid"),
-    ("OC(=O)CCOC(=O)c1ccccc1", "3-(benzoyloxy)propanoic acid"),                     #:31696
+    ("OC(=O)CCOC(=O)c1ccccc1", "3-(benzoyloxy)propanoic acid"),                     #
     ("CC(=O)OCC[N+](C)(C)C.[O-]S(=O)(=O)O", "2-(acetyloxy)-N,N,N-trimethylethan-1-aminium hydrogen sulfate"),
     ("CC(=O)OC1COP(=O)(O)OC1", "2-hydroxy-2-oxo-1,3,2-dioxaphosphinan-5-yl acetate"),   # a ring P-OH
     ("CC(=O)NCCOC(=O)O", "1-acetamido-2-(carboxyoxy)ethane"),                     # a carbonic half-ester: one group
@@ -40,7 +40,7 @@ def test_other_names_pass(smiles, name):
 
 @pytest.mark.opsin_gate
 def test_a_phospholipid_named_on_its_acyl_esters_loses_the_pin_label():
-    """The lipid route reads this check too (validation/spelling/route_scope.py, _ROUTE_EXTRA_RULES); (:50943) gives
+    """The lipid route reads this check too (validation/spelling/route_scope.py, _ROUTE_EXTRA_RULES); gives
     no PIN for the name (gold row -01 now in default_tier_non_pin_rows.json)."""
     from orthonym.cli import _tiered_namer
     row = _tiered_namer("pin", "best-effort").name_tiered("O=C(OCC(OC(=O)CCCCCCCCCCCCC)COP(=O)(O)OCCN)CCCCCCCCCCCCC")

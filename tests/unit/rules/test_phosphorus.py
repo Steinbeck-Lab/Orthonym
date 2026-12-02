@@ -48,20 +48,20 @@ class TestPhosphineNaming:
     def test_dimethylethylphosphane(self):
         """CCP(C)C -> ethyldi(methyl)phosphane (asymmetric tertiary, with multiplier)
         -FIX Item 3 re-baseline: the multiplicative prefix goes OUTSIDE the
-        parentheses. ``### **** Parentheses are placed also around
+        parentheses. ``### Parentheses are placed also around
         prefixes denoting simple substituent groups qualified by locants``
-        (``the Blue Book``) -> ``****`` (``:7272``), whose scope
+        (the Blue Book) -> ````, whose scope
         sentence is "*For mononuclear parent hydrides with two or more
         substituents the first cited substituent never has enclosing marks unless
         it includes a locant. The second and further substituents are each
         enclosed with parentheses even for simple substituents. When the simple
         substituent groups are accompanied by multiplicative prefixes such as
         'di' and 'tri', the multiplicative prefixes are not included in the
-        parentheses.*" The verbatim PIN example is ``ethyldi(methyl)phosphane``
-        (``:7290``); for the aryl form, ``### **** Substitution of
+        parentheses.*"  The verbatim PIN example is ``ethyldi(methyl)phosphane``
+        ; for the aryl form, ``### Substitution of
         phosphanes, arsanes, and stibanes by organyl groups`` gives
-        ``(arsanylmethyl)di(phenyl)phosphane (PIN)`` (``:39224``), and ``:42468``
-        carries ``methyldi(phenyl)phosphaniumyl`` inside a PIN. The first cited
+        ``(arsanylmethyl)di(phenyl)phosphane (PIN)``, and
+        carries ``methyldi(phenyl)phosphaniumyl`` inside a PIN.  The first cited
         group here is ``ethyl``/``methyl`` -- simple and locant-free -- so it is
         correctly BARE, satisfying the first-cited clause above.
         The gold set already agrees (``benchmarks/the gold set/packs/
@@ -109,8 +109,8 @@ class TestPhosphineOxideNaming:
 class TestPhosphonicAcidNaming:
     """Tests for phosphonic acid naming.
 
-     a phase: phosphonic acid is named in substituent-prefix mode (the IUPAC
-    PIN, — ``methylphosphonic acid``, NOT the explicitly-rejected
+    a phase: phosphonic acid is named in substituent-prefix mode (the IUPAC
+    PIN) — ``methylphosphonic acid``, NOT the explicitly-rejected
     parent-hydride-stem form ``methanephosphonic acid``. ``name_phosphonic_acid``
     now takes only ``(mol, phosphonic_atoms)`` and derives the organyl prefix
     itself (the old ``parent_name`` argument is gone)."""
@@ -142,7 +142,7 @@ class TestPhosphonicAcidNaming:
     def test_junior_group_organyl_is_named(self):
         """A JUNIOR-group-bearing organyl IS named as a detachable prefix.
 
-        v42 11-reviewfix: the phosphonic acid (P-41 Table 4.1 class 7c) is the
+        11-reviewfix: the phosphonic acid (class 7c) is the
         principal group, so a substituent hydroxy (class 17) is JUNIOR and a mere
         detachable prefix. The narrow C/H/halogen ``organyl_prefix_name`` guard
         fail-closes on it, so ``_organyl_or_junior_prefix`` falls back to the full
@@ -187,7 +187,7 @@ class TestPhosphateEsterNaming:
     def test_methyl_phosphate(self):
         """COP(=O)(O)O -> methyl dihydrogen phosphate.
 
-        The two acidic -OH are cited as 'dihydrogen' /; the older
+        The two acidic -OH are cited as 'dihydrogen' (/); the older
         bare 'methyl phosphate' is the ANION name (OPSIN full-InChIKey RT FAILS
         against the neutral input), so it named a different (charged) species.
         """
@@ -284,7 +284,7 @@ class TestPhosphateEsterNaming:
         multiplier and takes parentheses: "Parentheses (round brackets)
         ... are used to enclose multiplied components that are: (a) simple
         substituent prefixes having locants; di(propan-2-yl)" (the Blue Book-
-        7087), 'di(propan-2-yl) disulfite (PIN)' (:36921). OPSIN 2.9.0 reads the
+        7087), 'di(propan-2-yl) disulfite (PIN)'. OPSIN 2.9.0 reads the
         name back to the input's full InChIKey."""
         mol, p = self._pidx("CC(C)OP(=O)(C)OC(C)C")
         assert name_phosphate_ester(mol, p) == "di(propan-2-yl) methylphosphonate"
@@ -392,7 +392,7 @@ class TestPhosphorusEdgeCases:
 
 
 class TestArylDetection:
-    """Tests for _characterize_substituent aryl vs alkyl detection."""
+    """Tests for _characterize_substituent() aryl vs alkyl detection."""
 
     def test_phenyl_detected(self):
         """Aromatic 6-C ring attached to P should be detected as phenyl."""
@@ -425,7 +425,7 @@ class TestArylDetection:
         """Naphthalene system attached to P is detected with the locant of its free
         valence. General methodology for naming substituent groups, method (2)
         (the Blue Book): "...the locant '1' must be cited."; 'naphthalen-2-yl
-        (preferred prefix)' (:2865)."""
+        (preferred prefix)'."""
         mol = Chem.MolFromSmiles("c1ccc2ccccc2c1P")
         # Find P index
         p_idx = None
@@ -580,7 +580,7 @@ class TestArylPhosphinicAcid:
 
 
 class TestPhosphanylPrefix:
-    """Tests for get_phosphanyl_prefix."""
+    """Tests for get_phosphanyl_prefix()."""
 
     def test_diphenylphosphanyl(self):
         """P with 2 phenyl -> diphenylphosphanyl"""
@@ -649,7 +649,7 @@ class TestPhosphateEsterProtonationRegression:
     mono-/di-esters, shipping "methyl phosphate" / "dimethyl phosphate" /
     "ethyl phosphate" / "diethyl phosphate" -- names that OPSIN parses back
     to the deprotonated DIANION, not the neutral input SMILES. Correct PIN
-    cites the free -OH as "(di)hydrogen" /. Gate ON (production
+    cites the free -OH as "(di)hydrogen" (/). Gate ON (production
     path) + RT-verified against the real OPSIN jar, so this cannot regress
     silently back to the anion name.
     """

@@ -6,10 +6,10 @@ the template (``tests/support/fullerene_adducts.py``), the book's own names firs
 which must be refused (a mutation test of the certificate).
 
 * Systematic names (the Blue Book): '(C60-Ih)[5,6]fullerene (PIN)'.
-* Fullerenes and modified fullerenes ortho fused to organic rings or ring systems (:15464-15480):
+* Fullerenes and modified fullerenes ortho fused to organic rings or ring systems:
   '3'H-cyclopropa[1,9](C60-Ih)[5,6]fullerene (PIN)', '[1,3]dioxolo[4',5':1,9](C60-Ih)[5,6]fullerene (PIN)',
   'tris(oxireno)[2',3':1,9;2'',3'':2,12;2''',3''':7,8](C60-Ih)[5,6]fullerene (PIN)'.
-* (:25834) '1-(trifluoromethyl)-1,9-dihydro(C60-Ih)[5,6]fullerene'; (:26870) '(C60-Ih)
+* '1-(trifluoromethyl)-1,9-dihydro(C60-Ih)[5,6]fullerene'; '(C60-Ih)
   [5,6]fulleren-1(9H)-ol'.
 """
 import pytest
@@ -237,7 +237,7 @@ def test_every_component_has_a_ring():
 @pytest.mark.parametrize("prefix", sorted(_RING_OF))
 def test_component_table_agrees_with_opsins_own_locants(prefix):
     # (the Blue Book): the locant 1 on the senior heteroatom, then the lowest heteroatom locants:
-    # OPSIN numbers the ring name, and the table lists the elements at its locants 1', 2',...
+    # OPSIN numbers the ring name, and the table lists the elements at its locants 1', 2', ...
     jar_or_skip()
     import re
 

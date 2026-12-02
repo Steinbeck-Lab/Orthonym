@@ -1,4 +1,4 @@
-"""Tests for 6 new functional group classes added in a phase (,,).
+"""Tests for 6 new functional group classes added in a phase ().
 
 Each new FG class requires:
   1. SMARTS pattern in FUNCTIONAL_GROUP_SMARTS (functional_groups.py)
@@ -20,7 +20,7 @@ def _detect(smiles):
 
 
 # ---------------------------------------------------------------------------
-#: Amidine (IUPAC
+#: Amidine (IUPAC)
 # ---------------------------------------------------------------------------
 class TestAmidine:
     """Amidine: R-C(=NH)-NH2, suffix -imidamide/-carboximidamide, prefix carbamimidoyl."""
@@ -54,12 +54,12 @@ class TestAmidine:
         assert SUFFIX_FORMS["amidine"] == ("imidamide", "carboximidamide")
 
     def test_amidine_prefix_form(self):
-        """Amidine prefix: carbamimidoyl (IUPAC; 'amidino' was wrong)."""
+        """Amidine prefix: carbamimidoyl (IUPAC 'amidino' was wrong)."""
         assert PREFIX_FORMS["amidine"] == "carbamimidoyl"
 
 
 # ---------------------------------------------------------------------------
-#: Acid Iodide (IUPAC
+#: Acid Iodide (IUPAC)
 # ---------------------------------------------------------------------------
 class TestAcidIodide:
     """Acid iodide: R-C(=O)-I, parallel to acid_chloride/bromide/fluoride."""
@@ -86,12 +86,12 @@ class TestAcidIodide:
         assert SUFFIX_FORMS["acid_iodide"] == ("oyl iodide", "carbonyl iodide")
 
     def test_acid_iodide_prefix(self):
-        """Acid iodide prefix: carbonoiodidoyl (1), rule text; no worked example)."""
+        """Acid iodide prefix: carbonoiodidoyl (rule text; no worked example)."""
         assert PREFIX_FORMS["acid_iodide"] == "carbonoiodidoyl"
 
 
 # ---------------------------------------------------------------------------
-#: Diazo (IUPAC
+#: Diazo (IUPAC)
 # ---------------------------------------------------------------------------
 class TestDiazo:
     """Diazo: R=N+=N-, prefix-only."""
@@ -116,7 +116,7 @@ class TestDiazo:
 
 
 # ---------------------------------------------------------------------------
-#: Disulfide (IUPAC
+#: Disulfide (IUPAC)
 # ---------------------------------------------------------------------------
 class TestDisulfide:
     """Disulfide: R-S-S-R, prefix-only."""
@@ -141,7 +141,7 @@ class TestDisulfide:
 
 
 # ---------------------------------------------------------------------------
-#: Hydrazine (IUPAC
+#: Hydrazine (IUPAC)
 # ---------------------------------------------------------------------------
 class TestHydrazine:
     """Hydrazine FG: R-NH-NH2, prefix-only."""
@@ -178,13 +178,13 @@ class TestHydrazine:
 
 
 # ---------------------------------------------------------------------------
-#: Sulfenic Acid (IUPAC
+#: Sulfenic Acid (IUPAC)
 # ---------------------------------------------------------------------------
 class TestSulfenicAcid:
     """Sulfenic acid: R-S-OH, between sulfinic and phosphonic acid in seniority."""
 
     def test_methanesulfenic_acid_detected(self):
-        """DD2 (Phase D,: R-S-OH is now perceived as ``so_thioperoxol`` and
+        """DD2 (Phase D): R-S-OH is now perceived as ``so_thioperoxol`` and
         named ``methane-SO-thioperoxol`` (PIN), NOT the Blue-Book-retired
         ``methanesulfenic acid``. ``so_thioperoxol`` suppresses ``sulfenic_acid``
         on overlap (collision resolver)."""

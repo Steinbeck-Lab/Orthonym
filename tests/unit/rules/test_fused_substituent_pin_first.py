@@ -1,7 +1,7 @@
 """Best-effort keeps the PIN tier's fusion name of a fused ring substituent (lane/c4c, 2026-11-20).
 
- "Five-membered ring requirement" (the Blue Book): "Fusion nomenclature gives preferred IUPAC names
-only to compounds having at least two rings of at least five or more members... When fusion names are not allowed,
+"Five-membered ring requirement" (the Blue Book): "Fusion nomenclature gives preferred IUPAC names
+only to compounds having at least two rings of at least five or more members ... When fusion names are not allowed,
 unsaturated von Baeyer ring system names are preferred IUPAC names". The best-effort tier's universal cage namer
 (``rules.ring_substituents._polycyclic_substituent_name``, ``allow_mancude``) names such a fused substituent with its
 von Baeyer name, and that name shipped at best-effort although the PIN tier names the molecule with the fusion name.

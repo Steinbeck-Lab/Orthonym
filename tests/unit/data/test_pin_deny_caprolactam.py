@@ -1,20 +1,20 @@
 """``caprolactam`` is a non-PIN trivial name reaching the DEFAULT ``--style pin``
 path, and it is the only break in an otherwise systematic five-member series:
 
-    O=C1CCN1 azetidin-2-one O=C1CCCCCN1 caprolactam <-- the break
-    O=C1CCCN1 pyrrolidin-2-one O=C1CCCCCCN1 azocan-2-one
-    O=C1CCCCN1 piperidin-2-one
+    O=C1CCN1      azetidin-2-one     O=C1CCCCCN1   caprolactam   <-- the break
+    O=C1CCCN1     pyrrolidin-2-one   O=C1CCCCCCN1  azocan-2-one
+    O=C1CCCCN1    piperidin-2-one
 
 Blue Book basis (each anchor opened and quoted, not relayed):
 
-* "PSEUDOKETONES" (the Blue Book) -> **** (:29314), verbatim:
+* "PSEUDOKETONES" (the Blue Book) ->, verbatim:
   "Cyclic anhydrides, esters and amides are named as pseudoketones; the resulting
-  names are preferred IUPAC names." Its own example list prints, at:29323:
-  ``azepan-2-one (PIN) hexano-6-lactam (see ``.
-* "Lactams and lactims" (:33219). Lactams "are named in two ways":
-  (1) "as heterocyclic pseudoketones" (:33223); (2) the ``...o-N-lactam`` form
-  (:33224). The decisive sentence is the last one,:33226 -- "Method (1)
-  generates preferred IUPAC names." So even ``hexano-6-lactam`` is only the
+  names are preferred IUPAC names." Its own example list prints, at:
+  ``azepan-2-one (PIN) hexano-6-lactam (see )``.
+* "Lactams and lactims". Lactams "are named in two ways":
+  (1) "as heterocyclic pseudoketones"; (2) the ``...o-N-lactam`` form
+  . The decisive sentence is the last one, -- "Method (1)
+  generates preferred IUPAC names."  So even ``hexano-6-lactam`` is only the
   non-preferred alternative, and ``caprolactam`` is neither method.
 * ``caprolactam`` has **0** occurrences in the Blue Book. The grep methodology
   was validated against known positives first (``succinimide`` 2, ``hexano-6-
@@ -22,12 +22,12 @@ Blue Book basis (each anchor opened and quoted, not relayed):
   enumerated by hand -- the name is in none of them. Fragment forms
   (``capro``, ``caprol``, ``prolactam``, ``aprolactam``) are 0 too, so OCR
   splitting and italic markup are excluded as false-negative sources.
-* Supporting, (:53745): "The use of Greek letters to indicate
+* Supporting,: "The use of Greek letters to indicate
   the size of a lactone or lactam ring is not recommended." ``caprolactam`` is
   the contracted form of epsilon-caprolactam.
 
 ⚠ The pre-existing inline comment at ``retained_names.py:579`` cited "
-retained lactam name". (heading:16619) is "Bi- and polycyclic von
+retained lactam name". (heading) is "Bi- and polycyclic von
 Baeyer parent hydrides" and says nothing about lactams or retained names; that
 citation was wrong and is corrected by this change.
 
@@ -106,12 +106,12 @@ def test_sibling_ring_sizes_are_untouched(ring_size, expected):
 
 
 def test_no_ring_size_emits_the_non_preferred_lactam_suffix_form():
-    """ method (2) (``hexano-6-lactam``) is NOT preferred --:33226
+    """method (2) (``hexano-6-lactam``) is NOT preferred --
     "Method (1) generates preferred IUPAC names." The producer must never build
     that form at ANY ring size.
 
     Asserted on OUTPUT, not on source text. ``data/opsin_imports/suffix_rules.py``
-    does register 'lactam' as a suffix morpheme at:81/:205/:371, but those are
+    does register 'lactam' as a suffix morpheme at :81/:205/:371, but those are
     mirrored OPSIN *parsing* tables (name -> structure) whose only consumer is
     ``validation/name_morphemes.py``; they generate nothing.
     """

@@ -51,7 +51,7 @@ def _independent_parse(name: str, smiles=None):
     from orthonym.validation.read_back_policy import smiles_has_radical_electrons
     if not name:
         return None
-    # OPSIN reads no '-aminiumyl' prefix. The PIN '(N,N-dimethylmethanaminiumyl)acetate' (the Blue Book, is read
+    # OPSIN reads no '-aminiumyl' prefix. The PIN '(N,N-dimethylmethanaminiumyl)acetate' (the Blue Book) is read
     # as the azane-based spelling of the same group, '(trimethylazaniumyl)acetate': this literal is the test's own, not
     # the engine's twin rule (``validation.twin_spellings``), so the check stays independent of the code under test.
     name = name.replace("N,N-dimethylmethanaminiumyl", "trimethylazaniumyl")
@@ -233,7 +233,7 @@ def smiles_without_dative_bonds(smiles: str):
 def name_is_rt_exact(name: str, smiles: str) -> bool:
     """True iff OPSIN parses ``name`` back to the input's FULL standard InChIKey
     (constitution + stereo + charge + isotope layers) AND to the same radical graph. An input with a
-    lone-pair stereocentre (P(III), S(IV), N of an aziridine, As,...) is read back by a reader that does not
+    lone-pair stereocentre (P(III), S(IV), N of an aziridine, As, ...) is read back by a reader that does not
     read the centre by its position in the string (``_lone_pair_read_back``): RDKit does, so its key of OPSIN's
     SMILES of a right name can be the mirror image's.
     Independent of the pipeline's own validity gate and of its OPSIN caches.

@@ -1,4 +1,4 @@
-"""Unit tests for thiocarboxylic acid detection and naming (IUPAC.
+"""Unit tests for thiocarboxylic acid detection and naming (IUPAC).
 
 Tests three variants:
 - thioic S-acid: R-C(=O)-SH
@@ -142,7 +142,7 @@ class TestThiocarboxylicAcidNaming:
         # PIN per R12 (worked-example analogue; no general sentence found):
         # "Functional replacement in systematic names of carboxylic acids", example
         # "3-amino-3-(ethylsulfanyl)prop-2-ene(dithioic acid) (PIN)" the Blue Book;
-        # "sodium propane(dithioate) (PIN)":31569; OPSIN RT exact (TRIAGE.csv; re-checked in
+        # "sodium propane(dithioate) (PIN)"; OPSIN RT exact (TRIAGE.csv; re-checked in
         # Task 7/8).
         assert name_compound("CC(=S)S") == "ethane(dithioic acid)"
 

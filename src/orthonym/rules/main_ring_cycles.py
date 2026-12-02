@@ -8,14 +8,14 @@ the budget does not name it either. Above ``CYCLE_FIRST_MIN_RINGS`` rings the se
 place.
 
 It starts from the rule rather than from the bridgeheads. "Selection of the main ring"
-(``the Blue Book Blue Book``): "The main ring of a polycyclic hydrocarbon ring system is
+(the Blue Book): "The main ring of a polycyclic hydrocarbon ring system is
 selected so as to include as many skeletal atoms of the structure as possible", so the main ring is a
 longest cycle of the ring system. Every longest cycle is listed (:func:`longest_cycles`). For each,
 the main bridge is the longest path between two atoms of the cycle through the atoms off it
- "Selection of the main bridge", ``:9603``: "The main bridge is selected so as to be as
+("Selection of the main bridge",: "The main bridge is selected so as to be as
 large as possible"), and of two equal main bridges the one that divides the main ring more
-symmetrically wins "Selection of the main bridge and secondary bridges", rule
- at ``:9661``: "The main ring must be divided as symmetrically as possible by the main
+symmetrically wins ("Selection of the main bridge and secondary bridges", rule
+at: "The main ring must be divided as symmetrically as possible by the main
 bridge"). The candidates are scored as ``polycyclic._MainRingBest`` scores those of the path search,
 (ring size, main bridge, balance), and every candidate at the top is returned, so the numbering
 choice among them (``_choose_lowest_locant_numbering``) sees them all.
@@ -34,7 +34,7 @@ visits about 32,000 paths (1.6 s) where a bound on the atoms reachable from ``v`
 
 from typing import Callable, Dict, List, Optional, Sequence, Set, Tuple
 
-#: The search here runs for a ring system of at least this many rings (circuit rank,. The
+#: The search here runs for a ring system of at least this many rings (circuit rank). The
 #: best-effort ceiling of the first attempt is 15 rings (``vonbaeyer_universal.
 #: BEST_EFFORT_MAX_CAGE_RINGS``), so every system of today's PIN and first-attempt ceilings is
 #: searched by the path search as before, with the same result; only the lifted ceilings of the late

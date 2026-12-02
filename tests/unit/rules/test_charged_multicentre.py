@@ -4,7 +4,7 @@ Task 0: guard-characterization test locking the ~44 already-built charged
 golds so later work in this subsystem can never regress them (these already
 pass at HEAD; this is a characterization lock, not a new-behaviour test).
 
-Task 1, BB 41623 PIN): acylium detection + neutralize-as-acid
+Task 1 (the Blue Book PIN): acylium detection + neutralize-as-acid
 emitter — ``classify_cation`` must return 'acylium' (not the generic
 carbenium 'ylium') for a C+ double-bonded to O, and the name must be the
 reconstructed-acid PIN ('acetylium'/'cyclohexanecarbonylium'), never the
@@ -27,7 +27,7 @@ GUARD = {
     "[NH-]CC[NH-]": "ethane-1,2-bis(aminide)",                        #
     "[NH3+]CC[NH3+]": "ethane-1,2-bis(aminium)",                      # poly-aminium
     "C[N+](C)(C)C": "N,N,N-trimethylmethanaminium",                   #
-    "[CH-]1CCCCC1": "cyclohexanide",                                  # (c) the Blue Book locant omitted
+    "[CH-]1CCCCC1": "cyclohexanide",                                  # the Blue Book locant omitted
     "C[B-](C)(C)C": "tetramethylboranuide",                           #
     "C[P-](C)(C)C": "tetramethylphosphanuide",                        #
     "NC(=[OH+])N": "uronium",                                         #
@@ -81,12 +81,12 @@ def test_acylium_gated_equals_raw():
         assert gated.name(smi) == raw.name(smi)
 
 
-# === Task 2: Group-14/halogen uide extension / ============
+# === Task 2: Group-14/halogen uide extension (/) ============
 #
 # NOTE on evidence SMILES: the plan doc's Task 2 fixture ``C[SiH3-]`` is a
 # 4-coordinate Si anion (degree 1 + 3 H = 4 bonds), which is NEITHER the
-# 'ide' pattern (v-1 = 3 bonds, NOR the 'uide' pattern (v+1 = 5
-# bonds, for standard-valence-4 silicon -- it is a typo. Verified via
+# 'ide' pattern (v-1 = 3 bonds) NOR the 'uide' pattern (v+1 = 5
+# bonds) for standard-valence-4 silicon -- it is a typo. Verified via
 # OPSIN reverse-parse of the literal PIN string "methylsilanuide", which
 # gives the canonical SMILES ``C[SiH4-]`` (5-coordinate: 1 C + 4 H, charge
 # -1) -- BYTE-IDENTICAL to RDKit's own canonicalization of ``C[SiH4-]``. The
@@ -100,7 +100,7 @@ def test_acylium_gated_equals_raw():
 # halogen-uide token ("unphysical valency state") even though it happily
 # parses the unsubstituted 'iodanuide' -> [IH2-] AND the BB-cited explicit-
 # lambda alternative 'diphenyl-lambda3-iodanide' -> the IDENTICAL structure
-# (BB 41110 states this equivalence verbatim) -- a genuine OPSIN grammar
+# (the Blue Book states this equivalence verbatim) -- a genuine OPSIN grammar
 # limitation, not a naming defect, needing a correct-by-construction carve-
 # out; (2) an atom-drop leak in ``_emit_group13_uide``: classify_substituent
 # names an 'alkyl'-typed branch by CARBON COUNT ONLY, silently dropping any
@@ -126,11 +126,11 @@ def test_trimethylsilanide_unaffected():
 
 
 def test_diphenyliodanuide_pin():
-    """BB 41110 PIN. OPSIN 2.9 rejects ANY substituted 'iodanuide'/
+    """the Blue Book PIN. OPSIN 2.9 rejects ANY substituted 'iodanuide'/
     'bromanuide'/'chloranuide' token outright ("unphysical valency state")
     even though it happily parses the unsubstituted 'iodanuide' -> [IH2-]
     AND the BB-cited explicit-lambda alternative 'diphenyl-lambda3-iodanide'
-    -> the IDENTICAL 2-coordinate structure (BB 41110 states this
+    -> the IDENTICAL 2-coordinate structure (the Blue Book states this
     equivalence verbatim) -- a genuine OPSIN substituted-halogen-uide grammar
     limitation, not a naming defect. The name ships when that method (2)
     spelling reads to the input's full InChIKey (validation.uide_twin; it
@@ -169,7 +169,7 @@ def test_uide_atom_drop_veto_boranuide():
 
 
 # === Fix 1: azido/diazo are NOT cumulative zwitterions =========
-#: the -N=[N+]=[N-] azide group is a NEUTRAL internal-charge
+# the -N=[N+]=[N-] azide group is a NEUTRAL internal-charge (
 # Table 5.1) prefix group named 'azido' by substitutive nomenclature — NOT a
 # same-parent '-ium…-ide' zwitterion. emit_cumulative_ium_ide must
 # decline (return None) for any azide/diazo so dispatch cascades to the neutral
@@ -214,7 +214,7 @@ class TestAlkylammoniumAminiumPIN:
     substitutive '-aminium' PIN, NOT the general 'alkylammonium' retained name.
     BB: 'methanaminium chloride (PIN)' (26672), 'N,N,N-trimethylmethanaminium
     (PIN)' over 'tetramethylammonium' (41354). NH4+ is a DIFFERENT case: its PIN
-    is the mononuclear parent-hydride cation 'azanium', the Blue Book --
+    is the mononuclear parent-hydride cation 'azanium' (the Blue Book --
     "not those given in Table 7.3"), NOT the Table-7.3 'ammonium'."""
 
     @pytest.mark.parametrize("smi,expected", [
@@ -233,12 +233,12 @@ class TestAlkylammoniumAminiumPIN:
 class TestP74AcyclicZwitterionReclaim8G:
     """Task 8G — small acyclic-zwitterion reclaims (all RT-clean).
 
-    - RC-B via '-ylidyne'): a triple-bond substituent on the
+    - RC-B (via '-ylidyne'): a triple-bond substituent on the
       cumulative ium/ide chain is now cited ('ethylidyne'), so the nitrile imide
       names instead of abstaining.
-    - RC-C /: the ylide anion parent may be a nitrogen
+    - RC-C (/): the ylide anion parent may be a nitrogen
       'aminide', carrying the onium prefix at the 'N' locant.
-    - RC-D enclosing-mark nesting): a compound onium prefix already
+    - RC-D (enclosing-mark nesting): a compound onium prefix already
       containing '(...)' escalates the outer mark to square brackets.
     """
 

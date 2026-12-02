@@ -11,7 +11,7 @@ Validates all a phase requirements (COMPLEX-01 through COMPLEX-06 + VALID):
 
 This test file provides comprehensive E2E coverage for a phase Final Validation.
 
-Reference: IUPAC 2013 Blue Book, Sections,,,
+Reference: IUPAC 2013 Blue Book, Sections
 """
 
 import pytest
@@ -275,8 +275,8 @@ class TestKnownLimitations:
         2.9.0 parses to the input's full InChIKey, so this asserts the round
         trip. The Blue Book spelling carries the superscripts:
         (the Blue Book) "Each time a spiro atom is reached for the second
-        time its locant... is cited as a superscript number", e.g.
-        'dispiro[3.2.3^7.2^4]dodecane (PIN)' (:9981); the next test asserts it.
+        time its locant ... is cited as a superscript number", e.g.
+        'dispiro[3.2.3^7.2^4]dodecane (PIN)'; the next test asserts it.
         The test id is kept."""
         from tests.support.jars import jar_or_skip
         from tests.support.rt_assert import assert_full_rt
@@ -287,8 +287,8 @@ class TestKnownLimitations:
 
     @pytest.mark.integration
     def test_dispiro_descriptor_carries_superscripts(self):
-        """ (the Blue Book): "Each time a spiro atom is reached for
+        """(the Blue Book): "Each time a spiro atom is reached for
         the second time its locant, which has already been assigned, is cited as
         a superscript number to the number of the preceding linking atoms";
-        'dispiro[3.2.3^7.2^4]dodecane (PIN)' (:9981)."""
+        'dispiro[3.2.3^7.2^4]dodecane (PIN)'."""
         assert name_compound("C1CC2(C1)CC3(CC2)CC3") == "dispiro[2.1.3^5.2^3]decane"

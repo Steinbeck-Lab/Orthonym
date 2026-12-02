@@ -1,11 +1,11 @@
 """A bridge prefix is set off from an italic parent designator ('1,4-methano-s-indacene').
 
- "Hyphens are used in substitutive names" (the Blue Book), (d) "to separate italic letters from Roman
-letters" (:6960), example '*as*-indacene' (:6966); the book prints the same hyphen in front of the italic designator in
-'...cyclopenta[*cd*]-*s*-indacene (PIN)' (:14505). The bridge prefix of (:14046) stands in front of the fused
-parent's name, and 'methano' ends in a Roman letter while 's-indacene',:11404) and 'as-indacene' (:11408)
+"Hyphens are used in substitutive names" (the Blue Book), (d) "to separate italic letters from Roman
+letters", example '*as*-indacene'; the book prints the same hyphen in front of the italic designator in
+'...cyclopenta[*cd*]-*s*-indacene (PIN)'. The bridge prefix of stands in front of the fused
+parent's name, and 'methano' ends in a Roman letter while 's-indacene' and 'as-indacene'
 begin with an italic one, so the prefix and the parent are joined with a hyphen: '1,4-methano-s-indacene', not
-'1,4-methanos-indacene'. No vowel is elided here lists none for a bridge prefix, and (g) keeps the
+'1,4-methanos-indacene'. No vowel is elided here (lists none for a bridge prefix, and keeps the
 terminal vowel of an attached-component prefix); the spelling defect was a missing hyphen. OPSIN 2.9.0 reads both
 spellings to one structure, so only a spelling test sees the difference.
 """

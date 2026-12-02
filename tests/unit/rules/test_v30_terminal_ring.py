@@ -89,7 +89,7 @@ def test_monocycle_branch_is_total_where_von_baeyer_cannot_reach():
 
 def test_replacement_prefix_cites_every_heteroatom_with_a_locant_and_lambda():
     """A locant per non-carbon skeletal atom, and λ for hypervalence
-     places it immediately after the locant, no hyphen).
+    (places it immediately after the locant, no hyphen).
 
     MUTATION: in ``ring_replacement.build_replacement_prefix``, pass ``None``
     instead of ``vb_lambda_for_atom(...)`` -> the λ4 disappears and the name
@@ -133,7 +133,7 @@ def test_off_table_skeletal_element_refuses_rather_than_dropping_the_atom():
 
 
 def test_charged_skeletal_ring_atom_is_out_of_scope_and_refuses():
-    """A ring cation is, not replacement nomenclature; a neutral
+    """A ring cation is not replacement nomenclature; a neutral
     'a'-prefix name would denote a DIFFERENT species.
 
     MUTATION: delete the formal-charge loop in ``terminal_ring_name`` ->
@@ -315,7 +315,7 @@ def test_pin_default_is_untouched(smiles):
     # carbon, so its locant is its distance from the heteroatom plus one: oxane O at
     # index 3 -> 4, piperazine N at index 2 -> 2 (the carbon next to N), thiane S at
     # index 2 -> 3; the Blue Book's own examples read 'ethyl 3-(2-oxooxan-3-yl)propanoate
-    # (PIN)' (:32126) and '(1λ4-thian-3-yl)' (:21636).
+    # (PIN)' and '(1λ4-thian-3-yl)'.
     expected = {
         'C1CCOCC1': 'oxan-4-yl', 'C1CNCCN1': 'piperazin-2-yl', 'c1ccccc1': 'phenyl',
         'C1CCCCC1': 'cyclohexyl', 'C1CSCCC1': 'thian-3-yl', 'C1=NC=NC1': None,
@@ -358,7 +358,7 @@ def test_general_ring_prefix_emission_is_not_labelled_a_pin():
     # (PB lane R) 'OC(=O)CC12CC3CC(O)(CC(C3)C1)C2' left this test: its cage prefix 'adamantan-1-yl' is
     # built by ``assembly.strict_ring_prefix``, so it is a certified PIN at both tiers; the
     # witness is a ring prefix only the breadth producers build (a benzimidazole sulfoxide)
-    # (PB merge) the sulfinylbenzimidazole used before is named by the strict first run since lane P ('methanesulfinyl',; a dihydropyridazinyl prefix stands in;
+    # (PB merge) the sulfinylbenzimidazole used before is named by the strict first run since lane P ('methanesulfinyl'); a dihydropyridazinyl prefix stands in;
     # (lane rdc) on a methylene since the aminoethanol is certified ('amino' units count as covered)
     demoted = namer.name_tiered('CN(CCO)CC1=CNNC=C1')
     assert demoted['name'], demoted
@@ -382,12 +382,12 @@ def test_general_ring_prefix_emission_is_not_labelled_a_pin():
     ('OC(=O)CC12C3C4C1C1C4C3C21', 'cuban-1-yl'),
 ])
 def test_retained_pin_stem_beats_the_von_baeyer_descriptor(smiles, expected):
-    """: a cage with a RETAINED PIN name must use it, not the descriptor.
+    """a cage with a RETAINED PIN name must use it, not the descriptor.
 
-    ** "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"**
-    (``the Blue Book Blue Book``): *"The retained names adamantane and
+    "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"**
+    (the Blue Book): *"The retained names adamantane and
     cubane are used in general nomenclature and as preferred IUPAC names."*
-    Table 2.6 (``:9885``) prints *"adamantane (PIN) tricyclo[3.3.1.1^3,7]decane"*
+    Table 2.6 prints *"adamantane (PIN) tricyclo[3.3.1.1^3,7]decane"*
     and *"cubane (PIN) pentacyclo[4.2.0.0^2,5.0^3,8.0^4,7]octane"* -- the retained
     name is the PIN and the descriptor is the ALTERNATIVE. Emitting the descriptor
     where a retained name exists misses the PIN, and the substituent side was missing the

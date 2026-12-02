@@ -1,7 +1,7 @@
 """N-aryl amide with a JUNIOR characteristic group on the N-aryl ring.
 
 When an amide is the principal characteristic group and the ONLY other
-characteristic group (a phenol / hydroxy, an amine,...) lives entirely on an
+characteristic group (a phenol / hydroxy, an amine, ...) lives entirely on an
 N-substituent, the amide stays PCG and the junior group is a prefix on
 that N-substituent: paracetamol CC(=O)Nc1ccc(O)cc1 -> N-(4-hydroxyphenyl)acetamide.
 

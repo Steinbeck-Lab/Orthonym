@@ -1,6 +1,6 @@
 """ CT.5 -- sub-lever D (true 3-way: spiro + fused + bridged) cage naming.
 
- a trace OUTCOME (a project rule/10/17): DOCUMENTED NO-OP + NAMED-BLOCKER.
+a trace OUTCOME (a project rule/10/17): DOCUMENTED NO-OP + NAMED-BLOCKER.
 
 The task charter proposed an offer-not-return retry in
 ``name_bridged_fused_system`` (``bridged_fused.py:617``): the premise was that the

@@ -26,7 +26,7 @@ class TestExocyclicYlideneNaming:
     def test_ethylidene_cyclohexanone_contains_ethylidene(self):
         """Exocyclic =CHCH3 on cyclohexanone should be named ethylidene, not ethyl.
 
-        IUPAC: The suffix -ylidene is used for substituents attached
+        IUPAC The suffix -ylidene is used for substituents attached
         by a double bond to the parent structure.
         """
         from orthonym.namer import Orthonym
@@ -41,7 +41,7 @@ class TestExocyclicYlideneNaming:
     def test_methylidene_cyclohexane_contains_methylidene(self):
         """Exocyclic =CH2 on cyclohexane should be named methylidene, not methyl.
 
-        IUPAC: =CH2 -> methylidene
+        IUPAC =CH2 -> methylidene
         """
         from orthonym.namer import Orthonym
         namer = Orthonym()
@@ -86,7 +86,7 @@ class TestExocyclicEZEmission:
     def test_e_exocyclic_ethylidene_cyclohexanone(self):
         """(E)-ethylidene on cyclohexanone emits E descriptor with ring-atom locant.
 
-        IUPAC: E/Z locant for exocyclic bonds uses endocyclic atom position.
+        IUPAC E/Z locant for exocyclic bonds uses endocyclic atom position.
         """
         from orthonym.rules.stereochemistry import collect_stereodescriptors
 
@@ -259,10 +259,10 @@ class TestNoFalseEZInSubstituentContext:
         49a0e838f ("a chain atom's '-ylidene' double bond takes its E/Z with the chain locant,
         '(4E)-4-(chloromethylidene)heptanoic acid'") dropped condition (1) of
         ``_is_true_exocyclic`` (the in-scope atom must be in a ring) on purpose:
-         (1)(a) (the Blue Book) "the double bond is considered as an
+        (a) (the Blue Book) "the double bond is considered as an
         integral part of the parent structure; the stereodescriptor is placed at the front of
         the substitutive name, preceded by the locant indicating its point of attachment to the
-        parent structure";:48279 "Method (a) generates preferred IUPAC names". Skipping it left
+        parent structure"; "Method (a) generates preferred IUPAC names". Skipping it left
         the name stereo-incomplete. Condition (2) (the other end is not in a ring) still holds.
         """
         from orthonym.rules.stereochemistry import collect_stereodescriptors
@@ -375,7 +375,7 @@ class TestExocyclicOpsinRoundtrip:
         """OPSIN should parse methylidenecyclohexane.
 
         a phase cleanup: removed stale @pytest.mark.xfail(reason="OPSIN
-        2.8.0..."). a phase / a phase upgraded the project
+        2.8.0 ..."). a phase / a phase upgraded the project
         to OPSIN 2.9.0 which DOES parse ylidene names on rings; the test
         passes cleanly.
         """

@@ -2,7 +2,7 @@
 
 The placement search of ``rules.isotopes`` builds a candidate for every offset of the skeleton name and reads each
 back with OPSIN. A descriptor is read onto the part of the name that follows it, in the one component of a mixture
-name ('ethan-1-ol—(2H1)methane (1/1)',: the components are named one after the other, joined by long dashes,
+name ('ethan-1-ol—(2H1)methane (1/1)', the components are named one after the other, joined by long dashes,
 and the amounts follow in a bracket), and a component of amount ``n`` is read as ``n`` identical molecules (OPSIN 2.9.0:
 '(2H2)ethan-1-ol—propane—methane (1/1/2)' is read as C.CCC.C(C)(O)([2H])[2H].C). So two things hold of every candidate
 that the search builds from ONE descriptor, and a candidate that breaks one of them cannot be read back to the
@@ -14,7 +14,7 @@ labelled input:
 
 A search over a mixture of a dozen components, labelled in two of them, built every pair of an offset of the whole name
 and a locant up to the heavy atoms of the whole mixture (a CD3 of a five-component mixture: 42,098 OPSIN parses in 90 s,
-none of them read to the input).:func:`restrict_offsets` leaves out the offsets that cannot give a candidate that is read
+none of them read to the input). :func:`restrict_offsets` leaves out the offsets that cannot give a candidate that is read
 back, and asks nothing of the search beyond it: where the name is no mixture, or the structure of a component cannot be
 decided, every offset stays.
 

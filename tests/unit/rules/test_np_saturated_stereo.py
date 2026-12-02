@@ -6,7 +6,7 @@ calls the alpha/beta stereo collector `_collect_np_stereo` inside the UNSATURATE
 (`ene`/`yne`) arm. A fully-saturated bare scaffold with a non-natural ring stereocentre
 (e.g. 5-beta rather than the reference 5-alpha) falls straight to
 `return scaffold_info["scaffold_name"]` -- a stereo-free bare name -- which a phase's
- gate then abstains as a stereo omission (the emitted name OPSIN-round-trips to a
+gate then abstains as a stereo omission (the emitted name OPSIN-round-trips to a
 DIFFERENT, epimeric molecule).
 
 This test file locks:
@@ -26,7 +26,7 @@ from orthonym.errors import is_failure_name
 from orthonym.rules.natural_products import name_natural_product
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 pytestmark = pytest.mark.usefixtures("np_producer_only")
 
 # The a phase witness: a fully-saturated pregnane skeleton with the C-5 ring-fusion
@@ -105,10 +105,10 @@ class TestSaturatedBareScaffoldStereoEmission:
         (it must still never equal the WRONG_OVERSPEC_NAME).
 
         N5b (2026-10-08): it does. A carbon-only ortho-fused system is named by fusion
-        nomenclature "Five-membered ring requirement", the Blue Book-
+        nomenclature ("Five-membered ring requirement", the Blue Book-
         23710), and the name cites the six ring centres the input defines and leaves C17
         unlabelled, as the input does -- not a stereoparent, which would imply C17
-        ,:51047). OPSIN 2.9.0 full InChIKey = the input's."""
+        . OPSIN 2.9.0 full InChIKey = the input's."""
         name = name_compound(BLOCKER_PARTIAL_STEREO)
         assert name != WRONG_OVERSPEC_NAME, name
         assert name == ("(5S,8S,9S,10S,13R,14S)-17-ethyl-10,13-dimethylhexadecahydro-1H-"

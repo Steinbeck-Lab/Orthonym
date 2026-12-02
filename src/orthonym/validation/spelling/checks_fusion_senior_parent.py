@@ -1,9 +1,9 @@
 """A fusion name whose parent component is a monocycle where a retained bicycle of the system is senior is no PIN.
 
- "Seniority criteria for selecting the parent component" (the Blue Book): "(b) a component containing
+"Seniority criteria for selecting the parent component" (the Blue Book): "(b) a component containing
 the greater number of rings"; '6H-pyrazino[2,3-b]carbazole (PIN) [carbazole (3 rings) is senior to quinoxaline (2
-rings)]' (:12232); retained fused names are parent components ('benzo[g]quinoline (PIN)',:13978;
-'4H-7λ5-pyrimido[1,2,3-cd]purin-7-ylium (PIN)',:41706). So '1H-naphtho[2,3-b]pyrrole' (PIN '1H-benzo[f]indole'),
+rings)]'; retained fused names are parent components ('benzo[g]quinoline (PIN)';
+'4H-7λ5-pyrimido[1,2,3-cd]purin-7-ylium (PIN)'). So '1H-naphtho[2,3-b]pyrrole' (PIN '1H-benzo[f]indole'),
 'dipyrido[3,2-b:3',4'-d]pyridine' (a naphthyridine, or a multiparent '...dipyridine' name, is the PIN) and 'diimidazo[1,2-a:4',5'-d]pyrimidine' (a purine is
 the parent) are correct names that are not the PIN.
 

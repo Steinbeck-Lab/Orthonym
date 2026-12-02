@@ -1,13 +1,13 @@
 """The zwitterion of a fully ionised carboxylic acid with one primary ammonium group and other nitrogen
 atoms (``rules.azaniumyl_zwitterions``).
 
- "Anionic and cationic centers on different parent structures" (the Blue Book): "may be named
-by prefixing the name of the cationic center... to the name of the anionic parent structure";
-INTRODUCTION (:42411): "anionic centers are preferred for lower locants and become the parent structure".
-The group -NH3(+) is the prefix 'azaniumyl' ('(2S)-2-azaniumyl-3-(methylsulfanyl)propanoate',,:54569);
-a carboxylate that is not the suffix of the parent is the prefix 'carboxylato' "Prefixes for anionic
-centers derived from acid characteristic groups",:41199, '-CO-O(-) carboxylato (preferred prefix)',:41209).
- "Choice of an anionic parent structure" (:41261, (a):41265): the parent has the maximum number of anionic
+"Anionic and cationic centers on different parent structures" (the Blue Book): "may be named
+by prefixing the name of the cationic center ... to the name of the anionic parent structure"
+INTRODUCTION: "anionic centers are preferred for lower locants and become the parent structure".
+The group -NH3(+) is the prefix 'azaniumyl' ('(2S)-2-azaniumyl-3-(methylsulfanyl)propanoate');
+a carboxylate that is not the suffix of the parent is the prefix 'carboxylato' ("Prefixes for anionic
+centers derived from acid characteristic groups", '-CO-O(-) carboxylato (preferred prefix)').
+"Choice of an anionic parent structure" ((a)): the parent has the maximum number of anionic
 centres, which for a fully ionised acid is the neutral acid's count of carboxy suffixes.
 
 Every name is read back by an independent OPSIN call (the full standard InChIKey).
@@ -41,7 +41,7 @@ PIN_ROWS = [
     ("[NH3+]CC(=O)NC(CC(=O)[O-])C(=O)[O-]", "2-(2-azaniumylacetamido)butanedioate"),
     ("[NH3+]C(CCC(=O)NCC(=O)[O-])C(=O)[O-]", "2-azaniumyl-5-[(carboxylatomethyl)amino]-5-oxopentanoate"),
     ("[NH3+]CC(=O)N1CCCC1C(=O)[O-]", "1-(azaniumylacetyl)pyrrolidine-2-carboxylate"),
-    # 'anilino' stands between 'amino' and 'azaniumyl',:3446): the name is cited and numbered for the ion's prefix,
+    # 'anilino' stands between 'amino' and 'azaniumyl': the name is cited and numbered for the ion's prefix,
     # not as the neutral molecule's with a word changed ('2-azaniumyl-3-(4-anilinophenyl)propanoate' was misordered)
     ("[NH3+]C(Cc1ccc(Nc2ccccc2)cc1)C(=O)[O-]", "3-(4-anilinophenyl)-2-azaniumylpropanoate"),
 ]
@@ -72,7 +72,7 @@ def test_the_all_ammonium_builder_keeps_its_names():
 
 
 #: what the builder leaves to other routes: an acid group still un-ionised (the parent is the one that carries the
-#: anion,, two cations, a cation that is no primary ammonium, an anion that is no carboxylate
+#: anion), two cations, a cation that is no primary ammonium, an anion that is no carboxylate
 DECLINED = [
     "[NH3+]C(CCC(=O)O)C(=O)[O-]",
     "[NH3+]C(CCC(=O)[O-])C(=O)O",
@@ -101,9 +101,9 @@ def test_a_declined_shape_is_never_named_wrong(smiles):
 
 #: phosphoserine zwitterion: the book is silent on whether the carboxylate or the phosphate monoester dianion is the anionic
 #: parent. "Choice of an anionic parent structure" (the Blue Book), (a) "parent with the maximum number of anionic
-#: centers, including anionic suffixes" (:41265) would pick the phosphate (two centres) if an ester were an anionic parent, and
-#: (e) (:41289) goes by the general seniority of classes otherwise, which puts the carboxylate first; the examples
-#: '2-(carboxylatomethyl)benzoate (PIN)' (:41293) and '3-oxidonaphthalene-2-carboxylate (PIN)' (:41295) do not decide it. The
+#: centers, including anionic suffixes" would pick the phosphate (two centres) if an ester were an anionic parent, and
+#: (e) goes by the general seniority of classes otherwise, which puts the carboxylate first; the examples
+#: '2-(carboxylatomethyl)benzoate (PIN)' and '3-oxidonaphthalene-2-carboxylate (PIN)' do not decide it. The
 #: maintainers' ruling of 2026-11-01: ship the carboxylate parent with 'phosphonatooxy' below the PIN and record the gap here.
 def test_the_phosphoserine_zwitterion_is_named_below_the_pin_until_the_book_decides_the_parent():
     smiles = "[NH3+][C@H](COP(=O)([O-])[O-])C(=O)[O-]"
@@ -115,14 +115,14 @@ def test_the_phosphoserine_zwitterion_is_named_below_the_pin_until_the_book_deci
 
 #: ruling R6 (RULINGS-ANION.md): a zwitterionic amino acid takes the name at every tier, the retained table name
 #: staying only where no such name is built: the partial zwitterions of glutamic and aspartic acid (a free carboxy group
-#: beside the carboxylate,:54554 gives no name for them). "Zwitterionic amino acids are named
-#: in two ways" (the Blue Book, example:54561);:50943 gives the retained names no PIN.
+#: beside the carboxylate, gives no name for them). "Zwitterionic amino acids are named
+#: in two ways" (the Blue Book, example); gives the retained names no PIN.
 _RETAINED_STAYS = {"L-glutamic acid", "L-aspartic acid"}
 
-#: carnitine is a quaternary betaine: like '(N,N-dimethylmethanaminiumyl)acetate (PIN)',:42473) its PIN spells
+#: carnitine is a quaternary betaine: like '(N,N-dimethylmethanaminiumyl)acetate (PIN)' its PIN spells
 #: the cation 'N,N-dimethylmethanaminiumyl', verified through its 'trimethylazaniumyl' twin, and the best-effort tier
 #: names it with the twin (ruling a lever). The cation prefix is cited among the parent's prefixes in the order of
-#: (:3477) with the hyphen of (b) (:6936); the Blue Book has no 'carnitine' (0 hits). The PIN tier verifies
+#: with the hyphen of; the Blue Book has no 'carnitine' (0 hits). The PIN tier verifies
 #: no name for the L zwitterion (None: it abstains).
 _COMPOSED = {
     "carnitine": {"pin": ("4-(N,N-dimethylmethanaminiumyl)-3-hydroxybutanoate", "pin_verified"),
@@ -153,7 +153,7 @@ def test_a_retained_zwitterion_takes_the_azaniumyl_name_unless_none_is_built(smi
             assert row["name"] != retained and ("azaniumyl" in row["name"] or "-ium-" in row["name"]), (tier, row)
             assert row["tier"] == "pin_verified", (tier, row)
         elif tier == "pin":
-            assert row["tier"] == "abstain", (tier, row)    # the retained name is no PIN:50943)
+            assert row["tier"] == "abstain", (tier, row)    # the retained name is no PIN
             continue
         else:
             assert (row["name"], row["tier"]) == (retained, "systematic_verified"), (tier, row)

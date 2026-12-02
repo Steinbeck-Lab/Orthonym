@@ -22,7 +22,7 @@ from tests.support.default_tier import (  # noqa: E402
 # (The mixed triglyceride of regression 6 was one of them: its '(2S)-' descriptor kept the functional-class name out of
 # the grammar-gap carve-out, OPSIN rejected it and the default tier declined it. The name now ships through its
 # acyloxy twin, validation.polyester_twin, which OPSIN reads to the input's full InChIKey: (the Blue Book
-#:31842) prints '(2S)-propane-1,2,3-triyl 2-acetate 1-hexadecanoate 3-[(9Z)-octadec-9-enoate]' (:55113).)
+#) prints '(2S)-propane-1,2,3-triyl 2-acetate 1-hexadecanoate 3-[(9Z)-octadec-9-enoate]'.)
 DEFAULT_TIER_DECLINES = frozenset()
 
 
@@ -132,17 +132,17 @@ class TestCoverageGateWhitelist:
         # 2026-09-26 (pre-existing-failures plan, Task 11 carry, TRIAGE row 61)
         # change-asserted-value. Controller ruling, option A (-09-24 'From T10'):
         # the retained nucleotide name stays at the PIN tier, the same as the D-a ruling
-        # for sugars and amino acids. Blue Book: "## **** RETAINED NAMES" --
+        # for sugars and amino acids. Blue Book: "## RETAINED NAMES" --
         # "The following are traditional names for esters of nucleosides with phosphoric
-        # acid." (the Blue Book heading,:55005 sentence), listing 5'-adenylic acid (:55007); and
-        # "### ** INTRODUCTION**" (:50939) -- "Preferred IUPAC names (PINs) are not identified
-        # for the compounds in this Chapter." (:50943). Consistent with the three AMP gold
+        # acid." (the Blue Book heading, sentence), listing 5'-adenylic acid; and
+        # "### INTRODUCTION**" -- "Preferred IUPAC names (PINs) are not identified
+        # for the compounds in this Chapter.". Consistent with the three AMP gold
         # rows (DD7-natprod-2, -protect-amp, P14-NUC-AMP-PROTECT). OPSIN 2.9.0 full
         # InChIKey exact (an InChIKey), checked in Task 11 with a batch
         # OPSIN call outside the engine; the round trip is also asserted below.
         # Task 12 fix a performance pass (wp6-tests; whole-branch review items 13 and 17): this is
-        # NOT a Blue Book ruling that the name is a PIN. (:50943) identifies no
-        # PIN for the chapter, and (:7954) says "no PIN label will be
+        # NOT a Blue Book ruling that the name is a PIN. identifies no
+        # PIN for the chapter, and says "no PIN label will be
         # assigned in names including" water. The name is kept at the PIN tier by
         # decision (controller option A, like D-a): "no PIN identified, kept by
         # decision D-a". SUPERSEDED for the label (PS lane 1 a performance pass, user decision 2026-10-20): the
@@ -411,11 +411,11 @@ class TestFattyAcidIdentification:
         )
         # 2026-09-25 (pre-existing-failures plan, Task 5, TRIAGE row 65, ruling
         # R20): the retained fatty-acid names are not used in PINs --
-        # (the Blue Book), "stearic acid... octadecanoic acid (PIN)" (:29791)
+        # (the Blue Book), "stearic acid ... octadecanoic acid (PIN)"
         # -- so no 'linolenoyl'. Each acyl is cited in its own marks with 'oxy'
-        # outside: '3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)',
-        #:31723), and the stereo-led acyl takes '[' then '{' by the order
-        # (:7446). OPSIN round trip of the whole name: full-InChIKey exact.
+        # outside ('3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)',
+        #), and the stereo-led acyl takes '[' then '{' by the order
+        #. OPSIN round trip of the whole name: full-InChIKey exact.
         assert "linolenoyl" not in name, (
             f"Retained 'linolenoyl' is not a PIN acyl prefix (R20): '{name}'"
         )
@@ -423,7 +423,7 @@ class TestFattyAcidIdentification:
             f"Expected systematic C18:3 acyloxy prefix: '{name}'"
         )
         # fix-all 2026-10-09: the C20:2 ester is the functional-class word now, the
-        # alcohol component cited before it 'Esters', the Blue Book,
+        # alcohol component cited before it ('Esters', the Blue Book,
         # 'All preferred IUPAC names for esters are named by functional class
         # nomenclature'); OPSIN 2.9.0 reads the whole name back full-InChIKey exact.
         assert "propan-2-yl (11Z,14Z)-icosa-11,14-dienoate" in name, (
@@ -441,8 +441,8 @@ class TestFattyAcidIdentification:
         2026-09-25 (pre-existing-failures plan, Task 4, TRIAGE row 66):
         - The C20:4 chain here is (8Z,11Z,14Z,17Z)-icosa-8,11,14,17-tetraenoyl,
           not arachidonoyl (5Z,8Z,11Z,14Z), and trivial acyl prefixes are not
-          PIN prefixes anyway (plan ruling R20:, the Blue Book,
-          'stearic acid octadecanoic acid (PIN)':29791). So the old
+          PIN prefixes anyway (plan ruling R20: the Blue Book,
+          'stearic acid octadecanoic acid (PIN)'). So the old
           'arachidonoyloxy' expectation is dropped and a trivial acyl prefix is
           refused instead.
         - With the gate off the glyceride producer ships the
@@ -486,7 +486,7 @@ class TestFattyAcidIdentification:
         acid_atoms, _ = parse_ester_fragments(mol, matches[0])
         # PIN per R20: "The following names are retained for general
         # nomenclature with functionalization but no substitution is allowed."
-        # the Blue Book; "stearic acid octadecanoic acid (PIN)":29791. OPSIN RT
+        # the Blue Book; "stearic acid octadecanoic acid (PIN)". OPSIN RT
         # exact: 'octadecanoic acid' -> CCCCCCCCCCCCCCCCCC(=O)O, full InChIKey (Task 7/8).
         assert get_acid_fragment_name(mol, acid_atoms) == "octadecanoic"
 
@@ -497,7 +497,7 @@ class TestFattyAcidIdentification:
         # PIN per R20: 'arachidonic acid' is not even a retained name in the Blue Book (0
         # hits); "Only the following five carboxylic acids retained names and are
         # also preferred IUPAC names." the Blue Book; stereo format as in "oleic acid
-        # (9Z)-octadec-9-enoic acid (PIN)":29785. OPSIN RT exact:
+        # (9Z)-octadec-9-enoic acid (PIN)". OPSIN RT exact:
         # '(5Z,8Z,11Z,14Z)-icosa-5,8,11,14-tetraenoic acid' -> the acid of this ester, full
         # InChIKey (Task 7/8).
         assert get_acid_fragment_name(mol2, acid_atoms2) == "(5Z,8Z,11Z,14Z)-icosa-5,8,11,14-tetraenoic"

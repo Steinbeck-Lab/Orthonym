@@ -6,7 +6,7 @@ from rdkit import Chem
 
 from orthonym.validation.spelling.cyclophane import is_phane_name
 from tests.support.default_tier import default_tier_row
-from tests.support.opsin_marks import needs_phane_opsin  # noqa: F401 (re-exported to the tests)
+from tests.support.opsin_marks import needs_phane_opsin  # noqa: F401  (re-exported to the tests)
 from tests.support.rt_assert import assert_full_rt, name_best_effort  # noqa: F401
 
 DATA = Path(__file__).parent / "data"

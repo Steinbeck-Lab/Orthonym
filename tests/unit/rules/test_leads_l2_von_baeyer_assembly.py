@@ -1,8 +1,8 @@
 """Leads L2 (F), item N9b producer: a ring assembly of von Baeyer (bicyclo) components is named as one.
 
-``### **** DEFINITIONS`` (the Blue Book),:15542 lists "alicyclic von Baeyer systems" among the
-cyclic systems of a ring assembly; ``****`` (:24072), example:24076 "2,2'-bi(bicyclo[2.2.2]
-octane) (PIN)"; ``### ****`` (:15560),:15564 "Parentheses are used to avoid confusion with von
+``### DEFINITIONS`` (the Blue Book), lists "alicyclic von Baeyer systems" among the
+cyclic systems of a ring assembly````, example "2,2'-bi(bicyclo[2.2.2]
+octane) (PIN)"``### ``, "Parentheses are used to avoid confusion with von
 Baeyer names". The component is the von Baeyer parent hydride itself; the junction takes the lowest locant
 its own numbering allows (7 for the one-atom bridge of bicyclo[2.2.1]heptane).
 
@@ -10,7 +10,7 @@ its own numbering allows (7 for the one-atom bridge of bicyclo[2.2.1]heptane).
 bicyclo components and a later substitutive producer's name ('2-(bicyclo[2.2.2]octan-2-yl)bicyclo[2.2.2]
 octane') was certified. The check (``test_leads_l2_assembly_label``) withdraws that label; this
 producer builds the assembly name. Heteroatomic von Baeyer assemblies ('5,6'-diaza-2,2'-bi(bicyclo
-[2.2.2]octane)':15685, which needs the 'a' prefixes of in front), substituted ones and spiro
+[2.2.2]octane)', which needs the 'a' prefixes of in front), substituted ones and spiro
 components are not built (see the lane's open items).
 """
 import pytest
@@ -26,7 +26,7 @@ RDLogger.DisableLog("rdApp.*")
 
 #: (id, SMILES, PIN)
 ROWS = [
-    ("octane-2-2", "C1(C2CC3CCC2CC3)CC2CCC1CC2", "2,2'-bi(bicyclo[2.2.2]octane)"),     #:24076 (PIN)
+    ("octane-2-2", "C1(C2CC3CCC2CC3)CC2CCC1CC2", "2,2'-bi(bicyclo[2.2.2]octane)"),     # (PIN)
     ("heptane-7-7", "C1CC2CCC1C2C1C2CCC1CC2", "7,7'-bi(bicyclo[2.2.1]heptane)"),
     ("heptane-2-7", "C1CC2CCC1C2C1CC2CCC1C2", "2,7'-bi(bicyclo[2.2.1]heptane)"),
     ("octane-1-1", "C12(CCC(CC1)CC2)C12CCC(CC1)CC2", "1,1'-bi(bicyclo[2.2.2]octane)"),
@@ -49,7 +49,7 @@ def test_the_three_component_name_reads_back_to_the_full_inchikey():
 
 @pytest.mark.parametrize("_id,smiles,pin", ROWS, ids=IDS)
 def test_the_assembly_checks_pass_the_name(_id, smiles, pin):
-    #: the name cites its assembly;: no 'bicyclo' without its descriptor
+    # the name cites its assembly; no 'bicyclo' without its descriptor
     assert [f.rule for f in check_pin_spelling(Chem.MolFromSmiles(smiles), pin, strict=True)] == []
 
 
@@ -78,8 +78,8 @@ def test_the_locants_do_not_depend_on_the_atom_order(namers, _id, smiles, pin):
 
 
 def test_three_components_are_named_without_parentheses_and_are_not_a_pin(namers):
-    # (:15651) and:16853 '[1,1':4',1''-terbicyclo[2.2.2]octane]-2,2',2''-triene (PIN)': no
-    # parentheses after 'ter'; the primed numbering is not the PIN numbering,:24078)
+    # and '[1,1':4',1''-terbicyclo[2.2.2]octane]-2,2',2''-triene (PIN)': no
+    # parentheses after 'ter'; the primed numbering is not the PIN numbering
     smiles, name = TER
     row = namers["best-effort"].name_tiered(smiles)
     assert (row["name"], row["tier"], row["is_pin"]) == (name, "systematic_verified", False), row
@@ -91,7 +91,7 @@ def test_three_components_are_named_without_parentheses_and_are_not_a_pin(namers
 
 def test_a_substituted_assembly_keeps_the_substitutive_name_and_loses_the_pin_label(namers):
     # not built: the von Baeyer locants of a substituent. The name is kept (best effort), the label is
-    # withdrawn by the check, and the default tier declines
+    # withdrawn by the check and the default tier declines
     smiles = "CC1(C2CC3CCC2CC3)CC2CCC1CC2"
     row = namers["best-effort"].name_tiered(smiles)
     assert (row["tier"], row["is_pin"]) == ("systematic_verified", False), row
@@ -101,6 +101,6 @@ def test_a_substituted_assembly_keeps_the_substitutive_name_and_loses_the_pin_la
 
 
 def test_a_heteroatomic_assembly_is_not_named_as_an_assembly(namers):
-    # the book's '5,6'-diaza-2,2'-bi(bicyclo[2.2.2]octane)' (:15685) needs the 'a' prefixes of
+    # the book's '5,6'-diaza-2,2'-bi(bicyclo[2.2.2]octane)' needs the 'a' prefixes of
     smiles = "C12C(C3CC4CCC3NC4)CC(NC1)CC2"
     assert namers["pin"].name_tiered(smiles)["tier"] == "abstain"

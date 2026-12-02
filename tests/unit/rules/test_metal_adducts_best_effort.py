@@ -8,7 +8,7 @@ number ('iron(2+)', the notation of 'pentaammine(ethanido)osmium(1+) chloride',
 the Blue Book), and a neutral metal halide or oxide with no name of its own
 takes an additive name ('dichloropalladium').
 
- "Mixed organic - inorganic adducts" (the Blue Book): "preferred IUPAC
+"Mixed organic - inorganic adducts" (the Blue Book): "preferred IUPAC
 names cannot be assigned to mixed adducts because preferred IUPAC names have not yet
 been determined for inorganic components". So the PIN tier keeps abstaining and the
 best-effort label is below PIN.
@@ -71,7 +71,7 @@ M16 = [
     ("CCCCCCCCCCCCCCCCOP(=O)([O-])OCCCCCCCCCCCCCCCC."
      "CCCCCCCCCCCCCCCCOP(=O)([O-])OCCCCCCCCCCCCCCCC."
      "CCCCCCCCCCCCCCCCOP(=O)([O-])OCCCCCCCCCCCCCCCC.[Al+3]",
-     # (c) (the Blue Book): a simple prefix "beginning with a
+     # (the Blue Book): a simple prefix "beginning with a
      # multiplicative prefix" takes parentheses when multiplied, 'di(dodecyl)
      # (preferred prefix)'; 'hexadecyl' begins with 'hexa'.
      "di(hexadecyl) phosphate—aluminium(3+) (3/1)"),
@@ -92,7 +92,7 @@ def test_best_effort_names_the_drawn_metal_structure(smiles, expected):
     name = row.get("name")
     assert name == expected, f"{smiles}: best-effort name {name!r}"
     _assert_reads_back_exactly(name, smiles)
-    # Below PIN, the Blue Book;,:39735).
+    # Below PIN (the Blue Book).
     assert row["tier"] in ("systematic_verified", "best_effort"), (name, row["tier"])
     assert row["is_pin"] is False
 
@@ -169,9 +169,9 @@ class TestComponentTables:
 
 
 # A one-atom ion ('[Cl-]', '[I-]', '[Br-]', '[OH-]') is an inorganic component too:
-# "Mixed organic - inorganic adducts" (the Blue Book;:4665 "organic
-# components in order as described in, inorganic components in order as
-# described in Ref 12";:4667 no PIN). A metal-free depiction with such an ion is
+# "Mixed organic - inorganic adducts" (the Blue Book; "organic
+# components in order as described in inorganic components in order as
+# described in Ref 12"; no PIN). A metal-free depiction with such an ion is
 # named at the best-effort tier the same way as one with a metal atom, and only when
 # the name reproduces the drawn charges.
 ONE_ATOM_ION = [

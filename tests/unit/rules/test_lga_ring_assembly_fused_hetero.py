@@ -10,11 +10,11 @@ had since v52.
 
 The indicated hydrogen of a fused component was replicated for every component. "Indicated
 hydrogen of components in two-component ring assemblies" (the Blue Book): "named and numbered
-according to, ignoring the indicated hydrogen atoms of the component rings or ring systems.
+according to ignoring the indicated hydrogen atoms of the component rings or ring systems.
 The maximum number of noncumulative double bonds is then added taking into account the junction
 positions. Any remaining saturated ring positions are designated as indicated hydrogen, placed together
 with the appropriate locant(s) at the front of the name of the assembly." The book's
-``1,1'-bipyrrole (PIN) (no indicated hydrogen needed)`` (:15603) is the junction at the nitrogen: that
+``1,1'-bipyrrole (PIN) (no indicated hydrogen needed)`` is the junction at the nitrogen: that
 nitrogen holds no saturated position. So the carbazole whose nitrogen is a junction cites no ``9'H``:
 ``9H-3,9'-bicarbazole``, the ``9H`` of the other unit only.
 """
@@ -78,7 +78,7 @@ def test_the_junction_nitrogen_takes_the_lowest_locant_its_numberings_allow(name
     # "Ring assemblies with a single bond junction" (the Blue Book): "Lowest possible
     # locants must be used to denote the positions of attachment": N1 and N3 of 1,3-benzimidazole are
     # equivalent in the parent hydride, so the junction nitrogen is 1 (and the indicated hydrogen of
-    # the other unit 1'H:,:15593; the book's own N-to-C junction '2'H-1,2'-biindole (PIN)',:15611).
+    # the other unit 1'H:; the book's own N-to-C junction '2'H-1,2'-biindole (PIN)').
     # The bare skeleton of the ring system with its nitrogen bonded onward does not sanitise, which left
     # the identity as the only numbering and the junction at 3: '1H-2,3'-bi-1,3-benzimidazole'.
     row = namer.name_tiered(smiles)

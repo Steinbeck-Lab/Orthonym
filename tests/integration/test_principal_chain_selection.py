@@ -18,7 +18,7 @@ import pytest
 from orthonym import name_compound
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 pytestmark = pytest.mark.usefixtures("np_producer_only")
 
 
@@ -35,14 +35,14 @@ class TestRingAtomLeakageFixed:
         """Tyrosine: ring should be phenyl substituent, not counted in chain.
 
         2026-09-26 (wp7) change-asserted-value: this test asked for a substitutive
-        'phenyl... amino... propanoic acid' spelling and failed on the retained
+        'phenyl ... amino ... propanoic acid' spelling and failed on the retained
         amino-acid name since before the pre-existing-failures plan (identical at
         4e0e5c29b). User decision D-a keeps the semisystematic amino-acid names at the
         PIN tier (TRIAGE.md 'User decisions'; retained alpha-amino acids,
-         the Blue Book identifies no PIN for them), as for 'D-proline'.
+        the Blue Book identifies no PIN for them), as for 'D-proline'.
         'D-tyrosine' is OPSIN 2.9.0 full-InChIKey exact (the ring is intact: no
         '2-aminononanoic acid' leak). Mutation: the old leak injected fails.
-        E-AA (2026-10-31): the user's approval of PIN-tier systematic names for amino acids (2026-10-31) replaces decision D-a; the retained name is no PIN INTRODUCTION, the Blue Book) and the systematic name comes first,:54247). """
+        E-AA (2026-10-31): the user's approval of PIN-tier systematic names for amino acids (2026-10-31) replaces decision D-a; the retained name is no PIN (INTRODUCTION, the Blue Book) and the systematic name comes first. """
         from tests.support.rt_assert import assert_full_rt
         smiles = "N[C@H](Cc1ccc(O)cc1)C(=O)O"
         name = name_compound(smiles)
@@ -260,10 +260,10 @@ class TestParentMismatchBenchmarkCompounds:
         2026-09-26 (wp7) change-asserted-value: this used to pass on the raw name
         'N-[3-(trimethylazaniumyl)propyl]prop-2-enamidium', which OPSIN 2.9.0 parses
         to a DICATION (C[N+](CCC[NH2+]C(C=C)=O)(C)C): 'amidium' is the cationic form OF
-        the amide the Blue Book, Table 7.4:41417), so the name adds
+        the amide (the Blue Book, Table 7.4), so the name adds
         a hydron the input does not have. The amidium swap now requires the charge on
-        the suffix nitrogen. The cation is the principal group
-        :18169), so the PIN is 'N,N,N-trimethyl-3-(prop-2-enamido)propan-1-aminium'
+        the suffix nitrogen. The cation is the principal group (
+        ), so the PIN is 'N,N,N-trimethyl-3-(prop-2-enamido)propan-1-aminium'
         (OPSIN full-InChIKey exact), which no producer builds yet: the tier contract
         (the PIN tier fails closed, best-effort names it RT-exact) is asserted, gate on.
         """
@@ -349,7 +349,7 @@ class TestImprovementTracking:
         """Tyrosine: was '2-aminononanoic acid', now names the right molecule.
 
         2026-09-26 (wp7) change-asserted-value: 'D-tyrosine' by user decision D-a
-        (see test_tyrosine_has_phenyl_not_hexyl); OPSIN 2.9.0 full-InChIKey exact. E-AA (2026-10-31): the user's approval of PIN-tier systematic names for amino acids (2026-10-31) replaces decision D-a; the retained name is no PIN INTRODUCTION, the Blue Book) and the systematic name comes first,:54247)."""
+        (see test_tyrosine_has_phenyl_not_hexyl); OPSIN 2.9.0 full-InChIKey exact. E-AA (2026-10-31): the user's approval of PIN-tier systematic names for amino acids (2026-10-31) replaces decision D-a; the retained name is no PIN (INTRODUCTION, the Blue Book) and the systematic name comes first."""
         from tests.support.rt_assert import assert_full_rt
         smiles = "N[C@H](Cc1ccc(O)cc1)C(=O)O"
         name = name_compound(smiles)
@@ -384,7 +384,7 @@ class TestImprovementTracking:
         """Cyclohexyl pentanoic acid: name unchanged (chain exclusion does not affect this path).
 
         a phase-01: chain exclusion only affects non-principal FG terminal carbons
-        whose prefix includes the carbon. This compound's amide C is not terminal
+        whose prefix includes the carbon.  This compound's amide C is not terminal
         on the principal chain, so the name is unchanged.
 
         2026-09-26 (wp7) change-asserted-value: the pinned value

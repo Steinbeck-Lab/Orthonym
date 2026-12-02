@@ -12,7 +12,7 @@ fell through to the cascade -> `carbamoyl`.
 Fix: a shared primitive `sulfonamido_prefix_from_n_branch` reusing the acid-stem sulfonyl
 builder (`_acid_stem_oxide_prefix(..., 'sulfonyl')`) with the suffix rewrite sulfonyl->sulfonamido,
 wired into `_name_amino_branch`. Fails closed (None) for substituted-arene / CF3 / N,N-disubstituted
-R -> no new wrong emission (those keep abstaining). BB authority, the Blue Book.
+R -> no new wrong emission (those keep abstaining). BB authority the Blue Book.
 """
 from rdkit import Chem
 
@@ -63,7 +63,7 @@ def test_helper_methanesulfonamido():
 def test_helper_substituted_arene_now_named():
     # ASSERTION FLIP (was None / fail-closed, task #28): a SUBSTITUTED arene R is now
     # named `{substituted-arene}-<n>-sulfonamido` -- this is the sulfa-drug scaffold and
-    # a BB verbatim PIN class, the Blue Book
+    # a BB verbatim PIN class (the Blue Book
     # `2-(4-aminobenzene-1-sulfonamido)-1,3-thiazole-5-carboxylic acid (PIN)`).
     # The old None was a LIMITATION (`_acid_stem_unsaturated_oxide_prefix` detached only a
     # CARBON parent-side of S; a sulfonamide's other side is the N), not a correctness fact.
@@ -122,7 +122,7 @@ def test_helper_acidnamer_migration_R_fails_closed():
     # cyclohexylmethyl -> the gate-disabled acid namer mis-placed the SO3H onto the ring
     # (`methylcyclohexanesulfonic acid`), a wrong constitution; guard 2 (gate-ON)
     # rejected it and the helper failed closed (None). The mis-placement is gone: a one-carbon
-    # chain that holds the sulfonic acid is the parent, rules.parent_selection.
+    # chain that holds the sulfonic acid is the parent (rules.parent_selection.
     # single_carbon_hosts_suffix), so the helper builds the book's prefix
     # '1-cyclohexylmethanesulfonamido'. change-asserted-value: primary source the Blue Book,
     # "Substituents of the types -NH-CO-R and -NH-SO2-R", "(1) (1-cyclohexylmethane
@@ -152,8 +152,8 @@ def test_helper_acidnamer_drop_R_fails_closed():
     # (`ethanesulfonic acid`) and guard 2 (gate-ON) rejected it -> fail closed (None).
     # That drop is gone: the helper now builds the prefix with the acetamido kept,
     # '1-acetamidomethanesulfonamido' (the locant of a substituted CH2, the Blue Book), the BB pattern of "Substituents of the
-    # types -NH-CO-R and -NH-SO2-R" (the Blue Book; examples:33019 '3-
-    # (methanesulfonamido)propanoic acid (PIN)',:33024 '(1-cyclohexylmethanesulfonamido)
+    # types -NH-CO-R and -NH-SO2-R" (the Blue Book; examples '3-
+    # (methanesulfonamido)propanoic acid (PIN)', '(1-cyclohexylmethanesulfonamido)
     # acetic acid'). change-asserted-value: the new value is checked independently below
     # (OPSIN reads '(1-acetamidomethanesulfonamido)benzene' back to the exact input, so
     # nothing is dropped -- the very property the old guard enforced), a capability gain
@@ -175,7 +175,7 @@ def test_helper_acidnamer_drop_R_fails_closed():
 
 
 def test_helper_hetarene_now_names_after_v51_r2():
-    # v51 R2, Table 6.2): the acid namer used to return `unknown organic
+    # v51 R2 (Table 6.2): the acid namer used to return `unknown organic
     # compound` for `pyridine-3-sulfonic acid`, so this stem builder failed closed
     # (-> None). R2 wired the sulfonic-acid suffix onto a heterocyclic ring parent,
     # so `pyridine-3-sulfonic acid` now names and the helper correctly builds the
@@ -211,7 +211,7 @@ def test_helper_nn_disubstituted_fails_closed():
 
 
 # ---- a review-review self-guard holes: a SHARED primitive must fail closed on
-# every non-'-NH-' attachment, since one caller guards only GetSymbol=='N'.
+# every non-'-NH-' attachment, since one caller guards only GetSymbol()=='N'.
 
 def test_helper_double_bonded_n_fails_closed():
     # =N-SO2R (sulfonimidoyl-like attach): different bond order / H count from -NH-.

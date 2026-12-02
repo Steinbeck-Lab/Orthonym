@@ -12,7 +12,7 @@ bonds, so a component name with that number reads back to the metal as drawn: 'o
 The number is computed by that rule, never fitted to the read-back: a carbonyl or isocyanide ligand is neutral and
 counts zero (a cyanide one), and a component whose metal holds a metal-carbon or metal-silicon double or triple bond
 (a carbene, carbyne or silylidene, whose formal count is a convention), another metal, a dative or aromatic bond, a
-charged or radical neighbour, or two neighbours bonded to each other (an eta drawing) gets no number. An adduct name is no PIN, the Blue Book), so the spelling is offered at the
+charged or radical neighbour, or two neighbours bonded to each other (an eta drawing) gets no number. An adduct name is no PIN (the Blue Book), so the spelling is offered at the
 best-effort tier only, after the name without it fails, and ships only when OPSIN reads the whole name back to the
 drawn structure (``rules.adducts._parse_reproduces_depiction``). Only the metals that ``data/metal_scope.py`` admits
 to ``ZERO_VALENT`` (an oxidation number cited in an adduct component name).

@@ -1,15 +1,15 @@
-""" at PARENT scope -- Phase C Task 5b.
+"""at PARENT scope -- Phase C Task 5b.
 
-Governing rule chain, verbatim from ``the Blue Book Blue Book`` with headings.
+Governing rule chain, verbatim from the Blue Book with headings.
 
-```` "Citation of locants" (``:2869``) is the **DENY-DEFAULT** --
+"Citation of locants" is the **DENY-DEFAULT** --
 
     "In preferred IUPAC names, if any locants are essential for defining the structure
      of the parent structure or of a unit of structure as defined by its appropriate
      enclosing marks, then all locants must be cited for the parent structure or that
      structural unit."
 
-```` (``:3007``), under ```` "Omission of locants", grants the
+, under "Omission of locants", grants the
 licence --
 
     "All locants are omitted in compounds or substituent groups in which all
@@ -18,32 +18,32 @@ licence --
      such as in acids, alcohols, and to the carbon atoms of formyl groups (aldehydes),
      all hydrogen atoms are considered substitutable."
 
-and its counter-clause ``:3009`` is the tripwire --
+and its counter-clause is the tripwire --
 
     "In case of partial substitution or modification, all numerical prefixes must be
      indicated. The prefix 'per-' is no longer recommended."
 
-THE VERBATIM WITNESS is ``:3017`` ``heptafluorobutanoic acid (PIN)``. The arithmetic:
+THE VERBATIM WITNESS is ``heptafluorobutanoic acid (PIN)``. The arithmetic:
 butanoic acid ``CH3-CH2-CH2-COOH`` has C2(2H) + C3(2H) + C4(3H) = **7** substitutable
 hydrogens -- C1 has none of its own and its ``-OH`` hydrogen sits on a CHALCOGEN, which
-``:3007`` excludes -- so seven fluorines exhaust the set, uniformly, and every locant
+excludes -- so seven fluorines exhaust the set, uniformly, and every locant
 goes.
 
 ★ THE SHARPEST BOUNDARY PAIR IN THE PHASE, and it needs no special case::
 
-    F3C-CF2-COOH -> pentafluoropropanoic acid OMITS
-    F3C-CF2-CO-NH2 -> 2,2,3,3,3-pentafluoropropanamide KEEPS
+    F3C-CF2-COOH    ->  pentafluoropropanoic acid            OMITS
+    F3C-CF2-CO-NH2  ->  2,2,3,3,3-pentafluoropropanamide     KEEPS
 
 Identical fluorination. The acid omits because its only remaining hydrogen is on
 oxygen and is carved out. Propanamide's substitutable set is C2(2H) + C3(3H) **+ the
 amide N-H(2H)**; an amide N-H is neither a chalcogen H nor a formyl H, so it counts, it
-is unsubstituted, the substitution is *partial*, and ``:3009`` restores every locant.
-That an amide N-H is substitutable is proven independently by ``:2889``
+is unsubstituted, the substitution is *partial*, and restores every locant.
+That an amide N-H is substitutable is proven independently by
 ``N1,N3-dimethylpropanediamide (PIN)``. A wiring that moves the amide row has
 implemented "fluorines everywhere => drop locants", not.
 
-THE CLASS IS OPEN. ``:3009`` retires the ``per-`` contraction, which *was* exactly a
-closed-list mechanism, and the 2013 recommendations replaced it with counting. ``:3017``
+THE CLASS IS OPEN. retires the ``per-`` contraction, which *was* exactly a
+closed-list mechanism, and the 2013 recommendations replaced it with counting.
 is the only fully-substituted acyclic PARENT printed in the Blue Book, so
 ``pentafluoropropanoic acid``, ``nonafluoropentanoic acid``,
 ``pentachloropropanoic acid``, ``octafluoropropane`` and ``hexafluoropentanedioic
@@ -93,7 +93,7 @@ from orthonym.assembly.locant_omission import (
 
 
 # --------------------------------------------------------------------------- #
-# A features stand-in for the PREDICATE-level checks. #
+# A features stand-in for the PREDICATE-level checks.                          #
 # --------------------------------------------------------------------------- #
 # Needed because the critical amide guard is OFF-PATH end-to-end (measured: zero
 # calls), so an end-to-end assertion cannot exercise the licence on it. The stub
@@ -163,14 +163,14 @@ def test_stub_harness_is_valid_on_a_known_positive():
 
 
 # --------------------------------------------------------------------------- #
-# 1. The licence fires -- whole emitted name asserted #
+# 1. The licence fires -- whole emitted name asserted                          #
 # --------------------------------------------------------------------------- #
 class TestLicensedOmission:
     def test_the_verbatim_pin_witness(self, namer):
-        """★ ``:3017`` ``heptafluorobutanoic acid (PIN)``, byte-identical.
+        """★ ``heptafluorobutanoic acid (PIN)``, byte-identical.
 
         7 of 7 substitutable H (C2 2H + C3 2H + C4 3H); the acid O-H is excluded by
-        ``:3007``'s chalcogen carve-out and C1 has no H of its own.
+        's chalcogen carve-out and C1 has no H of its own.
         """
         assert namer.name("OC(=O)C(F)(F)C(F)(F)C(F)(F)F") == "heptafluorobutanoic acid"
 
@@ -186,11 +186,11 @@ class TestLicensedOmission:
         ("OC(=O)C(F)(F)C(F)(F)C(F)(F)C(F)(F)F", "nonafluoropentanoic acid"),
         # A DIacid: both -OH are chalcogen H, so C2/C3/C4 are the whole set (6 H).
         ("OC(=O)C(F)(F)C(F)(F)C(F)(F)C(=O)O", "hexafluoropentanedioic acid"),
-        # ``:3007``'s SECOND carve-out: "and to the carbon atoms of formyl groups
+        # 's SECOND carve-out: "and to the carbon atoms of formyl groups
         # (aldehydes)". The formyl C-H does not count, so C2+C3 is the whole set.
         ("FC(F)(F)C(F)(F)C=O", "pentafluoropropanal"),
-        # acetaldehyde is the retained parent with substitution allowed,
-        # the Blue Book; 'phenoxyacetaldehyde (PIN)':35076), all its hydrogen on one
+        # acetaldehyde is the retained parent with substitution allowed (
+        # the Blue Book; 'phenoxyacetaldehyde (PIN)'), all its hydrogen on one
         # carbon, so the locants are omitted ('trifluoroacetaldehyde', as 'trifluoroacetic acid')
         ("FC(F)(F)C=O", "trifluoroacetaldehyde"),
         # A nitrile carbon carries no hydrogen at all.
@@ -211,13 +211,13 @@ class TestLicensedOmission:
 
 
 # --------------------------------------------------------------------------- #
-# 2. ★ THE CRITICAL GUARD -- the amide keeps #
+# 2. ★ THE CRITICAL GUARD -- the amide keeps                                   #
 # --------------------------------------------------------------------------- #
 class TestAmideNitrogenHydrogenIsSubstitutable:
     def test_pentafluoropropanamide_keeps_every_locant(self, namer):
         """★ Identical fluorination to ``pentafluoropropanoic acid``, opposite answer.
 
-        5 of 7 substitutable H replaced (the two amide N-H are not), so ``:3009``
+        5 of 7 substitutable H replaced (the two amide N-H are not), so
         applies: "In case of partial substitution or modification, all numerical
         prefixes must be indicated."
         """
@@ -234,24 +234,24 @@ class TestAmideNitrogenHydrogenIsSubstitutable:
         ) is False
 
     def test_the_arithmetic_that_separates_them(self):
-        """The whole boundary in two numbers, read off ``:3007`` directly."""
+        """The whole boundary in two numbers, read off directly."""
         acid = Chem.MolFromSmiles("CCC(=O)O")           # propanoic acid
         amide = Chem.MolFromSmiles("CCC(=O)N")          # propanamide
         assert sum(substitutable_h_count(acid, i)
                    for i in substitutable_positions(acid)) == 5
         assert sum(substitutable_h_count(amide, i)
                    for i in substitutable_positions(amide)) == 7
-        #...and the reason is exactly one atom: the acid's O-H is on a chalcogen.
+        # ...and the reason is exactly one atom: the acid's O-H is on a chalcogen.
         assert substitutable_h_count(acid, 4) == 0      # the -OH oxygen
         assert substitutable_h_count(amide, 4) == 2     # the amide nitrogen
 
     @pytest.mark.parametrize("smiles,expected", [
         ("NC(=O)C(F)(F)C(F)(F)C(F)(F)F", "2,2,3,3,4,4,4-heptafluorobutanamide"),
         ("CNC(=O)C(F)(F)C(F)(F)F", "2,2,3,3,3-pentafluoro-N-methylpropanamide"),
-        # ``:2889`` proves the N-H substitutable; this row must stay put.
+        # proves the N-H substitutable; this row must stay put.
         ("CNC(=O)CC(=O)NC", "N1,N3-dimethylpropanediamide"),
         # ⚠ urea is the ONE member here that OMITS: its four N-H are a single orbit
-        # (one kind of substitutable H), so (:2943 `methylurea (PIN)`)
+        # (one kind of substitutable H), so (`methylurea (PIN)`)
         # fires -- unlike the diamides above, whose C-H + N-H give two kinds.
         ("CNC(=O)N", "methylurea"),
     ])
@@ -263,18 +263,18 @@ class TestAmideNitrogenHydrogenIsSubstitutable:
         # benchmarks/the gold set/packs/characteristic_groups.json -- asserted verbatim so
         # the gate row and this suite cannot drift apart.
         "FC(F)(C(F)(F)F)C(=N)N",
-        #...and a second spelling of the same molecule, so the assertion is about the
+        # ...and a second spelling of the same molecule, so the assertion is about the
         # structure and not about one SMILES traversal.
         "NC(=N)C(F)(F)C(F)(F)F",
     ])
     def test_the_gold_row_amidine_keeps(self, namer, smiles):
         """Gold row ``D8-AMIDINE-LOCANT``: 5 of 8 substitutable H, because
-        the three amidine N-H are unsubstituted => partial => ``:3009`` retains."""
+        the three amidine N-H are unsubstituted => partial => retains."""
         assert namer.name(smiles) == "2,2,3,3,3-pentafluoropropanimidamide"
 
 
 # --------------------------------------------------------------------------- #
-# 3. PARTIAL substitution -- ``:3009`` restores every locant #
+# 3. PARTIAL substitution -- restores every locant #
 # --------------------------------------------------------------------------- #
 class TestPartialSubstitutionRetains:
     @pytest.mark.parametrize("smiles,expected,why", [
@@ -290,7 +290,7 @@ class TestPartialSubstitutionRetains:
         assert namer.name(smiles) == expected, why
 
     def test_the_blue_books_own_parent_scope_negative(self, namer):
-        """``:3019`` ``CF3-CF2-CH2-OH -> 2,2,3,3,3-pentafluoropropan-1-ol (PIN)``.
+        """:3019 ``CF3-CF2-CH2-OH -> 2,2,3,3,3-pentafluoropropan-1-ol (PIN)``.
 
         Printed WITH its locants two lines after ``heptafluorobutanoic acid``, and for
         one reason only: C1 is a ``-CH2-OH``, so the propane skeleton is not completely
@@ -300,31 +300,31 @@ class TestPartialSubstitutionRetains:
         assert namer.name("FC(F)(F)C(F)(F)CO") == "2,2,3,3,3-pentafluoropropan-1-ol"
 
     def test_the_46359_near_miss_shape(self, namer):
-        """``:46359``'s ``(1,1,1,3,3,3-hexafluoropropan-2-yl)`` shape as a parent: the
+        """:46359's ``(1,1,1,3,3,3-hexafluoropropan-2-yl)`` shape as a parent: the
         MIDDLE carbon keeps its hydrogen, so a predicate that checked only the terminal
         carbons would wrongly fire."""
         assert namer.name("OC(C(F)(F)F)C(F)(F)F") == \
             "1,1,1,3,3,3-hexafluoropropan-2-ol"
 
     def test_the_41664_minimal_pair(self, namer):
-        """``:41664`` ``Cl2CH-CH2-S+ -> (2,2-dichloroethyl)sulfanylium (PIN)`` --
+        """:41664 ``Cl2CH-CH2-S+ -> (2,2-dichloroethyl)sulfanylium (PIN)`` --
         2 of 5 replaced on the same ethyl skeleton."""
         assert namer.name("ClC(Cl)CS") == "2,2-dichloroethane-1-thiol"
 
     def test_the_3529_pervasive_negative(self, namer):
-        """``:3529`` ``6-(1-chloroethyl)-5-(2-chloroethyl)-1H-indole (PIN)`` -- 1 of 5
+        """:3529 ``6-(1-chloroethyl)-5-(2-chloroethyl)-1H-indole (PIN)`` -- 1 of 5
         replaced, inside a real complex PIN."""
         assert namer.name("CC(Cl)c1cc2cc[nH]c2cc1") == "5-(1-chloroethyl)-1H-indole"
 
 
 # --------------------------------------------------------------------------- #
-# 4. UNIFORMITY -- "in the same way" #
+# 4. UNIFORMITY -- "in the same way"                                           #
 # --------------------------------------------------------------------------- #
 class TestUniformity:
     def test_the_29619_failure_mode(self, namer):
-        """``:29619`` is the Blue Book CITING to explain a NEGATIVE:
+        """:29619 is the Blue Book CITING to explain a NEGATIVE:
         ``...-pentadecafluorooctan-1-one (PIN, the locants for the fluoro substituents
-        are required, see ``. Every carbon there has zero hydrogens, but C1
+        are required, see)``. Every carbon there has zero hydrogens, but C1
         is substituted by something that is NOT fluorine.
 
         Same shape here: the chain is exhausted, but not "in the same way".
@@ -338,7 +338,7 @@ class TestUniformity:
 
     def test_a_non_halogen_breaking_the_uniformity_is_also_caught(self):
         """Predicate level, because the marshalling must include EVERY prefix and not
-        only halogens -- the reason ``:29619`` is detectable at all."""
+        only halogens -- the reason is detectable at all."""
         stub = _acid_stub()
         frags = _fragments("prop", "oic acid", (), "pentafluoro", (2, 2, 3, 3, 3))
         assert _l5_prefix_locants_omitted(stub, frags) is True
@@ -364,7 +364,7 @@ class TestOtherCitedLocantsRestoreEverything:
             "1,1,2,2,3,3,3-heptafluoropropan-1-ol"
 
     def test_propan_2_one_is_one_of_the_four_hardcoded_keepers(self, namer):
-        """``:3005``: "As an exception the locant is not omitted from propan-2-one,
+        """:3005: "As an exception the locant is not omitted from propan-2-one,
         butan-2-one, prop-2-enoic acid and prop-2-ynoic acid although unambiguous
         without a locant." That cited ``2`` is in the same scope."""
         assert namer.name("FC(F)(F)C(=O)C(F)(F)F") == \
@@ -380,16 +380,16 @@ class TestOtherCitedLocantsRestoreEverything:
 
     def test_an_unsaturation_locant_in_the_parent_keeps(self, namer):
         """A parent whose name cites an unsaturation locant keeps every substitution locant
-        , ``:2869``): ``prop-2-enoic acid`` with fluorine on it is not completely
+        : ``prop-2-enoic acid`` with fluorine on it is not completely
         substituted by one kind of prefix, so the locants stay."""
         assert namer.name("FC(F)=C(F)C(=O)O") == "2,3,3-trifluoroprop-2-enoic acid"
 
     def test_the_two_carbon_chain_cites_no_unsaturation_locant_so_it_forces_none(self, namer):
         """RECORDED BOUNDARY, moved by the two-carbon chain rule. Ethene's own name cites no locant
-         (d), ``:2921``), so nothing in the parent forces the substitution locants, and
-         (``:3007``, "All locants are omitted... completely substituted... in the same
+        , so nothing in the parent forces the substitution locants, and
+        ("All locants are omitted ... completely substituted ... in the same
         way") applies as it does to ``dichloroethyne``: ``tetrafluoroethene``. A partly substituted
-        chain keeps them, ``1,1-dichloroethene`` (1,2- is an isomer, ``:2953``)."""
+        chain keeps them``1,1-dichloroethene`` (1,2- is an isomer)."""
         assert namer.name("FC(F)=C(F)F") == "tetrafluoroethene"
         assert namer.name("ClC(Cl)=C") == "1,1-dichloroethene"
 
@@ -417,26 +417,26 @@ class TestOtherCitedLocantsRestoreEverything:
 # --------------------------------------------------------------------------- #
 class TestAmbientScopes:
     def test_an_isotopic_label_keeps_every_locant_end_to_end(self, namer):
-        """★ **** (``:44180``): "In preferred IUPAC names, locants are
+        """★: "In preferred IUPAC names, locants are
         omitted if no locants are necessary in unmodified names. However, if isotopic
         modification requires a locant to specify its position, then all locants must
         be specified and none are omitted."
 
         The two propanoic-acid carbons C2/C3 are inequivalent, so the ``(2-13C)``
         position must be stated -- and then every locant in the scope must be.
-        (The count subscript is omitted per, FIX-A: a carbon position
+        (The count subscript is omitted per FIX-A: a carbon position
         holds one carbon.)
         """
         assert namer.name("FC(F)(F)[13C](F)(F)C(=O)O") == \
             "2,2,3,3,3-pentafluoro(2-13C)propanoic acid"
 
     def test_the_WEAKER_declaration_is_the_one_that_fires(self):
-        """★ MEASURED, and it is why ``locants_are_forced`` alone is insufficient.
+        """★ MEASURED, and it is why ``locants_are_forced()`` alone is insufficient.
 
         ``rules/isotopes.py`` strips the labels before naming and enters
         ``forced_locant_scope`` only CONDITIONALLY, so at the live site the labelled
-        acid above presents with ``locants_are_forced == False`` and every
-        ``GetIsotope`` reading 0 -- BOTH structural signals negative. Only the
+        acid above presents with ``locants_are_forced() == False`` and every
+        ``GetIsotope()`` reading 0 -- BOTH structural signals negative. Only the
         unconditional ``isotopic_naming_scope`` denies. Asserted here directly so a
         future refactor that drops the weaker consult fails.
         """
@@ -457,7 +457,7 @@ class TestAmbientScopes:
         # Task 5a's isotope witness, substituent scope -- must stay fixed.
         ("FC(F)(F)[13C](F)(F)C1CCCCC1",
          "[1,1,2,2,2-pentafluoro(1-13C)ethyl]cyclohexane"),
-        # (``:44202``) ``(2H6)benzene (PIN)``: when every candidate
+        # ``(2H6)benzene (PIN)``: when every candidate
         # position is ONE orbit no locant is needed, so these keep their omission.
         # The count subscript is omitted per (FIX-A: a carbon position
         # holds one carbon); the locant behaviour under test is unchanged.
@@ -471,12 +471,12 @@ class TestAmbientScopes:
 
 
 # --------------------------------------------------------------------------- #
-# 6b. ★ The scope boundary must BE the molecule (the:29619 regression) #
+# 6b. ★ The scope boundary must BE the molecule (the regression) #
 # --------------------------------------------------------------------------- #
 class TestTheScopeBoundaryMustBeTheWholeMolecule:
     """★ INVARIANT 11 FIRED HERE during implementation, and this is the whole story.
 
-    ```` scopes citation to a unit *"as defined by its appropriate enclosing
+    scopes citation to a unit *"as defined by its appropriate enclosing
     marks"*. For ``F(CF2)7-CO-N(piperidine)`` the decomposition engine cuts the acyl
     bond, CAPS the fragment as the free acid, and asks for a whole-molecule name of
     ``pentadecafluorooctanoic acid`` -- for which the licence genuinely
@@ -485,15 +485,15 @@ class TestTheScopeBoundaryMustBeTheWholeMolecule:
     must be cited: the general-nomenclature form the engine emits today is
     ``N-(2,2,...,8,8,8-pentadecafluorooctanoyl)piperidine`` (0-wrong, OPSIN-RT-valid).
 
-    That form is CORRECT but NON-PIN. The PIN is the substituted-acyl PSEUDOKETONE
-    ``2,2,...,8,8,8-pentadecafluoro-1-(piperidin-1-yl)octan-1-one`` /
-    ; verified OPSIN-RT-MATCH to the input InChIKey
+    That form is CORRECT but NON-PIN.  The PIN is the substituted-acyl PSEUDOKETONE
+    ``2,2,...,8,8,8-pentadecafluoro-1-(piperidin-1-yl)octan-1-one`` (/
+    verified OPSIN-RT-MATCH to the input InChIKey
     ``an InChIKey``). The Blue Book's OWN example for this rule
-    confirms the pseudoketone CONSTRUCTION: ``:29619`` names the sibling molecule
+    confirms the pseudoketone CONSTRUCTION: names the sibling molecule
     ``1-[4-(3,4-dihydroisoquinoline-2(1H)-carbonyl)piperidin-1-yl]-2,2,...,8,8,8-
     pentadecafluorooctan-1-one (PIN, the locants for the fluoro substituents are
-    required, see `` -- a DIFFERENT decorated molecule but
-    likewise an ``octan-1-one`` pseudoketone whose fluoro locants are required. It
+    required, see)`` -- a DIFFERENT decorated molecule but
+    likewise an ``octan-1-one`` pseudoketone whose fluoro locants are required.  It
     is therefore NOT authority for the old ``N-...oylpiperidine`` spelling, which is
     not re-asserted here.
 
@@ -511,7 +511,7 @@ class TestTheScopeBoundaryMustBeTheWholeMolecule:
         "the substituted-acyl pseudoketone -- canary XPASSes when the pseudoketone "
         "build lands"))
     def test_the_blue_books_own_negative_for_this_very_rule(self, namer):
-        # PIN = the substituted-acyl pseudoketone /; verified
+        # PIN = the substituted-acyl pseudoketone (/); verified
         # OPSIN-RT-MATCH to the input an InChIKey.
         assert namer.name(self._29619) == (
             "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-1-(piperidin-1-yl)octan-1-one")
@@ -550,7 +550,7 @@ class TestTheScopeBoundaryMustBeTheWholeMolecule:
 
 
 # --------------------------------------------------------------------------- #
-# 7. Scope preconditions re-established inside the predicate #
+# 7. Scope preconditions re-established inside the predicate                   #
 # --------------------------------------------------------------------------- #
 class TestScopePreconditions:
     def test_a_ring_parent_is_denied_and_the_in_handler_control_holds(self, namer):
@@ -618,7 +618,7 @@ class TestScopePreconditions:
         SURVIVES because it is unreachable: no heteroatom-chain parent reaches this
         handler at all. Recorded as a measurement so that the day one does, the boundary
         is revisited rather than silently crossed -- ``hexafluorodisilane`` WOULD be
-        licensed by, but the hydrogen count would have to be re-derived for a
+        licensed by but the hydrogen count would have to be re-derived for a
         chain whose atoms are not all tetravalent.
 
         ⚠ The end-to-end half asserts ``is_refusal_sentinel``, NOT a sentinel STRING:
@@ -629,7 +629,7 @@ class TestScopePreconditions:
         from orthonym.errors import is_refusal_sentinel
         for smiles in ("F[Si](F)(F)[Si](F)(F)F", "FN(F)N(F)F", "F[P](F)[P](F)F"):
             assert is_refusal_sentinel(namer.name(smiles)), smiles
-        #...and the predicate itself refuses a silicon chain, so the narrowing is
+        # ...and the predicate itself refuses a silicon chain, so the narrowing is
         # asserted directly rather than resting on the molecule being unnameable.
         mol = Chem.MolFromSmiles("F[Si](F)(F)[Si](F)(F)F")
         assert [a.GetSymbol() for a in mol.GetAtoms()][1] == "Si"
@@ -664,7 +664,7 @@ class TestScopePreconditions:
 
 
 # --------------------------------------------------------------------------- #
-# 8. Invariant 11 -- what is EMITTED, not merely that a locant vanished #
+# 8. Invariant 11 -- what is EMITTED, not merely that a locant vanished        #
 # --------------------------------------------------------------------------- #
 class TestNothingWorseIsUnmasked:
     def test_the_multiplier_morpheme_survives_the_elision(self, namer):
@@ -682,7 +682,7 @@ class TestNothingWorseIsUnmasked:
 
     def test_no_atom_is_dropped_and_no_morpheme_fabricated(self, namer):
         """The elided names must still account for every fluorine, and must not gain a
-        stray hyphen, parenthesis or ``per-`` contraction (``:3009`` retires it)."""
+        stray hyphen, parenthesis or ``per-`` contraction (retires it)."""
         for smiles, expected in [
             ("OC(=O)C(F)(F)C(F)(F)C(F)(F)F", "heptafluorobutanoic acid"),
             ("FC(F)(F)C(F)(F)F", "hexafluoroethane"),
@@ -696,7 +696,7 @@ class TestNothingWorseIsUnmasked:
     def test_the_two_renderers_agree_on_the_licensed_rows(self, namer):
         """★ The licence is applied by rebuilding the prefix FRAGMENTS, not by a
         print-time flag, so the legacy assembler and the name-tree serializer (which
-        is the production composition site for this handler -- ``general_acyclic`` is
+        is the production composition site for this handler --  ``general_acyclic`` is
         the sole member of ``SERIALIZER_PRODUCTION_CLASSES``) cannot disagree. A flag
         threaded into only one of them makes
         ``composer._serializer_flip_or_name`` silently fall back for exactly the rows
@@ -734,7 +734,7 @@ class TestNothingWorseIsUnmasked:
 
 
 # --------------------------------------------------------------------------- #
-# 9. Tripwires -- every name Phase C has already shipped #
+# 9. Tripwires -- every name Phase C has already shipped                       #
 # --------------------------------------------------------------------------- #
 class TestPhaseCTripwires:
     @pytest.mark.parametrize("smiles,expected", [
@@ -761,7 +761,7 @@ class TestPhaseCTripwires:
         ("Clc1c(Cl)c(Cl)c(Cl)c(Cl)c1Cl", "hexachlorobenzene"),
         ("OC1CCCCC1", "cyclohexanol"),
         ("OC(=O)C1CCCCC1", "cyclohexanecarboxylic acid"),
-        ("[O-]C(=O)CN", "aminoacetate"),  # E-AA 2026-10-31::50943;:54247
+        ("[O-]C(=O)CN", "aminoacetate"),  # E-AA 2026-10-31:
         ("CCO", "ethanol"),
         # Blue Book worked examples that were ALREADY correct
         ("C1CCC2CCCCC2C1", "decahydronaphthalene"),

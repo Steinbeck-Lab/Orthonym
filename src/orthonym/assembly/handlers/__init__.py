@@ -30,7 +30,7 @@ and intentionally not exported per internal notes + a phase mirror
 
 Anti-pattern hygiene:
 - -14 banned: silent ImportError fallback in handlers package
-  (no ``try: from orthonym.assembly.handlers import...; except: pass``).
+  (no ``try: from orthonym.assembly.handlers import ...; except: pass``).
 - -06 banned: invent-as-you-go handler_id outside HANDLER_POLICIES
   (only ion_dispatch + simple_molecule + general_acyclic are a phase
   additions per internal notes-192).
@@ -130,5 +130,5 @@ __all__ = [
     "name_imine",  # Wave2 T2a
     "name_ring_ester",  # 03-04
     "name_organometallic",  # 02-04 (a phase)
-    #... (26 total at Plan-02 end after ester-family deferrals; 39 at Plan-03 end)
+    # ... (26 total at Plan-02 end after ester-family deferrals; 39 at Plan-03 end)
 ]

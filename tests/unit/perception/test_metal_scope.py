@@ -31,7 +31,7 @@ HYDRIDE = ".[H-]"
 
 GROUP_1 = ("Li", "Na", "K", "Rb", "Cs", "Fr")
 GROUP_2 = ("Be", "Mg", "Ca", "Sr", "Ba", "Ra")
-#: Groups 13-16 elements that the engine treats as metalloids names them substitutively)
+#: Groups 13-16 elements that the engine treats as metalloids (names them substitutively)
 METALLOIDS = ("B", "Al", "Ga", "In", "Tl", "Si", "Ge", "Sn", "Pb", "As", "Sb", "Bi", "Te", "Po")
 #: the metals admitted to every mechanism since 2026-10-30 (lanes B1 and B2)
 BONDED_METALS = bonded_metal_symbols()
@@ -266,7 +266,7 @@ def test_the_metals_of_the_two_bonded_lanes_have_every_mechanism_of_zinc():
     from orthonym.data.metal_scope import GROUP_13_HYDRIDE_METALS, PARENT_HYDRIDE_IONS
     for symbol in BONDED_METALS:
         valences = {**BONDED_METAL_VALENCES, **MORE_BONDED_METAL_VALENCES}[symbol]
-        # the Group 13 metals take the cations of their preselected hydrides too, the Blue Book)
+        # the Group 13 metals take the cations of their preselected hydrides too (the Blue Book)
         extra = {PARENT_HYDRIDE_IONS} if symbol in GROUP_13_HYDRIDE_METALS else set()
         assert METAL_SCOPE[symbol] == MetalScope(ALL_MECHANISMS | extra, frozenset(valences)), symbol
         assert is_named_metal(symbol) is True, symbol
@@ -276,7 +276,7 @@ def test_the_metals_of_the_two_bonded_lanes_have_every_mechanism_of_zinc():
 
 def test_tin_and_lead_are_admitted_to_the_parent_hydride_cation_the_connection_and_the_atom_beside_ions():
     """Tin and lead are named on their parent hydrides, 'stannane' and 'plumbane': the cation 'stannylium'
-     Cationic centers in parent hydrides, the Blue Book), the bonded drawing of an organotin cation
+    (Cationic centers in parent hydrides, the Blue Book), the bonded drawing of an organotin cation
     beside its anion (``CONNECT_ANION``), the neutral atom beside ions (``ZERO_VALENT``) and, since lane LONE
     (2026-11-01), the atom and the ion alone ('tin', '(119Sn)tin': ``ELEMENT``); never ``DISCONNECT``,
     ``BONDED_NAMES`` or any other coordination mechanism."""
@@ -287,8 +287,8 @@ def test_tin_and_lead_are_admitted_to_the_parent_hydride_cation_the_connection_a
         assert is_named_metal(symbol) is True and metal_scope.is_complete_metal(symbol) is False
         assert has_mechanism(symbol, DISCONNECT) is False and has_mechanism(symbol, BONDED_NAMES) is False
         assert has_mechanism(symbol, ION_SALTS) is False and has_mechanism(symbol, ELEMENT) is True     # lane LONE
-    # and the Group 13 metals, named on their preselected hydrides, the Blue Book), and bismuth (the ions
-    # and radicals of bismuthane, to; ChEBI lane 2026-11-19), admitted to that and the element name alone
+    # and the Group 13 metals, named on their preselected hydrides (the Blue Book), and bismuth (the ions
+    # and radicals of bismuthane, to ChEBI lane 2026-11-19), admitted to that and the element name alone
     assert METAL_SCOPE["Bi"] == MetalScope(frozenset({PARENT_HYDRIDE_IONS, ELEMENT}), frozenset({3}))
     assert not any(has_mechanism(s, PARENT_HYDRIDE_IONS)
                    for s in set(METAL_SCOPE) - {"Sn", "Pb", "Al", "Ga", "In", "Tl", "Bi"})

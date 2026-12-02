@@ -2,21 +2,21 @@
 
 (a) Identical branches of a phosphoryl-oxy prefix are multiplied, not repeated and
     enclosed. "General methodology" (the Blue Book), point (a): "Simple
-    components are... unsubstituted prefixes, such as ethyl or tert-butyl... All of these
-    are multiplied by the multiplicative prefixes di..." (:7031); 'dimethoxyphosphoryl' is
-    the preferred prefix (:55874); '3-[(dimethoxyphosphoryl)sulfanyl]propanoic acid (PIN)'
-     "Compound and complex substituent groups",:36327/:36335).
-    (:7272): "the first cited substituent never has enclosing marks unless it includes a
+    components are ... unsubstituted prefixes, such as ethyl or tert-butyl ... All of these
+    are multiplied by the multiplicative prefixes di ..."; 'dimethoxyphosphoryl' is
+    the preferred prefix; '3-[(dimethoxyphosphoryl)sulfanyl]propanoic acid (PIN)'
+    ("Compound and complex substituent groups").
+    : "the first cited substituent never has enclosing marks unless it includes a
     locant. The second and further substituents are each enclosed with parentheses even
     for simple substituents."
 (b) An oxoacid with a substitutable hydrogen on its central atom is a functional parent:
-     (:35453), Note (:35457) "treat the acid as a suffix (like sulfonic acid)
+    , Note "treat the acid as a suffix (like sulfonic acid)
     leading to names such as benzenephosphonic acid. This suggestion has been rejected";
-    'ethylphosphonic acid (PIN) (not ethanephosphonic acid)' (:35461). Label rows here;
+    'ethylphosphonic acid (PIN) (not ethanephosphonic acid)'. Label rows here;
     the producer rows are in ``test_leads_l4_30_oxoacid_prefix.py``.
 (c) Simple prefixes on a ring are cited in alphanumerical order of their Roman letters:
-     "ALPHANUMERICAL ORDER" (:3436), "Nonitalic Roman letters are considered first"
-    (:3442); (:3495); '1-(butan-2-yl)-3-tert-butylbenzene (PIN)' (:3507).
+    "ALPHANUMERICAL ORDER", "Nonitalic Roman letters are considered first"
+    ;; '1-(butan-2-yl)-3-tert-butylbenzene (PIN)'.
 """
 import pytest
 from rdkit import Chem
@@ -48,7 +48,7 @@ PREFIX_ROWS = [
     ("c1ccccc1OP(=O)(OC)O", "[hydroxy(methoxy)phosphoryl]oxy"),
     ("c1ccccc1OP(=O)(OCC)O", "[ethoxy(hydroxy)phosphoryl]oxy"),
     # a locant-bearing first branch is enclosed and a 'hydroxy' after it stays bare: the Blue
-    # Book's own lipid spelling '(2-aminoethoxy)hydroxyphosphoryl' (:55180)
+    # Book's own lipid spelling '(2-aminoethoxy)hydroxyphosphoryl'
     ("c1ccccc1OP(=O)(OCCCl)O", "[(2-chloroethoxy)hydroxyphosphoryl]oxy"),
     ("c1ccccc1OP(=O)(O)O", "phosphonooxy"),
 ]
@@ -77,9 +77,9 @@ def test_phosphate_prefix_names(smiles, pin):
 # The prefix form keeps its text (OPSIN reads it back) but names the junior class when the
 # ester, class 9, outranks the group the name is built on: "SENIORITY ORDER FOR CLASSES"
 # (the Blue Book), Table 4.1: "9 Esters (functional class names are given to noncyclic
-# esters; lactones and other cyclic esters are named as heterocycles; see 16 below)" (:18182);
-# "11 Amides" (:18184), "16 Ketones... pseudoketones" (:18189), "17 Hydroxy compounds"
-# (:18190), "19 Amines" (:18192). The PIN of the coumarin diethyl phosphate is the ester
+# esters; lactones and other cyclic esters are named as heterocycles; see 16 below)";
+# "11 Amides", "16 Ketones ... pseudoketones", "17 Hydroxy compounds"
+#, "19 Amines". The PIN of the coumarin diethyl phosphate is the ester
 # '3-chloro-4-methyl-2-oxo-2H-1-benzopyran-7-yl diethyl phosphate'. The label rule is the
 # prefix test of ``pin_vocabulary.non_pin_vocabulary`` (a phosphoryl-oxy prefix under a head
 # junior to the esters); a PIN tier that cannot build the ester declines the row.
@@ -135,9 +135,9 @@ NON_PIN_PHOSPHORYLOXY = [name for _, name in PREFIX_UNDER_JUNIOR_HEAD] + [
 ]
 # the same prefix under a head of a class senior to the esters, or an ester head, is the PIN
 # spelling: 'phosphonic acid is senior', "Compound and complex substituent groups"
-# (the Blue Book): '(phosphonooxy)acetic acid (PIN)' (:36333), '3-[(dimethoxyphosphoryl)
-# sulfanyl]propanoic acid (PIN)' (:36335); 'methyl [(dimethoxyphosphoryl)oxy]
-# phosphonate (PIN)' (:36989); the Blue Book's lipid spelling (:55180).
+# (the Blue Book): '(phosphonooxy)acetic acid (PIN)', '3-[(dimethoxyphosphoryl)
+# sulfanyl]propanoic acid (PIN)'; 'methyl [(dimethoxyphosphoryl)oxy]
+# phosphonate (PIN)'; the Blue Book's lipid spelling.
 PIN_PHOSPHORYLOXY = [
     "methyl 4-[(dimethoxyphosphoryl)oxy]benzoate",
     "4-[(dimethoxyphosphoryl)oxy]benzoic acid",

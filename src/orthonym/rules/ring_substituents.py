@@ -1,6 +1,6 @@
 """Ring-as-substituent naming according to IUPAC 2013 (Blue Book).
 
-Implements IUPAC: Standard substituent names for rings when they
+Implements IUPAC Standard substituent names for rings when they
 become substituents on a chain parent structure.
 
 Examples:
@@ -19,7 +19,7 @@ from .hydro_azine_attachment import hydro_azine_bonded_at_nitrogen
 from .ring_cluster import is_one_ring_cluster
 from .ring_ketone_forms import decorated_ketone_fused_name, ketone_core_numbering
 
-# IUPAC: Standard substituent names for rings
+# IUPAC Standard substituent names for rings
 # Maps ring system name to substituent prefix name
 RING_SUBSTITUENT_NAMES: Dict[str, str] = {
     # Carbocyclic aromatic
@@ -169,7 +169,7 @@ def identify_ring_system(mol, ring_atoms: Tuple[int, ...]) -> Optional[str]:
             elif heteroatoms == ['N']:
                 return 'pyridine'
             elif heteroatoms == ['P']:
-                # /: the 6-membered mancude ring with one P is
+                # / the 6-membered mancude ring with one P is
                 # the retained name 'phosphinine' (OPSIN parses phosphinin-Y-yl).
                 # Without this the substituent path fell to the systematic
                 # replacement name '1-phosphacyclohexa-1,3,5-trien-Y-yl'.
@@ -200,9 +200,9 @@ def identify_ring_system(mol, ring_atoms: Tuple[int, ...]) -> Optional[str]:
                 return 'pyrimidine'  # fallback
             elif heteroatoms == ['N', 'N', 'N']:
                 # Distinguish triazine isomers by counting adjacent N-N bonds:
-                # 0 adjacent pairs -> 1,3,5-triazine (sym-triazine)
-                # 1 adjacent pair -> 1,2,4-triazine (as-triazine PIN)
-                # 2 adjacent pairs -> 1,2,3-triazine (v-triazine)
+                #   0 adjacent pairs -> 1,3,5-triazine (sym-triazine)
+                #   1 adjacent pair  -> 1,2,4-triazine (as-triazine PIN)
+                #   2 adjacent pairs -> 1,2,3-triazine (v-triazine)
                 n_indices = [idx for idx in ring_atoms
                              if mol.GetAtomWithIdx(idx).GetSymbol() == 'N']
                 adj_count = sum(
@@ -311,12 +311,12 @@ def identify_ring_system(mol, ring_atoms: Tuple[int, ...]) -> Optional[str]:
     return None
 
 
-# IUPAC /: PIN substituent stems for monocyclic
+# IUPAC / PIN substituent stems for monocyclic
 # heteroarenes (ring name with the trailing 'e' removed). Only these rings are
-# claimed by pin_heteroaryl_substituent_name; anything else guards to None.
+# claimed by pin_heteroaryl_substituent_name(); anything else guards to None.
 _PIN_HETEROARYL_STEMS: Dict[str, str] = {
     'pyridine': 'pyridin',
-    #: retained mancude 6-ring with one P. Substituent = phosphinin-Y-yl.
+    # retained mancude 6-ring with one P. Substituent = phosphinin-Y-yl.
     'phosphinine': 'phosphinin',
     'pyrimidine': 'pyrimidin',
     'pyrazine': 'pyrazin',
@@ -346,14 +346,14 @@ _PIN_HETEROARYL_STEMS: Dict[str, str] = {
     'oxolane': 'oxolan',
     'thiane': 'thian',
     'thiolane': 'thiolan',
-    #: triazine PIN stems
+    # triazine PIN stems
     '1,2,4-triazine': '1,2,4-triazin',
     '1,2,3-triazine': '1,2,3-triazin',
     '1,3,5-triazine': '1,3,5-triazin',
 }
 
 # Element seniority for assigning low locants to heteroatoms (IUPAC Table 28:
-# F > Cl > Br > I > O > S > Se > Te > N > P >...). Lower value = senior.
+# F > Cl > Br > I > O > S > Se > Te > N > P > ...). Lower value = senior.
 #
 # Phase E1 / DD4: DERIVED from the single source of truth
 # ``locants.ELEMENT_NUMBERING_SENIORITY`` (the full order) instead of
@@ -400,7 +400,7 @@ def pin_heteroaryl_substituent_name(
 ) -> Optional[str]:
     """PIN substituent name for a monocyclic heteroaromatic ring substituent.
 
-    Computes free-valence-aware numbering per IUPAC 2013 and: when a
+    Computes free-valence-aware numbering per IUPAC 2013 and when a
     ring is detached as a substituent it is renumbered so low locants go, in
     order of decreasing priority, to (1) the heteroatoms as a set, (2) the
     heteroatoms in element-seniority order, (3) the indicated hydrogen, and
@@ -416,7 +416,7 @@ def pin_heteroaryl_substituent_name(
     locant-less form, guaranteeing zero regression) whenever the PIN locant is
     not provably correct —
       * the ring is not one of the supported monocyclic heteroarenes;
-      * it is a pyrazole (which identify_ring_system reports as 'imidazole');
+      * it is a pyrazole (which identify_ring_system() reports as 'imidazole');
       * the ring carries any substituent other than the single attachment;
       * the ring is not a simple aromatic monocycle;
       * ``attachment_atom`` is not a ring atom.
@@ -474,7 +474,7 @@ def pin_heteroaryl_substituent_name(
                  if mol.GetAtomWithIdx(i).GetSymbol() != 'C']
 
     # --- imidazole vs pyrazole (R-bug fix) -----------------------------------
-    # identify_ring_system reports BOTH 5-membered N,N arenes as 'imidazole'.
+    # identify_ring_system() reports BOTH 5-membered N,N arenes as 'imidazole'.
     # Genuine imidazole has its two ring N's NON-adjacent (1,3); pyrazole has
     # them adjacent (1,2). Retarget the adjacent-N case to the retained pyrazole
     # stem so a bare pyrazolyl names correctly instead of emitting an
@@ -566,8 +566,8 @@ _DECO_MULT: Dict[int, str] = multiplier_table(6, one='')
 # with type 'suffix'; a ring that is itself a SUBSTITUENT cites every decoration as
 # a prefix, so '3-carbaldehydephenyl' is '3-formylphenyl':
 # (the Blue Book) "The prefix 'formyl' is used in preferred IUPAC names";
-# 'HCO- formyl (preferred prefix)',:30444); 'carboxy',
-#:29908).
+# 'HCO- formyl (preferred prefix)'; 'carboxy' (
+#).
 _SUFFIX_DECORATION_PREFIX = {
     'carboxylic acid': 'carboxy',
     'carbaldehyde': 'formyl',
@@ -593,17 +593,17 @@ def _decorated_biphenylyl_substituent_name(
     ``4'-(2,5-dimethylheptyl)[1,1'-biphenyl]-4-yl``, not the phenyl-on-phenyl
     ``4-[4-(2,5-dimethylheptyl)phenyl]phenyl``.
 
-     (the Blue Book) names two identical rings joined by a single
+    (the Blue Book) names two identical rings joined by a single
     bond as a ring assembly, the PIN form; its substituent prefix keeps the
-    assembly: '(4'-cyano[1,1'-biphenyl]-4-yl)oxy... (PIN)' (:7455). The bare
+    assembly: '(4'-cyano[1,1'-biphenyl]-4-yl)oxy ... (PIN)'. The bare
     '[1,1'-biphenyl]-4-yl' comes from ``name_ring_assembly_prefix``; a decorated
     one fell to ``_decorated_heteroaryl_substituent_name``, which names ONE ring
     and cites the other as a 'phenyl' decoration (TRIAGE g5 C14, shipped at
     pin_verified).
 
-    Numbering connection locants 1,1'; then the free valence, (c);
+    Numbering (connection locants 1,1'; then the free valence,
     then the decoration locants as one set, an unprimed locant lower than the
-    same primed one; then (g) alphanumerical order): the ring bearing the
+    same primed one; then alphanumerical order): the ring bearing the
     free valence is unprimed, its connection atom is 1; the other ring is primed,
     its connection atom is 1'. Deny by default: exactly two benzene rings in the
     fragment, joined by one bond, every other heavy atom inside a decoration that
@@ -742,7 +742,7 @@ def _decorated_biphenylyl_substituent_name(
     for nm, ras in groups.items():
         ras = sorted(ras, key=lambda r: ((pos_a[r], 0) if r in ring_a else (pos_b[r], 1)))
         locs = ",".join(_text(r) for r in ras)
-        parts.append((_cited(nm), f"{locs}-{_mult(len(ras), nm)}{_enc(nm)}"))   # R before S::22603
+        parts.append((_cited(nm), f"{locs}-{_mult(len(ras), nm)}{_enc(nm)}"))   # R before S:
     parts.sort(key=lambda p: p[0])
     body = "-".join(p[1] for p in parts)
     return f"{body}[1,1'-biphenyl]-{pos_a[attachment_atom]}-yl"
@@ -764,13 +764,13 @@ def _decorated_heteroaryl_substituent_name(
 
     ``carbocyclic_stem``: the word that closes the name of a benzene ring in place of
     'phenyl' ('phenoxy', 'anilino': the retained prefixes of and
-    with full substitution, the Blue Book,:26139), composed here with the
+    with full substitution, the Blue Book), composed here with the
     decorations it carries. It applies to the benzene ring only; when it does, the writer
     says so in ``facts_out['carbocyclic_stem']``, and a ring of another kind keeps its own
     stem and leaves ``facts_out`` empty.
 
     Extends the ``pin_heteroaryl_substituent_name`` free-valence numbering cascade
-    : heteroatoms as a set → element seniority → indicated H → free
+    (heteroatoms as a set → element seniority → indicated H → free
     valence) with a final lowest-decoration-locant term, then reads the
     decorations off the winning numbering. Decorations are identified with the
     same ``_identify_fused_substituent`` machinery the fused-ring path uses, so a
@@ -796,7 +796,7 @@ def _decorated_heteroaryl_substituent_name(
         # ring system, which this monocycle producer cannot name: read as a
         # monocycle, the other ring's atoms became exocyclic chains, and
         # 4-chloronaphthalen-1-yl was named '2,3-dibutyl-4-chlorophenyl' (a
-        # different molecule). /: a fused ring system is named as a
+        # different molecule). / a fused ring system is named as a
         # whole ('naphthalen-1-yl').
         _ri = mol.GetRingInfo()
         if any(_ri.NumAtomRings(i) != 1 for i in ring_list):
@@ -816,8 +816,8 @@ def _decorated_heteroaryl_substituent_name(
     # through to ring_fragment_declined_by_ring_engine — even though it is among the commonest shapes in
     # drug-like space. Measured on the a phase corpus, every one of these was
     # unnameable at EVERY ring attachment point:
-    # CN(C)c1ccccc1 -> 4-(dimethylamino)phenyl
-    # NS(=O)(=O)c1ccccc1 -> 4-sulfamoylphenyl
+    #     CN(C)c1ccccc1      -> 4-(dimethylamino)phenyl
+    #     NS(=O)(=O)c1ccccc1 -> 4-sulfamoylphenyl
     #
     # "Retained prefixes that are preferred prefixes" (`:16270`) — the
     # free valence of a benzene substituent is position 1 and its locant is NOT
@@ -842,7 +842,7 @@ def _decorated_heteroaryl_substituent_name(
         ring_adj[idx] = nbrs
 
     # Pyrazole vs imidazole (R-bug): identify_ring_system reports BOTH N,N 5-rings
-    # as 'imidazole'; adjacent ring N's = pyrazole (retained stem,.
+    # as 'imidazole'; adjacent ring N's = pyrazole (retained stem).
     if ring_name == 'imidazole':
         n_idx = [i for i in het_atoms if mol.GetAtomWithIdx(i).GetSymbol() == 'N']
         if len(n_idx) == 2 and mol.GetBondBetweenAtoms(n_idx[0], n_idx[1]) is not None:
@@ -960,7 +960,7 @@ def _decorated_heteroaryl_substituent_name(
                       if indicated_h_atom is not None else 0)
             fv_loc = atom_to_pos[attachment_atom]
             deco_locs = tuple(sorted(atom_to_pos[ra] for ra in deco_atoms))
-            # (g): when every earlier criterion ties, the lower locant
+            # when every earlier criterion ties, the lower locant
             # goes to the substituent cited FIRST in alphanumerical order.
             # Without this term the tie was broken by whichever ring-traversal
             # direction happened to be enumerated first, which depends on RDKit
@@ -981,8 +981,8 @@ def _decorated_heteroaryl_substituent_name(
                 best_pos = atom_to_pos
     # Branch review fixes: a six-membered azine with ring ketones / N-H / a
     # saturated free-valence atom takes hydro prefixes and ADDED hydrogen, not an
-    # indicated hydrogen the mancude azine does not have,
-    # the Blue Book;,:24695 'pyridin-1(2H)-yl (preferred prefix)'):
+    # indicated hydrogen the mancude azine does not have (
+    # the Blue Book; 'pyridin-1(2H)-yl (preferred prefix)'):
     # '2-oxopyridin-1(2H)-yl', never '2-oxo-1H-pyridin-1-yl'. Its own numbering
     # (``substituent_enumerator._azine_added_hydrogen_core``) replaces the cascade's.
     _azine_tail = None
@@ -1005,8 +1005,8 @@ def _decorated_heteroaryl_substituent_name(
         groups[nm].append(best_pos[ra])
     # (the Blue Book): "All locants are omitted in compounds or
     # substituent groups in which all substitutable positions are completely
-    # substituted or modified... in the same way" ('1-chloro-2-(pentafluoroethyl)
-    # benzene (PIN)',:3023): every ring atom other than the free-valence atom that
+    # substituted or modified ... in the same way" ('1-chloro-2-(pentafluoroethyl)
+    # benzene (PIN)'): every ring atom other than the free-valence atom that
     # carries a hydrogen in the parent ring (carbon, or a hetero ring atom bearing
     # a decoration or H) holds the same decoration -> 'pentafluorophenyl'.
     _substitutable = {
@@ -1029,31 +1029,31 @@ def _decorated_heteroaryl_substituent_name(
             prefix_parts.append(
                 (_cited(nm), _multiplied_component(len(locs), nm, _enclose_if_compound(nm))))
             continue
-        # Enclosing marks. "Parentheses (round brackets)... are used
-        # to enclose multiplied components that are:... (c) simple substituent
+        # Enclosing marks. "Parentheses (round brackets) ... are used
+        # to enclose multiplied components that are: ... (c) simple substituent
         # prefixes and functionalized parent hydrides beginning with a
-        # multiplicative prefix" (`:7085`), and (a) covers "compound or
+        # multiplicative prefix" (`:7085`), and covers "compound or
         # complex (i.e. substituted) prefixes" with the verbatim example
         # `bis(dimethylamino) (preferred prefix)` (`:7104`). So
         # `4-dimethylaminophenyl` — which can read as di(methylamino) — must be
         # `4-(dimethylamino)phenyl`. `enclose_if_compound` is the shared
         # primitive for this — it unions needs_brackets with
         # is_complex_substituent (neither is complete alone), escalates
-        # (-> [ -> { for an already-bracketed inner name, leaves simple
+        # ( -> [ -> { for an already-bracketed inner name, leaves simple
         # prefixes bare, and is idempotent. The multiplier and its hyphen come
         # from the shared primitive (``multiplied_component``): 'di-tert-
-        # butyl' (d), the Blue Book, 'di-*tert*-butyl':6964),
-        # 'bis' for a substituted prefix (a),:7104). A private
+        # butyl' (the Blue Book, 'di-*tert*-butyl'),
+        # 'bis' for a substituted prefix. A private
         # 'di'/'tri' table wrote '3,5-ditert-butylphenyl' and could never write
         # 'bis'.
         text = (f"{render_locants(locs)}-"
                 f"{_multiplied_component(len(locs), nm, _enclose_if_compound(nm))}")
-        prefix_parts.append((_cited(nm), text))   # R before S::22603,:45465
+        prefix_parts.append((_cited(nm), text))   # R before S:
     prefix_parts.sort(key=lambda x: x[0])
     body = '-'.join(p[1] for p in prefix_parts)
     ih = f"{ih_locant}H-" if indicated_h_atom is not None else ""
     if is_carbocyclic:
-        #: 'phenyl', with the free valence at 1 and its locant elided.
+        # 'phenyl', with the free valence at 1 and its locant elided.
         # The guard is not decorative — if the cascade ever failed to place the
         # free valence at 1 the elided locant would name a DIFFERENT molecule,
         # so fail closed rather than emit an unlocanted prefix.
@@ -1084,7 +1084,7 @@ def _decorated_fused_substituent_name(
 
     The monocyclic sibling ``_decorated_heteroaryl_substituent_name`` declines
     the moment the ring system is fused (a ring atom with != 2 in-ring
-    neighbours, ``:574``). The bare fused substituent (``naphthalen-2-yl``)
+    neighbours). The bare fused substituent (``naphthalen-2-yl``)
     already names, so the only gap was the DECORATED fused case — which fell
     through to a silent atom drop.
 
@@ -1094,7 +1094,7 @@ def _decorated_fused_substituent_name(
     (inconsistent). Instead ``compute_fused_numbering`` gives ONE canonical
     atom->locant map and ``_ring_system_automorphisms`` gives the residual ring
     symmetry; among the symmetry-equivalent numberings we take the one giving
-    the FREE VALENCE the lowest locant free-valence priority),
+    the FREE VALENCE the lowest locant (free-valence priority),
     then the decorations the lowest set, and read every locant off
     that single numbering so they are mutually consistent.
 
@@ -1231,19 +1231,19 @@ def _decorated_fused_substituent_name(
         # The multiplier as on the monocyclic path (``multiplied_component``).
         text = (f"{render_locants(locs)}-"
                 f"{_multiplied_component(len(locs), nm, _enclose_if_compound(nm))}")
-        prefix_parts.append((_cited(nm), text))   # R before S::22603,:45465
+        prefix_parts.append((_cited(nm), text))   # R before S:
     prefix_parts.sort(key=lambda x: x[0])
     body = '-'.join(p[1] for p in prefix_parts)
     # The prefix body ends in a letter (or a closing bracket). A letter-initial
     # stem abuts it with no hyphen ('...methoxynaphthalen...') — the same rule the
     # monocyclic sibling applies via its ``sep`` term. A stem that begins with a
     # locant (indicated hydrogen '1H-indol', hydro prefixes '3,4-dihydro-2H-1-
-    # benzopyran') is separated by a hyphen (a), the Blue Book,
+    # benzopyran') is separated by a hyphen (the Blue Book,
     # hyphens separate locants from words: '3-hydroxy-2,2-dimethyl-3,4-dihydro-2H-1-
     # benzopyran-6-yl', never '...dimethyl3,4-dihydro...'). The free-valence
     # locant then follows with a hyphen.
     # An italic designator of the stem ('s-indacen') is set off by a hyphen too,
-    # (d) (:6960): '3-methyl-s-indacen-1-yl'.
+    #: '3-methyl-s-indacen-1-yl'.
     from ..assembly.naming_utils import begins_with_italic_designator
     sep = '-' if (stem[:1].isdigit() or begins_with_italic_designator(stem)) else ''
     return f"{body}{sep}{stem}-{attach_locant}-yl"
@@ -1258,9 +1258,9 @@ def _build_ene_yne_infix(stem: str, ene: List[int], yne: List[int]) -> Optional[
     """Assemble ``<stem>[a]-<locs>-[mult]en[-<locs>-[mult]yn]`` WITHOUT the
     trailing 'e', so the caller appends ``-<loc>-yl``.
 
-    ``cyclohex`` + ene=[1] -> ``cyclohex-1-en``
-    ``cyclohex`` + ene=[1,3] -> ``cyclohexa-1,3-dien`` (euphonic 'a' before di)
-    Per IUPAC 2013: the parent-hydride stem keeps its 'a' before a
+    ``cyclohex`` + ene=[1]      -> ``cyclohex-1-en``
+    ``cyclohex`` + ene=[1,3]    -> ``cyclohexa-1,3-dien``   (euphonic 'a' before di)
+    Per IUPAC 2013 the parent-hydride stem keeps its 'a' before a
     multiplied unsaturation suffix (hexa-1,3-diene) but elides it before a single
     'ene' (hex-1-ene).
     """
@@ -1280,12 +1280,12 @@ def _build_ene_yne_infix(stem: str, ene: List[int], yne: List[int]) -> Optional[
 def _unsaturated_carbocyclic_substituent(
     mol, ring_atoms: Tuple[int, ...], attachment_atom: int
 ) -> Optional[str]:
-    """ substituent name for a monocyclic, all-carbon, non-aromatic
+    """substituent name for a monocyclic, all-carbon, non-aromatic
     ring carrying >=1 skeletal multiple bond and no other decoration:
     ``cyclohex-1-en-1-yl``, ``cyclohex-2-en-1-yl``, ``cyclohexa-2,4-dien-1-yl``.
 
     The free valence takes locant 1 (lowest for a carbocyclic monocyclic
-    substituent,; the ring is numbered in the direction giving the lowest
+    substituent); the ring is numbered in the direction giving the lowest
     locants to the skeletal multiple bonds. Returns None (fail-closed) for
     anything outside this narrow class — heteroatoms, charge, fused/spiro atoms,
     saturated rings, or any extra exocyclic decoration.
@@ -1393,10 +1393,10 @@ def _extract_ring_submol(mol, ring_atoms, attachment_atom):
 
 
 def _bridged_fused_substituent_name(sub, attach_sub) -> Optional[str]:
-    """A bridged fused ring system as a '-yl' prefix parent, free valence):
+    """A bridged fused ring system as a '-yl' prefix (parent, free valence):
     ``bridged_fused_pin.build_substituent``. Tried before the von Baeyer namer: a ring
     system with a bridged fused name is never named by von Baeyer nomenclature
-    , the Blue Book, "fused ring systems > bridged fused systems >
+    (the Blue Book, "fused ring systems > bridged fused systems >
     non-fused bridged systems"). An internal error of the builder declines and is logged
     (``bridged_fused.builder_declining_on_error``); the caller then tries the next namer."""
     from .bridged_fused import builder_declining_on_error
@@ -1406,7 +1406,7 @@ def _bridged_fused_substituent_name(sub, attach_sub) -> Optional[str]:
 
 def _fused_carbocycle_substituent_name(sub, attach_sub) -> Optional[str]:
     """An ortho- or ortho- and peri-fused ring system, carbocyclic or heterocyclic, with two rings of five or
-    more members as a '-yl' prefix in every hydrogenation state, the Blue Book:
+    more members as a '-yl' prefix in every hydrogenation state (the Blue Book:
     23710; free valence): ``bridged_fused_pin.build_fused_substituent``. Tried after the
     narrow namers of this list, so every name they build stays as it is, and before the
     complete-tier cage namers, which would give such a system a von Baeyer prefix. An internal
@@ -1419,7 +1419,7 @@ def _fused_carbocycle_substituent_name(sub, attach_sub) -> Optional[str]:
 def _series_substituent_name(sub, attach_sub) -> Optional[str]:
     """'-yl' prefix of a member of the open hydrocarbon series of (``octacen-2-yl``,
     ``hexaphenylen-1-yl``, ``tridecahelicen-3-yl``): the series name without its final 'e', the
-    lowest locant the numbering gives the free valence, and '-yl'; the
+    lowest locant the numbering gives the free valence, and '-yl' (the
     ring system must be the whole of ``sub``)."""
     from .hydrocarbon_series import identify_series
     from .polycyclics import series_attachment_locant
@@ -1434,7 +1434,7 @@ def _vonbaeyer_substituent_name(sub, attach_sub) -> Optional[str]:
     """``bicyclo[2.2.1]heptan-2-yl`` etc. for a detached carbocyclic von-Baeyer
     ring system, reusing the bicyclo parent namer with the free valence
     treated as the lowest-locant feature. A ring double bond is
-    cited with the ``-<loc>-en-`` infix: free valence gets the lowest
+    cited with the ``-<loc>-en-`` infix (free valence gets the lowest
     locant first, THEN the unsaturation) -> ``bicyclo[2.2.2]oct-5-en-2-yl``.
     Carbocyclic only; heteroatom von-Baeyer stems are out of this phase's
     scope -> None."""
@@ -1489,7 +1489,7 @@ def _vonbaeyer_substituent_name(sub, attach_sub) -> Optional[str]:
             if infix is None:
                 return None
             # Lane L2 (R2): a von Baeyer ring is a simple component, its brackets
-            # a descriptor (f), the Blue Book)
+            # a descriptor (the Blue Book)
             from ..assembly.prefix_derivation import built
             return built(f'{desc}{infix}-{loc}-yl', substituted=False)  # bicyclo[2.2.2]oct-5-en-2-yl
 
@@ -1529,7 +1529,7 @@ def _spiro_substituent_name(sub, attach_sub) -> Optional[str]:
         parent = desc + stem
         if parent.endswith('e'):
             parent = parent[:-1]
-        # Lane L2 (R2): (f) (the Blue Book) 'oxydi(spiro[4.5]decane)'
+        # Lane L2 (R2): (the Blue Book) 'oxydi(spiro[4.5]decane)'
         from ..assembly.prefix_derivation import built
         return built(f'{parent}-{loc}-yl', substituted=False)
     except Exception:
@@ -1594,11 +1594,11 @@ def _fused_hydro_substituent_name(sub, attach_sub) -> Optional[str]:
         a2l = best[1]
         stem = parent[:-1] if parent.endswith('e') else parent  # naphthalen
         from ..assembly.locant_omission import scope_cites_hydro_locants
-        if is_perhydro and scope_cites_hydro_locants():     #: the labels need the hydro locants
+        if is_perhydro and scope_cites_hydro_locants():     # the labels need the hydro locants
             is_perhydro, prefix = False, ps.get_saturation_prefix(det.get('hydrogen_count', len(sp3)))
         if is_perhydro:
             # Fully-saturated fused carbocycle: cite the COUNT-form prefix
-            # / the explicit-hydrogen convention this project uses
+            # (/ the explicit-hydrogen convention this project uses
             # for the PARENT, e.g. 'decahydronaphthalene'), with NO per-position
             # hydro locants, then the free-valence locant ->
             # 'decahydronaphthalen-2-yl'. Fail-closed if the count is non-standard.
@@ -1616,11 +1616,11 @@ def _fused_hydro_substituent_name(sub, attach_sub) -> Optional[str]:
 #: - lead 1: the von Baeyer parent hydrides whose RETAINED name is the
 #: PIN, keyed by the descriptor string the cage analyzer emits.
 #:
-#: ** "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"**
-#: (``the Blue Book Blue Book``): *"The retained names adamantane and cubane
+#: "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"**
+#: (the Blue Book): *"The retained names adamantane and cubane
 #: are used in general nomenclature and as preferred IUPAC names. The name
 #: quinuclidine is retained for general nomenclature only (see Table 2.6)."*
-#: Table 2.6 (``:9885``) prints *"adamantane (PIN) tricyclo[3.3.1.1^3,7]decane"*
+#: Table 2.6 prints *"adamantane (PIN) tricyclo[3.3.1.1^3,7]decane"*
 #: and *"cubane (PIN) pentacyclo[4.2.0.0^2,5.0^3,8.0^4,7]octane"* — so the
 #: retained name is the PIN and the von Baeyer descriptor is the ALTERNATIVE,
 #: which is the direction this table restores.
@@ -1802,7 +1802,7 @@ def _universal_cage_substituent_name(
                 sub, cage, cage_atoms, attach_sub)
             _loc = _numbering.get(attach_sub, loc)
             return f'{_retained}-{_loc}-yl'
-        from .cage_free_valence import free_valence_first_enes  # (c),: the free valence, then enes
+        from .cage_free_valence import free_valence_first_enes  # the free valence, then enes
         _u = cage.unsaturation or {}
         loc, stem = free_valence_first_enes(sub, cage, cage_atoms, attach_sub, stem, allow_mancude) or (
             _lowest_locant_cage_numbering(sub, cage, cage_atoms, attach_sub, preserve_kekule=bool(
@@ -1815,7 +1815,7 @@ def _universal_cage_substituent_name(
 def _universal_spiro_substituent_name(
     sub, attach_sub, allow_mancude: bool = False
 ) -> Optional[str]:
-    """ (BB +: name ANY spiro ring system as a
+    """ (BB +): name ANY spiro ring system as a
     ``...-<loc>-yl`` substituent by routing the detached ring system through the
     audited ``analyze_spiro_universal`` engine, then citing the free valence's
     spiro locant.
@@ -1823,7 +1823,7 @@ def _universal_spiro_substituent_name(
     Generalizes the narrow ``_spiro_substituent_name`` (carbocyclic monospiro
     only) to HETERO spiro (``2-oxaspiro[4.5]decan-8-yl``), POLYSPIRO
     (``dispiro[...]-yl``) and ring-unsaturated spiro. The free valence gets the
-    lowest locant AFTER the heteroatoms fixes the heteroatom locants
+    lowest locant AFTER the heteroatoms (fixes the heteroatom locants
     first; ``get_spiro_numbering`` orders het < free-valence). Returns None on
     any refusal — fail-closed, never a mis-numbered or coverage-incomplete `-yl`.
     """
@@ -1911,7 +1911,7 @@ def _polycyclic_substituent_name(
 def _pah_core_numbering(mol, ring_atoms, attach, deco_carriers):
     """ helper: full ``{orig_idx: int_locant}`` numbering + bare
     ``...-<fv>-yl`` tail for a retained fused CARBOCYCLIC aromatic core
-    (naphthalene / anthracene / phenanthrene / pyrene...). Reuses the fixed-PAH
+    (naphthalene / anthracene / phenanthrene / pyrene ...). Reuses the fixed-PAH
     numbering machinery (``get_polycyclic_iupac_locants``) which already runs the
     automorphism minimization; the free valence takes the lowest locant (routed
     through the ``pcg`` tier), then the decorations. Returns ``(pos, tail)`` or
@@ -1950,7 +1950,7 @@ def _pah_core_numbering(mol, ring_atoms, attach, deco_carriers):
 def _cage_core_numbering(mol, ring_atoms, attach, deco_carriers=()):
     """ helper: full ``{orig_idx: int_locant}`` numbering + bare
     ``...-<fv>-yl`` tail for a von-Baeyer / bridged CAGE core (adamantane /
-    tricyclo+...). Detaches the ring-only submol (property-tagged so the
+    tricyclo+ ...). Detaches the ring-only submol (property-tagged so the
     submol->orig index map is preserved) and routes it through the SAME
     audited ``analyze_cage_universal`` engine ``_universal_cage_substituent_name``
     uses, then reads BOTH the free-valence locant and every ring-atom locant off
@@ -2025,7 +2025,7 @@ def _cage_core_numbering(mol, ring_atoms, attach, deco_carriers=()):
     _numbering = dict(cage.atom_to_locant)
     # Breadth Job 1 (M01): in the PIN tier's promotion re-run
     # (``promote_at_pin_tier``; no breadth context is set) a von Baeyer core must be
-    # numbered as the PIN is: (c) then (f) (the Blue Book,:3293) --
+    # numbered as the PIN is: then (f) (the Blue Book) --
     # the free valence first, then the substituent prefixes, among the numberings
     # the ring system allows ('1,7,7-trimethylbicyclo[2.2.1]heptan-2-yl', not
     # '4,7,7-trimethylbicyclo[2.2.1]heptan-3-yl'). The automorphism re-map below
@@ -2078,7 +2078,7 @@ def _cage_core_numbering(mol, ring_atoms, attach, deco_carriers=()):
 def _fused_heterocycle_core_numbering(mol, ring_atoms, attach, deco_carriers):
     """ helper: full ``{orig_idx: int_locant}`` numbering + bare
     ``...-<fv>-yl`` tail for a retained fused-HETEROCYCLE core (1H-indole /
-    quinoline / 1H-benzimidazole / 1-benzothiophene / purine...).
+    quinoline / 1H-benzimidazole / 1-benzothiophene / purine ...).
 
     Reuses the FIXED IUPAC numbering catalogued in ``data.fused_heterocycles``
     (the ``iupac_locants`` map — canonical-SMILES atom index -> peripheral
@@ -2116,7 +2116,7 @@ def _fused_heterocycle_core_numbering(mol, ring_atoms, attach, deco_carriers):
         return None
     # ``iupac_locants`` is keyed by the ENTRY reference SMILES' atom indices, so
     # rebuild the reference from the (matched) catalog key and translate onto
-    # THIS ring system by substructure match: minimise the free-valence
+    # THIS ring system by substructure match (minimise the free-valence
     # locant over automorphic matches; asymmetric cores have a single match).
     ref = Chem.MolFromSmiles(frag_smi)
     if ref is None:
@@ -2156,7 +2156,7 @@ def _fused_heterocycle_core_numbering(mol, ring_atoms, attach, deco_carriers):
 def _fused_form_core_numbering(mol, ring_atoms, attach, deco_carriers):
     """Roadmap N5b: ``(pos, tail)`` for a fusable ring core named by its fusion name
     (``rules.fused_forms.fused_system_form``: the catalogue's mancude parent with the
-    hydro prefixes and indicated hydrogen of this structure,
+    hydro prefixes and indicated hydrogen of this structure
     the Blue Book), or ``None``. ``pos`` holds the numbered (not lettered) ring
     locants, as the two catalogue helpers above return it; the free valence and every
     decoration carrier take a numbered locant or the core declines."""
@@ -2192,9 +2192,9 @@ def polycyclic_core_numbering(
     covered candidate rather than fail-closing on numbering uncertainty.
 
     Covered classes: retained fused CARBOCYCLIC aromatics (naphthalene,
-    anthracene, phenanthrene, pyrene...), von-Baeyer CAGES (adamantane /
-    tricyclo+...) and — — retained fused HETEROCYCLES (indole,
-    quinoline, benzimidazole, benzothiophene, purine...) via the
+    anthracene, phenanthrene, pyrene ...), von-Baeyer CAGES (adamantane /
+    tricyclo+ ...) and — — retained fused HETEROCYCLES (indole,
+    quinoline, benzimidazole, benzothiophene, purine ...) via the
     ``data.fused_heterocycles`` catalog numbering. Returns ``None`` (clean
     abstain) for every other polycyclic core class — spiro, partial-hydro fused,
     non-cataloged fusions — which stay deferred (the composer then fails closed,
@@ -2215,7 +2215,7 @@ def polycyclic_core_numbering(
         if res is not None:
             return res
         #: retained fused-HETEROCYCLE core (indole / quinoline /
-        # benzimidazole / benzothiophene / purine...) — tried BEFORE the
+        # benzimidazole / benzothiophene / purine ...) — tried BEFORE the
         # general von-Baeyer cage numberer, which would otherwise name these
         # mancude fused aromatics as (valid but non-preferred) aza-bicyclo
         # polyenes. The retained name is the preferred emission. Gated on
@@ -2227,12 +2227,12 @@ def polycyclic_core_numbering(
         # Roadmap N5b: a fusable system the two catalogue lookups above do not hold
         # as a bare mancude entry (a hydro form, an indicated-hydrogen tautomer, an
         # 'oxo' decoration) by its fusion name on the catalogue numbering, before
-        # the von Baeyer polyene the Blue Book,:24221).
+        # the von Baeyer polyene (the Blue Book).
         res = _fused_form_core_numbering(
             mol, ring_atoms, attachment_atom, deco_carriers)
         if res is not None:
             return res
-        # von-Baeyer / bridged CAGE fallback (adamantane / tricyclo+..., and
+        # von-Baeyer / bridged CAGE fallback (adamantane / tricyclo+ ..., and
         # any non-cataloged mancude fused system as a polyene).
         res = _cage_core_numbering(mol, ring_atoms, attachment_atom, deco_carriers)
         if res is not None:
@@ -2242,7 +2242,7 @@ def polycyclic_core_numbering(
 
 def _phthalimido_substituent_name(mol, frag_set: Set[int],
                                   attach_idx: int) -> Optional[str]:
-    """ (BB 33859/55900): the phthalimido fragment
+    """(the Blue Book): the phthalimido fragment
     O=C1N([*])C(=O)c2ccccc21 -> '1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl'
     (the BB preferred prefix). Matched by SUBGRAPH (attach N carries the
     two flanking carbonyls of a benzo-fused 5-ring imide) with EXACT
@@ -2261,7 +2261,7 @@ def _phthalimido_substituent_name(mol, frag_set: Set[int],
     if patt is None:
         return None
     for match in mol.GetSubstructMatches(patt):
-        # match atoms: O, C, N, [*], C, O, c, c, c, c, c, c (12 atoms)
+        # match atoms: O, C, N, [*], C, O, c, c, c, c, c, c  (12 atoms)
         # the [*] (index 3) is the attachment substituent, OUTSIDE the frag.
         n_in_match = match[2]
         star = match[3]
@@ -2291,7 +2291,7 @@ def name_ring_system_substituent(mol, frag_atoms, attach_idx: int, *args, **kwar
 
 
 def _recorded_as_substituted(mol, frag_atoms, attach_idx: int, name):
-    """``name`` with the record that its writer attached substituent prefixes (c),
+    """``name`` with the record that its writer attached substituent prefixes (
     the Blue Book: "any component which is substituted automatically requires use of the
     multiplicative forms 'bis', 'tris', etc."), for a ring rooted at the free valence that carries
     atoms of its own beyond the ring: the decorated writers do not record it, and a multiplier read
@@ -2328,8 +2328,8 @@ def _name_ring_system_substituent(
     Chooses the producer:
 
     - fragment IS exactly one ring system rooted at a ring atom ->
-      ``get_ring_substituent_name`` (PIN free-valence locant,:
-      naphthalen-2-yl, pyridin-2-yl, 1H-indol-2-yl,...);
+      ``get_ring_substituent_name`` (PIN free-valence locant
+      naphthalen-2-yl, pyridin-2-yl, 1H-indol-2-yl, ...);
     - anything else (ring + chain linker, chain-rooted) -> the universal
       ``substituent_enumerator.name_substituent``.
 
@@ -2367,7 +2367,7 @@ def _name_ring_system_substituent(
             return None
 
     name: Optional[str] = None
-    # (BB 33859/55900, W2E-P1FG Task 15 L2): the exact phthalimido
+    # (the Blue Book, W2E-P1FG Task 15 L2): the exact phthalimido
     # fragment — a benzo-fused 5-ring imide N-attached, with the two ring
     # carbons flanking the N each bearing an exocyclic =O -> the BB preferred
     # prefix '1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl'. Matched by subgraph
@@ -2414,10 +2414,10 @@ def _name_ring_system_substituent(
             # A fragment made only of ring atoms that holds MORE than one ring
             # system, joined by bonds: the ring system bearing the free valence
             # is the substituent stem and every other ring system is a ring-yl
-            # prefix on it, the Blue Book; '4-(pyridin-4-yl)
-            # benzamide (PIN)',:32893, read as a substituent:
+            # prefix on it (the Blue Book; '4-(pyridin-4-yl)
+            # benzamide (PIN)', read as a substituent:
             # '4-(pyridin-3-yl)pyrimidin-2-yl'). Identical rings joined by a
-            # bond are a ring assembly instead,:15560), which
+            # bond are a ring assembly instead, which
             # get_ring_substituent_name above owns, so such a fragment is
             # left to it (``_multi_system_ring_yl``).
             try:
@@ -2474,7 +2474,7 @@ def _name_ring_system_substituent(
         # molecule and appends -yl: '2-methylnaphthalenyl'), so build the
         # carrier+ring form here under tight guards; anything more complex
         # falls through to the universal producer (status quo).
-        # The ring-ylidene form ('(cyclohexylidenemethyl)', is built by the
+        # The ring-ylidene form ('(cyclohexylidenemethyl)') is built by the
         # entry point that also holds the single-bond '(ring-yl)alkyl' producer.
         from .ring_ylidene_carrier import ring_on_chain_substituent_name
         name = ring_on_chain_substituent_name(
@@ -2533,8 +2533,8 @@ def _ring_yl_cites_locant(mol, ring_yl_atoms, attach_atom: int) -> bool:
     """The ring-yl of the fragment ``ring_yl_atoms`` cites a locant: it carries
     decorations, or its ring system has more than one symmetry class of ring atom, so that its free
     valence has a position to name ('pyridin-3-yl', '4-chlorophenyl'). A ring system of
-    one symmetry class of ring atom ('phenyl', 'cyclohexyl') omits it (a), the Blue Book,
-    "when there is no ambiguity"). (:7255) encloses a simple prefix "to
+    one symmetry class of ring atom ('phenyl', 'cyclohexyl') omits it (the Blue Book,
+    "when there is no ambiguity"). encloses a simple prefix "to
     separate locants"; a prefix without one is cited bare."""
     from rdkit import Chem
     ring_yl_atoms = set(ring_yl_atoms)
@@ -2564,33 +2564,33 @@ def _bare_connective_ring_yl(mol, frag_set, ring_yl_atoms, hetero_idx: int,
     divalent heteroatom: -NH-R, -O-R, -S-R.
 
     - N: 'anilino' (and '4-chloroanilino') for a phenyl ring-yl, the preferred
-      prefix, the Blue Book,:26153); '(R)amino' for every
-      other ring-yl, the prefix 'amino' with the name of R prefixed,
-      :26298; 'N-phenylpyridin-3-amine (PIN)',:26245, gives the ring-yl spelling).
+      prefix (the Blue Book); '(R)amino' for every
+      other ring-yl, the prefix 'amino' with the name of R prefixed (
+      ; 'N-phenylpyridin-3-amine (PIN)', gives the ring-yl spelling).
     - O: 'phenoxy' for phenyl, '(R)oxy' otherwise
-      ('2-[(pyridin-3-yl)oxy]pyrazine (PIN)',:27772; '2-chloro-4-[(5-chloro
-      pyridin-2-yl)oxy]pyridine (PIN)',:6267).
+      ('2-[(pyridin-3-yl)oxy]pyrazine (PIN)'; '2-chloro-4-[(5-chloro
+      pyridin-2-yl)oxy]pyridine (PIN)').
     - S: '(R)sulfanyl' ('3-chloro-7-[(4-chloro-3-nitroquinolin-7-yl)sulfanyl]-
-      4-nitroquinoline (PIN)',:22088); 'phenylsulfanyl' for phenyl.
+      4-nitroquinoline (PIN)'); 'phenylsulfanyl' for phenyl.
 
-    The ring-yl R is enclosed when it carries locants,:7255; the
-    nesting order of,:7446, is applied by ``apply_enclosing_marks``).
+    The ring-yl R is enclosed when it carries locants (the
+    nesting order of, is applied by ``apply_enclosing_marks``).
     The returned prefix is not enclosed as a whole: the caller encloses it as a
     compound prefix.
 
     Declines (None) when the substitutive name may not be the PIN because the
     ring-yl carries the principal characteristic group or the molecule may take
-    a multiplicative name (``_ring_branch_may_need_other_parent``,, or,
-    at the PIN tier, a linear phane name (2),
+    a multiplicative name (``_ring_branch_may_need_other_parent``), or,
+    at the PIN tier, a linear phane name (
     ``linear_phane_screen.phane_may_be_pin``); when the N carries anything but
     one hydrogen; and, at every tier, when the fragment holds a stereocentre or
-    a stereogenic double bond,:44643: the descriptor is cited "at the
+    a stereogenic double bond (: the descriptor is cited "at the
     front of the corresponding prefix", '4-{[(3R)-piperidin-3-yl]amino}benzoic
     acid'; the ring-yl handed in here carries none, and the outer emitter would
     write it in front of the whole name with the prefix's locant, '(3R)-4-
     [(piperidin-3-yl)amino]benzoic acid') or when the molecule joins two
-    identical ring systems by a bond (a ring assembly,:15542, which is
-    then the parent,:19461: '5-[(pyrimidin-2-yl)amino][1,1'-
+    identical ring systems by a bond (a ring assembly, which is
+    then the parent, '5-[(pyrimidin-2-yl)amino][1,1'-
     biphenyl]-2-carboxamide', not '2-phenyl-4-[(pyrimidin-2-yl)amino]
     benzamide'; ``ring_assembly_screen``). A declined fragment is left to the
     producers that named it before this connective existed.
@@ -2627,11 +2627,11 @@ def _bare_connective_ring_yl(mol, frag_set, ring_yl_atoms, hetero_idx: int,
         if phane_may_be_pin(mol):
             return None
     # A lone benzene ring bonded to the heteroatom takes the retained prefix of its
-    # connective: 'anilino' for -NH-, the Blue Book: "The prefix name
+    # connective: 'anilino' for -NH- (the Blue Book: "The prefix name
     # 'anilino' is retained as the preferred prefix for C6H5-NH- with full substitution
-    # allowed"; '4-chloroanilino':26153), 'phenoxy' for -O- ('phenoxy (preferred prefix)
-    # (full substitution; see ',:17796; '2-(4-bromo-2-carboxyphenoxy)-5-
-    # fluorobenzoic acid (PIN)',:6287). The ring is read from the atoms; the decorated
+    # allowed"; '4-chloroanilino'), 'phenoxy' for -O- ('phenoxy (preferred prefix)
+    # (full substitution; see)'; '2-(4-bromo-2-carboxyphenoxy)-5-
+    # fluorobenzoic acid (PIN)'). The ring is read from the atoms; the decorated
     # prefix is composed by the ring-yl writer, with the retained word as its stem.
     if sym in ('N', 'O'):
         benzene = _lone_benzene_ring(mol, attach_atom)
@@ -2663,16 +2663,16 @@ def _multi_system_ring_yl(mol, frag_atoms, frag_ring_atoms, attach_idx,
     ring producers at the caller's tier.
 
     Declines (None) when the stem is not a monocycle, when the molecule joins
-    two identical ring systems by a bond (a ring assembly,, the Blue Book:
+    two identical ring systems by a bond (a ring assembly, the Blue Book:
     15542: inside the fragment it is one unit, '[1,1'-biphenyl]-4-yl', which
     ``get_ring_substituent_name`` names; next to the parent ring it is the
-    parent,:19461; ``ring_assembly_screen``), when the fragment holds
+    parent``ring_assembly_screen``), when the fragment holds
     a stereocentre or a stereogenic double bond, or when the producer declines.
     The decorated-ring producer cites no stereodescriptor of a ring-yl prefix it
     builds ('4-(piperidin-3-yl)phenyl'), and the descriptor the outer emitter
     then writes in front of the whole name carries the prefix's locant against
     the parent ('(3S)-2-[4-(piperidin-3-yl)phenyl]-2H-indazole-7-carboxamide');
-     (:44643) cites it "at the front of the corresponding prefix"
+    cites it "at the front of the corresponding prefix"
     ('[(3S)-piperidin-3-yl]').
     """
     from ..perception.rings import get_ring_systems
@@ -2722,7 +2722,7 @@ def _fold_nonring_decorations(mol, frag_set, frag_ring_atoms, attach_idx):
 
     The CARRIER is the connected component of ``frag_set - frag_ring_atoms`` that
     contains the free-valence ``attach_idx``; every OTHER non-ring component hangs
-    off a ring atom and is a RING DECORATION (methoxy ``-O-CH3``, isopropyl,...),
+    off a ring atom and is a RING DECORATION (methoxy ``-O-CH3``, isopropyl, ...),
     which the degree-1-only folder leaves behind so it lands in the carrier and
     breaks the all-carbon carrier-path guard. Fold each such component into
     ``frag_ring_atoms`` so the decorated ring-yl is named as a unit by the
@@ -2778,7 +2778,7 @@ def _compound_ring_on_chain_substituent(
 
     ``pos_out``: an optional caller-owned dict this producer FILLS with the
     carrier chain numbering it actually used to place the ring-yl locant
-    (``{atom index: locant}``, free valence = 1 per. It is the same
+    (``{atom index: locant}``, free valence = 1 per). It is the same
     ``pos`` contract ``_located_acyclic_alkyl_name(..., with_pos=True)``
     returns, and it exists for one reason: a carrier atom can itself be a
     stereocentre (e.g. ``-CH(CH3)-`` bridging a ring to the parent), and
@@ -2794,7 +2794,7 @@ def _compound_ring_on_chain_substituent(
     unlocanted by because the position is unique. An empty/absent map
     reproduces the previous behaviour exactly.
 
-     Composer1 Task 3: when ``allow_mancude`` is True (complete/
+    Composer1 Task 3: when ``allow_mancude`` is True (complete/
     best-effort engine tier only) the carrier may ALSO admit exactly ONE
     simple, neutral, non-aromatic, divalent S/O/N atom bridging the carbon
     carrier directly to the ring (the RING-ON-CHAIN heteroatom-carrier case,
@@ -2804,7 +2804,7 @@ def _compound_ring_on_chain_substituent(
     composer for a fused/decorated ring the narrow producers decline).
     Default False keeps every existing caller byte-identical.
     """
-    # (BB 16304): a substituent ON the ring (e.g. -Cl at para of a
+    # (the Blue Book): a substituent ON the ring (e.g. -Cl at para of a
     # benzyl's phenyl) belongs to the ring-yl name '(4-chlorophenyl)', NOT to
     # the carrier. Fold single non-H heavy atoms that hang off a ring atom (and
     # are NOT part of the ring themselves) INTO frag_ring_atoms BEFORE computing
@@ -2838,13 +2838,13 @@ def _compound_ring_on_chain_substituent(
             ring_substituent_atoms.add(ni)
     frag_ring_atoms = set(frag_ring_atoms) | ring_substituent_atoms
     # sub-lever A / Composer #2: also fold MULTI-ATOM ring decorations
-    # (methoxy, cyano, isopropyl,...) into the ring-yl, so
+    # (methoxy, cyano, isopropyl, ...) into the ring-yl, so
     # '(4-methoxyphenyl)methyl' and the decorated-aryl/-cycloalkyl-on-a-simple-
     # carrier class names via the name_ring_system_substituent recursion below.
     # At every tier: (the Blue Book) names a substituted
     # benzyl group as the ring-yl on its carrier ('carboxy(4-carboxyphenyl)
-    # methylidene (preferred prefix)',:16330), and the PIN
-    # '4-chloro-2-[(3-cyanophenyl)methyl]benzonitrile',:6235)
+    # methylidene (preferred prefix)'), and the PIN
+    # '4-chloro-2-[(3-cyanophenyl)methyl]benzonitrile'
     # carries the cyano on the ring-yl. The fold only decides which atoms
     # form the ring-yl: the ring-yl is still named by the ring producers at
     # the caller's tier (``allow_mancude`` is passed on unchanged), so the PIN
@@ -2863,7 +2863,7 @@ def _compound_ring_on_chain_substituent(
         _widened = set(frag_ring_atoms)
     frag_ring_atoms = _widened
     raw_carrier = frag_set - frag_ring_atoms
-    # w2f p1, BB 16322 'bromo(4-methylphenyl)methyl (preferred
+    # w2f p1 (the Blue Book 'bromo(4-methylphenyl)methyl (preferred
     # prefix)'): an α-HALOGEN on the carrier is a carrier DECORATION cited
     # as a prefix, not a carrier atom (it used to land in `carrier` and
     # fail the all-carbon guard at the return-None below). v1 whitelist:
@@ -3004,7 +3004,7 @@ def _compound_ring_on_chain_substituent(
     )
     if not ring_name:
         return None
-    # Branch review fixes, the Blue Book): a stereocentre that is the
+    # Branch review fixes (the Blue Book): a stereocentre that is the
     # ring-yl's own free-valence atom is cited at the front of the ring-yl prefix,
     # with its locant -- '[(1R)-cyclohex-3-en-1-yl]methyl', not the locant-free
     # '(R)-(cyclohex-3-en-1-yl)methyl' the outer emitter could only give the whole
@@ -3066,7 +3066,7 @@ def _compound_ring_on_chain_substituent(
             is_complex_substituent,
         )
         if connective == 'oxy':
-            #: the retained contraction 'phenoxy', fully substitutable
+            # the retained contraction 'phenoxy', fully substitutable
             # (``rules.ring_yl_forms.phenoxy_form``); every other ring-yl (retained or
             # systematic) uses the general uncontracted '{ring-yl}oxy' form, enclosed
             # as a unit only if the ring-yl itself left un-self-enclosed marks inside
@@ -3076,9 +3076,9 @@ def _compound_ring_on_chain_substituent(
             group = phenoxy_form(ring_name)
             if group is None:
                 # The enclosing mark is chosen by the nesting order
-                # ("Multiple types of enclosing marks", the Blue Book-7446,
-                # '{[({})]}'): a ring-yl that already holds marks ('(2R,
-                #...)-...-6-(hydroxymethyl)oxan-2-yl') is enclosed in square
+                # ("Multiple types of enclosing marks", the Blue Book,
+                # '{[({[( )]})]}'): a ring-yl that already holds marks ('(2R,
+                # ...)-...-6-(hydroxymethyl)oxan-2-yl') is enclosed in square
                 # brackets, '{[(2R,...)-...oxan-2-yl]oxy}methyl', never '{((2R,...'.
                 # A ring-yl without marks still gets parentheses, as before.
                 _inner = (apply_enclosing_marks(ring_name, -1)
@@ -3087,7 +3087,7 @@ def _compound_ring_on_chain_substituent(
                 if ('(' in group or '[' in group) and not _is_fully_enclosed(group):
                     group = apply_enclosing_marks(group, -1)
         else:
-            # /: an '{ring-yl}sulfanyl'/'{ring-yl}amino'
+            # /an '{ring-yl}sulfanyl'/'{ring-yl}amino'
             # compound prefix is ALWAYS enclosed as a unit before
             # concatenating the carbon-carrier stem (mirrors
             # ``_name_ether_substituted_chain``'s S-branch: '(benzylsulfanyl)',
@@ -3099,7 +3099,7 @@ def _compound_ring_on_chain_substituent(
             return None
         if len(carbon_path) == 1:
             # Mononuclear carrier: no locant is cited, so no map is published
-            # (a unique-position descriptor stays unlocanted per.
+            # (a unique-position descriptor stays unlocanted per).
             return f'{group}methyl'
         if pos_out is not None:
             pos_out.update({_a: _i for _i, _a in enumerate(carbon_path, start=1)})
@@ -3113,14 +3113,14 @@ def _compound_ring_on_chain_substituent(
         return None
     loc = ring_attach_positions[0]
     if decorations:
-        # w2f p1 /, BB 7272): cite ALL carrier
+        # w2f p1 (/ the Blue Book): cite ALL carrier
         # substituents (halo prefixes + ring-yl) in ONE alphanumerical
         # sequence by the letters-only key; first-cited bare UNLESS it
         # includes a locant; every further item parenthesized; multiplying
         # prefixes outside parens. OPSIN-verified surfaces (research D):
         # bromo(phenyl)methyl / dichloro(phenyl)methyl /
         # chloro(fluoro)(phenyl)methyl / (4-bromophenyl)(chloro)methyl.
-        # An α-decorated carrier NEVER takes retained 'benzyl':
+        # An α-decorated carrier NEVER takes retained 'benzyl' (
         # any α-substitution kills the retained form in PINs) — the tail
         # below (incl. the benzyl gate) is unreachable from here.
         from collections import Counter
@@ -3159,7 +3159,7 @@ def _compound_ring_on_chain_substituent(
         # cites no locant.
         from ..assembly.prefix_derivation import built
         return built(f"{''.join(_parts)}{alkyl}", substituted=True)
-    #: enclose the ring-yl in marks only when it is itself complex
+    # enclose the ring-yl in marks only when it is itself complex
     # (carries locants/parens, e.g. '(naphthalen-2-yl)methyl'); a simple ring-yl
     # is concatenated bare ('cyclohexylmethyl', 'phenylmethyl' is retained
     # 'benzyl' elsewhere). The old unconditional parens produced the non-PIN
@@ -3173,15 +3173,15 @@ def _compound_ring_on_chain_substituent(
     inner = (apply_enclosing_marks(ring_name, -1)
              if is_complex_substituent(ring_name) else ring_name)
     if len(path) == 1:
-        # (BB 16270): the UNSUBSTITUTED -CH2-C6H5 group is the retained
+        # (the Blue Book): the UNSUBSTITUTED -CH2-C6H5 group is the retained
         # PREFERRED prefix 'benzyl', not 'phenylmethyl'. Gated tightly to the
         # bare phenyl case (ring_name == 'phenyl' means the ring carries no
         # substituent — a substituted phenyl comes back as '4-chlorophenyl' and
-        # correctly stays the systematic (4-chlorophenyl)methyl per.
+        # correctly stays the systematic (4-chlorophenyl)methyl per).
         # The single -CH2- carrier is already guaranteed by len(path)==1 plus
         # the saturated/undecorated carrier guards above.
-        # Lane L2 (R2): 'benzyl' is a retained name, a simple component (a),
-        # the Blue Book); a ring on the carrier makes a compound prefix (:7035)
+        # Lane L2 (R2): 'benzyl' is a retained name, a simple component (
+        # the Blue Book); a ring on the carrier makes a compound prefix
         from ..assembly.prefix_derivation import built, retained_benzyl
         if retained_benzyl(mol, ring_name, path):
             return built('benzyl', substituted=False)
@@ -3196,7 +3196,7 @@ def _compound_ring_on_chain_substituent(
 def _contained_rings(mol, ring_atoms: Tuple[int, ...]):
     """The SSSR rings wholly inside ``ring_atoms``.
 
-    Mirrors the single-ring guard in:func:`identify_ring_system`; factored out
+    Mirrors the single-ring guard in :func:`identify_ring_system`; factored out
     so the Task AA5 heteromonocycle fallback applies the identical test rather
     than a second, drifting copy of it.
     """
@@ -3255,7 +3255,7 @@ def _heteromonocycle_parent_name(mol, ring_atoms: Tuple[int, ...]) -> Optional[s
 def _ring_assembly_substituent_prefix(
     mol, ring_atoms: Tuple[int, ...], attachment_point: Optional[int]
 ) -> Optional[str]:
-    """ substituent prefix for a RING ASSEMBLY fragment, or ``None``.
+    """substituent prefix for a RING ASSEMBLY fragment, or ``None``.
 
     A ring assembly is a set of identical (or single-heteroatom-replacement)
     ring systems joined directly by single bonds — biphenyl, terphenyl,
@@ -3294,8 +3294,8 @@ def _ring_assembly_substituent_prefix(
     from ..assembly.prefix_derivation import built
     try:
         # Lane L2 (R2): a ring assembly is a simple component; its brackets are
-        # ignored for nesting, the Blue Book; '3,5-di([1,1'-biphenyl]-
-        # 3-yl)pyridine (PIN)',:23913)
+        # ignored for nesting (the Blue Book; '3,5-di([1,1'-biphenyl]-
+        # 3-yl)pyridine (PIN)')
         return built(name_ring_assembly_prefix(mol, info, attachment_point),
                      substituted=False)
     except Exception:  # noqa: BLE001 — a builder error is a decline, not a crash
@@ -3355,8 +3355,8 @@ def _heteromonocycle_prefix_decision(mol, ring_atoms, attachment_point):
     prefix, else the book prefix, else ``None`` when the ring is declined, else
     ``_NO_DECISION`` (the caller goes on to its table forms).
 
-     Citation of locants (the Blue Book) with General methodology for
-    naming substituent groups, method (2) (:15814): a heteromonocycle with more than one kind
+    Citation of locants (the Blue Book) with General methodology for
+    naming substituent groups, method (2): a heteromonocycle with more than one kind
     of position cites the locant of its free valence. The locant-free table forms ('aziridinyl',
     'oxetanyl', 'furyl') are not book spellings. A ring that ``monocycle_form`` cannot spell (a
     charged or labelled ring, an element outside the Hantzsch-Widman table) declines, so a later
@@ -3378,7 +3378,7 @@ def naphthalenyl_prefix(mol, aromatic_atoms, attach_idx: int) -> Optional[str]:
     joined through ``attach_idx``, else ``None``. Naphthalene has two kinds of position,
     so its prefix cites the free-valence locant: General methodology for naming
     substituent groups, method (2) (the Blue Book): "...the locant '1' must be
-    cited."; 'naphthalen-2-yl (preferred prefix)' (:2865). For the writers that
+    cited."; 'naphthalen-2-yl (preferred prefix)'. For the writers that
     characterise an aryl group by its aromatic carbon count."""
     atoms = tuple(sorted(aromatic_atoms))
     if len(atoms) != 10 or attach_idx not in atoms:
@@ -3438,7 +3438,7 @@ def get_ring_substituent_name(
     ring_name = identify_ring_system(mol, ring_atoms)
 
     if ring_name is None:
-        #: a RING ASSEMBLY (identical rings joined by single bonds —
+        # a RING ASSEMBLY (identical rings joined by single bonds —
         # biphenyl, terphenyl, bipyridine) takes the primed free-valence
         # substituent form '[1,1'-biphenyl]-4-yl'. Try it BEFORE the retained /
         # polycyclic producers: those decline an assembly and the generic
@@ -3449,7 +3449,7 @@ def get_ring_substituent_name(
         if _asm is not None:
             return _asm
         # Multi-ring system (fused polycyclic): check retained names
-        # identify_ring_system only handles single rings (up to 8 atoms).
+        # identify_ring_system() only handles single rings (up to 8 atoms).
         # For multi-ring systems (naphthalene=10, anthracene=14, etc.),
         # extract the fragment SMILES and look up retained names.
         from rdkit import Chem
@@ -3518,7 +3518,7 @@ def get_ring_substituent_name(
         # to the systematic name -- it depended entirely on the retained table.
         # Withdrawing those bare stems as non-PINs (they are:
         # prints '1,3-thiazolidine (PIN)' at the Blue Book and
-        # '1,2-thiazolidine (PIN)' at:8184) therefore turned ten correct names
+        # '1,2-thiazolidine (PIN)' at) therefore turned ten correct names
         # into abstentions -- '(thiazolidin-4-yl)methanol' became 'unknown'.
         # That is the the contributor guide invariant-9 trap: removing a wrong output
         # unmasked a worse one. The parent path never had this gap because it
@@ -3602,7 +3602,7 @@ def get_ring_substituent_name(
     # names a DIFFERENT molecule (the ring double bond is silently dropped):
     # the retinoate ring 'CC1=C(...)C(C)(C)CCC1=O' was decorated as
     # '(2,2,6-trimethyl-5-oxocyclohexyl)', which only the round trip caught.
-    # "Monocyclic substituent groups" (the Blue Book,:17276
+    # "Monocyclic substituent groups" (the Blue Book
     # 'cyclohex-1-en-1-yl (preferred prefix)'): the 'ene' ending is part of the
     # substituent prefix. The decorated-ring producers
     # (``name_ring_system_substituent``) number the ring with its 'ene' ending;
@@ -3663,8 +3663,8 @@ def get_ring_substituent_name(
                                 return _t6
                         return None
 
-    # IUPAC: a monocyclic heteroaryl substituent takes
-    # free-valence numbering (pyridin-3-yl, 1H-imidazol-5-yl, furan-2-yl,...),
+    # IUPAC a monocyclic heteroaryl substituent takes
+    # free-valence numbering (pyridin-3-yl, 1H-imidazol-5-yl, furan-2-yl, ...),
     # which supersedes both the legacy POSITION_SPECIFIC forms (3-pyridyl) and
     # the locant-less dictionary forms (imidazolyl). Guarded — returns None and
     # falls through to the legacy forms below whenever the locant is not
@@ -3691,7 +3691,7 @@ def get_ring_substituent_name(
     # Generally: remove 'e' and add 'yl' (benzene -> benzyl, but benzene -> phenyl is special)
     if ring_name.endswith('ane'):
         if ring_name.startswith('cyclo'):
-            #: carbocyclic cycloalkanes drop '-ane' entirely:
+            # carbocyclic cycloalkanes drop '-ane' entirely:
             # cyclononane -> cyclononyl, cyclododecane -> cyclododecyl
             # (sizes 3-8 hit RING_SUBSTITUENT_NAMES above; >=9 land here —
             # the old [:-1] kept 'an': 'cyclododecanyl', task 9).
@@ -3745,7 +3745,7 @@ def _get_polycyclic_attachment_locant(
     # `attachment_atom in iupac_locants` lookup compared across index spaces
     # and returned whatever locant collided ('1H-indol-3-yl' for a C2
     # attachment). Translate via substructure match of the reference onto
-    # THIS ring system, minimized over automorphisms lowest
+    # THIS ring system, minimized over automorphisms (lowest
     # free-valence locant).
     frag_smi = Chem.MolFragmentToSmiles(mol, list(ring_atoms), canonical=True)
     try:
@@ -3773,8 +3773,8 @@ def _get_polycyclic_attachment_locant(
     except ImportError:
         pass
 
-    # task 9: carbocyclic polycyclic aromatics (naphthalene, anthracene,...) have
-    # authoritative IUPAC numbering in the PAH machinery.: the free valence takes the
+    # task 9: carbocyclic polycyclic aromatics (naphthalene, anthracene, ...) have
+    # authoritative IUPAC numbering in the PAH machinery. the free valence takes the
     # LOWEST locant the numbering allows over every automorphism of THIS ring system
     # (naphthalen-2-yl, never the symmetry-equivalent -6-yl): ``rules.pah_attachment``.
     if ring_name is not None:
@@ -3853,7 +3853,7 @@ def _get_polycyclic_attachment_locant(
             attach_locant = path.index(attachment_atom) + 1  # 1-indexed
             # Lowest heteroatom locants fix the ring numbering; among numberings
             # TIED on that (a symmetric ring has two equivalent directions), the
-            # free valence takes the LOWEST locant it can free-
+            # free valence takes the LOWEST locant it can (free-
             # valence lowest-locant rule). Previously the first tied direction
             # won, yielding a non-lowest locant for symmetric heteroarenes
             # (1,3,4-oxadiazol-5-yl instead of -2-yl). Because all tied
@@ -4104,8 +4104,8 @@ def _ring_atom_simple_substituents(mol, ring_atom_idx: int,
 
     v1 table (per the.2 flip-population scope — covers the head of the
     distribution): oxo, cyano, carboxy, halogen, hydroxy, methoxy/simple
-    n-alkoxy, amino (-NH2), nitro, unbranched pure alkyl, and (,
-     simple alkyl esters -> alkoxycarbonyl prefix. Deliberately NOT
+    n-alkoxy, amino (-NH2), nitro, unbranched pure alkyl, and (
+    ) simple alkyl esters -> alkoxycarbonyl prefix. Deliberately NOT
     supported (guard out): amides/acyl, aryl/branched-alkyl esters, sulfonyl,
     nested ring substituents, branched alkyl, anything charged or exotic.
     """
@@ -4260,7 +4260,7 @@ def _ring_atom_simple_substituents(mol, ring_atom_idx: int,
             # terminal =O AND a hydroxyl -OH (second O carries an H). The H on the
             # -OH is the ester-exclusion guard: -C(=O)OR esters have 0 H on that O
             # and stay out of scope (alkoxycarbonyl). Mirrors the carboxy branch in
-            # name_ring_system_substituent. the Blue Book:1804 (-COOH),:5154/:3262.
+            # name_ring_system_substituent. the Blue Book:1804 (-COOH),.
             if (len(c_nbrs) == 2 and nbr.GetTotalNumHs() == 0
                     and all(x.GetSymbol() == 'O' for x in c_nbrs)):
                 has_carbonyl_O = any(
@@ -4279,7 +4279,7 @@ def _ring_atom_simple_substituents(mol, ring_atom_idx: int,
                     continue
                 #: an ALKYL-ESTER decoration -C(=O)-O-R
                 # (the second O has NO H and is bonded onward to a carbon) is
-                # expressed as the alkoxycarbonyl prefix (methoxycarbonyl,...).
+                # expressed as the alkoxycarbonyl prefix (methoxycarbonyl, ...).
                 # Reuse the canonical producer; principal_chain=None makes it use
                 # SMARTS-based alkyl-side discrimination and skip the chain-
                 # orientation guard. Fail closed (return None) for aryl/branched/
@@ -4330,7 +4330,7 @@ def _ring_atom_simple_substituents(mol, ring_atom_idx: int,
                 covered.update(_chain_atoms(ni, ring_atom_idx))
                 continue
             # Branched / substituted acyclic-carbon substituent (e.g.
-            # (1S)-1-chloroethyl for: the v1 table deliberately excluded
+            # (1S)-1-chloroethyl for): the v1 table deliberately excluded
             # branched alkyl and has no stereodescriptor support. Name the whole
             # exocyclic branch with the universal acyclic substituent namer (it
             # renders '(1S)-1-chloroethyl'); the assembly brackets it as a
@@ -4347,7 +4347,7 @@ def _ring_atom_simple_substituents(mol, ring_atom_idx: int,
                     continue
             return None
         # pnictogen substituent (-As/-Sb/-Bi bearing organyl/H) -> arsanyl /
-        # stibanyl / bismuthanyl prefix /. Collect the
+        # stibanyl / bismuthanyl prefix (/). Collect the
         # pnictogen subgraph (the As/Sb/Bi + everything hanging off it, NOT
         # re-entering the ring) and reuse the general pnictogen-yl namer. This
         # is what lets a benzene ring bearing -Sb(C6H5)2 name AS a substituent
@@ -4404,7 +4404,7 @@ def decorated_ring_substituent_name(mol, ring_atoms, attachment_atom: int,
     Numbering per (the Blue Book), applied in order:
       1. ring heteroatoms low (set, then element seniority) — criterion (a);
       2. free valence (attachment) low — criterion (c), which OUTRANKS the
-         detachable prefixes (cf. '6-carboxynaphthalen-2-yl',:3262);
+         detachable prefixes (cf. '6-carboxynaphthalen-2-yl');
       3. detachable-prefix locant set low (first point of difference) — (f);
       4. first-cited (alphabetically) prefix low — (g).
 
@@ -4469,8 +4469,8 @@ def decorated_ring_substituent_name(mol, ring_atoms, attachment_atom: int,
         if stem is None:
             # Suite fix j6 (TRIAGE g3 C17b rt75_170): a SATURATED monocycle
             # whose heteroatoms are all chalcogens takes its Hantzsch-Widman
-            # name, the Blue Book: "Hantzsch-Widman names
-            #... are preferred IUPAC names for both the unsaturated and
+            # name (the Blue Book: "Hantzsch-Widman names
+            # ... are preferred IUPAC names for both the unsaturated and
             # saturated compounds"), built below from the chosen numbering
             # ('2,2,5,5-tetramethyl-1,3-dioxolan-4-yl'). identify_ring_system
             # has no name for 1,3-dioxolane, so a decorated one abstained.
@@ -4617,7 +4617,7 @@ def decorated_ring_substituent_name(mol, ring_atoms, attachment_atom: int,
     if prefix_str is None:
         return None
 
-    # W4-S2 / BB 48117): emit the ring substituent's OWN internal
+    # W4-S2 (/ the Blue Book): emit the ring substituent's OWN internal
     # stereodescriptors, keyed to the SAME numbering `order` the name uses. The
     # pseudoasymmetric C-1/C-4 centres of a 1,4-disubstituted cyclohexane (and any
     # ring-member stereocentre) were previously DROPPED entirely: the multi-centre
@@ -4626,8 +4626,8 @@ def decorated_ring_substituent_name(mol, ring_atoms, attachment_atom: int,
     # atom), so the descriptor is correct-by-construction and the locants match the
     # emitted name exactly. Additive: fires ONLY when a ring atom carries a CIP
     # label, so every non-stereo ring is byte-identical to the legacy output. The
-    # lowercase r/s pseudoasymmetric casing is inherited VERBATIM from RDKit (;
-    # — the BB PIN is `bis[(1r,4r)-4-methylcyclohexyl]phosphane` (BB
+    # lowercase r/s pseudoasymmetric casing is inherited VERBATIM from RDKit (
+    #) — the BB PIN is `bis[(1r,4r)-4-methylcyclohexyl]phosphane` (BB
     # 48117), and `collect_stereodescriptors` is CALLED read-only (not modified).
     # OPSIN's generation grammar rejects the r/s cyclohexane layer, but the
     # constitutional form parses, so the stereo carve-out in the validity
@@ -4653,7 +4653,7 @@ def decorated_ring_substituent_name(mol, ring_atoms, attachment_atom: int,
                 return None
             stem = _hw[:-1]
             if stem[:1].isdigit():
-                # (a): a hyphen separates a locant from a preceding word
+                # a hyphen separates a locant from a preceding word
                 stem = '-' + stem
         return f'{_stereo_prefix}{prefix_str}{stem}-{attachment_locant}-yl'
     return f'{_stereo_prefix}{prefix_str}{stem}'
@@ -4673,17 +4673,17 @@ def anilino_preferred_prefix(ring_prefix: Optional[str],
 
     Governing rule, verbatim, under the heading chain ``## AMINES`` /
     ``### Primary amines`` / ``### Retained names`` /
-    ``****`` (the Blue Book):
+    ```` (the Blue Book):
 
         "Aniline, for C6H5-NH2, is the only name for a primary amine retained as a
          preferred IUPAC name for which full substitution is permitted on the ring
-         and the nitrogen atom.... The prefix name 'anilino' is retained as the
+         and the nitrogen atom. ... The prefix name 'anilino' is retained as the
          preferred prefix for C6H5-NH- with full substitution allowed. The name
          'phenylamino' may be used in general nomenclature."
 
     Corroborated by (heading the Blue Book, "The substituent prefix name
     'anilino' is a preferred IUPAC prefix and substitution is allowed"), the
-    retained-prefix tables (the Blue Book / the Blue Book / the Blue Book) and the
+    retained-prefix tables (the Blue Book) and the
     worked explanation (the Blue Book, "'anilino' is chosen as retained prefix preferred
     to 'phenylamino'").
 
@@ -4714,8 +4714,8 @@ def anilino_preferred_prefix(ring_prefix: Optional[str],
     ★ SCOPE. This function only SPELLS a prefix. It must be called only where an
     anilino-family prefix is already the chosen construction; it must never be used
     to promote one over a senior name-selection criterion. Two Blue Book boundary
-    rows pin that limit: the Blue Book — multiplicative nomenclature beats
-    BOTH substitutive forms) and the Blue Book — maximum prefix count declines
+    rows pin that limit: the Blue Book (— multiplicative nomenclature beats
+    BOTH substitutive forms) and the Blue Book (— maximum prefix count declines
     an anilino prefix outright, and marks the anilino-bearing alternative 'not').
 
     Args:
@@ -4746,7 +4746,7 @@ def anilino_preferred_prefix(ring_prefix: Optional[str],
         # A ring name given as a string cannot take the N-substituent into its prefix sequence
         # (``anilino_prefix_from_n_branch`` does, from the graph): decline.
         # So is a substituted benzene on the nitrogen: the more substituted ring is the
-        # aniline, the Blue Book;:22250 '2-bromo-4-chloro-N-(2,4-
+        # aniline (the Blue Book; '2-bromo-4-chloro-N-(2,4-
         # dibromophenyl)aniline (PIN)'), 'N-(4-chlorophenyl)anilino' is never built.
         return None
     if n_substituent:
@@ -4782,7 +4782,7 @@ def anilino_prefix_from_aniline_name(aniline_name: Optional[str],
     does not participate. So whatever order is correct for the aniline parent is
     correct for the anilino prefix, and this function inherits the ordering that
     ``rules/benzene.py``'s aniline joiner already computes (which merges N- and
-    ring-locant prefixes into one alphanumerical sequence per. That is
+    ring-locant prefixes into one alphanumerical sequence per). That is
     what lets this path serve the ring-AND-nitrogen-substituted case that
     ``anilino_preferred_prefix`` declines: here the merge is not invented, it is
     inherited from a producer that already ships the parent form.
@@ -4838,7 +4838,7 @@ def anilino_prefix_from_n_branch(mol, n_idx: int, branch_atoms, *, enclose: bool
             included or not — it is normalised in).
         enclose: as for ``anilino_preferred_prefix``.
         n_substituent: the OTHER substituent on the nitrogen, a prefix name ('methyl'); the
-            branch is then the ring branch alone, the Blue Book).
+            branch is then the ring branch alone (the Blue Book).
 
     Returns:
         The preferred prefix, or ``None`` — fail closed — when the branch is not
@@ -4881,9 +4881,9 @@ def anilino_prefix_from_n_branch(mol, n_idx: int, branch_atoms, *, enclose: bool
         return anilino_preferred_prefix(_PHENYL_STEM, n_substituent, enclose=enclose)
     if n_substituent:
         # A decorated ring AND an N-substituent: both go into ONE alphanumerical sequence,
-        # '4-chloro-N-methylanilino',:26139 "full substitution allowed"; the order
-        # of the aniline parent,. A substituted benzene on the nitrogen stays the aniline
-        # of the other drawing,:21604): the caller keeps its construction.
+        # '4-chloro-N-methylanilino' ("full substitution allowed"; the order
+        # of the aniline parent). A substituted benzene on the nitrogen stays the aniline
+        # of the other drawing: the caller keeps its construction.
         if n_substituent.endswith(_PHENYL_STEM) and n_substituent != _PHENYL_STEM:
             return None
         decorated = decorated_ring_substituent_name(
@@ -4935,7 +4935,7 @@ def ring_atom_fg_prefixes(
             which neighbours are exocyclic).
 
     Returns:
-        Sorted list of prefix strings (```` when the atom carries none).
+        Sorted list of prefix strings (``[]`` when the atom carries none).
         With ``return_atoms=True``, returns ``(prefixes, claimed_atoms)``
         where ``claimed_atoms`` is the set of exocyclic atom indices the
         emitted prefixes account for (Wave2 conservation accounting —
@@ -4973,10 +4973,10 @@ def ring_atom_fg_prefixes(
         # carboxy: the ring atom bears an exocyclic carboxylic-acid
         # carbon — an exocyclic C (single bond) that carries =O (terminal, no H) AND
         # -OH (the second O carries an H). The H on the second O is the ester-exclusion
-        # guard: -C(=O)OR esters have GetTotalNumHs==0 on that O and must stay
+        # guard: -C(=O)OR esters have GetTotalNumHs()==0 on that O and must stay
         # alkoxycarbonyl / out of scope. Lactone/anhydride topologies that slip past
         # here are caught by the None-return of decorated_ring_substituent_name (the
-        # carry-all-or-None safety net). the Blue Book:1804 (-COOH),:5154/:3262 (carboxy).
+        # carry-all-or-None safety net). the Blue Book:1804 (-COOH), (carboxy).
         if (sym == 'C' and bond is not None
                 and bond.GetBondTypeAsDouble() == 1.0):
             c_nbrs = [x for x in nbr.GetNeighbors() if x.GetIdx() != ring_atom_idx]

@@ -2,15 +2,15 @@
 parent (``heterocycles._ring_hydrogen_numbering``, consulted by the heterocycle assembly), at
 both tiers.
 
- (the Blue Book-25044): "the starting point and direction of numbering of a
+(the Blue Book): "the starting point and direction of numbering of a
 compound are chosen so as to give lowest locants to the structural features (if present)
 considered successively in the order given": (b) heteroatoms, (c) indicated hydrogen, (d)
 principal group named as suffix, (e) 'added indicated hydrogen', (f) 'hydro' prefixes, (g)
 detachable prefixes. A parent with no indicated hydrogen takes 'added indicated hydrogen' for
-a ketone,:24689;,:28410 "When no indicated hydrogen is present, the
+a ketone ("When no indicated hydrogen is present, the
 methodology of 'added indicated hydrogen' is applied"), so the suffix locant (d) decides before
 the added hydrogen (e): 'azet-3(2H)-one', not '2H-azet-3-one' (an indicated hydrogen azete does
-not have; Note,:24691) and not 'azet-3(4H)-one'; '1,2-diazet-3(2H)-one', not
+not have; Note) and not 'azet-3(4H)-one'; '1,2-diazet-3(2H)-one', not
 '1H-1,2-diazet-4-one'. The suffix (d) also decides before the hydro prefixes (f).
 Every expected name reads back to the input's full InChIKey with OPSIN 2.9.0."""
 import pytest

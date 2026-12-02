@@ -1,11 +1,11 @@
 """A bridged fused ring system as a substituent prefix (S1 controller decision 4).
 
- (the Blue Book): free-valence locants are "as low as is consistent with any
-established numbering of the parent hydride"; (:17326): "low locants go first to
+(the Blue Book): free-valence locants are "as low as is consistent with any
+established numbering of the parent hydride";: "low locants go first to
 the fixed numbering of the system, then indicated hydrogen, followed by free valence
 suffix, and finally 'hydro' prefixes". The Blue Book prints no bridged fused '-yl' prefix,
 so the bridge locants are fixed first and the free valence takes the place of a suffix in
- (c) (:3256). Both spellings of each pair below read back to the input's full
+. Both spellings of each pair below read back to the input's full
 InChIKey with OPSIN 2.9.0: only these tests hold the spelling."""
 import logging
 

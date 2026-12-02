@@ -40,7 +40,7 @@ class TestPolyfunctionalAcidWithRingSub:
 
     def test_cyclohexyl_acetic_acid(self):
         """2-cyclohexylacetic acid: cycloalkyl-as-sub on chain acid.
-         ring substituent naming fallback.
+        ring substituent naming fallback.
         """
         name = name_compound("OC(=O)CC1CCCCC1")
         assert name is not None

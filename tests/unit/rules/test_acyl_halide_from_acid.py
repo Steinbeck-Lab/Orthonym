@@ -1,8 +1,8 @@
 """Acyl halides on a substituted ring: the acyl name of the acid, then the halide word.
 
- 'Acid halides' (the Blue Book): "Acyl halides are named by citing the name of the corresponding acyl
-group followed by the class name(s) of the halide(s)"; '2-carbonocyanidoyl-5-methylbenzoyl chloride (PIN)' (:31543);
- (:30624): 'carboxylic acid' -> 'carbonyl'. The ring producer named only the bare ring, so a substituted
+'Acid halides' (the Blue Book): "Acyl halides are named by citing the name of the corresponding acyl
+group followed by the class name(s) of the halide(s)"; '2-carbonocyanidoyl-5-methylbenzoyl chloride (PIN)';
+: 'carboxylic acid' -> 'carbonyl'. The ring producer named only the bare ring, so a substituted
 benzoyl chloride fell to '1-[chloro(oxo)methyl]-4-methylbenzene' (rules.acyl_halide_from_acid).
 """
 import pytest
@@ -25,7 +25,7 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
     ("O=C(Cl)c1cccnc1", "pyridine-3-carbonyl chloride"),
     ("O=C(Cl)c1cc2ccccc2o1", "1-benzofuran-2-carbonyl chloride"),
     ("O=C(Cl)c1cc(C(=O)Cl)cc(C(Cl)=O)c1", "benzene-1,3,5-tricarbonyl trichloride"),
-    # method (2) (:31522): 'chlorosulfonyl (preselected prefix)' (:36472) beside a senior group
+    # method (2): 'chlorosulfonyl (preselected prefix)' beside a senior group
     ("O=C(Cl)c1ccc(S(=O)(=O)Cl)cc1", "4-(chlorosulfonyl)benzoyl chloride"),
     ("OC(=O)c1ccc(S(=O)(=O)Cl)cc1", "4-(chlorosulfonyl)benzoic acid"),
     ("OC(=O)c1ccc(S(=O)(=O)F)cc1", "4-(fluorosulfonyl)benzoic acid"),
@@ -34,20 +34,20 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
     # the sulfonyl chloride outranks a sulfonamide: its suffix, never 'chlorosulfonyl' on a sulfonamide parent
     ("O=S(=O)(Cl)c1ccc(S(=O)(=O)Nc2cccc3c(Cl)c[nH]c23)cc1",
      "4-[(3-chloro-1H-indol-7-yl)sulfamoyl]benzene-1-sulfonyl chloride"),
-    # a ring and a chain group: the ring is the parent for the same number of groups, the Blue Book)
+    # a ring and a chain group: the ring is the parent for the same number of groups (the Blue Book)
     ("O=C(Cl)c1ccc(CCC(Cl)=O)cc1", "4-(3-chloro-3-oxopropyl)benzoyl chloride"),
     ("O=C(Cl)CCC1CCC(C(Cl)=O)CC1", "4-(3-chloro-3-oxopropyl)cyclohexane-1-carbonyl chloride"),
     ("O=C(Cl)c1ccc(C(Cl)=O)cc1CC(Cl)=O", "2-(2-chloro-2-oxoethyl)benzene-1,4-dicarbonyl dichloride"),
     ("Cc1cc(C(Cl)=O)ccc1C(Cl)=O", "2-methylbenzene-1,4-dicarbonyl dichloride"),
-    # on a ring nitrogen: a ring suffix too, the Blue Book, 'pyrrolidine-1-carboxylic acid (PIN)')
+    # on a ring nitrogen: a ring suffix too (the Blue Book, 'pyrrolidine-1-carboxylic acid (PIN)')
     ("O=C(Cl)N1CCc2cc(C(=O)Cl)ccc21", "2,3-dihydro-1H-indole-1,5-dicarbonyl dichloride"),
     ("O=C(Cl)n1ccc2cc(C(=O)Cl)ccc21", "1H-indole-1,5-dicarbonyl dichloride"),
     ("O=C(Cl)N1CCc2ccccc2C1C(=O)Cl", "1,2,3,4-tetrahydroisoquinoline-1,2-dicarbonyl dichloride"),
     ("O=C(Cl)N1CCCCC1", "piperidine-1-carbonyl chloride"),
     ("O=C(Cl)N1CCOCC1", "morpholine-4-carbonyl chloride"),
     ("O=C(Cl)N1CCC(C(Cl)=O)CC1", "piperidine-1,4-dicarbonyl dichloride"),
-    # two halogens: the senior halide is the suffix, "-F > -Cl > -Br > -I" class 10, the Blue Book), and the
-    # other is the 'carbono...idoyl' prefix method (1),:31521; '2-carbonochloridoylbenzoic acid (PIN)')
+    # two halogens: the senior halide is the suffix, "-F > -Cl > -Br > -I" (class 10, the Blue Book), and the
+    # other is the 'carbono...idoyl' prefix (method (1); '2-carbonochloridoylbenzoic acid (PIN)')
     ("O=C(Cl)c1ccc(C(=O)Br)cc1", "4-carbonobromidoylbenzoyl chloride"),
     ("O=C(F)c1cccc(C(=O)Cl)c1", "3-carbonochloridoylbenzoyl fluoride"),
     ("O=C(Cl)c1ccccc1C(=O)F", "2-carbonochloridoylbenzoyl fluoride"),

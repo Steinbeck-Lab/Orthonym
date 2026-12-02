@@ -3,7 +3,7 @@
 Covers:
 - Production path (no reference set) -> 0.5
 - Failure modes per RESEARCH (8 modes, all return 0.5)
-- _extract_parent_token regex heuristic (, 9 verified cases)
+- _extract_parent_token regex heuristic (9 verified cases)
 - OPSIN subprocess wrapper (timeout, parse, failure)
 - Match / mismatch / no-decision scoring
 - Thread-local context isolation
@@ -174,7 +174,7 @@ class TestScorer:
 
         From RESEARCH: '4-oxo-4-(prop-2-enoyloxy)but-2-enoic acid'
         yields 2 substructure matches; canonical-rank tiebreak picks one
-        deterministically. Calling score twice must return the SAME value.
+        deterministically. Calling score() twice must return the SAME value.
         """
         set_reference_name("4-oxo-4-(prop-2-enoyloxy)but-2-enoic acid")
         mol = Chem.MolFromSmiles("O=C(C=CC(=O)O)OC(C=C)=O")
@@ -198,7 +198,7 @@ class TestThreadLocalContext:
         assert getattr(_pc_context, 'reference_name', None) is None
 
     def test_thread_local_isolation(self):
-        """Test 12: reference name set in thread A is invisible to thread B ."""
+        """Test 12: reference name set in thread A is invisible to thread B."""
         results = {}
 
         def thread_a():

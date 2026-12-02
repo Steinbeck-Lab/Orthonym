@@ -125,8 +125,8 @@ class TestDerivativeData:
         """get_natural_product_name should return correct names.
 
         : this used camphor as its "known entry". Camphor is now an
-        adjudicated non-PIN the Blue Book makes chalcone the ONLY
-        retained ketone PIN;:28307 is a closed general-nomenclature list
+        adjudicated non-PIN (the Blue Book makes chalcone the ONLY
+        retained ketone PIN; is a closed general-nomenclature list
         that excludes it), so this surface correctly returns None for it -- see
         test_get_natural_product_name_camphor_is_demoted below. Switched to
         porphyrin, which is still served here, so the test keeps testing the lookup
@@ -178,7 +178,7 @@ class TestPatternCompilation:
     """Tests for pre-compiled scaffold RDKit Mol patterns."""
 
     def test_patterns_compiled(self):
-        """get_scaffold_patterns must return a non-empty dict."""
+        """get_scaffold_patterns() must return a non-empty dict."""
         patterns = get_scaffold_patterns()
         assert len(patterns) > 0
 

@@ -1,9 +1,9 @@
 """Hydroperoxides on rings: the '-peroxol' suffix and the 'hydroperoxy' prefix.
 
- Hydroperoxides (the Blue Book): "The prefix 'hydroperoxy' is formed by concatenation to describe the
+Hydroperoxides (the Blue Book): "The prefix 'hydroperoxy' is formed by concatenation to describe the
 group –OOH as a substituent in the presence of a characteristic group having priority for citation as a suffix";
-'2-hydroperoxyethan-1-ol (PIN)' (:28013), '1,2,3,4-tetrahydronaphthalene-1-peroxol (PIN)' (:27948) and 'CH3-CH2-OOH
-ethaneperoxol (PIN)' THE SUFFIX 'PEROXOL', FOR –OOH,:24316). puts the hydroperoxides (class 18) below the hydroxy compounds
+'2-hydroperoxyethan-1-ol (PIN)', '1,2,3,4-tetrahydronaphthalene-1-peroxol (PIN)' and 'CH3-CH2-OOH
+ethaneperoxol (PIN)' (THE SUFFIX 'PEROXOL', FOR –OOH). puts the hydroperoxides (class 18) below the hydroxy compounds
 and their chalcogen analogues (class 17) and above the amines (class 19).
 
 The fragment namer spelled a bare –OOH 'dioxidanyl' (a hydride prefix, no PIN vocabulary), so a ring
@@ -36,8 +36,8 @@ PINS = [
     ("OOCC(=O)O", "hydroperoxyacetic acid"),
     ("OOC1(O)CCc2ccccc2C1", "2-hydroperoxy-1,2,3,4-tetrahydronaphthalen-2-ol"),   # -OH and -OOH on one ring carbon
     ("OOC1(O)CCCc2ccccc21", "1-hydroperoxy-1,2,3,4-tetrahydronaphthalen-1-ol"),
-    # (e): the suffix locant is cited inside a multiplicative name ('3,4'-disulfanediyldi(benzene-1-thiol)',
-    #:27593; '4,4'-oxydi(benzene-1-sulfonic acid) (PIN)',:5827)
+    # the suffix locant is cited inside a multiplicative name ('3,4'-disulfanediyldi(benzene-1-thiol)',
+    #; '4,4'-oxydi(benzene-1-sulfonic acid) (PIN)')
     ("OOc1ccc(cc1)Oc1ccc(OO)cc1", "4,4'-oxydi(benzene-1-peroxol)"),
 ]
 

@@ -1,8 +1,8 @@
 """Fix round of the merged lane/l17 (item 12): the principal group of an acyclic oxoacid ester beside an amide.
 
- SENIORITY ORDER FOR CLASSES, Table 4.1 (:18158): "9 Esters (functional class names are given to noncyclic esters;
+SENIORITY ORDER FOR CLASSES, Table 4.1: "9 Esters (functional class names are given to noncyclic esters;
 lactones and other cyclic esters are named as heterocycles; see 16 below)" ranks above "11 Amides"; class 7 acids rank
-above both, and a partial ester of an oxoacid ('hydrogen' or 'dihydrogen' in its name,,:35916 'methyl dihydrogen
+above both, and a partial ester of an oxoacid ('hydrogen' or 'dihydrogen' in its name, 'methyl dihydrogen
 phosphate (PIN)') is named as that ester. The principal group of the perception did not rank these esters above the amides
 ('N-[2-(sulfooxy)ethyl]tetradecanamide'), and the amido prefix was kept from them by a SMARTS in ``n_acyl_amido``.
 """
@@ -33,8 +33,8 @@ _ESTER_OVER_AMIDE = [
 
 @pytest.mark.parametrize("smiles,name", _ESTER_OVER_AMIDE)
 def test_an_oxoacid_ester_is_the_parent_over_an_amide(smiles, name):
-    """ (:18182,:18184): class 9 esters rank above class 11 amides; (:35916) names the esters of
-    the oxoacids in functional class nomenclature. The amide is cited as the amido prefix,:32991)."""
+    """(): class 9 esters rank above class 11 amides; names the esters of
+    the oxoacids in functional class nomenclature. The amide is cited as the amido prefix."""
     for tier in ("pin", "best-effort"):
         row = tier_row(smiles, tier)
         assert row["name"] == name, row
@@ -80,7 +80,7 @@ def test_an_ester_that_cannot_be_named_in_functional_class_keeps_the_head_group(
     "CC(=O)NCCOP(=O)(O)O", "CC(=O)NCCOS(=O)(=O)[O-]", "CC(=O)NCCOP(=O)([O-])[O-]", "CC(=O)NCCCOS(=O)(=O)[O-]",
 ])
 def test_the_amido_prefix_of_an_oxoacid_ester_anion_is_cited(smiles):
-    """The anion is class 4 of Table 4.1 (:18167), above the amides: '2-acetamidoethyl sulfate (PIN)'."""
+    """The anion is class 4 of Table 4.1, above the amides: '2-acetamidoethyl sulfate (PIN)'."""
     from orthonym.assembly.n_acyl_amido import group_is_principal
     mol = Chem.MolFromSmiles(smiles)
     amide = mol.GetSubstructMatch(Chem.MolFromSmarts("[CX3](=O)[NX3]"))
@@ -91,8 +91,8 @@ def test_the_amido_prefix_of_an_oxoacid_ester_anion_is_cited(smiles):
 
 
 def test_the_cyclic_esters_beside_an_amide_name_the_amide_as_the_parent():
-    """A lactone, a sultone and a cyclic phosphate are heterocycles (Table 4.1, class 9 note,:18182) and class 16
-    pseudoketones,:29314): the amide (class 11) is the parent, the ring a prefix of it."""
+    """A lactone, a sultone and a cyclic phosphate are heterocycles (Table 4.1, class 9 note) and class 16
+    pseudoketones: the amide (class 11) is the parent, the ring a prefix of it."""
     row = tier_row("CC(=O)N(C)CC1CCOC1=O", "pin")
     assert row["name"] == "N-methyl-N-[(2-oxooxolan-3-yl)methyl]acetamide", row
     assert row["tier"] == "pin_verified", row
@@ -105,8 +105,8 @@ def test_the_cyclic_esters_beside_an_amide_name_the_amide_as_the_parent():
 
 
 def test_the_systematic_name_of_a_dipeptide_is_a_pin_of_the_project():
-    """ (:50943) identifies no PIN for the semisystematic names of its chapter (``alanylaspartylglutamic acid``);
-    the systematic substitutive name of a dipeptide is the expected PIN,:54247), so ``in_peptide`` is no rule
+    """() identifies no PIN for the semisystematic names of its chapter (``alanylaspartylglutamic acid``);
+    the systematic substitutive name of a dipeptide is the expected PIN, so ``in_peptide`` is no rule
     of about the PIN tier but a scoping of the chain amido pass (its docstring has the measurement)."""
     from orthonym.assembly.n_acyl_amido import in_peptide
     smiles = "CC(=O)NCC(=O)NCC(=O)O"

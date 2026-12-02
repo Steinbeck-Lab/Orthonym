@@ -1,12 +1,12 @@
-""" — acetaldehyde as a SUBSTITUTABLE retained functional parent.
+"""— acetaldehyde as a SUBSTITUTABLE retained functional parent.
 
-BB: "The following names are preferred IUPAC names, with substitution
+BB "The following names are preferred IUPAC names, with substitution
 allowed for acetaldehyde and benzaldehyde"; "Substitution of aldehydes
-parallels that of... carboxylic acids". Like acetic acid, acetaldehyde has a single
+parallels that of ... carboxylic acids". Like acetic acid, acetaldehyde has a single
 substitutable position (the alpha carbon), so substituent locants are omitted:
 
-    O=CCOc1ccccc1 -> phenoxyacetaldehyde (BB 35076)
-    O=C[C@@H](O)C1CC1 -> (S)-cyclopropyl(hydroxy)acetaldehyde (BB 45259)
+    O=CCOc1ccccc1 -> phenoxyacetaldehyde (the Blue Book)
+    O=C[C@@H](O)C1CC1 -> (S)-cyclopropyl(hydroxy)acetaldehyde (the Blue Book)
 
 The alpha carbon is the sole stereogenic-capable position on the 2-carbon parent, so
 its descriptor is cited BARE ('(S)-', not '(2S)-'). Anything outside the narrow
@@ -20,7 +20,7 @@ from orthonym import Orthonym
 from orthonym.validation.opsin_roundtrip import opsin_parse
 from tests.support.read_back import key_or_none
 
-# The measure's flags — bare Orthonym under-emits and would mislead.
+# The measure's flags — bare Orthonym() under-emits and would mislead.
 _FLAGS = dict(general_fallback=True, general_fallback_unverified=True,
               allow_aromatic_general=True)
 
@@ -32,8 +32,8 @@ def engine():
 
 @pytest.mark.parametrize("smiles,expected", [
     # bb_conformance targets (were RIGHT_MOL_NONPIN "…ethanal", now the retained PIN)
-    ("O=CCOc1ccccc1", "phenoxyacetaldehyde"),                        # def_id 66.6.4, BB 35076
-    ("O=C[C@@H](O)C1CC1", "(S)-cyclopropyl(hydroxy)acetaldehyde"),   # def_id 92.2.1.3, BB 45259
+    ("O=CCOc1ccccc1", "phenoxyacetaldehyde"),                        # def_id 66.6.4, the Blue Book
+    ("O=C[C@@H](O)C1CC1", "(S)-cyclopropyl(hydroxy)acetaldehyde"),   # def_id 92.2.1.3, the Blue Book
 ])
 def test_substituted_acetaldehyde_retained_pin(engine, smiles, expected):
     got = engine.name_tiered(smiles)["name"]

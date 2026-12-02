@@ -1,7 +1,7 @@
 """A disubstituted azanide whose arm has an E/Z double bond is named, the descriptor composed onto the name.
 
 ``charged_router.emit_secondary_amine_azanide`` names the two arms of an N-anion R-[N-]-R' as prefixes and appends
-'azanide', the Blue Book, 'acetylazanide (PIN)'). An arm the strict prefix namer declines
+'azanide' (the Blue Book, 'acetylazanide (PIN)'). An arm the strict prefix namer declines
 (the 1,3-diazapentadienyl of a beta-diketiminate) is named by the universal substituent namer at the wider tiers,
 and neither cites the E/Z of its double bond, so the name read back to the right skeleton with the bond
 undefined and the molecule abstained. The stereo-omission reclaim (``namer._try_compose_input_stereo``) puts the

@@ -20,12 +20,12 @@ shared with the PIN von-Baeyer stack, whose emitted strings are gold-locked, and
 that stack consumes bare ints. The soundness fix belongs where the general tier
 consumes the locants.
 
-The compound locant is a DOUBLE-BOND rule (1))
+The compound locant is a DOUBLE-BOND rule
 ---------------------------------------------------------
-(1) is worded for double bonds only: "A compound locant is used for *a
+is worded for double bonds only: "A compound locant is used for *a
 double bond* if the locants of the atoms at each end of the bond do not differ by
 a value of one. When a compound locant is required, the higher locant is cited in
-parentheses." The same double-bond-only wording appears in (3) and
+parentheses." The same double-bond-only wording appears in and
 . Every ``-yne`` example in the Blue Book carries a PLAIN locant --
 ``bicyclo[14.3.1]icosa-11,13,18-trien-2-yne``,
 ``bicyclo[11.3.1]heptadec-2-en-11-yne`` -- with the parentheses in those very
@@ -64,7 +64,7 @@ from rdkit import Chem
 from ..perception.molcache import bonds_of
 
 #: Whether a non-consecutively-numbered triple bond may be cited with the compound
-#: ``x(y)`` locant. Must stay False: (1) grants the compound locant to
+#: ``x(y)`` locant. Must stay False: grants the compound locant to
 #: DOUBLE bonds only and no compound ``-yne`` locant exists in the Blue Book, so
 #: emitting one would be the first such name in existence. Kept as a named flag
 #: only because it is the single line to change if the NOT-ESTABLISHED lambda-n
@@ -92,7 +92,7 @@ class RingUnsaturation:
 
 
 def _locant(lo: int, hi: int) -> str:
-    """(1): a ring DOUBLE bond whose end locants do not differ by one is
+    """a ring DOUBLE bond whose end locants do not differ by one is
     cited with the compound locant ``lo(hi)`` -- the higher locant in parentheses
     (octalin ``1(6)``); otherwise the lower locant alone."""
     return str(lo) if hi == lo + 1 else f"{lo}({hi})"

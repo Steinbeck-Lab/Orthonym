@@ -1,8 +1,8 @@
-"""Ring sulfoxides with stereo are named as ring heterones (, ChEMBL 37 ring sulfoxides, 2026-11-19).
+"""Ring sulfoxides with stereo are named as ring heterones (ChEMBL 37 ring sulfoxides, 2026-11-19).
 
- (the Blue Book): in a ring, the oxygen atom on a ring sulfur is "expressed substitutively by the suffix
-'-one'... in which the sulfur atoms are designated as lambda4 or lambda6 atoms... This method generates preferred
-IUPAC names"., Table 2.3 (:8196): 'thiomorpholine (S instead of O) (PIN)'. (:44639): the descriptors
+(the Blue Book): in a ring, the oxygen atom on a ring sulfur is "expressed substitutively by the suffix
+'-one' ... in which the sulfur atoms are designated as lambda4 or lambda6 atoms ... This method generates preferred
+IUPAC names". Table 2.3: 'thiomorpholine (S instead of O) (PIN)'.: the descriptors
 of the parent are cited at the front of the name.
 
 ``rules.ring_chalcogen_oxide._name_ring_heterone`` declined every input with stereo, so a chiral ring sulfoxide fell to
@@ -22,7 +22,7 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
     ("C1[S@@](=O)C(C)(CN(C1)Cc1ccncc1)C", "(1R)-2,2-dimethyl-4-[(pyridin-4-yl)methyl]-1λ4-thiomorpholin-1-one"),
     ("O=[S@@]1CCN(C)C[C@@H]1C", "(1R,2S)-2,4-dimethyl-1λ4-thiomorpholin-1-one"),
     ("O=[S@]1CCCC[C@H]1C", "(1S,2R)-2-methyl-1λ4-thian-1-one"),
-    # (j): the numbering that ties on every other rule gives R the lower locant ('(2R,4S)-2,4-difluoropentane')
+    # the numbering that ties on every other rule gives R the lower locant ('(2R,4S)-2,4-difluoropentane')
     ("C[C@@H]1C[C@H](C)CS(=O)(=O)C1", "(3R,5S)-3,5-dimethyl-1λ6-thiane-1,1-dione"),
 ])
 def test_a_ring_sulfoxide_with_stereo_is_a_heterone(smiles, name):

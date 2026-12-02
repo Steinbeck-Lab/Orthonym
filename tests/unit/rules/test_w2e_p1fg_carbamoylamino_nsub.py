@@ -1,5 +1,5 @@
-""" (BB 33338): urea-derived prefixes are systematic;
-table BB 55463: "carbamoylamino* (not ureido) | H2N-CO-NH-".
+"""(the Blue Book): urea-derived prefixes are systematic;
+table the Blue Book: "carbamoylamino* (not ureido) | H2N-CO-NH-".
 Target (DEFERRED doc, OPSIN-RT verified): NC(=O)NCCCNC=O ->
 N-[3-(carbamoylamino)propyl]formamide.
 
@@ -21,11 +21,11 @@ class TestCarbamoylaminoNSub:
             == "N-[3-(carbamoylamino)propyl]formamide"
 
     def test_acid_leg_protect(self):
-        # retained 'acetic acid (PIN)' (the Blue Book), no locant (:3037)
+        # retained 'acetic acid (PIN)' (the Blue Book), no locant
         assert name_compound("NC(=O)NCC(=O)O", style="pin") \
             == "(carbamoylamino)acetic acid"
 
     def test_urea_parent_protect(self):
         # Urea parent still names as a urea (not hijacked by the carbamoylamino
-        # prefix path); monosubstituted urea omits the locant, the Blue Book).
+        # prefix path); monosubstituted urea omits the locant (the Blue Book).
         assert name_compound("CNC(N)=O", style="pin") == "methylurea"

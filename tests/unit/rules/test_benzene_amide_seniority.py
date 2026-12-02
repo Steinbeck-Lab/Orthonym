@@ -1,10 +1,10 @@
 """A carboxamide outranks a sulfonamide as the suffix of a benzene name.
 
- "SENIORITY ORDER FOR CLASSES", Table 4.1 (the Blue Book): class 11 "Amides [in the order of the
-corresponding acids...]" (:18184); (:33559): "within the amide class, amides rank in the same order as the
-corresponding acid"; carboxylic acids rank above sulfonic acids (class 7a,:18172). The benzene producer ranked the
+"SENIORITY ORDER FOR CLASSES", Table 4.1 (the Blue Book): class 11 "Amides [in the order of the
+corresponding acids ...]";: "within the amide class, amides rank in the same order as the
+corresponding acid"; carboxylic acids rank above sulfonic acids (class 7a). The benzene producer ranked the
 sulfonamide above the carboxamide and shipped 'N-methyl-4-(methylcarbamoyl)benzene-1-sulfonamide' at pin_verified.
-Hydrazides (class 12,:18185) stay below every amide.
+Hydrazides (class 12) stay below every amide.
 """
 import pytest
 

@@ -1,7 +1,7 @@
 """A diazonium group that is not the suffix of its parent is the prefix 'diazonio'.
 
- CATIONIC PREFIX NAMES (the Blue Book), example:42318: 'diazyn-1-ium-1-yl
-(preselected prefix) diazonio'. The prefix cites its locant like every prefix,
+CATIONIC PREFIX NAMES (the Blue Book), example: 'diazyn-1-ium-1-yl
+(preselected prefix) diazonio'. The prefix cites its locant like every prefix (
 the Blue Book).
 """
 import pytest
@@ -29,7 +29,7 @@ def test_universal_engine_cites_the_diazonio_prefix_at_its_locant(smiles, name):
 
 @pytest.mark.parametrize("smiles", ["N#[N+]c1ccccc1", "C[N+]#N", "CC(=O)C(C(C)=O)[N+]#N"])
 def test_diazonium_suffix_names_stay(smiles):
-    # (the Blue Book,:41615): 'methanediazonium (PIN)',
+    # (the Blue Book): 'methanediazonium (PIN)',
     # '2,4-dioxopentane-3-diazonium (PIN)'; benzene has one kind of position
     name = name_row(smiles, tier="pin")["name"]
     assert name.endswith("diazonium"), name
@@ -50,6 +50,6 @@ def test_diazonium_is_not_a_diazo_group(smiles):
     ("CC(=O)C(C(C)=O)=[N+]=[N-]", "3-diazopentane-2,4-dione"),
 ])
 def test_diazo_group_stays_the_diazo_prefix(smiles, name):
-    # DIAZO COMPOUNDS (the Blue Book),:25919: "Compounds containing a group =N2
+    # DIAZO COMPOUNDS (the Blue Book),: "Compounds containing a group =N2
     # attached to a single carbon atom are named by adding the prefix 'diazo'"; 'diazomethane (PIN)'
     assert name_row(smiles, tier="pin")["name"] == name

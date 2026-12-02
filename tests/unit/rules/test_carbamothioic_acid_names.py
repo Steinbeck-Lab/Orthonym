@@ -1,10 +1,10 @@
 """The free N-substituted thio acids of carbamic acid (``assembly.carbamothioic_acid_names``).
 
- (the Blue Book): functional replacement is applied to the retained name 'carbamic acid', and the tautomers
-take an italic element locant: 'carbamothioic O-acid (PIN)' (:30774), 'carbamothioic S-acid (PIN)' (:30826); the
-N-substituents are prefixes with no italic N, as in 'dimethylcarbamic acid (PIN)':30762) and
-'diethylcarbamothioic di(propan-2-yl)stibinous thioanhydride (PIN)' (:35996). "Substitution of formic acid is not
-recommended":30756): the rows were '(diethylamino)methane(dithioic acid)' at best-effort and no name at the PIN
+(the Blue Book): functional replacement is applied to the retained name 'carbamic acid', and the tautomers
+take an italic element locant: 'carbamothioic O-acid (PIN)', 'carbamothioic S-acid (PIN)'; the
+N-substituents are prefixes with no italic N, as in 'dimethylcarbamic acid (PIN)' and
+'diethylcarbamothioic di(propan-2-yl)stibinous thioanhydride (PIN)'. "Substitution of formic acid is not
+recommended": the rows were '(diethylamino)methane(dithioic acid)' at best-effort and no name at the PIN
 tier.
 """
 import pytest
@@ -45,7 +45,7 @@ def test_a_ring_nitrogen_is_no_carbamic_acid():
 
 
 @pytest.mark.parametrize("smiles", [
-    "SC(=O)NCCC(=S)S",          # a carbodithioic acid class 7a,:18172) outranks the carbamic one (7b,:18174)
+    "SC(=O)NCCC(=S)S",          # a carbodithioic acid (class 7a) outranks the carbamic one (7b)
     "OS(=O)(=O)CCNC(=S)S",      # beside a sulfonic acid this module ranks nothing
 ])
 def test_beside_another_acid_no_carbamic_parent_is_claimed(smiles):
@@ -55,7 +55,7 @@ def test_beside_another_acid_no_carbamic_parent_is_claimed(smiles):
 
 def test_a_multiplied_substituent_keeps_its_multiplier_outside_the_marks():
     # (the Blue Book) "the multiplicative prefixes are not included in the parentheses";
-    # 'diethylcarbamothioic di(propan-2-yl)stibinous thioanhydride (PIN)' (:35996); was '[di(propan-2-yl)]carbamic acid'
+    # 'diethylcarbamothioic di(propan-2-yl)stibinous thioanhydride (PIN)'; was '[di(propan-2-yl)]carbamic acid'
     for smiles, name in (("CC(C)N(C(C)C)C(=S)S", "di(propan-2-yl)carbamodithioic acid"),
                          ("CC(C)N(C(C)C)C(=O)O", "di(propan-2-yl)carbamic acid")):
         assert (tier_row(smiles, "pin")["name"], tier_row(smiles, "pin")["tier"]) == (name, "pin_verified")

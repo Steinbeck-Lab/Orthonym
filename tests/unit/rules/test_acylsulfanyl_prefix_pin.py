@@ -1,8 +1,8 @@
 """The thioester group -S-CO-R is the preferred prefix 'acylsulfanyl' at the PIN tier.
 
- (the Blue Book): "an ester group is indicated by preferred prefixes [...] such as
-'acylsulfanyl' for the group -S-CO-R".: 'CH3-CH2-CO-OO-S-CO-CH3' is
-'1-[(acetylsulfanyl)peroxy]propan-1-one (PIN)' (:39499), the parent the longer acyl chain.
+(the Blue Book): "an ester group is indicated by preferred prefixes [...] such as
+'acylsulfanyl' for the group -S-CO-R". 'CH3-CH2-CO-OO-S-CO-CH3' is
+'1-[(acetylsulfanyl)peroxy]propan-1-one (PIN)', the parent the longer acyl chain.
 """
 import pytest
 

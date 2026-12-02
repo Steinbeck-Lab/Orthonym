@@ -4,18 +4,18 @@ The composite-locant PIN producer (``rules.composite_assembly``) runs only where
 locants (OPSIN main); OPSIN 2.9.0 reads none, so no independent check exists there and the label half is closed by
 ``_multiplied_assembly``, which records the non-PIN rule for every primed name of three or more
 components. The engine tests below expect the composite PIN where the producer runs and the labelled primed name
-otherwise, the Blue Book). What is built here is the spelling of the primed names at the tiers
+otherwise (the Blue Book). What is built here is the spelling of the primed names at the tiers
 that keep them:
 
-* ``### **** UNBRANCHED RING ASSEMBLIES OF THREE THROUGH SIX IDENTICAL CYCLIC SYSTEMS``
-  (the Blue Book), ``****`` (:15651): "...placing the appropriate numerical Latin-based
-  (see prefix, 'ter', 'quater', 'quinque', etc., before the name of the parent hydride
+* ``### UNBRANCHED RING ASSEMBLIES OF THREE THROUGH SIX IDENTICAL CYCLIC SYSTEMS``
+  (the Blue Book)````: "...placing the appropriate numerical Latin-based
+  prefix, 'ter', 'quater', 'quinque', etc., before the name of the parent hydride
   corresponding to the repeating unit." The book prints no parentheses after 'ter': "1,1':2',1''-
-  tercyclopropane" (:15657), "[1,1':4',1''-tercyclohexane]-1',2-diene (PIN)" (:16849) and
-  "[1,1':4',1''-terbicyclo[2.2.2]octane]-2,2',2''-triene (PIN)" (:16853); the parentheses of
-  (:15564) avoid 'bi' + 'cyclo' = 'bicyclo', which 'ter' + 'cyclo' is not.
-* the middle ring takes the lowest junction locant set in the order of citation::15663 "the locant set
-  1,1':2',1'':3'',1''' is lower than 1,1':3',1'':2'',1'''" (quatercyclobutane),:15667
+  tercyclopropane", "[1,1':4',1''-tercyclohexane]-1',2-diene (PIN)" and
+  "[1,1':4',1''-terbicyclo[2.2.2]octane]-2,2',2''-triene (PIN)"; the parentheses of
+  avoid 'bi' + 'cyclo' = 'bicyclo', which 'ter' + 'cyclo' is not.
+* the middle ring takes the lowest junction locant set in the order of citation: "the locant set
+  1,1':2',1'':3'',1''' is lower than 1,1':3',1'':2'',1'''" (quatercyclobutane)
   "2,2':6',2'':6'',2'''-quaterpyridine", so '2,2':5',2''-terthiophene', not '2,5':2',2''-terthiophene'.
 """
 import pytest
@@ -33,7 +33,7 @@ RDLogger.DisableLog("rdApp.*")
 
 RULE = "P-52.2.7.2"
 
-#: (id, SMILES, the best-effort name before, the primed name now, the composite PIN:,
+#: (id, SMILES, the best-effort name before, the primed name now, the composite PIN:)
 ROWS = [
     ("tercyclopropane", "C1CC1C1CC1C1CC1", "1,1':2',1''-ter(cyclopropane)", "1,1':2',1''-tercyclopropane",
      "1^1,2^1:2^2,3^1-tercyclopropane"),
@@ -104,7 +104,7 @@ def namers():
 def test_best_effort_names_the_assembly_as_the_book_spells_it(namers, _id, smiles, old, new, composite):
     row = namers["best-effort"].name_tiered(smiles)
     if caps.composite_assembly_enabled():
-        # (:24078): composite locants are the preferred numbering, so the name is the PIN, unlabelled
+        #: composite locants are the preferred numbering, so the name is the PIN, unlabelled
         assert (row["name"], row["tier"], row["is_pin"]) == (composite, "pin_verified", True), row
         assert RULE not in [f["rule"] for f in row.get("spelling_failures") or []], row
     else:
@@ -114,7 +114,7 @@ def test_best_effort_names_the_assembly_as_the_book_spells_it(namers, _id, smile
 
 @pytest.mark.parametrize("_id,smiles,old,new,composite", ROWS, ids=IDS)
 def test_the_default_tier_still_declines_a_primed_name_of_three_components(namers, _id, smiles, old, new, composite):
-    # the PIN uses composite locants,:24078): the default tier ships it where OPSIN reads them
+    # the PIN uses composite locants: the default tier ships it where OPSIN reads them
     row = namers["pin"].name_tiered(smiles)
     if caps.composite_assembly_enabled():
         assert (row["name"], row["tier"]) == (composite, "pin_verified"), row

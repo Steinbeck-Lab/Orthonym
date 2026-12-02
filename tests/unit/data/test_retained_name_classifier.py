@@ -9,9 +9,9 @@ Promotion rule: (S1 OR S2) AND S3.
 Provisional mode (Plan 01 before validator runs): (S1 OR S2) only.
 
 Each test cites:
-  - The QMUL P-section URL,,
+  - The QMUL P-section URL
   - The IUPAC rule code
-  - a phase internal notes,, decisions
+  - a phase internal notes, decisions
 
 Source: https://iupac.qmul.ac.uk/BlueBook/P2.html
 Source: 150-internal notes +.
@@ -44,7 +44,7 @@ PIN_LIST_PATH = (
 class TestIsCompleteNameExtension:
     """Signal 1 (_is_complete_name) heuristic-acceptance tests.
 
-    See https://iupac.qmul.ac.uk/BlueBook/P2.html,.
+    See https://iupac.qmul.ac.uk/BlueBook/P2.html.
     Per internal notes: Signal 1 is the original (a phase) heuristic;
     Signals 2/3 augment but never replace it.
     """
@@ -102,7 +102,7 @@ class TestIsCompleteNameExtension:
     def test_is_complete_name_rejects_a_fusion_component(self):
         """OPSIN's fusion component 'cyclopenta[a]phenanthrene' is no retained name: a fusion
         name is formed by the fusion rules, and this one lacks the indicated
-        hydrogen its mancude ring system needs, the Blue Book). Promoted, it
+        hydrogen its mancude ring system needs (the Blue Book). Promoted, it
         labelled the fused builder's '15H-cyclopenta[a]phenanthrene' below the PIN."""
         assert _is_complete_name("cyclopenta[a]phenanthrene") is False
 
@@ -135,7 +135,7 @@ class TestPINAllowList:
 
     @pytest.mark.unit
     def test_pin_allow_contains_furan_pyridine_morpholine(self):
-        """Heterocycle retained PINs Tables 2.2 + 2.3).
+        """Heterocycle retained PINs (Tables 2.2 + 2.3).
 
         See https://iupac.qmul.ac.uk/BlueBook/P2.html.
         a phase internal notes.
@@ -168,7 +168,7 @@ class TestPINDenyOverrides:
         """Even when Signal 1 says True, an explicit DENY rejects.
 
         Mesitylene ends in -ene (Signal 1 True) but PIN is
-        1,3,5-trimethylbenzene per, so the classifier must
+        1,3,5-trimethylbenzene per so the classifier must
         return False.
 
         Cites. See https://iupac.qmul.ac.uk/BlueBook/P2.html.
@@ -319,7 +319,7 @@ class TestJSONAllowListSchema:
             )
         # a phase REVIEW: classifier is name-keyed (the
         # _PIN_ALLOW / _PIN_DENY frozensets are built from
-        # entry["name"].lower), so duplicate names would silently
+        # entry["name"].lower()), so duplicate names would silently
         # collapse into a single classifier slot whose pin flag is
         # whichever entry the iterator visits last. Duplicate SMILES
         # are intentional (e.g., benzene + [6]annulene share
@@ -333,7 +333,7 @@ class TestJSONAllowListSchema:
 
 
 # ============================================================================
-# a phase  — deny / gate-safety tests.
+# a phase — deny / gate-safety tests.
 # Audit: docs/retained_name_conflicts.md § "a phase".
 # ============================================================================
 
@@ -374,21 +374,21 @@ class TestHCGateSafetyA1:
     # same reason biphenyl was. It is a KETONE, and the retained-ketone rule is a
     # closed list that excludes it, so this is a POSITIVE exclusion, not an absence
     # argument. "Retained names" (heading the Blue Book):
-    # * (:28297) — "The name 'chalcone' is the only retained name as a
-    # preferred IUPAC name". Camphor is not chalcone.
-    # * (:28307) — the general-nomenclature retained set is exactly
-    # acetone, 1,4-benzoquinone, naphthoquinone, anthraquinone, ketene,
-    # acetophenone and benzophenone, closing with "Substitutive names,
-    # systematically constructed, are the preferred IUPAC names for ketones".
-    # Camphor is on neither list, so it has no standing at either level.
+    # * — "The name 'chalcone' is the only retained name as a
+    #     preferred IUPAC name". Camphor is not chalcone.
+    # * — the general-nomenclature retained set is exactly
+    #     acetone, 1,4-benzoquinone, naphthoquinone, anthraquinone, ketene,
+    #     acetophenone and benzophenone, closing with "Substitutive names,
+    #     systematically constructed, are the preferred IUPAC names for ketones".
+    #     Camphor is on neither list, so it has no standing at either level.
     # The Blue Book never CONSTRUCTS "camphor" as a name: it occurs twice in the whole
-    # book, at:32500 (a DIFFERENT compound, "camphoric anhydride") and at:52646,
+    # book, at (a DIFFERENT compound, "camphoric anhydride") and at,
     # where it is the familiar label printed beside "(1R,4R)-bornan-2-one".
     # Replaced with 'toluene' so the guard keeps its width — a name the curated list
-    # positively affirms (pin: true,, not merely one it fails to deny.
+    # positively affirms (pin: true), not merely one it fails to deny.
     # The POSITIVE record that camphor is now deliberately denied (and demoted, not
     # deleted) lives in tests/unit/data/test_pin_deny_amino_and_trivial.py
-    #::TestNaturalProductSurfaceIsGated, so removing it here loses no coverage.
+    # ::TestNaturalProductSurfaceIsGated, so removing it here loses no coverage.
     GENUINE = ["benzaldehyde", "butanoic acid", "toluene", "naphthalene", "acetamide"]
 
     @pytest.mark.unit

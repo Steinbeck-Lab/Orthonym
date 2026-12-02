@@ -1,4 +1,4 @@
-"""Tests for _name_r_group phenyl shortcut fix (a phase).
+"""Tests for _name_r_group() phenyl shortcut fix (a phase).
 
 Verifies that functional-class handlers correctly name substituted
 aromatic R-groups instead of returning bare 'phenyl' or wrong 'benzyl'.
@@ -9,13 +9,13 @@ from orthonym.namer import name_compound
 
 @pytest.mark.unit
 class TestSubstitutedRGroupNaming:
-    """Ensure _name_r_group handles substituted phenyl rings."""
+    """Ensure _name_r_group() handles substituted phenyl rings."""
 
     def test_chlorophenyl_isocyanate(self):
         result = name_compound("Clc1ccc(N=C=O)cc1")
-        # ISOCYANATES (the Blue Book),:26001: the PIN is the substitutive
+        # ISOCYANATES (the Blue Book),: the PIN is the substitutive
         # 'isocyanato' prefix on the parent hydride, not the functional-class
-        # 'R isocyanate' (:26009 'isothiocyanatobenzene (PIN) phenyl isothiocyanate').
+        # 'R isocyanate' ('isothiocyanatobenzene (PIN) phenyl isothiocyanate').
         # OPSIN 2.9.0 reads '1-chloro-4-isocyanatobenzene' to the input's full InChIKey
         # (tests/unit/rules/test_leads_l7_43c.py).
         assert result == "1-chloro-4-isocyanatobenzene", result
@@ -36,7 +36,7 @@ class TestSubstitutedRGroupNaming:
 
     def test_unsubstituted_phenyl_isocyanate_unchanged(self):
         result = name_compound("c1ccc(N=C=O)cc1")
-        # (the Blue Book,:26001, example:26009): the PIN is
+        # (the Blue Book, example): the PIN is
         # 'isocyanatobenzene'; 'phenyl isocyanate' is the non-PIN functional-class synonym.
         assert "isocyanatobenzene" == result, f"Expected 'isocyanatobenzene', got '{result}'"
 

@@ -3,25 +3,25 @@ Task FF-FIX (v51) — feed ring suffix atoms into numbering.
 
 A a review cross-family review found BLOCKER-class LOCANT defects that the gate, a
 Sonnet review and every fuzzer missed: they are invisible to round-trip (the
-right molecule, the wrong locant). Two of them share ONE root cause.
+right molecule, the wrong locant).  Two of them share ONE root cause.
 
-ROOT CAUSE: ``principal_group_atoms=`` at numbering time. The ring atoms that
+ROOT CAUSE: ``principal_group_atoms=[]`` at numbering time.  The ring atoms that
 carry the principal characteristic group as a SUFFIX (the pseudoketone
 ``-one``/``-dione`` ring carbons; the ring nitrogen bearing an exocyclic
 sulfur-oxoacid suffix) were never handed to
 ``orient_heterocycle_with_substituents`` as principal-group atoms, so the
-(f) detachable-prefix tie-break decided the numbering and put the
-SUBSTITUTED ring atom at locant 1. The carboxylic-acid path DOES feed the
+detachable-prefix tie-break decided the numbering and put the
+SUBSTITUTED ring atom at locant 1.  The carboxylic-acid path DOES feed the
 suffix nitrogen (its ``principal_group_atoms`` is ``{N}``), which is why
 ``OC(=O)N1CCN(C)CC1`` -> ``4-methylpiperazine-1-carboxylic acid`` is correct.
 The fix feeds the pseudoketone ring carbons and the ring-N sulfur-suffix atom the
-same way, so (c) governs.
+same way, so governs.
 
   * NUMBERING (the Blue Book): "low locants are assigned to them in
-    the following decreasing order of seniority":... (c) "principal
-    characteristic groups and free valences (suffixes)";... (f) "detachable
-    alphabetized prefixes". Criterion (c) — the ``-2,4-dione`` / ``-1-sulfonic
-    acid`` suffix set — outranks (f), the ``methyl`` prefix. For a heterocycle
+    the following decreasing order of seniority": ... (c) "principal
+    characteristic groups and free valences (suffixes)"; ... (f) "detachable
+    alphabetized prefixes".  Criterion (c) — the ``-2,4-dione`` / ``-1-sulfonic
+    acid`` suffix set — outranks (f), the ``methyl`` prefix.  For a heterocycle
     the ring heteroatoms are numbered first (change note (1), the Blue Book), then (c),
     then (f); the heteroatom set ties in both directions here, so the suffix
     decides.
@@ -34,7 +34,7 @@ from orthonym.validation.opsin_roundtrip import opsin_roundtrip_check
 
 
 # — N-substituted cyclic imide / diamide: the -dione suffix takes the
-# lowest locant set ({2,4} < {2,5}) BEFORE the N-substituent (c) > (f)).
+# lowest locant set ({2,4} < {2,5}) BEFORE the N-substituent (> (f)).
 FF1_HYDANTOIN = [
     # The regressed case: the substituted N is flanked by BOTH carbonyls, so it
     # must be locant 3 (was 1-methyl...-2,5-dione).
@@ -83,14 +83,14 @@ V51_WINS = [
 @pytest.mark.unit
 @pytest.mark.parametrize("smiles,expected", FF1_HYDANTOIN)
 def test_ff1_hydantoin_dione_lowest_locant(smiles, expected):
-    """The ring -dione suffix takes the lowest locant set (c) > (f))."""
+    """The ring -dione suffix takes the lowest locant set (> (f))."""
     assert name_compound(smiles) == expected
 
 
 @pytest.mark.unit
 @pytest.mark.parametrize("smiles,expected", FF2_RING_N_SULFUR)
 def test_ff2_ring_n_sulfur_suffix_lowest_locant(smiles, expected):
-    """The ring-N sulfur-oxoacid suffix takes the lowest locant (c))."""
+    """The ring-N sulfur-oxoacid suffix takes the lowest locant."""
     assert name_compound(smiles) == expected
 
 

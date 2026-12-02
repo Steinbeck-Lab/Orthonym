@@ -1,6 +1,6 @@
 """Unit tests for unsaturation infix builder and hydrocarbon name builder.
 
-Tests _build_unsaturation_infix and _build_hydrocarbon_name to ensure:
+Tests _build_unsaturation_infix() and _build_hydrocarbon_name() to ensure:
 1. All branch combinations produce correct IUPAC compliant output
 2. No output ever contains doubled hyphens (--)
 3. Special cases (2C, mono-cycloalkene) handled correctly

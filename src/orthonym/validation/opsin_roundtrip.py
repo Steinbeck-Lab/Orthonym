@@ -1,8 +1,8 @@
 """
 OPSIN round-trip diagnostic tool.
 
-: Provides opsin_parse, opsin_roundtrip_check, and
-opsin_parse_both_versions for validating generated IUPAC names
+: Provides opsin_parse(), opsin_roundtrip_check(), and
+opsin_parse_both_versions() for validating generated IUPAC names
 against the OPSIN parser.
 
 Uses subprocess to invoke the OPSIN CLI JAR. Requires Java runtime
@@ -140,7 +140,7 @@ Locant = Union[int, str, Tuple]
 def _parse_av_token(tok: str) -> Optional[Locant]:
     """Convert one OPSIN ``$_AV`` locant token to the stereo-map format.
 
-    ``'1'`` -> 1; ``"1'"`` -> (1, "'"); ``'7a'`` -> '7a';
+    ``'1'`` -> 1 ; ``"1'"`` -> (1, "'") ; ``'7a'`` -> '7a' ;
     ``"3'a"`` -> (3, "'", 'a'). Returns None for anything unrecognised
     (a compound/bridge locant OPSIN may emit) — the caller drops it, so a
     stereocentre with an unmappable locant loses its descriptor (missing beats
@@ -243,7 +243,7 @@ def opsin_atom_locant_map(
     Parses *name* with ``-o extendedsmi`` to obtain OPSIN's OWN per-atom locants
     (the authoritative numbering the name will be read back with), then maps
     those atoms onto *mol* by constitutional (stereo-insensitive) subgraph
-    isomorphism. Returns ``{mol_atom_idx: locant_token}`` (tokens in the
+    isomorphism.  Returns ``{mol_atom_idx: locant_token}`` (tokens in the
     injector's accepted format) or None when it cannot be built (OPSIN
     unavailable/rejecting, atom-count/parse mismatch, or no isomorphism).
 
@@ -352,7 +352,7 @@ def opsin_roundtrip_check(
     }
 
     # 1. Parse name with OPSIN (in the radical offer, a structure with radical electrons is read with -r:
-    # validation/read_back_policy.py)
+    #    validation/read_back_policy.py)
     from rdkit import Chem
     input_mol = Chem.MolFromSmiles(smiles)
     radical_reading = input_mol is not None and _reads_radicals(input_mol)
@@ -430,8 +430,8 @@ def opsin_parse_both_versions(name: str) -> dict:
 
     Returns:
         Dict with keys:
-            -: str or None -- SMILES from OPSIN 2.8.0
-            -: str or None -- SMILES from OPSIN 2.9.0
+            - str or None -- SMILES from OPSIN 2.8.0
+            - str or None -- SMILES from OPSIN 2.9.0
             - agree: bool -- whether both versions produce the same result
     """
     v28 = opsin_parse(name, jar_version="2.8.0")

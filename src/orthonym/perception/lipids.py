@@ -3,14 +3,14 @@
 `detect_lipid_backbone(mol)` is a PURE, hard-gated structural deriver: it recognizes
 the three lipid backbone families and classifies each backbone position, or returns
 ``None`` on any dirty/unrecognized decoration so the molecule defers to the general
-pipeline (, fail-safe → zero non-lipid regression). It is the acyclic
+pipeline (fail-safe → zero non-lipid regression). It is the acyclic
 generalization of the Phase-176 ``recognize_sugar_skeleton`` ring deriver.
 
 The detector does NOT name anything — it produces a structured ``BackboneMatch`` that
 the Form-B assembler (``rules/lipids.py``) consumes. The only mutation is the
 idempotent CIP-label assignment (the accepted sugar-deriver seam).
 
-Families (Blue Book:
+Families (Blue Book):
   - "glyceride" — propane-1,2,3-triyl core, O's acylated / phospho / free-OH
   - "phospholipid" — glyceride where one primary O is a phosphate diester to a head group
   - "sphingolipid" — long-chain 2-amino-1,3-diol (sphinganine/sphingosine); N-acyl = ceramide
@@ -33,7 +33,7 @@ _CIP_ASSIGNED_PROP = "_orthonym_cip_assigned"
 # Anchor: three contiguous sp3 carbons, each bearing exactly one O — the
 # propane-1,2,3-triyl-O core. (Terminal-internal-terminal CH2-CH-CH2.)
 _GLYCEROL_ANCHOR = Chem.MolFromSmarts("[CH2X4][CHX4][CH2X4]")
-# Sphingoid: HO-CH2(C1)-CH(N)(C2)-CH(O)(C3)-; C1-O may be OH or O-glycosyl.
+# Sphingoid: HO-CH2(C1)-CH(N)(C2)-CH(O)(C3)- ; C1-O may be OH or O-glycosyl.
 _SPHINGOID_ANCHOR = Chem.MolFromSmarts("[OX2][CH2X4][CHX4]([NX3])[CHX4][OX2H1]")
 
 
@@ -107,7 +107,7 @@ def _classify_oxygen_site(mol, c_idx, o_idx):
             if sugar is not None:
                 return ("glycosyl", o_idx, sugar)
             return None  # ring carbon we can't resolve as a clean sugar → defer
-        # plain ether (O-alkyl) or vinyl-ether → defer (ether/plasmalogen,)
+        # plain ether (O-alkyl) or vinyl-ether → defer (ether/plasmalogen)
         return None
 
     return None
@@ -358,7 +358,7 @@ def _detect_sphingoid(mol) -> Optional[BackboneMatch]:
                 break
             prev, cur = cur, nxts[0]
             chain.append(cur)
-        chain_pos = {idx: i + 1 for i, idx in enumerate(chain)}  # C1=1...
+        chain_pos = {idx: i + 1 for i, idx in enumerate(chain)}  # C1=1 ...
         double_bonds = []
         for i in range(len(chain) - 1):
             b = mol.GetBondBetweenAtoms(chain[i], chain[i + 1])
@@ -384,7 +384,7 @@ def _detect_sphingoid(mol) -> Optional[BackboneMatch]:
 # Public entry point
 # --------------------------------------------------------------------------- #
 def detect_lipid_backbone(mol) -> Optional[BackboneMatch]:
-    """Detect a clean lipid backbone, or return None (hard gate / fail-safe,)."""
+    """Detect a clean lipid backbone, or return None (hard gate / fail-safe)."""
     if mol is None:
         return None
     # sphingoid first (its 1,3-diol-2-amino core is more specific than the glycerol triol)

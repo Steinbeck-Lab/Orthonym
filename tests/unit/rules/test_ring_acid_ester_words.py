@@ -7,10 +7,10 @@ continuation, 2026-09-25; the tropisetron chain, TRIAGE row 36 / canary call
 `rules/esters.py::get_acid_fragment_name` fell back to a carbon count for any
 acid its ring naming declined, 'nonanoic' for 1H-indole-3-carboxylic acid and
 'decanoic' for 4-cyclohexylbutanoic acid. The 'oic acid' stem of a carbon
-count is the chain form only, the Blue Book, "... chain are
+count is the chain form only (the Blue Book, "... chain are
 named by replacing the final 'e' of the name of the corresponding hydrocarbon
 by the suffix 'oic acid'"); a ring acid takes 'carboxylic acid' on its ring
-,:29876). The function now returns '' ("cannot name") and every
+. The function now returns '' ("cannot name") and every
 caller declines.
 """
 import pytest

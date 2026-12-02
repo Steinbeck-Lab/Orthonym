@@ -8,33 +8,33 @@ accommodated afterwards:
 - (the Blue Book) "After the maximum number of noncumulative double bonds has
   been assigned to the ring structure, any ring atom with a bonding number of three or higher
   connected to adjacent ring atoms by single bonds only, and carrying one or more hydrogen
-  atoms, is designated by indicated hydrogen"; (:14569) the same for fused systems.
-- (:3721) "in a preferred IUPAC name a locant and the symbol 'H' must be cited";
-   (:14607) "In preferred IUPAC names, all indicated hydrogen atoms must be cited".
-- (:24766) "Indicated hydrogen is cited at any position of a ring system in order to
-  accommodate principal characteristic groups... provided that there are an equal or greater
-  number of indicated hydrogen atoms available"; (:24768) the indicated hydrogen
+  atoms, is designated by indicated hydrogen"; the same for fused systems.
+- "in a preferred IUPAC name a locant and the symbol 'H' must be cited";
+  "In preferred IUPAC names, all indicated hydrogen atoms must be cited".
+- "Indicated hydrogen is cited at any position of a ring system in order to
+  accommodate principal characteristic groups ... provided that there are an equal or greater
+  number of indicated hydrogen atoms available"; the indicated hydrogen
   atoms "are placed at peripheral atoms that will accommodate these principal characteristic
-  groups" ('7H-1-benzopyran-7-one (PIN)':24776, '2H,7H-pyrano[2,3-b]pyran-2,7-dione (PIN)'
-  :24782); (:24794) the others go "to the lowest nonfusion peripheral atom";
-   (:24806) when there are fewer.
-- (:3725), (:24689) 'added indicated hydrogen' for the groups no indicated
+  groups" ('7H-1-benzopyran-7-one (PIN)', '2H,7H-pyrano[2,3-b]pyran-2,7-dione (PIN)'
+  ); the others go "to the lowest nonfusion peripheral atom";
+  when there are fewer.
+-, 'added indicated hydrogen' for the groups no indicated
   hydrogen accommodates, "cited in parentheses after the locant of the structural feature",
-  "preferred over the use of nondetachable hydro prefixes"; (:24721) none for a
+  "preferred over the use of nondetachable hydro prefixes"; none for a
   pair of groups that "simply removes a double bond".
-- (:28410) "Ketones derived from mancude parent hydrides having indicated hydrogen
-  atoms are named by direct substitution of a >CH2 group... When no indicated hydrogen is
+- "Ketones derived from mancude parent hydrides having indicated hydrogen
+  atoms are named by direct substitution of a >CH2 group ... When no indicated hydrogen is
   present, the methodology of 'added indicated hydrogen' is applied": '4H-pyran-4-one (PIN)
-  pyran-4-one' (:28414), '1H-inden-1-one (PIN) inden-1-one' (:28416), 'naphthalen-1(2H)-one
-  (PIN)' (:28418).
-- Note (:24691): indicated hydrogen placed after the group is introduced (so that no
+  pyran-4-one', '1H-inden-1-one (PIN) inden-1-one', 'naphthalen-1(2H)-one
+  (PIN)'.
+- Note: indicated hydrogen placed after the group is introduced (so that no
   added hydrogen is needed) "is not recommended for use in constructing IUPAC names".
 
 The placement itself is the bridged fused builder's (``bridged_fused_pin.hydro``: ``hydro_state``
 reads the mancude parent as a maximum matching over the atoms that keep a free valence after
 their ring bonds -- so a neutral ring nitrogen with three ring bonds, which can carry neither
 kind of hydrogen, is never a position -- and ``accommodate`` applies -.4 and
-/.3). A ring system without bridges is the same computation with no bridge atoms.
+). A ring system without bridges is the same computation with no bridge atoms.
 """
 from dataclasses import dataclass
 from typing import Any, Dict, FrozenSet, Iterable, Optional, Tuple
@@ -53,7 +53,7 @@ class RingHydrogen:
 
 
 def exocyclic_double_atoms(mol, ring_atoms: Iterable[int]) -> FrozenSet[int]:
-    """Ring atoms with a double bond to an atom outside ``ring_atoms`` (=O, =S, =NH, =CH2...),
+    """Ring atoms with a double bond to an atom outside ``ring_atoms`` (=O, =S, =NH, =CH2 ...),
     read from a Kekule form (an aromatic-flagged C=O ring carbon counts)."""
     ring = set(ring_atoms)
     out = set()
@@ -84,7 +84,7 @@ def ring_hydrogen(mol, ring_atoms: Iterable[int], suffix_atoms: Iterable[int],
                   atom_to_locant: Dict[int, Any]) -> Optional[RingHydrogen]:
     """The indicated, added and hydro positions of ring system ``ring_atoms`` under the
     numbering ``atom_to_locant``, with the =X groups of ``suffix_atoms`` expressed as suffixes
-    (the other =X atoms of the system are prefixes, (:24864) "After the introduction
+    (the other =X atoms of the system are prefixes, "After the introduction
     of indicated and 'added indicated hydrogen' atoms, all substituent groups not expressed as
     suffixes are cited as prefixes", so they are ordinary saturated positions here). None when the rule
     cannot be applied (a charged or radical ring atom, a parent with more than three indicated
@@ -130,7 +130,7 @@ def added_text(rh: RingHydrogen, atom_to_locant: Dict[int, Any]) -> str:
 
 
 def hydro_text(rh: RingHydrogen, atom_to_locant: Dict[int, Any]) -> Optional[str]:
-    """'' or '7,8-dihydro' (None: a count with no multiplying prefix). (:16880):
+    """'' or '7,8-dihydro' (None: a count with no multiplying prefix).:
     "If indicated hydrogen atoms are present in a name, the 'hydro' prefixes precede them"."""
     from .bridged_fused_pin import hydro
     return hydro.hydro_text(rh.state, rh.hydro, atom_to_locant, rh.indicated, rh.groups)
@@ -153,7 +153,7 @@ def parent_prefix(rh: RingHydrogen, atom_to_locant: Dict[int, Any]) -> Optional[
 
 def numbering_key(rh: RingHydrogen, atom_to_locant: Dict[int, Any],
                   suffix_atoms: Iterable[int]) -> Tuple:
-    """ (:25036-25044) (c) indicated hydrogen, (d) principal group as
+    """() (c) indicated hydrogen, (d) principal group as
     suffix, (e) added indicated hydrogen, (f) hydro prefixes: the part of the lowest-locants
     comparison this rule decides (the producer appends its prefix locants, (g))."""
     from .bridged_fused_pin.numbering import locant_tuple

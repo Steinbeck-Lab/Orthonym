@@ -5,10 +5,10 @@ The full standard InChIKey encodes neither radical electrons nor bond order, so
 it cannot tell a radical from a closed-shell or differently placed twin with the
 same formula and connectivity:
 
-    [CH2][CH2] vs C=C (ethane-1,2-diyl vs ethene)
-    [O]c1ccc([O])cc1 vs O=C1C=CC(=O)C=C1 (a bis(oxyl) vs p-benzoquinone)
-    CN(C)[O] vs C[N+](C)[O-] (an aminoxyl vs its charge form)
-    [CH2]C=CC vs C=C[CH]C (two allyl-type radical sites)
+    [CH2][CH2]      vs  C=C                 (ethane-1,2-diyl vs ethene)
+    [O]c1ccc([O])cc1 vs O=C1C=CC(=O)C=C1    (a bis(oxyl) vs p-benzoquinone)
+    CN(C)[O]        vs  C[N+](C)[O-]        (an aminoxyl vs its charge form)
+    [CH2]C=CC       vs  C=C[CH]C            (two allyl-type radical sites)
 
 Every gate that accepts a name on full-key equality alone is therefore
 radical-blind. This module is the one definition of the stricter rule, applied
@@ -32,8 +32,8 @@ Radical electrons on most METAL atoms are not counted: RDKit's valence model
 assigns them to bare cations such as [Pb+2] or [Sn+2] and to covalent metal
 centres, and they are not chemical radicals in the sense of. The p-block
 metals Al, Ga, In, Sn, Tl, Pb, Bi and Po are the exception, because names
-radicals on them ('stannyl' the Blue Book, 'plumbyl':38069, 'alumanyl'
-:15900) and the key cannot place them either: [SnH2][SnH2][SnH3]
+radicals on them ('stannyl' the Blue Book, 'plumbyl', 'alumanyl'
+) and the key cannot place them either: [SnH2][SnH2][SnH3]
 (tristannan-1-yl) and [SnH3][SnH][SnH3] (tristannan-2-yl) share one InChIKey. A
 radical electron on one of these counts unless the atom is drawn as a salt: a
 bare ion (no neighbour, no hydrogen, charged) or an atom with no hydrogen whose
@@ -56,13 +56,13 @@ from typing import Tuple
 from rdkit import Chem
 
 # Non-metals and metalloids: a radical electron on one of these is a chemical
-# radical (silyl, boranyl, arsanyl, germyl... are radicals).
+# radical (silyl, boranyl, arsanyl, germyl ... are radicals).
 _NONMETALS = frozenset({
     1, 2, 5, 6, 7, 8, 9, 10, 14, 15, 16, 17, 18, 32, 33, 34, 35, 36,
     51, 52, 53, 54, 85, 86,
 })
 
-# p-block metals whose radicals names (stannyl, plumbyl, alumanyl,...):
+# p-block metals whose radicals names (stannyl, plumbyl, alumanyl, ...):
 # Al, Ga, In, Sn, Tl, Pb, Bi, Po. Counted unless drawn as a salt (see below).
 _P_BLOCK_METALS = frozenset({13, 31, 49, 50, 81, 82, 83, 84})
 # Neighbours that make a hydrogen-free p-block metal a salt-like (ionic or

@@ -1,4 +1,4 @@
-"""Tests for nitrile naming .
+"""Tests for nitrile naming.
 
 Tests the nitrile naming module for:
 - Simple chain nitriles (acetonitrile, propanenitrile)

@@ -9,23 +9,23 @@ that fails closed for every shape this lane does not name is unchanged.
 
 Rules (the Blue Book, quoted with their section headings):
 
-* "Nomenclature based on halogen parent hydrides" (:39660): "For cyclic and acyclic parent
+* "Nomenclature based on halogen parent hydrides": "For cyclic and acyclic parent
   hydrides the lambda convention is used to indicate nonstandard bonding numbers." 'CH3-ICl2
-  dichloro(methyl)-lambda3-iodane (PIN)' (:39668), '(CH3-CO-O)2I- bis(acetyloxy)-lambda3-iodanyl
-  (preferred prefix)' (:39670).
-* "Seniority order for classes", Table 4.1 (:18158): class 39 "lambda7, lambda5 and lambda3 halogen
-  compounds in the order F > Cl > Br > I" (:18215) is senior to class 40 "Carbon compounds: rings,
+  dichloro(methyl)-lambda3-iodane (PIN)', '(CH3-CO-O)2I- bis(acetyloxy)-lambda3-iodanyl
+  (preferred prefix)'.
+* "Seniority order for classes", Table 4.1: class 39 "lambda7, lambda5 and lambda3 halogen
+  compounds in the order F > Cl > Br > I" is senior to class 40 "Carbon compounds: rings,
   chains": the only seniority applied. Classes 1-38 (a principal characteristic group, a heteroatom
-  hydride N > P >... > Te, are not checked: the floor writes no suffix, so these names are
+  hydride N > P > ... > Te) are not checked: the floor writes no suffix, so these names are
   systematic, never a PIN (a lead).
-* "The locant '1' is omitted: (a) in substituted mononuclear parent hydrides" (:2891): the
+* "The locant '1' is omitted: (a) in substituted mononuclear parent hydrides": the
   prefixes of the one-atom parent carry no locant.
-* "Anions formed by addition of hydride ions" (:41089): 'diphenyliodanuide (PIN)
-  diphenyl-lambda3-iodanide' (:41110), method (2) ("by adding the suffix 'ide' to a parent hydride in
+* "Anions formed by addition of hydride ions": 'diphenyliodanuide (PIN)
+  diphenyl-lambda3-iodanide', method (2) ("by adding the suffix 'ide' to a parent hydride in
   which the bonding number at the anionic site is higher than the standard bonding number").
-* "General rule for systematically naming cationic centers in parent hydrides" (:41366): the
+* "General rule for systematically naming cationic centers in parent hydrides": the
   cation is "named by replacing the final letter 'e' of the parent hydride name, if any, by the suffix
-  'ium'"; 'diphenyliodanium (PIN)' (:41362).
+  'ium'"; 'diphenyliodanium (PIN)'.
 
 Targeted-file run only:
     .venv/bin/python -m pytest tests/unit/assembly/test_universal_halane.py -q
@@ -56,14 +56,14 @@ def _floor(smiles):
 
 
 # ---------------------------------------------------------------------------
-# The halogen is the parent hydride of the molecule class 39 > class 40)
+# The halogen is the parent hydride of the molecule (class 39 > class 40)
 # ---------------------------------------------------------------------------
 
 PARENTS = [
-    #: the one-atom parent, prefixes without locants (a)), the second and
+    # the one-atom parent, prefixes without locants, the second and
     # further enclosed and cited in the order
     ("CIO", "hydroxy(methyl)-λ3-iodane"),
-    ("CI(Cl)Cl", "dichloro(methyl)-λ3-iodane"),                       #:39668 (PIN)
+    ("CI(Cl)Cl", "dichloro(methyl)-λ3-iodane"),                       # (PIN)
     ("OI(O)c1ccccc1", "dihydroxy(phenyl)-λ3-iodane"),
     ("CC(=O)OI(OC(C)=O)c1ccccc1", "bis(acetyloxy)(phenyl)-λ3-iodane"),
     ("C[IH]C", "dimethyl-λ3-iodane"),
@@ -89,7 +89,7 @@ def test_halogen_parent_hydride_name_reads_back(smiles, expected):
 
 
 # ---------------------------------------------------------------------------
-# The halogen is the root of a substituent: '-lambda3-iodanyl', method (2) of
+# The halogen is the root of a substituent: '-lambda3-iodanyl' (method (2) of)
 # ---------------------------------------------------------------------------
 
 ROOTS = [
@@ -108,7 +108,7 @@ def test_halogen_substituent_root_reads_back(smiles, expected):
 
 
 def test_the_senior_halogen_is_the_parent_whatever_the_atom_numbering():
-    """ class 39 'in the order F > Cl > Br > I': chlorine before iodine; the same
+    """class 39 'in the order F > Cl > Br > I': chlorine before iodine; the same
     molecule drawn from either end gives the same name (determinism)."""
     names = {_floor(s) for s in ("ClI(Cl)OI(Br)Br", "BrI(Br)OI(Cl)Cl")}
     assert len(names) == 1
@@ -225,7 +225,7 @@ def test_halogen_shapes_not_named_still_void_never_a_phantom_carbon(smiles):
 
 def test_a_ring_iodine_is_named_with_its_morpheme_and_never_as_a_phantom_carbocycle():
     """Lane L3 admitted ring iodine to the ring 'a' table (``ring_replacement``): the floor's ring spine spells
-    it 'ioda' with its lambda, the Blue Book;:9765), so the name counts and
+    it 'ioda' with its lambda (the Blue Book), so the name counts and
     spells the atom (this SMILES used to void)."""
     smiles = "C1CCC[IH]C1"
     name = _floor(smiles)
@@ -244,18 +244,18 @@ def test_halane_rung_is_not_reached_by_a_molecule_without_a_halogen_unit(monkeyp
 
 
 # ---------------------------------------------------------------------------
-# The rung names the molecule the outermost name was asked for, not a structure derived from it
+# The rung names the molecule the outermost name() was asked for, not a structure derived from it
 # ---------------------------------------------------------------------------
 
 def test_rung_is_off_for_a_structure_a_nested_name_derives_from_the_input():
-    """A nested ``name`` (the charged router's re-entry on the neutral skeleton of a cation, a cap)
+    """A nested ``name()`` (the charged router's re-entry on the neutral skeleton of a cation, a cap)
     hands its name to the outer frame, whose tier label reads what it was built from: a floor name of
     the derived structure turned the best-effort row of an iodanium cation from pin_verified into
     systematic_verified. The molecule of the outermost frame (also named again by its clean
     fall-through) and a direct caller get the rung."""
     from orthonym.assembly import fragment_naming as fn
     given, derived = Chem.MolFromSmiles("CIO"), Chem.MolFromSmiles("CI(C)O")
-    assert uh.names_the_input(given) and uh.names_the_input(derived)      # no name frame: a direct call
+    assert uh.names_the_input(given) and uh.names_the_input(derived)      # no name() frame: a direct call
     fn.enter_name_scope("CIO")
     try:
         assert uh.names_the_input(given)

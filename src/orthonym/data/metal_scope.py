@@ -17,18 +17,18 @@ Mechanisms (each is a constant below; a task that builds a mechanism adds its co
     the same for an assembly that also holds a carbanion or a hydride. Such an assembly is an
     organometallic compound for the metal; the Blue Book's definition is "Organometallic
     compounds are compounds having at least one bond between one metal atom and one carbon
-    atom." INTRODUCTION). A metal without this mechanism is never composed with a
+    atom." (INTRODUCTION). A metal without this mechanism is never composed with a
     carbanion or a hydride. The hydride ion is cited as 'hydride' in the salt of such a metal
     (``rules.metal_atoms.inorganic_anion_word``), the salt of an anion with a cation 'followed by
-    that of the anion', the Blue Book).
+    that of the anion' (the Blue Book).
 ``ELEMENT``
     the atom, the ions and the isotopes of the metal are named by the element name, the charge
     number of an ion and the nuclide symbol of an isotope ('zinc', 'zinc(2+)', '(65Zn)zinc'): the
-    charge number is the notation of 'pentaammine(ethyl)osmium(1+) chloride',
-    the Blue Book) and the nuclide symbol is "enclosed in parentheses... before the part of
-    the compound that is isotopically substituted",:43718). The Blue Book gives such a
-    name no PIN: PREFERRED IUPAC NAMES (:2056) labels "the names of compounds whose parent
-    hydride contains at least one of the following elements: B, Si,... At, and that also contain at
+    charge number is the notation of 'pentaammine(ethyl)osmium(1+) chloride' (
+    the Blue Book) and the nuclide symbol is "enclosed in parentheses ... before the part of
+    the compound that is isotopically substituted". The Blue Book gives such a
+    name no PIN: PREFERRED IUPAC NAMES labels "the names of compounds whose parent
+    hydride contains at least one of the following elements: B, Si, ... At, and that also contain at
     least one carbon atom in their structure". The producer is ``rules.metal_atoms.lone_atom_name``, which
     names the lone atoms of the other elements too; the class of the dispatch table is ``ELEMENT_ATOM``. Every
     metal of the table is admitted (lane LONE, 2026-11-01).
@@ -45,7 +45,7 @@ Mechanisms (each is a constant below; a task that builds a mechanism adds its co
     the one that joins the donor atom of the anion to the metal (``Cl[Zn]c1ccccc1``), when both
     drawings have the same standard InChIKey: the reverse of ``DISCONNECT``, for the bond to the
     anion and not for the bond to carbon. The Blue Book names a compound with a bond between a
-    metal and carbon as an organometallic compound INTRODUCTION), and asks for
+    metal and carbon as an organometallic compound (INTRODUCTION), and asks for
     the structure that is drawn, so the drawing as written is named as well and the better of the
     two names ships.
 
@@ -54,16 +54,16 @@ Mechanisms (each is a constant below; a task that builds a mechanism adds its co
     carries a charge, is named as a complex: "Compounds are named by citing the names of ligands,
     including hydrogen atom(s), in alphanumerical order, followed by the name of the metal. The
     presence of hydrogen attached to a metal atom must always be indicated by the prefix 'hydrido'"
-     Compounds with at least one metal-carbon single bond), and "names for substituent
-    groups as defined in Section can also be used as ligand names" Definitions of
+    (Compounds with at least one metal-carbon single bond), and "names for substituent
+    groups as defined in Section can also be used as ligand names" (Definitions of
     terms). The terminal ligands are the prefixes of ``TERMINAL_LIGAND_PREFIXES`` in
     ``data/organometallics.py`` (hydrido, hydroxy, sulfanyl, amino, oxo, sulfanylidene); a charge is
     the closing charge number of the complex, as in 'pentaammine(ethyl)osmium(1+)'. The
     producer is ``rules.organometallics._assemble_bonded_metal_name``. A halide beside a multiply bonded ligand is
-    cited with the book's ligand word ('dichlorido(methylidene)titanium',: an anion name ending in 'ide' ends
+    cited with the book's ligand word ('dichlorido(methylidene)titanium', an anion name ending in 'ide' ends
     in 'ido' as a ligand; the active OPSIN reads it through its 'chloro' twin, ``validation.halido_twin``), and a
     multiplied halide, hydrido, oxo, hydroxy or amino ligand takes no enclosing marks ('benzylidenedichloridoruthenium',
-    . The Blue Book gives no PIN for
+    ). The Blue Book gives no PIN for
     such a compound: "Coordination nomenclature is the primary nomenclature method used to name
     organometallic compounds containing elements of Groups 3 through 12", and
     PREFERRED IUPAC NAMES gives the label "PIN" to "the names of compounds whose parent hydride
@@ -80,11 +80,11 @@ Mechanisms (each is a constant below; a task that builds a mechanism adds its co
     crystallisation beside an ion of Groups 1 and 2, granted 2026-11-18): in an ionic, bonded ('butyllithium—ammonia
     (1/1)'), neutral-atom or other-drawing name of the assembly alike. The Blue Book gives such a name no
     PIN: "preferred IUPAC names cannot be assigned to mixed adducts because preferred IUPAC names
-    have not yet been determined for inorganic components" Mixed organic - inorganic
-    adducts), and "The common names water, ammonia,... are used in these recommendations but their
-    use as preferred IUPAC names is deferred... thus, no PIN label will be assigned in names
-    including them (see " Retained names). The coordination name cites the ligand
-    as 'ammine' Definitions of terms); OPSIN 2.9.0 does not read it, so the adduct cites the
+    have not yet been determined for inorganic components" (Mixed organic - inorganic
+    adducts), and "The common names water, ammonia, ... are used in these recommendations but their
+    use as preferred IUPAC names is deferred ... thus, no PIN label will be assigned in names
+    including them " (Retained names). The coordination name cites the ligand
+    as 'ammine' (Definitions of terms); OPSIN 2.9.0 does not read it, so the adduct cites the
     name of the molecule. The producer is ``rules.metal_atoms.ammine_component_names``, read by
     ``rules.adducts.name_adduct`` at the tiers that build an adduct of ions (complete and best-effort).
 
@@ -93,15 +93,15 @@ Mechanisms (each is a constant below; a task that builds a mechanism adds its co
     ``porphyrin-21,23-diide`` with the substituent prefixes before it ('zinc
     5,10,15,20-tetraphenylporphyrin-21,23-diide'), in an assembly whose every true metal is admitted
     here. "An anion derived formally by the removal of one or more hydrons from any position of a
-    neutral parent hydride is preferably named by using the suffix '-ide'... Numerical prefixes 'di',
+    neutral parent hydride is preferably named by using the suffix '-ide' ... Numerical prefixes 'di',
     'tri', etc. are used to denote multiplicity; locants identify positions of the negative charges"
-     Anions derived from parent hydrides and their derivatives, the Blue Book), and the parent hydride
+    (Anions derived from parent hydrides and their derivatives, the Blue Book), and the parent hydride
     ``porphyrin`` implies its two N-H on N21 and N23 (the tetrapyrrole recommendations.1 that
-     cites). The Blue Book gives such a name no PIN: "Preferred IUPAC names (PINs) are not
-    identified for the compounds in this Chapter" INTRODUCTION,:50943; the porphyrin parent
-    belongs to, and this sentence covers magnesium as well), and "Coordination nomenclature is the primary
-    nomenclature method used to name organometallic compounds containing elements of Groups 3 through 12",
-    :39753). The producer is
+    cites). The Blue Book gives such a name no PIN: "Preferred IUPAC names (PINs) are not
+    identified for the compounds in this Chapter" (INTRODUCTION; the porphyrin parent
+    belongs to and this sentence covers magnesium as well), and "Coordination nomenclature is the primary
+    nomenclature method used to name organometallic compounds containing elements of Groups 3 through 12" (
+    ). The producer is
     ``rules.porphyrin.name_porphyrin_dianion``; ``rules.metal_macrocycles`` reads this table, and
     ``rules.salts.name_salt`` and ``rules.adducts.name_adduct`` read that module, at the tiers that
     name ions (the best-effort flags). Without the mechanism the ligand is named by the general
@@ -123,23 +123,23 @@ Mechanisms (each is a constant below; a task that builds a mechanism adds its co
 
 ``ZERO_VALENT``
     an assembly in which a neutral atom of the metal stands beside charged components (``[Ir]`` beside
-    three carbanions, ``[Zn].[Cl-].[Cl-]``) is named as a adduct of its components with the atom
+    three carbanions``[Zn].[Cl-].[Cl-]``) is named as a adduct of its components with the atom
     cited with the oxidation number zero ('iridium(0)'), at the best-effort tier only: a reader of
     'zinc—chloride (1/2)' balances the charges itself and reads zinc(2+), 'zinc(0)—chloride (1/2)'
     reads the neutral atom drawn. User decision 2026-10-30: such literal names are wanted for PubChem's
     neutral-metal drawings (it replaces decision 2 of 2026-10-13, no producer for a neutral atom beside
     anions). The producer is ``rules.adducts._zero_metal_name``, tried only when the name without the zero
-    does not read back to the drawing; the name is never a PIN, the Blue Book). The metals
+    does not read back to the drawing; the name is never a PIN (the Blue Book). The metals
     admitted are the ones the panel of the lane measured (`internal notes`).
 
 ``PARENT_HYDRIDE_IONS``
     a cation of the metal whose bonds and hydrogens make up one less than its standard bonding number, or an anion
     whose bonds and hydrogens make up one more ('alumanuide', 'methylalumanuide'; "ANIONS FORMED BY ADDITION OF
-    HYDRIDE IONS", the Blue Book, 'lithium tert-butylbis(2-methylpropyl)alumanuide',:41118; user decision
+    HYDRIDE IONS", the Blue Book, 'lithium tert-butylbis(2-methylpropyl)alumanuide'; user decision
     2026-11-18, replacing the trivial 'aluminohydride'), is named on the mononuclear parent hydride of the metal, as a
     silicon or germanium centre is: "silane, SiH4, germane, GeH4,
-    stannane, SnH4, and plumbane, PbH4... by replacing the 'ane' ending... by the suffix 'ylium'"
-    Cationic centers in parent hydrides, the Blue Book; 'triphenylsilylium (PIN)',:41557). The Blue Book
+    stannane, SnH4, and plumbane, PbH4 ... by replacing the 'ane' ending ... by the suffix 'ylium'" (
+    Cationic centers in parent hydrides, the Blue Book; 'triphenylsilylium (PIN)'). The Blue Book
     names the organic compounds of tin and lead substitutively, on 'stannane' and 'plumbane', and gives them
     PINs, so such a metal is admitted to the mechanisms that keep the substitutive name: this one,
     ``CONNECT_ANION`` (the bonded drawing of an organotin cation beside its anions is a substituted stannane) and
@@ -155,7 +155,7 @@ Mechanisms (each is a constant below; a task that builds a mechanism adds its co
     sites are those of ``perception.metals.radical_join_sites``: carbon radicals with one radical electron each,
     and the metal's formal charge plus the new bonds one of its ``valences``. The bonded drawing is then treated
     as any drawing (``CONNECT_ANION`` applies to it). The Blue Book names a compound with a bond between a metal
-    and carbon as an organometallic compound INTRODUCTION), and asks for the structure that is
+    and carbon as an organometallic compound (INTRODUCTION), and asks for the structure that is
     drawn, so the drawing as written is named as well and the name of the bonded drawing is labelled below the PIN.
 
 A metal is ``complete`` when the plan of its phase is done: every drawing of its compounds (ionic,
@@ -218,7 +218,7 @@ GROUP_2_DISCONNECT = ("Be", "Ca", "Sr", "Ba", "Ra")
 ZERO_VALENT_METALS = ("Ir", "Y", "Pt", "Fe", "W", "Zr", "Ti", "V", "Pd", "Hf", "Co", "U", "Ni", "Al", "Cu",
                       "Ru", "Re", "Rh", "Sn", "Mn", "Mo", "Cr", "Rf", "Au", "Pb", "Ac", "Ag", "Fm", "Ge", "Sb")
 
-#: the Group 13 metals named on their parent hydrides ('trimethylalumane',, the Blue Book): their cation
+#: the Group 13 metals named on their parent hydrides ('trimethylalumane', the Blue Book): their cation
 #: drawn beside its anion is joined to it (``CONNECT_ANION``, ``perception.metals``); an ion keeps the metal name
 GROUP_13_HYDRIDE_METALS = ("Al", "Ga", "In", "Tl")
 
@@ -265,7 +265,7 @@ METAL_SCOPE: Dict[str, MetalScope] = {
     # the hydride of a Group 1 or 2 salt (``[Na+].[H-]``), its carbanions and the neutral atom beside ions
     # ('potassium(0)'): the lane of 2026-10-30; the atom and the ion alone ('sodium(1+)'): lane LONE
     # and (program 22, 2026-11-09) the bonded drawing of a salt, 'C(=O)O[Li]' named on its ionic drawing ('lithium
-    #...carboxylate', ``DISCONNECT``, systematic_verified): Li, Na, K, Rb and Cs, each measured on the SureChEMBL
+    # ...carboxylate', ``DISCONNECT``, systematic_verified): Li, Na, K, Rb and Cs, each measured on the SureChEMBL
     # rows with that metal bonded (+211, +233, +59, +2, +6 named, none lost or changed); francium had no row; the
     # other Group 2 metals the same way (ChEBI lanes C5 and C1, 2026-11-20, ``GROUP_2_DISCONNECT``)
     # Groups 1 and 2 take AMMINE (2026-11-18, rerun-5 triage item 2b): ammonia beside their ions is a component
@@ -287,7 +287,7 @@ METAL_SCOPE: Dict[str, MetalScope] = {
     **{symbol: MetalScope(ALL_MECHANISMS, frozenset(valences)) for symbol, valences in BONDED_METAL_VALENCES.items()},
     **{symbol: MetalScope(ALL_MECHANISMS, frozenset(valences)) for symbol, valences in MORE_BONDED_METAL_VALENCES.items()},
     # the Group 13 metals take the cations of their preselected hydrides too ('acetyl(ethoxy)alumanylium',
-    #, the Blue Book), where no metal name is built for the cation
+    # the Blue Book), where no metal name is built for the cation
     **{symbol: MetalScope(ALL_MECHANISMS | {PARENT_HYDRIDE_IONS}, frozenset(valences))
        for symbol, valences in {**BONDED_METAL_VALENCES, **MORE_BONDED_METAL_VALENCES}.items()
        if symbol in GROUP_13_HYDRIDE_METALS},
@@ -297,7 +297,7 @@ METAL_SCOPE: Dict[str, MetalScope] = {
     **{symbol: MetalScope(frozenset({PARENT_HYDRIDE_IONS, CONNECT_ANION, ZERO_VALENT, ELEMENT, RECONNECT_RADICAL}),
                        frozenset({4}))
        for symbol in ("Sn", "Pb")},
-    # bismuth: the ions and radicals of bismuthane to: 'bismuthanium', 'bismuthanuide'; the ChEBI lane of
+    # bismuth: the ions and radicals of bismuthane (to 'bismuthanium', 'bismuthanuide'; the ChEBI lane of
     # 2026-11-19, rules/hydride_ions.py); its neutral organic derivatives were already named on bismuthane
     # ('triphenylbismuthane'), which the table does not gate
     "Bi": MetalScope(frozenset({PARENT_HYDRIDE_IONS, ELEMENT}), frozenset({3})),

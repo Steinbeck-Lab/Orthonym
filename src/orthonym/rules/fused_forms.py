@@ -4,15 +4,15 @@ The best-effort writers named every polycyclic ring system by the von Baeyer sys
 ('3,4-diazabicyclo[4.4.0]deca-1(10),2,6,8-tetraene', '7-azabicyclo[4.3.0]nona-...'). For a
 system the book names by fusion nomenclature that is not a book spelling:
 
-* 'Five-membered ring requirement' (the Blue Book;:23710): "Fusion
+* 'Five-membered ring requirement' (the Blue Book): "Fusion
   nomenclature gives preferred IUPAC names only to compounds having at least two rings of
-  at least five or more members.... When fusion names are not allowed, unsaturated von
+  at least five or more members. ... When fusion names are not allowed, unsaturated von
   Baeyer ring system names are preferred IUPAC names".
-* (:24221): "Retained fusion names are used for the fully unsaturated compounds
-  (see; they are the preferred IUPAC names. Preferred IUPAC names for the partially
+* "Retained fusion names are used for the fully unsaturated compounds
+  ; they are the preferred IUPAC names. Preferred IUPAC names for the partially
   saturated and fully saturated compounds are formed by using 'hydro' prefixes." --
-  'decahydronaphthalene (PIN) bicyclo[4.4.0]decane' (:24233).
-* 'Prefix nomenclature' (:24862,:24864): "After the introduction of indicated
+  'decahydronaphthalene (PIN) bicyclo[4.4.0]decane'.
+* 'Prefix nomenclature': "After the introduction of indicated
   and 'added indicated hydrogen' atoms, all substituent groups not expressed as suffixes
   are cited as prefixes" -- a ring C=O cited as 'oxo' is a saturated position of the
   parent ('1-oxo-1,2-dihydrophthalazine').
@@ -23,18 +23,18 @@ already certifies: the mancude parent and its catalogue numbering
 (``partial_saturation._resolve_oxo_parent``: a bond-order-agnostic match against the fused
 heterocycle and polycyclic catalogues, mancude entries only) and the indicated hydrogen
 and hydro prefixes of the structure under that numbering (``ring_hydrogen.ring_hydrogen``
-with no suffix group;,. The atom of a free valence that has no
-hydrogen in the mancude parent takes the indicated hydrogen,:24768;
-'1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl', Example 5,:25477); otherwise, among
+with no suffix group). The atom of a free valence that has no
+hydrogen in the mancude parent takes the indicated hydrogen (
+'1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl', Example 5); otherwise, among
 the numberings the catalogue allows (its automorphisms), the lowest locants go to
-,:3246-:3301) (b) indicated hydrogen, (c) the free valence, (e) hydro prefixes,
+(b) indicated hydrogen, (c) the free valence, (e) hydro prefixes,
 (f) the prefixes; then a canonical-rank tie-break, so the result does not depend on the
 input atom order.
 
 Out of scope (``None``; the caller keeps its von Baeyer spelling): bridged and spiro
 systems; systems with fewer than two rings of five or more members (von Baeyer is the
-book's there,:23710); charged, radical or isotope-labelled ring atoms; a ring atom of
-nonstandard bonding number (a lambda atom,:2758); skeletons no
+book's there); charged, radical or isotope-labelled ring atoms; a ring atom of
+nonstandard bonding number (a lambda atom); skeletons no
 catalogue parent matches (fusion names the engine does not build yet, the fusion lane's);
 a substituent or a free valence on a fusion atom (a lettered locant); an ylidene free
 valence.
@@ -63,7 +63,7 @@ _LOCANT = re.compile(r"^(\d+)([a-z]*)(['′]*)$")
 
 def locant_key(loc) -> Tuple[int, str, str]:
     """A total order over ring locants, int or lettered str: 4 < 4a < 4b < 5
-    , interior and fusion atoms take the letters of the preceding locant)."""
+    (interior and fusion atoms take the letters of the preceding locant)."""
     if isinstance(loc, int):
         return (loc, "", "")
     m = _LOCANT.match(str(loc))
@@ -76,10 +76,10 @@ def locant_key(loc) -> Tuple[int, str, str]:
 class FusedForm:
     """One fusable ring system spelled by its fusion name.
 
-    ``parent`` the parent hydride with its hydro prefixes and indicated hydrogen
+    ``parent``     the parent hydride with its hydro prefixes and indicated hydrogen
                    ('1,2,3,4-tetrahydronaphthalene', '1H-indole', '1,2-dihydrophthalazine').
-    ``numbering`` ring atom index -> locant (int, or a lettered str for a fusion atom).
-    ``kind`` 'fused' (the writers read ``MonocycleForm.kind`` the same way).
+    ``numbering``  ring atom index -> locant (int, or a lettered str for a fusion atom).
+    ``kind``       'fused' (the writers read ``MonocycleForm.kind`` the same way).
     """
 
     parent: str
@@ -89,7 +89,7 @@ class FusedForm:
     free_valence_added: str = ""
 
     def cites_locant(self, free_valence_locant: Optional[int] = None) -> bool:
-        """The parent or its prefix at ``free_valence_locant`` cites a locant,
+        """The parent or its prefix at ``free_valence_locant`` cites a locant (
         the Blue Book)."""
         return self.parent_cites_locant or free_valence_locant is not None
 
@@ -99,7 +99,7 @@ class FusedForm:
 
     def prefix_at_locant(self, loc, bond_order: int = 1) -> Optional[str]:
         """'naphthalen-2-yl', '1H-indol-3-yl', '1,2,3,4-tetrahydronaphthalen-1-yl'
-         (2), the Blue Book: the final 'e' of the parent is elided before
+        (the Blue Book: the final 'e' of the parent is elided before
         'y' and the locant is cited). A single free valence on a numbered peripheral atom
         only: an ylidene changes the hydrogen of the parent, which this form does not
         recompute."""
@@ -107,16 +107,16 @@ class FusedForm:
             return None
         stem = self.parent[:-1] if self.parent.endswith("e") else self.parent
         if self.free_valence_added:
-            # (:24695): the free valence on an atom with no hydrogen in the mancude parent
-            # takes added hydrogen, 'pyridin-1(2H)-yl'; "preferred over... nondetachable hydro
-            # prefixes" (:24687): '3,4-dihydroquinolin-1(2H)-yl (PIN)' (:7467)
+            #: the free valence on an atom with no hydrogen in the mancude parent
+            # takes added hydrogen, 'pyridin-1(2H)-yl'; "preferred over ... nondetachable hydro
+            # prefixes": '3,4-dihydroquinolin-1(2H)-yl (PIN)'
             return f"{stem}-{loc}({self.free_valence_added})-yl"
         return f"{stem}-{loc}-yl"
 
 
 def is_fusable_system(mol, ring_atoms: Iterable[int]) -> bool:
     """True for one whole ortho- or ortho- and peri-fused ring system with two or more
-    rings of five or more members, the Blue Book): every ring of the
+    rings of five or more members (the Blue Book): every ring of the
     molecule that touches ``ring_atoms`` lies inside it, two rings share either nothing
     or exactly one bond (no spiro atom, no bridge), and the smallest rings span the cycle
     space (a bridged system has more independent cycles than smallest rings)."""
@@ -152,7 +152,7 @@ def _plain_ring_atoms(mol, ring) -> bool:
         if atom.GetFormalCharge() or atom.GetIsotope() or atom.GetNumRadicalElectrons():
             return False
         if nonstandard_bonding_number(mol, a) is not None:
-            # (the Blue Book) and (:12452): a ring atom of
+            # (the Blue Book) and: a ring atom of
             # nonstandard bonding number takes a lambda descriptor the catalogue's parent
             # name does not carry ('[1,3,2]benzodioxathiole' is the divalent-S ring, not
             # the ring of c1ccc2c(c1)O[SH2]O2); the caller keeps its von Baeyer spelling
@@ -177,12 +177,12 @@ _ITALIC_STEM = re.compile(r'^(?:as|s)-')
 
 def _printed_parents(mol, ring):
     """The parents of ``ring`` that the parent tables of the PIN fusion lane hold, in the shape of the catalogue's
-    candidates (``_resolve_oxo_parent``): ``(name, [(atom -> locant, {})], no intrinsic indicated hydrogen)``, or ````.
+    candidates (``_resolve_oxo_parent``): ``(name, [(atom -> locant, {})], no intrinsic indicated hydrogen)``, or ``[]``.
 
     The catalogue (``data.fused_heterocycles``, ``data.polycyclic_data``) has no entry for a skeleton such as 1,3-benzodioxole,
     whose name "Heteromonocyclic components fused to a benzene ring" (the Blue Book) forms and the book prints ('1,3-benzodioxole', ``parent_table.BB_PARENTS``),
     so the writers spelled its von Baeyer name ('7,9-dioxabicyclo[4.3.0]nona-1(6),2,4-trien-3-yl') although
-    "Five-membered ring requirement" (:23710) gives it a fusion name: "Fusion nomenclature gives preferred IUPAC names only to
+    "Five-membered ring requirement" gives it a fusion name: "Fusion nomenclature gives preferred IUPAC names only to
     compounds having at least two rings of at least five or more members". The tables name the skeleton and number it;
     the indicated hydrogen and the hydro prefixes come from the structure, as for a catalogue parent ('2H-1,3-benzodioxole':
     the CH2 between the two oxygens). A name assembled from components and numbered by OPSIN's reading of it is not taken
@@ -203,7 +203,7 @@ def fused_system_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optiona
     """The fusion name and numbering of the ring system ``ring_atoms``, or ``None``.
 
     ``branch_atoms`` lists the ring atoms that carry a substituent prefix, once per prefix
-     (f)); ``free_valence_atom`` is the ring atom of the free valence of a
+    ``free_valence_atom`` is the ring atom of the free valence of a
     substituent prefix, ``None`` for a parent. Every atom of either kind must take a
     numbered (not lettered) locant.
 
@@ -211,9 +211,9 @@ def fused_system_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optiona
     (``_printed_parents``). Off by default, so ``ring_substituents``, ``strict_ring_prefix`` and the other writers
     that call this without it keep the catalogue alone. On for ``terminal_ring._book_fused``, which runs at every
     tier: a fusable system the catalogue lacks (the steroid skeleton, 'cyclopenta[a]phenanthrene') can therefore
-    reach the PIN tier through that writer, with the fusion name and the hydro prefixes of (:24221) in
+    reach the PIN tier through that writer, with the fusion name and the hydro prefixes of in
     place of a von Baeyer or stereoparent spelling. That is intended: steroids take the systematic fusion name at the
-    PIN tier (user decision 2026-10-31), and "Numbering fused ring systems" (the Blue Book,:12493):
+    PIN tier (user decision 2026-10-31), and "Numbering fused ring systems" (the Blue Book):
     "Anthracene, phenanthrene, acridine, carbazole, xanthene and its chalcogen analogues, purine, and
     cyclopenta[a]phenanthrene are exceptions; traditional numberings are retained", which the parent table carries.
     The floor's fused spine and the general engine, best-effort writers, pass it too."""
@@ -267,7 +267,7 @@ def fused_system_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optiona
                     and free_valence_carries_indicated_hydrogen(rh.state, free_valence_atom)):
                 # (the Blue Book): the free valence is put on the
                 # mancude parent first and the indicated hydrogen goes on its atom
-                # Example 5,:25462-:25477, '1,3-dioxo-1,3-dihydro-2H-isoindol-
+                # (Example 5, '1,3-dioxo-1,3-dihydro-2H-isoindol-
                 # 2-yl'), the hydro prefixes after
                 try:
                     rh_fv = rh_rule.ring_hydrogen(mol, ring, (free_valence_atom,), a2l)
@@ -280,7 +280,7 @@ def fused_system_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optiona
             if (free_valence_atom is not None and free_valence_atom not in rh.indicated
                     and mol.GetAtomWithIdx(free_valence_atom).GetSymbol() != 'C'
                     and hydro.lacks_hydrogen(rh.state, free_valence_atom, 1)):
-                # (:24695): a ring heteroatom with no hydrogen in the mancude parent and
+                #: a ring heteroatom with no hydrogen in the mancude parent and
                 # no indicated hydrogen to take the free valence -> added hydrogen (a ring carbon
                 # keeps its hydrogen: '1,2,3,4-tetrahydronaphthalen-1-yl')
                 try:
@@ -299,18 +299,18 @@ def fused_system_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optiona
                       if free_valence_atom is not None else ())
             prefix_key = tuple(sorted(locant_key(a2l[a]) for a in branch_atoms))
             tie = tuple(ranks[a] for a in sorted(ring, key=lambda x: locant_key(a2l[x])))
-            # (c): the atoms of a suffix group take the lowest locants after indicated hydrogen
+            # the atoms of a suffix group take the lowest locants after indicated hydrogen
             sfx_key = tuple(sorted(locant_key(a2l[a]) for a in suffix_atoms))
             key = (ih_key, sfx_key, fv_key, added_key if fv_added else (), hydro_key, prefix_key, stem, tie)
             if best is None or key < best[0]:
-                # (:16880) the hydro prefixes precede the indicated hydrogen;
+                # the hydro prefixes precede the indicated hydrogen;
                 # a hyphen only before a stem that starts with a locant
                 # ('4,5,6,7-tetrahydro-1,3-benzoxazole'), none before a bracket
                 # ('3,4-dihydro[1,3]dioxolo[4′,5′:3,4]matridine', the Blue Book)
-                # and before an italic prefix: 'dodecahydro-as-indacene' (d), the Blue Book)
+                # and before an italic prefix: 'dodecahydro-as-indacene' (the Blue Book)
                 glue = "-" if pre and not pre.endswith("-") and (stem[:1].isdigit() or _ITALIC_STEM.match(stem)) else ""
                 # `stem` is the catalogue's parent name (data, not an emitted name): a
-                # digit in it is a fusion locant the name cites,:2869)
+                # digit in it is a fusion locant the name cites
                 cites_locant = bool(pre) or any(ch.isdigit() for ch in stem)
                 best = (key, f"{pre}{glue}{stem}", dict(a2l), cites_locant, fv_added)
     if best is None:
@@ -326,11 +326,11 @@ class FusedKetoneForm:
     """One fusable ring system spelled by its fusion name with its ring C=O groups cited as the
     '-one' SUFFIX and the hydrogen of the shared rule.
 
-    ``parent`` hydro prefixes, indicated hydrogen and stem, without the suffix
+    ``parent``     hydro prefixes, indicated hydrogen and stem, without the suffix
                    ('2H-1-benzopyran', 'phthalazine', 'pyrimidine').
-    ``suffix`` '-1(2H)-one', '-2,4(1H,3H)-dione' (the added indicated hydrogen follows the
-                   suffix locants,.
-    ``numbering`` ring atom index -> locant (int, or a lettered str for a fusion atom).
+    ``suffix``     '-1(2H)-one', '-2,4(1H,3H)-dione' (the added indicated hydrogen follows the
+                   suffix locants).
+    ``numbering``  ring atom index -> locant (int, or a lettered str for a fusion atom).
     """
 
     parent: str
@@ -339,14 +339,14 @@ class FusedKetoneForm:
 
     def join(self) -> str:
         """The parent with the suffix: the final 'e' of the parent is elided before a suffix
-        that begins with a vowel (a): 'phthalazin-1(2H)-one'), kept before a
+        that begins with a vowel ('phthalazin-1(2H)-one'), kept before a
         consonant ('pyrimidine-2,4(1H,3H)-dione')."""
         if self._elides():
             return self.parent[:-1] + self.suffix
         return self.parent + self.suffix
 
     def parent_token(self) -> str:
-        """The part of ``parent`` that survives in ``join`` (the parent binding's token)."""
+        """The part of ``parent`` that survives in ``join()`` (the parent binding's token)."""
         return self.parent[:-1] if self._elides() else self.parent
 
     def _elides(self) -> bool:
@@ -364,15 +364,15 @@ def fused_system_ketone_form(mol, ring_atoms: Iterable[int], suffix_atoms: Itera
     """The fusion name and numbering of the ring system ``ring_atoms`` with the ring C=O
     groups on ``suffix_atoms`` cited as the '-one' suffix, or ``None``.
 
-     (the Blue Book): "Ketones derived from mancude parent hydrides having
-    indicated hydrogen atoms are named by direct substitution of a >CH2 group... When no
+    (the Blue Book): "Ketones derived from mancude parent hydrides having
+    indicated hydrogen atoms are named by direct substitution of a >CH2 group ... When no
     indicated hydrogen is present, the methodology of 'added indicated hydrogen' is applied"
-    ('naphthalen-1(2H)-one (PIN)':28418); (:24695) and (:24768) place
+    ('naphthalen-1(2H)-one (PIN)'); and place
     the hydrogen. The hydrogen, the numbering and the stem are those of ``fused_system_form``
     (the catalogue's mancude parent under every numbering it allows; the shared rule
     ``ring_hydrogen.ring_hydrogen`` for the hydrogen), with the =O atoms of ``suffix_atoms`` as
     the groups the hydrogen accommodates. Among the numberings the lowest locants go to
-    ,,:25036-:25044) (c) indicated hydrogen, (d) the suffix, (e) added
+    (c) indicated hydrogen, (d) the suffix, (e) added
     hydrogen, (f) hydro prefixes, (g) the prefixes (``branch_atoms``: the ring atoms that carry
     a substituent prefix, once per prefix; the suffix atoms are not among them), then a
     canonical-rank tie-break so the input atom order never decides. ``printed_parents``: as for
@@ -428,7 +428,7 @@ def fused_system_ketone_form(mol, ring_atoms: Iterable[int], suffix_atoms: Itera
             tie = tuple(ranks[a] for a in sorted(ring, key=lambda x: locant_key(a2l[x])))
             key = (ih_key, suffix_key, added_key, hydro_key, prefix_key, stem, tie)
             if best is None or key < best[0]:
-                # and before an italic prefix: 'dodecahydro-as-indacene' (d), the Blue Book)
+                # and before an italic prefix: 'dodecahydro-as-indacene' (the Blue Book)
                 glue = "-" if pre and not pre.endswith("-") and (stem[:1].isdigit() or _ITALIC_STEM.match(stem)) else ""
                 locs = render_locants(str(a2l[a]) for a in sorted(suffix, key=lambda x: locant_key(a2l[x])))
                 added = rh_rule.added_text(rh, a2l)

@@ -1,12 +1,12 @@
-"""A multiplied, enclosed substituent prefix in front of a core makes a substituted prefix (a)).
+"""A multiplied, enclosed substituent prefix in front of a core makes a substituted prefix.
 
 '2,4,6-tri(propan-2-yl)phenyl', '3,5-bis(trifluoromethyl)phenyl' and 'di(propan-2-yl)amino' each carry a
 detachable substituent prefix on their core, whatever multiplies it, so a multiple of them takes the derived
 multiplier: 'bis[2,4,6-tri(propan-2-yl)phenyl]', not 'di[2,4,6-tri(propan-2-yl)phenyl]'.
-(the Blue Book): "For compound or complex substituent groups (see and, the multiplicative
-prefixes 'bis', 'tris', 'tetrakis-', etc. are used as described in (a)". 'propan-2-yl' and
-'di(propan-2-yl)' alone have nothing after the enclosed part and stay simple ('di(propan-2-yl)', (a)).
-Read by:func:`orthonym.assembly.naming_utils.is_substituted_substituent`.
+(the Blue Book): "For compound or complex substituent groups (see and), the multiplicative
+prefixes 'bis', 'tris', 'tetrakis-', etc. are used as described in ". 'propan-2-yl' and
+'di(propan-2-yl)' alone have nothing after the enclosed part and stay simple ('di(propan-2-yl)').
+Read by :func:`orthonym.assembly.naming_utils.is_substituted_substituent`.
 """
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 """Unit tests for the mononuclear parent-hydride namer (a phase + 7).
 
- / /. Two substituent regimes:
+/ /. Two substituent regimes:
   * all-halogen hub on S/Se/Te/P/As/Sb/Bi/I -> ``<halo>[-lambda<n>-]<stem>``
     (a phase added the λ forms; a phase dropped the "λ required" gate so
     standard-valence PCl3/SF2/AsCl3 name too);
@@ -49,7 +49,7 @@ class TestLambdaWins:
 
 
 class TestStandardValenceHalides:
-    """Phase 7: dropped the λ-required gate -> standard-valence all-halogen
+    """a phase: dropped the λ-required gate -> standard-valence all-halogen
     element hydrides name with NO λ (every one round-trips through OPSIN)."""
     @pytest.mark.parametrize("smiles,expected", [
         ("ClP(Cl)Cl", "trichlorophosphane"),    # PCl3
@@ -81,8 +81,8 @@ class TestGroup15OrganylAndBare:
 
 
 class TestGroup14Halides:
-    """Phase 8: Group-14 Si/Ge tetrahalides via the all-halogen regime
-    (P-68.2.1.1 / P-67.1.2.5.2). Standard valence -> no λ. Every one OPSIN-RT."""
+    """a phase: Group-14 Si/Ge tetrahalides via the all-halogen regime
+    (/). Standard valence -> no λ. Every one OPSIN-RT."""
     @pytest.mark.parametrize("smiles,expected", [
         ("F[Si](F)(F)F", "tetrafluorosilane"),     # SiF4
         ("Cl[Si](Cl)(Cl)Cl", "tetrachlorosilane"),  # SiCl4
@@ -135,8 +135,8 @@ class TestFailClosedDecline:
 
     def test_organyl_phosphane_is_named_on_the_phosphane_parent(self):
         """ "Substitution of phosphanes, arsanes, and stibanes by organyl
-        groups" (the Blue Book): "Alkyl, aryl, etc. groups... are always denoted
-        by prefixes" (:39153); '(C6H5)3P triphenylphosphane (PIN)' (:39157). The organyl
+        groups" (the Blue Book): "Alkyl, aryl, etc. groups ... are always denoted
+        by prefixes"; '(C6H5)3P triphenylphosphane (PIN)'. The organyl
         phosphane branch runs at every tier (it was a decline row while name_phosphine
         alone named acyclic phosphanes at the PIN tier)."""
         assert name_mononuclear_hydride(Chem.MolFromSmiles("CP(C)C")) == "trimethylphosphane"
@@ -160,15 +160,15 @@ class TestFailClosedDecline:
         "benzyl mislabel risk", "unsaturated alkyl" -- were artefacts of the
         private carbon-skeleton walker behind the old organyl guard, which
         miscounted a ring or branch as a linear chain (cyclohexyl -> 'hexyl',
-        benzyl -> 'heptyl', propan-2-yl -> 'propyl'). Refusing was the correct
+        benzyl -> 'heptyl', propan-2-yl -> 'propyl').  Refusing was the correct
         response to THAT walker; the four refusals were never nomenclature.
 
         The guard now routes to the audited shared chokepoint
         (`rules.substituent_purity.organyl_prefix_name` ->
         `assembly.substituent_enumerator.name_substituent`), which spells all four
-        classes correctly, so the class is NAMED instead of declined. The
+        classes correctly, so the class is NAMED instead of declined.  The
         underlying safety property is unchanged and is asserted positively here:
-        no fabricated linear chain may appear. All four names are OPSIN-exact
+        no fabricated linear chain may appear.  All four names are OPSIN-exact
         against the input structure.
         """
         mol = Chem.MolFromSmiles(smiles)

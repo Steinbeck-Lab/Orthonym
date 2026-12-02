@@ -1,28 +1,28 @@
 """Graduated confidence scoring for coverage gate candidate selection.
 
 Replaces the binary accept/reject coverage gate (binary_accept_reject_coverage_gate) with a continuous
-multi-factor scoring system. Each handler (complex_ring, heterocycle, benzene)
+multi-factor scoring system.  Each handler (complex_ring, heterocycle, benzene)
 produces a CandidateName with a 0.0-1.0 confidence score derived from four
-factors. The best candidate is selected and returned; no computed name is
+factors.  The best candidate is selected and returned; no computed name is
 ever discarded.
 
 Four scoring factors:
-  1. ratio -- name-length / heavy-atom-count heuristic (normalised 0-1)
+  1. ratio         -- name-length / heavy-atom-count heuristic (normalised 0-1)
   2. atom_coverage -- fraction of heavy atoms covered by the parent structure
-     ONLY when ``compute_confidence`` is given ``parent_atom_indices``. See
+     ONLY when ``compute_confidence`` is given ``parent_atom_indices``.  See
      the PROVENANCE WARNING below: in the production path it never is.
   3. fg_recognition -- fraction of detected FGs with known naming forms
   4. substituent_completeness -- fraction of substituents reflected in the name
 
 Thread-local confidence store allows callers to retrieve metadata after
-assemble_name returns without changing its str return type.
+assemble_name() returns without changing its str return type.
 
 PROVENANCE WARNING (C4) -- ``factors['atom_coverage']`` is NOT a coverage
-measurement in the production path. ``CandidatePool.add``
+measurement in the production path.  ``CandidatePool.add()``
 (``candidate_pool.py``, "Risk 1" mitigation) deliberately calls
 ``compute_confidence`` WITHOUT ``parent_atom_indices`` in order to keep
 confidence byte-identical, and attaches ``parent_atom_indices`` to the
-CandidateName only POST-HOC. Consequently ``atom_coverage`` is either
+CandidateName only POST-HOC.  Consequently ``atom_coverage`` is either
 
   * ``ratio_score`` -- a pure name-LENGTH proxy, numerically identical to
     ``factors['ratio']`` (provenance ``estimated_name_length``), or
@@ -32,7 +32,7 @@ CandidateName only POST-HOC. Consequently ``atom_coverage`` is either
 It is a real fraction-of-atoms measurement (provenance ``measured``) only when
 a caller passes ``parent_atom_indices`` -- which no production caller does.
 Every record therefore carries ``coverage_provenance`` so that no consumer can
-mistake the estimate for a measurement. Do not remove that field, and do not
+mistake the estimate for a measurement.  Do not remove that field, and do not
 present ``atom_coverage`` as verified coverage without checking it.
 
 MEASURED REACH (Task Z2, 2026-08-02) -- fresh process per molecule, 40
@@ -51,9 +51,9 @@ molecules, 20 of them over 25 heavy atoms:
 Task Z2 concluded "nothing observed acted on the result" after checking those
 two sites. It checked the wrong two. The live consumer is **``namer.py:3810``**:
 
-    atom_cov = _factors.get('atom_coverage') # namer.py:3802
-    elif atom_cov < 0.55: # namer.py:3810
-        ... return decomp_name # namer.py:3827
+    atom_cov = _factors.get('atom_coverage')      # namer.py:3802
+    elif atom_cov < 0.55:                          # namer.py:3810
+        ... return decomp_name                     # namer.py:3827
 
 It reads ``factors['atom_coverage']`` DIRECTLY, so it never touches
 ``confidence`` and neither of the two gates Z2 examined could ever have
@@ -118,9 +118,9 @@ HANDLER_UNMEASURED = 'unmeasured'
 def unmeasured_confidence(name: str = '', handler: str = HANDLER_UNMEASURED) -> dict:
     """The single honest record for "nothing measured this name's coverage".
 
-    One shared constructor so the ``name`` path and the
-    ``name_with_confidence`` path cannot disagree (they did: ``name``
-    reported ``handler='unknown', confidence=0.0``; ``name_with_confidence``
+    One shared constructor so the ``name()`` path and the
+    ``name_with_confidence()`` path cannot disagree (they did: ``name()``
+    reported ``handler='unknown', confidence=0.0``; ``name_with_confidence()``
     fabricated ``handler='direct', confidence=1.0`` with all four factors at
     ``1.0``, i.e. a perfect score on a name nothing had scored).
 
@@ -156,30 +156,30 @@ class CandidateName:
     confidence: Optional[float] = 0.0
     factors: Dict[str, float] = field(default_factory=dict)
     # factors keys: 'ratio', 'atom_coverage', 'fg_recognition',
-    # 'substituent_completeness'
+    #               'substituent_completeness'
     # C4: provenance of factors['atom_coverage'] -- one of
     # COVERAGE_MEASURED / COVERAGE_ESTIMATED_NAME_LENGTH /
     # COVERAGE_RETAINED_NAME_BOOST, or None when factors is empty. Set by
-    # compute_confidence; purely descriptive, so it cannot perturb the
+    # compute_confidence(); purely descriptive, so it cannot perturb the
     # weighted sum (byte-identical safe). Consumers MUST check it before
     # treating atom_coverage as a coverage measurement -- in the production
     # path it is never COVERAGE_MEASURED (see module PROVENANCE WARNING).
     coverage_provenance: Optional[str] = None
     # New in a phase: parent atom indices populated POST-HOC by
-    # CandidatePool.add (see candidate_pool.py). Used by
+    # CandidatePool.add() (see candidate_pool.py). Used by
     # ParentCorrectnessScorer to compare against OPSIN-extracted
     # reference parent. None when handler doesn't report parent atoms
     # (most direct-return handlers; benzene/heterocycle/complex_ring
     # populate via features.benzene_ring / features.principal_ring /
-    # ring atoms from _assemble_complex_ring_name).
-    # CRITICAL: this field is set AFTER compute_confidence returns.
+    # ring atoms from _assemble_complex_ring_name()).
+    # CRITICAL: this field is set AFTER compute_confidence() returns.
     # Do NOT pass it as a positional arg to compute_confidence — that
     # changes atom_coverage and breaks byte-identical (see RESEARCH
     # Risk 3 / PATTERNS Risk 1).
     parent_atom_indices: Optional[set] = None
     # Ring-type authoritative IUPAC locants of the parent.
-    # Populated POST-HOC by CandidatePool.add — same Risk 1 mitigation
-    # as parent_atom_indices: NEVER passed into compute_confidence
+    # Populated POST-HOC by CandidatePool.add() — same Risk 1 mitigation
+    # as parent_atom_indices: NEVER passed into compute_confidence()
     # (would break byte-identical guarantee).
     # Shape: {"iupac_locants": {atom_idx: int | (int, str) tuple}} or None.
     # None means "no authoritative locants available" (spiro/VB stubs,
@@ -187,26 +187,26 @@ class CandidateName:
     ring_info: Optional[Dict[str, Any]] = None
     # a phase SCORE-01: structured Name-Tree IR for this candidate. Populated
     # POST-HOC by CandidatePool.add(tree=...) — same Risk 1 mitigation as
-    # parent_atom_indices / ring_info: NEVER passed into compute_confidence
+    # parent_atom_indices / ring_info: NEVER passed into compute_confidence()
     # (would break the byte-identical guarantee). None means "no tree yet"
-    # (coarse-bucket counted in Plan 04). pool.best.tree surfaces the winner's.
+    # (coarse-bucket counted in Plan 04). pool.best().tree surfaces the winner's.
     tree: Optional["NameTreeNode"] = None
     # a phase SCORE-03: POST-HOC per-node {id(node): NodeScores}, same Risk 1
     # mitigation as tree / parent_atom_indices / ring_info: NEVER passed into
-    # compute_confidence (would break the byte-identical guarantee). None / {}
+    # compute_confidence() (would break the byte-identical guarantee). None / {}
     # means "no per-substring signal" — the production no-reference path, or a
-    # coarse tree. pool.best.node_scores surfaces the winner's map for the
+    # coarse tree. pool.best().node_scores surfaces the winner's map for the
     # Plan 04 SCORE-06 measurement.
     node_scores: Optional[dict] = None
-    # a phase -01 : authoritative {atom_idx: 1-indexed locant} for the
+    # a phase -01: authoritative {atom_idx: 1-indexed locant} for the
     # parent structure, threaded to the namer backstop _final_stereo_check so it
     # can inject stereodescriptors on the chain / non-phenol-benzene cohort.
-    # POST-HOC — NEVER passed into compute_confidence (byte-identity Risk 1),
+    # POST-HOC — NEVER passed into compute_confidence() (byte-identity Risk 1),
     # same mitigation as parent_atom_indices / ring_info / tree / node_scores.
     # None for direct-return handlers / complex_ring / polycyclic / phenol benzene
     # (no authoritative map -> backstop stays log-only there, /).
     atom_to_locant: Optional[Dict[int, int]] = None
-    # a phase -01 : True when the benzene parent is a PHENOL, so the
+    # a phase -01: True when the benzene parent is a PHENOL, so the
     # backstop excludes it from the inject allowlist (phenol benzene stays
     # log-only). None/False otherwise. POST-HOC, never into compute_confidence.
     is_phenol_benzene: Optional[bool] = None
@@ -289,20 +289,20 @@ CONFIDENCE_GATE_THRESHOLD: float = 0.40
 # single-candidate under current architecture, so weights affect confidence
 # quality rather than selection outcomes). Weights proportional to per-factor
 # discriminative power between InChI-matching and non-matching names:
-# fg_recognition (0.062) > substituent_completeness (0.047) >
-# ratio (0.042) = atom_coverage (0.042)
+#   fg_recognition (0.062) > substituent_completeness (0.047) >
+#   ratio (0.042) = atom_coverage (0.042)
 # Pre-calibration baseline: ratio=0.30, atom_cov=0.30, fg=0.25, sub=0.15
 
 # The active weights. ratio=0.0 from 145.2 -a.1 (zero IUPAC justification
 # per Blue Book grep). parent_correctness=0.0 from 145.1 (the factor is
 # scaffolded and contributes exactly 0.0).
 #
-# BYTE-IDENTICAL PROOF :
+# BYTE-IDENTICAL PROOF:
 # - Python 3.7+ dict iteration is insertion-order-deterministic.
 # - compute_confidence's sum-loop iterates FACTOR_WEIGHTS in insertion order.
 # - parent_correctness inserted LAST so the existing 4 weighted-sum terms
-# accumulate first; the 5th term (0.0 * factor) contributes exactly 0.0
-# by IEEE 754 (x + 0.0 = x for finite x).
+#   accumulate first; the 5th term (0.0 * factor) contributes exactly 0.0
+#   by IEEE 754 (x + 0.0 = x for finite x).
 # - Therefore confidence values are byte-identical to pre-145.1 code.
 #
 # RISK 2 (PATTERNS Risk 2): inserting parent_correctness in the MIDDLE would
@@ -386,8 +386,8 @@ def _compute_fg_recognition(features: Any) -> float:
     """Fraction of detected functional groups with known naming forms.
 
     The principal group is always counted as recognised (it becomes the
-    suffix). Non-principal groups are counted if they have a known prefix
-    form via ``get_prefix``.
+    suffix).  Non-principal groups are counted if they have a known prefix
+    form via ``get_prefix()``.
 
     Returns 1.0 when there are no functional groups to miss.
     """
@@ -490,7 +490,7 @@ def compute_confidence(
 
     # Factor 2: heavy atom coverage.
     # C4: record WHICH of the three things this number actually is. No
-    # production caller passes parent_atom_indices (candidate_pool.add
+    # production caller passes parent_atom_indices (candidate_pool.add()
     # withholds it as its "Risk 1" byte-identical mitigation), so in practice
     # this is the name-length proxy, numerically equal to ratio_score.
     if parent_atom_indices is not None:
@@ -505,13 +505,13 @@ def compute_confidence(
     # factors to 1.0. Two tiers:
     #
     # 1. Core retained names (is_retained_name=True in fused heterocycle
-    # data, e.g. adenine): boosted ALWAYS, regardless of molecule size.
-    # These identify biologically significant scaffolds that are valid
-    # as names even in large molecules (nucleotides, cofactors).
+    #    data, e.g. adenine): boosted ALWAYS, regardless of molecule size.
+    #    These identify biologically significant scaffolds that are valid
+    #    as names even in large molecules (nucleotides, cofactors).
     #
     # 2. Regular retained names (benzene, toluene, indole, etc.): boosted
-    # only for small molecules (total_heavy <= 15) to prevent incorrect
-    # boosting of e.g. "1H-indole" on a 36-atom benzamide.
+    #    only for small molecules (total_heavy <= 15) to prevent incorrect
+    #    boosting of e.g. "1H-indole" on a 36-atom benzamide.
     is_retained = _is_retained_scaffold_name(name)
     is_core = _is_core_retained_name(name) if is_retained else False
 
@@ -536,8 +536,8 @@ def compute_confidence(
         'fg_recognition': round(fg_recognition, 4),
         'substituent_completeness': round(sub_completeness, 4),
         # a phase: placeholder set to 0.0 so the sum-loop below
-        # doesn't raise KeyError on the new FACTOR_WEIGHTS key. CandidatePool.add
-        # overwrites this POST-HOC with the real ParentCorrectnessScorer.score
+        # doesn't raise KeyError on the new FACTOR_WEIGHTS key. CandidatePool.add()
+        # overwrites this POST-HOC with the real ParentCorrectnessScorer.score()
         # result. With FACTOR_WEIGHTS['parent_correctness'] = 0.0, the placeholder
         # contributes exactly 0.0 to confidence (IEEE 754) -- byte-identical safe.
         'parent_correctness': 0.0,
@@ -612,9 +612,9 @@ def select_best_candidate(candidates: List[CandidateName]) -> CandidateName:
 def log_confidence(candidate: CandidateName) -> None:
     """Log confidence at structured severity levels.
 
-    - confidence >= CONFIDENCE_HIGH: DEBUG
+    - confidence >= CONFIDENCE_HIGH:   DEBUG
     - confidence >= CONFIDENCE_MEDIUM: INFO
-    - confidence < CONFIDENCE_MEDIUM: WARNING
+    - confidence <  CONFIDENCE_MEDIUM: WARNING
     """
     if candidate.confidence >= CONFIDENCE_HIGH:
         logger.debug(
@@ -654,7 +654,7 @@ def retrieve_confidence() -> dict:
     When no metadata has been stored the record is the shared honest
     "unmeasured" record (C4): ``confidence=None``,
     ``verification='unverified'``, ``factors={}``. ``handler`` stays
-    ``'unknown'`` for that case because the ``name`` quality gates use
+    ``'unknown'`` for that case because the ``name()`` quality gates use
     ``handler != 'unknown'`` as their "was anything actually scored?" guard.
 
     ``confidence`` was previously ``0.0`` here. That is a fabricated FAIL --
@@ -681,7 +681,7 @@ def retrieve_confidence() -> dict:
         'factors': dict(candidate.factors),
         'coverage_provenance': provenance,
         'handler': candidate.handler,
-        # a phase -01 : surface the POST-HOC authoritative parent
+        # a phase -01: surface the POST-HOC authoritative parent
         # locant map + phenol flag for the namer backstop.
         'atom_to_locant': getattr(candidate, 'atom_to_locant', None),
         'is_phenol_benzene': getattr(candidate, 'is_phenol_benzene', None),

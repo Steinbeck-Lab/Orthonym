@@ -1,13 +1,13 @@
 """The nucleoside producer names what its name states, and refuses everything else.
 
- "SUBSTITUTION ON NUCLEOSIDES" (the Blue Book): "Nucleosides having retained names can
-be fully substituted on the purine or pyrimidine ring.... The ribofuranosyl component may be modified
-as prescribed for carbohydrates"; example `2'-deoxy-1-methylguanosine` (:54967): '2'-deoxy' is a prefix
+"SUBSTITUTION ON NUCLEOSIDES" (the Blue Book): "Nucleosides having retained names can
+be fully substituted on the purine or pyrimidine ring. ... The ribofuranosyl component may be modified
+as prescribed for carbohydrates"; example `2'-deoxy-1-methylguanosine`: '2'-deoxy' is a prefix
 cited in alphanumerical order with the base prefixes, not part of the stem.
 
 The producer reads the base from its exocyclic N/O markers and takes the stem from a table, so it
 must check what the stem and the alkyl words state: the beta-D-ribofuranosyl configuration
- "RETAINED NAMES OF NUCLEOSIDES",:54943), a sugar with nothing but the hydroxy groups, a
+("RETAINED NAMES OF NUCLEOSIDES"), a sugar with nothing but the hydroxy groups, a
 mancude base, and unbranched saturated alkyl groups. Each refused row below used to get a retained
 name of another compound (AZT was '5-methyl2'-deoxyuridine'); the OPSIN read-back blocked them, but
 the producer must not build them.
@@ -21,7 +21,7 @@ pytestmark = pytest.mark.unit
 
 
 @pytest.mark.parametrize("smiles, expected", [
-    # (:54967): '2'-deoxy' sorts with the base prefixes
+    #: '2'-deoxy' sorts with the base prefixes
     ("Nc1nc2c(ncn2[C@H]9C[C@H](O)[C@@H](CO)O9)c(=O)n1C", "2'-deoxy-1-methylguanosine"),
     ("CCNc1nc2c(ncn2[C@H]9C[C@H](O)[C@@H](CO)O9)c(=O)[nH]1", "2'-deoxy-N2-ethylguanosine"),
     ("COc1nc(N)nc2c1ncn2[C@H]9C[C@H](O)[C@@H](CO)O9", "2'-deoxy-O6-methylguanosine"),

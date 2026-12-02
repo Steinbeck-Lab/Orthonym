@@ -9,9 +9,9 @@ from ._helpers import default_tier_row, name_best_effort
 
 pytestmark = pytest.mark.opsin_gate
 
-CYCLIC_NOT_LEGACY = "c1cc2cc(c1)CCC1CCCC(CC2)C1"            #:23857
-DITHIA = "c1cc2c3cc(ccc3c1)CSCc1cccc3ccc(cc13)CSC2"         #:23895
-LEGACY = "c1cc2cc(c1)CCc1cccc(c1)CC2"                       # [2.2]metacyclophane,:15021
+CYCLIC_NOT_LEGACY = "c1cc2cc(c1)CCC1CCCC(CC2)C1"            #
+DITHIA = "c1cc2c3cc(ccc3c1)CSCc1cccc3ccc(cc13)CSC2"         #
+LEGACY = "c1cc2cc(c1)CCc1cccc(c1)CC2"                       # [2.2]metacyclophane
 
 
 @pytest.fixture(autouse=True)

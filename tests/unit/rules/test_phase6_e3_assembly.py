@@ -75,8 +75,8 @@ def test_saccharopine_names_and_full_rt(namer):
     # never enumerated at all (suppressed the atom-incomplete
     # '(2S)-aminopentanedioic acid' candidate). Decision A part 2 (2026-09-27):
     # the substituent descriptor was the bare "(S)"; it now carries its locant,
-    # "(5S)", the Blue Book; '[(1R)-1-chloropropyl]benzene
-    # (PIN)':44668), from the producer's own free-valence numbering.
+    # "(5S)" (the Blue Book; '[(1R)-1-chloropropyl]benzene
+    # (PIN)'), from the producer's own free-valence numbering.
     smi = "N[C@@H](CCCCN[C@@H](CCC(=O)O)C(=O)O)C(=O)O"
     name = namer.name(smi)
     assert name == "(2S)-2-{[(5S)-5-amino-5-carboxypentyl]amino}pentanedioic acid", name
@@ -86,7 +86,7 @@ def test_saccharopine_names_and_full_rt(namer):
 @pytest.mark.opsin_gate
 def test_saccharopine_integration_via_name_tiered(namer):
     # CHOKE-POINT-OFF-PATH guard: assert through the SAME integration surface
-    # a caller actually uses, not only namer.name, since a direct-helper
+    # a caller actually uses, not only namer.name(), since a direct-helper
     # test can pass while the real dispatch path never reaches the fix.
     smi = "N[C@@H](CCCCN[C@@H](CCC(=O)O)C(=O)O)C(=O)O"
     result = namer.name_tiered(smi)
@@ -162,7 +162,7 @@ def test_168479_names_the_arm_with_its_own_stereo_descriptor(namer, smi, expecte
     # ('unknown organic compound') because the arm's own (Z) descriptor was dropped and
     # refused the stereo-incomplete name. That residual is closed:
     # `substituent_naming._name_unsaturated_oxo_substituent` now cites the descriptor of the
-    # substituent's own backbone. NAMING OF STEREOISOMERS (the Blue Book),:44643:
+    # substituent's own backbone. NAMING OF STEREOISOMERS (the Blue Book),:
     # "When they relate to substituent groups, they are cited at the front of the corresponding
     # prefix" -> '[(2Z)-1-oxobut-2-en-2-yl]' (locant 2 = the arm's double bond C2=C3; the arm is
     # numbered from the aldehyde carbon C1, the free valence is at C2).

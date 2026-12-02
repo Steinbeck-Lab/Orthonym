@@ -340,7 +340,7 @@ def _tiered_name_text(row: dict, smiles: str, mode: str,
 
 
 def _timeout_text(smiles: str, seconds: float, mode: str, provenance: bool) -> Tuple[str, Optional[str]]:
-    """What a structure that ran out of ``--time-limit`` gets, decided as:func:`_tiered_name_text` decides
+    """What a structure that ran out of ``--time-limit`` gets, decided as :func:`_tiered_name_text` decides
     for a structure with no name: ``--provenance`` its row, ``label`` the label, ``raise`` raises the limit
     (code ``TIME_LIMIT``), ``empty`` an empty name and the reason line for the error stream."""
     if provenance:
@@ -382,7 +382,7 @@ _BELOW_PIN_NOTE = ("orthonym: note: the default returns the PIN when it can, els
 
 def _below_pin_note(row: dict) -> str:
     """The note, with the first reason a check gave for the name not being the PIN when there is one
-    ('...:...)'), so a reader sees why without --provenance."""
+    ('... (...)'), so a reader sees why without --provenance."""
     failures = row.get("spelling_failures") or []
     if not failures:
         return _BELOW_PIN_NOTE
@@ -426,7 +426,7 @@ def _add_file_options(parser: argparse.ArgumentParser) -> None:
 
 def _prepare_inputs(parser: argparse.ArgumentParser, parsed: argparse.Namespace) -> None:
     """``--sdf``: its records become the lines of ``--batch`` (``cli_sdf.batch_file``); then the usage checks
-    of:func:`_check_flag_combinations`."""
+    of :func:`_check_flag_combinations`."""
     if parsed.sdf:
         if parsed.batch or parsed.smiles:
             parser.error("--sdf names the records of a file; it cannot be combined with --batch or a SMILES")
@@ -546,8 +546,8 @@ def main(args: List[str] = None) -> int:
     # a phase Plan-03 Task 4 (internal notes telemetry):
     # Print the OPSIN-grammar pre-validation seven-bucket counter
     # histogram to stderr after naming. Always goes through the
-    # `Orthonym(...).get_validation_stats` accessor — never reads
-    # a module-global counter .
+    # `Orthonym(...).get_validation_stats()` accessor — never reads
+    # a module-global counter.
     parser.add_argument(
         "--validation-stats",
         action="store_true",
@@ -558,7 +558,7 @@ def main(args: List[str] = None) -> int:
     # a phase Plan-03 Task 9 (internal notes telemetry):
     # Print the CFR class-first dispatch counter histogram to stderr
     # after naming. Default-OFF (additive; existing CLI behavior
-    # unchanged). Goes through Orthonym(...).get_dispatch_stats
+    # unchanged). Goes through Orthonym(...).get_dispatch_stats()
     # accessor per internal notes + (never reads a module-global
     # counter). Stderr-only emission keeps stdout clean for piped use.
     parser.add_argument(
@@ -570,7 +570,7 @@ def main(args: List[str] = None) -> int:
 
     # a phase Plan-04 (internal notes) + a phase: --dump-tree emits the
     # NameTreeNode IR for the given SMILES. Default format is "text"
-    # (chemist-readable indented tree); --format json emits dataclasses.asdict
+    # (chemist-readable indented tree); --format json emits dataclasses.asdict()
     # JSON for machine consumption. The CLI invokes Orthonym.name_with_tree(smi)
     # which returns NamingResult(name, tree, atom_to_locant_hint). a phase:
     # every reachable handler plus the ion/retained boundary fallback populates
@@ -779,7 +779,7 @@ def main(args: List[str] = None) -> int:
     _tl.on_hard_stop(lambda: _single_timed_out(parsed), int(parsed.on_failure == "raise" and not parsed.provenance))
     try:
         # a phase Plan-03 Task 4: --validation-stats branch goes
-        # through Orthonym(...).get_validation_stats per
+        # through Orthonym(...).get_validation_stats() per
         # (never read a module-global counter). Branch is taken BEFORE
         # the existing default `print(name)` so the histogram is the
         # only stderr output path when the flag is on.
@@ -793,11 +793,11 @@ def main(args: List[str] = None) -> int:
             return 0
 
         # a phase Plan-03 Task 9 + a phase: --dispatch-stats
-        # branch goes through Orthonym(...).get_dispatch_stats AND
-        # Orthonym(...).get_inner_dispatch_stats per internal notes +
+        # branch goes through Orthonym(...).get_dispatch_stats() AND
+        # Orthonym(...).get_inner_dispatch_stats() per internal notes +
         # + (never read a module-global counter). Default-OFF;
         # stderr-only. Histogram is sorted by count descending for
-        # readability; StoutClass members print by.name (uppercase
+        # readability; StoutClass members print by .name (uppercase
         # identifier). Inner handler_ids print as-is (lowercase snake_case).
         if parsed.dispatch_stats:
             from orthonym.namer import Orthonym
@@ -833,7 +833,7 @@ def main(args: List[str] = None) -> int:
         # a phase Plan-04 (internal notes): --dump-tree dispatches BEFORE
         # the default print(name) branch so the IR is the sole stdout
         # emission. Default format is "text" (chemist-readable indented
-        # tree); --format json emits dataclasses.asdict JSON.
+        # tree); --format json emits dataclasses.asdict() JSON.
         if parsed.dump_tree:
             from orthonym.namer import Orthonym
             namer = Orthonym(style=parsed.style, **_emit_tier_flags(parsed.emit_tier))
@@ -981,7 +981,7 @@ class _BatchOutcome(NamedTuple):
 
 
 class _BatchLines:
-    """The naming of the lines of ``--batch``: one per call of:meth:`outcome`, which prints the reasons on the error
+    """The naming of the lines of ``--batch``: one per call of :meth:`outcome`, which prints the reasons on the error
     stream as the line is named. Used by the serial loop and, one per process, by the ``--jobs`` workers."""
 
     def __init__(self, style, emit_tier, emit_tier_given, provenance, confidence, on_failure, time_limit, *,
@@ -1046,7 +1046,7 @@ class _BatchLines:
 
 def _batch_outcomes(input_lines: List[str], jobs: int, lines: "_BatchLines"):
     """The outcome of every input line, in input order: named here one by one (``jobs`` 1), or in ``jobs`` spawn
-    workers (``orthonym.batch_pool``), each with its own:class:`_BatchLines` built from the same settings. A worker
+    workers (``orthonym.batch_pool``), each with its own :class:`_BatchLines` built from the same settings. A worker
     prints nothing itself: it returns what it wrote on the error stream for a line, and the reasons are printed here
     in input order. Like the serial run, the workers reserve no JVM slot (``orthonym.jvm_budget``, the budget of
     this repository's own tools): a reservation waited for a busy budget and wrote its own warning."""
@@ -1068,7 +1068,7 @@ _WORKER: dict = {}
 
 
 def _worker_init(settings) -> None:
-    """The start of a ``--jobs`` worker: what:func:`main` sets up before naming (one BLAS thread, the reason line
+    """The start of a ``--jobs`` worker: what :func:`main` sets up before naming (one BLAS thread, the reason line
     of each unnamed structure, RDKit's own messages off, the warm-up of a time limit), then the namer of its lines."""
     import faulthandler
 
@@ -1157,7 +1157,7 @@ def _process_batch(input_file: str, output_file: str, style: str,
     its name column is empty (the reason is printed on the error stream), the label,
     or an ``ERROR:`` row.
 
-    ``time_limit`` (seconds, None for none: ``--time-limit``, after:func:`cli_time_limit.prepare`) is the
+    ``time_limit`` (seconds, None for none: ``--time-limit``, after :func:`cli_time_limit.prepare`) is the
     wall-clock limit of each line. A line that runs out of it is a line with no name, with the code
     ``TIME_LIMIT`` (:func:`_timeout_text`), and the next line is named as in a fresh process: the limit
     puts the process-global naming state back, and the namer of the run is built anew.
@@ -1222,7 +1222,7 @@ def _process_batch(input_file: str, output_file: str, style: str,
 
 def _render_node(node, indent: str = "", is_last: bool = True) -> None:
     """a phase: recursively render a NameTreeNode with indented
-    box-drawing connectors. Nested ``prefixes`` subtrees render recursively
+    box-drawing connectors. Nested ``prefixes[]`` subtrees render recursively
     so a multi-prefix molecule shows its full structure (not a flat list)."""
     connector = "+-" if is_last else "|-"
     print(f"{indent}{connector} parent_stem: {node.parent_stem!r}")
@@ -1245,7 +1245,7 @@ def _print_tree_text(result) -> None:
     """a phase / a phase text renderer for ``--dump-tree``.
 
     Renders a ``NamingResult`` as an indented, chemist-readable tree with
-    recursive ``prefixes`` subtrees. a phase: every reachable handler plus
+    recursive ``prefixes[]`` subtrees. a phase: every reachable handler plus
     the ion/retained boundary fallback (namer.name_with_tree) populates a tree,
     so the Phase-160 ``tree=None`` placeholder is retired.
     """

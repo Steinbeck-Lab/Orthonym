@@ -1,11 +1,11 @@
 """Every multiplying prefix is ignored in alphanumerical order, not only those up to 'dodeca'.
 
-### **** ALPHANUMERICAL ORDER, (the Blue Book): "Simple prefixes... are first alphabetized; the
-multiplying prefixes, if necessary, are then inserted"; the numerical terms are those of (:2790) and
- (:2826), composed past 'icosa' ('henicosa', 'pentacosa', 'triaconta'). (:25799):
+### ALPHANUMERICAL ORDER, (the Blue Book): "Simple prefixes ... are first alphabetized; the
+multiplying prefixes, if necessary, are then inserted"; the numerical terms are those of and
+, composed past 'icosa' ('henicosa', 'pentacosa', 'triaconta').:
 '1,1,1,2,2,3,3,4,4,5,5,6,6,7,8,8,9,9,10,10,11,11,12,12,12-pentacosafluoro-7-(1,1,1,3,3,3-hexafluoro-2-methylpropan-
-2-yl)dodecane (PIN)': 'pentacosafluoro' is cited at 'f', before the compound prefix that begins with 'h',
-:3477). The sort key stopped at 'dodeca' and keyed 'pentacosafluoro' at 'p'.
+2-yl)dodecane (PIN)': 'pentacosafluoro' is cited at 'f', before the compound prefix that begins with 'h' (
+). The sort key stopped at 'dodeca' and keyed 'pentacosafluoro' at 'p'.
 """
 import pytest
 
@@ -22,7 +22,7 @@ pytestmark = [pytest.mark.unit]
     # a chain stem that begins like a multiplier is part of the name
     ("tridecanoyl", "tridecanoyl"), ("hexadecan-2-yl", "hexadecan-2-yl"), ("pentacosyl", "pentacosyl"),
     ("tritriacontyl", "tritriacontyl"), ("hexatriacontyl", "hexatriacontyl"), ("docosanamido", "docosanamido"),
-    #... and so is a chain stem followed by its multiplied 'en'
+    # ... and so is a chain stem followed by its multiplied 'en'
     ("docosahexaenoyl", "docosahexaenoyl"), ("icosatetraenoyl", "icosatetraenoyl"),
 ])
 def test_multiplier_left_out_of_the_key(prefix, key):

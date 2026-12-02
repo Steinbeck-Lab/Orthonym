@@ -20,7 +20,7 @@ existing guard in ``name_mixed_spiro_fused`` (OPSIN rejects a lettered locant in
 the spiro slot). 0-wrong is absolute; every emission is round-trip gated.
 
 Governing rules: / (fusion-position letter locants),
- (spiro-component citation + low locants to the spiro atoms),
+(spiro-component citation + low locants to the spiro atoms),
 the Blue Book (fusion-position letter locants). OPSIN 2.9.0-verified.
 
 VERIFIED witness: ``CC12CCCCN2CC2(CC1)OC2`` (quinolizidine spiro-oxirane, methyl
@@ -76,14 +76,14 @@ def _rt_ok(smiles: str, name: str) -> bool:
 
 
 # --- the verified witness: catalog fused heterocycle spiro component, methyl on
-# the ring-fusion carbon (9a) -----------------------------------------------
+#     the ring-fusion carbon (9a) -----------------------------------------------
 # oxirane sorts alphabetically before quinolizine, so quinolizine is the PRIMED
 # (second-cited) component and its fusion locant is carried as a primed tuple
 # ('9a', "'"). The saturated component is cited as its mancude parent
 # (4H-quinolizine, the retained PIN, the Blue Book; 'quinolizidine' is not a
 # Blue Book name) with its indicated hydrogen and hydro prefixes in front of the spiro
-# name, (:10260), as in '4′a,5′,6′,7′,8′,8′a-hexahydro-1′H-spiro[imidazolidine-
-# 4,2′-quinoxaline] (PIN)' (:17050). Was "9a'-methylspiro[oxirane-2,3'-quinolizidine]":
+# name, as in '4′a,5′,6′,7′,8′,8′a-hexahydro-1′H-spiro[imidazolidine-
+# 4,2′-quinoxaline] (PIN)'. Was "9a'-methylspiro[oxirane-2,3'-quinolizidine]":
 # the merge of PIN class program batch 2 (Task 9, the mancude component spelling) with
 # quick wins e2cee144c (the catalogue numbering maps, 4H-quinolizine among them).
 WITNESS_SMILES = "CC12CCCCN2CC2(CC1)OC2"
@@ -149,13 +149,13 @@ PIN_CONTROLS = {
     # (alphanumerical order), (the Blue Book)
     "CC12CCCCC2CCC2(N1)OC2": "8a'-methyl-3',4',4'a,5',6',7',8',8'a-octahydro-1'H-spiro[oxirane-2,2'-quinoline]",
     # catalog fused heterocycle, plain substituent (not on a fusion atom):
-    # LO3: the builder's PIN replaces the catalogue name '9a-methylquinolizidine',
-    # the Blue Book;:17026 "Total hydrogenation is indicated by the appropriate
-    # multiplicative prefixes... but locants are omitted"); OPSIN 2.9.0 reads it back to the input
+    # LO3: the builder's PIN replaces the catalogue name '9a-methylquinolizidine' (
+    # the Blue Book; "Total hydrogenation is indicated by the appropriate
+    # multiplicative prefixes ... but locants are omitted"); OPSIN 2.9.0 reads it back to the input
     "CC12CCCCN1CCCC2": "9a-methyloctahydro-2H-quinolizine",
     # undecorated catalog-branch spiro core (SAME code path, no fusion decoration):
     # was "spiro[oxirane-2,3'-quinolizidine]", re-spelled as the witness above
-    #, the Blue Book); now the default tier's PIN as well
+    # (the Blue Book); now the default tier's PIN as well
     "O1CC11CCC2CCCCN2C1": "1',6',7',8',9',9'a-hexahydro-2'H,4'H-spiro[oxirane-2,3'-quinolizine]",
 }
 

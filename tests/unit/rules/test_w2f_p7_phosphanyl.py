@@ -3,7 +3,7 @@
 Wiring the existing ``rules/phosphorus.get_phosphanyl_prefix`` into the acyclic
 substituent path via ``name_substituent`` Tier 1.93 so a ``-PH2`` on an acid
 chain is cited as the ``phosphanyl`` prefix. The phosphoryl/phosphonic ``P=O``
-oxoacid path must stay untouched (fail-closed collision guard,.
+oxoacid path must stay untouched (fail-closed collision guard).
 """
 
 import orthonym
@@ -11,12 +11,12 @@ import orthonym
 
 class TestPhosphanylSubstituent:
     def test_phosphanyl_on_acid_chain(self):
-        # /: -PH2 on propanoic acid at C3
+        # / -PH2 on propanoic acid at C3
         assert orthonym.name_compound("OC(=O)CCP", style="pin") == \
             "3-phosphanylpropanoic acid"
 
     def test_phosphanyl_on_alkane(self):
-        # BB: 'propyl' is the retained PIN prefix; phosphane parent
+        # BB 'propyl' is the retained PIN prefix; phosphane parent
         assert orthonym.name_compound("CCCP", style="pin") == "propylphosphane"
 
     def test_phosphoric_acid_unchanged(self):

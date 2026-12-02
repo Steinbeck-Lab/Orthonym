@@ -5,21 +5,21 @@ compares it against ``len(binding.atom_ids)`` and raises an ``error``-severity
 ``ARITY_MISMATCH`` on disagreement. A confidently WRONG answer therefore makes
 P6 reject a CORRECT name -- and it did. Reproduced before this suite existed:
 
-====================== ======== ======= =====================================
-token answered truth why
-====================== ======== ======= =====================================
-``benzoyl`` 6 8 only tiling was the FUSION prefix
+======================  ========  =======  =====================================
+token                   answered  truth    why
+======================  ========  =======  =====================================
+``benzoyl``             6         8        only tiling was the FUSION prefix
                                            ``benzo`` + ``yl``; no ``benz`` acyl
                                            stem exists to contradict it
-``diazenyl`` 0 2 only tiling was ``di|az|en|yl`` -- a
+``diazenyl``            0         2        only tiling was ``di|az|en|yl`` -- a
                                            replacement prefix qualifying nothing
-``diazenylidene`` 0 2 same
-``benzoic acid`` 8 9 ``benzo`` + ``ic acid``
-``benzoate`` 8 9 ``benzo`` + ``ate``
-``oxalic acid`` 3 6 ``ox`` + ``al`` + ``ic acid``
-``phosphate`` 2 5 ``phosph`` + ``ate``
-``alanylalanine`` 7 11 ``al`` (a SUFFIX) read token-initially
-====================== ======== ======= =====================================
+``diazenylidene``       0         2        same
+``benzoic acid``        8         9        ``benzo`` + ``ic acid``
+``benzoate``            8         9        ``benzo`` + ``ate``
+``oxalic acid``         3         6        ``ox`` + ``al`` + ``ic acid``
+``phosphate``           2         5        ``phosph`` + ``ate``
+``alanylalanine``       7         11       ``al`` (a SUFFIX) read token-initially
+======================  ========  =======  =====================================
 
 ``diazenyl`` is the one that bit: it is the prefix of three Blue Book PINs in
 ``benchmarks/the gold set/packs/characteristic_groups.json``, so P6 failed
@@ -124,7 +124,7 @@ _ROOT_CAUSE_REFUSALS = [
     # is still soundly (non-confidently) refused -- only the diagnostic reason
     # moved earlier in the pipeline.
     ("alanylalanine", BindingKind.SUFFIX, "unparsed residue"),
-    #... and attaches to a parent hydride, not to a molecule that already
+    # ... and attaches to a parent hydride, not to a molecule that already
     # carries the group ('phosphoramid' already holds the acid oxygens) nor to a
     # substituent prefix (where the accounting is functional REPLACEMENT).
     ("nitroformic acid", BindingKind.SUFFIX, "no parent hydride"),
@@ -189,7 +189,7 @@ _NEWLY_CORRECT = [
     # on a methanone = 14 (was 8, the multiplier swallowing the whole tail).
     ("diphenylmethanone", 14),
     ("diphenylethenone", 15),
-    # Terminal-'e' elision of a named ring (a)).
+    # Terminal-'e' elision of a named ring.
     ("pyridinyl", 6),
     ("cyclohexanol", 7),
     ("propanoic acid", 5),
@@ -270,7 +270,7 @@ def test_narrowing_the_lexicon_by_kind_cannot_hide_a_reading():
 # P6 on the three Blue Book PINs the defect broke
 # ---------------------------------------------------------------------------
 
-#: (SMILES, PIN, bindings). Blue Book /; gold rows
+#: (SMILES, PIN, bindings). Blue Book / gold rows
 #: W2-NPREF-DIAZENYL-P68, W2-NPREF-DIAZENYL, W2-NPREF-DIAZENYL-SORT in
 #: benchmarks/the gold set/packs/characteristic_groups.json.
 _DIAZENYL_GOLD = [

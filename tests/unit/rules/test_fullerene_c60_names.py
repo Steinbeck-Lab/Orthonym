@@ -6,11 +6,11 @@ Writer: ``rules.bridged_fused_pin.fullerene`` (the parent and its numberings, in
 own reader, because OPSIN reads no fullerene name (``carveout:fullerene``). The structures are built from the
 template of ``data.fullerene_c60`` (``tests/support/fullerene_adducts.py``), so no data file is needed.
 
-* Systematic names (the Blue Book); NUMBERING OF FULLERENES (:15336);
-* Fullerenes and modified fullerenes ortho fused to organic rings or ring systems (:15464-15480):
+* Systematic names (the Blue Book); NUMBERING OF FULLERENES;
+* Fullerenes and modified fullerenes ortho fused to organic rings or ring systems:
   '3'H-cyclopropa[1,9](C60-Ih)[5,6]fullerene (PIN)', '[1,3]dioxolo[4',5':1,9](C60-Ih)[5,6]fullerene (PIN)',
   'tris(oxireno)[2',3':1,9;...](C60-Ih)[5,6]fullerene (PIN)';
-* (:25834) '1-(trifluoromethyl)-1,9-dihydro(C60-Ih)[5,6]fullerene'; (:26870) '(C60-Ih)
+* '1-(trifluoromethyl)-1,9-dihydro(C60-Ih)[5,6]fullerene'; '(C60-Ih)
   [5,6]fulleren-1(9H)-ol'.
 
 No fullerene name is a PIN here (``record_non_pin_fragment``): the tier is best-effort and the label never
@@ -39,13 +39,13 @@ def best_effort(smiles):
 
 PINNED = [
     # (fragment on the bond 1,9 or None for the bare cage, the name)
-    (None, CORE),                                                                       # (:15322)
-    ("[1*]C[2*]", "3'H-cyclopropa[1,9]" + CORE),                                       # (:15464)
+    (None, CORE),                                                                       #
+    ("[1*]C[2*]", "3'H-cyclopropa[1,9]" + CORE),                                       #
     ("[1*]O[2*]", "oxireno[2',3':1,9]" + CORE),                                        # the oxirene of tris(oxireno)
-    ("[1*]OCO[2*]", "2'H-[1,3]dioxolo[4',5':1,9]" + CORE),                             #, with its CH2 hydrogen
+    ("[1*]OCO[2*]", "2'H-[1,3]dioxolo[4',5':1,9]" + CORE),                             # with its CH2 hydrogen
     ("[1*].[2*]", "1,9-dihydro" + CORE),
-    ("[1*]C(F)(F)F.[2*]", "1-(trifluoromethyl)-1,9-dihydro" + CORE),                    # (:25834)
-    ("[1*]O.[2*]", "(C60-Ih)[5,6]fulleren-1(9H)-ol"),                                  # (:26870)
+    ("[1*]C(F)(F)F.[2*]", "1-(trifluoromethyl)-1,9-dihydro" + CORE),                    #
+    ("[1*]O.[2*]", "(C60-Ih)[5,6]fulleren-1(9H)-ol"),                                  #
     ("[1*]O.[2*]O", CORE + "-1,9-diol"),
     ("[1*]C.[2*]C", "1,9-dimethyl-1,9-dihydro" + CORE),
     ("[1*]CN(C)C[2*]", "1'-methyl-1',5'-dihydro-2'H-pyrrolo[3',4':1,9]" + CORE),
@@ -118,7 +118,7 @@ def test_the_name_does_not_depend_on_the_atom_order_or_the_kekule_form():
 
 
 def test_lowest_locants_choose_among_the_symmetries_of_the_cage():
-    # (f) (the Blue Book): the group goes to the lower locant, 1 of the two atoms of the bond 1,9 (a
+    # (the Blue Book): the group goes to the lower locant, 1 of the two atoms of the bond 1,9 (a
     # symmetry of the cage swaps them): the numbering that puts the group on any other bond is a numbering of the
     # same cage, so the bond is always 1,9 and the group always on 1
     for a, b in ((1, 9), (2, 12), (7, 8), (52, 60), (36, 37)):

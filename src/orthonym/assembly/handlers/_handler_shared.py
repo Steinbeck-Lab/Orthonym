@@ -13,8 +13,8 @@ discipline, composer.py STILL OWNS:
 The substrate ships THIS module so handler files can write the
 forward-looking import path::
 
-    from._handler_shared import name_iso_x_cyanate
-    from._handler_shared import name_r_group
+    from ._handler_shared import name_iso_x_cyanate
+    from ._handler_shared import name_r_group
 
 while internally the symbols delegate (via lazy import inside each
 function body) to composer.py. When Plan-03 commit 03-10 lands, the
@@ -45,16 +45,16 @@ References:
 PHASE 160.2 EXTENSION (Plan-02-01; internal notes +):
 Six NEW public functions lifted verbatim from composer.py per the
 two-step "helpers-first" extraction:
-  - _generate_chain_parent (composer.py:3785-3818, 33 LOC)
-  - _generate_ring_parent (composer.py:3821-3893, 72 LOC)
-  - _generate_suffix (composer.py:3934-4076, 142 LOC)
-  - _generate_prefixes (composer.py:4079-4282, 203 LOC)
+  - _generate_chain_parent  (composer.py:3785-3818, 33 LOC)
+  - _generate_ring_parent   (composer.py:3821-3893, 72 LOC)
+  - _generate_suffix        (composer.py:3934-4076, 142 LOC)
+  - _generate_prefixes      (composer.py:4079-4282, 203 LOC)
   - _generate_stereodescriptors (composer.py:6634-6704, 70 LOC)
-  - _assemble_fragments (composer.py:6799-6954, 155 LOC)
+  - _assemble_fragments     (composer.py:6799-6954, 155 LOC)
 
 Each function body is COPIED VERBATIM from composer.py per a phase
 mechanical-translation discipline. composer.py keeps thin re-export shims
-(``from.handlers._handler_shared import _generate_chain_parent`` at module
+(``from .handlers._handler_shared import _generate_chain_parent`` at module
 top) so all in-file call sites in _name_oxime_or_hydrazone,
 _assemble_amide_name, _assemble_amine_name, _assemble_ring_with_ester_prefixes,
 _assemble_complex_ring_name remain byte-identical per internal notes
@@ -224,7 +224,7 @@ def _generate_chain_parent(features: Any) -> "NameFragment":
     # Get chain prefix (stem)
     stem = get_chain_prefix(chain_length)
 
-    # task 9 /: a skeletal chain with embedded heteroatoms
+    # task 9 / a skeletal chain with embedded heteroatoms
     # (the replacement-nomenclature parent) cites them as 'oxa'/
     # 'aza'/'thia' prefixes with their locants — the bare carbon stem
     # silently described a DIFFERENT molecule ('dodecane' for a chain
@@ -241,7 +241,7 @@ def _generate_chain_parent(features: Any) -> "NameFragment":
             _het_positions = {}
     if _het_positions:
         from ...rules.locants import compare_locant_sets
-        #: heteroatom replacement terms get LOWEST locants
+        # heteroatom replacement terms get LOWEST locants
         # before detachable prefixes — re-orient (reverse) when reversal
         # lowers the heteroatom locant set.
         _n = chain_length
@@ -330,8 +330,8 @@ def _carbocycle_triple_bonds_spellable(ring_size: int, n_double: int, n_triple: 
 
     No for a six-membered ring: (the Blue Book) names the hydro
     derivatives of benzene 'cyclohexene' and 'cyclohexadiene', and
-    (:17173) names its didehydro derivative '1,2-didehydrobenzene (PIN)'
-    (:17175, "cyclohexa-1,3-dien-5-yne (formerly called 'benzyne')"); the Blue
+    names its didehydro derivative '1,2-didehydrobenzene (PIN)'
+    ("cyclohexa-1,3-dien-5-yne (formerly called 'benzyne')"); the Blue
     Book has no 'yne' PIN in that family. No either when the endings have no
     settled spelling (``multiple_bond_endings_spellable``)."""
     from ..composition_primitives import multiple_bond_endings_spellable
@@ -374,7 +374,7 @@ def _generate_ring_parent(features: Any) -> "NameFragment":
     # atoms as open-chain substituents and lose their ring bonds -- a different
     # molecule ('1-henicosylhydroxy-4,4-dimethyloxocyclohexane' for a
     # pentacyclic triterpenoid, '6-nonylcyclonona-1,5-diene' for a tricyclic
-    # sesquiterpene). Such a ring system is named as a whole von Baeyer,
+    # sesquiterpene). Such a ring system is named as a whole (von Baeyer,
     # spiro, fusion), so return the empty parent: every caller reads
     # an empty stem as "this ring needs its specialised handler".
     if not _is_monocyclic_ring_system(getattr(features, 'mol', None), principal_ring):
@@ -408,7 +408,7 @@ def _generate_ring_parent(features: Any) -> "NameFragment":
     elif ring_type == 'cycloalkene':
         # Get double and triple bond locants from features:
         # (the Blue Book) "The presence of one or more double or triple
-        # bonds... is denoted by changing the ending 'ane'... to 'ene' or 'yne'".
+        # bonds ... is denoted by changing the ending 'ane' ... to 'ene' or 'yne'".
         ring_double_bond_locants = getattr(features, 'ring_double_bond_locants', [])
         ring_triple_bond_locants = getattr(features, 'ring_triple_bond_locants', [])
         if ring_triple_bond_locants and not _carbocycle_triple_bonds_spellable(
@@ -437,7 +437,7 @@ def _generate_ring_parent(features: Any) -> "NameFragment":
     return NameFragment(text="", fragment_type="parent")
 
 
-# (c) licence: suffix classes with Blue Book evidence that the trivial
+# licence: suffix classes with Blue Book evidence that the trivial
 # mono-suffix ring locant is withheld. NOT a spelling table -- a scope restriction on
 # an otherwise structural predicate. `imine` is excluded on purpose; see the docstring.
 _P14_3_4_RING_SUFFIX_CLASSES = frozenset({
@@ -446,12 +446,12 @@ _P14_3_4_RING_SUFFIX_CLASSES = frozenset({
     'thiol', 'selenol', 'tellurol',
     'primary_amine', 'amine',
     'secondary_amine', 'tertiary_amine',
-    # (c) (the Blue Book), the same shape with the two-atom chalcogen group of Table 6.1 (:27972)
+    # (the Blue Book), the same shape with the two-atom chalcogen group of Table 6.1
     'so_thioperoxol', 'os_thioperoxol', 'dithioperoxol', 'diselenoperoxol', 'ditelluroperoxol',
-    'hydroperoxide',     # -OOH: 'cyclohexaneperoxol', the same two-atom group,:27935)
+    'hydroperoxide',     # -OOH: 'cyclohexaneperoxol', the same two-atom group
 })
 
-# The two-atom suffix groups, the Blue Book): the element of the atom bonded to the
+# The two-atom suffix groups (the Blue Book): the element of the atom bonded to the
 # skeletal atom, then of the terminal one. Their ring is monosubstituted when nothing else hangs on it.
 _TWO_ATOM_RING_SUFFIX_GROUPS = {
     'so_thioperoxol': ('S', 'O'), 'os_thioperoxol': ('O', 'S'), 'dithioperoxol': ('S', 'S'), 'hydroperoxide': ('O', 'O'),
@@ -460,7 +460,7 @@ _TWO_ATOM_RING_SUFFIX_GROUPS = {
 
 
 def _ring_carries_only_a_two_atom_group(mol, ring_set, features, suffix_ring_atoms, group) -> bool:
-    """(c) for -SOH / -OSH / -SSH: "The locant '1' is omitted... (c) in monosubstituted homogeneous
+    """for -SOH / -OSH / -SSH: "The locant '1' is omitted ... (c) in monosubstituted homogeneous
     monocyclic rings" (the Blue Book, 'cyclohexanethiol (PIN)'). True only when the ring (already checked: one
     saturated all-carbon monocycle) has the group and nothing else: exactly two atoms outside it, the first bonded
     to one ring atom (the one the suffix is on, when the caller says which) and the second to the first only."""
@@ -486,13 +486,13 @@ def _ring_carries_only_a_two_atom_group(mol, ring_set, features, suffix_ring_ato
     return _input is not None and _input.GetNumHeavyAtoms() == len(ring_set) + 2
 
 # The N-substituted amine classes: licensed only through
-# `_ring_amine_carries_only_n_substituents`, the Blue Book).
+# `_ring_amine_carries_only_n_substituents` (the Blue Book).
 _N_SUBSTITUTED_RING_AMINE_CLASSES = frozenset({'secondary_amine', 'tertiary_amine'})
 
 
 def _ring_amine_carries_only_n_substituents(mol, ring_set, features,
                                             suffix_ring_atoms=None) -> bool:
-    """(c) for an N-substituted ring amine: the ring is monosubstituted.
+    """for an N-substituted ring amine: the ring is monosubstituted.
 
     True only when the ring (already checked: one saturated all-carbon monocycle)
     has exactly ONE bond to the rest of the molecule, that bond goes to a neutral,
@@ -500,7 +500,7 @@ def _ring_amine_carries_only_n_substituents(mol, ring_set, features,
     nitrogen. Then every other ring position is an unsubstituted CH2 and the
     nitrogen's own substituents are cited with the italic `N` locant, outside the
     ring's locant scope: '*N*-butylcyclopropanamine (PIN)' (the Blue Book,
-     Secondary and tertiary amines,:26223). Deny by default otherwise.
+    Secondary and tertiary amines). Deny by default otherwise.
     """
     from rdkit import Chem as _Chem
     if len(_Chem.GetMolFrags(mol)) != 1:
@@ -542,10 +542,10 @@ def _special_ring_suffix_licence(features, mol, ring_set, suffix_ring_atoms):
 
 def _ring_suffix_locant_is_trivial(features, oriented_ring, ring_idx_to_locant,
                                    suffix_ring_atoms=None) -> bool:
-    """(c): may a single non-terminal ring suffix drop its locant?
+    """may a single non-terminal ring suffix drop its locant?
 
-     Phase C tranche A. **DENY BY DEFAULT** — "Citation of locants"
-    (``the Blue Book``) says *"if any locants are essential … then all locants
+    Phase C tranche A. **DENY BY DEFAULT** — "Citation of locants"
+    (the Blue Book) says *"if any locants are essential … then all locants
     must be cited"*, so this returns True only for the case where the Blue Book's own
     ``(PIN)`` rows show the locant withheld, and False for everything else including
     anything it cannot positively establish.
@@ -554,7 +554,7 @@ def _ring_suffix_locant_is_trivial(features, oriented_ring, ring_idx_to_locant,
       * the parent is ONE ring (monocyclic) — a fused system numbers
         non-equivalently, so ``naphthalen-1-ol`` keeps its locant;
       * every ring atom is carbon — a heterocycle keeps it
-        (``piperidine-1-carbonitrile``, ``:34730``);
+        (``piperidine-1-carbonitrile``);
       * every ring bond is single — unsaturation makes positions distinct, so
         ``cyclohex-2-en-1-ol`` keeps its locant;
       * every ring atom other than the suffix-bearing one is an unsubstituted CH2 —
@@ -562,7 +562,7 @@ def _ring_suffix_locant_is_trivial(features, oriented_ring, ring_idx_to_locant,
         (``4-methylcyclohexan-1-one``).
 
     Under those conditions every substitutable position is equivalent
-     *"only one kind of substitutable hydrogen"*), so ``1`` carries no
+    (*"only one kind of substitutable hydrogen"*), so ``1`` carries no
     information: ``cyclohexanone``, ``cyclopentanol``, ``cyclohexanethiol``.
 
     ⚠ **The four conditions are deliberately OVER-DETERMINED, and mutation testing
@@ -582,7 +582,7 @@ def _ring_suffix_locant_is_trivial(features, oriented_ring, ring_idx_to_locant,
         those two cover substitution jointly.
 
     Removing the whole predicate breaks 4 tests. Each condition is kept because it
-    states one clause of (c) explicitly and defends the licence if another
+    states one clause of explicitly and defends the licence if another
     clause is ever loosened — not because it is independently exercised.
     """
     mol = getattr(features, 'mol', None)
@@ -590,7 +590,7 @@ def _ring_suffix_locant_is_trivial(features, oriented_ring, ring_idx_to_locant,
         return False
     # (the Blue Book) as an AMBIENT scope. Some essential-locant facts are known
     # only OUTSIDE this call: rules/isotopes.py strips every label and names the
-    # isotope-FREE skeleton, so `features.mol` here has GetIsotope==0 everywhere and
+    # isotope-FREE skeleton, so `features.mol` here has GetIsotope()==0 everywhere and
     # every isotope test we could write is structurally False. MEASURED: `OC1CCCC[13CH2]1`
     # shipped `(2-13C1)cyclohexanol` where (the Blue Book) requires
     # `(2-13C)cyclohexan-1-ol` -- the Blue Book prints the elided form as "[not
@@ -602,10 +602,10 @@ def _ring_suffix_locant_is_trivial(features, oriented_ring, ring_idx_to_locant,
 
     # Suffix-class allowlist. is deny-by-default, so a class is licensed only
     # where the Blue Book actually shows the locant withheld:
-    # ketone -- verbatim "'cyclohexanone' (PIN)" the Blue Book (+ the Blue Book, the Blue Book)
+    # ketone -- verbatim "'cyclohexanone' (PIN)" the Blue Book (+ the Blue Book)
     # alcohol -- verbatim "(1) cyclopentanol (PIN)" the Blue Book
-    # thiol -- (c) worked example `cyclohexanethiol`
-    # amine -- same shape, single monovalent heteroatom suffix
+    # thiol -- worked example `cyclohexanethiol`
+    #   amine    -- same shape, single monovalent heteroatom suffix
     #
     # `imine` is DELIBERATELY EXCLUDED. There is no verbatim bare `-imine` row (the
     # Phase C derivation flagged it as the lowest-confidence of its five gold
@@ -660,30 +660,30 @@ def _ring_suffix_locant_is_trivial(features, oriented_ring, ring_idx_to_locant,
     # else in the name can carry a locant, and `1` cannot be distinctive.
     #
     # Two earlier, cleverer versions each shipped a defect:
-    # (1) exempting every atom of `features.principal_group_atoms` from a per-atom
-    # CH2 test -- but a ring ketone's SMARTS match spans BOTH ALPHA CARBONS
-    # (`O=C1CCCCC1CCCCC` -> `(2, 1, 0, 6)`, atom 6 bearing the pentyl), so an
-    # alpha substituent was invisible and `2-pentylcyclohexanone` shipped. The
-    # GATE caught it as a protect regression; `4-methylcyclohexan-1-one` had
-    # passed only because position 4 is not an alpha carbon.
-    # (2) a per-ring-atom test alone still licensed `ON=C1CCCCC1` ->
-    # `N-hydroxycyclohexanimine`, because the N-hydroxy hangs off the SUFFIX
-    # heteroatom, not off a ring atom. But `N` is an ESSENTIAL locant in the
+    #   (1) exempting every atom of `features.principal_group_atoms` from a per-atom
+    #       CH2 test -- but a ring ketone's SMARTS match spans BOTH ALPHA CARBONS
+    #       (`O=C1CCCCC1CCCCC` -> `(2, 1, 0, 6)`, atom 6 bearing the pentyl), so an
+    #       alpha substituent was invisible and `2-pentylcyclohexanone` shipped. The
+    #       GATE caught it as a protect regression; `4-methylcyclohexan-1-one` had
+    #       passed only because position 4 is not an alpha carbon.
+    #   (2) a per-ring-atom test alone still licensed `ON=C1CCCCC1` ->
+    #       `N-hydroxycyclohexanimine`, because the N-hydroxy hangs off the SUFFIX
+    #       heteroatom, not off a ring atom. But `N` is an ESSENTIAL locant in the
     # same scope, and (the Blue Book) says one essential locant in a scope
-    # restores every locant in that scope -- so `N-hydroxycyclohexan-1-imine`
-    # is right. The GATE caught that one too, as a target regression.
+    #       restores every locant in that scope -- so `N-hydroxycyclohexan-1-imine`
+    #       is right. The GATE caught that one too, as a target regression.
     #
     # Hence: count heavy atoms. Anything beyond ring + 1 -- a ring substituent, an
     # N-substituent on the suffix, a multi-atom suffix such as -C(=O)OOH -- denies.
     # That leaves `-one` / `-ol` / `-thiol` / `-amine` / `-imine` on a bare
-    # cycloalkane, which is exactly the evidence base (the Blue Book, the Blue Book,
-    # (c)). Widening beyond it needs the real per-scope locant machinery
+    # cycloalkane, which is exactly the evidence base (the Blue Book,
+    #). Widening beyond it needs the real per-scope locant machinery
     # and belongs in tranche B, not in a looser predicate here.
     #
     # The one widening with verbatim evidence: an N-SUBSTITUTED ring amine. The
     # N-substituents hang off the suffix nitrogen, not off the ring, so the ring is
     # still monosubstituted -- (the Blue Book) '*N*-butylcyclopropanamine (PIN)
-    #... (not *N*-cyclopropylbutan-1-amine)' (the Blue Book). The `N` locant is NOT an
+    # ... (not *N*-cyclopropylbutan-1-amine)' (the Blue Book). The `N` locant is NOT an
     # essential locant of the ring's scope there (contrast the oxime above, class
     # `imine`, still excluded).
     special = _special_ring_suffix_licence(features, mol, ring_set, suffix_ring_atoms)
@@ -698,8 +698,8 @@ def _ring_suffix_locant_is_trivial(features, oriented_ring, ring_idx_to_locant,
     # **THAT CLAIM IS FALSE, and the guard is a NO-OP for the molecule it names.**
     # Measured with a call-trace validated on two known positives (`cyclohexanone`,
     # `cyclopentanol`), `ON=C1CCCCC1` reaches this predicate with:
-    # principal_group='imine' len(ring)=6 mol.GetNumHeavyAtoms=7
-    # features.canonical_smiles='N=C1CCCCC1' -> re-parsed heavy atoms = 7
+    #     principal_group='imine'  len(ring)=6  mol.GetNumHeavyAtoms()=7
+    #     features.canonical_smiles='N=C1CCCCC1'  -> re-parsed heavy atoms = 7
     # `canonical_smiles` is NOT the original input -- the perception layer strips the
     # oxime OH from it too -- so `7 == 6+1` PASSES here exactly as it passes above.
     # The oxime and the plain imine `N=C1CCCCC1` arrive at this function with
@@ -707,12 +707,12 @@ def _ring_suffix_locant_is_trivial(features, oriented_ring, ring_idx_to_locant,
     # actually denied the oxime was the `_P14_3_4_RING_SUFFIX_CLASSES` allowlist.
     #
     # ⇒ Two consequences, both load-bearing:
-    # 1. The `imine` exclusion above is NOT redundant belt-and-braces; it is the sole
-    # guard. Do not remove it on the reasoning that this re-check backs it up.
-    # 2. Re-admitting `imine` (Phase C tranche B Task 4) is IMPOSSIBLE at this site,
-    # not merely awkward: no predicate here can distinguish the two molecules. It
-    # must be decided where the `N-hydroxy` prefix fragment exists (the assembler),
-    # or left excluded.
+    #   1. The `imine` exclusion above is NOT redundant belt-and-braces; it is the sole
+    #      guard. Do not remove it on the reasoning that this re-check backs it up.
+    #   2. Re-admitting `imine` (Phase C tranche B Task 4) is IMPOSSIBLE at this site,
+    #      not merely awkward: no predicate here can distinguish the two molecules. It
+    #      must be decided where the `N-hydroxy` prefix fragment exists (the assembler),
+    #      or left excluded.
     # This block is retained because it still denies a scope whose canonical_smiles
     # genuinely carries extra atoms, but what it guards has NOT been re-derived --
     # treat its coverage as unknown rather than as documented.
@@ -745,11 +745,11 @@ def _ring_suffix_locant_is_trivial(features, oriented_ring, ring_idx_to_locant,
 def _sulfur_oxoacid_ring_suffix_locant_is_trivial(
         features, oriented_ring, ring_idx_to_locant,
         suffix_ring_atoms=None) -> bool:
-    """(c): may a ring -sulfonic/-sulfinic acid suffix drop its locant?
+    """may a ring -sulfonic/-sulfinic acid suffix drop its locant?
 
     v52 P1 a review-fix a performance pass (Task D2). Sibling of `_ring_suffix_locant_is_trivial`
     above, licensing the SAME "monosubstituted homogeneous ring" omission
-    (c), the Blue Book: "the locant '1' is omitted in
+    (the Blue Book: "the locant '1' is omitted in
     monosubstituted homogeneous monocyclic rings") for a MULTI-ATOM exocyclic
     suffix group (S + its =O/-OH ligands), which the sibling's "ring + exactly
     ONE extra heavy atom" heavy-atom-count test structurally cannot admit: a
@@ -761,7 +761,7 @@ def _sulfur_oxoacid_ring_suffix_locant_is_trivial(
     `_acid_stem_unsaturated_oxide_prefix` cap-and-rename), so fixing the acid
     suffix here also fixes 'cyclohexanesulfinyl chloride'.
 
-    DENY-BY-DEFAULT, the Blue Book), same discipline as the sibling
+    DENY-BY-DEFAULT (the Blue Book), same discipline as the sibling
     function — every clause below must hold, and each is independently
     load-bearing (mirrors the sibling's documented over-determination):
       * `features.principal_group` is exactly 'sulfonic_acid', 'sulfinic_acid'
@@ -795,11 +795,11 @@ def _sulfur_oxoacid_ring_suffix_locant_is_trivial(
         return False
     match_set = set(pg_atoms[0])
     if group in ('sulfonimidic_acid', 'sulfinimidic_acid'):
-        # The imidic acids of sulfur, the Blue Book 'methanesulfinimidic acid (PIN)'): the
+        # The imidic acids of sulfur (the Blue Book 'methanesulfinimidic acid (PIN)'): the
         # substituent on the N of the group is cited with the italic locant N, outside the ring's locants, so the
         # ring stays monosubstituted, as the book prints for the carboxylic acid of the same shape
-        # ('N-hydroxycyclohexanecarboxamide (PIN)',,:32827; 'N-sulfanylcyclopentanecarboximidic acid
-        # (PIN)',,:30271) and for the ring amine ('N-butylcyclopropanamine (PIN)',:26292).
+        # ('N-hydroxycyclohexanecarboxamide (PIN)'; 'N-sulfanylcyclopentanecarboximidic acid
+        # (PIN)') and for the ring amine ('N-butylcyclopropanamine (PIN)').
         from ...rules.n_substituted_acids import n_plan
         plan = n_plan(features)
         if plan is None:
@@ -901,7 +901,7 @@ def _generate_suffix(features: Any) -> Optional["NameFragment"]:
     """
     from ..composer import TERMINAL_GROUPS, NameFragment
 
-    # a hydroximic acid is written with the suffix of its imidic acid, the Blue Book)
+    # a hydroximic acid is written with the suffix of its imidic acid (the Blue Book)
     fg_name = suffix_group(features.mol, features.principal_group, features.principal_group_atoms)
     if not fg_name:
         return None
@@ -920,14 +920,14 @@ def _generate_suffix(features: Any) -> Optional["NameFragment"]:
         return None
 
     # "Functional replacement in systematic names of carboxylic
-    # acids" (the Blue Book Blue Book;:30215): the italic O/S/Se/Te
+    # acids" (the Blue Book): the italic O/S/Se/Te
     # designator is "normally" omitted "because the exact position of chalcogen
     # atoms is not known". A SMILES always fixes that position (which atom
     # carries the H), so the designator is kept for every chalcogen, exactly as
     # the Blue Book does for a drawn tautomer: 'hexanethioic O-acid (PIN)'
-    # (-CS-OH,:30225) and '1,3-dithiodicarbonic S1,S3-acid (PIN)' (:31083),
+    # (-CS-OH) and '1,3-dithiodicarbonic S1,S3-acid (PIN)',
     # against '1,3-dithiodicarbonic acid (PIN; the location of the sulfur atoms
-    # is unknown)' (:31081). 'hexaneselenoic acid (PIN)' (:30235) is drawn
+    # is unknown)'. 'hexaneselenoic acid (PIN)' is drawn
     # C{O/Se}H -- the undetermined tautomer -- so it does not license dropping
     # the designator for the determined C(=Se)-OH: that is 'propaneselenoic
     # O-acid' (R13). The designator comes from the FG class, i.e. from the
@@ -953,12 +953,12 @@ def _generate_suffix(features: Any) -> Optional["NameFragment"]:
 
     if features.principal_chain and features.atom_to_locant and features.principal_group_atoms:
         # One locant per DISTINCT characteristic group, kept as a multiset.
-        # One locant per suffix group Citation of locants: "if any locants
-        # are essential... then all locants must be cited"; a geminal pair makes them
+        # One locant per suffix group (Citation of locants: "if any locants
+        # are essential ... then all locants must be cited"; a geminal pair makes them
         # essential), so on one chain carbon it is 'ethane-1,1-diamine' /
         # 'butane-1,1-diol' (the hydroxy-compound suffix rule; the
-        # appended ring suffixes below already keep the multiset,). A
-        # locant set here merged the two groups into ONE suffix
+        # appended ring suffixes below already keep the multiset). A
+        # locant set() here merged the two groups into ONE suffix
         # ('ethanamine'), a different molecule. Two SMARTS matches are the
         # SAME group only when they share a characteristic (non-carbon) atom:
         # the ketone pattern '[#6][CX3](=O)[#6]' matches one C=O twice with
@@ -991,13 +991,13 @@ def _generate_suffix(features: Any) -> Optional["NameFragment"]:
         # The _other_subs tightening (cite the suffix locant when a substituent
         # is present) applies to charged parents as well.
         # (the Blue Book): "the omission of the locant '1' in
-        # 2-chloroethanol... is not allowed in preferred IUPAC names, thus the
+        # 2-chloroethanol ... is not allowed in preferred IUPAC names, thus the
         # name 2-chloroethan-1-ol is the PIN"; '2-aminoethan-1-aminium chloride
-        # (PIN)' (:43572). It used to be scoped to NEUTRAL parents because forcing
+        # (PIN)'. It used to be scoped to NEUTRAL parents because forcing
         # the locant on a charged one exposed an order-dependent numbering
         # ('1-hydroxy...ethan-2-aminium' vs '2-hydroxy...ethan-1-aminium'); the
         # quaternary-aminium producer has since oriented its chain from the
-        # N-carbon (ions.name_quaternary_aminium, (c)), and the
+        # N-carbon (ions.name_quaternary_aminium), and the
         # elided form shipped as a PIN ('2-hydroxy-N,N,N-trimethylethanaminium',
         # wp7 verification panel).
         _pg_match_atoms: set = set()
@@ -1097,12 +1097,12 @@ def _generate_suffix(features: Any) -> Optional["NameFragment"]:
                     break
             if anchor_locant is not None:
                 anchored_locants.append(anchor_locant)
-        #, plan P1AM Task 12): keep the MULTISET of anchor
+        # (plan P1AM Task 12): keep the MULTISET of anchor
         # locants for the appended ring-suffix family so a GEMINAL di-suffix
         # (two -carboxamide carbons on the SAME ring atom -> cyclohexane-1,1-
         # dicarboxamide) is not collapsed to a single suffix. features.
         # principal_group_atoms is already de-overlapped upstream, so each
-        # entry is a DISTINCT group; only a set would wrongly merge two
+        # entry is a DISTINCT group; only a set() would wrongly merge two
         # geminal groups. Sort the multiset (duplicates preserved).
         anchored_locants = sorted(anchored_locants)
         if anchored_locants:
@@ -1123,14 +1123,14 @@ def _generate_suffix(features: Any) -> Optional["NameFragment"]:
                         break
                 if other_subs_exist:
                     break
-            # v52 a review-fix a performance pass D1 "Citation of locants",
+            # v52 a review-fix a performance pass D1 ("Citation of locants",
             # the Blue Book): deny-by-default -- if ANY locant in the
             # scope is essential, ALL locants (incl. the suffix '1') must be
             # cited. A ring double/triple bond makes the ring's own numbering
             # essential (the 'ene'/'yne' locant must be cited), so the
             # appended-suffix locant can no longer be omitted either, even on
             # an otherwise-monosubstituted ring. Verbatim BB example:
-            # "cyclohexa-2,5-diene-1-carboxylic acid (PIN)" (:29966).
+            # "cyclohexa-2,5-diene-1-carboxylic acid (PIN)".
             # `ring_double_bond_locants` is populated only for `ring_type ==
             # 'cycloalkene'` (namer.py), i.e. exactly this monocyclic
             # non-fused scope -- checking it here does not reach into fused
@@ -1147,7 +1147,7 @@ def _generate_suffix(features: Any) -> Optional["NameFragment"]:
           and features.principal_group_atoms
           and fg_name not in TERMINAL_GROUPS):
         # Ring compounds: build idx_to_locant from oriented_ring and compute
-        # suffix locants. This mirrors the logic in _get_fg_locants but
+        # suffix locants.  This mirrors the logic in _get_fg_locants() but
         # uses get_functional_group_locants for consistency.
         oriented_ring = features.oriented_ring
         ring_idx_to_locant = {
@@ -1216,7 +1216,7 @@ def _generate_suffix(features: Any) -> Optional["NameFragment"]:
         # One locant per DISTINCT group, as a multiset (the chain branch's
         # _distinct_group_locants rule): geminal ring suffixes are
         # 'cyclohexane-1,1-diol' (one per suffix group; Citation of locants:
-        # "if any locants are essential... then all locants must be cited", geminal ones are).
+        # "if any locants are essential ... then all locants must be cited", geminal ones are).
         # Matches sharing a characteristic atom are one group matched twice.
         _groups: List[set] = []
         _multiset: List[int] = []
@@ -1231,29 +1231,29 @@ def _generate_suffix(features: Any) -> Optional["NameFragment"]:
         if fg_locants:
             fg_count = len(fg_locants)
             locants = tuple(fg_locants)
-            # (c) (Phase C tranche A). The TERMINAL ring branch
+            # (Phase C tranche A). The TERMINAL ring branch
             # above already withholds a trivial mono-suffix locant -- which is why
             # `cyclohexanecarbaldehyde` is correct today -- while this
             # NON-terminal sibling cited it unconditionally, emitting
             # `cyclohexan-1-one` / `cyclopentan-1-ol` / `cyclohexane-1-thiol`
             # against the verbatim PINs `cyclohexanone` (the Blue Book),
             # `cyclopentanol` (the Blue Book) and `cyclohexanethiol`
-            # (c) example).
+            # (example).
             #
             # "Citation of locants" (the Blue Book) is DENY-BY-DEFAULT, so this
             # is a narrow LICENCE, never a locant-stripping pass. It fires only
             # where the locant is provably not distinctive: a single suffix on a
             # MONOCYCLIC, fully saturated, all-carbon ring whose every other
             # position is an unsubstituted CH2. Then all substitutable positions
-            # are equivalent "only one kind of substitutable
+            # are equivalent ("only one kind of substitutable
             # hydrogen") and `1` carries no information.
             #
             # Everything else keeps its locant, deliberately:
             # - heterocycles -> `piperidine-1-carbonitrile` (the Blue Book)
-            # - any ring unsaturation -> `cyclohex-2-en-1-ol` (positions differ)
-            # - any other substituent -> `4-methylcyclohexan-1-one`
-            # - multiplied suffixes -> `cyclohexane-1,2-diol`
-            # - fused/bridged systems -> `naphthalen-1-ol` (Tranche B widens this)
+            #  - any ring unsaturation -> `cyclohex-2-en-1-ol` (positions differ)
+            #  - any other substituent -> `4-methylcyclohexan-1-one`
+            #  - multiplied suffixes   -> `cyclohexane-1,2-diol`
+            #  - fused/bridged systems -> `naphthalen-1-ol` (Tranche B widens this)
             _wanted = set(fg_locants)
             _suffix_ring_atoms = {
                 _a for _a, _loc in ring_idx_to_locant.items() if _loc in _wanted
@@ -1390,7 +1390,7 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
     # that reads it took the chain's own groups for groups already cited inside a
     # ring substituent and dropped them: '3-cyclohexylpropanoic acid' for
     # O=C(O)CC(Br)C1CCCCC1, where the PIN is '3,3-dibromo-3-cyclohexylpropanoic acid
-    # (PIN)', the Blue Book) for the dibromo homologue. The ring's own
+    # (PIN)' (the Blue Book) for the dibromo homologue. The ring's own
     # substituents are excluded on that path by ``ring_atom_set`` above, as the
     # ring-alkyl prefixes are (a phase).
     ring_substituents = (None if getattr(features, 'chain_is_parent', False)
@@ -1426,7 +1426,7 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
                                for nbr in features.mol.GetAtomWithIdx(_a).GetNeighbors()):
                             branch_attachment_atoms.add(_a)
 
-    #, a phase assembly/parenthesisation fix): the locant-1 omission decision must use
+    # (a phase assembly/parenthesisation fix): the locant-1 omission decision must use
     # the MOLECULE-WIDE substituent count, not the per-FG-type count. Collect FG
     # prefix specs here, then emit them after the loop once the total is known
     # (composer.py:5044-5066 parity). Without this, a C1 substituent elides its
@@ -1451,9 +1451,9 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
         if _skip_same_class and _SEN_PARENT.get(fg_name, fg_name) == _principal_class:
             continue
 
-        # Unsaturation indicators are NOT functional groups (IUPAC.
-        # They are handled as -ene/-yne infixes by _build_unsaturation_infix,
-        # not as prefixes. Skip to avoid false substituent_no_prefix_form noise.
+        # Unsaturation indicators are NOT functional groups (IUPAC).
+        # They are handled as -ene/-yne infixes by _build_unsaturation_infix(),
+        # not as prefixes.  Skip to avoid false substituent_no_prefix_form noise.
         if fg_name in ('alkene', 'alkyne'):
             continue
 
@@ -1466,7 +1466,7 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
         if fg_name in ('peroxide', 'disulfide'):
             continue
 
-        # TASK-I "The prefix 'amino'"): a SUBSTITUTED amine nitrogen has
+        # TASK-I ("The prefix 'amino'"): a SUBSTITUTED amine nitrogen has
         # no bare-prefix spelling. "Preferred IUPAC names for prefixes corresponding
         # to -NHR, -NRR', or -NR2 are formed by prefixing the names of the groups R
         # and R' to the prefix 'amino'" (PIN: 4,4-bis(methylamino)butanoic acid).
@@ -1476,8 +1476,8 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
         # '(methylamino)'/'(butylamino)'/'(dimethylamino)', so emitting the FG prefix
         # too spells one nitrogen TWICE at one locant and invents an -NH2 that is not
         # in the molecule:
-        # CNCC(=O)N -> '2-amino-2-(methylamino)acetamide' (3 N named, 2 real)
-        # CCCCNCC(=O)N -> '2-amino-2-(butylamino)acetamide'
+        #   CNCC(=O)N    -> '2-amino-2-(methylamino)acetamide'   (3 N named, 2 real)
+        #   CCCCNCC(=O)N -> '2-amino-2-(butylamino)acetamide'
         # Both are different molecules. Drop the duplicate; the branch keeps the atom,
         # so this can never turn a duplication into an atom drop.
         if fg_name in ('secondary_amine', 'tertiary_amine') and branch_attachment_atoms:
@@ -1501,7 +1501,7 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
             matches = filtered
 
         # ring_substituent_bare_functional_group fix: skip FG matches already handled as ring substituents
-        # by _generate_ring_alkyl_prefixes to prevent double-emission.
+        # by _generate_ring_alkyl_prefixes() to prevent double-emission.
         # FG SMARTS matches include anchor atoms (e.g., C-F match = (C_idx, F_idx)),
         # so check if ANY atom in the match is in the handled set.
         if handled_ring_fg_atoms:
@@ -1541,7 +1541,7 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
         # PARENT even though the branch's own compound name already speaks
         # for it. NOT a BRANCH_HANDLED_FGS addition -- that blanket-trust set
         # deliberately EXCLUDES 'aldehyde' (tests/unit/rules/test_bugb_guard.py
-        #::test_no_dangerous_entries): a `-CH2-CHO` branch on
+        # ::test_no_dangerous_entries): a `-CH2-CHO` branch on
         # 'OC(=O)C(CC=O)CCC' is mis-named "(2-hydroxyethyl)" by the compound-
         # substituent namer (a DIFFERENT molecule -- the aldehyde read as a
         # hydroxyl), so trusting ANY branch containing an aldehyde would
@@ -1684,10 +1684,10 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
                     fg_name, original_count,
                 )
 
-        fg_name, matches = ester_oxo_matches(features, fg_name, matches)    #: an in-chain ester's oxo
+        fg_name, matches = ester_oxo_matches(features, fg_name, matches)    # an in-chain ester's oxo
         prefix_text = get_prefix(fg_name)
         _raw_prefix = prefix_text
-        #: a COMPOUND FG prefix (e.g. the oxime =N-OH prefix 'hydroxyimino') takes enclosing marks.
+        # a COMPOUND FG prefix (e.g. the oxime =N-OH prefix 'hydroxyimino') takes enclosing marks.
         # Simple FG prefixes (hydroxy/oxo/amino/chloro/...) are returned bare by enclose_if_compound, so this is
         # byte-identical except for the compound prefixes this shared ring/chain path previously emitted UNENCLOSED
         # ('4-hydroxyimino-...').
@@ -1716,7 +1716,7 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
             # accounts for -- the union of its own (already-filtered) `matches`,
             # the same perception data used to compute fg_locants above. This
             # was the "compound prefix fragments -- often None" gap (chloro,
-            # bromo, hydroxy, amino,...) that kept the coverage close skipped
+            # bromo, hydroxy, amino, ...) that kept the coverage close skipped
             # for almost every halogenated/substituted molecule.
             _fg_prefix_atoms = frozenset().union(*(set(_m) for _m in matches))
             fg_prefix_specs.append((prefix_text, fg_locants, _fg_prefix_atoms))
@@ -1728,7 +1728,7 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
                 fg_name, len(matches),
             )
 
-    #, a phase assembly/parenthesisation fix): emit the collected FG prefixes using a
+    # (a phase assembly/parenthesisation fix): emit the collected FG prefixes using a
     # MOLECULE-WIDE substituent count for the locant-1 omission decision. 'prefixes'
     # already holds the alkyl/ring substituents; count their attachment positions
     # plus the FG positions. The omission only fires for a genuinely single-
@@ -1795,7 +1795,7 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
 def _is_unsubstituted_monocyclic_cycloalkene(mol) -> bool:
     """True for an unsubstituted all-carbon monocyclic ring with ONE double bond.
 
-     (Phase H,: this is exactly the Blue Book ``cyclooctene``
+    (Phase H): this is exactly the Blue Book ``cyclooctene``
     / ``cyclononene`` class whose single cyclic double bond carries NO locant in
     the parent name ("cyclooctene", not "cyclooct-1-ene"). Used to decide whether
     the lone E/Z stereodescriptor's locant is likewise elided (``(E)-cyclooctene``).
@@ -1849,7 +1849,7 @@ def _generate_stereodescriptors(features: Any, atom_to_locant_override: Optional
         atom_to_locant_override: Optional explicit locant map. When provided,
             bypasses the features.* priority chain entirely.
         caller_selects_parent: True when the caller is about to assemble the parent
-            itself as `if features.principal_chain: chain parent; elif...: ring parent`
+            itself as `if features.principal_chain: chain parent; elif ...: ring parent`
             -- every parent-assembling caller does exactly that, so for them a truthy
             `principal_chain` IS the parent scope (see the priority chain below).
             `_inject_stereo_if_missing` passes False: it decorates a name some OTHER
@@ -1893,7 +1893,7 @@ def _generate_stereodescriptors(features: Any, atom_to_locant_override: Optional
         # all). But when a principal chain exists the ring is a SUBSTITUENT, and its
         # numbering is a different scope -- citing it at parent scope yields a locant
         # that cannot resolve. Every caller that assembles a parent selects it as
-        # `if features.principal_chain: chain parent; elif...: ring parent`, so a
+        # `if features.principal_chain: chain parent; elif ...: ring parent`, so a
         # truthy principal_chain means the chain map is the parent scope. Guarding both
         # ring branches on it is the -P7 C1 class fix; a chain parent with no
         # numbering fails closed rather than borrowing another scope's locants.
@@ -1935,7 +1935,7 @@ def _generate_stereodescriptors(features: Any, atom_to_locant_override: Optional
     # is omitted per (a unique position carries no locant) -> bare "(R)-".
     # Example: [C@H](Br)(Cl)F has parent methane {C_idx: 1}; the descriptor
     # (1,'R') must format as "(R)-", not the spurious "(1R)-".
-    # Not when the parent's own locant is cited / through
+    # Not when the parent's own locant is cited (/ through
     # ``mononuclear_locant_required_here``): (the Blue Book) then cites every
     # locant, the descriptor's too -- '(1E)-1-[...]-N-[...]methanimine (PIN)'
     # (the Blue Book).
@@ -1950,7 +1950,7 @@ def _generate_stereodescriptors(features: Any, atom_to_locant_override: Optional
         cip = descriptors[0][1]
         return NameFragment(text=f"({cip})-", fragment_type="stereo")
 
-    # (Phase H,: single cyclic double bond on an
+    # (Phase H): single cyclic double bond on an
     # UNSUBSTITUTED monocyclic cycloalkene. The parent name elides the
     # unsaturation locant ("cyclooctene", not "cyclooct-1-ene"), so the lone
     # E/Z stereodescriptor's locant is elided too -> the Blue Book PINs
@@ -1969,11 +1969,11 @@ def _generate_stereodescriptors(features: Any, atom_to_locant_override: Optional
 
     # W4-S1 folded-fix #5 RECONCILE: the audit wanted the ethene
     # E/Z locant ELIDED (`F/C=C/F` -> `(E)-1,2-difluoroethene`). It is WRONG.
-    # BB is explicit — "Locants... are used before the
+    # BB is explicit — "Locants ... are used before the
     # stereodescriptors E and Z" — and gives the verbatim ethene PIN
     # `(1Z)-1,2-dibromo-1-chloro-2-iodoethene (PIN)` WITH the `1` locant. HEAD's
     # `(1E)-1,2-difluoroethene` is therefore already the PIN; NO elision here.
-    # (The cyclooctene elision above is a DIFFERENT rule —,
+    # (The cyclooctene elision above is a DIFFERENT rule —
     # where the PARENT NAME itself elides the ring double-bond locant.)
 
     # Format as "(2R,3S)-" etc
@@ -1983,7 +1983,7 @@ def _generate_stereodescriptors(features: Any, atom_to_locant_override: Optional
 
 
 def _l3_prefix_locant_omitted(features: Any, fragments: List["NameFragment"]) -> bool:
-    """ (the Blue Book) "Omission of locants" -- the substituent-PREFIX case.
+    """(the Blue Book) "Omission of locants" -- the substituent-PREFIX case.
 
         "The locant is omitted in monosubstituted symmetrical parent hydrides or
          parent compounds where there is only one kind of substitutable hydrogen."
@@ -2008,7 +2008,7 @@ def _l3_prefix_locant_omitted(features: Any, fragments: List["NameFragment"]) ->
     the substituent.
 
     Returns True only when every essential-locant escape has been positively
-    excluded; anything unestablished retains the locant is deny-by-default).
+    excluded; anything unestablished retains the locant (is deny-by-default).
     """
     import re as _re
 
@@ -2028,7 +2028,7 @@ def _l3_prefix_locant_omitted(features: Any, fragments: List["NameFragment"]) ->
     # licence below has consulted it since Task 5b; this one was wired
     # before the observation existed, and it is the same class.
     if _naming_call_produces_a_name_component() or n_italic_locant_cited(features, fragments):
-        return False   # an italic N locant in the scope is essential: keeps every locant (:2869)
+        return False   # an italic N locant in the scope is essential: keeps every locant
 
     prefixes = [f for f in fragments if f.fragment_type == "prefix"]
     suffixes = [f for f in fragments if f.fragment_type == "suffix"]
@@ -2052,8 +2052,8 @@ def _l3_prefix_locant_omitted(features: Any, fragments: List["NameFragment"]) ->
     # structurally IDENTICAL `chloropropanedioic acid` (the Blue Book, verbatim (PIN)) --
     # same parent, same one-prefix-one-locant scope, differing only in which
     # producer rendered the prefix. Spy output for the two, side by side:
-    # ('prefix', '2-methyl', (2,), 1) -> refused here
-    # ('prefix', 'chloro', (2,), 1) -> reached the licence, fired
+    #     ('prefix', '2-methyl', (2,), 1)   -> refused here
+    #     ('prefix', 'chloro',   (2,), 1)   -> reached the licence, fired
     #
     # The fix is NOT to strip the digits: the licence is allowed to proceed only
     # when the PRODUCER has supplied the locant-free spelling as data
@@ -2066,7 +2066,7 @@ def _l3_prefix_locant_omitted(features: Any, fragments: List["NameFragment"]) ->
         if not _unlocanted or _re.match(r"^\d", _unlocanted):
             return False
 
-    #: any other locant cited in the same scope restores them all.
+    # any other locant cited in the same scope restores them all.
     if stereos and str(stereos[0].text or "").strip():
         return False
     stem = parents[0].text or ""
@@ -2124,15 +2124,15 @@ def _l3_prefix_locant_omitted(features: Any, fragments: List["NameFragment"]) ->
 def locant_scope_is_a_name_component() -> bool:
     """The fragment-boundary observation, for callers OUTSIDE this module.
 
-    Same answer as:func:`_naming_call_produces_a_name_component` (the single
+    Same answer as :func:`_naming_call_produces_a_name_component` (the single
     implementation, documented there), with the IMPORT itself fail-closed so a
     ``rules/`` module that cannot reach it cites the locant rather than eliding it.
 
     This is the THIRD of the three things any licence that empties a scope
     of ALL its locants must consult -- see
     `internal notes`,
-    § "The rule this establishes". The other two, ``locants_are_forced`` and
-    ``scope_has_isotopic_modification``, are ambient declarations checked inside
+    § "The rule this establishes". The other two, ``locants_are_forced()`` and
+    ``scope_has_isotopic_modification()``, are ambient declarations checked inside
     ``assembly.locant_omission`` itself; this one is a read-only observation of
     ``assembly.fragment_naming``'s state and is kept out of that module so it stays
     the pure "RDKit mols in, booleans out" leaf its docstring promises.
@@ -2148,8 +2148,8 @@ def locant_scope_is_a_name_component() -> bool:
 
 
 def mononuclear_locant_required_here(features: Any) -> bool:
-    """``locant_omission.mononuclear_parent_locant_required``, the Blue Book;
-    , the Blue Book; '1-hydrazinylmethanamine (PIN)', the Blue Book) for THIS naming
+    """``locant_omission.mononuclear_parent_locant_required`` (the Blue Book;
+    the Blue Book; '1-hydrazinylmethanamine (PIN)', the Blue Book) for THIS naming
     call: False when the
     call names a fragment that is spliced into a larger name (the fragment-boundary
     observation above), whose nitrogen hydrogens may be caps where the rest of the
@@ -2167,7 +2167,7 @@ def _prefix_fragments_without_locants(
     """Rebuild every PREFIX fragment so it cites no locants. Non-prefixes untouched.
 
     THE one way a licence is applied at parent scope, shared by
-     (:func:`_l3_prefix_locant_omitted`) and
+    (:func:`_l3_prefix_locant_omitted`) and
     (:func:`_l5_prefix_locants_omitted`).
 
     ★ **Why the FRAGMENTS and not a print-time flag.** The fragment list is the
@@ -2184,7 +2184,7 @@ def _prefix_fragments_without_locants(
 
     Two things are rebuilt, not one:
 
-    * ``locants=`` -- so neither renderer prepends a ``{locants}-`` head;
+    * ``locants=()`` -- so neither renderer prepends a ``{locants}-`` head;
     * ``text`` -- replaced by the producer's ``text_without_locants`` when it
       supplied one, because a producer that BAKES its locants into the string
       (``composer._generate_alkyl_prefixes`` -> ``'2-methyl'``) would otherwise keep
@@ -2207,7 +2207,7 @@ def _prefix_fragments_without_locants(
 
 
 def _l4_locants_omitted(features: Any, fragments: List["NameFragment"]) -> bool:
-    """ (the Blue Book) "Omission of locants" -- the ISOMER-COUNT case, at
+    """(the Blue Book) "Omission of locants" -- the ISOMER-COUNT case, at
     PARENT scope in the general-acyclic handler.
 
         "Locants are omitted when no isomer can be generated by moving suffixes
@@ -2219,7 +2219,7 @@ def _l4_locants_omitted(features: Any, fragments: List["NameFragment"]) -> bool:
     homologue lose BOTH the substituent-prefix locants AND the suffix locants,
     because the two chain carbons are the only positions and every decoration
     (two =O, two aryl) fills them symmetrically -- no relocation yields a distinct
-    constitution. Applied by:func:`_fragments_without_locants`.
+    constitution. Applied by :func:`_fragments_without_locants`.
 
     The decision is delegated whole to `assembly.locant_omission`
     (:func:`l4_no_isomer_by_relocation`), the one place the licences live;
@@ -2229,14 +2229,14 @@ def _l4_locants_omitted(features: Any, fragments: List["NameFragment"]) -> bool:
     :func:`_l3_prefix_locant_omitted` do.
 
     ★ parent_atoms is the parent HYDRIDE ONLY (`features.principal_chain`), NOT
-    `principal_group_atoms` as:func:`_l3_prefix_locant_omitted` uses: the =O of
+    `principal_group_atoms` as :func:`_l3_prefix_locant_omitted` uses: the =O of
     each -one must be read as an order-2 DECORATION the isomer test relocates, so it
     must NOT be folded into the parent. (The trace proved this: chain-only parent
     gives OMIT=True for diphenylethanedione / dinaphthyl and OMIT=False for
     butane-2,3-dione / hexane-3,4-dione / ethane-1,2-diamine / ethane-1,2-diol /
     1-phenylpropane-1,2-dione -- the whole inventory BB-correct.)
 
-    Deny-by-default: anything unestablished retains the locants is
+    Deny-by-default: anything unestablished retains the locants (is
     deny-by-default, the Blue Book).
     """
     if features is None or not fragments:
@@ -2248,21 +2248,21 @@ def _l4_locants_omitted(features: Any, fragments: List["NameFragment"]) -> bool:
     # multiplicative name, where restores every locant (the Blue Book keeps the
     # trisulfane component's `3-`).
     if _naming_call_produces_a_name_component() or n_italic_locant_cited(features, fragments):
-        return False   # an italic N locant in the scope is essential: keeps every locant (:2869)
+        return False   # an italic N locant in the scope is essential: keeps every locant
 
     parents = [f for f in fragments if f.fragment_type == "parent"]
     prefixes = [f for f in fragments if f.fragment_type == "prefix"]
     suffixes = [f for f in fragments if f.fragment_type == "suffix"]
     stereos = [f for f in fragments if f.fragment_type == "stereo"]
 
-    #: any OTHER locant cited in the same scope restores them all. An
+    # any OTHER locant cited in the same scope restores them all. An
     # unsaturation locant in the parent (`but-2-ene...`) forces citation AND takes
     # the class out of this licence's scope -- the predicate's docstring is explicit
-    # that no unsaturated chain suffix is routed through it (the:3005
+    # that no unsaturated chain suffix is routed through it (the
     # prop-2-enoic-acid exception). Deny here rather than relocate a bond, mirroring
-    # `_l3`'s parent-unsaturation guard (:1655).
+    # `_l3`'s parent-unsaturation guard.
     for pf in parents:
-        # the one multiple bond of a two-carbon chain is cited without a locant (d),
+        # the one multiple bond of a two-carbon chain is cited without a locant (
         # ``bond_locant_omitted_on_dinuclear_chain``), so it forces nothing: 'dichloroethyne'
         _bonds = [list(b) if b else [] for b in (list(pf.locants or ()) + [(), ()])[:2]]
         if bond_locant_omitted_on_dinuclear_chain(pf.text or "", _bonds[0], _bonds[1]):
@@ -2354,13 +2354,13 @@ def _fragments_without_locants(
     is_mononuclear_parent: bool = False,
 ) -> List["NameFragment"]:
     """Rebuild PREFIX *and* SUFFIX fragments so neither cites locants -- the way the
-     licence (:func:`_l4_locants_omitted`) is applied.
+    licence (:func:`_l4_locants_omitted`) is applied.
 
-    Like:func:`_prefix_fragments_without_locants` (which strips ONLY prefixes), but
+    Like :func:`_prefix_fragments_without_locants` (which strips ONLY prefixes), but
     L4 empties the WHOLE scope, so the SUFFIX locants go too: `ethane-1,2-dione` ->
     `ethanedione`. The suffix's `count` is PRESERVED, so `name_tree_builder` still
     derives the `di` multiplier from `max(len(locants), count)` and renders `dione`
-    -- verified: `format_suffix_with_locants('eth','an','one',,'di') ==
+    -- verified: `format_suffix_with_locants('eth','an','one',[],'di') ==
     'ethanedione'`.
 
     ★ FAIL CLOSED (a project rule -- "removing a wrong output can unmask a worse
@@ -2395,7 +2395,7 @@ def _fragments_without_locants(
         elif f.fragment_type == "suffix":
             # Clear the suffix locants but PRESERVE `count`: the `di`/`tri`
             # multiplier is derived from max(len(locants), count), so a suffix
-            # rebuilt with locants= count=2 still renders `dione`.
+            # rebuilt with locants=() count=2 still renders `dione`.
             out.append(_dc.replace(f, locants=()))
         else:
             out.append(f)
@@ -2417,7 +2417,7 @@ def _fragments_without_locants(
     # carries the documented "any multiplied simple prefix => leave ALL bare"
     # carve-out that protects `bromodichlorofluoromethane`. Applying the rule here
     # too would double-govern them and break that carve-out. So this handles only
-    # the POLYNUCLEAR class (ethanedione, disilane, triphosphoxane,...)
+    # the POLYNUCLEAR class (ethanedione, disilane, triphosphoxane, ...)
     # that `apply_mononuclear_enclosing` never touches.
     from ..naming_utils import _is_fully_enclosed
     from ..composition_primitives import _MULTIPLIER_PREFIXES
@@ -2442,7 +2442,7 @@ def _fragments_without_locants(
 def _naming_call_produces_a_name_component() -> bool:
     """True while this naming call's result will be spliced into a LARGER name.
 
-    ```` (the Blue Book) scopes locant citation to *"the parent structure or... a
+    (the Blue Book) scopes locant citation to *"the parent structure or ... a
     unit of structure **as defined by its appropriate enclosing marks**"*. A licence
     that empties a scope of ALL its locants therefore may only fire when the scope's
     boundary is known -- and it is known only when the molecule being named IS the
@@ -2457,7 +2457,7 @@ def _naming_call_produces_a_name_component() -> bool:
     rewrites ``oic acid`` -> ``oyl`` and splices it in as ``N-...oylpiperidine``. That
     scope cites ``N``, an essential letter locant, so restores every locant;
     and the Blue Book says so about this very molecule in as many words: *"(PIN, the locants
-    for the fluoro substituents are required, see "*. Without this guard the
+    for the fluoro substituents are required, see)"*. Without this guard the
     licence emitted ``N-pentadecafluorooctanoylpiperidine``, contradicting the Blue
     Book's own explicit negative for the rule it was implementing.
 
@@ -2486,9 +2486,9 @@ def _naming_call_produces_a_name_component() -> bool:
 
 
 def _l6_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -> bool:
-    """ (the Blue Book) at PARENT scope: "All locants are omitted for parent
+    """(the Blue Book) at PARENT scope: "All locants are omitted for parent
     compounds when all substitutable hydrogen atoms have the same locant." With
-     (the Blue Book): "Simple substituents of a parent where only one possible
+    (the Blue Book): "Simple substituents of a parent where only one possible
     position can be substituted do not require locants. Enclosing marks are used with
     second and subsequent simple substituents" -- 'bromo(chloro)acetic acid (PIN)'
     (the Blue Book), 'amino(oxo)ethaneperoxoic acid (PIN)' (the Blue Book). 'acetamide' is the
@@ -2502,7 +2502,7 @@ def _l6_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
     stereodescriptor, a stem that is not purely alphabetic, an unsaturation or a
     suffix locant)."""
     if _naming_call_produces_a_name_component() or n_italic_locant_cited(features, fragments):
-        return False   # an italic N locant in the scope is essential: keeps every locant (:2869)
+        return False   # an italic N locant in the scope is essential: keeps every locant
     if features is None or not fragments:
         return False
     mol = getattr(features, "mol", None)
@@ -2542,7 +2542,7 @@ def _l6_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
 
 
 def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -> bool:
-    """§**** (the Blue Book) "Omission of locants" -- the PARENT-scope case.
+    """ (the Blue Book) "Omission of locants" -- the PARENT-scope case.
 
         "All locants are omitted in compounds or substituent groups in which all
          substitutable positions are completely substituted or modified, for example,
@@ -2560,8 +2560,8 @@ def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
     ★ **THE SHARPEST BOUNDARY IN THE CLASS**, and it falls straight out of the Blue Book's
     chalcogen carve-out with no special case::
 
-        F3C-CF2-COOH -> heptafluoro... / pentafluoropropanoic acid OMITS
-        F3C-CF2-CO-NH2 -> 2,2,3,3,3-pentafluoropropanamide KEEPS
+        F3C-CF2-COOH   ->  heptafluoro... / pentafluoropropanoic acid   OMITS
+        F3C-CF2-CO-NH2 ->  2,2,3,3,3-pentafluoropropanamide            KEEPS
 
     Identical fluorination. The acid's own O-H sits on a CHALCOGEN and is excluded
     from the substitutable count, so C2/C3 are the whole substitutable set and
@@ -2585,14 +2585,14 @@ def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
     ``octafluoropropane``, ``hexafluoropentanedioic acid`` are all entailed and none is
     printed anywhere in the Blue Book). Structural predicate only.
 
-    Sibling::func:`_l3_prefix_locant_omitted` above. The two are
+    Sibling: :func:`_l3_prefix_locant_omitted` above. The two are
     disjoint in practice -- L3 needs exactly ONE cited locant, L5 needs every
     substitutable hydrogen replaced -- and where both could hold they agree.
 
     **Why the fragments and not a flag.** The caller applies a True answer by
     REBUILDING the prefix fragments with empty ``locants``
     (:func:`_prefix_fragments_without_locants`), not by threading a print-time
-    suppression flag into:func:`_assemble_fragments` the way the older
+    suppression flag into :func:`_assemble_fragments` the way the older
     ``l3_omit_prefix_locant`` parameter did -- Task 3b converted to this
     same mechanism and deleted that parameter. The fragment list is the single input
     to BOTH the
@@ -2605,7 +2605,7 @@ def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
     case for ``chloropropanedioic acid`` (legacy ``chloropropanedioic acid`` vs
     serialized ``2-chloropropanedioic acid`` -> DIVERGE), while all three L5 rows
     probed AGREE. Removing the locants from the NAME STRUCTURE is also what
-     actually says.
+    actually says.
     """
     from ..locant_omission import (
         l5_uniform_complete,
@@ -2622,18 +2622,18 @@ def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
         return False
     # ⚠ AND the weaker declaration: measured 2026-07-29 (Task 5a), the isotope
     # decorator enters ``forced_locant_scope`` only CONDITIONALLY, so
-    # ``locants_are_forced`` alone reads False for a molecule whose finished name
+    # ``locants_are_forced()`` alone reads False for a molecule whose finished name
     # still carries ``(13C1)``. This licence empties its scope of ALL prefix locants,
-    # which is exactly what **** (the Blue Book) forbids when an isotopic
+    # which is exactly what (the Blue Book) forbids when an isotopic
     # modification needs a locant to state its position.
     if scope_has_isotopic_modification():
         return False
     # ⚠ AND the third scoping fact: this licence empties a scope completely,
     # so it may only fire when the scope's boundary IS the molecule being named. See
-    #:func:`_naming_call_produces_a_name_component` -- without it, the Blue Book's own
+    # :func:`_naming_call_produces_a_name_component` -- without it, the Blue Book's own
     # explicit negative lost its locants.
     if _naming_call_produces_a_name_component() or n_italic_locant_cited(features, fragments):
-        return False   # an italic N locant in the scope is essential: keeps every locant (:2869)
+        return False   # an italic N locant in the scope is essential: keeps every locant
 
     if features is None or not fragments:
         return False
@@ -2649,7 +2649,7 @@ def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
         return False
 
     # ------------------------------------------------------------------ #
-    #: anything ELSE cited in this scope restores every locant. #
+    # anything ELSE cited in this scope restores every locant. #
     # ------------------------------------------------------------------ #
     if stereos and str(stereos[0].text or "").strip():
         return False
@@ -2663,7 +2663,7 @@ def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
             # An unsaturation locant (``but-2-enoic acid``) is essential, so
             # restores the substitution locants. This is also the deny-by-default side
             # of a boundary the Blue Book does not print: ``tetrafluoroethene``'s
-            # parent name cites no locant of its own (d) omits it for
+            # parent name cites no locant of its own (omits it for
             # unsubstituted dinuclear alkenes), so the elided form is arguably
             # licensed -- but no printed example settles it, so we retain.
             return False
@@ -2702,7 +2702,7 @@ def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
             return False
 
     # ------------------------------------------------------------------ #
-    # The scope must be an ACYCLIC ALL-CARBON SATURATED CHAIN parent. #
+    # The scope must be an ACYCLIC ALL-CARBON SATURATED CHAIN parent.     #
     # ------------------------------------------------------------------ #
     # Independently re-established here (not taken from the handler's name) so a
     # second call site cannot be wired against a scope this marshalling does not fit.
@@ -2763,12 +2763,12 @@ def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
             return False
 
     # ------------------------------------------------------------------ #
-    # Marshal the cited locants into a per-position decoration map. #
+    # Marshal the cited locants into a per-position decoration map.        #
     # ------------------------------------------------------------------ #
     # EVERY prefix is included, not only the halogens -- otherwise a scope whose
     # uniformity is broken by a non-halogen substituent could not be detected, which
     # is precisely the Blue Book's ``...pentadecafluorooctan-1-one (PIN, the locants for
-    # the fluoro substituents are required, see ``: every carbon there has
+    # the fluoro substituents are required, see)``: every carbon there has
     # zero hydrogens, but C1 is substituted by something that is not fluorine.
     kind_at: Dict[int, set] = {}
     count_at: Dict[int, int] = {}
@@ -2816,7 +2816,7 @@ def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
         n_out = sum(1 for nb in atom.GetNeighbors() if nb.GetIdx() not in parent_set)
         if count_at.get(idx_to_locant[idx], 0) != n_out:
             return False
-    #...and nothing may hang off a NON-chain parent atom either (the acid O-H, the
+    # ...and nothing may hang off a NON-chain parent atom either (the acid O-H, the
     # amide N-H): such a decoration is not in ``count_at`` at all, so the per-chain
     # check above cannot see it.
     for bond in mol.GetBonds():
@@ -2827,7 +2827,7 @@ def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
         if inside not in idx_to_locant:
             return False
 
-    #, the residual clauses. Fail-closed on anything unestablished.
+    # the residual clauses. Fail-closed on anything unestablished.
     if scope_forces_locants(
         prefix_locants=[loc for pf in prefixes for loc in pf.locants],
         suffix_locants=[],
@@ -2845,7 +2845,7 @@ def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
         return False
 
     # ------------------------------------------------------------------ #
-    # Build the PARENT COMPOUND and hand the rule its own question. #
+    # Build the PARENT COMPOUND and hand the rule its own question.       #
     # ------------------------------------------------------------------ #
     # speaks of the substitutable positions of the PARENT, so the licence
     # must be measured against the UNDECORATED skeleton: on the input molecule a
@@ -2925,7 +2925,7 @@ def pool_polycyclic_candidate(features: Any, style: str) -> str:
     (``CandidatePool.add``, ``coverage_measured``): when the PAH it named is every heavy atom of
     the molecule, the E1 partition of that ring system says the name accounts for every atom. A
     name of the open series of is short for the molecule it names by design
-     spells an icosacene of 82 atoms 'icosacene': ratio 0.073)."""
+    (spells an icosacene of 82 atoms 'icosacene': ratio 0.073)."""
     from ...rules.polycyclics import get_polycyclic_core_atoms
     from ...validation.e1_certificate import verify_atom_coverage
     from ..candidate_pool import get_current_pool
@@ -3025,20 +3025,20 @@ def _assemble_fragments(
         style: Naming style ("pin").
         is_mononuclear_parent: True when the perceived parent skeleton has
             exactly ONE heavy (non-H) atom, of ANY element (C, Si, P, B, Ge,
-            Sn,...), regardless of whether a characteristic-group suffix is
+            Sn, ...), regardless of whether a characteristic-group suffix is
             present. Computed structurally by the caller from `features` (parent
             atom count == 1) — NOT by string-matching the stem. Governs the
-             mononuclear enclosing rule below. Default False so the
+            mononuclear enclosing rule below. Default False so the
             other (multi-atom) callers are byte-identical.
     Note: the licence used to arrive here as an `l3_omit_prefix_locant`
-    parameter. It does not any more — Task 3b applies it (and upstream by
+    parameter. It does not any more — Task 3b applies it (and) upstream by
     rebuilding the prefix fragments with empty `locants`, so BOTH this assembler and
     the name-tree serializer read one answer. See
     `_prefix_fragments_without_locants`.
     """
     from ..composer import NameFragment
 
-    # a phase : the composition-grammar primitives now live in the leaf
+    # a phase: the composition-grammar primitives now live in the leaf
     # module composition_primitives.py (single source of truth shared with the
     # name-tree serializer). NameFragment stays in composer.
     from ..composition_primitives import (
@@ -3068,10 +3068,10 @@ def _assemble_fragments(
     # Detect suffix-prefix locant collisions on ring systems.
     # A collision occurs when a suffix locant (e.g., ketone at position 3)
     # and a prefix locant (e.g., methyl at position 3) share the same
-    # numeric value. OPSIN interprets this as both groups on the same
+    # numeric value.  OPSIN interprets this as both groups on the same
     # carbon, producing an unphysical valency.
     # Resolution: remove the colliding prefix locant (suffix has priority
-    # per IUPAC. Only applies to ring parents.
+    # per IUPAC). Only applies to ring parents.
     # ----------------------------------------------------------------
     if suffix_frag and suffix_frag.locants and prefixes:
         # Determine if parent is a ring (collision only matters for rings)
@@ -3129,11 +3129,11 @@ def _assemble_fragments(
 
     # Alkyl prefixes are already sorted by _generate_alkyl_prefixes.
     # For non-alkyl prefixes added later, sort all together. Two prefixes that
-    # differ only in configuration tie on alpha_sort_key excludes the
-    # descriptors, the Blue Book); (:22603) then orders them by the
-    # descriptors, R before S, at whatever locant they are attached at,:45465;
-    # '4-{3,4-bis[(1R)-...]phenoxy}-1,2-bis[(1S)-...]benzene (PIN)',:22597). The text can carry
-    # its attachment locant ('2-[(2S)-butan-2-yl]'), no tier of the order,:3527).
+    # differ only in configuration tie on alpha_sort_key (excludes the
+    # descriptors, the Blue Book); then orders them by the
+    # descriptors, R before S, at whatever locant they are attached at (
+    # '4-{3,4-bis[(1R)-...]phenoxy}-1,2-bis[(1S)-...]benzene (PIN)'). The text can carry
+    # its attachment locant ('2-[(2S)-butan-2-yl]'), no tier of the order.
     prefixes.sort(key=lambda f: rendered_prefix_citation_key(f.text))
 
     # Build prefix strings with locants
@@ -3145,7 +3145,7 @@ def _assemble_fragments(
     # Phase C Task 3b: the licence used to arrive here as an
     # `l3_omit_prefix_locant` PARAMETER that suppressed the locant at print time.
     # It is now applied upstream by rebuilding the prefix fragments with
-    # `locants=` (`_prefix_fragments_without_locants`), because this assembler is
+    # `locants=()` (`_prefix_fragments_without_locants`), because this assembler is
     # only ONE of the two renderers reading this fragment list -- the name-tree
     # serializer is the other, and is the production composition site for
     # general_acyclic -- so a print-time flag made them disagree. Nothing is lost by
@@ -3173,7 +3173,7 @@ def _assemble_fragments(
     # methane, chloro(methyl)silane, butyl(ethyl)(methyl)(propyl)silane,
     # cyclopropyl(phenyl)methanol [SUFFIXED], methyl(phenyl)phosphinic acid
     # [SUFFIXED]. The rule governs ANY mononuclear parent (C, Si, P, B, Ge, Sn,
-    #...) REGARDLESS of whether a characteristic-group suffix is present — hence
+    # ...) REGARDLESS of whether a characteristic-group suffix is present — hence
     # `is_mononuclear_parent` is detected STRUCTURALLY by the caller (parent atom
     # count == 1), never by string-matching the stem or gating on suffix absence.
     #
@@ -3203,25 +3203,25 @@ def _assemble_fragments(
         double_locants = list(parent_frag.locants[0]) if parent_frag.locants[0] else []
         triple_locants = list(parent_frag.locants[1]) if len(parent_frag.locants) > 1 and parent_frag.locants[1] else []
 
-    # +: a SUBSTITUTED 2-carbon monocarboxylic acid uses
-    # the RETAINED functional parent 'acetic acid' (itself a PIN,, and
+    # + a SUBSTITUTED 2-carbon monocarboxylic acid uses
+    # the RETAINED functional parent 'acetic acid' (itself a PIN), and
     # because its ONLY substitutable position is the alpha-carbon, ALL
     # substituent locants are OMITTED — 'chloroacetic acid', 'difluoroacetic
-    # acid' (BB 3037: "not 2,2-difluoroacetic acid"), 'phenylacetic acid' (BB
-    # 6694), 'cyanoacetic acid' (BB 30999), '(4-chlorophenoxy)acetic acid'. The
-    # 2-carbon nitrile is the same case:34750 "with unlimited
-    # substitution"; '(3-bromophenyl)acetonitrile (PIN)':34827, 'cyclopropyl
-    # (fluoro)acetonitrile (PIN)':7314): RETAINED_C2_PARENT_BY_SUFFIX names both.
+    # acid' (the Blue Book: "not 2,2-difluoroacetic acid"), 'phenylacetic acid' (BB
+    # 6694), 'cyanoacetic acid' (the Blue Book), '(4-chlorophenoxy)acetic acid'. The
+    # 2-carbon nitrile is the same case ("with unlimited
+    # substitution"; '(3-bromophenyl)acetonitrile (PIN)', 'cyclopropyl
+    # (fluoro)acetonitrile (PIN)'): RETAINED_C2_PARENT_BY_SUFFIX names both.
     # Prefixes of LOWER seniority than the suffix only — true by
     # construction: a second acid/nitrile would make a longer chain parent. Bare
     # CH3-COOH is caught upstream by the exact-SMILES retained-name lookup. A stereo
     # descriptor on the 2-carbon parent can only be the alpha carbon's '(2R)-',
-    # cited bare on the locant-free parent, the Blue Book; '(R)-
-    # {...}acetic acid (PIN)':45731), as is an alpha E/Z (1)(a):48276);
-    # any other stereo string keeps the systematic form. (:7304): the second and later simple
+    # cited bare on the locant-free parent (the Blue Book; '(R)-
+    # {...}acetic acid (PIN)'), as is an alpha E/Z ((a));
+    # any other stereo string keeps the systematic form.: the second and later simple
     # substituents of the single-substitutable parent are enclosed, 'bromo(chloro)
-    # acetic acid (PIN)' (:7312), with a multiplier left outside the marks,
-    # 'hydroxydi(phenyl)acetic acid (PIN)' (:29852) -- as in the polyfunctional arm.
+    # acetic acid (PIN)', with a multiplier left outside the marks,
+    # 'hydroxydi(phenyl)acetic acid (PIN)' -- as in the polyfunctional arm.
     _acetic_stereo = re.fullmatch(r"\(2([RSrsEZ])\)-", stereo) if stereo else None
     _is_substituted_retained_c2 = (
         stem == "eth" and prefix_str
@@ -3234,11 +3234,11 @@ def _assemble_fragments(
     # (the Blue Book, "with substitution allowed for acetaldehyde
     # and benzaldehyde"; "Substitution of aldehydes parallels that of
     # carboxylic acids"): the 2-carbon aldehyde is the same case as the acid above,
-    # 'phenylacetaldehyde', 'chloroacetaldehyde' ('phenoxyacetaldehyde (PIN)':35076).
+    # 'phenylacetaldehyde', 'chloroacetaldehyde' ('phenoxyacetaldehyde (PIN)').
     # Same scope as the polyfunctional arm (``polyfunctional._retained_acetaldehyde``):
     # with two or more prefixes each must be a simple single-word prefix (the first is
-    # then bare, the others enclosed,; a multiplied prefix follows another
-    # enclosing rule,:29852), and a stereo descriptor is only the alpha carbon's bare
+    # then bare, the others enclosed, a multiplied prefix follows another
+    # enclosing rule), and a stereo descriptor is only the alpha carbon's bare
     # '(2R)-'; anything else keeps the systematic '...ethanal'.
     _SIMPLE_ALDEHYDE_PREFIX = re.compile(
         r"(?:2-)?(?!(?:di|tri|tetra|penta|hexa)[a-z]*(?:[^a-z]|$))[a-z]+|\([a-z]+\)")
@@ -3258,7 +3258,7 @@ def _assemble_fragments(
         suffix_text = suffix_frag.text
         suffix_locants = list(suffix_frag.locants) if suffix_frag.locants else []
 
-        # /: on a MONONUCLEAR parent there is only one
+        # / on a MONONUCLEAR parent there is only one
         # skeletal position, so a single-group suffix locant (always "1") is
         # meaningless and is omitted — `methanol`, not `methan-1-ol`
         # (cf. cyclopropyl(phenyl)methanol). This applies to ANY mononuclear
@@ -3278,11 +3278,11 @@ def _assemble_fragments(
 
         _retained = retained_amide_word(stem, suffix_text, count, bool(double_locants or triple_locants), prefix_texts)
         if _retained:
-            # (the Blue Book-32693): 'acetamide' is the
+            # (the Blue Book): 'acetamide' is the
             # retained PIN of the two-carbon monoamide and can be substituted
-            # ('N-phenylacetamide (PIN)',:32859); 'ethanamide' never is. Its
-            # locants stay: N and C-2 are both substitutable ('acetohydrazide',:33944).
-            name = _retained     # (and 'formamide',,:32699: ``retained_amide_word``)
+            # ('N-phenylacetamide (PIN)'); 'ethanamide' never is. Its
+            # locants stay: N and C-2 are both substitutable ('acetohydrazide').
+            name = _retained     # (and 'formamide',: ``retained_amide_word``)
         else:
             name = format_suffix_with_locants(
                 stem,
@@ -3293,12 +3293,12 @@ def _assemble_fragments(
             )
     else:
         # No suffix = hydrocarbon, build name with unsaturation.
-        # -06 : a substituted cycloalkene must keep its ring ene-locant
+        # -06: a substituted cycloalkene must keep its ring ene-locant
         # (`3-bromocyclohex-1-ene`), so the bond-locant is omittable ONLY when the
         # ring is unsubstituted (no substituent prefixes). Acyclic / non-cyclo stems
         # pass None to preserve the existing count-proxy behavior.
         _ring_bond_omittable = (not prefix_str) if stem.startswith("cyclo") else None
-        # Wave2 (d)): an UNSUBSTITUTED propene/propyne omits
+        # Wave2: an UNSUBSTITUTED propene/propyne omits
         # the bond locant; any prefix keeps it (3-chloroprop-1-ene).
         _chain_bond_omittable = (not prefix_str) if stem == "prop" else None
         name = _build_hydrocarbon_name(

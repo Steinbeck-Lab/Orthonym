@@ -218,7 +218,7 @@ def test_merged_functional_group_names(smiles, expected, style):
       - tests/integration/test_calibrated_gate.py::test_canary_subset_stable (3)
       - tests/unit/routing/test_dispatcher.py::TestPerStoutClassDispatch::test_per_stoutclass_dispatch (1)
       - tests/unit/assembly/test_serializer_flip_tripwire.py::test_flipped_class_explicit_field_byte_identical (4)
-    Rules cited by those tests:,.
+    Rules cited by those tests:.
     """
     from orthonym import name_compound
     kwargs = {} if style is None else {"style": style}

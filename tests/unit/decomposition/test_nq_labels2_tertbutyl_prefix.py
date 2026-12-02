@@ -1,18 +1,18 @@
 """The alkyl group of an ester of 2-methylpropan-2-ol is 'tert-butyl', not '2-methylpropan-2-yl'
 (lane W2, item 27).
 
- "Retained prefixes that are preferred prefixes" (the Blue Book),:16282: "The
+"Retained prefixes that are preferred prefixes" (the Blue Book),: "The
 retained name 'tert-butyl' has never been recommended for further substitution; this is
-maintained in these recommendations."; "PREFIXES DERIVED FROM PARENT HYDRIDES" (:24381),
-:24412 "-C(CH3)3 tert-butyl (preferred prefix)"; "Monoesters" (:31743), example
-:31751: "tert-butyl octanoate (PIN)". The '2-methylpropan-2-yl (PIN)' of:40453 names the RADICAL
-,:40426); (1) "General rules for the selection of preferred names" (:40376):
+maintained in these recommendations."; "PREFIXES DERIVED FROM PARENT HYDRIDES",
+"-C(CH3)3 tert-butyl (preferred prefix)"; "Monoesters", example
+: "tert-butyl octanoate (PIN)". The '2-methylpropan-2-yl (PIN)' of names the RADICAL
+; "General rules for the selection of preferred names":
 "the preferred IUPAC name for a radical may not be the same as the preferred prefix".
 A SUBSTITUTED group keeps the systematic name, '(1-chloro-2-methylpropan-2-yl)silane (PIN)'
-(:16288); the other simple alkyl groups are named by their systematic prefixes, as before:
-'propan-2-yl (preferred prefix)',:24402; isopropyl is for general nomenclature only,
- :16334), 'butan-2-yl (preferred prefix) (not sec-butyl)' and '2-methylpropyl (preferred
-prefix) (not isobutyl)',:16398;:16412,:16416-16418).
+; the other simple alkyl groups are named by their systematic prefixes, as before:
+'propan-2-yl (preferred prefix)' (isopropyl is for general nomenclature only,
+), 'butan-2-yl (preferred prefix) (not sec-butyl)' and '2-methylpropyl (preferred
+prefix) (not isobutyl)' ().
 The decomposition engine's ``_alcohol_to_alkyl`` turned the alcohol name '2-methylpropan-2-ol' into
 '2-methylpropan-2-yl' (the locant-2 rule for a secondary or tertiary group) and the ester was
 labelled pin_verified."""
@@ -25,7 +25,7 @@ pytestmark = pytest.mark.opsin_gate
 
 ALCOHOL_ROWS = [
     ("2-methylpropan-2-ol", "tert-butyl"),                      # the item
-    ("1-chloro-2-methylpropan-2-ol", "1-chloro-2-methylpropan-2-yl"),   # substituted: systematic,:16288
+    ("1-chloro-2-methylpropan-2-ol", "1-chloro-2-methylpropan-2-yl"),   # substituted: systematic
     ("2-methylbutan-2-ol", "2-methylbutan-2-yl"),
     ("propan-2-ol", "propan-2-yl"),
     ("butan-2-ol", "butan-2-yl"),

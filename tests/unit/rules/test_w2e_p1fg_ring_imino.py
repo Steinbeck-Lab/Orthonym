@@ -1,4 +1,4 @@
-""" (BB 26540): "The prefix 'imino' for =NH is used in presence
+"""(the Blue Book): "The prefix 'imino' for =NH is used in presence
 of characteristic groups having seniority over imines."
 Target: quinone-imine O=C1C=CC(=N)C=C1 -> 4-iminocyclohexa-2,5-dien-1-one
 (OPSIN-parse verified). N-substituted =N-R fails closed.

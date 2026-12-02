@@ -10,7 +10,7 @@ Verifies complex ring naming requirements (COMPLEX-01 through COMPLEX-05):
 Tests the complete naming pipeline from SMILES to final IUPAC name.
 
 Reference: IUPAC 2013 Blue Book, Sections (Bridged Systems),
-            (Spiro Systems), (Fused Systems)
+           (Spiro Systems), (Fused Systems)
 """
 
 import pytest
@@ -36,7 +36,7 @@ class TestPerceptionLayerAccessibility:
         # Test with norbornane
         mol = Chem.MolFromSmiles('C1CC2CCC1C2')
         assert is_bicyclo_system(mol) == True
-        assert name_bicyclo_system(mol) == 'bicyclo[2.2.1]heptane'  # R11 (2026-09-25, pre-existing-failures plan, Task 5)::9881, only adamantane/cubane are retained; "bicyclo[2.2.1]heptane (PIN)":2038
+        assert name_bicyclo_system(mol) == 'bicyclo[2.2.1]heptane'  # R11 (2026-09-25, pre-existing-failures plan, Task 5): only adamantane/cubane are retained; "bicyclo[2.2.1]heptane (PIN)"
 
     @pytest.mark.integration
     def test_spiro_functions_accessible(self):

@@ -1,10 +1,10 @@
 """Replay-memo for NESTED naming calls (a performance pass, a lever).
 
-A nested ``name_compound(...)`` inside an outer ``name`` has three side effects the
+A nested ``name_compound(...)`` inside an outer ``name()`` has three side effects the
 outer molecule's tier and abstention decisions read: (1) the provenance ContextVars
 (``clear_provenance`` runs only in ``name_tiered``, and ``general_ring_prefix`` /
 ``suffix_free_prefix_name`` / ``stereo_unexpressed`` are set-only), (2) the shared
-perf/analysis/work budgets (``_budget_scope`` shares them across nested ``name``),
+perf/analysis/work budgets (``_budget_scope`` shares them across nested ``name()``),
 (3) the return value. A plain memo hit would skip (1) and (2) and could flip the outer
 tier or move a PerfBudgetExceeded trip.
 
@@ -22,7 +22,7 @@ from . import fragment_naming as _fn
 from .memo import cache_or_compute, has, side_get, side_put
 from ..metrics import provenance as _pv
 
-# The keys here MUST equal the keys ``_pv.get_provenance`` returns (verified at
+# The keys here MUST equal the keys ``_pv.get_provenance()`` returns (verified at
 # metrics/provenance.py:299) — the delta loop does ``_VARS[k].set(v)`` for every
 # key the fresh call changed, so a key ``get_provenance`` can return that is absent
 # here would KeyError on replay.
@@ -61,7 +61,7 @@ def _replay_budgets(units: Tuple[int, int, int]) -> None:
         _fn.spend_perf_work(perf)
     if analysis:
         _fn.spend_analysis_call(analysis)
-    # spend_fragment_work takes no argument and decrements work_budget by 1 per call
+    # spend_fragment_work() takes no argument and decrements work_budget by 1 per call
     # (fragment_naming.py:507); it returns a bool and never raises, so replay the exact
     # count and ignore the return value — only the decrement trajectory must match.
     for _ in range(work):
@@ -84,7 +84,7 @@ def _apply(replay: dict, units: tuple, replay_budgets: bool = True) -> None:
                     _pv._log_non_pin(x)
         else:
             _VARS[k].set(v)
-    # These direct.set writes bypass the provenance setters, so an ENCLOSING
+    # These direct .set() writes bypass the provenance setters, so an ENCLOSING
     # touched-log would miss them; note them explicitly so an outer memoised call
     # still records that this nested hit wrote these vars.
     _pv.note_touched(*replay.keys())
@@ -102,7 +102,7 @@ def ambient_naming_state() -> tuple:
     of ``substituent_naming.name_substituent_fragment`` (everything but the molecule, the fragment and
     its stereo labels) with two left out and one added. Left out: the identity of the fragment memo
     object (a best-effort clean fall-through opens a fresh one for every attempt) and the session depth
-    (a counter of the ``name`` frames; no naming path reads it to decide a name, the recursion guard
+    (a counter of the ``name()`` frames; no naming path reads it to decide a name, the recursion guard
     is the visited set above). Added: whether an alternate-parent rescue is running, which that key
     lacks. ``ORTHONYM_MEMO=verify`` compares every hit with a fresh naming."""
     m = _ambient_modules()
@@ -124,7 +124,7 @@ _AMBIENT = None
 
 
 def _ambient_modules():
-    """The modules:func:`ambient_naming_state` reads, imported once (each is imported inside the call because it imports
+    """The modules :func:`ambient_naming_state` reads, imported once (each is imported inside the call because it imports
     this module, and the call is made for every substituent naming: 15 import statements per call were most of its time).
     The names it reads are looked up on the module at every call, as the ``from`` imports it had looked them up."""
     global _AMBIENT
@@ -144,7 +144,7 @@ def _ambient_modules():
 
 def renaming_state() -> tuple:
     """The state a memo of a whole naming started again inside a naming call (``namer.name_pipeline_only``,
-    ``name_compound`` re-entered, the peptide handler's attempt,...) and of ``name_substituent`` keys on: the four
+    ``name_compound`` re-entered, the peptide handler's attempt, ...) and of ``name_substituent`` keys on: the four
     tier flags, decision A's N-acyl float scope, the peptide handler's attempt and its stand of a peptide name
     (``routing.dispatch_table._PEPTIDE_SUBST_ACTIVE`` / ``_PEPTIDE_NAME_STANDS``), and whether a fragment is being
     named up the stack (``fragment_naming.in_fragment_recursion``: a name made there is the source of a prefix, not a
@@ -152,7 +152,7 @@ def renaming_state() -> tuple:
 
     The keys carried the tier flags and the N-acyl scope only, and ``ORTHONYM_MEMO=verify`` found 26 of 360 panel
     rows served a value named in another state: inside and outside the peptide handler's attempt, and inside and
-    outside a fragment recursion (2026-11-02). The rest of:func:`ambient_naming_state` is left out, as before: the
+    outside a fragment recursion (2026-11-02). The rest of :func:`ambient_naming_state` is left out, as before: the
     same check found no value it changed, and with it (the visited set above all, which differs at every recursion
     point) one key asked from several places hit far less often (+40% CPU on the slowest panel rows). Measured, not
     proven: a verify run is the check."""
@@ -162,7 +162,7 @@ def renaming_state() -> tuple:
 
 def cached_nested_call(namespace: str, key: tuple, fn: Callable[[], Any], *,
                        replay_budgets: bool = True) -> Any:
-    """Return ``fn``'s result for ``(namespace, key)``; on a hit replay the EXACT
+    """Return ``fn()``'s result for ``(namespace, key)``; on a hit replay the EXACT
     provenance vars the call touched and its budget units. Exceptions propagate uncached.
 
     Only the RESULT is stored under ``namespace`` (so ``ORTHONYM_MEMO=verify`` compares
@@ -213,7 +213,7 @@ def cached_nested_call(namespace: str, key: tuple, fn: Callable[[], Any], *,
 
 
 def cached_nested_naming(key: tuple, smiles: str, fresh: Callable[[], Any]) -> Any:
-    """``fresh`` (a nested ``name_compound`` of ``smiles``) through the ``name_compound_nested`` memo, keyed on ``key``
+    """``fresh()`` (a nested ``name_compound`` of ``smiles``) through the ``name_compound_nested`` memo, keyed on ``key``
     and on whether ``smiles`` is on the visited set: a fragment named as a molecule is on that set during its own naming
     (``fragment_naming.name_fragment_recursively``), and a naming that asks for that fragment there is answered with no
     name, which the same SMILES named from outside that recursion is not. A naming that never asked for its own SMILES

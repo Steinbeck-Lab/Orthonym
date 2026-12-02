@@ -1,9 +1,9 @@
 """The sultone and the sultam of naphthalene: heterones of a peri-fused catalogue parent (``rules/catalogue_heterones``).
 
- (the Blue Book, sultones and sultines; "Method (1) gives preferred IUPAC names"):
-'2H-2λ6-naphtho[1,8-cd][1,2]oxathiole-2,2-dione (PIN)' (:32160); the sultams (:33248, "Method (1) leads to preferred
-IUPAC names"): '1λ6-naphtho[1,8-cd][1,2]thiazole-1,1(2H)-dione (PIN)' (:33254). The parents are catalogue entries
-with OPSIN-derived numbering, peri fusion across naphthalene 1,8).
+(the Blue Book, sultones and sultines; "Method (1) gives preferred IUPAC names"):
+'2H-2λ6-naphtho[1,8-cd][1,2]oxathiole-2,2-dione (PIN)'; the sultams ("Method (1) leads to preferred
+IUPAC names"): '1λ6-naphtho[1,8-cd][1,2]thiazole-1,1(2H)-dione (PIN)'. The parents are catalogue entries
+with OPSIN-derived numbering (peri fusion across naphthalene 1,8).
 """
 import pytest
 
@@ -36,7 +36,7 @@ def test_book_names(smiles, name):
 
 @pytest.mark.opsin_gate
 def test_one_oxo_elides_the_final_e():
-    """The sultine: one =O, 'one' after the elided 'e' ('1H-1λ4-thiophen-1-one (PIN)', :29440)."""
+    """The sultine: one =O, 'one' after the elided 'e' ('1H-1λ4-thiophen-1-one (PIN)')."""
     row = Orthonym(style="pin", **_emit_tier_flags("pin")).name_tiered("O=S1Oc2cccc3cccc1c23")
     assert row["name"] == "2H-2λ4-naphtho[1,8-cd][1,2]oxathiol-2-one", row
 

@@ -1,9 +1,9 @@
 """The diazonium cation on a group the parent hydride does not carry: '[(4-methoxyphenyl)methylidene]azanediazonium',
 '(hexyloxy)diazonium', '(4-oxo-2-sulfanylidene-1,3-thiazolidin-3-yl)diazonium'.
 
- "Diazonium ions" (the Blue Book): "Cations containing an -N2+ group attached to a parent hydride are
+"Diazonium ions" (the Blue Book): "Cations containing an -N2+ group attached to a parent hydride are
 traditionally named according to the principles of substitutive nomenclature by using the suffix 'diazonium'"
-(:41609), 'methanediazonium (PIN)' (:41613). A -N2+ group on an oxygen, a sulfur or a ring heteroatom is on the parent
+, 'methanediazonium (PIN)'. A -N2+ group on an oxygen, a sulfur or a ring heteroatom is on the parent
 hydride of the group that holds it (oxidane, sulfane, the heteroring), which the substitutive path does not build for a
 group that is no hydrocarbon: the group is named as a prefix, as for the diazonium ion on a nitrogen
 (``azanediazonium``), and 'diazonium' ends the name. A group on a carbon is the parent hydride's own

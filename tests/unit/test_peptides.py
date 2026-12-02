@@ -15,7 +15,7 @@ from orthonym import name_compound
 
 def _producer_name(smiles):
     """The peptide producer's own name. The whole-molecule name is the substitutive PIN since j7
-    (TRIAGE g3 C05) and, with PB lane S (prefix_claims;, the Blue Book), for the Arg, Cys
+    (TRIAGE g3 C05) and, with PB lane S (prefix_claims; the Blue Book), for the Arg, Cys
     and Gln residues too, so a test of residue identification asks the producer."""
     from orthonym.rules.peptides import name_peptide
     return name_peptide(Chem.MolFromSmiles(smiles))
@@ -63,7 +63,7 @@ class TestTripeptides:
     def test_glycyl_l_alanyl_l_leucine(self):
         """Gly-L-Ala-L-Leu: three residues, all L -> omits L."""
         result = name_compound("NCC(=O)N[C@@H](C)C(=O)N[C@@H](CC(C)C)C(=O)O")
-        # j7 (TRIAGE g3 C05 / g5 C15): a tripeptide now takes the substitutive PIN, the
+        # j7 (TRIAGE g3 C05 / g5 C15): a tripeptide now takes the substitutive PIN, the 
         assert result == "(2S)-2-[(2S)-2-(2-aminoacetamido)propanamido]-4-methylpentanoic acid"
 
 
@@ -226,7 +226,7 @@ class TestAminoAcidAcylNames:
 
 # ── Stereochemistry mapping ──────────────────────────────────────────
 
-# ── Cysteine L/D inversion  ────────────────────────────────
+# ── Cysteine L/D inversion ────────────────────────────────
 
 @pytest.mark.unit
 class TestCysteineStereoInversion:
@@ -240,7 +240,7 @@ class TestCysteineStereoInversion:
     def test_l_cysteine_gets_l_prefix(self):
         """L-cysteine (R config, inverted) is identified as L, then omitted.
 
-         suppresses the L descriptor; the CIP inversion still matters
+        suppresses the L descriptor; the CIP inversion still matters
         because a broken inversion would tag R-cysteine as D and emit 'D-cysteine'.
         So the invariant is: the residue names as (L-)cysteine with NO 'D-'.
         """
@@ -300,7 +300,7 @@ class TestCysteineStereoInversion:
 # "The stereodescriptors 'D' and 'L'" (the Blue Book): a
 # bare retained amino-acid name asserts a SPECIFIC configuration -- "The
 # stereodescriptor 'xi' (Greek letter xi) indicates unknown configuration."
-# "Indication of configuration in peptides" (:54715): omitting 'L'
+# "Indication of configuration in peptides": omitting 'L'
 # in a peptide name is a DISPLAY convention for a residue KNOWN to be L --
 # its own text: "A residue of unknown configuration is indicated by the
 # prefix xi (Greek letter xi)." Orthonym does not emit xi-prefixed names,

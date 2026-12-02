@@ -1,4 +1,4 @@
-"""Chalcogen radicals and ring-N / aminyl radicals,.
+"""Chalcogen radicals and ring-N / aminyl radicals.
 
 Each name must match exactly and pass a strict OPSIN -r round trip (canonical
 SMILES, radical dots included).
@@ -19,17 +19,17 @@ def _name(smiles: str, tier: str = "pin") -> dict:
 PIN_ROWS = [
     # (the Blue Book): "named on the basis of preselected parent radical
     # names, such as 'sulfanyl', 'selanyl', 'disulfanyl'".
-    ("[S]c1ccccc1", "phenylsulfanyl"),                  # (PIN):40727
-    ("C[Se]", "methylselanyl"),                          # (PIN):40733
-    ("CC(C)(C)S[S]", "tert-butyldisulfanyl"),            # (PIN):40737
+    ("[S]c1ccccc1", "phenylsulfanyl"),                  # (PIN)
+    ("C[Se]", "methylselanyl"),                          # (PIN)
+    ("CC(C)(C)S[S]", "tert-butyldisulfanyl"),            # (PIN)
     ("ClCC(=S)[S]", "(chloroethanethioyl)sulfanyl"),     # BB example
     ("C[S]", "methylsulfanyl"),
     ("CS[S]", "methyldisulfanyl"),
     ("[S]c1ccc[nH]1", "(1H-pyrrol-2-yl)sulfanyl"),
-    # (:40632): 'benzenaminyl (PIN)... (not anilino)'.
+    #: 'benzenaminyl (PIN) ... (not anilino)'.
     ("[NH]c1ccccc1", "benzenaminyl"),
     ("c1ccc(cc1)[N]c1ccccc1", "N-phenylbenzenaminyl"),
-    #: a ring-N radical is the ring's N-yl group; '2,5-dioxopyrrolidin-1-yl (PIN)' (:40645).
+    # a ring-N radical is the ring's N-yl group; '2,5-dioxopyrrolidin-1-yl (PIN)'.
     ("O=C1CCC(=O)[N]1", "2,5-dioxopyrrolidin-1-yl"),
     ("C1CC[N]CC1", "piperidin-1-yl"),
     ("C1CC[N]C1", "pyrrolidin-1-yl"),
@@ -53,7 +53,7 @@ def test_ring_n_radical_keeps_indicated_hydrogen():
     # names a ring-N radical as the ring's N-yl group
     # ('2,5-dioxopyrrolidin-1-yl (PIN)', the Blue Book), and cites
     # the indicated hydrogen whatever sits on that N ('(1H-indol-1-yl)acetic acid
-    # (PIN)',:2039). So both tiers ship the PIN '1H-pyrrol-1-yl'; strict radical RT.
+    # (PIN)'). So both tiers ship the PIN '1H-pyrrol-1-yl'; strict radical RT.
     for tier in ("pin", "best-effort"):
         row = _name("[N]1C=CC=C1", tier)
         assert row["name"] == "1H-pyrrol-1-yl" and row["tier"] != "abstain"

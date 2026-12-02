@@ -1,8 +1,8 @@
 """The numbering of a catalogued fused ring system that is named as a substituent prefix.
 
- "NUMBERING" (the Blue Book): "(c) principal characteristic groups and free
-valences (suffixes)" (:3256) take low locants before "(f) detachable alphabetized prefixes,
-all considered together" (:3301). The catalogue matcher
+"NUMBERING" (the Blue Book): "(c) principal characteristic groups and free
+valences (suffixes)" take low locants before "(f) detachable alphabetized prefixes,
+all considered together". The catalogue matcher
 (``data.fused_heterocycles._select_lowest_locant_match``) chooses among the numberings a
 symmetric core allows by the locant set of every atom that carries an outside bond, so the
 attachment atom of a prefix counts as one more substituent: 'OC(=O)CCc1ccc2OCC(C)(C)Oc2c1'

@@ -162,7 +162,7 @@ class TestUnsubstitutedStillWorks:
 
 @pytest.mark.integration
 class TestCompoundPrefixEndToEnd:
-    """End-to-end tests: name_compound produces compound prefixes for substituted fused het substituents."""
+    """End-to-end tests: name_compound() produces compound prefixes for substituted fused het substituents."""
 
     def test_5_methyl_indole_e2e(self):
         """5-methylindole as substituent on diacid chain → compound prefix in name."""

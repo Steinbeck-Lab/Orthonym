@@ -1,8 +1,8 @@
-"""CandidatePool: the candidate names of one assemble_name call, the gates that void a candidate, and the choice of the winner.
+"""CandidatePool: the candidate names of one assemble_name() call, the gates that void a candidate, and the choice of the winner.
 
 WHAT IT DOES
 ------------
-A handler that names the molecule calls ``pool.add(name, handler_id, features,...)``. ``add`` scores the name with
+A handler that names the molecule calls ``pool.add(name, handler_id, features, ...)``. ``add`` scores the name with
 ``coverage_scoring.compute_confidence``, applies the two gates that void a candidate, and stores the survivor:
 
 - ``RATIO_REJECT_FLOOR`` (every handler): a candidate whose ``ratio`` factor is below the floor is voided, unless the
@@ -12,7 +12,7 @@ A handler that names the molecule calls ``pool.add(name, handler_id, features,..
 
 A voided candidate returns ``None`` and the caller falls through to the next handler.
 
-``best`` returns the candidate of the first handler whose policy is ``direct_return``; when none fired it returns the
+``best()`` returns the candidate of the first handler whose policy is ``direct_return``; when none fired it returns the
 first candidate added. The inner handlers run in dispatch order (``assembly/inner_dispatch.py``) and the first one that
 succeeds returns its own result, so the winner of a pool is the first name that a handler produced. The three Tier-A ring
 handlers (``complex_ring``, ``heterocycle``, ``benzene``) are the exception: ``handlers/tier_a_ring.py`` adds up to three
@@ -32,8 +32,8 @@ scoring in the same way; ``ParentCorrectnessScorer`` is bound once at module loa
 
 POOL STACK
 ----------
-``assemble_name`` is recursive (nested substituent and fragment namings, N-oxide, decomposition). Each call pushes a
-fresh pool with ``push_pool`` and pops it in a ``finally`` clause with ``pop_pool``; ``get_current_pool`` returns
+``assemble_name()`` is recursive (nested substituent and fragment namings, N-oxide, decomposition). Each call pushes a
+fresh pool with ``push_pool()`` and pops it in a ``finally`` clause with ``pop_pool()``; ``get_current_pool()`` returns
 the top. A recursive call therefore never adds to its caller's pool. The stack is thread-local, so concurrent runners
 keep independent stacks.
 """
@@ -54,7 +54,7 @@ from .coverage_scoring import (
 )
 
 # REMEDIATION: module-level lazy binding for ParentCorrectnessScorer.
-# Originally the import lived inside pool.add (try/except ImportError per
+# Originally the import lived inside pool.add() (try/except ImportError per
 # call) which would have cost ~7,500 try/except dispatches during full
 # byte-identical runs. Module-level binding pays the import cost ONCE at
 # candidate_pool.py load time. The try/except still tolerates Plan 02 not
@@ -70,7 +70,7 @@ except ImportError:
 
 # a phase SCORE-03: module-level PerNodeScorer binding (mirrors the
 # ParentCorrectnessScorer guard above — pay the import once at load, tolerate
-# the scorer module being absent in pre-Plan-02 isolated tests). The add
+# the scorer module being absent in pre-Plan-02 isolated tests). The add()
 # attach below no-ops when this is None.
 try:
     from .per_substring_scoring import PerNodeScorer
@@ -84,8 +84,8 @@ except ImportError:
 # candidate ledger. ``metrics.candidate_ledger`` is a leaf module
 # (threading + typing only), so this is cycle-free for the same reason the
 # ``name_tree`` import above is. The ledger is OFF unless a consumer calls
-# ``enable``, so the cost on the production path is one boolean test per
-# ``add`` return; the byte-identical contract is asserted in
+# ``enable()``, so the cost on the production path is one boolean test per
+# ``add()`` return; the byte-identical contract is asserted in
 # tests/unit/metrics/test_candidate_ledger.py.
 from ..metrics.candidate_ledger import Stage as _LedgerStage
 from ..metrics.candidate_ledger import is_enabled as _ledger_on
@@ -121,15 +121,15 @@ class HandlerPolicy:
     """Declarative policy for one handler's pool participation.
 
     Fields:
-        handler_id: Handler name (matches HANDLER_PRIORITY keys).
-        tier: 'ring_a' | 'ring_b' | 'chain' | 'direct_return'.
-        priority: Tiebreak priority (pulled from HANDLER_PRIORITY).
+        handler_id:    Handler name (matches HANDLER_PRIORITY keys).
+        tier:          'ring_a' | 'ring_b' | 'chain' | 'direct_return'.
+        priority:      Tiebreak priority (pulled from HANDLER_PRIORITY).
         direct_return: True for Tier B and direct-return handlers
-                       (best returns the first such candidate); False for
+                       (best() returns the first such candidate); False for
                        the Tier A ring handlers (ranked by
                        select_best_candidate) and chain.
 
-    ``add`` applies the module constant CONFIDENCE_GATE_THRESHOLD to the
+    ``add()`` applies the module constant CONFIDENCE_GATE_THRESHOLD to the
     ``ring_b`` handlers; a policy carries no threshold of its own.
     """
     handler_id: str
@@ -141,20 +141,20 @@ class HandlerPolicy:
 # ---------------------------------------------------------------------------
 # HANDLER_POLICIES — per-handler pool metadata
 #
-# ``tier`` chooses the gate ``add`` applies ('ring_b': the confidence gate);
-# ``direct_return`` makes ``best`` return that handler's candidate. Every
+# ``tier`` chooses the gate ``add()`` applies ('ring_b': the confidence gate);
+# ``direct_return`` makes ``best()`` return that handler's candidate. Every
 # priority is HANDLER_PRIORITY[handler_id] (assembly/coverage_scoring.py), the
 # single source of the handler priorities, except 'chain' (see its entry).
 #
 # The salt / ion / radical / simple_molecule handlers have no entry: they route
-# to assemble_ion_name / _name_simple_molecule directly functional
+# to assemble_ion_name() / _name_simple_molecule() directly (functional
 # class, radicals, terminal fallback) and never use the pool.
 # ---------------------------------------------------------------------------
 
 HANDLER_POLICIES: Dict[str, HandlerPolicy] = {
     # --- Tier B: the 'ring_b' handlers (CONFIDENCE_GATE_THRESHOLD=0.40) ---
-    # add returns None when the confidence is below the threshold; the caller
-    # checks `if cand is not None: return...` and otherwise falls through to
+    # add() returns None when the confidence is below the threshold; the caller
+    # checks `if cand is not None: return ...` and otherwise falls through to
     # the next handler.
     'oxime':           HandlerPolicy('oxime',           'ring_b', priority=HANDLER_PRIORITY['oxime'],           direct_return=True),
     'hydrazone':       HandlerPolicy('hydrazone',       'ring_b', priority=HANDLER_PRIORITY['hydrazone'],       direct_return=True),
@@ -211,7 +211,7 @@ HANDLER_POLICIES: Dict[str, HandlerPolicy] = {
 
 def _label_amide_parent_by_literal_criterion_l(name: str, features: Any) -> None:
     """Label an amide name below the PIN when its parent was chosen over a chain that criterion (l) of read literally
-    would make senior (``rules.amide_parent.stereo_criterion_could_differ``,, the Blue Book)."""
+    would make senior (``rules.amide_parent.stereo_criterion_could_differ``, the Blue Book)."""
     from ..rules.amide_parent import CARBOXAMIDE_CLASSES, STEREO_DETAIL, STEREO_RULE, stereo_criterion_could_differ
     atoms = getattr(features, 'principal_group_atoms', None)
     mol = getattr(features, 'mol', None)
@@ -228,11 +228,11 @@ def _label_chain_parent_prefix_seniority(name: str, features: Any) -> None:
     of the same rank senior.
 
     Every producer that names a cyclic molecule on a chain parent (the chain
-    catch-all, the amide, ester and polyfunctional producers,...) builds the name
+    catch-all, the amide, ester and polyfunctional producers, ...) builds the name
     on ``features.principal_chain`` and adds it here with those features, so the
     check sits here once. ``perception.chains.chain_parent_prefix_seniority``
     counts, locates and orders a ring bonded to a candidate chain as a prefix
-     to, the Blue Book,:21698,:21791), which the chain
+    (to the Blue Book), which the chain
     selector does not do. ``'senior_alternative'``: the name is recorded as a
     label-only non-PIN part (``systematic_verified``); ``'undecided'``: as an
     uncertified PIN-form name (``pin_unverified``). Fail closed and label only:
@@ -249,7 +249,7 @@ def _label_chain_parent_prefix_seniority(name: str, features: Any) -> None:
     note_amine_chain_parent(features)       # the best-effort tier may prefer a ring parent's cleaner name
     status = chain_parent_prefix_seniority(features)
     # the record is read as a substring of the shipped name: an amine's stem survives its naming as the
-    # cation, 'methanamine' -> 'methanaminium'), the whole name does not
+    # cation ('methanamine' -> 'methanaminium'), the whole name does not
     fragment = name[:-1] if name.endswith('amine') else name
     if status == 'senior_alternative':
         from ..metrics.provenance import record_non_pin_label
@@ -260,34 +260,34 @@ def _label_chain_parent_prefix_seniority(name: str, features: Any) -> None:
 
 
 # ---------------------------------------------------------------------------
-# CandidatePool class — collects scored candidates from one assemble_name call
+# CandidatePool class — collects scored candidates from one assemble_name() call
 # ---------------------------------------------------------------------------
 
 class CandidatePool:
-    """Holds scored candidate names from one assemble_name invocation.
+    """Holds scored candidate names from one assemble_name() invocation.
 
-    ``best`` returns the candidate of the first ``direct_return`` handler, else
+    ``best()`` returns the candidate of the first ``direct_return`` handler, else
     the first candidate added (module docstring).
 
-    ``parent_correctness`` is recorded in ``add`` through the module-level
+    ``parent_correctness`` is recorded in ``add()`` through the module-level
     ``ParentCorrectnessScorer`` binding; it is computed after the confidence, so
     it does not enter ``cand.confidence``.
 
-    Tier B gate semantics: for a ``ring_b`` handler, ``add`` returns None
+    Tier B gate semantics: for a ``ring_b`` handler, ``add()`` returns None
     (gate-rejected) when ``cand.confidence`` is below ``CONFIDENCE_GATE_THRESHOLD``
     (0.40), and the caller falls through to the next handler.
 
-    Direct-return handlers: ``add`` also sets ``self._direct_return_winner``
-    (the first direct-return candidate), which ``best`` returns.
+    Direct-return handlers: ``add()`` also sets ``self._direct_return_winner``
+    (the first direct-return candidate), which ``best()`` returns.
     """
 
     def __init__(self) -> None:
         self._candidates: List[CandidateName] = []
         self._direct_return_winner: Optional[CandidateName] = None
-        # __init__ takes no features: push_pool / clear_pool bind the controller flag
+        # __init__ takes no features: push_pool() / clear_pool() bind the controller flag
         # and oracle from the per-call features right after construction. A pool created
-        # without features (get_current_pool auto-push, isolated tests) takes the safe
-        # defaults below; add binds it off its own features on the first call.
+        # without features (get_current_pool() auto-push, isolated tests) takes the safe
+        # defaults below; add() binds it off its own features on the first call.
         self._enable_triviality_controller: bool = False
         self._triv_oracle = None
         self._triv_flag_initialized: bool = False
@@ -295,11 +295,11 @@ class CandidatePool:
     def _bind_triviality_features(self, features: Any) -> None:
         """Bind the a phase controller flag/oracle off the authoritative per-call ``features``.
 
-         (code review 2026-05-30): the flag is a per-``Orthonym``-call constant (namer
+        (code review 2026-05-30): the flag is a per-``Orthonym()``-call constant (namer
         stashes it on ``features`` in ``_classify`` before ``assemble_name``), so it is bound at
         pool CONSTRUCTION via ``push_pool(features)`` / ``clear_pool(features)`` rather than
-        lifted off whichever candidate happens to call ``add`` first. Idempotent: marks the
-        pool initialized so the ``add`` fallback below does not re-lift.
+        lifted off whichever candidate happens to call ``add()`` first. Idempotent: marks the
+        pool initialized so the ``add()`` fallback below does not re-lift.
         """
         self._enable_triviality_controller = getattr(
             features, '_enable_triviality_controller', False)
@@ -348,9 +348,9 @@ class CandidatePool:
         # (code review 2026-05-30): the controller flag/oracle are bound at pool
         # CONSTRUCTION from the authoritative per-call `features` (push_pool/clear_pool ->
         # _bind_triviality_features). This lazy lift is now only the FALLBACK for pools created
-        # WITHOUT features — get_current_pool's auto-push and isolated unit tests — binding off
-        # the first add's features idempotently. In production the pool is already initialized
-        # at construction, so this no-ops (it never depends on add ordering).
+        # WITHOUT features — get_current_pool()'s auto-push and isolated unit tests — binding off
+        # the first add()'s features idempotently. In production the pool is already initialized
+        # at construction, so this no-ops (it never depends on add() ordering).
         if not self._triv_flag_initialized:
             self._bind_triviality_features(features)
         policy = HANDLER_POLICIES.get(handler_id)
@@ -389,22 +389,22 @@ class CandidatePool:
         # Set parent_atom_indices POST-HOC (Risk 1)
         cand.parent_atom_indices = parent_atom_indices
         # a phase: attach ring_info POST-HOC (Risk 1 pattern).
-        # NEVER passed into compute_confidence — that would break the
+        # NEVER passed into compute_confidence() — that would break the
         # byte-identical guarantee per a phase.
         cand.ring_info = ring_info
         # a phase SCORE-01: attach the structured Name-Tree POST-HOC (Risk 1
-        # pattern). NEVER passed into compute_confidence — byte-identical
-        # preserved (a phase). best surfaces the winner's tree.
+        # pattern). NEVER passed into compute_confidence() — byte-identical
+        # preserved (a phase). best() surfaces the winner's tree.
         cand.tree = tree
         # a phase SCORE-03: attach per-node scores POST-HOC (Risk 1 pattern).
-        # NEVER into compute_confidence; score_tree returns {} in production
+        # NEVER into compute_confidence(); score_tree returns {} in production
         # (no reference name set) and on coarse trees, so cand.confidence stays
         # byte-identical (SCORE-05); node_scores never touches confidence.
         if (PerNodeScorer is not None and tree is not None
                 and not is_coarse_node(tree)):
             cand.node_scores = PerNodeScorer.score_tree(tree, features.mol)
         # a phase /02/03: attach the rewritten tree POST-HOC (Risk-1 pattern; SACRED per
-        # a phase + 166). NEVER passed into compute_confidence; byte-identical preserved
+        # a phase + 166). NEVER passed into compute_confidence(); byte-identical preserved
         # at Stage A per internal notes. Default (flag OFF): tree_rewritten == tree (no-op), the
         # controller block is skipped, production reads cand.tree unchanged. With the flag ON the
         # consumers read tree_rewritten.
@@ -435,7 +435,7 @@ class CandidatePool:
         # signature change at every site).
         if cand.ring_info is None:
             cand.ring_info = getattr(features, '_ring_info', None)
-        # Inline parent_correctness scoring .
+        # Inline parent_correctness scoring.
         # REMEDIATION: reference the MODULE-LEVEL ParentCorrectnessScorer
         # binding (set at module load via try/except ImportError). Avoids
         # ~7,500 per-call try-import dispatches during full byte-identical runs.
@@ -469,7 +469,7 @@ class CandidatePool:
         when no such handler added a candidate, the first candidate added wins.
         For example, the Tier-A ``complex_ring`` handler (``direct_return`` False)
         may add '1-methoxypyrene' and the ``polycyclic`` handler (``direct_return``
-        True) then add '2-methoxypyrene' for the same molecule: ``best``
+        True) then add '2-methoxypyrene' for the same molecule: ``best()``
         returns the ``polycyclic`` candidate, not ``_candidates[0]``.
         """
         if not self._candidates:
@@ -484,15 +484,15 @@ class CandidatePool:
 
 
 # ---------------------------------------------------------------------------
-# Thread-local pool stack: one pool per assemble_name call.
+# Thread-local pool stack: one pool per assemble_name() call.
 #
-# assemble_name recurses (N-oxide handler, composition and decomposition
+# assemble_name() recurses (N-oxide handler, composition and decomposition
 # handlers, fragment naming, substituent enumeration, decomposition/engine). A
 # single-slot pool would let a recursive call's candidate become pool[0] of the
-# outer call, and best would then return the inner name. So the prologue of
-# assemble_name calls push_pool, the body reads and writes the top of the
-# stack through get_current_pool, and the epilogue (try/finally) calls
-# pop_pool. Each thread has its own stack.
+# outer call, and best() would then return the inner name. So the prologue of
+# assemble_name() calls push_pool(), the body reads and writes the top of the
+# stack through get_current_pool(), and the epilogue (try/finally) calls
+# pop_pool(). Each thread has its own stack.
 # ---------------------------------------------------------------------------
 
 _pool_store = threading.local()
@@ -501,7 +501,7 @@ _pool_store = threading.local()
 def _ensure_stack() -> List[CandidatePool]:
     """Initialize the per-thread pool stack on first access.
 
-    Each thread has its own stack (via threading.local), so concurrent
+    Each thread has its own stack (via threading.local()), so concurrent
     benchmark runners (scripts/benchmark_multi_corpus.py uses ThreadPoolExecutor)
     have independent pool stacks with no cross-thread leakage.
     """
@@ -513,18 +513,18 @@ def _ensure_stack() -> List[CandidatePool]:
 def push_pool(features: Any = None) -> CandidatePool:
     """Push a fresh pool onto the per-thread stack and return it.
 
-    Called by assemble_name prologue (composer.py). MUST be paired with
-    pop_pool in a finally clause so the pool is popped on every exit path
+    Called by assemble_name() prologue (composer.py). MUST be paired with
+    pop_pool() in a finally clause so the pool is popped on every exit path
     (normal return, exception, early return statements).
 
-     (code review 2026-05-30): when ``features`` is provided, the a phase
+    (code review 2026-05-30): when ``features`` is provided, the a phase
     controller flag/oracle are bound NOW (construction) off that authoritative
     per-call features object, instead of being lifted lazily off the first
-    add call. ``features=None`` (get_current_pool auto-push, tests) leaves the
-    pool's flag at its safe default and the add fallback binds it later.
+    add() call. ``features=None`` (get_current_pool auto-push, tests) leaves the
+    pool's flag at its safe default and the add() fallback binds it later.
 
     Returns the new pool that is now the active cascade scope for the
-    currently-executing assemble_name call.
+    currently-executing assemble_name() call.
     """
     stack = _ensure_stack()
     new_pool = CandidatePool()
@@ -537,7 +537,7 @@ def push_pool(features: Any = None) -> CandidatePool:
 def pop_pool() -> None:
     """Pop the top pool from the per-thread stack.
 
-    Called by assemble_name epilogue (composer.py, in finally clause).
+    Called by assemble_name() epilogue (composer.py, in finally clause).
     Safe to call when the stack is empty (no-op) — defensive against any
     code path that pops without a matching push.
     """
@@ -548,11 +548,11 @@ def pop_pool() -> None:
 
 def get_current_pool() -> CandidatePool:
     """Return the top of the per-thread pool stack — the active cascade
-    for the currently-executing assemble_name call.
+    for the currently-executing assemble_name() call.
 
     Auto-pushes a fresh pool if the stack is empty. This covers two cases:
-    (1) a handler called get_current_pool outside an assemble_name scope
-    (e.g., from a unit test that invokes pool.add directly), and
+    (1) a handler called get_current_pool() outside an assemble_name() scope
+    (e.g., from a unit test that invokes pool.add() directly), and
     (2) backward compatibility with any legacy caller that expected the
     pre-fix lazy-init behavior.
     """
@@ -565,16 +565,16 @@ def get_current_pool() -> CandidatePool:
 def clear_pool(features: Any = None) -> None:
     """BACKWARD-COMPAT: replace the top of the stack with a fresh pool.
 
-    Pre-fix code (Plan 03) called clear_pool in assemble_name's prologue
-    to reset state. Post-fix, push_pool is the right primitive (the wrapping
+    Pre-fix code (Plan 03) called clear_pool() in assemble_name()'s prologue
+    to reset state. Post-fix, push_pool() is the right primitive (the wrapping
     try/finally handles pop). This alias preserves the call-site signature
-    so any handler still calling clear_pool directly does not break.
+    so any handler still calling clear_pool() directly does not break.
 
     Behavior: if the stack is empty, push a fresh pool (same as pre-fix
     lazy init); if non-empty, replace the top so the current cascade restarts
     cleanly without affecting outer cascades on the stack.
 
-     (code review 2026-05-30): binds the a phase controller flag/oracle
+    (code review 2026-05-30): binds the a phase controller flag/oracle
     off ``features`` at construction (see push_pool) when provided.
     """
     stack = _ensure_stack()

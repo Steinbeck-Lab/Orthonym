@@ -74,7 +74,7 @@ def _is_amide(features: Any) -> bool:
     # dispatch_inner preempts the polyfunctional path for amide-bearing
     # polyfunctional molecules.
     #
-    # (plan P1AM Task 11, /: EXCEPTION for a
+    # (plan P1AM Task 11, /): EXCEPTION for a
     # single acyclic amide whose only junior group is an amine (the amide's
     # own N or a chain amino). The polyfunctional chain-parent path renders no
     # amide N-substituents — it wrongly expresses the amide N as a
@@ -91,7 +91,7 @@ def _is_amide(features: Any) -> bool:
 
 
 def _amide_only_junior_is_amine(features: Any) -> bool:
-    """ /: True when a single acyclic amide is
+    """ (/): True when a single acyclic amide is
     the principal group and every OTHER perceived functional group is an
     amine class (primary/secondary/tertiary/aromatic amine). In that case the
     amide handler (with acyl-chain-substituent enumeration, plan Task 10) is
@@ -132,7 +132,7 @@ def name_amide(
 
     _amide_name = _assemble_amide_name(features, style)
     if not _amide_name:
-        #: matches sibling name_amine pattern. pool.add(None,...)
+        #: matches sibling name_amine pattern. pool.add(None, ...)
         # would violate the `name: str` contract per internal notes and
         # silently produce wrong output (the inline equivalent at
         # composer.py:1334 has implicit truthiness check via the if-block).
@@ -146,9 +146,9 @@ def name_amide(
 
     # a phase SCORE-01: prefer the structured tree stashed by
     # _assemble_amide_name (unsaturated chain-fragment path); else a counted
-    # coarse node  for the name_amide string paths (saturated/ring
+    # coarse node () for the name_amide() string paths (saturated/ring
     # amides) that build no fragment list. fragment_legacy=name guarantees a
-    # byte-identical round-trip. Read best.tree so the tree matches the
+    # byte-identical round-trip. Read best().tree so the tree matches the
     # RETURNED candidate (winner-guard).
     tree = getattr(features, "_amide_tree", None)
     if tree is None:
@@ -156,7 +156,7 @@ def name_amide(
             parent_stem=_amide_name, fragment_legacy=_amide_name,
             class_id="amide", iupac_section_cite="P-66.1",
         )
-    # a phase: route through pool.add — direct_return handler.
+    # a phase: route through pool.add() — direct_return handler.
     pool = get_current_pool()
     pool.add(_amide_name, "amide", features, tree=tree)
     best = pool.best()

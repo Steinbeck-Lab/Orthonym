@@ -10,7 +10,7 @@ from orthonym.rules.multiplicative import name_multiplicative
 
 
 def test_stereo_differing_ether_declines():
-    #: R vs S arms are NOT identical -> multiplicative must return None
+    # R vs S arms are NOT identical -> multiplicative must return None
     assert name_multiplicative(Chem.MolFromSmiles(
         "C[C@H](Cl)c1ccc(Oc2ccc(cc2)[C@@H](C)Cl)cc1")) is None
 

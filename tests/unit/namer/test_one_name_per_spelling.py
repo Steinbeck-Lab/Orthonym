@@ -8,11 +8,11 @@ rules rank alike fell to that order. Two causes, one fix each:
   SMILES of the molecule the string draws (``input_mol.canonical_spelling``), proven to draw the
   same molecule, from every public entry;
 * two names that differ only in stereodescriptors tied in ``alpha_sort_key``, leaving the
-  descriptors out of the order, and a ``sorted`` of them kept the input order at the sites that
+  descriptors out of the order, and a ``sorted()`` of them kept the input order at the sites that
   sort a Counter or a dict of names (esters, amides, anhydrides, ureas, silanes, gem-ring prefixes).
-  ``alpha_sort_key_total`` (assembly/naming_utils.py) adds the CIP rank (j), ``****``
+  ``alpha_sort_key_total`` (assembly/naming_utils.py) adds the CIP rank (````
   'R' before 'S') and the name as given, and those sites use it. A site whose items carry locants cites
-  'R' before 'S' whatever the locants (``****``, ``:45465``): ``alpha_sort_key_with_locants``.
+  'R' before 'S' whatever the locants (````): ``alpha_sort_key_with_locants``.
 
 The spellings below are rows that gave two names before the change (a dev split, the best-effort
 tier; the phosphate at both tiers); the names themselves are not pinned here, only that every
@@ -81,7 +81,7 @@ PHOSPHATE_REVERSED_BEFORE = ["[C@@H](COP(=O)([O-])OCC(O)CO)(O)CO",
                              "P(OC[C@H](O)CO)(=O)([O-])OCC(O)CO",
                              "OC[C@H](COP([O-])(OCC(O)CO)=O)O",
                              "[C@H](COP([O-])(OCC(CO)O)=O)(CO)O"]
-#: no descriptor before a descriptor, 'R' before 'S' (the rank of ``alpha_sort_key``,
+#: no descriptor before a descriptor, 'R' before 'S' (the rank of ``alpha_sort_key``)
 PHOSPHATE_NAME = "2,3-dihydroxypropyl (2R)-2,3-dihydroxypropyl phosphate"
 
 
@@ -277,7 +277,7 @@ def test_atom_maps_of_a_result_stay_keyed_to_the_callers_string(raw):
     assert sorted(hint.values()) == [1, 2, 3, 4, 5, 6]
 
 
-# ---- the sort key: first, then the configuration (j),, then the name ---
+# ---- the sort key: first, then the configuration, then the name ---
 
 CONFIG_ORDER = ["2,3-dihydroxypropyl", "(2R)-2,3-dihydroxypropyl", "(2S)-2,3-dihydroxypropyl"]
 
@@ -294,7 +294,7 @@ def test_z_is_cited_before_e_although_it_is_later_in_the_alphabet():
 
 
 def test_the_configuration_tier_does_not_outrank_a_letter_or_a_locant():
-    #: the letters, then the locants, decide first; the descriptor never does
+    # the letters, then the locants, decide first; the descriptor never does
     assert alpha_sort_key_total("(2S)-bromoethyl") < alpha_sort_key_total("(2R)-chloroethyl")
     assert alpha_sort_key_total("(2S)-1-chloroethyl") < alpha_sort_key_total("(2R)-2-chloroethyl")
     assert cip_descriptor_rank_key("(2R)-2-chloroethyl") < cip_descriptor_rank_key("(2S)-2-chloroethyl")
@@ -306,7 +306,7 @@ def test_the_key_stays_a_total_order_on_names_that_differ_only_in_a_descriptor_l
 
 
 def test_alpha_sort_key_itself_still_ties_what_p14_5_leaves_out():
-    """ (``the Blue Book``) leaves stereochemical descriptors out of the alphanumerical order:
+    """(the Blue Book) leaves stereochemical descriptors out of the alphanumerical order:
     the key is unchanged, so a locant that follows it in a tuple key still decides first."""
     assert alpha_sort_key("(2R)-2,3-dihydroxypropyl") == alpha_sort_key("2,3-dihydroxypropyl")
     e, z = "(E)-C,N-dihydroxycarbonimidoyl", "(Z)-C,N-dihydroxycarbonimidoyl"
@@ -317,7 +317,7 @@ def test_alpha_sort_key_itself_still_ties_what_p14_5_leaves_out():
 
 # ---- the sites that sort names by it: one name, the configuration cited as the book orders it ----
 
-#: (class, SMILES, the name). 'R' before 'S',:22603), 'Z' before 'E' (j),:3346); two
+#: (class, SMILES, the name). 'R' before 'S', 'Z' before 'E'; two
 #: names that differ only in configuration were cited in the order the atoms were written in.
 CITED_BY_CONFIGURATION = [
     ("diester of a diacid", "C[C@H](Cl)OC(=O)CC(=O)O[C@@H](C)Cl",
@@ -350,12 +350,12 @@ def test_configuration_decides_the_citation_of_names_that_tie_in_every_spelling(
 # ---- a site whose items carry locants: the configuration comes before the locants of the names -----
 
 def test_the_configuration_comes_before_the_locants_a_site_passes():
-    """``### **** Sequence Rule **4a**`` (``the Blue Book``), its example (``:45465``): ``(2R,3s,4S,6R)-
+    """``### Sequence Rule **4a**`` (the Blue Book), its example: ``(2R,3s,4S,6R)-
     2,6-dichloro-5-[(1R)-1-chloroethyl]-3-[(1S)-1-chloroethyl]heptan-4-ol (PIN)`` cites R first at the HIGHER locant
-    5; ``****`` (``:22603``, under ``### **** CRITERIA RELATED ONLY TO CONFIGURATION``) has the order of
-    'R' and 'S' decide when the names tie in. ``****`` (``:3517``) compares the locants INSIDE the names
-    ("the fact that 'N' is lower than '4' is irrelevant", ``:3527``); (``:21791``) is a criterion of the
-    numbering, and ``:22601`` a rejected name that applies it to one. The locants a site passes order only
+    5```` (under ``### CRITERIA RELATED ONLY TO CONFIGURATION``) has the order of
+    'R' and 'S' decide when the names tie in. ```` compares the locants INSIDE the names
+    ("the fact that 'N' is lower than '4' is irrelevant"); is a criterion of the
+    numbering, and a rejected name that applies it to one. The locants a site passes order only
     what the book leaves."""
     s, r = "(2S)-butan-2-yl", "(2R)-butan-2-yl"
     rows = [(r, 3), (s, 1)]
@@ -366,7 +366,7 @@ def test_the_configuration_comes_before_the_locants_a_site_passes():
 
 
 def test_the_n_substituents_of_a_urea_are_cited_r_first_whatever_their_locants():
-    """The tags are given here (N for the S group, N' for the R group): R is cited first, at N' (:45465)."""
+    """The tags are given here (N for the S group, N' for the R group): R is cited first, at N'."""
     from orthonym.assembly.composer import _build_n_substituted_name
     s, r = "(1S)-1-chloroethyl", "(1R)-1-chloroethyl"
     for tagged in ([("N", s), ("N'", r)], [("N'", r), ("N", s)]):
@@ -379,8 +379,8 @@ def test_the_n_substituents_of_a_urea_are_cited_r_first_whatever_their_locants()
 
 #: (what, SMILES as written, the name). A diamine whose two nitrogens carry a (2R)- and a (2S)-butan-2-yl:
 #: on butane-1,3-diamine the numbering is fixed, so the (2R) group stands at N3 and is cited first, before the
-#: (2S) group at N1,:45465: R cited first at the higher locant;,:22603); on the symmetric
-#: propane-1,3-diamine the numbering is a choice and (j) (:3346) gives the lower locant to R, so N1 is
+#: (2S) group at N1 (: R cited first at the higher locant); on the symmetric
+#: propane-1,3-diamine the numbering is a choice and gives the lower locant to R, so N1 is
 #: the (2R) side. The numbering of the symmetric chain was the order the atoms were written in.
 POLYAMINES = [
     ("numbering fixed by the suffix", "CC[C@@H](C)NC(C)CCN[C@@H](C)CC",
@@ -400,10 +400,10 @@ def test_polyamine_prefixes_cite_r_first_in_every_spelling(label, smiles, expect
     assert set(names.values()) == {expected}, names
 
 
-#: The same diamine with an isotopic label. NUMBERING (``:3219``): clause (i) (``:3336``) "...lowest
-#: locants to the modified atoms or groups considered together as a set... If a choice still remains, the
-#: lower locant is given to the nuclide of higher atomic number... of higher mass number", and "isotopic
-#: modifications have seniority for low locants over stereodescriptors described in (j)" (``:3346``). So
+#: The same diamine with an isotopic label. NUMBERING: clause (i) "...lowest
+#: locants to the modified atoms or groups considered together as a set ... If a choice still remains, the
+#: lower locant is given to the nuclide of higher atomic number ... of higher mass number", and "isotopic
+#: modifications have seniority for low locants over stereodescriptors described in (j)". So
 #: the numbering of the symmetric chain goes to the label first, and to R (j) only where the labels tie
 #: (a label in the middle, on both ends, or none). The label was stripped before the skeleton was named, and
 #: the (j) tie-break renumbered a chain whose label then took the higher locant ((3-13C), (3,3-2H2)).

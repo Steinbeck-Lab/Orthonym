@@ -1,7 +1,7 @@
 """A mixture name whose parts read back one by one, a charge-separated or tautomeric drawing of one part aside.
 
- "Organic adducts" (the Blue Book) names each component as a compound of its own; "Mixed
-organic – inorganic adducts" (:4666): "preferred IUPAC names cannot be assigned to mixed adducts". A part's name is
+"Organic adducts" (the Blue Book) names each component as a compound of its own; "Mixed
+organic – inorganic adducts": "preferred IUPAC names cannot be assigned to mixed adducts". A part's name is
 verified alone to its full standard InChIKey, so the same test applies to that part inside the adduct; a part with a
 metal, a metalloid or one heavy atom must still be read back exactly as drawn, because OPSIN balances the charges of
 such parts itself (``rules.adducts._parts_reproduce_depiction``).

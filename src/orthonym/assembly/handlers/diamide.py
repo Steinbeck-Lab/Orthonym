@@ -1,7 +1,7 @@
 """D3 chain_diamide handler — acyclic diamide with N-substituents.
 
 Intercepts the mixed primary + N-substituted (and symmetric) acyclic diamide
-class BEFORE ester_family / the polyfunctional path, which otherwise
+class BEFORE ester_family() / the polyfunctional path, which otherwise
 double-count the terminal secondary amide (-> 'unknown') or sweep the
 N-alkyl carbons into pg_atom_set and drop them (principal_group_branch_overlap -> wrong molecule).
 
@@ -34,7 +34,7 @@ _DIAMIDE_PRINCIPAL_GROUPS = ('primary_amide', 'secondary_amide')
 def _collect_amide_matches(features: Any) -> List[tuple]:
     """Union of primary_amide + secondary_amide SMARTS matches whose carbonyl carbon is a principal-chain atom: an
     amide of an N-substituent is named inside that substituent's prefix ('[1-(methylamino)-1-oxobutan-2-yl]'), as
-     picks the chain with the most amide groups as the parent."""
+    picks the chain with the most amide groups as the parent."""
     fgs = getattr(features, 'functional_groups', None) or {}
     chain = set(getattr(features, 'principal_chain', None) or ())
     matches: List[tuple] = []
@@ -46,7 +46,7 @@ def _collect_amide_matches(features: Any) -> List[tuple]:
 def _carboxamide_off_the_chain(features: Any) -> bool:
     """An amide off the principal chain whose carbonyl carbon is bonded to a chain atom: it can be a '-carboxamide'
     suffix of a chain that carries more amide groups ('N1-ethyl-N'1,N3-dimethylpropane-1,1,3-tricarboxamide (PIN)',
-    , so the chain is no diamide parent. An amide inside an N-substituent is no such group."""
+    ), so the chain is no diamide parent. An amide inside an N-substituent is no such group."""
     fgs = getattr(features, 'functional_groups', None) or {}
     chain = set(getattr(features, 'principal_chain', None) or ())
     mol = features.mol

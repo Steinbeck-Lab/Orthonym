@@ -24,7 +24,7 @@ mapping as it stands: `rules/acid_halides.py:16` documents *"formic acid -> form
 `decomposition/fragment_assembly.py:136` holds its own copy; and
 `tests/unit/rules/test_v29_phase7_prefix_vocabulary.py:51` asserts the current return
 value directly. So the fix is a graph-shape guard at the substituent caller, exactly as
-`rules/ring_assemblies.py:1526` already does for the ring-assembly path — *":
+`rules/ring_assemblies.py:1526` already does for the ring-assembly path — *"
 the prefix for -COOH is 'carboxy'"*.
 """
 

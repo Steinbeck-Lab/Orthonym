@@ -1,45 +1,45 @@
-"""The open hydrocarbon series of: polyacenes, polyaphenes, polyalenes,
+"""The open hydrocarbon series of polyacenes, polyaphenes, polyalenes,
 polyphenylenes, polynaphthylenes and polyhelicenes.
 
- "Systematically named hydrocarbon parent components" (the Blue Book)
+"Systematically named hydrocarbon parent components" (the Blue Book)
 names a parent component of the maximum number of noncumulative double bonds by "a
 prefix and an ending or term representing the nature and arrangement of the component
 rings". Each rule defines a CLASS, one member for each count of rings, so none of them
 is a list:
 
-- Polyacenes (:11438): "four or more ortho-fused benzene rings in a straight
-  linear arrangement... a numerical prefix ('tetra', 'penta', etc.)... followed by the
-  ending 'acene'... with elision of a letter 'a'" -- tetracene, pentacene,...;
-- Polyaphenes (:11444): "n ortho-fused benzene rings (n > 3) forming two
+- Polyacenes: "four or more ortho-fused benzene rings in a straight
+  linear arrangement ... a numerical prefix ('tetra', 'penta', etc.) ... followed by the
+  ending 'acene' ... with elision of a letter 'a'" -- tetracene, pentacene, ... ;
+- Polyaphenes: "n ortho-fused benzene rings (n > 3) forming two
   straight linear arrangements of (n + 1)/2 rings (if n is odd) or n/2 and (n/2) + 1
   rings (if n is even) with a common benzene ring and that make a formal angle of 120
-  degrees with each other... 'phene'" -- tetraphene, pentaphene,...;
-- Polyalenes (:11455): "two identical ortho-fused monocyclic hydrocarbon
-  rings... the numerical prefix ('penta', 'hepta', etc.) that denotes the number of
-  carbon atoms in each ring followed by the ending 'alene'... with elision of a letter
-  'a'. The name naphthalene is retained" -- pentalene, heptalene, octalene,... (the bare
+  degrees with each other ... 'phene'" -- tetraphene, pentaphene, ... ;
+- Polyalenes: "two identical ortho-fused monocyclic hydrocarbon
+  rings ... the numerical prefix ('penta', 'hepta', etc.) that denotes the number of
+  carbon atoms in each ring followed by the ending 'alene' ... with elision of a letter
+  'a'. The name naphthalene is retained" -- pentalene, heptalene, octalene, ... (the bare
   ring system from octalene on: see ``_substituted_polyalene``);
-- Polyphenylenes (:11461): "a monocyclic hydrocarbon with an even number of
-  carbon atoms and benzene rings ortho-fused to alternate sides... 'phenylene'. The
+- Polyphenylenes: "a monocyclic hydrocarbon with an even number of
+  carbon atoms and benzene rings ortho-fused to alternate sides ... 'phenylene'. The
   traditional name biphenylene is retained" -- biphenylene, triphenylene, tetraphenylene,
-  ...;
-- Polynaphthylenes (:11469): "a monocyclic hydrocarbon with an even number of
+  ... ;
+- Polynaphthylenes: "a monocyclic hydrocarbon with an even number of
   carbon atoms ortho-fused on alternate sides to the 2,3-positions of naphthalene rings
-  ... 'naphthylene'. The series begins with three naphthalene rings, trinaphthylene";
-- Polyhelicenes (:11477): "a hydrocarbon parent component of six or more rings
+  ... 'naphthylene'. The series begins with three naphthalene rings, trinaphthylene" ;
+- Polyhelicenes: "a hydrocarbon parent component of six or more rings
   that consists of a benzene ring ortho-fused to the 3,4-position of phenanthrene and
-  further benzene rings fused in a similar way... 'helicene'" -- hexahelicene,....
+  further benzene rings fused in a similar way ... 'helicene'" -- hexahelicene, ... .
 
 This module holds the rule once for every member: it recognises a member from the ring
-graph of a fused ring system (:func:`classify_ring_system`,:func:`identify_series`), spells its
-name (:func:`series_name`, read back by:func:`parse_series_name`), and numbers it
+graph of a fused ring system (:func:`classify_ring_system`, :func:`identify_series`), spells its
+name (:func:`series_name`, read back by :func:`parse_series_name`), and numbers it
 (:func:`series_entry`), so a member the tables never listed (octacene, a
 pentadecaphenylene) is named, numbered and substituted by the same rule as tetracene.
 
 The numbering of every series is (the Blue Book): "The numbering of
-peripheral atoms in the preferred orientation starts from the uppermost ring... Numbering
+peripheral atoms in the preferred orientation starts from the uppermost ring ... Numbering
 starts from the nonfused atom most counterclockwise in the ring selected and proceeds in a
-clockwise direction around the system... Each fusion carbon atom is given the same number
+clockwise direction around the system ... Each fusion carbon atom is given the same number
 as the immediately preceding nonfusion skeletal atom, modified by a Roman letter 'a', 'b',
 'c', 'd', etc." Polyacenes, polyaphenes and polyalenes take the orientation and numbering
 engine of ``rules/fusion_numbering.py``. That engine cannot place a ring of eight or more
@@ -49,10 +49,10 @@ from the Blue Book's own statement of the orientation:
 
 - polyphenylenes and polynaphthylenes: every benzene or naphthalene ring is equivalent, so
   the walk starts at the first of the four consecutive CH of a terminal benzene ring;
-- polyhelicenes (:12531): "A helicene is oriented so that a terminal ring is located in
+- polyhelicenes: "A helicene is oriented so that a terminal ring is located in
   the upper right quadrant; numbering always begins in this terminal ring" -- the walk
   starts in a terminal ring and runs along the outside of the helix first ('hexahelicene
-  (PIN)',:12517 figure; 1-4, 4a, 5, 6, 6a... 16, 16a... 16e).
+  (PIN)', figure; 1-4, 4a, 5, 6, 6a ... 16, 16a ... 16e).
 
 The numbering of every member up to 20 rings was read against OPSIN 2.9.0's own locants
 (``<name> -o extendedsmi``) when this was written; the unit tests pin a few members.
@@ -77,8 +77,8 @@ from .fusion_numbering import (
 from ..opsin_capabilities import MAX_READABLE_COUNT as _MAX_N
 
 # series -> (the ending that follows the numerical prefix, the fewest rings / carbon atoms).
-# 'acene' and 'alene' take the ending with the 'a' of the prefix elided,
-#, so the prefix 'tetra' + 'acene' is spelled 'tetracene'.
+# 'acene' and 'alene' take the ending with the 'a' of the prefix elided (
+#), so the prefix 'tetra' + 'acene' is spelled 'tetracene'.
 _FORMS: Dict[str, Tuple[str, int]] = {
     'acene': ('cene', 4),
     'aphene': ('phene', 4),
@@ -114,7 +114,7 @@ class SeriesHit(NamedTuple):
 
 def _numerical_prefix(series: str, n: int) -> Optional[str]:
     if series == 'phenylene' and n == 2:
-        return 'bi'  #: "biphenylene (PIN) (not diphenylene)" (:11465)
+        return 'bi'  # "biphenylene (PIN) (not diphenylene)"
     try:
         return multiplying_prefix(n)
     except ValueError:
@@ -135,7 +135,7 @@ def _valid(series: str, n: int) -> bool:
     if n < ending_minimum or n > _MAX_N:
         return False
     if series == 'alene' and n == 6:
-        return False  # six carbon atoms in each ring is naphthalene, retained (:11455)
+        return False  # six carbon atoms in each ring is naphthalene, retained
     return True
 
 
@@ -150,7 +150,7 @@ def series_name(series: str, n: int) -> Optional[str]:
 
 
 def parse_series_name(name: str) -> Optional[SeriesSpec]:
-    """The member a name spells, or ``None`` (the inverse of:func:`series_name`)."""
+    """The member a name spells, or ``None`` (the inverse of :func:`series_name`)."""
     if not name:
         return None
     table = _prefix_to_n()
@@ -394,7 +394,7 @@ def identify_series(mol: Chem.Mol) -> Optional[SeriesHit]:
             hits.append(SeriesHit(series_name(spec.series, spec.n), spec, atoms, len(comp)))
     if not hits:
         return None
-    # (d) the greater number of rings, then (e) the greater number of skeletal atoms
+    # the greater number of rings, then (e) the greater number of skeletal atoms
     # (the Blue Book); systems equal in both are told apart by name, never by atom order
     return min(hits, key=lambda h: (-h.rings, -len(h.atoms), h.name))
 
@@ -518,7 +518,7 @@ def _template_smiles(spec: SeriesSpec) -> Optional[str]:
         for _ in range(n - 2):
             cur = s.fuse(cur, 3, 6)
     elif spec.series == 'aphene':
-        #: arms of (n + 1)/2 rings each (n odd), or n/2 and n/2 + 1 (n even), the
+        # arms of (n + 1)/2 rings each (n odd), or n/2 and n/2 + 1 (n even), the
         # common ring counted in both
         arm1, arm2 = ((n + 1) // 2, (n + 1) // 2) if n % 2 else (n // 2, n // 2 + 1)
         cur = s.ring(6)
@@ -564,7 +564,7 @@ def _runs(periphery: List[int], fusion: Set[int]) -> List[Tuple[int, int]]:
 
 
 def _walk_numbering(mol: Chem.Mol, spec: SeriesSpec) -> Optional[Dict[int, object]]:
-    """ for the series the engine of ``fusion_numbering`` cannot orient."""
+    """for the series the engine of ``fusion_numbering`` cannot orient."""
     ring_atoms = {a.GetIdx() for a in mol.GetAtoms() if a.IsInRing()}
     periphery = _peripheral_cycle(mol, ring_atoms)
     if periphery is None:
@@ -629,7 +629,7 @@ def series_entry(name: str) -> Optional[Dict[str, object]]:
     ``iupac_numbering`` keys are the atom indices of that SMILES, and ``generic_bonds`` says
     that a match onto a molecule must ignore bond orders: a member the Blue Book draws with
     localized double bonds (octalene) has more than one drawing, and the numbering is the
-    same for all of them "Localized double bonds", the Blue Book)."""
+    same for all of them ("Localized double bonds", the Blue Book)."""
     spec = parse_series_name(name)
     if spec is None:
         return None

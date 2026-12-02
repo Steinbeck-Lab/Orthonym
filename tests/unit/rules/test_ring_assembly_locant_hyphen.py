@@ -1,21 +1,21 @@
 """A ring-assembly name whose component name begins with a locant takes a hyphen
 between the multiplying prefix and that locant.
 
- (the Blue Book): an assembly of two identical cyclic systems is named
-"by placing the prefix 'bi' (see before the name of the corresponding parent
+(the Blue Book): an assembly of two identical cyclic systems is named
+"by placing the prefix 'bi' before the name of the corresponding parent
 hydride enclosed in parentheses, if necessary. Parentheses are used to avoid confusion
-with von Baeyer names" (:15565). (a) (the Blue Book-6938): hyphens are
+with von Baeyer names". (the Blue Book): hyphens are
 used "to separate locants from words or word fragments". The book's own ring-assembly
 names with a locant-initial component all carry that hyphen:
 
-  '2,2'-bi-3,1,5-benzoxadiarsepine (PIN)',:20912
-  '2,2'-bi-1-naphthol',:27224 (and '3,7'-bi-1-naphthol',:27226)
-  '2,2'-bi-2H-pyran', '1,1'-bi-1H-pyrrole' earlier-edition forms,,:15595,:15603
+  '2,2'-bi-3,1,5-benzoxadiarsepine (PIN)'
+  '2,2'-bi-1-naphthol' (and '3,7'-bi-1-naphthol')
+  '2,2'-bi-2H-pyran', '1,1'-bi-1H-pyrrole' earlier-edition forms
 
 while the parentheses stay with the cycloalkane and von Baeyer components
-('1,1'-bi(cyclopropane) (PIN)',:15573; '2,2'-bi(bicyclo[2.2.1]heptanylidene) (PIN)',
-:15591) and a mancude component without a leading locant stays bare
-('2,2'-bipyridine (PIN)', '1,1'-biphenyl (PIN)',:15577,:15575).
+('1,1'-bi(cyclopropane) (PIN)'; '2,2'-bi(bicyclo[2.2.1]heptanylidene) (PIN)',
+) and a mancude component without a leading locant stays bare
+('2,2'-bipyridine (PIN)', '1,1'-biphenyl (PIN)').
 """
 import subprocess
 
@@ -33,7 +33,7 @@ pytestmark = pytest.mark.opsin_gate
 _BEST_EFFORT = dict(general_fallback=True, general_fallback_unverified=True,
                     allow_aromatic_general=True)
 
-# (SMILES, the name). The first row is the Blue Book row (:20912).
+# (SMILES, the name). The first row is the Blue Book row.
 LOCANT_INITIAL = [
     ("C1=[As]c2ccccc2[As]=C(C2=[As]c3ccccc3[As]=CO2)O1",
      "2,2'-bi-3,1,5-benzoxadiarsepine"),
@@ -42,12 +42,12 @@ LOCANT_INITIAL = [
     ("C1COC(O1)C1OCCO1", "2,2'-bi-1,3-dioxolane"),
     # substituent prefixes on the assembly
     ("Cc1csc(n1)-c1nc(C)cs1", "4,4'-dimethyl-2,2'-bi-1,3-thiazole"),
-    # the assembly carries the suffix (the enclosed parent, +
+    # the assembly carries the suffix (the enclosed parent, +)
     ("OC(=O)c1csc(n1)-c1nc(C(O)=O)cs1",
      "[2,2'-bi-1,3-thiazole]-4,4'-dicarboxylic acid"),
     # the assembly is a substituent prefix ('-yl' on the enclosed assembly)
     ("CC(=O)c1csc(n1)-c1nccs1", "1-([2,2'-bi-1,3-thiazol]-4-yl)ethan-1-one"),
-    # three and four components, the same prefix-to-name junction;,:24078: the PIN has composite
+    # three and four components (the same prefix-to-name junction;: the PIN has composite
     # locants where the OPSIN in use reads them, and the hyphen before the locant-initial component stays)
     ("c1csc(n1)-c1csc(n1)-c1nccs1",
      composite_or_primed("2,4':2',2''-ter-1,3-thiazole", "1^2,2^2:2^4,3^2-ter-1,3-thiazole")),
@@ -63,9 +63,9 @@ CONTROLS = [
     ("C1CCC(C1)=C1CCCC1", "1,1'-bi(cyclopentylidene)"),
     ("c1ccc2[nH]c(cc2c1)-c1cc2ccccc2[nH]1", "1H,1'H-2,2'-biindole"),
     ("C1C=COC1=C1OC=CC1", "3H,3'H-2,2'-bifuranylidene"),
-    # the middle ring takes the lower locant for its bond to the previous ring,
+    # the middle ring takes the lower locant for its bond to the previous ring (
     # the Blue Book "the locant set 1,1':2',1'':3'',1''' is lower than 1,1':3',1'':2'',1'''";
-    # the book's own '2,2':6',2'':6'',2'''-quaterpyridine':15667): '2,2':5',2''-terthiophene',
+    # the book's own '2,2':6',2'':6'',2'''-quaterpyridine'): '2,2':5',2''-terthiophene',
     # which OPSIN 2.9.0 reads back to the full InChIKey (leads L2 item N9c; was '2,5':2',2''-')
     ("s1cccc1-c1ccc(s1)-c1cccs1", composite_or_primed("2,2':5',2''-terthiophene", "1^2,2^2:2^5,3^2-terthiophene")),
 ]
@@ -115,9 +115,9 @@ def test_the_writer_puts_a_hyphen_only_before_a_locant():
 
 # (the Blue Book): "The preferred numbering for ring assemblies
 # composed of three or more identical cyclic systems uses composite locants rather
-# than primed locants (see "; (:15655) recommends the composite
+# than primed locants "; recommends the composite
 # locants for preferred IUPAC names and leaves the serially primed locants to general
-# nomenclature, as in the PIN beside '1H,3''H-3,3':3',3''-terindole' (:15669). The writer
+# nomenclature, as in the PIN beside '1H,3''H-3,3':3',3''-terindole'. The writer
 # spells these assemblies with primed locants, so such a name is never labelled a PIN:
 # the default tier declines it and the wider tiers return it below the PIN label.
 #
@@ -148,7 +148,7 @@ def _expected(primed, composite):
     return primed, "systematic_verified", False
 
 
-# Two-component assemblies: primed locants are the PIN numbering,:15573-15577).
+# Two-component assemblies: primed locants are the PIN numbering.
 TWO_COMPONENT_PINS = [
     ("C1=[As]c2ccccc2[As]=C(C2=[As]c3ccccc3[As]=CO2)O1",
      "2,2'-bi-3,1,5-benzoxadiarsepine"),
@@ -199,7 +199,7 @@ def test_the_decline_of_a_primed_three_plus_assembly_records_its_rule(best_effor
 
 @pytest.mark.parametrize("smiles,primed,composite", THREE_PLUS, ids=THREE_PLUS_IDS)
 def test_primed_three_plus_assembly_is_never_a_pin(best_effort, default_tier, monkeypatch, smiles, primed, composite):
-    # the engine as it is with OPSIN 2.9.0, whichever OPSIN is in use,:24078): the primed name is
+    # the engine as it is with OPSIN 2.9.0, whichever OPSIN is in use: the primed name is
     # never a PIN, the default tier declines it, and both rows give the rule
     from orthonym.errors import is_failure_name
     release_capabilities(monkeypatch)

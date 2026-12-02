@@ -151,7 +151,7 @@ def test_deterministic_across_randomized_smiles():
 
 
 # --- the tie key is computed once per oriented chain (speed lever 3) ---------------------------------------
-# "the lower locant or set of locants for substituents cited as prefixes... in their order of citation in
+# "the lower locant or set of locants for substituents cited as prefixes ... in their order of citation in
 # the name" (the Blue Book) and decide between chains that tie on every term; the key reads the
 # chain in its PCG-/substituent-lowest orientation only, so a chain and its mirror that read alike have one key.
 

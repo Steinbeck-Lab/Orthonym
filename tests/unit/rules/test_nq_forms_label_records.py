@@ -2,11 +2,11 @@
 a PIN (``metrics.provenance.record_non_pin_fragment``); no pattern over the finished name
 decides the label.
 
-* (the Blue Book) 'benzoyl (preferred prefix)... oxo(phenyl)methyl';
-   (:30628) '... cyclohexyl(oxo)methyl';
-* (:30851,:30853): concatenated '(azetidin-1-yl)carbonyl' is method (2);
-* (:32991,:32998): the amido prefix (method (1)) is the PIN form;
-* (:6465), (:23348): an 'a' chain the book does not allow.
+* (the Blue Book) 'benzoyl (preferred prefix) ... oxo(phenyl)methyl';
+  '... cyclohexyl(oxo)methyl';
+* concatenated '(azetidin-1-yl)carbonyl' is method (2);
+* the amido prefix (method (1)) is the PIN form;
+*,: an 'a' chain the book does not allow.
 """
 import pytest
 from rdkit import Chem
@@ -84,7 +84,7 @@ def test_the_writer_records_the_general_spelling_it_ships(monkeypatch, smiles, f
 # properfix a performance pass (controller): the chalcogen-acyl general spelling
 # ('R(sulfanylidene)methyl', '(hydroxy)(sulfanylidene)methyl', 'oxo(sulfanyl)
 # methyl' and their Se/Te analogues) must record itself as not the PIN
-#, the Blue Book 'benzene-1,2-dicarbodithioic acid (PIN)'),
+# (the Blue Book 'benzene-1,2-dicarbodithioic acid (PIN)'),
 # the SAME fact Task 5 already records for the plain-oxo case -- the acid-
 # suffix path is the PIN, never this writer's systematic spelling. The PIN
 # controls alongside it (plain oxo/carbamoyl/carbamothioyl/benzoyl/acetyl acyl
@@ -93,8 +93,8 @@ def test_the_writer_records_the_general_spelling_it_ships(monkeypatch, smiles, f
 # chalcogen-acyl case, not every acyl-substituted benzoic/acetic acid.
 # (The two rows that used to be here, 'S=C(S)c1ccccc1C(=S)S' and 'OC(=O)c1ccccc1C(=S)S', left the abstain rows: the
 # ring takes the suffix 'carbodithioic acid' and, under a carboxylic acid, the prefix 'dithiocarboxy' --
-# (the Blue Book) 'benzene-1,2-dicarbodithioic acid (PIN)' (:30313), (:30893)
-# 'dithiocarboxy (preferred prefix)' (:30907); both are PIN controls below, and every spelling of the old rows
+# (the Blue Book) 'benzene-1,2-dicarbodithioic acid (PIN)'
+# 'dithiocarboxy (preferred prefix)'; both are PIN controls below, and every spelling of the old rows
 # would now be a name of the strict path.)
 MC2_PIN_CONTROL_ROWS = [
     ("S=C(S)c1ccccc1C(=S)S", "benzene-1,2-dicarbodithioic acid"),
@@ -128,8 +128,8 @@ def test_the_mc2_demotion_does_not_touch_the_pin_controls(smiles, pin_name):
 @pytest.mark.opsin_gate
 def test_a_formyl_branch_on_a_disubstituted_amide_is_recorded_too():
     row = tier_row("CC(=O)CC(=O)OCCN(C)C=O", "best-effort")
-    # lane/l17 item 12 (change-asserted-value; quote:, the Blue Book, "Method (1) generates preferred
-    # IUPAC names", '4-formamidobenzoic acid (PIN)':33000; independent check: ``name_is_rt_exact`` below; mutation: the
+    # lane/l17 item 12 (change-asserted-value; quote: the Blue Book, "Method (1) generates preferred
+    # IUPAC names", '4-formamidobenzoic acid (PIN)'; independent check: ``name_is_rt_exact`` below; mutation: the
     # row names '2-[formyl(methyl)amino]ethyl 3-oxobutanoate', systematic_verified, at lane/l17 4cadfc641a): the chain
     # substituent has the N-substituted amido prefix, the method-(2) spelling this test records is no longer built here
     assert row.get("name") == "2-(N-methylformamido)ethyl 3-oxobutanoate", row

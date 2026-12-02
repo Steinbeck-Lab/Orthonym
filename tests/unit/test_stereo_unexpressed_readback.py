@@ -5,7 +5,7 @@ the SMILES configures) is not stated in the name. It used to be set only for a n
 general engine under ``ORTHONYM_BE_STRIP_STEREO`` (namer ``_stereo_emit_decision``), so a name
 of the strict path or of the composer that dropped the input's E/Z carried ``False``:
 
-    C[N+](C)=C/C=C/C=C/N1CCCC1 -> 1-[5-(dimethylamino)penta-2,4-dien-1-ylidene]pyrrolidin-1-ium
+    C[N+](C)=C/C=C/C=C/N1CCCC1  ->  1-[5-(dimethylamino)penta-2,4-dien-1-ylidene]pyrrolidin-1-ium
                                      (pin_verified; the input configures two double bonds, the name none)
 
 The bonds that carry the configuration are single bonds in the form that gives the PIN (the
@@ -19,14 +19,14 @@ gate already made, a cache hit). A name OPSIN cannot read (lowercase r/s, a gram
 has no read-back and is not flagged: the flag never guesses from the string.
 
 Blue Book (no PIN decision here; the name and its tier stay as they were):
-   "Omission of stereodescriptors" (the Blue Book),:44637: omission of the
+  "Omission of stereodescriptors" (the Blue Book),: omission of the
   descriptors of double bonds is recommended only for three- to seven-membered unsaturated
   alicyclic rings; "From nine-membered rings onwards, stereodescriptors are required."
-   "Stereodescriptors 'Z' and 'E', and 'cis' and 'trans'" (:46740),:46742: they "are
+  "Stereodescriptors 'Z' and 'E', and 'cis' and 'trans'",: they "are
   recommended to specify the configuration of double bonds as preferred stereodescriptors in
   preferred IUPAC names."
-   "Compounds containing more than one double bond" (:47102),:47104: "The
-  stereodescriptors 'E' and 'Z' related to the parent are cited... before the complete name of the
+  "Compounds containing more than one double bond",: "The
+  stereodescriptors 'E' and 'Z' related to the parent are cited ... before the complete name of the
   compound".
   The book gives no PIN for the input's configuration in a form whose double bonds are single
   bonds, so the tier is not moved (ASSUMED: keep the label; the user ruling of 2026-10-13 is that a
@@ -92,9 +92,9 @@ def test_a_name_that_states_every_element_is_not_flagged(smiles, name, tier):
 
 
 def test_an_amino_acid_zwitterion_name_states_its_centre():
-    # (the Blue Book, example:54561): the zwitterion is named by the name, which cites the
-    # configuration with its descriptor; the retained 'L-phenylalanine' names the neutral acid and has no PIN
-    #:50943), so it no longer names the zwitterion (ruling R6, RULINGS-ANION.md)
+    # (the Blue Book, example): the zwitterion is named by the name, which cites the
+    # configuration with its descriptor; the retained 'L-phenylalanine' names the neutral acid and has no PIN (
+    #), so it no longer names the zwitterion (ruling R6, RULINGS-ANION.md)
     row = _namer("best-effort").name_tiered("[NH3+][C@@H](Cc1ccccc1)C(=O)[O-]")
     assert row["name"] == "(2S)-2-azaniumyl-3-phenylpropanoate"
     assert row["stereo_unexpressed"] is False

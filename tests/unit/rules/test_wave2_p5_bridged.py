@@ -14,15 +14,15 @@ from orthonym.namer import name_compound
 
 @pytest.mark.unit
 class TestP25UnsaturatedAcyclicBridges:
-    """P-25.4.2.1.1 — unsaturated acyclic bridges (all OPSIN-RT-verified)."""
+    """— unsaturated acyclic bridges (all OPSIN-RT-verified)."""
 
     def test_etheno_naphthalene(self):
         # OPSIN: 1,4-ethenonaphthalene -> C12=CC=C(C3=CC=CC=C13)C=C2 (canonical match)
         assert name_compound("C12=CC=C(C3=CC=CC=C13)C=C2") == "1,4-ethenonaphthalene"
 
     def test_butadieno_naphthalene(self):
-        # (b) (the Blue Book) "include the maximum number of skeletal
-        # atoms" (ex.:14277: a 17-atom parent, not '4,5-buta[1,3]dieno...' on 16): the
+        # (the Blue Book) "include the maximum number of skeletal
+        # atoms" (ex.: a 17-atom parent, not '4,5-buta[1,3]dieno...' on 16): the
         # benzo[8]annulene parent (12 atoms) with an etheno bridge, not naphthalene (10)
         # with buta[1,3]dieno. OPSIN reads both spellings to the same InChIKey.
         assert name_compound("C12=CC=C(C3=CC=CC=C13)C=CC=C2") == "5,10-ethenobenzo[8]annulene"
@@ -35,7 +35,7 @@ class TestP25UnsaturatedAcyclicBridges:
 
 @pytest.mark.unit
 class TestP25CyclicBridges:
-    """/.1.3 cyclic (ring) bridges. OPSIN 2.9 cannot parse the
+    """cyclic (ring) bridges. OPSIN 2.9 cannot parse the
     BB PIN (9,10-[1,2]benzenoanthracene), so we verify with an INTERNAL
     ORACLE: the constructor either emits the correct BB PIN (carrying the
     '[1,2]benzeno' bridge prefix) or fails closed. A wrong name is never
@@ -59,7 +59,7 @@ class TestP25CyclicBridges:
 
 @pytest.mark.unit
 class TestP25HeterocyclicBridgesFailClosed:
-    """ — heterocyclic bridges. OPSIN 2.9 cannot parse any PIN in
+    """— heterocyclic bridges. OPSIN 2.9 cannot parse any PIN in
     this class ([2,3]furanobenzo[g]quinoline / epipyrroloacridine both fail),
     so there is NO verifiable oracle. Orthonym MUST fail closed (never emit a
     wrong name). Follow-up: build + verify when a parseable oracle exists."""
@@ -74,14 +74,14 @@ class TestP25HeterocyclicBridgesFailClosed:
         import orthonym.namer as _nm
         monkeypatch.setattr(_nm, "_DISABLE_VALIDITY_GATE", False, raising=False)
         # N5b step 2: the dihydrofuran ring shares a bond with the central ring, so the system
-        # is ortho-fused, the Blue Book), not bridged; its fusion name
-        #,:23710) is OPSIN 2.9.0 full-InChIKey exact
+        # is ortho-fused (the Blue Book), not bridged; its fusion name
+        # is OPSIN 2.9.0 full-InChIKey exact
         assert name_compound(smiles) == "3a,11b-dihydrophenanthro[9,10-b]furan"
 
 
 @pytest.mark.unit
 class TestP15CompositeBridges:
-    """/.2.2.4 concatenated composite bridges on a fused parent."""
+    """concatenated composite bridges on a fused parent."""
 
     def test_epoxymethano_naphthalene(self):
         # OPSIN-RT-verified: 1,4-(epoxymethano)naphthalene -> C12=CC=C(C3=CC=CC=C13)CO2
@@ -98,7 +98,7 @@ class TestP15CompositeBridges:
 
 @pytest.mark.unit
 class TestP25CompositeBridgeOrdering:
-    """/.3.2 composite bridge on a fused-heterocycle parent."""
+    """composite bridge on a fused-heterocycle parent."""
 
     def test_epoxymethano_furopyran_bb_pin(self):
         # BB-verbatim PIN, OPSIN-RT-verified: 2H-3,5-(epoxymethano)furo[3,4-b]pyran.
@@ -130,8 +130,8 @@ class TestP25CompositeBridgeOrdering:
         monkeypatch.setattr(_nm, "_DISABLE_VALIDITY_GATE", False, raising=False)
         smi = "C1=CC2=C(C=C1)C1=CC3=C(C=C1C2)OCOC3"
         name = name_compound(smi)
-        # N5b step 2: the SMILES is an ortho-fused fluorene + 1,3-dioxine system,
-        # the Blue Book), which has a fusion name,:23710); OPSIN 2.9.0: full
+        # N5b step 2: the SMILES is an ortho-fused fluorene + 1,3-dioxine system (
+        # the Blue Book), which has a fusion name; OPSIN 2.9.0: full
         # InChIKey exact
         assert name in ("unknown organic compound",
                         "1,4:8,5-bis(epoxymethano)anthracene",
@@ -140,7 +140,7 @@ class TestP25CompositeBridgeOrdering:
 
 @pytest.mark.unit
 class TestP25PolyvalentBridgesFailClosed:
-    """/.2.2.1/.2.2.2 — polyvalent (tripodal) bridges. OPSIN 2.9
+    """— polyvalent (tripodal) bridges. OPSIN 2.9
     cannot parse the polyvalent PINs (metheno==methano for the monocyclic
     case; [1,1,2]triyl forms unparseable), so genuine tripodal bridges have
     no oracle and MUST fail closed."""
@@ -161,7 +161,7 @@ class TestP25PolyvalentBridgesFailClosed:
 
 @pytest.mark.unit
 class TestP25BridgeLocantSeniority:
-    """P-25.4.4.1/.5.2/.5.3/.3.2.2 — two-bridge locant seniority & citation."""
+    """— two-bridge locant seniority & citation."""
 
     def test_dimethanonaphthalene(self):
         # two identical bridges: 1,4:5,8-dimethanonaphthalene (OPSIN-RT-verified)
@@ -184,17 +184,17 @@ class TestP25BridgeLocantSeniority:
 
 @pytest.mark.unit
 class TestP23SecondaryBridgesFailClosed:
-    """/.2.4/.2.5 — secondary (dependent) bridges are von Baeyer
+    """— secondary (dependent) bridges are von Baeyer
     territory (superscript locants, tetracyclo[...0^2,7]). The bridged-fused
     constructor MUST decline them (return None) so it never emits a wrong
     partial name; the von Baeyer engine owns them downstream."""
 
     def test_a_fused_parent_with_one_bridge_is_not_a_secondary_bridge(self):
         # tricyclo[3.3.1.0^3,7]nonane has a secondary von Baeyer bridge, but it is also
-        # pentalene, the Blue Book 'pentalene (PIN)') with one methano
-        # bridge: (:23843) "fused ring systems > bridged fused systems >
+        # pentalene (the Blue Book 'pentalene (PIN)') with one methano
+        # bridge: "fused ring systems > bridged fused systems >
         # non-fused bridged systems", and the pentalene parent has two five-membered rings
-        #,:23710). OPSIN 2.9.0 reads the name to the input's full InChIKey.
+        #. OPSIN 2.9.0 reads the name to the input's full InChIKey.
         from orthonym.rules.bridged_fused import name_bridged_fused_pin
         m = Chem.MolFromSmiles("C12CC3CC(C1)C(C2)C3c1ccccc1")
         got = name_bridged_fused_pin(m)
@@ -208,7 +208,7 @@ class TestP23SecondaryBridgesFailClosed:
 
 @pytest.mark.unit
 class TestP31TripleBondBridge:
-    """ — triple-bond ('ethyno') bridges. No OPSIN-parseable
+    """— triple-bond ('ethyno') bridges. No OPSIN-parseable
     bridged-fused PIN; the constructor MUST detect the triple bond and fail
     closed rather than mis-name it as ethano/etheno (which would drop a bond
     = a wrong structure)."""
@@ -222,10 +222,10 @@ class TestP31TripleBondBridge:
 
 @pytest.mark.unit
 class TestP25MultiParentFallbacks:
-    """P-25.5.1.2/.5.2/.5.3 — multi-parent fused fallbacks."""
+    """— multi-parent fused fallbacks."""
 
     def test_indeno_naphthalene_is_fusion_not_bridged(self):
-        #: pure fusion (NO bridge). The bridged constructor must decline;
+        # pure fusion (NO bridge). The bridged constructor must decline;
         # the correct PIN (cyclobuta[1,7]indeno[5,6-b]naphthalene) comes from the
         # fusion engine (p5_fused), not the bridged constructor.
         from orthonym.rules.bridged_fused import name_bridged_fused_pin
@@ -235,7 +235,7 @@ class TestP25MultiParentFallbacks:
 
 @pytest.mark.unit
 class TestP51MultiCarbonBridgeMultiplicative:
-    """ — multi-carbon bridges in multiplicative parent enumeration.
+    """— multi-carbon bridges in multiplicative parent enumeration.
     The bridged constructor names the genuine bridged case (9,10-ethanoanthracene)
     and must NOT hijack a structure whose PIN is a multiplicative parent
     enumeration (that is the multiplicative engine's job)."""

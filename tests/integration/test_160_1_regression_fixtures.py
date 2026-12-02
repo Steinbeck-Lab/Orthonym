@@ -22,8 +22,8 @@ from tests.support.rt_assert import assert_tier_contract
 # members are Hantzsch-Widman names". The PIN tier has no producer for a
 # decorated non-aromatic heteroring prefix (the CHEBI:131506 blocker, TRIAGE.md)
 # and fails closed; best-effort names the molecule RT-exact, with the
-# methoxycarbonyl prefix of "Esters cited as prefixes" (:31698,
-# "'alkoxycarbonyl'... for the group -CO-OR'"), but spells the ring by skeletal
+# methoxycarbonyl prefix of "Esters cited as prefixes" (
+# "'alkoxycarbonyl' ... for the group -CO-OR'"), but spells the ring by skeletal
 # replacement ('1-oxacyclopent-3-en'), so it is not the PIN. The fixture's
 # assertions are checked on that best-effort name, under the tier contract
 # (tests/support/rt_assert.py) with the OPSIN validity gate ON (what ships).
@@ -38,7 +38,7 @@ _FIXTURE_160_1 = (
 
 
 class TestRegressionFixture:
-    """The canonical Phase 160.1 regression fixture from CONTEXT + RESEARCH §3."""
+    """The canonical a phase regression fixture from internal notes + RESEARCH """
 
     @pytest.mark.opsin_gate
     def test_regression_fixture_methoxycarbonyl_present(self):
@@ -64,11 +64,11 @@ class TestRegressionFixture:
 
 
 class TestAuditSection3SpotChecks:
-    """Each canary fixture from audit §3 is verified for its expected post-fix name."""
+    """Each canary fixture from the audit is verified for its expected post-fix name."""
 
     @pytest.mark.opsin_gate
     def test_audit_row1_name_stability_373(self):
-        """Audit §3 row 1: -C(=O)OCH3 substituent → methoxycarbonyl."""
+        """Audit row 1: -C(=O)OCH3 substituent → methoxycarbonyl."""
         _pin, n = assert_tier_contract(_FIXTURE_160_1)
         assert "methoxycarbonyl" in n
 
@@ -88,7 +88,7 @@ class TestAuditSection3SpotChecks:
         assert "unknown" not in n.lower()
 
     def test_audit_row3_name_stability_545_no_regression(self):
-        """Audit §3 row 3: pyrrolidinyl heptanedioic acid (similar to row 2)."""
+        """Audit row 3: pyrrolidinyl heptanedioic acid (similar to row 2)."""
         smi = (
             "C[C@H](N[C@@H](CCc1ccccc1)C(=O)O)C(=O)N1CCC[C@H]1C(=O)O"
         )
@@ -96,7 +96,7 @@ class TestAuditSection3SpotChecks:
         assert n is not None and "unknown" not in n.lower()
 
     def test_audit_row4_rt75_182_no_regression(self):
-        """Audit §3 row 4: another tricarboxylic acid pattern (similar to row 2)."""
+        """Audit row 4: another tricarboxylic acid pattern (similar to row 2)."""
         smi = "NC(C(=O)O)C(CCC(N)C(=O)O)C(=O)O"
         n = name_compound(smi)
         assert n is not None and "unknown" not in n.lower()
@@ -176,7 +176,7 @@ class TestOxygenAttachedCarbamateBranchB:
     SMILES: ``O=C(N)OCCCC(=O)O``
     Structure: ``NH2-C(=O)-O-CH2-CH2-CH2-C(=O)-OH``
     Parent: butanoic acid (4C including carboxyl)
-    Substituent at C4: ``carbamoyloxy`` Branch B)
+    Substituent at C4: ``carbamoyloxy`` (Branch B)
     Expected: ``4-(carbamoyloxy)butanoic acid``
 
     Pre-fix (160.1 ship at HEAD): emitted ``4-(methanoyloxy)butanoic acid``;
@@ -237,10 +237,10 @@ class TestNSubstitutedCarbamateBranchB:
     PIN forms via the existing ``get_n_alkyl_carbamoyl_prefix`` /
     ``get_n_n_dialkyl_carbamoyl_prefix`` conventions then appends ``oxy``.
 
-      * ``O=C(NC)OCCCC(=O)O`` → ``4-[(methylcarbamoyl)oxy]butanoic acid``
-      * ``O=C(NCC)OCCCC(=O)O`` → ``4-[(ethylcarbamoyl)oxy]butanoic acid``
-      * ``O=C(N(C)C)OCCCC(=O)O`` → ``4-[(dimethylcarbamoyl)oxy]butanoic acid``
-      * ``O=C(N(C)CC)OCCCC(=O)O`` → ``4-{[ethyl(methyl)carbamoyl]oxy}butanoic acid``
+      * ``O=C(NC)OCCCC(=O)O``        → ``4-[(methylcarbamoyl)oxy]butanoic acid``
+      * ``O=C(NCC)OCCCC(=O)O``       → ``4-[(ethylcarbamoyl)oxy]butanoic acid``
+      * ``O=C(N(C)C)OCCCC(=O)O``     → ``4-[(dimethylcarbamoyl)oxy]butanoic acid``
+      * ``O=C(N(C)CC)OCCCC(=O)O``    → ``4-{[ethyl(methyl)carbamoyl]oxy}butanoic acid``
 
     The carbamoyl N-locant is omitted and the carbamoyl unit is
     enclosed and mark-escalated per (parens -> brackets -> braces as the

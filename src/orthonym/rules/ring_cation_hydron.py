@@ -62,9 +62,9 @@ def _other_ring_heteroatom_with_hydrogen(mol, ring_system, center_idx) -> bool:
     hydrogen count of every atom (RDKit ``Resonance.cpp``, ``fixExplicitImplicitHs``:
     only an incomplete octet, which flags 0 excludes, derives other implicit
     hydrogens). The hydron of "General rule for systematically naming
-    cationic centers in parent hydrides" (the Blue Book),:41368: "A cation
+    cationic centers in parent hydrides" (the Blue Book),: "A cation
     derived formally by adding one or more hydrons to any position of a neutral
-    parent hydride..." can therefore sit only on a ring heteroatom that has a
+    parent hydride ..." can therefore sit only on a ring heteroatom that has a
     hydrogen in the drawing; without one no structure has a hydron-carrying
     heteroatom and the enumeration cannot find a site."""
     for idx in ring_system:

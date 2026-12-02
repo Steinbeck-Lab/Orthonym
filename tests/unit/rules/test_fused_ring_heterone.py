@@ -1,10 +1,10 @@
 """A =O on a ring atom in the lambda state of a fused ring system is a heterone suffix.
 
- HETERONES (the Blue Book): heterones "are named in the same way as ketones". The ring examples of the
-book: '1H-1λ4-thiophen-1-one (PIN)' (:29440), '2H-2λ6-naphtho[1,8-cd][1,2]oxathiole-2,2-dione (PIN)' (:32160),
-'1λ6-naphtho[1,8-cd][1,2]thiazole-1,1(2H)-dione (PIN)' (:33254). The lambda atom keeps its bonding number in the
+HETERONES (the Blue Book): heterones "are named in the same way as ketones". The ring examples of the
+book: '1H-1λ4-thiophen-1-one (PIN)', '2H-2λ6-naphtho[1,8-cd][1,2]oxathiole-2,2-dione (PIN)',
+'1λ6-naphtho[1,8-cd][1,2]thiazole-1,1(2H)-dione (PIN)'. The lambda atom keeps its bonding number in the
 mancude parent, so it counts in the indicated hydrogen, and its =O takes two of its hydrogen atoms.
-A benzo name cites the lambda token at its heteroatom locant: '1λ4,5-benzodithiepine (PIN)' (:3326).
+A benzo name cites the lambda token at its heteroatom locant: '1λ4,5-benzodithiepine (PIN)'.
 
 These parents are not printed with a lambda state in the book, so the names are labelled below the PIN
 (``data.halogen_ring_parents``) and ship at the best-effort tier.
@@ -52,7 +52,7 @@ def test_the_lambda_token_joins_the_heteroatom_locants_of_a_benzo_name():
     ("O=Cl1(O)OC(=O)c2ccccc12", "1-hydroxy-1λ5,2-benzochloroxole-1,3-dione"),
 ])
 def test_the_bromine_and_chlorine_analogues_keep_a_name(smiles, name):
-    """Review fix: the iodine drawing's 'benziodoxole' keeps the 'o' of 'benzo' before a consonant (f),
+    """Review fix: the iodine drawing's 'benziodoxole' keeps the 'o' of 'benzo' before a consonant (
     the Blue Book, the elision is before a vowel only)."""
     row = name_best_effort(smiles)
     assert row["name"] == name and row["tier"] == "systematic_verified", row

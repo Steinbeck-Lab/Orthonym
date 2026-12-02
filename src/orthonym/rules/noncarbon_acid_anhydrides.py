@@ -1,21 +1,21 @@
 """Mixed anhydrides of an acid named by a suffix with a monobasic noncarbon oxoacid of P, As, Sb or B.
 
- "Pseudoesters" (the Blue Book): when 'E', in R-CO-O-E, is B, Al, In, Ga, Tl, Si, Ge, Sn, Pb,
+"Pseudoesters" (the Blue Book): when 'E', in R-CO-O-E, is B, Al, In, Ga, Tl, Si, Ge, Sn, Pb,
 N (cyclic), P, As, Sb or Bi, "the pseudoester is named as a traditional ester, unless other names must be
 selected in accordance with the seniority order of classes, in decreasing order: salts > acids > anhydrides >
 esters. For anhydrides, see." ('trimethylsilyl acetate (PIN)': silanol is no acid; 'phosphinan-1-yl
-benzoate (PIN)': the ring phosphorus is no acid centre; 'acetic phosphinous anhydride (PIN)',:32064.)
- "Mixed anhydrides" (:32253), "Mixed anhydrides with carbonic acid, cyanic acid, and inorganic acids
-are named as anhydrides": 'benzoic phosphinous anhydride (PIN)' (:32280). "Anhydrides of mononuclear
-noncarbon oxoacids" (:35982): "Neutral anhydrides formed between acids named by suffixes and mononuclear
-noncarbon oxoacids... are named in the same way as described for anhydrides derived from carboxylic and the sulfur
-acids... The names of the acids are cited in alphabetical order followed by the class name 'anhydride'...; such
+benzoate (PIN)': the ring phosphorus is no acid centre; 'acetic phosphinous anhydride (PIN)',.)
+"Mixed anhydrides", "Mixed anhydrides with carbonic acid, cyanic acid, and inorganic acids
+are named as anhydrides": 'benzoic phosphinous anhydride (PIN)'. "Anhydrides of mononuclear
+noncarbon oxoacids": "Neutral anhydrides formed between acids named by suffixes and mononuclear
+noncarbon oxoacids ... are named in the same way as described for anhydrides derived from carboxylic and the sulfur
+acids ... The names of the acids are cited in alphabetical order followed by the class name 'anhydride' ...; such
 names lead to preferred IUPAC names": 'acetic dimethylborinic anhydride (PIN)', 'acetic dimethylarsinic anhydride
-(PIN)' (:35992).
+(PIN)'.
 
 The E-OH acid is monobasic when E bears, besides the bridging oxygen, only hydrogen, carbon and at most one
 terminal =O (phosphinous, arsinous, stibinous, borinic; phosphinic, arsinic, stibinic). A polybasic acid
-('boric', 'phosphoric') takes a numerical prefix of the anhydride linkages,:32283) and is left to the
+('boric', 'phosphoric') takes a numerical prefix of the anhydride linkages and is left to the
 producers that name it. The acid is named by the general pipeline, and the anhydride is built only when that name
 is the name of an acid.
 """
@@ -49,12 +49,12 @@ def _free_acid_of_the_noncarbon_side(mol, ester_o: int, e_idx: int) -> Optional[
 def _borinic_acid_name(mol, ester_o: int, e_idx: int) -> Optional[str]:
     """'dimethylborinic acid' for the boron of R2B-O-(acyl): two carbon ligands and the bridging oxygen on the boron.
 
-     (the Blue Book): "The names boric acid, boronic acid, and borinic acid are preselected retained
+    (the Blue Book): "The names boric acid, boronic acid, and borinic acid are preselected retained
     names for the compounds B(OH)3, HB(OH)2, and H2B(OH), respectively. They are preferred IUPAC names for deriving
     the names of the corresponding salts, esters, or anhydrides; or when the hydrogen atom(s) attached to the boron
     atom is (are) substituted, for example methylboronic acid for CH3-B(OH)2"; 'dimethylborinothioic acid (PIN)'
-    for (CH3)2B(SH) (:37325). The organyl groups are cited as the substituents of a mononuclear centre,
-    (:7272): 'dimethyl', 'ethyl(methyl)'."""
+    for (CH3)2B(SH). The organyl groups are cited as the substituents of a mononuclear centre
+    : 'dimethyl', 'ethyl(methyl)'."""
     from ..assembly.prefix_marks import mononuclear_substituent_block
     from .substituent_purity import organyl_prefix_name
     ligands = [nb.GetIdx() for nb in mol.GetAtomWithIdx(e_idx).GetNeighbors() if nb.GetIdx() != ester_o]
@@ -68,7 +68,7 @@ def _borinic_acid_name(mol, ester_o: int, e_idx: int) -> Optional[str]:
 def is_monobasic_noncarbon_acid_centre(mol, ester_o: int, e_idx: int) -> bool:
     """Whether the E of R-CO-O-E is the acid centre of a monobasic noncarbon oxoacid of this rule: P, As, Sb or an
     acyclic B, neutral, bearing besides the bridging oxygen only carbon and at most one terminal =O. Such a pseudoester
-    is named as an anhydride, whatever the number of its acyl groups,:32049)."""
+    is named as an anhydride, whatever the number of its acyl groups."""
     e = mol.GetAtomWithIdx(e_idx)
     if (e.GetSymbol() not in _E_ELEMENTS or e.IsInRing() or e.GetFormalCharge() != 0
             or e.GetNumRadicalElectrons() != 0 or e.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED):
@@ -86,7 +86,7 @@ def is_monobasic_noncarbon_acid_centre(mol, ester_o: int, e_idx: int) -> bool:
 
 
 def mixed_noncarbon_anhydride(mol, ester_o: int, e_idx: int, acid_name: str) -> Optional[str]:
-    """'<acid> <acid> anhydride' for R-CO-O-E (or R-SO2-O-E...) with E the acid centre of a monobasic noncarbon
+    """'<acid> <acid> anhydride' for R-CO-O-E (or R-SO2-O-E ...) with E the acid centre of a monobasic noncarbon
     oxoacid, else None. ``acid_name`` is the name of the acyl side as a free acid ('acetic acid')."""
     e = mol.GetAtomWithIdx(e_idx)
     if not is_monobasic_noncarbon_acid_centre(mol, ester_o, e_idx) or not acid_name.endswith(_ACID):
@@ -113,8 +113,8 @@ def mixed_noncarbon_anhydride(mol, ester_o: int, e_idx: int, acid_name: str) -> 
     if (not other or not_a_pin or not other.endswith(_ACID) or " " in other[:-len(_ACID)]):
         return None
     from ..assembly.naming_utils import cip_descriptor_rank_key
-    # (:32253): "citing in alphabetical order the names of the two acids"; an acid name is a whole name,
-    # and (:3477) "The name of a prefix... is considered to begin with the first letter of its complete
+    #: "citing in alphabetical order the names of the two acids"; an acid name is a whole name,
+    # and "The name of a prefix ... is considered to begin with the first letter of its complete
     # name": the 'di' of 'dimethylphosphinous' is part of the name that is alphabetized ('dimethylphosphinous formic
     # anhydride'), not a multiplier of the order key
     words = sorted([acid_name[:-len(_ACID)], other[:-len(_ACID)]],
@@ -130,9 +130,9 @@ _NONCARBON_PEROXY = Chem.MolFromSmarts(NONCARBON_PEROXY_SMARTS)
 def noncarbon_peroxyanhydride(mol) -> Optional[str]:
     """'dimethylborinic peroxyanhydride' for R2E-O-O-ER2, else None.
 
-     "Anhydrides of mononuclear noncarbon oxoacids" (the Blue Book), named as the anhydrides of the
-    carboxylic acids: '(CH3)2B-O-O-B(CH3)2 dimethylborinic peroxyanhydride (PIN)' (:36000); the class word of a -O-O-
-    link is 'peroxyanhydride':32340); two different acids in alphanumerical order:32253)."""
+    "Anhydrides of mononuclear noncarbon oxoacids" (the Blue Book), named as the anhydrides of the
+    carboxylic acids: '(CH3)2B-O-O-B(CH3)2 dimethylborinic peroxyanhydride (PIN)'; the class word of a -O-O-
+    link is 'peroxyanhydride'; two different acids in alphanumerical order."""
     from ..assembly.fragment_naming import name_fragment_recursively
     matches = mol.GetSubstructMatches(_NONCARBON_PEROXY, uniquify=True)
     if len(matches) != 1 or len(Chem.GetMolFrags(mol)) != 1:

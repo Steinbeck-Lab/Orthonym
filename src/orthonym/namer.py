@@ -5,7 +5,7 @@ Architecture:
     SMILES → Perception → Classification → Assembly → IUPAC Name
 
 This is the inverse of OPSIN's pipeline:
-    OPSIN: Name → Tokenize → Parse → Build Structure
+    OPSIN:     Name → Tokenize → Parse → Build Structure
     Orthonym: Structure → Perceive → Classify → Assemble Name
 """
 
@@ -22,13 +22,13 @@ from rdkit import Chem
 from . import failure_mode as _failure_mode
 from . import input_mol as _input_mol
 from .data import (
-    RETAINED_NAMES,  # noqa: F401 re-exported: imported FROM this module by tests/unit/data/test_opsin_merge_layer.py
+    RETAINED_NAMES,  # noqa: F401  re-exported: imported FROM this module by tests/unit/data/test_opsin_merge_layer.py
 )
 from .diagnostics import strict_mode as _strict_mode
 from .errors import (
     _DESCRIPTIVE_FALLBACK_NAMES,
-    _METAL_NAMES,  # noqa: F401 re-exported: imported FROM this module by data/cation_words.py, rules/salts.py
-    _ORGANIC_ELEMENTS,  # noqa: F401 re-exported: imported FROM this module by tests/unit/test_hyg02_error_catalog.py
+    _METAL_NAMES,  # noqa: F401  re-exported: imported FROM this module by data/cation_words.py, rules/salts.py
+    _ORGANIC_ELEMENTS,  # noqa: F401  re-exported: imported FROM this module by tests/unit/test_hyg02_error_catalog.py
     OrthonymLimitError,
     classify_failure_limit,
     classify_scope_limit,
@@ -48,7 +48,7 @@ from .validation.twin_spellings import (publish_tier_flags, twin_gate_ships, twi
                                         twin_outcome_holds, wider_tier_ctx)
 from .validation.fullerene_read_back import fullerene_gate_ships
 from .validation.uide_twin import uide_twin_outcome
-from .validation.stereo_descriptors import (  # noqa: F401 both names are imported FROM this module (tests, spies); callers resolve them here at call time
+from .validation.stereo_descriptors import (  # noqa: F401  both names are imported FROM this module (tests, spies); callers resolve them here at call time
     stereo_block_units as _stereo_block_units,
     stereo_descriptors_verified as _stereo_descriptors_verified,
 )
@@ -68,11 +68,11 @@ _DEFAULT_GS = _GS_ENV in ("1", "true", "yes", "on")
 
 # part B + W7: per-call NamingResult capture slot for name_with_tree.
 # ContextVar provides thread-local AND asyncio-task-local isolation per PEP 567;
-# safer than a module-global dict against concurrent Orthonym.name_with_tree
-# calls. The slot is installed by Orthonym.name_with_tree before invoking
-# self.name; composer._assemble_name_impl writes the inner-dispatch
+# safer than a module-global dict against concurrent Orthonym().name_with_tree()
+# calls. The slot is installed by Orthonym.name_with_tree() before invoking
+# self.name(); composer._assemble_name_impl writes the inner-dispatch
 # NamingResult into the slot when present (default=None makes the regular
-# Orthonym.name path a no-op).
+# Orthonym.name() path a no-op).
 _name_with_tree_capture: "contextvars.ContextVar[Optional[Dict[str, Any]]]" = (
     contextvars.ContextVar("name_with_tree_capture", default=None)
 )
@@ -129,7 +129,7 @@ from .rules.locants import build_atom_to_locant, orient_chain, suffix_heteroatom
 from .rules.seniority import get_principal_group
 
 # ---------------------------------------------------------------------------
-# Universal stereo backstop (a phase,)
+# Universal stereo backstop (a phase)
 # ---------------------------------------------------------------------------
 
 
@@ -182,7 +182,7 @@ def _final_stereo_check(
     than a missing one (/: missing beats wrong). This is the path the
     E-stilbene `unknown` case keeps (descriptor-less output is EXPECTED per the
     -01 LOG-ONLY PROTECT, not a regression — the lipid/steroid reservoir flip
-    is -gated,).
+    is -gated).
 
     Args:
         mol: RDKit Mol object (with stereo info from original SMILES)
@@ -206,7 +206,7 @@ def _final_stereo_check(
     if not needs_stereo_injection(mol, name):
         return name
 
-    # -01 : inject allowlist = chain + NON-phenol benzene ONLY, and
+    # -01: inject allowlist = chain + NON-phenol benzene ONLY, and
     # only when an authoritative atom_to_locant has been threaded.
     _allow_inject = (
         atom_to_locant
@@ -223,8 +223,8 @@ def _final_stereo_check(
         # non-positive) or there was nothing to inject -> fall through to the
         # log-only branch (a missing descriptor beats a wrong one).
 
-    # W4-S1 / /: a SINGLE stereogenic unit on a
-    # NON-CARBON centre (sulfoxide S, quaternary N+, silane Si, chiral P,...)
+    # W4-S1 (/ /): a SINGLE stereogenic unit on a
+    # NON-CARBON centre (sulfoxide S, quaternary N+, silane Si, chiral P, ...)
     # that the parent atom_to_locant never covers -> the descriptor is dropped
     # by the allow-list path above (the centre is a substituent atom, a
     # characteristic-group heteroatom, or a mononuclear hetero parent, none of
@@ -251,12 +251,12 @@ def _final_stereo_check(
             if (_is_sulfoxide_type_centre(_rs_atoms[0]) and re.search(r"\d", name)) or fronted_off_its_word(mol, _rs_atoms[0].GetIdx(), name):
                 # (the Blue Book): "When they relate to substituent
                 # groups, they are cited at the front of the corresponding prefix.
-                # They are preceded by a numerical or letter locant... when such
+                # They are preceded by a numerical or letter locant ... when such
                 # locants are present" -- '1-methyl-4-[(R)-phenyl(18O1)methanesulfonyl]
-                # benzene (PIN)' (:46030). A sulfoxide-type centre is never the parent
+                # benzene (PIN)'. A sulfoxide-type centre is never the parent
                 # (it is always in a 'sulfinyl' prefix), so the name's front is the
                 # prefix's front only when no locant is cited ('(S)-(methanesulfinyl)
-                # benzene (PIN)',:46266). With locants the fronted descriptor is a
+                # benzene (PIN)'). With locants the fronted descriptor is a
                 # valid name, never the PIN: labelled below it (the best-effort tier
                 # keeps the name; the PIN tier declines).
                 from .metrics.provenance import record_non_pin_fragment
@@ -266,7 +266,7 @@ def _final_stereo_check(
     # Predicate said True but no authoritative injection happened -> log gap.
     n_atom_stereo = sum(1 for a in atoms_of(mol) if a.HasProp('_CIPCode'))
     n_bond_stereo = sum(1 for b in bonds_of(mol) if b.HasProp('_CIPCode'))
-    # -CLOSEOUT Item D:...unless the name expresses its configuration
+    # -CLOSEOUT Item D: ...unless the name expresses its configuration
     # through a descriptor channel `needs_stereo_injection` cannot see, in which
     # case this warning is a FALSE POSITIVE and the name is already complete.
     # 1147 of the gate's warnings across 122 distinct names were this.
@@ -286,56 +286,56 @@ def _final_stereo_check(
 #
 # `needs_stereo_injection`'s descriptor vocabulary is `{R,S,r,s,E,Z}` inside
 # parentheses, plus `alpha|beta-D/L-` (the ANOMERIC sugar form) and a bare
-# `D-`/`L-` token. The Blue Book's PIN descriptor vocabulary is wider.
-# `## **** Stereodescriptors used in the nomenclature of natural
-# products` (the Blue Book) legitimises, at:44628-44632, "*(i) The
-# descriptors 'D' and 'L'... for carbohydrates, amino acids and peptides, and
-# cyclitols; (ii) '*erythro*' and '*threo*'...; (iii) The stereodescriptors
+# `D-`/`L-` token.  The Blue Book's PIN descriptor vocabulary is wider.
+# `## Stereodescriptors used in the nomenclature of natural
+# products` (the Blue Book) legitimises, at, "*(i) The
+# descriptors 'D' and 'L' ... for carbohydrates, amino acids and peptides, and
+# cyclitols; (ii) '*erythro*' and '*threo*' ...; (iii) The stereodescriptors
 # 'alpha', 'beta' are used in the nomenclature of natural products to describe
 # the absolute configuration of alkaloids, terpenes and terpenoids, steroids*".
 #
 # So a name can be configurationally COMPLETE through a channel this predicate
-# cannot read, and the backstop then warns about a correct name. That was 1147
+# cannot read, and the backstop then warns about a correct name.  That was 1147
 # of the gate's warnings, over 122 distinct names.
 #
 # WHY THIS IS A DIAGNOSTIC-ONLY EXEMPTION AND NOT A WIDENING OF
-# `needs_stereo_injection`. That predicate gates BOTH this log AND the
+# `needs_stereo_injection`.  That predicate gates BOTH this log AND the
 # injection path above it, and `rules/stereochemistry.py:456` carries an
 # explicit "*Per, do NOT broaden*". Widening it would stop injection
 # firing on names that currently receive a correct descriptor block — trading a
 # noisy log for real stereo loss (session a project rule: removing a wrong output
-# can unmask a worse one). This check therefore sits at the LOG site only and
+# can unmask a worse one).  This check therefore sits at the LOG site only and
 # changes no emitted name.
 #
 # NOT exempted, deliberately: the free amino acids (`alanine`, `serine`,
 # `cysteine`, `cystine`, `threonine`, `isoleucine`, `allo-threonine`,
-# `allo-isoleucine`). There the warning is TRUE — `## **** The
-# stereodescriptors 'D' and 'L'` (:54291) requires the configuration at the
-# alpha-carbon to be designated, `### **** Indication of configuration
-# in peptides` (:54715) scopes L-omission to PEPTIDES only, and Table 10.4 pairs
-# each retained name with a `rel-` (RELATIVE) systematic equivalent (:54204,
-#:54211), so the bare name is not enantiospecific. Left warning on purpose.
+# `allo-isoleucine`). There the warning is TRUE — `## The
+# stereodescriptors 'D' and 'L'` requires the configuration at the
+# alpha-carbon to be designated, `### Indication of configuration
+# in peptides` scopes L-omission to PEPTIDES only, and Table 10.4 pairs
+# each retained name with a `rel-` (RELATIVE) systematic equivalent (
+#), so the bare name is not enantiospecific. Left warning on purpose.
 
-# `### **** Stereochemical configuration of parent structures`
-# (:51045): "*The stereodescriptors 'alpha', 'beta', and 'xi'... are cited
-# before the name of the fundamental parent structure*", and `****`
-# (:51051) "*Each chirality center is described by the stereodescriptor 'alpha',
-# 'beta', or 'xi'*". A locant-prefixed alpha/beta IS a stereodescriptor.
+# `### Stereochemical configuration of parent structures`
+#: "*The stereodescriptors 'alpha', 'beta', and 'xi' ... are cited
+# before the name of the fundamental parent structure*", and ``
+# "*Each chirality center is described by the stereodescriptor 'alpha',
+# 'beta', or 'xi'*".  A locant-prefixed alpha/beta IS a stereodescriptor.
 _ALPHA_BETA_DESCRIPTOR_RE = re.compile(r"\d+(?:alpha|beta|xi|α|β|ξ)\b")
 
-# `## **** RETAINED NAMES OF NUCLEOSIDES` (:54943) retains exactly these
+# `## RETAINED NAMES OF NUCLEOSIDES` retains exactly these
 # seven, whose full ribofuranosyl configuration is implied by the name; the
-# nucleotide stems come from `## **** RETAINED NAMES` (:55003). BB's own
+# nucleotide stems come from `## RETAINED NAMES`. BB's own
 # examples are descriptor-free, e.g. `uridine 5'-(tetrahydrogen triphosphate)`
-# (:55029) and `2',3',5'-tri-O-acetyladenosine` (:54981).
+# and `2',3',5'-tri-O-acetyladenosine`.
 #
 # -FINAL I10: DERIVED from the producer table, not copied from it. The
 # nucleoside half was a hand-written duplicate of `rules/nucleosides.py`'s
 # `_NUCLEOSIDE_STEM` values, so the two could drift, and the docstring below
-# asserted they could not. Deriving it also removes the surface a mutation used:
+# asserted they could not.  Deriving it also removes the surface a mutation used:
 # appending `'itol'`/`'neuraminic'` to a literal tuple silenced `xylitol` and the
 # neuraminic acids -- the exact three names this predicate must leave VISIBLE --
-# and survived all 92 tests. There is no longer a literal tuple to append to.
+# and survived all 92 tests.  There is no longer a literal tuple to append to.
 def _nucleoside_stems() -> Tuple[str, ...]:
     """Retained nucleoside stems + nucleotide stems."""
     stems = set()
@@ -350,11 +350,11 @@ def _nucleoside_stems() -> Tuple[str, ...]:
                 stems.add(value.lower().split('-')[-1])
     except Exception:  # pragma: no cover - table is always importable in-tree
         pass
-    # `## **** RETAINED NAMES` (:55003) -- the nucleotide `-ylic acid`
-    # stems, which have no constructor table of their own in this repo. Kept
+    # `## RETAINED NAMES` -- the nucleotide `-ylic acid`
+    # stems, which have no constructor table of their own in this repo.  Kept
     # explicit and separately cited rather than folded into the derived set.
-    # `thymidine` is retained by `## **** RETAINED NAMES OF NUCLEOSIDES`
-    # (:54943) but is not reachable through `_NUCLEOSIDE_STEM`, which maps
+    # `thymidine` is retained by `## RETAINED NAMES OF NUCLEOSIDES`
+    # but is not reachable through `_NUCLEOSIDE_STEM`, which maps
     # (uracil, deoxy) to the stem `uridine`; kept so the exemption covers what the
     # Blue Book retains rather than only what today's constructor emits.
     stems.update({
@@ -412,14 +412,14 @@ _STEROID_STEREOPARENT_STEMS: frozenset = _steroid_stereoparent_stems()
 #
 # Neither rule alone works, and both failure modes were measured:
 #
-# * a plain substring test is too loose -- `tropane` contributes the
-# 4-character stem `trop`, which matches inside
-# `1,6-anhydro-beta-D-al-trop-yranose`, a carbohydrate with no steroid in it
-# (the single spurious hit across 1963 gold + pack + table names);
-# * requiring a boundary for EVERY stem is too strict -- substitutive names
-# concatenate the prefix straight onto the stem, so `androst` in
-# `17beta-hydroxy-androst-4-en-3-one` (spelled `hydroxyandrost...`) is
-# preceded by a letter and would be missed. An existing test caught this.
+#   * a plain substring test is too loose -- `tropane` contributes the
+#     4-character stem `trop`, which matches inside
+#     `1,6-anhydro-beta-D-al-trop-yranose`, a carbohydrate with no steroid in it
+#     (the single spurious hit across 1963 gold + pack + table names);
+#   * requiring a boundary for EVERY stem is too strict -- substitutive names
+#     concatenate the prefix straight onto the stem, so `androst` in
+#     `17beta-hydroxy-androst-4-en-3-one` (spelled `hydroxyandrost...`) is
+#     preceded by a letter and would be missed.  An existing test caught this.
 #
 # Six characters is the cut: at that length an accidental interior match is not
 # observed anywhere in the corpus, while every genuine sterane/terpenoid stem
@@ -446,14 +446,14 @@ def _has_steroid_stereoparent_stem(low: str) -> bool:
     return (_STEROID_STEM_SHORT_RE is not None
             and _STEROID_STEM_SHORT_RE.search(low))
 
-# `### ****` (:55227) retains `sphinganine` "*for the aliphatic amino
-# alcohol HAVING THE DESCRIBED ABSOLUTE CONFIGURATION*", and (:55231) gives
-# `(4E)-sphing-4-enine` under `### **** Glycosphingolipids`.
+# `### ` retains `sphinganine` "*for the aliphatic amino
+# alcohol HAVING THE DESCRIBED ABSOLUTE CONFIGURATION*", and gives
+# `(4E)-sphing-4-enine` under `### Glycosphingolipids`.
 #
 # -FINAL I10: this was a SIX-CHARACTER substring test, `'sphing' in name`,
-# whose first clause (`'sphinganine' in name`) was dead by subsumption. It
+# whose first clause (`'sphinganine' in name`) was dead by subsumption.  It
 # matched anything containing `sphing`, and a mutation to `'sph'` -- which
-# matches every `phosph...` name in the corpus -- survived all 92 tests. Now an
+# matches every `phosph...` name in the corpus -- survived all 92 tests.  Now an
 # anchored match against the two retained spellings the Blue Book names.
 _SPHINGOID_RETAINED_RE = re.compile(r"\bsphing(?:anine|-?\d*-?enine)\b")
 
@@ -471,24 +471,24 @@ def _stereo_is_implied_by_name(name: str) -> bool:
     `\\d+(?:alpha|beta|xi)` regex with no parent requirement, the nucleoside leg
     was an unbounded substring scan over a hand-copied duplicate of
     `rules/nucleosides.py`'s table, and the sphingoid leg was the six-character
-    `'sphing' in name`. A false in-code assertion is the class this range was
+    `'sphing' in name`.  A false in-code assertion is the class this range was
     written to delete, so it is repaired rather than trimmed.
 
     It also cannot see COMPLETENESS, and the citation it rests on says
-    completeness is required. `### ****` (:51045) in full: the name of a
+    completeness is required. `### ` in full: the name of a
     fundamental parent structure "*implies the absolute configuration of all
     chirality centers **and the configuration of double bonds, when applicable**,
-    without further specification. **All chirality must be defined**...*" The
+    without further specification.  **All chirality must be defined**...*"  The
     ellipsis in the previous version of this comment removed both the double-bond
-    clause and the completeness obligation. A partially-described name in an
+    clause and the completeness obligation.  A partially-described name in an
     exempted family would therefore be silenced; no producer reachable today
     emits one (~20 in-family constructions with an extra undescribed element all
     fail closed or fall back to a fully systematic name), but nothing structurally
-    prevents it. The primitive that could check --
+    prevents it.  The primitive that could check --
     `stereochemistry.count_expressed_stereo_descriptors` -- counts only
     parenthesised R/S/E/Z tokens and so returns 0 for `5alpha-cholestan-3beta-ol`,
     `myo-inositol` and `adenosine`, i.e. it cannot read the alpha/beta or
-    implied-parent channels at all. Closing this needs a family-implied-count
+    implied-parent channels at all.  Closing this needs a family-implied-count
     oracle (implied + expressed == defined), not that primitive.
     """
     if not name:
@@ -496,11 +496,11 @@ def _stereo_is_implied_by_name(name: str) -> bool:
 
     _low = name.lower()
 
-    # Family 6 — `chalcone` . `****` (:28297), under the
-    # heading `### **** Retained names`, ends: "*Chalcone refers only to
-    # the trans- or (E)- stereoisomer.*" The retained name therefore IS the
+    # Family 6 — `chalcone`. ``, under the
+    # heading `### Retained names`, ends: "*Chalcone refers only to
+    # the trans- or (E)- stereoisomer.*"  The retained name therefore IS the
     # descriptor for its one E/Z unit — exactly the "channel the R/S + E/Z
-    # counter cannot see" this predicate exists to cover. Without this leg every
+    # counter cannot see" this predicate exists to cover.  Without this leg every
     # chalcone emission logs "has 0 R/S + 1 E/Z but name lacks descriptors",
     # which is a FALSE POSITIVE: the name is configurationally complete, and
     # 's completeness obligation is met because the molecule has exactly
@@ -509,7 +509,7 @@ def _stereo_is_implied_by_name(name: str) -> bool:
     # EXACT equality, not a substring: it is anchored to the sole producer, the
     # `"O=C(/C=C/c1ccccc1)c1ccccc1": "chalcone"` row in `data/retained_names.py`,
     # which is keyed on the whole-molecule isomeric canonical SMILES and so can
-    # only ever emit this one bare name. A substring test would wrongly exempt a
+    # only ever emit this one bare name.  A substring test would wrongly exempt a
     # substituted `...chalcone...` name if that class is ever built — and those
     # names may legitimately need descriptors for ADDITIONAL stereogenic units.
     if _low == "chalcone":
@@ -520,19 +520,19 @@ def _stereo_is_implied_by_name(name: str) -> bool:
     # Produced by `rules.steroid_stereo.collect_steroid_alpha_beta`, whose own
     # module docstring cites.
     #
-    # BOTH conditions are required. The locanted descriptor alone exempted any
+    # BOTH conditions are required.  The locanted descriptor alone exempted any
     # name containing `3beta`, with no steroid parent anywhere in it; anchoring it
     # to a stereoparent stem is what makes the leg keyed off the producer.
     if (_ALPHA_BETA_DESCRIPTOR_RE.search(name)
             and _has_steroid_stereoparent_stem(_low)):
         return True
 
-    # Family 1 — inositols. `## **** DEFINITIONS` (:54821): "*Inositols
-    # have retained names and... employ the stereodescriptors 'D' and 'L' to
-    # describe configurations*"; `****` (:54831): "*Stereoisomeric
+    # Family 1 — inositols. `## DEFINITIONS`: "*Inositols
+    # have retained names and ... employ the stereodescriptors 'D' and 'L' to
+    # describe configurations*"; ``: "*Stereoisomeric
     # inositols are described by adding italicized prefixes at the front of the
-    # name 'inositol'.... Names denoted by the prefixes are preferred.*" The
-    # prefix IS the descriptor for the five meso forms. Same table as the
+    # name 'inositol'. ... Names denoted by the prefixes are preferred.*"  The
+    # prefix IS the descriptor for the five meso forms.  Same table as the
     # OPSIN-validity carve-out below.
     try:
         from .rules.inositols import INOSITOL_NAMES
@@ -543,30 +543,30 @@ def _stereo_is_implied_by_name(name: str) -> bool:
 
     # Family 3 — retained nucleosides/nucleotides and their derivatives.
     # Anchored: the stem must END at a word boundary, so `2',3',5'-tri-O-
-    # acetyladenosine` (BB:54981) still matches while an unrelated longer word
+    # acetyladenosine` (the Blue Book) still matches while an unrelated longer word
     # cannot be swallowed whole.
     if _NUCLEOSIDE_STEM_RE is not None and _NUCLEOSIDE_STEM_RE.search(_low):
         return True
 
-    # Family 5 — stereoparent hydrides. `****` (:50991) defines a
+    # Family 5 — stereoparent hydrides. `` defines a
     # stereoparent as a parent that "*should include as much configuration as
-    # possible*"; `### ****` (:51045) is the governing sentence: "*The
+    # possible*"; `### ` is the governing sentence: "*The
     # name of a fundamental parent structure usually implies the absolute
     # configuration of all chirality centers **and the configuration of double
-    # bonds, when applicable**, without further specification. **All chirality
+    # bonds, when applicable**, without further specification.  **All chirality
     # must be defined**...*"
     #
-    # -FINAL: a third citation, `### ****` (:52106,
+    # -FINAL: a third citation, `### ` (
     # "*Stereochemistry implied by the name of the stereoparent structure remains
-    # the same, unless otherwise specified*"), is REMOVED as out of scope. The
+    # the same, unless otherwise specified*"), is REMOVED as out of scope.  The
     # sentence is verbatim, but its section heading is "*Removal of a terminal
     # ring.*" and the same paragraph ends "*This use of 'des' is restricted to
     # steroids*" -- it governs `des`-prefixed steroid names, not stereoparent
     # implication in general. already carries the point.
     #
-    # Membership is `****` Table 10.1 (:51377), approached through the
+    # Membership is `` Table 10.1, approached through the
     # THREE tables that emit these names (see the note below), so no new
-    # hardcoded list. NB `NATURAL_PRODUCT_DERIVATIVES` is WIDER than Table 10.1
+    # hardcoded list.  NB `NATURAL_PRODUCT_DERIVATIVES` is WIDER than Table 10.1
     # -- it carries derivative and trivial names that are not fundamental parent
     # hydrides -- so this leg is broader than alone would license.
     # Recorded rather than narrowed: it is diagnostic-only, and narrowing it
@@ -584,7 +584,7 @@ def _stereo_is_implied_by_name(name: str) -> bool:
         # All three are needed: `NAME_EXACT_NP_PARENTS` deliberately excludes the
         # parents that DO round-trip in OPSIN (`tropane`, `prostane`,
         # `thromboxane`), and `tropane`/`stigmastane` live only in the scaffold
-        # table. Keying off all three covers Table 10.1 without a new list.
+        # table.  Keying off all three covers Table 10.1 without a new list.
         if name in {
             _e['name'] for _e in NATURAL_PRODUCT_SCAFFOLDS.values()
             if isinstance(_e, dict) and 'name' in _e
@@ -593,10 +593,10 @@ def _stereo_is_implied_by_name(name: str) -> bool:
     except Exception:
         pass
 
-    # `### ****` (:55227): "*the retained name 'sphinganine' for the
-    # aliphatic amino alcohol HAVING THE DESCRIBED ABSOLUTE CONFIGURATION...
+    # `### `: "*the retained name 'sphinganine' for the
+    # aliphatic amino alcohol HAVING THE DESCRIBED ABSOLUTE CONFIGURATION ...
     # is preferred to the systematic name (2S,3R)-2-aminooctadecane-1,3-diol*",
-    # and (:55231) `(4E)-sphing-4-enine`.
+    # and `(4E)-sphing-4-enine`.
     if _SPHINGOID_RETAINED_RE.search(_low):
         return True
 
@@ -615,7 +615,7 @@ def _final_grammar_check(name: str, smiles: Optional[str], handler: str,
     Mirrors the `_final_stereo_check` shape (a phase pattern).
     Single chokepoint per internal notes — never per-handler-exit
     . On unrepairable failure, log WARNING and return ORIGINAL
-    name (,). Never silently mutate.
+    name (). Never silently mutate.
 
     Args:
         name: The assembled IUPAC name (post stereo backstop).
@@ -643,7 +643,7 @@ def _final_grammar_check(name: str, smiles: Optional[str], handler: str,
         stats["validate_passed"] = stats.get("validate_passed", 0) + 1
         return name
 
-    # validate rejected — try suggest_fix (round-trip-gated).
+    # validate() rejected — try suggest_fix (round-trip-gated).
     # LOCKED signature: name FIRST, source_smiles SECOND.
     repaired, repair_class = grammar.suggest_fix(name, source_smiles=smiles)
 
@@ -656,7 +656,7 @@ def _final_grammar_check(name: str, smiles: Optional[str], handler: str,
         )
         return repaired
 
-    # validate rejected and no class produced a round-trip-passing
+    # validate() rejected and no class produced a round-trip-passing
     # candidate. Log unrepairable WARNING and fall back to ORIGINAL
     # name per + (never silently mutate).
     logger.debug(
@@ -678,18 +678,18 @@ def _final_grammar_check(name: str, smiles: Optional[str], handler: str,
 # Default-ON in production (the OPPOSITE of the 168/169 default-OFF RT-mover
 # flags) — shipping an invalid string IS the bug. Env escape hatch for
 # raw-output tests (the test suite disables it via a conftest autouse fixture;
-# the gate's own tests re-enable it). FAIL-OPEN on no-JAR .
+# the gate's own tests re-enable it). FAIL-OPEN on no-JAR.
 _VG_ENV = os.environ.get("ORTHONYM_DISABLE_OPSIN_VALIDITY_GATE", "").strip().lower()
 _DISABLE_VALIDITY_GATE = _VG_ENV in ("1", "true", "yes", "on")
 
 # Breadth Job 1: set while ``Orthonym._name_with_pin_promotion`` runs its two
-# ``name`` calls, so neither re-enters the wrapper.
+# ``name()`` calls, so neither re-enters the wrapper.
 _PIN_PROMOTION_WRAPPED = contextvars.ContextVar("orthonym_pin_promotion_wrapped",
                                                 default=False)
 
 # Roadmap N5: set while ``Orthonym._name_with_book_retry`` or
-# ``Orthonym._name_tiered_with_book_retry`` runs its calls, so a ``name`` /
-# ``name_tiered`` call inside them never starts a second retry.
+# ``Orthonym._name_tiered_with_book_retry`` runs its calls, so a ``name()`` /
+# ``name_tiered()`` call inside them never starts a second retry.
 _BOOK_RETRY_OWNED = contextvars.ContextVar("orthonym_book_retry_owned", default=False)
 #: label order for the retry: a mechanical-spelling row replaces the book-spelling row
 #: only when its label is strictly higher
@@ -709,17 +709,17 @@ from .validation.spelling.route_scope import pin_spelling_rows as _pin_spelling_
 # parseability gate confirms OPSIN ACCEPTS a name, re-perceive it: if OPSIN parses
 # the name to a CONSTITUTIONALLY DIFFERENT molecule than the input, the name is
 # wrong (names a different compound) and is suppressed to the honest fallback.
-# * "warn" — log + count would-suppressions WITHOUT changing output (the mandatory
-# warn-only validation phase: 0 protect-row false-positives before flip).
-# * "on" — suppress on a verified constitutional mismatch (the accuracy-first state).
-# * "off" — disabled.
+#   * "warn" — log + count would-suppressions WITHOUT changing output (the mandatory
+#              warn-only validation phase: 0 protect-row false-positives before flip).
+#   * "on"   — suppress on a verified constitutional mismatch (the accuracy-first state).
+#   * "off"  — disabled.
 # Comparison is STEREO-INSENSITIVE and TAUTOMER-/AROMATICITY-TOLERANT (standard
 # InChIKey skeleton block, -07): a stereo-only or mobile-H-tautomer difference
 # must NEVER suppress a constitutionally-correct name. Fail-OPEN on every inconclusive
 # outcome (OPSIN can't be consulted, either structure unparseable by RDKit).
 # Flipped "warn" -> "on" 2026-06-22 after warn-only validation: the constitutional gate
 # would-suppress 0/79 protect-set rows (zero false-positives), while correctly flagging
-# the wrong-molecule TARGET cases (C[Ti](Cl)(Cl)Cl->"methane", [O-]C(=O)CN->"acetate",...).
+# the wrong-molecule TARGET cases (C[Ti](Cl)(Cl)Cl->"methane", [O-]C(=O)CN->"acetate", ...).
 # Accuracy-first: a name for a different molecule is suppressed to the honest fallback.
 _SC_DEFAULT = "on"
 _SC_MODE = os.environ.get("ORTHONYM_SELF_CONSISTENCY_GATE", _SC_DEFAULT).strip().lower()
@@ -728,7 +728,7 @@ if _SC_MODE not in ("off", "warn", "on"):
 
 # a phase L0/L1: producer-agnostic coverage AUDIT at the `_finish` choke.
 # "off" disables it entirely; "shadow" (the default) records a verdict but
-# NEVER changes the returned name; "veto" (shipped in L1,) is a
+# NEVER changes the returned name; "veto" (shipped in L1) is a
 # REAL abstain -- it downgrades an incomplete winner (per `audit_coverage`,
 # except the fail-open `method="unavailable"` case) to the honest descriptive
 # fallback instead of shipping it. Read fresh on every call (not cached at
@@ -822,19 +822,19 @@ def _self01_lookup(name: str) -> Tuple[Optional[bool], bool, str]:
     return None, False, ""
 
 
-# Module-level singleton so the OPSIN parse cache is shared across all name
+# Module-level singleton so the OPSIN parse cache is shared across all name()
 # calls in a process (lazy-init on first use; see _validity_oracle).
 _VALIDITY_ORACLE = None
-# The oracle _validity_oracle built last (an oracle put in _VALIDITY_ORACLE from
+# The oracle _validity_oracle() built last (an oracle put in _VALIDITY_ORACLE from
 # outside, e.g. a test's stub, is not it and is used as it is).
 _VALIDITY_ORACLE_BUILT = None
 
 
 def _validity_oracle():
-    """The shared validity-gate OpsinOracle, for the jar ``_find_opsin_jar`` names now.
+    """The shared validity-gate OpsinOracle, for the jar ``_find_opsin_jar()`` names now.
 
     Built at first use, and built again when the jar resolution has changed since
-    (``orthonym.jars.fetch_all`` in a process that started in reduced mode, or a
+    (``orthonym.jars.fetch_all()`` in a process that started in reduced mode, or a
     test that simulates a missing jar). An oracle built without a jar answers
     'unavailable' to every parse, and the gate fails closed on that, so keeping it
     would withhold every later name of the process ('unknown organic compound';
@@ -874,7 +874,7 @@ _POLYACID_PREFIX_DERIVATIVE_PIN_RE = re.compile(
     r"(?:phosphoric|phosphonic|sulfuric|selenic|telluric|arsoric) acid$"
 )
 
-# W8-P9 /.4/.6): additive/coordination organometallic PINs contain
+# W8-P9: additive/coordination organometallic PINs contain
 # eta/kappa/mu multicentre descriptors (or '-ido' anionic-ligand words) that
 # OPSIN-2.9's generation grammar cannot parse. These are emitted ONLY by the
 # hard-gated organometallic assembler (rules.organometallics) -> correct by
@@ -890,12 +890,12 @@ _ORGANOMETALLIC_ADDITIVE_PIN_RE = re.compile(
     r"(?:\([0-9IVX+\-]+\))?$"
 )
 
-# W8-P4 / atom-drop safety floor): source-level structural motifs
+# W8-P4 (/atom-drop safety floor): source-level structural motifs
 # reproduced (2026-07-18) to make the RAW (no-Java, gate-OFF) namer silently
 # DROP atoms or emit a WRONG constitution, because no handler in this cycle's
 # cascade claims them fully. Each is the EXACT verified-open shape from the
 # W8-P4 ledger reproduction -- never a general "any P/S/N present" heuristic.
-# See _p4_oxoacid_anhydride_leak_motif below for the full per-motif citation.
+# See _p4_oxoacid_anhydride_leak_motif() below for the full per-motif citation.
 _P4_THIOPEROXY_ACID_PAT = Chem.MolFromSmarts("[CX3](=O)[OX2][SX2,SeX2]")
 _P4_NITRAMIDO_PAT = Chem.MolFromSmarts("[#6][NX3;H1][N+](=O)[O-]")
 # Ring-excluded: a CYCLIC 'naked carbonate' carbon (e.g. 1,3-dioxan-2-one) is
@@ -911,7 +911,7 @@ def _p4_oxoacid_anhydride_leak_motif(mol) -> bool:
     Each branch is a reproduced, gate-OFF WRONG/DROP leak with NO owning
     handler built this cycle:
       * acyl-O-[S,Se]H thio/seleno-peroxy acid -- no peroxy-acid
-        base suffix exists this cycle ; 'CC(=O)OS' raw -> 'ethane'
+        base suffix exists this cycle; 'CC(=O)OS' raw -> 'ethane'
         (drops S+O2).
       * -NH-NO2 nitramido on carbon -- substituent-prefix build
         deferred; 'O=[N+]([O-])NCC(=O)O' raw -> 'ethanoic acid' (drops
@@ -923,7 +923,7 @@ def _p4_oxoacid_anhydride_leak_motif(mol) -> bool:
         (parses to a smaller, different molecule -- confirmed via OPSIN RT of
         the shipped string). Ring atoms excluded so a genuinely-handled cyclic
         carbonate (1,3-dioxan-2-one) never fires.
-      * an unclaimed di-nuclear noncarbon-oxoacid (P/S/Se) backbone
+      * an unclaimed di-nuclear noncarbon-oxoacid (P/S/Se) backbone (
         partial ester / substituent-prefix on a senior acid) -- both
         design-contract items deferred this cycle. Reuses the existing
         perception-only ``_find_polyacid_backbone``, then confirms NO builder
@@ -1005,7 +1005,7 @@ def _polyacid_backbone_is_acid_linked_prefix(mol, centres) -> bool:
 
 
 def _validity_gate_jar_present() -> bool:
-    """JAR-presence PROBE for the fail-OPEN guard .
+    """JAR-presence PROBE for the fail-OPEN guard.
 
     Independent of parse: OpsinOracle.name_to_smiles returns None for BOTH
     "JAR absent" and "parse failed", so the gate cannot infer JAR-absence from
@@ -1018,7 +1018,7 @@ def _validity_gate_jar_present() -> bool:
 
 
 def _validity_gate_status(name: str) -> str:
-    """Cached 3-valued OPSIN parse outcome for the gate .
+    """Cached 3-valued OPSIN parse outcome for the gate.
 
     Returns ``"parsed"`` | ``"rejected"`` | ``"unavailable"``. Delegates to
     ``OpsinOracle.parse_status`` via a module-level singleton so the parse cache
@@ -1040,7 +1040,7 @@ def _validity_gate_name_to_smiles(name: str) -> Optional[str]:
 def _validity_gate_name_to_opsin_smiles(name: str) -> Optional[str]:
     """OPSIN's own SMILES for ``name``, as OPSIN wrote it (not RDKit's canonical form of it), via the
     shared singleton oracle (the same cached parse), or None if OPSIN rejected it / could not be
-    consulted. Read by the validity gate,:func:`_shipped_name_round_trip` and
+    consulted. Read by the validity gate, :func:`_shipped_name_round_trip` and
     :func:`_lone_pair_configuration_verified`: the metric keys this string, and RDKit's canonical
     SMILES of it can denote the mirror image (CID101003382: R,R written, S,S read back)."""
     return _validity_oracle().name_to_opsin_smiles(name)
@@ -1394,7 +1394,7 @@ def _lone_pair_configuration_verified(name: str, smiles: Optional[str], held_onl
     stereoisomer: before this check '[S@@](C)(=O)c1ccccc1' shipped
     '(R)-(methanesulfinyl)benzene' pin_verified at the best-effort and PIN tiers,
     while the input, read with the lone pair as an implicit hydrogen, is the (S)
-    enantiomer, '(S)-(methanesulfinyl)benzene (PIN)', the Blue Book).
+    enantiomer, '(S)-(methanesulfinyl)benzene (PIN)' (the Blue Book).
 
     The check, for an input with a lone-pair stereocentre (``_has_lone_pair_
     stereocentre``) only: ``centres`` (CDK) labels the input string as written and
@@ -1606,7 +1606,7 @@ def _lone_pair_standard_spelling(smiles: Optional[str]) -> Optional[str]:
 _LP_INPUT = threading.local()
 
 #: The Blue Book rule a name that left out the configuration of an AND or OR stereo
-#: group breaks: 'Racemates' (the Blue Book), sentence:45916 'This
+#: group breaks: 'Racemates' (the Blue Book), sentence 'This
 #: prefix rac with plain stereodescriptors is preferred in preferred IUPAC names'.
 _STEREO_GROUP_RULE = "P-93.1.3"
 
@@ -1660,7 +1660,7 @@ def _enhanced_stereo_cleared_spelling(
     absolute ('a') group and the ungrouped stereo elements keep theirs. The PIN
     names the group: 'Racemates' (the Blue Book), ':45940
     rac-(2R)-2-bromobutane (PIN)', and 'Relative configuration'
-    (:45901); built when one group holds the whole configuration (assembly.stereo_group_names,
+    ; built when one group holds the whole configuration (assembly.stereo_group_names,
     installed on the public calls), else the name is recorded as a non-PIN one (below).
 
     The cleared structure is written once from RDKit's reading (the same atoms, in
@@ -1669,7 +1669,7 @@ def _enhanced_stereo_cleared_spelling(
     writes can read otherwise at one for the standard reading than the caller's own
     string does (:func:`_lone_pair_standard_spelling`). The configuration left out is
     always omitted, never changed. A group whose inversion gives the same molecule (a meso
-    compound,:func:`_stereo_group_inverts_to_itself`) holds nothing that is not known and
+    compound, :func:`_stereo_group_inverts_to_itself`) holds nothing that is not known and
     is not cleared. None when there is no group, when a group holds no stereo element
     (nothing is left out), or when RDKit cannot read the string."""
     if not smiles or '|' not in smiles:
@@ -1793,8 +1793,8 @@ def _compose_atom_orders(first: Optional[List[int]], then: List[int]) -> List[in
 def _lone_pair_input_enter(smiles: Optional[str]) -> Tuple[Optional[str], bool]:
     """Open the input scope of a public naming call: (the string to name, whether this
     call opened the scope). Only the outermost call rewrites; a nested public call
-    (``name_tiered`` -> ``name``, ``name_with_tree`` -> ``name``, the strict PIN
-    twin, a fragment's own ``name``) names the string it is given. The rewrites, in
+    (``name_tiered`` -> ``name()``, ``name_with_tree`` -> ``name()``, the strict PIN
+    twin, a fragment's own ``name()``) names the string it is given. The rewrites, in
     this order, each of the string the one before gave:
 
     1. an AND or OR stereo group of the caller's string is read and its members'
@@ -1810,7 +1810,7 @@ def _lone_pair_input_enter(smiles: Optional[str]) -> Tuple[Optional[str], bool]:
        lone-pair centres of the string are read as written by the exit check
        (:func:`_lone_pair_as_written`), whichever string is named.
 
-    Close with:func:`_lone_pair_input_exit`."""
+    Close with :func:`_lone_pair_input_exit`."""
     if getattr(_LP_INPUT, 'open', False):
         return smiles, False
     named, as_written, order, cleared = smiles, smiles, None, False
@@ -1903,7 +1903,7 @@ def _lone_pair_caller_atoms(hint):
 def _stereo_descriptor_repair(name: str, smiles: str, reduced: str,
                               stats: Optional[Dict[str, int]]) -> str:
     """critic-1 / R63: what the stereo-layer carve-out ships when a descriptor of
-    ``name`` fails:func:`_stereo_descriptors_verified`, all 0-wrong:
+    ``name`` fails :func:`_stereo_descriptors_verified`, all 0-wrong:
 
     1. the input's stereo composed onto ``reduced`` in OPSIN's own numbering
        (:func:`_try_compose_input_stereo`), when the composed name reads back to
@@ -1957,7 +1957,7 @@ def _self_consistency_net_charge(smiles: str) -> Optional[int]:
 #: Phase-1 reclaim (Adv1 guard): a bare RELATIVE stereo descriptor is 50/50-
 #: ambiguous on a true enantiomeric pair — OPSIN picks one enantiomer, so BOTH the
 #: full-InChIKey and the exact-CanonSmiles compare false-confirm it. Match only
-#: descriptor positions (start / after ([ { space tab -). Absolute (nR)/(nZ) blocks
+#: descriptor positions (start / after ( [ { space tab -). Absolute (nR)/(nZ) blocks
 #: and D-/L-/alpha-/beta- config tokens are deliberately NOT matched.
 _RELATIVE_STEREO_RE = re.compile(
     r"(?:^|[-([{ \t])(?:cis|trans|rel|rac|syn|anti)-"
@@ -2066,7 +2066,7 @@ def _registration_stereo_layer(smiles: str):
         return None
 
 
-# Al, Ga, In, Tl: the Blue Book /:2062 -- their compounds' names carry no PIN
+# Al, Ga, In, Tl: the Blue Book -- their compounds' names carry no PIN
 # status (the organic-vs-inorganic decision "has not yet been reached").
 _NO_PIN_STATUS_ELEMENTS = frozenset({13, 31, 49, 81})
 
@@ -2079,7 +2079,7 @@ def _has_no_pin_status_element(smiles: str) -> bool:
 
 
 # "Ocenes" (the Blue Book): the ocene parents are named
-# substitutively and carry PINs ('2-(osmocen-1-yl)ethanol (PIN)',:40135).
+# substitutively and carry PINs ('2-(osmocen-1-yl)ethanol (PIN)').
 _OCENE_STEMS = ('ferrocen', 'ruthenocen', 'osmocen', 'nickelocen', 'chromocen',
                 'cobaltocen', 'vanadocen')
 
@@ -2088,14 +2088,14 @@ def _is_p69_organometallic_without_pin(smiles: str, name: Optional[str]) -> bool
     """True iff the structure is an organometallic compound of a Group 1-12 metal
     (or a lanthanide/actinide), whose names the Blue Book gives without PIN status.
 
-     INTRODUCTION (the Blue Book): "Preferred IUPAC names are indicated
+    INTRODUCTION (the Blue Book): "Preferred IUPAC names are indicated
     for organometallic compounds named substitutively for the metals in Groups 14-
-    16. However, neither preferred IUPAC names or preselected names (see
+    16. However, neither preferred IUPAC names or preselected names
     for organometallic compounds involving the transition elements (including the
     Group 3 elements) and Groups 1 and 2 elements, except for 'ocene' compounds,
-    are noted." (:40157) accordingly gives 'methyllithium',
+    are noted." accordingly gives 'methyllithium',
     'methylmagnesium iodide' with no '(PIN)'. "Organometallic" is structural,
-     (:39721): "at least one bond between one metal atom and one carbon
+    : "at least one bond between one metal atom and one carbon
     atom" -- ``perception.metals.has_covalent_metal_carbon_bond`` (true metals
     only; the Group 13-16 metalloids have their own names, and a salt of an
     organic ion has no metal-carbon bond). An ocene name keeps its PIN status.
@@ -2116,9 +2116,9 @@ def _is_metal_adduct_without_pin(smiles: str, name: Optional[str]) -> bool:
     """True iff ``name`` is a adduct name (em-dash notation) of a
     disconnected structure with a metal atom in it.
 
-     "Mixed organic - inorganic adducts" (the Blue Book): "preferred
+    "Mixed organic - inorganic adducts" (the Blue Book): "preferred
     IUPAC names cannot be assigned to mixed adducts because preferred IUPAC names
-    have not yet been determined for inorganic components"; (:39735) notes
+    have not yet been determined for inorganic components"; notes
     no PIN for the Group 1-12 metals either. Label only: the name is unchanged."""
     if not smiles or not name or "\u2014" not in name or "." not in smiles:
         return False
@@ -2135,11 +2135,11 @@ def _is_one_atom_ion_salt(smiles: str) -> bool:
     """True iff the input is two or more components and every component is a
     one-heavy-atom ion ('[Li+].[Li+].[Li+].[N-3]', '[Fr+].[NH2-]'): a salt of
     element ions. A salt is named by "citing the name of the cation(s) followed by
-    the name of the anion... as a separate word", the Blue Book;
-     :43590 "binary names formed by citing the name of the cation followed
-    by that of the anion"); the em-dash notation of (:3765) is the one of
+    the name of the anion ... as a separate word" (the Blue Book;
+    "binary names formed by citing the name of the cation followed
+    by that of the anion"); the em-dash notation of is the one of
     adducts, "formed by direct combination of separate molecular entities"
-    (:3761)."""
+    ."""
     mol = Chem.MolFromSmiles(smiles) if smiles else None
     if mol is None:
         return False
@@ -2166,27 +2166,27 @@ def _is_carbon_free_compound(smiles: str) -> bool:
     ('sulfuric acid', 'ammonia', 'tetrachlorosilane', 'hexafluoro-λ5-phosphanuide',
     'iron(III) trichloride', 'potassium hydrogen sulfate').
 
-     PREFERRED IUPAC NAMES (the Blue Book): "the label 'PIN' is added to
+    PREFERRED IUPAC NAMES (the Blue Book): "the label 'PIN' is added to
     the names of compounds whose parent hydride contains at least one of the
     following elements: B, Si, Ge, Sn, Pb, N, P, As, Sb, Bi, O, S, Se, Te, Po, F, Cl,
     Br, I, At, and that also contain at least one carbon atom in their structure";
-    :2058 "Rules for the selection of preferred IUPAC names (PINs) for compounds
-    containing Al, Ga, In, Tl, as well as for compounds containing B, Si,... At,
-    and that do not contain carbon... will be discussed in a further publication.
+    "Rules for the selection of preferred IUPAC names (PINs) for compounds
+    containing Al, Ga, In, Tl, as well as for compounds containing B, Si, ... At,
+    and that do not contain carbon ... will be discussed in a further publication.
     ... the label 'preselected name' is added to appropriate names."
-    PRESELECTED NAMES (:2062): preselected names are chosen "for noncarbon-
+    PRESELECTED NAMES: preselected names are chosen "for noncarbon-
     containing (inorganic) parents to be used as the basis for preferred IUPAC
     names for organic derivatives"; examples '(HO)3PO phosphoric acid (preselected
-    name)' (:2076), 'sulfuric acid (preselected name)' (:35449), 'tetrachlorosilane
-    (preselected name)' (:35758). The Blue Book labels no carbon-free structure
+    name)', 'sulfuric acid (preselected name)', 'tetrachlorosilane
+    (preselected name)'. The Blue Book labels no carbon-free structure
     '(PIN)': of its (PIN) names, the three whose extracted structure has no carbon
     are fragments of carbon-containing names ('... carbonazidimidoyl fluoride
-    (PIN)':31484, 'bis(methanaminium) sulfate (PIN)':43564, '...-pentaphenoxy-
-    λ5-phosphane (PIN)':46100). For the metal compounds also (:4667)
+    (PIN)', 'bis(methanaminium) sulfate (PIN)', '...-pentaphenoxy-
+    λ5-phosphane (PIN)'). For the metal compounds also
     "preferred IUPAC names have not yet been determined for inorganic components"
-    and (:4712). A carbon-containing salt keeps its PIN status ('sodium
-    hydrogen carbonate (PIN)',:31623; 'N,N-diethylethanaminium hydrogen sulfate
-    (PIN)',:43566). Errata (iupac.qmul.ac.uk/bibliog/BBerrors.html): "For phosphane (PIN) read
+    and. A carbon-containing salt keeps its PIN status ('sodium
+    hydrogen carbonate (PIN)'; 'N,N-diethylethanaminium hydrogen sulfate
+    (PIN)'). Errata (iupac.qmul.ac.uk/bibliog/BBerrors.html): "For phosphane (PIN) read
     phosphane (preselected name)". User decision 2026-11-02: ``Orthonym._tier_row_and_pin_form``
     labels every carbon-free name below the PIN; the default tier declines it. The name is unchanged."""
     if not smiles:
@@ -2304,18 +2304,18 @@ def _self_consistency_verdict(input_smiles: str, opsin_smiles: str,
     # Skeleton matches -- the charge form must match too. The skeleton block
     # excludes the charge (/q) and protonation (/p) layers, so a name that drops,
     # adds or moves a charge or a hydron shares it with the input:
-    # * the hydroperoxide anion [O-]O (-1) named 'dioxidane' (OO, 0);
-    # * 'trisodium 5-hydroxybenzene-1,3-disulfonate', whose parse is three Na+
-    # and a dianion (net +1), for the trianion salt (net 0) --,
+    #   * the hydroperoxide anion [O-]O (-1) named 'dioxidane' (OO, 0);
+    #   * 'trisodium 5-hydroxybenzene-1,3-disulfonate', whose parse is three Na+
+    # and a dianion (net +1), for the trianion salt (net 0) --
     # the Blue Book: "Neutral salts of acids are named by citing the name
-    # of the cation(s) followed by the name of the anion";
-    # * 'methyl phosphate', whose parse is the dianion, for the neutral ester
-    # COP(=O)(O)O. That ester is 'methyl dihydrogen phosphate',
+    #     of the cation(s) followed by the name of the anion";
+    #   * 'methyl phosphate', whose parse is the dianion, for the neutral ester
+    # COP(=O)(O)O. That ester is 'methyl dihydrogen phosphate' (
     # the Blue Book: "Partial acid esters of polybasic acids are named by
-    # citing alkyl groups... followed by the word 'hydrogen'... and the name
-    # of the appropriate anion"; example:35940), so a name without the
-    # 'hydrogen' denotes the anion, a different species. Neutral inputs used
-    # to be exempt from this check; they are not.
+    #     citing alkyl groups ... followed by the word 'hydrogen' ... and the name
+    # of the appropriate anion"; example), so a name without the
+    #     'hydrogen' denotes the anion, a different species. Neutral inputs used
+    #     to be exempt from this check; they are not.
     # So the net charges must be equal, and so must the protonation flag (the last
     # character of the full key, from the /p layer). A charge form that IS the same
     # species (an ionic salt drug.[H+].[Cl-] read back as drug.Cl, an amino-acid
@@ -2481,7 +2481,7 @@ def _ship_grammar_gap_carveout(name: str, slug: str) -> str:
     _record_gate_outcome(_pv.carveout_outcome(slug), name)
     if slug == "np_stereoparent":
         # Shipped by design (controller ruling 2026-09-25, data/natural_products
-        #.get_natural_product_name): a name of the exact-match list, OPSIN cannot parse it,
+        # .get_natural_product_name): a name of the exact-match list, OPSIN cannot parse it,
         # and (the Blue Book) "Preferred IUPAC names (PINs) are not identified for
         # the compounds in this Chapter": the label is the one of a retained name of a table,
         # systematic_verified (verified: identity), never pin_verified. The name is unchanged.
@@ -2491,7 +2491,7 @@ def _ship_grammar_gap_carveout(name: str, slug: str) -> str:
 
 def _record_unparseable_general_fallback(name: str, smiles: Optional[str]) -> None:
     """The best-effort tier withdraws ``name``, which OPSIN cannot read: record the suppression, keep a
-    lowercase r/s name as the starting point of the cis/trans offer,
+    lowercase r/s name as the starting point of the cis/trans offer (
     ``Orthonym._maybe_append_relative_stereo_offer``), hold one with a stereo layer for ``default_tier_offer``."""
     from .assembly.default_tier_offer import hold_withdrawn
     from .metrics.abstention import AbstentionCode, record_suppression
@@ -2512,13 +2512,13 @@ def _final_opsin_validity_gate(name: str, smiles: Optional[str],
     Suppress an OPSIN-unparseable production name to the EXISTING
     _descriptive_fallback STRING (never None / never a shipped invalid string).
     Runs AFTER stereo + grammar repair, as the last transform before the value
-    leaves name/name_with_confidence; inside the is_top_level_naming guard
+    leaves name()/name_with_confidence(); inside the is_top_level_naming guard
     so it never fires on decomposition fragments.
 
     ``besteffort_unverified`` (task-JAR-ABSENT, a review 0-wrong hole): the four
-    name/name_with_confidence call sites pass ``self._general_fallback_unverified``.
+    name()/name_with_confidence() call sites pass ``self._general_fallback_unverified``.
     When True AND the OPSIN jar is GENUINELY absent (a no-Java deployment), the
-     jar-absent fail-OPEN below is replaced by a fail-CLOSED suppression:
+    jar-absent fail-OPEN below is replaced by a fail-CLOSED suppression:
     at best-effort tier we cannot constitutionally verify ANY name without OPSIN
     (the Wave-0 reconstructor has no NameFacts extractor for an arbitrary emitted
     name yet -- ``verify_or_none(name, smiles, name_facts=None)`` is provably None
@@ -2565,7 +2565,7 @@ def _final_opsin_validity_gate(name: str, smiles: Optional[str],
         # The default/PIN tier (besteffort_unverified=False) keeps the historical
         # fail-OPEN so this cannot touch the 1652 gate's correct-by-
         # construction OPSIN-unparseable carve-out classes (inositol,
-        # np_stereoparent, thioperoxol, dianhydride, phane,...) -- a separate
+        # np_stereoparent, thioperoxol, dianhydride, phane, ...) -- a separate
         # no-Java-PIN policy question left as a scoped follow-up (see report).
         if besteffort_unverified:
             from .metrics.abstention import AbstentionCode, record_suppression
@@ -2674,7 +2674,7 @@ def _final_opsin_validity_gate(name: str, smiles: Optional[str],
     # (fail-closed, accuracy #1). Conflating the two here shipped the wrong name.
     #
     # 'unavailable' fails CLOSED too (TRIAGE g7 C01, 2026-09-27; it used to fail
-    # OPEN,). It is not evidence against the name, but it is no evidence FOR
+    # OPEN). It is not evidence against the name, but it is no evidence FOR
     # it either, and 0-wrong is absolute: every emission verified, else abstain.
     # Measured in a fresh process with both probes stubbed 'unavailable' (the state
     # an OPSIN timeout on a loaded host leaves): the quinoxaline-quinoline
@@ -2696,7 +2696,7 @@ def _final_opsin_validity_gate(name: str, smiles: Optional[str],
     # verify (the glyceride polyester reads 'acetic acid' / 'propanoic acid'
     # through this gate) still cannot build it while OPSIN is unreachable: that
     # dependence is the fragments', and they fail closed like any other name.
-    # The jar-ABSENT reduced mode (, above) is a separate, opt-in
+    # The jar-ABSENT reduced mode (above) is a separate, opt-in
     # configuration and keeps its own policy.
     if _validity_gate_status(name) == "unavailable":
         _gap_slug = _grammar_gap_carveout(name, smiles)
@@ -2728,7 +2728,7 @@ def _final_opsin_validity_gate(name: str, smiles: Optional[str],
     # precision leak that let 5/1435 OPSIN-unparseable names ship at best-effort.
     if general_fallback_tier:
         #: EXEMPT the construction-verified NP stereoparent carve-out
-        # (germacrane, corynoxan,... -- the retained parent
+        # (germacrane, corynoxan, ... -- the retained parent
         # hydrides). These are 0-wrong by EXACT canonical-SMILES table membership
         # (NAME_EXACT_NP_PARENTS) -- a stronger guarantee than OPSIN-RT -- and
         # OPSIN 2.9.0 simply lacks the generation grammar for them
@@ -2738,7 +2738,7 @@ def _final_opsin_validity_gate(name: str, smiles: Optional[str],
         # dropping the retained PIN to the abstention sentinel instead of keeping it.
         # They ship via the ``np_stereoparent`` carve-out below. This is NARROW ON
         # PURPOSE: the other OPSIN-unparseable carve-outs stay best-effort-suppressed
-        # (the eta-hapto names ship at no tier,:39735). The stereo-layer
+        # (the eta-hapto names ship at no tier). The stereo-layer
         # carve-out is withheld here too and offered after every other path
         # (``assembly/default_tier_offer.py``, which says why and how).
         # the list name of exactly this input, not any list name (a name alone proves no structure)
@@ -2757,33 +2757,33 @@ def _final_opsin_validity_gate(name: str, smiles: Optional[str],
     # here and on 'unavailable' above), in their historical order:
     # - DD2 / Phase D thioperoxol: OPSIN's generation grammar does not recognise the
     # chalcogen-peroxol suffix family ('-SO-thioperoxol', '-OS-thioperoxol',
-    # '-dithioperoxol'), so it REJECTS these correct PINs verbatim:
+    # '-dithioperoxol'), so it REJECTS these correct PINs (verbatim:
     # `CH3-S-OH -> methane-SO-thioperoxol (PIN)`). guard: only a WELL-FORMED
-    # thioperoxol name; the italic 'SO-'/'OS-' descriptor must be separator-led
-    # (a multiplied form glued onto the descriptor, 'ethane-1,2-bisSO-thioperoxol',
-    # is a real formatting defect and stays suppressed).
+    #   thioperoxol name; the italic 'SO-'/'OS-' descriptor must be separator-led
+    #   (a multiplied form glued onto the descriptor, 'ethane-1,2-bisSO-thioperoxol',
+    #   is a real formatting defect and stays suppressed).
     # - a phase inositol retained names, OPSIN-UNPARSEABLE (verified
-    # name_to_smiles -> None for every one), produced ONLY by the hard-gated
-    # InChIKey recogniser (rules.inositols.name_inositol).
-    # - a phase a/c) terpene/alkaloid stereoparents,
-    # OPSIN-UNPARSEABLE, produced ONLY by the exact-canonical-SMILES
-    # NATURAL_PRODUCT_DERIVATIVES lookup; recorded non-PIN:50943).
+    #   name_to_smiles -> None for every one), produced ONLY by the hard-gated
+    #   InChIKey recogniser (rules.inositols.name_inositol).
+    # - a phase (a/c) terpene/alkaloid stereoparents,
+    #   OPSIN-UNPARSEABLE, produced ONLY by the exact-canonical-SMILES
+    # NATURAL_PRODUCT_DERIVATIVES lookup; recorded non-PIN.
     # - W3-P06 di-/polyanhydride PINs: OPSIN's anhydride word-rule
-    # cannot parse the 'di-'-COLLAPSED acid words ("Unexpected number of words in
-    # anhydride"); emitted ONLY by the hard-gated rules.anhydrides._name_dianhydride.
+    #   cannot parse the 'di-'-COLLAPSED acid words ("Unexpected number of words in
+    #   anhydride"); emitted ONLY by the hard-gated rules.anhydrides._name_dianhydride.
     # - W8-P4 chalcogen di-/poly-anhydride PINs (see the regex).
-    # - method (1)) the functional-class polyol polyester PIN
-    # ('propane-1,2,3-triyl 1,3-diacetate 2-propanoate'): OPSIN cannot parse the multi-anion
-    # syntax; it ships through its acyloxy twin (validation.polyester_twin), below.
-    # - W8-P8 Task 8.12 /.3) phane PINs from the hard-gated
-    # rules.phane.build_phane_pin (formula-conservation-vetoed); OPSIN has no phane
-    # grammar at all.
+    # - (method (1)) the functional-class polyol polyester PIN
+    #   ('propane-1,2,3-triyl 1,3-diacetate 2-propanoate'): OPSIN cannot parse the multi-anion
+    #   syntax; it ships through its acyloxy twin (validation.polyester_twin), below.
+    # - W8-P8 Task 8.12 phane PINs from the hard-gated
+    #   rules.phane.build_phane_pin (formula-conservation-vetoed); OPSIN has no phane
+    #   grammar at all.
     _gap_slug = _grammar_gap_carveout(name, smiles)
     if _gap_slug is not None:
         return _ship_grammar_gap_carveout(name, _gap_slug)
     # An additive organometallic name with an eta, kappa or mu descriptor has no spelling OPSIN reads
-    # (dan2097/opsin#350) and no PIN INTRODUCTION, the Blue Book: no PINs "for organometallic
-    # compounds involving the transition elements... except for 'ocene' compounds"), so it ships nowhere
+    # (dan2097/opsin#350) and no PIN (INTRODUCTION, the Blue Book: no PINs "for organometallic
+    # compounds involving the transition elements ... except for 'ocene' compounds"), so it ships nowhere
     # unverified (user decision 2026-11-01); the '-ido' names ship through their 'chloro' twin below
     # (validation.halido_twin).
     # A PIN spelling OPSIN has no grammar for ships when its twin spelling reads to the input's full key.
@@ -2831,7 +2831,7 @@ def _final_opsin_validity_gate(name: str, smiles: Optional[str],
         # OpsinOracle._one_shot's retry ladder keeps a slow OPSIN from costing the
         # names this carve-out exists to rescue (the verbatim BB PIN
         # `(1s,4s)-cyclohexane-1,4-diol`). A jar that is genuinely missing is the
-        # _validity_gate_jar_present reduced mode above, not this branch.
+        # _validity_gate_jar_present() reduced mode above, not this branch.
         if _stripped_status == "unavailable":
             if stats is not None:
                 stats["gate_stereo_unavailable"] = (
@@ -2902,12 +2902,12 @@ def _final_opsin_validity_gate(name: str, smiles: Optional[str],
             if stats is not None:
                 stats["gate_stereo_unverifiable"] = (
                     stats.get("gate_stereo_unverifiable", 0) + 1)
-    # NOTE (, resolved): radical names now ship normally. The validity gate's
+    # NOTE (resolved): radical names now ship normally. The validity gate's
     # primary probe runs the OpsinOracle WITH `-r` (retained_substitution.py), so
     # a well-formed radical name parses -> constitutional compare -> ships.
     # The non-terminal-locant fix landed long ago (single sites:
     # C[CH]C -> `propan-2-yl` via emit_parent_hydride_cumulative_suffix); multi-site
-    # free valences: ethane-1,2-diyl / propane-1,2,3-triyl /
+    # free valences (ethane-1,2-diyl / propane-1,2,3-triyl /
     # ethan-1-yl-2-ylidene) landed in w2f p5. The suppression below is NOT
     # radical-specific: it is the general fail-closed backstop for names OPSIN
     # rejects EVEN WITH `-r` (constitutional defects) — no validity-gate edit is
@@ -2963,7 +2963,7 @@ def _full_inchikey_offer_match_impl(input_smiles: str, opsin_smiles: str,
     the L3 CHARACTERIZATION found the discard-gap primaries are constitution-
     CORRECT (they pass that tolerant compare -- including its deliberate
     ``na == 0`` licence, "a stereo-UNSPECIFIED input named by a stereo-
-    implying retained name... tolerated here") but full-InChIKey-FAIL (33/34
+    implying retained name ... tolerated here") but full-InChIKey-FAIL (33/34
     differ in the SECOND block: a fabricated/omitted/conflicting stereo
     assignment the constitutional gate lets through by design). An offer
     competing against a systematic floor needs the STRICTER bar, not the
@@ -2971,7 +2971,7 @@ def _full_inchikey_offer_match_impl(input_smiles: str, opsin_smiles: str,
 
     Fail-OPEN (``True``) on any parse/hash failure -- an inconclusive compare
     must never reject an offer. A compare that RAISES is inconclusive and raises
-    :class:`_InconclusiveCompare`;:func:`_full_inchikey_offer_match` gives the
+    :class:`_InconclusiveCompare`; :func:`_full_inchikey_offer_match` gives the
     fail-open ``True`` for it without memoising it.
     """
     try:
@@ -2998,7 +2998,7 @@ def _offer_rt_ok(name: str, input_smiles: Optional[str]) -> bool:
     candidate ``name`` offered as a whole-molecule winner (the ``rt_ok``
     ``offer_pool.select_rt_passing`` is injected with, built at `_finish`).
 
-     a phase L3-1 CHANGE: this now requires a FULL-InChIKey match
+    a phase L3-1 CHANGE: this now requires a FULL-InChIKey match
     (`_full_inchikey_offer_match`), not merely the constitution-only
     verdict the L4-core version reused outright. The L3 CHARACTERIZATION
     measured that the constitution-only bar lets a stereo-wrong (or stereo-
@@ -3021,7 +3021,7 @@ def _offer_rt_ok(name: str, input_smiles: Optional[str]) -> bool:
     compare all return True. This predicate must never be the reason
     `select_rt_passing` empties the whole offer pool.
 
-     no-abstain Phase A fix-a performance pass (Findings 1+2, a review adversarial
+    no-abstain Phase A fix-a performance pass (Findings 1+2, a review adversarial
     review): `skip_reanchor` bundles FOUR distinct outcomes as though they all
     meant "no check is possible or worth attempting" -- but `unavailable` /
     `not_run` mean only "no gate call was recorded for THIS EXACT STRING
@@ -3050,7 +3050,7 @@ def _offer_rt_ok(name: str, input_smiles: Optional[str]) -> bool:
     if skip_reanchor:
         # Findings 1+2 fix: split the FOUR bundled outcomes by reading the
         # `_detail` string `_self01_lookup` already returns (it is always
-        # formatted `f"{resolved}:..."`) rather than re-deriving the outcome
+        # formatted `f"{resolved}: ..."`) rather than re-deriving the outcome
         # from provenance directly -- so a test (or caller) that mocks
         # `_self01_lookup` as a black box still drives this branch correctly,
         # and no second, redundant contextvar read is needed.
@@ -3223,7 +3223,7 @@ def _default_tier_emits(row: dict, pin_form: bool, smiles: Optional[str],
     * a pin_verified name ("the strict PIN path built the name and verified it");
     * a strict-path name in PIN form (``pin_form``) of the formats OPSIN has no grammar
       for, shipped on their construction (gate outcome ``carveout:<class>``; "At the default tier, ten further name
-      formats absent from OPSIN's grammar... are emitted without parse-back
+      formats absent from OPSIN's grammar ... are emitted without parse-back
       validation because their construction rules are exact");
     * a strict-path PIN whose stereodescriptors OPSIN cannot read, verified by the
       constitution and the descriptor check (``self_consistency_constitution_only``
@@ -3268,7 +3268,7 @@ def _default_tier_emits(row: dict, pin_form: bool, smiles: Optional[str],
 def _default_tier_declined_row(smiles: str, spelling_failures=()):
     """(label, row) of a default-tier decline (NO_VERIFIED_PIN): the label the plain
     call returns and the ``name_tiered`` row. ``spelling_failures`` (the declined
-    name's, see:meth:`Orthonym._tier_row_and_pin_form`) is the reason when a spelling
+    name's, see :meth:`Orthonym._tier_row_and_pin_form`) is the reason when a spelling
     rule declined it.
 
     The label is the NO_VERIFIED_PIN catalog text, 'unknown organic compound', never the
@@ -3525,20 +3525,20 @@ class MolecularFeatures:
 
     # Amide-specific information
     amide_type: Optional[str] = None  # "primary", "secondary", or "tertiary"
-    n_substituents: List[Dict] = field(default_factory=list)  # N-substituents from get_n_substituents
+    n_substituents: List[Dict] = field(default_factory=list)  # N-substituents from get_n_substituents()
 
-    # Ring-as-substituent information (when chain is parent per IUPAC
+    # Ring-as-substituent information (when chain is parent per IUPAC)
     ring_substituents_as_groups: List[tuple] = field(default_factory=list)  # Rings that become substituents
     chain_is_parent: bool = False  # True when parent selection chose chain over ring
 
     # Ion/radical species information
     species_type: str = 'neutral'  # 'neutral', 'ion', 'zwitterion', 'salt', 'radical'
-    ion_sites: Dict[str, List[Dict]] = field(default_factory=dict)  # From get_ion_sites
-    radical_sites: List[Dict] = field(default_factory=list)  # From get_radical_sites
+    ion_sites: Dict[str, List[Dict]] = field(default_factory=dict)  # From get_ion_sites()
+    radical_sites: List[Dict] = field(default_factory=list)  # From get_radical_sites()
     total_charge: int = 0  # Net formal charge of the molecule
 
     # a phase / V18 Appendix A.5: parent-selection result for downstream
-    # coverage_scoring readers. Populated by _classify when select_parent
+    # coverage_scoring readers. Populated by _classify when select_parent()
     # runs for a cyclic+chain molecule (chain_len >= 2).
     # FACTOR_WEIGHTS['parent_correctness'] is 0.0.
     # Source: V18_MILESTONE_PLAN Appendix A.5.
@@ -3546,17 +3546,17 @@ class MolecularFeatures:
 
 
 def compute_features(mol, smiles: Optional[str] = None) -> MolecularFeatures:
-    """a phase: thin module-level wrapper around Orthonym._perceive.
+    """a phase: thin module-level wrapper around Orthonym()._perceive.
 
     Provides a public-API perception entry for tests and downstream
-    callers. Mirrors what name_compound does internally before naming.
+    callers. Mirrors what name_compound() does internally before naming.
 
     Args:
         mol: RDKit Mol object.
         smiles: Optional input SMILES; if None, derived via Chem.MolToSmiles(mol).
 
     Returns:
-        MolecularFeatures populated by Orthonym._perceive.
+        MolecularFeatures populated by Orthonym()._perceive.
 
     Source: a phase Plan 02 fix (public-API perception entry).
     """
@@ -3584,9 +3584,9 @@ def _collect_ring_substituent_positions(features, ring_atoms):
 
 
 def _demote_offring_principal_group_matches(features, ring_atoms) -> None:
-    """ (BB 25207): the principal group appears in BOTH the ring and
+    """(the Blue Book): the principal group appears in BOTH the ring and
     a chain; the portion with the GREATER number of the group is the parent
-    (tie -> ring,. When the ring wins, an off-ring principal-group
+    (tie -> ring). When the ring wins, an off-ring principal-group
     match must NOT be expressed as a second ring suffix — it stays on its
     demoted chain and is named as a substituent prefix (e.g. the pendant
     butan-2-one on a cyclopentane-1,2-dione -> '4-(2-oxobutyl)').
@@ -3597,10 +3597,10 @@ def _demote_offring_principal_group_matches(features, ring_atoms) -> None:
       * the principal group is a NON-terminal, skeletal-carbon carbonyl-type
         group (ketone family) whose exocyclic form can be expressed as an
         oxo-substituent prefix — terminal/appended groups (-carbaldehyde,
-        -carboxylic acid,...) legitimately anchor exocyclically and are
+        -carboxylic acid, ...) legitimately anchor exocyclically and are
         untouched (they route through the ring_anchored_pg_atoms path);
       * the ring's on-ring match count is STRICTLY GREATER than the off-ring
-        count (ring wins outright) OR they TIE ring default) — but
+        count (ring wins outright) OR they TIE (ring default) — but
         only demote when there is at least one on-ring match to keep as the
         ring suffix (else the ring cannot express the group and we must not
         strip it; fail closed by leaving matches unchanged).
@@ -3643,7 +3643,7 @@ def _demote_offring_principal_group_matches(features, ring_atoms) -> None:
                 is_on_ring = True
                 break
         (on_ring if is_on_ring else off_ring).append(match)
-    #: ring is parent only when it has the GREATER count, or ties
+    # ring is parent only when it has the GREATER count, or ties
     # (ring default). Require >=1 on-ring match to keep as the suffix and
     # >=1 off-ring match to demote; otherwise nothing to do / fail closed.
     if not on_ring or not off_ring:
@@ -3676,7 +3676,7 @@ def _build_ring_info_for_parent_selection(features):
     Returns None for acyclic molecules.
 
     Source: https://iupac.qmul.ac.uk/BlueBook/P4.html
-    Source: a phase internal notes,,,; Plan 02 W-1, W-2,.
+    Source: a phase internal notes; Plan 02 W-1, W-2,.
     """
     if not features.is_cyclic:
         return None
@@ -3743,7 +3743,7 @@ def _build_ring_info_for_parent_selection(features):
         # Branch 3: benzene-only (single 6-aromatic-C ring).
         # fix: use the canonical get_benzene_substituents helper
         # (returns Dict[int, List[Dict]] with real substituent entries),
-        # NOT a {idx: } placeholder — the latter would yield arbitrary
+        # NOT a {idx: []} placeholder — the latter would yield arbitrary
         # orientation because orient_benzene checks ``if atom_idx in
         # substituents:`` and every dict key matches an empty-list value.
         if (len(ring_atoms) == 6
@@ -3751,7 +3751,7 @@ def _build_ring_info_for_parent_selection(features):
                         for a in ring_mol_atoms)):
             try:
                 substituents = get_benzene_substituents(mol, ring_atoms)
-                # E1/DD4 (c)): anchor the principal characteristic group
+                # E1/DD4: anchor the principal characteristic group
                 # to the lowest locant before detachable substituents.
                 # Phase C Task 9: this was derived from the is_suffix marker
                 # alone, which made it EMPTY for phenols (a ring -OH is spelled as
@@ -3760,10 +3760,10 @@ def _build_ring_info_for_parent_selection(features):
                 # the same shared authority as the composer, so the two agree.
                 #
                 # ⚠ Phase C Task 9b: reading ``features.principal_group`` alone
-                # made the whole anchor a NO-OP here. ``compute_features`` runs
+                # made the whole anchor a NO-OP here. ``compute_features()`` runs
                 # ``_perceive`` only, so that attribute is None for all four external
                 # callers (rules/ring_chalcogen_oxide.py:277,
-                # rules/multiplicative.py:1795 and:2454, rules/ions.py:2240) --
+                # rules/multiplicative.py:1795 and, rules/ions.py:2240) --
                 # i.e. every caller but namer.py:3900. Fall back to the shared
                 # molecule-level authority so the hint is computed, not skipped.
                 _pg = getattr(features, 'principal_group', None)
@@ -3976,8 +3976,8 @@ from .perception.charge_shift import (
 from .perception.molcache import atoms_of, bonds_of, inchikey_of
 from .perception.smarts_cache import compiled as _compiled_smarts
 
-#: The SMILES string given to the outermost ``name`` of this thread (set and cleared
-#: by ``_budget_scope`` at depth 1), None outside any ``name``.
+#: The SMILES string given to the outermost ``name()`` of this thread (set and cleared
+#: by ``_budget_scope`` at depth 1), None outside any ``name()``.
 _CALLER_INPUT = threading.local()
 
 
@@ -4009,8 +4009,8 @@ _FORMS_MAX_WORK = 160
 def _rdkit_charge_candidates(mol) -> List[Optional[Chem.Mol]]:
     """Every resonance drawing of ``mol`` RDKit enumerates, in its order (``None`` where it gives none):
     ``UNCONSTRAINED_CATIONS`` structures, at most ``_FORMS_MAX_STRUCTURES`` (a full list: ``perception.charge_shift.
-    forms_past_the_cap``). The one place:func:`_charge_forms` asks RDKit, only for a pi system:func:`charge_drawings`
-    finds small;:func:`_accepted_charge_forms` decides which of the drawings are forms of the species."""
+    forms_past_the_cap``). The one place :func:`_charge_forms` asks RDKit, only for a pi system :func:`charge_drawings`
+    finds small; :func:`_accepted_charge_forms` decides which of the drawings are forms of the species."""
     from rdkit.Chem import rdchem
 
     from .perception.charge_shift import forms_past_the_cap
@@ -4021,7 +4021,7 @@ def _rdkit_charge_candidates(mol) -> List[Optional[Chem.Mol]]:
 
 @_functools.lru_cache(maxsize=512)
 def _charge_forms(smiles: str) -> Optional[Tuple[Tuple[str, Optional[Tuple[int, ...]]], ...]]:
-    """The charge-only resonance forms of ``smiles``, as ((string, atom order),...) in the
+    """The charge-only resonance forms of ``smiles``, as ((string, atom order), ...) in the
     order of their canonical SMILES (the first is the canonical form), or None when there
     are fewer than two or the input is out of bounds.
 
@@ -4059,7 +4059,7 @@ def _charge_forms(smiles: str) -> Optional[Tuple[Tuple[str, Optional[Tuple[int, 
     from a matching of its pi bonds (:func:`charge_drawings`), and where that cannot decide the
     input is named as drawn. None for an input with a lone-pair stereocentre, whose standard reading
     depends on where it is written (:func:`_lone_pair_standard_spelling`), and for a CXSMILES string
-    (its stereo groups are read first,:func:`_enhanced_stereo_cleared_spelling`)."""
+    (its stereo groups are read first, :func:`_enhanced_stereo_cleared_spelling`)."""
     if not smiles or '|' in smiles or '+' not in smiles:
         return None
     try:
@@ -4090,7 +4090,7 @@ def _form_choice_scope(fn):
     """Name the charge forms of the caller's input (:func:`_charge_forms`) and keep the best.
 
     Outside ``_book_retry_scope`` (each form gets its own book-spelling retry), for the
-    caller's own ``name`` call only (a nested call and a form's own run call ``fn``
+    caller's own ``name()`` call only (a nested call and a form's own run call ``fn``
     directly). An input with a single form is named as it always was."""
     @_functools.wraps(fn)
     def _wrapper(self, *args, **kwargs):
@@ -4130,16 +4130,16 @@ _metal_offer_scope = _make_metal_offer_scope((_FORM_RUN_OWNED, _PIN_PROMOTION_WR
 
 
 def _book_retry_scope(fn):
-    """Roadmap N5 safety net around the public ``name``, outside ``_budget_scope``.
+    """Roadmap N5 safety net around the public ``name()``, outside ``_budget_scope``.
 
     The writers spell the book's forms (``assembly.book_prefixes``: 'phenyl', 'methoxy',
     'carbamoyl', fusion names, no redundant locants). When a book spelling was used and
     the caller's molecule is left without a name, ``Orthonym._name_with_book_retry``
-    names it again with ``mechanical_forms`` (the spellings before roadmap N5). Each
-    run is an outermost ``name`` call of its own: its body runs at ``name_scope_depth
+    names it again with ``mechanical_forms()`` (the spellings before roadmap N5). Each
+    run is an outermost ``name()`` call of its own: its body runs at ``name_scope_depth()
     == 1`` (the PIN tier's promotion re-run requires it) with hang budgets of its own,
     and the function that runs is ``name`` itself (a test that finds the outermost frame
-    by its name still finds it). A nested ``name`` call (a fragment, the strict twin, a
+    by its name still finds it). A nested ``name()`` call (a fragment, the strict twin, a
     promotion re-run) and a call inside a retry run ``fn`` directly."""
     @_functools.wraps(fn)
     def _wrapper(self, *args, **kwargs):
@@ -4151,7 +4151,7 @@ def _book_retry_scope(fn):
 
 
 def _input_scope(fn):
-    """Open the input scope of the caller's own ``name`` call (:func:`_lone_pair_input_enter`)
+    """Open the input scope of the caller's own ``name()`` call (:func:`_lone_pair_input_enter`)
     before any other scope of it sees the string, so the scopes outside ``_budget_scope`` (the
     default tier's offer, the metal offer, the charge forms, the book-spelling retry) work on the
     string that is named, spelled one way for one molecule, as ``name_tiered``,
@@ -4182,18 +4182,18 @@ def _input_scope(fn):
 
 
 def _budget_scope(fn):
-    """ giant-molecule hang fix: bracket a top-level ``name`` with the
+    """ giant-molecule hang fix: bracket a top-level ``name()`` with the
     per-top-level fragment work budget.
 
-    ``enter_name_scope``/``exit_name_scope`` maintain a raw ``name`` call-stack
+    ``enter_name_scope``/``exit_name_scope`` maintain a raw ``name()`` call-stack
     counter on the fragment thread-local; the TRUE outermost call arms the budget
     and every nested re-entry (the recursion through ``name_compound`` and the
-    isolated producer) shares it. Crucially, ``isolated_naming_session`` resets
+    isolated producer) shares it. Crucially``isolated_naming_session`` resets
     the session state but NOT this counter, so the budget survives the nested
     recovery entries a giant molecule triggers -- guaranteeing termination.
 
     A decorator (not inline enter/exit) so the budget is released on EVERY exit
-    path -- ``name`` has several early ``return`` sites that each call
+    path -- ``name()`` has several early ``return`` sites that each call
     ``end_naming_session`` -- with no leak that could contaminate the next
     molecule.
     """
@@ -4225,7 +4225,7 @@ def _budget_scope(fn):
                 _request_token = best_effort_request_ctx.set(
                     bool(getattr(self, '_general_fallback_unverified', False)))
                 # Lone-pair stereocentres: the string the caller gave, which the exit
-                # check reads as written (_exit_lone_pair_check); nested name calls
+                # check reads as written (_exit_lone_pair_check); nested name() calls
                 # name strings RDKit wrote. A lone-pair centre RDKit reads unlike the
                 # standard reading is named as the standard spelling of the caller's
                 # string (_lone_pair_standard_spelling), and the exit check still
@@ -4265,7 +4265,7 @@ def _budget_scope(fn):
             # a BaseException, so it unwound PAST every broad ``except Exception``
             # on the recursive path to here. Convert it to the SAME clean abstain
             # the engine emits for any unnameable input -- ONLY at the true
-            # outermost name (depth == 1); a nested scope re-raises so the
+            # outermost name() (depth == 1); a nested scope re-raises so the
             # signal keeps unwinding. inv 9: this is a clean abstain (the
             # descriptive/coordination fallback), never a partial or wrong name.
             if depth != 1:
@@ -4305,7 +4305,7 @@ def _budget_scope(fn):
                                   detail='perf_op_budget')
             except Exception:
                 pass
-            # Route the abstain through name's single audited exit (_finish),
+            # Route the abstain through name()'s single audited exit (_finish),
             # but SUPPRESS the floor-offer: the budget fired precisely because
             # this molecule's naming EXPLODES, so re-running the full producer
             # here (a) is now unbudgeted and could re-hang, and (b) for these
@@ -4334,12 +4334,12 @@ def _budget_scope(fn):
 
 
 class _FailureRescues:
-    """The optional rescues the outermost ``name`` runs once its main path has
+    """The optional rescues the outermost ``name()`` runs once its main path has
     produced a failure it is about to ship: the late general-engine recovery, the
     demote-senior-group rescue, the decomposition retry, the alternate-parent
     rescue, the natural-product downgrade and the clean general fall-through.
 
-    They charge the per-molecule hang budgets the outermost ``name`` armed for
+    They charge the per-molecule hang budgets the outermost ``name()`` armed for
     the whole molecule (``fragment_naming._PERF_BUDGET`` / ``_ANALYSIS_CALL_BUDGET``,
     memo hits replaying their recorded charge). A rescue that exhausted one used to
     raise ``PerfBudgetExceeded`` all the way to the ``_budget_scope`` boundary,
@@ -4355,11 +4355,11 @@ class _FailureRescues:
     molecule abstained where the floor names it round-trip exact.
 
     ``run`` calls one rescue; when the rescue exhausts a budget it declines
-    (``fallback``) and every later rescue is skipped. ``name`` then offers the
+    (``fallback``) and every later rescue is skipped. ``name()`` then offers the
     bounded rescue the boundary would have offered, re-arms a fresh budget and
     leaves through its main exit as for any other failure (floor offer included).
-    Only the frame that owns the budgets (``name_scope_depth == 1``) does this;
-    a nested ``name`` re-raises, so the signal still unwinds to that frame. A
+    Only the frame that owns the budgets (``name_scope_depth() == 1``) does this;
+    a nested ``name()`` re-raises, so the signal still unwinds to that frame. A
     trip in the main path (the hang class, e.g. the Ni-corrin of
     ``tests/unit/rules/test_m25_workbudget.py``) reaches the boundary exactly as
     before. Work stays bounded: one budget for the main path and its rescues, one
@@ -4392,8 +4392,8 @@ class _FailureRescues:
 
 #: cross-instance recursion guard for the parent-offer retry. The
 # retry spawns FRESH inner instances whose own best-effort ship-failure hooks
-# (`_try_demote_senior_group_rescue`, decomposition,...) can be top-level
-# (`is_top_level_naming` keys off the fragment `visited` set, not session
+# (`_try_demote_senior_group_rescue`, decomposition, ...) can be top-level
+# (`is_top_level_naming()` keys off the fragment `visited` set, not session
 # depth), so without this a demote-spawned inner could re-enter the parent
 # offer. One flag per thread; set for the whole duration of an outer offer.
 _ALT_PARENT_RESCUE = threading.local()
@@ -4408,7 +4408,7 @@ class Orthonym:
     """The naming engine, with every option.
 
     Build one instance and name as many molecules with it as you like; the
-    options apply to every call.:func:`name_compound` builds a fresh instance for
+    options apply to every call. :func:`name_compound` builds a fresh instance for
     each call.
 
     Creating an instance checks that the OPSIN and centres jars are present and
@@ -4417,17 +4417,17 @@ class Orthonym:
 
     Parameters
     ----------
-    style: {"pin", "general", "cas"}, default "pin"
-        Naming style, as for:func:`name_compound`.
-    enable_triviality_controller, enable_group_splitting, trivial_fallback: bool
-        As for:func:`name_compound`. All default to False.
-    general_fallback, general_fallback_unverified, allow_aromatic_general, full_coverage: bool
+    style : {"pin", "general", "cas"}, default "pin"
+        Naming style, as for :func:`name_compound`.
+    enable_triviality_controller, enable_group_splitting, trivial_fallback : bool
+        As for :func:`name_compound`. All default to False.
+    general_fallback, general_fallback_unverified, allow_aromatic_general, full_coverage : bool
         The switches behind the command line's ``--emit-tier``. All default to
         False, which is the default tier. ``valid`` sets ``general_fallback``;
         ``complete`` adds ``allow_aromatic_general``; ``best-effort`` adds
         ``general_fallback_unverified``; ``full-coverage`` adds ``full_coverage``.
-    binding_proof: {"off", "audit", "enforce"}, default "off"
-        As for:func:`name_compound`.
+    binding_proof : {"off", "audit", "enforce"}, default "off"
+        As for :func:`name_compound`.
 
     Notes
     -----
@@ -4437,7 +4437,7 @@ class Orthonym:
     Examples
     --------
     >>> from orthonym import Orthonym
-    >>> namer = Orthonym
+    >>> namer = Orthonym()
     >>> namer.name("CCO")
     'ethanol'
     >>> namer.name("CC(=O)O")
@@ -4510,12 +4510,12 @@ class Orthonym:
         # D2 dispatch is never reached and EVERY tier's output is
         # byte-identical (the SP5.4 isolation property). Published as
         # ``full_coverage_ctx`` for the recursive re-entry, torn down in the
-        # ``name`` finally with its three siblings.
+        # ``name()`` finally with its three siblings.
         self._full_coverage: bool = full_coverage
         # (169.5): per-instance bypass for the OPSIN validity gate, used
         # by neutralize-recurse / fragment intermediate naming (those produce an
         # INTERMEDIATE name that is transformed downstream, not a final output,
-        # so they must not be gated). Final top-level name calls leave this
+        # so they must not be gated). Final top-level name() calls leave this
         # False -> the gate applies.
         self._disable_opsin_validity_gate: bool = _disable_opsin_validity_gate
         # a phase (verification as a filter over the dispatch cascade).
@@ -4523,7 +4523,7 @@ class Orthonym:
         # GATE-REJECTED for the molecule currently being named; the cascade skips
         # them so the next entry gets its turn. `_last_dispatch_class` is the
         # class that produced the name now under gate. Both are per-molecule
-        # scratch: name clears them on entry and in a finally, so nothing
+        # scratch: name() clears them on entry and in a finally, so nothing
         # leaks between molecules (that would make naming order-dependent).
         # B2: an OPTIONAL seed of dispatch classes to exclude for EVERY
         # molecule named by this instance (default empty -> byte-identical). Used
@@ -4541,21 +4541,21 @@ class Orthonym:
         # a phase T3: scoped principal-group override (FG name). Set ONLY by the
         # charged chokepoint's S/P-oxoacid-anion re-entry (_reenter_forced) so the
         # anionic group is forced as the principal characteristic group per /.
-        # None for every normal name call -> byte-identical production behaviour.
+        # None for every normal name() call -> byte-identical production behaviour.
         self._principal_group_override: Optional[str] = _principal_group_override
         # (offer-not-return, a project rule): force the k-th-ranked
-        # parent instead of ``ranked[0]``. 0 for every normal name call ->
+        # parent instead of ``ranked[0]``. 0 for every normal name() call ->
         # byte-identical. Set >0 ONLY by ``_try_alternate_parent_rescue`` on a
         # FRESH inner instance, after ``ranked[0]`` has already abstained, and
         # every candidate it yields is RT-gated before adoption (0-wrong).
         self._forced_parent_rank: int = _forced_parent_rank
         # Size of the top-level parent pool from the most recent top-level
         # classification (written by _classify). Lets the offer-retry bound its
-        # loop at the real pool length. Reset per top-level name below.
+        # loop at the real pool length. Reset per top-level name() below.
         self._top_parent_pool_size: int = 1
         # a phase +: per-instance counter dict, NEVER
         # module-global. Pre-seed all seven buckets so callers see a
-        # complete histogram even before any name invocation.
+        # complete histogram even before any name() invocation.
         from .validation.opsin_grammar import OpsinGrammar
         self._grammar_stats: Dict[str, int] = {
             k: 0 for k in OpsinGrammar.STAT_KEYS
@@ -4565,12 +4565,12 @@ class Orthonym:
         else:
             # Share the dict by reference per: the grammar
             # instance increments the same dict the Orthonym instance
-            # exposes via `get_validation_stats`.
+            # exposes via `get_validation_stats()`.
             self._grammar = OpsinGrammar(stats=self._grammar_stats)
 
         # a phase NEW: instantiate CFR router (default-ON; no opt-out
         # flag per internal notes + +). Per the audit
-        # fresh-instance invariant: each Orthonym carries its OWN router
+        # fresh-instance invariant: each Orthonym() carries its OWN router
         # with empty dispatch_stats; recursive `Orthonym(...)` calls produce
         # fresh routers, and the byte-identical contract is on NAME OUTPUT
         # only, NOT on per-call dispatch_stats.
@@ -4579,9 +4579,9 @@ class Orthonym:
 
         # a phase option (b) NEW: skip-decomposition flag threading.
         # `_name_impl(_skip_decomposition=True)` (called by
-        # `name_pipeline_only`) sets this on entry; the
+        # `name_pipeline_only()`) sets this on entry; the
         # DECOMPOSITION_PRE_GENERAL predicate factory reads from kwargs
-        # passed by `dispatch`.
+        # passed by `dispatch()`.
         self._skip_decomposition: bool = False
 
         # a phase: triviality-controller opt-in (default OFF = Stage A SACRED
@@ -4611,7 +4611,7 @@ class Orthonym:
 
         # a phase: group-splitting flag (default OFF -> byte-identical Stage A).
         # Env override ORTHONYM_ENABLE_GROUP_SPLITTING. The OpsinOracle is instantiated
-        # only when the flag is ON so the FAIL-CLOSED per-split RT gate  can run;
+        # only when the flag is ON so the FAIL-CLOSED per-split RT gate can run;
         # default OFF keeps it None (zero cost, byte-identical Stage A).
         self._enable_group_splitting: bool = enable_group_splitting or _DEFAULT_GS
         self._split_oracle = None
@@ -4660,7 +4660,7 @@ class Orthonym:
 
         Within the general compound class, a second step picks one of several
         handlers (acids, esters, amines and so on). These counters are shared by
-        every instance in the process;:meth:`reset_dispatch_stats` clears them.
+        every instance in the process; :meth:`reset_dispatch_stats` clears them.
 
         Returns
         -------
@@ -4675,15 +4675,15 @@ class Orthonym:
 
         Parameters
         ----------
-        smiles: str or rdkit.Chem.Mol
+        smiles : str or rdkit.Chem.Mol
             The structure, as a SMILES string or an RDKit ``Chem.Mol``. A Mol is
             named through RDKit's SMILES of it, after a check that this SMILES
-            holds the same molecule and stereo (see:ref:`python-input`).
+            holds the same molecule and stereo (see :ref:`python-input`).
 
         Returns
         -------
         NamingResult
-            ``name`` is what:meth:`name` returns with ``on_failure="label"``; ``tree`` is the
+            ``name`` is what :meth:`name` returns with ``on_failure="label"``; ``tree`` is the
             :class:`NameTreeNode` of its parts (a single coarse node when the part of
             the engine that built the name records no finer structure);
             ``atom_to_locant_hint`` maps atom indices to locants where one was
@@ -4701,7 +4701,7 @@ class Orthonym:
         Examples
         --------
         >>> from orthonym import Orthonym
-        >>> Orthonym.name_with_tree("OC1CCCCC1").name
+        >>> Orthonym().name_with_tree("OC1CCCCC1").name
         'cyclohexanol'
         """
         if not isinstance(smiles, str) and _input_mol.handles(smiles):
@@ -4714,7 +4714,7 @@ class Orthonym:
         spelled, _lp_opened = _lone_pair_input_enter(smiles)
         try:
             result = self._name_with_tree_impl(spelled)
-            # (a charge form other than the string named,:meth:`_name_with_form_choice`,
+            # (a charge form other than the string named, :meth:`_name_with_form_choice`,
             # leaves its own rewrite in the scope)
             if ((spelled != smiles or getattr(_LP_INPUT, 'rewrite', None) is not None)
                     and result.atom_to_locant_hint):
@@ -4725,7 +4725,7 @@ class Orthonym:
             _lone_pair_input_exit(_lp_opened)
 
     def _name_with_tree_impl(self, smiles: str):
-        """The body of:meth:`name_with_tree`, for the string it names."""
+        """The body of :meth:`name_with_tree`, for the string it names."""
         # Lazy import to avoid composer.py -> name_tree -> namer.py cycle
         # at module-load time.
         from .assembly.name_tree import NamingResult
@@ -4740,12 +4740,12 @@ class Orthonym:
             try:
                 name = self.name(smiles, on_failure="label")
             except ValueError:
-                raise  # invalid SMILES — propagate (matches name contract)
+                raise  # invalid SMILES — propagate (matches name() contract)
             except (TypeError, KeyError, IndexError, AttributeError) as _e:
                 # robustness: name_with_tree must be as resilient as the
-                # module-level name_compound. The inner handlers' "pool.best.name
+                # module-level name_compound. The inner handlers' "pool.best().name
                 # raises on None" fall-through contract surfaces here because
-                # self.name lacks name_compound's broad except. Recover with the
+                # self.name() lacks name_compound's broad except. Recover with the
                 # same descriptive fallback so name_with_tree never crashes and its
                 # name matches the canary's name_compound output.
                 logger.debug(
@@ -4761,15 +4761,15 @@ class Orthonym:
             _name_with_tree_capture.reset(token)
         if name:
             # a phase + boundary guarantee. Two failure modes:
-            # (a) tree is None — salts/ions/radicals/retained names are produced
-            # by paths BELOW dispatch_inner that never write the capture slot.
-            # (b) STALE tree — the inner handler wrote the slot, but downstream
-            # _name_impl processing (decomposition engine, coverage gate,
-            # stereo backstop) OVERRODE the final name afterward, so the
-            # captured tree no longer round-trips to it.
-            # In BOTH cases synthesize the sanctioned coarse node (, counted)
+            #  (a) tree is None — salts/ions/radicals/retained names are produced
+            #      by paths BELOW dispatch_inner that never write the capture slot.
+            #  (b) STALE tree — the inner handler wrote the slot, but downstream
+            #      _name_impl processing (decomposition engine, coverage gate,
+            #      stereo backstop) OVERRODE the final name afterward, so the
+            #      captured tree no longer round-trips to it.
+            # In BOTH cases synthesize the sanctioned coarse node (counted)
             # so name_tree_to_string(tree) == name holds for EVERY SMILES
-            # and --dump-tree works universally . The str fragment_legacy
+            # and --dump-tree works universally. The str fragment_legacy
             # round-trips verbatim. class_id="coarse_fallback" distinguishes this
             # boundary node from real handler trees in the coarse-bucket report.
             from .assembly.name_tree import NameTreeNode
@@ -4825,7 +4825,7 @@ class Orthonym:
         """ a phase: a GATE REJECTION re-enters the dispatch cascade.
 
         The cascade in ``_name_impl`` already falls through when a handler
-        returns ``None``, but the gates run out here in ``name`` -- AFTER the
+        returns ``None``, but the gates run out here in ``name()`` -- AFTER the
         cascade has exited -- so a handler that produced a name the gate then
         rejected aborted the whole molecule with no retry. That is the defect
         this phase exists to close: "keep the first that clears both gates, fall
@@ -4895,15 +4895,15 @@ class Orthonym:
 
         Parameters
         ----------
-        smiles: str or rdkit.Chem.Mol
+        smiles : str or rdkit.Chem.Mol
             The structure, as a SMILES string or an RDKit ``Chem.Mol``. A Mol is
             named through RDKit's SMILES of it, after a check that this SMILES
-            holds the same molecule and stereo (see:ref:`python-input`).
-        raise_on_limit: bool, default False
+            holds the same molecule and stereo (see :ref:`python-input`).
+        raise_on_limit : bool, default False
             The same as ``on_failure="raise"``, and it wins over ``on_failure``.
-        on_failure: {"empty", "label", "raise"}, default "empty"
+        on_failure : {"empty", "label", "raise"}, default "empty"
             What a structure with no name gets: ``""`` and a warning on the logger ``orthonym``,
-            the label, or:class:`OrthonymLimitError`. See:func:`name_compound`.
+            the label, or :class:`OrthonymLimitError`. See :func:`name_compound`.
 
         Returns
         -------
@@ -4926,7 +4926,7 @@ class Orthonym:
         Examples
         --------
         >>> from orthonym import Orthonym
-        >>> Orthonym.name("C/C=C/C")
+        >>> Orthonym().name("C/C=C/C")
         '(2E)-but-2-ene'
         """
         if not _PIN_PROMOTION_WRAPPED.get() and self._pin_promotion_eligible():
@@ -4949,7 +4949,7 @@ class Orthonym:
         _ctx_tokens: list = []
         # Wave2 (cross-molecule stereo-contamination fix): the confidence /
         # candidate-pool / parent-correctness thread-locals are PER-MOLECULE, but
-        # they persist across name calls (documented at the post-dispatch gate
+        # they persist across name() calls (documented at the post-dispatch gate
         # below). The pytest conftest clears them per-test; production (and the
         # phase-gate / determinism loops, which name 1000+ molecules through one
         # instance) never did — so a molecule whose handler leaves an
@@ -5108,7 +5108,7 @@ class Orthonym:
         # declines). A name must never depend on what the process named before.
         _prelude_done = False
         try:
-            # --- Wave-2 P2: isotopic substitution decorator / ---
+            # --- Wave-2 P2: isotopic substitution decorator (/) ---
             # RDKit skeleton perception ignores GetIsotope, so an isotope-labeled
             # mol would name as the UNLABELED skeleton (wrong PIN). Route it to the
             # fail-closed decorator BEFORE _name_impl strips the label. Clean
@@ -5126,7 +5126,7 @@ class Orthonym:
                         with hydro_assembly_withheld():
                             _iso_name = _noted("isotope", decorate_isotopic_name(smiles, self.style, self), _iso_probe)
                         if _iso_name is not None:
-                            # (fix wave 1): every exit of name goes
+                            # (fix wave 1): every exit of name() goes
                             # through _finish. This one lives OUTSIDE the main
                             # try/finally below; the prelude guard's finally owns
                             # its teardown, in the same order as the hooked exits
@@ -5152,13 +5152,13 @@ class Orthonym:
             # ([Na+].OC(=O)O, net charge +1) used to be deprotonated to the balanced
             # salt first; the salt name then verified against the rewritten
             # structure, so 'sodium hydrogen carbonate' (NaHCO3, net 0, full
-            # InChIKey...-M) shipped as verified for an input whose key ends in -N.
+            # InChIKey ...-M) shipped as verified for an input whose key ends in -N.
             # A different protonation state is a different species. Such an input is
             # a mixed adduct of the cation and the acid: (the Blue Book:
             # 4667) "names are formed by citing the names of individual compounds,
             # connected by long (em) dashes" -> 'carbonic acid—sodium(1+) (1/1)' at
             # the general tiers, with no PIN ("preferred IUPAC names cannot be
-            # assigned to mixed adducts",:4667), so the PIN tier abstains.
+            # assigned to mixed adducts"), so the PIN tier abstains.
             # M1 (Levers C1/E): open the scoped-per-call memo so name_substituent /
             # name_pipeline_only memos live for exactly this naming call and are torn
             # down in the finally below (bounded, determinism-safe). push_scope returns
@@ -5182,8 +5182,8 @@ class Orthonym:
             # through the OrthonymLimitError handler's recovery path below.
             # Perf: zero-false-negative pre-filter -- an RDKit dummy/wildcard
             # atom (atomic number 0) is spelled ONLY as `*`/`[*]` (bare `*`,
-            # `[*]`, `[1*]`,...) or as `[#0]`/decorated (`[13#0]`, `[#0-]`,
-            #...) -- both spellings are checked, so the filter has no false
+            # `[*]`, `[1*]`, ...) or as `[#0]`/decorated (`[13#0]`, `[#0-]`,
+            # ...) -- both spellings are checked, so the filter has no false
             # negative, and skips the extra RDKit parse on the common
             # (non-wildcard) path.
             if '*' in smiles or '#0' in smiles or len(smiles) >= 60:
@@ -5255,7 +5255,7 @@ class Orthonym:
                 # too declines, to an honest abstention. Measured: a ring-ketone
                 # producer (name_cyclic_oxo_compound) raises on some fused cages
                 # the systematic path names completely; before this the
-                # exception escaped name and every caller without its own
+                # exception escaped name() and every caller without its own
                 # try/except crashed (only the eval harness's worker caught it).
                 # The strict opt-in still re-raises so a real bug is not masked
                 # in that mode.
@@ -5274,7 +5274,7 @@ class Orthonym:
                 if _rec is not None:
                     return self._finish(_rec, smiles)
                 return self._finish(_descriptive_fallback(smiles), smiles)
-            # Universal stereo backstop (a phase,)
+            # Universal stereo backstop (a phase)
             # Only apply at top level -- decomposition fragments handle stereo
             # through their own naming paths.
             if is_top_level_naming():
@@ -5283,7 +5283,7 @@ class Orthonym:
                     from .assembly.coverage_scoring import retrieve_confidence
                     _conf = retrieve_confidence()
                     handler = _conf.get('handler', 'unknown')
-                    # a phase -01 : thread the authoritative parent
+                    # a phase -01: thread the authoritative parent
                     # map + phenol flag to the backstop.
                     result = _carried(result, _final_stereo_check(
                         mol, result, handler=handler,
@@ -5292,13 +5292,13 @@ class Orthonym:
                     ))
                     from .rules.ylidene_nitrogen_stereo import ylidene_nitrogen_name  # C=N to a parent N: method (b)
                     result = _carried(result, ylidene_nitrogen_name(result, smiles))
-                    # OPSIN-grammar backstop (a phase,) after the stereo one, which may move descriptors.
+                    # OPSIN-grammar backstop (a phase) after the stereo one, which may move descriptors.
                     result = _carried(result, _final_grammar_check(
                         result, smiles, handler,
                         self._grammar, self._grammar_stats,
                     ))
                     # (169.5): real-OPSIN validity gate, the last
-                    # transform before the name leaves name. Default-ON,
+                    # transform before the name leaves name(). Default-ON,
                     # fail-OPEN on no-JAR. Skipped for neutralize-recurse /
                     # fragment intermediates (self._disable_opsin_validity_gate).
                     if not self._disable_opsin_validity_gate:
@@ -5317,15 +5317,15 @@ class Orthonym:
             # DETERMINISM (w2f p11): abstention must have ONE canonical sentinel.
             # Some fail-closed paths (a handler that DECLINES without producing a
             # candidate — e.g. lambda-multiring-spiro unsupported) leave result ==
-            # '', while paths that produce a candidate the validity gate then
+            # '' , while paths that produce a candidate the validity gate then
             # suppresses go through _descriptive_fallback -> 'unknown organic
             # compound'. For a molecule whose winning path is atom-ordering-
-            # dependent, name then returns '' on some SMILES spellings and
+            # dependent, name() then returns '' on some SMILES spellings and
             # 'unknown organic compound' on others — both mean "no name", but they
             # are different strings, so the determinism eval (raw-string compare)
             # flags it. An empty string is never a valid IUPAC name; normalise it
             # to the canonical fallback so abstention is a single deterministic
-            # string regardless of which internal path abstained. is_unknown
+            # string regardless of which internal path abstained. is_unknown()
             # already treats '' and the fallback as equivalent, so gold matching
             # is unchanged.
             if not (result and result.strip()):
@@ -5354,7 +5354,7 @@ class Orthonym:
             # keys on `is_failure_name`, so a welded 'unknown…' did get its
             # rescues -- but when they all declined, the welded string itself
             # was what this method returned: '(2E)-2-methyl-5-unknownpent-2-enoic
-            # acid' (CHEBI:131506) shipped from name and name_tiered whenever
+            # acid' (CHEBI:131506) shipped from name() and name_tiered() whenever
             # the OPSIN validity gate was off. The producer that built it now
             # voids its candidate (errors.UnnameableSubstituentError); this is
             # the exit-side half of the same invariant, for every family: a
@@ -5379,7 +5379,7 @@ class Orthonym:
             # default last resort below supplies the name) keeps that name at the
             # best-effort tier. The best-effort rescues would otherwise join the
             # ions in the adduct notation of ('lithium(1+)--azanetriide
-            # (3/1)'), which is the format of adducts, not of a salt,
+            # (3/1)'), which is the format of adducts, not of a salt (
             # ``_is_one_atom_ion_salt``). Only a name that reads back to the
             # input's full key is taken; otherwise the rescues run as before.
             if (is_failure_name(result) and self._general_fallback_unverified
@@ -5442,7 +5442,7 @@ class Orthonym:
             # can NEVER alter a currently-passing name (0 gold regression by
             # construction). The candidate is routed through the SAME
             # validity gate (incl. the stereo-strip carve-out for names whose
-            # only OPSIN-narrow layer is stereo, /, so 0-wrong holds:
+            # only OPSIN-narrow layer is stereo, /), so 0-wrong holds:
             # a decomposition name whose constitution does not reproduce the
             # input is suppressed right back to the failure sentinel.
             if (is_top_level_naming() and is_failure_name(result)
@@ -5476,7 +5476,7 @@ class Orthonym:
                 if _ap is not None:
                     result = _ap
             # giants Engine 3: a retained natural-product PARENT HYDRIDE
-            # (`ursane`, `hopane`, `cevane`,... -- the
+            # (`ursane`, `hopane`, `cevane`, ... -- the
             # stereoparents) IS the PIN, and `_final_opsin_validity_gate`
             # whitelists it (`np_stereoparent` carve-out) precisely because
             # OPSIN 2.9.0 cannot parse it. That is right for the PIN tiers, but
@@ -5505,7 +5505,7 @@ class Orthonym:
             # ships a failure. The general engine DID build a whole-graph
             # systematic candidate that OPSIN round-trips, but it was never
             # consulted: the late `_try_general_engine_recovery` at the top of
-            # this failure block re-ran the engine INSIDE this name session,
+            # this failure block re-ran the engine INSIDE this name() session,
             # where the best-effort contextvars are set + session_depth is
             # elevated, so its substituent recursion emits the SAME RT-failing
             # form the primary did (measured: witnesses in
@@ -5569,7 +5569,7 @@ class Orthonym:
 
     @staticmethod
     def _reset_published_ctx(tokens: list) -> None:
-        """Reset, last-in first-out, the provenance ctx vars one ``name`` frame
+        """Reset, last-in first-out, the provenance ctx vars one ``name()`` frame
         published (general_fallback_ctx, best_effort_ctx, allow_aromatic_general_ctx,
         full_coverage_ctx), and empty ``tokens``. Idempotent.
 
@@ -5630,10 +5630,10 @@ class Orthonym:
 
         Parameters
         ----------
-        smiles: str or rdkit.Chem.Mol
+        smiles : str or rdkit.Chem.Mol
             The structure, as a SMILES string or an RDKit ``Chem.Mol``. A Mol is
             named through RDKit's SMILES of it, after a check that this SMILES
-            holds the same molecule and stereo (see:ref:`python-input`).
+            holds the same molecule and stereo (see :ref:`python-input`).
 
         Returns
         -------
@@ -5720,17 +5720,17 @@ class Orthonym:
                 built from its text is the same molecule) or ``unverified`` (no read-back).
             ``spelling_failures``
                 The spelling rules of the PIN a name in PIN form breaks, as
-                ``{"rule": "", "detail":...}`` entries
+                ``{"rule": "", "detail": ...}`` entries
                 (``validation.pin_spelling``; a round trip cannot see them), and
                 the rule of a recorded non-PIN part that lowered the name
                 (``metrics.provenance.record_non_pin_label`` with a rule, e.g.
-                 for a ring assembly of three or more components with
+                for a ring assembly of three or more components with
                 primed locants). Such a name is systematic_verified at most; the
                 default tier declines it with NO_VERIFIED_PIN and keeps the entries
                 as the reason. Empty otherwise.
             ``producer``
                 The code that built the name that ships (``inner:tier_a_ring``,
-                ``engine:general``,...), or None when no name ships. A diagnostic
+                ``engine:general``, ...), or None when no name ships. A diagnostic
                 id: it follows the code and can change in any release.
 
         Raises
@@ -5745,7 +5745,7 @@ class Orthonym:
         Examples
         --------
         >>> from orthonym import Orthonym
-        >>> row = Orthonym.name_tiered("Cn1cnc2c1c(=O)n(C)c(=O)n2C")
+        >>> row = Orthonym().name_tiered("Cn1cnc2c1c(=O)n(C)c(=O)n2C")
         >>> row["name"], row["tier"], row["verified"]
         ('1,3,7-trimethyl-3,7-dihydro-1H-purine-2,6-dione', 'pin_verified', 'opsin')
         """
@@ -5766,11 +5766,11 @@ class Orthonym:
     def _name_tiered_scoped(self, smiles: str) -> dict:
         """``_name_tiered_impl`` inside its own memo scope.
 
-        B2: ONE memo scope around BOTH the primary name and the strict PIN twin (_strict_pin_twin_name ->
-        tw.name), so the twin reuses this run's breadth-INDEPENDENT memo entries instead of recomputing
+        B2: ONE memo scope around BOTH the primary name() and the strict PIN twin (_strict_pin_twin_name ->
+        tw.name()), so the twin reuses this run's breadth-INDEPENDENT memo entries instead of recomputing
         them. The two breadth-SENSITIVE namespaces (fused_core, name_substituent) carry the four breadth
         flags in their keys (a lever), so the twin's flags-OFF lookups miss the primary's flags-ON entries
-        and recompute at the correct configuration. push_scope returns None inside name's own push (a
+        and recompute at the correct configuration. push_scope() returns None inside name()'s own push (a
         nested no-op), so both engines share THIS scope; only this frame tears it down. Roadmap N5: the
         mechanical-spelling retry of ``_name_tiered_with_book_retry`` runs in a scope of its own, so no memo
         entry of the book-spelling run reaches it."""
@@ -5778,7 +5778,7 @@ class Orthonym:
         from .validation.read_back_policy import reading_base_for
         _tier_scope = _memo_push()
         try:
-            with reading_base_for(smiles):    # the labels set after name returns read for this input
+            with reading_base_for(smiles):    # the labels set after name() returns read for this input
                 return self._name_tiered_impl(smiles)
         finally:
             _memo_pop(_tier_scope)
@@ -5787,7 +5787,7 @@ class Orthonym:
         """Roadmap N5 safety net for the row (see ``_name_with_book_retry``): when a book
         spelling was used and the row is ``abstain`` or ``best_effort`` (no name, or a
         name no round trip confirmed), the molecule is named again with
-        ``mechanical_forms`` in a fresh memo scope, and that row is returned when its
+        ``mechanical_forms()`` in a fresh memo scope, and that row is returned when its
         label is strictly higher. The wider tiers only, and not after a hang guard
         fired, as in ``name`` (``_book_retry_applies``)."""
         from .assembly.book_prefixes import (
@@ -5849,7 +5849,7 @@ class Orthonym:
             close_trail(token)
 
     def _tier_row_and_pin_form(self, smiles: str, name, prov: dict):
-        """The provenance row of ``name`` (see:meth:`name_tiered`), and whether the
+        """The provenance row of ``name`` (see :meth:`name_tiered`), and whether the
         name is in strict-path PIN form: its tier is ``pin_verified`` before the
         label is lowered for a missing full OPSIN read-back (a grammar carve-out,
         the constitution-only stereo branch). The default tier's emission rule
@@ -5857,7 +5857,7 @@ class Orthonym:
         from .metrics import provenance as _pv
         source = prov["source"] or "pin_path"
         # T1: what the gate DID for THIS name, not whether a jar exists.
-        # The old `gate_active = (not disabled and jar_present)` stamped
+        # The old `gate_active = (not disabled and jar_present())` stamped
         # `opsin="verified"` / `` on every PIN-path emission on a
         # machine with a jar, including the gate's ten by-design carve-outs and
         # its stereo-stripped branch — three OPSIN-UNPARSEABLE names reported
@@ -5907,7 +5907,7 @@ class Orthonym:
         _non_pin_scope = None if _is_coord_list else name
         # A name of the exact-match natural-product parent list (NAME_EXACT_NP_PARENTS,
         # the input's exact canonical SMILES; 'germacrane') likewise: its label is
-        # systematic_verified: no PINs in that chapter; lead decision 2026-10-17), and the
+        # systematic_verified (no PINs in that chapter; lead decision 2026-10-17), and the
         # default tier declines it (user decision 2026-11-02). No non-PIN record applies to a verbatim list name, the
         # whole-call ones neither (they describe the candidates of the call, e.g. the
         # systematic name the general tiers tried first).
@@ -5938,12 +5938,12 @@ class Orthonym:
             # masquerade a non-name as a name for an abstain row that is already fully
             # LABELED by (tier=abstain, source=abstain, limit_code, formula). Scoped to
             # ``self._general_fallback`` so the PIN-default path (and its always-
-            # emit ``name``) is byte-identical; ``name`` itself is untouched.
+            # emit ``name()``) is byte-identical; ``name()`` itself is untouched.
             if self._general_fallback:
                 name = None
         elif source == "general_engine":
             # The general engine runs its OWN OPSIN round-trip against the
-            # input structure (`_rt_match`,:2921) and publishes the verdict as
+            # input structure (`_rt_match`) and publishes the verdict as
             # prov["opsin"], which is always a non-empty string — so this
             # branch never consulted jar presence and is unchanged.
             # The inline engine lane records no engine verdict (prov["opsin"]
@@ -6054,8 +6054,8 @@ class Orthonym:
         # non-PINs (a separate axis). See CAROTENOID-B-DESIGN-2026-09-09.md.
         # "Preferred IUPAC multiplicative names" (the Blue Book):
         # identical parent structures, identically substituted at identical locants,
-        # take the multiplicative name as the PIN (:23180-23184); '4,4′-methylene
-        # diphenol (PIN) (1) 4-[(4-hydroxyphenyl)methyl]phenol' (:26874). When
+        # take the multiplicative name as the PIN; '4,4′-methylene
+        # diphenol (PIN) (1) 4-[(4-hydroxyphenyl)methyl]phenol'. When
         # ``multiplicative_pin_expected`` holds and the name did not come from the
         # multiplicative producer (dispatch class MULTIPLICATIVE), the name is a
         # correct systematic name that is not the PIN, on every route that built it
@@ -6066,7 +6066,7 @@ class Orthonym:
             _mult_cls = getattr(self, "_last_dispatch_class", None)
             from .rules.pin_vocabulary import multiplicative_pin_expected, acyl_sulfonamide_named_as_sulfonamide
             if acyl_sulfonamide_named_as_sulfonamide(Chem.MolFromSmiles(smiles), name):
-                tier, is_pin = SYSTEMATIC_VERIFIED, False     #: the carboxamide is the parent
+                tier, is_pin = SYSTEMATIC_VERIFIED, False     # the carboxamide is the parent
             elif getattr(_mult_cls, "name", None) not in (
                     "MULTIPLICATIVE", "CARBOHYDRATE_LOOKUP", "NATURAL_PRODUCT",
                     "PEPTIDE", "LIPID", "SKELETAL_REPLACEMENT", "INORGANIC_ACID",
@@ -6145,7 +6145,7 @@ class Orthonym:
         # on aluminium, gallium, indium, and thallium are not followed by the
         # parenthetical abbreviation (PIN), because the decision to choose between
         # a name based on organic or inorganic principles has not yet been
-        # reached";:2062 names based on alumane, gallane, indigane and thallane
+        # reached"; names based on alumane, gallane, indigane and thallane
         # "currently do not have PIN status". 'dimethylaluminum' for C[Al]C shipped
         # pin_verified. Such a name is a verified systematic name at most.
         if tier in (PIN_VERIFIED, PIN_UNVERIFIED) and _has_no_pin_status_element(smiles):
@@ -6154,8 +6154,8 @@ class Orthonym:
         # TRIAGE j12 finding 6: likewise (the Blue Book) notes no PIN for
         # organometallic compounds of the Group 1-12 metals, except the ocenes ('tert-butyllithium',
         # 'methylmagnesium bromide', 'diethylzinc' shipped pin_verified), nor for a salt of a
-        # carbanion with a Group 3-12 metal,:40173), nor for a bonded zinc complex named by
-        # its ligands,:39753; both in rules/metal_labels.py). Same demotion; the name is
+        # carbanion with a Group 3-12 metal, nor for a bonded zinc complex named by
+        # its ligands (both in rules/metal_labels.py). Same demotion; the name is
         # unchanged. (A name of the exact-match metal-complex list takes its own label below.)
         if (tier in (PIN_VERIFIED, PIN_UNVERIFIED)
                 and (_is_p69_organometallic_without_pin(smiles, name)
@@ -6163,13 +6163,13 @@ class Orthonym:
             tier = SYSTEMATIC_VERIFIED if opsin in _pv.VERIFIED_OPSIN_LABELS else BEST_EFFORT
             is_pin = False
         # Breadth Job 2: a mixed organic-inorganic adduct of a metal has no PIN
-        # either, the Blue Book). Same demotion; the name is unchanged.
+        # either (the Blue Book). Same demotion; the name is unchanged.
         if (tier in (PIN_VERIFIED, PIN_UNVERIFIED)
                 and _is_metal_adduct_without_pin(smiles, name)):
             tier = SYSTEMATIC_VERIFIED if opsin in _pv.VERIFIED_OPSIN_LABELS else BEST_EFFORT
             is_pin = False
         # A carbon-free compound ('sodium chloride', 'sulfuric acid', 'chloranyl') has a
-        # preselected name at most, never a PIN,: the quotes are in
+        # preselected name at most, never a PIN (the quotes are in
         # ``_is_carbon_free_compound``; user decision 2026-11-02). Same demotion.
         if tier in (PIN_VERIFIED, PIN_UNVERIFIED) and _is_carbon_free_compound(smiles):
             tier = SYSTEMATIC_VERIFIED if opsin in _pv.VERIFIED_OPSIN_LABELS else BEST_EFFORT
@@ -6177,7 +6177,7 @@ class Orthonym:
         # Review fixes (a performance pass): a salt of element ions with a metal cation and a
         # carbon anion ('dimagnesium methanetetraide', a metal carbide):
         # (the Blue Book) "preferred IUPAC names have not yet been
-        # determined for inorganic components"; (:39735) gives no PIN for
+        # determined for inorganic components"; gives no PIN for
         # the compounds of the Group 1-12 metals. Same demotion; the name is
         # unchanged.
         if (tier in (PIN_VERIFIED, PIN_UNVERIFIED)
@@ -6187,7 +6187,7 @@ class Orthonym:
         # A name of the exact-match coordination list (D1: heme, chlorophyll, cobalamin,
         # siroheme, coenzyme F430) is no PIN: INTRODUCTION (the Blue Book) "Preferred
         # IUPAC names (PINs) are not identified for the compounds in this Chapter" (porphyrin, corrin);
-        # (:39735). systematic_verified ('identity'), whatever the path derived above (user
+        #. systematic_verified ('identity'), whatever the path derived above (user
         # decision 2026-11-02); the default tier declines it. Label only.
         if _is_coord_list and tier != ABSTAIN:
             tier, is_pin = SYSTEMATIC_VERIFIED, False
@@ -6209,25 +6209,25 @@ class Orthonym:
                 gates.append(_token)
         #: honest verification-provenance label for the full-coverage
         # tier. Derived from what ALREADY shipped, deny-by-default "unverified":
-        # "identity" -> a D1 exact-InChIKey coordination retained-name hit
-        # (the input matches a curated table entry exactly; no
-        # OPSIN read-back)
-        # "opsin" -> OPSIN read the FULL name back to the input (,
-        # the engine's own RT, a full-key recomposition or the
-        # full-key round trip): opsin == "verified"
-        # "opsin_constitution" -> OPSIN read back only the stereo-STRIPPED name
-        # (opsin == "verified_constitution_only"): the constitution
-        # is confirmed by OPSIN, the descriptors by the CIP check
-        # of _stereo_descriptors_verified (R68: this used to say
-        # "opsin" although OPSIN rejects the full name)
-        # "opsin_twin" -> OPSIN read a twin spelling of the name (a PIN spelling it
-        # has no grammar for) back to the input's full key
-        # "reconstructor" -> the structure rebuilt from the TEXT of a name OPSIN cannot read (long_count_read_back)
+        #   "identity" -> a D1 exact-InChIKey coordination retained-name hit
+        #                 (the input matches a curated table entry exactly; no
+        #                 OPSIN read-back)
+        # "opsin" -> OPSIN read the FULL name back to the input (
+        #                 the engine's own RT, a full-key recomposition or the
+        #                 full-key round trip): opsin == "verified"
+        #   "opsin_constitution" -> OPSIN read back only the stereo-STRIPPED name
+        #                 (opsin == "verified_constitution_only"): the constitution
+        #                 is confirmed by OPSIN, the descriptors by the CIP check
+        #                 of _stereo_descriptors_verified (R68: this used to say
+        #                 "opsin" although OPSIN rejects the full name)
+        #   "opsin_twin" -> OPSIN read a twin spelling of the name (a PIN spelling it
+        #                 has no grammar for) back to the input's full key
+        #   "reconstructor" -> the structure rebuilt from the TEXT of a name OPSIN cannot read (long_count_read_back)
         # "unverified" -> emitted with no passing oracle (/ D2 additive,
-        # a grammar carve-out), or an abstain row. Never
-        # claims a verification the emission did not earn
-        # (mirrors the allowlist discipline of
-        # ``opsin_label_for_gate_outcome``).
+        #                      a grammar carve-out), or an abstain row. Never
+        #                      claims a verification the emission did not earn
+        #                      (mirrors the allowlist discipline of
+        #                      ``opsin_label_for_gate_outcome``).
         verified = "unverified"
         if name and not is_failure_name(name):
             if _is_coord_list or _is_np_list:
@@ -6237,13 +6237,13 @@ class Orthonym:
         # Spelling checks that do not rely on the round trip (validation/pin_spelling.py):
         # a round trip proves the molecule, never the spelling ('pyrido[1,2-b]pyridazin-
         # 6-one' reads back to the input as well as the PIN '6H-pyrido[1,2-b]pyridazin-
-        # 6-one'). A name in PIN form that breaks a spelling rule indicated
+        # 6-one'). A name in PIN form that breaks a spelling rule (indicated
         # hydrogen, alphanumerical order, enclosing marks, locants,
         # numbering, / / parent choice) is a correct name
         # that is not the PIN: the label is lowered as for the name-scoped non-PIN records
         # above (systematic_verified, best_effort without a verified round trip, is_pin
         # False); the name is unchanged, and the row records the failures. The exact-match
-        # list names are below the PIN already, labelled above) and are not
+        # list names are below the PIN already (labelled above) and are not
         # read; the routes are read as ``_pin_spelling_rows`` says. A name lowered by a
         # label-only record that names its rule starts with that rule
         # (``_label_rule_failures``); the checks below never read such a name.
@@ -6259,7 +6259,7 @@ class Orthonym:
                             "; ".join(f"{f['rule']} {f['detail']}" for f in _checked))
             spelling_failures += _checked
         # The strict-twin demotion runs LAST among the demotions that read ``tier == PIN_VERIFIED``
-        #, the no-PIN elements, the spelling check): a pin_verified name those lower to
+        # (the no-PIN elements, the spelling check): a pin_verified name those lower to
         # systematic_verified keeps that label. A zwitterion drawing named as the neutral compound,
         # which the strict path does not build, is the name of another drawing.
         if (tier == PIN_VERIFIED
@@ -6315,7 +6315,7 @@ class Orthonym:
         ever match a BARE ring system):
 
           1. ``data.fused_heterocycles.get_fused_heterocycle_name`` -- the
-             curated fused-ring catalog (quinazoline, indole, purine,...).
+             curated fused-ring catalog (quinazoline, indole, purine, ...).
           2. ``data.retained_names.get_retained_name`` on the whole-molecule
              canonical SMILES -- simple retained trivial names.
           3. The ``heterocycles.py`` monocyclic retained lookup (reuses
@@ -6375,17 +6375,17 @@ class Orthonym:
         Returns the 3-tuple ``(permitted, flagged, name_out)``, where ``name_out``
         is the name the caller must EMIT and RT-verify (possibly the input's stereo
         COMPOSED onto ``cand``):
-          * ``(True, False, cand)`` — count matches -> offer AS-IS, unflagged.
-          * ``(True, False, composed)`` — Phase-1 reclaim: the count-mismatch
+          * ``(True, False, cand)``      — count matches -> offer AS-IS, unflagged.
+          * ``(True, False, composed)``  — Phase-1 reclaim: the count-mismatch
             candidate is either already-complete-but-miscounted (symmetric ``bis``/
             multiplied names) or a stereo-OMISSION whose descriptor was composed
             back on via the RT-gated re-anchor. Emitted UNFLAGGED so the
             caller's exact-isomeric ``_rt_match(flagged=False)`` (CanonSmiles ==
             CanonSmiles AND full-InChIKey, InChI-STRONGER than a bare InChIKey) is
             the emission authority. 0-wrong ABSOLUTE.
-          * ``(True, True, cand)`` — jar-dead measurement escape hatch only
+          * ``(True, True, cand)``       — jar-dead measurement escape hatch only
             (``ORTHONYM_BE_STRIP_STEREO=1``): ship CONSTITUTION-ONLY, flagged.
-          * ``(False, False, None)`` — ABSTAIN: a genuine stereo CONFLICT, an
+          * ``(False, False, None)``     — ABSTAIN: a genuine stereo CONFLICT, an
             unexpressible element (axial), a bare RELATIVE descriptor (Adv1), a
             wrong-constitution candidate, or a jar-dead reclaim it cannot verify.
 
@@ -6399,7 +6399,7 @@ class Orthonym:
         predicate. Governing rule: (the Blue Book) — "In
         preferred IUPAC names, stereodescriptors, preceded by a locant, must be
         cited to specify each stereogenic unit"; an exocyclic ylidene C=C is not a
-         omission class, so its descriptor is REQUIRED.
+        omission class, so its descriptor is REQUIRED.
         """
         from .rules.stereochemistry import general_engine_stereo_complete
 
@@ -6425,7 +6425,7 @@ class Orthonym:
         # verify a composed/as-is completion, so keep the conservative count-based
         # behaviour (never ship a stripped/omitted name unverified). The
         # ORTHONYM_BE_STRIP_STEREO measurement escape hatch is preserved verbatim
-        # for the jar-dead path only (user directive 2026-08-31;).
+        # for the jar-dead path only (user directive 2026-08-31).
         if self._disable_opsin_validity_gate or not _validity_gate_jar_present():
             import os as _os
             if (self._general_fallback_unverified
@@ -6460,7 +6460,7 @@ class Orthonym:
         # via the EXISTING RT-gated re-anchor. Returns the composed name only if
         # it recomputes to the input's full key; returns None on a genuine conflict /
         # unexpressible element. Emitted UNFLAGGED so the caller's exact-isomeric
-        # _rt_match is the authority (, Adv3). Gated by the kill switch.
+        # _rt_match is the authority (Adv3). Gated by the kill switch.
         in_key = _self_consistency_full_key(smiles)
         composed = _carried(cand, _try_compose_input_stereo(cand, smiles, in_key)
                             if (in_key and _STEREO_OMISSION_RECLAIM) else None)
@@ -6468,7 +6468,7 @@ class Orthonym:
             return (True, False, composed)     # e.g. CID 122493921 -> (1Z)-...
 
         # STEP 5 — genuine CONFLICT / unexpressible (axial, InChI-invisible tail that
-        # composition cannot express) -> ABSTAIN all-or-nothing).
+        # composition cannot express) -> ABSTAIN (all-or-nothing).
         return (False, False, None)
 
     @classmethod
@@ -6476,7 +6476,7 @@ class Orthonym:
                             stereo_flagged: bool) -> bool:
         """The round-trip check of a general-tier candidate ``name`` (``opsin_smiles`` is what OPSIN
         read from it): ``_rt_match``; and, in the pass of ``default_tier_offer.relaxed_adduct_row``, for a
-         adduct of the whole multi-fragment molecule (a name that joins its components by long
+        adduct of the whole multi-fragment molecule (a name that joins its components by long
         dashes) also a reading that passes what every general tier asks of the name it ships
         (``_shipped_name_round_trip``: the full InChIKey, the radical graph and the protonation site,
         ``_exit_round_trip_check``).
@@ -6527,7 +6527,7 @@ class Orthonym:
              are copied, ``RemoveStereochemistry``'d, and compared as ISOMERIC
              canonical SMILES. Removing only stereo (not ``isomericSmiles=False``,
              which also erases isotope labels) keeps BOTH charge AND isotope, so
-             neutral != anion and a ``13C``-labelled input != its plain name;
+             neutral != anion and a ``13C``-labelled input != its plain name (
              the reverted ca6bb3de loosening dropped charge — we must not reintroduce
              it, and the old ``isomericSmiles=False`` guard silently dropped isotope);
           2. a CHIRAL SUBSTRUCTURE match with the name's asserted structure
@@ -6660,11 +6660,11 @@ class Orthonym:
 
     def _prefer_clean_over_floor_substitute(self, smiles: str,
                                             floor_name: str) -> str:
-        """``floor_name`` came from the in-``name`` recovery, where the rung
+        """``floor_name`` came from the in-``name()`` recovery, where the rung
         candidate failed its round trip and the universal floor's verified
         spelling stood in for it. That failing rung is the degraded-context
         symptom ``_try_besteffort_clean_general_fallthrough`` exists for (the
-        engine inside ``name`` builds a worse candidate than at depth 0 with a
+        engine inside ``name()`` builds a worse candidate than at depth 0 with a
         fresh memo), and the clean fall-through only runs when nothing shipped --
         so a verified floor spelling used to pre-empt the engine's own verified
         name, e.g. a 1,3-thiazole spelled '3-thia-1-azacyclopenta-1,4-diene' and
@@ -6675,7 +6675,7 @@ class Orthonym:
         recovery's own full round trip. Best-effort, top level, gate on only --
         the same conditions as the clean fall-through.
 
-        Only for a molecule with a ring. There the parent is a ring
+        Only for a molecule with a ring. There the parent is a ring (
         (1), the Blue Book, "Within the same class, a ring or ring system
         has seniority over a chain"), which the engine's rungs choose by ring
         seniority and spell by their Hantzsch-Widman / retained names, while the
@@ -6688,10 +6688,10 @@ class Orthonym:
         for CC(=O)NCN(C)N=O against the floor's '3-methyl-6-oxo-1-oxa-2,3,5-
         triazahept-1-ene'), so the floor spelling stays.
 
-        Only in the outermost ``name`` (``name_scope_depth == 1``). The
-        fragment-recursion depth that ``is_top_level_naming`` reads is 0 while
-        any ``name`` dispatches its whole molecule (and ``isolated_naming_session``
-        resets it to 0), so a nested best-effort ``name`` -- the ``name_compound``
+        Only in the outermost ``name()`` (``name_scope_depth() == 1``). The
+        fragment-recursion depth that ``is_top_level_naming()`` reads is 0 while
+        any ``name()`` dispatches its whole molecule (and ``isolated_naming_session``
+        resets it to 0), so a nested best-effort ``name()`` -- the ``name_compound``
         instances that name the acid of an acyloxy prefix or a glycoside cap,
         which inherit the best-effort tier from the context -- whose own recovery
         produced a floor stand-in ran this offer for its sub-structure (ChEBI
@@ -6699,7 +6699,7 @@ class Orthonym:
         in the same floor string). A nested name is round-trip gated again by the
         frame that uses it, and the names this offer contributes come from the
         outermost frame: on the 13 dev-set rows whose stand-in it replaces, all 13
-        at ``name_scope_depth == 1``, each from a clean engine rung."""
+        at ``name_scope_depth() == 1``, each from a clean engine rung."""
         from .assembly.fragment_naming import is_top_level_naming, name_scope_depth
         if not (name_scope_depth() == 1 and is_top_level_naming()
                 and self._general_fallback_unverified
@@ -6710,7 +6710,7 @@ class Orthonym:
             return floor_name
         from .metrics.provenance import get_provenance, restore_provenance
         _snap = get_provenance()
-        # Two clean contexts, the cheap one first. The in-``name`` recovery is
+        # Two clean contexts, the cheap one first. The in-``name()`` recovery is
         # degraded three ways (``_try_besteffort_clean_general_fallthrough``): the
         # best-effort context variables, the elevated session depth and the
         # molecule's fragment memo. The first clean run is a probe: it resets the
@@ -6895,7 +6895,7 @@ class Orthonym:
                     # The name is NOT shipped raw: it falls through to the SAME
                     # stereo-emit decision + OPSIN round-trip ladder below that the
                     # engine's own name gets, so a name whose constitution does
-                    # not round-trip is suppressed to abstain .
+                    # not round-trip is suppressed to abstain.
                     # Task 4 (coverage-by-construction breadth).
                     #
                     # tier-policy: this is the MEASURED demotion gate for the
@@ -6909,7 +6909,7 @@ class Orthonym:
                     # tier `_stereo_emit_decision` returns `(True, False)` only for
                     # a FULL-stereo name (else `(False, False)` -> abstain), so the
                     # `_rt_match` is a FULL-InChIKey compare; and a name OPSIN
-                    # cannot parse hits `elif... or _cand_from_t4: return None`
+                    # cannot parse hits `elif ... or _cand_from_t4: return None`
                     # (below) regardless of tier. An unverified candidate is
                     # therefore never shipped at COMPLETE -- 0-wrong preserved.
                     # `name_t4_complete` still requires a live jar (below), and the
@@ -6924,7 +6924,7 @@ class Orthonym:
                     # ring-numbering validity / PIN-preference, so an aggressive
                     # von-Baeyer name opens can be caught ONLY by the OPSIN
                     # round-trip ladder below -- and with no jar that gate fails
-                    # OPEN , so would ship an UNVERIFIED (possibly
+                    # OPEN, so would ship an UNVERIFIED (possibly
                     # non-PIN or valence-illegal) name. Keep the abstention
                     # without a jar, mirroring the inline site's FIX 1
                     # abstain-without-Java contract. (Internal/test mode via
@@ -6938,7 +6938,7 @@ class Orthonym:
                     from .assembly.fragment_naming import isolated_naming_session
                     from .assembly.t4_coverage import name_t4_complete
                     # Phase1 B5: is a fresh whole-molecule naming, but the
-                    # recovery lane invokes it mid-name at session_depth >= 1, so
+                    # recovery lane invokes it mid-name() at session_depth >= 1, so
                     # its recursion hits MAX_NAMING_DEPTH prematurely and DEGRADES
                     # to an abstention (measured root cause). Run it in an isolated
                     # depth-0 session so it gets the full recursion budget a
@@ -6974,7 +6974,7 @@ class Orthonym:
                 else:
                     cand = eng.name
                     # (audit-only): record the spine the certificate just
-                    # accepted, so the exit of name can re-assert it on the
+                    # accepted, so the exit of name() can re-assert it on the
                     # FINAL string. Deliberately placed BEFORE the retained-name
                     # preference below: when that swap fires, `eng.bindings`
                     # describe a name that is no longer shipped and the re-anchor
@@ -7043,7 +7043,7 @@ class Orthonym:
             # but-MISMATCHED name is NEVER shipped, at any tier. task-JAR-ABSENT
             # (a review 0-wrong hole): the no-jar best-effort branch below no
             # longer ships unverified -- the old claim that "no-jar transience
-            # ships ONLY behind the opt-in... a genuine environment gap,
+            # ships ONLY behind the opt-in ... a genuine environment gap,
             # not a proof gap" mischaracterized the hole (a review's witnesses were
             # demonstrably WRONG-molecule, not merely-unprovable-but-correct),
             # so the branch now routes through `verify_or_none` and abstains.
@@ -7171,9 +7171,9 @@ class Orthonym:
 
         Re-invoke the RT-gated ``_try_general_engine_recovery`` in a CLEAN naming
         context so the general engine reaches the RT-verifying systematic /
-        replacement-nomenclature candidate that the in-``name`` recovery misses.
+        replacement-nomenclature candidate that the in-``name()`` recovery misses.
 
-        THREE things break the in-``name`` recovery for the converting witnesses
+        THREE things break the in-``name()`` recovery for the converting witnesses
         (trace-confirmed, a project rule — `internal notes` +
         ``task-A-report.md`` + ``task1-report.md``):
 
@@ -7185,7 +7185,7 @@ class Orthonym:
         * ``session_depth`` is already >= 1, so the substituent recursion consumes
           ``MAX_NAMING_DEPTH`` from an elevated floor and a deep substituent hits
           the cap prematurely, degrading to a worse name (exactly the reason the
-           sub-branch already wraps its call in ``isolated_naming_session``).
+          sub-branch already wraps its call in ``isolated_naming_session``).
         * CQ5 Task 1 (RISK 4): the whole-molecule fragment MEMO CACHE is still the
           PRIMARY pass's, and it holds ``recursion_depth_fallback`` SKIP entries for
           the deep substituents the primary could not name (poisoned by the same
@@ -7263,7 +7263,7 @@ class Orthonym:
         wrongly accepts). This offers that name back under two guards that
         neutralise both hazards:
 
-        * ``rearm_hang_budgets`` installs a FRESH budget around the single T4
+        * ``rearm_hang_budgets()`` installs a FRESH budget around the single T4
           call, so a genuinely explosive molecule re-raises ``PerfBudgetExceeded``
           (caught here -> clean abstain) rather than hanging.
         * STRICT verification: OPSIN must PARSE the name AND it must round-trip
@@ -7272,7 +7272,7 @@ class Orthonym:
 
         Best-effort tier only (``_general_fallback_unverified``) and reached only on
         a molecule that ALREADY abstains at this boundary -- or, since the ZINC-loss
-        fix, from ``name`` itself when one of its failure rescues exhausted the
+        fix, from ``name()`` itself when one of its failure rescues exhausted the
         budget and the molecule is about to ship a failure (``_FailureRescues``) --
         so no currently-shipping name can change and PIN/complete output is
         byte-identical (offer-not-return, inv 18). Never raises.
@@ -7444,7 +7444,7 @@ class Orthonym:
         PIN-safety (a project rule + 8): the ranking is NEVER reordered and
         ``ranked[0]`` is never changed -- this runs ONLY on the ship-a-failure
         path at the best-effort tier (the caller checks
-        ``is_top_level_naming and is_failure_name(result) and
+        ``is_top_level_naming() and is_failure_name(result) and
         self._general_fallback_unverified and not
         self._disable_opsin_validity_gate``), so every PIN-nameable molecule has
         already succeeded at ``ranked[0]`` and never reaches here. The RT gate
@@ -7546,7 +7546,7 @@ class Orthonym:
             from .assembly.t4_coverage import name_t4_complete
             # Phase1 B5: isolated depth-0 session (see the handoff site) so
             # gets the full recursion budget a standalone call gets, rather
-            # than the elevated session_depth of the enclosing name.
+            # than the elevated session_depth of the enclosing name().
             with isolated_naming_session():
                 cand = _noted("engine:t4", name_t4_complete(mol, feats), mol)
         except Exception as e:  # fail-closed: a producer bug keeps the abstention
@@ -7572,7 +7572,7 @@ class Orthonym:
         Delegates to the adduct assembler (``rules.adducts.name_adduct``)
         with the per-component namer switched to the ``complete`` tier
         (``general_fallback`` + ``allow_aromatic_general``). name_adduct handles
-        component ordering seniority / water-last), proportion notation,
+        component ordering (seniority / water-last), proportion notation,
         and — crucially — fails closed (returns None) if ANY component is
         unnameable OR charged (charged multi-fragment is the salt/ion router's
         and, when it too abstains, P5's scope). Returns the assembled name or
@@ -7591,9 +7591,9 @@ class Orthonym:
             return None
 
     def _finish(self, name: str, smiles: str) -> str:
-        """ (fix wave 1): THE single exit of:meth:`name`.
+        """ (fix wave 1): THE single exit of :meth:`name`.
 
-        ``name`` has five ``return`` statements -- the isotope decorator
+        ``name()`` has five ``return`` statements -- the isotope decorator
         exit, the isotope refusal, the late-recovery exit, the limit /
         ``--trivial`` fallback exit and the main exit. Hooking the
         binding-proof step at individual call sites left three of them
@@ -7615,7 +7615,7 @@ class Orthonym:
           belt-and-braces guard here also covers the ``is_top_level_naming``
           import, which the isotope exit reaches after its session ended.
 
-        It deliberately depends on NOTHING the ``try:`` block in ``name``
+        It deliberately depends on NOTHING the ``try:`` block in ``name()``
         sets up -- only on ``self._binding_proof``, the naming depth and the
         two arguments -- so the isotope exit (which sits before that block)
         can route through it unchanged.
@@ -7626,7 +7626,7 @@ class Orthonym:
         # sentinel (via _descriptive_fallback, already hooked above) OR, when the
         # OPSIN validity gate is degraded, on a WRONG best-effort fragment that
         # bypasses _descriptive_fallback entirely. Override with the exact-InChIKey
-        # ChEBI retained name HERE too, at name's single audited exit, so the table
+        # ChEBI retained name HERE too, at name()'s single audited exit, so the table
         # wins deterministically for exactly these structures regardless of gate
         # state. The exact-InChIKey match (25 curated metal-macrocycles, none of them
         # PIN-nameable) means no correctly-named / PIN molecule is ever touched.
@@ -7659,8 +7659,8 @@ class Orthonym:
         # (telemetry only -- NEVER changes `name`, only stores a verdict on
         # `self._last_coverage_verdict` and logs one line). Gated to the
         # top-level naming call, the same scope the gate itself uses
-        # (`name`'s main exit calls `_final_opsin_validity_gate` only inside
-        # its own `is_top_level_naming` block), so `_self01_lookup`'s
+        # (`name()`'s main exit calls `_final_opsin_validity_gate` only inside
+        # its own `is_top_level_naming()` block), so `_self01_lookup`'s
         # provenance read is never asked about a recursive fragment's state.
         # Skipped for a failure-name winner (an abstention makes no coverage
         # claim to audit, and its sentinel string would just waste an OPSIN
@@ -7846,7 +7846,7 @@ class Orthonym:
             # nothing fired yet, the L1 fallback if veto fired and the
             # exception came after, etc.), never a half-applied one.
             logger.info("coverage audit failed (shadow, ignored): %s", _cae)
-        # Claims conformance part 2 (2026-09-27): every name exit returns only a
+        # Claims conformance part 2 (2026-09-27): every name() exit returns only a
         # name whose own round trip passed (exact-match list names and the
         # documented default-tier carve-outs excepted); see _exit_round_trip_check.
         # After the offer selection, so an offer that won on an advisory fail-open
@@ -7993,9 +7993,9 @@ class Orthonym:
           ~:1194-1198, without ever calling `_validity_gate_name_to_smiles`
           on it -- so there is no cached verdict to reuse here either).
 
-        `name_t4_complete` is run inside `isolated_naming_session` (mirrors
+        `name_t4_complete` is run inside `isolated_naming_session()` (mirrors
         `_try_general_engine_recovery`'s existing call site, ~:3442-3443):
-        called mid-`name` at `session_depth >= 1` it would hit
+        called mid-`name()` at `session_depth >= 1` it would hit
         `MAX_NAMING_DEPTH` prematurely and degrade to an abstention
         (documented root cause, `t4_coverage.py` ~:292-299 / RE-CONFIRMED at
         `_try_general_engine_recovery` above) -- the isolated session gives
@@ -8021,31 +8021,31 @@ class Orthonym:
         # measured necessary (a caught regression each):
         #
         # * `self._disable_opsin_validity_gate` (instance flag, "test/internal
-        # mode"): when set, `_final_opsin_validity_gate` is never called for
-        # the PRIMARY on its own naming path either (namer.py ~:4296's own
-        # `if not self._disable_opsin_validity_gate:` guard), so no gate
-        # outcome is recorded for it and `_self01_lookup` cannot distinguish
-        # "never checked because gate is off" from "checked and belongs to
-        # a stale, unrelated string" (`resolve_gate_outcome`'s ``bypassed``
-        # case, deny-by-default but NOT in `_self01_lookup`'s skip_reanchor
-        # bucket) -- so `_offer_rt_ok(primary_name,...)` could go either
-        # way depending on provenance left over from a PRIOR, unrelated
-        # `.name` call in the same process (measured:
-        # `tests/unit/validation/test_binding_proof_wiring.py::
-        # test_a_retained_name_swap_after_the_certificate_is_reported`,
-        # order-dependent without this guard). Skipping the floor mechanism
-        # entirely when the gate is explicitly off keeps that mode's
-        # pre-L3-1 behaviour unchanged -- exactly what "test/internal mode"
-        # should mean for a NEW OPSIN-gated capability.
+        #   mode"): when set, `_final_opsin_validity_gate` is never called for
+        #   the PRIMARY on its own naming path either (namer.py ~:4296's own
+        #   `if not self._disable_opsin_validity_gate:` guard), so no gate
+        #   outcome is recorded for it and `_self01_lookup` cannot distinguish
+        #   "never checked because gate is off" from "checked and belongs to
+        #   a stale, unrelated string" (`resolve_gate_outcome`'s ``bypassed``
+        #   case, deny-by-default but NOT in `_self01_lookup`'s skip_reanchor
+        #   bucket) -- so `_offer_rt_ok(primary_name, ...)` could go either
+        #   way depending on provenance left over from a PRIOR, unrelated
+        #   `.name()` call in the same process (measured:
+        #   `tests/unit/validation/test_binding_proof_wiring.py::
+        #   test_a_retained_name_swap_after_the_certificate_is_reported`,
+        #   order-dependent without this guard). Skipping the floor mechanism
+        #   entirely when the gate is explicitly off keeps that mode's
+        #   pre-L3-1 behaviour unchanged -- exactly what "test/internal mode"
+        #   should mean for a NEW OPSIN-gated capability.
         # * A missing jar: mirrors the EXISTING producer's own requirement
-        # (`_try_general_engine_recovery` ~:3431-3433, `_try_t4_rescue`
+        #   (`_try_general_engine_recovery` ~:3431-3433, `_try_t4_rescue`
         # ~:3646 -- "Keep the abstention without a jar") -- a name must
-        # never ship UNVERIFIED. Without this, `_offer_rt_ok` fails OPEN
-        # (True) for a candidate NO ONE has ever checked, which would let a
-        # von-Baeyer name that must NEVER ship win purely because there was
-        # nothing to disprove it with (measured:
-        # `tests/unit/test_general_fallback_wiring.py::
-        # test_mancude_refused_regardless_of_optin_no_jar`).
+        #   never ship UNVERIFIED. Without this, `_offer_rt_ok` fails OPEN
+        #   (True) for a candidate NO ONE has ever checked, which would let a
+        #   von-Baeyer name that must NEVER ship win purely because there was
+        #   nothing to disprove it with (measured:
+        #   `tests/unit/test_general_fallback_wiring.py::
+        #   test_mancude_refused_regardless_of_optin_no_jar`).
         if self._disable_opsin_validity_gate or not _validity_gate_jar_present():
             return
         if not primary_is_failure and _offer_rt_ok(primary_name, smiles):
@@ -8091,7 +8091,7 @@ class Orthonym:
     def _maybe_append_relative_stereo_offer(self, mol, smiles: str,
                                             primary_name: str,
                                             primary_is_failure: bool) -> None:
-        """: append the ``cis``/``trans`` name of a ring pair to ``self._offers``
+        """append the ``cis``/``trans`` name of a ring pair to ``self._offers``
         as a systematic_verified ``Offer``, IF the primary winner does not already
         full-RT-pass. The eligibility, the conversion and the audits are
         ``rules.relative_stereo.append_relative_stereo_offer``; this method holds the
@@ -8112,8 +8112,8 @@ class Orthonym:
 
         The round trip (OPSIN's SMILES of the name, read by RDKit, full InChIKey)
         can depend on the prefix order although the name's meaning does not
-        , the Blue Book, "Alphanumerical order is used to establish the
-        order of citation of detachable substituent prefixes";:3446, the order
+        (the Blue Book, "Alphanumerical order is used to establish the
+        order of citation of detachable substituent prefixes";, the order
         does not involve stereochemical descriptors). Measured on the P(III) centre
         of PubChem-500k row
         ``Cc1cn([C@H]2CC(O[P@]3O[C@](C)[C@@H]4CCCN43)[C@@H](CO)O2)c(=O)[nH]c1=O``:
@@ -8125,10 +8125,10 @@ class Orthonym:
         carries one too. So the -ordered name never round-trips and the
         molecule had no name. ``t4_coverage.name_prefix_order_fallback`` builds the
         universal floor's name with the parent's prefixes in another order when the
-         spelling fails its round trip at the stereo layer only.
+        spelling fails its round trip at the stereo layer only.
 
         Runs only when ``name`` is a failure name at the end of the outermost
-        best-effort ``name`` (after the exit check), so no name that ships
+        best-effort ``name()`` (after the exit check), so no name that ships
         changes and the PIN, valid and complete tiers never reach it. The name
         ships only when it passes every check a shipped best-effort name passes --
         the coverage audit, the full-InChIKey round trip of this string
@@ -8241,7 +8241,7 @@ class Orthonym:
     def _apply_binding_proof(self, name: str, smiles: str) -> str:
         """ a phase: assert the recorded binding spine on the FINAL name.
 
-        audit -> observe and log only (the name is returned unchanged).
+        audit  -> observe and log only (the name is returned unchanged).
         enforce-> a failed proof abstains (fail closed). No default path sets
                   enforce in a phase.
 
@@ -8288,7 +8288,7 @@ class Orthonym:
         """The default tier's emission rule applies to this call: no breadth flag
         (``--emit-tier pin``), the round-trip gate on with its jar, not the strict
         twin of a wider tier, and the caller's own call (read by ``_budget_scope``
-        at name-scope depth 1; a nested ``name`` names a part of a molecule)."""
+        at name-scope depth 1; a nested ``name()`` names a part of a molecule)."""
         # Review fixes: the paper's default configuration is the PIN style
         # ('--style general' keeps its general forms), and the rule does not depend on
         # the OPSIN jar (in the opt-in reduced mode a strict-path name in PIN form is
@@ -8339,11 +8339,11 @@ class Orthonym:
     def _pin_promotion_eligible(self) -> bool:
         """The default (PIN) tier in its production configuration, at top level:
         no breadth flag, the round-trip gate on with its jar, the PIN style, and
-        this ``name`` is the outermost one (``name_scope_depth == 1``: its own
-        ``_budget_scope`` has entered, no enclosing ``name`` runs).
+        this ``name()`` is the outermost one (``name_scope_depth() == 1``: its own
+        ``_budget_scope`` has entered, no enclosing ``name()`` runs).
 
-        ``is_top_level_naming`` alone is not "the caller's molecule": it reads
-        the fragment-recursion depth, which is 0 while ANY ``name`` dispatches
+        ``is_top_level_naming()`` alone is not "the caller's molecule": it reads
+        the fragment-recursion depth, which is 0 while ANY ``name()`` dispatches
         its whole molecule and which ``isolated_naming_session`` resets to 0 for
         the recovery lane, the rescues and the clean fall-through. So a helper
         instance in the default configuration, created by a producer of an outer
@@ -8353,7 +8353,7 @@ class Orthonym:
         default-tier ``name_compound`` instances of the glycoside aglycone namer
         and of the clean fall-through. Measured on a 119-heavy-atom ChEBI
         glycopeptide at the best-effort tier: 52 wrapper calls in nested
-        ``name`` frames (32 from the peptide sub-namer, 1 from the peptide-acid
+        ``name()`` frames (32 from the peptide sub-namer, 1 from the peptide-acid
         namer of an amido prefix, 19 from the aglycone namer); the nine ChEBI
         peptides the paper recipe lost to its 90 s stall took 102-152 s alone
         against 60-79 s before the re-run existed. At the PIN tier those helpers
@@ -8373,10 +8373,10 @@ class Orthonym:
                 and _validity_gate_jar_present())
 
     def _name_with_book_retry(self, run) -> str:
-        """The retry of ``_book_retry_scope``: ``run`` is one outermost ``name`` call.
+        """The retry of ``_book_retry_scope``: ``run()`` is one outermost ``name()`` call.
         When a book spelling was used and the run left the molecule without a name (a
-        label in place of a name, or a limit error), ``run`` is called again inside
-        ``mechanical_forms`` and its result is used when it is a name. Both runs go
+        label in place of a name, or a limit error), ``run()`` is called again inside
+        ``mechanical_forms()`` and its result is used when it is a name. Both runs go
         through every gate.
 
         The wider tiers only (``_book_retry_applies``). No second run when the first one
@@ -8387,7 +8387,7 @@ class Orthonym:
         carries no label, so this retry runs only when the first run left no name. The
         row API also retries a row labelled ``best_effort`` (a name no round trip
         confirmed) and returns the mechanical row when its label is higher; for such a
-        row ``name`` returns the book-spelled best-effort name where ``name_tiered``
+        row ``name()`` returns the book-spelled best-effort name where ``name_tiered()``
         can return the mechanical, verified one. Deriving the label of every first run
         here would cost each molecule the row computation of ``name_tiered``."""
         from .assembly.book_prefixes import (
@@ -8419,19 +8419,19 @@ class Orthonym:
 
     def _name_with_form_choice(self, fn, forms, args, kwargs) -> str:
         """The charge forms of one input (:func:`_charge_forms`), each named as an outermost
-        ``name`` call of its own; the call returns the best result, with the provenance and
+        ``name()`` call of its own; the call returns the best result, with the provenance and
         records of the run that gave it (the winner is run again last when it was not).
 
         Best is the highest label (``_LABEL_RANK``; a failure label or a limit error is 0), then
         the name that ``assembly.form_choice.beats`` ranks first (the form that keeps more of the
-        configured stereo elements of the input,; the fewer parts recorded as not PIN;
-        (a), the parent that holds the cation; the lower locants of and, then the
-        stereodescriptors by (j), for names that differ only in their locants), then the form that comes first by canonical SMILES.
+        configured stereo elements of the input, the fewer parts recorded as not PIN
+        (a), the parent that holds the cation; the lower locants of and then the
+        stereodescriptors by for names that differ only in their locants), then the form that comes first by canonical SMILES.
         The form the caller drew is one of them, so the result is never lower than the one
         the drawing gave, and every drawing of one species gets one name: 'NUMBERING'
         (the Blue Book), 'low locants are assigned to them in the following decreasing order
         of seniority'; the PIN of 'Cc1c[nH+]c[nH]1' is '4-methyl-1H-imidazol-3-ium', as it is of
-        'Cc1c[nH]c[nH+]1' example '1H-imidazol-3-ium (PIN)',:41396)."""
+        'Cc1c[nH]c[nH+]1' (example '1H-imidazol-3-ium (PIN)')."""
         from .assembly.memo import (
             pop_sandbox as _memo_pop_sandbox, push_sandbox as _memo_push_sandbox)
         from .metrics import provenance as _pv
@@ -8555,8 +8555,8 @@ class Orthonym:
         (``assembly.pin_rerun``), does it name it again with the best-effort ring-
         substituent producers admitted, each name kept only when its vocabulary is
         all PIN vocabulary (``rules.pin_vocabulary.promote_at_pin_tier``) -- e.g.
-        '[2-(thiophen-2-yl)-1,3-thiazol-4-yl]methanamine',
-        the Blue Book), '(4-methylcyclohex-3-en-1-yl)' (e),:3288).
+        '[2-(thiophen-2-yl)-1,3-thiazol-4-yl]methanamine' (
+        the Blue Book), '(4-methylcyclohex-3-en-1-yl)'.
 
         A molecule the first run names, and the default tier emits, keeps that name
         byte for byte, so a route that becomes reachable only through a promoted
@@ -8610,7 +8610,7 @@ class Orthonym:
                 second = self.name(smiles)
             except PerfBudgetExceeded:
                 # Branch review fixes: the re-run shares the hang budgets the first
-                # run armed (this wrapper runs in the outermost name, the frame
+                # run armed (this wrapper runs in the outermost name(), the frame
                 # that owns them), so it can exhaust what the first run left. That
                 # is "no second name": the first run's result, provenance and limit
                 # stand, so ``raise_on_limit=True`` still raises OrthonymLimitError
@@ -8628,7 +8628,7 @@ class Orthonym:
                 # Kept only in PIN form: a round trip passed for THIS string, and the
                 # name carries no fragment or token that labels it below the PIN
                 # (``name_carries_non_pin_part``: 'ethanamide', '1-oxacyclopentan-
-                # 2-yl',...), and the molecule is no multiplicative candidate. A
+                # 2-yl', ...), and the molecule is no multiplicative candidate. A
                 # re-run name that fails any of these is dropped and the molecule
                 # stays as the first run left it.
                 _prov = _pv.get_provenance()
@@ -8647,11 +8647,11 @@ class Orthonym:
                     # PIN. The promoted producers are the best-effort composition
                     # branches (``allow_mancude``), and the vocabulary guard is a
                     # closed list, so a re-run name can be a right-molecule name that
-                    # the Blue Book does not prefer: 'methyl...-3-(methoxycarbonyl)
-                    # pent-3-enoate' for 'dimethyl...butanedioate',
+                    # the Blue Book does not prefer: 'methyl ...-3-(methoxycarbonyl)
+                    # pent-3-enoate' for 'dimethyl ...butanedioate' (
                     # the Blue Book), an oxolan-2-one parent beside a senior
-                    # 1-benzopyran-4-one,:29628), '(1-sulfanylideneethyl)'
-                    # for 'ethanethioyl',:30246). The paper's definition
+                    # 1-benzopyran-4-one, '(1-sulfanylideneethyl)'
+                    # for 'ethanethioyl'. The paper's definition
                     # (tier labels): "pin_unverified means a name in PIN form that
                     # only a breadth producer built". So the name ships labelled
                     # pin_unverified, is_pin False (``name_carries_non_pin_part``), unless evidence on every part
@@ -8693,12 +8693,12 @@ class Orthonym:
         from .assembly.fragment_naming import is_top_level_naming
         if not name or is_failure_name(name) or not is_top_level_naming():
             return name
-        # Only the string the caller gave (``_caller_input``; outside any name a
-        # public entry point's own argument). A nested name of another string --
+        # Only the string the caller gave (``_caller_input``; outside any name() a
+        # public entry point's own argument). A nested name() of another string --
         # the acid of an ester, a salt's component -- names a SMILES RDKit wrote from
         # its own reading, so its configuration is RDKit's by construction; the whole
         # name is checked against the caller's string. Measured: naming
-        # 'CCCCCCC#CCO[S@](=O)c1ccc(C)cc1' runs a nested name of
+        # 'CCCCCCC#CCO[S@](=O)c1ccc(C)cc1' runs a nested name() of
         # 'Cc1ccc([S@@](=O)O)cc1' whose name '(S)-4-methylbenzene-1-sulfinic acid'
         # OPSIN does not read; a check there withdrew it, and with it the ester's
         # right name 'non-2-yn-1-yl (S)-4-methylbenzene-1-sulfinate' (pin_verified,
@@ -8752,7 +8752,7 @@ class Orthonym:
         jar, no input, an inconclusive key compare); and ships an
         'inconclusive' compare. With OPSIN unavailable (a timeout on a loaded host,
         the jar present) the trivial last resort returned 'benzol' for benzene at
-        the default AND best-effort tiers of ``name``, ``name_compound`` and
+        the default AND best-effort tiers of ``name()``, ``name_compound`` and
         ``name_with_confidence``, with no check at all.
 
         Top level only. Returns ``name`` when it passed, else the descriptive
@@ -8772,12 +8772,12 @@ class Orthonym:
           (`_shipped_name_round_trip`, memoized, so a string the gate or an offer
           already read costs no new parse) unless a full-key proof is recorded
           for this string; pass -> labelled verified, else withdrawn;
-        * the default tier: a verified outcome recorded for this string (,
+        * the default tier: a verified outcome recorded for this string (
           the documented constitution-only stereo branch, the full-key ones, the
           twin-spelling one) or one of the documented grammar carve-outs passes; a
           string the gate never judged (``bypassed`` / ``not_run``) goes through the
           default-tier gate now; anything else (an 'inconclusive' compare, 'unavailable' with the
-          jar present,...) is withdrawn. The ``off`` / ``warn``
+          jar present, ...) is withdrawn. The ``off`` / ``warn``
           configurations keep their documented meaning.
         """
         from .assembly.fragment_naming import is_top_level_naming
@@ -8866,7 +8866,7 @@ class Orthonym:
         """
         # wp7: a promoted OPSIN-import trivial name without Blue Book PIN
         # evidence (data.OPSIN_UNVERIFIED_RETAINED_NAMES: 'lepidine', 'nicotine',
-        #...) is no longer a PIN-tier lookup; it is this DEFAULT last resort, so a
+        # ...) is no longer a PIN-tier lookup; it is this DEFAULT last resort, so a
         # molecule the systematic pipeline cannot name keeps the name it had, now
         # labelled non-PIN (source 'trivial_retained'). The general-only
         # (PIN-denied) names stay behind the opt-in flag.
@@ -8897,10 +8897,10 @@ class Orthonym:
 
         Parameters
         ----------
-        smiles: str or rdkit.Chem.Mol
+        smiles : str or rdkit.Chem.Mol
             The structure, as a SMILES string or an RDKit ``Chem.Mol``. A Mol is
             named through RDKit's SMILES of it, after a check that this SMILES
-            holds the same molecule and stereo (see:ref:`python-input`).
+            holds the same molecule and stereo (see :ref:`python-input`).
 
         Returns
         -------
@@ -8926,7 +8926,7 @@ class Orthonym:
         Examples
         --------
         >>> from orthonym import Orthonym
-        >>> Orthonym.name_with_confidence("CCO")["name"]
+        >>> Orthonym().name_with_confidence("CCO")["name"]
         'ethanol'
         """
         # Lone-pair centre written first: the standard spelling of the input is named
@@ -8935,7 +8935,7 @@ class Orthonym:
         # the atoms of the caller's string. Any other input is unchanged.
         spelled, _lp_opened = _lone_pair_input_enter(smiles)
         # The default tier's emission rule (see ``_default_tier_decision``) is
-        # applied once, to the name this call returns: this path is no ``name``
+        # applied once, to the name this call returns: this path is no ``name()``
         # scope, so the rule is switched off for the names it builds on the way.
         from .assembly.fragment_naming import name_scope_depth
         _policy = name_scope_depth() == 0 and self._default_tier_policy_applies()
@@ -8985,19 +8985,19 @@ class Orthonym:
         return md
 
     def _name_with_confidence_impl(self, smiles: str) -> dict:
-        """The body of:meth:`name_with_confidence`, for the string it names.
+        """The body of :meth:`name_with_confidence`, for the string it names.
 
-        The name is the one:meth:`name` gives. This entry point used to run its own
+        The name is the one :meth:`name` gives. This entry point used to run its own
         copy of the naming pipeline (``_name_impl`` and the three final gates) and
-        so lacked everything ``name`` adds around it: the per-molecule state
-        reset (a ``name`` on the same instance left the cascade's excluded-class
-        set behind and the next ``name_with_confidence`` named nothing, as
+        so lacked everything ``name()`` adds around it: the per-molecule state
+        reset (a ``name()`` on the same instance left the cascade's excluded-class
+        set behind and the next ``name_with_confidence()`` named nothing, as
         ``None``), the catch-all that turns a producer exception into the late
-        recovery or an abstention (a molecule ``name`` names crashed it with an
+        recovery or an abstention (a molecule ``name()`` names crashed it with an
         ``AttributeError``), the late recoveries and rescues, the offer selection
         and the floor, and the one canonical abstention label. A molecule
-        ``name`` named could come back from here as ``''`` or as a label. As
-        ``name_tiered`` and ``name_with_tree`` do, it now calls ``name`` (a nested
+        ``name()`` named could come back from here as ``''`` or as a label. As
+        ``name_tiered`` and ``name_with_tree`` do, it now calls ``name()`` (a nested
         public call names the string it is given, ``_lone_pair_input_enter``) and
         reads the confidence record that call stored.
         """
@@ -9019,7 +9019,7 @@ class Orthonym:
             # and the named limit).
             # Perf: zero-false-negative pre-filter -- an RDKit dummy/wildcard atom
             # (atomic number 0) is spelled ONLY as `*`/`[*]` (bare `*`, `[*]`,
-            # `[1*]`,...) or as `[#0]`/decorated (`[13#0]`, `[#0-]`,...) -- both
+            # `[1*]`, ...) or as `[#0]`/decorated (`[13#0]`, `[#0-]`, ...) -- both
             # spellings are checked, so the filter has no false negative, and skips
             # the scope check on the common (non-wildcard) path.
             if _probe is not None and ('*' in smiles or '#0' in smiles):
@@ -9032,7 +9032,7 @@ class Orthonym:
                     _md['abstention'] = _abst.value if _abst else None
                     return _md
             # Wave-2 P2: an isotope-labelled molecule is named by the isotopic
-            # substitution decorator / inside name; nothing
+            # substitution decorator (/) inside name(); nothing
             # scored coverage on that path, so the record is the honest unmeasured
             # one (C4). A decorator that failed closed gives the abstention.
             if _probe is not None:
@@ -9058,7 +9058,7 @@ class Orthonym:
             # MEASURED. The honest record says exactly that: confidence=None,
             # verification='unverified', factors={} (so no consumer can read an
             # atom_coverage that was never computed), handler='unmeasured'.
-            # Shared with the name path via one constructor so the two can no
+            # Shared with the name() path via one constructor so the two can no
             # longer disagree.
             if not metadata['name']:
                 metadata = unmeasured_confidence(name=name)
@@ -9075,7 +9075,7 @@ class Orthonym:
                 _lim = classify_scope_limit(_probe)
                 if _lim is None and is_failure_name(metadata.get('name')):
                     # A ring system a producer refused (OrthonymLimitError, caught
-                    # inside name) left its code as the detail of the abstention
+                    # inside name()) left its code as the detail of the abstention
                     # record; that refusal is the limit, not the structural guess.
                     _rec = peek_abstention()
                     if getattr(_rec, 'detail', None) == 'UNSUPPORTED_RING_SYSTEM':
@@ -9086,11 +9086,11 @@ class Orthonym:
                     _limit = _lim.as_dict()
             metadata['limit'] = _limit
 
-            # Task 1.9 (C8): apply trivial fallback, mirroring name line 1483.
+            # Task 1.9 (C8): apply trivial fallback, mirroring name() line 1483.
             # _apply_trivial_fallback is a no-op when trivial_fallback=False,
             # when called recursively, or when a real PIN was derived — safe.
             metadata['name'] = self._apply_trivial_fallback(metadata['name'], smiles)
-            # Claims conformance part 2 (2026-09-27): the same exit check as name
+            # Claims conformance part 2 (2026-09-27): the same exit check as name()
             # (_exit_round_trip_check): the trivial last resort above is never
             # gated, and no name leaves without a round trip that passed.
             _checked = self._exit_round_trip_check(metadata['name'], smiles)
@@ -9155,12 +9155,12 @@ class Orthonym:
         natural-product parent hydride, when the general-engine recovery can
         produce one -- else None (keep the retained name).
 
-        The mirror of:meth:`_try_retained_fused_upgrade`: that one trades a
+        The mirror of :meth:`_try_retained_fused_upgrade`: that one trades a
         von-Baeyer name for a retained one, this one trades a retained name for
         a recovered one. Both are best-effort-only, RT-gated, whole-molecule
         swaps that leave the PIN default byte-identical.
 
-        `ursane`, `hopane`, `cevane`,... are valid PINs
+        `ursane`, `hopane`, `cevane`, ... are valid PINs
         that OPSIN 2.9.0 cannot parse, so they are whitelisted past the
         gate and ship unverified. On the best-effort path a round-trippable name
         is worth more than the retained spelling, so offer it here -- but adopt
@@ -9224,9 +9224,9 @@ class Orthonym:
         # a phase option (b): thread `_skip_decomposition` through
         # the instance attribute so the DECOMPOSITION_PRE_GENERAL predicate
         # factory + handler shim can read it from kwargs forwarded by
-        # `dispatch`.
+        # `dispatch()`.
         self._skip_decomposition = _skip_decomposition
-        # One naming pass of the outermost name (the unit that bounds the
+        # One naming pass of the outermost name() (the unit that bounds the
         # clean-first offer, ``_prefer_clean_over_floor_substitute``).
         from .assembly.fragment_naming import count_naming_pass
         count_naming_pass()
@@ -9248,7 +9248,7 @@ class Orthonym:
         # does NOT support "mutate state, continue cascade" patterns
         # natively. Per the audit's UNANIMOUS decision, the mutation lives
         # INLINE here BEFORE CFR.dispatch — preserves hard invariant
-        # (every entry's `side_effect_inventory == `) cleanly.
+        # (every entry's `side_effect_inventory == ()`) cleanly.
         #
         # CRITICAL byte-identical gate: in the cascade the mutation at
         # line 1000-1034 was only REACHED when ALL of the prior branches
@@ -9266,7 +9266,7 @@ class Orthonym:
         #
         # CHARGE NEUTRALIZATION for large zwitterions reclassified as
         # 'neutral' by the HA>20 + quaternary-N guard in
-        # `detect_species_type`. These molecules still carry formal
+        # `detect_species_type()`. These molecules still carry formal
         # charges (P-O-, N+) that prevent FG detection SMARTS from matching
         # (e.g., [OX2H] for COOH). Neutralize O- to OH; leave quaternary
         # N+ (no H) charged to preserve valid valence. ONLY applies to
@@ -9307,7 +9307,7 @@ class Orthonym:
         # ============================================================
         # a phase single chokepoint integration: CFR routes input
         # mol; backstops (a phase + 156) wrap output name at
-        # `Orthonym.name` line 654. The CFR dispatcher walks
+        # `Orthonym.name()` line 654. The CFR dispatcher walks
         # DISPATCH_TABLE in priority order; the first predicate that
         # matches wins; the result's handler is invoked here.
         #
@@ -9388,7 +9388,7 @@ class Orthonym:
                 if name is not None or entry.class_id == StoutClass.GENERAL:
                     break
         # a phase: whichever class actually produced this name, so a gate
-        # rejection in name can exclude it and re-enter the cascade.
+        # rejection in name() can exclude it and re-enter the cascade.
         self._last_dispatch_class = result.class_id
 
         # ============================================================
@@ -9487,7 +9487,7 @@ class Orthonym:
                             structural_only=True):
                         # (audit-only): record the certified spine here,
                         # at the inline site, for re-assertion at the exit of
-                        # name. Everything between this point and the return
+                        # name(). Everything between this point and the return
                         # -- the stereo backstop, the grammar repair backstop
                         # and the OPSIN validity gate -- may rewrite the string
                         # the certificate was computed on.
@@ -9632,9 +9632,9 @@ class Orthonym:
         # on ANY non-None name (the original implementation) caused
         # PEPTIDE / SALT / etc. handler outputs to be re-checked
         # against the GENERAL pipeline's confidence store, which is
-        # populated by `assemble_name` and may still hold stale data
+        # populated by `assemble_name()` and may still hold stale data
         # from the PREVIOUS call (the `_confidence_store` is thread-
-        # local and persists across `Orthonym.name` invocations; see
+        # local and persists across `Orthonym.name()` invocations; see
         # `assembly/coverage_scoring.py:_confidence_store`). Pre-CFR
         # the gate only ran on `assembled = assemble_name(...)` output
         # at the very end of the cascade — handler early-returns
@@ -9655,13 +9655,13 @@ class Orthonym:
         # MEASURED before changing (scripts/../a temp dir widen probe, the
         # COMPLETE affected population -- all 714 rows of
         # benchmarks/pubchem_2000.csv with heavy_atoms <= 15, 0 timeouts):
-        # 593 molecules are newly admitted (class GENERAL, HA <= 15)
-        # garbled token: 0 fire
-        # len(name) < 6: 0 fire
-        # confidence < 0.30: 0 fire
-        # atom_coverage < 0.55: 0 fire
-        # => 0 emitted names change. Confirmed by a full A/B naming run
-        # over the same 714 rows (0 diffs).
+        #   593 molecules are newly admitted (class GENERAL, HA <= 15)
+        #   garbled token         : 0 fire
+        #   len(name) < 6         : 0 fire
+        #   confidence < 0.30     : 0 fire
+        #   atom_coverage < 0.55  : 0 fire
+        #   => 0 emitted names change. Confirmed by a full A/B naming run
+        #      over the same 714 rows (0 diffs).
         #
         # So this widening is behaviour-neutral TODAY and is a reachability
         # fix only. It does NOT catch the reference defect, and no threshold
@@ -9723,7 +9723,7 @@ class Orthonym:
             conf_score = conf_data.get('confidence', None)
             conf_handler = conf_data.get('handler', 'unknown')
             # Only gate on confidence when it was actually computed during
-            # assemble_name -- handler='unknown' means no scoring happened
+            # assemble_name() -- handler='unknown' means no scoring happened
             # (e.g., decomposition path, retained names, etc.).
             if (conf_score is not None
                     and conf_handler != 'unknown'
@@ -9750,29 +9750,29 @@ class Orthonym:
             # C4 -- READ BEFORE TRUSTING THIS GATE. Two facts:
             #
             # (1) `atom_cov` here is NOT a coverage measurement. No production
-            # caller passes parent_atom_indices into compute_confidence
-            # (candidate_pool.add's "Risk 1" byte-identical mitigation),
-            # so this value is the name-LENGTH proxy -- numerically equal
-            # to factors['ratio'] -- or a retained-name 1.0. Its
-            # provenance is published as conf_data['coverage_provenance'].
-            # The gate is retained AS IS (removing it would un-suppress
-            # names it currently rejects, which is the unsafe direction),
-            # but it must not be described as verified coverage, and it
-            # cannot be relied on to catch atom drops: the reference
-            # defect CC(C)(C)OOCCO -> 'ethan-1-ol' scores 10/9/1.5 = 0.74
-            # on this proxy and so passes, while its REAL coverage is
-            # 3/9 = 0.33. A sound gate needs producer-side atom records.
+            #     caller passes parent_atom_indices into compute_confidence
+            #     (candidate_pool.add()'s "Risk 1" byte-identical mitigation),
+            #     so this value is the name-LENGTH proxy -- numerically equal
+            #     to factors['ratio'] -- or a retained-name 1.0. Its
+            #     provenance is published as conf_data['coverage_provenance'].
+            #     The gate is retained AS IS (removing it would un-suppress
+            #     names it currently rejects, which is the unsafe direction),
+            #     but it must not be described as verified coverage, and it
+            #     cannot be relied on to catch atom drops: the reference
+            #     defect CC(C)(C)OOCCO -> 'ethan-1-ol' scores 10/9/1.5 = 0.74
+            #     on this proxy and so passes, while its REAL coverage is
+            #     3/9 = 0.33. A sound gate needs producer-side atom records.
             #
             # (2) the missing-measurement default used to be 1.0, i.e. "no
-            # measurement" read as "perfect coverage" -- fail-open. It is
-            # LIVE, not latent: the chain-parent path above publishes a
-            # candidate with handler='chain' and an EMPTY factors dict,
-            # which clears both guards on this branch and then defaults to
-            # 1.0. Missing is now None and handled explicitly. The gate
-            # abstains on None (same control flow as the old 1.0, so no
-            # emitted name changes) because it has nothing sound to gate
-            # on -- an abstention, not a pass. Making it fail CLOSED here
-            # would be a suppression change and needs measuring first.
+            #     measurement" read as "perfect coverage" -- fail-open. It is
+            #     LIVE, not latent: the chain-parent path above publishes a
+            #     candidate with handler='chain' and an EMPTY factors dict,
+            #     which clears both guards on this branch and then defaults to
+            #     1.0. Missing is now None and handled explicitly. The gate
+            #     abstains on None (same control flow as the old 1.0, so no
+            #     emitted name changes) because it has nothing sound to gate
+            #     on -- an abstention, not a pass. Making it fail CLOSED here
+            #     would be a suppression change and needs measuring first.
             if (conf_score is not None
                     and conf_handler != 'unknown'
                     and conf_handler != 'retained_name'):
@@ -9849,7 +9849,7 @@ class Orthonym:
                 return _descriptive_fallback(smiles)
 
         # ============================================================
-        # W8-P4: oxoacid/anhydride atom-drop safety floor /.
+        # W8-P4: oxoacid/anhydride atom-drop safety floor (/).
         # ============================================================
         # Mirrors the organometallic veto above: when a WRONG/DROP structural
         # motif (see _p4_oxoacid_anhydride_leak_motif docstring) is present and
@@ -9881,7 +9881,7 @@ class Orthonym:
         # and the false-positive investigation behind each check's scope.
         # ============================================================
         # Scoped to TOP-LEVEL naming only (never a recursive substituent/
-        # fragment naming call -- e.g. name_fragment_recursively names an
+        # fragment naming call -- e.g. name_fragment_recursively() names an
         # isolated charged fragment such as the boron-anion piece of
         # "trimethylboryl" as a standalone molecule up the call stack; that
         # inner name is not the final shipped name and must not be
@@ -9948,7 +9948,7 @@ class Orthonym:
                                    candidate=name)
                 return _descriptive_fallback(smiles)
 
-        # Orthonym is deterministic-rules-only (-01,): there is no
+        # Orthonym is deterministic-rules-only (-01): there is no
         # ML fallback. The rule-based pipeline output is the final name.
         return name
 
@@ -9996,8 +9996,8 @@ class Orthonym:
         features.triple_bonds = self._find_triple_bonds(mol)
 
         # Assign CIP stereochemistry labels BEFORE extracting stereo info.
-        # -03 (, Pitfall 2): route the SECOND CIP chokepoint through the
-        # single source-of-truth assign_stereochemistry so this path can never
+        # -03 (Pitfall 2): route the SECOND CIP chokepoint through the
+        # single source-of-truth assign_stereochemistry() so this path can never
         # disagree with perception/stereo.py under ORTHONYM_USE_CENTRES_CIP=1.
         # assign_stereochemistry sets _CIPCode (rdCIPLabeler by default; centres
         # when gated ON + available) AND the _CIP_ASSIGNED_PROP idempotent marker
@@ -10024,7 +10024,7 @@ class Orthonym:
             features.mol,
             features.functional_groups
         )
-        # a phase T3: scoped principal-group override /. When the
+        # a phase T3: scoped principal-group override (/). When the
         # charged chokepoint re-enters an S/P-oxoacid anion that coexists with a
         # SENIOR neutral acid (carboxylic), it forces the anion's acid group
         # (sulfonic/sulfinic/phosphonic) as principal so it becomes the suffix and
@@ -10037,7 +10037,7 @@ class Orthonym:
         features.principal_group_atoms = pg_atoms
 
         # a phase: stash the controller flag + oracle onto features (the
-        # features._ring_info transient-attribute pattern at:1532) so CandidatePool.add
+        # features._ring_info transient-attribute pattern at) so CandidatePool.add()
         # can lift them onto the pool (BLOCKER #9 fix). WARNING #9: the oracle is required
         # for the runtime RT-safety gate. Both default to OFF/None (Stage A).
         features._enable_triviality_controller = self._enable_triviality_controller
@@ -10050,7 +10050,7 @@ class Orthonym:
         # Store ester match(es) if principal group is ester
         if pg_name == "ester" and pg_atoms:
             from .rules.ester_seniority import senior_ester
-            features.ester_match = senior_ester(features.mol, pg_atoms)   # "Polyester names formed by using substitutive nomenclature,...": the senior ester
+            features.ester_match = senior_ester(features.mol, pg_atoms)   # "Polyester names formed by using substitutive nomenclature, ...": the senior ester
             features.all_ester_matches = pg_atoms  # All ester matches
 
         # Detect polyfunctional compounds (multiple distinct FGs)
@@ -10081,7 +10081,7 @@ class Orthonym:
         chain_parent(self, features)
 
         # ATOM-PARTITION invariant: a principal-group occurrence is a PARENT SUFFIX, not a
-        # substituent's group. get_principal_group (:4123) gathers every same-prefix-class
+        # substituent's group. get_principal_group() () gathers every same-prefix-class
         # occurrence molecule-wide (the alcohol-class union), so the tertiary OH of a
         # C(C)(C)O arm ON A RING is otherwise emitted as a second ring -ol, double-assigning its
         # atom (it is ALSO in ring_substituents) -> an atom-short, wrong parent
@@ -10092,7 +10092,7 @@ class Orthonym:
         # internal notes.
         #
         # ⚠ POSITIVE EVIDENCE, not parent-absence. Applied AFTER parent selection, BEFORE
-        # assemble_name reads principal_group_atoms (:3623). An earlier "strip if locant NOT in
+        # assemble_name reads principal_group_atoms. An earlier "strip if locant NOT in
         # my computed parent set" over-stripped legitimate suffixes whenever the parent-set
         # computation was incomplete (fused/spiro/orientation): it regressed 6 then 2 PIN gold
         # rows. This instead removes an occurrence ONLY when its locant carbon is provably inside
@@ -10101,7 +10101,7 @@ class Orthonym:
         # whose locant IS a skeletal atom (parent_selection.py:45-52); appended suffixes
         # (-carboxylic acid/-carbaldehyde/...) have an exocyclic locant by design and are left
         # alone. Never empties the suffix set. E1 disjointness stays the backstop.
-        # ⚠ Excludes amines/imine: N-suffixes carry special multi-N locant handling,
+        # ⚠ Excludes amines/imine: N-suffixes carry special multi-N locant handling (
         # N1/N2 locants) and the composer already runs its OWN diamine principal_group_atoms
         # filter (composer.py:6461-6493). A generic strip here runs first and breaks it -- it
         # regressed exactly two amine PIN gold rows to abstention (NCCNCN, CN(C)CCN(C)CCN;
@@ -10188,7 +10188,7 @@ class Orthonym:
         """
         Find substituents attached to the principal chain, keyed by atom index.
 
-        This is used for orient_chain which expects substituent_positions
+        This is used for orient_chain() which expects substituent_positions
         keyed by atom indices on the chain, not by position numbers.
 
         Args:
@@ -10240,7 +10240,7 @@ def _filter_consumed_fg_atoms(functional_groups: dict) -> dict:
            with an anhydride group.
 
     Args:
-        functional_groups: Dict from detect_functional_groups.
+        functional_groups: Dict from detect_functional_groups().
 
     Returns:
         Filtered copy of functional_groups with consumed matches removed.
@@ -10288,23 +10288,23 @@ def _filter_consumed_fg_atoms(functional_groups: dict) -> dict:
 def name_with_tree(smiles: Union[str, Chem.Mol], style: str = "pin"):
     """Name one molecule and return the parts of the name.
 
-    A shortcut for ``Orthonym(style=style,...).name_with_tree(smiles)`` with the switches of the default of
+    A shortcut for ``Orthonym(style=style, ...).name_with_tree(smiles)`` with the switches of the default of
     :func:`name_compound`.
 
     Parameters
     ----------
-    smiles: str or rdkit.Chem.Mol
+    smiles : str or rdkit.Chem.Mol
         The structure, as a SMILES string or an RDKit ``Chem.Mol``. A Mol is named
         through RDKit's SMILES of it, after a check that this SMILES holds the same
-        molecule and stereo (see:ref:`python-input`).
-    style: {"pin", "general", "cas"}, default "pin"
-        Naming style, as for:func:`name_compound`.
+        molecule and stereo (see :ref:`python-input`).
+    style : {"pin", "general", "cas"}, default "pin"
+        Naming style, as for :func:`name_compound`.
 
     Returns
     -------
     NamingResult
-        The name (what:func:`name_compound` returns with ``on_failure="label"``), the tree of its
-        parts as a:class:`NameTreeNode`, and a map from atom index to locant
+        The name (what :func:`name_compound` returns with ``on_failure="label"``), the tree of its
+        parts as a :class:`NameTreeNode`, and a map from atom index to locant
         where one was recorded.
 
     Raises
@@ -10361,11 +10361,11 @@ def name_compound(smiles: Union[str, Chem.Mol], style: str = "pin",
 
     Parameters
     ----------
-    smiles: str or rdkit.Chem.Mol
+    smiles : str or rdkit.Chem.Mol
         The structure, as a SMILES string or an RDKit ``Chem.Mol``. A Mol is named
         through RDKit's SMILES of it, after a check that this SMILES holds the same
-        molecule and stereo (see:ref:`python-input`).
-    style: {"pin", "general", "cas"}, default "pin"
+        molecule and stereo (see :ref:`python-input`).
+    style : {"pin", "general", "cas"}, default "pin"
         Naming style. ``"pin"`` aims at the Preferred IUPAC Name. ``"general"``
         allows general IUPAC forms where the recommendations offer one (for
         example functional class names such as 'dimethyl sulfoxide', hydrate
@@ -10375,37 +10375,37 @@ def name_compound(smiles: Union[str, Chem.Mol], style: str = "pin",
         NO_VERIFIED_PIN is returned. ``"cas"`` is accepted and at present gives
         the names of ``"general"``, except that hydrate names and axial
         descriptors keep their ``"pin"`` form.
-    include_confidence: bool, default False
+    include_confidence : bool, default False
         Return a dictionary instead of a string. Its ``"name"`` key holds the
         name, ``"handler"`` the part of the engine that built it, and
         ``"confidence"`` and ``"factors"`` a coverage score and its parts.
         ``"confidence"`` is ``None`` when no measurement was taken.
-    enable_triviality_controller: bool, default False
+    enable_triviality_controller : bool, default False
         Where the recommendations prefer a retained parent name to the systematic
         one, use the retained name. Each change is checked by an OPSIN round trip.
         The environment setting ``ORTHONYM_ENABLE_TRIVIALITY_CONTROLLER=1`` turns
         this on as well.
-    enable_group_splitting: bool, default False
+    enable_group_splitting : bool, default False
         When an ester or thioester group inside a larger molecule has no prefix
         form, write it as its parts (``oxo`` plus ``ethoxy``, for example) instead
         of giving up. Each split name must pass an OPSIN round trip. The
         environment setting ``ORTHONYM_ENABLE_GROUP_SPLITTING=1`` turns this on
         as well.
-    trivial_fallback: bool, default False
+    trivial_fallback : bool, default False
         When no preferred name can be built, also allow a retained trivial name
         that is not a preferred name. A molecule whose preferred name can be built
         keeps it. Turns on ``enable_triviality_controller``.
-    emit_tier: {"pin", "valid", "complete", "best-effort", "full-coverage"} or None
+    emit_tier : {"pin", "valid", "complete", "best-effort", "full-coverage"} or None
         The tier, by the name of ``--emit-tier``. ``None`` is the default described
         above (``best-effort`` for ``style="pin"`` when OPSIN reads the names back,
         else ``"pin"``). Not with the four switches below (``ValueError``).
-    general_fallback: bool or None, default None
+    general_fallback : bool or None, default None
         When the strict path declines, try the general naming engine (the
         ``valid`` tier of the command line). Its names must pass an atom-coverage
         certificate and a full-InChIKey round trip. ``None`` means "off" for a
         call you make; the engine uses it to pass the setting on when it names
         parts of a molecule.
-    general_fallback_unverified: bool or None, default None
+    general_fallback_unverified : bool or None, default None
         Also switch on the ``best-effort`` tier: the last-resort producers, von
         Baeyer and spiro names for ring systems of up to 100 skeletal atoms and 15
         rings (the other tiers build these names for ring systems of up to 40
@@ -10413,21 +10413,21 @@ def name_compound(smiles: Union[str, Chem.Mol], style: str = "pin",
         with one exception: a molecule that has no other name gets the name the default tier gives it when OPSIN cannot read the
         stereodescriptors of that name, with the label the default tier gives it (``pin_unverified``). ``None`` as
         for ``general_fallback``.
-    allow_aromatic_general: bool or None, default None
+    allow_aromatic_general : bool or None, default None
         Let the general engine also name aromatic and heterocyclic ring systems
         (the ``complete`` tier). ``None`` as for ``general_fallback``.
-    full_coverage: bool or None, default None
+    full_coverage : bool or None, default None
         Also try the coordination-name builder for metal tetrapyrrole and corrin
         complexes (the ``full-coverage`` tier). It builds a name or declines.
         ``None`` as for ``general_fallback``.
-    raise_on_limit: bool, default False
+    raise_on_limit : bool, default False
         The same as ``on_failure="raise"``, and it wins over ``on_failure``.
-    binding_proof: {"off", "audit", "enforce"}, default "off"
+    binding_proof : {"off", "audit", "enforce"}, default "off"
         An extra check that every part of a general-engine name still maps onto
         the atoms it names in the final string. ``"audit"`` records the result
         and never changes the name; ``"enforce"`` also declines when the check
         fails.
-    on_failure: {"empty", "label", "raise"}, default "empty"
+    on_failure : {"empty", "label", "raise"}, default "empty"
         What the call gives for a structure that gets no name. ``"empty"``: the
         empty string, with one warning on the logger ``orthonym`` that holds the
         SMILES, the limit code and the label. ``"label"``: the label, such as
@@ -10471,7 +10471,7 @@ def name_compound(smiles: Union[str, Chem.Mol], style: str = "pin",
         smiles = _input_mol.smiles_for(smiles)
     from .assembly.fragment_naming import name_scope_depth
     from .tiers import resolve_switches
-    # a nested call (name_scope_depth > 0) inherits the tier of its caller; the caller's own call is the default
+    # a nested call (name_scope_depth() > 0) inherits the tier of its caller; the caller's own call is the default
     general_fallback, general_fallback_unverified, allow_aromatic_general, full_coverage = resolve_switches(
         style, emit_tier, general_fallback, general_fallback_unverified, allow_aromatic_general, full_coverage,
         own_call=name_scope_depth() == 0)
@@ -10480,7 +10480,7 @@ def name_compound(smiles: Union[str, Chem.Mol], style: str = "pin",
         if not is_top_level_naming():
             from .assembly.nested_memo import cached_nested_naming, renaming_state
             # The ambient state of a re-entrant naming (``nested_memo.renaming_state``: the tier flags,
-            # decision A's N-acyl float scope, the peptide handler's attempt,...) changes the name, so it is a
+            # decision A's N-acyl float scope, the peptide handler's attempt, ...) changes the name, so it is a
             # key part.
             _key = (smiles, style, enable_triviality_controller, enable_group_splitting,
                     trivial_fallback, general_fallback, general_fallback_unverified,
@@ -10515,12 +10515,12 @@ def _name_compound_impl(smiles: str, style: str = "pin",
                    raise_on_limit: bool = False,
                    binding_proof: str = "off",
                    on_failure: str = "label"):
-    """The body of:func:`name_compound`, for a SMILES string.
+    """The body of :func:`name_compound`, for a SMILES string.
 
-    ``on_failure`` is the mode:func:`orthonym.failure_mode.resolve` gave the call:
+    ``on_failure`` is the mode :func:`orthonym.failure_mode.resolve` gave the call:
     ``"empty"`` only for the caller's own call (a failure is then blanked and logged
     here, in the dict of ``include_confidence`` too), a nested call always ``"label"``.
-    The arguments are those of:func:`name_compound`.
+    The arguments are those of :func:`name_compound`.
     """
     #: inherit the engine flag from the propagation ctx when the
     # caller didn't say — fragment/component recursion re-enters through
@@ -10614,7 +10614,7 @@ def _name_with_namer(namer, smiles: str, include_confidence: bool, raise_on_limi
                     return result
                 return _descriptive_fallback(smiles)
             return result
-        # If name returned empty/None, generate descriptive fallback
+        # If name() returned empty/None, generate descriptive fallback
         return _descriptive_fallback(smiles)
     except ValueError:
         raise  # Re-raise ValueError (invalid SMILES) for caller to handle
@@ -10644,7 +10644,7 @@ def name_pipeline_only(smiles: str, style: str = "pin"):
     # naive (smiles, style) key is PROVEN output-changing -- the result depends on
     # the ambient tier contextvars (1 same-key-different-result observed), so the
     # ambient naming state is IN the key. push_scope creates a scope iff none is open (a
-    # standalone call), else shares the outer name scope. Fail-open + verify-mode
+    # standalone call), else shares the outer name() scope. Fail-open + verify-mode
     # checked; plan internal notes Step 2.
     from .assembly.memo import cache_or_compute, pop_scope, push_scope
 
@@ -10653,7 +10653,7 @@ def name_pipeline_only(smiles: str, style: str = "pin"):
             namer = Orthonym(style=style)
             return namer._name_impl(smiles, _skip_decomposition=True)
         except OrthonymLimitError:
-            # G0 (DD7 S1,): a fragment-level fail-closed refusal is "no
+            # G0 (DD7 S1): a fragment-level fail-closed refusal is "no
             # name", not a crash — propagate as None so the decomposition engine
             # treats the fragment as out-of-scope and tries another strategy.
             # Caught explicitly (before the broad except) so the intent is
@@ -10667,7 +10667,7 @@ def name_pipeline_only(smiles: str, style: str = "pin"):
     try:
         from .assembly.nested_memo import renaming_state
         # The ambient state of a re-entrant naming call (the tier flags, decision A's N-acyl float scope, the peptide
-        # handler's attempt and its stand of a peptide name,...): a key of the tier flags and the N-acyl scope alone
+        # handler's attempt and its stand of a peptide name, ...): a key of the tier flags and the N-acyl scope alone
         # served '(2-amino-3-hydroxypropanamido)acetic acid', named outside the peptide handler's second attempt, to
         # that attempt, where the same SMILES is '2-amino-3-hydroxypropanoylglycine'.
         _key = (smiles, style, renaming_state(), wider_tier_ctx.get())
@@ -10724,7 +10724,7 @@ def _descriptive_fallback(smiles: str) -> str:
     'gold compound (not supported)'. For organic molecules that failed
     naming, returns 'unknown organic compound'.
 
-     (a phase): this now delegates to ``errors.classify_failure_limit``
+    (a phase): this now delegates to ``errors.classify_failure_limit``
     — the single classifier that also backs the named ``OrthonymLimitError``
     catalog. The returned ``.message`` is byte-identical to the strings this
     function returned before (so the default always-emit output is unchanged);
@@ -10761,10 +10761,10 @@ def classify_limit(smiles: Union[str, Chem.Mol]) -> Optional[OrthonymLimitError]
 
     Parameters
     ----------
-    smiles: str or rdkit.Chem.Mol
+    smiles : str or rdkit.Chem.Mol
         The structure, as a SMILES string or an RDKit ``Chem.Mol``. A Mol is named
         through RDKit's SMILES of it, after a check that this SMILES holds the same
-        molecule and stereo (see:ref:`python-input`).
+        molecule and stereo (see :ref:`python-input`).
 
     Returns
     -------

@@ -1,22 +1,22 @@
 """Centralized substituent fragment naming module.
 
-Provides name_substituent_fragment -- the single entry point for naming
+Provides name_substituent_fragment() -- the single entry point for naming
 any substituent (linear, branched, functionalized, or ring-containing) from
 its atom indices within a parent molecule.
 
 Architecture:
-  1. Fast path: linear terminal alkyl substituents use get_alkyl_name directly.
+  1. Fast path: linear terminal alkyl substituents use get_alkyl_name() directly.
   2. Retained PREFERRED names: phenyl, benzyl, retained cycloalkyls, tert-butyl
      (F-T9/DD6: isopropyl/sec-butyl/isobutyl/neopentyl are NOT retained —
      their located PINs come from _located_acyclic_alkyl_name in step 3/2d).
   3. Located / recursive path: a branched or internally-attached acyclic alkyl is
      named by its own principal chain numbered from the free valence
      (_located_acyclic_alkyl_name: propan-2-yl, butan-2-yl, 2-methylpropyl);
-     other fragments extract SMILES and convert via parent_to_prefix.
+     other fragments extract SMILES and convert via parent_to_prefix().
 
 The function returns RAW prefix names WITHOUT enclosing marks (parentheses/brackets).
 The caller (format_substituent_prefix in naming_utils.py) handles wrapping based on
-is_complex_substituent and multiplier logic.
+is_complex_substituent() and multiplier logic.
 
 References:
     IUPAC 2013 (substituent prefix naming)
@@ -155,7 +155,7 @@ def _attach_is_chain_terminus(mol, sub_atoms: List[int], attach_idx) -> bool:
 
 
 # ============================================================================
-# Unsaturated Linear Chain Naming (IUPAC
+# Unsaturated Linear Chain Naming (IUPAC)
 # ============================================================================
 
 
@@ -165,7 +165,7 @@ def _name_aryl_vinyl_substituent(
     attach_idx: int,
     parent_set: Set[int],
 ) -> Optional[str]:
-    """Wave2 /: name an acyclic UNSATURATED all-carbon
+    """Wave2 (/): name an acyclic UNSATURATED all-carbon
     chain substituent that carries one or more RING substituents — the styryl /
     aryl-vinyl class ``Ar-CH=CH-`` -> ``(E)-2-phenylethenyl`` (PIN
     ``2-phenylethen-1-yl``).
@@ -289,7 +289,7 @@ def _name_aryl_vinyl_substituent(
             double_locs.append(i + 1)
         elif bt == 3.0:
             triple_locs.append(i + 1)
-    from .locant_omission import two_carbon_chain_locants_omitted as _omit; stem = _build_alkenyl_name(n, a_locant, double_locs, triple_locs) if n > 2 or not double_locs else ('ethenyl' if _omit(mol, chain) and all(bd.GetBondTypeAsDouble() == 1.0 for bd in mol.GetAtomWithIdx(attach_idx).GetBonds() if bd.GetOtherAtomIdx(attach_idx) not in sub_set) else 'ethen-1-yl')  # noqa: E702,E501 -- a ring on C2 makes the free-valence locant essential: '2-phenylethen-1-yl', the Blue Book; '2-chloroethen-1-yl (preferred prefix)':3003; '[(E)-2-{...}ethen-1-yl]' (PIN):50807); with no isomer every locant goes ('triphenylethenyl',:2953), but a ylidene keeps them ('2-bromoethen-1-ylidene' (PIN):45805)
+    from .locant_omission import two_carbon_chain_locants_omitted as _omit; stem = _build_alkenyl_name(n, a_locant, double_locs, triple_locs) if n > 2 or not double_locs else ('ethenyl' if _omit(mol, chain) and all(bd.GetBondTypeAsDouble() == 1.0 for bd in mol.GetAtomWithIdx(attach_idx).GetBonds() if bd.GetOtherAtomIdx(attach_idx) not in sub_set) else 'ethen-1-yl')  # noqa: E702,E501 -- a ring on C2 makes the free-valence locant essential: '2-phenylethen-1-yl' (the Blue Book; '2-chloroethen-1-yl (preferred prefix)'; '[(E)-2-{...}ethen-1-yl]' (PIN)); with no isomer every locant goes ('triphenylethenyl'), but a ylidene keeps them ('2-bromoethen-1-ylidene' (PIN))
     if not stem:
         return None
 
@@ -318,7 +318,7 @@ def _name_aryl_vinyl_substituent(
 
     # (5) Assemble locant-sorted ring-substituent prefixes + stem.
     from .composer import _format_prefix_groups, alpha_sort_key_rs, format_substituent_prefix
-    prefix = _format_prefix_groups(dict(ring_prefix_groups)) if stem not in ('ethenyl', 'ethynyl') else ''.join(format_substituent_prefix(k, [], len(v)) for k, v in sorted(ring_prefix_groups.items(), key=lambda kv: alpha_sort_key_rs(kv[0])))  # noqa: E501 -- no locant when no isomer exists ('chlorodiazenyl (preferred prefix)',:2953): 'phenylethynyl'
+    prefix = _format_prefix_groups(dict(ring_prefix_groups)) if stem not in ('ethenyl', 'ethynyl') else ''.join(format_substituent_prefix(k, [], len(v)) for k, v in sorted(ring_prefix_groups.items(), key=lambda kv: alpha_sort_key_rs(kv[0])))  # noqa: E501 -- no locant when no isomer exists ('chlorodiazenyl (preferred prefix)'): 'phenylethynyl'
     name = f"{prefix}{stem}"
 
     # (6) E/Z descriptor for stereogenic chain double bonds (bond CIP, not atom).
@@ -380,11 +380,11 @@ def _name_unsaturated_chain(
        (attachment point) first, then lowest locants to unsaturation
 
     Examples:
-        CH2=CH- (attached at CH=) -> ethenyl
+        CH2=CH-  (attached at CH=)  -> ethenyl
         CH2=CH-CH2- (attached at CH2) -> prop-2-en-1-yl
-        CH3-CH=CH- (attached at CH=) -> prop-1-en-1-yl
+        CH3-CH=CH- (attached at CH=)  -> prop-1-en-1-yl
         CH2=C(CH3)- (attached at C=) -> prop-1-en-2-yl
-        HC#C- (attached at C) -> ethynyl
+        HC#C- (attached at C)         -> ethynyl
 
     Args:
         mol: RDKit Mol object.
@@ -490,11 +490,11 @@ def _name_unsaturated_chain(
                 triple_locs.append(i + 1)
 
         all_unsat = sorted(double_locs + triple_locs)
-        # IUPAC: lowest to free valence first, then to unsaturation; (the Blue Book
-        #:22632): (h) the free valence,:22718), (i) the multiple bonds regardless of
-        # type, then the double bonds,:22726;,:16489 "If a choice remains,
+        # IUPAC lowest to free valence first, then to unsaturation; (the Blue Book
+        #): (h) the free valence, (i) the multiple bonds regardless of
+        # type, then the double bonds ("If a choice remains,
         # preference for low locants is given to the double bonds", 'hept-1-en-6-yn-4-yl (preferred
-        # prefix)',:17256). Without the last term 'C#CC[CH]CC=C' (the multiple bonds at {1,6}
+        # prefix)'). Without the last term 'C#CC[CH]CC=C' (the multiple bonds at {1,6}
         # either way) was named from whichever end the atoms of the input listed first.
         key = (a_locant, all_unsat, sorted(double_locs))
 
@@ -528,20 +528,20 @@ def _located_stereo_block(mol, locant_of: Dict[int, int]) -> str:
     numbering is ``locant_of`` (atom index -> substituent locant), or ``''``.
 
     Covers both kinds of stereogenic unit in one block, which is what the Blue
-    Book does: under ``## **** PRINCIPAL SUBSTITUENT CHAINS IN COMPOUNDS
-    WITH STEREOGENIC CENTERS`` (``the Blue Book``) the preferred name is
+    Book does: under ``## PRINCIPAL SUBSTITUENT CHAINS IN COMPOUNDS
+    WITH STEREOGENIC CENTERS`` (the Blue Book) the preferred name is
     ``[(2Z,4R,5E)-4-methylhepta-2,5-dien-4-yl]siline (PIN)`` -- R/S and E/Z
     interleaved in ONE parenthesis and cited in LOCANT order (2, 4, 5), not
     grouped by kind. ``### Stereodescriptors used in substitutive
-    nomenclature`` (``the Blue Book``) supplies the locant requirement:
+    nomenclature`` (the Blue Book) supplies the locant requirement:
     "*In preferred IUPAC names, stereodescriptors, preceded by a locant, must be
     cited to specify each stereogenic unit*".
 
     A double bond is located at the LOWER of its two atoms' locants, the same
     convention ``_build_alkenyl_name`` uses for the ``-en-`` locant itself, so
     the descriptor locant and the ene locant always agree -- ``(1E)-prop-1-en-1-yl``
-    (``the Blue Book``, ``## **** NAMING OF STEREOISOMERS``) and
-    ``(2E)-but-2-en-1-yl`` (``:45437``) are the verbatim PIN tokens.
+    (the Blue Book``## NAMING OF STEREOISOMERS``) and
+    ``(2E)-but-2-en-1-yl`` are the verbatim PIN tokens.
 
     Only DEFINED elements are cited: an undefined centre carries no ``_CIPCode``
     and a PIN may not invent a configuration the structure does not specify.
@@ -568,7 +568,7 @@ def _located_stereo_block(mol, locant_of: Dict[int, int]) -> str:
     if len(locant_of) == 1:
         # a ONE-carbon chain cites no locant, and its descriptor none: "Sphere I."
         # (the Blue Book), '[(R)-germyl(methoxy)(methylsulfanyl)methyl]silane (PIN) (the locant '1'
-        # is related to the digraph; it is not required in the name)' (:45031)
+        # is related to the digraph; it is not required in the name)'
         return '(' + render_locants(code for _loc, code in terms) + ')-'
     return '(' + render_locants(f'{loc}{code}' for loc, code in terms) + ')-'
 
@@ -599,8 +599,8 @@ def _build_alkenyl_name(
     if not double_locants and not triple_locants:
         # A saturated chain (its multiple bonds, if any, are ylidene prefixes of the group): General
         # methodology for naming substituent groups (the Blue Book), method (1), "The atom with the free
-        # valence terminates a chain and always has the locant '1', which is omitted from the name" (:15813),
-        # '(5-methyl-2,3-dimethylidenehexyl)cyclohexane (PIN)' (:25723, under; method (2) otherwise,
+        # valence terminates a chain and always has the locant '1', which is omitted from the name",
+        # '(5-methyl-2,3-dimethylidenehexyl)cyclohexane (PIN)' (under); method (2) otherwise,
         # 'propan-2-yl'
         return f"{stem}yl" if attach_locant == 1 else f"{stem}an-{attach_locant}-yl"
 
@@ -659,10 +659,10 @@ def _maximal_chains_through(mol, carbon_set, attach_idx):
     valence atom ``attach_idx`` and has the greatest number of atoms, once each, as an atom list
     in one of its two orientations; None when there are more than ``_CHAIN_ENUM_CAP``.
 
-     'THE PRINCIPAL SUBSTITUENT CHAIN' (the Blue Book), criterion (b) 'the greater
-    number of skeletal atoms, i.e., the longest chain',:22660), which the book ranks
+    'THE PRINCIPAL SUBSTITUENT CHAIN' (the Blue Book), criterion (b) 'the greater
+    number of skeletal atoms, i.e., the longest chain', which the book ranks
     above unsaturation in a substituent ('In acyclic substituents the order of seniority between
-    unsaturation and length of chain given in earlier recommendations is reversed',:22639). The
+    unsaturation and length of chain given in earlier recommendations is reversed'). The
     skeleton is a tree, so the longest chain through ``attach_idx`` joins the two deepest arms
     out of it; every pair of arms of that total depth and every longest path in each arm gives
     one chain. The producers used to keep the first of tied arms, which made the name depend
@@ -722,13 +722,13 @@ def _principal_chain_candidates(mol, sub_set, carbon_set, attach_idx):
     """The oriented chains that tie for the principal chain of an acyclic substituent, in a fixed
     order, or None when the selector declines (too many chains).
 
-     (the Blue Book), criteria applied in turn to the chains of greatest length
+    (the Blue Book), criteria applied in turn to the chains of greatest length
     (``_maximal_chains_through``): (d) the greater number of multiple bonds regardless of type,
-    then of double bonds,:22682); (h) the lowest locant for the free valence,
-    :22718); (i) the lowest locants for multiple bonds regardless of type, then for double bonds
-    ,:22726; 'hept-1-en-6-yn-4-yl (preferred prefix)',:17256); (k) the greatest number
-    of substituents of any kind,:22740); (l) their lowest locants,:22768;
-    '4-hydroxy-3-(2-hydroxyethyl)pentan-2-yl (preferred prefix)',:22780). A chain's orientation
+    then of double bonds; (h) the lowest locant for the free valence (
+    ); (i) the lowest locants for multiple bonds regardless of type, then for double bonds
+    ('hept-1-en-6-yn-4-yl (preferred prefix)'); (k) the greatest number
+    of substituents of any kind; (l) their lowest locants (
+    '4-hydroxy-3-(2-hydroxyethyl)pentan-2-yl (preferred prefix)'). A chain's orientation
     is a candidate too: the two numberings of one chain are ranked by the same key. The caller
     breaks a tie that remains with criterion (m) (``_resolve_chain_tie``)."""
     chains = _maximal_chains_through(mol, carbon_set, attach_idx)
@@ -768,7 +768,7 @@ def _resolve_chain_tie(candidates, branch_groups_of):
     ``branch_groups_of(chain)`` is the ``{prefix name: [locants]}`` of the chain's substituents
     (None when one cannot be named). Chains that give one name are one choice. Otherwise
     criterion (m) 'the lowest locants for the substituent(s) cited earlier in alphanumerical order'
-    , the Blue Book) decides between chains that cite the same substituents; chains
+    (the Blue Book) decides between chains that cite the same substituents; chains
     that tie on (k) and (l) with different substituents, or that (m) does not separate, are not
     built (fail closed, as ``_name_branched_polyfunctional_substituent`` does)."""
     built = []
@@ -798,16 +798,16 @@ def _resolve_chain_tie(candidates, branch_groups_of):
 
 
 def _name_branched_alkenyl_substituent(mol, sub_atoms, attach_idx):
-    """ / /: a BRANCHED acyclic ALL-CARBON substituent
+    """/ / a BRANCHED acyclic ALL-CARBON substituent
     bearing >=1 C=C/C#C, named by its own principal chain THROUGH the free valence
-    with the free-valence locant explicitly cited (1): free valences have
+    with the free-valence locant explicitly cited (free valences have
     priority for low locants and locant '1' MUST be cited for acyclic groups).
 
     The linear ``_name_unsaturated_chain`` declines branched fragments (its
     ``c_nbrs > 2`` guard), so before this handler they fell through to the free-
     molecule recursion + ``parent_to_prefix``, whose ``-e``->``-yl`` fallback DROPS
     the free-valence locant (``2-methylprop-1-enyl`` instead of ``2-methylprop-1-
-    en-1-yl``) or emits a wrong-connectivity name (-> ``unknown`` for prenyl).
+    en-1-yl``) or emits a wrong-connectivity name ( -> ``unknown`` for prenyl).
 
     Scope (fail-closed -> next handler / recursion otherwise): acyclic, all-carbon,
     uncharged, has unsaturation AND branching. Reuses the existing
@@ -924,7 +924,7 @@ def _name_branched_alkenyl_substituent(mol, sub_atoms, attach_idx):
 
 
 def _name_unsaturated_oxo_substituent(mol, sub_atoms, attach_idx, parent_set):
-    """ oxo /: an ACYCLIC all-carbon substituent chain
+    """ (oxo /): an ACYCLIC all-carbon substituent chain
     that is UNSATURATED (>=1 C=C/C#C) and carries >=1 in-chain/terminal carbonyl
     (aldehyde or ketone) -> the carbonyl is the detachable prefix 'oxo' on the
     chain numbered from the free valence, e.g. -C(=CH2)-CHO -> '3-oxoprop-1-en-2-yl'.
@@ -982,7 +982,7 @@ def _name_unsaturated_oxo_substituent(mol, sub_atoms, attach_idx, parent_set):
         if j.GetIdx() in bset and j.GetIdx() > i)
     if not has_unsat:
         return None                     # saturated oxo -> polyfunctional tier owns it
-    # an oxo on the free-valence carbon = acyl -> decline note (m))
+    # an oxo on the free-valence carbon = acyl -> decline (note (m))
     if attach_idx in oxo_hosts:
         return None
     # trace the chain terminal -> terminal
@@ -1017,7 +1017,7 @@ def _name_unsaturated_oxo_substituent(mol, sub_atoms, attach_idx, parent_set):
         pos = {idx: i + 1 for i, idx in enumerate(chain)}
         oxo_locs = sorted(pos[h] for h in oxo_hosts for _ in range(oxo_hosts[h]))
         unsat = sorted(dbl + trp)
-        #: (c) free valence, (e) unsaturation, (f) detachable prefix oxo
+        # (c) free valence, (e) unsaturation, (f) detachable prefix oxo
         key = (fv, unsat, oxo_locs)
         if best is None or key < best[0]:
             stem = _build_alkenyl_name(n, fv, dbl, trp)   # 'prop-1-en-2-yl'
@@ -1028,7 +1028,7 @@ def _name_unsaturated_oxo_substituent(mol, sub_atoms, attach_idx, parent_set):
             best = (key, f"{ostr}{stem}", pos)            # '3-oxo' + 'prop-1-en-2-yl'
     if not best:
         return None
-    # NAMING OF STEREOISOMERS (the Blue Book, sentence:44643): the E/Z (and R/S) descriptors of the substituent's own backbone
+    # NAMING OF STEREOISOMERS (the Blue Book, sentence): the E/Z (and R/S) descriptors of the substituent's own backbone
     # are cited "at the front of the corresponding prefix", at the substituent's own locants --
     # '(1E)-3-oxobut-1-en-1-yl'. The fragment is an unbranched all-carbon chain (guards above), so
     # every stereo element lies on the numbered backbone (same contract as `_name_unsaturated_chain`).
@@ -1041,26 +1041,26 @@ _HALOGEN_PREFIX = {"F": "fluoro", "Cl": "chloro", "Br": "bromo", "I": "iodo"}
 # ============================================================================
 # inside a SUBSTITUENT (enclosing-mark) scope
 # ============================================================================
-# ```` (``the Blue Book Blue Book``), under ````
+# (the Blue Book), under
 # "Omission of locants":
 #
-# "All locants are omitted in compounds or substituent groups in which all
-# substitutable positions are completely substituted or modified, for
-# example, by hydro, in the same way. Except for hydrogen atoms attached to
-# chalcogen atoms, such as in acids, alcohols, and to the carbon atoms of
-# formyl groups (aldehydes), all hydrogen atoms are considered
-# substitutable."
+#     "All locants are omitted in compounds or substituent groups in which all
+#      substitutable positions are completely substituted or modified, for
+#      example, by hydro, in the same way. Except for hydrogen atoms attached to
+#      chalcogen atoms, such as in acids, alcohols, and to the carbon atoms of
+#      formyl groups (aldehydes), all hydrogen atoms are considered
+#      substitutable."
 #
-# and its counter-clause ``:3009``: *"In case of partial substitution or
+# and its counter-clause: *"In case of partial substitution or
 # modification, all numerical prefixes must be indicated. The prefix 'per-' is no
 # longer recommended."*
 #
 # ★ It is the ONLY one of the six licences whose text says *"compounds or
 # **substituent groups**"* -- the others speak only of parent structures. That word
-# is what licenses ``1-chloro-2-(pentafluoroethyl)benzene (PIN)`` (``:3023``).
+# is what licenses ``1-chloro-2-(pentafluoroethyl)benzene (PIN)``.
 #
-# The licence is carved out of the DENY-DEFAULT ```` "Citation of locants"
-# (``:2869``), which is scoped *"as defined by its appropriate enclosing marks"*.
+# The licence is carved out of the DENY-DEFAULT "Citation of locants"
+#, which is scoped *"as defined by its appropriate enclosing marks"*.
 # That scoping sentence is the whole mechanism here: in
 # ``1-chloro-2-(pentafluoroethyl)benzene`` the ethyl group inside the parentheses is
 # completely and uniformly substituted and omits, while the benzene ring outside is
@@ -1070,12 +1070,12 @@ _HALOGEN_PREFIX = {"F": "fluoro", "Cl": "chloro", "Br": "bromo", "I": "iodo"}
 # ``composer._format_prefix_groups`` (whose ``composer.py:216`` caller is
 # parent-level and would strip ``benzenehexol``'s siblings).
 #
-# The class is **OPEN**: ``:3009`` retires the ``per-`` contraction, which *was*
+# The class is **OPEN**: retires the ``per-`` contraction, which *was*
 # exactly a closed-list mechanism, and the 2013 recommendations replaced it with
 # counting. So a table keyed on ``"pentafluoroethyl"`` is wrong on its complement by
 # construction -- ``heptafluoropropyl``, ``pentachloroethyl``,
 # ``heptafluoropropan-2-yl`` are all entailed and none is printed in the Blue Book
-# (``:3023`` is the ONLY printed instance of any of them; verified by grep).
+# (is the ONLY printed instance of any of them; verified by grep).
 # Structural predicate only.
 _L5_CHAIN_HYDRIDE_CACHE: Dict[Tuple[int, int], object] = {}
 
@@ -1088,14 +1088,14 @@ def _l5_chain_parent_hydride(chain_len: int, k: int):
     the dummy is the last atom and carries no hydrogen, so it is never a
     substitutable position.
 
-     speaks of the substitutable positions of the PARENT, so the licence
+    speaks of the substitutable positions of the PARENT, so the licence
     has to be measured against the UNDECORATED chain: on the input molecule a fully
     substituted carbon has zero hydrogens and the count that decides the licence
     would be lost. Same reason, and the same idiom, as
-    ``rules/benzene.py::_benzene_parent_hydride`` -- which is the site behind the
+    ``rules/benzene.py::_benzene_parent_hydride()`` -- which is the site behind the
     ``benzenehexol`` (omits) vs ``cyclohexane-1,2,3,4,5,6-hexol`` (retains) pair.
 
-    The dummy consumes exactly one hydrogen (****, ``:15813``: *"The atom with
+    The dummy consumes exactly one hydrogen (: *"The atom with
     the free valence terminates a chain and always has the locant '1', which is
     omitted from the name"*), and the attachment carbon's REMAINING hydrogens still
     count. That arithmetic is what makes the Blue Book print ``penta``fluoroethyl:
@@ -1116,14 +1116,14 @@ def _l5_chain_parent_hydride(chain_len: int, k: int):
     hydride = rw.GetMol()
     try:
         Chem.SanitizeMol(hydride)
-    except Exception:  # noqa: BLE001 -- deny-by-default
+    except Exception:  # noqa: BLE001  -- deny-by-default
         return None
     _L5_CHAIN_HYDRIDE_CACHE[key] = hydride
     return hydride
 
 
 def _l5_substituent_prefix(mol, sub_atoms, chain, k, groups) -> Optional[str]:
-    """```` (``:3007``) for ONE substituent enclosing-mark scope.
+    """() for ONE substituent enclosing-mark scope.
 
     Returns the **locant-free** prefix string (``'pentafluoro'``) when the licence
     positively fires, or ``None`` meaning *"keep the locants"*.
@@ -1143,7 +1143,7 @@ def _l5_substituent_prefix(mol, sub_atoms, chain, k, groups) -> Optional[str]:
       ``scope_has_isotopic_modification``) -- either one vetoes;
     * the **k >= 2 internal-free-valence boundary**: for a free valence anywhere but
       position 1 the valence locant is itself essential, so 's *"then all
-      locants must be cited... for that structural unit"* restores the substitution
+      locants must be cited ... for that structural unit"* restores the substitution
       locants and the licence declines. This is a deny-by-default reading, not a
       printed Blue Book example (the BB prints no fully substituted substituent group
       with an internal free valence), and it is recorded as ASSUMED, not VERIFIED;
@@ -1155,7 +1155,7 @@ def _l5_substituent_prefix(mol, sub_atoms, chain, k, groups) -> Optional[str]:
         chain: ordered principal-chain atom indices; ``chain[i]`` is locant
             ``i + 1``.
         k: the free-valence locant, 1-based.
-        groups: ``{prefix name: [locant,...]}`` with ONE ENTRY PER OCCURRENCE,
+        groups: ``{prefix name: [locant, ...]}`` with ONE ENTRY PER OCCURRENCE,
             exactly as both call sites already build it (``pentafluoroethyl`` is
             ``{'fluoro': [1, 1, 2, 2, 2]}``).
     """
@@ -1167,28 +1167,28 @@ def _l5_substituent_prefix(mol, sub_atoms, chain, k, groups) -> Optional[str]:
     )
     from .naming_utils import format_substituent_prefix
 
-    # (``:2869``) as an AMBIENT scope. The isotope path names an
+    # as an AMBIENT scope. The isotope path names an
     # isotope-STRIPPED molecule -- measured: at both live sites every
-    # ``GetIsotope`` in the scope reads 0 even for a 13C input -- so the
+    # ``GetIsotope()`` in the scope reads 0 even for a 13C input -- so the
     # structural ``has_isotope`` below is blind by construction and THIS is the
-    # live guard. A licence that skips it elides a locant (``:44180``)
+    # live guard. A licence that skips it elides a locant
     # requires, and neither (``namer.py`` states verbatim that it *"ignores
     # isotopes"*) nor the gold set can see it: gold exposure for this whole class
     # is zero.
     if locants_are_forced():
         return None
 
-    # ⚠ AND the weaker isotopic declaration, because ``locants_are_forced`` ALONE
+    # ⚠ AND the weaker isotopic declaration, because ``locants_are_forced()`` ALONE
     # IS NOT ENOUGH -- measured 2026-07-29. The isotope decorator enters the forced
     # scope only after establishing that the descriptor needs a locant, so for
     # ``FC(F)(F)[13C](F)(F)C1CCCCC1`` it is False here while the finished name still
     # carries ``(13C1)``. Consulting only the forced flag turned
     # ``(1,1,2,2,2-pentafluoro(13C1)ethyl)cyclohexane`` into
     # ``(pentafluoro(13C1)ethyl)cyclohexane``, emptying of ALL locants a scope whose
-    # two carbons are inequivalent -- exactly what (``:44180``) forbids.
+    # two carbons are inequivalent -- exactly what forbids.
     # This licence empties a scope completely, so it must decline on the weaker flag
     # too. (``rules/benzene.py`` must NOT: its locant-free form is correct under
-    #, ``(13C1)benzenehexol``.)
+    # ``(13C1)benzenehexol``.)
     if scope_has_isotopic_modification():
         return None
 
@@ -1202,21 +1202,21 @@ def _l5_substituent_prefix(mol, sub_atoms, chain, k, groups) -> Optional[str]:
     # convenience narrowing, and it is the conservative side of a genuine ambiguity
     # the source does not settle by a printed example.
     #
-    # (``:15813``) *"the atom with the free valence terminates a chain and
+    # *"the atom with the free valence terminates a chain and
     # always has the locant '1', which is omitted from the name"* -- so for k == 1
     # the enclosing-mark scope contains NO locant of its own, and can
     # empty it. That is precisely the shape of the only printed positive,
-    # ``(pentafluoroethyl)`` (``:3023``).
+    # ``(pentafluoroethyl)``.
     #
     # For k >= 2 the scope must cite the free-valence locant itself
     # (``propan-2-yl``), and that locant IS essential -- it distinguishes
-    # propan-2-yl from propan-1-yl. (``:2869``) then applies verbatim:
-    # *"if any locants are essential for defining the structure of... a unit of
+    # propan-2-yl from propan-1-yl. then applies verbatim:
+    # *"if any locants are essential for defining the structure of ... a unit of
     # structure as defined by its appropriate enclosing marks, then all locants must
-    # be cited for... that structural unit."* So the substitution locants come
+    # be cited for ... that structural unit."* So the substitution locants come
     # back, and ``1,1,1,2,3,3,3-heptafluoropropan-2-yl`` KEEPS them.
     #
-    # Consistency check: the Blue Book's flagship negative ``:46359``
+    # Consistency check: the Blue Book's flagship negative
     # ``(1,1,1,3,3,3-hexafluoropropan-2-yl)oxy`` is k == 2 and keeps -- reachable
     # both by this clause and by its C2 retaining a hydrogen, so the two readings
     # agree there. The Blue Book prints NO fully-substituted substituent group with
@@ -1259,7 +1259,7 @@ def _l5_substituent_prefix(mol, sub_atoms, chain, k, groups) -> Optional[str]:
     # without it a doubly-fluorinated C1 reads as partial and the licence is
     # (correctly, but uselessly) denied. Every decoration is included, not just
     # halogens -- otherwise a scope whose uniformity is broken by a NON-halogen
-    # substituent could not be detected, which is the ``:29619`` failure mode.
+    # substituent could not be detected, which is the failure mode.
     kind_at: Dict[int, set] = {}
     count_at: Dict[int, int] = {}
     total = 0
@@ -1276,10 +1276,10 @@ def _l5_substituent_prefix(mol, sub_atoms, chain, k, groups) -> Optional[str]:
             total += 1
     if not kind_at or any(len(kinds) != 1 for kinds in kind_at.values()):
         return None                      # two kinds at one position -> not "in the
-                                         # same way" ->:3009
+                                         # same way" ->
     decoration_of = {idx: next(iter(kinds)) for idx, kinds in kind_at.items()}
 
-    #: anything ESSENTIAL in the same scope restores every locant.
+    # anything ESSENTIAL in the same scope restores every locant.
     # Uniform complete substitution structurally precludes a stereocentre on the
     # chain (a carbon bearing two identical decorations is not stereogenic), but
     # that is checked rather than assumed -- a complex uniform decoration could
@@ -1314,8 +1314,8 @@ def _l5_substituent_prefix(mol, sub_atoms, chain, k, groups) -> Optional[str]:
 
     # Render through the ONE canonical substituent-prefix formatter, which already
     # documents the empty-locant case as the elision path
-    # (``naming_utils.py``: *"An empty locant list (elided per, e.g. a
-    # mononuclear parent: phenylmethanol) takes no hyphen"*). Passing ````
+    # (``naming_utils.py``: *"An empty locant list (elided per e.g. a
+    # mononuclear parent: phenylmethanol) takes no hyphen"*). Passing ``[]``
     # therefore reuses its multiplier, bis/tris and
     # enclosing-mark logic instead of adding a tenth inline copy of the join.
     only_kind = next(iter(set(decoration_of.values())))
@@ -1330,7 +1330,7 @@ def _name_saturated_substituted_chain(
     parent_set: Set[int],
 ) -> Optional[str]:
     """Name a saturated linear carbon chain bearing only halogen substituents,
-    numbered from the attachment point (IUPAC: the free valence takes
+    numbered from the attachment point (IUPAC the free valence takes
     locant 1; substituents are numbered from there).
 
     Fixes the / defect: the recursive path (Step 3-5) extracts the
@@ -1345,7 +1345,7 @@ def _name_saturated_substituted_chain(
     attachment — branched backbones, other heteroatoms, rings, and secondary
     attachment keep their existing naming.
 
-    -FIX Item 1:...and anything UNSATURATED. The docstring said "saturated"
+    -FIX Item 1: ...and anything UNSATURATED. The docstring said "saturated"
     from the start but nothing enforced it, so a fragment carrying a C=C was named
     by the alkane stem and the double bond vanished: ``-CH2-CH=CH-Cl`` came back
     ``3-chloropropyl`` (an alkane) instead of ``3-chloroprop-2-en-1-yl``, and
@@ -1438,7 +1438,7 @@ def _name_saturated_substituted_chain(
 
     stem = get_chain_prefix(len(backbone))
 
-    # (``:3007``), substituent enclosing-mark scope -- MEASURED-LIVE site
+    #, substituent enclosing-mark scope -- MEASURED-LIVE site
     # for ``(pentafluoroethyl)cyclohexane`` (a validated call-trace recorded this
     # function as the sole productive namer of that fragment, reached from
     # ``name_substituent_fragment`` Step 2c; ``_located_acyclic_alkyl_name`` is
@@ -1451,12 +1451,12 @@ def _name_saturated_substituted_chain(
         return f"{_l5}{stem}yl"
 
     _MULT = multiplier_table(6, one="")
-    # Past 'hexa' the multiplier is composed, the Blue Book-2813;
-    # 21 'henicosa':2820) by simple_multiplier_word; the old digit fallback wrote
+    # Past 'hexa' the multiplier is composed (the Blue Book;
+    # 21 'henicosa') by simple_multiplier_word; the old digit fallback wrote
     # '21fluoro' for twenty-one fluoro prefixes. The halogen prefixes here always
     # take the basic multiplier; the chain-substituent assemblers below, whose
     # prefixes can need 'bis', use _located_prefix_part.
-    # Alphabetical order of the (base) halogen prefixes: the di/tri
+    # Alphabetical order of the (base) halogen prefixes (the di/tri
     # multiplier on a simple substituent is ignored for ordering).
     part_strings = []
     for prefix in sorted(groups.keys()):
@@ -1485,7 +1485,7 @@ _POLYFUNC_CYANO_PREFIX = "cyano"
 # unverified -- a trace showed no tier names a chain+thiol branch at all, not even
 # the 2-atom case).
 _POLYFUNC_SULFANYL_PREFIX = "sulfanyl"
-# a phase Wave 2 (#5b,: the nitro group, charge-separated in the
+# a phase Wave 2 (#5b): the nitro group, charge-separated in the
 # graph (-N+(=O)[O-]) but net-neutral as a substituent -- consumed by the
 # dedicated Pass 1c2 below BEFORE Pass 1d's generic cation loop and Pass 2's
 # blanket charge decline can see it, so it is numbered from the free valence
@@ -1499,7 +1499,7 @@ _POLYFUNC_AZIDO_PREFIX = "azido"
 def _name_carbamoylamino_chain_substituent(
     mol, sub_atoms: List[int], attach_idx: int,
 ) -> Optional[str]:
-    """ (BB 33338/55463, W2E-P1FG Task 11): an unbranched
+    """(the Blue Book, W2E-P1FG Task 11): an unbranched
     saturated all-carbon chain rooted at ``attach_idx`` and terminated by a
     single -NH-C(=O)-NH2 unit -> '{loc}-(carbamoylamino){chain}yl' ('not
     ureido'), e.g. -CH2CH2CH2-NH-C(=O)-NH2 -> '3-(carbamoylamino)propyl'.
@@ -1574,8 +1574,8 @@ def _name_carbamoylamino_chain_substituent(
             return None
     loc = len(ordered)  # bridge-N carbon is the far end
     if len(chain) == 1:
-        # (a) (the Blue Book): no locant on a prefix of a methyl group
-        # ('chloromethyl',:25805) -> '(carbamoylamino)methyl'
+        # (the Blue Book): no locant on a prefix of a methyl group
+        # ('chloromethyl') -> '(carbamoylamino)methyl'
         from .book_prefixes import book_forms_enabled, methyl_group_name
         if book_forms_enabled():
             return methyl_group_name(["carbamoylamino"], 1)
@@ -1617,25 +1617,25 @@ def _branch_carbons_unbranched(mol, subtree, seed):
 def _name_branched_polyfunctional_substituent(
     mol, backbone_set, attach_idx, prefix_on, pos_out=None,
 ):
-    """W2F-P3 / /: name a BRANCHED acyclic saturated
+    """W2F-P3 (/ /): name a BRANCHED acyclic saturated
     carbon substituent bearing detachable FG prefixes, numbered from the free
     valence (attach = locant 1). FG prefixes on chain carbons are located;
     off-chain carbons + their FG atoms form simple UNBRANCHED sub-branches named
-    via name_substituent (hydroxymethyl, methyl,...). Every atom is already
+    via name_substituent (hydroxymethyl, methyl, ...). Every atom is already
     validated as a recognised FG / carbon by the caller's Pass-1/Pass-2, so this
     only partitions + assembles. Fail-closed (None) outside v1: secondary
     attachment, a sub-branch whose carbon skeleton is itself branched, an off-chain
     FG host not absorbed by a branch, or a repeated complex branch prefix.
 
-    Principal substituent chain, the Blue Book; the backbone holds
+    Principal substituent chain (the Blue Book; the backbone holds
     carbons only and is saturated, and the free valence is locant 1 on every
     candidate, so criteria (a) and (c)-(j) cannot decide): the longest chain from
-    the free valence, criterion (b),:22660), then the greatest number
-    of substituents of any kind, criterion (k),:22740, '2-hydroxy-1-
+    the free valence (criterion (b)), then the greatest number
+    of substituents of any kind (criterion (k), '2-hydroxy-1-
     methylethyl [not 1-(hydroxymethyl)ethyl]'), then the lowest locants for
-    substituents, criterion (l),:22768), then the lowest locants for
-    the substituents cited first in alphanumerical order, criterion
-    (m),:22802; applied here only between chains citing the same substituents).
+    substituents (criterion (l)), then the lowest locants for
+    the substituents cited first in alphanumerical order (criterion
+    (m); applied here only between chains citing the same substituents).
     Chains still tied must give the same name, otherwise this fails closed. Before
     (TRIAGE j12 finding 3) a tie of lengths was broken by canonical atom rank, so
     -CH2-CH(CH3)-CH2-N3 shipped '2-(azidomethyl)propyl' (one substituent) at
@@ -1681,7 +1681,7 @@ def _name_branched_polyfunctional_substituent(
     names = {name for name, _ in built}
     if len(names) == 1:
         return hand_on_numbering(pos_out, next(c for k, c in keyed if k == best_key), built[0][0])
-    # (m) between chains citing the same substituents: the lowest
+    # between chains citing the same substituents: the lowest
     # locants in order of citation (alphanumerical order).
     multisets = {tuple(sorted((p, len(l)) for p, l in groups.items()))
                  for _, groups in built}
@@ -1701,7 +1701,7 @@ def _name_branched_polyfunctional_substituent(
 def _assemble_branched_substituent_on_chain(mol, backbone_set, chain, prefix_on):
     """The name of a branched substituent on the given principal ``chain`` (free
     valence = chain[0] = locant 1) and its located prefixes, ``(name, groups)``
-    with groups = {prefix: [locant,...]}; None outside the v1 envelope of
+    with groups = {prefix: [locant, ...]}; None outside the v1 envelope of
     :func:`_name_branched_polyfunctional_substituent`."""
     from collections import defaultdict
 
@@ -1765,7 +1765,7 @@ _PRINCIPAL_CLASSES_OF_TERMINAL = {
 def _terminal_group_is_the_principal_class(mol, symbol):
     """True when the molecule's principal characteristic group is the class a
     one-atom -OH / -SH / -SeH / -TeH / -NH2 belongs to: that group is then
-    cited as the SUFFIX,, and Step 0a must not hand the caller
+    cited as the SUFFIX, and Step 0a must not hand the caller
     a 'hydroxy'/'amino' prefix for it -- a caller that forgot the suffix would
     ship '2-amino-7-hydroxy-1,2,3,4-tetrahydronaphthalene' for the PIN
     '7-amino-5,6,7,8-tetrahydronaphthalen-2-ol' (suite fix j6, A/B finding).
@@ -1786,11 +1786,11 @@ def _ring_branch_may_need_other_parent(mol, sub_set, attach_idx, branch):
 
     - the branch carries an instance of the molecule's principal
       characteristic group (HOOC-Ar-CH2-CO-Ar-COOH is a multiplicative
-      '...diyl)dibenzoic acid',; the parent choice is not this
+      '...diyl)dibenzoic acid', the parent choice is not this
       producer's); or
     - the molecule has no suffix group and the branch's ring system is the
       same as the ring system the substituent is attached to (Ph-CCl2-Ph is
-      the multiplicative '1,1'-(dichloromethylene)dibenzene',.
+      the multiplicative '1,1'-(dichloromethylene)dibenzene').
 
     Neither holds when the two ring systems are not identically substituted
     units (``_branch_and_parent_are_distinct_units``, conditions (2)
@@ -1851,10 +1851,10 @@ def _ring_branch_may_need_other_parent(mol, sub_set, attach_idx, branch):
 def _branch_and_parent_are_distinct_units(mol, sub_set, attach_idx, branch, pg_matches):
     """True when the ring branch and the parent ring system are two ring systems of
     one skeleton that are NOT identically substituted units, so no multiplicative
-    name is the PIN "Preferred IUPAC multiplicative names",
-    the Blue Book, conditions (2) and (3) at:23183-23184: "the locants of
+    name is the PIN ("Preferred IUPAC multiplicative names",
+    the Blue Book, conditions (2) and (3) at: "the locants of
     all substituent groups on the identical parent structures, including suffix
-    groups, are identical";,:6231: otherwise "preferred IUPAC names
+    groups, are identical";: otherwise "preferred IUPAC names
     are generated by substitutive nomenclature").
 
     Only the plain two-unit case is decided: the substituent is attached to a ring
@@ -1911,13 +1911,13 @@ def _name_internal_polyfunctional_substituent(
     substituent whose free valence is on an INTERNAL carbon, bearing detachable
     FG prefixes -- -CH(CH3)-C(=O)-CH3 -> '3-oxobutan-2-yl'.
 
-    The chain is the whole (unbranched) backbone. Numbering,
-    the Blue Book;: the free valence gets the lowest locant,
-    then the detachable prefixes together the lowest locant set (f)),
+    The chain is the whole (unbranched) backbone. Numbering (
+    the Blue Book): the free valence gets the lowest locant,
+    then the detachable prefixes together the lowest locant set,
     then the prefix cited first in alphanumerical order the lowest locant. If
     the two directions tie on all three, both must spell the same name (a
     symmetric chain); otherwise None. Form '{prefixes}{stem}an-{k}-yl'
-    ('1-hydroxypropan-2-yl',. Returns None outside that envelope.
+    ('1-hydroxypropan-2-yl'). Returns None outside that envelope.
     """
     from collections import defaultdict
 
@@ -2002,20 +2002,20 @@ def _name_branched_unsaturated_substituent(
 ):
     """Suite fix j6 (TRIAGE g2 G2-C8): a BRANCHED acyclic carbon substituent
     with backbone C=C and detachable FG prefixes, numbered from the free
-    valence (attach = locant 1,, e.g. -CH=CH-C(CH3)2-OH ->
+    valence (attach = locant 1), e.g. -CH=CH-C(CH3)2-OH ->
     '3-hydroxy-3-methylbut-1-en-1-yl'.
 
-    Principal chain: the longest carbon chain from the free valence (b),
-    the Blue Book; "the first criterion... is the length of the
+    Principal chain: the longest carbon chain from the free valence (
+    the Blue Book; "the first criterion ... is the length of the
     chain; unsaturation is now the second criterion"), then the greater number
-    of multiple bonds,:21033; for a substituent group,
+    of multiple bonds (for a substituent group
     criterion (d): "the greater number of multiple bonds regardless of type").
     A C=C that no kept chain carries is the prefix of its off-chain atom, named
-    by ``name_substituent`` with the free valence of its bond:
+    by ``name_substituent`` with the free valence of its bond (
     '2-methylidene-4-oxopentyl'); ``chain_decoration_prefixes.unsaturated_chain_plan``
     decides which C=C are kept and which are prefixes. Off-chain carbons must
     form saturated, unbranched sub-branches (named by ``name_substituent``:
-    methyl, hydroxymethyl,...), as in the saturated sibling
+    methyl, hydroxymethyl, ...), as in the saturated sibling
     ``_name_branched_polyfunctional_substituent``, which names the substituent
     whole when no longest chain carries a C=C. When several admitted chains
     remain, every one must give the SAME name (a symmetric choice); otherwise
@@ -2086,7 +2086,7 @@ def _name_branched_unsaturated_substituent(
         if not names and pos_out is not None:
             # The chain numbering the name uses, so a chain stereocentre is
             # cited at its locant ('(3R)-3-hydroxy-3-methylpent-4-en-1-yl',
-            # through polyfunctional_substituent_located.
+            #) through polyfunctional_substituent_located.
             _first_pos = dict(pos)
         names.add(name)
     if len(names) != 1:
@@ -2119,7 +2119,7 @@ def _name_branched_unsaturated_substituent(
 # substituent_enumerator.py -- passes the same top-level `mol` with a SUBSET
 # of its atom indices, never a fragment-extracted new Mol), so identity
 # (`is`) on `mol` is the correct scope key. The held module-level reference to
-# the current mol additionally prevents a same-`id` false match after the
+# the current mol additionally prevents a same-`id()` false match after the
 # previous mol is garbage-collected and a new object happens to reuse the
 # freed address.
 #
@@ -2139,7 +2139,7 @@ def _name_polyfunctional_acyclic_substituent(
     parent_set: Set[int],
     pos_out: Optional[dict] = None,
 ) -> Optional[str]:
-    """Memoizing wrapper around:func:`_name_polyfunctional_acyclic_substituent_impl`.
+    """Memoizing wrapper around :func:`_name_polyfunctional_acyclic_substituent_impl`.
 
     See the module comment above the cache globals for the scoping and
     correctness argument. Delegates all naming logic unchanged to the `_impl`
@@ -2153,7 +2153,7 @@ def _name_polyfunctional_acyclic_substituent(
     """
     global _POLYFUNC_MEMO_MOL, _POLYFUNC_MEMO_CACHE
     if (_group := carbono_acyl_prefix(mol, sub_atoms, attach_idx) or sulfur_acid_group_prefix(mol, sub_atoms, attach_idx)):
-        return _group                                # 'carbonochloridoyl' (1)), 'sulfamoyl'; never 'chloro(oxo)methyl'
+        return _group                                # 'carbonochloridoyl', 'sulfamoyl'; never 'chloro(oxo)methyl'
     if _POLYFUNC_MEMO_MOL is not mol:
         _POLYFUNC_MEMO_CACHE = {}
         _POLYFUNC_MEMO_MOL = mol
@@ -2173,9 +2173,9 @@ def _name_polyfunctional_acyclic_substituent(
         # Suite fix j6: an oxo on the FREE-VALENCE carbon together with another
         # group is an acyl group spelled '1-oxo...yl' / '...(oxo)methyl'
         # ('[(3-methylbutyl)amino]oxomethyl' for -C(=O)-NH-R). Valid and
-        # round-trip verified, but the PIN is the acyl prefix;
+        # round-trip verified, but the PIN is the acyl prefix (
         # 'acetyl (preferred prefix)', the Blue Book; carbamoyl for the
-        # amide,, so the name is recorded non-PIN: honest demotion
+        # amide), so the name is recorded non-PIN: honest demotion
         # below pin_verified, same name. (A bare acyl is emitted as the acyl
         # prefix above and never reaches this.) Recorded on every call,
         # outside the memo, because the record is per naming call.
@@ -2194,9 +2194,9 @@ def polyfunctional_substituent_located(mol, sub_atoms, name, pos):
     """The ``located`` triple for ``_add_substituent_stereo`` from a
     ``_name_polyfunctional_acyclic_substituent`` numbering, or None.
 
-     (the Blue Book): "In preferred IUPAC names,
+    (the Blue Book): "In preferred IUPAC names,
     stereodescriptors, preceded by a locant, must be cited";
-    '[(1R)-1-chloropropyl]benzene (PIN)' (:44668). The producer numbers its chain
+    '[(1R)-1-chloropropyl]benzene (PIN)'. The producer numbers its chain
     from the free valence and ``pos`` is that numbering, so the centre is cited at
     its own locant ('(1R)-1-carboxyethyl'), not bare ('(R)-1-carboxyethyl').
     Admitted only when citing the ``pos`` centres expresses EVERY defined stereo
@@ -2220,9 +2220,9 @@ def _name_polyfunctional_acyclic_substituent_impl(
 ) -> Optional[str]:
     """Name an acyclic SATURATED carbon-chain substituent bearing >=1 simple
     detachable functional-group prefixes (carboxy / amino / hydroxy / oxo /
-    halogen), numbered from the free valence /: the free
+    halogen), numbered from the free valence (/ the free
     valence is locant 1; every characteristic group on a substituent is cited
-    as a detachable prefix per /.
+    as a detachable prefix per /).
 
     ROOT-CAUSE fix for the substituent structure-loss / locant-drop bug: the
     recursive Tier-4 path names the H-capped fragment as a FREE molecule
@@ -2243,18 +2243,18 @@ def _name_polyfunctional_acyclic_substituent_impl(
     unsaturated or branched backbones, non-primary (internal) attachment,
     secondary/tertiary amines, amides / esters / ethers / thioethers / nitriles
     (existing tiers own those), charged atoms, any unrecognised atom (S / P / B
-    /...), or a single oxo on the free-valence carbon (= an acyl group, named
+    / ...), or a single oxo on the free-valence carbon (= an acyl group, named
     acetyl / propanoyl by the retained/acyl tier). Single-FG forms that were
     already correct elsewhere stay byte-identical: a 1-carbon backbone elides the
     locant ('hydroxymethyl' / 'aminomethyl' / 'carboxymethyl'), and pure-halogen
     chains are handled upstream by the halogen path (Step 2c) before this runs.
 
     Worked examples:
-        ``-CH2-CH(NH2)-COOH`` -> "2-amino-2-carboxyethyl", ChEBI PS)
-        ``-CH2-CH2-OH`` -> "2-hydroxyethyl" (locant restored)
-        ``-CH2-CH2-CH2-OH`` -> "3-hydroxypropyl" (locant corrected)
-        ``-CH2-COOH`` -> "carboxymethyl" (was 'acetyl')
-        ``-CH2-C(=O)-CH3`` -> "2-oxopropyl" (oxo, not on attach)
+        ``-CH2-CH(NH2)-COOH`` -> "2-amino-2-carboxyethyl" (ChEBI PS)
+        ``-CH2-CH2-OH``       -> "2-hydroxyethyl"           (locant restored)
+        ``-CH2-CH2-CH2-OH``   -> "3-hydroxypropyl"          (locant corrected)
+        ``-CH2-COOH``         -> "carboxymethyl"            (was 'acetyl')
+        ``-CH2-C(=O)-CH3``    -> "2-oxopropyl"              (oxo, not on attach)
     """
     if not sub_atoms or attach_idx is None:
         return None
@@ -2270,7 +2270,7 @@ def _name_polyfunctional_acyclic_substituent_impl(
     def _add_prefix(carbon_idx: int, prefix: str) -> None:
         prefix_on.setdefault(carbon_idx, []).append(prefix)
 
-    # ---- Pass 0 (lane/l17 item 12,,:32991): an acylated N on a backbone carbon is the amido prefix of the
+    # ---- Pass 0 (lane/l17 item 12): an acylated N on a backbone carbon is the amido prefix of the
     # whole group, consumed first so a ring on its acyl or R' is part of that name, not a ring branch of the chain. ----
     consume_acylated_nitrogen(mol, sub_set, attach_idx, consumed, _add_prefix)
     if not (consume_sulfur_acid_oxy(mol, sub_set, consumed, _add_prefix)   # '[(benzenesulfonyl)oxy]', ring in the acyl
@@ -2384,9 +2384,9 @@ def _name_polyfunctional_acyclic_substituent_impl(
                 consumed.add(o_single.GetIdx())
                 _add_prefix(c_nbr[0], _POLYFUNC_CARBOXY_PREFIX)
 
-    # ---- Pass 1a, the Blue Book "the -CN group is designated by the preferred prefix 'cyano'"): a pendant
+    # ---- Pass 1a (the Blue Book "the -CN group is designated by the preferred prefix 'cyano'"): a pendant
     # nitrile -C#N on a backbone carbon is the detachable prefix 'cyano', its carbon and nitrogen consumed like the carboxy
-    # group's: '2-cyanoethyl' ('S-(2-cyanoethyl) cyclohexanesulfinothioate (PIN)',:31765). The cyano carbon is never a
+    # group's: '2-cyanoethyl' ('S-(2-cyanoethyl) cyclohexanesulfinothioate (PIN)'). The cyano carbon is never a
     # backbone carbon of the substituent, and a nitrile that is the principal group of the molecule is not a prefix of a
     # group named here (the caller names the substituent of another parent). A fragment with a charged atom (an isocyano,
     # an azido, a nitro group, an onium) keeps its old route: the passes below read such an atom by its charge
@@ -2416,11 +2416,11 @@ def _name_polyfunctional_acyclic_substituent_impl(
         consumed.add(n_nb[0].GetIdx())
         _add_prefix(host.GetIdx(), _POLYFUNC_CYANO_PREFIX)
 
-    # ---- Pass 1b (RISK 5 Class 2, /: a SUBSTITUTED amine -N(R)(R') on a
+    # ---- Pass 1b (RISK 5 Class 2, /): a SUBSTITUTED amine -N(R)(R') on a
     # backbone carbon -> a composed '(dialkylamino)' PREFIX, consuming the N and its alkyl branches. Every
     # ordering/marking decision is the ONE amino-prefix assembler's (`_assemble_amino_prefix_core`), the PIN
     # path's own. Primary -NH2 (no branch) is left for the Pass-2 'amino' branch. An azido branch is the
-    # prefix 'azido' on the amino N the Blue Book,:25989): '(azidoamino)', '[azido(methyl)amino]'.
+    # prefix 'azido' on the amino N (the Blue Book): '(azidoamino)', '[azido(methyl)amino]'.
     # Fail-closed (skip this N) for charged/ring/imine-or-amide N, >1 carbon host, or a branch the composer cannot name. ----
     _amine_import_ok = True
     try:
@@ -2488,8 +2488,8 @@ def _name_polyfunctional_acyclic_substituent_impl(
                 continue  # primary -NH2 -> Pass-2 'amino' branch handles it
             # (the Blue Book): the whole fragment R-NH-CS- /
             # RR'N-CS- on the free valence is '(R)carbamothioyl' (not
-            # thiocarbamoyl), as R-NH-CO- is 'methylcarbamoyl',
-            #:30400). Cited as '(methylamino)sulfanylidenemethyl' before.
+            # thiocarbamoyl), as R-NH-CO- is 'methylcarbamoyl' (
+            #). Cited as '(methylamino)sulfanylidenemethyl' before.
             _host_s = [bb.GetOtherAtom(host_atom).GetIdx()
                        for bb in host_atom.GetBonds()
                        if bb.GetBondType() == Chem.BondType.DOUBLE
@@ -2546,10 +2546,10 @@ def _name_polyfunctional_acyclic_substituent_impl(
                 if nm is None:
                     ok = False
                     break
-                # (a) (the Blue Book): an unsubstituted prefix such as
-                # 'tert-butyl' is SIMPLE ("multiplied by... 'di', 'tri'"), so its
+                # (the Blue Book): an unsubstituted prefix such as
+                # 'tert-butyl' is SIMPLE ("multiplied by ... 'di', 'tri'"), so its
                 # italic-prefix hyphen is not a compound marker: 'di-tert-butylamino'
-                # (d),:6964 'di-tert-butyl'), never 'di(tert-butyl)amino'.
+                # ('di-tert-butyl'), never 'di(tert-butyl)amino'.
                 # The shared primitive decides it (a locant hyphen still counts).
                 _complex = (bool(re.search(r"[()]", nm)) or has_structural_hyphen(nm)
                             or nm[:1].isdigit())
@@ -2571,7 +2571,7 @@ def _name_polyfunctional_acyclic_substituent_impl(
             from .naming_utils import apply_enclosing_marks
             _add_prefix(host, apply_enclosing_marks(core, -1))
 
-    # ---- Pass 1e (a phase E2b,: a secondary/tertiary amide
+    # ---- Pass 1e (a phase E2b): a secondary/tertiary amide
     # -C(=O)-N(H)(R)- IN THE CHAIN -- the carbonyl carbon is a plain BACKBONE
     # atom, not a terminal -C(=O)OH/-C(=O)NH2 Pass-1/Pass-2 already own -- is
     # expressed as an 'oxo' prefix (the =O; Pass 2 below adds it unchanged,
@@ -2676,10 +2676,10 @@ def _name_polyfunctional_acyclic_substituent_impl(
                 if nm is None:
                     ok = False
                     break
-                # (a) (the Blue Book): an unsubstituted prefix such as
-                # 'tert-butyl' is SIMPLE ("multiplied by... 'di', 'tri'"), so its
+                # (the Blue Book): an unsubstituted prefix such as
+                # 'tert-butyl' is SIMPLE ("multiplied by ... 'di', 'tri'"), so its
                 # italic-prefix hyphen is not a compound marker: 'di-tert-butylamino'
-                # (d),:6964 'di-tert-butyl'), never 'di(tert-butyl)amino'.
+                # ('di-tert-butyl'), never 'di(tert-butyl)amino'.
                 # The shared primitive decides it (a locant hyphen still counts).
                 _complex = (bool(re.search(r"[()]", nm)) or has_structural_hyphen(nm)
                             or nm[:1].isdigit())
@@ -2695,14 +2695,14 @@ def _name_polyfunctional_acyclic_substituent_impl(
             consumed.update(branch_atoms)
             _add_prefix(host, amino_pfx)
 
-    # ---- Pass 1f (a phase E2c, /, WRONG-MOLECULE RISK): a sulfonamide -SO2-NR2 on a backbone
+    # ---- Pass 1f (a phase E2c, / WRONG-MOLECULE RISK): a sulfonamide -SO2-NR2 on a backbone
     # carbon is the 'sulfamoyl' prefix, consumed here so it never reaches the '-amide' -> 'carbamoyl' string transform of
     # ``parent_to_prefix`` (chain_amide_prefixes.consume_sulfamoyl). ----
     if _amine_import_ok:
         consume_sulfamoyl(mol, sub_set, attach_idx, consumed, _add_prefix, _ring_info_pf,
                           carbon_free_valence_prefix, composed_prefix_organyl_name)
 
-    # ---- Pass 1c (tail #7/#21, /: an ester whose
+    # ---- Pass 1c (tail #7/#21, /): an ester whose
     # OXYGEN sits on a backbone carbon (-C-O-C(=O)-R) is the ACYLOXY detachable
     # prefix '(Racyloxy)' -- '(acetyloxy)methyl' for -CH2-O-C(=O)CH3,
     # '3-(2-methylprop-2-enoyloxy)propyl' for the #21 arm. Tier 1.95 already owns
@@ -2810,18 +2810,18 @@ def _name_polyfunctional_acyclic_substituent_impl(
         if any(cnt >= 2 for cnt in _acyloxy_tokens.values()):
             return None
 
-    # ---- Pass 1c2 (a phase Wave 2, #5b, /: a pendant
+    # ---- Pass 1c2 (a phase Wave 2, #5b, /): a pendant
     # NITRO group on a backbone carbon (-CH2-N+(=O)[O-], the charge-separated
     # graph form of -NO2) is the detachable 'nitro' prefix, consumed HERE --
     # before Pass 1d's generic cation loop just below, which ALSO matches on
     # this N (its formal charge is +1, so it satisfies Pass 1d's
-    # ``GetFormalCharge <= 0: continue`` filter). Pass 1d hands any such atom
+    # ``GetFormalCharge() <= 0: continue`` filter). Pass 1d hands any such atom
     # to ``cation_to_prefix``, an onium-family builder (ammonium/oxonium/
-    # phosphonium, that structurally declines a nitro N (no host
+    # phosphonium) that structurally declines a nitro N (no host
     # carries the onium's expected all-single-bond substituent pattern) and
     # returns None -- a SILENT decline: Pass 1d does not consume the N or its
     # two oxygens on a miss, so nothing here or in Pass 1d places it, and the
-    # fragment reaches Pass 2's blanket ``GetFormalCharge != 0: return None``
+    # fragment reaches Pass 2's blanket ``GetFormalCharge() != 0: return None``
     # check, which declines the WHOLE fragment (nitro's charge-separated N+/O-
     # never nets to zero ATOM BY ATOM, only in sum over the pair). That decline
     # is why nitro -- alone among hydroxy/amino/carboxy/halogen -- never reached
@@ -2833,7 +2833,7 @@ def _name_polyfunctional_acyclic_substituent_impl(
     # with H), then the alkyl/alkoxy conversion re-roots the free valence at
     # locant 1 WITHOUT renumbering the nitro -- '1-nitropropyl' instead of
     # '3-nitropropyl', the SAME wrong-end bug the hydroxy/carboxy passes above
-    # exist to fix: the free valence takes locant 1).
+    # exist to fix (the free valence takes locant 1).
     #
     # Structural match only, so this is a no-op for every other N+ shape
     # (ammonium/oxonium cations fall through unchanged to Pass 1d): the N must
@@ -2882,11 +2882,11 @@ def _name_polyfunctional_acyclic_substituent_impl(
         consumed.add(_neg_o)
         _add_prefix(_host_c, _POLYFUNC_NITRO_PREFIX)
 
-    # ---- Pass 1c3,: a pendant azido / nitric ester group is 'azido' / '(nitrooxy)'.
+    # ---- Pass 1c3: a pendant azido / nitric ester group is 'azido' / '(nitrooxy)'.
     consume_nitrooxy(mol, sub_set, consumed, _add_prefix)
     consume_azido(mol, sub_set, consumed, _add_prefix, _POLYFUNC_AZIDO_PREFIX)
 
-    # ---- Pass 1d (a phase enabler, /: a pendant ONIUM --
+    # ---- Pass 1d (a phase enabler, /): a pendant ONIUM --
     # cation branch off a backbone carbon (choline's -CH2-CH2-N+(CH3)3) is a
     # locanted detachable '(...)azaniumyl'-family prefix, consumed here just
     # like the substituted-amino (Pass 1b) / acyloxy (Pass 1c) branches above.
@@ -2900,7 +2900,7 @@ def _name_polyfunctional_acyclic_substituent_impl(
     # clean no-op (falls through to Pass-2's existing charge decline exactly
     # as before this pass existed).
     #
-    # ``cation_to_prefix``, the existing structured primitive
+    # ``cation_to_prefix`` (the existing structured primitive
     # defined later in this same module) already builds the whole
     # '{N-substituents}azaniumyl'-family token from the cation's OWN
     # neighbours; this pass only has to (a) find the ONE neighbour branch
@@ -2910,7 +2910,7 @@ def _name_polyfunctional_acyclic_substituent_impl(
     # owns internally) so Pass 2 below never sees the charge.
     #
     # Fail-closed (skip this cation -- Pass 2's pre-existing
-    # ``GetFormalCharge != 0`` guard then declines the whole fragment,
+    # ``GetFormalCharge() != 0`` guard then declines the whole fragment,
     # exactly as it did before this pass existed) for: a ring-borne onium
     # (pyridinium etc. -- the ring engine's job), a cation bridging TWO
     # backbone-side paths (in-chain, not a pendant branch), a host that is
@@ -2970,7 +2970,7 @@ def _name_polyfunctional_acyclic_substituent_impl(
         from .naming_utils import apply_enclosing_marks
         _add_prefix(host, apply_enclosing_marks(_cp, -1))
 
-    # ---- Pass 1g,: a substituted imino group =N-X on a chain carbon is the prefix '(Ximino)'.
+    # ---- Pass 1g: a substituted imino group =N-X on a chain carbon is the prefix '(Ximino)'.
     if not consume_substituted_imino(mol, sub_set, attach_idx, consumed, _add_prefix):
         return None
 
@@ -3072,7 +3072,7 @@ def _name_polyfunctional_acyclic_substituent_impl(
             # (the Blue Book): "The prefix 'imino' for =NH is
             # used in presence of characteristic groups having seniority over
             # imines" -- a terminal =NH on a backbone carbon, '3-(2-iminopropyl)
-            # cyclohexane-1-carboxylic acid (PIN)' (:26549). The capped-molecule
+            # cyclohexane-1-carboxylic acid (PIN)'. The capped-molecule
             # tier named this branch 'propan-2-iminyl', a different molecule.
             if a.GetTotalNumHs() != 1:
                 return None
@@ -3108,7 +3108,7 @@ def _name_polyfunctional_acyclic_substituent_impl(
                     == Chem.BondType.SINGLE
                 and a.GetTotalNumHs() >= 1):
             # a phase (glucosinolate/thiohydroximate O-sulfate anion,
-            #: a terminal -SH (thiol) on a backbone carbon is the
+            #): a terminal -SH (thiol) on a backbone carbon is the
             # 'sulfanyl' detachable prefix -- the direct S-analogue of the
             # 'hydroxy' branch above ('2-sulfanylethyl' parallels
             # '2-hydroxyethyl'). MEASURED: no other tier names this shape
@@ -3148,7 +3148,7 @@ def _name_polyfunctional_acyclic_substituent_impl(
             # prefix 'phosphanyl', the λ5-hydride -PH4 as '(λ5-phosphanyl)' with
             # its enclosing marks, as the Blue Book prints it on a chain
             # substituent: '5-bromo-3-[3-nitro-1-(λ5-phosphanyl)propyl]-4-(λ5-
-            # phosphanyl)hexanoic acid (PIN)', the Blue Book).
+            # phosphanyl)hexanoic acid (PIN)' (the Blue Book).
             # The capped-name path that used to build it borrows the capped
             # molecule's locants and declines a prefixed chain stem
             # (parent_to_prefix). An organyl P returns None; the
@@ -3187,7 +3187,7 @@ def _name_polyfunctional_acyclic_substituent_impl(
                 or _POLYFUNC_OXO_PREFIX in _prefixes):
             return None
         # a phase: oxo + sulfanyl on ONE carbon is the same thioic-S-acid
-        # shape (-C(=O)-SH, as the hydroxy/oxo carboxyl-carbon
+        # shape (-C(=O)-SH) as the hydroxy/oxo carboxyl-carbon
         # case above -- never emit '1-oxo-1-sulfanyl...'; defer to the
         # dedicated S-acid prefix ('sulfanylcarbonyl', PREFIX_FORMS) tier.
         if _POLYFUNC_OXO_PREFIX in _prefixes and _POLYFUNC_SULFANYL_PREFIX in _prefixes:
@@ -3221,13 +3221,13 @@ def _name_polyfunctional_acyclic_substituent_impl(
 
     # An oxo on the FREE-VALENCE (attachment) carbon makes the fragment an ACYL
     # group (-C(=O)-R): its PIN is the acyl prefix (acetyl / propanoyl / formyl,
-    # /, NOT '1-oxoalkyl'. The single-FG path (fg_count == 1)
+    # /), NOT '1-oxoalkyl'. The single-FG path (fg_count == 1)
     # would otherwise mis-name a bare acyl substituent, so fail-closed and let the
     # retained / acyl tier own it. (>=2 FG: the acyl name, ``acyl_prefix.acyl_prefix_text``.)
     if fg_count == 1 and _POLYFUNC_OXO_PREFIX in prefix_on.get(attach_idx, []):
         # tail: a bare acyl -C(=O)-R (the sole FG is the oxo on the
         # free-valence carbon) is the acyl PREFIX -- 'acetyl'/'propanoyl'/... --
-        # per (the Blue Book 'acetyl (preferred prefix)',:17944 "acyl groups
+        # per (the Blue Book 'acetyl (preferred prefix)', "acyl groups
         # such as 'acetyl', for -CO-CH3, derived from acetic acid"). Emit it
         # directly for a LINEAR SATURATED backbone: the old fail-close left the
         # 2-carbon case to cap to acetaldehyde and garble as the OPSIN-unparseable
@@ -3257,7 +3257,7 @@ def _name_polyfunctional_acyclic_substituent_impl(
             for y in _YLIDENES + (_POLYFUNC_IMINO_PREFIX,)):
         return None
 
-    # ---- Backbone: linear (fast path below) or branched (W2F-P3,. ----
+    # ---- Backbone: linear (fast path below) or branched (W2F-P3). ----
     is_branched = any(
         sum(1 for n in mol.GetAtomWithIdx(idx).GetNeighbors()
             if n.GetIdx() in backbone_set) > 2
@@ -3266,16 +3266,16 @@ def _name_polyfunctional_acyclic_substituent_impl(
     if lambda_prefixes:
         # A λ5-phosphanyl prefix is placed only where the numbering has no choice:
         # an unbranched chain whose free valence sits on a terminal carbon (locant
-        # 1,. Where the chain or its direction is chosen, the Blue Book
+        # 1). Where the chain or its direction is chosen, the Blue Book
         # first ranks the substituents of the highest bonding number: "the
         # principal substituent chain has the greatest number of substituent groups
         # with (an) atom(s) of the highest bonding number. When method (2) is
         # applied, numbering is based on low locants for substituents with atoms
-        # with the highest bonding number [ (h)]",
+        # with the highest bonding number " (
         # the Blue Book); the branched and internal namers below do not
         # apply that criterion, so they are not reached. Two of them take 'bis'
-        # ('2,5-bis(λ5-phosphanyl)',:22784; 'not di(λ4-sulfanyl)', (a),
-        #:7144), which the shared multiplier does not give a λ prefix, and one
+        # ('2,5-bis(λ5-phosphanyl)'; 'not di(λ4-sulfanyl)',
+        #), which the shared multiplier does not give a λ prefix, and one
         # carbon carrying a second prefix needs the
         # enclosing of each further prefix; neither is built.
         _n_attach_bb = sum(1 for n in mol.GetAtomWithIdx(attach_idx).GetNeighbors()
@@ -3336,8 +3336,8 @@ def _name_polyfunctional_acyclic_substituent_impl(
 
     # (the Blue Book): -CS-NH2 as a substituent is
     # 'carbamothioyl (not thiocarbamoyl)', the retained preferred prefix
-    # ('carbamothioyl (retained name; preferred prefix)',:30869); the
-    # 'amino(sulfanylidene)methyl' spelling is not preferred (:55681). (The
+    # ('carbamothioyl (retained name; preferred prefix)'); the
+    # 'amino(sulfanylidene)methyl' spelling is not preferred. (The
     # N-substituted -CS-NHR is built in Pass 1b.)
     if single_position and sorted(prefix_on.get(attach_idx, [])) == sorted(
             [_POLYFUNC_AMINO_PREFIX, 'sulfanylidene']):
@@ -3359,13 +3359,13 @@ def _name_polyfunctional_acyclic_substituent_impl(
         parts.append(_located_prefix_part(prefix, groups[prefix],
                                           cite_locants=not single_position))
 
-    # tail #22 /: a MONONUCLEAR substituent core
+    # tail #22 (/): a MONONUCLEAR substituent core
     # (single backbone carbon, locants elided) bearing >=2 simple detachable
-    # prefixes must cite the FIRST as it is (bare, or with its own marks,:44964) and enclose
+    # prefixes must cite the FIRST as it is (bare, or with its own marks) and enclose
     # EACH of the rest. The bare concatenation is ambiguous -- '-CH(NH2)(COOH)' spelled
     # 'aminocarboxymethyl' RT-parses as amino + carboxymethyl (a different molecule), while
     # 'amino(carboxy)methyl' round-trips. BB witnesses: '[amino(imino)methyl]',
-    # '[hydroxy(imino)methyl]' (:34268,:33425). Scoped to single_position: a
+    # '[hydroxy(imino)methyl]'. Scoped to single_position: a
     # multi-carbon backbone carries locants that already disambiguate
     # ('2-amino-2-carboxyethyl', unchanged). The multiplied-simple carve-out
     # (bromodichlorofluoromethyl) is preserved inside apply_mononuclear_enclosing.
@@ -3383,14 +3383,14 @@ def _name_polyfunctional_acyclic_substituent_impl(
         from .prefix_derivation import built
         _whole = (acyl_prefix_text(mol, attach_idx, sub_set, prefix_on, groups, backbone)
                   or (single_position and one_carbon_acyl_prefix(mol, attach_idx, sub_set)) or f"{joined}{stem}yl")
-        # properfix a performance pass : a ONE-CARBON core bearing an ylidene-type
+        # properfix a performance pass: a ONE-CARBON core bearing an ylidene-type
         # chalcogen decoration (oxo/sulfanylidene/selanylidene/tellanylidene)
         # alongside at least one more substituent is an ACYL-group carbon
         # spelled as a methyl group -- the general name of
         # (the Blue Book 'oxo(phenyl)methyl') and, for its chalcogen
-        # siblings, (:30313 'benzene-1,2-dicarbodithioic acid
+        # siblings, ('benzene-1,2-dicarbodithioic acid
         # (PIN)', "likewise for the selenium and tellurium analogues" at
-        #,:30436), not the systematic 'sulfanyl(sulfanylidene)
+        #), not the systematic 'sulfanyl(sulfanylidene)
         # methyl' this writer gives when the acid-suffix path does not claim
         # the group).
         # Task 5 already records this for the plain-oxo case at a
@@ -3401,8 +3401,8 @@ def _name_polyfunctional_acyclic_substituent_impl(
                                                                  'tellanylidene'} & set(groups):
             from ..metrics.provenance import record_non_pin_fragment
             record_non_pin_fragment(_whole)
-        # Lane L2 (R2): the chain carries the prefixes it joined (c),:7035),
-        # a compound prefix cited in marks,:7232; '[hydroxy(phenyl)methyl]')
+        # Lane L2 (R2): the chain carries the prefixes it joined,
+        # a compound prefix cited in marks ('[hydroxy(phenyl)methyl]')
         return built(_whole, substituted=bool(groups),
                      enclosed=True if groups else None)
     # B2: unsaturated substituent chain (aconitic/lignin-monomer family).
@@ -3419,10 +3419,10 @@ def _unsaturated_substituent_name(
 ):
     """Finish an UNSATURATED acyclic-chain substituent prefix (B2).
 
-    Called only from:func:`_name_polyfunctional_acyclic_substituent` once the
+    Called only from :func:`_name_polyfunctional_acyclic_substituent` once the
     backbone, the detachable prefixes and the chain trace are already validated and
     the backbone carries >=1 C=C. Numbering is from the free valence (``ordered[0]``
-    is locant 1,, so the ene locant and the yl (attachment) locant are read
+    is locant 1), so the ene locant and the yl (attachment) locant are read
     from ``pos``. Emits ``{prefixes}{stem}-{ene}-en-{yl}-yl`` with a leading
     ``(nE)/(nZ)`` descriptor when the double bond geometry is defined
     (``3-hydroxyprop-1-en-1-yl`` / ``(1E)-3-hydroxyprop-1-en-1-yl``).
@@ -3506,13 +3506,13 @@ def _unsaturated_substituent_name(
     eloc_str = render_locants(ene_locs)
     from .composition_primitives import bond_locant_omitted_on_dinuclear_chain
     if bond_locant_omitted_on_dinuclear_chain(stem, ene_locs, []):
-        # (d) (the Blue Book): a two-carbon chain has one place for
+        # (the Blue Book): a two-carbon chain has one place for
         # its double bond, so the 'ene' locant is omitted: '2-chloroethen-1-yl
-        # (preferred prefix)' (:3003), never '2-chloroeth-1-en-1-yl'.
+        # (preferred prefix)', never '2-chloroeth-1-en-1-yl'.
         ene_stem = "ethen"
         if groups is not None and not descriptor and _two_carbon_group_locants_omitted(mol, ordered):
-            # (:2953): no isomer by moving the prefixes -- 'oxoethenyl (preferred
-            # prefix)' (:2983, the oxo group can only be on C2), no locant at all
+            #: no isomer by moving the prefixes -- 'oxoethenyl (preferred
+            # prefix)' (the oxo group can only be on C2), no locant at all
             parts = [_located_prefix_part(p, groups[p], cite_locants=False)
                      for p in sorted(groups, key=alpha_sort_key)]
             if len(parts) >= 2:
@@ -3530,25 +3530,25 @@ def _unsaturated_substituent_name(
     return f"{descriptor}{joined}{ene_stem}-{yl_loc}-yl"
 
 
-# --- (a): the hyphen between a word fragment and a following locant --
+# --- the hyphen between a word fragment and a following locant --
 #
-# the Blue Book, section heading " Hyphens":
-# " Hyphens are used in substitutive names:
-# (a) to separate locants from words or word fragments;
-# Example: 2-chloro-2-methylpropane (PIN, "
+# the Blue Book, section heading "Hyphens":
+# "Hyphens are used in substitutive names:
+#    (a) to separate locants from words or word fragments;
+# Example: 2-chloro-2-methylpropane (PIN)"
 #
 # Which strings count as a locant is fixed by the Blue Book, section heading
-# " Types of locants":
-# "Traditional types of locants are arabic numbers, for example, 1, 2, 3;
-# primed locants, for example, 1', 1''', 2''; locants including a lower case
-# Roman letter, for example, 3a, 3b; ITALICIZED ROMAN LETTERS, for example,
-# O, N, P;..."
+# "Types of locants":
+#   "Traditional types of locants are arabic numbers, for example, 1, 2, 3;
+#    primed locants, for example, 1', 1''', 2''; locants including a lower case
+#    Roman letter, for example, 3a, 3b; ITALICIZED ROMAN LETTERS, for example,
+#    O, N, P; ..."
 # and the same paragraph admits the composite forms 'N^2' and 'O^3'.
 #
 # So an italic element locant takes the separating hyphen exactly as an arabic
-# one does -- confirmed verbatim by the PIN example under (b),
+# one does -- confirmed verbatim by the PIN example under
 # the Blue Book: "N1-(2-aminoethyl)-N1,N2,N2-trimethylethane-1,2-diamine (PIN,
-# ".
+#)".
 #
 # The counter-rule that bounds this is (the Blue Book): "No hyphen is
 # placed after a numerical prefix cited in front of a compound substituent
@@ -3581,7 +3581,7 @@ def _starts_with_locant(text: str) -> bool:
 
 
 def _prefix_stem_yl(prefix: str, stem: str) -> str:
-    """Assemble ``<prefix><stem>yl`` under (a).
+    """Assemble ``<prefix><stem>yl`` under.
 
     ``prefix`` is a word fragment that may itself carry a leading locant
     ('3-amino'); ``stem`` is a parent-hydride stem that may itself *begin* with
@@ -3605,8 +3605,8 @@ def _joined_prefix_parts(parts: List[str]) -> List[str]:
     branched-substituent path, whose complex sub-branch parts end in ')'; the
     linear path never emits bracketed parts, so it is byte-identical.
 
-     T4: the locant test is now the shared ``_starts_with_locant`` so that
-    italic element locants ('N1-', 'O-') take the (a) hyphen too. The
+    T4: the locant test is now the shared ``_starts_with_locant`` so that
+    italic element locants ('N1-', 'O-') take the hyphen too. The
     arabic answer is unchanged by construction (see that function's docstring)."""
     out = []
     for i, p in enumerate(parts):
@@ -3618,7 +3618,7 @@ def _joined_prefix_parts(parts: List[str]) -> List[str]:
 
 
 def _two_carbon_group_locants_omitted(mol, backbone) -> bool:
-    """ for a two-carbon substituent group (``locant_omission.two_carbon_chain_locants_omitted``)."""
+    """for a two-carbon substituent group (``locant_omission.two_carbon_chain_locants_omitted``)."""
     from .locant_omission import two_carbon_chain_locants_omitted
     return len(backbone) == 2 and two_carbon_chain_locants_omitted(mol, list(backbone))
 
@@ -3631,11 +3631,11 @@ def _located_prefix_part(prefix: str, locants, *, cite_locants: bool = True) -> 
     place that knows when 'di' becomes 'bis'. (the Blue Book, "The
     prefixes 'bis', 'tris', 'tetrakis', etc. are also used to avoid ambiguity:")
     (a) "before a mononuclear subset of a polynyclear acyclic structure"
-    (:7136): "bis(sulfanyl) (preferred prefix; defines two –SH groups...;
-    whereas disulfanyl defines the –SSH group...)" (:7140), "And similarly for
-    the analogous Se, Te, N, P, As,... groups" (:7146); '3,4-bis(sulfanyl)
-    butanoic acid (PIN)' (:27601) and '5-(λ5-phosphanyl)-2,3-bis(phosphanyl)
-    heptan-4-yl (preferred prefix)' (:22756). (:7104) (a): 'bis' for
+    : "bis(sulfanyl) (preferred prefix; defines two –SH groups ...;
+    whereas disulfanyl defines the –SSH group ...)", "And similarly for
+    the analogous Se, Te, N, P, As, ... groups"; '3,4-bis(sulfanyl)
+    butanoic acid (PIN)' and '5-(λ5-phosphanyl)-2,3-bis(phosphanyl)
+    heptan-4-yl (preferred prefix)'. (a): 'bis' for
     compound or complex (substituted) prefixes, 'bis(dimethylamino)'. A private
     {2: 'di', 3: 'tri'} table wrote 'disulfanylmethyl' for –CH(SH)2, which
     denotes –CH2–S–SH, and '1,2-diphosphanylethyl' for two –PH2 groups.
@@ -3649,7 +3649,7 @@ def _located_prefix_part(prefix: str, locants, *, cite_locants: bool = True) -> 
 
 def _ether_chain_locants_omitted(mol, sub_atoms, backbone, groups,
                                   attach_locant: int = 1) -> bool:
-    """ for the ether-substituted-chain SUBSTITUENT scope.
+    """for the ether-substituted-chain SUBSTITUENT scope.
 
     True => this substituent group's own enclosing-mark scope cites NO locants.
 
@@ -3661,7 +3661,7 @@ def _ether_chain_locants_omitted(mol, sub_atoms, backbone, groups,
 
     Two licences can fire, both delegated whole to ``assembly.locant_omission``:
 
-    * `****` (the Blue Book) *"All locants are omitted for parent compounds when
+    * `` (the Blue Book) *"All locants are omitted for parent compounds when
       all substitutable hydrogen atoms have the same locant."* -- a ONE-carbon
       backbone puts every substitutable hydrogen of the ``methyl`` parent hydride at
       locant 1, so ``-CH(O-CH3)2`` is ``dimethoxymethyl``, not
@@ -3672,7 +3672,7 @@ def _ether_chain_locants_omitted(mol, sub_atoms, backbone, groups,
       benzhydryl)``; the Blue Book ``| diphenylmethyl* | (C6H5)2CH– | |``).
       (C6H5)2CH- is the identical shape: a ``methyl`` substituent group with 2 of
       its 3 substitutable hydrogens replaced -- **partial** substitution, so
-       does NOT apply and the Blue Book's *"In case of partial substitution...
+      does NOT apply and the Blue Book's *"In case of partial substitution ...
       all numerical prefixes must be indicated"* would demand a locant -- yet the
       preferred prefix carries none. is the licence that explains it,
       and this is also why the rule's *"parent compounds"* wording is read as
@@ -3680,7 +3680,7 @@ def _ether_chain_locants_omitted(mol, sub_atoms, backbone, groups,
       *"compounds **or substituent groups**"*, and the Blue Book
       ``dichloromethylidene (PIN)`` is a second locant-free substituent-group row.
 
-    * `****` (the Blue Book) uniform COMPLETE substitution, the
+    * `` (the Blue Book) uniform COMPLETE substitution, the
       ``(pentafluoroethyl)`` case, for a backbone longer than one carbon whose every
       substitutable hydrogen is replaced by the same oxy prefix.
 
@@ -3693,7 +3693,7 @@ def _ether_chain_locants_omitted(mol, sub_atoms, backbone, groups,
     is deliberately NOT consulted, and that is not a two-of-three omission: it asks
     *"is the molecule I measured the molecule whose name I am editing?"*, and here the
     unit being measured IS this substituent's own enclosing-mark scope, which
-     (the Blue Book) scopes to *"a unit of structure as defined by its appropriate
+    (the Blue Book) scopes to *"a unit of structure as defined by its appropriate
     enclosing marks"*. Consulting it would gag the licence unconditionally (a
     substituent naming is always nested inside a larger name) and would therefore
     also break ``(pentafluoroethyl)cyclohexane``. Same reading as the sibling
@@ -3718,7 +3718,7 @@ def _ether_chain_locants_omitted(mol, sub_atoms, backbone, groups,
     # a locant to specify its position, then all locants must be specified" -- on a
     # one-atom backbone ('methyl') every position is locant 1, so no label in this
     # scope can need one: '{[(2H1)methoxy(2H2)methyl]sulfanyl}methaneperoxol (PIN)'
-    # (:44188), not '[1-(2H1)methoxy(2H2)methyl]'. A label that does need a locant
+    #, not '[1-(2H1)methoxy(2H2)methyl]'. A label that does need a locant
     # anywhere enters the forced scope above, which still vetoes.
     if scope_has_isotopic_modification() and len(backbone or ()) != 1:
         return False
@@ -3729,8 +3729,8 @@ def _ether_chain_locants_omitted(mol, sub_atoms, backbone, groups,
     # a phase E2d: the caller now also reaches this for a NON-TERMINAL free
     # valence (`attach_locant` >= 2, e.g. 'propan-2-yl'). For k >= 2 that locant
     # is itself essential -- it distinguishes e.g. propan-2-yl from
-    # propan-1-yl -- so (the Blue Book) *"if any locants are essential...
-    # then all locants must be cited... for that structural unit"* restores
+    # propan-1-yl -- so (the Blue Book) *"if any locants are essential ...
+    # then all locants must be cited ... for that structural unit"* restores
     # the substitution locants and this licence declines. This mirrors the
     # identical, already-reviewed reading in the sibling all-carbon licence
     # `_l5_substituent_prefix` (see its own "TERMINAL FREE VALENCE ONLY"
@@ -3744,7 +3744,7 @@ def _ether_chain_locants_omitted(mol, sub_atoms, backbone, groups,
         return False
 
     chain_len = len(backbone)
-    # Free valence at locant 1, the Blue Book *"the atom with the free valence
+    # Free valence at locant 1 (the Blue Book *"the atom with the free valence
     # terminates a chain and always has the locant '1'"*). Established BY
     # CONSTRUCTION in the caller (verified via `attach_locant == 1` just above,
     # not merely assumed from a terminal-only restriction that no longer
@@ -3771,7 +3771,7 @@ def _ether_chain_locants_omitted(mol, sub_atoms, backbone, groups,
     if not kind_at:
         return False
 
-    #: anything ESSENTIAL in the same scope restores every locant.
+    # anything ESSENTIAL in the same scope restores every locant.
     has_stereo = any(
         mol.GetAtomWithIdx(int(i)).GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED
         for i in sub_atoms
@@ -3847,7 +3847,7 @@ def _ether_link_groups(mol, sub_set, backbone, ether_links, _disulfide_partner, 
             oxy = get_alkoxy_prefix(mol, (o_idx, bb_c, r_side), backbone)
             if not oxy or oxy == "alkoxy":
                 return None  # un-nameable R -> fall through (fail-closed)
-            # /: a CITED-LOCANT oxy prefix -- whether it already
+            # /a CITED-LOCANT oxy prefix -- whether it already
             # carries marks from a nested recursion ('(4-methoxyphenyl)methoxy')
             # OR is a bare-but-substituted retained contraction ('4-nitrophenoxy',
             # '4-methylphenoxy' -- keeps the CONTRACTED spelling even
@@ -3863,8 +3863,8 @@ def _ether_link_groups(mol, sub_set, backbone, ether_links, _disulfide_partner, 
             #
             # A RETAINED oxy prefix that carries NO locant of its own must stay
             # bare, even though it is structurally a fused two-part compound:
-            # 'phenoxy', 'methoxy', 'benzyloxy', 'cyclohexyloxy' /
-            #, BB '2-benzylpyridine (PIN)' -- the retained-ROOT-word
+            # 'phenoxy', 'methoxy', 'benzyloxy', 'cyclohexyloxy' (/
+            # BB '2-benzylpyridine (PIN)' -- the retained-ROOT-word
             # test, not a general compound-substituent test). ``is_complex_
             # substituent``/``enclose_if_compound`` are the wrong primitive
             # here -- a FIRST ATTEMPT used ``enclose_if_compound`` and it
@@ -3883,10 +3883,10 @@ def _ether_link_groups(mol, sub_set, backbone, ether_links, _disulfide_partner, 
             # SIMPLE ("considered as simple prefixes", the Blue Book:
             # methoxy, ethoxy, propoxy, butoxy, phenoxy, tert-butoxy); every
             # other '<R>yloxy' is a concatenation and therefore a
-            # COMPOUND prefix, which (:7232) encloses -- the Blue
+            # COMPOUND prefix, which encloses -- the Blue
             # Book's own rows cite 'benzyloxy' inside another prefix as
-            # '(benzyloxy)carbonyl (preferred prefix)' (:18116) and
-            # '(chloromethyl)(methyl)silane (PIN)' (:7286) encloses a compound
+            # '(benzyloxy)carbonyl (preferred prefix)' and
+            # '(chloromethyl)(methyl)silane (PIN)' encloses a compound
             # first-cited prefix. 'N-(decyloxymethyl)' shipped at pin_verified;
             # now '[(decyloxy)methyl]'. The predicate is the shared
             # ``is_substituted_substituent`` (False exactly for the contracted
@@ -3895,7 +3895,7 @@ def _ether_link_groups(mol, sub_set, backbone, ether_links, _disulfide_partner, 
                     and (('(' in oxy or '[' in oxy) or starts_with_locant(oxy)
                          or is_substituted_substituent(oxy))):
                 oxy = apply_enclosing_marks(oxy, -1)
-        else:  # S / Se / Te -> (R)sulfanyl / (R)selanyl / (R)tellanyl concatenation)
+        else:  # S / Se / Te -> (R)sulfanyl / (R)selanyl / (R)tellanyl (concatenation)
             # Name the R side with the proper substituent namer so a RING-bearing
             # R (benzyl -> 'benzyl') is not flattened to a carbon count
             # (get_sulfanyl_prefix mis-counts benzyl's 7 carbons as 'heptyl').
@@ -3930,7 +3930,7 @@ def _ether_link_groups(mol, sub_set, backbone, ether_links, _disulfide_partner, 
             _r_name = name_substituent_fragment(mol, _r_atoms, r_side, [o_idx])
             if not _r_name or ' ' in _r_name:
                 return None  # un-nameable R -> fall through (fail-closed)
-            # /: a COMPOUND R ('methoxymethyl') must itself be
+            # /a COMPOUND R ('methoxymethyl') must itself be
             # enclosed before concatenating 'sulfanyl' -> '(methoxymethyl)
             # sulfanyl'; a simple/retained R ('benzyl','methyl') stays bare ->
             # 'benzylsulfanyl'. Then '{R}sulfanyl' is a compound prefix and is
@@ -3947,10 +3947,10 @@ def _ether_link_groups(mol, sub_set, backbone, ether_links, _disulfide_partner, 
 def _free_ether_numbering(mol, sub_set, backbone, ether_links, _disulfide_partner, walk, rev_walk):
     """The two ends of the backbone tie on the free valence and on the locants of the links: the
     criteria of NUMBERING that remain (the Blue Book): (g) the prefix cited first at the
-    lowest locant (:3307), (i) the lowest locants to the isotopically modified atoms (:3336), (j) the CIP
-    stereodescriptors cited inside the prefixes at their locants (:3346; leaves the descriptors
-    out,:3446, so two links that differ only in R and S tie on (g) and "isotopic modifications have
-    seniority for low locants over stereodescriptors described in (j) below",:3346)."""
+    lowest locant, (i) the lowest locants to the isotopically modified atoms, (j) the CIP
+    stereodescriptors cited inside the prefixes at their locants (leaves the descriptors
+    out, so two links that differ only in R and S tie on (g) and "isotopic modifications have
+    seniority for low locants over stereodescriptors described in (j) below")."""
     from .locant_omission import isotope_locant_key
     from .naming_utils import alpha_sort_key as _ask
     from .naming_utils import numbering_cip_key
@@ -3975,15 +3975,15 @@ def _name_ether_substituted_chain(
 ) -> Optional[str]:
     """Name a saturated all-carbon chain substituent bearing ether ``-O-R``
     group(s), numbered from the attachment point (free valence = locant 1,
-     /; the ether expressed as an (R-oxy) prefix,.
+    / the ether expressed as an (R-oxy) prefix).
 
-     C-T2: the recursive path capped the fragment to a FREE molecule and '-yl'-ed its retained name
+    C-T2: the recursive path capped the fragment to a FREE molecule and '-yl'-ed its retained name
     (``-CH2-O-C6H5`` -> ``anisolyl``, a DIFFERENT constitution). Here the backbone
     carbon bearing each ether is numbered from the free valence and each ``-O-R``
-    is named via:func:`get_alkoxy_prefix`:
+    is named via :func:`get_alkoxy_prefix`:
 
-      - ``-CH2-O-C6H5`` -> ``phenoxymethyl``
-      - ``-CH2-O-CH3`` -> ``methoxymethyl``
+      - ``-CH2-O-C6H5``   -> ``phenoxymethyl``
+      - ``-CH2-O-CH3``    -> ``methoxymethyl``
       - ``-CH2CH2-O-C6H5``-> ``2-phenoxyethyl``
 
     Returns ``None`` (fall through to the richer recursive path — fail-closed)
@@ -3995,7 +3995,7 @@ def _name_ether_substituted_chain(
     """
     if not sub_atoms:
         return None
-    from ..rules.replacement_chain_prefix import replacement_chain_prefix    #: four heterounits, 'a' name
+    from ..rules.replacement_chain_prefix import replacement_chain_prefix    # four heterounits, 'a' name
     if (_a_name := replacement_chain_prefix(mol, sub_atoms, attach_idx)) is not None:
         return _a_name
     sub_set = set(sub_atoms)
@@ -4038,7 +4038,7 @@ def _name_ether_substituted_chain(
     backbone_set = set(backbone)
 
     # Identify ether-type links: neutral, divalent, acyclic, both neighbours in
-    # the fragment, both bonds single. (the Blue Book,:27808): O -> (R)oxy,
+    # the fragment, both bonds single. (the Blue Book): O -> (R)oxy,
     # S/Se/Te -> (R)sulfanyl/(R)selanyl/(R)tellanyl (W2E-P1FC Task 8, the -CH2-S-R concatenation). Any
     # other decoration (charged, =O, -OH, ring, peroxide -O-O-/-S-S-) directly
     # ON THE BACKBONE disqualifies the whole fragment (fail-closed) -- a richer
@@ -4058,7 +4058,7 @@ def _name_ether_substituted_chain(
             if ni in sub_set and ni not in backbone_set:
                 link_candidates.add(ni)
 
-    # /: an O/S with BOTH neighbours on the backbone is an
+    # /an O/S with BOTH neighbours on the backbone is an
     # in-backbone (replacement) heteroatom -> not this handler (fail closed).
     ether_os: List[int] = []
     _disulfide_partner: dict = {}
@@ -4078,7 +4078,7 @@ def _name_ether_substituted_chain(
             return None
         # Exclude chalcogen-chalcogen catenation (peroxide), owned by a different
         # producer -- except one disulfide link -S-S-R, cited as the prefix
-        # '(R)disulfanyl', the Blue Book; '(methyldisulfanyl)methane (PIN)':27874; the
+        # '(R)disulfanyl' (the Blue Book; '(methyldisulfanyl)methane (PIN)'; the
         # chain numbered from the free valence: '2-(methyldisulfanyl)ethyl').
         _chalc = [n for n in nbrs if mol.GetAtomWithIdx(n).GetSymbol() in ('O', 'S', 'Se', 'Te')]
         if _chalc:
@@ -4150,7 +4150,7 @@ def _name_ether_substituted_chain(
     # behaviour). For an INTERNAL attachment, walk the path from either end
     # and orient so the free valence gets the LOWEST locant; on an
     # exact-centre tie, break toward the lower ether-substituent locant set at
-    # the first point of difference -- mirrors
+    # the first point of difference (-- mirrors
     # `_located_acyclic_alkyl_name`'s `_orient`).
     if len(backbone) == 1:
         ordered = [attach_idx]
@@ -4208,7 +4208,7 @@ def _name_ether_substituted_chain(
         return None
 
     # ---- multiplier + locant licence, both DELEGATED. ----
-    # This block used to carry a private ``_MULT = {2: 'bis', 3: 'tris',...}`` (one
+    # This block used to carry a private ``_MULT = {2: 'bis', 3: 'tris', ...}`` (one
     # of the 27 divergent multiplier tables measured in
     # `internal notes`) and a
     # hand-rolled ``cite_locants = len(backbone) > 1`` locant licence that appears
@@ -4222,11 +4222,11 @@ def _name_ether_substituted_chain(
         mol, sub_atoms, backbone, groups, attach_locant=k_attach)
     part_strings = []
     # Alphanumerical order by the (compound) oxy prefix name.
-    # R before S whatever the locants: (the Blue Book), (:45465)
+    # R before S whatever the locants: (the Blue Book)
     for prefix in sorted(groups.keys(), key=alpha_sort_key_rs):
         locs = sorted(groups[prefix])
         n_occ = len(locs)
-        # `****` (the Blue Book) "The numerical prefixes 'bis', 'tris',
+        # `` (the Blue Book) "The numerical prefixes 'bis', 'tris',
         # 'tetrakis', etc. are used to indicate a multiplicity of: (a) compound or
         # complex (i.e. substituted) prefixes" -- so the multiplier turns on
         # "is the component SUBSTITUTED?", which is exactly what
@@ -4237,12 +4237,12 @@ def _name_ether_substituted_chain(
         # the Blue Book CH3-CH2-CH(O-CH3)2 1,1-dimethoxypropane (PIN)
         # the Blue Book CH3(CH2)3-CH(S-CH3)2 1,1-bis(methylsulfanyl)pentane (PIN)
         # One skeleton shape, two spellings: ``methoxy`` is derived "from a
-        # contracted name" (the Blue Book, verbatim, and is therefore a
+        # contracted name" (the Blue Book, verbatim) and is therefore a
         # SIMPLE prefix taking ``di``/no marks, while the uncontracted
         # ``methylsulfanyl`` is substituted and takes ``bis(...)``. ``bis(methoxy)``
         # occurs ZERO times in the Blue Book; ``dimethoxy`` occurs in five printed
-        # PINs/preferred prefixes (:5098,:27705,:27754,:36275,:37045).
-        # Enclosure accompanies the complex multiplier (a)'s own examples
+        # PINs/preferred prefixes.
+        # Enclosure accompanies the complex multiplier ('s own examples
         # are all enclosed: ``bis(bromomethyl)``, ``bis(dimethylamino)``), and a
         # prefix this producer already enclosed whole (the S-branch's
         # ``(methylsulfanyl)``) is NOT re-enclosed -- that would give
@@ -4265,7 +4265,7 @@ def _name_ether_substituted_chain(
     if cite_locants:
         joined = '-'.join(part_strings)
     elif len(part_strings) >= 2:
-        # /: >=2 DISTINCT substituent prefixes co-cited on the
+        # / >=2 DISTINCT substituent prefixes co-cited on the
         # same LOCANT-ELIDED position must be set off by enclosing marks. A bare
         # ''.join fuses adjacent (R)oxy prefixes into ONE compound (chained)
         # prefix -- 'ethoxymethoxy' reads as an ethoxy-substituted methoxy CHAIN
@@ -4285,10 +4285,10 @@ def _name_ether_substituted_chain(
         joined = ''.join(part_strings)
     # a phase E2d: a NON-TERMINAL free valence (k_attach >= 2) must cite its
     # own locant on the parent-hydride stem -- 'propan-2-yl', not 'propyl'
-    #, the Blue Book elides the locant only when the free valence
+    # (the Blue Book elides the locant only when the free valence
     # "terminates a chain", i.e. k==1). A hyphen is needed before the digit
     # whenever the joined prefix string ends in a letter or a closing mark.
-    # Lane L2 (R2): the chain carries the oxy prefixes it joined (c),:7035);
+    # Lane L2 (R2): the chain carries the oxy prefixes it joined;
     # its returns reach the multiplier ('2,4-bis(methoxymethyl)pyridine')
     from .prefix_derivation import built
     if k_attach == 1:
@@ -4345,13 +4345,13 @@ def _extract_fragment_smiles(
 
 
 # ============================================================================
-# Parent-to-Prefix Conversion (IUPAC
+# Parent-to-Prefix Conversion (IUPAC)
 # ============================================================================
 
 #: Retained name -> correct IUPAC substituent prefix form.
 # These names have special IUPAC-defined substituent forms that cannot be
 # derived by simple suffix-stripping. Checked BEFORE the regex cascade.
-# Reference: IUPAC 2013 Blue Book,
+# Reference: IUPAC 2013 Blue Book
 _RETAINED_NAME_PREFIX = {
     # Heterocyclic retained names with IUPAC-defined substituent forms
     'adenine': 'adenin-9-yl',           # purine derivative, attachment at N-9
@@ -4378,11 +4378,11 @@ _RETAINED_NAME_PREFIX = {
     # characteristic group having priority to be cited as a suffix or when
     # present on a side chain, a -CHO group is expressed by the preferred
     # prefix 'oxo' if located at an end of a carbon chain, or, otherwise, by
-    # the preferred prefix 'formyl'." A substituent named through this
+    # the preferred prefix 'formyl'."  A substituent named through this
     # converter is by construction NOT part of the parent chain, so the
     # 'otherwise' arm applies (cf. the Blue Book '4-formylcyclohexane-1-carboxylic
     # acid (PIN)'). (the Blue Book) confirms the spelling and that the
-    # H of -CHO is substitutable. Formaldehyde has ONE carbon, so -CHO is the
+    # H of -CHO is substitutable.  Formaldehyde has ONE carbon, so -CHO is the
     # only substituent derivable from it -- the conversion is unambiguous.
     # ACETaldehyde is deliberately absent: with two carbons the prefix is
     # 'acetyl' (attachment at the carbonyl C) or '2-oxoethyl' (attachment at
@@ -4395,13 +4395,13 @@ _RETAINED_NAME_PREFIX = {
     # characteristic group or when all -CN groups cannot be expressed as the
     # principal characteristic group, the -CN group is designated by the
     # preferred prefix 'cyano'." the Blue Book derives nitriles "from hydrocyanic
-    # acid, H-C=N". One carbon, one removable H, so unambiguous. Without this
+    # acid, H-C=N".  One carbon, one removable H, so unambiguous.  Without this
     # the terminal fallback produced 'hydrogen cyanidyl' -- the sibling defect
     # named in rules/ring_assemblies.py's veto comment.
     'hydrogen cyanide': 'cyano',
 
     # Note: acetamide, formamide, benzamide are handled by the -amide regex
-    # cascade (producing carbamoyl prefix form per IUPAC.
+    # cascade (producing carbamoyl prefix form per IUPAC).
     # They do NOT need lookup table entries.
 }
 
@@ -4423,16 +4423,16 @@ _AMIDO_BY_ACYL_CARBONS = {1: 'formamido', 2: 'acetamido'}
 _ACID_TO_AMIDO_RETAINED = {
     'formic acid': 'formamido',
     'acetic acid': 'acetamido',
-    'amino(oxo)acetic acid': 'oxamoylamino',   # H2N-CO-CO-NH-: 'oxamoylamino' (preferred prefix),:33071)
+    'amino(oxo)acetic acid': 'oxamoylamino',   # H2N-CO-CO-NH-: 'oxamoylamino' (preferred prefix)
 }
 
 
 def acyl_carbons_to_amido_prefix(acyl_carbons: int) -> Optional[str]:
-    """ method (1) prefix for a linear saturated acyl R-CO-.
+    """method (1) prefix for a linear saturated acyl R-CO-.
 
     ``acyl_carbons`` counts the acyl carbons INCLUDING the carbonyl carbon:
     1 -> 'formamido', 2 -> 'acetamido', n>=3 -> '{stem}anamido'
-    (propanamido, butanamido,...). Returns None when no chain stem exists.
+    (propanamido, butanamido, ...). Returns None when no chain stem exists.
     """
     if acyl_carbons in _AMIDO_BY_ACYL_CARBONS:
         return _AMIDO_BY_ACYL_CARBONS[acyl_carbons]
@@ -4474,7 +4474,7 @@ def _located_stem(stem: str) -> bool:
 
 
 def acid_name_to_amido_prefix(acid_name: str) -> Optional[str]:
-    """ method (1): acid name -> amido prefix via the amide name.
+    """method (1): acid name -> amido prefix via the amide name.
 
     'benzoic acid' -> 'benzamido', 'pentanoic acid' -> 'pentanamido',
     'naphthalene-1-carboxylic acid' -> 'naphthalene-1-carboxamido'
@@ -4488,7 +4488,7 @@ def acid_name_to_amido_prefix(acid_name: str) -> Optional[str]:
         return None
     name = acid_name.strip()
     low = name.lower()
-    from .locant_omission import _ISOTOPIC_SKELETON_ORIGINAL as _ISO; retained = None if low == 'amino(oxo)acetic acid' and _ISO.get() is not None else _ACID_TO_AMIDO_RETAINED.get(low)  # noqa: E702,E501 -- 'oxamoyl' numbers none of its atoms, so a labelled molecule keeps the located form,:44251)
+    from .locant_omission import _ISOTOPIC_SKELETON_ORIGINAL as _ISO; retained = None if low == 'amino(oxo)acetic acid' and _ISO.get() is not None else _ACID_TO_AMIDO_RETAINED.get(low)  # noqa: E702,E501 -- 'oxamoyl' numbers none of its atoms, so a labelled molecule keeps the located form
     if retained:
         return retained
     # Functional-replacement / peroxy acids: the plain amido transform would
@@ -4507,10 +4507,10 @@ def acid_name_to_amido_prefix(acid_name: str) -> Optional[str]:
     if low.endswith('dioic acid'):
         return None  # two acid groups — not describable by one amido prefix
     # TRIAGE j12 findings 2/4/7: a substituted 2-carbon acid's amido prefix is
-    # built on the retained 'acetamide' method (1), the Blue Book:
+    # built on the retained 'acetamide' (method (1), the Blue Book:
     # 32995 "changing the final letter 'e' in the complete name of the amide";
-    # 'acetamide' is the PIN, '2-phenylacetamide':33364, '2-aminoacetamide'
-    #:54616), which REQUIRES its locants,:7304 "Locants are
+    # 'acetamide' is the PIN, '2-phenylacetamide', '2-aminoacetamide'
+    #), which REQUIRES its locants ("Locants are
     # required for related compounds where additional substitutable positions
     # are available, for example acetamide"). The systematic '...ethanoic acid'
     # spelling carries exactly those locants: '(2S)-2-hydroxy-2-phenylethanoic
@@ -4538,13 +4538,13 @@ def acid_name_to_amido_prefix(acid_name: str) -> Optional[str]:
         # a locant-free systematic stem keeps the generic rule below (unchanged)
     if low.endswith('oic acid'):
         return name[:-len('oic acid')] + 'amido'
-    # Retained acetamide family method (1), the Blue Book): the prefix is
+    # Retained acetamide family (method (1), the Blue Book): the prefix is
     # the AMIDE name with final 'e'->'o'. 'acetamide' is a retained amide PIN, and
     # its substituted amide REQUIRES the C2 locant (acetamide has two substitutable
     # sites, N and C2, and 'N-phenylacetamide' = acetanilide is a DIFFERENT molecule,
     # the Blue Book) -- so 'phenylacetic acid' -> '2-phenylacetamide' -> '2-phenylacetamido'
     # (verified: the amide of NC(=O)Cc1ccccc1 is named '2-phenylacetamide'; the acid
-    # legitimately omits the locant per, the amide may not). The acid name
+    # legitimately omits the locant per the amide may not). The acid name
     # already carries an explicit locant when systematic ('2-phenylacetic acid'), so
     # insert '2-' ONLY when the stem has no leading locant of its own. Bare
     # 'acetic acid' is the retained table above. A multiplied stem ('diacetic acid',
@@ -4576,7 +4576,7 @@ def acid_name_to_amido_prefix(acid_name: str) -> Optional[str]:
     return None
 
 
-# (the Blue Book): 'acetic acid (PIN)' / 'ethanoic acid' (:29725),
+# (the Blue Book): 'acetic acid (PIN)' / 'ethanoic acid',
 # 'formic acid' / 'methanoic acid', 'benzoic acid' / 'benzenecarboxylic acid' -- the
 # systematic spellings of the retained PIN acids are general nomenclature only.
 _NON_PIN_RETAINED_ACID_ENDINGS = ('ethanoic acid', 'methanoic acid',
@@ -4588,7 +4588,7 @@ def record_prefix_from_acid_status(acid_name: str, prefix: str) -> None:
     conversion ('...oic acid' -> '...amido' / '...oyl'): a recorded non-PIN fragment
     in the acid name (``record_derived_non_pin_fragment``), or an acid parent spelled
     with the systematic alternative of a retained PIN acid ('...-2-phenylethanoic
-    acid' for a substituted acetic acid,:29725), labels the prefix
+    acid' for a substituted acetic acid), labels the prefix
     non-PIN, so the name that cites it cannot ship as pin_verified. Label only."""
     if not acid_name or not prefix:
         return
@@ -4629,21 +4629,21 @@ def fragment_acid_name_verified(acid_name: str, acid_smiles: str) -> bool:
 _ACID_TO_ACYL_RETAINED = {
     'formic acid': 'formyl',
     'acetic acid': 'acetyl',
-    'benzoic acid': 'benzoyl', 'amino(oxo)acetic acid': 'oxamoyl',   # 'oxamoyl (preferred prefix)' (:17784)
+    'benzoic acid': 'benzoyl', 'amino(oxo)acetic acid': 'oxamoyl',   # 'oxamoyl (preferred prefix)'
 }
 
 
 def acid_name_to_acyl_prefix(acid_name: str) -> Optional[str]:
     """Monovalent acyl prefix R-CO- from the name of the acid R-COOH.
 
-     (the Blue Book): 'acetyl', 'formyl', 'benzoyl' are the
-    preferred prefixes (:30442-:30446); (:30608) "changing the ending
-    'oic acid' to 'oyl'"; (:30624) "changing the 'carboxylic acid'
+    (the Blue Book): 'acetyl', 'formyl', 'benzoyl' are the
+    preferred prefixes; "changing the ending
+    'oic acid' to 'oyl'"; "changing the 'carboxylic acid'
     suffix to the suffix 'carbonyl'". A substituted acetic acid keeps its stem
-    ('(chloroacetyl)oxyl (PIN)',:40694). The '1-oxopropyl' form is general
-    nomenclature only,:30430).
+    ('(chloroacetyl)oxyl (PIN)'). The '1-oxopropyl' form is general
+    nomenclature only.
 
-    Fails closed (None) with the same guards as:func:`acid_name_to_amido_prefix`:
+    Fails closed (None) with the same guards as :func:`acid_name_to_amido_prefix`:
     a poly-acid ('...dioic acid', '...dicarboxylic acid', 'diacetic acid') would
     need a divalent or multiplied prefix, and functional-replacement / peroxy
     acids have their own acyl endings.
@@ -4655,7 +4655,7 @@ def acid_name_to_acyl_prefix(acid_name: str) -> Optional[str]:
     from .locant_omission import _ISOTOPIC_SKELETON_ORIGINAL as _ISO; retained = None if low == 'amino(oxo)acetic acid' and _ISO.get() is not None else _ACID_TO_ACYL_RETAINED.get(low)  # noqa: E702,E501 -- as acid_name_to_amido_prefix: no 'oxamoyl' in a labelled molecule
     if retained:
         return retained
-    if is_chalcogen_o_acid(low):  #: '-thioic O-acid' -> '-thioyl'
+    if is_chalcogen_o_acid(low):  # '-thioic O-acid' -> '-thioyl'
         return chalcogen_o_acid_to_acyl(name)
     if low.endswith(('thioic acid', 'selenoic acid', 'telluroic acid',
                      'peroxoic acid', 'imidic acid', 'ohydroximic acid',
@@ -4683,7 +4683,7 @@ def acid_name_to_acyl_prefix(acid_name: str) -> Optional[str]:
 
 def acyl_prefix_from_branch(mol, carbonyl_c: int, attach_idx: int,
                             acyl_atoms) -> Optional[str]:
-    """ acyl prefix for the acyl group R-CO- whose carbonyl carbon
+    """acyl prefix for the acyl group R-CO- whose carbonyl carbon
     ``carbonyl_c`` is bonded to ``attach_idx`` (an atom of the parent).
 
     ``acyl_atoms`` is the WHOLE acyl group (carbonyl C, its =O, and R), so nothing
@@ -4758,7 +4758,7 @@ def acyl_prefix_from_branch(mol, carbonyl_c: int, attach_idx: int,
 
 
 def oxamoyl_branch_name(mol, n_idx: int, acyl_c_idx: int) -> Optional[str]:
-    """ (BB 33071/55479): recognize the EXACT H2N-CO-CO- branch
+    """(the Blue Book): recognize the EXACT H2N-CO-CO- branch
     hanging from an imine N -> 'oxamoyl' (the preferred prefix for the
     H2N-CO-CO-N= group's acyl part). Returns None for anything else
     (fail-closed): the first carbon must be a carbonyl (=O, no other
@@ -4785,7 +4785,7 @@ def oxamoyl_branch_name(mol, n_idx: int, acyl_c_idx: int) -> Optional[str]:
 
 def linear_acyl_amido_prefix(mol, carbonyl_c: int, n_idx: int,
                              sub_atoms) -> Optional[str]:
-    """Amido prefix method (1)) for an N-acyl substituent.
+    """Amido prefix (method (1)) for an N-acyl substituent.
 
     Emits 'formamido' (HCO-NH-), 'acetamido' (CH3-CO-NH-) or
     '{stem}anamido' (>=3 C) ONLY when the substituent is exactly
@@ -4862,10 +4862,10 @@ def linear_acyl_amido_prefix(mol, carbonyl_c: int, n_idx: int,
 
 def n_substituted_acyl_amido_prefix(mol, n_idx: int, sub_atoms,
                                     parent_atoms) -> Optional[str]:
-    """ method (1): an N-SUBSTITUTED acylamino branch
+    """method (1): an N-SUBSTITUTED acylamino branch
     ``-N(R')-C(=O)-R`` is the ``{N-R'}{acyl}amido`` PREFIX -- N-methylacetamido,
     N-methylformamido, N-ethylpropanamido (the Blue Book; verbatim
-    ``2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)``:33040).
+    ``2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)``).
 
     The unsubstituted sibling ``linear_acyl_amido_prefix`` fails closed on a
     substituted N (its ``sub_set == branch | {n_idx}`` check), and the legacy
@@ -4895,7 +4895,7 @@ def n_substituted_acyl_amido_prefix(mol, n_idx: int, sub_atoms,
       * the fragment is EXACTLY {N} + acyl-subtree + R'-subtree (nothing dropped).
 
     Returns the BARE prefix core ``'N-{R'}{amido}'`` (the caller applies the
-     enclosing marks -- ``needs_brackets('N-methylacetamido')`` is
+    enclosing marks -- ``needs_brackets('N-methylacetamido')`` is
     True, so it renders ``(N-methylacetamido)``); None otherwise.
     """
     sub_set = set(sub_atoms)
@@ -5053,7 +5053,7 @@ def n_substituted_acyl_amido_prefix(mol, n_idx: int, sub_atoms,
 
 def sulfonamido_prefix_from_n_branch(mol, n_idx: int, sub_atoms,
                                      parent_atoms) -> Optional[str]:
-    """ (the Blue Book): an N-attached ``-NH-SO2-R`` branch is the
+    """(the Blue Book): an N-attached ``-NH-SO2-R`` branch is the
     ``{R}sulfonamido`` PREFIX (methanesulfonamido / ethanesulfonamido /
     benzenesulfonamido / cyclohexanesulfonamido) — NOT an ``amino`` split of the
     N, and NOT the cascade's ``carbamoyl`` misroot (which swaps S->C and DROPS
@@ -5085,7 +5085,7 @@ def sulfonamido_prefix_from_n_branch(mol, n_idx: int, sub_atoms,
         return None
     n_atom = mol.GetAtomWithIdx(n_idx)
     # This is a SHARED primitive: one caller (`_name_compound_substituent`) guards
-    # only `GetSymbol=='N'`, so the helper must self-guard every way a fragment
+    # only `GetSymbol()=='N'`, so the helper must self-guard every way a fragment
     # can be a non-`-NH-` attachment (a review review of b5e4d3da). A monovalent
     # `-NH-SO2R` prefix requires: uncharged/unradical/unlabelled N, NOT a ring
     # member, ALL single bonds (an `=N-SO2R` sulfonimidoyl is a different bond
@@ -5196,7 +5196,7 @@ def _is_retained_peptide_name(name: Optional[str]) -> bool:
 
 
 def _substitutive_peptide_acid_name(frag_smi: str) -> Optional[str]:
-    """The substitutive name of an acid fragment ('aminoacetic acid', never 'glycine':, the Blue Book),
+    """The substitutive name of an acid fragment ('aminoacetic acid', never 'glycine': the Blue Book),
     or None. Used only when the ordinary recursive name is a retained peptide
     name without a convertible acid suffix (TRIAGE g3 C05 / g5 C15).
 
@@ -5236,9 +5236,9 @@ def _substitutive_peptide_acid_name_fresh(frag_smi: str) -> Optional[str]:
 def amido_prefix_from_acid_name(frag_smi: str, acid_name: str) -> Tuple[Optional[str], str]:
     """``(amido prefix or None, the acid name it was read from)`` for the acid fragment *frag_smi*, named *acid_name*.
 
-     "Substituents of the types –NH-CO-R and –NH-SO2-R" (the Blue Book), method (1): "changing the
-    final letter 'e' in the complete name of the amide to 'o'" (:32995); "Method (1) generates preferred IUPAC names"
-    (:32998). A peptide acid fragment comes back as its retained Chapter name ('prolylalanine'), which has no
+    "Substituents of the types –NH-CO-R and –NH-SO2-R" (the Blue Book), method (1): "changing the
+    final letter 'e' in the complete name of the amide to 'o'"; "Method (1) generates preferred IUPAC names"
+    . A peptide acid fragment comes back as its retained Chapter name ('prolylalanine'), which has no
     '-oic acid' to turn into '-amido', so every tripeptide fell back to the non-PIN retained name. Name the acid
     substitutively (PEPTIDE class excluded, as routing.dispatch_table._handle_peptide does): '...propanamido'. The whole
     name is still full-InChIKey re-verified by the caller. The shared step of both acyl-branch writers
@@ -5254,14 +5254,14 @@ def amido_prefix_from_acid_name(frag_smi: str, acid_name: str) -> Tuple[Optional
 def acyl_amido_prefix_from_branch(mol, n_idx: int, carbonyl_c: int,
                                   sub_atoms,
                                   verify_acid: bool = False) -> Optional[str]:
-    """ method (1) amido prefix for a full N-attached acyl branch.
+    """method (1) amido prefix for a full N-attached acyl branch.
 
     ``sub_atoms`` is the ENTIRE substituent (the amide N plus the whole acyl
-    fragment). Fast path::func:`linear_acyl_amido_prefix`. General path
+    fragment). Fast path: :func:`linear_acyl_amido_prefix`. General path
     (ring / substituted acyls): take ALL branch atoms except the N as the
     acyl fragment — nothing can be silently dropped — convert it to the
     corresponding acid by adding an -OH at the carbonyl carbon, name that
-    acid recursively, then apply:func:`acid_name_to_amido_prefix`
+    acid recursively, then apply :func:`acid_name_to_amido_prefix`
     ('benzoic acid' -> 'benzamido', '4-methylbenzoic acid' ->
     '4-methylbenzamido'). Returns the BARE prefix (callers add enclosing
     marks for locant-bearing forms) or None (fail closed).
@@ -5335,7 +5335,7 @@ def acyl_amido_prefix_from_branch(mol, n_idx: int, carbonyl_c: int,
 
 
 def imidamide_name_to_imidamido_prefix(name: str) -> Optional[str]:
-    """Wave2 method 1): turn an amidine parent name
+    """Wave2 (method 1): turn an amidine parent name
     (imidamide / carboximidamide) into the non-principal prefix by changing the
     final 'e' -> 'o': 'ethanimidamide' -> 'ethanimidamido', 'benzenecarboximidamide'
     -> 'benzenecarboximidamido'. Fail-closed (None) for di/poly-imidamide names
@@ -5357,7 +5357,7 @@ def imidoyl_amido_prefix_from_branch(mol, n_idx: int, imino_c: int,
                                      sub_atoms) -> Optional[str]:
     """Wave2: imidamido prefix for a full N-attached amidine
     branch ``-N(H)-C(=NH)-R`` (the amidine's AMINO nitrogen is the ring/chain
-    attachment). Mirrors:func:`acyl_amido_prefix_from_branch` but keyed on the
+    attachment). Mirrors :func:`acyl_amido_prefix_from_branch` but keyed on the
     imino C=N instead of a carbonyl C=O. Reconstructs the imidamide parent
     R-C(=NH)-NH2, names it recursively, then applies
     :func:`imidamide_name_to_imidamido_prefix`. Returns the BARE prefix or None.
@@ -5438,7 +5438,7 @@ def hydrazonoyl_amido_prefix_from_branch(mol, n_idx: int, imino_c: int,
                                          sub_atoms) -> Optional[str]:
     """: hydrazonamido prefix for a full N-attached amidrazone
     branch ``-N(H)-C(=N-NH2)-R`` (the amidrazone AMINO nitrogen is the ring/chain
-    attachment). Sibling of:func:`imidoyl_amido_prefix_from_branch`, but keyed
+    attachment). Sibling of :func:`imidoyl_amido_prefix_from_branch`, but keyed
     on the hydrazono ``C=N-NH2`` — the terminal ``NH2`` on the imino N is the
     discriminant vs a plain amidine (which that sibling rejects by design).
     Reconstructs the amidrazone parent R-C(=N-NH2)-NH2, names it recursively
@@ -5562,7 +5562,7 @@ def _isolated_benzene_wholly_in(mol, c_idx, sub_set) -> bool:
 
 def sulfino_hydrazonoyl_amido_prefix_from_branch(mol, n_idx: int, s_idx: int,
                                                  sub_atoms) -> Optional[str]:
-    """ / (plan P1AM Task 8): N-attached
+    """/ (plan P1AM Task 8): N-attached
     R-S(=N-NH2)(-NH-)[=O]? branch -> '{R-stem}sulfinohydrazonamido' (no =O)
     or '{R-stem}sulfonohydrazonamido' (one =O). Fail-closed None on any
     deviation (charges, extra substitution, unnameable R).
@@ -5627,7 +5627,7 @@ def sulfino_hydrazonoyl_amido_prefix_from_branch(mol, n_idx: int, s_idx: int,
 def _elide_parent_hydride_ending(base: str):
     """Elide a parent hydride's ending so ``-yl`` can be appended.
 
-     "GENERAL METHODOLOGY FOR NAMING SUBSTITUENT GROUPS" (the Blue Book):
+    "GENERAL METHODOLOGY FOR NAMING SUBSTITUENT GROUPS" (the Blue Book):
     *"Systematic names are formed by using the suffixes 'yl', 'ylidene' and
     'ylidyne', **with elision of the final letter 'e' of parent hydrides, when
     present**, according to two methods"* — method (1) (the Blue Book): *"The
@@ -5656,7 +5656,7 @@ def _elide_parent_hydride_ending(base: str):
 # --- Functional parents that have NO '-yl' form ------------------------------
 # (the Blue Book, heading "GENERAL METHODOLOGY FOR NAMING SUBSTITUENT
 # GROUPS") licenses the 'yl'/'ylidene'/'ylidyne' suffixes only for a PARENT
-# HYDRIDE. A FUNCTIONAL parent is not a parent hydride, so no '<name>yl' form
+# HYDRIDE.  A FUNCTIONAL parent is not a parent hydride, so no '<name>yl' form
 # exists for it — the Blue Book gives each of these classes a DEFINED prefix
 # instead.
 #
@@ -5665,7 +5665,7 @@ def _elide_parent_hydride_ending(base: str):
 # unlocanted '-ol' branch turned 'ethaneperoxol' into 'hydroxyethaneperoxyl'
 # and 'methanethiol' into 'hydroxymethanethiyl' (asserting an -OH where the
 # molecule has -SH), and the unlocanted '-amine' branch turned
-# 'O-methylhydroxylamine' into 'aminoO-methylhydroxylyl'. Positioning, not
+# 'O-methylhydroxylamine' into 'aminoO-methylhydroxylyl'.  Positioning, not
 # absence, was the defect: the pre-existing guard further down is correct
 # but sits downstream of the branches that mis-capture.
 #
@@ -5690,18 +5690,18 @@ _FUNCTIONAL_PARENT_NO_YL_FORM = (
      'a functional-class name, not a parent hydride'),
 )
 
-# Inorganic / functional-class parents matched as WHOLE names. Deliberately
+# Inorganic / functional-class parents matched as WHOLE names.  Deliberately
 # exact rather than a "contains a space" rule: the census shows space-bearing
 # ester parents ('henicosyl prop-2-enoate' -> '23-carboxytricosyl') convert
 # legitimately through the '-oate' branch, so a blanket space rule would break
-# them. Each of these otherwise reached the terminal fallback and produced
+# them.  Each of these otherwise reached the terminal fallback and produced
 # 'wateryl' / 'ammoniayl' / 'carbon dioxidyl'.
 _NON_HYDRIDE_WHOLE_NAMES = frozenset({
     'water',            # as a substituent the group is -OH, prefix 'hydroxy'
     'ammonia',          # as a substituent the group is -NH2, prefix 'amino'
     'carbon dioxide',
     'carbon monoxide',
-    'hydrogen peroxide',  # -OOH is 'hydroperoxy', the Blue Book)
+    'hydrogen peroxide',  # -OOH is 'hydroperoxy' (the Blue Book)
 })
 
 
@@ -5726,9 +5726,9 @@ ATTACH_LOCANT_UNKNOWN = _AttachLocantUnknown()
 
 def _amidine_off_the_chain(name: str, chain_length: int) -> bool:
     """True when the amidine name ``name`` of a capped fragment holds an N-substituent ("N'-hydroxymethanimidamide",
-    "N'-methylethanimidamide") or a carbon its chain stem does not hold: the string forms of:func:`parent_to_prefix`
+    "N'-methylethanimidamide") or a carbon its chain stem does not hold: the string forms of :func:`parent_to_prefix`
     would drop it ('carbamimidoyl') or count it into the chain ('carbamimidoylmethyl'), another molecule.
-     names the substituted group from the structure ("N'-hydroxycarbamimidoyl"), which a later tier does."""
+    names the substituted group from the structure ("N'-hydroxycarbamimidoyl"), which a later tier does."""
     if not name.endswith('imidamide'):
         return False
     if re.search(r"N'?(?:,N'?)*-", name):
@@ -5753,15 +5753,15 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
     string was produced by naming the fragment as a free molecule after capping
     its free valence with H, so every locant inside it belongs to the CAPPED
     molecule's numbering -- which was chosen to favour that molecule's own
-    principal characteristic group. criterion (h) / **** require
+    principal characteristic group. criterion (h) / require
     the opposite for a substituent group: *"The principal substituent chain has
     the lowest locants for free valences of any kind."*
 
     The two numberings genuinely disagree. Measured witness (R8.2), fragment
     ``-C(CH3)(C2H5)-(CH2)8-CH(NH2)-CH(CH3)2``::
 
-        capped + named as a molecule: 2,12-dimethyltetradecan-3-amine
-        string-surgered to a prefix: 3-amino-2,12-dimethyltetradecyl
+        capped + named as a molecule : 2,12-dimethyltetradecan-3-amine
+        string-surgered to a prefix  : 3-amino-2,12-dimethyltetradecyl
         numbered from the free valence: 12-amino-3,13-dimethyltetradecan-3-yl
 
     The chain is numbered from opposite ends, so the amino locant and both
@@ -5778,7 +5778,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
     ``propyl`` stem (``4-oxo-2-methylpropyl``).
 
     So both families now DECLINE (return ``None``) rather than fabricate. A
-    one-position stem is the exception that needs no proof: ****
+    one-position stem is the exception that needs no proof:
     (the Blue Book) *"All locants are omitted for parent compounds when all
     substitutable hydrogen atoms have the same locant"* -- ``carbamoylmethyl``,
     never ``1-carbamoylmethyl``.
@@ -5916,7 +5916,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
         # Keep unsaturation: -en stays as -en, -yn stays as -yn
         if stem.endswith('an'):
             stem = stem[:-2]  # propan -> prop
-        #: `locant` here is the HYDROXY position in the capped
+        # `locant` here is the HYDROXY position in the capped
         # molecule's numbering, which was chosen to give the OH the lowest
         # locant -- the opposite of what a substituent group requires. It
         # produced '1-hydroxypropyl' for -CH2CH2CH2OH (wrong end) and
@@ -5934,7 +5934,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
     # wrong 'tetrhydroxy'. (follow-on: keeps this converter in sync with
     # the elision fix in naming_utils._join_multiplied_suffix.)
     # Every locant in these three multi-FG forms is read straight out of the
-    # capped molecule's numbering decline -- see the docstring). The
+    # capped molecule's numbering (decline -- see the docstring). The
     # -diamine arm is the R4 witness: it kept the parent's N1/N2 italic locants
     # in a prefix scope that has no N1/N2, giving the OPSIN-unparseable
     # '1,2-diamino-N1-(2-aminoethyl)-N2-methylethyl'.
@@ -6027,7 +6027,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
         return _prefix_stem_yl("amino", stem)
 
     # ---- Aldehyde: ends in -al or -anal ----
-    # e.g., "propanal" -> "3-oxopropyl" (moving-base-atom: the -CHO carbon is
+    # e.g., "propanal" -> "3-oxopropyl"  (moving-base-atom: the -CHO carbon is
     # absorbed into the substituent chain and expressed as 'oxo', NOT 'formyl').
     if (name.endswith('al') and not name.endswith('nal')) or name.endswith('anal'):
         if name.endswith('anal'):
@@ -6046,26 +6046,26 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
         # count is not a proof of shape: '2-methylpropanal' counts 4 carbons but
         # its stem is the 3-carbon 'prop', so the converter spliced locant 4 onto
         # a three-position stem ('4-oxo-2-methylpropyl', R12.1). A one-carbon
-        # stem needs no locant at all, the Blue Book) and is kept.
+        # stem needs no locant at all (the Blue Book) and is kept.
         if stem and not _starts_with_locant(stem) and chain_length == 1:
             return _prefix_stem_yl("oxo", stem)
         return _decline_unjustifiable(
             "oxo", "count-derived aldehyde locant is not a proof of chain length")
 
-    # ---- Ester: -oate suffix ---- (IUPAC
+    # ---- Ester: -oate suffix ---- (IUPAC)
     # e.g., "propanoate" -> carboxy prefix form
     # When ester is not the principal group, the acid portion uses "carboxy"
     m_oate = re.search(r'(?:an)?oate$', name)
     if m_oate:
         shortened = chain_length - 1
         if shortened == 1:
-            return "carboxymethyl"          #: one position, no locant
+            return "carboxymethyl"          # one position, no locant
         if shortened >= 2:
             return _decline_unjustifiable(
                 "carboxy", "count-derived locant on a multi-position stem")
         return "carboxy"
 
-    # ---- Amidine: -carboximidamide / -imidamide ---- (IUPAC; before the -amide regex ("carbamoyl").
+    # ---- Amidine: -carboximidamide / -imidamide ---- (IUPAC); before the -amide regex ("carbamoyl").
     # e.g., "methanimidamide" -> "carbamimidoyl" (terminal C1; chain_length-1 = 0)
     if _amidine_off_the_chain(name, chain_length):      # an N-substituted or branched amidine: see the helper
         return _decline_unjustifiable("carbamimidoyl", "an N-substituted or branched amidine")
@@ -6078,13 +6078,13 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
     if m_imidamide:
         shortened = chain_length - 1
         if shortened == 1:
-            return "carbamimidoylmethyl"    #: one position, no locant
+            return "carbamimidoylmethyl"    # one position, no locant
         if shortened >= 2:
             return _decline_unjustifiable(
                 "carbamimidoyl", "count-derived locant on a multi-position stem")
         return "carbamimidoyl"
 
-    # ---- Amide: -carboxamide (most specific first) ---- (IUPAC
+    # ---- Amide: -carboxamide (most specific first) ---- (IUPAC)
     # e.g., "benzcarboxamide" -> "carbamoyl" prefix
     if name.endswith('carboxamide'):
         stem = name[:-11]  # remove "carboxamide"
@@ -6102,7 +6102,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
     # '-CH2-SO2-NHCH3' capped + named as the free molecule
     # 'N-methylmethanesulfonamide' -> the WRONG 'carbamoylmethyl'). The
     # dedicated 'sulfamoyl'/'(R-sulfamoyl)' conversion
-    # / is a STRUCTURAL primitive that runs upstream of
+    # (/) is a STRUCTURAL primitive that runs upstream of
     # this string converter (`_name_polyfunctional_acyclic_substituent`'s Pass
     # 1f); anything reaching here for that class fails closed rather than
     # guess -- 0-wrong over breadth.
@@ -6115,12 +6115,12 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
         )
         return None
 
-    # ---- Amide: general -amide suffix ---- (IUPAC
+    # ---- Amide: general -amide suffix ---- (IUPAC)
     # "acetamide" -> "2-amino-2-oxoethyl": (the Blue Book)
     # "For generation of IUPAC preferred names, method (1) is preferred for
-    # chains" (:32928) -- 'amino' + 'oxo' on the terminal atom of the carbon chain,
-    # '5-(2-amino-2-oxoethyl)furan-2-carboxylic acid (PIN)' (:32940), not the
-    # method (2) '(carbamoylmethyl)' (:32941).
+    # chains" -- 'amino' + 'oxo' on the terminal atom of the carbon chain,
+    # '5-(2-amino-2-oxoethyl)furan-2-carboxylic acid (PIN)', not the
+    # method (2) '(carbamoylmethyl)'.
     m_amide = re.search(r'(?:an)?amide$', name)
     if m_amide:
         shortened = chain_length - 1
@@ -6131,7 +6131,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
                 "carbamoyl", "count-derived locant on a multi-position stem")
         return "carbamoyl"
 
-    # ---- Nitrile: -carbonitrile (most specific first) ---- (IUPAC
+    # ---- Nitrile: -carbonitrile (most specific first) ---- (IUPAC)
     # e.g., "benzonitrile" -> "cyanophenyl" (cyano + stem + yl)
     if name.endswith('carbonitrile'):
         stem = name[:-12]  # remove "carbonitrile"
@@ -6139,18 +6139,18 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
             return _prefix_stem_yl("cyano", stem)
         return "cyano"
 
-    # ---- Nitrile: general -nitrile suffix ---- (IUPAC
+    # ---- Nitrile: general -nitrile suffix ---- (IUPAC)
     # e.g., "propanenitrile" -> "2-cyanoethyl", "acetonitrile" -> "cyanomethyl"
     if name.endswith('nitrile') and not name.endswith('carbonitrile'):
         shortened = chain_length - 1
         if shortened == 1:
-            return "cyanomethyl"            #: one position, no locant
+            return "cyanomethyl"            # one position, no locant
         if shortened >= 2:
             return _decline_unjustifiable(
                 "cyano", "count-derived locant on a multi-position stem")
         return "cyano"
 
-    # ---- Simple acid names: convert to acyl prefix ---- (IUPAC
+    # ---- Simple acid names: convert to acyl prefix ---- (IUPAC)
     # Only handle simple retained acid names that appear as substituents.
     # e.g., "formic acid" -> "formyl", "acetic acid" -> "acetyl"
     _ACID_TO_ACYL_PREFIX = {
@@ -6177,7 +6177,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
         'iodane', 'bromane', 'chlorane', 'fluorane',
     )
 
-    # ---- Cyclic names: cyclo...ane -> cyclo...yl ---- (IUPAC
+    # ---- Cyclic names: cyclo...ane -> cyclo...yl ---- (IUPAC)
     # e.g., "cyclohexane" -> "cyclohexyl", "cyclopentane" -> "cyclopentyl".
     # EXCLUDE mononuclear-hydride parents (…-λN-iodane etc.): a cyclo-substituent on
     # a heteroatom hydride is not a carbocyclic ring parent.
@@ -6186,7 +6186,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
         stem = name[:-3]  # remove "ane"
         return f"{stem}yl"
 
-    # ---- Heterocyclic -ane ending ---- (IUPAC
+    # ---- Heterocyclic -ane ending ---- (IUPAC)
     # Heterocyclic ring names (oxirane, thiirane, oxetane, thietane, oxolane,
     # oxane, thiane, etc.) replace -e with -yl, NOT strip -ane and add -yl.
     # e.g., "oxirane" -> "oxiranyl" (not "oxiryl"), "oxane" -> "oxanyl" (not "oxyl")
@@ -6214,7 +6214,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
     #
     # Reclaim P2/A1 (2026-09-14): the halogen mononuclear hydrides are in
     # _HYDRIDE_ELIDE_E_STEMS above. A hypervalent (λ-convention) iodine SUBSTITUENT is
-    # built on the parent hydride 'iodane': [IH3] is 'λ3-iodane'), e.g.
+    # built on the parent hydride 'iodane' ([IH3] is 'λ3-iodane'), e.g.
     # 'methylidene-λ3-iodane' (the ylide C6H5-I=CH2), 'dimethyl-λ3-iodane' (Ar-I(CH3)2).
     # Without the halogen stems it stripped the whole 'ane' -> the OPSIN-unparseable
     # 'methylidene-λ3-iodyl' and the molecule abstained; elides only the final
@@ -6231,7 +6231,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
     # tokens are built elsewhere (rules/benzene.py) and never route an '...iodane'
     # string through here, so they are unaffected.
     # A chain of three or more nitrogen atoms needs the free-valence locant
-    # ('triazan-1-yl', 'triaz-2-en-1-yl',, the Blue Book,:39031),
+    # ('triazan-1-yl', 'triaz-2-en-1-yl', the Blue Book),
     # and for the 'ene' the double-bond locant too; the name string carries neither
     # position ('triazenyl' reads as the other tautomer) -> decline.
     if re.fullmatch(r'(?:tri|tetra|penta|hexa)az(?:ane|ene)', name_lower):
@@ -6247,10 +6247,10 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
         # locant (or none when the capped name omits it): '(nitrooxy)ethane' ->
         # '(nitrooxy)ethyl' has no locant for the 2-position, '1-(nitrooxy)propane'
         # -> '1-(nitrooxy)propyl' names the other end (a different molecule).
-        # /: the free valence takes locant 1 and the prefixes are
+        # / the free valence takes locant 1 and the prefixes are
         # numbered from it, which only a caller holding the molecule can do (the
         # located chain namers); decline. A one-carbon stem needs no locant
-        #, the Blue Book: 'methoxymethyl'). The chain stem is read
+        # (the Blue Book: 'methoxymethyl'). The chain stem is read
         # from the table itself, so the numerical term of a longer chain
         # is not taken for a prefix: 'undecane' and 'dodecane' are unbranched
         # chains ('undecyl', 'dodecyl'), not 'un' or 'do' on 'decane'.
@@ -6270,16 +6270,16 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
         from ..rules.ring_substituents import anilino_prefix_from_aniline_name
         return anilino_prefix_from_aniline_name(name)
 
-    # ---- Heterocyclic -ine ending ---- (IUPAC
+    # ---- Heterocyclic -ine ending ---- (IUPAC)
     # e.g., "pyridine" -> "pyridinyl", "piperidine" -> "piperidinyl"
     # Note: -ine must come BEFORE the generic -e fallback
-    if name.endswith('ine'):  # (2), the Blue Book: a ring name that cites locants numbers the capped molecule, not the prefix; an imine or a substituted hydrazine is no ring (acyclic_n_parent)
+    if name.endswith('ine'):  # the Blue Book: a ring name that cites locants numbers the capped molecule, not the prefix; an imine or a substituted hydrazine is no ring (acyclic_n_parent)
         return None if carries_capped_locants(name) or acyclic_n_parent(name) else name[:-1] + "yl"  # pyridine -> pyridinyl
 
-    # ---- fail-closed guard  ----
+    # ---- fail-closed guard ( ) ----
     # A FUNCTIONAL-PARENT name that reaches the terminal fallbacks below has NO
     # valid '+yl' prefix — the correct prefix is a defined form (carboxy /
-    # alkoxycarbonyl / isothiocyanato / oxo...), never '«acid»yl' / '«formate»yl'
+    # alkoxycarbonyl / isothiocyanato / oxo ...), never '«acid»yl' / '«formate»yl'
     # / '«enal»yl'. BB (acid-as-substituent is 'carboxy', never
     # '«acid»yl') and note (p) ('1-oxopropyl'-type acyl strings are not
     # preferred prefixes). The correct converters (retained-acyl, -oate->carboxy,
@@ -6301,7 +6301,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
                                 # never a valid single substituent token; the '-e'->'-yl'
                                 # fallback below would fabricate the unparseable 'urea oximyl'.
             or ' acid' in name
-            or name.endswith('ate')      # functional-class / residual ester (formate, carbamate,...)
+            or name.endswith('ate')      # functional-class / residual ester (formate, carbamate, ...)
             or name.endswith('urea')
             or name.endswith('al')):     # unconverted (unsaturated) aldehyde residue (prop-2-enal)
         return None
@@ -6360,7 +6360,7 @@ def _is_plain_phenyl(mol, aromatic_idx: int, central_c_idx: int) -> bool:
 
 def _substituted_aryl_ring_name(mol, aryl_idx: int, central_c_idx: int) -> Optional[str]:
     """Name the aryl side of a benzylic ether as a ring-system substituent
-    ('4-methoxyphenyl'), or None (fail closed) — w2f p1 Task 7:
+    ('4-methoxyphenyl'), or None (fail closed) — w2f p1 Task 7 (
     ring substitution kills retained benzyloxy in PINs).
 
     BFS the aryl-side fragment from ``aryl_idx`` (never crossing the benzylic
@@ -6391,7 +6391,7 @@ def _substituted_aryl_ring_name(mol, aryl_idx: int, central_c_idx: int) -> Optio
 
 def _name_aryl_methyl_ether(mol, central_c_idx: int, oxygen_idx: int) -> Optional[str]:
     """Name an ``-O-CH(aryl)ₙ`` ether substituent by counting the central
-    carbon's aromatic neighbours (, a phase).
+    carbon's aromatic neighbours (a phase).
 
     Single source of truth for the benzyloxy/diphenylmethoxy decision, replacing
     three byte-duplicated sites (``substituent_enumerator._name_alkoxy_branch``
@@ -6399,10 +6399,10 @@ def _name_aryl_methyl_ether(mol, central_c_idx: int, oxygen_idx: int) -> Optiona
     neighbour and so mis-named ``Ph₂CH-O-`` (diphenylmethyl ether) as benzyloxy.
 
     Returns:
-      - ``"benzyloxy"`` — 1 aromatic neighbour (legacy behaviour, preserved),
+      - ``"benzyloxy"``      — 1 aromatic neighbour (legacy behaviour, preserved),
       - ``"diphenylmethoxy"``— exactly 2 *unsubstituted phenyl* neighbours (IUPAC
         2013 PIN; — NOT the Beilstein ``benzhydryloxy``),
-      - ``None`` — not a clean aryl-methyl ether (defer to existing logic).
+      - ``None``             — not a clean aryl-methyl ether (defer to existing logic).
 
     Byte-identical to the legacy guard (``central is non-aromatic C with ≥1 H and
     no non-H/non-aromatic heavy neighbour besides O``) except that the genuine
@@ -6435,18 +6435,18 @@ def _name_aryl_methyl_ether(mol, central_c_idx: int, oxygen_idx: int) -> Optiona
         aryl_idx = arom_nbrs[0].GetIdx()
         if _is_plain_phenyl(mol, aryl_idx, central_c_idx):
             if not retained_benzyl(mol, 'phenyl', [central_c_idx]):
-                return "phenylmethoxy"      #: 'benzyloxy' numbers no position of its methylene
+                return "phenylmethoxy"      # 'benzyloxy' numbers no position of its methylene
             return "benzyloxy"  # retained preferred prefix (bare ring)
-        # w2f p1, BB 16274): ring substitution is not allowed on
+        # w2f p1 (the Blue Book): ring substitution is not allowed on
         # retained benzyl(oxy) in PINs -> systematic '(4-methoxyphenyl)methoxy'
-        #, BB 18112: '(4-chlorophenyl)methoxy (preferred prefix)').
+        # (the Blue Book: '(4-chlorophenyl)methoxy (preferred prefix)').
         # Fail-closed: None when the decorated ring cannot be fully named
         # (the old unconditional 'benzyloxy' DROPPED the ring substituent —
         # a different molecule).
         ring_name = _substituted_aryl_ring_name(mol, aryl_idx, central_c_idx)
         if ring_name is None:
             return None
-        # (the Blue Book, the nesting order "{[({})]}"): the
+        # (the Blue Book, the nesting order "{[({[( )]})]}"): the
         # mark around the aryl prefix escalates past the marks it already carries,
         # '[4-(hydroxymethyl)phenyl]methoxy', never '(4-(hydroxymethyl)phenyl)methoxy'.
         from .naming_utils import apply_enclosing_marks
@@ -6469,12 +6469,12 @@ def _check_retained_substituent(
     and tert-butyl by analyzing the branching pattern at the attachment point.
 
     F- / DD6: the no-longer-recommended branched short-chain prefixes
-    (isopropyl; sec-butyl / isobutyl / neopentyl are NOT
+    (isopropyl sec-butyl / isobutyl / neopentyl) are NOT
     returned here. They are general-nomenclature-only forms whose PINs are the
     located/systematic names (propan-2-yl, butan-2-yl, 2-methylpropyl,
     2,2-dimethylpropyl), produced downstream by ``_located_acyclic_alkyl_name``
     (Step 2d / Tier 1.8). tert-butyl STAYS — it IS a preferred prefix per
-     (Blue Book 16196 / 16286).
+    (Blue Book 16196 / 16286).
 
     Args:
         mol: RDKit Mol object.
@@ -6495,7 +6495,7 @@ def _check_retained_substituent(
                    mol.GetAtomWithIdx(r).GetSymbol() == 'C' for r in ring):
                 # Has a benzene ring
                 # a phase fix: count ALL non-ring heavy atoms, not
-                # just carbons. Heteroatom substituents (Cl, OH, NH2,
+                # just carbons.  Heteroatom substituents (Cl, OH, NH2,
                 # F, Br, NO2) on the ring were invisible to the old
                 # carbon-only check, causing "phenyl" to be returned
                 # for substituted rings like 4-chlorophenyl.
@@ -6520,11 +6520,11 @@ def _check_retained_substituent(
                     if (len(non_ring_atoms) == 1
                             and mol.GetAtomWithIdx(non_ring_atoms[0]).GetSymbol() == 'C'
                             and attach_idx not in ring_set
-                            #: 'benzyl' numbers no position of its methylene
+                            # 'benzyl' numbers no position of its methylene
                             and retained_benzyl(mol, 'phenyl', non_ring_atoms)):
                         return "benzyl"
 
-    # --- Cycloalkyl detection (IUPAC ---
+    # --- Cycloalkyl detection (IUPAC) ---
     # Saturated carbocyclic rings used as substituents: cyclopropyl, cyclobutyl,
     # cyclopentyl, cyclohexyl, cycloheptyl, cyclooctyl.
     # Must be all-carbon, all-single-bond, no extra non-ring heavy atoms.
@@ -6561,7 +6561,7 @@ def _check_retained_substituent(
 
     # --- Alkyl branching detection ---
     # Retained alkyl names (isopropyl, tert-butyl, etc.) only apply to
-    # saturated fragments. If any bond within the fragment is double or
+    # saturated fragments.  If any bond within the fragment is double or
     # triple, this is an unsaturated substituent (alkenyl/alkynyl) that
     # must be named systematically.
     carbon_atoms = [i for i in sub_atoms if mol.GetAtomWithIdx(i).GetSymbol() == 'C']
@@ -6588,8 +6588,8 @@ def _check_retained_substituent(
     ]
 
     # F- / DD6: only tert-butyl is a RETAINED PREFERRED prefix
-    #, Blue Book 16196 / 16286). isopropyl and
-    # sec-butyl / isobutyl / neopentyl, no-longer-recommended) are
+    # (Blue Book 16196 / 16286). isopropyl and
+    # sec-butyl / isobutyl / neopentyl (no-longer-recommended) are
     # deliberately NOT returned: their PINs are the located/systematic forms
     # (propan-2-yl, butan-2-yl, 2-methylpropyl, 2,2-dimethylpropyl), built by
     # the general structure-derived producer `_located_acyclic_alkyl_name`
@@ -6600,7 +6600,7 @@ def _check_retained_substituent(
     # carbon-count test and was silently flattened to 'tert-butyl', DROPPING
     # the heteroatom (wrong constitution; was the only safety net).
     # R3 follow-up: the fragment must also be ACYCLIC. `tert-butyl` is an
-    # acyclic prefix, Blue Book 16196 / 16286), but the three tests
+    # acyclic prefix (Blue Book 16196 / 16286), but the three tests
     # above are all satisfied by **1-methylcyclopropyl**, whose attachment
     # carbon has two RING neighbours plus a methyl -- 4 carbons, 3 carbon
     # neighbours, no heteroatom. `NC(=O)NC1(C)CC1` was therefore named
@@ -6630,7 +6630,7 @@ def _check_retained_substituent(
 def _located_acyclic_alkyl_name(mol, sub_atoms, attach_idx, with_pos=False,
                                 allow_functional=False):
     """Name an acyclic, all-carbon, saturated substituent by its OWN principal
-    chain, numbered from the free valence / /.
+    chain, numbered from the free valence (/ /).
 
     GENERAL structure-derived rule (DD5 /), no name table and NOT
     gated on a stereocentre. Returns ``(name, k)`` where ``name`` is the full
@@ -6647,14 +6647,14 @@ def _located_acyclic_alkyl_name(mol, sub_atoms, attach_idx, with_pos=False,
     adapter passes it; the two 2-tuple callers are unaffected.
 
     - The parent is the LONGEST carbon chain THROUGH the free-valence atom
-      : a substituent's principal chain includes the atom with the free
+      (a substituent's principal chain includes the atom with the free
       valence and is the longest such chain).
     - The free valence gets the LOWEST locant ``k``.
     - The substituent's OWN substituents (off-chain branches) are numbered from
       that same chain and cited as prefixes, via the shared
       substituent namer.
 
-    Forms /:
+    Forms (/):
       - free valence terminal (k == 1): ``<sub-prefixes><stem>yl`` with the
         free-valence locant elided — e.g. ``3-methylbutyl``, ``4-methylpentyl``.
         (A k==1 chain with NO branches is a plain unbranched alkyl handled by
@@ -6674,7 +6674,7 @@ def _located_acyclic_alkyl_name(mol, sub_atoms, attach_idx, with_pos=False,
 
     # Acyclic, saturated, uncharged; the CHAIN is all-carbon but degree-1
     # halogens and hydroxyl oxygens are allowed as simple BRANCHES (Wave2 T5b,
-    #: '2-bromo-4-chloropentan-3-yl', '1-hydroxypropan-2-yl').
+    # '2-bromo-4-chloropentan-3-yl', '1-hydroxypropan-2-yl').
     # Any other heteroatom shape (ether O, amino N, carbonyl via the bond-order
     # check, charged atoms) declines fail-closed to the recursive path.
     ring_info = mol.GetRingInfo()
@@ -6690,7 +6690,7 @@ def _located_acyclic_alkyl_name(mol, sub_atoms, attach_idx, with_pos=False,
         # rooted at an arbitrary attachment atom is named as a proper substituent
         # (not string-surgered from a molecule name). 0-wrong is preserved by the
         # top-level /OPSIN gate. Defer (return None) on a charged atom. A C=C/C#C of the
-        # carbon skeleton is the chain's own unsaturation (d)), cited in the name by
+        # carbon skeleton is the chain's own unsaturation, cited in the name by
         # ``_located_fg_assemble``, which declines one that the picked chain does not hold.
         for idx in sub_set:
             atom = mol.GetAtomWithIdx(idx)
@@ -6699,7 +6699,7 @@ def _located_acyclic_alkyl_name(mol, sub_atoms, attach_idx, with_pos=False,
             if atom.GetSymbol() != 'C' or ring_info.NumAtomRings(idx) > 0:
                 continue
             # A nitrile carbon (C#N) is not a chain carbon: the group is the
-            # 'cyano' prefix, the Blue Book), named as a branch.
+            # 'cyano' prefix (the Blue Book), named as a branch.
             # Counting it into the chain wrote the -C#N as a chain end bearing
             # 'amino' -- '1-amino-...butan-2-yl' for -CH(C#N)CH2CH2SCH3, a
             # different molecule (the read-back caught it).
@@ -6762,10 +6762,10 @@ def _located_acyclic_alkyl_name(mol, sub_atoms, attach_idx, with_pos=False,
     # Principal chain: (the Blue Book), shared with the other acyclic substituent
     # producers (``_principal_chain_candidates``): the longest chain through the free valence --
     # every chain of that length, not the first of tied arms -- then (h) the lowest free-valence
-    # locant,:22718: 'pentan-3-yl' not 'pentan-4-yl'), (k) the greatest number of
-    # detachable prefixes,:22740) and (l) their lowest locants,:22768),
+    # locant (: 'pentan-3-yl' not 'pentan-4-yl'), (k) the greatest number of
+    # detachable prefixes and (l) their lowest locants,
     # then, between chains that tie, (m) the lowest locants for the prefix cited first in
-    # alphanumerical order,:22802): '2-bromo-4-chloropentan-3-yl', never
+    # alphanumerical order: '2-bromo-4-chloropentan-3-yl', never
     # '4-bromo-2-chloro'. -C(CH3)2CH2OH picks the chain THROUGH the CH2: it has two prefixes,
     # the chain through the two methyls one ('1-hydroxy-2-methylpropan-2-yl', never the
     # '(hydroxymethyl)' form). Both numberings of a chain are candidates, which also covers the
@@ -6816,7 +6816,7 @@ def _located_acyclic_alkyl_name(mol, sub_atoms, attach_idx, with_pos=False,
                 except Exception as exc:  # noqa: BLE001
                     # Missing-beats-wrong: a branch we cannot name -> decline the
                     # whole located form (fall through to the recursive path). Logged
-                    # at debug so a genuine namer bug here stays observable .
+                    # at debug so a genuine namer bug here stays observable.
                     logger.debug("located-alkyl branch naming failed: %s", exc)
                     return None
                 if not bname or bname == "substituent":
@@ -6850,8 +6850,8 @@ def _located_acyclic_alkyl_name(mol, sub_atoms, attach_idx, with_pos=False,
     except (ValueError, KeyError):
         return None
 
-    # (``:3007``), substituent enclosing-mark scope -- MEASURED-LIVE site
-    # for ``1-chloro-2-(pentafluoroethyl)benzene`` (``:3023``). A validated call-trace
+    #, substituent enclosing-mark scope -- MEASURED-LIVE site
+    # for ``1-chloro-2-(pentafluoroethyl)benzene``. A validated call-trace
     # recorded this function as the sole productive namer of that fragment, reached
     # from ``substituent_enumerator.py:1513``; ``_name_saturated_substituted_chain``
     # is never even CALLED for it -- the two live sites sit on two entirely
@@ -6866,10 +6866,10 @@ def _located_acyclic_alkyl_name(mol, sub_atoms, attach_idx, with_pos=False,
     prefix = _l5 or (_format_prefix_groups(branch_groups) if branch_groups else "")
 
     from .prefix_derivation import built
-    # Lane L2 (R2): the chain carries its branch prefixes or none,:7033-:7035)
+    # Lane L2 (R2): the chain carries its branch prefixes or none
     if k == 1:
         try:
-            base = get_alkyl_name(chain_len)  # 'butyl', 'pentyl',...
+            base = get_alkyl_name(chain_len)  # 'butyl', 'pentyl', ...
         except (ValueError, KeyError):
             base = f"{stem}yl"
         return _ret(built(f"{prefix}{base}", substituted=bool(branch_groups)), 1)
@@ -6879,7 +6879,7 @@ def _located_acyclic_alkyl_name(mol, sub_atoms, attach_idx, with_pos=False,
 def _located_fg_assemble(mol, sub_atoms, attach_idx, carbon_set, ring_info, with_pos):
     """ FG-capable located substituent assembly (see ``_located_acyclic_alkyl_name``
     ``allow_functional``). The parent is the longest ACYCLIC carbon chain through the
-    free valence, numbered from the free valence; every off-chain
+    free valence (numbered from the free valence); every off-chain
     atom -- a chain-carbon ``=O`` (oxo), ``-OH`` (hydroxy), ``-NH2`` (amino), and any
     ``-O-R`` / ``-N<`` / ``-S-R`` / ring / phospho branch -- is cited as a
     structurally-numbered detachable PREFIX via the shared substituent namer
@@ -6892,11 +6892,11 @@ def _located_fg_assemble(mol, sub_atoms, attach_idx, carbon_set, ring_info, with
     # Principal chain: (the Blue Book), shared with the other acyclic substituent
     # producers (``_principal_chain_candidates``): the longest ACYCLIC carbon chain through the
     # free valence -- every chain of that length, not the first of tied arms -- then (h) the lowest
-    # free-valence locant,:22718), (k) the number of prefixes,:22740), (l)
-    # their lowest locants,:22768) -- on an exact-centre tie the detachable prefixes
-    # decide, '1-(adamantan-1-yl)propan-2-yl', never '3-(adamantan-1-yl)propan-2-yl' (f),
+    # free-valence locant, (k) the number of prefixes, (l)
+    # their lowest locants -- on an exact-centre tie the detachable prefixes
+    # decide, '1-(adamantan-1-yl)propan-2-yl', never '3-(adamantan-1-yl)propan-2-yl' (
     # the Blue Book) -- and (m) between chains that still tie the lowest locants for the
-    # prefix cited first,:22802). Every off-chain branch counts once per bond (a gem
+    # prefix cited first. Every off-chain branch counts once per bond (a gem
     # pair twice).
     cands = _principal_chain_candidates(mol, sub_set, carbon_set, attach_idx)
     if cands is None:
@@ -6910,8 +6910,8 @@ def _located_fg_assemble(mol, sub_atoms, attach_idx, carbon_set, ring_info, with
     from .chain_unsaturation import chain_multiple_bonds
     if chain_len == 1 or (chain_len == 2 and oxamoyl_prefix(mol, attach_idx, sub_set)):
         # Roadmap N5e: a one-carbon chain carrying =O and one more group is an acyl
-        # group (2), the Blue Book) -- 'carbamoyl', '(R)carbamoyl', 'benzoyl' --
-        # never the hyphen-joined '{[R]amino}-oxomethyl',:32922-:32928); not of a
+        # group (the Blue Book) -- 'carbamoyl', '(R)carbamoyl', 'benzoyl' --
+        # never the hyphen-joined '{[R]amino}-oxomethyl'; not of a
         # group with a multiple bond outside its chain (declined below): the acyl writers spell it
         _acyl = (one_carbon_acyl_prefix(mol, attach_idx, sub_set)
                  if chain_multiple_bonds(mol, chain, carbon_set, k) is not None else None)
@@ -6931,7 +6931,7 @@ def _located_fg_assemble(mol, sub_atoms, attach_idx, carbon_set, ring_info, with
                     continue
                 bond = mol.GetBondBetweenAtoms(c, nidx)
                 sym = nbr.GetSymbol()
-                # chain-carbon =O -> oxo as a prefix); =N -> imino
+                # chain-carbon =O -> oxo (as a prefix); =N -> imino
                 if bond.GetBondTypeAsDouble() == 2.0 and nbr.GetDegree() == 1:
                     if sym == 'O':
                         groups['oxo'].append(chain_pos[c]); continue
@@ -6986,10 +6986,10 @@ def _located_fg_assemble(mol, sub_atoms, attach_idx, carbon_set, ring_info, with
 
     from .composer import _format_prefix_groups
     if chain_len == 1 and branch_groups:
-        # (a): a one-carbon (methyl) substituent parent has a single
+        # a one-carbon (methyl) substituent parent has a single
         # position, so every branch locant is '1' and is OMITTED -> 'disilylmethyl'
         # / 'dichloromethyl', never '1,1-disilylmethyl'. Preserve the multiplier
-        # via the explicit count (mirrors the empty-locant call at:1151).
+        # via the explicit count (mirrors the empty-locant call at).
         from .naming_utils import format_substituent_prefix
         _parts = [
             format_substituent_prefix(gname, [], len(branch_groups[gname]))
@@ -6997,23 +6997,23 @@ def _located_fg_assemble(mol, sub_atoms, attach_idx, carbon_set, ring_info, with
         ]
         prefix = "-".join(_parts)
         # Roadmap N5e/N5f: the second and further prefixes of a methyl group are
-        # enclosed, not hyphen-joined, the Blue Book):
-        # 'hydroxy(phenyl)methyl', 'cyclohexyl(oxo)methyl' (:30628)
+        # enclosed, not hyphen-joined (the Blue Book):
+        # 'hydroxy(phenyl)methyl', 'cyclohexyl(oxo)methyl'
         from .book_prefixes import book_forms_enabled, methyl_group_name
         if book_forms_enabled() and k == 1:
             _flat = [g for g in sorted(branch_groups, key=alpha_sort_key)
                      for _ in branch_groups[g]]
             _whole = methyl_group_name(_flat, 1)
             if _whole:
-                # properfix a performance pass : a host carbon bearing an ylidene-type
+                # properfix a performance pass: a host carbon bearing an ylidene-type
                 # chalcogen decoration (oxo/sulfanylidene/selanylidene/
                 # tellanylidene) alongside at least one more substituent is an
                 # ACYL-group carbon spelled as a methyl group -- the general
                 # name of (the Blue Book 'oxo(phenyl)methyl')
-                # and, for its chalcogen siblings, (:30313
+                # and, for its chalcogen siblings, (
                 # 'benzene-1,2-dicarbodithioic acid (PIN)'; "likewise for the
-                # selenium and tellurium analogues" at,:30436).
-                # 'benzene-1,2-dicarbodithioic acid (PIN)' (:30313) is
+                # selenium and tellurium analogues" at).
+                # 'benzene-1,2-dicarbodithioic acid (PIN)' is
                 # the acid-suffix PIN for S=C(S)c1ccccc1C(=S)S, never the
                 # systematic 'sulfanyl(sulfanylidene)methyl' this writer gives
                 # when the suffix path does not claim the group. Task 5
@@ -7046,7 +7046,7 @@ def _located_fg_assemble(mol, sub_atoms, attach_idx, carbon_set, ring_info, with
     #: cite this chain's OWN stereodescriptors from the SAME free-valence
     # numbering the name was built with (`chain_pos`), exactly as the sibling
     # located derivers do (`_located_acyclic_alkyl_name` at the alkenyl path,
-    # the Blue Book /. The docstring formerly said "stereo is
+    # the Blue Book /). The docstring formerly said "stereo is
     # added by the caller", but the Tier-FG caller's `_add_substituent_stereo`
     # does not fire when this chain is reached as a deep `-O-<chain>` (butoxy)
     # substituent -- so an on-chain stereocentre (e.g. the acyl-CoA pantetheine
@@ -7069,11 +7069,11 @@ def _fg_enclose(tok: str) -> str:
 
     Only a token that is ALREADY one fully enclosed group ('(2-hydroxyethyl)')
     passes through unchanged. A token that merely STARTS with a mark is a
-    compound organyl and is enclosed like any other, the Blue Book:
-    7232 "Parentheses are used around compound... and complex... prefixes"):
+    compound organyl and is enclosed like any other (the Blue Book:
+    7232 "Parentheses are used around compound ... and complex ... prefixes"):
     '(methylsulfanyl)methyl' + 'sulfanyl' is '[(methylsulfanyl)methyl]
     sulfanyl', as in '2-{[(methylsulfanyl)methyl]sulfanyl}-1-[...]propane'
-    (:27838) -- never '(methylsulfanyl)methylsulfanyl', where the outer group has
+    -- never '(methylsulfanyl)methylsulfanyl', where the outer group has
     no marks of its own."""
     if not tok:
         return tok
@@ -7081,7 +7081,7 @@ def _fg_enclose(tok: str) -> str:
     if _is_fully_enclosed(tok):
         return tok
     # Lane L2: the writer's record decides the marks when it has decided them
-    # (``assembly.prefix_derivation``;, the Blue Book)
+    # (``assembly.prefix_derivation``; the Blue Book)
     from .prefix_derivation import derivation_of
     _rec = derivation_of(tok)
     if _rec is not None and _rec.enclosed is not None:
@@ -7120,12 +7120,12 @@ def _fg_branch_atoms(mol, start, block, sub_set):
 def _is_amide_acyl_carbon(mol, c_idx: int, n_idx: int) -> bool:
     """``c_idx`` is the carbon of an acyl group -CO-R on the nitrogen ``n_idx`` whose R is a
     carbon or a ring nitrogen, OR nothing (the formyl case): the -NH-CO-R of
-     (the Blue Book), not a carbamate (-CO-O-) or a carbamoyl (-CO-NH2).
+    (the Blue Book), not a carbamate (-CO-O-) or a carbamoyl (-CO-NH2).
 
     Properfix a performance pass (review-2 M7): R = H (formyl) used to fail the ``len(others) != 1``
     test below and so was never recognised as this class, although 's own
     example list opens on exactly that acyl group -- '(1) 4-formamidobenzoic acid (PIN)'
-    / '(2) 4-(formylamino)benzoic acid' (:33000): "Method (1) generates preferred IUPAC
+    / '(2) 4-(formylamino)benzoic acid': "Method (1) generates preferred IUPAC
     names". A caller that builds the method-(2) compound prefix for an N,N-disubstituted
     amide (``formyl`` alongside another N-branch, '[formyl(methyl)amino]') must record it
     as never the PIN exactly as it already does for 'acetyl'/'benzoyl' acyl carbons --
@@ -7181,12 +7181,12 @@ def _located_fg_hetero_root(mol, sub_atoms, attach_idx):
     # -O-O-R / -S-S-R (and longer -S-S-S- runs): the contiguous run of divalent
     # chalcogens of the attach element is ONE prefix, never a nested oxy/sulfanyl
     # pair. ('## Peroxides, disulfides, diselenides, and
-    # ditellurides', the Blue Book), method (1) (:27858): "combining the
+    # ditellurides', the Blue Book), method (1): "combining the
     # prefix name for R' additively with 'peroxy' giving the prefixes 'R'-peroxy'
     # (not R'-dioxy), 'R'-disulfanyl', 'R'-diselanyl' or 'R'-ditellanyl'" --
-    # '(methyldisulfanyl)methane (PIN)' (:27874). With no R: 'hydroperoxy', -OOH,
-    # and 'disulfanyl', -SSH,:28006). Three or more contiguous S are a
-    # parent hydride chain, '-trisulfanyl',:39327; the rule
+    # '(methyldisulfanyl)methane (PIN)'. With no R: 'hydroperoxy', -OOH,
+    # and 'disulfanyl', -SSH. Three or more contiguous S are a
+    # parent hydride chain, '-trisulfanyl' (the rule
     # substituent_enumerator._name_disulfanyl_branch builds).
     # This path used to spell -S-S-CH2-S-CH3 '(methylsulfanyl)methylsulfanyl
     # sulfanyl' (fix a performance pass).
@@ -7262,7 +7262,7 @@ def _located_fg_hetero_root(mol, sub_atoms, attach_idx):
         from .prefix_derivation import built
         from ..rules.peptides import peptide_like
         if len(heavy) == 1 and _is_amide_acyl_carbon(mol, heavy[0], attach_idx) and not peptide_like(mol):
-            # -NH-CO-R: method (1), the amido prefix, is the PIN, the Blue Book); a peptide has no
+            # -NH-CO-R: method (1), the amido prefix, is the PIN (the Blue Book); a peptide has no
             # PIN, and its acyl groups are not named twice
             _amido = acyl_amido_prefix_from_branch(mol, attach_idx, heavy[0], sub_set, verify_acid=True)
             if _amido:
@@ -7272,27 +7272,27 @@ def _located_fg_hetero_root(mol, sub_atoms, attach_idx):
             (sorted(_fg_branch_atoms(mol, h, attach_idx, sub_set)), r)
             for h, r in zip(heavy, subs)])
         if _anilino is not None:
-            # C6H5-N<: (the Blue Book), (:26308); the bare retained prefix carries no
-            # substituent and no enclosing marks ('2-anilino-2-oxoethyl (preferred prefix)',:24603)
+            # C6H5-N<: (the Blue Book); the bare retained prefix carries no
+            # substituent and no enclosing marks ('2-anilino-2-oxoethyl (preferred prefix)')
             return built(_anilino, substituted=_anilino != 'anilino')
         if len(subs) == 1:
-            # One branch: no citation-order ambiguity only governs
+            # One branch: no citation-order ambiguity (only governs
             # the SECOND and further substituent of a mononuclear parent), so the
             # lone-item enclosure test (compound -> marks, simple -> bare) is
-            # enough: 'methylamino', '(2-hydroxyethyl)amino'; a substituted ylidene is compound,:7232):
-            # '(aminomethylidene)amino', as '(diaminomethylidene)amino (preferred prefix)' (:17838)
+            # enough: 'methylamino', '(2-hydroxyethyl)amino'; a substituted ylidene is compound:
+            # '(aminomethylidene)amino', as '(diaminomethylidene)amino (preferred prefix)'
             from .naming_utils import apply_enclosing_marks, needs_brackets
             full = (f"{apply_enclosing_marks(subs[0], -1)}amino" if subs[0].endswith('idene') and needs_brackets(subs[0])
                     and not subs[0].startswith(('(', '[', '{')) else f"{_fg_enclose(subs[0])}amino")
         else:
-            # properfix a performance pass : (the Blue Book) "For
+            # properfix a performance pass: (the Blue Book) "For
             # mononuclear parent hydrides with two or more substituents the
             # first cited substituent never has enclosing marks unless it
             # includes a locant. The second and further substituents are each
             # enclosed with parentheses even for simple substituents." --
-            # 'methyl(phenyl)amino' (:26308). ``_fg_enclose`` decides per-token
+            # 'methyl(phenyl)amino'. ``_fg_enclose`` decides per-token
             # from the token's OWN shape alone, with no notion of citation
-            # position or of repeated identical branches 's
+            # position or of repeated identical branches ('s
             # multiplier), so two-or-more simple branches concatenated bare and
             # unmarked -- 'formyl' + 'methyl' -> 'formylmethylamino', which
             # OPSIN's own grammar reads as the compound substituent
@@ -7310,8 +7310,8 @@ def _located_fg_hetero_root(mol, sub_atoms, attach_idx):
             if full is None:
                 return None
         # Lane L2: an amino group carrying substituent prefixes is a compound prefix,
-        # multiplied by 'bis' and enclosed (a) 'bis(dimethylamino)',
-        # the Blue Book;:7232, '2-[(methylcarbamoyl)amino]...':33354)
+        # multiplied by 'bis' and enclosed ('bis(dimethylamino)',
+        # the Blue Book; '2-[(methylcarbamoyl)amino]...')
         out = built(full, substituted=True, enclosed=True)
         if any(_is_amide_acyl_carbon(mol, h, attach_idx) for h in heavy):
             # (the Blue Book) "Method (1) generates preferred IUPAC
@@ -7380,7 +7380,7 @@ def _acyclic_alkyl_located_stereo_name(mol, sub_atoms, attach_idx):
     ``s_idx == attach_idx`` check already restricts descriptor emission to the
     stereocentre-at-attachment case.
 
-    Worked examples (BlueBook: ``[C@@H](C)CC`` -> ("butan-2-yl", 2,
+    Worked examples (BlueBook): ``[C@@H](C)CC`` -> ("butan-2-yl", 2,
     {...}), ``[C@@H](C)CCC`` -> ("pentan-2-yl", 2, {...}). Returns the 3-tuple
     ``(name, k, chain_pos)`` so the emitter can cite a stereodescriptor at its
     true substituent locant even off the attachment atom.
@@ -7390,7 +7390,7 @@ def _acyclic_alkyl_located_stereo_name(mol, sub_atoms, attach_idx):
 
 
 def ring_yl_attachment_descriptor(mol, frag_atoms, attach_idx, ring_name=None):
-    """``'(1R)'`` (or ``'(2S)'``, ``'(1r)'``,...) for a substituent group whose free-valence
+    """``'(1R)'`` (or ``'(2S)'``, ``'(1r)'``, ...) for a substituent group whose free-valence
     atom ``attach_idx`` lies in a monocycle and is the group's ONLY stereogenic unit; else
     ``None``.
 
@@ -7399,16 +7399,16 @@ def ring_yl_attachment_descriptor(mol, frag_atoms, attach_idx, ring_name=None):
 
     * A carbocyclic monocycle: no heteroatom or indicated hydrogen precedes the free valence
       in the order, so criterion (c) gives the free valence locant 1 (the Blue Book
-      "(c) principal characteristic groups and free valences (suffixes)",:3268
+      "(c) principal characteristic groups and free valences (suffixes)"
       'cyclohex-3-en-1-yl (preferred prefix)').
     * A heteromonocycle: the locant of ``rules.monocycle_forms.monocycle_form`` for the free
       valence ('oxetan-2-yl' -> '(2S)'), and only when the prefix of that form is the text
       the caller prints (``ring_name``), so the descriptor cites the numbering of the name.
 
-     (:44643): stereodescriptors relating to a substituent group "are cited at the
+    : stereodescriptors relating to a substituent group "are cited at the
     front of the corresponding prefix. They are preceded by a numerical or letter locant to
     describe the position of the stereogenic unit when such locants are present" --
-    '[(1R)-1-chloropropyl]benzene (PIN)'; (:7489):
+    '[(1R)-1-chloropropyl]benzene (PIN)';:
     '10-{[(3S)-1-phosphabicyclo[2.2.2]octan-3-yl]methyl}-10H-phenoxazine (PIN)'. So
     '(1R)-cyclohex-3-en-1-yl' and '(2S)-oxetan-2-yl', never the locant-free
     '(R)-cyclohex-3-en-1-yl' or the descriptor at the front of the whole name.
@@ -7557,22 +7557,22 @@ def _add_substituent_stereo_text(mol, sub_atoms, name, attach_idx=None, located=
         s_idx, cip = stereo_atoms[0]
         # STEREO-03 (a phase -02): a stereogenic acyclic-alkyl
         # substituent needs the PIN systematic name + the descriptor at its
-        # attachment locant / (c) /. The name and the
+        # attachment locant (/ /). The name and the
         # locant are derived FROM STRUCTURE (the substituent atoms + attachment
         # atom) by `_acyclic_alkyl_located_stereo_name` — NOT a hardcoded
         # name->PIN table and NOT a BFS-from-attachment heuristic. This covers
         # sec-butyl (-> butan-2-yl, k=2), pentan-2-yl (-> pentan-2-yl, k=2), and
-        # any stereogenic secondary acyclic alkyl. Examples (BlueBook:
+        # any stereogenic secondary acyclic alkyl. Examples (BlueBook
         # `butan-2-yl` is the preferred prefix; `sec-butyl` is NOT a PIN):
-        # CC(=O)N[C@@H](C)CC -> N-[(2S)-butan-2-yl]acetamide
-        # CC(=O)N[C@@H](C)CCC -> N-[(2S)-pentan-2-yl]acetamide
+        #   CC(=O)N[C@@H](C)CC  -> N-[(2S)-butan-2-yl]acetamide
+        #   CC(=O)N[C@@H](C)CCC -> N-[(2S)-pentan-2-yl]acetamide
         _loc = located if located is not None \
             else _acyclic_alkyl_located_stereo_name(mol, sub_atoms, attach_idx)
         if _loc is not None:
             # `_located_acyclic_alkyl_name` gives the substituent's OWN principal-
             # chain numbering (attach=1..n). Cite the descriptor at the
             # stereocentre's TRUE locant in that numbering --
-            # (`the Blue Book`, "## **** NAMING OF STEREOISOMERS":
+            # (`the Blue Book`, "## NAMING OF STEREOISOMERS":
             # a substituent-group stereodescriptor is "preceded by a numerical or
             # letter locant to describe the position of the stereogenic unit when
             # such locants are present"). This covers the stereocentre-at-
@@ -7587,15 +7587,15 @@ def _add_substituent_stereo_text(mol, sub_atoms, name, attach_idx=None, located=
                 # ('hydroxy(phenyl)methyl'), so its descriptor has none either:
                 # '[(R)-germyl(methoxy)(methylsulfanyl)methyl]silane (PIN) (the
                 # locant '1' is related to the digraph; it is not required in
-                # the name)', the Blue Book);
-                # '(R)-bromo(chloro)fluoromethane (PIN)',:44645).
+                # the name)' (the Blue Book);
+                # '(R)-bromo(chloro)fluoromethane (PIN)'.
                 return f"({cip})-{pin_form}"
             if loc is not None:
                 return f"({loc}{cip})-{pin_form}"
         # Branch review fixes: a ring-yl whose free-valence atom is its only
         # stereocentre, on a carbocyclic monocycle, cites it at locant 1 -- the
-        # free valence's locant there is fixed by structure (c)), so it is
-        # derived, not guessed: 'N-[(1R)-cyclohex-3-en-1-yl]acetamide',
+        # free valence's locant there is fixed by structure, so it is
+        # derived, not guessed: 'N-[(1R)-cyclohex-3-en-1-yl]acetamide' (
         # the Blue Book), not '(R)-cyclohex-3-en-1-yl'.
         if s_idx == attach_idx and any(ch.isdigit() for ch in name):
             _ring_d = ring_yl_attachment_descriptor(
@@ -7610,8 +7610,8 @@ def _add_substituent_stereo_text(mol, sub_atoms, name, attach_idx=None, located=
             # A substituent name that carries locants numbers its own chain, and
             # then (the Blue Book) applies: "In preferred IUPAC
             # names, stereodescriptors, preceded by a locant, must be cited";
-            # '[(1R)-1-chloropropyl]benzene (PIN)' (:44668). Only a group with no
-            # locants may drop it (':45031... the locant '1'... is not required in
+            # '[(1R)-1-chloropropyl]benzene (PIN)'. Only a group with no
+            # locants may drop it (':45031 ... the locant '1' ... is not required in
             # the name'). The locant of this centre in the numbering the name used
             # is not known here, so the valid, round-trip-verified bare form ships
             # labelled below pin_verified (name-scoped record) instead of guessing.
@@ -7624,7 +7624,7 @@ def _add_substituent_stereo_text(mol, sub_atoms, name, attach_idx=None, located=
     # Multiple stereocenters within one substituent.
     #
     # fix (a phase -02 /): the former raw-atom-index
-    # positional locants (`idx_to_internal = {idx: pos+1 for...}`) were WRONG —
+    # positional locants (`idx_to_internal = {idx: pos+1 for ...}`) were WRONG —
     # they number a leading heteroatom "1" and bear no relation to the IUPAC
     # numbering the substituent's NAME actually used. The correct locant must be
     # threaded from the SAME chain/ring numbering the substituent name used
@@ -7637,7 +7637,7 @@ def _add_substituent_stereo_text(mol, sub_atoms, name, attach_idx=None, located=
     # recursion-contract change already exists. `_acyclic_alkyl_located_stereo_name`
     # -- the SAME deriver the single-centre branch above trusts (it returns
     # `pin_form` and ships it in place of the caller's `name`) -- exposes the
-    # substituent's own chain-position map (`pos`, //.12 numbering)
+    # substituent's own chain-position map (`pos`, /numbering)
     # via `with_pos=True`. That map IS "the same numbering the substituent name
     # used" for this shape: `_located_acyclic_alkyl_name` is the deriver of
     # `name` itself here (a plain or hydroxy/halogen/amino-decorated acyclic
@@ -7689,7 +7689,7 @@ def _add_substituent_stereo_text(mol, sub_atoms, name, attach_idx=None, located=
 
 
 def _find_amine_oxide_n(mol, sub_atoms):
-    """(2) detector: an amine-oxide nitrogen inside a substituent
+    """detector: an amine-oxide nitrogen inside a substituent
     fragment — N with formal charge +1, ALL bonds single (excludes nitro,
     azide, aromatic N-oxides), exactly one terminal single-bonded O- inside
     the fragment. Returns (n_idx, o_idx) or None. Two oxide-N in one
@@ -7738,11 +7738,11 @@ def _collect_plain_alkyl_branch(mol, start_idx, blocked):
 
 
 def _lambda5_azanyl_prefix(mol, sub_atoms, attach_idx):
-    """(2): build the lambda5-azane substituent prefix for a fragment
+    """build the lambda5-azane substituent prefix for a fragment
     whose terminal atom is an amine-oxide N reached through an UNBRANCHED
     saturated all-carbon chain from the attachment atom:
-      -CH2-N+(CH3)2(O-) -> '[dimethyl(oxo)-lambda5-azanyl]methyl'
-      -CH2-CH2-NH2+(O-) -> '2-(oxo-lambda5-azanyl)ethyl'
+      -CH2-N+(CH3)2(O-)   -> '[dimethyl(oxo)-lambda5-azanyl]methyl'
+      -CH2-CH2-NH2+(O-)   -> '2-(oxo-lambda5-azanyl)ethyl'
     Fail-closed: branched chains, ring/aromatic/charged chain atoms,
     non-alkyl N-substituents, or uncovered fragment atoms -> None."""
     from rdkit import Chem
@@ -7753,7 +7753,7 @@ def _lambda5_azanyl_prefix(mol, sub_atoms, attach_idx):
     if hit is None:
         return None
     n_idx, o_idx = hit
-    # Determinism guard /: choosing the principal among two
+    # Determinism guard (/): choosing the principal among two
     # equal-seniority amine-oxide centres is an atom-order-dependent parent
     # tie-break that is not yet built. Naming the substituent-side oxide while
     # that choice is nondeterministic would make the whole-molecule name
@@ -7771,7 +7771,7 @@ def _lambda5_azanyl_prefix(mol, sub_atoms, attach_idx):
     if _all_ox_n > 1:
         return None
     sub_set = set(sub_atoms)
-    # walk attach ->... -> C bonded to N (plain saturated unbranched C chain)
+    # walk attach -> ... -> C bonded to N (plain saturated unbranched C chain)
     chain = []
     prev, cur = None, attach_idx
     while True:
@@ -7805,7 +7805,7 @@ def _lambda5_azanyl_prefix(mol, sub_atoms, attach_idx):
             return None
         bname = name_substituent_fragment(mol, branch, i, [n_idx])
         if bname is None or not bname.isalpha():
-            return None  # only simple unlocanted alkyls (methyl, ethyl,...)
+            return None  # only simple unlocanted alkyls (methyl, ethyl, ...)
         alkyl_names.append(bname)
         covered.update(branch)
     if covered != sub_set:
@@ -7821,7 +7821,7 @@ def _lambda5_azanyl_prefix(mol, sub_atoms, attach_idx):
     else:
         return None
     chain_len = len(chain)
-    alkyl = get_alkyl_name(chain_len)  # 'methyl', 'ethyl',...
+    alkyl = get_alkyl_name(chain_len)  # 'methyl', 'ethyl', ...
     if alkyl is None:
         return None
     from ..rules.amine_oxide_label import record_neutral_method_two_prefix
@@ -7871,14 +7871,14 @@ def fragment_is_linear_terminal_alkyl(mol, sub_atoms, attach_idx: int) -> bool:
 
 
 def _sulfonyl_sulfinyl_acyl_prefix(mol, sub_atoms, s_idx) -> Optional[str]:
-    """: the acyl group of a sulfonic/sulfinic acid as a substituent
+    """the acyl group of a sulfonic/sulfinic acid as a substituent
     prefix, attached to the parent THROUGH the sulfur.
 
     ``R-S(=O)2-`` -> ``{arene/alkane}sulfonyl`` (benzenesulfonyl,
     methanesulfonyl, 4-methylbenzene-1-sulfonyl); ``R-S(=O)-`` -> ``...sulfinyl``.
     The generic recursion (Steps 3-5) cannot express an acyl-S attachment and
     returned None, which fail-closed every caller that recurses into such an arm
-    (e.g. the N-tosyl secondary-amide anion azanide,. Reuses the
+    (e.g. the N-tosyl secondary-amide anion azanide). Reuses the
     shared acid-stem oxide primitive, which self-guards the R constitution and
     returns None on any R it cannot honestly name.
 
@@ -7952,7 +7952,7 @@ def _nsf_budget_state():
 
 
 def _nsf_memo_key(mol, sub_atoms, attach_idx, parent_chain):
-    """Everything:func:`_name_substituent_fragment_uncached` reads besides caches
+    """Everything :func:`_name_substituent_fragment_uncached` reads besides caches
     whose entries never change once written: the molecule OBJECT (the hit also
     checks identity; the entry pins it), the fragment and parent in the caller's
     order, the stereo labels of the fragment atoms and bonds (they are assigned
@@ -8084,7 +8084,7 @@ def _diazenyl_prefix(mol, sub_atoms, attach_idx, parent_chain) -> Optional[str]:
     """'(1E)-(phenyl)diazenyl'-style prefix of a fragment rooted at an -N=N- unit attached to its
     parent by a single bond, composed from the names of its parts; None for any other fragment
     (and when a part has no name, which fails the whole prefix closed). The N=N geometry, when
-    defined, is cited at the front as '(1E)-', the Blue Book: descriptors relating
+    defined, is cited at the front as '(1E)-' (the Blue Book: descriptors relating
     to a substituent group are cited at the front of its prefix), as ``rules.terminal_fragment``
     cites it for the same group."""
     read = read_n_group(mol, sub_atoms, attach_idx)
@@ -8099,19 +8099,19 @@ def _diazenyl_prefix(mol, sub_atoms, attach_idx, parent_chain) -> Optional[str]:
     # tier. The chain half of is written up as a separate item with its design.
     if not mol.GetAtomWithIdx(parent).IsInRing():
         return None
-    # The principal characteristic group is R's, not R-prime's: 'Monoazo compounds... in which R is
+    # The principal characteristic group is R's, not R-prime's: 'Monoazo compounds ... in which R is
     # substituted by a principal characteristic group are named on the basis of the parent hydride,
-    # RH, substituted by an organyl diazenyl group', the Blue Book); when R-prime
+    # RH, substituted by an organyl diazenyl group' (the Blue Book); when R-prime
     # carries an instance of it too, the name is multiplicative ('If both R and R-prime are substituted
     # by the same number of the principal characteristic group, a multiplicative name, using the
-    # prefix 'diazenediyl'... is preferred') or the parent is on R-prime's side, and the parent choice
+    # prefix 'diazenediyl' ... is preferred') or the parent is on R-prime's side, and the parent choice
     # is not this producer's (the guard of ``_ring_branch_may_need_other_parent``, suite fix j6).
     # A ring producer given the prefix would otherwise name the ring as the parent and cite the
     # group of R-prime as a prefix ('1-{[2-(acetyloxy)ethyl]diazenyl}-4-methylbenzene', not the ester).
     if principal_group_in(mol, group):
         return None
     # An ORGANYL diazenyl group: R' is bonded to the second nitrogen through a carbon. A nitrogen
-    # (a triazene, -N=N-NR2: 'triaz-1-en-1-yl',, an oxygen or a sulfur on that nitrogen
+    # (a triazene, -N=N-NR2: 'triaz-1-en-1-yl'), an oxygen or a sulfur on that nitrogen
     # is another class with its own producers; 'diazenyl' with a hetero atom behind it is theirs.
     if any(mol.GetAtomWithIdx(part.attach).GetSymbol() != 'C' for part in shape.parts):
         return None
@@ -8137,9 +8137,9 @@ def _polyazane_prefix(mol, sub_atoms, attach_idx) -> Optional[str]:
     """'triazan-1-yl', 'tetraazan-1-yl', 'triaz-2-en-1-yl' or 'triaz-1-en-1-yl' for a
     neutral, acyclic, unbranched chain of three (or, saturated, four) nitrogen atoms
     with the free valence on an end atom; None for anything else. The chain is
-    numbered from the free valence: the free valence takes locant 1), then the
+    numbered from the free valence (the free valence takes locant 1), then the
     double bond; the final 'a' of the multiplier is not elided before
-    'azane', the Blue Book, '1,2-dimethyltetraazane (PIN)')."""
+    'azane' (the Blue Book, '1,2-dimethyltetraazane (PIN)')."""
     atoms = set(sub_atoms or ())
     if attach_idx not in atoms or len(atoms) not in _POLYAZANE_MULTIPLIER:
         return None
@@ -8195,7 +8195,7 @@ def _name_substituent_fragment_uncached(
     This is the centralized entry point for all substituent naming.
     It detects the complexity of the substituent and routes accordingly:
     1. Retained PREFERRED names: phenyl, benzyl, retained cycloalkyls, tert-butyl.
-    2. Linear terminal alkyl (fast path): get_alkyl_name directly.
+    2. Linear terminal alkyl (fast path): get_alkyl_name() directly.
     2d. Located acyclic alkyl: branched/internal attachment -> _located_acyclic_alkyl_name
         (propan-2-yl, butan-2-yl, 2-methylpropyl) — the F-T9/DD6 PINs.
     3. Recursive naming: extract SMILES, name recursively, convert to prefix.
@@ -8243,7 +8243,7 @@ def _name_substituent_fragment_uncached(
     # Step 0a (suite fix j6, TRIAGE g5 C11 PAH_08): a ONE-ATOM terminal
     # heteroatom fragment is its preferred prefix -- HO- 'hydroxy', HS-
     # 'sulfanyl', HSe- 'selanyl', HTe- 'tellanyl', H2N- 'amino' (Appendix 2,
-    # the Blue Book,:56799,:56701,:56874,:55458). Most callers cite
+    # the Blue Book). Most callers cite
     # these through their own FG prefix loop, but a caller that routes every
     # substituent here (the complex-ring prefix builder) sent a ring -OH to
     # the recursive Step 3, which caps it to 'water' and fails closed (C3), so
@@ -8265,10 +8265,10 @@ def _name_substituent_fragment_uncached(
             return _tpfx
 
     # Step 0b: an unbranched chain of three or four nitrogen atoms attached at an
-    # end is a polyazane / polyazene prefix with its locants,
+    # end is a polyazane / polyazene prefix with its locants (
     # the Blue Book): 'triazan-1-yl (preselected prefix)', 'triaz-2-en-1-yl
-    # (preselected prefix)' (:39029,:39031), '4-(triaz-2-en-1-yl)benzoic acid
-    # (PIN)' (:39035), 'ethyl (tetraazan-1-yl)acetate (PIN)' (:39037). The recursive
+    # (preselected prefix)', '4-(triaz-2-en-1-yl)benzoic acid
+    # (PIN)', 'ethyl (tetraazan-1-yl)acetate (PIN)'. The recursive
     # path below named the capped hydride ('triazene') without a locant
     # ('triazenyl', which reads as the other tautomer) or as 'aminoamino...'.
     _polyaz = _polyazane_prefix(mol, sub_atoms, attach_idx)
@@ -8276,12 +8276,12 @@ def _name_substituent_fragment_uncached(
         return _polyaz
 
     # Step 0b': a fragment rooted at an -N=N- unit is the organyl diazenyl
-    # prefix. 'Unsymmetrical monoazo compounds... Monoazo compounds with the general structure
+    # prefix. 'Unsymmetrical monoazo compounds ... Monoazo compounds with the general structure
     # R-N=N-R' in which R is substituted by a principal characteristic group are named on the
     # basis of the parent hydride, RH, substituted by an organyl diazenyl group, R'-N=N-'
-    # (the Blue Book,:38791; '4-(phenyldiazenyl)benzene-1-sulfonic acid (PIN)',:38798;
-    # '(methyldiazenyl)acetic acid (PIN)',:38740), and 'The prefix diazenyl is a preselected
-    # prefix',:38732). Without it the fragment fell to the generic steps below,
+    # (the Blue Book; '4-(phenyldiazenyl)benzene-1-sulfonic acid (PIN)';
+    # '(methyldiazenyl)acetic acid (PIN)'), and 'The prefix diazenyl is a preselected
+    # prefix'. Without it the fragment fell to the generic steps below,
     # which name a free molecule and cut a locant-less 'yl' from it: the PIN path declined the
     # whole molecule (every aromatic azo compound with a principal suffix abstained at the pin
     # tier) or, with the validity gate off, wrote 'diazenyl-N,N-diethylanamine'. The group is
@@ -8292,10 +8292,10 @@ def _name_substituent_fragment_uncached(
     if _diaz is not None:
         return _diaz
 
-    _g14_chal = group14_chalcogen_prefix(mol, sub_atoms, attach_idx)  # /.2: (R3Si)oxy
+    _g14_chal = group14_chalcogen_prefix(mol, sub_atoms, attach_idx)  # (R3Si)oxy
     if _g14_chal is not UNHANDLED:
         return _g14_chal
-    # Step 0 (Wave-2 C2,: an O-ATTACHED fragment is an R-oxy prefix.
+    # Step 0 (Wave-2 C2): an O-ATTACHED fragment is an R-oxy prefix.
     # The generic Steps 3-5 mis-anchored it ('1-hydroxy-1-methoxymethyl' for
     # -O-CH2-O-CH3, constitution-wrong and -suppressed) — recurse on
     # the carbon portion and convert yl -> oxy; fail closed on anything the
@@ -8322,7 +8322,7 @@ def _name_substituent_fragment_uncached(
                         name_phosphoanhydride_oxy_substituent,
                         name_phosphoxane_oxy_substituent,
                     )
-                    # PIN first method 2, the diphosphoxane skeletal
+                    # PIN first (method 2, the diphosphoxane skeletal
                     # parent); fall back to the valid method-1 recursive-phosphoryl
                     # form if the chain is not a clean phosphoxane (e.g. a single P
                     # -> phosphonooxy via method-1).
@@ -8341,7 +8341,7 @@ def _name_substituent_fragment_uncached(
                     mol, _rest, _inner_nbrs[0], parent_chain + [attach_idx])
                 # Fail closed on generic-path mis-expressions: 'hydroxy'/'oxo' garbage for embedded ethers the C-attach
                 # recursion cannot yet express (depth >=2 nesting stays closed); a decoration of terminal -OH / =O groups
-                # is no such garbage, ``chain_decoration_prefixes.alkoxy_decoration_tokens_are_real``).
+                # is no such garbage (``chain_decoration_prefixes.alkoxy_decoration_tokens_are_real``).
                 if (not _inner or _inner == 'substituent' or _inner.endswith('ylyl')
                         or (('hydroxy' in _inner or 'oxo' in _inner)
                             and not alkoxy_decoration_tokens_are_real(mol, _rest, _inner_nbrs[0]))):
@@ -8359,7 +8359,7 @@ def _name_substituent_fragment_uncached(
                     return None
                 return _stem
 
-    # Step 0b (2)): a fragment carrying an amine-oxide nitrogen is
+    # Step 0b: a fragment carrying an amine-oxide nitrogen is
     # named ONLY via the lambda5-azanyl builder. The generic recursion drops
     # the oxide (raw HEAD emitted '(methylmethyl)methyl' for
     # -CH2-N+(CH3)2(O-), a different molecule) -> if the builder declines,
@@ -8367,7 +8367,7 @@ def _name_substituent_fragment_uncached(
     if _find_amine_oxide_n(mol, sub_atoms) is not None:
         return _lambda5_azanyl_prefix(mol, sub_atoms, attach_idx)
 
-    # Step 0c (substituent_recursion_depth_exceeded, /:
+    # Step 0c (substituent_recursion_depth_exceeded, /):
     # a CARBON-FREE P-oxo fragment attached at P -- a bare -P(=O)(OH)2
     # (phosphono) or -P(=O)(O-)2 (phosphonato). Steps 3-4 name a fragment by
     # round-tripping it through the whole-molecule namer, but the bare fragment
@@ -8401,7 +8401,7 @@ def _name_substituent_fragment_uncached(
 
     # Step 0e: a bare carboxyl group -C(=O)OH attached at its OWN carbon
     # is the 'carboxy' prefix. The generic Step-4/5 recursion names the capped
-    # fragment 'formic acid' and parent_to_prefix applies the acid->acyl table
+    # fragment 'formic acid' and parent_to_prefix() applies the acid->acyl table
     # ('formic acid'->'formyl') -- but that converter has no free-valence
     # orientation, so it DROPS the -OH and asserts an aldehyde (-CHO), a different
     # constitution (caught downstream by RT/E1 but a wrong-structure producer in the
@@ -8441,7 +8441,7 @@ def _name_substituent_fragment_uncached(
 
     # Step 1b (functional-group perception fix, 169.7; widened a phase E2a to include plain 'S'):
     # chalcogen-ether substituent -S-R / -Se-R / -Te-R → (alkyl)sulfanyl /
-    # (alkyl)selanyl / (alkyl)tellanyl /. Without this,
+    # (alkyl)selanyl / (alkyl)tellanyl (/). Without this,
     # Step 4's recursive path names it as the parent hydride "methanethiol" /
     # "methaneselenol" → "methanethiolyl" / "methaneselenolyl", which OPSIN
     # cannot parse (so the validity gate then suppresses the whole name to
@@ -8495,7 +8495,7 @@ def _name_substituent_fragment_uncached(
             if _chal:
                 return _add_substituent_stereo(mol, sub_atoms, _chal, attach_idx=attach_idx)
 
-    # Step 1d (a phase,: Group-14 (Si/Ge) substituent ->
+    # Step 1d (a phase): Group-14 (Si/Ge) substituent ->
     # (prefixes)silyl / (prefixes)germyl. Without this, Step 4's recursive path
     # names a bare -SiH3 as the free molecule ('unknown organic compound') + 'yl'
     # = 'unknown organic compoundyl' (then dropped on a senior carbon parent,
@@ -8510,11 +8510,11 @@ def _name_substituent_fragment_uncached(
         if _g14:
             return _g14
 
-    # Step 1e (, / BB 1710): the terminal pseudohalide
+    # Step 1e (/ the Blue Book): the terminal pseudohalide
     # groups -N=C=O, -N=C=S, -N#C and -S-C#N are ALWAYS cited as substituent
     # prefixes (isocyanato / isothiocyanato / isocyano / thiocyanato) in PINs
     # ("added to the list of characteristic groups that are always cited as
-    # prefixes... in preferred IUPAC names"). The generic Step-3..5 recursion
+    # prefixes ... in preferred IUPAC names"). The generic Step-3..5 recursion
     # names them as a free acid ('isothiocyanic acid') then fabricates
     # 'isothiocyanic acidyl' (OPSIN-unparseable -> -> unknown). Detect the
     # group structurally and return the authoritative prefix from seniority.
@@ -8539,8 +8539,8 @@ def _name_substituent_fragment_uncached(
                     if _pfx:
                         return _pfx
 
-    # Step 1e2 (a phase E2e,: a bare terminal NITROSO group -N=O is
-    # the retained substituent prefix 'nitroso', e.g. the amidine
+    # Step 1e2 (a phase E2e): a bare terminal NITROSO group -N=O is
+    # the retained substituent prefix 'nitroso' (e.g. the amidine
     # N-substituent 'N-nitrosocarbamimidoyl', CHEBI:138933's
     # N(5)-(N-nitrosocarbamimidoyl)-L-ornithine). Without this, Step 3-4's
     # recursive path names the 2-atom fragment as its own isolated molecule
@@ -8563,7 +8563,7 @@ def _name_substituent_fragment_uncached(
                         == Chem.BondType.DOUBLE):
                     return 'nitroso'
 
-    # W3-P02-2 (1), BB 30033 / acyl table 56178): a substituent
+    # W3-P02-2 (the Blue Book / acyl table 56178): a substituent
     # that is the imidic-acid carbon -C(=NH)-OH attached to a ring/ring-system
     # (or any parent) is the compound acyl prefix 'C-hydroxycarbonimidoyl'
     # (HO-C(=NH)-; the italic 'C-' marks the hydroxy ON CARBON, distinguishing
@@ -8602,7 +8602,7 @@ def _name_substituent_fragment_uncached(
             if (_ic_ok and _im_n is not None and _oh_o is not None
                     and _sub_set == {attach_idx, _im_n, _oh_o}):
                 # Only DEMOTE the imidic acid to this acyl prefix when a SENIOR
-                # group is present (mode 1,. If imidic acid is the
+                # group is present (mode 1). If imidic acid is the
                 # molecule's principal characteristic group it belongs in the
                 # suffix ('benzenecarboximidic acid'), so fail closed here rather
                 # than emit the valid-but-non-PIN '(C-hydroxycarbonimidoyl)benzene'.
@@ -8615,7 +8615,7 @@ def _name_substituent_fragment_uncached(
                     return None
                 return 'C-hydroxycarbonimidoyl'
 
-    # W3-P02-7, BB 30462): a substituent that is an imidoyl carbon
+    # W3-P02-7 (the Blue Book): a substituent that is an imidoyl carbon
     # R-C(=NH)- (R = linear alkyl) is the '{stem}animidoyl' acyl prefix —
     # 'ethanimidoyl' for CH3-C(=NH)-, 'methanimidoyl' for HC(=NH)-. Used e.g. as
     # an amide N-substituent: 'N-ethanimidoyl-N-methylacetamide'. Mirrors the
@@ -8623,7 +8623,7 @@ def _name_substituent_fragment_uncached(
     # C (acyclic, neutral) bears exactly ONE terminal neutral unsubstituted =NH
     # (degree-1, charge-0, one H); the remainder of the fragment (sub_atoms minus
     # the imino N) is a pure ACYCLIC UNBRANCHED alkyl chain. The parent-attachment
-    # atom is the attach C neighbour NOT in sub_atoms (parent_chain is  here, so
+    # atom is the attach C neighbour NOT in sub_atoms (parent_chain is [] here, so
     # the walk is confined to sub_atoms). Fail closed for ring / branched /
     # substituted-imino / hetero remainders (other classes, e.g. the
     # C-hydroxycarbonimidoyl detector above owns the -OH variant).
@@ -8664,7 +8664,7 @@ def _name_substituent_fragment_uncached(
                     if _stem:
                         return f"{_stem}animidoyl"
 
-    # W3-P02-8 (a phase E2e, /: a carbamimidoyl
+    # W3-P02-8 (a phase E2e, /): a carbamimidoyl
     # substituent -C(=NH)-NH-R attached to the PARENT via one of its own amino
     # nitrogens -- the N(5)-substituent-of-ornithine shape (CHEBI:138933,
     # N(5)-(N-nitrosocarbamimidoyl)-L-ornithine). From the WHOLE molecule's
@@ -8675,7 +8675,7 @@ def _name_substituent_fragment_uncached(
     # substituent. That reduces to the ordinary 2-N carbamimidoyl shape,
     # N-substituted with R -- 'N-nitrosocarbamimidoyl' for -NH-N=O. Mirrors
     # the ring-attached /D1 detector (`rules.benzene
-    #._detect_amidine_n_substituents` / `_build_amidine_n_prefix`), reused
+    # ._detect_amidine_n_substituents` / `_build_amidine_n_prefix`), reused
     # here for its OUTPUT FORMATTER only: that detector assumes the amidine
     # carbon bonds to the ring/chain PARENT directly (a C-C/C-ring bond), so
     # its own N-walk cannot be reused as-is when the attachment bond is
@@ -8760,7 +8760,7 @@ def _name_substituent_fragment_uncached(
             if any(_ri.NumAtomRings(a) > 0 for a in sub_atoms):
                 from ..rules.ring_substituents import name_ring_system_substituent
                 # (giants engine, acyl-CoA): a chain-rooted ring-bearing
-                # fragment, ``-CH2-[ring]``) where the ring ALSO
+                # fragment (``-CH2-[ring]``) where the ring ALSO
                 # carries its own further ring-system substituent (e.g. the
                 # ribose ring's purine base, non-fused, joined by a single
                 # bond) only resolves through this chokepoint's
@@ -8827,7 +8827,7 @@ def _name_substituent_fragment_uncached(
     if unsat_name is not None:
         return _add_substituent_stereo(mol, sub_atoms, unsat_name, attach_idx=attach_idx)
 
-    # Step 2b-branched (Fix 4, (1)): a BRANCHED acyclic
+    # Step 2b-branched (Fix 4): a BRANCHED acyclic
     # all-carbon alkenyl/alkynyl substituent. The linear namer above declines
     # branching; without this the recursion + parent_to_prefix drop the free-
     # valence locant ('2-methylprop-1-enyl') or mis-name the connectivity.
@@ -8835,7 +8835,7 @@ def _name_substituent_fragment_uncached(
     if branched_unsat is not None:
         return _add_substituent_stereo(mol, sub_atoms, branched_unsat, attach_idx=attach_idx)
 
-    # Step 2b-oxo (, /: unsaturated all-carbon chain
+    # Step 2b-oxo (/): unsaturated all-carbon chain
     # carrying an in-chain aldehyde/ketone -> oxo prefix numbered from the free
     # valence (-C(=CH2)CHO -> '3-oxoprop-1-en-2-yl'). Sits between the pure-alkenyl
     # namer (declines: =O is not C) and the saturated polyfunctional builder
@@ -8845,7 +8845,7 @@ def _name_substituent_fragment_uncached(
     if unsat_oxo is not None:
         return _add_substituent_stereo(mol, sub_atoms, unsat_oxo, attach_idx=attach_idx)
 
-    # Step 2c (a phase assembly/parenthesisation fix, /: saturated linear chain with halogen
+    # Step 2c (a phase assembly/parenthesisation fix, /): saturated linear chain with halogen
     # substituents, numbered from the attachment point. MUST precede the recursive
     # path, which renames the extracted fragment as a free molecule and loses the
     # attachment constraint ('CCCCCl' -> '1-chlorobutane' -> 'chlorobutyl', no locant).
@@ -8872,7 +8872,7 @@ def _name_substituent_fragment_uncached(
             located=polyfunctional_substituent_located(
                 mol, sub_atoms, poly_name, _poly_pos))
 
-    # Step 2c-ether (C- / V-3,: saturated all-carbon chain
+    # Step 2c-ether (C- / V-3): saturated all-carbon chain
     # bearing ether -O-R substituent(s), numbered from the attachment. MUST
     # precede the recursive path, which caps the fragment to a free molecule and
     # mis-names a retained ether as '<molecule>yl' (-CH2-O-C6H5 -> 'anisolyl', a
@@ -8881,7 +8881,7 @@ def _name_substituent_fragment_uncached(
     if ether_name is not None:
         return _add_substituent_stereo(mol, sub_atoms, ether_name, attach_idx=attach_idx)
 
-    # Step 2d (DD5 /, /: branched / secondary acyclic
+    # Step 2d (DD5 /, /): branched / secondary acyclic
     # all-carbon alkyl substituent named by its OWN principal chain numbered from
     # the free valence (hexan-2-yl, pentan-3-yl, 3-methylbutyl). MUST precede the
     # recursive Step 3, which caps the free valence with H and renames the fragment
@@ -8896,7 +8896,7 @@ def _name_substituent_fragment_uncached(
         located_name, _k = located
         return _add_substituent_stereo(mol, sub_atoms, located_name, attach_idx=attach_idx)
 
-    # Tier FG : the PROPER re-rooted FG-capable located substituent namer.
+    # Tier FG: the PROPER re-rooted FG-capable located substituent namer.
     # Placed here -- BEFORE the Wave2 ring-atom guard just below -- because
     # that guard's "any ring atom anywhere in sub_atoms -> decline" check also
     # catches a shape never intended to block: a fragment whose attach_idx
@@ -8929,9 +8929,9 @@ def _name_substituent_fragment_uncached(
     # At the PIN tier the same namer runs for one class the Blue Book fixes by
     # rule, a carboxamide at the end of a carbon chain (``_is_chain_carboxamide``):
     # (the Blue Book) "method (1) is preferred for chains"
-    # (:32928), 'amino' and 'oxo' on the terminal atom -- '5-(2-amino-2-oxoethyl)
-    # furan-2-carboxylic acid (PIN)' (:32940); the recursive path below writes the
-    # method (2) form '(carbamoylmethyl)' (:32941); and the 'acylsulfanyl' prefix.
+    #, 'amino' and 'oxo' on the terminal atom -- '5-(2-amino-2-oxoethyl)
+    # furan-2-carboxylic acid (PIN)'; the recursive path below writes the
+    # method (2) form '(carbamoylmethyl)'; and the 'acylsulfanyl' prefix.
     _fg_pin = (not _fg_best_effort and attach_idx is not None and (pin_amide_prefix(
         mol, sub_atoms, attach_idx) or is_pin_fg_branch(mol, sub_atoms, attach_idx)))
     if tier_fg_engages(mol, sub_atoms, attach_idx, _fg_best_effort, _fg_pin):
@@ -8940,7 +8940,7 @@ def _name_substituent_fragment_uncached(
         try:
             _asym = mol.GetAtomWithIdx(attach_idx).GetSymbol()
             if _asym in ('O', 'S', 'N'):
-                from .n_branch_prefixes import hetero_root_prefix   #: '{R}sulfonamido' first
+                from .n_branch_prefixes import hetero_root_prefix   # '{R}sulfonamido' first
                 _fg_name = hetero_root_prefix(mol, list(sub_atoms), attach_idx, parent_chain)
             else:
                 # bugfix: request `with_pos=True` in the SAME call that builds `_fg_name`, and
@@ -8993,7 +8993,7 @@ def _name_substituent_fragment_uncached(
     except Exception:
         pass
 
-    # Step 2e (a phase-b,: a fragment with a REAL net formal
+    # Step 2e (a phase-b): a fragment with a REAL net formal
     # charge (a genuine onium cation on the branch -- e.g. the choline/
     # trimethylammonium head of a phosphatidylcholine-like lipid), NOT an
     # internal charge-separated pair that cancels within the same fragment
@@ -9009,7 +9009,7 @@ def _name_substituent_fragment_uncached(
     # -suppressed (a 0-wrong defect this project's PIN tiers must not
     # rely on the OPSIN backstop alone to catch, the contributor guide a project rule).
     #
-    # cation_to_prefix, the existing structured primitive, wired
+    # cation_to_prefix (the existing structured primitive, wired
     # previously only at charged_router.py:478 / rules/ions.py:4305) builds
     # the OPSIN-valid 'azaniumyl'-family prefix directly off the cation
     # atom's own substituents. It is shaped for the DIRECT-ATTACHMENT case
@@ -9055,7 +9055,7 @@ def _name_substituent_fragment_uncached(
         )
         return None
 
-    # Step 4: Recursive naming via name_fragment_recursively
+    # Step 4: Recursive naming via name_fragment_recursively()
     parent_name = name_fragment_recursively(frag_smiles)
     if parent_name is None:
         # Recursion depth limit, cycle guard, or a REFUSAL SENTINEL from the
@@ -9087,14 +9087,14 @@ def _name_substituent_fragment_uncached(
 
 
 # ============================================================================
-# CATION-AS-SUBSTITUENT PREFIX PRODUCER / — 169.6-04
+# CATION-AS-SUBSTITUENT PREFIX PRODUCER (/) — 169.6-04
 # ============================================================================
 #
 # (verbatim, the Blue Book): "an anionic center has priority
-# over a cationic center in zwitterions... anionic centers... become the
+# over a cationic center in zwitterions ... anionic centers ... become the
 # parent structure, into which the cationic part is substituted."
 # (line 42464): when the cationic and anionic centers sit on DIFFERENT parent
-# structures, the cation is "prefix[ed]... to the name of the anionic parent
+# structures, the cation is "prefix[ed] ... to the name of the anionic parent
 # structure."
 #
 # This is the NEW structured producer the chokepoint had ZERO of before
@@ -9111,7 +9111,7 @@ def _name_substituent_fragment_uncached(
 # `(N,N-dimethylmethanaminiumyl)acetate`, `(methanaminiumyl)acetate` are both
 # UNPARSEABLE), but it DOES round-trip the equivalent `azane`-based PIN form
 # `(trimethylazaniumyl)acetate` -> `C[N+](C)(C)CC(=O)[O-]` (and the multi-N-
-# substituent variants). Both name the SAME cation lists
+# substituent variants). Both name the SAME cation (lists
 # `(trimethylammoniumyl)`/azanium as the accepted equivalent). Accuracy is the
 # #1 priority (the contributor guide) and the byte-identical/RT gate forbids shipping an
 # OPSIN-unparseable string when a round-tripping equivalent exists, so the
@@ -9119,7 +9119,7 @@ def _name_substituent_fragment_uncached(
 # improvement over the old `betaine`->`unknown organic compound` (RT=0).
 
 
-# W4-I4 /: parent-hydride cation stem for the onium
+# W4-I4 (/): parent-hydride cation stem for the onium
 # substituent prefix (stem + 'iumyl'). Nitrogen keeps 'azaniumyl' (the amine-based
 # '-methanaminiumyl' PIN is not read by OPSIN 2.9.0; azaniumyl is the form it reads).
 _ONIUM_PREFIX_STEM = {
@@ -9142,8 +9142,8 @@ def cation_to_prefix(mol, cation_idx: int, parent_attach_idx: int,
         {alphabetized, multiplied N-substituent prefixes}azaniumyl
 
     ``azane`` (NH3) is the parent hydride of a nitrogen cation; ``azanium`` =
-    NH4+; ``azaniumyl`` = the N-attached cationic substituent
-    , OPSIN-parseable equivalent of the `-aminiumyl` PIN — see module
+    NH4+``azaniumyl`` = the N-attached cationic substituent
+    (OPSIN-parseable equivalent of the `-aminiumyl` PIN — see module
     note above). Structured, NOT a hardcoded f-string.
 
     Args:
@@ -9152,7 +9152,7 @@ def cation_to_prefix(mol, cation_idx: int, parent_attach_idx: int,
         parent_attach_idx: Neighbour atom index on the path to the anion.
         as_free_ion: when True, build the standalone onium-cation UNIT name
             (stem + ``ium``, e.g. ``trimethylazanium``) instead of the
-            ``-iumyl`` substituent-PREFIX form. Used by the /.2
+            ``-iumyl`` substituent-PREFIX form. Used by the
             multiplicative bis(...)/tris(...) polycation assembly (a phase, e.g. ``hexane-1,6-diylbis(trimethylazanium)``), where the
             repeated cationic UNIT is cited as a complete parent-cation name,
             not a ``-yl`` substituent (cf. BB PIN example
@@ -9164,15 +9164,15 @@ def cation_to_prefix(mol, cation_idx: int, parent_attach_idx: int,
         The cation prefix WITHOUT enclosing marks (e.g. ``trimethylazaniumyl``,
         or ``trimethylazanium`` when ``as_free_ion``), or '' for an
         out-of-scope cation (ylide / non-N onium / amine-oxide / 1,n-dipolar —
-         deferred, honest-fail).
+        deferred, honest-fail).
     """
     cat = mol.GetAtomWithIdx(cation_idx)
-    if cat.IsInRing():      # a ring cation: 'pyridin-1-ium-1-yl':42290), numbered once with its ring
+    if cat.IsInRing():      # a ring cation: 'pyridin-1-ium-1-yl', numbered once with its ring
         from ..rules.ring_cation_hydro import ring_cation_prefix
         return ring_cation_prefix(mol, cation_idx, parent_attach_idx)
 
-    # SCOPE: the onium cation-substituent prefix is the parent-hydride cation stem + 'iumyl' /
-    # /: N -> azaniumyl, P -> phosphaniumyl, O -> oxidaniumyl, S -> sulfaniumyl. The
+    # SCOPE: the onium cation-substituent prefix is the parent-hydride cation stem + 'iumyl' (/
+    # /): N -> azaniumyl, P -> phosphaniumyl, O -> oxidaniumyl, S -> sulfaniumyl. The
     # nitrogen PIN is the amine-based '<...>methanaminiumyl', OPSIN-unparseable; 'azaniumyl' is the OPSIN-valid
     # equivalent that nitrogen keeps here (W4-I4).
     stem = _ONIUM_PREFIX_STEM.get(cat.GetSymbol())
@@ -9198,7 +9198,7 @@ def cation_to_prefix(mol, cation_idx: int, parent_attach_idx: int,
         # Bare protonated heteroatom with no extra substituents ([NH3+]-parent) is
         # the `<stem>iumyl` group itself: e.g. glycine zwitterion's
         # cation is `azaniumyl`. The caller decides whether to use this or keep the
-        # amino-acid neutral/retained form (sequenced first,).
+        # amino-acid neutral/retained form (sequenced first).
         return lambda_ion_name(cat, '', _onium_suffix)
 
     # (the Blue Book) '(N,N-dimethylmethanaminiumyl)acetate (PIN)': a nitrogen with three methyl groups is
@@ -9229,15 +9229,15 @@ def record_amine_cation_prefix(fragment: str) -> None:
     is built on the '-aminium' suffix: method (1) "all prefix names are
     formed by adding the suffixes 'yl', 'ylidene', etc. to the cation name"
     (the Blue Book) and "Method (1) leads to preferred IUPAC names"
-    (:42299), with the cation name from (:41431,
-    '*N*,*N*,*N*-trimethylmethanaminium (PIN)':41438). Hence
-    '(*N*,*N*-dimethylmethanaminiumyl)acetate (PIN)':42473),
-    '2-(*N*,*N*-dimethylmethanaminiumyl)propan-2-ide (PIN)'
-    :42517), and for a polycation the substitutive '-bis(aminium)'
-    :42154,:42366). OPSIN 2.9.0 reads none of the '-aminiumyl'
+    , with the cation name from (
+    '*N*,*N*,*N*-trimethylmethanaminium (PIN)'). Hence
+    '(*N*,*N*-dimethylmethanaminiumyl)acetate (PIN)',
+    '2-(*N*,*N*-dimethylmethanaminiumyl)propan-2-ide (PIN)' (
+    ), and for a polycation the substitutive '-bis(aminium)' (
+    ). OPSIN 2.9.0 reads none of the '-aminiumyl'
     forms, so the verified azaniumyl/azanium form ships at a general tier. An N+ with no carbon group keeps 'azaniumyl (preselected
-    prefix)' (:42303), and the P/As/O/S onium stems have no amine-type suffix
-    ('methyldi(phenyl)phosphaniumyl' is part of a PIN at:42468)."""
+    prefix)', and the P/As/O/S onium stems have no amine-type suffix
+    ('methyldi(phenyl)phosphaniumyl' is part of a PIN at)."""
     from ..metrics.provenance import record_non_pin_fragment
     record_non_pin_fragment(fragment)
 
@@ -9288,7 +9288,7 @@ def _group14_neighbour_prefix(mol, idx, exclude_idx, frag_set) -> Optional[str]:
     heavy_in_frag = [nb for nb in atom.GetNeighbors()
                      if nb.GetIdx() in frag_set and nb.GetSymbol() != 'H']
     # A TERMINAL hetero/halide neighbour (the Group-14 centre is its sole heavy
-    # neighbour) is cited as hydroxy / sulfanyl / amino / fluoro /... A
+    # neighbour) is cited as hydroxy / sulfanyl / amino / fluoro / ... A
     # NON-terminal -O-R (silyl ether / silicic ester) is NOT this class -> None.
     if len(heavy_in_frag) == 1 and heavy_in_frag[0].GetIdx() == exclude_idx:
         if sym in _GROUP14_HALO_PREFIX:
@@ -9298,7 +9298,7 @@ def _group14_neighbour_prefix(mol, idx, exclude_idx, frag_set) -> Optional[str]:
             return hp
     # A TERMINAL -O-alkyl (alkoxy) neighbour: the O is bonded ONLY to the
     # Group-14 centre + one pure-organyl carbon (a silicic/germanic ester O-R),
-    # neutral, no H. Cited via the contracted alkoxy prefix, BB
+    # neutral, no H. Cited via the contracted alkoxy prefix (BB
     # 38245: -Ge(OEt)3 -> 'triethoxygermyl'). A -O-R where R is not a pure
     # organyl (nested ether), or an O bearing extra heavy neighbours, -> None.
     if (sym == 'O' and atom.GetTotalNumHs() == 0 and len(heavy_in_frag) == 2
@@ -9310,7 +9310,7 @@ def _group14_neighbour_prefix(mol, idx, exclude_idx, frag_set) -> Optional[str]:
             # behaviour on ring-bearing / branched / unsaturated R is not
             # established. Widening this test would change which producer claims a
             # molecule rather than turn a refusal into an emission, so it keeps the
-            # narrow semantics under the explicitly narrow name .
+            # narrow semantics under the explicitly narrow name.
             from ..rules.substituent_purity import is_simple_unbranched_organyl
             r_c = others[0].GetIdx()
             if is_simple_unbranched_organyl(mol, r_c, idx):
@@ -9333,12 +9333,12 @@ def _group14_neighbour_prefix(mol, idx, exclude_idx, frag_set) -> Optional[str]:
 
 def _name_group14_substituent(mol, frag_atoms, attach_idx) -> Optional[str]:
     """Name a MONOVALENT Group-14 (Si/Ge) substituent as ``(prefixes)silyl`` /
-    ``(prefixes)germyl`` / method 2), else None (fail-closed).
+    ``(prefixes)germyl`` (/ method 2), else None (fail-closed).
 
     Fixes (the substituent cascade otherwise drops or mis-suffixes these):
-      -SiH3 -> silyl (HEAD: 'substituent', dropped on a senior C)
-      -Si(OH)3 -> trihydroxysilyl (HEAD: 'silanetriolyl', OH kept as a -ol suffix)
-      -Si(CH3)3 -> trimethylsilyl (already worked via Tier-4; kept byte-identical)
+      -SiH3      -> silyl            (HEAD: 'substituent', dropped on a senior C)
+      -Si(OH)3   -> trihydroxysilyl  (HEAD: 'silanetriolyl', OH kept as a -ol suffix)
+      -Si(CH3)3  -> trimethylsilyl   (already worked via Tier-4; kept byte-identical)
 
     Fail-closed for: a non-Si/Ge attach atom, a charged/radical/ring centre, a
     MULTIVALENT free valence (silanediyl bridge), or any neighbour that is not H /
@@ -9372,25 +9372,25 @@ def _name_group14_substituent(mol, frag_atoms, attach_idx) -> Optional[str]:
     # with parentheses even for simple substituents. When the simple substituent groups are accompanied by
     # multiplicative prefixes such as 'di' and 'tri', the multiplicative prefixes are not included in the
     # parentheses". The silyl group is the substituent group of the silane parent hydride, so
-    # it takes the parent's block: 'tert-butyldi(methyl)silane (PIN)' (:18929) and, on a group,
-    # '4-[ethyl(methyl)phosphanyl]-1H-imidazole (PIN)' (:39228), '3-[amino(methyl)silyl]...cyclopentan-1-ol
-    # (PIN)' (:3545) give '[dimethyl(propyl)silyl]', '[ethyldi(methyl)silyl]', '[chlorodi(methyl)silyl]'. The
-    # first group stands bare ('1-(trimethylsilyl)ethan-1-one (PIN)',:29380; 'trimethoxysilyl',:36389).
+    # it takes the parent's block: 'tert-butyldi(methyl)silane (PIN)' and, on a group,
+    # '4-[ethyl(methyl)phosphanyl]-1H-imidazole (PIN)', '3-[amino(methyl)silyl]...cyclopentan-1-ol
+    # (PIN)' give '[dimethyl(propyl)silyl]', '[ethyldi(methyl)silyl]', '[chlorodi(methyl)silyl]'. The
+    # first group stands bare ('1-(trimethylsilyl)ethan-1-one (PIN)'; 'trimethoxysilyl').
     from .prefix_marks import mononuclear_group_name
     return mononuclear_group_name(prefixes, stem)  # bare -SiH3 -> 'silyl'
 
 
 def _compose_n_substituent_prefix(sub_prefixes: List[str]) -> str:
-    """Compose the substituents of a mononuclear onium centre (azanium, phosphanium, sulfanium,...) into one
+    """Compose the substituents of a mononuclear onium centre (azanium, phosphanium, sulfanium, ...) into one
     prefix string: (the Blue Book), the block of
-    :func:`prefix_marks.mononuclear_substituent_block` -- 'ethyldi(methyl)phosphane (PIN)' (:7290),
-    'methyldi(phenyl)phosphaniumyl' inside a PIN (:42468), '*tert*-butyldi(methyl)(oxiranylmethoxy)silane
-    (PIN)' (:18929).
+    :func:`prefix_marks.mononuclear_substituent_block` -- 'ethyldi(methyl)phosphane (PIN)',
+    'methyldi(phenyl)phosphaniumyl' inside a PIN, '*tert*-butyldi(methyl)(oxiranylmethoxy)silane
+    (PIN)'.
 
     e.g. ['methyl','methyl','methyl'] -> 'trimethyl';
-         ['ethyl','methyl','methyl'] -> 'ethyldi(methyl)';
+         ['ethyl','methyl','methyl']  -> 'ethyldi(methyl)';
          ['methyl','phenyl','phenyl'] -> 'methyldi(phenyl)';
-         ['methyl','tert-butyl'] -> 'tert-butyl(methyl)'.
+         ['methyl','tert-butyl']      -> 'tert-butyl(methyl)'.
     """
     from .prefix_marks import mononuclear_substituent_block
     return mononuclear_substituent_block(sub_prefixes)

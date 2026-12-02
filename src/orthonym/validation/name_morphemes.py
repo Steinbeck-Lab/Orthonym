@@ -95,29 +95,29 @@ A VIEW OVER SHIPPED DATA, NOT A NEW CATALOG
 Every count below is derived from a table this project already ships, so the
 oracle cannot drift away from the tables the namer itself names from:
 
-=========================== =========================================
-Morpheme class Source
-=========================== =========================================
-chain stems (meth-, dec-) ``data.chain_names.get_chain_prefix``
+===========================  =========================================
+Morpheme class               Source
+===========================  =========================================
+chain stems (meth-, dec-)    ``data.chain_names.get_chain_prefix``
                              (inverted over n=1..``_MAX_CHAIN``)
-suffix particles (-ol, -ic) ``data.opsin_imports.suffix_rules`` --
+suffix particles (-ol, -ic)  ``data.opsin_imports.suffix_rules`` --
                              ``OPSIN_SUFFIX_APPLICABILITY`` bridges the
                              surface morpheme to a rule, whose
                              ``addgroup`` SMILES gives the atom count
-substituent prefixes ``data.opsin_imports`` group tables
-(hydroxy-, nitro-, chloro-) (SMILES per entry)
-retained/trivial names ``data.ALL_RETAINED_NAMES`` (inverted) and
+substituent prefixes         ``data.opsin_imports`` group tables
+(hydroxy-, nitro-, chloro-)  (SMILES per entry)
+retained/trivial names       ``data.ALL_RETAINED_NAMES`` (inverted) and
                              ``data/iupac_2013_pin_list.json``
-ring systems, aryl groups ``data.opsin_imports`` aryl/cyclic tables
-ring substituents (phenyl-) ``rules.ring_substituents`` chained to the
+ring systems, aryl groups    ``data.opsin_imports`` aryl/cyclic tables
+ring substituents (phenyl-)  ``rules.ring_substituents`` chained to the
                              parent ring's own count
-fusion prefixes (benzo-) ``data.fusion_components`` ``ring_size``
-Hantzsch-Widman stems ``data.hw_stems.HW_STEMS`` (inverted)
-replacement prefixes (aza-) ``rules.skeletal_replacement``
-multipliers (di-, bis-) ``assembly.naming_utils`` (inverted)
-elided stems (thiazol-) terminal-'e' elision (a)) of the
+fusion prefixes (benzo-)     ``data.fusion_components`` ``ring_size``
+Hantzsch-Widman stems        ``data.hw_stems.HW_STEMS`` (inverted)
+replacement prefixes (aza-)  ``rules.skeletal_replacement``
+multipliers (di-, bis-)      ``assembly.naming_utils`` (inverted)
+elided stems (thiazol-) terminal-'e' elision of the
                              skeletons the tables above agreed on
-=========================== =========================================
+===========================  =========================================
 
 Only morphemes that NO shipped table covers are written by hand, in
 ``_STRUCTURAL_AFFIXES`` below, and each carries a comment saying why it is not
@@ -174,7 +174,7 @@ _GROUP_TERMINATORS = (SUBST, ATTACH)
 ENDING = "ending"
 PREMARK = "premark"
 
-# Chain stems are inverted out of get_chain_prefix up to this length. Beyond
+# Chain stems are inverted out of get_chain_prefix() up to this length. Beyond
 # it a token simply goes unrecognised (safe) rather than wrong.
 _MAX_CHAIN = 60
 
@@ -264,7 +264,7 @@ _PREMARKS = frozenset(
 #: atom count of a name that asserts one, because RDKit merges unlabelled
 #: hydrogens into the implicit count while it KEEPS labelled ones as atoms --
 #: so 'borodeuteride' paired with '[BH4-]' loses exactly the four atoms the
-#: name spells. Named as a class isotopic modification), not per token.
+#: name spells. Named as a class (isotopic modification), not per token.
 _ISOTOPE_MORPHEMES = re.compile(r"deuter|triti|proti")
 
 #: HW stems distinctive enough to be a reliable ring assertion in a name's
@@ -299,7 +299,7 @@ _CARB_FORM_SURFACES: Dict[str, str] = {
 }
 
 # OPSIN group_type whose suffix semantics are the ordinary chain/ring ones.
-# The other types (acidStem, aminoAcid, carbohydrate,...) attach the SAME
+# The other types (acidStem, aminoAcid, carbohydrate, ...) attach the SAME
 # surface morpheme with a different atom accounting -- e.g. surface 'yl' is
 # the 0-atom radical suffix on a standardGroup but the 1-atom 'oyl' rule on an
 # acidStem. Restricting to standardGroup is what makes the surface->count map
@@ -582,7 +582,7 @@ def _add_suffix_morphemes(general: _Lexicon) -> None:
         # A rule with a cyclic-extra atom states TWO different accountings:
         # the bare surface's count is the CHAIN one, valid only when the acid
         # carbon belongs to the chain. On a ring the carb- form is required
-        #,, so the bare surface is chain-only.
+        #, so the bare surface is chain-only.
         general.add(surface, chain_atoms, ATTACH if attaches else AFFIX,
                     suffix_only=not attaches,
                     chain_only=bool(any(s[1] for s in scored)) and not attaches)
@@ -741,7 +741,7 @@ def _add_chain_stems(general: _Lexicon) -> None:
 
 
 def _add_elided_stems(general: _Lexicon) -> None:
-    """Terminal-'e' elision of the NAMED skeletons (a)).
+    """Terminal-'e' elision of the NAMED skeletons.
 
     A parent hydride drops its final 'e' before a suffix or a locant:
     "1,3-thiazole" but "1,3-thiazol-5-yl", "pyridine" but "pyridin-2-yl". The
@@ -856,15 +856,15 @@ def _multipliers() -> Dict[str, int]:
 #
 # Invariants (each is load-bearing for byte-identity):
 # * A cache HIT must equal a fresh build. The key is a over every source
-# file the build reads, the derivation-step tuple, the package version, the
-# Python major.minor and the RDKit version, so any change to any input yields
-# a new file name; stale files are simply never opened.
+#   file the build reads, the derivation-step tuple, the package version, the
+#   Python major.minor and the RDKit version, so any change to any input yields
+#   a new file name; stale files are simply never opened.
 # * Anything unexpected -> build fresh and try to rewrite. A missing directory, an
-# unreadable or corrupt file, a wrong-shaped payload, a read-only filesystem:
-# none of these may change the returned table or raise.
+#   unreadable or corrupt file, a wrong-shaped payload, a read-only filesystem:
+#   none of these may change the returned table or raise.
 # * Writes are atomic (tmp file + os.replace) because 40 shards start at once.
 # * ORTHONYM_LEXICON_CACHE=off disables it; ORTHONYM_CACHE_DIR moves it
-# (default: $XDG_CACHE_HOME/orthonym or ~/.cache/orthonym).
+#   (default: $XDG_CACHE_HOME/orthonym or ~/.cache/orthonym).
 # The file is a pickle from the user's own cache directory; the build reads no
 # untrusted input, so this is the same trust boundary as the installed package.
 # ---------------------------------------------------------------------------
@@ -952,7 +952,7 @@ def _store_lexicon_cache(path: Path, table: Dict[str, _Morph]) -> None:
 
 @lru_cache(maxsize=1)
 def _lexicon() -> Dict[str, _Morph]:
-    """The one morpheme table (see:func:`_build_lexicon`), served from the
+    """The one morpheme table (see :func:`_build_lexicon`), served from the
     on-disk cache when a file for exactly this code exists."""
     if not _lexicon_cache_enabled():
         return _build_lexicon()
@@ -1233,10 +1233,10 @@ def _well_formed(segments: List[_Seg], kind_name: str,
                         f"skeleton, so its zero atoms replace nothing")
 
         # R3. A characteristic-group suffix attaches to a parent hydride and
-        # closes the name,. It may not float in the middle of a
+        # closes the name. It may not float in the middle of a
         # token ('alanylalanine' read as al|an|yl|alanine) and it may not hang
         # off a substituent prefix ('imido|hydrazide' -- where the true
-        # accounting is functional REPLACEMENT,, not addition).
+        # accounting is functional REPLACEMENT, not addition).
         if segment.suffix_only:
             if any(not s.suffix_only for s in content[index + 1:]):
                 return (f"suffix morpheme {segment.text!r} is not final, so it "
@@ -1256,7 +1256,7 @@ def _well_formed(segments: List[_Seg], kind_name: str,
 
             # R3c. The bare chain form of an acid/amide/nitrile suffix counts the
             # acid carbon as part of the CHAIN. On a ring parent the carb- form
-            # is required instead, and spells one atom more, so
+            # is required instead and spells one atom more, so
             # the bare form beside a ring stem is a mis-tiling:
             # "ethylideneazinic acid" read as eth|ylidene|azin|IC ACID and
             # answered a CONFIDENT 10 for a 5-atom acid.
@@ -1431,7 +1431,7 @@ def _evaluate(segments: List[_Seg]) -> Optional[int]:
 def token_arity(token: str, kind: "object" = "prefix") -> ArityEstimate:
     """How many heavy atoms does ``token`` spell?
 
-    ``kind`` may be a:class:`~orthonym.validation.binding_spine.BindingKind`
+    ``kind`` may be a :class:`~orthonym.validation.binding_spine.BindingKind`
     or the equivalent plain string. It does NOT select a lexicon -- there is one
     lexicon and every reading is always enumerated (see ``_lexicon``). It settles
     one positional question only: whether a characteristic-group suffix may open
@@ -1552,11 +1552,11 @@ def lexicon_sources() -> Tuple[str, ...]:
 #
 # A second, much smaller text oracle with the same contract as ``token_arity``:
 # it reads a prefix token's ENDING and reports how many free valences that text
-# asserts. IUPAC 2013:
+# asserts. IUPAC 2013
 #
-# -yl one free valence
-# -ylidene two on the same skeletal atom
-# -ylidyne three on the same skeletal atom
+#     -yl       one free valence
+#     -ylidene  two on the same skeletal atom
+#     -ylidyne  three on the same skeletal atom
 #
 # It lives here, next to ``token_arity``, because it is pure text analysis with
 # no knowledge of any graph, and because it is SHARED: the substituent producer
@@ -1591,7 +1591,7 @@ _MULTIPLIED_FREE_VALENCE = re.compile(
 class FreeValenceEstimate:
     """How many free valences a token's text asserts, or an explicit refusal.
 
-    Mirrors:class:`ArityEstimate`: ``confident`` is the only field a caller
+    Mirrors :class:`ArityEstimate`: ``confident`` is the only field a caller
     may branch on, ``free_valences`` is meaningful ONLY when it is True and is
     ``None`` otherwise, and ``basis`` always explains the answer.
     """

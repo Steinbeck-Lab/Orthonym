@@ -1,14 +1,14 @@
-""": the parent of a name carries the maximum number of principal groups (SL lane G, review fix 1).
+"""the parent of a name carries the maximum number of principal groups (SL lane G, review fix 1).
 
 A round trip proves the molecule, never the parent: OPSIN reads 'N-(2-aminoethyl)aniline' back to the
 structure of the preferred 'N1-phenylethane-1,2-diamine'. "The senior parent structure has the
 maximum number of substituents corresponding to the principal characteristic group (suffix) or senior
 parent hydride in accord with the seniority of classes and the seniority of suffixes "
-(the Blue Book). (:26375): "Complex polyamines, i.e., compounds in which a choice between
-two or more parent hydrides must be made... The senior parent amine structure is chosen in accordance with
+(the Blue Book).: "Complex polyamines, i.e., compounds in which a choice between
+two or more parent hydrides must be made ... The senior parent amine structure is chosen in accordance with
 the choice of a principal chain or a senior ring or ring system, as described in "; its example
 'N1-(aminomethyl)ethane-1,2-diamine (PIN)' has the diamine for parent. A secondary or tertiary amine nitrogen
-is bonded to a carbon of every parent it can have,:26247), so it is a group of each of them.
+is bonded to a carbon of every parent it can have, so it is a group of each of them.
 The check counts the groups of the senior class that each candidate parent (every ring system, every chain of
 acyclic carbons) carries, on the structure, and reads the count the name's parent cites.
 """

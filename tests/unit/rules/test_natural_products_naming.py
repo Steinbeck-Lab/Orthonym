@@ -7,7 +7,7 @@ Test classes:
 - TestExactDerivativeNaming: Exact SMILES → trivial name
 - TestScaffoldNaming: Parent scaffolds → scaffold name
 - TestNonNaturalProducts: Non-NP molecules → None
-- TestPipelineIntegration: End-to-end via name_compound
+- TestPipelineIntegration: End-to-end via name_compound()
 """
 
 import pytest
@@ -17,7 +17,7 @@ from orthonym import name_compound
 from tests.support.read_back import mol as _mol
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 pytestmark = pytest.mark.usefixtures("np_producer_only")
 
 
@@ -99,14 +99,14 @@ class TestExactDerivativeNaming:
 
         Camphor is a KETONE, and the retained-ketone rule is a CLOSED list that
         excludes it -- a positive exclusion, not an absence argument.
-        "Retained names" (the Blue Book): (:28297) "The name
-        'chalcone' is the only retained name as a preferred IUPAC name";
-        (:28307) retains only acetone, 1,4-benzoquinone, naphthoquinone,
+        "Retained names" (the Blue Book): "The name
+        'chalcone' is the only retained name as a preferred IUPAC name"
+        retains only acetone, 1,4-benzoquinone, naphthoquinone,
         anthraquinone, ketene, acetophenone and benzophenone for general
         nomenclature, closing "Substitutive names, systematically constructed, are
         the preferred IUPAC names for ketones". The Blue Book never constructs
-        "camphor": its 2 occurrences are:32500 (a different compound, camphoric
-        anhydride) and:52646, the familiar label beside "(1R,4R)-bornan-2-one".
+        "camphor": its 2 occurrences are (a different compound, camphoric
+        anhydride) and, the familiar label beside "(1R,4R)-bornan-2-one".
         """
         mol = _mol(CAMPHOR_SMILES)
         assert name_natural_product(mol) is None
@@ -151,7 +151,7 @@ class TestScaffoldNaming:
 
 @pytest.mark.unit
 class TestNonNaturalProducts:
-    """Non-NP molecules should return None from name_natural_product."""
+    """Non-NP molecules should return None from name_natural_product()."""
 
     def test_benzene_returns_none(self):
         mol = _mol("c1ccccc1")
@@ -170,7 +170,7 @@ class TestNonNaturalProducts:
         assert name_natural_product(mol) is None
 
 # ===========================================================================
-# Test Class 4: Pipeline integration via name_compound
+# Test Class 4: Pipeline integration via name_compound()
 # ===========================================================================
 
 @pytest.mark.unit
@@ -195,7 +195,7 @@ class TestPipelineIntegration:
         assert result == "cholesterol"
 
     def test_morphine_via_name_compound(self):
-        # (the Blue Book) identifies no PIN for a natural product; the strict path builds its bridged fused PIN:23816,:23843) on the rule-derived parent '[1]benzofuro[3,2-e]isoquinoline' (slice S4)
+        # (the Blue Book) identifies no PIN for a natural product; the strict path builds its bridged fused PIN on the rule-derived parent '[1]benzofuro[3,2-e]isoquinoline' (slice S4)
         result = name_compound(MORPHINE_SMILES)
         assert result == "(4R,4aR,7S,7aR,12bS)-3-methyl-2,3,4,4a,7,7a-hexahydro-1H-4,12-methano[1]benzofuro[3,2-e]isoquinoline-7,9-diol"
 
@@ -207,8 +207,8 @@ class TestPipelineIntegration:
 class TestNPHydroxylRepresentation:
     """Verify hydroxyl appears as suffix OR prefix, never both.
 
-    IUPAC: principal group as suffix only.
-    IUPAC: non-principal groups as prefixes only.
+    IUPAC principal group as suffix only.
+    IUPAC non-principal groups as prefixes only.
 
     - Hydroxyl-only steroid: -ol suffix, NO hydroxy prefix
     - Hydroxyl+ketone steroid: hydroxy prefix + -one suffix
@@ -362,13 +362,13 @@ class TestExpandedAlkaloidDerivatives:
     def test_morphinone(self):
         smiles = "CN1CC[C@]23c4c5ccc(O)c4O[C@H]2C(=O)C=C[C@H]3[C@H]1C5"
         result = name_compound(smiles)
-        # the bridged fused PIN (slice S3: added hydrogen at the 7-one, the Blue Book;:50943)
+        # the bridged fused PIN (slice S3: added hydrogen at the 7-one, the Blue Book)
         assert result == "(4R,4aR,7aR,12bS)-9-hydroxy-3-methyl-2,3,4,4a-tetrahydro-1H-4,12-methano[1]benzofuro[3,2-e]isoquinolin-7(7aH)-one"
 
     def test_codeinone(self):
         smiles = "COc1ccc2c3c1O[C@H]1C(=O)C=C[C@H]4[C@@H](C2)N(C)CC[C@]314"
         result = name_compound(smiles)
-        # the bridged fused PIN (slice S3: added hydrogen at the 7-one, the Blue Book;:50943)
+        # the bridged fused PIN (slice S3: added hydrogen at the 7-one, the Blue Book)
         assert result == "(4R,4aR,7aR,12bS)-9-methoxy-3-methyl-2,3,4,4a-tetrahydro-1H-4,12-methano[1]benzofuro[3,2-e]isoquinolin-7(7aH)-one"
 
     def test_dihydrocodeine(self):
@@ -439,7 +439,7 @@ class TestNewScaffoldRecognition:
         assert "aconit" in result.lower(), f"Expected aconitane name, got: {result}"
 
     def test_berbine_scaffold(self):
-        """Bare berbine scaffold is named 'berbine' (a),
+        """Bare berbine scaffold is named 'berbine' ((a),
         the Blue Book; OPSIN 2.9.0 reads it to this structure's full InChIKey,
         while 'berberine' names a different, unsaturated alkaloid)."""
         smiles = "c1ccc2c(c1)CC1c3ccccc3CCN1C2"
@@ -470,7 +470,7 @@ class TestNoRegressionExistingNP:
         assert name_compound(DIAMORPHINE_SMILES) == "diamorphine"
 
     def test_hydrocodone(self):
-        # the bridged fused PIN (slice S3: added hydrogen at the 7-one, the Blue Book;:50943)
+        # the bridged fused PIN (slice S3: added hydrogen at the 7-one, the Blue Book)
         assert name_compound(HYDROCODONE_SMILES) == "(4R,4aR,7aR,12bS)-9-methoxy-3-methyl-2,3,4,4a,5,6-hexahydro-1H-4,12-methano[1]benzofuro[3,2-e]isoquinolin-7(7aH)-one"
 
     def test_limonene(self):
@@ -501,7 +501,7 @@ class TestNoRegressionExistingNP:
         assert name_compound(smi) == "beta-carotene"
 
     def test_flavone(self):
-        # Ph4: de-headlined (general-only per -> systematic PIN
+        # Ph4: de-headlined (general-only per) -> systematic PIN
         assert name_compound("O=c1cc(-c2ccccc2)oc2ccccc12") == \
             "2-phenyl-4H-1-benzopyran-4-one"
 
@@ -519,7 +519,7 @@ class TestNoRegressionExistingNP:
 
     def test_chromone(self):
         #: chromone de-headlined to the PIN (1-benzopyran is the PIN ring
-        # parent per (d); ketone = substitution of the 4H >CH2).
+        # parent per ketone = substitution of the 4H >CH2).
         assert name_compound("O=c1ccoc2ccccc12") == "4H-1-benzopyran-4-one"
 
     def test_pinane(self):

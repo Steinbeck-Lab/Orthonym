@@ -144,11 +144,11 @@ class TestAcidHalidePrefixForms:
 
     @pytest.mark.unit
     def test_acid_bromide_prefix(self):
-        assert PREFIX_FORMS.get('acid_bromide') == 'carbonobromidoyl'   # (1), the Blue Book
+        assert PREFIX_FORMS.get('acid_bromide') == 'carbonobromidoyl'   # the Blue Book
 
     @pytest.mark.unit
     def test_acid_fluoride_prefix(self):
-        assert PREFIX_FORMS.get('acid_fluoride') == 'carbonofluoridoyl'  # (1), rule text
+        assert PREFIX_FORMS.get('acid_fluoride') == 'carbonofluoridoyl'  # rule text
 
 
 # ============================================================================
@@ -178,15 +178,15 @@ class TestNoRegressions:
         -CLEANUP: this expected `2-hydroxyethanoic acid` and had been
         failing. The EXPECTATION was wrong, not the code. the Blue Book,
         verbatim: `HO-CH2-COOH hydroxyacetic acid (PIN) (not glycolic acid)`,
-        under `### **** Retained names only for general nomenclature`
-        (:29731) -- a section that pairs each non-preferred trivial name with its
+        under `### Retained names only for general nomenclature`
+        -- a section that pairs each non-preferred trivial name with its
         PIN, e.g. `prop-2-ynoic acid (PIN) (not propiolic acid)`.
 
-        Acetic acid is one of the four named exceptions: `## ****
-        Systematic names` (:29858) says "*Except for formic acid, acetic acid,
-        oxalic acid... and oxamic acid..., systematically formed names are
+        Acetic acid is one of the four named exceptions: `##
+        Systematic names` says "*Except for formic acid, acetic acid,
+        oxalic acid ... and oxamic acid ..., systematically formed names are
         preferred IUPAC names*". So substituted derivatives are built ON the
-        retained acid, and the locant is omitted -- compare:3037,
+        retained acid, and the locant is omitted -- compare,
         `difluoroacetic acid (PIN) (not 2,2-difluoroacetic acid)`.
 
         The propanoic siblings in this suite stay systematic; propanoic acid is

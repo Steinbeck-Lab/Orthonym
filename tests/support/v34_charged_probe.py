@@ -1,19 +1,19 @@
-""" composed-charge lever — reusable RT probe + charged-backlog re-derivation .
+""" composed-charge lever — reusable RT probe + charged-backlog re-derivation.
 
 `probe(smiles_list) -> dict` is the interface every later workstream imports:
 
     {smiles: {"name": str | None, "rt": "full"|"block1"|"wrong"|"abstain"|"unparseable"}}
 
-    full = OPSIN(name) -> InChIKey equals the input's InChIKey (constitution +
+    full        = OPSIN(name) -> InChIKey equals the input's InChIKey (constitution +
                   stereo + charge all match) -- ONLY when both keys are genuine
                   full-length (14+ char) InChIKeys; never a falsy/empty-vs-falsy match.
-    block1 = only the first 14-char InChIKey block matches (right constitution,
+    block1      = only the first 14-char InChIKey block matches (right constitution,
                   stereo/charge miss) -- again, only when both keys are genuine.
-    wrong = a name was emitted, OPSIN parsed it, but InChIKey block-1 differs --
+    wrong       = a name was emitted, OPSIN parsed it, but InChIKey block-1 differs --
                   OR the emitted name's key is genuine while the INPUT's key is falsy
                   (fail-closed: nothing genuine to compare against, so never call it
                   a match).
-    abstain = no name emitted (Orthonym declined, or the output is a failure
+    abstain     = no name emitted (Orthonym declined, or the output is a failure
                   sentinel per ``errors.is_failure_name``).
     unparseable = a name was emitted but its round-trip produced no genuine InChIKey:
                   either OPSIN itself could not parse the name, RDKit could not parse
@@ -35,10 +35,10 @@ BEST-EFFORT tier config (grounded in the brief — do not change):
               allow_aromatic_general=True)
 
 Reuses the OPSIN idiom of `internal notes` (per-molecule
-SIGALRM hang guard; ``opsin_parse``, which prefers the in-process JVM bridge over a
+SIGALRM hang guard; ``opsin_parse()``, which prefers the in-process JVM bridge over a
 subprocess launch per name) — adapted, not reinvented. The whole probe call reserves
 exactly one JVM slot via ``orthonym.jvm_budget.jvm_slots(1)`` per the environment rules;
-never call ``probe`` from inside another ``jvm_slots`` block or a multiprocessing
+never call ``probe()`` from inside another ``jvm_slots()`` block or a multiprocessing
 worker.
 
 Run standalone to re-derive the charged backlog against the grounded corpus (a dev split +
@@ -50,9 +50,9 @@ writes `internal notes` (abstain/wrong/unparseable/block1
 rows only — RT-full rows are not backlog) and prints per-bucket counts, where bucket
 follows the design doc's A/B/C split:
 
-    A = scope-gap (rt == "abstain")
+    A = scope-gap   (rt == "abstain")
     B = name-quality (rt in {"wrong", "unparseable"})
-    C = stereo (rt == "block1")
+    C = stereo      (rt == "block1")
 """
 from __future__ import annotations
 

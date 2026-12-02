@@ -1,22 +1,22 @@
 """HP lane: the hydrazine as the senior parent hydride.
 
- (the Blue Book): "The senior parent structure, whether cyclic or acyclic, has the senior
-atom in accordance with the seniority of classes (see expressed by the following decreasing element
+(the Blue Book): "The senior parent structure, whether cyclic or acyclic, has the senior
+atom in accordance with the seniority of classes expressed by the following decreasing element
 order: N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl > O > S > Se > Te > C. This
 criterion is applied to select the senior atom in parents and to choose between rings and chains."
- (:18919): "A single senior atom is sufficient to give seniority to the parent hydride", with
-'1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine (PIN) (N > Si > O)' (:18950). class 21
-(:18197): "Nitrogen compounds: heterocycles, polyazanes, hydrazines (except for hydrazides), diazenes,
+: "A single senior atom is sufficient to give seniority to the parent hydride", with
+'1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine (PIN) (N > Si > O)'. class 21
+: "Nitrogen compounds: heterocycles, polyazanes, hydrazines (except for hydrazides), diazenes,
 hydroxylamines, azanes (except for amides, amines, and imines)". "Hydrazine and
-derivatives" (:38529): "Hydrazine is substituted by hydrocarbyl groups and characteristic groups
-expressed by suffixes and prefixes", 'phenylhydrazine (PIN)' (:38535); the locants of the parent are 1
+derivatives": "Hydrazine is substituted by hydrocarbyl groups and characteristic groups
+expressed by suffixes and prefixes", 'phenylhydrazine (PIN)'; the locants of the parent are 1
 and 2, the lowest to the prefix cited first in the alphanumerical order:
-NUMBERING (:3219), criterion (g) (:3307) "lowest locants for the substituent cited first as a prefix in
-the name" (witness: '1-hydroxy-3-oxopropane-1,2,3-tricarboxylic acid (PIN)',:29956).
+NUMBERING, criterion (g) "lowest locants for the substituent cited first as a prefix in
+the name" (witness: '1-hydroxy-3-oxopropane-1,2,3-tricarboxylic acid (PIN)').
 
 A molecule with no characteristic group of the classes 1 to 20 and no nitrogen ring is named on the
 hydrazine, whatever its substituents hold of the elements the nitrogen outranks (a halogen, an ether or
-sulfide, a nitro group, a ring or an atom of O, S, Si, P, B...). The producer is
+sulfide, a nitro group, a ring or an atom of O, S, Si, P, B ...). The producer is
 ``rules.polyazane.name_polyazane``; the question "is the hydrazine the parent" is asked by
 ``validation.spelling.polyazane_parent`` and by the spelling check of the 'hydrazinyl' prefix alike, so the
 producer names exactly the molecules for which that check calls the prefix name wrong.
@@ -31,22 +31,22 @@ from tests.support.pin_tiers import (
 
 # (smiles, the PIN both tiers ship at pin_verified; OPSIN 2.9.0 reads it back to the full key)
 PIN_ROWS = [
-    #:18950 verbatim: a ring of oxygen and a ring of silicon are both junior to the nitrogen of the hydrazine
+    # verbatim: a ring of oxygen and a ring of silicon are both junior to the nitrogen of the hydrazine
     ("C1=COCC(NNC2CCC[SiH2]2)=C1", "1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine"),
-    # a halogen on the ring: the retained 'phenylhydrazine' (:38535) with a substituent prefix on the ring
+    # a halogen on the ring: the retained 'phenylhydrazine' with a substituent prefix on the ring
     ("NNc1ccc(Cl)cc1", "(4-chlorophenyl)hydrazine"),
     ("NNc1ccccc1Cl", "(2-chlorophenyl)hydrazine"),
     ("NNc1ccc(Br)cc1", "(4-bromophenyl)hydrazine"),
-    # two substituents on the two nitrogens: 1,2-, the lowest locant to the prefix cited first (g)):
+    # two substituents on the two nitrogens: 1,2-, the lowest locant to the prefix cited first:
     # 'chlorophenyl' (c) before 'methyl' (m); 'methyl' (m) before 'trichlorophenyl' (t, the first letter of
-    # the complete name of a compound prefix,
+    # the complete name of a compound prefix)
     ("CNNc1ccc(Cl)cc1", "1-(4-chlorophenyl)-2-methylhydrazine"),
     ("CNNC1=C(C=C(C=C1Cl)Cl)Cl", "1-methyl-2-(2,4,6-trichlorophenyl)hydrazine"),
     ("CNNc1ccc(OC)cc1", "1-(4-methoxyphenyl)-2-methylhydrazine"),
     # 1,1- and 2,2-: the locants are essential on a hydrazine, the lowest set {1,1,2}
     ("CN(C)Nc1ccc(Cl)cc1", "2-(4-chlorophenyl)-1,1-dimethylhydrazine"),
     ("CN(C)N(C)c1ccc(Cl)cc1", "1-(4-chlorophenyl)-1,2,2-trimethylhydrazine"),
-    # a ring of oxygen: O is junior to N (:18917), the ring is a prefix of the hydrazine
+    # a ring of oxygen: O is junior to N, the ring is a prefix of the hydrazine
     ("C1CCOC1NNc1ccccc1", "1-(oxolan-2-yl)-2-phenylhydrazine"),
     ("COC1=CC=CC(=C1OC)NNC2CCCO2", "1-(2,3-dimethoxyphenyl)-2-(oxolan-2-yl)hydrazine"),
     ("NNC1CCOCC1", "(oxan-4-yl)hydrazine"),
@@ -56,13 +56,13 @@ PIN_ROWS = [
     ("COCCNNC", "1-(2-methoxyethyl)-2-methylhydrazine"),
     ("CNNc1ccc(SC)cc1", "1-methyl-2-[4-(methylsulfanyl)phenyl]hydrazine"),
     ("CNNc1ccc([Se]C)cc1", "1-methyl-2-[4-(methylselanyl)phenyl]hydrazine"),
-    # the nitro group is a prefix only (a group of no class), a sulfone is class 41,:18228)
+    # the nitro group is a prefix only (a group of no class), a sulfone is class 41
     ("CNNc1ccc([N+](=O)[O-])cc1", "1-methyl-2-(4-nitrophenyl)hydrazine"),
     ("NNc1ccc([N+](=O)[O-])cc1[N+](=O)[O-]", "(2,4-dinitrophenyl)hydrazine"),
     ("CNNc1ccc(S(C)(=O)=O)cc1", "1-[4-(methanesulfonyl)phenyl]-2-methylhydrazine"),
-    # the nitroso group on carbon is a prefix only,:25933), a peroxide and its chalcogen analogues are
-    # class 42,:18218), below the nitrogen compounds, class 21 (:18197): the prefixes are
-    # 'nitroso', '(tert-butylperoxy)' (:23389), '(methyldisulfanyl)' (:27874), '(methoxysulfanyl)' (:27914)
+    # the nitroso group on carbon is a prefix only, a peroxide and its chalcogen analogues are
+    # class 42, below the nitrogen compounds, class 21: the prefixes are
+    # 'nitroso', '(tert-butylperoxy)', '(methyldisulfanyl)', '(methoxysulfanyl)'
     ("NNc1ccc(N=O)cc1", "(4-nitrosophenyl)hydrazine"),
     ("CC(C)(C)OOc1ccc(NN)cc1", "[4-(tert-butylperoxy)phenyl]hydrazine"),
     ("CNNc1ccc(OOC)cc1", "1-methyl-2-[4-(methylperoxy)phenyl]hydrazine"),
@@ -70,14 +70,14 @@ PIN_ROWS = [
     ("NNCCSSCC", "[2-(ethyldisulfanyl)ethyl]hydrazine"),
     ("NNc1ccc([Se][Se]C)cc1", "[4-(methyldiselanyl)phenyl]hydrazine"),
     ("NNc1ccc(SOC)cc1", "[4-(methoxysulfanyl)phenyl]hydrazine"),
-    # the atoms of a parent hydride that the nitrogen outranks: Si, Sn (:18917 "N > P >... > Si >... > Sn")
+    # the atoms of a parent hydride that the nitrogen outranks: Si, Sn ("N > P > ... > Si > ... > Sn")
     ("CNNc1ccc([Si](C)(C)C)cc1", "1-methyl-2-[4-(trimethylsilyl)phenyl]hydrazine"),
     ("CNNc1ccccc1[Sn](C)(C)C", "1-methyl-2-[2-(trimethylstannyl)phenyl]hydrazine"),
     ("CNNc1ccc2ccccc2p1", "1-methyl-2-(phosphinolin-2-yl)hydrazine"),
-    # a compound prefix of the ring of a prefix is in its own marks,:7232 "parentheses around
+    # a compound prefix of the ring of a prefix is in its own marks ("parentheses around
     # compound and complex prefixes"): '3-(methoxymethyl)oxiran-2-yl', not '3-methoxymethyloxiran-2-yl'
     # (the spelling the ring-prefix sequence gave for every compound prefix built on 'methoxy', 'dimethylamino',
-    # 'cyclooctyloxy'..., which no check read on a ring stem of the Hantzsch-Widman family)
+    # 'cyclooctyloxy' ..., which no check read on a ring stem of the Hantzsch-Widman family)
     ("COCC1C(O1)NN", "[3-(methoxymethyl)oxiran-2-yl]hydrazine"),
     ("NNc1ccc(COC)cc1", "[4-(methoxymethyl)phenyl]hydrazine"),
     ("NNC1CCC(COC)CC1", "[4-(methoxymethyl)cyclohexyl]hydrazine"),
@@ -94,7 +94,7 @@ def test_the_hydrazine_is_the_parent_at_both_tiers(smiles, pin):
     assert_pin_at_both_tiers(smiles, pin)
 
 
-# the names that were right and stay (:38535 'phenylhydrazine (PIN)'; the others by the same rule)
+# the names that were right and stay ('phenylhydrazine (PIN)'; the others by the same rule)
 UNCHANGED = [
     ("NNc1ccccc1", "phenylhydrazine"),
     ("CNNc1ccccc1", "1-methyl-2-phenylhydrazine"),
@@ -111,7 +111,7 @@ def test_the_names_that_were_right_stay(smiles, pin):
     assert_pin_at_both_tiers(smiles, pin)
 
 
-# A ring of silicon, phosphorus or boron is junior to the nitrogen as well (:18917), but the default tier
+# A ring of silicon, phosphorus or boron is junior to the nitrogen as well, but the default tier
 # has no name for the saturated ring as a prefix ('silolan-2-yl' stands in the book's own example, which the
 # strict ring-prefix producers name together with the 2H-pyran ring). The name is built, and the label
 # follows the producer of the ring prefix: the default tier declines, the best-effort tier ships the
@@ -149,15 +149,15 @@ def test_a_ring_prefix_only_the_breadth_producers_name_is_not_labelled_a_pin(smi
 
 
 # The hydrazine is NOT the parent: a characteristic group of the classes 1 to 20 is present or a nitrogen
-# ring is (a heterocycle precedes the hydrazines in class 21,:18197). The producer declines, and the
+# ring is (a heterocycle precedes the hydrazines in class 21). The producer declines, and the
 # names that were right stay: the hydrazinyl prefix of the ring, the amine, the acid.
 NOT_THE_PARENT = [
-    ("NNc1ccccn1", "2-hydrazinylpyridine"),                        #:19376 (PIN): a nitrogen ring
+    ("NNc1ccccn1", "2-hydrazinylpyridine"),                        # (PIN): a nitrogen ring
     ("CNNc1ccc(C(=O)O)cc1", "4-(2-methylhydrazin-1-yl)benzoic acid"),  # an acid is senior
     ("CNNc1ccc(O)cc1", "4-(2-methylhydrazin-1-yl)phenol"),         # a hydroxy group is senior
     ("CNNc1ccc(N)cc1", "4-(2-methylhydrazin-1-yl)aniline"),        # an amine is senior
     ("CNNc1ccc(C#N)cc1", "4-(2-methylhydrazin-1-yl)benzonitrile"),
-    ("CC(=O)NN", "acetohydrazide"),                                # a hydrazide is no hydrazine (:18197)
+    ("CC(=O)NN", "acetohydrazide"),                                # a hydrazide is no hydrazine
 ]
 
 
@@ -174,7 +174,7 @@ def test_the_names_where_the_hydrazine_is_not_the_parent_stay(smiles, name):
     assert_pin_at_both_tiers(smiles, name)
 
 
-# Two hydrazine units are the multiplicative case of, which the producer does not build: it declines,
+# Two hydrazine units are the multiplicative case of which the producer does not build: it declines,
 # and the default tier with it (the name that cites 'hydrazinyl' is the one rules out)
 @pytest.mark.parametrize("smiles", ["NNc1ccccc1NN", "NNc1ccc(NN)cc1"])
 def test_two_hydrazine_units_are_left_to_the_multiplicative_case(smiles):
@@ -191,18 +191,18 @@ def test_two_hydrazine_units_are_declined_at_the_default_tier():
 @pytest.mark.parametrize("smiles,expected", [
     ("NNc1ccc(Cl)cc1", True),
     ("CNNc1ccc(OC)cc1", True),
-    ("C1=COCC(NNC2CCC[SiH2]2)=C1", True),                  #:18950
+    ("C1=COCC(NNC2CCC[SiH2]2)=C1", True),                  #
     ("CNNc1ccc([N+](=O)[O-])cc1", True),
     ("CNNc1ccc(S(C)(=O)=O)cc1", True),
     ("CNNc1ccc([Si](C)(C)C)cc1", True),
     ("CNNC", True),
-    ("NNc1ccc(N=O)cc1", True),                              # nitroso on carbon: a prefix only (:25933)
-    ("CC(C)(C)OOc1ccc(NN)cc1", True),                       # a peroxide: class 42 (:18218)
+    ("NNc1ccc(N=O)cc1", True),                              # nitroso on carbon: a prefix only
+    ("CC(C)(C)OOc1ccc(NN)cc1", True),                       # a peroxide: class 42
     ("NNc1ccc(SSC)cc1", True),                              # its chalcogen analogues
     ("NNc1ccc([Se][Se]C)cc1", True),
     ("NNc1ccc(SOC)cc1", True),
     ("NNC1CSSC1", True),
-    ("NNc1ccc(OO)cc1", False),                              # a hydroperoxide is class 18 (:18216)
+    ("NNc1ccc(OO)cc1", False),                              # a hydroperoxide is class 18
     ("NNc1ccc(SS)cc1", False),                              # so is its chalcogen analogue
     ("NNc1ccc(SSSC)cc1", False),                            # three chalcogen atoms: no such group is read
     ("NNc1ccc(ON=O)cc1", False),                            # nitroso on oxygen: a nitrite, derivative of nitrous acid
@@ -212,7 +212,7 @@ def test_two_hydrazine_units_are_declined_at_the_default_tier():
     ("CNNc1ccc(C(=O)O)cc1", False),                         # a carboxylic acid
     ("CC(=O)NN", False),                                    # a hydrazide
     ("CC(C)=NN", False),                                    # a hydrazone
-    ("NNN", False),                                         # a polyazane (:39017)
+    ("NNN", False),                                         # a polyazane
     ("c1ccccc1N=Nc1ccccc1", False),                         # a diazene
     ("c1cc[nH]n1", False),                                  # the N-N bond is in a ring
     ("CNNc1ccc(Cl)cc1.O", False),                           # a second component

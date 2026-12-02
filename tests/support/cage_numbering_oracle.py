@@ -3,7 +3,7 @@
 It does not use the numbering choice of ``VonBaeyerAnalyzer``: every numbering of a cage is the numbering of
 its bare skeleton composed with an automorphism of that skeleton (an element-blind graph automorphism), so the
 oracle takes, over all of them, the lowest (c) suffix locants, then (f) all prefix locants together, then (g)
-the locants in the order the prefixes are cited, the Blue Book; (f):3300, (g):3307;
+the locants in the order the prefixes are cited (the Blue Book; (f), (g)
 alphanumerical order). The prefixes it knows are the few the tests use: halogens, methoxy, methyl and ethyl; an
 ``-OH`` is the suffix ``ol``.
 """

@@ -1,8 +1,8 @@
 """Breadth job 3, class M35 (crash): a fused-ring substituent group whose locants mix
-fusion letters and numerals ('4a' and 7) was sorted with a bare sorted, which raised
+fusion letters and numerals ('4a' and 7) was sorted with a bare sorted(), which raised
 TypeError in heterocycles.name_substituted_heterocycle and abstained the whole name.
- (the Blue Book): "locants consisting of a number and a lower-case letter
-... as 4a... are placed immediately after the corresponding numeric locant".
+(the Blue Book): "locants consisting of a number and a lower-case letter
+... as 4a ... are placed immediately after the corresponding numeric locant".
 
 Every name is read back by a FRESH OPSIN call that does not go through the engine
 (tests.support.rt_assert._independent_parse) and compared by full InChIKey.
@@ -19,7 +19,7 @@ pytestmark = [pytest.mark.opsin_gate]
 
 def test_fusion_locant_sorts_after_its_numeral():
     assert sorted([5, "4a", 4, 8, "8a", 1], key=locant_sort_key) == [1, 4, "4a", 5, 8, "8a"]
-    # the italic-letter class still leads examples, unchanged)
+    # the italic-letter class still leads (examples, unchanged)
     assert sorted([2, "N", 1], key=locant_sort_key) == ["N", 1, 2]
 
 

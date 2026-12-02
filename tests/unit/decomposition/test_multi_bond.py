@@ -1,7 +1,7 @@
 """Unit tests for multi-bond decomposition (a phase-01, 56-02, and 099-02).
 
 Tests the MAX_CLEAVABLE_BONDS performance guard, consecutive duplicate-word
-detection in _name_quality_is_acceptable, multi-bond retry logic,
+detection in _name_quality_is_acceptable(), multi-bond retry logic,
 recursive fragment decomposition, and a phase multi-bond same-type
 cleavage with multi-ester assembly.
 """
@@ -29,7 +29,7 @@ from orthonym.decomposition.fragment_assembly import _assemble_multi_ester
 
 @pytest.mark.unit
 class TestPerformanceGuard:
-    """Tests for the MAX_CLEAVABLE_BONDS performance guard in try_decompose."""
+    """Tests for the MAX_CLEAVABLE_BONDS performance guard in try_decompose()."""
 
     def test_performance_guard_skips_many_bonds(self):
         """try_decompose returns None when molecule has >MAX_CLEAVABLE_BONDS bonds."""
@@ -116,9 +116,9 @@ class TestPerformanceGuard:
         """The output-level half of the test above: skipping a decomposition
         that would only re-derive the same string must not change the name.
 
-         corrected the acyl word from the non-PIN 'palmitate':
-         "Systematic names" (the Blue Book) -- "Except for formic
-        acid, acetic acid, oxalic acid..., and oxamic acid..., systematically
+        corrected the acyl word from the non-PIN 'palmitate':
+        "Systematic names" (the Blue Book) -- "Except for formic
+        acid, acetic acid, oxalic acid ..., and oxamic acid ..., systematically
         formed names are preferred IUPAC names; the names given in
         are retained names for use in general nomenclature." What this test
         asserts -- that the name is unchanged by skipping decomposition -- is
@@ -135,7 +135,7 @@ class TestPerformanceGuard:
 
 @pytest.mark.unit
 class TestQualityGateDuplicateWords:
-    """Tests for consecutive duplicate-word detection in _name_quality_is_acceptable."""
+    """Tests for consecutive duplicate-word detection in _name_quality_is_acceptable()."""
 
     def _make_mol(self, heavy_atoms: int):
         """Create a mol object with approximately the given number of heavy atoms."""
@@ -237,7 +237,7 @@ class TestQualityGateDuplicateWords:
 
 @pytest.mark.unit
 class TestMultiBondRetry:
-    """Tests for multi-bond retry logic in try_decompose ."""
+    """Tests for multi-bond retry logic in try_decompose() ()."""
 
     def test_max_bond_retry_attempts_constant_exists(self):
         """MAX_BOND_RETRY_ATTEMPTS constant is defined and is 5."""
@@ -374,7 +374,7 @@ class TestMultiBondRetry:
 
 
 # ---------------------------------------------------------------------------
-# Recursive fragment decomposition test (a phase-02,)
+# Recursive fragment decomposition test (a phase-02)
 # ---------------------------------------------------------------------------
 
 
@@ -426,10 +426,10 @@ class TestRecursiveFragmentDecomposition:
 
 @pytest.mark.unit
 class TestMultiBondDecompose:
-    """Tests for _try_multi_bond_decompose in engine.py (a phase-02)."""
+    """Tests for _try_multi_bond_decompose() in engine.py (a phase-02)."""
 
     def test_triacetin_produces_multifragment_name(self):
-        """_try_multi_bond_decompose with triacetin produces name with
+        """_try_multi_bond_decompose() with triacetin produces name with
         multiplicative prefix (triacetate) or acetate reference."""
         # Triacetin = glycerol triacetate
         mol = Chem.MolFromSmiles("CC(=O)OCC(COC(C)=O)OC(C)=O")
@@ -450,7 +450,7 @@ class TestMultiBondDecompose:
             )
 
     def test_returns_none_when_fragments_unnamed(self):
-        """_try_multi_bond_decompose returns None when fragments cannot be named."""
+        """_try_multi_bond_decompose() returns None when fragments cannot be named."""
         mol = Chem.MolFromSmiles("CC(=O)OCC(COC(C)=O)OC(C)=O")
         from orthonym.decomposition.bond_cleavage import find_cleavable_bonds
         bonds = find_cleavable_bonds(mol)
@@ -467,7 +467,7 @@ class TestMultiBondDecompose:
         )
 
     def test_returns_none_for_single_bond(self):
-        """_try_multi_bond_decompose returns None when only 1 bond provided."""
+        """_try_multi_bond_decompose() returns None when only 1 bond provided."""
         mol = Chem.MolFromSmiles("CC(=O)OC")  # methyl acetate, 1 ester
         single_bond = [{"bond_idx": 0, "type": "ester", "acid_atom": 1, "alkyl_atom": 3}]
         result = _try_multi_bond_decompose(mol, single_bond, "pin")
@@ -476,7 +476,7 @@ class TestMultiBondDecompose:
         )
 
     def test_returns_none_for_empty_bonds(self):
-        """_try_multi_bond_decompose returns None for empty bond list."""
+        """_try_multi_bond_decompose() returns None for empty bond list."""
         mol = Chem.MolFromSmiles("CCCC")
         result = _try_multi_bond_decompose(mol, [], "pin")
         assert result is None
@@ -507,7 +507,7 @@ class TestMultiBondDecompose:
 
 @pytest.mark.unit
 class TestMultiEsterAssembly:
-    """Tests for _assemble_multi_ester in fragment_assembly.py (a phase-02)."""
+    """Tests for _assemble_multi_ester() in fragment_assembly.py (a phase-02)."""
 
     def test_identical_acid_names_use_multiplicative_prefix(self):
         """Identical acid names produce multiplicative prefix (e.g., triacetate)."""
@@ -701,7 +701,7 @@ class TestRaisedPerformanceLimits:
 
 @pytest.mark.unit
 class TestSugarDetectionBypass:
-    """Tests for sugar-detection bypass in _select_best_bond (a phase-02)."""
+    """Tests for sugar-detection bypass in _select_best_bond() (a phase-02)."""
 
     def test_glycosidic_bond_with_sugar_gets_priority(self):
         """When a glycosidic bond leads to a known sugar, it should be preferred."""
@@ -904,7 +904,7 @@ class TestMultiBondThresholds:
     """Tests for bond-type-specific multi-bond thresholds (a phase-04)."""
 
     def test_threshold_dict_has_correct_values(self):
-        """_MULTI_BOND_THRESHOLD has glycosidic=2, amide=3, ester=2 ."""
+        """_MULTI_BOND_THRESHOLD has glycosidic=2, amide=3, ester=2."""
         from orthonym.decomposition.engine import _MULTI_BOND_THRESHOLD
         assert _MULTI_BOND_THRESHOLD["glycosidic"] == 2
         assert _MULTI_BOND_THRESHOLD["amide"] == 3
@@ -913,7 +913,7 @@ class TestMultiBondThresholds:
 
 @pytest.mark.unit
 class TestMultiGlycosideAssembly:
-    """Tests for _assemble_multi_glycoside in fragment_assembly.py (a phase-04)."""
+    """Tests for _assemble_multi_glycoside() in fragment_assembly.py (a phase-04)."""
 
     def test_two_sugars_one_aglycone(self):
         """2 sugar fragments + 1 aglycone produces multi-glycosyloxy pattern."""
@@ -981,7 +981,7 @@ class TestMultiGlycosideAssembly:
 
 @pytest.mark.unit
 class TestMultiAmideAssembly:
-    """Tests for _assemble_multi_amide in fragment_assembly.py (a phase-04)."""
+    """Tests for _assemble_multi_amide() in fragment_assembly.py (a phase-04)."""
 
     def test_two_acyl_one_amine(self):
         """2 acyl fragments + 1 amine core produces 'N-acyl1-N-acyl2-amine' pattern."""

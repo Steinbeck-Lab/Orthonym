@@ -9,12 +9,12 @@ with NO_VERIFIED_PIN and keeps the failures as the reason, and the wider tiers k
 Each name is read back by a fresh OPSIN call to the input's full InChIKey: the round trip proves
 the molecule, and passes for every name below although none is the PIN.
 
-* the roadmap N8 (b) rows: (c), (f) (the Blue Book,:3256,:3301), (:21604,
-  :21624).
-* '1,3-di(2-methylundecane-2-sulfinyl)propan-2-ol' (druglike2000):, a substituted prefix
+* the roadmap N8 (b) rows: (f) (the Blue Book), (
+  ).
+* '1,3-di(2-methylundecane-2-sulfinyl)propan-2-ol' (druglike2000): a substituted prefix
   after 'di' takes 'bis' and enclosing marks.
-* '2-(pentyloxycarbonyl)benzoic acid' (a dev split) was lowered here by (:7232) with
-   (:27667); the producer now builds the PIN '2-[(pentyloxy)carbonyl]benzoic acid'
+* '2-(pentyloxycarbonyl)benzoic acid' (a dev split) was lowered here by with
+  ; the producer now builds the PIN '2-[(pentyloxy)carbonyl]benzoic acid'
   (``test_the_check_still_fails_the_unenclosed_alkoxy_the_producer_no_longer_builds``).
 """
 import pytest
@@ -35,7 +35,7 @@ pytestmark = [pytest.mark.integration, pytest.mark.opsin_gate]
 # Leads program L3 (N8a): the ring-nitrile row, 'CCc1ccc(OC2CCCCC2C#N)cc1' ->
 # '6-(4-ethylphenoxy)cyclohexane-1-carbonitrile', is gone from this list. The producer numbered the
 # ring in perception order and the check lowered the label; the ring is now numbered from the
-# carbonitrile suffix (c), the Blue Book) and the engine gives the PIN
+# carbonitrile suffix (the Blue Book) and the engine gives the PIN
 # '2-(4-ethylphenoxy)cyclohexane-1-carbonitrile', so no name of this row is lowered. The row is
 # asserted as a PIN at both tiers, from every atom order, in
 # tests/unit/assembly/test_leads_l3_n8a_ring_nitrile_orientation.py, and the check still failing the
@@ -55,8 +55,8 @@ ALKOXY_ROW = ("CCCCCOC(=O)c1ccccc1C(=O)O", "2-(pentyloxycarbonyl)benzoic acid", 
 
 
 #: the row is lowered before the spelling checks run: the chain-parent check of the
-#: candidate pool (``perception.chains.chain_parent_prefix_seniority``;:21604, with
-#: the ring prefix counted as in example (4):21624) records the name as not the PIN, so no
+#: candidate pool (``perception.chains.chain_parent_prefix_seniority``; with
+#: the ring prefix counted as in example (4)) records the name as not the PIN, so no
 #: pin_verified label reaches ``check_pin_spelling`` and the decline row carries no spelling
 #: failure; both checks fail the name (``test_the_p45_2_1_row_is_lowered_by_both_checks``)
 P4521_ROW = LOWERED[1]
@@ -75,8 +75,8 @@ def _rules(row):
 
 
 def test_the_check_still_fails_the_p45_2_1_chain_the_producer_no_longer_builds():
-    """ (the Blue Book): the senior parent has the maximum number of substituents cited
-    as prefixes, counting the ring branch (example (4),:21624), so the PIN is 'methyl
+    """(the Blue Book): the senior parent has the maximum number of substituents cited
+    as prefixes, counting the ring branch (example (4)), so the PIN is 'methyl
     3-[1-(2-chlorophenyl)-3,5-dimethyl-1H-pyrazol-4-yl]-2-methylpropanoate' (two prefixes on its
     chain). Since the leads program (N8b, ester half) the producer picks that chain; the lexical
     check still fails the old one-prefix name, and the new name is pin_verified with no failure."""
@@ -103,7 +103,7 @@ def test_a_spelling_failure_lowers_the_label_never_the_name(smiles, name, rule):
 
 
 def test_the_check_still_fails_the_numbering_the_producer_no_longer_builds():
-    """ (c), (f) (the Blue Book,:3301): free valences take the lowest locants before the
+    """(f) (the Blue Book): free valences take the lowest locants before the
     detachable prefixes, so '1-(1-phenylpiperazin-4-yl)-...' (free valence 4, phenyl 1) is not the PIN;
     the producer now names the ring once ('4-phenylpiperazin-1-yl') and the corrected name is
     pin_verified with no failure at the default tier and at best-effort."""
@@ -118,9 +118,9 @@ def test_the_check_still_fails_the_numbering_the_producer_no_longer_builds():
 
 
 def test_the_check_still_fails_the_unenclosed_alkoxy_the_producer_no_longer_builds():
-    """ "Parentheses" (the Blue Book): "Parentheses are used around compound...
-    prefixes", and 'pentyloxy' is one (only 'methoxy'... 'butoxy' are contracted,
-    :27667), so '2-(pentyloxycarbonyl)benzoic acid' is not the PIN; the producer now encloses it and
+    """ "Parentheses" (the Blue Book): "Parentheses are used around compound ...
+    prefixes", and 'pentyloxy' is one (only 'methoxy' ... 'butoxy' are contracted
+    ), so '2-(pentyloxycarbonyl)benzoic acid' is not the PIN; the producer now encloses it and
     the name is pin_verified with no failure at the default tier and at best-effort."""
     smiles, old_name, rule = ALKOXY_ROW
     assert rule in [f.rule for f in check_pin_spelling(Chem.MolFromSmiles(smiles), old_name)]
@@ -136,7 +136,7 @@ def test_name_with_confidence_declines_with_the_failures():
     """``name_with_confidence`` applies the default tier's rule to the name it returns: the
     lowered name is declined with NO_VERIFIED_PIN, and the record keeps the spelling failures as
     the reason, as the ``name_tiered`` decline row does. A decline for another reason (an organometallic
-    compound of a Group 12 metal, for which:39735 notes no PIN) records none."""
+    compound of a Group 12 metal, for which notes no PIN) records none."""
     smiles, _name, rule = LOWERED[2]
     md = Orthonym().name_with_confidence(smiles)
     assert md["limit"]["code"] == "NO_VERIFIED_PIN", md
@@ -150,11 +150,11 @@ Q1_SMILES = "O=c1ccn2ncccc2c1"
 
 
 def test_the_q1_name_is_pin_verified_only_with_its_indicated_hydrogen():
-    """Item Q1. The PIN is '6H-pyrido[1,2-b]pyridazin-6-one', the Blue Book;
-    ,:24768); before the indicated-hydrogen producer fix (lane L1a) the strict path
+    """Item Q1. The PIN is '6H-pyrido[1,2-b]pyridazin-6-one' (the Blue Book;
+    ); before the indicated-hydrogen producer fix (lane L1a) the strict path
     writes 'pyrido[1,2-b]pyridazin-6-one', which OPSIN reads back to the same full InChIKey. In
     either state of the producer no pin_verified name omits the indicated hydrogen: the omission
-    is lowered with, declined at the default tier, and keeps its best-effort name."""
+    is lowered with declined at the default tier, and keeps its best-effort name."""
     row = default_tier_row(Q1_SMILES)
     if row["tier"] == "pin_verified":
         assert row["name"] == "6H-pyrido[1,2-b]pyridazin-6-one", row
@@ -177,14 +177,14 @@ HOPANE = ("CC(C)[C@H]1CC[C@]2(C)[C@H]3CC[C@@H]4[C@@]5(C)CCCC(C)(C)[C@@H]5CC[C@@]
           "CC[C@@H]12")
 
 
-# NPL 2026-11-01: the route offers the systematic name of Chapters to before a list name INTRODUCTION,
-# the Blue Book,:50943), so 'hopane' is named with the producer-only fixture: the subject is the label path of
+# NPL 2026-11-01: the route offers the systematic name of Chapters to before a list name (INTRODUCTION,
+# the Blue Book), so 'hopane' is named with the producer-only fixture: the subject is the label path of
 # the list name, which is the fallback.
 @pytest.mark.usefixtures("np_producer_only")
 def test_a_name_of_the_exact_match_list_is_not_read():
     assert check_pin_spelling(Chem.MolFromSmiles(HOPANE), "hopane", strict=True)   # it would fail
     row = strict_path_row(HOPANE)
-    # INTRODUCTION (the Blue Book, sentence:50943): "Preferred IUPAC names (PINs) are not identified fo
+    # INTRODUCTION (the Blue Book, sentence): "Preferred IUPAC names (PINs) are not identified fo
     # r the compounds in this Chapter." Lead decision 2026-10-17 (the user delegated it to the Blue Book) replaced the 2026-09-30 (c) label for the exact-match list: systematic_verified, verified 'identity'.
     assert (row["name"], row["tier"]) == ("hopane", "systematic_verified"), row
     assert not row.get("spelling_failures"), row
@@ -198,15 +198,15 @@ def test_a_name_of_the_exact_match_list_is_not_read_on_a_route_outside_p10(monke
     from orthonym.validation.spelling import route_scope
     monkeypatch.setattr(route_scope, "_SPELLING_CHECK_SKIPPED_CLASSES", ())
     row = strict_path_row(HOPANE)
-    # INTRODUCTION (the Blue Book, sentence:50943): "Preferred IUPAC names (PINs) are not identified fo
+    # INTRODUCTION (the Blue Book, sentence): "Preferred IUPAC names (PINs) are not identified fo
     # r the compounds in this Chapter." Lead decision 2026-10-17 (the user delegated it to the Blue Book) replaced the 2026-09-30 (c) label for the exact-match list: systematic_verified, verified 'identity'.
     assert (row["name"], row["tier"]) == ("hopane", "systematic_verified"), row
     assert not row.get("spelling_failures"), row
 
 
 def test_a_name_of_the_amino_acid_route_is_read():
-    # 'aspart-4-ol' (the AMINO_ACID route, nomenclature)::50943 gives no PIN in Chapter
-    #, and since the relabel (2026-10-31, internal notes) the
+    # 'aspart-4-ol' (the AMINO_ACID route, nomenclature): gives no PIN in Chapter
+    # and since the relabel (2026-10-31, internal notes) the
     # carbohydrate and amino-acid route names are read like any other. Changed asserted value: the
     # default tier shipped it pin_verified and now declines it; mutation: with "AMINO_ACID" back in
     # validation/spelling/route_scope._SPELLING_CHECK_SKIPPED_CLASSES the default tier ships it again.
@@ -217,7 +217,7 @@ def test_a_name_of_the_amino_acid_route_is_read():
 
 
 def test_a_substitutive_name_of_the_peptide_route_is_read():
-    # the PEPTIDE route emits a substitutive name here; (:3477): 'hydroxy' sorts before
+    # the PEPTIDE route emits a substitutive name here;: 'hydroxy' sorts before
     # 'pyrrolidine-2-carboxamido'
     smiles = "CSCCC(NC(=O)C(C)NC(=O)C(NC(=O)C1CCCN1)C(C)O)C(=O)O"
     declined = assert_default_tier_declines(smiles)

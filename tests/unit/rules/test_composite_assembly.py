@@ -1,11 +1,11 @@
 """Composite locants for an unbranched ring assembly of three to six identical cyclic systems.
 
-``## **** UNBRANCHED RING ASSEMBLIES OF THREE THROUGH SIX IDENTICAL CYCLIC SYSTEMS`` (the Blue Book),
-``****`` (:15655): composite locants (the ring of the assembly, the position in the ring as a superscript) "is
+``## UNBRANCHED RING ASSEMBLIES OF THREE THROUGH SIX IDENTICAL CYCLIC SYSTEMS`` (the Blue Book),
+````: composite locants (the ring of the assembly, the position in the ring as a superscript) "is
 recommended for preferred IUPAC names. The numbering method using serially primed locants used in earlier
-recommendations (refs. 1 and 2) may be used in general nomenclature."; ``### ****`` (:24070),
-``****`` (:24078): "The preferred numbering for ring assemblies composed of three or more identical cyclic
-systems uses composite locants rather than primed locants (see ".
+recommendations (refs. 1 and 2) may be used in general nomenclature."; ``### ``,
+````: "The preferred numbering for ring assemblies composed of three or more identical cyclic
+systems uses composite locants rather than primed locants ".
 
 With an OPSIN that reads composite locants (``ORTHONYM_OPSIN=main``) the name is the PIN and is labelled so; with OPSIN
 2.9.0, the release, every name is the primed name of general nomenclature, labelled below the PIN, as before.
@@ -35,21 +35,21 @@ DICHLORO = "Clc1ccc(cc1)-c1ccc(-c2ccccc2)c(Cl)c1"
 
 #: (Blue Book line, PIN, structure): the PINs the book prints for assemblies of three or more identical systems
 BOOK_PINS = [
-    # (:20598) '1^1,2^1:2^4,3^1-terphenyl (PIN)' (primed: 1,1':4',1''-terphenyl)
+    # '1^1,2^1:2^4,3^1-terphenyl (PIN)' (primed: 1,1':4',1''-terphenyl)
     ("20598", "1^1,2^1:2^4,3^1-terphenyl", TERPHENYL),
-    # under examples (:27220) '[1^1,2^1:2^4,3^1-terphenyl]-2^2-ol (PIN; see ]'
+    # under examples '[1^1,2^1:2^4,3^1-terphenyl]-2^2-ol (PIN; see ]'
     ("27220", "[1^1,2^1:2^4,3^1-terphenyl]-2^2-ol", TERPHENYLOL),
-    # (:26899) '[1^1,2^1:2^4,3^1-terphenyl]-1^2,1^6,2^3,2^5-tetrol (PIN)' (primed: 2,3',5',6-tetrol)
+    # '[1^1,2^1:2^4,3^1-terphenyl]-1^2,1^6,2^3,2^5-tetrol (PIN)' (primed: 2,3',5',6-tetrol)
     ("26899", "[1^1,2^1:2^4,3^1-terphenyl]-1^2,1^6,2^3,2^5-tetrol", TETROL),
-    # (:15667) '1^2,2^2:2^6,3^2:3^6,4^2-quaterpyridine (PIN)' (primed: 2,2':6',2'':6'',2'''-)
+    # '1^2,2^2:2^6,3^2:3^6,4^2-quaterpyridine (PIN)' (primed: 2,2':6',2'':6'',2'''-)
     ("15667", "1^2,2^2:2^6,3^2:3^6,4^2-quaterpyridine", QUATERPYRIDINE),
-    # Note (:15657): "two alternative names are 1,1':2',1''-tercyclopropane and 1^1,2^1:2^2,3^1-tercyclopropane"
+    # Note: "two alternative names are 1,1':2',1''-tercyclopropane and 1^1,2^1:2^2,3^1-tercyclopropane"
     ("15657", "1^1,2^1:2^2,3^1-tercyclopropane", TERCYCLOPROPANE),
-    # (:15663) '1^1,2^1:2^2,3^1:3^3,4^1' is lower than '1^1,2^1:2^3,3^1:3^2,4^1' (quatercyclobutane)
+    # '1^1,2^1:2^2,3^1:3^3,4^1' is lower than '1^1,2^1:2^3,3^1:3^2,4^1' (quatercyclobutane)
     ("15663", "1^1,2^1:2^2,3^1:3^3,4^1-quatercyclobutane", QUATERCYCLOBUTANE),
 ]
 
-#: derived by the same rules from the examples above, 'terphenyl, quaterphenyl, etc.',
+#: derived by the same rules from the examples above ('terphenyl, quaterphenyl, etc.')
 DERIVED = [
     ("1^1,2^1:2^3,3^1-terphenyl", "c1ccc(cc1)-c1cccc(c1)-c1ccccc1"),
     ("1^1,2^1:2^2,3^1-terphenyl", "c1ccc(cc1)-c1ccccc1-c1ccccc1"),
@@ -58,17 +58,17 @@ DERIVED = [
     ("1^2,2^2:2^6,3^2-terpyridine", "c1ccnc(c1)-c1cccc(n1)-c1ccccn1"),
     ("1^2,2^2:2^5,3^2-terthiophene", "c1csc(c1)-c1ccc(s1)-c1cccs1"),
     ("1^2,2^2:2^6,3^2-ternaphthalene", "c1ccc2cc(ccc2c1)-c1ccc2cc(ccc2c1)-c1ccc2ccccc2c1"),
-    # a suffix group and prefixes together (c), (f)): the suffix takes the lowest locants
+    # a suffix group and prefixes together ((f)): the suffix takes the lowest locants
     ("3^4-chloro[1^1,2^1:2^4,3^1-terphenyl]-2^2-ol", "Oc1cc(ccc1-c1ccccc1)-c1ccc(Cl)cc1"),
     ("1^4,2^3-dichloro-1^1,2^1:2^4,3^1-terphenyl", DICHLORO),
-    # (g): the prefix cited first in alphanumerical order ('bromo') takes the lower locant
+    # the prefix cited first in alphanumerical order ('bromo') takes the lower locant
     ("1^4-bromo-3^4-chloro-1^1,2^1:2^4,3^1-terphenyl", "Clc1ccc(cc1)-c1ccc(cc1)-c1ccc(Br)cc1"),
     ("1^4-nitro-1^1,2^1:2^4,3^1-terphenyl", "O=[N+]([O-])c1ccc(cc1)-c1ccc(cc1)-c1ccccc1"),
-    # (:27665): 'butoxy (preferred prefix)'
+    #: 'butoxy (preferred prefix)'
     ("1^4-butoxy-1^1,2^1:2^4,3^1-terphenyl", "CCCCOc1ccc(cc1)-c1ccc(cc1)-c1ccccc1"),
     # seniority: the acid is the suffix, the alcohol its prefix 'hydroxy'
     ("3^4-hydroxy[1^1,2^1:2^4,3^1-terphenyl]-1^4-carboxylic acid", "OC(=O)c1ccc(cc1)-c1ccc(cc1)-c1ccc(O)cc1"),
-    # a heteromonocycle is numbered by its own rule (S1, N3:, the junctions then take what they take
+    # a heteromonocycle is numbered by its own rule (S1, N3:), the junctions then take what they take
     ("1^2,2^5:2^2,3^5-ter-1,3-thiazole", "c1csc(n1)-c1cnc(s1)-c1cncs1"),
     ("1^2,2^2:2^5,3^2-terpyrimidine", "c1cnc(nc1)-c1ncc(cn1)-c1ncccn1"),
     ("1^1,2^4:2^1,3^4-terpiperidine", "C1CCN(CC1)C1CCN(CC1)C1CCNCC1"),
@@ -81,7 +81,7 @@ DERIVED = [
 @needs_composite_opsin
 @pytest.mark.parametrize("line,name,smiles", BOOK_PINS, ids=[r[0] for r in BOOK_PINS])
 def test_the_book_pins_are_given_as_pins(line, name, smiles):
-    # (:24078): composite locants are the preferred numbering, so the name carries no label
+    #: composite locants are the preferred numbering, so the name carries no label
     row = default_tier_row(smiles)
     assert row["name"] == name and row["tier"] == "pin_verified" and row["spelling_failures"] == [], row
     assert name_best_effort(smiles)["name"] == name
@@ -98,11 +98,11 @@ def test_the_names_derived_by_the_same_rules(name, smiles):
 
 @needs_composite_opsin
 def test_the_composite_order_is_not_the_primed_order(monkeypatch):
-    # (:15115), under '### **** Numbering of phane parent hydrides': "The seniority of a composite
-    # locant is determined first on the basis of its primary locants... and, if these locants are identical, on the basis
+    #, under '### Numbering of phane parent hydrides': "The seniority of a composite
+    # locant is determined first on the basis of its primary locants ... and, if these locants are identical, on the basis
     # of the complete composite locant itself": 1^4 is lower than 2^2. The primed locants compare by number first (2' is
     # lower than 4), so the two numberings of this molecule are chosen the other way round:
-    # forward 1^4,2^3 (primed 3',4) reverse 2^2,3^4 (primed 2',4'')
+    #   forward  1^4,2^3  (primed 3',4)      reverse  2^2,3^4  (primed 2',4'')
     assert default_tier_row(DICHLORO)["name"] == "1^4,2^3-dichloro-1^1,2^1:2^4,3^1-terphenyl"
     release_capabilities(monkeypatch)
     assert name_best_effort(DICHLORO)["name"] == "2',4''-dichloro-1,1':4',1''-terphenyl"
@@ -126,11 +126,11 @@ def test_the_name_does_not_depend_on_the_order_of_the_atoms(smiles):
 
 @needs_composite_opsin
 @pytest.mark.parametrize("smiles", [
-    "c1ccc(cc1)-c1ccccc1",                                 # two rings:, primed (1,1'-biphenyl is the PIN)
+    "c1ccc(cc1)-c1ccccc1",                                 # two rings: primed (1,1'-biphenyl is the PIN)
     "c1cc[nH]c1-c1ccc[nH]1",                               # indicated hydrogen: not built, keeps its name
     "C[C@H]1C[C@@H]1C1CC1C1CC1",                           # stereo: the descriptors are not placed here
     "OCc1ccc(cc1)-c1ccc(cc1)-c1ccccc1",                    # a group outside the plain kinds
-    "CCCCCCOc1ccc(cc1)-c1ccc(cc1)-c1ccccc1",               # (:27665): hexyloxy has no retained name
+    "CCCCCCOc1ccc(cc1)-c1ccc(cc1)-c1ccccc1",               #: hexyloxy has no retained name
     "c1ccc(cc1)-c1ccc(cc1)-c1ccc(cc1)-c1ccc(cc1)-c1ccc(cc1)-c1ccc(cc1)-c1ccccc1",   # seven rings:
 ])
 def test_a_molecule_outside_the_scope_is_declined(smiles):
@@ -152,7 +152,7 @@ def test_a_composite_name_that_does_not_read_back_is_voided(monkeypatch):
 
 #: isotope-labelled assemblies: the decorator splices the descriptor into the name of the stripped skeleton and tries
 #: integer, primed and letter locants only (``rules.isotopes``), so the skeleton keeps its primed name (``hydro_assembly_
-#: withheld``); a composite name would take a bare '4' that OPSIN main reads as another position,:43718)
+#: withheld``); a composite name would take a bare '4' that OPSIN main reads as another position
 LABELLED = [
     ("[2H]c1ccc(cc1)-c1ccc(cc1)-c1ccccc1", "(4-2H)-1,1':4',1''-terphenyl"),
     ("[2H]c1cccc(c1)-c1ccc(cc1)-c1ccccc1", "(3-2H)-1,1':4',1''-terphenyl"),
@@ -166,7 +166,7 @@ LABELLED = [
 
 @pytest.mark.parametrize("smiles,name", LABELLED, ids=[r[1] for r in LABELLED])
 def test_a_labelled_assembly_keeps_its_primed_name(smiles, name):
-    # the same name and label with either OPSIN: no composite locant, no PIN,:24078), and no name lost
+    # the same name and label with either OPSIN: no composite locant, no PIN, and no name lost
     row = name_best_effort(smiles)
     assert (row["name"], row["tier"], row["is_pin"]) == (name, "systematic_verified", False), row
     assert "^" not in row["name"]
@@ -197,7 +197,7 @@ RELEASE_NAMES = [
 
 @pytest.mark.parametrize("smiles,primed", RELEASE_NAMES, ids=[r[1] for r in RELEASE_NAMES])
 def test_with_opsin_2_9_0_the_primed_names_stay_below_the_pin(monkeypatch, smiles, primed):
-    # (:24078): the primed locants of earlier recommendations "may be used in general nomenclature"; OPSIN 2.9.0
+    #: the primed locants of earlier recommendations "may be used in general nomenclature"; OPSIN 2.9.0
     # reads no composite locants, so nothing is offered and every name, tier and label is what it was
     release_capabilities(monkeypatch)
     assert not caps.composite_assembly_enabled()
@@ -249,7 +249,7 @@ def test_the_symmetries_of_a_ring_system(smiles, count):
     ("O1CCOCC1", 4, [1, 4], None),                 # 1,4-dioxane
 ])
 def test_the_numberings_of_a_monocycle(smiles, count, heteroatoms, at_one):
-    # (heteroatoms: lowest locants as a set, then O > S > Se > Te > N > P...): the numberings of the usual kind
+    # (heteroatoms: lowest locants as a set, then O > S > Se > Te > N > P ...): the numberings of the usual kind
     mol = Chem.MolFromSmiles(smiles)
     family = ca._monocycle_numberings(mol, list(mol.GetRingInfo().AtomRings()[0]))
     assert len(family) == count

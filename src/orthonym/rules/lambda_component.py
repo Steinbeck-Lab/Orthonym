@@ -1,8 +1,8 @@
 """The λ-convention name of a divalent or trivalent radical component: 'dimethyl-λ2-silane' for C[Si]C.
 
- "The λ-convention" (the Blue Book): "Divalent and trivalent radical centers in a parent hydride
+"The λ-convention" (the Blue Book): "Divalent and trivalent radical centers in a parent hydride
 formally derived by the removal of two or three hydrogen atoms from the same skeletal atom in its standard valence
-state may be described by the λ-convention (see... This method is only for general nomenclature."
+state may be described by the λ-convention ... This method is only for general nomenclature."
 ('dichloro-λ2-methane' beside the PIN 'dichloromethylidene', 'fluoro-λ1-methane', 'phenyl-λ1-azane'). An adduct
 names each component as a compound, and OPSIN 2.9.0 reads no radical component of an adduct name in any
 position, while it reads the λ name of the same structure as an ordinary component ('dimethyl-λ2-silane—water
@@ -14,7 +14,7 @@ from typing import List, Optional
 
 from rdkit import Chem
 
-#: the mononuclear parent hydrides of the centres the λ-convention describes, Table 2.1)
+#: the mononuclear parent hydrides of the centres the λ-convention describes (Table 2.1)
 _PARENT = {'C': 'methane', 'Si': 'silane', 'Ge': 'germane', 'Sn': 'stannane', 'Pb': 'plumbane', 'B': 'borane',
            'N': 'azane', 'P': 'phosphane', 'As': 'arsane', 'Sb': 'stibane', 'Bi': 'bismuthane'}
 #: the prefix of a chalcogen atom double bonded to the centre

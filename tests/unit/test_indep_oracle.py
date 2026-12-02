@@ -101,7 +101,7 @@ def test_without_the_reader_the_read_back_fails_closed(monkeypatch, smiles, name
 # location (the temp directory, a name that is the hash of a public source) would let another local user make the
 # directory first and have the session run a class of theirs. ``indep_oracle._compiled`` keeps the class in a
 # private per-user cache, checks every file of it with ``os.lstat`` (owner, no symlink, no group or world write)
-# before using it, and otherwise compiles into a fresh ``tempfile.mkdtemp`` (0700) for the process.
+# before using it, and otherwise compiles into a fresh ``tempfile.mkdtemp()`` (0700) for the process.
 
 import hashlib
 import os

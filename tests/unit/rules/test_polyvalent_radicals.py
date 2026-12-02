@@ -1,4 +1,4 @@
-""" / multi-site free-valence (polyradical) PINs (w2f p5 Tasks 1-3).
+"""/ multi-site free-valence (polyradical) PINs (w2f p5 Tasks 1-3).
 
 Names here are ASSERTED as raw strings straight off the rule functions (no OPSIN
 in the assertion path). Every expected string is OPSIN-2.9-`-r`-verified in
@@ -82,14 +82,14 @@ class TestRouteChargedMultiSite:
     def test_name_radical_no_structure_dropping_oxyl(self):
         # deleted shortcut: [O]CC[O] must NOT return 'ethoxyl' (structure-dropping).
         # It now gets its assembly name. Evidence for the changed value:
-        # (1) "ASSEMBLIES OF PARENT RADICALS" (the Blue Book-40741):
-        # identically derived radical centres in different parts of the structure
-        # are named as assemblies of identical units linked by a multivalent
-        # substituent -- worked example '(2,4-dimethylpentane-2,4-diyl)bis(oxyl)
-        # (PIN)' (:40749); the book is silent on this exact molecule.
+        # (1) "ASSEMBLIES OF PARENT RADICALS" (the Blue Book):
+        #     identically derived radical centres in different parts of the structure
+        #     are named as assemblies of identical units linked by a multivalent
+        #     substituent -- worked example '(2,4-dimethylpentane-2,4-diyl)bis(oxyl)
+        # (PIN)'; the book is silent on this exact molecule.
         # (2) OPSIN (independent) reads the name back to exactly [O]CC[O], radical
-        # dots included. (3) With the multi-centre producer reverted the name is
-        # '' again and this test fails.
+        #     dots included. (3) With the multi-centre producer reverted the name is
+        #     '' again and this test fails.
         # Would be wrong if required a different spelling for a two-carbon
         # linker (none is printed).
         from orthonym.rules.radicals import name_radical

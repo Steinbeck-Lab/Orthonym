@@ -1,8 +1,8 @@
 """The prefix of a completely and uniformly halogenated alkanoyl chain cites no locant.
 
- (the Blue Book): "All locants are omitted in compounds or substituent groups in which all substitutable
-positions are completely substituted or modified... in the same way. Except for hydrogen atoms attached to chalcogen
-atoms... all hydrogen atoms are considered substitutable"; 'heptafluorobutanoic acid (PIN)' (:3017). The free acid is
+(the Blue Book): "All locants are omitted in compounds or substituent groups in which all substitutable
+positions are completely substituted or modified ... in the same way. Except for hydrogen atoms attached to chalcogen
+atoms ... all hydrogen atoms are considered substitutable"; 'heptafluorobutanoic acid (PIN)'. The free acid is
 named so by ``handlers/_handler_shared._l5_prefix_locants_omitted``; an ester, carboxylate, acyl halide or acyl group
 of the same chain has no other substitutable hydrogen (the ester oxygen, the carboxylate oxygen and the halide carry
 none), so its acid word takes the same unlocanted prefix: 'methyl heptafluorobutanoate'. An amide is not read here: its

@@ -2,7 +2,7 @@
 
 Task A wired ``_try_besteffort_clean_general_fallthrough`` at the ship-a-failure
 path (namer.py ~3388) and reset the propagation contextvars + session depth, but
-MISSED the third piece of state a fresh top-level ``name`` gets: a fresh
+MISSED the third piece of state a fresh top-level ``name()`` gets: a fresh
 whole-molecule fragment MEMO cache. ``isolated_naming_session`` deliberately keeps
 that cache live (the giant-hang fix), so the primary pass's
 ``recursion_depth_fallback`` SKIP entries for the deep substituents it could not
@@ -47,7 +47,7 @@ pytestmark = [pytest.mark.integration, pytest.mark.roundtrip,
 WITNESSES = [
     # The a review witness.
     # Since the pnictogen -inate ester handler (2a099c9ff, 2026-09-07; stereodescriptor
-    # fix 70f322cbf) names this witness on the PIN path as a functional-class ester,
+    # fix 70f322cbf) names this witness on the PIN path as a functional-class ester (
     # the Blue Book "All preferred IUPAC names for esters are named by
     # functional class nomenclature."), so it no longer reaches the fall-through;
     # best-effort ships the PIN (test_witness1_pin_spelling pins the same name).
@@ -104,7 +104,7 @@ def test_pin_tier_unchanged_on_witnesses():
     input on the full InChIKey.
 
     Suite fix j4 (TRIAGE g3 C10e): the premise "every witness abstains at the
-    PIN tier" went stale when the pnictogen -inate ester handler,
+    PIN tier" went stale when the pnictogen -inate ester handler (
     cf. the Blue Book 'methyl dimethylphosphinate (PIN)') began naming
     witnesses 1 and 2 as functional-class esters -- a real PIN-path gain, not
     a leak. Witness 2 then also carried a second, front-of-name '(2R)-'
@@ -129,7 +129,7 @@ def test_pin_tier_unchanged_on_witnesses():
 # to: (the Blue Book) descriptors "are placed at the front of the
 # complete name when related to the parent structure [...] When they relate to
 # substituent groups, they are cited at the front of the corresponding prefix",
-# and (:2869) scopes locants per enclosing-mark unit. The handler used to prepend a second '(2R)-'
+# and scopes locants per enclosing-mark unit. The handler used to prepend a second '(2R)-'
 # read from a P-substituent's chain. All three OPSIN 2.9.0 full-InChIKey and
 # canonical-SMILES exact (independent batch); the doubled form does not parse.
 PNICTOGEN_ESTER_STEREO = [
@@ -152,7 +152,7 @@ def test_pnictogen_ester_cites_each_descriptor_once(smiles, expected):
 # The PIN spelling of the ethenyl prefix, example the Blue Book
 # '2-chloroethen-1-yl (preferred prefix)' ('eth-1-en-1-yl': 0 BB hits). Was a strict
 # xfail (TODO 'Suite fix -- j4-pin-labels-a'); the substituent namer omits the 'en'
-# locant of a two-carbon chain since breadth job 1 (d),:2891).
+# locant of a two-carbon chain since breadth job 1.
 def test_witness1_pin_spelling():
     assert Orthonym().name(WITNESSES[0][0]) == (
         "methyl bis(2,2-difluoroethen-1-yl)phosphinate")
@@ -169,7 +169,7 @@ def test_negative_rt_mismatch_stays_abstained():
     ``_rt_match`` to False on a witness that otherwise converts proves the
     fresh-cache fall-through never ships an RT-failing name (immune to going
     stale, the same mechanism-level guard Task A's file uses)."""
-    # Witness 1 is now named by the PIN path itself functional-class
+    # Witness 1 is now named by the PIN path itself (functional-class
     # ester, handler 2a099c9ff / 70f322cbf), validated by the OPSIN validity gate rather
     # than by ``_rt_match``, so it no longer reaches the fall-through this test
     # guards (the other witnesses are named by the general engine's own pass, also

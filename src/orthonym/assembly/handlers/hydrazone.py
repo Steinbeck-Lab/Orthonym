@@ -3,7 +3,7 @@
 Verbatim lift of the hydrazone dispatch logic from composer.py:785-794
 (inline branch) + composer.py:1906-2042 (shared body of
 _name_oxime_or_hydrazone with second arg ``'hydrazone'``). Per internal notes
- incremental-migration discipline, the body stays in composer.py
+incremental-migration discipline, the body stays in composer.py
 until Plan-03 commit 03-10 thinning.
 
 IUPAC cite: (hydrazone functional class naming).
@@ -24,10 +24,10 @@ from ..name_tree import NameTreeNode, NamingResult
 def _is_hydrazone(features: Any) -> bool:
     """Mirrors composer.py:785 (``features.principal_group == 'hydrazone'``).
 
-    Pure read-only per internal notes / -26. A carbamate ester outranks the hydrazone, class 9
+    Pure read-only per internal notes / -26. A carbamate ester outranks the hydrazone (class 9
     "Esters", the Blue Book, before the hydrazine derivatives): the carbazate hydrazone R-O-CO-NH-N=CR2 is the
     ester 'tert-butyl 2-(propan-2-ylidene)hydrazine-1-carboxylate', named by the carbamate handler, as the amide of the
-    same acid is '2-(propan-2-ylidene)hydrazine-1-carboxamide (PIN)' (:5096).
+    same acid is '2-(propan-2-ylidene)hydrazine-1-carboxamide (PIN)'.
     """
     if getattr(features, 'principal_group', None) != 'hydrazone':
         return False

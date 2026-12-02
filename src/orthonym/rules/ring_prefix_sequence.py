@@ -4,12 +4,12 @@ Moved out of ``rules.ring_substituents.decorated_ring_substituent_name`` (the as
 for every ring that carries no N-substituent) so that one home renders the sequence and an anilino
 prefix can merge the N-substituent of its nitrogen into it.
 
- "Retained names" (the Blue Book): "The prefix name 'anilino' is retained as the
+"Retained names" (the Blue Book): "The prefix name 'anilino' is retained as the
 preferred prefix for C6H5-NH- with full substitution allowed." The substituents of the ring and of
 the nitrogen are cited in ONE alphanumerical sequence, as they are in the name of the aniline
 parent: "ALPHANUMERICAL ORDER" (the Blue Book), '2-bromo-4-chloro-N-(2,4-dibromophenyl)
-aniline (PIN)' (:22250). An N-substituent that is also a substituent of the ring joins that group, the
-locant N cited before the numbers: 'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)' (:32879).
+aniline (PIN)'. An N-substituent that is also a substituent of the ring joins that group, the
+locant N cited before the numbers: 'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)'.
 """
 from __future__ import annotations
 
@@ -39,18 +39,18 @@ def ring_prefix_sequence(mol, groups: Dict[str, List[int]], atom_prefixes: Dict[
         # lowercase word -> '2-(methoxycarbonyl)cyclohexyl', not '2-methoxy...'.
         if nm.endswith('oxycarbonyl'):
             return True
-        #: a SUBSTITUTED pnictogen-yl (diphenylstibanyl / dimethylarsanyl
-        # /...bismuthanyl) is a compound prefix requiring enclosing marks, even
+        # a SUBSTITUTED pnictogen-yl (diphenylstibanyl / dimethylarsanyl
+        # / ...bismuthanyl) is a compound prefix requiring enclosing marks, even
         # though it is a bare lowercase word; the bare parent-hydride-yl
         # ('arsanyl'/'stibanyl'/'bismuthanyl') stays simple (cf. naming_utils
-        #.is_complex_substituent). Narrowly scoped so simple alkyl/aryl (methyl,
+        # .is_complex_substituent). Narrowly scoped so simple alkyl/aryl (methyl,
         # phenyl) keep the byte-identical legacy path.
         for _pn in ('arsanyl', 'stibanyl', 'bismuthanyl'):
             if nm.endswith(_pn) and nm != _pn:
                 return True
         # The hyphen in the character class made this a copy of the compound
         # predicate; the carve-out is the shared primitive, so
-        # 'tert-butyl' is simple (BB 16286 cites it bare) while
+        # 'tert-butyl' is simple (the Blue Book cites it bare) while
         # 'tert-butylsulfanyl' stays compound.
         from ..assembly.naming_utils import italicized_prefix_is_bare
         if italicized_prefix_is_bare(nm):
@@ -60,8 +60,8 @@ def ring_prefix_sequence(mol, groups: Dict[str, List[int]], atom_prefixes: Dict[
         # substituent and takes enclosing marks even though it carries no
         # digit/hyphen/mark — the character-class heuristic below misses it, so a
         # ring decoration 'hydroxymethyl' was cited bare ('4-hydroxymethylphenyl').
-        # BB PINs: '2-(hydroxymethyl)benzene-1,4-diol' (:6802), '(cyanomethyl)'
-        # (:33087). Same set naming_utils.needs_brackets / is_complex_substituent
+        # BB PINs: '2-(hydroxymethyl)benzene-1,4-diol', '(cyanomethyl)'
+        #. Same set naming_utils.needs_brackets / is_complex_substituent
         # recognise; scoped to this class to keep every other decoration
         # byte-identical.
         from ..assembly.naming_utils import (
@@ -78,7 +78,7 @@ def ring_prefix_sequence(mol, groups: Dict[str, List[int]], atom_prefixes: Dict[
         # home, ``naming_utils.enclose_if_compound`` (the union of ``needs_brackets`` and
         # ``is_complex_substituent``). The family test above names only the functional prefixes of
         # ``_COMPOUND_FG_PREFIXES``, so a compound prefix built on 'methoxy', 'dimethylamino',
-        # 'methylsulfanyl', 'phenoxymethyl'... was cited bare: '3-methoxymethyloxiran-2-yl' for
+        # 'methylsulfanyl', 'phenoxymethyl' ... was cited bare: '3-methoxymethyloxiran-2-yl' for
         # '3-(methoxymethyl)oxiran-2-yl'. The shared primitive has the last word.
         from ..assembly.naming_utils import enclose_if_compound as _eic
         if _eic(nm) != nm:
@@ -87,7 +87,7 @@ def ring_prefix_sequence(mol, groups: Dict[str, List[int]], atom_prefixes: Dict[
 
     # (the Blue Book): every substitutable position of the aromatic
     # ring other than the free valence carries the same substituent -> no locants
-    # ('pentachlorophenoxy'; '1-chloro-2-(pentafluoroethyl)benzene (PIN)',:3023).
+    # ('pentachlorophenoxy'; '1-chloro-2-(pentafluoroethyl)benzene (PIN)').
     _substitutable = sorted(
         p for p, i in order.items() if i != attachment_atom
         and (mol.GetAtomWithIdx(i).GetSymbol() == 'C' or atom_prefixes[i]
@@ -109,8 +109,8 @@ def ring_prefix_sequence(mol, groups: Dict[str, List[int]], atom_prefixes: Dict[
         # byte-identical legacy path — simple-prefix rings are unchanged, except that a
         # simple prefix with an italicized detachable part sorts by its Roman letters:
         # "ALPHANUMERICAL ORDER" (the Blue Book) "Nonitalic Roman letters are
-        # considered first" (:3442); (:3495) lets italic letters decide only when
-        # the Roman letters do not: '1-(butan-2-yl)-3-tert-butylbenzene (PIN)' (:3507), so
+        # considered first"; lets italic letters decide only when
+        # the Roman letters do not: '1-(butan-2-yl)-3-tert-butylbenzene (PIN)', so
         # 'tert-butyl' is cited by 'butyl' (before 'hydroxy'), not by 't'.
         from ..assembly.naming_utils import (
             strip_italicized_structural_prefix as _strip_italic_prefix,
@@ -125,8 +125,8 @@ def ring_prefix_sequence(mol, groups: Dict[str, List[int]], atom_prefixes: Dict[
             parts.append(f'{loc_str}-{_mc(len(locs), name, name)}')
         prefix_str = '-'.join(parts)
     else:
-        #: a complex (branched/stereo) prefix is enclosed; ordering is
-        # by the alphanumerical key of its stereo-stripped base name:
+        # a complex (branched/stereo) prefix is enclosed; ordering is
+        # by the alphanumerical key of its stereo-stripped base name (
         # '(1S)-1-chloroethyl' alphabetizes at 'c', descriptor + locant ignored).
         from ..assembly.naming_utils import (
             alpha_sort_key as _alpha_sort_key,

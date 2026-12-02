@@ -1,10 +1,10 @@
-"""Spelling check: indicated hydrogen (``validation/spelling/checks_hydrogen.py``).
+"""Spelling check indicated hydrogen (``validation/spelling/checks_hydrogen.py``).
 
- (the Blue Book) "In general nomenclature, indicated hydrogen may be omitted... and
+(the Blue Book) "In general nomenclature, indicated hydrogen may be omitted ... and
 1H-pyrrole can be called just 'pyrrole'. However, in a preferred IUPAC name a locant and the symbol
-'H' must be cited." (:8318-:8320): after the maximum number of noncumulative double
+'H' must be cited.": after the maximum number of noncumulative double
 bonds, a ring atom joined by single bonds only and carrying hydrogen is indicated hydrogen.
- (:24639) "in preferred IUPAC names indicated hydrogen must always be cited when present
+"in preferred IUPAC names indicated hydrogen must always be cited when present
 in the corresponding structure". The count comes from the RDKit structure; the name's front
 ``nH-`` groups must cover it. The round trip cannot see an omission: OPSIN reads
 'pyrido[1,2-b]pyridazin-6-one' back to the input.
@@ -21,10 +21,10 @@ def test_the_rule_is_registered():
 
 
 @pytest.mark.parametrize("smiles,name", [
-    # the program's Q1 row; the PIN is '6H-pyrido[1,2-b]pyridazin-6-one',:24768)
+    # the program's Q1 row; the PIN is '6H-pyrido[1,2-b]pyridazin-6-one'
     ("O=c1ccn2ncccc2c1", "pyrido[1,2-b]pyridazin-6-one"),
-    # the book's rejected spellings: "6H,6'H-2,2'-bipyran (PIN) (not 2,2'-bi-6H-pyran)":15599,
-    # "1H,1'H-1,1'-biindene (PIN) (not 1,1'-bi-1H-indene)":15605 (one group per assembly)
+    # the book's rejected spellings: "6H,6'H-2,2'-bipyran (PIN) (not 2,2'-bi-6H-pyran)",
+    # "1H,1'H-1,1'-biindene (PIN) (not 1,1'-bi-1H-indene)" (one group per assembly)
     ("C1=CCOC(C2=CC=CCO2)=C1", "2,2'-bi-6H-pyran"),
     ("C1=CC(C2C=Cc3ccccc32)c2ccccc21", "1,1'-bi-1H-indene"),
     # engine names of the eval sets labelled pin_verified on main
@@ -40,22 +40,22 @@ def test_an_omitted_indicated_hydrogen_fails(smiles, name):
 
 @pytest.mark.parametrize("smiles,name", [
     ("O=c1ccn2ncccc2c1", "6H-pyrido[1,2-b]pyridazin-6-one"),
-    ("c1cc[pH]c1", "1H-phosphole"),                                            #:16930
+    ("c1cc[pH]c1", "1H-phosphole"),                                            #
     ("[AsH]1cccc1", "1H-arsole"),                                              # program Q7
-    ("Cc1cc2cn(CC(=O)O)cc2cc1C", "(5,6-dimethyl-2H-isoindol-2-yl)acetic acid"),  #:6728
-    ("S=C(n1ccnc1)n1ccnc1", "di(1H-imidazol-1-yl)methanethione"),              #:29544
-    ("O=C(O)Cn1ccc2ccccc21", "(1H-indol-1-yl)acetic acid"),                    #:2039
-    ("C1=CCOC(C2=CC=CCO2)=C1", "6H,6'H-2,2'-bipyran"),                         #:15599
-    ("C1=CC(C2C=Cc3ccccc32)c2ccccc21", "1H,1'H-1,1'-biindene"),                #:15605
-    ("C1CCC2CCCCC2C1", "decahydronaphthalene"),                                #:3013 (saturated)
-    ("c1ccc2ncccc2c1", "quinoline"),                                           #:1996 (needs none)
+    ("Cc1cc2cn(CC(=O)O)cc2cc1C", "(5,6-dimethyl-2H-isoindol-2-yl)acetic acid"),  #
+    ("S=C(n1ccnc1)n1ccnc1", "di(1H-imidazol-1-yl)methanethione"),              #
+    ("O=C(O)Cn1ccc2ccccc21", "(1H-indol-1-yl)acetic acid"),                    #
+    ("C1=CCOC(C2=CC=CCO2)=C1", "6H,6'H-2,2'-bipyran"),                         #
+    ("C1=CC(C2C=Cc3ccccc32)c2ccccc21", "1H,1'H-1,1'-biindene"),                #
+    ("C1CCC2CCCCC2C1", "decahydronaphthalene"),                                # (saturated)
+    ("c1ccc2ncccc2c1", "quinoline"),                                           # (needs none)
 ])
 def test_book_pins_pass(smiles, name):
     assert "P-14.7.1" not in spelling_rules(smiles, name)
 
 
 def test_a_charged_ring_abstains():
-    # 'benzo[7]annulenylium (PIN)' (:43552) is formed from the neutral parent by an operation the
+    # 'benzo[7]annulenylium (PIN)' is formed from the neutral parent by an operation the
     # count does not model; the check reads no charged ring
     assert "P-14.7.1" not in spelling_rules("c1ccc2ccc[cH+]c-2cc1", "benzo[7]annulenylium")
 
@@ -78,7 +78,7 @@ _TRP = "N[C@@H](Cc1c[nH]c2ccccc12)C(=O)"
 
 
 @pytest.mark.parametrize("smiles,name", [
-    # (:54182) 'histidine', 'tryptophan'; (:54571) acyl groups 'histidyl', 'tryptophyl':
+    # 'histidine', 'tryptophan'; acyl groups 'histidyl', 'tryptophyl':
     # the retained name carries the hydrogen of its imidazole or indole and cites none
     (_HIS + "O", "L-histidine"),
     (_TRP + "O", "N-acetyl-L-tryptophan"),

@@ -31,7 +31,7 @@ _ENDS = Chem.MolFromSmarts("[OX2H1:5][CH2][CH]1[OX2][CH]([#7])[CH2,CH1][CH]1[OX2
 
 
 def oligo(units, thio=(), ends=None):
-    """SMILES of the chain ``units`` = [(sugar, base),...] from the first unit, sugar 'r' (ribo) or 'd' (2'-deoxy).
+    """SMILES of the chain ``units`` = [(sugar, base), ...] from the first unit, sugar 'r' (ribo) or 'd' (2'-deoxy).
     ``thio``: the 0-based links that are P-thio (P=S). ``ends``: per link the sugar oxygens joined, as (end of the
     unit before, end of the next unit) with an end "3'" or "5'"; the default is 3'->5' throughout."""
     mol, last = None, None

@@ -1,4 +1,4 @@
-""" a phase  — carbohydrate sugar-ring-oxygen-drop root-cause + determinism.
+""" a phase — carbohydrate sugar-ring-oxygen-drop root-cause + determinism.
 
 These lock in the root-cause fix (the PIN gate does NOT run the unit suite, so a
 regression in the shared ring-substituent numbering path would otherwise slip

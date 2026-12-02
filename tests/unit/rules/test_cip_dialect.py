@@ -1,6 +1,6 @@
 """The CIP dialect judge (``validation/cip_dialect.py``; still-unnamed PubChem plan of 2026-11-11, Topic 2b).
 
- "Mancude rings and ring systems" (the Blue Book): "For mancude heterocycles, each duplicate atom is
+"Mancude rings and ring systems" (the Blue Book): "For mancude heterocycles, each duplicate atom is
 given an atomic number that is the mean of what it would have if the double bonds were located at each of the possible
 positions." OPSIN 2.9.0 lacks the averaging (dan2097/opsin#349), so it reads a correct name as the other configuration
 at a unit that rule decides. The best-effort tier ships such a name when the twin with the letters of those units
@@ -68,7 +68,7 @@ def test_declined_when_the_twin_does_not_read_back(monkeypatch):
 
 
 def test_a_substituent_descriptor_stands_in_front_of_its_prefix():
-    """ NAMING OF STEREOISOMERS (the Blue Book): "When they relate to substituent groups, they are cited
+    """NAMING OF STEREOISOMERS (the Blue Book): "When they relate to substituent groups, they are cited
     at the front of the corresponding prefix" (CID 176863122)."""
     row = Orthonym(general_fallback=True, general_fallback_unverified=True,
                    allow_aromatic_general=True).name_tiered("C1CN([C@@H](C2=C1NC=N2)C3=CC4=CC=CC=C4C=N3)C(=O)C5=C6C=CC(=CN6N=C5)C7=NC=CN=C7")

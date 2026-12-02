@@ -8,12 +8,12 @@ OTHER is a SATURATED heteromonocycle too large for a Hantzsch-Widman stem
 (ring size > 10). Such a component must be named by skeletal-replacement ('a')
 nomenclature per
 
-     (the Blue Book): "In the case of ring systems modified by skeletal
+    (the Blue Book): "In the case of ring systems modified by skeletal
     replacement ('a') nomenclature, and are applied to name the
     ring system before skeletal replacement ('a') nomenclature is applied as
     described in."
-    : "...at least one ring component requiring the use of skeletal
-    replacement ('a') nomenclature are named as in; then, the skeletal
+    "...at least one ring component requiring the use of skeletal
+    replacement ('a') nomenclature are named as in then, the skeletal
     replacement ('a') prefixes are introduced and cited before the 'spiro' term."
 
 i.e. the large heteromonocycle is named as its all-carbon parent (`cyclododecane`)
@@ -49,7 +49,7 @@ def _rt_ok(smiles: str, name: str) -> bool:
     return opsin_roundtrip_check(smiles, name)["passed"]
 
 
-# /.4 skeletal-replacement of a large (>10) heteromonocyclic spiro
+# skeletal-replacement of a large (>10) heteromonocyclic spiro
 # component joined to a von-Baeyer cage. (smiles, exact expected PIN-shaped name)
 # Both round-trip to the input skeleton (verified independently via opsin_parse).
 FIX_TARGETS = [
@@ -57,7 +57,7 @@ FIX_TARGETS = [
     ("C1CCCCOC2(CC3CCC2C3)OCCCC1",
      "2',12'-dioxaspiro[bicyclo[2.2.1]heptane-2,1'-cyclododecane]"),
     # 11-membered oxa ring + bicyclo[2.2.1]heptane. The spiro atom of the
-    # monocyclic component takes the LOW locant 1' example explanation:
+    # monocyclic component takes the LOW locant 1' (example explanation:
     # "The spiro atom of the monocyclic hydrocarbon component is given preference
     # for low locant."), so the oxa follows at 2'.
     ("C1CCCCOC2(CCCC1)CC1CCC2C1",

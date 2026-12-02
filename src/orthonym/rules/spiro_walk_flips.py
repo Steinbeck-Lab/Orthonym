@@ -1,9 +1,9 @@
 """The walks a branched polyspiro numbering tries (``rules.spiro._build_branched_polyspiro``).
 
- "Spiro atoms... as low as possible" and "If there is still a choice of numbering, the numbers of
+"Spiro atoms ... as low as possible" and "If there is still a choice of numbering, the numbers of
 the von Baeyer descriptor are considered in their order of citation. The correct name has the lower numbers at first
 point of difference" ('pentaspiro[2.0.2^4.1.1.2^10.0.2^13.1^8.2^3]octadecane (PIN) correct', '...2^13.2^8.1^3...
-incorrect', the Blue Book-:10067) choose among ALL numberings. A ring entered through a spiro atom can be walked in
+incorrect', the Blue Book) choose among ALL numberings. A ring entered through a spiro atom can be walked in
 either direction, so such a ring is tried both ways; the walk used to take one direction only (the first neighbour in
 the input's atom order) and could miss the PIN numbering. The numberings that tie on the descriptor then go to the
 lowest-locant criteria of the spiro numbering (heteroatoms first, "low locants must be attributed to
@@ -32,7 +32,7 @@ def _cited(mol, atom_idx: int, ring_atoms: Set[int]) -> bool:
 
 
 def flippable_rings(mol, all_rings: Sequence[Sequence[int]], spiro_atoms: Set[int], start_ring: int) -> List[int]:
-    """The rings (other than ``start_ring``) a walk tries in both directions;  past:data:`MAX_FLIPPED_RINGS`."""
+    """The rings (other than ``start_ring``) a walk tries in both directions; [] past :data:`MAX_FLIPPED_RINGS`."""
     ring_atoms = {a for r in all_rings for a in r}
     out = [i for i, r in enumerate(all_rings) if i != start_ring and (
         len(set(r) & spiro_atoms) >= 2 or any(_cited(mol, a, ring_atoms) for a in r if a not in spiro_atoms))]

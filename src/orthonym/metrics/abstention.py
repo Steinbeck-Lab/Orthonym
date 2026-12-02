@@ -141,7 +141,7 @@ def record_suppression(code: AbstentionCode, detail: Optional[str] = None,
         # loses the race here still destroyed a candidate, and the ledger must see
         # it. Off unless a consumer enabled it.
         if candidate and candidate_ledger.is_enabled():
-            # Scope/depth come from candidate_ledger.resolve_scope (the one
+            # Scope/depth come from candidate_ledger.resolve_scope() (the one
             # place that answers it), so a gate suppressing a nested fragment
             # naming is not scored against the whole input.
             candidate_ledger.record_candidate(
@@ -165,7 +165,7 @@ def peek_abstention() -> Optional[AbstentionRecord]:
 
 
 def restore_abstention(record: Optional[AbstentionRecord]) -> None:
-    """Put back the slot contents that:func:`peek_abstention` returned. For a caller that names the
+    """Put back the slot contents that :func:`peek_abstention` returned. For a caller that names the
     molecule (or a structure derived from it) in a naming of its own after its abstention was recorded
     (``assembly.stereo_composed_offer``): that naming clears the slot, and the abstention of the call that
     declined the molecule is what its caller reads (``failure_mode``)."""

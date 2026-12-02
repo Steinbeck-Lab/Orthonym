@@ -1,6 +1,6 @@
-""" — the anionic centre outranks the cationic centre for LOW LOCANTS.
+"""— the anionic centre outranks the cationic centre for LOW LOCANTS.
 
- residue Task G. The residue item recorded " anion locants" as an
+residue Task G. The residue item recorded "anion locants" as an
 unbuilt gap in the general engine. **The premise is refuted**: the rule is
 implemented, it is byte-correct on every Blue-Book-documented example of the
 class, and the general engine is not even on the path — the producer is
@@ -16,17 +16,17 @@ known positive (``C[n+]1ccccc1C(=O)[O-]`` routes through
 This file exists so the refutation cannot silently rot: these names are the
 evidence, and they are currently pinned nowhere else except one gold row.
 
-Blue Book, ``the Blue Book Blue Book`` (every pointer re-opened with
+Blue Book, the Blue Book (every pointer re-opened with
 ``sed -n '<N>p'`` at write time):
 
-* ** "INTRODUCTION"**, sentence ``:42411``: *"According to the seniority
+* "INTRODUCTION"**, sentence: *"According to the seniority
   of classes, an anionic center has priority over a cationic center in
-  zwitterions. Thus, in zwitterionic compounds anionic centers are preferred
+  zwitterions.  Thus, in zwitterionic compounds anionic centers are preferred
   for lower locants and become the parent structure, into which the cationic
-  part is substituted. CAS gives cationic centers priority over anionic
+  part is substituted.  CAS gives cationic centers priority over anionic
   centers."*
-* ** "Ionic centers in the same parent structure"** (heading
-  ``:42415``), sentence ``:42417``: *"…anionic suffixes are cited after
+* "Ionic centers in the same parent structure"** (heading
+  ), sentence: *"…anionic suffixes are cited after
   cationic suffixes in the name, and are given seniority for low locants. …
   Where there is a choice, lowest locants are given to the ionic centers in the
   following order, listed in decreasing order of seniority: 'uide' ('uida'),
@@ -100,12 +100,12 @@ P74_CUMULATIVE_ZWITTERIONS = [
     ids=[s for s, _, _ in P74_CUMULATIVE_ZWITTERIONS],
 )
 def test_anion_takes_the_low_locant(namer, smiles, expected, provenance):
-    """:42417 -- the '-ide' locant is minimised before the '-ium'."""
+    """-- the '-ide' locant is minimised before the '-ium'."""
     assert namer.name(smiles) == expected, provenance
 
 
 def test_the_ide_locant_is_lower_than_the_ium_locant(namer):
-    """:42411 -- 'anionic centers are preferred for lower locants'.
+    """-- 'anionic centers are preferred for lower locants'.
 
     A structural restatement of the rule that does not depend on any single
     spelling: across the whole class, the ``-ide`` locant must never exceed the
@@ -133,7 +133,7 @@ def test_the_ide_locant_is_lower_than_the_ium_locant(namer):
 
 
 def test_internal_charge_groups_are_not_read_as_zwitterions(namer):
-    """ / -- nitro and azido carry formal +/- that are BONDING
+    """/ -- nitro and azido carry formal +/- that are BONDING
     features, not ionic centres.
 
     The negative half of the class. Without this boundary the azide's central

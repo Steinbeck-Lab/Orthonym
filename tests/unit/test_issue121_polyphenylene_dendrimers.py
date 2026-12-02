@@ -6,8 +6,8 @@ ring-only fragments of the molecule to the cage analysis of ``rules.vonbaeyer_un
 fragment onto its own canonical re-parse (``Mol.GetSubstructMatch``): a VF2 search that grows with the symmetry of the
 branches, in one RDKit call with the GIL released, in which the alarm of ``--time-limit`` (``wallclock``) cannot be handled
 (both rows ran to the 901 s of an outer ``timeout 900`` under ``--time-limit 850``). Rings joined by bonds are an assembly
-, the Blue Book), not a ring system, and are no longer sent there (``ring_cluster.is_one_ring_cluster``); the
-assembly is named by ``rules.branched_assembly``,:15715).
+(the Blue Book), not a ring system, and are no longer sent there (``ring_cluster.is_one_ring_cluster``); the
+assembly is named by ``rules.branched_assembly``.
 """
 import json
 import subprocess
@@ -109,9 +109,9 @@ def _assert_named_in_seconds_with_a_full_read_back(smiles, ring_assembly_name, p
 
 
 def test_row_1_is_named_in_seconds_with_a_full_read_back():
-    """C222H150: 37 rings. The chain of the tree is a septiphenyl (its longest path, ``****`` criterion 1), the
+    """C222H150: 37 rings. The chain of the tree is a septiphenyl (its longest path```` criterion 1), the
     four 4-(2,3,4,5-tetraphenylphenyl)phenyl arms and six phenyl groups are its substituents. Above six rings the PIN is a
-    phane name (``****``,:15705), which OPSIN 2.9.0 does not read: the name is of general nomenclature."""
+    phane name (````), which OPSIN 2.9.0 does not read: the name is of general nomenclature."""
     _assert_named_in_seconds_with_a_full_read_back(ROW1, ROW1_NAME, "-heptabenzenaheptaphane")
 
 

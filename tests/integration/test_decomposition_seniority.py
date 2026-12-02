@@ -93,7 +93,7 @@ class TestDecompositionCanaryStability:
     CANARY_COMPOUNDS = [
         # 'Retained names as preferred IUPAC names' (the Blue Book):
         # acetic acid is a retained PIN and can be substituted (example under
-        # 'General methodology',:31400: '[2,3-dichloro-4-(2-methylidenebutanoyl)phenoxy]
+        # 'General methodology',: '[2,3-dichloro-4-(2-methylidenebutanoyl)phenoxy]
         # acetic acid (PIN)'); 'ethanoic acid' is never the PIN.
         ("O=C(O)COc1ccccc1", "phenoxyacetic acid"),
     ]

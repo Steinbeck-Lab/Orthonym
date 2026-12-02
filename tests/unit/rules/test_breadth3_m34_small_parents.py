@@ -2,17 +2,17 @@
 
 1. More than twenty identical simple prefixes: the private multiplier tables of the
    substituent namer stopped at 'hexa' and fell back to the digits ('21fluoro'); the
-   term is composed by (the Blue Book-2813), 21 'henicosa' (:2820).
+   term is composed by (the Blue Book), 21 'henicosa'.
 2. A ring that is itself a substituent cites -CHO / -COOH as prefixes, not by their
-   ring-suffix words ('3-carbaldehydephenyl'): 'formyl',:30404; 'HCO-
-   formyl (preferred prefix)':30444).
+   ring-suffix words ('3-carbaldehydephenyl'): 'formyl' ('HCO-
+   formyl (preferred prefix)').
 3. -CO-NR2 terminating a chain under a senior acid is 'oxo' + the amino side:
-    (:30392) "The combination of the prefixes 'anilino' and 'oxo' is used for
+   "The combination of the prefixes 'anilino' and 'oxo' is used for
    describing -CO-NH-C6H5 at the end of an acyclic chain", 'anilino(oxo)acetic acid
-   (PIN)' (:30398). The N,N-disubstituted amide was cited twice ('(dimethylamino)
+   (PIN)'. The N,N-disubstituted amide was cited twice ('(dimethylamino)
    (dimethylcarbamoyl)acetic acid').
 4. -N(OH)2 is the prefix 'dihydroxyamino' (the amino group substituted by two hydroxy;
-   'hydroxyamino (preselected prefix)':38416); it was dropped.
+   'hydroxyamino (preselected prefix)'); it was dropped.
 
 Every name is read back by a FRESH OPSIN call that does not go through the engine
 (tests.support.rt_assert._independent_parse) and compared by full InChIKey.
@@ -62,7 +62,7 @@ def test_ring_substituent_decoration_is_a_prefix(smiles, expected):
     ("O=C(O)CCC(=O)N1CCCC1", "4-oxo-4-(pyrrolidin-1-yl)butanoic acid"),
     # the secondary sibling is unchanged
     ("CNC(=O)C(=O)O", "(methylamino)(oxo)acetic acid"),
-    ("c1ccccc1NC(=O)C(=O)O", "anilino(oxo)acetic acid"),                # BB:30398
+    ("c1ccccc1NC(=O)C(=O)O", "anilino(oxo)acetic acid"),                # the Blue Book
 ])
 def test_chain_end_amide_is_oxo_plus_amino(smiles, expected):
     _assert_named(smiles, expected)

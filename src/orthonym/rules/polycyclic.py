@@ -1,5 +1,5 @@
 """
-Von Baeyer polycyclic descriptor generation (IUPAC 2013,.
+Von Baeyer polycyclic descriptor generation (IUPAC 2013).
 
 Implements the von Baeyer algorithm (through) for generating
 correct polycyclic descriptors for any ring count (bicyclo through decacyclo).
@@ -15,11 +15,11 @@ Key algorithm:
 5. numbering: main ring (longer path first) -> main bridge -> secondary bridges
 6. Verification: sum(bridge_lengths) + 2 == total_ring_atoms
 
-Reference: IUPAC 2013 Blue Book, through.
+Reference: IUPAC 2013 Blue Book through.
 
 Name check: this module, polycyclic.py (singular), is the von Baeyer namer for
 bridged and caged ring systems (VonBaeyerAnalyzer, bicyclo through decacyclo).
-The fused polycyclic aromatic hydrocarbons (naphthalene, anthracene,...) are
+The fused polycyclic aromatic hydrocarbons (naphthalene, anthracene, ...) are
 named in polycyclics.py (plural). rules/polycyclic_von_baeyer.py wraps
 VonBaeyerAnalyzer from this file.
 """
@@ -38,7 +38,7 @@ from ..assembly.fragment_naming import _fragment_guard  # Lever N: budget replay
 from ..assembly.memo import cache_or_compute  # R2(a): structure-keyed main-ring memo
 from ..perception.molcache import atoms_of, bonds_of, cached_by_key
 from ..data.chain_names import multiplying_prefix
-from .locants import compound_aware_multibond_set  # (1)/(2), shared w/ bicyclo.py
+from .locants import compound_aware_multibond_set  # /(2), shared w/ bicyclo.py
 from . import main_ring_paths  # the bounded main-ring path search (its LEVEL_* knobs are read live)
 from . import main_ring_cycles  # the longest-cycle main-ring search of a system of many rings
 from .main_ring_paths import RingGraph, enumerate_paths, longest_bridge, uses_bound
@@ -108,25 +108,25 @@ def fusion_nomenclature_applies(mol, ring_atoms) -> bool:
     least two rings of five or more members, i.e. when a fusion (or bridged fusion)
     name exists and a von Baeyer name of the system is therefore NOT its PIN.
 
-     "Five-membered ring requirement" (the Blue Book,:23710): "Fusion
+    "Five-membered ring requirement" (the Blue Book): "Fusion
     nomenclature gives preferred IUPAC names only to compounds having at least two
     rings of at least five or more members. [...] When fusion names are not allowed,
     unsaturated von Baeyer ring system names are preferred IUPAC names."
-    (:19532) ranks (c) fused and (d) bridged fused ring systems above (e) nonfused
-    bridged (von Baeyer) systems, and:23883 "the bridged fused ring name is
+    ranks (c) fused and (d) bridged fused ring systems above (e) nonfused
+    bridged (von Baeyer) systems, and "the bridged fused ring name is
     preferred to the von Baeyer name". BB rows: 'decahydronaphthalene (PIN)' over
-    'bicyclo[4.4.0]decane' (:24233); 'hexadecahydro-1H-8,12-methanobenzo[13]annulene
-    (PIN)' over 'tricyclo[12.3.1.0^5,10]octadecane' (:23875-23879); 'hexahydro-1H-
-    4,7-methanoindene (PIN)' (:49311, the tricyclo[5.2.1.0^2,6] skeleton);
+    'bicyclo[4.4.0]decane'; 'hexadecahydro-1H-8,12-methanobenzo[13]annulene
+    (PIN)' over 'tricyclo[12.3.1.0^5,10]octadecane'; 'hexahydro-1H-
+    4,7-methanoindene (PIN)' (the tricyclo[5.2.1.0^2,6] skeleton);
     'tetrahydro-4,8-ethanopyrano[4,3-c]pyran-...-tetrone (PIN) {not 4,9-dioxatricyclo
-    [4.4.2.0^2,7]dodecane-...}' (:32535). Boundary rows where the von Baeyer name IS
+    [4.4.2.0^2,7]dodecane-...}'. Boundary rows where the von Baeyer name IS
     the PIN (this returns False for each): 'bicyclo[4.1.0]hepta-1,3,5-triene',
-    'bicyclo[4.2.0]octa-1,3,5,7-tetraene' (:23718,:23725; one ring of five or more),
-    'tetracyclo[3.2.0.0^2,7.0^4,6]heptane' (:10824: its two five-membered rings meet
+    'bicyclo[4.2.0]octa-1,3,5,7-tetraene' (one ring of five or more),
+    'tetracyclo[3.2.0.0^2,7.0^4,6]heptane' (: its two five-membered rings meet
     a four-membered ring each by one bond but share three atoms with each other, so
     they are bridged, not fused), 'cubane (PIN) pentacyclo[4.2.0.0^2,5.0^3,8.0^4,7]
-    octane' (:9889), 'tetracyclo[2.2.0.0^2,6.0^3,5]hexane (PIN)' (:9897),
-    '3,6,8-trioxatricyclo[3.2.1.0^2,4]octane (PIN)' (:48763).
+    octane', 'tetracyclo[2.2.0.0^2,6.0^3,5]hexane (PIN)',
+    '3,6,8-trioxatricyclo[3.2.1.0^2,4]octane (PIN)'.
 
     A cluster is grown along rings that share exactly one bond (ortho-fusion); every
     ring in it must meet every other ring in at most one atom or exactly one bond, as
@@ -134,7 +134,7 @@ def fusion_nomenclature_applies(mol, ring_atoms) -> bool:
     only leaves a label as it was; it never changes a name.
 
     A cluster that holds every ring atom while the system has more rings than the
-    cluster closes those rings by bonds only. (:14025): "An atom or group of
+    cluster closes those rings by bonds only.: "An atom or group of
     atoms is named as a bridge", so such a cluster gives no bridged fused name (a decalin
     with a cyclobutane closed across it, tricyclo[4.4.0.0^5,10]decane); the search goes on
     for a cluster that leaves a bridge atom or is the whole system."""
@@ -201,10 +201,10 @@ def fusion_nomenclature_applies(mol, ring_atoms) -> bool:
     return cached_by_key(mol, "vb_fusion_applies", ring_atoms, _fresh)
 
 
-#: "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES" (the Blue Book,:9881):
+#: "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES" (the Blue Book):
 #: "The retained names adamantane and cubane are used in general nomenclature and as
 #: preferred IUPAC names." Table 2.6: 'adamantane (PIN) tricyclo[3.3.1.1^3,7]decane'
-#: (:9885), 'cubane (PIN) pentacyclo[4.2.0.0^2,5.0^3,8.0^4,7]octane' (:9889). Keys: the
+#:, 'cubane (PIN) pentacyclo[4.2.0.0^2,5.0^3,8.0^4,7]octane'. Keys: the
 #: RDKit canonical SMILES of the all-carbon, all-single-bond skeleton.
 _RETAINED_VON_BAEYER_SKELETONS = {
     "C1C2CC3CC1CC(C2)C3": "adamantane",
@@ -277,26 +277,26 @@ def _record_if_numbering_uncertified(result) -> None:
 def von_baeyer_ring_count(mol, cage_atoms) -> Optional[int]:
     """The number of rings counts over ``cage_atoms``, or ``None``.
 
-     (``the Blue Book``) DEFINES the quantity: "A 'polycyclic
+    (the Blue Book) DEFINES the quantity: "A 'polycyclic
     system' contains a number of rings equal to the **minimum number of
     scissions required to convert the system into an acyclic skeleton**." Restated
-    at (``:9645``): "The number of rings is equal to the number of
+    at: "The number of rings is equal to the number of
     bond cuts necessary to transform the polycyclic system into an acyclic
     skeleton." That is the graph's circuit rank, ``E - V + C`` over the induced
     cage subgraph (``C`` = connected components), and it is exactly the number
     ``cyclo_ring_count_word`` spells -- the two are the count and its word, so
     they live together here.
 
-    Why this is NOT ``GetRingInfo.NumRings`` (a phase T3b)
+    Why this is NOT ``GetRingInfo().NumRings()`` (a phase T3b)
     -------------------------------------------------------------
     RDKit's ring info is the **symmetrized** SSSR, which deliberately keeps
     extra symmetry-equivalent smallest rings, so its cardinality OVER-COUNTS the
-     number on exactly the symmetric cages von Baeyer nomenclature is
+    number on exactly the symmetric cages von Baeyer nomenclature is
     for:
 
-    * adamantane -- Blue Book ``tricyclo[3.3.1.1^3,7]decane`` (PIN, ``:9840``),
+    * adamantane -- Blue Book ``tricyclo[3.3.1.1^3,7]decane`` (PIN),
       3 rings -- symmetrized ring count **4**;
-    * cubane -- ``pentacyclo[4.2.0.0^2,5.0^3,8.0^4,7]octane`` (PIN, ``:9889``),
+    * cubane -- ``pentacyclo[4.2.0.0^2,5.0^3,8.0^4,7]octane`` (PIN),
       5 rings -- symmetrized ring count **6**;
     * a 12-atom bridged cage whose reference name is ``heptacyclo[...]dodecane``,
       7 rings -- symmetrized ring count **11**.
@@ -307,7 +307,7 @@ def von_baeyer_ring_count(mol, cage_atoms) -> Optional[int]:
     Two other places in the tree already compute this quantity correctly but
     privately -- ``VonBaeyerAnalyzer._get_ring_count`` (as ``E - V + 1``, so it
     under-counts a DISCONNECTED atom set) and ``rules/bicyclo.py:163``, whose
-    comment had already diagnosed the hazard in prose ("cycle_rank... is always
+    comment had already diagnosed the hazard in prose ("cycle_rank ... is always
     reliable regardless of SSSR issues"). Neither was the bug, so neither is
     rerouted here: ``_get_ring_count`` has 7 PIN-path call sites and swapping its
     disconnected-set behaviour is a separate, separately-gated change. New
@@ -348,13 +348,13 @@ def von_baeyer_ring_count(mol, cage_atoms) -> Optional[int]:
 def cyclo_ring_count_word(ring_count: int) -> Optional[str]:
     """The von Baeyer ring-count term for ``ring_count`` rings, or ``None``.
 
-     (``the Blue Book``): "The number of rings is indicated by the
+    (the Blue Book): "The number of rings is indicated by the
     nondetachable prefix 'bicyclo' (not dicyclo), 'tricyclo', 'tetracyclo',
-    etc." -- restated at (``:9645``). Both sentences end in "etc.":
+    etc." -- restated at. Both sentences end in "etc.":
     the series is OPEN-ENDED and the Blue Book prints **no table** of these
     words (the highest one attested anywhere in the text is ``hexacyclo``,
-    ``:9731``). The term is therefore COMPUTED -- simple multiplying prefix
-    (Table 1.4, + ``cyclo`` -- with the single irregularity that 2 is
+    ). The term is therefore COMPUTED -- simple multiplying prefix
+    (Table 1.4) + ``cyclo`` -- with the single irregularity that 2 is
     ``bi``, not ``di``. No vowel elision applies: ``cyclo`` starts with a
     consonant.
 
@@ -372,7 +372,7 @@ def cyclo_ring_count_word(ring_count: int) -> Optional[str]:
     ``vonbaeyer_universal``, which is a different caller.
     """
     if ring_count == 2:
-        return "bicyclo"  #: 'bicyclo', explicitly NOT 'dicyclo'
+        return "bicyclo"  # 'bicyclo', explicitly NOT 'dicyclo'
     word = CYCLO_PREFIXES.get(ring_count)
     if word is not None:
         return word
@@ -416,7 +416,7 @@ def _superscript_shape_and_rank(descriptor_string):
     (superscripts dropped): two descriptors of one shape differ only in their
     superscripts. ``rank`` orders the superscripts by
     (the Blue Book, as a set in ascending order) and then
-    (:9699, in order of citation); lower is preferred. ``(None, )`` when the
+    (in order of citation); lower is preferred. ``(None, ())`` when the
     string has no bracket."""
     m = re.fullmatch(r"([^\[]*)\[([^\]]*)\](.*)", descriptor_string or "")
     if not m:
@@ -482,7 +482,7 @@ def find_longest_path(mol, start: int, end: int, allowed_atoms: Set[int]) -> Lis
 
     Uses DFS with backtracking. For polycyclic ring systems (<50 atoms),
     exhaustive search is feasible and fast. The search is bounded by
-    ``_MAX_DFS_EXPANSIONS``  so a pathological dense cage cannot hang;
+    ``_MAX_DFS_EXPANSIONS`` so a pathological dense cage cannot hang;
     on abort the best path found so far is returned.
 
     Args:
@@ -529,7 +529,7 @@ def find_longest_path(mol, start: int, end: int, allowed_atoms: Set[int]) -> Lis
 
 def _find_all_simple_paths(mol, start: int, end: int, allowed_atoms: Set[int],
                            adj: Optional[Dict[int, List[int]]] = None) -> List[List[int]]:
-    """Memoising front of:func:`_find_all_simple_paths_impl` (a performance pass, a lever).
+    """Memoising front of :func:`_find_all_simple_paths_impl` (a performance pass, a lever).
 
     Within one naming scope the same ``(mol object, start, end, allowed)`` enumeration is
     computed once; 90 % of the 24,450 enumerations on 300 a holdout split molecules were repeats.
@@ -537,7 +537,7 @@ def _find_all_simple_paths(mol, start: int, end: int, allowed_atoms: Set[int],
     units again, so the budget trajectory (and any ``PerfBudgetExceeded`` abstention) is
     unchanged. Callers receive fresh list copies (they filter and slice the result).
 
-    ``cached_by_key`` returns ``_fresh`` unchanged outside a scope or for an ``RWMol``,
+    ``cached_by_key`` returns ``_fresh()`` unchanged outside a scope or for an ``RWMol``,
     so behaviour without a scope is identical; a ``PerfBudgetExceeded`` raised inside the
     DFS propagates before anything is stored. Mirrors the ``_find_main_ring`` memo front,
     reusing the module-level ``cached_by_key`` / ``_fragment_guard`` / ``spend_perf_work``.
@@ -564,13 +564,13 @@ def _find_all_simple_paths_impl(mol, start: int, end: int, allowed_atoms: Set[in
     Find all simple paths from start to end through allowed atoms.
 
     Returns list of paths, each a list of atom indices. The enumeration is
-    bounded by ``_MAX_DFS_EXPANSIONS``  — on a pathological dense graph
+    bounded by ``_MAX_DFS_EXPANSIONS`` — on a pathological dense graph
     it returns the paths found before the cap rather than hanging.
 
     ``adj`` (a lever): an optional precomputed ``Dict[int, List[int]]`` of
-    neighbour indices in ``GetNeighbors`` order, keyed by every atom this
+    neighbour indices in ``GetNeighbors()`` order, keyed by every atom this
     DFS may visit. When given, the DFS walks it instead of re-calling
-    ``GetNeighbors`` live on every step -- order-identical, just cheaper.
+    ``GetNeighbors()`` live on every step -- order-identical, just cheaper.
 
     The DFS runs on an explicit stack (the ways on of a frame with a choice are kept, a frame with
     one way on continues in place), over the atoms not yet on the path as one bitmask. One
@@ -658,14 +658,14 @@ _interior_masks = interior_masks   # the bitmask view of the path interiors (kep
 
 
 class _MainRingBest:
-    """The incumbent of the main-ring search  and the candidates tied with it.
+    """The incumbent of the main-ring search and the candidates tied with it.
 
     ``score`` is ``(structural, tie_key)``, compared with ``>`` (higher wins). Faithful to the
-     -> -> cascade:
-      structural = (ring_size, #: main ring includes max skeletal atoms
-                    main_bridge_len, #: main bridge as large as possible
-                    balance) #: main ring divided as symmetrically as possible
-      tie_key = the deterministic canon-rank tie-break (lowest ranks win)
+    -> -> cascade:
+      structural = (ring_size, # main ring includes max skeletal atoms
+                    main_bridge_len, # main bridge as large as possible
+                    balance) # main ring divided as symmetrically as possible
+      tie_key    = the deterministic canon-rank tie-break (lowest ranks win)
     ``tied`` holds every decomposition tied at the top of the STRUCTURAL part. These all yield the
     same von Baeyer descriptor, so does not distinguish them -- the choice between them is
     exactly the "choice for numbering" that and govern. Retained so
@@ -709,7 +709,7 @@ def _best_disjoint_path_pair(all_paths, spend, rank_key):
 
 def _consider_multiatom_bridges(all_paths, spend, best, bh1, bh2, room, bridge_len=None):
     """Case 3 of the main-ring search: offer to ``best`` every pair of bh1->bh2 paths that
-    forms a main ring with a 2+-atom main bridge /.
+    forms a main ring with a 2+-atom main bridge (/).
 
     ``bridge_len`` (default None: scan ``all_paths``) is a callable from the atom bitmask the two
     paths use to the interior size of the longest third path disjoint from both (-1 if none). It
@@ -813,7 +813,7 @@ def _consider_multiatom_bridges(all_paths, spend, best, bh1, bh2, room, bridge_l
 class _MainRingPairs:
     """The body of the bridgehead-pair loop of the main-ring search (``_find_main_ring_impl``).
 
-    For one pair (bh1, bh2) of bridgeheads,:meth:`offer` offers to the incumbent ``best`` the
+    For one pair (bh1, bh2) of bridgeheads, :meth:`offer` offers to the incumbent ``best`` the
     candidate main rings of Cases 1-3 below, over the pair of interior-disjoint bh1->bh2 paths of
     the ring system:
 
@@ -825,14 +825,14 @@ class _MainRingPairs:
 
     Case 2: a 1-atom main bridge via a common neighbour, which is left out of the paths.
 
-    Case 3 /: a 2+-atom main bridge. Cases 1 and 2 only ever offer a 0- or
+    Case 3 (/): a 2+-atom main bridge. Cases 1 and 2 only ever offer a 0- or
     1-atom main bridge, so a bridgehead pair joined to the rest of the cage by a longer third path
     never had its true, larger main bridge scored -- the ``main_bridge_len`` slot of the score
     tuple could hold only 0 or 1, and Blue Book PINs such as tricyclo[9.3.3.1^1,11]
     (the Blue Book) came out with a non-preferred main bicycle. The three primary segments
     of the main bicycle are three mutually interior-disjoint bh1->bh2 paths: the two longest form
-    the main ring, largest ring), and the longest of the remaining disjoint paths is the
-    main bridge, largest bridge). The (ring_size, main_bridge_len, balance) score then
+    the main ring (largest ring), and the longest of the remaining disjoint paths is the
+    main bridge (largest bridge). The (ring_size, main_bridge_len, balance) score then
     ranks this faithfully against Cases 1/2, and among equal main bridges prefers the more
     symmetric main-ring division. Cases 1/2 are kept: this is a strict ADD, skipped
     whenever the largest available main bridge is only 0 or 1 atom.
@@ -846,8 +846,8 @@ class _MainRingPairs:
     The paths of the pair are not all listed. ``best`` ends up holding only the candidates of the
     largest ring size offered (``_MainRingBest.consider`` drops a candidate below the incumbent's
     ring size, and clears the tied ones when a larger ring comes), so a candidate of a ring below
-    the incumbent's cannot change ``score``, ``ring``, ``bh_pair`` or ``tied``.:meth:`offer`
-    therefore asks:func:`main_ring_paths.enumerate_paths` for the paths that can take part in a
+    the incumbent's cannot change ``score``, ``ring``, ``bh_pair`` or ``tied``. :meth:`offer`
+    therefore asks :func:`main_ring_paths.enumerate_paths` for the paths that can take part in a
     pair of the incumbent's ring size or more. Every candidate of that ring size or more is among
     them, and the listing keeps the order of the full enumeration, so those candidates reach
     ``consider`` as before, in the same order; a candidate of a smaller ring that the list happens
@@ -933,7 +933,7 @@ class _MainRingPairs:
         return length
 
     def _offer_cases(self, best, bh1, bh2, common_neighbors, has_direct_bond, full, without, bridge_len):
-        """Cases 1-3 over ``full`` (the bh1->bh2 paths) and ``without(b)`` (those that avoid the
+        """Cases 1-3 over ``full()`` (the bh1->bh2 paths) and ``without(b)`` (those that avoid the
         atom b)."""
         spend, rank_key = self.spend, self.rank_key
 
@@ -960,7 +960,7 @@ class _MainRingPairs:
 
 class VonBaeyerAnalyzer:
     """
-    Implements IUPAC von Baeyer nomenclature, through).
+    Implements IUPAC von Baeyer nomenclature (through).
 
     Pipeline:
     1. Ring count: cycle_rank = edges - vertices + 1
@@ -1074,13 +1074,13 @@ class VonBaeyerAnalyzer:
         invariant holds (sum + 2 == ring atoms), and every ring atom received a
         locant. Malformed descriptors are OPSIN-unparseable.
 
-        **** "Naming polycyclic alicyclic hydrocarbons"
-        (``the Blue Book Blue Book``), rule **** (``:9651``):
+        "Naming polycyclic alicyclic hydrocarbons"
+        (the Blue Book), rule:
         *"The name is terminated by the name of the alkane representing the
         total number of ring atoms; this number corresponds to the sum of the
         arabic numbers in the numerical descriptor enclosed by brackets plus two
         (for the two main bridgehead atoms)."* This code cited for
-        it until; that rule (``:9645``) is a different clause -- it
+        it until; that rule is a different clause -- it
         fixes the ring-count WORD ('tricyclo', 'tetracyclo') -- and is enforced
         separately inside ``audit_von_baeyer_descriptor``.
 
@@ -1102,7 +1102,7 @@ class VonBaeyerAnalyzer:
         """True iff the descriptor STRING rebuilds exactly this cage under this
         numbering -- the proof ``_descriptor_is_valid`` is not.
 
-        ``audit_von_baeyer_descriptor``  reconstructs the skeleton
+        ``audit_von_baeyer_descriptor`` reconstructs the skeleton
         the emitted string denotes from / / and
         requires SET EQUALITY with the molecule's own cage bonds in locant
         space. It proves LEGALITY (this name denotes this molecule under this
@@ -1110,9 +1110,9 @@ class VonBaeyerAnalyzer:
 
         Composed with the arithmetic check rather than replacing it: the
         arithmetic clause is the cheap pre-filter and names the specific
-         violation in the log. Composing adds no false rejection --
+        violation in the log. Composing adds no false rejection --
         measured 0 cages with ``audit=True, arith=False`` over 8,201 enumerated
-        cages and over 1,547 accepted corpus cages .
+        cages and over 1,547 accepted corpus cages.
 
         Deliberately Java-free: both downstream OPSIN gates are documented
         FAIL-OPEN when no jar is present, so with Java absent this is the only
@@ -1137,7 +1137,7 @@ class VonBaeyerAnalyzer:
     def _is_unsubstituted_ring_system(mol, ring_atoms: Set[int]) -> bool:
         """True iff no ring atom carries an exocyclic heavy-atom substituent.
 
-        Only such 'pure cages' (prismane, cubane, nortricyclene,...) are
+        Only such 'pure cages' (prismane, cubane, nortricyclene, ...) are
         renumbered for determinism: their name is just the descriptor + parent,
         so re-numbering the core can only permute the secondary-bridge
         superscript locants -- which OPSIN round-trips either way -- and can
@@ -1169,7 +1169,7 @@ class VonBaeyerAnalyzer:
         atom bonds into the other component), so it never takes the pure-cage
         renumber branch; if it somehow did, the criterion is a safe no-op there.
 
-        Determinism : for an UNSUBSTITUTED cage the cascade is run on a
+        Determinism: for an UNSUBSTITUTED cage the cascade is run on a
         copy renumbered into a total RDKit canonical-rank order (identical for
         every SMILES spelling), making the descriptor spelling-independent; the
         numbering is then mapped back to the caller's atom indices. If the
@@ -1183,7 +1183,7 @@ class VonBaeyerAnalyzer:
         the un-renumbered path, so the sentence was true only vacuously, and it
         read as a validation that did not exist: the fallback result was
         returned with no check at all, which is how descriptors whose brackets
-        do not account for every skeletal atom reached the namer .
+        do not account for every skeletal atom reached the namer.
 
         What IS guaranteed: every return path is adjudicated by
         ``_legality_verified`` and the verdict published as
@@ -1196,7 +1196,7 @@ class VonBaeyerAnalyzer:
         the substituent group when the cage is NAMED AS a substituent of the rest of ``mol``: a
         non-ring neighbour outside it is the parent the free valence is bonded to, not a detachable
         prefix. The ring atoms that bear one take the lowest locants together with the other
-        suffixes (c) "principal characteristic groups and free valences (suffixes)",
+        suffixes ("principal characteristic groups and free valences (suffixes)",
         the Blue Book), and the connection is no prefix at (f) and (g).
 
         Args:
@@ -1210,11 +1210,11 @@ class VonBaeyerAnalyzer:
         # M2.5: charge one ANALYSIS-CALL unit. The substituent recursion of a
         # symmetric cob(III)yrinate re-invokes von-Baeyer analyze THOUSANDS of
         # times (measured 553 in 16 s vs the nameable chlorophyll's 19); the
-        # call budget (armed at the outermost name, shared with the fused
+        # call budget (armed at the outermost name(), shared with the fused
         # matcher) exhausts on that explosion and abstains the whole molecule.
         spend_analysis_call()
         result = self._analyze_once(mol, ring_atoms, spiro_atom, substituent_atoms)
-        # / main-bridge PREFERENCE (Case 3 in _find_main_ring
+        # /main-bridge PREFERENCE (Case 3 in _find_main_ring
         # + the largest-main-bridge selection in _find_main_bridge) is applied
         # first. It is preference-only: on a cage whose secondary bridges cannot
         # be numbered consistently under the preferred main bicycle the result
@@ -1241,9 +1241,9 @@ class VonBaeyerAnalyzer:
     def _analyze_once(self, mol, ring_atoms: Set[int], spiro_atom: Optional[int] = None,
                       substituent_atoms: Optional[Set[int]] = None) -> "PolycyclicDescriptor":
         """One pass of the von Baeyer cascade (both the pure-cage and the
-        substituted/heteroatom branches). Factored out of:meth:`analyze` so the
-         main-bridge preference can be retried-then-degraded without
-        re-charging the analysis-call budget. See:meth:`analyze`."""
+        substituted/heteroatom branches). Factored out of :meth:`analyze` so the
+        main-bridge preference can be retried-then-degraded without
+        re-charging the analysis-call budget. See :meth:`analyze`."""
         if self._is_unsubstituted_ring_system(mol, ring_atoms):
             order = self._canonical_atom_order(mol)
             if order is not None:
@@ -1255,7 +1255,7 @@ class VonBaeyerAnalyzer:
                     # Pure cage: no substituents to misplace, so we may also
                     # search the main-bridgehead/direction choices for the PIN
                     # (lowest secondary-bridge superscript locant set,
-                    # /.5).
+                    #).
                     canon_result = self._analyze_impl(
                         canon_mol, canon_ring, optimize_orientation=True
                     )
@@ -1270,8 +1270,8 @@ class VonBaeyerAnalyzer:
                     return canon_result
 
         # Substituted / heteroatom cages: the numbering freedom that
-        # leaves open is still governed -- (:9777) and
-        # (:3219). Rank the legal alternatives on locants instead of leaving the
+        # leaves open is still governed -- and
+        #. Rank the legal alternatives on locants instead of leaving the
         # arbitrary canonical-rank backstop to decide.
         #
         # The search runs on a copy of the molecule with its atoms in the order of its canonical
@@ -1341,7 +1341,7 @@ class VonBaeyerAnalyzer:
         When ``optimize_orientation`` is set (pure-cage path only) the main
         bridgehead chosen as locant 1 and the traversal direction are selected
         to give the lowest secondary-bridge superscript locant set
-        /.5). This is RT-safe only without substituents, hence the
+        . This is RT-safe only without substituents, hence the
         caller gate; it is what turns nortricyclene 0^3,5 into the PIN 0^2,6.
         """
         ring_count = self._get_ring_count(mol, ring_atoms)
@@ -1361,7 +1361,7 @@ class VonBaeyerAnalyzer:
             # the ORIGINAL bh_pair[0]. Re-derive the main bridge for the chosen bh_pair
             # so atoms[0] is adjacent to the live locant-1 bridgehead, matching
             # reconstruct_von_baeyer_skeleton's convention (main bridge "beginning with
-            # the atom next to the first bridgehead",:9589). Same atom set
+            # the atom next to the first bridgehead"). Same atom set
             # (a swap only reverses the traversal), just correctly oriented -- this is
             # exactly what the forced= path already does per candidate. Without it the
             # engine emits the byte-correct descriptor string but a numbering whose
@@ -1389,8 +1389,8 @@ class VonBaeyerAnalyzer:
         # Split main ring into two branches (paths between bridgeheads)
         # main_ring is ordered: bh1 -> longer path -> bh2 -> shorter path -> back to bh1
         # So branch1 = main_ring[0:bh2_pos+1] and branch2 = main_ring[bh2_pos:]
-        branch1 = main_ring[:bh2_pos + 1]  # bh1... bh2 (longer)
-        branch2 = main_ring[bh2_pos:]      # bh2... back toward bh1 (shorter, includes bh2 but ring wraps)
+        branch1 = main_ring[:bh2_pos + 1]  # bh1 ... bh2 (longer)
+        branch2 = main_ring[bh2_pos:]      # bh2 ... back toward bh1 (shorter, includes bh2 but ring wraps)
 
         # Branch lengths (atoms between bridgeheads, exclusive of bridgeheads)
         branch1_len = len(branch1) - 2  # exclude both bridgeheads
@@ -1508,7 +1508,7 @@ class VonBaeyerAnalyzer:
 
         total_atoms = len(ring_atoms)
 
-        # (:9651, under "Naming polycyclic alicyclic
+        # (under "Naming polycyclic alicyclic
         # hydrocarbons"): the alkane stem equals the bracket sum + 2. A
         # violation means the descriptor drops a skeletal atom the stem still
         # counts -- `tetracyclo[5.1.1.2^3,6]dodecane` brackets 11 atoms and says
@@ -1600,7 +1600,7 @@ class VonBaeyerAnalyzer:
         bridgeheads: Set[int],
         return_candidates: bool = False,
     ) -> Tuple[List[int], Tuple[int, int]]:
-        """Memoising front of:meth:`_find_main_ring_impl` (Lever N, 2026-09-12).
+        """Memoising front of :meth:`_find_main_ring_impl` (Lever N, 2026-09-12).
 
         The main-ring search is called twice per ring system (``_analyze_impl`` and
         ``_choose_lowest_locant_numbering``) and is the costliest step for bridged cages
@@ -1733,7 +1733,7 @@ class VonBaeyerAnalyzer:
             adj[idx] = set(n.GetIdx() for n in atom.GetNeighbors() if n.GetIdx() in ring_atoms)
 
         adj_list = {idx: [n.GetIdx() for n in mol.GetAtomWithIdx(idx).GetNeighbors()]
-                    for idx in ring_atoms}          # R2(c): GetNeighbors order, built once
+                    for idx in ring_atoms}          # R2(c): GetNeighbors() order, built once
 
         # Spelling-invariant tie-break key: RDKit canonical atom ranks are
         # identical for every SMILES spelling of the same molecule. breakTies=
@@ -1905,12 +1905,12 @@ class VonBaeyerAnalyzer:
         and the traversal direction, then keeps the orientation whose secondary
         bridges get the lowest superscript locants as an ascending set
         , then the lowest citation sequence, then
-        the /.3 double-(and triple-)bond locant criteria
+        the double-(and triple-)bond locant criteria
         (``_unsaturation_locant_key``, SP2), with a deterministic atom-index
         backstop. Both main bridgeheads stay the main bridgeheads, so the main
         bridge is unchanged and the cage is unchanged -- only the numbering
         moves. The tiers fix the descriptor's OWN numbering first;
-         then breaks any REMAINING choice using the unsaturation
+        then breaks any REMAINING choice using the unsaturation
         locants -- exactly the residual-freedom case its own text names ("if
         there is a choice of names and numbering").
         """
@@ -1921,7 +1921,7 @@ class VonBaeyerAnalyzer:
         n = len(main_ring)
         BIG = 10 ** 6
 
-        # (:16635) / (:16675): ring double/triple bonds,
+        # /: ring double/triple bonds,
         # derived once from mol/ring_atoms (candidate-independent -- only the
         # NUMBERING varies per candidate below).
         ring_double_bonds = []
@@ -1944,7 +1944,7 @@ class VonBaeyerAnalyzer:
             forward_len = p_idx - 1
             backward_len = n - p_idx - 1
             reflected = [rot[0]] + rot[1:][::-1]
-            # Keep the longer branch first ; admit both directions on a tie.
+            # Keep the longer branch first; admit both directions on a tie.
             options = []
             if forward_len > backward_len:
                 options = [rot]
@@ -1995,7 +1995,7 @@ class VonBaeyerAnalyzer:
             flat_set = tuple(sorted(x for pr in pairs for x in pr))       #
             citation = tuple(x for pr in pairs for x in pr)               #
             unsat_key = self._unsaturation_locant_key(
-                numbering, ring_double_bonds, ring_triple_bonds)          # /.3
+                numbering, ring_double_bonds, ring_triple_bonds)          #
             idx_backstop = tuple(cand_ring)
             key = (flat_set, citation, unsat_key, idx_backstop)
             if best_key is None or key < best_key:
@@ -2006,31 +2006,31 @@ class VonBaeyerAnalyzer:
 
     @staticmethod
     def _unsaturation_locant_key(numbering, ring_double_bonds, ring_triple_bonds):
-        """ (:16633) / (:16675) numbering criteria for
+        """() / numbering criteria for
         double-(and triple-)bond locants, as a sort key (lower wins).
 
-         "If there is a choice of names and numbering...":
-          (1) (:16635) a minimum number of COMPOUND locants -- a double bond
+        "If there is a choice of names and numbering ...":
+          (1) a minimum number of COMPOUND locants -- a double bond
               needs a compound locant when its endpoints' locants do not
               differ by exactly one;
-          (2) (:16657) comparing double-bond locants with any parenthetical
+          (2) comparing double-bond locants with any parenthetical
               (compound) partner IGNORED;
-          (3) (:16674) "if there is still a choice, low locants are selected
+          (3) "if there is still a choice, low locants are selected
               considering ALL locants (including those in parentheses) as a
               set" -- verbatim example ``tetracyclo[7.7.1.1^3,7.1^11,15]
-              nonadeca-3,11(18)-diene [not...-3(19),11-diene; the locant
+              nonadeca-3,11(18)-diene [not ...-3(19),11-diene; the locant
               set '3,11,18' is lower than '3,11,19']``.
-         (:16675, both double AND triple bonds present):
-          (1) (:16679) lower locants to the combined multiple-bond set;
-          (2) (:16683) lower locants to the double bonds (ignoring the
+        (both double AND triple bonds present):
+          (1) lower locants to the combined multiple-bond set;
+          (2) lower locants to the double bonds (ignoring the
               triple-bond locants);
-          (3) (:16689) compound locants kept to a minimum.
+          (3) compound locants kept to a minimum.
 
         Criteria (1)/(2) here are compound-AWARE (``compound_aware_
         multibond_set``, shared with ``bicyclo.py``'s own
-        branch), NOT the naive cited-locant compare (2) uses --
+        branch), NOT the naive cited-locant compare uses --
         BB's own worked example for this criterion (bicyclo[8.3.1]tetradeca-
-        4,6,10-trien-2-yne, PIN,:16693) is a counter-example to naive
+        4,6,10-trien-2-yne, PIN) is a counter-example to naive
         cited-locant comparison: the rejected numbering has a numerically
         LOWER naive cited set despite needing a compound locant. See that
         helper's docstring (locants.py) for the full derivation.
@@ -2038,10 +2038,10 @@ class VonBaeyerAnalyzer:
         def cited(bonds):
             # The single "cited" (non-parenthetical) locant per bond -- the
             # lower of its two endpoints, matching the compound-locant
-            # convention "the higher locant is cited in parentheses" (:16637).
+            # convention "the higher locant is cited in parentheses".
             # Used ONLY by the no-triple branch below --
-            # (2) explicitly says "any number in parentheses is
-            # ignored" (:16657), a genuinely naive compare (verified against
+            # explicitly says "any number in parentheses is
+            # ignored", a genuinely naive compare (verified against
             # the hexadeca-triene worked example there), unlike (1)/(2) of
             # just above.
             return tuple(sorted(
@@ -2059,13 +2059,13 @@ class VonBaeyerAnalyzer:
         if ring_triple_bonds:
             return (
                 compound_aware_multibond_set(
-                    numbering, ring_double_bonds + ring_triple_bonds),  # (1)
+                    numbering, ring_double_bonds + ring_triple_bonds),  #
                 compound_aware_multibond_set(
-                    numbering, ring_double_bonds),                     # (2)
-                compound_count(),                                       # (3)
+                    numbering, ring_double_bonds),                     #
+                compound_count(),                                       #
             )
 
-        # (3): non-compound bonds contribute only their single
+        # non-compound bonds contribute only their single
         # (lower) locant; compound bonds contribute BOTH endpoints.
         full = []
         for a, b in ring_double_bonds:
@@ -2076,9 +2076,9 @@ class VonBaeyerAnalyzer:
             if hi - lo != 1:
                 full.append(hi)
         return (
-            compound_count(),           # (1)
-            cited(ring_double_bonds),   # (2)
-            tuple(sorted(full)),        # (3)
+            compound_count(),           #
+            cited(ring_double_bonds),   #
+            tuple(sorted(full)),        #
         )
 
     #: Cap on the number of alternative numberings ranked by
@@ -2100,7 +2100,7 @@ class VonBaeyerAnalyzer:
     #: descriptor (``_numberings_by_automorphism``); a skeleton with more is not completed.
     _MAX_SKELETON_AUTOMORPHISMS = 5000
 
-    #: (:9765) heteroatom citation order, used by as the
+    #: heteroatom citation order, used by as the
     #: "decreasing seniority order of heteroatoms" tie-break.
     _HETERO_SENIORITY = {
         sym: rank for rank, sym in enumerate(
@@ -2110,8 +2110,8 @@ class VonBaeyerAnalyzer:
     }
 
     def _principal_group_ring_atoms(self, mol, ring_atoms) -> Set[int]:
-        """Cage atoms that bear the principal characteristic group (c)).
-        See:meth:`_principal_group_info`, which also gives the multiplicity and the
+        """Cage atoms that bear the principal characteristic group.
+        See :meth:`_principal_group_info`, which also gives the multiplicity and the
         atoms of the groups."""
         return set(self._principal_group_info(mol, ring_atoms)[0])
 
@@ -2119,14 +2119,14 @@ class VonBaeyerAnalyzer:
         """``(cage atom of each principal-group instance, {(cage atom, first atom of the group)})``.
 
         The first holds one entry per instance of the principal characteristic group
-        (c)), so two groups on one cage atom count twice. The second names the branch
+        , so two groups on one cage atom count twice. The second names the branch
         atoms that are the suffix itself (the hydroxy O of an ``-ol``, the carboxy C of a
         carboxylic acid), which is what tells a suffix from a detachable prefix on a cage atom:
         a halogen beside an ``-ol`` on one carbon is a prefix, and so is an atom that only
         happens to lie in the SMARTS match of the group (the carbon beside a ketone).
 
         Sourced from the existing seniority primitives -- ``detect_functional_groups``
-        -> ``get_principal_group`` seniority) -> ``_pg_attachment_atoms``
+        -> ``get_principal_group`` (seniority) -> ``_pg_attachment_atoms``
         (the per-FG locant-bearing SMARTS index) -- rather than from a local
         heteroatom guess, which cannot tell an ``-ol`` suffix from an ``amino``
         prefix.
@@ -2137,7 +2137,7 @@ class VonBaeyerAnalyzer:
         atom is therefore often OFF the cage. Handled explicitly: an attachment
         atom outside the ring contributes the ring atom(s) it is bonded to, so a
         table gap degrades to "locate via the bond" instead of silently dropping
-        the principal group from the (c) term.
+        the principal group from the term.
         """
         try:
             from ..perception.functional_groups import detect_functional_groups
@@ -2186,29 +2186,29 @@ class VonBaeyerAnalyzer:
         chooses between numberings that left open.
 
         Order (each verified against the Blue Book, heading + sentence):
-          0. (:10272; PIN example:10289 "the spiro atom... is given
-             preference for low locant";:10186 "low locants are given to the
+          0. (PIN example "the spiro atom ... is given
+             preference for low locant"; "low locants are given to the
              spiro atom, THEN to the heteroatoms"): when this cage is a component
              of a spiro ring system, the spiro-junction atom takes the lowest
              locant, ABOVE the heteroatom criteria. This criterion is present
              ONLY when ``spiro_atom`` is passed (the tricyclo+ spiro-component
              path threads it); for every whole-molecule cage caller
              ``spiro_atom`` is None and the key has no spiro entry.
-          1. (:9777) "Low locants are assigned to the heteroatoms
+          1. "Low locants are assigned to the heteroatoms
              considered together as a set compared in increasing numerical
              order." Skeletal heteroatoms are part of the parent hydride and so
-             precede suffixes -- preamble (1) (:3226).
-          2. (:9789) heteroatoms in decreasing seniority order.
-          2a. (:42417) ionic centers in the same parent structure: "Where there is a choice, lowest locants
+             precede suffixes -- preamble (1).
+          2. heteroatoms in decreasing seniority order.
+          2a. ionic centers in the same parent structure: "Where there is a choice, lowest locants
              are given to the ionic centers in the following order, listed in
              decreasing order of seniority: 'uide' ('uida'), 'ide' ('ida'), 'ylium'
              ('ylia'), and 'ium' ('onia')" -- the anionic centres of the ring atoms as
              a set, then the cationic ones. Ionic centres are suffixes (3.) and the
              ion suffixes are senior to every other suffix.
-          3. (c) (:3256) "principal characteristic groups and free
+          3. "principal characteristic groups and free
              valences (suffixes)".
-          4. (e) (:3286) saturation/unsaturation.
-          5. (f) (:3296) detachable alphabetized prefixes.
+          4. saturation/unsaturation.
+          5. detachable alphabetized prefixes.
 
         This is the tricyclo+ mirror of the spiro-priority already enforced on
         the spiro BICYCLIC branch (``spiro._name_vonbaeyer_spiro_component._key``,
@@ -2219,7 +2219,7 @@ class VonBaeyerAnalyzer:
 
         hetero, hetero_rank, pg, unsat, prefixes = [], [], [], [], []
         anionic, cationic = [], []
-        # (c): the PRINCIPAL characteristic group only, one locant per instance
+        # the PRINCIPAL characteristic group only, one locant per instance
         # (1,1-diol is lower than 1,2-diol). Every other substituent is a detachable
         # prefix and is ranked at (f) -- the two must not be pooled, or an -amino
         # prefix ties with an -ol suffix and the arbitrary backstop decides between them.
@@ -2237,7 +2237,7 @@ class VonBaeyerAnalyzer:
             if sym != "C":
                 hetero.append(loc)
                 hetero_rank.append((loc, self._HETERO_SENIORITY.get(sym, 99)))
-            # (f): "all considered together in a series of increasing numerical
+            # "all considered together in a series of increasing numerical
             # order" -- one locant per prefix, so 7,7-dichloro counts 7 twice, and a prefix
             # on an atom that also bears the suffix counts (a branch is a suffix only when it
             # is an atom of the principal group).
@@ -2269,7 +2269,7 @@ class VonBaeyerAnalyzer:
         if spiro_atom is None:
             # Byte-identical to the pre-spiro key for every whole-molecule caller.
             return rest
-        #: spiro-junction locant is the MOST senior criterion. A spiro
+        # spiro-junction locant is the MOST senior criterion. A spiro
         # atom missing from this numbering sorts last (never chosen over one that
         # places it).
         spiro_loc = numbering.get(spiro_atom, 10 ** 6)
@@ -2279,12 +2279,12 @@ class VonBaeyerAnalyzer:
                                         incumbent, spiro_atom=None, substituent_atoms=None):
         """Pick the lowest-locant numbering among the legal alternatives.
 
-         fixes the descriptor but frequently leaves several numberings
+        fixes the descriptor but frequently leaves several numberings
         open (which main bridgehead is locant 1, the traversal direction, and --
         on a symmetric cage -- which of several equivalent decompositions is
-        used). (:9777) *"When there is a choice for numbering, the
+        used). *"When there is a choice for numbering, the
         following criteria are applied in order until a decision can be made"*
-        and (:3219) then govern that choice; before this pass it was made
+        and then govern that choice; before this pass it was made
         by an arbitrary canonical-rank backstop.
 
         Candidates keep the incumbent's ring analysis: the same ring-count word
@@ -2293,12 +2293,12 @@ class VonBaeyerAnalyzer:
         superscripts decide first -- (the Blue Book) "The
         superscript locants for the secondary bridges must be as low as possible
         when considered as a set in ascending numerical order", then
-        (:9699) "... as low as possible when considered in the sequence of their
+        "... as low as possible when considered in the sequence of their
         order of citation in the name" -- because the von Baeyer numbering is the
         fixed numbering of the ring system, which heteroatoms, suffixes and
-        prefixes follow:9765 "Numbering is determined first by the
-        fixed numbering of the hydrocarbon system";:16623). Only then
-        the / criteria of:meth:`_locant_criteria_key`. A
+        prefixes follow ("Numbering is determined first by the
+        fixed numbering of the hydrocarbon system"). Only then
+        the / criteria of :meth:`_locant_criteria_key`. A
         candidate whose descriptor differs from the incumbent's must pass the
         legality audit itself; the pure-cage path reaches the same superscripts
         through ``_select_pin_orientation``
@@ -2320,7 +2320,7 @@ class VonBaeyerAnalyzer:
             return incumbent
 
         # Expand each tied decomposition over its legal orientations: either
-        # main bridgehead may be locant 1 ":9591" -- "starting with
+        # main bridgehead may be locant 1 (":9591" -- "starting with
         # one of the bridgeheads"), and on a symmetric main ring either
         # traversal direction is legal.
         expanded = []
@@ -2377,7 +2377,7 @@ class VonBaeyerAnalyzer:
         best_key, best, tied, completed = self._numberings_by_automorphism(
             mol, ring_atoms, by_descriptor, incumbent, best_key, best, tied, spiro_atom,
             substituent_atoms, group_info)
-        # Several numberings tie on and on (c)-(f): (g), (j) and the canonical atom
+        # Several numberings tie on and on -(f): (g), (j) and the canonical atom
         # ranks decide, never the order the input listed its atoms in (``cage_numbering``).
         if len(tied) > 1:
             from .cage_numbering import choose_numbering
@@ -2392,7 +2392,7 @@ class VonBaeyerAnalyzer:
 
         A von Baeyer descriptor fixes the labelled skeleton, so every numbering that spells it is the
         numbering of one of them composed with an automorphism of the cage's bare skeleton (an
-        element-blind graph automorphism;, the Blue Book, lets either bridgehead
+        element-blind graph automorphism; the Blue Book, lets either bridgehead
         start and, on equal segments, either direction). The decompositions tried by
         :meth:`_choose_lowest_locant_numbering` give part of them: a cube has 48 numberings for
         ``pentacyclo[4.2.0.0^2,5.0^3,8.0^4,7]octane`` and its decompositions give 24, so the prefix
@@ -2443,11 +2443,11 @@ class VonBaeyerAnalyzer:
     def _orientation_variants(self, main_ring, bh_pair):
         """Legal (ring, bh_pair) orientations of one fixed decomposition.
 
-         "Numbering bicyclic alicyclic hydrocarbons" (:9589), sentence
-        :9591: *"The bicyclic ring system is numbered starting with one of the
+        "Numbering bicyclic alicyclic hydrocarbons", sentence
+        : *"The bicyclic ring system is numbered starting with one of the
         bridgeheads and proceeding first along the longer segment of the main
         ring to the second bridgehead, then back to the first bridgehead along
-        the unnumbered segment of the main ring."* Either bridgehead may start;
+        the unnumbered segment of the main ring."*  Either bridgehead may start;
         the longer segment must come first, so the direction is free only when
         the two segments are equal.
         """
@@ -2552,9 +2552,9 @@ class VonBaeyerAnalyzer:
     def _walk_to_covered(self, ep, comp, covered, adj):
         """From assigned endpoint ``ep``, BFS through UNCOVERED component atoms to
         the nearest already-covered atom (the junction where a dependent bridge lands
-        on an existing bridge,. Returns ``(junction, chain)`` where ``chain``
+        on an existing bridge). Returns ``(junction, chain)`` where ``chain``
         is the uncovered component atoms on the path (excluding ``ep`` and the
-        junction), or ``(None, )`` if no covered atom is reachable.
+        junction), or ``(None, [])`` if no covered atom is reachable.
 
         Deterministic: sorted neighbours, shortest path. M4#2 Fix A.
         """
@@ -2585,7 +2585,7 @@ class VonBaeyerAnalyzer:
         way ``_order_and_number_secondary_bridges`` Steps 1-2 number them (main ring
         1..n in order, then the main bridge). Lets the branched-component tie-break
         rank endpoints by their LOCANT rather than by raw atom index.
-         M4#2 Fix A (a review point 1)."""
+        M4#2 Fix A (a review point 1)."""
         loc = {}
         for i, a in enumerate(main_ring):
             loc.setdefault(a, i + 1)
@@ -2607,7 +2607,7 @@ class VonBaeyerAnalyzer:
         The independent (trunk) bridge is the longest path between two assigned
         endpoints that covers the most component atoms. Each remaining assigned
         endpoint then anchors a dependent bridge whose far end is an interior atom of
-        an already-placed bridge "a secondary bridge that links at least one
+        an already-placed bridge ("a secondary bridge that links at least one
         bridgehead that is part of a secondary bridge"); the existing Step-6 resolver
         in ``_order_and_number_secondary_bridges`` numbers these once the trunk's
         atoms are numbered.
@@ -2864,7 +2864,7 @@ class VonBaeyerAnalyzer:
                         zero_length_candidates.append(edge)
                         accounted_edges.add(edge)  # Don't double count
 
-            # Determinism : RDKit GetBonds iteration order is NOT
+            # Determinism (): RDKit GetBonds() iteration order is NOT
             # canonical even after RenumberAtoms, and on over-determined cages
             # (cubane, prismane, homocubane) there are more unaccounted ring
             # bonds than zero-length bridges needed, so the [:needed_more] slice
@@ -2883,8 +2883,8 @@ class VonBaeyerAnalyzer:
                 )
                 secondary_bridges.append(bridge)
 
-        # Bridge ordering is handled by _order_and_number_secondary_bridges
-        # in analyze, which implements proper independent/dependent
+        # Bridge ordering is handled by _order_and_number_secondary_bridges()
+        # in analyze(), which implements proper independent/dependent
         # classification and multi-criteria sort.
 
         return secondary_bridges
@@ -2952,7 +2952,7 @@ class VonBaeyerAnalyzer:
 
         # Step 3: Classify secondary bridges as independent or dependent
         #: Independent = both endpoints on main ring or main bridge
-        # Dependent = at least one endpoint on a secondary bridge
+        #        Dependent = at least one endpoint on a secondary bridge
         main_ring_set = set(main_ring)
         main_bridge_atom_set = set(main_bridge.atoms) if main_bridge else set()
         assigned = main_ring_set | main_bridge_atom_set
@@ -3129,7 +3129,7 @@ class VonBaeyerAnalyzer:
     def _format_secondary_locants(length: int, locant_low: int, locant_high: int) -> str:
         """Format one secondary-bridge term in PIN superscript typography.
 
-        ``length^low,high`` e.g. ``0^2,6`` /. OPSIN
+        ``length^low,high`` e.g. ``0^2,6`` (/). OPSIN
         parses both this caret form and the older ``length(low,high)``
         parenthesis form, so the change is typography only -- not round-trip.
         """
@@ -3150,7 +3150,7 @@ def _get_largest_connected_ring_component(mol, ring_atoms: Set[int]) -> Set[int]
     ring systems as a single bridged polycyclic.
 
     Two ring atoms are "connected" if the bond between them is itself part
-    of a ring (IsInRing == True). Bonds between ring atoms that are NOT
+    of a ring (IsInRing() == True). Bonds between ring atoms that are NOT
     ring bonds (e.g., the biaryl bond in biphenyl) do not connect components.
 
     Args:
@@ -3209,14 +3209,14 @@ def vonbaeyer_cage_has_aromaticity(mol, cage_atoms) -> bool:
     contains aromatic ring atoms therefore silently DROPS the aromaticity and
     emits a structurally WRONG (de-aromatised) cage — e.g. benzonorbornadiene
     ``C1C2C=CC1c1ccccc12`` -> ``tricyclo[4.4.0.1(2,5)]undec-3-ene`` (the benzo
-    ring desaturated). The correct PIN is a bridged-fused name, e.g.
+    ring desaturated). The correct PIN is a bridged-fused name (e.g.
     ``1,4-dihydro-1,4-methanonaphthalene``), a Phase-G1 build; until then the
     caller must fail closed (raise the limit -> ``unknown organic compound`` /
     ``OrthonymLimitError``) rather than emit the wrong saturated cage.
 
     ``cage_atoms`` MUST be the EXACT atom set the namer numbers — the von-Baeyer
     descriptor's ``numbering`` keys for ``name_polycyclic_complete``, or
-    ``get_complete_bicyclo_data['ring_atoms']`` for the bicyclo path — NOT the
+    ``get_complete_bicyclo_data()['ring_atoms']`` for the bicyclo path — NOT the
     molecule's largest connected ring component. Keying off the actual cage
     means a PENDANT aromatic ring joined by a single (non-ring) bond — e.g. a
     naphthyl on norbornane, even when the naphthyl is LARGER than the cage — is
@@ -3238,7 +3238,7 @@ def generate_polycyclic_name(mol) -> Optional[str]:
     Only base name -- no substituents, unsaturation, or stereo.
 
     This function is an internal helper that will be called by
-    name_polycyclic_complete in Plan 16-03.
+    name_polycyclic_complete() in Plan 16-03.
 
     Args:
         mol: RDKit Mol object
@@ -3275,7 +3275,7 @@ def generate_polycyclic_name(mol) -> Optional[str]:
     # Analyze the system
     desc = analyzer.analyze(mol, ring_atoms)
 
-    # Legality gate  -- the descriptor and the alkane stem below
+    # Legality gate -- the descriptor and the alkane stem below
     # are both read straight off `desc`, so an unverified descriptor here spells
     # a cage the molecule does not have. Measured at HEAD, this function emitted
     # `tetracyclo[3.1.1.2^1,4]decane` for C1CC23CC(C2)C12CC3C2: the brackets
@@ -3340,7 +3340,7 @@ def is_polycyclic_system(mol) -> bool:
     )
     if all_ring_aromatic:
         from .bridged_fused import has_aromatic_chalcogen_bridge, has_aromatic_mancude_bridge
-        # Also exempt an all-carbon UNSATURATED bridge etheno):
+        # Also exempt an all-carbon UNSATURATED bridge (etheno):
         # RDKit aromatizes the -CH=CH- bridge of 1,4-ethenonaphthalene, so the
         # system reads fully-aromatic even though it is bridged-fused, not a
         # plain PAH. name_bridged_fused_pin names it; a real PAH returns False.
@@ -3403,7 +3403,7 @@ def is_polycyclic_system(mol) -> bool:
 # element table is a data-only change in one place). Re-exported here because the
 # name ``polycyclic.HETEROATOM_PREFIXES`` is part of this module's surface.
 from ..perception.molcache import bonds_of  # audit 2026-09-03 (S2): per-call atom/bond tuples
-from .ring_replacement import (  # noqa: E402,F401 (re-export)
+from .ring_replacement import (  # noqa: E402,F401  (re-export)
     HETEROATOM_PREFIXES,
 )
 from .ring_replacement import (
@@ -3420,9 +3420,9 @@ def get_heteroatom_replacement_prefix(
 
     Thin wrapper over ``rules/ring_replacement.build_replacement_prefix``, which
     owns the construction (element table, Table-2.8 citation order, λ tokens,
-    multiplying prefixes, the no-trailing-hyphen rule of. The string
+    multiplying prefixes, the no-trailing-hyphen rule of). The string
     returned here is byte-identical to what this function built inline before
-     a phase — the three PIN callers (``name_polycyclic_complete``,
+    a phase — the three PIN callers (``name_polycyclic_complete``,
     ``bicyclo.py``) see no change.
 
     Args:
@@ -3434,7 +3434,7 @@ def get_heteroatom_replacement_prefix(
         Formatted prefix string (e.g. "7-oxa"); ``""`` when there is no
         heteroatom to express; or ``None`` when some skeletal atom CANNOT be
         expressed, or the skeleton is a same-kind noncarbon one of more than 20
-        atoms (``ReplacementPrefix.preselected_only``:, its preselected
+        atoms (``ReplacementPrefix.preselected_only``: its preselected
         name is not built), in which case **the caller must refuse**.
 
     The ``None`` case is the fix for what this docstring used to concede: the old
@@ -3609,7 +3609,7 @@ def name_polycyclic_with_heteroatoms(mol) -> Optional[str]:
     # Analyze the system to get descriptor and numbering
     desc = analyzer.analyze(mol, ring_atoms)
 
-    # Legality gate . Doubly load-bearing here: an unverified
+    # Legality gate. Doubly load-bearing here: an unverified
     # descriptor is spelled below AND its numbering is what places every
     # 'oxa'/'aza'/'thia' locant, so a numbering the descriptor disagrees with
     # puts the heteroatoms on the wrong skeletal positions.
@@ -3672,7 +3672,7 @@ def get_polycyclic_substituents(
     Detect substituents attached to a polycyclic ring system.
 
     For each ring atom, checks neighbors not in ring_atoms. Traces each
-    substituent branch and determines its name using get_alkyl_name.
+    substituent branch and determines its name using get_alkyl_name().
 
     Args:
         mol: RDKit Mol object
@@ -3729,7 +3729,7 @@ def get_polycyclic_substituents(
             # which means with no JVM present the wrong name shipped.
             #
             # Carbon is therefore named here as the free-valence prefix
-            # it is (methylidene / ethylidene / propan-2-ylidene /...), and
+            # it is (methylidene / ethylidene / propan-2-ylidene / ...), and
             # the whole ring system fails closed when it cannot be. Non-carbon
             # keeps the existing skip: promoting an unrecognised ring C=O to an
             # 'oxo' prefix would ship a non-PIN name where the code correctly
@@ -4358,7 +4358,7 @@ def _vb_delegations_and_g0(mol, cage_atoms):
             if _sat_name:
                 # substituents_included=True: the partial-saturation assembler
                 # is now the SINGLE speller of every ring substituent prefix
-                # multiplicity cannot be split across two formatters)
+                # (multiplicity cannot be split across two formatters)
                 # and it fails closed on any it cannot name, so there is nothing
                 # left for the caller to enrich and enriching would double-cite.
                 return (_sat_name, _sat_ring_atoms, _sat['atom_to_locant'], True)
@@ -4369,7 +4369,7 @@ def _vb_delegations_and_g0(mol, cage_atoms):
 
 
 def _require_legal_descriptor(desc) -> None:
-    """LEGALITY GATE : refuse (``unsupported_ring_system``) unless ``desc`` rebuilds the cage.
+    """LEGALITY GATE: refuse (``unsupported_ring_system``) unless ``desc`` rebuilds the cage.
 
     Everything below it in ``name_polycyclic_complete`` SPELLS `desc`: its
     descriptor string, its numbering (stereo, substituent and heteroatom
@@ -4412,7 +4412,7 @@ def name_polycyclic_complete(mol, features=None):
     Generate the complete IUPAC name for a polycyclic bridged system.
 
     This is the FINAL public API for polycyclic naming. It supersedes
-    generate_polycyclic_name which only generates base names.
+    generate_polycyclic_name() which only generates base names.
 
     Produces complete names including:
     - Stereodescriptors: "(1R,4S)-"
@@ -4533,7 +4533,7 @@ def name_polycyclic_complete(mol, features=None):
         return None  # a branch with no honest name: never name the cage without it
 
     # 4. Get unsaturation.
-    # macrocycle F2 (1)): a ring double bond whose two locants are NOT
+    # macrocycle F2: a ring double bond whose two locants are NOT
     # consecutive (it spans a bridge, e.g. (15,36)) must be cited with the compound
     # locant ``15(36)``, not the bare ``min`` — the bare form makes OPSIN read the wrong
     # (15=16) bond and, when 16 is a carbonyl, raises ``C valency: 5`` (a cumulated
@@ -4554,8 +4554,8 @@ def name_polycyclic_complete(mol, features=None):
         # (/gate-caught downstream; fail-closed, never a wrong-bond citation).
         unsaturation = get_polycyclic_unsaturation(mol, ring_atoms, desc.numbering)
     else:
-        # STRING locants, already (1)-formatted and sorted by (lo,hi); pass
-        # them through unchanged (``_build_parent_with_unsaturation`` str-formats and
+        # STRING locants, already -formatted and sorted by (lo,hi); pass
+        # them through unchanged (``_build_parent_with_unsaturation`` str()-formats and
         # must not re-sort them lexically).
         unsaturation = {
             'double_bonds': list(_ring_unsat.double_locants),
@@ -4584,8 +4584,8 @@ def name_polycyclic_complete(mol, features=None):
     name_parts = []
 
     if substituent_prefix:
-        # S1  — same stray-hyphen class: a substituent prefix attaches DIRECTLY
-        # to the parent hydride /. Keep its trailing '-' ONLY when a
+        # S1 — same stray-hyphen class: a substituent prefix attaches DIRECTLY
+        # to the parent hydride (/). Keep its trailing '-' ONLY when a
         # locant-initial heteroatom replacement prefix follows (3,3-dimethyl-2-oxabicyclo…);
         # drop it when the letter-initial descriptor follows directly, else we emit
         # `1-methyl-tricyclo…` instead of the PIN `1-methyltricyclo…`.
@@ -4643,7 +4643,7 @@ def _assemble_substituent_prefix(
     Includes functional group prefixes (hydroxy-, oxo-, etc.) when present.
 
     Args:
-        substituents: List of substituent dicts from get_polycyclic_substituents
+        substituents: List of substituent dicts from get_polycyclic_substituents()
         fg_prefixes: Optional list of FG prefix dicts with 'name' and 'locant' keys
 
     Returns:
@@ -4680,11 +4680,11 @@ def _assemble_substituent_prefix(
 
     # Sort groups alphabetically by substituent name. Prefixes that read alike in alphanumerical order
     # are ranked by their own locants and then by their stereodescriptors, ``(1Z)-prop-1-en-1-yl`` before
-    # ``(1E)-prop-1-en-1-yl`` and (j)), never by the order in which the cage's atoms were met.
+    # ``(1E)-prop-1-en-1-yl`` (and), never by the order in which the cage's atoms were met.
     sorted_names = sorted(grouped.keys(), key=lambda n: (alpha_sort_key(n), prefix_citation_sort_key(n)))
 
     # Build prefix parts
-    # macrocycle F1 /: a COMPOUND substituent prefix (one that
+    # macrocycle F1 (/): a COMPOUND substituent prefix (one that
     # carries an internal locant or is multi-token, e.g. the ylidene
     # ``3-methoxy-3-oxopropan-2-ylidene``) is cited in enclosing marks —
     # ``20-(3-methoxy-3-oxopropan-2-ylidene)`` — not bare; the bare form leaves OPSIN
@@ -4708,19 +4708,19 @@ def _assemble_substituent_prefix(
 
 
 def _needs_connective_a(double_bonds: List, triple_bonds: List) -> bool:
-    """ /: does the ring/VB stem take a connective 'a'
+    """/ does the ring/VB stem take a connective 'a'
     before the unsaturation endings?
 
     The connective 'a' is inserted before the FIRST cited unsaturation ending
     only when that ending is MULTIPLIED (i.e. begins with a consonant:
-    ``dien-``, ``diyn-``, ``trien-``...). A single, vowel-initial ``en-``/
+    ``dien-``, ``diyn-``, ``trien-`` ...). A single, vowel-initial ``en-``/
     ``yn-`` ending elides it. Endings are cited ene-before-yne, so the first
     ending is the ene block when any double bond is present, else the yne block.
 
-        oct-3-en-7-yne (single en + single yn -> first ending 'en', elide)
-        octa-3,7-diyne (diyne -> first ending 'diyn', retain)
-        octa-1,3-dien-5-yne (dien + yn -> first ending 'dien', retain)
-        oct-1-en-3,5-diyne (en + diyn -> first ending 'en', elide)
+        oct-3-en-7-yne     (single en + single yn -> first ending 'en', elide)
+        octa-3,7-diyne     (diyne             -> first ending 'diyn', retain)
+        octa-1,3-dien-5-yne (dien + yn         -> first ending 'dien', retain)
+        oct-1-en-3,5-diyne (en + diyn          -> first ending 'en', elide)
 
     The old test ``len(double_bonds) > 1 or (double_bonds and triple_bonds)``
     was wrong in two symmetric ways: it added 'a' for a single en + yn (case
@@ -4831,7 +4831,7 @@ def _build_parent_with_unsaturation(
             parent_base = base_name
 
         # Append suffix: "decane-1-carboxylic acid"
-        #: elide multiplier-final 'a' before '-ol' (tetra+ol -> tetrol);
+        # elide multiplier-final 'a' before '-ol' (tetra+ol -> tetrol);
         # _join_multiplied_suffix is a no-op for 'carb...'/one/amine suffixes.
         from ..assembly.naming_utils import _join_multiplied_suffix
         count = len(suffix_locants)
@@ -4873,27 +4873,27 @@ def _build_parent_with_unsaturation(
     if _needs_connective_a(double_bonds, triple_bonds):
         stem = stem + 'a'
 
-    # "ELISION OF VOWELS", (a) (the Blue Book): "the
+    # "ELISION OF VOWELS", (the Blue Book): "the
     # terminal letter 'e' in names of parent hydrides or endings 'ene' and
     # 'yne' when followed by a suffix or 'en' ending beginning with 'a', 'e',
-    # 'i', 'o', 'u', or 'y'". Restated at:25013 -- "If, and only if, the
+    # 'i', 'o', 'u', or 'y'". Restated at -- "If, and only if, the
     # COMPLETE SUFFIX (that is, the suffix plus its multiplying prefixes, if
     # any) begins with a vowel, a terminal letter 'e' (if any) of the parent
     # hydride name is elided."
     #
-    # This used to be decided here twice and wrongly. The unsaturated branch
+    # This used to be decided here twice and wrongly.  The unsaturated branch
     # did not decide at all -- `unsat_parts` hardcodes '-en'/'-yn', so the
     # terminal 'e' of the 'ene'/'yne' ending was dropped unconditionally and
-    # 'oct-2-ene-4,8-dione' came out 'oct-2-en-4,8-dione'. The saturated
+    # 'oct-2-ene-4,8-dione' came out 'oct-2-en-4,8-dione'.  The saturated
     # branch tested the BARE suffix ('one') rather than the complete one
-    # ('dione'), so 'pentane-2,4-dione' came out 'pentan-2,4-dione'. Both are
+    # ('dione'), so 'pentane-2,4-dione' came out 'pentan-2,4-dione'.  Both are
     # consonant-initial complete suffixes, which RETAIN the 'e'.
     #
     # `format_suffix_with_locants` already owns exactly this decision for the
     # general chain engine -- it routes the multiplier through
-    # `_join_multiplied_suffix` (tetra+ol -> tetrol, and then tests
-    # the complete suffix against the shared `_ELISION_VOWELS`. Delegating to
-    # it removes the second implementation rather than repairing it. The
+    # `_join_multiplied_suffix` (tetra+ol -> tetrol) and then tests
+    # the complete suffix against the shared `_ELISION_VOWELS`.  Delegating to
+    # it removes the second implementation rather than repairing it.  The
     # unsaturation block is passed as part of the stem because it carries its
     # own locants ('-2,5-dien') and is not the plain 'an'/'en' infix the helper
     # names that parameter for.

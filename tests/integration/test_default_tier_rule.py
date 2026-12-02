@@ -4,7 +4,7 @@ The submitted paper, Methods, "Tiers" (L73): "The default configuration emits a 
 only when the pipeline can build the preferred IUPAC name (PIN); otherwise, it
 declines." "The label pin_verified means the strict PIN path built the name and
 verified it." "A decline carries a reason". Exceptions (L75): "names derived from the
-natural-product and metal-complex lists... are emitted based solely on their exact
+natural-product and metal-complex lists ... are emitted based solely on their exact
 structural match. At the default tier, ten further name formats absent from OPSIN's
 grammar (e.g., phanes after a structure check; inositols at best-effort only) are emitted without parse-back
 validation"; checks (L74): "At the default tier, it compares only the constitutional
@@ -14,7 +14,7 @@ User decision 2026-11-02 ("decide what the Blue Book says", R1-NP) removes the l
 exception: INTRODUCTION (the Blue Book) "Preferred IUPAC names (PINs) are not
 identified for the compounds in this Chapter", so a natural-product or metal-complex list
 name is declined at ``--emit-tier pin`` like every name that is not a PIN, and so is every
-name of a compound without carbon (a preselected name at most,:2056,:2058).
+name of a compound without carbon (a preselected name at most).
 
 So at ``--emit-tier pin`` a name is emitted only when it is pin_verified or one of
 the remaining exceptions; every other name is declined with the reason code NO_VERIFIED_PIN,
@@ -43,7 +43,7 @@ from tests.unit.rules.test_d1_coordination_v36 import HEME_B
 pytestmark = [pytest.mark.integration, pytest.mark.opsin_gate]
 
 # '[ethyldi(methyl)azaniumyl]acetate': the code records a carbon-substituted N+ cited as 'azaniumyl' as not the PIN
-#, the Blue Book, '(N,N-dimethylmethanaminiumyl)acetate (PIN) (trimethylammoniumyl)acetate'). The
+# (the Blue Book, '(N,N-dimethylmethanaminiumyl)acetate (PIN) (trimethylammoniumyl)acetate'). The
 # nitrogen with THREE methyl groups is the one group of that example that has the '-aminiumyl' spelling (twin rule
 # ``aminiumyl_azaniumyl``, ruling of 2026-11-01), so this canonical decline is the ethyl-dimethyl analogue; the
 # trimethyl betaine is pin_verified through its twin (``test_the_trimethyl_betaine_is_the_aminiumyl_pin``).
@@ -63,7 +63,7 @@ def test_a_pin_verified_name_is_emitted():
 
 @release_aminiumyl_only
 def test_the_trimethyl_betaine_is_the_aminiumyl_pin():
-    """ (the Blue Book) '(N,N-dimethylmethanaminiumyl)acetate (PIN)': OPSIN reads no '-aminiumyl' prefix, the
+    """(the Blue Book) '(N,N-dimethylmethanaminiumyl)acetate (PIN)': OPSIN reads no '-aminiumyl' prefix, the
     twin '(trimethylazaniumyl)acetate' proves the structure (``validation.twin_spellings``, ``aminiumyl_azaniumyl``)."""
     row = Orthonym().name_tiered(TRIMETHYL_BETAINE)
     assert (row["name"], row["tier"], row["is_pin"], row["opsin"]) == (
@@ -97,13 +97,13 @@ def test_a_name_the_code_records_as_not_the_pin_is_declined_everywhere():
 
 def test_a_name_only_a_breadth_producer_built_is_declined():
     # the PIN tier's promotion re-run (pin_unverified: "a name in PIN form that only a
-    # breadth producer built"). PB lane R: 'NCc1csc(-c2cccs2)n1', the Blue Book)
+    # breadth producer built"). PB lane R: 'NCc1csc(-c2cccs2)n1' (the Blue Book)
     # left this test: its ring-yl is built by the strict producer now (assembly.strict_ring_prefix,
     # tests/integration/test_pb_r_strict_ring_prefix.py) and it is pin_verified; the sulfinyl
     # prefix of this benzimidazole is still a breadth piece
-    # (PB merge) the sulfinylbenzimidazole used before is named by the strict first run since lane P ('methanesulfinyl',;
+    # (PB merge) the sulfinylbenzimidazole used before is named by the strict first run since lane P ('methanesulfinyl');
     # (lane rdc) 'CN(CCO)C1=CNNC=C1' left this test: an 'amino' unit counts as covered now and its re-run name
-    # '2-[(1,2-dihydropyridazin-4-yl)(methyl)amino]ethan-1-ol' is certified, a PIN, the Blue Book:
+    # '2-[(1,2-dihydropyridazin-4-yl)(methyl)amino]ethan-1-ol' is certified, a PIN (the Blue Book:
     # hydro after the free valence for lowest locants); the dihydropyridazinylmethyl prefix below is still a breadth piece
     smi = "CN(CCO)CC1=CNNC=C1"
     assert_default_tier_declines(smi)
@@ -112,7 +112,7 @@ def test_a_name_only_a_breadth_producer_built_is_declined():
 
 
 def test_an_inositol_is_declined_at_the_default_tier_and_ships_at_best_effort():
-    # relabel 2026-10-31 (internal notes)::50943 gives no PIN in Chapter,
+    # relabel 2026-10-31 (internal notes): gives no PIN in Chapter
     # so the inositol carve-out no longer ships at the default tier (it did: changed asserted value); the
     # best-effort tier ships the recogniser's name of the very structure (exact InChIKey; OPSIN has no
     # inositol grammar), below the PIN. Mutation: rules.inositols.is_inositol_name_of returning False
@@ -135,7 +135,7 @@ def test_the_exact_construction_exceptions_are_emitted(smiles, expected):
     assert row["gate_outcome"].startswith("carveout:"), row
     assert row["limit_code"] is None, row
     # a grammar-gap name is labelled below the PIN; a natural-product list name is no PIN either:
-    # INTRODUCTION (the Blue Book;:50943) "Preferred IUPAC names (PINs) are not identified
+    # INTRODUCTION (the Blue Book) "Preferred IUPAC names (PINs) are not identified
     # for the compounds in this Chapter." (lead decision 2026-10-17): systematic_verified (verified
     # 'identity'); it is emitted at the default tier as a list name all the same
     if row["gate_outcome"] == "carveout:np_stereoparent":
@@ -148,7 +148,7 @@ def test_the_exact_construction_exceptions_are_emitted(smiles, expected):
 def test_a_natural_product_list_name_built_on_its_exact_construction_is_declined():
     # changed asserted value (2026-11-02, user decision R1-NP; it was emitted here as an exception): a list name is
     # no PIN, INTRODUCTION (the Blue Book) "Preferred IUPAC names (PINs) are not identified for the compounds
-    # in this Chapter"; (:2050) "Preferred IUPAC names (PINs) for the natural products in Chapter are not
+    # in this Chapter"; "Preferred IUPAC names (PINs) for the natural products in Chapter are not
     # identified". The strict path still builds it, labelled below the PIN.
     smi = "CCCCCCCCCCCCC/C=C/[C@@H](O)[C@@H](N)CO"
     assert_default_tier_declines(smi)
@@ -160,7 +160,7 @@ def test_a_natural_product_list_name_built_on_its_exact_construction_is_declined
 def test_the_metal_complex_list_name_is_declined_and_shipped_below_the_pin():
     # changed asserted label (2026-11-02, user decision R1-NP, which replaces the paper-run label pin_verified of
     # 2026-09-30): heme is named on a parent (porphyrin) and is no PIN, INTRODUCTION (the Blue Book) "Preferred IUPAC names (PINs) are not identified for the compounds
-    # in this Chapter"; (:2050) "Preferred IUPAC names (PINs) for the natural products in Chapter are not
+    # in this Chapter"; "Preferred IUPAC names (PINs) for the natural products in Chapter are not
     # identified". The PIN tier declines it; the wider tiers give it, systematic_verified, by its
     # exact-structure identity.
     assert_default_tier_declines(HEME_B["smiles"])
@@ -182,10 +182,10 @@ def test_a_strict_path_pin_verified_by_its_constitution_is_emitted():
 def test_a_retained_trivial_name_is_emitted_only_with_trivial_fallback():
     # 'dichlorodiphenyltrichloroethane': no Blue Book hit, and the strict path builds no PIN for it.
     # This was 'bisphenol a' until PIN class program batch 2 (Task 10) named that one
-    # '4,4'-(propane-2,2-diyl)diphenol' at the default tier, the Blue Book),
+    # '4,4'-(propane-2,2-diyl)diphenol' at the default tier (the Blue Book),
     # 'diethylstilbestrol' until its multiplicative name with the (3E) hex-3-ene-3,4-diyl
-    # group was built,:47100), and 'rhapontigenin' until the ring with the most
-    # principal groups became the parent,:18875):
+    # group was built, and 'rhapontigenin' until the ring with the most
+    # principal groups became the parent:
     # '5-[2-(3-hydroxy-4-methoxyphenyl)ethenyl]benzene-1,3-diol'.
     smi = "Clc1ccc(C(c2ccc(Cl)cc2)C(Cl)(Cl)Cl)cc1"
     assert_default_tier_declines(smi)
@@ -228,7 +228,7 @@ def test_the_cli_default_tier_prints_the_decline():
 # the name OPSIN reads (user decision 2026-10-22, "Best-effort ships readable").
 # Changed asserted value (lane UN-B1, 2026-10-21): "11 rings" -> "15 rings", the best-effort ring ceiling
 # ``vonbaeyer_universal.BEST_EFFORT_MAX_CAGE_RINGS``. Again a documentation string (the Blue Book sets no
-# upper size on von Baeyer systems,, so there is no source to quote); the value is the measured ceiling
+# upper size on von Baeyer systems, so there is no source to quote); the value is the measured ceiling
 # (the sweep table above that constant) and tests/unit/rules/test_cage_caps_best_effort.py pins the constant
 # and what it admits, so a ceiling and a help text that disagree fail one of the two.
 # Changed asserted value (lane DF, user decision 2026-10-25: the default is the best-effort tier): both constants
@@ -290,7 +290,7 @@ def test_the_help_text_says_what_the_default_tier_does(capsys, monkeypatch):
 # the engine built a name for the structure, so its elements are supported; the label
 # is the NO_VERIFIED_PIN text 'unknown organic compound' at every entry point, never
 # the UNSUPPORTED_ELEMENT text '<metal> compound (not supported)'. 'ethenylsodium' is a
-# Group 1 organometallic name, the Blue Book: no PIN noted), declined.
+# Group 1 organometallic name (the Blue Book: no PIN noted), declined.
 ETHENYLSODIUM = "C=C[Na]"
 
 
@@ -385,7 +385,7 @@ def test_a_natural_product_list_name_is_emitted_and_labelled_below_the_pin():
     from tests.support.rt_assert import _independent_parse
     # the paper run (ChEBI, germacrane) labelled it pin_verified; L74: the exact-match
     # list names are the exceptions of the best-effort tier, emitted as before. Their label
-    # is systematic_verified: INTRODUCTION (the Blue Book;:50943) "Preferred IUPAC names
+    # is systematic_verified: INTRODUCTION (the Blue Book) "Preferred IUPAC names
     # (PINs) are not identified for the compounds in this Chapter." (lead decision 2026-10-17, the
     # user delegating it to the Blue Book: it supersedes the decision of 2026-09-30 (c) for this class).
     # The name and its emission are unchanged (independent check: OPSIN reads no germacrane below;
@@ -410,8 +410,8 @@ def test_a_natural_product_list_name_is_emitted_and_labelled_below_the_pin():
 
 def test_a_polyacid_carve_out_does_not_pre_empt_a_verifying_round_trip():
     # changed asserted label (2026-11-02, user decision "decide what the Blue Book says"; was pin_verified at the PIN
-    # tier): a carbon-free name is a preselected name, never a PIN PREFERRED IUPAC NAMES, the Blue Book,
-    # "... and that also contain at least one carbon atom in their structure";:2058), so the PIN tier declines it;
+    # tier): a carbon-free name is a preselected name, never a PIN (PREFERRED IUPAC NAMES, the Blue Book,
+    # "... and that also contain at least one carbon atom in their structure"), so the PIN tier declines it;
     # the round trip still decides the gate outcome of the name the strict path builds
     smi = "OS(=O)(=O)SS(=O)(=O)O"
     assert_default_tier_declines(smi)

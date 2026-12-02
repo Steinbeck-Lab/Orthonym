@@ -1,8 +1,8 @@
 """The prefix of a chalcogen-attached Group-14 group: ``(trimethylsilyl)oxy``, ``(trimethylgermyl)sulfanyl``.
 
- "Systematic names" (the Blue Book): " Substituent prefix names for R'-O- groups
+"Systematic names" (the Blue Book): "Substituent prefix names for R'-O- groups
 are formed by concatenation, i.e., by adding the prefix 'oxy' to the substituent prefix name for the group
-R'." (its example 'H3Si-O silyloxy (preselected prefix) (not siloxy)',:27647), and (:27649) "Substituent
+R'." (its example 'H3Si-O silyloxy (preselected prefix) (not siloxy)'), and "Substituent
 prefixes for the substituent groups R'S-, R'Se-, and R'Te-, are formed by substitution of the groups HS-,
 'sulfanyl', HSe-, 'selanyl'; and HTe-, 'tellanyl'". The substituent group R' of a silyl ether is the silyl
 group, named by ``substituent_naming._name_group14_substituent``.
@@ -17,11 +17,11 @@ from typing import Optional
 
 from rdkit import Chem
 
-#: Returned by:func:`group14_chalcogen_prefix` when the fragment is not this shape, so the caller goes on.
+#: Returned by :func:`group14_chalcogen_prefix` when the fragment is not this shape, so the caller goes on.
 UNHANDLED = object()
 
-#: The prefix of the chalcogen atom that carries a Group-14 group; oxygen takes 'oxy' by
-#: concatenation,.
+#: The prefix of the chalcogen atom that carries a Group-14 group (oxygen takes 'oxy' by
+#: concatenation).
 _CHALCOGEN_SUFFIX = {'S': 'sulfanyl', 'Se': 'selanyl', 'Te': 'tellanyl'}
 
 
@@ -32,9 +32,9 @@ _HALOGENS = frozenset({'F', 'Cl', 'Br', 'I'})
 def _carbon_parent_is_senior(mol, members, link, centre) -> bool:
     """True when the carbon side of the molecule is the parent and the Si or Ge group a prefix.
 
-     "SENIORITY ORDER FOR PARENT STRUCTURES" (the Blue Book): "The senior parent structure has the
-    maximum number of substituents corresponding to the principal characteristic group (suffix)";
-    (:18917): without one, the senior parent has the senior atom, "N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al >
+    "SENIORITY ORDER FOR PARENT STRUCTURES" (the Blue Book): "The senior parent structure has the
+    maximum number of substituents corresponding to the principal characteristic group (suffix)"
+    : without one, the senior parent has the senior atom, "N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al >
     Ga > In > Tl > O > S > Se > Te > C", so a molecule with no principal group anywhere is named on the silane or
     germane ('tert-butyldi(methyl)(oxiranylmethoxy)silane (PIN)', Si is senior to O; '[(trimethylsilyl)sulfanyl]
     benzene' is no PIN). The prefix is therefore cited only when the molecule has a principal group, every one

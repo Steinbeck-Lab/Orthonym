@@ -25,7 +25,7 @@ from orthonym.data.sugar_names import (
 # ============================================================================
 
 class TestSugarLookup:
-    """Tests for lookup_sugar -- canonical SMILES to retained name."""
+    """Tests for lookup_sugar() -- canonical SMILES to retained name."""
 
     def test_alpha_d_glucose_lookup(self):
         """α-D-glucopyranose lookup returns correct tuple."""
@@ -104,7 +104,7 @@ class TestSugarLookup:
 # ============================================================================
 
 class TestGlycosyloxyPrefix:
-    """Tests for sugar_to_glycosyloxy_prefix formatting."""
+    """Tests for sugar_to_glycosyloxy_prefix() formatting."""
 
     def test_glucose_prefix(self):
         """β-D-glucopyranose -> β-D-glucopyranosyloxy."""

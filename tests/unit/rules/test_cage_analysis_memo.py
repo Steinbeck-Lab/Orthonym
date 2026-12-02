@@ -152,7 +152,7 @@ print(json.dumps(out))
 @pytest.mark.opsin_gate
 def test_a_book_spelling_numbering_is_never_served_to_a_mechanical_one():
     """The nested sort-key name of the nitro group is 'nitroyl' in book spellings and a mechanical form otherwise, so
-    the (g) order against 'nonyl', and with it the numbering, differs between the two runs: the key carries the
+    the order against 'nonyl', and with it the numbering, differs between the two runs: the key carries the
     run tags of ``memo._ck`` (review of lever K1: without them the third ask got the other run's numbering). Run in
     a child process: inside the test session the nested name is the plain 'nitro' in both runs."""
     import json

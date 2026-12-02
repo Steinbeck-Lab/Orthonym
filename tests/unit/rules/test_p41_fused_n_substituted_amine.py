@@ -5,16 +5,16 @@ the amine suffix. Every N-substituted amine fell through to the generic
 ``functional`` branch and was cited as a PREFIX on the parent hydride, so the
 senior characteristic group got no suffix at all::
 
-    CNc1ccc2ccccc2n1 -> 2-(methylamino)quinoline (no suffix; non-PIN)
-                       => N-methylquinolin-2-amine
+    CNc1ccc2ccccc2n1   ->  2-(methylamino)quinoline      (no suffix; non-PIN)
+                       =>  N-methylquinolin-2-amine
 
 WHY THE PREFIX FORM IS NOT AVAILABLE HERE
 -----------------------------------------
-``anilino`` and ``alkylamino`` ARE preferred prefixes -- ``the Blue Book``
+``anilino`` and ``alkylamino`` ARE preferred prefixes -- the Blue Book
 prints ``4-[(4-hydroxyanilino)methyl]phenol (PIN)``. But that parent bears a
 PHENOL, which outranks the amine, so the amine is correctly demoted. With no
 senior characteristic group present the amine IS the principal one and
-requires it as the suffix. The shape is ``:21610``'s
+requires it as the suffix. The shape is 's
 ``4-methoxy-*N*-phenylaniline (PIN)``.
 
 The monocyclic paths already did this (``N-methylaniline``,
@@ -72,7 +72,7 @@ def test_pah_amine_takes_the_suffix(smiles, expected):
 
 def test_a_senior_group_keeps_the_amine_a_prefix():
     """``anilino`` IS a preferred prefix where a SENIOR characteristic group
-    holds the suffix -- ``:6371``'s example sits on a phenol. With a carboxylic
+    holds the suffix -- 's example sits on a phenol. With a carboxylic
     acid present the amine must NOT be promoted, and the `not suffix_groups`
     guard is what enforces it. This is the control that makes the promotion
     above safe rather than indiscriminate."""

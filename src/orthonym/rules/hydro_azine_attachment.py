@@ -1,8 +1,8 @@
 """A free valence on the ring nitrogen of a hydro-azine is cited with added hydrogen.
 
- "'Added indicated hydrogen'" (the Blue Book): the nitrogen of quinoline and its analogues has no hydrogen to
-give, so a free valence there is expressed by added hydrogen, '1-(3,4-dihydroquinolin-1(2H)-yl)ethan-1-one (PIN)' (:29376,
-under, not by the 'hydro' prefix of a retained saturated name ('1,2,3,4-tetrahydroquinolin-1-yl'). The producers of
+"'Added indicated hydrogen'" (the Blue Book): the nitrogen of quinoline and its analogues has no hydrogen to
+give, so a free valence there is expressed by added hydrogen, '1-(3,4-dihydroquinolin-1(2H)-yl)ethan-1-one (PIN)' (
+under), not by the 'hydro' prefix of a retained saturated name ('1,2,3,4-tetrahydroquinolin-1-yl'). The producers of
 the fusion names write the first form; ``ring_substituents.get_ring_substituent_name`` leaves the retained hydro stem alone
 for such an attachment so that they are asked.
 """

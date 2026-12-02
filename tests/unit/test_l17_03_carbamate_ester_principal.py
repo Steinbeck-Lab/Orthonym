@@ -1,9 +1,9 @@
 """A carbamate ester whose molecule has a junior group is named as the ester, and a carbazate ester as a hydrazinecarboxylate
 (lane/l17 item 3 fix round).
 
- "SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1: class 9 "Esters" (:18182) outranks class 11 amides, 12
-hydrazides, 14 nitriles, 15 aldehydes, 16 ketones, 17 hydroxy compounds and 19 amines. (:31663): "All preferred
-IUPAC names for esters are named by functional class nomenclature". The exemplar of (:30766) is a carbamate ester whose
+"SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1: class 9 "Esters" outranks class 11 amides, 12
+hydrazides, 14 nitriles, 15 aldehydes, 16 ketones, 17 hydroxy compounds and 19 amines.: "All preferred
+IUPAC names for esters are named by functional class nomenclature". The exemplar of is a carbamate ester whose
 R group holds a hydroxy group: '2-hydroxypropyl (2-aminoethyl)carbamate (PIN)'.
 
 A carbamate is "functional class only" in ``rules.seniority``, so the principal group of a molecule that has one is the first
@@ -11,9 +11,9 @@ group *below* the esters (the alcohol, the ketone, the hydrazide that perception
 carbamate handler stood aside for it: the PIN tier declined the molecule and the wider tiers named it on that group
 ('1-(carbamoyloxy)propan-2-ol', '1-(2-hydroxypropoxy)methanehydrazide' -- a hydrazide, class 12, for an ester, class 9).
 
- (:30670, its Note, example:30682): the replacement of the hydrogen of formic acid by -NH-NH2 gives
+(its Note, example): the replacement of the hydrogen of formic acid by -NH-NH2 gives
 'hydrazinecarboxylic acid (PIN)' (not carbazic acid), a carboxylic acid on the parent hydride hydrazine, so the
-ester of it is 'R hydrazinecarboxylate' (derived from; the book has no such ester as an example). OPSIN reads it.
+ester of it is 'R hydrazinecarboxylate' (derived from the book has no such ester as an example). OPSIN reads it.
 """
 import pytest
 
@@ -32,7 +32,7 @@ def _abstains(row):
 
 # carbamate and carbazate esters whose only senior group is the carbamate: the junior group is a prefix of R (or of the N group)
 _ESTERS = [
-    # the verbatim Blue Book exemplar of (:30766), a carbamate ester with a hydroxy group in R and an amino group in N
+    # the verbatim Blue Book exemplar of, a carbamate ester with a hydroxy group in R and an amino group in N
     ("CC(O)COC(=O)NCCN", "2-hydroxypropyl (2-aminoethyl)carbamate"),
     # the rows of the review of a436fc3dbe
     ("CC(COC(=O)NN)O", "2-hydroxypropyl hydrazinecarboxylate"),
@@ -69,7 +69,7 @@ _ESTERS = [
 @pytest.mark.parametrize("tier", _TIERS)
 @pytest.mark.parametrize("smiles,name", _ESTERS)
 def test_a_carbamate_ester_with_a_junior_group_is_named_as_the_ester(smiles, name, tier):
-    """ class 9 > 11/12/14/16/17/19;; the exemplar of (:30766)."""
+    """class 9 > 11/12/14/16/17/19; the exemplar of."""
     row = tier_row(smiles, tier)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row
     assert_full_rt(row["name"], smiles)
@@ -82,7 +82,7 @@ def test_a_carbamate_ester_with_a_junior_group_is_named_as_the_ester(smiles, nam
 _UNCHANGED = [
     ("OC(=O)CCOC(=O)NN", "PIN abstains"),
     # COC(=O)N1CCCC1 is 'methyl pyrrolidine-1-carboxylate' (PIN) since program 7 (2026-11-06): the ester of the ring-
-    # nitrogen acid 'pyrrolidine-1-carboxylic acid (PIN)', the Blue Book), test_ring_n_carboxylate.py
+    # nitrogen acid ('pyrrolidine-1-carboxylic acid (PIN)', the Blue Book), test_ring_n_carboxylate.py
     ("NC(=O)OCCOC(N)=O", "PIN abstains"),
 ]
 
@@ -97,7 +97,7 @@ def test_a_carbamate_the_handler_does_not_build_keeps_its_declined_pin_tier(smil
 
 @pytest.mark.parametrize("tier", _TIERS)
 def test_a_senior_acid_keeps_the_parent_and_cites_the_carbamate_as_a_prefix(tier):
-    """ class 7 (acids) outranks class 9: the carbamate is the prefix 'carbamoyloxy'."""
+    """class 7 (acids) outranks class 9: the carbamate is the prefix 'carbamoyloxy'."""
     row = tier_row("OC(=O)COC(N)=O", tier)
     assert (row["name"], row["tier"]) == ("(carbamoyloxy)acetic acid", "pin_verified"), row
     assert_full_rt(row["name"], "OC(=O)COC(N)=O")
@@ -112,11 +112,11 @@ def test_the_hydrazide_name_of_the_ester_is_not_emitted(tier):
 
 
 # --- fix a performance pass ------------------------------------------------------------------------------------------------------------
-# Esters rank by their acid "Esters cited as prefixes",:31696; rules.seniority.ESTER_ACID_ORDER): carbamic acid is a
-# carbonic acid, class 7b "CLASS 7b. CARBON ACIDS WITH NO SUBSTITUTABLE HYDROGEN ATOMS",:18314), below the carboxylic,
-# sulfonic and sulfinic acids of class 7a "CLASS 7a. ACIDS EXPRESSED BY SUFFIXES",:18302) and with their imidic and chalcogen analogues, above phosphonic and
-# phosphinic acid "CLASS 7c. NONCARBON ACIDS HAVING SUBSTITUTABLE HYDROGEN ATOMS ON THE CENTRAL ATOM",:18318) and
-# phosphoric and sulfuric acid "CLASS 7d",:18375).
+# Esters rank by their acid ("Esters cited as prefixes"; rules.seniority.ESTER_ACID_ORDER): carbamic acid is a
+# carbonic acid, class 7b ("CLASS 7b. CARBON ACIDS WITH NO SUBSTITUTABLE HYDROGEN ATOMS"), below the carboxylic,
+# sulfonic and sulfinic acids of class 7a ("CLASS 7a. ACIDS EXPRESSED BY SUFFIXES") and with their imidic and chalcogen analogues, above phosphonic and
+# phosphinic acid ("CLASS 7c. NONCARBON ACIDS HAVING SUBSTITUTABLE HYDROGEN ATOMS ON THE CENTRAL ATOM") and
+# phosphoric and sulfuric acid ("CLASS 7d").
 
 def test_the_acid_order_of_the_class_9_esters_is_the_one_of_p_42():
     from orthonym.rules.seniority import ester_acid_rank
@@ -141,7 +141,7 @@ _SENIOR_ACID_ESTERS = [
 @pytest.mark.parametrize("tier", _TIERS)
 @pytest.mark.parametrize("smiles,name", _SENIOR_ACID_ESTERS)
 def test_the_ester_of_a_senior_acid_keeps_the_parent_over_the_carbamate(smiles, name, tier):
-    """ (:31696) keeps the ester of the senior acid as the parent: the carbamate (class 7b) is its prefix."""
+    """() keeps the ester of the senior acid as the parent: the carbamate (class 7b) is its prefix."""
     row = tier_row(smiles, tier)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row
     assert_full_rt(row["name"], smiles)
@@ -170,7 +170,7 @@ _JUNIOR_ACID_ESTERS = [
 
 @pytest.mark.parametrize("smiles,name,label,junior_parent_name", _JUNIOR_ACID_ESTERS)
 def test_a_carbamate_ester_outranks_the_ester_of_a_phosphorus_or_sulfur_acid(smiles, name, label, junior_parent_name):
-    """ class 7b > class 7c > class 7d; class 9 ranks esters by their acid,:31696)."""
+    """class 7b > class 7c > class 7d; class 9 ranks esters by their acid."""
     assert _abstains(tier_row(smiles, "pin"))
     row = tier_row(smiles, "best-effort")
     assert (row["name"], row["tier"]) == (name, label), row
@@ -190,7 +190,7 @@ def test_a_phosphonate_ester_keeps_the_parent_when_the_other_group_is_junior_to_
 
 
 def test_a_phosphorus_substituent_of_a_carbon_chain_is_not_read_off_a_name_on_a_carbon_skeleton():
-    """ (:15762): the parent substituent group carries the free valence. A P(=O)(OCH3)2 capped with hydrogen is named on a
+    """(): the parent substituent group carries the free valence. A P(=O)(OCH3)2 capped with hydrogen is named on a
     carbon skeleton ('...oxy}methane'), whose '-yl' puts the free valence on that carbon: another group."""
     from rdkit import Chem
 
@@ -201,9 +201,9 @@ def test_a_phosphorus_substituent_of_a_carbon_chain_is_not_read_off_a_name_on_a_
     assert fragment_parent_to_prefix(Chem.MolFromSmiles("NCCP(C)C"), [3, 4, 5], 3, "dimethylphosphane", 2) == "dimethylphosphanyl"
 
 
-# --- the esters of carbamothioic and carbamodithioic acid,:30768;,:32023) ------------------------
+# --- the esters of carbamothioic and carbamodithioic acid () ------------------------
 _CARBAMOTHIOATES = [
-    # "Esters of carbonic acid, cyanic acid, and polycarbonic acids modified by functional replacement" (:32023):
+    # "Esters of carbonic acid, cyanic acid, and polycarbonic acids modified by functional replacement":
     # "Names of acids modified by functional replacement are used to generate preferred IUPAC names of corresponding esters"
     ("OCCOC(=S)NC", "O-(2-hydroxyethyl) methylcarbamothioate"),
     ("OCCSC(=O)NC", "S-(2-hydroxyethyl) methylcarbamothioate"),
@@ -222,9 +222,9 @@ _CARBAMOTHIOATES = [
 @pytest.mark.parametrize("tier", _TIERS)
 @pytest.mark.parametrize("smiles,name", _CARBAMOTHIOATES)
 def test_the_ester_of_carbamothioic_acid_is_named_on_the_carbamothioate(smiles, name, tier):
-    """ (:30756): "Substitution of formic acid is not recommended for generation of these names", so
+    """(): "Substitution of formic acid is not recommended for generation of these names", so
     '(methylamino)methanethioate' and '[(methylcarbamothioyl)oxy]ethan-1-ol' (the hydroxy group as the parent) are no names of these
-    esters (class 9 ranks above class 17,,:18182,:18190)."""
+    esters (class 9 ranks above class 17)."""
     row = tier_row(smiles, tier)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row
     assert_full_rt(row["name"], smiles)
@@ -233,7 +233,7 @@ def test_the_ester_of_carbamothioic_acid_is_named_on_the_carbamothioate(smiles, 
 # --- M6: the carbamate-first name is not refused as under-naming its amides ------------------------------------------------------
 def test_the_carbamate_first_name_of_a_molecule_with_carbamoyl_amides_is_kept():
     """The N group of the carbamate cites the two amides as '(...carbamoyl)'; the multi-amide check of the decomposition engine
-    counted none of them,:30867: carbamoyl is the prefix of carbamic acid) and handed the molecule to a producer
+    counted none of them (: carbamoyl is the prefix of carbamic acid) and handed the molecule to a producer
     that spelled '2-(1H-indol-3-yl)ethan-1-yl'."""
     smiles = "COC(=O)Nc1coc(C(=O)Nc2coc(C(=O)NCCc3c[nH]c4ccccc34)c2)c1"
     row = tier_row(smiles, "best-effort")
@@ -245,8 +245,8 @@ def test_the_carbamate_first_name_of_a_molecule_with_carbamoyl_amides_is_kept():
 # --- M9: estramustine ----------------------------------------------------------------------------------------------------------
 @pytest.mark.parametrize("tier", _TIERS)
 def test_estramustine_is_named_as_the_carbamate_on_the_systematic_fused_parent(tier):
-    """The carbamate (class 9,,:18182) outranks the 17-hydroxy group (class 17,:18190). "INTRODUCTION"
-    (:50943): "Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter", so the semisystematic
+    """The carbamate (class 9) outranks the 17-hydroxy group (class 17). "INTRODUCTION"
+    : "Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter", so the semisystematic
     'estra-1,3,5(10)-trien-3-yl' is not the name to pin; the systematic fused name is the PIN."""
     smiles = "C[C@]12CC[C@H]3[C@@H](CCc4cc(OC(=O)N(CCCl)CCCl)ccc34)[C@@H]1CC[C@@H]2O"
     row = tier_row(smiles, tier)
@@ -257,7 +257,7 @@ def test_estramustine_is_named_as_the_carbamate_on_the_systematic_fused_parent(t
 
 
 # --- ions: the ester is not the parent of an ion's name ---------------------------------------------------------------------
-# (the Blue Book-:18167) ranks "4 Anions", "5 Zwitterions" and "6 Cations" above "7 Acids" and "9 Esters":
+# (the Blue Book) ranks "4 Anions", "5 Zwitterions" and "6 Cations" above "7 Acids" and "9 Esters":
 # the name of an ion cites its charge in the parent ('-aminium'), and the ion routes name the neutral analogue in a nested
 # call, which needs the senior group of the ion as that call's parent too. The names are the ones of the base 5cd9d81c3a.
 _IONS = [

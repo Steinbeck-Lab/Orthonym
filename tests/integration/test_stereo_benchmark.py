@@ -80,7 +80,7 @@ def _dt_row(smiles):
 # for the C25H42O5 input).
 # (the Blue Book): every substituent is cited as a prefix or suffix. The NP
 # producer now declines (its completeness invariant runs for every decorated
-# scaffold); no NP-parent name is a PIN,:50943), the PIN tier has no
+# scaffold); no NP-parent name is a PIN, the PIN tier has no
 # other producer and fails closed, as it already did in production. These rows
 # assert the tier contract instead (tests/support/rt_assert.py), gate ON.
 #
@@ -89,40 +89,40 @@ def _dt_row(smiles):
 # file runs), PIN tier (gate on) and best-effort -- and every name went through one
 # OPSIN 2.9.0 batch outside the engine (full standard InChIKey against the input).
 # Each row now takes ONE of four routes:
-# * a tracked name (expected is a string, row in neither dict below): the current
-# raw name, full-InChIKey exact, the gate-on PIN-tier name at pin_verified, and not
-# in a known non-PIN class. 33 rows were re-baselined this way; most old values
-# were different molecules, the rest were spelling moves toward the Blue Book
-# ('isopropyl' -> 'propan-2-yl',; 'isochromane' ->
+#   * a tracked name (expected is a string, row in neither dict below): the current
+#     raw name, full-InChIKey exact, the gate-on PIN-tier name at pin_verified, and not
+#     in a known non-PIN class. 33 rows were re-baselined this way; most old values
+#     were different molecules, the rest were spelling moves toward the Blue Book
+# ('isopropyl' -> 'propan-2-yl', 'isochromane' ->
 # '3,4-dihydro-1H-2-benzopyran (PIN)' the Blue Book; 'tetrahydroxy-7-oxa-
-# bicyclo...' -> '...heptane-2,3,4,5-tetrol',:26834 and RB-VB
-#:23710); the enclosing marks of; the (g) order of s05, (c)
-# spiro numbering of s43 and the pyrimidine-2,4(1H,3H)-dione of s37, all fixed in
-# wp2/wp5). The sugar and amino-acid names (s11, s24, m21, m28, m31, m32) rest on
+# bicyclo...' -> '...heptane-2,3,4,5-tetrol', and RB-VB (
+#); the enclosing marks of the order of s05
+#     spiro numbering of s43 and the pyrimidine-2,4(1H,3H)-dione of s37, all fixed in
+#     wp2/wp5). The sugar and amino-acid names (s11, s24, m21, m28, m31, m32) rest on
 # user decision D-a, m45 (was m48) on the controller ruling for stereoparents
-# (TRIAGE.md 'User decisions', 'Controller rulings').
+#     (TRIAGE.md 'User decisions', 'Controller rulings').
 # wp7 (verification panel): an RT sweep over EVERY string row (not only the 92
-# formerly red ones) found six more that denote a different molecule or do not parse
-# (s50, m15, m17-m19, m30); they now take the tier contract, and m17/m18 carry their
-# derived 24(28) spelling as a strict-xfail target (_DERIVED_TARGETS). Every tracked
-# row is now full-InChIKey exact (test_every_tracked_row_is_rt_exact).
-# * _TIER_CONTRACT (expected None): the PIN tier fails closed and best-effort names
-# the molecule RT-exact. 27 rows are D-abstain (raw gives the whole failure
-# sentinel) and 26 rows are raw names that are NOT RT-exact (13 wrong molecule, 10
+#     formerly red ones) found six more that denote a different molecule or do not parse
+#     (s50, m15, m17-m19, m30); they now take the tier contract, and m17/m18 carry their
+#     derived 24(28) spelling as a strict-xfail target (_DERIVED_TARGETS). Every tracked
+#     row is now full-InChIKey exact (test_every_tracked_row_is_rt_exact).
+#   * _TIER_CONTRACT (expected None): the PIN tier fails closed and best-effort names
+#     the molecule RT-exact. 27 rows are D-abstain (raw gives the whole failure
+#     sentinel) and 26 rows are raw names that are NOT RT-exact (13 wrong molecule, 10
 # OPSIN-unparseable, 3 stereo/protonation omission; wp7 added s50, m18, m30
-# (wrong molecule) and m15, m17, m19 (unparseable) to wp6's 20) -- known gate-off 0-wrong
-# producers that the gate voids (TODO section J, 'Latent 0-wrong class'). A
-# sentinel or a wrong raw name is never accepted as a value (TRIAGE.md 'Exit
-# criteria'); the tier contract checks what ships (gate on).
-# * _KNOWN_NON_PIN: the name is RT-exact but in a class that is not the PIN, and the
-# PIN tier now labels it below pin_verified (wp3/wp5). The row asserts that honest
-# demotion; test_stereo_pin_not_built_yet carries a strict xfail per row, which
-# XPASSes once a PIN producer lands (or if the label regresses).
-# * _PIN_TARGET: a pin_verified name that is not the PIN, with a Blue-Book-derived
-# target; the row is a strict xfail on the target string.
-# * _LIST_NAME_NOT_THE_PIN: a natural-product list name, labelled pin_verified by its
-# list identity at every tier (user decision 2026-09-30); a strict xfail on the
-# systematic PIN string in test_stereo_pin_not_built_yet.
+#     (wrong molecule) and m15, m17, m19 (unparseable) to wp6's 20) -- known gate-off 0-wrong
+#     producers that the gate voids (TODO section J, 'Latent 0-wrong class'). A
+#     sentinel or a wrong raw name is never accepted as a value (TRIAGE.md 'Exit
+#     criteria'); the tier contract checks what ships (gate on).
+#   * _KNOWN_NON_PIN: the name is RT-exact but in a class that is not the PIN, and the
+#     PIN tier now labels it below pin_verified (wp3/wp5). The row asserts that honest
+#     demotion; test_stereo_pin_not_built_yet carries a strict xfail per row, which
+#     XPASSes once a PIN producer lands (or if the label regresses).
+#   * _PIN_TARGET: a pin_verified name that is not the PIN, with a Blue-Book-derived
+#     target; the row is a strict xfail on the target string.
+#   * _LIST_NAME_NOT_THE_PIN: a natural-product list name, labelled pin_verified by its
+#     list identity at every tier (user decision 2026-09-30); a strict xfail on the
+#     systematic PIN string in test_stereo_pin_not_built_yet.
 _TIER_CONTRACT = {
     "CC(C)(O)[C@@H]1CC[C@@](C)([C@H]2CC[C@]3(C)[C@@H]2CC[C@@H]2[C@@]4(C)CCC"
     "(=O)C(C)(C)[C@@H]4CC[C@]23C)O1",
@@ -138,7 +138,7 @@ SMALL_STEREO_COMPOUNDS = [
     # s00, leads program L4 item 30b: was '(1S)-1-azaniumylethane-1-phosphonate', the suffix form
     # that "Substitution of mononuclear noncarbon oxoacids with hydrogen atoms attached
     # to the central atom (substitutable hydrogen)" (the Blue Book) rejects ('ethylphosphonic
-    # acid (PIN) (not ethanephosphonic acid)',:35461; Note:35457). The functional-parent name is
+    # acid (PIN) (not ethanephosphonic acid)'; Note). The functional-parent name is
     # OPSIN 2.9.0 full-InChIKey exact (asserted by _assert_demoted); the row stays a known non-PIN
     # (the azaniumyl zwitterion label), only its spelling moved.
     ('C[C@@H]([NH3+])P(=O)([O-])[O-]', '[(1S)-1-azaniumylethyl]phosphonate'),  # MISSING_STEREO - wrong parent
@@ -165,9 +165,9 @@ SMALL_STEREO_COMPOUNDS = [
     ('C=C(C(=O)OC)N1C(=O)C[C@@H](C)C1=O', 'methyl 2-[(3R)-3-methyl-2,5-dioxopyrrolidin-1-yl]prop-2-enoate'),  # MISSING_STEREO - wrong parent; depth-independent naming v11
     ('CC(=O)[C@@H](C)Nc1ccccc1C(=O)O', None),
     # wp7 change-asserted-value (s19, s20): compares LETTERS first, locants and hyphens
-    # never (the Blue Book;:3477 "begins with the first letter of its complete
+    # never (the Blue Book; "begins with the first letter of its complete
     # name"): propanylidene < propenyl, and hydroxymethyl, an initial segment of hydroxymethylpentyl,
-    # comes first (:21663 '...-4-methyl-3-methylidenehexanoic acid (PIN)'). The old values let '-'
+    # comes first ('...-4-methyl-3-methylidenehexanoic acid (PIN)'). The old values let '-'
     # sort before a letter ('prop-' < 'propa'). OPSIN 2.9.0 full-InChIKey exact (outside the engine).
     ('C=C[C@]1(C)CCC(=C(C)C)C[C@H]1C(=C)C', '(1S,2S)-1-ethenyl-1-methyl-4-(propan-2-ylidene)-2-(prop-1-en-2-yl)cyclohexane'),  # was '...-2-(prop-1-en-2-yl)-4-(propan-2-ylidene)cyclohexane'
     ('CC(C)CC[C@@H](O)[C@H]1C(=O)OC[C@@H]1CO', '(3S,4S)-4-(hydroxymethyl)-3-[(1R)-1-hydroxy-4-methylpentyl]oxolan-2-one'),  # was '(3S,4S)-3-[(1R)-1-hydroxy-4-methylpentyl]-4-(hydroxymethyl)oxolan-2-one'
@@ -177,10 +177,10 @@ SMALL_STEREO_COMPOUNDS = [
     # s24, decision A part 2 (user decision A, 2026-09-26): an amino acid substituted on its
     # NITROGEN takes the systematic substitutive name at the PIN tier.
     # (the Blue Book): -NH-CO-R is named "(1) substitutively, by using a prefix formed
-    # by changing the final letter 'e' in the complete name of the amide to 'o'" (:32995);
-    # "Method (1) generates preferred IUPAC names." (:32998); an N-substituted glycine is
-    # printed on the acetic acid parent at:33213. The N-acyl retained form ('N-[(6E)-4-
-    # hydroxyoct-6-enoyl]glycine',:54480) is general nomenclature:50943).
+    # by changing the final letter 'e' in the complete name of the amide to 'o'";
+    # "Method (1) generates preferred IUPAC names."; an N-substituted glycine is
+    # printed on the acetic acid parent at. The N-acyl retained form ('N-[(6E)-4-
+    # hydroxyoct-6-enoyl]glycine') is general nomenclature.
     # OPSIN 2.9.0 full-InChIKey exact (outside the engine).
     ('C/C=C/CC(O)CCC(=O)NCC(=O)O', '[(6E)-4-hydroxyoct-6-enamido]acetic acid'),  # was 'N-[(6E)-4-hydroxyoct-6-enoyl]glycine'
     ('CCC[C@@H]1OCc2c(O)cccc2[C@H]1O', '(3S,4R)-3-propyl-3,4-dihydro-1H-2-benzopyran-4,8-diol'),  # NEWLY_RT
@@ -203,7 +203,7 @@ SMALL_STEREO_COMPOUNDS = [
     ('CCCCC[C@@H](O)[C@@H](O)c1cc(OC)cc(=O)o1', '6-[(1R,2R)-1,2-dihydroxyheptyl]-4-methoxy-2H-pyran-2-one'),
     ('C[C@H]1C[C@H](O)[C@@H]2[C@H]1[C@@H]1[C@H](CC[C@]2(C)O)[C@@]1(C)CO', None),
     # j7 (TRIAGE g5 C15): the tripeptide's substitutive PIN (nested amido prefix,
-    # method (1):32995; controller ruling: peptide names are not
+    # method (1); controller ruling: peptide names are not
     # PINs); was the retained 'prolylalanylalanine'. OPSIN full-InChIKey exact.
     ('C[C@H](NC(=O)[C@H](C)NC(=O)[C@@H]1CCCN1)C(=O)O', '(2S)-2-{(2S)-2-[(2S)-pyrrolidine-2-carboxamido]propanamido}propanoic acid'),
     ('CCCCCC=CC1=C(CO)C(=O)C[C@H](O)[C@@H]1O', '(4R,5S)-3-(hept-1-en-1-yl)-4,5-dihydroxy-2-(hydroxymethyl)cyclohex-2-en-1-one'),
@@ -237,10 +237,10 @@ MEDIUM_STEREO_COMPOUNDS = [
     ('Oc1ccc2c(c1)O[C@H](c1ccc(O)c(O)c1)[C@@H](O)[C@@H]2O', '(2R,3S,4R)-2-(3,4-dihydroxyphenyl)-3,4-dihydro-2H-1-benzopyran-3,4,7-triol'),
     # a phase Plan 02 Task 03: estra ring locant correction 1,2,4 → 1,3,5
     # (canonical estra-1,3,5-triene numbering for aromatic A-ring per
-    #; per Plan 01 SUMMARY this is "unrelated to a phase"
+    # per Plan 01 SUMMARY this is "unrelated to a phase"
     # incidental locant correction). Acceptable churn.
     # j7: the estrane numbering map had C-11/C-12 swapped; with it fixed the
-    # alpha/beta form resolves:51053 "This method is
+    # alpha/beta form resolves ("This method is
     # preferred"); OPSIN full-InChIKey exact.
     ('C[C@]12CC[C@@H]3c4ccc(O)cc4CC[C@H]3[C@@H]1[C@@H](O)[C@@H](O)[C@@H]2O', '(8R,9S,13S,14S,15R,16R,17R)-13-methyl-7,8,9,11,12,13,14,15,16,17-decahydro-6H-cyclopenta[a]phenanthrene-3,15,16,17-tetrol'),  # NPL 2026-11-01: INTRODUCTION (the Blue Book) no PIN for estrane; the systematic name, OPSIN 2.9.0 full-key exact
     ('COc1cc(O)c2c(c1)C(=O)C1=C(C2=O)[C@@H](O)C[C@@](C)(O)C1', '(1S,3S)-1,3,8-trihydroxy-6-methoxy-3-methyl-1,2,3,4-tetrahydroanthracene-9,10-dione'),
@@ -251,16 +251,16 @@ MEDIUM_STEREO_COMPOUNDS = [
     # j7 (TRIAGE g3 C05): the substitutive PIN, was the retained 'tyrosylvalylarginine'.
     # change-asserted-value (lane/l15 task A4): was '...-5-(carbamimidoylamino)pentanoic acid', the prefix of the drawing
     # H2N-C(=NH)-NH-; this row draws the guanidine as (H2N)2C=N-. Primary source: (the Blue Book)
-    # "In the presence of a characteristic group having seniority over guanidine (see item 11 in, the following
+    # "In the presence of a characteristic group having seniority over guanidine (see item 11 in), the following
     # prefixes are used": 'carbamimidoylamino (preferred prefix)' for H2N-C(=NH)-NH- and '(diaminomethylidene)amino
     # (preferred prefix)' for (H2N)2C=N-, with '4-[(diaminomethylidene)amino]butanoic acid (PIN)' for
-    # (H2N)2C=N-CH2-CH2-CH2-COOH (:34282); the row at:233 above, drawn the same way, already had it. Independent check:
+    # (H2N)2C=N-CH2-CH2-CH2-COOH; the row at:233 above, drawn the same way, already had it. Independent check:
     # ``assert_full_rt`` in ``test_l15_wider_tier_pins.py::test_the_guanidine_drawing_decides_the_prefix`` reads the name
     # back with OPSIN to the input's full InChIKey. Mutation: fails at the lane start.
     ('CC(C)[C@H](NC(=O)[C@@H](N)Cc1ccc(O)cc1)C(=O)N[C@@H](CCCN=C(N)N)C(=O)O', '(2S)-2-{(2S)-2-[(2S)-2-amino-3-(4-hydroxyphenyl)propanamido]-3-methylbutanamido}-5-[(diaminomethylidene)amino]pentanoic acid'),
-    # wp7 change-asserted-value (m08): 'dimethyl' keys at 'methyl', before 'oxo':3448); a primed
-    # locant is a locant:3442), not text that sorts before letters. OPSIN full-InChIKey exact.
-    # quick-wins F-Q1: von Baeyer superscripts as low as possible, the Blue Book);
+    # wp7 change-asserted-value (m08): 'dimethyl' keys at 'methyl', before 'oxo'; a primed
+    # locant is a locant, not text that sorts before letters. OPSIN full-InChIKey exact.
+    # quick-wins F-Q1: von Baeyer superscripts as low as possible (the Blue Book);
     # was "(10'S,17'S)-9',13'-dimethyl-5,6'-dioxospiro[oxolane-2,14'-tetracyclo[8.7.0.0^4,9.0^13,17]heptadeca-2,4-diene]"
     ('CC12CCC(=O)C=C1C=CC1[C@@H]2CCC2(C)[C@H]1CCC21CCC(=O)O1', "(1'S,11'S)-2',15'-dimethyl-5,5'-dioxospiro[oxolane-2,14'-tetracyclo[8.7.0.0^2,7.0^11,15]heptadeca-6,8-diene]"),
     ('C=C(C)[C@H]1CC[C@]2(C)[C@@H]1CC[C@]1(C)C/C=C(\\C)CC/C=C(\\C)CC[C@H]12', None),
@@ -269,7 +269,7 @@ MEDIUM_STEREO_COMPOUNDS = [
     ('CC(C)(O)[C@@H]1CC[C@@](C)([C@H]2CC[C@]3(C)[C@@H]2CC[C@@H]2[C@@]4(C)CCC(=O)C(C)(C)[C@@H]4CC[C@]23C)O1', None),
     ('C/C1=C/C[C@H](O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)/C(C)=C/[C@H]2OC(=O)[C@H](C)[C@@H]2CC1', None),
     ('CC1(C)OC[C@]2(C)[C@@H](CC[C@@]3(C)[C@H]2[C@@H](O)C[C@H]2C[C@@H]4C[C@@]23CC[C@]4(O)CO)O1', None),  # Updated P72: IUPAC citation order
-    # quick-wins F-Q1: superscripts {1,3,8,9,9,12,16,21} before {1,5,8,8,9,14,16,21},:9685);
+    # quick-wins F-Q1: superscripts {1,3,8,9,9,12,16,21} before {1,5,8,8,9,14,16,21};
     # was 'methyl (8R,17R,21S)-15-methyl-5,15-diazahexacyclo[14.2.2.1^1,5.0^8,16.0^9,14.0^8,21]henicosa-9,11,13-triene-17-carboxylate'
     ('COC(=O)[C@@H]1CC23CCCN4CC[C@@]5(c6ccccc6N(C)C15CC2)[C@@H]43', 'methyl (9R,18R,21S)-2-methyl-2,12-diazahexacyclo[14.2.2.1^9,12.0^1,9.0^3,8.0^16,21]henicosa-3,5,7-triene-18-carboxylate'),
     ('COc1cc2c(cc1OC)[C@H]1Cc3ccc(OC)c(OC)c3CN1CC2', None),  # wp7: was 'berberine' (a different compound, the unsaturated alkaloid; tetrahydropalmatine is the input)
@@ -303,7 +303,7 @@ MEDIUM_STEREO_COMPOUNDS = [
     ('C[C@H]1C=C[C@H]2C[C@@H](O)CC[C@H]2[C@@H]1c1cc(N)c(C=O)c(=O)o1', None),  # Fixed: ring boundary fix changed substituent/locant assignment
     ('CC(C)=CCC/C(C)=C/CC[C@]1(C)Cc2c(c(O)cc3c2CN([C@H]2CCCNC2=O)C3=O)C[C@@H]1O', None),
     # a phase Plan 02 Task 03: indole+peptide chain. Pre-148 ring-as-parent
-    # (`-3-(2-aminoethyl)-1H-indole` suffix); post-148 cascade per (a)
+    # (`-3-(2-aminoethyl)-1H-indole` suffix); post-148 cascade per
     # selects propanamide chain as parent with indole as `1H-indol-3-yl`
     # substituent. Acceptable churn (cascade decision IUPAC-correct).
     ('CC(=O)N[C@@H](CC(C)C)C(=O)N(C)[C@@H](Cc1ccccc1)C(=O)N/C=C\\c1c[nH]c2ccccc12', None),  # a phase cascade unblock; depth-independent naming v11; N-bracket fix v15
@@ -363,8 +363,8 @@ _KNOWN_NON_PIN = {
         "von Baeyer name of a system with ortho-fused 5+/6 rings; the (bridged) fusion "
         "name is the PIN (P-52.2.4.1 :23710; large-polycycle Task 6a); shipped at "
         "systematic_verified", None),
-    # m27 == m43 left this map (NPL 2026-11-01): the acid is now the principal group acids outrank
-    # esters,, the name is '...-yl]-6-hydroxy-6-methylhept-4-enoic acid' on cyclopenta[a]phenanthrene, a
+    # m27 == m43 left this map (NPL 2026-11-01): the acid is now the principal group (acids outrank
+    # esters), the name is '...-yl]-6-hydroxy-6-methylhept-4-enoic acid' on cyclopenta[a]phenanthrene, a
     # tracked pin_verified row (OPSIN 2.9.0 full-key exact).
 }
 
@@ -377,10 +377,10 @@ _KNOWN_NON_PIN = {
 # ("Preferred IUPAC names (PINs) are not identified for the compounds in this
 # Chapter", the Blue Book) is recorded in TRIAGE.
 _LIST_NAME_NOT_THE_PIN = {
-    # s21: 'germacrane':51375, Table 10.1 (c) terpenes:51413). OPSIN 2.9.0
+    # s21: 'germacrane' (Table 10.1 (c) terpenes). OPSIN 2.9.0
     # reads neither it nor its systematic name (no lowercase pseudoasymmetric
     # descriptor; '13-norgermacrane (1R,4s,7S)-4-ethyl-1,7-dimethylcyclodecane',
-    #:51471); '(1R,7S)-1,7-dimethyl-4-(propan-2-yl)cyclodecane', the systematic name
+    #); '(1R,7S)-1,7-dimethyl-4-(propan-2-yl)cyclodecane', the systematic name
     # without the '4s', reads back to the input's constitution and R/S centres.
     "CC(C)[C@@H]1CC[C@H](C)CCC[C@H](C)CC1": (
         "'germacrane', the np_stereoparent list name (P-100 :50943, no PINs for natural "
@@ -414,7 +414,7 @@ def _assert_demoted(smiles, expected_name):
 def _assert_list_identity(smiles, expected_name):
     """A natural-product list name (_LIST_NAME_NOT_THE_PIN). NPL 2026-11-01: INTRODUCTION
     (the Blue Book) "Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter"; the
-    route offers the systematic name of Chapters to first (:50943), so the default tier gives the
+    route offers the systematic name of Chapters to first, so the default tier gives the
     systematic name ('(1R,4s,7S)-1,7-dimethyl-4-(propan-2-yl)cyclodecane'), pin_unverified because OPSIN 2.9.0
     parses no lowercase pseudoasymmetric descriptor (its stereo-stripped form reads back to the input's
     constitution); the best-effort tier keeps the list name, labelled systematic_verified by its list identity
@@ -425,7 +425,7 @@ def _assert_list_identity(smiles, expected_name):
     assert r["name"] == systematic, (
         f"LIST-NAME ROW CHANGED: {smiles}: expected {systematic!r}, got {r['name']!r}")
     assert r["tier"] == "pin_unverified" and not r["is_pin"], r
-    # 2026-11-01 (changed asserted value; advisor ruling, internal notes): was 'germacrane' at best-effort. The default tier ships the systematic name through its stereo-layer carve-out, and a name of the PIN path outranks a list name OPSIN cannot read INTRODUCTION, the Blue Book; user decision 2026-10-31, systematic name first). A name still ships at every tier (user decision 2026-09-30).
+    # 2026-11-01 (changed asserted value; advisor ruling, internal notes): was 'germacrane' at best-effort. The default tier ships the systematic name through its stereo-layer carve-out, and a name of the PIN path outranks a list name OPSIN cannot read (INTRODUCTION, the Blue Book; user decision 2026-10-31, systematic name first). A name still ships at every tier (user decision 2026-09-30).
     r = name_best_effort(smiles)
     assert r["name"] == systematic, (
         f"LIST-NAME ROW CHANGED: {smiles}: expected {systematic!r}, got "
@@ -486,12 +486,12 @@ def test_medium_stereo_baseline(smiles, expected_name):
 
 
 # wp7: tier-contract rows whose raw name misreads a 24(28)-methylidene as '24-ene'.
-# The derived spelling cites the exocyclic bond with its compound locant;
+# The derived spelling cites the exocyclic bond with its compound locant (
 # stereoparent names kept by the controller ruling on names) and is OPSIN 2.9.0
 # full-InChIKey exact. j7: the steroid unsaturation finder now emits every compound
-# locant (1), the Blue Book), so both rows pass; m17's stigmastane
+# locant (the Blue Book), so both rows pass; m17's stigmastane
 # map (C-11/C-12 swapped) is fixed too, so its name takes the preferred
-# alpha/beta form:51053) instead of the whole-graph R/S target.
+# alpha/beta form instead of the whole-graph R/S target.
 _DERIVED_TARGETS = {
     # m17 (stigmastadienol)
     "C/C=C(/CC[C@@H](C)[C@H]1CC[C@H]2C3=CC[C@H]4C[C@@H](O)CC[C@]4(C)[C@H]3CC[C@]12C)C(C)C":
@@ -502,7 +502,7 @@ _DERIVED_TARGETS = {
 }
 
 
-@pytest.mark.usefixtures("np_producer_only")   # NPL 2026-11-01: the producer's spelling, the Blue Book)
+@pytest.mark.usefixtures("np_producer_only")   # NPL 2026-11-01: the producer's spelling (the Blue Book)
 @pytest.mark.parametrize("smiles,target", list(_DERIVED_TARGETS.items()))
 def test_steroid_24_28_methylidene_target(smiles, target):
     from tests.support.rt_assert import name_is_rt_exact

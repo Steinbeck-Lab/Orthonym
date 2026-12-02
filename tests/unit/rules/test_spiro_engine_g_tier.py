@@ -1,15 +1,15 @@
-""" (g) in the numbering of the general engine's spiro parents (LO7).
+"""in the numbering of the general engine's spiro parents (LO7).
 
-``### **** NUMBERING`` (the Blue Book): "When several structural features appear in
+``### NUMBERING`` (the Blue Book): "When several structural features appear in
 cyclic and acyclic compounds, low locants are assigned to them in the following decreasing order of
-seniority" (:3221), and criterion "(g) lowest locants for the substituent cited first as a prefix in
-the name" (:3307); '1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-nitronaphthalene)' (:3318).
-The prefix that is cited first is the first one in alphanumerical order, ``### ****
-ALPHANUMERICAL ORDER`` (:3436): "Alphanumerical order is used to establish the order of citation of
-detachable substituent prefixes... and the numbering of a chain, ring, or ring system when a choice
-is possible" (:3440), and ``****``: "The name of a prefix for a substituent is considered to
-begin with the first letter of its complete name" (:3477). A spiro system is numbered by
-``****`` / ``****`` (:10079,:10095, "(a) low locants are allocated to
+seniority", and criterion "(g) lowest locants for the substituent cited first as a prefix in
+the name"; '1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-nitronaphthalene)'.
+The prefix that is cited first is the first one in alphanumerical order, ``###
+ALPHANUMERICAL ORDER``: "Alphanumerical order is used to establish the order of citation of
+detachable substituent prefixes ... and the numbering of a chain, ring, or ring system when a choice
+is possible", and ````: "The name of a prefix for a substituent is considered to
+begin with the first letter of its complete name". A spiro system is numbered by
+```` / ```` ("(a) low locants are allocated to
 heteroatoms as a set"); when those leave the numberings of a symmetric system tied, (g) decides.
 
 The PIN path of the spiro parents has had the tier since the numbering of the whole molecule was given
@@ -77,7 +77,7 @@ def test_the_prefix_cited_first_takes_the_lower_of_the_tied_locants(smiles, expe
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # decided before (g): the heteroatom locants (a), (b)), 3-oxa-9-aza, not 9-oxa-3-aza
+    # decided before (g): the heteroatom locants ((b)), 3-oxa-9-aza, not 9-oxa-3-aza
     ("O=S(=O)(c8ccccc8)N1CCC2(CC1)CCOCC2", "9-(benzenesulfonyl)-3-oxa-9-azaspiro[5.5]undecane"),
     # decided before (g): the rings of a spiro[3.5] system have an order, the locants are fixed
     ("C1N(c8ccccc8)CC12CCN(S(=O)(=O)c8ccccc8)CC2",

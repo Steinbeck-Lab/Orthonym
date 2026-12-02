@@ -2,7 +2,7 @@
 End-to-end integration tests for multi-bond decomposition (a phase, Plan 03).
 
 Tests real molecules with 2+ cleavable bonds through the full pipeline
-(SMILES -> name_compound -> IUPAC name) to verify:
+(SMILES -> name_compound() -> IUPAC name) to verify:
 
 1. Triglycerides (3 ester bonds) produce decomposition names
 2. Phospholipids (2 ester + phosphate) produce non-duplicate names
@@ -111,7 +111,7 @@ class TestPerformanceGuard:
 
     @pytest.mark.integration
     def test_hexaester_completes_without_a_hang(self):
-        """Hexaacetyl sorbitol (6 ester bonds): name_compound must complete
+        """Hexaacetyl sorbitol (6 ester bonds): name_compound() must complete
         without a hang or timeout."""
         smi = "CC(=O)OCC(OC(C)=O)C(OC(C)=O)C(OC(C)=O)C(OC(C)=O)COC(C)=O"
         t0 = time.time()

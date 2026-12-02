@@ -1,6 +1,6 @@
 """The anions X=C=[N-] and X=[N-]: the azanide of their '-ylidene' group, never an acyl azanide.
 
- "Anionic centers on other characteristic groups" (the Blue Book): anionic centres on other
+"Anionic centers on other characteristic groups" (the Blue Book): anionic centres on other
 characteristic groups "are named on the basis of the corresponding anionic parent hydrides" ('acetylazanide (PIN)',
 'hydroxyazanide (preselected name)'). The cumulated anion of HN=C=O has no acyl group (its N-C bond is double), so
 it is the azanide of the one-carbon group =C=O ('(oxomethylidene)azanide'), and O=[N-] the azanide of =O

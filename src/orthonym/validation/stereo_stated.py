@@ -6,7 +6,7 @@ the name. The flag used to be set for one producer only, the general engine unde
 ``ORTHONYM_BE_STRIP_STEREO``, so a name of the strict path or of the composer that left the
 configuration out carried ``False``:
 
-    C[N+](C)=C/C=C/C=C/N1CCCC1 -> 1-[5-(dimethylamino)penta-2,4-dien-1-ylidene]pyrrolidin-1-ium
+    C[N+](C)=C/C=C/C=C/N1CCCC1  ->  1-[5-(dimethylamino)penta-2,4-dien-1-ylidene]pyrrolidin-1-ium
                                      (pin_verified; two configured double bonds in the input, none in the name)
 
 The two double bonds are single bonds in the form of the cation that gives the PIN, so the name
@@ -23,11 +23,11 @@ a grammar carve-out) has no read-back and is not flagged: the flag never guesses
 of the name (a token count would miss ``L-phenylalanine`` and over-count ``bis{(E)-...}``).
 
 Blue Book (no PIN decision here; the name and its tier are the ones the row had before):
- "Omission of stereodescriptors" (the Blue Book),:44637: the omission of the
+"Omission of stereodescriptors" (the Blue Book),: the omission of the
 descriptors of double bonds is recommended only for three- to seven-membered unsaturated alicyclic
 rings, and "From nine-membered rings onwards, stereodescriptors are required."
-"Compounds containing more than one double bond" (:47102),:47104: "The stereodescriptors 'E' and
-'Z' related to the parent are cited... before the complete name of the compound". The book gives
+"Compounds containing more than one double bond",: "The stereodescriptors 'E' and
+'Z' related to the parent are cited ... before the complete name of the compound". The book gives
 no PIN for the input's configuration in a form whose double bonds are single bonds; the tier is
 not moved (ASSUMED: the user ruling of 2026-10-13, a name that had a PIN keeps it).
 """

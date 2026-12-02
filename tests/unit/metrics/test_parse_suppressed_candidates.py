@@ -2,7 +2,7 @@
 
 `metrics/breadth.py:109` already matches
 
-     suppressed (different molecule): '<name>' (opsin=<smiles>)
+    suppressed (different molecule): '<name>' (opsin=<smiles>)
 
 to attribute the abstention, but its regex has no capture groups, so the built
 candidate and the molecule OPSIN read it as were both discarded. Without them the

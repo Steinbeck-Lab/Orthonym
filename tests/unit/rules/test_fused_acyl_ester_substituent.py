@@ -13,7 +13,7 @@ carbon count once one SMARTS matched:
 'acetyl' is CH3-CO- (the Blue Book, "acyl groups are formed by subtracting
 all -OH groups from oxoacids for example 'acetyl', CH3-CO-"), and an ester is
 not its acid. Both are now refused, so the substituent reaches the general
-substituent namer or the decomposition route. (:31663): "All
+substituent namer or the decomposition route.: "All
 preferred IUPAC names for esters are named by functional class nomenclature."
 """
 import pytest

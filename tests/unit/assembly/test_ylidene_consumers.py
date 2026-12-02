@@ -4,13 +4,13 @@ a phase, consumer half.
 
 Five namers cite a fragment that is DOUBLE-bonded to their core -- the
 semicarbazone and hydrazone namers in ``composer``, the azine handler, the
-cumulative ium/ide chain emitter in ``rules.ions``, and the (3) ketene
+cumulative ium/ide chain emitter in ``rules.ions``, and the ketene
 branch. All five used to do the same thing:
 
     yl = name_substituent(mol, frag, c)
     if not yl.endswith("yl"):
         return None
-    ... f"{yl}idene"...
+    ... f"{yl}idene" ...
 
 That is the free-valence morphology being decided a SECOND time, in the
 consumer, by rewriting a token. It only ever worked because the pipeline was
@@ -23,8 +23,8 @@ rather than rewrites. These tests pin the end-to-end names so the surgery
 cannot come back: each one FAILS both if the pipeline regresses to ``-yl`` and
 if a consumer starts appending morphemes again.
 
-References: IUPAC 2013; (hydrazone), (azine),
- (semicarbazone), (3) (ketene ylidene-methanone).
+References: IUPAC 2013 (hydrazone), (azine),
+(semicarbazone), (ketene ylidene-methanone).
 """
 import pytest
 
@@ -67,7 +67,7 @@ class TestAzine:
 class TestKeteneOxomethylidene:
 
     def test_ring_ylidene_methanone(self):
-        """(3): O=C=C(ring) -> '<ring-ylidene>methanone'."""
+        """O=C=C(ring) -> '<ring-ylidene>methanone'."""
         assert _name("O=C=C1CCCCC1") == "cyclohexylidenemethanone"
 
 

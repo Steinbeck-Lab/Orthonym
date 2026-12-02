@@ -6,7 +6,7 @@ The count of atoms and charges (``perception/metals.py::atom_and_charge_ledger_o
 of the metal, and RDKit gives a bare ``[Fe+3]``, ``[Ti+3]``, ``[Cu+2]`` or ``[Cr+3]`` one radical electron from its
 default valence, so ``Cl[Fe](Cl)Cl`` had no name while ``[Fe+3].[Cl-].[Cl-].[Cl-]`` had ``iron(III) chloride``. A
 monoatomic ion's name carries no radical. The label is ``systematic_verified``: the drawing as written is not the
-drawing named (the contributor guide, scope), and a name of a compound without carbon is never a PIN, the Blue Book).
+drawing named (the contributor guide, scope), and a name of a compound without carbon is never a PIN (the Blue Book).
 """
 import pytest
 from rdkit import Chem

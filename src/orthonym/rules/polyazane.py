@@ -1,26 +1,26 @@
-"""Polyazane parent-hydride family / /.
+"""Polyazane parent-hydride family (/ /).
 
 Acyclic chains of nitrogen atoms joined by N-N bonds:
 
-    saturated: NN -> hydrazine, NNN -> triazane, NNNN -> tetraazane,...
-    unsaturated: N=N -> diazene, N=NN -> triazene, N=NNN -> tetraaz-1-ene
-                   (di-/trinuclear omit the ene locant, (d):2937;
+    saturated    : NN -> hydrazine, NNN -> triazane, NNNN -> tetraazane, ...
+    unsaturated  : N=N -> diazene, N=NN -> triazene, N=NNN -> tetraaz-1-ene
+                   (di-/trinuclear omit the ene locant,
                     tetraazene on keep it -- tetraaz-1-ene vs -2-ene differ)
     azo: R-N=N-R -> dimethyldiazene / diphenyldiazene
-                        (diazene omits locants — each N is =N-;
+                        (diazene omits locants — each N is =N-)
     substituted hydrazine: CNN -> methylhydrazine (N-N keeps 1,1-/1,2- locants)
-    the hydrazine or the diazene as the parent, the Blue Book): when no
+    the hydrazine or the diazene as the parent (the Blue Book): when no
                 characteristic group of the classes 1 to 20 of and no ring nitrogen is present
                 (``validation.spelling.polyazane_parent``), the substituents of the unit may hold a halogen,
                 an ether or sulfide, a nitro group, or a ring or atom of an element that nitrogen
-                outranks (Si, P, B... O, S):
+                outranks (Si, P, B ... O, S):
                 NNc1ccc(Cl)cc1 -> (4-chlorophenyl)hydrazine,
-                C1=COCC(NNC2CCC[SiH2]2)=C1 -> 1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine (:18950),
-                Clc1ccc(N=Nc2ccccc2)cc1 -> (4-chlorophenyl)(phenyl)diazene,:38778)
+                C1=COCC(NNC2CCC[SiH2]2)=C1 -> 1-(2H-pyran-3-yl)-2-(silolan-2-yl)hydrazine,
+                Clc1ccc(N=Nc2ccccc2)cc1 -> (4-chlorophenyl)(phenyl)diazene
 
 ``hydrazine`` and ``diazene`` are retained / preselected PINs (NOT "diazane" /
 "diimide"); the longer members are systematic ``<multiplier>azane`` / ``…az-n-ene``
-: no elision of the multiplier vowel -> "tetraazane").
+(no elision of the multiplier vowel -> "tetraazane").
 
 Graph classifier (NOT SMARTS — feedback_smarts_and_seniority). Fail-closed: an
 amine (no N-N bond), a diamine (N-C-C-N), hydroxylamine (N-O), a hydrazone
@@ -37,7 +37,7 @@ from ..data.multipliers import multiplier_table
 from ..perception.molcache import atoms_of  # audit 2026-09-03 (S2): per-call atom/bond tuples
 from .substituent_purity import organyl_prefix_name
 
-# Saturated homogeneous N-chain PINs /. n=2 is the
+# Saturated homogeneous N-chain PINs (/). n=2 is the
 # retained "hydrazine"; n>=3 is "<numerical prefix>azane".
 # (the Blue Book): "The final 'a' of a numerical prefix is not elided
 # before 'azane'" -- so nona+azane = "nonaazane" (both a's), built by the
@@ -64,14 +64,14 @@ def _ene_parent(n: int, locant: Optional[int]) -> Optional[str]:
         return None
     stem = sat[:-3]                           # strip 'ane' -> 'triazane' -> 'triaz'
     if locant is None:
-        # (d): the omitted-locant form -> 'triaz' + 'ene' = 'triazene'.
+        # the omitted-locant form -> 'triaz' + 'ene' = 'triazene'.
         return f"{stem}ene"
     return f"{stem}-{locant}-ene"             # 'triaz' -> 'triaz-1-ene'
 
 
 def _ene_locant_is_unambiguous(n: int) -> bool:
-    """(d) (``the Blue Book``; example ``H2N-N=NH triazene``,
-    ``:2937``): the double-bond locant of an UNSUBSTITUTED monounsaturated
+    """(the Blue Book; example ``H2N-N=NH triazene``,
+    ): the double-bond locant of an UNSUBSTITUTED monounsaturated
     homogeneous chain is omitted when only ONE double-bond isomer exists up to the
     chain's end-to-end symmetry -- the rule's *"dinuclear and trinuclear"* bound.
 
@@ -79,7 +79,7 @@ def _ene_locant_is_unambiguous(n: int) -> bool:
     end maps bond ``b`` to ``n-b``, so the distinct positions are
     ``{min(b, n-b)}``. That set has size 1 exactly for ``n <= 3`` (diazene,
     triazene) and grows from tetraazene on (``tetraaz-1-ene`` vs ``tetraaz-2-ene``
-    are different compounds, so the locant is essential --.
+    are different compounds, so the locant is essential --).
     """
     if n < 2:
         return False
@@ -171,9 +171,9 @@ def _format_n2_substituents(subs: List[Tuple[int, str]],
                             labelled_parent: bool = False) -> Optional[str]:
     """Cite substituents on a 2-N parent (hydrazine or diazene).
 
-    A SINGLE substituent omits the locant — its position on the
+    A SINGLE substituent omits the locant (— its position on the
     2-N parent is unambiguous): ``methylhydrazine`` / ``phenylhydrazine`` /
-    ``methyldiazene`` (BB PINs, /, NOT
+    ``methyldiazene`` (BB PINs, /), NOT
     ``1-methylhydrazine``.
 
     TWO substituents diverge by parent:
@@ -181,15 +181,15 @@ def _format_n2_substituents(subs: List[Tuple[int, str]],
     * **hydrazine** (H2N-NH2, N–N single bond): each N carries TWO substitutable
       valences, so 1,1- and 1,2- are DIFFERENT compounds — the locants are
       essential and are cited (``1,1-`` vs ``1,2-dimethylhydrazine``). The lowest
-      locant set is chosen, then the (g) prefix-cited-first tie-break.
+      locant set is chosen, then the prefix-cited-first tie-break.
     * **diazene** (HN=NH, N=N double bond): each N carries exactly ONE
       substitutable valence (the double bond consumes the rest), so two
       substituents are NECESSARILY at {1,2} — the arrangement is unambiguous and
-      the locants are OMITTED. ** "Symmetrical monoazo
-      compounds"** (``the Blue Book``) names the symmetric case "by
+      the locants are OMITTED. "Symmetrical monoazo
+      compounds"** (the Blue Book) names the symmetric case "by
       substituting the parent diazene, HN=NH, by the appropriate substituent
       groups" → ``dimethyldiazene`` (PIN), ``diphenyldiazene`` (PIN).
-      ** "Unsymmetrical monoazo compounds"** (``:38778``) names the
+      "Unsymmetrical monoazo compounds"** names the
       unsymmetric case "substitutively, by prefixing the names of the appropriate
       substituent groups, in alphabetical order, before the parent hydride name
       diazene" → ``ethenyl(methyl)diazene`` (PIN),
@@ -217,7 +217,7 @@ def _format_n2_substituents(subs: List[Tuple[int, str]],
         # PARENT (here the hydrazine N). The detachable prefix is numbered first, so it
         # takes locant 1 (the label then falls on N2). Off the isotope path the flag is
         # unset and the licensed omission stands (``phenylhydrazine``). The same holds
-        # for diazene, the Blue Book, "if isotopic modification
+        # for diazene (the Blue Book, "if isotopic modification
         # requires a locant to specify its position, then all locants must be specified
         # and none are omitted"): ``1-phenyl(2-15N)diazene``. The diazene asks the
         # exact question (a label on its own nitrogens) instead of the ring-or-
@@ -229,17 +229,17 @@ def _format_n2_substituents(subs: List[Tuple[int, str]],
         return enclose_if_compound(subs[0][1])
 
     if is_diazene:
-        #: locants OMITTED — each N is =N-, so the two substituents
-        # are necessarily 1,2 (unambiguous,. A symmetric pair becomes
+        # locants OMITTED — each N is =N-, so the two substituents
+        # are necessarily 1,2 (unambiguous). A symmetric pair becomes
         # ``di{R}``; distinct names are cited alphabetically without locants.
         counts: Dict[str, int] = {}
         for _, name in subs:
             counts[name] = counts.get(name, 0) + 1
         # (the Blue Book): a positional label on a diazene nitrogen
         # needs its locant, so every locant is cited -- '1-(naphthalen-2-yl)-2-phenyl
-        # (1-15N)diazene (PIN)',:44267;:44381 with the label on N2). The
-        # substituent cited first in alphanumerical order takes locant 1 (g)),
-        # whichever nitrogen carries the label (:44267 and:44381 both put the
+        # (1-15N)diazene (PIN)' (with the label on N2). The
+        # substituent cited first in alphanumerical order takes locant 1,
+        # whichever nitrogen carries the label (and both put the
         # naphthalenyl at 1). ``labelled_parent`` is read only inside the re-render
         # that rules/isotopes.py makes when a descriptor cites a locant.
         if labelled_parent:
@@ -249,7 +249,7 @@ def _format_n2_substituents(subs: List[Tuple[int, str]],
             first, second = sorted(counts, key=prefix_citation_sort_key)
             return (f"1-{enclose_if_compound(first)}"
                     f"-2-{enclose_if_compound(second)}")
-        # symmetric 'dimethyldiazene' and unsymmetric 'ethenyl(methyl)diazene', the Blue Book)
+        # symmetric 'dimethyldiazene' and unsymmetric 'ethenyl(methyl)diazene' (the Blue Book)
         # are the one block of ``prefix_marks``; more than four equal groups cannot be spelled here
         from ..assembly.prefix_marks import mononuclear_substituent_block
         return mononuclear_substituent_block(
@@ -257,8 +257,8 @@ def _format_n2_substituents(subs: List[Tuple[int, str]],
             max_count=max(_SUB_MULTIPLIER))
 
     # hydrazine (N–N): 1,1- vs 1,2- is a real distinction -> cite locants.
-    # Lowest locant set, then the (g) tie-break (BB 3307): "lowest locants
-    # for the substituent cited first as a prefix in the name" -- BB 29956
+    # Lowest locant set, then the tie-break (the Blue Book): "lowest locants
+    # for the substituent cited first as a prefix in the name" -- the Blue Book
     # `1-hydroxy-3-oxopropane-1,2,3-tricarboxylic acid` (PIN). On the symmetric
     # 2-N parent the set is {1,2} either way, so without the tie-break the
     # orientation fell through to RDKit atom order.
@@ -275,14 +275,14 @@ def _format_n2_substituents(subs: List[Tuple[int, str]],
     by_name: Dict[str, List[int]] = {}
     for loc, name in placed:
         by_name.setdefault(name, []).append(loc)
-    # citation order; marks; (b)/(d) italicized carve-out; and
+    # citation order; marks; /italicized carve-out; and
     # a HYPHEN between segments -- the old code joined with '' and shipped
-    # `1-ethyl2-methylhydrazine` (BB 21649 `3-ethyl-2-methylhexane` (PIN)).
+    # `1-ethyl2-methylhydrazine` (the Blue Book `3-ethyl-2-methylhexane` (PIN)).
     parts = []
     for name in sorted(by_name, key=prefix_citation_sort_key):
         locs = sorted(by_name[name])
         # -CLOSEOUT Item A: multiplier word from the shared primitive
-        # (a) bis/tris for a SUBSTITUTED prefix); the local table
+        # (bis/tris for a SUBSTITUTED prefix); the local table
         # could only say di/tri, so `1,2-di(cyclohexylmethyl)hydrazine`
         # shipped where `1,2-bis(...)` is required.
         if len(locs) not in _SUB_MULTIPLIER:
@@ -296,7 +296,7 @@ def _format_n2_substituents(subs: List[Tuple[int, str]],
 
 def _format_substituted_polyazane(n: int, dbpos: int,
                                   subs: List[Tuple[int, str]]) -> Optional[str]:
-    """ /: substituted polyazane (>=3 N) or polyazene PIN.
+    """/ substituted polyazane (>=3 N) or polyazene PIN.
 
     Numbers the homogeneous N-chain in the direction giving (1) the lowest
     locant to the skeletal double bond (the 'ene'), then (2) the lowest locants
@@ -320,10 +320,10 @@ def _format_substituted_polyazane(n: int, dbpos: int,
             return (n - p) if rev else (p + 1)
         ene = None if dbpos < 0 else min(loc(dbpos), loc(dbpos + 1))
         sub_locs = sorted(loc(p) for p, _ in subs)
-        # (g) (BB 3307) tie-break: once the 'ene' locant and the
+        # (the Blue Book) tie-break: once the 'ene' locant and the
         # substituent locant SET have tied, the lowest locant goes to the prefix
         # cited first alphanumerically -- otherwise the direction fell through to
-        # atom order (BB 29956 is the verbatim witness).
+        # atom order (the Blue Book is the verbatim witness).
         grouped: Dict[str, List[int]] = {}
         for p, name in subs:
             grouped.setdefault(name, []).append(loc(p))
@@ -361,7 +361,7 @@ def _format_substituted_polyazane(n: int, dbpos: int,
     # dict insertion = RDKit atom order, which re-spelling then flipped
     # (`1-(2-methylbutyl)-3-(3-methylbutyl)triazane` vs
     # `3-(3-methylbutyl)-1-(2-methylbutyl)triazane` for ONE molecule).
-    # `****` (`the Blue Book`) is the rule that separates them, and
+    # `` (`the Blue Book`) is the rule that separates them, and
     # it must be the SAME key on both sides or the name contradicts the locants
     # that were assigned to justify it.
     parts: List[str] = []
@@ -369,12 +369,12 @@ def _format_substituted_polyazane(n: int, dbpos: int,
         locs = sorted(by_name[name])
         # -CLOSEOUT Item A: arity bound stays local (fail closed); the
         # multiplier WORD comes from the shared primitive so a SUBSTITUTED
-        # prefix here can take bis/tris (a)).
+        # prefix here can take bis/tris.
         if len(locs) not in _SUB_MULTIPLIER:
             return None
         # `enclose_if_compound` ESCALATES the marks over an inner pair
         # and carries the italicized carve-out, so `tert-butyl`
-        # stays bare; `multiplied_component` then keeps its (d) hyphen
+        # stays bare; `multiplied_component` then keeps its hyphen
         # ('1,2-di-tert-butyl', never '1,2-ditert-butyl').
         enclosed = enclose_if_compound(name)
         parts.append(
@@ -385,17 +385,17 @@ def _format_substituted_polyazane(n: int, dbpos: int,
 
 
 def _name_azoxy(mol) -> Optional[str]:
-    """ azoxy compound R-N=N(O)-R' -> '{diazene base} oxide'
+    """azoxy compound R-N=N(O)-R' -> '{diazene base} oxide'
     (method (1) = PIN). The N-oxide of an azo compound is a zwitterion
     ([O-]-[N+]=N-): one chain nitrogen is a degree-3 [N+] bearing an -O(-), the
     other a degree-2 neutral =N; each nitrogen bears one organyl group.
 
-        C6H5-N=N(O)-C6H5 -> diphenyldiazene oxide (BB 38857)
+        C6H5-N=N(O)-C6H5 -> diphenyldiazene oxide (the Blue Book)
 
     SCOPE (fail-closed -> None): only the SYMMETRIC diaryl/dialkyl case
     (R == R'), which per the BB example omits the oxide locant
     ('diphenyldiazene oxide', not '...1-oxide'). The unsymmetric case needs the
-    NNO/ONN oxide-locant machinery method (2)) and is left
+    NNO/ONN oxide-locant machinery (method (2)) and is left
     unbuilt (returns None) rather than emitting a locant-ambiguous name. Also
     fail-closed for a non-organyl R, a ring N, or any extra charge. Pure."""
     from rdkit import Chem
@@ -451,7 +451,7 @@ def _name_azoxy(mol) -> Optional[str]:
         return None                          # unsymmetric -> NNO/ONN machinery
     from ..assembly.naming_utils import enclose_if_compound
     from ..assembly.naming_utils import multiplied_component
-    # the shared primitive: 'di-tert-butyl' (b)/ (d)),
+    # the shared primitive: 'di-tert-butyl' (/),
     # 'di(propan-2-yl)', 'bis(...)'
     return f"{multiplied_component(2, ra, enclose_if_compound(ra))}diazene oxide"
 
@@ -496,13 +496,13 @@ def _formazan_substituent(mol, atom_idx, skeleton):
 
 
 def name_formazan(mol) -> Optional[str]:
-    """: substituted formazan named on the retained parent hydride
+    """substituted formazan named on the retained parent hydride
     'formazan' (H2N-N=CH-N=NH) with its special fixed numbering — N1 the
     diazenyl-terminal N (C3-N2=N1), C3 the central carbon, N5 the
     hydrazinyl-terminal N (C3=N4-N5). Organyl substituents on N1/C3/N5 are cited
     by those locants:
 
-        Ph-NH-N=CH-N=N-Ph -> 1,5-diphenylformazan (BB 38938)
+        Ph-NH-N=CH-N=N-Ph -> 1,5-diphenylformazan (the Blue Book)
 
     Fail-closed (returns None): the UNSUBSTITUTED parent (kept on the retained
     RETAINED_NAME table), any charge/radical, a ring skeleton atom, a
@@ -554,9 +554,9 @@ def name_formazan(mol) -> Optional[str]:
         # -FIX Item 5: this site was WIDENED by the a phase organyl
         # migration but its composer was left on pre-migration raw code, so the
         # newly-admitted compound prefixes were mis-spelled three ways at once:
-        # a local `_SUB_MULTIPLIER` table that knows neither the (a)
-        # bis/tris rule nor the (d) hyphen; a bare `f"({nm})"` instead
-        # of the escalating `enclose_if_compound` requires brackets
+        # a local `_SUB_MULTIPLIER` table that knows neither the
+        # bis/tris rule nor the hyphen; a bare `f"({nm})"` instead
+        # of the escalating `enclose_if_compound` (requires brackets
         # once parentheses are already used inside -- `grep -c 'bis((' ` over the
         # Blue Book is 0 against 7 hits for `bis[(...)...]`); and `alpha_sort_key`,
         # which ties on identical letters. It shipped `1,5-ditert-butylformazan`
@@ -564,7 +564,7 @@ def name_formazan(mol) -> Optional[str]:
         # passed them.
         #
         # `formazan` is a retained PIN "fully substitutable by suffixes and
-        # prefixes" (`the Blue Book`), and `## **** Derivatives
+        # prefixes" (`the Blue Book`), and `## Derivatives
         # of formazan` (`:38930`) gives `1,3-diphenylformazan (PIN)`, so the
         # locant+multiplier+marks block is an ordinary substituent prefix block
         # and belongs to the canonical builder rather than to a local copy.
@@ -587,12 +587,12 @@ def name_formazan(mol) -> Optional[str]:
 
 
 def _name_azane_carboxylic_acid(mol) -> Optional[str]:
-    """ (BB 24896): H2N-(NH)k-COOH -> '<azane>-1-carboxylic acid'.
+    """(the Blue Book): H2N-(NH)k-COOH -> '<azane>-1-carboxylic acid'.
 
     Peels a single terminal bare carboxyl -C(=O)OH bonded to a chain-terminal N,
     verifies the remainder is a PURE homogeneous saturated N-chain of length
     >= 3, and returns '<parent>-1-carboxylic acid' (the acid-bearing N is locant
-    1 per, lowest locant to the suffix). Returns None (fail-closed) for
+    1 per lowest locant to the suffix). Returns None (fail-closed) for
     the 2-N member (retained hydrazinecarboxylic acid path), any other
     decoration, an interior attachment, unsaturation, ring/charge, or a
     non-nameable parent. Pure: no mol mutation of the input.
@@ -669,7 +669,7 @@ def _parent_scope_has_numeral(name: str) -> bool:
     """True iff ``name`` cites a digit at PARENT scope — outside any substituent
     enclosing marks.
 
-    ** "Citation of locants"** (``the Blue Book``) scopes locants
+    "Citation of locants"** (the Blue Book) scopes locants
     per enclosing-mark unit, so a digit inside ``(...)``/``[...]``/``{...}`` (e.g.
     the ``2`` of ``naphthalen-2-yl``) belongs to that substituent, not to the
     parent, and does not make the parent's stereodescriptor locant essential.
@@ -689,24 +689,24 @@ def _ez_stereo_prefix(mol, chain: List[int], dbpos: int,
                       constitution: str) -> str:
     """The E/Z stereodescriptor prefix for a single skeletal N=N double bond.
 
-    ** "NAMING OF STEREOISOMERS"** (``the Blue Book`` heading;
-    decisive sentence ``:44643``): the descriptors "are preceded by a numerical
+    "NAMING OF STEREOISOMERS"** (the Blue Book heading;
+    decisive sentence): the descriptors "are preceded by a numerical
     or letter locant to describe the position of the stereogenic unit **when
     such locants are present**". So the lone N=N E/Z descriptor carries a locant
     IFF the assembled constitution cites a numeral in the PARENT scope — a
     NAME-DEPENDENT test, not an atom count.
 
-    The 2-N diazene constitution cites no numeral omits the
+    The 2-N diazene constitution cites no numeral (omits the
     substituent locants because each ``=N-`` carries one substitutable valence;
-    (d) ``:2929-2931`` elides the parent N=N locant, ``NH=NH ->
+    elides the parent N=N locant, ``NH=NH ->
     diazene``), so the descriptor's locant is omitted too:
 
         c1ccc(/N=N\\c2ccccc2)cc1 -> (Z)-diphenyldiazene
 
     This mirrors (``_handler_shared.py:1532``, ``(E)-cyclooctene``,
-     and its ethene counter-example, which KEEPS the locant because the
+    ) and its ethene counter-example, which KEEPS the locant because the
     ``1,2-`` substituent locants ARE cited
-    (``(1Z)-1,2-dibromo-1-chloro-2-iodoethene``,.
+    (``(1Z)-1,2-dibromo-1-chloro-2-iodoethene``).
 
     Returns ``''`` (no descriptor -> the constitution stands, or the stereo-less
     name is rejected downstream, fail-closed) for a saturated chain, no assigned
@@ -736,7 +736,7 @@ def name_polyazane(mol) -> Optional[str]:
     if len(Chem.GetMolFrags(mol)) != 1:
         return None
     from .bis_azo import note_bis_azo
-    note_bis_azo(mol)                         #: no 'diazene' name of a bis(azo) compound is built
+    note_bis_azo(mol)                         # no 'diazene' name of a bis(azo) compound is built
     # W3-P15: azoxy R-N=N(O)-R' is the zwitterionic N-oxide of a
     # diazene ([N+]=N with an [O-]); it must be recognised BEFORE the general
     # neutral-only charge guard below, which would otherwise decline it. Method
@@ -753,11 +753,11 @@ def name_polyazane(mol) -> Optional[str]:
     if _formazan is not None:
         return _formazan
     # (the Blue Book): when the hydrazine or the diazene is the parent hydride of the
-    # molecule (no characteristic group of the classes 1 to 20 of, no nitrogen ring: the one question
+    # molecule (no characteristic group of the classes 1 to 20 of no nitrogen ring: the one question
     # of ``validation.spelling.polyazane_parent``, asked by the spelling check of the 'hydrazinyl' and 'diazenyl'
     # prefixes as well), the substituents may hold the elements it outranks, a halogen, a nitro group, and
-    # the ring or the atom of O, S, Si, P...: 'N > Si > O' (:18950), '(3-chlorophenyl)(4-chlorophenyl)
-    # diazene (PIN)' (:38774). The neutral nitro group is no charge of the parent.
+    # the ring or the atom of O, S, Si, P ...: 'N > Si > O', '(3-chlorophenyl)(4-chlorophenyl)
+    # diazene (PIN)'. The neutral nitro group is no charge of the parent.
     from ..validation.spelling.polyazane_parent import polyazane_is_senior_parent
     senior_parent = polyazane_is_senior_parent(mol)
     if not senior_parent:
@@ -765,7 +765,7 @@ def name_polyazane(mol) -> Optional[str]:
             if atom.GetFormalCharge() != 0 or atom.GetNumRadicalElectrons() != 0:
                 return None
 
-    # (BB 24896): a homogeneous heteroatom (N-N-N…) chain may be BROKEN
+    # (the Blue Book): a homogeneous heteroatom (N-N-N…) chain may be BROKEN
     # to express a senior characteristic group. H2N-(NH)k-COOH -> the carboxylic
     # acid is senior to the carbonic-acid derivative, so the N-chain is the
     # 'azane' parent and -COOH is the '-carboxylic acid' suffix at the N bearing
@@ -807,11 +807,11 @@ def name_polyazane(mol) -> Optional[str]:
     else:
         # lowest-locant numbering for the single double bond.
         loc = min(dbpos + 1, n - dbpos - 1)
-        # (d) (the Blue Book; example `H2N-N=NH triazene`,:2937): an
+        # (the Blue Book; example `H2N-N=NH triazene`): an
         # UNSUBSTITUTED monounsaturated homogeneous chain omits the double-bond
         # locant when only one such isomer exists -- the rule's `dinuclear and
         # trinuclear` bound -> `triazene`, not `triaz-1-ene`. A SUBSTITUTED chain
-        # KEEPS the locant: the substituent locants share the scope, so
+        # KEEPS the locant (the substituent locants share the scope, so
         # e.g. `1,3-diphenyltriaz-1-ene`), which is why this is gated on `not subs`;
         # the substituted >=3-N path in `_format_substituted_polyazane` computes
         # its own locanted parent and never reaches here.
@@ -823,9 +823,9 @@ def name_polyazane(mol) -> Optional[str]:
     if not subs:
         constitution = parent
     # The 2-N parents (hydrazine/diazene) keep the special single-substituent
-    # locant-omission rule (methylhydrazine, not 1-methylhydrazine,.
+    # locant-omission rule (methylhydrazine, not 1-methylhydrazine).
     # For TWO substituents the parents diverge: hydrazine (N–N, saturated) cites
-    # 1,1-/1,2- locants; diazene (N=N) omits them — see
+    # 1,1-/1,2- locants; diazene (N=N) omits them (— see
     # _format_n2_substituents). ``saturated`` is False iff a chain double bond
     # was found, which on a 2-N chain is exactly the diazene case.
     elif n == 2:
@@ -842,7 +842,7 @@ def name_polyazane(mol) -> Optional[str]:
             return None
         constitution = f"{formatted}{parent}"
     else:
-        # W3-P15 /: substituted polyazanes/polyazenes with
+        # W3-P15 (/): substituted polyazanes/polyazenes with
         # >=3 N are numbered for lowest ene-then-substituent locants and cite
         # organyl substituents with N-chain locants (1,3-diphenyltriaz-1-ene).
         constitution = _format_substituted_polyazane(n, dbpos, subs)

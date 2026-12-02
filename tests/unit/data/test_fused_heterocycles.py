@@ -440,7 +440,7 @@ class TestSaturatedVariants:
     def test_indoline(self):
         """The indoline ring system is named by its PIN.
 
-         (the Blue Book) names 'indoline' verbatim as NOT a preferred IUPAC
+        (the Blue Book) names 'indoline' verbatim as NOT a preferred IUPAC
         name; the Blue Book prints the PIN '2,3-dihydro-1H-indole'.
         """
         mol = Chem.MolFromSmiles('c1ccc2c(c1)CCN2')
@@ -451,7 +451,7 @@ class TestSaturatedVariants:
 
     @pytest.mark.unit
     def test_isoindoline(self):
-        """The isoindoline ring system is named by its PIN,
+        """The isoindoline ring system is named by its PIN (
         the Blue Book; the PIN is printed at the Blue Book)."""
         mol = Chem.MolFromSmiles('c1ccc2c(c1)CNC2')
         result = get_fused_heterocycle_name(mol)
@@ -468,7 +468,7 @@ class TestSaturatedVariants:
 
     @pytest.mark.unit
     def test_chromane(self):
-        """Chromane ring named by its PIN 3,4-dihydro-2H-1-benzopyran (,."""
+        """Chromane ring named by its PIN 3,4-dihydro-2H-1-benzopyran ( )."""
         mol = Chem.MolFromSmiles('c1ccc2c(c1)CCCO2')
         result = get_fused_heterocycle_name(mol)
         assert result is not None
@@ -689,7 +689,7 @@ class TestChromeneVariants:
         mol = Chem.MolFromSmiles('O=c1ccc2ccccc2o1')
         canonical = Chem.MolToSmiles(mol)
         assert canonical in FUSED_HETEROCYCLE_DATA, f"Coumarin ({canonical}) not in data"
-        #: de-headlined to the PIN (1-benzopyran is the PIN ring parent, (d))
+        #: de-headlined to the PIN (1-benzopyran is the PIN ring parent)
         assert FUSED_HETEROCYCLE_DATA[canonical]['name'] == '2H-1-benzopyran-2-one'
 
     @pytest.mark.unit
@@ -723,7 +723,7 @@ class TestChromeneVariants:
 
     @pytest.mark.unit
     def test_chromane_already_exists(self):
-        """Chromane ring in data, named by its PIN 3,4-dihydro-2H-1-benzopyran ."""
+        """Chromane ring in data, named by its PIN 3,4-dihydro-2H-1-benzopyran ( )."""
         from rdkit import Chem
         from orthonym.data.fused_heterocycles import FUSED_HETEROCYCLE_DATA
 
@@ -745,7 +745,7 @@ class TestChromeneVariants:
 
     @pytest.mark.unit
     def test_2h_chromene_exists(self):
-        """The 2H-chromene ring is named by its PIN 2H-1-benzopyran (, (d))."""
+        """The 2H-chromene ring is named by its PIN 2H-1-benzopyran ( )."""
         from orthonym.data.fused_heterocycles import FUSED_HETEROCYCLE_DATA
 
         # 2H-chromene canonical SMILES key; PIN ring parent name is 2H-1-benzopyran
@@ -814,7 +814,7 @@ class TestPhase101FixedEntries:
     def test_phenanthridine_fusion_locants(self):
         """Phenanthridine has junction locants 4a, 6a, 10a, 10b:
         (the Blue Book), the fusion carbon after N5 and C6 is 6a; phenanthrene's
-        traditional 4b/8a/10a:12493) does not carry over."""
+        traditional 4b/8a/10a does not carry over."""
         data = FUSED_HETEROCYCLE_DATA['c1ccc2c(c1)cnc1ccccc12']
         locant_values = set(data['iupac_locants'].values())
         for junction in ['4a', '6a', '10a', '10b']:
@@ -1077,7 +1077,7 @@ class TestPhase101NewEntries:
     @pytest.mark.unit
     def test_pyrrolizine_has_bridgehead_junctions(self):
         """Pyrrolizine's fusion N is numbered 4 and its fusion carbon is 7a:
-         (the Blue Book) numbers fusion heteroatoms ("including fusion
+        (the Blue Book) numbers fusion heteroatoms ("including fusion
         heteroatoms but not fusion carbon atoms"). The map used to letter the N '3a'."""
         data = FUSED_HETEROCYCLE_DATA['C1=Cn2cccc2C1']
         locant_values = set(data['iupac_locants'].values())

@@ -1,7 +1,7 @@
 """An ester group as the 'alkoxycarbonyl' prefix of a ring acid other than benzene, at the PIN tier.
 
- "Esters cited as prefixes" (the Blue Book) names -CO-OR' 'alkoxycarbonyl';
-'2-chloro-6-(ethoxycarbonyl)benzoic acid (PIN)' (:31935). The PIN-tier functional-group namer did not take the branch, so
+"Esters cited as prefixes" (the Blue Book) names -CO-OR' 'alkoxycarbonyl'
+'2-chloro-6-(ethoxycarbonyl)benzoic acid (PIN)'. The PIN-tier functional-group namer did not take the branch, so
 the heteroarene and saturated-ring acids abstained there and best-effort shipped the same name as pin_unverified.
 """
 import pytest
@@ -26,8 +26,8 @@ def test_pin(smiles, expected):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # -CO-SR' is '(R-sulfanyl)carbonyl' by concatenation: '(acetylsulfanyl)carbonyl (preferred prefix)' (:18128),
-    # '4-[(hydroxysulfanyl)carbonyl]cyclohexanecarboxylic acid (PIN)' (:30363); not '(methylsulfanyl)(oxo)methyl'
+    # -CO-SR' is '(R-sulfanyl)carbonyl' by concatenation: '(acetylsulfanyl)carbonyl (preferred prefix)',
+    # '4-[(hydroxysulfanyl)carbonyl]cyclohexanecarboxylic acid (PIN)'; not '(methylsulfanyl)(oxo)methyl'
     ("CSC(=O)c1ccccc1C(=O)O", "2-[(methylsulfanyl)carbonyl]benzoic acid"),
     ("CSC(=O)c1ccncc1C(=O)O", "4-[(methylsulfanyl)carbonyl]pyridine-3-carboxylic acid"),
     ("CCSC(=O)C1CCC(CC1)C(=O)O", "4-[(ethylsulfanyl)carbonyl]cyclohexane-1-carboxylic acid"),
@@ -41,8 +41,8 @@ def test_s_ester_prefix(smiles, expected):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # an acyloxy group with a ring in its acid side on a chain branch, '3-(benzoyloxy)propanoic acid
-    # (PIN)':31711, '3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)':31723), consumed before the ring branches
+    # an acyloxy group with a ring in its acid side on a chain branch ('3-(benzoyloxy)propanoic acid
+    # (PIN)', '3-[(pyridine-3-carbonyl)oxy]propanoic acid (PIN)'), consumed before the ring branches
     ("O=C(OCCc1ccc(cc1)C(=O)O)c1ccccc1", "4-[2-(benzoyloxy)ethyl]benzoic acid"),
     ("O=C(OCC1CCC(CC1)C(=O)O)c1ccccc1", "4-[(benzoyloxy)methyl]cyclohexane-1-carboxylic acid"),
     ("O=C(OCCc1ccc(cc1)C(=O)O)c1cccnc1", "4-{2-[(pyridine-3-carbonyl)oxy]ethyl}benzoic acid"),

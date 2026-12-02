@@ -88,7 +88,7 @@ def jdk_major(jvm_library: Optional[str]) -> Optional[int]:
 
 def archive_path(classpath: Sequence[str]) -> Optional[Path]:
     """The archive for a JVM with ``classpath`` (it may not exist yet), or None when none is used here: turned off,
-    a JDK before:data:`MIN_JDK`, or no jar directory that passes the checks."""
+    a JDK before :data:`MIN_JDK`, or no jar directory that passes the checks."""
     if not _enabled() or not classpath:
         return None
     library = _jvm_library()
@@ -115,8 +115,8 @@ def archive_path(classpath: Sequence[str]) -> Optional[Path]:
 
 
 def start_options(classpath: Sequence[str]) -> List[str]:
-    """The options that make a JVM with ``classpath`` use its archive ( when there is none to use), or, in the
-    child of:func:`build_if_missing`, write it."""
+    """The options that make a JVM with ``classpath`` use its archive ([] when there is none to use), or, in the
+    child of :func:`build_if_missing`, write it."""
     dump = os.environ.get(_DUMP_ENV)
     if dump:
         return [f"-XX:ArchiveClassesAtExit={dump}", *LOG_FLAGS]
@@ -198,7 +198,7 @@ def build_if_missing(timeout: float = 60.0) -> Optional[Path]:
 
 
 def _warm_up() -> int:
-    """The child of:func:`build_if_missing`: name one structure, so that the JVM loads its classes, and exit
+    """The child of :func:`build_if_missing`: name one structure, so that the JVM loads its classes, and exit
     (the JVM writes the archive as it ends)."""
     from .namer import Orthonym
     Orthonym().name(_WARM_UP)

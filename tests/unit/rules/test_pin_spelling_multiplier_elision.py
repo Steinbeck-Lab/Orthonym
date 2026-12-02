@@ -1,5 +1,5 @@
-"""Spelling check (c) and the arene writer's suffix multiplier (the Blue Book, 'benzenehexol (not
-benzenehexaol)':7619): 'naphthalene-1,4,5,8-tetraol' was pin_verified."""
+"""Spelling check and the arene writer's suffix multiplier (the Blue Book, 'benzenehexol (not
+benzenehexaol)'): 'naphthalene-1,4,5,8-tetraol' was pin_verified."""
 import pytest
 from rdkit import Chem
 
@@ -15,7 +15,7 @@ def test_not_the_pin(name):
 
 @pytest.mark.parametrize("name", ["naphthalene-1,4,5,8-tetrol", "benzene-1,2,4,5-tetramine", "hexaamminecobalt(3+)",
                                   "2,4,6,8-tetraoxa-nonane", "naphthalene-1,4,5,8-tetracarboxylic acid", "tetraethyl",
-                                  # a functional class word keeps its 'a': 'diphosphoric tetraamide (PIN)' (the Blue Book
+                                  # a functional class word keeps its 'a': 'diphosphoric tetraamide (PIN)' (the Blue Book)
                                   "N1-methyl-1,2,3-triimidodiphosphoric tetraamide", "tetraallyl"])
 def test_pin_spellings_pass(name):
     assert multiplier_elision_check(Chem.MolFromSmiles("C"), name) is None

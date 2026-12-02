@@ -5,9 +5,9 @@ Tests two changes in ``rules/vonbaeyer_universal.py``:
 1. **Lifted mancude refusal** (behind ``allow_mancude`` / the ``--emit-tier
    complete`` ``allow_aromatic_general`` flag): a fused cage carrying aromatic
    ring atoms is kekulized and emitted as an explicit von-Baeyer polyene
-    unsaturation) instead of being refused. The DEFAULT / PIN path
+   (unsaturation) instead of being refused. The DEFAULT / PIN path
    (``allow_mancude=False``) still refuses -> byte-identical. PIN retained /
-   fusion names (quinoline, indole,...) name via the PIN path first and are
+   fusion names (quinoline, indole, ...) name via the PIN path first and are
    UNCHANGED under both ``pin`` and ``complete`` (P2 only fires on abstention).
 
 2. **Descriptor edge-audit** (``audit_von_baeyer_descriptor``): a Java-free
@@ -48,7 +48,7 @@ pytestmark = pytest.mark.unit
 # path ABSTAINS, complete emits a VB polyene that OPSIN round-trips.
 AROMATIC_FUSED_CASES = [
     # benzene ortho-fused to an eight-membered ring: roadmap N5b (name-quality lane
-    # L2) gives the fusion name, the Blue Book: both rings have five
+    # L2) gives the fusion name (the Blue Book: both rings have five
     # or more members) at the complete tier and in the engine; the PIN path still
     # abstains. Was 'bicyclo[6.4.0]dodeca-1,3,5,7,9,11-hexaene'.
     ("C1=CC=CC2=CC=CC=CC=C12",          # benzo[8]annulene (6 + 8)
@@ -62,7 +62,7 @@ AROMATIC_FUSED_CASES = [
     # compound locants, any number in parentheses is ignored" -- the CITED
     # locant set '1,2,4,7,9,11' is lower than '1,2,5,7,9,11' (same rule,
     # applied the same way as the hexadeca-triene worked example at
-    #:16657-16671: "the set of locants '1,11,13'... is lower than
+    #: "the set of locants '1,11,13' ... is lower than
     # '4,5,7'"). Both strings round-trip via OPSIN 2.9.0 to the identical
     # InChIKey (an InChIKey) as the input -- this is a pure
     # locant-choice correction, not a wrong-molecule fix. The old expectation
@@ -76,9 +76,9 @@ AROMATIC_FUSED_CASES = [
     # (1) "Five-membered ring requirement" (the Blue Book): "Fusion nomenclature gives
     # preferred IUPAC names only to compounds having at least two rings of at least five or more
     # members" (5 + 6 + 6 here), and the book prints the parent: '1H-cyclopenta[b]naphthalene-1,5,8-trione
-    # (PIN)' (:24748); (2) the engine now agrees with the full namer's own producer (FUSION_NAMED_CAGES),
+    # (PIN)'; (2) the engine now agrees with the full namer's own producer (FUSION_NAMED_CAGES),
     # and OPSIN 2.9.0 reads the name to the input's full InChIKey (test_fusion_named_cages_round_trip);
-    # (3) mutation: with ``_printed_parents`` returning  this assertion fails.
+    # (3) mutation: with ``_printed_parents`` returning [] this assertion fails.
     ("C1=Cc2cc3ccccc3cc2C1",            # 1H-cyclopenta[b]naphthalene
      "1H-cyclopenta[b]naphthalene"),
     # 1-benzoxonine and 1-benzothionine used to be here: see
@@ -86,8 +86,8 @@ AROMATIC_FUSED_CASES = [
     # benzocycloheptene and benzosuberane used to be here: see
     # BENZO7_FUSION_CASES (their fusion names are the PINs).
     # change-asserted-value, was 'bicyclo[7.4.0]trideca-1(13),2,4,6,9,11-hexaene' (VB_SPELLINGS below):
-    # (:23710) as above (6 + 9 members), and the book prints the parent: "The δ-convention"
-    # (:14657), '8δ2-benzo[9]annulene (PIN)' (:14661); the full namer names the cage so too (FUSION_NAMED_CAGES); OPSIN 2.9.0 round trip exact.
+    # as above (6 + 9 members), and the book prints the parent: "The δ-convention"
+    #, '8δ2-benzo[9]annulene (PIN)'; the full namer names the cage so too (FUSION_NAMED_CAGES); OPSIN 2.9.0 round trip exact.
     ("C1=CC=CC=Cc2ccccc2C1",            # benzocyclononene
      "5H-benzo[9]annulene"),
 ]
@@ -102,19 +102,19 @@ VB_SPELLINGS = {
 # Cages of AROMATIC_FUSED_CASES that the full namer names with the fusion name at BOTH
 # tiers (the engine alone still returns the von Baeyer polyene above). N5b: a carbon-only
 # ortho-fused system of two or more rings of five or more members is named by fusion
-# nomenclature, "Five-membered ring requirement" (the Blue Book-23710:
+# nomenclature, "Five-membered ring requirement" (the Blue Book:
 # "Fusion nomenclature gives preferred IUPAC names only to compounds having at least two
-# rings of at least five or more members... When fusion names are not allowed,
+# rings of at least five or more members ... When fusion names are not allowed,
 # unsaturated von Baeyer ring system names are preferred IUPAC names"); was: pin
 # abstains, complete 'tricyclo[7.4.0.0^3,7]trideca-1(13),2,4,7,9,11-hexaene'. OPSIN 2.9.0
 # full-InChIKey exact (test_fusion_named_cages_round_trip).
 #
 # DT4-B (change-asserted-value): benzene fused to an eight- or a nine-membered ring joins them. The
 # ring-size cap of the fused builder is lifted: "Prefixes for attached components"
-# (the Blue Book) "There is no upper ring-size limit to this criterion",
-# "Monocyclic hydrocarbons (annulenes)" (:11968) the [n]annulene parent, 'benzo[8]annulene (PIN)'
-# (:19564);:23831 "Mancude systems attached to adjacent atoms of an alicyclic large
-# ring... Fusion names... are preferred IUPAC names". Was: pin abstains, complete 'bicyclo[...]'
+# (the Blue Book) "There is no upper ring-size limit to this criterion"
+# "Monocyclic hydrocarbons (annulenes)" the [n]annulene parent, 'benzo[8]annulene (PIN)'
+#; "Mancude systems attached to adjacent atoms of an alicyclic large
+# ring ... Fusion names ... are preferred IUPAC names". Was: pin abstains, complete 'bicyclo[...]'
 # polyene. Both names read back to the full InChIKey (test_fusion_named_cages_round_trip).
 FUSION_NAMED_CAGES = {
     "C1=Cc2cc3ccccc3cc2C1": "1H-cyclopenta[b]naphthalene",
@@ -132,12 +132,12 @@ _ABSTAINING_AROMATIC_FUSED_CASES = [
 # 'bicyclo[5.4.0]undeca-1(11),7,9-triene'). "Five-membered ring
 # requirement" (the Blue Book): "Fusion nomenclature gives preferred IUPAC
 # names only to compounds having at least two rings of at least five or more
-# members.... When fusion names are not allowed, unsaturated von Baeyer ring
+# members. ... When fusion names are not allowed, unsaturated von Baeyer ring
 # system names are preferred IUPAC names" (here both rings have >= 5 members, so
-# the fusion name is allowed). (:24221): "Preferred IUPAC names for
+# the fusion name is allowed).: "Preferred IUPAC names for
 # the partially saturated and fully saturated compounds are formed by using
-# 'hydro' prefixes"; "Polycyclic mancude compounds" (:17024),
-# "6,7-dihydro-5H-benzo[7]annulene (PIN)" (:17032). OPSIN 2.9.0 RT exact (full
+# 'hydro' prefixes"; "Polycyclic mancude compounds",
+# "6,7-dihydro-5H-benzo[7]annulene (PIN)". OPSIN 2.9.0 RT exact (full
 # InChIKey; test_names_opsin_roundtrip); the old values were mutation-checked.
 # (SMILES, fusion PIN).
 BENZO7_FUSION_CASES = [
@@ -165,8 +165,8 @@ BENZO7_ENGINE_CASES = [
 # "Heteromonocyclic components fused to a benzene ring" (the Blue Book): an
 # isolated benzo component ortho-fused to a heteromonocycle of five or more members is
 # one unit named by the heteroatom locants, 'benzo' and the Hantzsch-Widman name,
-# "for preferred IUPAC names locants must be cited" ('3-benzoxepine (PIN)':11821);
-# (:23710) allows the fusion name (two rings of five or more members).
+# "for preferred IUPAC names locants must be cited" ('3-benzoxepine (PIN)');
+# allows the fusion name (two rings of five or more members).
 # OPSIN 2.9.0 full-InChIKey exact.
 BENZO_HETERO_FUSION_CASES = [
     ("O1C=CC=CC=Cc2ccccc21", "1-benzoxonine"),
@@ -217,7 +217,7 @@ FAIL_CLOSED_ENGINE = {
     # secondary-bridge atom order is reversed relative to the bond path), so it
     # false-rejected 556/8201 enumerated cages, coronene among them. Coronene's
     # descriptor is perfectly legal; the retained name wins on PREFERENCE
-    #, "coronene (PIN)" at the Blue Book), not because
+    # ("coronene (PIN)" at the Blue Book), not because
     # the cage is unbuildable. With the audit fixed the engine no longer refuses
     # coronene -- it emits the RETAINED PIN, which is the correct outcome and is
     # asserted in ``test_engine_emits_retained_pin_for_coronene`` below.
@@ -363,8 +363,8 @@ def test_engine_fail_closed(desc, smiles):
 def test_engine_emits_retained_pin_for_coronene():
     """A retained fused-ring parent must come out as its retained name.
 
-     "Retained names for hydrocarbon parent ring components"
-    lists *"coronene (PIN)"* (``the Blue Book``), so no von-Baeyer polyene
+    "Retained names for hydrocarbon parent ring components"
+    lists *"coronene (PIN)"* (the Blue Book), so no von-Baeyer polyene
     construction can ever be preferred for it. Before this molecule
     was merely REFUSED, and only because the descriptor edge-audit was
     mis-implemented; the guarantee that actually matters is that the retained

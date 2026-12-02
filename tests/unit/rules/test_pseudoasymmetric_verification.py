@@ -1,5 +1,5 @@
 """Pseudoasymmetric (lowercase r/s) names: the stripped-form verifier, the tiers, and
-numbering by (j) (pre-existing-failures plan, Task 4 continuation;
+numbering by (pre-existing-failures plan, Task 4 continuation;
 controller ruling on germacrane, 2026-09-25).
 
 OPSIN 2.9.0 parses NO name with a lowercase pseudoasymmetric CIP descriptor, so
@@ -13,10 +13,10 @@ such a name can never round-trip. The ruling:
   below (stereo-stripped OPSIN round trip plus the centres labeller) is kept for
   the adduct components (rules/adducts._name_component).
 
-Numbering: (j) (the Blue Book): "the lower locant is assigned to
+Numbering: (the Blue Book): "the lower locant is assigned to
 CIP stereodescriptors Z, R, M, and r (pseudoasymmetry) that are preferred to E, S,
 P, and s". The Blue Book's own analogue is "13-norgermacrane (1R,4s,7S)-4-ethyl-
-1,7-dimethylcyclodecane" (:51471). The cycloalkane orientation used to leave this
+1,7-dimethylcyclodecane". The cycloalkane orientation used to leave this
 tie to the input atom order, giving '(1S,4s,7R)'.
 """
 import pytest
@@ -66,9 +66,9 @@ def test_verifier_rejects(name):
 # a chiral centre) passed. Each removed (locant, code) must now land, in the
 # parsed name's own numbering (OPSIN's per-atom locants for the reduced name), on
 # a distinct pseudoasymmetric centre of the input with that code.
-# (d) (the Blue Book): "Lower case stereodescriptors are used to
-# describe pseudoasymmetric stereogenic units"; (:48107).
-NORGERMACRANE = "CC[C@@H]1CC[C@H](C)CCC[C@H](C)CC1"   # BB:51471 (1R,4s,7S) isomer
+# (the Blue Book): "Lower case stereodescriptors are used to
+# describe pseudoasymmetric stereogenic units";.
+NORGERMACRANE = "CC[C@@H]1CC[C@H](C)CCC[C@H](C)CC1"   # the Blue Book (1R,4s,7S) isomer
 CIS_14_DIOL = "O[C@H]1CC[C@@H](O)CC1"                 # (1s,4s)-cyclohexane-1,4-diol
 TRIMETHYL_135 = "C[C@H]1C[C@H](C)C[C@@H](C)C1"        # (1r)-1,3,5-trimethylcyclohexane
 
@@ -111,7 +111,7 @@ def test_verifier_fails_closed_on_mixed_codes():
 
 @pytest.mark.opsin_gate
 def test_the_pin_tier_gives_germacrane_its_systematic_name():
-    # NPL 2026-11-01: 'germacrane' is a parent, no PIN INTRODUCTION, the Blue Book); the PIN tier
+    # NPL 2026-11-01: 'germacrane' is a parent, no PIN (INTRODUCTION, the Blue Book); the PIN tier
     # offers the systematic name, shipped constitution-only because OPSIN reads no lowercase 4s
     row = Orthonym().name_tiered(GERMACRANE)
     assert (row["name"], row["tier"]) == (GERMACRANE_SYSTEMATIC, "pin_unverified"), row
@@ -127,16 +127,16 @@ def test_the_pin_tier_gives_germacrane_its_systematic_name():
 def test_best_effort_emits_the_systematic_name_for_every_spelling(smiles):
     # OPSIN 2.9.0 returns no structure for GERMACRANE_SYSTEMATIC (no lowercase
     # pseudoasymmetric descriptor) and none for 'germacrane'. 'germacrane' is a name of
-    # the natural-product list, matched by the exact structure, Table 10.1
+    # the natural-product list, matched by the exact structure (Table 10.1
     # (c) terpenes, the Blue Book); the paper's run emitted it
     # at best-effort, labelled pin_verified. User decision 2026-09-30: the list names
     # OPSIN cannot read are emitted at the wider tiers again (verified 'identity'); their
-    # label is now systematic_verified: INTRODUCTION (the Blue Book; the sentence at:50943): "Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter." The label of a list name is systematic_verified (verified 'identity'), never pin_verified (lead decision 2026-10-17, delegated by the user to the Blue Book: it supersedes the decision of 2026-09-30 (c) for this class); the name and its emission are unchanged. Every spelling of the input is
+    # label is now systematic_verified: INTRODUCTION (the Blue Book; the sentence at): "Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter." The label of a list name is systematic_verified (verified 'identity'), never pin_verified (lead decision 2026-10-17, delegated by the user to the Blue Book: it supersedes the decision of 2026-09-30 (c) for this class); the name and its emission are unchanged. Every spelling of the input is
     # the same structure, so every spelling gets the list name (independent check: the
     # systematic name reads back to the input below; mutation: the label assertion fails
     # on the commit before).
     be = tier_row(smiles, "best-effort")
-    # 2026-11-01 (changed asserted value; advisor ruling, internal notes): was 'germacrane' at best-effort. The default tier ships the systematic name through its stereo-layer carve-out, and a name of the PIN path outranks a list name OPSIN cannot read INTRODUCTION, the Blue Book; user decision 2026-10-31, systematic name first). A name still ships at every tier (user decision 2026-09-30).
+    # 2026-11-01 (changed asserted value; advisor ruling, internal notes): was 'germacrane' at best-effort. The default tier ships the systematic name through its stereo-layer carve-out, and a name of the PIN path outranks a list name OPSIN cannot read (INTRODUCTION, the Blue Book; user decision 2026-10-31, systematic name first). A name still ships at every tier (user decision 2026-09-30).
     assert be["name"] == GERMACRANE_SYSTEMATIC, be
     assert be["tier"] == "pin_unverified" and be["is_pin"] is False, be
     assert _pseudoasymmetric_name_verified(GERMACRANE_SYSTEMATIC, smiles)

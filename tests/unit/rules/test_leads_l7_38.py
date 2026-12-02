@@ -1,10 +1,10 @@
 """Leads program L7 / 38: the connecting 'a' before a multiplied 'ene' in a macrolactone name.
 
- (heading 'General methodology', the Blue Book),:16497: "For
+(heading 'General methodology', the Blue Book),: "For
 euphonic reasons, when the endings 'ene' and 'yne' are preceded by a multiplying prefix and
-a locant the letter 'a' is inserted." Examples::8498 '1-oxacycloundeca-
-2,4,6,8,10-pentaene (PIN)' (heading 'Numbering':8492); with a suffix
-:26555 '4-iminocyclohexa-2,5-dien-1-one (PIN)'.
+a locant the letter 'a' is inserted." Examples: '1-oxacycloundeca-
+2,4,6,8,10-pentaene (PIN)' (heading 'Numbering'); with a suffix
+'4-iminocyclohexa-2,5-dien-1-one (PIN)'.
 
 The macrolactone namer wrote '1-oxacyclotridec-3,5-dien-2-one' (no 'a'). A single ene has no
 multiplying prefix and takes no 'a': '1-oxacyclotridec-3-en-2-one'.

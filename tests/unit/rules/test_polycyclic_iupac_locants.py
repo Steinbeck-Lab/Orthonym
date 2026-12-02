@@ -93,7 +93,7 @@ def test_pyrene_six_fusion_atoms_and_10b_two_digit():
 
     Critical: '10b' MUST parse to (10, 'b'), NOT (1, '0b').
 
-      (2026-06-22): the stored pyrene ``iupac_numbering`` was corrected
+    (2026-06-22): the stored pyrene ``iupac_numbering`` was corrected
     to the OPSIN-authoritative numbering (``pyrene -o extendedsmi``). The prior
     fusion set wrongly contained ``(3,'b')`` and omitted ``(10,'c')`` — pyrene's
     peri carbons are 10a/10b/10c, there is no 3b. This test had pinned the

@@ -1,16 +1,16 @@
 """R is cited before S whatever locant each is attached at: the citation keys (no JVM).
 
-``### **** Sequence Rule **4a**`` (``the Blue Book``), its example (``:45465``)::
+``### Sequence Rule **4a**`` (the Blue Book), its example::
 
     (2R,3s,4S,6R)-2,6-dichloro-5-[(1R)-1-chloroethyl]-3-[(1S)-1-chloroethyl]heptan-4-ol (PIN)
 
-cites the (1R)-chloroethyl first, at the HIGHER locant 5. ``****`` (``:22603``, under ``### ****
+cites the (1R)-chloroethyl first, at the HIGHER locant 5. ```` (under ``###
 CRITERIA RELATED ONLY TO CONFIGURATION``): "When names based on alphanumerical order and isotopic descriptors are
 the same, further choice depends on the alphabetic order of the stereochemical descriptors 'R' and 'S'"
-(``1-[(1R)-1-bromoethyl]-1-[(1S)-1-bromoethyl]cyclopentane (PIN)``, ``:22609``; ``4-{3,4-bis[(1R)-...]phenoxy}-
-1,2-bis[(1S)-...]benzene (PIN)``, ``:22597``). ``****`` (``:3517``, under ``### **** ALPHANUMERICAL
+(``1-[(1R)-1-bromoethyl]-1-[(1S)-1-bromoethyl]cyclopentane (PIN)``; ``4-{3,4-bis[(1R)-...]phenoxy}-
+1,2-bis[(1S)-...]benzene (PIN)``, ). ```` (, under ``### ALPHANUMERICAL
 ORDER``) compares the locants INSIDE the prefix names, and "the fact that 'N' is lower than '4' is irrelevant"
-(``:3527``): the locant a prefix is attached at is no tier of the order of citation.
+: the locant a prefix is attached at is no tier of the order of citation.
 
 The book gives no order of citation for a Z and an E prefix, so the E/Z order of every key here is what it was.
 """
@@ -38,7 +38,7 @@ def test_rs_rank_reads_only_the_upper_case_r_and_s_in_order_of_appearance():
 
 @pytest.mark.parametrize("locants_of_r, locants_of_s", [((1,), (3,)), ((3,), (1,)), ((2,), (2,))])
 def test_r_is_cited_first_whatever_the_locants_a_site_passes(locants_of_r, locants_of_s):
-    """ (:45465): R first at the HIGHER locant; the locants come after the configuration."""
+    """(): R first at the HIGHER locant; the locants come after the configuration."""
     rows = [(S, locants_of_s), (R, locants_of_r)]
     assert [n for n, _ in sorted(rows, key=lambda x: alpha_sort_key_with_locants(x[0], x[1]))] == [R, S]
     rows.reverse()
@@ -46,7 +46,7 @@ def test_r_is_cited_first_whatever_the_locants_a_site_passes(locants_of_r, locan
 
 
 def test_the_locants_a_site_passes_decide_e_and_z_as_they_did():
-    """ names R and S only: an E and a Z prefix are cited by the locants of the site, then Z before E."""
+    """names R and S only: an E and a Z prefix are cited by the locants of the site, then Z before E."""
     rows = [(Z, (3,)), (E, (1,))]
     assert [n for n, _ in sorted(rows, key=lambda x: alpha_sort_key_with_locants(x[0], x[1]))] == [E, Z]
     rows = [(Z, (2,)), (E, (2,))]
@@ -72,7 +72,7 @@ def test_alpha_sort_key_rs_adds_r_before_s_and_nothing_else():
 
 
 def test_a_rendered_prefix_is_cited_by_its_configuration_not_by_the_locant_it_is_attached_at():
-    """``4-[(2R)-..]`` before ``2-[(2S)-..]``: (:45465), (:22603)."""
+    """``4-[(2R)-..]`` before ``2-[(2S)-..]``:,."""
     rows = ["2-[(2S)-butan-2-yl]", "4-[(2R)-butan-2-yl]"]
     assert sorted(rows, key=rendered_prefix_citation_key) == ["4-[(2R)-butan-2-yl]", "2-[(2S)-butan-2-yl]"]
     rows = ["N-[(2S)-butan-2-yl]", "4-[(2R)-butan-2-yl]"]
@@ -82,8 +82,8 @@ def test_a_rendered_prefix_is_cited_by_its_configuration_not_by_the_locant_it_is
 
 
 def test_a_rendered_prefix_is_cited_by_the_locants_inside_its_name_not_by_those_it_is_attached_at():
-    """ (:3517): ``4-(2-methylbutyl)-N-(3-methylbutyl)aniline (PIN)`` -- "the fact that 'N' is lower than
-    '4' is irrelevant" (:3527); ``6-(1-chloroethyl)-5-(2-chloroethyl)-1H-indole (PIN)`` (:3529) cites the higher
+    """(): ``4-(2-methylbutyl)-N-(3-methylbutyl)aniline (PIN)`` -- "the fact that 'N' is lower than
+    '4' is irrelevant"``6-(1-chloroethyl)-5-(2-chloroethyl)-1H-indole (PIN)`` cites the higher
     locant first."""
     rows = ["2-(3-methylbutyl)", "4-(2-methylbutyl)"]
     assert sorted(rows, key=rendered_prefix_citation_key) == ["4-(2-methylbutyl)", "2-(3-methylbutyl)"]
@@ -102,7 +102,7 @@ def test_a_rendered_prefix_keeps_the_order_of_its_attachment_locants_when_the_bo
 
 
 def test_the_locants_inside_the_names_come_before_the_configuration():
-    """ (:3517): 1-chloropropyl before 2-chloropropyl; (:22603) is for names that are the same."""
+    """(): 1-chloropropyl before 2-chloropropyl; is for names that are the same."""
     s1, r2 = "(1S)-1-chloropropyl", "(2R)-2-chloropropyl"
     for key in (alpha_sort_key_with_locants, alpha_sort_key_total, alpha_sort_key_rs):
         assert sorted([r2, s1], key=key) == [s1, r2]
@@ -135,7 +135,7 @@ def test_the_general_engine_cites_r_before_s_and_leaves_e_and_z_in_the_order_met
         "[(1R)-1-chloroethyl]amino", "[(1S)-1-chloroethyl]amino"]
     assert sorted([E, Z], key=_citation_key) == [E, Z]
     assert sorted([Z, E], key=_citation_key) == [Z, E]
-    # the locants inside the names come before R/S,:3517)
+    # the locants inside the names come before R/S
     assert sorted(["[(2R)-2-chloropropyl]amino", "[(1S)-1-chloropropyl]amino"], key=_citation_key) == [
         "[(1S)-1-chloropropyl]amino", "[(2R)-2-chloropropyl]amino"]
     assert sorted(["[(2R)-2-chloropropyl]amino", "[(1R)-1-chloropropyl]amino"], key=_citation_key) == [

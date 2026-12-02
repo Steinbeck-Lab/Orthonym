@@ -1,9 +1,9 @@
 """The enclosing marks of a name below the PIN label, set to the nesting level the recommendations give them.
 
- (the Blue Book) nesting order ``{[({})]}``: the level of a counted mark is one more than the highest
+(the Blue Book) nesting order ``{[({[( )]})]}``: the level of a counted mark is one more than the highest
 level among its counted descendants; the parentheses of added indicated hydrogen and the brackets of fusion, spiro,
-ring-assembly and von Baeyer descriptors are not counted /.2,:7465,:7469); consecutive marks of one
-level take the next level,:7509). The PIN tier already declines a name that breaks this
+ring-assembly and von Baeyer descriptors are not counted; consecutive marks of one
+level take the next level. The PIN tier already declines a name that breaks this
 (``validation.spelling.checks_marks.enclosing_marks_check``); a name below the PIN was never read by that check, and
 many producers compute the level of their own marks, so ~0.2% of the best-effort names shipped with a mark of the wrong
 level: '(4-(benzylcarbamoyl)-3-fluorophenyl)...', deep coenzyme-A thioester names with '(' at level 8, '{...}' around a
@@ -20,7 +20,7 @@ import contextvars
 from typing import Dict, Optional
 
 #: set while a tiered naming runs (``spelling_offer.name_tiered_with_offer``): its final row is renested
-#: (:func:`renested_row`), never the ``name`` calls inside it, whose names its PIN checks still read as built
+#: (:func:`renested_row`), never the ``name()`` calls inside it, whose names its PIN checks still read as built
 TIERED_NAMING: contextvars.ContextVar = contextvars.ContextVar("orthonym_tiered_naming", default=False)
 
 _CYCLE = ['(', '[', '{']
@@ -101,7 +101,7 @@ def renested_row(row: dict) -> dict:
 
 
 def renested_name(name):
-    """The caller's own ``name`` result in the marks of their levels (the string API: ``name_compound``,
+    """The caller's own ``name()`` result in the marks of their levels (the string API: ``name_compound``,
     ``Orthonym.name``); unchanged inside a tiered naming (:data:`TIERED_NAMING`) and for anything not a str. A name
     that fails the nesting check carries no PIN label (the PIN tier declines it), so it is treated as one below it."""
     if not isinstance(name, str) or TIERED_NAMING.get():

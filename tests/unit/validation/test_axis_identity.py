@@ -1,10 +1,10 @@
 """Biaryl stereogenic axes (``validation/axis_identity.py``).
 
- "Stereogenic axis" (the Blue Book,:44824): "Stereodescriptors 'M' and 'P' are used in preferred
+"Stereogenic axis" (the Blue Book): "Stereodescriptors 'M' and 'P' are used in preferred
 IUPAC names. The lowest locant on the axis is cited before the stereodescriptor." "Specification of
-stereogenic axes" (:49797) PIN examples: '(1M)-6,6′-dinitro[1,1′-biphenyl]-2,2′-dicarboxylic acid' (:49803),
-'(1P)-2′,5′-dimethoxy-6-nitro[1,1′-biphenyl]-2-carboxylic acid' (:49805), '(1M)-2′,6-diamino-6′-methoxy[1,1′-biphenyl]-
-2-carboxylic acid' (:49807). A name that leaves an axis out is not the PIN,:44624). OPSIN 2.9.0 reads no
+stereogenic axes" PIN examples: '(1M)-6,6′-dinitro[1,1′-biphenyl]-2,2′-dicarboxylic acid',
+'(1P)-2′,5′-dimethoxy-6-nitro[1,1′-biphenyl]-2-carboxylic acid', '(1M)-2′,6-diamino-6′-methoxy[1,1′-biphenyl]-
+2-carboxylic acid'. A name that leaves an axis out is not the PIN. OPSIN 2.9.0 reads no
 axial descriptor; OPSIN main reads '(M)-' without a locant (dan2097/opsin#356).
 """
 import pytest
@@ -17,7 +17,7 @@ from tests.support.opsin_marks import needs_axial_opsin, release_axial_only
 BINOL_M = "Oc1ccc2ccccc2c1-c1c(O)ccc2ccccc12 |wU:10.11|"
 BINOL_P = "Oc1ccc2ccccc2c1-c1c(O)ccc2ccccc12 |wD:10.11|"
 BINOL = "Oc1ccc2ccccc2c1-c1c(O)ccc2ccccc12"
-#: the three biphenyl PINs of, drawn from OPSIN main's reading of their locant-free form
+#: the three biphenyl PINs of drawn from OPSIN main's reading of their locant-free form
 BOOK = [
     ("O=C(O)c1cccc([N+](=O)[O-])c1-c1c(C(=O)O)cccc1[N+](=O)[O-] |wU:11.11|",
      "(1M)-6,6'-dinitro[1,1'-biphenyl]-2,2'-dicarboxylic acid"),
@@ -26,7 +26,7 @@ BOOK = [
     ("COc1cccc(N)c1-c1c(N)cccc1C(=O)O |wD:8.7|",
      "(1M)-2',6-diamino-6'-methoxy[1,1'-biphenyl]-2-carboxylic acid"),
 ]
-#: an axis to an aryl SUBSTITUENT (the book's '(2P)' phenol,:49828), an axis inside an ester's alcohol part (:49830)
+#: an axis to an aryl SUBSTITUENT (the book's '(2P)' phenol), an axis inside an ester's alcohol part
 #: and a molecule with a second biaryl bond: no descriptor is written (OPSIN main and RDKit label an aryl-substituent
 #: axis differently, so the read-back never matches), the name ships labelled below the PIN
 OMITTED = [
@@ -144,7 +144,7 @@ def test_release_opsin_names_the_axis_input_below_the_pin(smiles, name):
 @pytest.mark.parametrize("name", ["dihydrogen (32P)phosphate", "(226Ra)radium", "N,P,P-trimethylphosphinic amide",
                                   "dichlorido(κ2N,P)platinum", "(2S)-butan-2-ol"])
 def test_isotope_and_ligand_letters_are_no_axial_descriptor(name):
-    #: '(32P)' is a nuclide descriptor; an axial descriptor is an item of a stereo group
+    # '(32P)' is a nuclide descriptor; an axial descriptor is an item of a stereo group
     assert ax.axial_descriptors(name) == 0 and ax.axial_locant_twin(name) == name
 
 

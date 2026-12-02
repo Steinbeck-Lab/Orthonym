@@ -2,11 +2,11 @@
 
 Covers ``pin_heteroaryl_substituent_name`` — the free-valence-aware PIN
 substituent numbering for monocyclic heteroaromatic rings acting as
-substituents (IUPAC 2013 /.
+substituents (IUPAC 2013 /).
 
 Numbering criterion order (first point of difference wins):
   1. heteroatoms as a set get lowest locants
-  2. heteroatoms in element-seniority order (O > S > Se > N...)
+  2. heteroatoms in element-seniority order (O > S > Se > N ...)
   3. indicated hydrogen gets lowest locant
   4. the free valence (attachment) gets lowest locant
 
@@ -85,7 +85,7 @@ def test_pin_positive(smiles, expected):
 # Guard cases — must return None (no wrong locant; caller keeps current form)
 # ---------------------------------------------------------------------------
 def test_pyrazole_named_not_misclassified_as_imidazole():
-    # R-bug fix: identify_ring_system returns 'imidazole' for BOTH
+    # R-bug fix: identify_ring_system() returns 'imidazole' for BOTH
     # N,N 5-rings; the adjacent-N case is pyrazole and is now NAMED with the
     # retained pyrazol- stem instead of refused (which previously fell
     # through to a WRONG imidazol-*-yl name downstream). Attachment is the ring

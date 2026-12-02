@@ -10,7 +10,7 @@ when OPSIN reads it back to the input's full InChIKey.
 It is an offer, not a return (a project rule): it is made only when every other path of the best-effort tier,
 the other offers of ``assembly/default_tier_offer.py`` included, has left the molecule without a name, so no
 name that ships changes. It runs once for the caller's own call, after the retries of that call, as the other
-offers do (``default_tier_offer.default_tier_row_for`` calls:func:`stereo_composed_row`), so ``name``,
+offers do (``default_tier_offer.default_tier_row_for`` calls :func:`stereo_composed_row`), so ``name``,
 ``name_compound``, ``name_with_confidence`` and ``name_tiered`` agree.
 
 The stereo-free structure is named by an engine of the tier of the caller (``general_tier_engine``), an
@@ -29,7 +29,7 @@ does not apply it to an offered name. An input with enhanced stereo groups (an A
 ``|&1:1|``) is never offered: its centres are not absolute, and a descriptor would assert that they are. Any
 other outcome leaves the abstention as it was, with the provenance and the abstention record of the caller.
 
-The name is not the PIN: NAMING OF STEREOISOMERS (the Blue Book), sentence:44643, "In preferred
+The name is not the PIN: NAMING OF STEREOISOMERS (the Blue Book), sentence, "In preferred
 IUPAC names, stereodescriptors are placed immediately at the front of the part of the name to which they
 relate", and "They are preceded by a numerical or letter locant to describe the position of the stereogenic
 unit". The composed name cites every descriptor at the front of the complete name, in the locants of the
@@ -90,7 +90,7 @@ def repeated_locants_are_one_structure(name: str, smiles: str) -> bool:
     """False when ``name`` cites a locant more than once in a group of stereodescriptors and does not name one
     structure by it: True when no locant is repeated; else only when every descriptor at each repeated locant is
     the same and the descriptors of the name are as many as the stereo units of ``smiles``, all of which are
-    specified (the module docstring:, the Blue Book)."""
+    specified (the module docstring: the Blue Book)."""
     groups = stereo_groups(name)
     repeated = False
     for pairs in groups:

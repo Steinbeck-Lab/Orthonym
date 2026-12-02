@@ -5,7 +5,7 @@ Root cause (trace-verified + BB-derived): the parent stem string (saturation pre
 indicated-H) was numbered PCG-BLIND, so its dihydro locants disagreed with the
 suffix locant the substituted path appends — `3,6-dihydro-2H-1,4-thiazine` +
 `-3-carboxylic acid` instead of the correct `5,6-dihydro-2H-1,4-thiazine-3-...`.
- caught the mismatch and abstained (0-wrong held), so these molecules named
+caught the mismatch and abstained (0-wrong held), so these molecules named
 nothing.
 
 Fix: add a principal-characteristic-group locant term to the two heterocyclic
@@ -37,14 +37,14 @@ def test_dihydro_heterocycle_carboxylic_acid(smi, expected):
     assert _pin().name(smi) == expected
 
 
-# ---- RISK 2: indicated-H OUTRANKS the suffix (b), verbatim
+# ---- RISK 2: indicated-H OUTRANKS the suffix (verbatim
 # `2H-pyran-6-carboxylic acid (PIN)` at the Blue Book) ----
 # The mancude parent's indicated hydrogen takes the LOW locant (2H) and FORCES the
 # suffix to the higher locant (6), NOT `2H-pyran-2-...`. Before the stem and suffix
 # numbering were unified onto ONE authority (`_mancude_hydro_numbering`), the stem
 # correctly said 2H while `orient_heterocycle_with_substituents` independently
 # numbered PCG-first (locant 2) -> a self-contradictory name -> abstained.
-# The suffix is read from a single [hetero, indicated_hydrogen, principal,...]
+# The suffix is read from a single [hetero, indicated_hydrogen, principal, ...]
 # keyed map; Orthonym now does the same.
 
 @pytest.mark.parametrize("smi,expected", [
@@ -55,14 +55,14 @@ def test_indicated_h_outranks_suffix(smi, expected):
 
 
 # ---- RISK 2 sibling: the FULLY-MANCUDE indicated-H parent + suffix ----
-# The verbatim BB (PIN) example `2H-pyran-6-carboxylic acid` (:3252) is the mancude
+# The verbatim BB (PIN) example `2H-pyran-6-carboxylic acid` is the mancude
 # parent itself (d == max_match), which the hydro namer declines. Its suffix was
 # numbered PCG-first too -> collided with the stem's `2H`. `_mancude_parent_suffix_
 # numbering` unifies it. Aromatic rings (pyridine/furan/thiophene) bail to None and
 # are numbered by the heteroatom cascade exactly as before.
 
 @pytest.mark.parametrize("smi,expected", [
-    ("O=C(O)C1=CC=CCO1", "2H-pyran-6-carboxylic acid"),        # verbatim BB:3252
+    ("O=C(O)C1=CC=CCO1", "2H-pyran-6-carboxylic acid"),        # verbatim the Blue Book
     ("O=C(O)C1=CC=CCS1", "2H-thiopyran-6-carboxylic acid"),
     ("O=C(O)C1=CN=CCO1", "2H-1,4-oxazine-6-carboxylic acid"),
 ])
@@ -99,10 +99,10 @@ def test_no_regression_bare_and_saturated_rings(smi, expected):
     assert _pin().name(smi) == expected
 
 
-# ---- a review BLOCKER 1/2: decorated symmetric rings need (f) + canon tiers ----
+# ---- a review BLOCKER 1/2: decorated symmetric rings need + canon tiers ----
 # When (het, indicated-H, suffix, hydro) TIE (a symmetric ring bearing a plain
 # substituent), the unified numbering must still minimise the substituent locant
-# (f) `:3300`) and break the residual automorphism by an input-invariant
+# (`:3300`) and break the residual automorphism by an input-invariant
 # canonical rank. Without those tiers the map fell to ring-atom iteration order:
 # `5-methyl-1,4-dihydropyridine` (non-PIN) and a representation-dependent name.
 

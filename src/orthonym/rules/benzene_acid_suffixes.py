@@ -3,16 +3,16 @@ thioacyl prefix of a ring branch.
 
 ``rules/benzene.py`` names a benzene ring through the suffix of its senior group. The carboxylic acid
 is replaced by its imidic acid, -C(=NH)-OH, and by the acids whose -OH or =O is replaced by S, Se or Te.
-These suffixes follow one pattern -- a SMARTS that matches (C,...) and a fixed suffix -- so they are one
+These suffixes follow one pattern -- a SMARTS that matches (C, ...) and a fixed suffix -- so they are one
 table here, read by ``benzene._identify_suffix_fg_on_benzene``.
 
- "Substitutive nomenclature, suffix mode" (the Blue Book): 'benzenecarboximidic acid (PIN)'
-(:30000); "Functional replacement in systematic names of carboxylic acids" (:30208):
-'propanimidothioic acid (PIN)' (:30267), 'butanehydrazonoselenoic acid (PIN)' (:30269); "General
-methodology of functional replacement" (:18472), Table 4.3 (:18499): '-C(=NH)-SH carboximidothioic acid'
-(:18537), '-C(=NH)-SeH carboximidoselenoic acid' (:18538), '-CS-SH carbodithioic acid' (:18522-:18523);
- "Functional replacement in retained names of carboxylic acids" (:30277): 'benzene-1,2-dicarbodithioic
-acid (PIN) (not tetrathiophthalic acid)' (:30313).
+"Substitutive nomenclature, suffix mode" (the Blue Book): 'benzenecarboximidic acid (PIN)'
+; "Functional replacement in systematic names of carboxylic acids":
+'propanimidothioic acid (PIN)', 'butanehydrazonoselenoic acid (PIN)'; "General
+methodology of functional replacement", Table 4.3: '-C(=NH)-SH carboximidothioic acid'
+, '-C(=NH)-SeH carboximidoselenoic acid', '-CS-SH carbodithioic acid';
+"Functional replacement in retained names of carboxylic acids": 'benzene-1,2-dicarbodithioic
+acid (PIN) (not tetrathiophthalic acid)'.
 """
 from rdkit import Chem
 
@@ -31,7 +31,7 @@ ACID_SUFFIX_FGS = (
     ('hydrazonoselenoic_acid', 'carbohydrazonoselenoic acid'),
     ('hydrazonotelluroic_acid', 'carbohydrazonotelluroic acid'),
     ('dithio_acid', 'carbodithioic acid'),
-    # the N-hydroxy derivatives, the Blue Book), after the plain acids: the =N-OH of
+    # the N-hydroxy derivatives (the Blue Book), after the plain acids: the =N-OH of
     # their SMARTS is not the =NH of those
     *_hydroximic.ACID_SUFFIX_FGS,
 )
@@ -51,13 +51,13 @@ ACID_SUFFIX_SMARTS = {
 
 
 def identify_chalcogen_acyl_group(mol, start_idx, ring_atoms):
-    """A ring-attached -C(=X)-R branch (X = S, Se, Te; R a carbon) as its acyl prefix,
+    """A ring-attached -C(=X)-R branch (X = S, Se, Te; R a carbon) as its acyl prefix
     (the Blue Book): the acid R-C(=X)-OH is named by the strict PIN path and verified by OPSIN, and its
     '-ic O-acid' becomes '-yl' ('ethanethioic O-acid' -> 'ethanethioyl'). The prefix is always enclosed,
-     (:7356) "Parentheses are used to clarify a modification made by functional replacement
-    prefixes" ('4-(ethanethioyl)benzoic acid (PIN)',:7358), so it is its own locant scope and the
-    acid is named as a whole molecule: 'sulfanyl(sulfanylidene)ethanethioyl (preferred prefix)' (:30604),
-    '2-[amino(sulfanylidene)ethanethioyl]benzoic acid (PIN)' (:33215). The 'atoms' cover the whole branch.
+    "Parentheses are used to clarify a modification made by functional replacement
+    prefixes" ('4-(ethanethioyl)benzoic acid (PIN)'), so it is its own locant scope and the
+    acid is named as a whole molecule: 'sulfanyl(sulfanylidene)ethanethioyl (preferred prefix)',
+    '2-[amino(sulfanylidene)ethanethioyl]benzoic acid (PIN)'. The 'atoms' cover the whole branch.
     None = fail closed."""
     from .benzene import _bfs_substituent_atoms
 

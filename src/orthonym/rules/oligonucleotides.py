@@ -1,15 +1,15 @@
-"""Oligonucleotide names (Blue Book and.
+"""Oligonucleotide names (Blue Book and).
 
- "DERIVATIVES OF NUCLEOTIDES" (the Blue Book, the paragraph at:55065): "Oligonucleotides are named
+"DERIVATIVES OF NUCLEOTIDES" (the Blue Book, the paragraph at): "Oligonucleotides are named
 using the prefix names derived from the traditional names for the nucleotides." The example is
 `2'-deoxyguanylyl-(3'->5')-2'-deoxyuridylyl-(3'->5')-2'-deoxyguanosine`: one prefix per unit from the 5' end, each
 joined to the next by the locants of the phosphodiester, and the nucleoside name of the 3'-terminal unit.
- (:55055): the prefix names come from the nucleotides by replacing 'ic acid' with 'yl' ('adenylyl',
+: the prefix names come from the nucleotides by replacing 'ic acid' with 'yl' ('adenylyl',
 'cytidylyl'); "the substituent prefix name from inosinic acid is an exception; it is named inosinylyl".
- (:55071): "When a phosphorothioic acid is used (HS-P in place of HO-P), the prefix P-thio is added at the front
+: "When a phosphorothioic acid is used (HS-P in place of HO-P), the prefix P-thio is added at the front
 of the name of the nucleotide": `2'-deoxy-P-thioguanylyl-(3'->5')-2'-deoxy-P-thiouridylyl-(3'->5')-2'-deoxyguanosine`,
-'deoxy' and 'thio' in alphanumerical order ('deoxy' is detachable and alphabetized,,:53025;.
- INTRODUCTION (:50939): no PIN is identified for these compounds, so the name is a systematic one, never a PIN.
+'deoxy' and 'thio' in alphanumerical order ('deoxy' is detachable and alphabetized,).
+INTRODUCTION: no PIN is identified for these compounds, so the name is a systematic one, never a PIN.
 
 The producer names what these names state and refuses all else (returns None, the caller keeps its other name):
 a linear chain of units joined 3' -> 5' by neutral phosphodiesters (P-thio allowed, without a stated P
@@ -39,14 +39,14 @@ from .nucleosides import (
     nucleoside_names_off,
 )
 
-#: nucleoside stem -> the prefix name of its nucleotide,:55055: 'ic acid' -> 'yl'; inosinylyl is the
-#: stated exception). The stem of the 2'-deoxy series is the same, '2'-deoxy' is a prefix,:54963).
+#: nucleoside stem -> the prefix name of its nucleotide (: 'ic acid' -> 'yl'; inosinylyl is the
+#: stated exception). The stem of the 2'-deoxy series is the same, '2'-deoxy' is a prefix.
 _PREFIX_WORD = {
     "adenosine": "adenylyl", "guanosine": "guanylyl", "inosine": "inosinylyl", "xanthosine": "xanthylyl",
     "cytidine": "cytidylyl", "uridine": "uridylyl", "thymidine": "thymidylyl",
 }
 
-#: the locants of the phosphodiester between a unit and the next, as the book writes them (:55065)
+#: the locants of the phosphodiester between a unit and the next, as the book writes them
 _LINK = "-(3'→5')-"
 
 _ELEMENTS = frozenset({"C", "N", "O", "P", "S"})
@@ -140,7 +140,7 @@ def _links(mol: Chem.Mol, units: List[_Unit]) -> Optional[Tuple[Dict[int, Tuple[
         if thio > 1:
             return None                           # a dithio acid is not the P-thio of the book
         if thio and p.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED:
-            return None                           # the name states no P configuration has none)
+            return None                           # the name states no P configuration (has none)
         ends = sorted((position.get(o.GetIdx(), (-1, "")) for o in bridging), key=lambda t: t[1])
         if ends[0][1] != "3'" or ends[1][1] != "5'" or ends[0][0] == ends[1][0] \
                 or any(o.GetSymbol() != "O" or o.GetFormalCharge() for o in bridging):
@@ -167,7 +167,7 @@ def _chain(units: List[_Unit], follows: Dict[int, Tuple[int, bool]]) -> Optional
 
 
 def _prefixes(unit: _Unit, thio: bool) -> str:
-    """'2'-deoxy' and 'P-thio' in alphanumerical order in front of the stem,:55071;."""
+    """'2'-deoxy' and 'P-thio' in alphanumerical order in front of the stem ()."""
     parts = []
     if unit.sugar == "deoxy" and unit.stem != "thymidine":
         parts.append(("deoxy", "2'-deoxy"))
@@ -177,7 +177,7 @@ def _prefixes(unit: _Unit, thio: bool) -> str:
 
 
 def _names_the_input(mol: Chem.Mol) -> bool:
-    """Whether ``mol`` is the molecule the running ``name`` was asked about, and carries no isotope label.
+    """Whether ``mol`` is the molecule the running ``name()`` was asked about, and carries no isotope label.
 
     The name states no isotopic descriptor, and a nested naming of the isotope-stripped skeleton
     (``rules/isotopes.py`` names it before it places the descriptors) would take this name for it: a prefix name

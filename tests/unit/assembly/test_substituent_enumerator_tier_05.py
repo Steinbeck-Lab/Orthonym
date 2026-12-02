@@ -195,7 +195,7 @@ class TestTier05CarbonAttachedChalcogenEther:
         from tests.support.rt_assert import assert_full_rt
         for smiles, expected in (
             # was '4-ethyl-2-thiahexane' (general tier): one heterounit, so the
-            # substitutive name is the PIN, the Blue Book).
+            # substitutive name is the PIN (the Blue Book).
             ("CCC(CSC)CC", "3-[(methylsulfanyl)methyl]pentane"),
             # was '2,4,5-trithiaheptane' (general tier): three heterounits.
             ("CCSSCSC", "{[(methylsulfanyl)methyl]disulfanyl}ethane"),

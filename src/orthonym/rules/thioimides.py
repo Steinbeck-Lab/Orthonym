@@ -1,11 +1,11 @@
-"""Thioimide namer, BB 33172).
+"""Thioimide namer (the Blue Book).
 
 A thioimide is the di-thioacyl analogue of an imide: two C(=S) groups bonded
 to a common nitrogen, ``R-C(=S)-NH-C(=S)-R'``. The Blue Book PIN names one
 thioacyl group as the parent alkanethioamide suffix and cites the other as an
 ``N-(alkanethioyl)`` acyl substituent prefix (BB verbatim example)::
 
-    CC(=S)NC(C)=S -> N-(ethanethioyl)ethanethioamide (PIN)
+    CC(=S)NC(C)=S  ->  N-(ethanethioyl)ethanethioamide   (PIN)
 
 This mirrors the shipped O-imide behaviour, which the decomposition engine
 produces (``CCC(=O)NC=O -> N-propanoylformamide``): the LESS-senior (shorter)

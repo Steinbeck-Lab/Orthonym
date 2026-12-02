@@ -1,5 +1,5 @@
 """
- a phase (breadth): peptide naming levers.
+a phase (breadth): peptide naming levers.
 
 Two ADDITIVE fallbacks in rules/peptides.py, tried only when the ordinary
 flat acylamino chain convention declines, both gated by an OPSIN round-trip
@@ -95,7 +95,7 @@ class TestLeverBGammaLink:
         smi = "N[C@@H](CCC(=O)N[C@@H](CS)C(=O)NCC(=O)O)C(=O)O"
         result = _dt_name_compound(smi)
         assert not is_failure_name(result), result
-        # (the Blue Book) gives the peptide name no PIN; the substitutive name is the PIN: the Glu chain, the longest with one acid group)
+        # (the Blue Book) gives the peptide name no PIN; the substitutive name is the PIN (the Glu chain, the longest with one acid group)
         assert result == ("(2S)-2-amino-5-({(2R)-1-[(carboxymethyl)amino]-1-oxo-3-sulfanylpropan-2-yl}amino)-5-"
                           "oxopentanoic acid"), result
         assert same_key(smi, result), result
@@ -140,13 +140,13 @@ class TestLeverANAcylCap:
         # '3-hydroxy-11-methyltridecanoylglycylglycine'. The peptide PIN is the
         # SUBSTITUTIVE form (V38-PEPTIDE-PIN-VERDICT.md, as for the dodecanoyl
         # sibling below); the decorated acyl is now the method (1) amido prefix
-        #, the Blue Book). Full-InChIKey round trip below.
+        # (the Blue Book). Full-InChIKey round trip below.
         assert result == "[2-(3-hydroxy-11-methyltridecanamido)acetamido]acetic acid", result
         assert same_key(smi, result), result
 
     def test_simple_fatty_acyl_dipeptide(self):
         """A plainer synthetic case: dodecanoyl (lauroyl) cap on Gly-Gly.
-         (V38-PEPTIDE-PIN-VERDICT.md): the peptide PIN is the SUBSTITUTIVE
+        (V38-PEPTIDE-PIN-VERDICT.md): the peptide PIN is the SUBSTITUTIVE
         form, so this reroutes off the Lever-A retained name
         'dodecanoylglycylglycine' to '(2-dodecanamidoacetamido)acetic acid'.
         Full-InChIKey round-trip verified."""
@@ -174,7 +174,7 @@ class TestFailClosedMidChainNonStandard:
     )
 
     def test_chebi371_never_takes_a_peptide_name(self):
-        # program 18 (2026-11-08): the substitutive PIN is now built:2052 gives peptide names no PIN);
+        # program 18 (2026-11-08): the substitutive PIN is now built (gives peptide names no PIN);
         # the residue-name convention still cannot spell the mid-chain non-standard residue (a trace)
         result = _dt_name_compound(self.CHEBI_371)
         assert is_failure_name(result) or result.endswith("pentanoic acid"), result

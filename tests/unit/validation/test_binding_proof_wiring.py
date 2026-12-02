@@ -46,7 +46,7 @@ ENGINE_PROBES = ["CC(C)(C)OC(=O)N1CCS[C@@H]1C(=O)O", "C1CC(=CC(=O)C1)NO",
 # 'C1CCC2C(C1)CCCC2SCl' (the decalin sulfenyl chloride) used to be this probe: it reached the late recovery
 # only because the tetralin-class veto (partial_sat_sp3_substituent_drop) withheld its correct name
 # '1-(chlorosulfanyl)decahydronaphthalene', which had no aromatic ring and so was outside the veto's scope
-#, the Blue Book). It still declines at the default tier (UNNAMEABLE: the PIN path cannot
+# (the Blue Book). It still declines at the default tier (UNNAMEABLE: the PIN path cannot
 # name the decalin); at the best-effort tier the general engine now ships that name directly, so the
 # molecule no longer reaches 'general_engine_recovery'. The probe is a molecule that reaches it for a reason
 # of its own (a zwitterionic pyridinium-triazine olate).
@@ -103,7 +103,7 @@ def test_off_mode_records_nothing():
 
 
 def test_ledger_is_reset_per_molecule():
-    """Added by mutation check M11: dropping clear_ledger from the
+    """Added by mutation check M11: dropping clear_ledger() from the
     per-molecule reset block broke no test, yet a molecule that records
     nothing would then finalize the PREVIOUS molecule's spine against ITS
     name -- inventing findings that never happened."""
@@ -147,7 +147,7 @@ def test_inline_general_engine_site_records():
 
 
 def test_early_limit_exit_finalizes_too():
-    """name has TWO exits. The early ``return _rec`` after a recovered
+    """name() has TWO exits. The early ``return _rec`` after a recovered
     OrthonymLimitError bypasses even _apply_trivial_fallback, so a finalize
     hooked only at the main exit would leave that whole path unaudited."""
     from orthonym.namer import OrthonymLimitError

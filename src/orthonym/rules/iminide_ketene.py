@@ -1,10 +1,10 @@
 """The iminide of a ketene imine: '2-cyano-2-(trifluoromethanesulfonyl)ethen-1-iminide'.
 
- "Anions derived from amines and imines" (the Blue Book): an imine with one negative charge on its
+"Anions derived from amines and imines" (the Blue Book): an imine with one negative charge on its
 nitrogen is named with the suffix 'iminide', formed by the addition of 'ide' to the suffix 'imine' ('butaniminide
-(PIN)',:41061). The anion R1R2C=C=[N-] of a ketene imine is the iminide of the ethene whose carbon 1 holds the
-nitrogen, with the two groups of carbon 2 as prefixes (ketenes are named on 'ethenone',,:29292:
-'dibromoethenone (PIN)',:29308). The groups are named as the substituent groups of carbon 2, as in the
+(PIN)'). The anion R1R2C=C=[N-] of a ketene imine is the iminide of the ethene whose carbon 1 holds the
+nitrogen, with the two groups of carbon 2 as prefixes (ketenes are named on 'ethenone',:
+'dibromoethenone (PIN)'). The groups are named as the substituent groups of carbon 2, as in the
 one-carbon iminide (``iminide_one_carbon``): a carbon chain on carbon 2 is a group, not a longer parent, so the
 name is recorded as not the PIN, which would be the iminide of the longest unsaturated chain. The name is read
 back to the full InChIKey by the caller's gate before it is returned.
@@ -35,7 +35,7 @@ def _arm_candidates(mol, ketene_carbon: int, arms):
 def _ring_ylidene_iminide(mol, c1: int, c2: int) -> str:
     """'(ring-ylidene)methaniminide' for ring=C=[N-]: the ring that carbon 2 belongs to is a group with two free
     valences on it, an '-ylidene' of the substitutive path (``centre_ligands``), on the one-carbon parent
-    'methanimine', the Blue Book), whose carbon holds the ylidene group. '' on any decline."""
+    'methanimine' (the Blue Book), whose carbon holds the ylidene group. '' on any decline."""
     from ..assembly.naming_utils import enclose_if_compound
     from .centre_ligands import _ligand_prefix
     rw = Chem.RWMol(mol)

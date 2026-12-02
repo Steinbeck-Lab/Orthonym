@@ -1,16 +1,16 @@
 """
 Benzene handler accuracy test suite from benchmark failures.
 
-Tests extracted from ChEBI 500 benchmark diagnostics (a phase,).
+Tests extracted from ChEBI 500 benchmark diagnostics (a phase).
 Covers retained-base name routing for benzaldehyde, phenol, benzoic acid,
 aniline, and acetophenone compound classes.
 
 IUPAC 2013 Rules:
--: benzaldehyde is an IUPAC retained name for benzenecarbaldehyde
--: benzoic acid retained name for benzenecarboxylic acid
--: phenol retained name for benzenol
--: aniline retained name for benzenamine
--: acetophenone retained name for 1-phenylethan-1-one
+- benzaldehyde is an IUPAC retained name for benzenecarbaldehyde
+- benzoic acid retained name for benzenecarboxylic acid
+- phenol retained name for benzenol
+- aniline retained name for benzenamine
+- acetophenone retained name for 1-phenylethan-1-one
 
 All expected names verified against OPSIN 2.9.0 round-trip (parse to SMILES).
 """
@@ -21,7 +21,7 @@ from orthonym.namer import name_compound
 
 # === Benzaldehyde retained base (a phase-01 fix) ===
 # These previously produced "benzenecarbaldehyde" instead of "benzaldehyde".
-# Fixed by adding carbaldehyde routing in _assemble_benzene_with_suffix.
+# Fixed by adding carbaldehyde routing in _assemble_benzene_with_suffix().
 
 BENZALDEHYDE_CASES = [
     # Halogenated benzaldehydes
@@ -53,10 +53,10 @@ RETAINED_BASE_REGRESSION_CASES = [
 # === Multi-OH benzene: systematic naming ===
 
 MULTI_OH_CASES = [
-    # Per IUPAC 2013, benzene-X,Y-diol is the preferred IUPAC name.
+    # Per IUPAC 2013 benzene-X,Y-diol is the preferred IUPAC name.
     # ✅ FIXED 2026-07-28, Phase C Task 10 -- these two xfails XPASSed and are now
     # live assertions. They had recorded exactly the right diagnosis ("returns retained
-    # name... instead of systematic PIN") and sat non-strict, so nothing announced the
+    # name ... instead of systematic PIN") and sat non-strict, so nothing announced the
     # fix. `hydroquinone` and `pyrogallol` now carry `pin: false` rows in
     # data/iupac_2013_pin_list.json: the Blue Book print `hydroquinone` /
     # `benzene-1,4-diol (PIN)`, and `pyrogallol` appears nowhere in the Blue Book at all,

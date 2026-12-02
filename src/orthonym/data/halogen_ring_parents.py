@@ -1,7 +1,7 @@
 """Benzoheterocycle parents with a ring halogen in the lambda state that the Blue Book prints as a PIN.
 
 ``rules/halogen_ring_fusion.py`` builds the benzo name of any benzene ring fused to a five- to
-seven-membered heteromonocycle with a ring iodine, the Blue Book). A name is
+seven-membered heteromonocycle with a ring iodine (the Blue Book). A name is
 labelled a preferred IUPAC name only on a parent listed here: the book prints a (PIN) example on
 that ring system, with its lambda token, its hydrogen and its locants, so the construction of the
 name is attested and not only derived. Every other parent (the six-membered 1,2-benziodoxine, the

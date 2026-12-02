@@ -1,5 +1,5 @@
-"""W2E-P1FC Task 2 — (a) (BB 7134): bis/tris before ambiguous
-mononuclear prefixes. "bis(sulfanyl)... defines two -SH groups... whereas
+"""W2E-P1FC Task 2 — (the Blue Book): bis/tris before ambiguous
+mononuclear prefixes. "bis(sulfanyl) ... defines two -SH groups ... whereas
 disulfanyl defines the -SSH group".
 
 STALE-SPEC NOTE (2026-07-09): the plan recorded HEAD as emitting the WRONG
@@ -24,7 +24,7 @@ from orthonym.rules.polyfunctional import format_fg_prefix
 @pytest.mark.unit
 class TestP1636BisDisambiguation:
     def test_frozenset_covers_the_p1636a_class(self):
-        # (a) note: the S, Se, Te, N, P, As, Sb analogues whose
+        # note: the S, Se, Te, N, P, As, Sb analogues whose
         # di-form collides with a catenated-hydride prefix, plus -OOH (dioxidanyl
         # vs peroxy). CATENATION_AMBIGUOUS_PREFIXES is the existing owner.
         required = {

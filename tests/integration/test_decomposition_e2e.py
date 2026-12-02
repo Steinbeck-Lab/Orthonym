@@ -36,8 +36,8 @@ class TestEsterDecomposition:
         assert len(name) > 10, "Name should be longer than a simple retained name"
         # A partial ester of a dibasic acid is named by method (1): "Partial
         # esters of polybasic acids and their salts" (the Blue Book), "Method (1)
-        # generates preferred IUPAC names." (:31940), the free acid owning the suffix and the
-        # ester cited as a prefix ('2-chloro-6-(ethoxycarbonyl)benzoic acid (PIN)',:31950).
+        # generates preferred IUPAC names.", the free acid owning the suffix and the
+        # ester cited as a prefix ('2-chloro-6-(ethoxycarbonyl)benzoic acid (PIN)').
         # It used to be asserted as an 'ate' name; the old 'decyloxycarbonyl' spelling named the
         # n-decyl isomer. OPSIN 2.9.0 full-InChIKey exact.
         assert name == "2-{[(8-methylnonyl)oxy]carbonyl}benzoic acid", name

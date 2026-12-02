@@ -2,11 +2,11 @@
 RDKIT_RESONANCE0_MAX_WORK; above that count the other drawings are the placements of the +1 of each mobile nitrogen
 cation, found by matching the pi bonds.
 
- "Acid salts of polybasic organic acids are named in two ways" (the Blue Book),:31593: "(1) by
-substitutive nomenclature in which the free acid is cited as a prefix to the name of the anion;" and:31596 "Method (1)
+"Acid salts of polybasic organic acids are named in two ways" (the Blue Book),: "(1) by
+substitutive nomenclature in which the free acid is cited as a prefix to the name of the anion;" and "Method (1)
 generates preferred IUPAC names, except when the structure of the acid salt is unknown." So the hydron of an acid salt
 has a site, and a name that moves it to another acid group, or the +1 of a cation to another atom than the input's
- "General rule for systematically naming cationic centers in parent hydrides",:41368: the cation is formed
+("General rule for systematically naming cationic centers in parent hydrides",: the cation is formed
 "by adding one or more hydrons to any position of a neutral parent hydride"), names another species. Two structures are
 one species when their neutral analogues share a standard InChI in some drawing of each charge.
 

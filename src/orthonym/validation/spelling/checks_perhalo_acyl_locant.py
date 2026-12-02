@@ -1,10 +1,10 @@
 """A completely and uniformly halogenated alkanoyl unit (an ester, salt or anion word, an acyl halide, an acyl or
 acyloxy prefix) that cites its locants is no PIN.
 
- (the Blue Book): "All locants are omitted in compounds or substituent groups in which all
+(the Blue Book): "All locants are omitted in compounds or substituent groups in which all
 substitutable positions are completely substituted or modified, for example, by hydro, in the same way. Except for
 hydrogen atoms attached to chalcogen atoms, such as in acids, alcohols, and to the carbon atoms of formyl groups
-(aldehydes), all hydrogen atoms are considered substitutable"; 'heptafluorobutanoic acid (PIN)' (:3017). An alkanoyl
+(aldehydes), all hydrogen atoms are considered substitutable"; 'heptafluorobutanoic acid (PIN)'. An alkanoyl
 group of n carbons has 2n-1 substitutable hydrogen atoms, and its ester, carboxylate, acyl halide and acyl group carry
 no other one. So 'methyl 2,2,3,3,4,4,4-heptafluorobutanoate' and '2,2,3,3,4,4,4-heptafluorobutanoyl chloride' are
 correct names that are not the PIN ('methyl heptafluorobutanoate'). An amide keeps its locants: its N-H atoms are

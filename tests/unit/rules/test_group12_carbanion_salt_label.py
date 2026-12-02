@@ -1,8 +1,8 @@
 """A salt of a carbanion with a Group 1 or 2 metal (the ionic drawing of an organolithium or Grignard compound) is
 named by composition and has no PIN: (the Blue Book) "neither preferred IUPAC names or preselected names
 ... for organometallic compounds involving the transition elements (including the Group 3 elements) and Groups 1 and 2
-elements, except for 'ocene' compounds, are noted"; 'lithium methanide (compositional name...)' (:40189), 'magnesium
-iodide methanide (compositional name...)' (:40205). The name is kept below the PIN label; salts of acids keep theirs."""
+elements, except for 'ocene' compounds, are noted"; 'lithium methanide (compositional name ...)', 'magnesium
+iodide methanide (compositional name ...)'. The name is kept below the PIN label; salts of acids keep theirs."""
 import pytest
 
 pytestmark = pytest.mark.opsin_gate
@@ -23,7 +23,7 @@ def test_a_group_1_2_carbanion_salt_is_no_pin(smiles, name):
     ("CC(=O)[O-].[Na+]", "sodium acetate"),     # the salt of an acid keeps its label
     ("[Na+].[C-]#N", "sodium cyanide"),         # cyanide: the anion of an acid, no carbanion here
     # the drawing as written is the structure named: the O- drawing of an enolate is the salt of an enol (an
-    # alcohol), which keeps its label, while its C- drawing is a carbanion salt (an organometallic compound,
+    # alcohol), which keeps its label, while its C- drawing is a carbanion salt (an organometallic compound)
     ("[Li+].C=C(C)[O-]", "lithium prop-1-en-2-olate"),
 ])
 def test_salts_of_acids_keep_their_label(smiles, name):

@@ -1,7 +1,7 @@
-""" / ketene completion.
+"""/ ketene completion.
 
-BB 29446 (3)): "the group =C=O is named in substitutive
-nomenclature as 'oxomethylidene'". BB 29292: derivatives of
+the Blue Book: "the group =C=O is named in substitutive
+nomenclature as 'oxomethylidene'". the Blue Book: derivatives of
 ketene "are named by using the principles for naming ketones".
 Scope-decision #4 OPSIN-verified PINs: diphenylethenone,
 cyclohexylidenemethanone.

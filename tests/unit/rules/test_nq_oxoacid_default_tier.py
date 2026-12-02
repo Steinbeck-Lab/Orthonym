@@ -3,8 +3,8 @@
 `allow_mancude` is passed by PIN-path callers too (phosphorus.py:1110/1225/1352, purine.py:239),
 so Tier 0.56 is gated on the wider-tier context and the book-spelling switch. Before the gate the
 phosphonate esters below left the default tier as `pin_verified` names with an unenclosed compound
-prefix after 'diethyl', the Blue Book: "Parentheses are used around compound...
-prefixes"; 'methyl [(dimethoxyphosphoryl)oxy]phosphonate (PIN)',:36989)."""
+prefix after 'diethyl' (the Blue Book: "Parentheses are used around compound ...
+prefixes"; 'methyl [(dimethoxyphosphoryl)oxy]phosphonate (PIN)')."""
 import pytest
 
 from tests.support.default_tier import default_tier_row

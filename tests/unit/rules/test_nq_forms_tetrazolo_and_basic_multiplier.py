@@ -1,4 +1,4 @@
-"""Lane L2 proper fix: rows kept from the (d) test file when that feature was taken
+"""Lane L2 proper fix: rows kept from the test file when that feature was taken
 out of the lane (it is rebuilt later with substituent groups keyed by structure).
 
 The tetrazolo rows pin the kept M1 behaviour: (the Blue Book) "Locants that
@@ -7,7 +7,7 @@ the name of the component and are enclosed within square brackets" -- the tetraz
 stays on PARENT fusion names (``describe_structure=True``).
 
 The multiplier rows pin the basic multiplier for fused prefixes that the lane no longer
-decides: retained fused names are simple components (a)), and a fused prefix with
+decides: retained fused names are simple components, and a fused prefix with
 no writer record takes main's 'di'."""
 import pytest
 

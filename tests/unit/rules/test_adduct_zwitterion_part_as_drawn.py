@@ -1,7 +1,7 @@
 """A zwitterion part of an ionic mixture is named as drawn when that name reproduces the drawing.
 
- "Ionic centers in the same parent structure" (the Blue Book): zwitterionic compounds "are not considered
-as neutral compounds"; "Mixed organic – inorganic adducts" (:4667): the mixture cites the names of its
+"Ionic centers in the same parent structure" (the Blue Book): zwitterionic compounds "are not considered
+as neutral compounds"; "Mixed organic – inorganic adducts": the mixture cites the names of its
 components. The part alone takes its neutral-form name at best-effort (``salts.name_zwitterion``'s fallback, the same
 standard InChIKey), and inside the mixture that name puts a hydron where the drawing has none, which the namer's exit
 gate refuses. ``rules.adducts._zwitterion_drawn_name`` renames such a part once in a fresh frame with that fallback off

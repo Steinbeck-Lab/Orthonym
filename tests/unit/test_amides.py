@@ -1,4 +1,4 @@
-"""Tests for amide naming .
+"""Tests for amide naming.
 
 Tests the amide naming module for:
 - Primary amides (formamide, acetamide, propanamide)
@@ -209,7 +209,7 @@ class TestNameAmide:
         assert name_amide(mol, matches[0]) == "N-methylacetamide"
 
     def test_name_n_n_dimethylformamide(self):
-        """CN(C)C=O -> dimethylformamide (the Blue Book), 'dimethylformamide (PIN)' (:32782); (:3007))"""
+        """CN(C)C=O -> dimethylformamide ((the Blue Book), 'dimethylformamide (PIN)')"""
         mol = Chem.MolFromSmiles("CN(C)C=O")
         pattern = Chem.MolFromSmarts("[CX3](=O)[NX3]")
         matches = mol.GetSubstructMatches(pattern)

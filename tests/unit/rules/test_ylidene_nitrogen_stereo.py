@@ -1,9 +1,9 @@
 """The E/Z of a C=N that joins an '-ylidene' substituent to a nitrogen of the parent: method (b), below the PIN.
 
-User decision 2026-11-23 (item 407): the Blue Book gives no PIN form for it "Descriptors 'E' and 'Z' to
+User decision 2026-11-23 (item 407): the Blue Book gives no PIN form for it ("Descriptors 'E' and 'Z' to
 denote double bonds linked to heteroatoms", the Blue Book, makes the carbon-parent methanimine the PIN and lists
 the nitrogen-parent '...methylidene]hydroxylamine' as another name), so the descriptor is cited at the front of the
-'-ylidene' prefix (1)(b), the Blue Book) and the name ships below the PIN; no front '(1E)' that
+'-ylidene' prefix ((b), the Blue Book) and the name ships below the PIN; no front '(1E)' that
 cites the ylidene group's own carbon, and no '(N'E)'.
 """
 import pytest

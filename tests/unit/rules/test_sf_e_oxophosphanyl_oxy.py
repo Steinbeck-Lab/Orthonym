@@ -1,17 +1,17 @@
 """SF lane E, task 1: the bare ``-O-P=O`` prefix is ``(oxophosphanyl)oxy``, not ``(phosphoryl)oxy``.
 
-``phosphoryl`` is ``-PO<`` with THREE free valences "Fundamental acyl groups for
+``phosphoryl`` is ``-PO<`` with THREE free valences ("Fundamental acyl groups for
 substituents derived from mononuclear noncarbon oxoacids", the Blue Book; the list at
-:18069 '-PO< phosphoryl (preselected prefix)'). In ``-O-P=O`` the phosphorus has one bond to the
+'-PO< phosphoryl (preselected prefix)'). In ``-O-P=O`` the phosphorus has one bond to the
 parent through O and one =O, so ``[(phosphoryl)oxy]`` leaves two valences unfilled and the name
 reads as a radical only (OPSIN reads it back only with ``-r``).
 
 The group is named by "Substitutive names for groups derived from mononuclear
-noncarbon oxoacids" (:36239; the list at:36297-36299): '-P=O oxophosphanyl (preselected prefix)'
-(Appendix 2,:56495 'oxophosphanyl*...; '). A preselected prefix builds PINs
-of organic derivatives: "PRESELECTED NAMES" (:2060), "noncarbon-containing characteristic
+noncarbon oxoacids" (the list at): '-P=O oxophosphanyl (preselected prefix)'
+(Appendix 2, 'oxophosphanyl* ... '). A preselected prefix builds PINs
+of organic derivatives: "PRESELECTED NAMES", "noncarbon-containing characteristic
 groups, prefixes, and suffixes used in PINs are designated as preselected prefixes or suffixes"
-(:2064). So a carbon-containing parent that cites ``(oxophosphanyl)oxy`` keeps the PIN label.
+. So a carbon-containing parent that cites ``(oxophosphanyl)oxy`` keeps the PIN label.
 
 Ligand counts of the producer ``name_phosphoanhydride_oxy_substituent`` (P bonded to the linking
 O and one =O): two single-bond oxygen ligands -> 'phosphoryl' with its branches (unchanged);
@@ -19,7 +19,7 @@ none -> 'oxophosphanyl'; one (a P-H, '-O-PH(=O)OR') -> declined.
 
 A ring-ketone parent that the PIN heterocycle collector used to decline on this group was named by
 the older ring assembler from its retained table ('acridone', '2,3-dihydro-1H-isoindole-1,3-dione');
-the PINs are 'acridin-9(10H)-one' and '1H-isoindole-1,3(2H)-dione' imides, the Blue Book:
+the PINs are 'acridin-9(10H)-one' and '1H-isoindole-1,3(2H)-dione' (imides, the Blue Book:
 33853 '2-phenyl-1H-isoindole-1,3(2H)-dione (PIN)'), which the collector now reaches.
 """
 import pytest
@@ -71,7 +71,7 @@ def test_two_branches_keep_the_phosphoryl_forms(smiles, expected):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # -O-PH(=O)R: the lambda5-phosphanyl group with its oxo and R prefixes, the Blue Book
+    # -O-PH(=O)R: the lambda5-phosphanyl group with its oxo and R prefixes (the Blue Book
     # 'hydroxy(oxo)-λ5-phosphanylidene'), below the PIN (tests/unit/rules/test_h_phosphonate_oxy.py)
     ("CCOP(=O)O", "[hydroxy(oxo)-λ5-phosphanyl]oxy"),
     ("CCOP(=O)OC", "[methoxy(oxo)-λ5-phosphanyl]oxy"),

@@ -61,8 +61,8 @@ def name_pnictogen_inate_ester(
     # (diethoxymethyl)phosphinate' has NO numbered parent: the phosphinate is
     # a mononuclear retained parent whose substituents take no locants, and
     # _name_pnictogen_inate_ester already cites every stereodescriptor inside
-    # the organyl group it belongs to ('(2R)-butan-2-yl...', '[(2R)-...]').
-    # A front-of-name block can therefore never resolve here,
+    # the organyl group it belongs to ('(2R)-butan-2-yl ...', '[(2R)-...]').
+    # A front-of-name block can therefore never resolve here (
     # the Blue Book), and the undeclared scope read the stale
     # principal_chain of a P-substituent: '(2R)-ethyl [(2R)-...]phosphinate',
     # OPSIN-unparseable, shipped at pin_verified (TRIAGE g3 C10e). Declare it.

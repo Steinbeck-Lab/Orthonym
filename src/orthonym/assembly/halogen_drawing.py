@@ -3,7 +3,7 @@
 RDKit gives chlorine and bromine the bonding number 1 only, and none to their anions, so it reads no SMILES of a
 λ3-chlorane (``CC(C)(C)Cl=C``) or of a two-bond chloranuide (``C[Cl-]C``), and the engine has no molecule to name.
 Iodine has the bonding numbers 1, 3, 5 and 7 in RDKit, and the producers of the λ-iodanes, the iodanuides and the
-iodine rings name its drawing.:func:`iodine_drawing_row` names the molecule drawn with iodine in place of every such
+iodine rings name its drawing. :func:`iodine_drawing_row` names the molecule drawn with iodine in place of every such
 atom and writes the chlorine or bromine stem for each iodine stem of that name. An input with iodine of its own
 (:attr:`HalogenDrawing.own_iodine`) gives a name whose iodine stems are not all drawn atoms: each choice of stems to
 respell is read back, and the first that OPSIN reads to the input's drawing ships.
@@ -12,14 +12,14 @@ What the element changes, and how each is kept out of a shipped name:
 
 * Parent and numbering: none. The halogens stand together in every seniority order these follow: "For
   naming and numbering purposes, the following decreasing order of element seniority is followed: F > Cl > Br > I >
-  At > O >..." (the Blue Book), the classes of ("λ7, λ5 and λ3 halogen compounds in the order
-  F > Cl > Br > I",:18215), the heteroatoms of rings and chains:8484,:9765).
-* Alphanumerical order and the lowest locants it decides (g)): the stem is a letter of a prefix's
-  name.:func:`stem_may_change_the_spelling` declines a name where the stem begins a prefix, or where another part of
+  At > O > ..." (the Blue Book), the classes of ("λ7, λ5 and λ3 halogen compounds in the order
+  F > Cl > Br > I"), the heteroatoms of rings and chains.
+* Alphanumerical order and the lowest locants it decides: the stem is a letter of a prefix's
+  name. :func:`stem_may_change_the_spelling` declines a name where the stem begins a prefix, or where another part of
   the name shares the letters of the stem's prefix up to the stem.
-* Elision: a vowel elided before the 'i' of 'iod' ('benziodoxole', is not elided before 'chlor' or
+* Elision: a vowel elided before the 'i' of 'iod' ('benziodoxole') is not elided before 'chlor' or
   'brom'; a stem right after other letters is declined, except after 'yl' or a multiplying prefix.
-* CIP rule 1a,:44850) ranks I above Br and Se, Cl below them: a descriptor can differ. The read-back
+* CIP rule 1a ranks I above Br and Se, Cl below them: a descriptor can differ. The read-back
   compares the full standard InChIKey, stereo layer included, so such a name is declined, never shipped.
 
 The name ships only when OPSIN reads it back to the full standard InChIKey of the input, with the label
@@ -177,7 +177,7 @@ def prefix_order_kept(iodine_name: str, name: str) -> bool:
     """True when the respelled ``name`` cites its detachable prefixes in the order of the iodine drawing's name, unit by
     unit, and that order is still the alphanumerical one: the spelling parser (``validation.spelling.units``) reads
     both names into the same units with as many prefixes each, and the prefixes' keys sort the same way.
-     "Simple prefixes... are arranged alphabetically" (the Blue Book) and (g) (the lowest locants
+    "Simple prefixes ... are arranged alphabetically" (the Blue Book) and (the lowest locants
     to the prefix cited first) then give the respelled name the iodine name's citation order and numbering. A
     prefix the parser misreads ('iodosyl' as 'iodo') keeps a key that sorts on the same side of every prefix cited
     before it; a prefix cited after the stem's sorts after 'iod', hence after 'chlor' and 'brom'."""
@@ -202,9 +202,9 @@ def prefix_order_kept(iodine_name: str, name: str) -> bool:
 
 
 def _respelled(iodine_name: str, chosen, stem: str) -> Optional[str]:
-    """``iodine_name`` with ``stem`` for the 'iod' at each offset of ``chosen`` (offsets in:func:`_spelled_apart`'s
-    text, where 'benziod' keeps the 'o' of 'benzo' before the stem: (f), the Blue Book, elides it only
-    before a vowel); None when a chosen stem may need another spelling that:func:`prefix_order_kept` cannot settle."""
+    """``iodine_name`` with ``stem`` for the 'iod' at each offset of ``chosen`` (offsets in :func:`_spelled_apart`'s
+    text, where 'benziod' keeps the 'o' of 'benzo' before the stem: the Blue Book, elides it only
+    before a vowel); None when a chosen stem may need another spelling that :func:`prefix_order_kept` cannot settle."""
     text = _spelled_apart(iodine_name)
     risks = [stem_risk(text, i) for i in chosen]
     if 'elision' in risks or any(r == 'order' and (_depth(text[:i]) == 0 or not _PARENT_STEM.match(text, i))
@@ -270,7 +270,7 @@ def iodine_drawing_row(namer, smiles) -> Optional[dict]:
     row = namer.name_tiered(drawing.iodine_smiles)
     iodine_name = row.get('name')
     # 'benzo' elides its 'o' before the vowel of 'iod' ('benziodoxole') and keeps it before 'chlor'/'brom'
-    # (f), the Blue Book: "the terminal letter 'o' of 'benzo' in names of 'benzoheterocycles' formed by
+    # (the Blue Book: "the terminal letter 'o' of 'benzo' in names of 'benzoheterocycles' formed by
     # fusion of a benzene ring to a heteromonocycle whose name begins with a vowel"): that elision is spelled here
     if row.get('tier') == 'abstain' or not iodine_name:
         return _declined(namer, smiles)
@@ -308,7 +308,7 @@ def _reads_back(name: str, drawing: HalogenDrawing) -> bool:
 
 def halogen_drawing_scope(fn):
     """The decorator of ``Orthonym.name``, ``name_tiered`` and ``name_with_confidence`` that names a caller's input
-    through:func:`iodine_drawing_row` (or a substituted metallocene through its cyclopentyl drawing, or a charge-separated
+    through :func:`iodine_drawing_row` (or a substituted metallocene through its cyclopentyl drawing, or a charge-separated
     drawing that gets no name as drawn through a fallback of ``decline_fallback``); any other input, and a nested
     call, runs ``fn`` as before. ``name_tiered``
     returns the row, ``name_with_confidence`` its record, ``name`` its name; a decline gives the label (``name``

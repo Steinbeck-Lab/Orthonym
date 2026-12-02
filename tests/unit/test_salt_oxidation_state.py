@@ -1,9 +1,9 @@
-"""a phase BBR-.6-caveats — salt cation Stock oxidation state .
+"""a phase BBR-.6-caveats — salt cation Stock oxidation state.
 
 The salt path dropped the Stock oxidation-state numeral from variable-valence metal
 salt cations ('gold(I) chloride' -> 'gold chloride', the 169.6 regression). 169.7
-appends the Stock numeral (.4.2.2 / for VARIABLE-valence metals
-ONLY; FIXED-valence metals (group 1/2, Al, Zn, Ag,...) carry no numeral. For a
+appends the Stock numeral (.4.2.2 /) for VARIABLE-valence metals
+ONLY; FIXED-valence metals (group 1/2, Al, Zn, Ag, ...) carry no numeral. For a
 monatomic metal cation the oxidation state == the formal charge. All RT-verified.
 
 NOTE (documented residual, deferred): quaternary-ammonium salt cations still drop
@@ -19,7 +19,7 @@ import pytest
     ("[Au+].[Cl-]", "gold(I) chloride"),               # variable-valence: Stock recovered
     # variable-valence; the stated charge fixes the ratio, so no stoichiometric
     # prefix: binary names cite "the name of the cation followed by that of the
-    # anion", the Blue Book; a performance pass,)
+    # anion" (the Blue Book; a performance pass)
     ("[Fe+2].[Cl-].[Cl-]", "iron(II) chloride"),
 ])
 def test_variable_valence_metal_carries_stock(namer, smiles, expected):

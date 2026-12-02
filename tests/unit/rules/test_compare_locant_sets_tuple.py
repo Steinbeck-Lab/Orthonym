@@ -1,7 +1,7 @@
 """
 Tests for tuple-aware compare_locant_sets and _assert_homogeneous_locants.
 
-a phase Plan 01 Task 1 (, evidence).
+a phase Plan 01 Task 1 (evidence).
 
 These tests cover:
 - Pure-int back-compat (the existing 3 doctests must also pass byte-identical)
@@ -14,11 +14,11 @@ These tests cover:
 IUPAC source: https://iupac.qmul.ac.uk/BlueBook/P1.html
   - First-point-of-difference rule
   - Locant set comparison
-  - (g) Lowest locants for substituents (alphabetical tiebreaker context)
+  - Lowest locants for substituents (alphabetical tiebreaker context)
 
 Project source: a phase (locant type safety lock-in);
                 a phase internal notes, (tuple encoding + coercion strategy);
-                a phase RESEARCH Risk 3 (min hazard downstream).
+                a phase RESEARCH Risk 3 (min() hazard downstream).
 AUTONOM-1990 (criterion-order comparison after permutation generation).
 """
 

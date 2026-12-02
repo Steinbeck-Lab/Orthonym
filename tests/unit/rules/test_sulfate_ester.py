@@ -5,16 +5,16 @@ Its esters are named exactly like esters of organic acids: the
 organyl group(s) are cited as separate words, in alphanumerical order when more
 than one, followed by the anion name of the acid ('sulfate'); a partial (mono)
 ester of the dibasic acid inserts the word 'hydrogen' for the remaining acidic
--OH, ``the Blue Book Blue Book``).
+-OH (the Blue Book).
 
 Governing PIN example, verbatim:
 
-    CH3-O-SO2-OH methyl hydrogen sulfate (PIN):35968
+    CH3-O-SO2-OH methyl hydrogen sulfate (PIN)
 
 so the class is:
 
-    R-O-SO2-O-R' dialkyl sulfate (full/di ester) -> 'dimethyl sulfate'
-    R-O-SO2-OH alkyl hydrogen sulfate (partial/mono) -> 'methyl hydrogen sulfate'
+    R-O-SO2-O-R'   dialkyl sulfate         (full/di ester)   -> 'dimethyl sulfate'
+    R-O-SO2-OH     alkyl hydrogen sulfate  (partial/mono)    -> 'methyl hydrogen sulfate'
 
 These are distinct from the ALREADY-handled sulfonate esters (R-SO2-O-R', an
 S-C bond, 'ethyl benzenesulfonate') — a sulfate ester has NO S-C bond; the
@@ -33,7 +33,7 @@ from orthonym import name_compound
 # (SMILES, expected PIN name)
 SULFATE_ESTERS = [
     ("O=S(=O)(OC)OC", "dimethyl sulfate"),          # di-ester, identical owners
-    ("O=S(=O)(O)OC", "methyl hydrogen sulfate"),    # mono-ester (BB:35968)
+    ("O=S(=O)(O)OC", "methyl hydrogen sulfate"),    # mono-ester (the Blue Book)
     ("O=S(=O)(O)Oc1ccccc1", "phenyl hydrogen sulfate"),  # aryl mono-ester
     ("O=S(=O)(O)OCC", "ethyl hydrogen sulfate"),    # ethyl mono-ester
 ]

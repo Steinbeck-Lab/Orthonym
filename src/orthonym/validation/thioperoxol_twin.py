@@ -10,22 +10,22 @@ a cation named as the neutral molecule.
 
 The Blue Book gives the group two names and says which is which.
 
- THE SUFFIXES 'SO-THIOPEROXOL', AND CHALOGEN ANALOGUES (the Blue Book): "The suffixes
+THE SUFFIXES 'SO-THIOPEROXOL', AND CHALOGEN ANALOGUES (the Blue Book): "The suffixes
 SO-thioperoxol and its chalcogen analogues are now introduced to replace the suffix 'sulfenic acid' and
-its chalcogen analogues that were discarded in the 1993 recommendations." (:24322), 'CH3-S-OH
-methane-SO-thioperoxol (PIN) (not methanesulfenic acid)' (:24326); (:27963), 'CH3-SOH... (2)
-S-methyl thiohydroperoxide (no longer methanesulfenic acid)' (:27990). 'X-sulfenic acid' is a retired
+its chalcogen analogues that were discarded in the 1993 recommendations.", 'CH3-S-OH
+methane-SO-thioperoxol (PIN) (not methanesulfenic acid)';, 'CH3-SOH ... (2)
+S-methyl thiohydroperoxide (no longer methanesulfenic acid)'. 'X-sulfenic acid' is a retired
 spelling, not a PIN, and the book equates it with 'X-SO-thioperoxol': they name one structure. OPSIN reads
-it ('propane-1-sulfenic acid' is CCCSO), and 'X-sulfenate' for the anion,:41035: 'CH3-CH2-S-O-
+it ('propane-1-sulfenic acid' is CCCSO), and 'X-sulfenate' for the anion (: 'CH3-CH2-S-O-
 ethane(SO-thioperoxolate) (PIN) (ethylsulfanyl)oxidanide (not ethanesulfenate; sulfenic acids are no longer
-recommended; see '). The twin of ``<parent>-SO-thioperoxol`` is ``<parent>-sulfenic acid``; the
+recommended; see)'). The twin of ``<parent>-SO-thioperoxol`` is ``<parent>-sulfenic acid``; the
 parent, the locants, the prefixes and the stereodescriptors are the same string, so the read-back checks
 them all, and the group -S-OH is the same in both spellings, so no CIP descriptor changes.
 
 OPSIN reads no retired or functional-class spelling of -O-S-H ('O-propyl thiohydroperoxide' is rejected,
- (2)). Basic functional suffixes (:17456): "The suffix 'peroxol', for -OOH, has been
+). Basic functional suffixes: "The suffix 'peroxol', for -OOH, has been
 added to the list of basic suffixes. It is modified by functional replacement generating the suffixes
-'-OS-thioperoxol' for -OSH, and '-SO-thioperoxol' for -SOH." (:17460), Table 6.1 (:27972): '-OS-thioperoxol'
+'-OS-thioperoxol' for -OSH, and '-SO-thioperoxol' for -SOH.", Table 6.1: '-OS-thioperoxol'
 is 'peroxol' with its second oxygen replaced by sulfur. The twin of ``<parent>-OS-thioperoxol`` is
 ``<parent>-peroxol`` (OPSIN reads it: 'propane-1-peroxol' is CCCOO), read against the structure with the
 sulfur of that group made an oxygen. The peroxol group marks WHICH oxygen group carries the sulfur, which
@@ -45,22 +45,22 @@ The default tier ships the PIN spelling through its twin. A general tier (``vali
 neutral group by the prefixes the book gives it where it is not the principal characteristic group,
 '(hydroxysulfanyl)methane' for -S-OH and '(sulfanyloxy)methane' for -O-S-H: Chalcogen analogues of
 hydroperoxides (the Blue Book), "(1) by using prefixes such as 'hydroperoxy', –OOH; 'disulfanyl', –SSH, or by
-combining simple prefixes, 'hydroxy' –OH; 'oxy-', –O–; 'sulfanyl', –SH; etc." (:28005), the PIN examples
-'3-(sulfanyloxy)propanenitrile (PIN)' (:28027) and '4-[(hydroxysulfanyl)methyl]benzoic acid (PIN)' (:29962), the
-glossary entries 'hydroxysulfanyl (HO-S–)' (:1810) and 'sulfanyloxy (HS-O–)' (:1812). OPSIN reads those names in
+combining simple prefixes, 'hydroxy' –OH; 'oxy-', –O–; 'sulfanyl', –SH; etc.", the PIN examples
+'3-(sulfanyloxy)propanenitrile (PIN)' and '4-[(hydroxysulfanyl)methyl]benzoic acid (PIN)', the
+glossary entries 'hydroxysulfanyl (HO-S–)' and 'sulfanyloxy (HS-O–)'. OPSIN reads those names in
 full, so such a name ships by the round trip of the name itself, and a neutral thioperoxol name that only its twin
-reads is withdrawn at a general tier. The anion of -S-OH is the exception,:func:`ships_at_general_tier`: the engine
-builds no name OPSIN reads for it (OPSIN reads '(ethylsulfanyl)oxidanide',,:41035, but the engine
+reads is withdrawn at a general tier. The anion of -S-OH is the exception, :func:`ships_at_general_tier`: the engine
+builds no name OPSIN reads for it (OPSIN reads '(ethylsulfanyl)oxidanide', but the engine
 builds no such name), so a general tier ships it through its twin, in the one pass, as the default tier does. The PIN spelling
 of a neutral name is also the safety net of a general tier: for a molecule that only the PIN path names it ships
-through its twin inside:func:`last_resort_scope` (``assembly.default_tier_offer.twin_last_resort_row``), so that a
+through its twin inside :func:`last_resort_scope` (``assembly.default_tier_offer.twin_last_resort_row``), so that a
 wider tier never names less than the default tier does.
 
 A -O-S-H name is not read back when the input also holds a -OOH group: the peroxol twin reads the name that puts the
-suffix on the other group as well (``1-(hydroperoxy)propane-2-OS-thioperoxol`` for ``CC(OO)COS``), (:17460).
+suffix on the other group as well (``1-(hydroperoxy)propane-2-OS-thioperoxol`` for ``CC(OO)COS``),.
 An anion twin needs an [S-O-] in the input for each group the name cites: 'ethanesulfenate' is read for the ester
-``CCSOC`` too, and the book names that [(methylsulfanyl)oxy]ethane, 'not ethyl methanesulfenate' Mixed
-chalcogen analogues of peroxides,:27900;:27912).
+``CCSOC`` too, and the book names that [(methylsulfanyl)oxy]ethane, 'not ethyl methanesulfenate' (Mixed
+chalcogen analogues of peroxides,).
 
 No twin: the anion of -O-S-H (OPSIN reads 'peroxolate' as the neutral peroxol, and no producer builds the
 anion); the '-ium' names (no spelling of the cation is read, and the two audit rows were a protonation
@@ -85,7 +85,7 @@ THIOPEROXOL_TWIN_RULES = (SULFENIC_RULE, PEROXOL_RULE)
 
 #: the suffix at the end of a word, led by the hyphen of the locants (or of the bare parent): a multiplied
 #: form encloses the descriptor, 'bis(SO-thioperoxol)'; a form glued onto it ('bisSO-thioperoxol') is none.
-#: The anion of a parent without a locant encloses its suffix, 'ethane(SO-thioperoxolate)',:41035)
+#: The anion of a parent without a locant encloses its suffix, 'ethane(SO-thioperoxolate)'
 _SUFFIX = re.compile(r"(?<=-)(?:(?P<mult>bis|tris|tetrakis)\((?P<kind>SO|OS)-thioperoxol(?P<ate>ate)?\)"
                      r"|(?P<kind2>SO|OS)-thioperoxol(?P<ate2>ate)?)(?=\s|$)"
                      r"|(?<=[a-z])\((?P<kind3>SO|OS)-thioperoxolate\)(?=\s|$)")
@@ -109,7 +109,7 @@ _EMBEDDED = contextvars.ContextVar("orthonym_thioperoxol_embedded", default=Fals
 def embedded_name():
     """Scope of naming a component or skeleton that is joined into a name OPSIN reads whole: a mixture component
     (``rules.adducts``, 'ethanol—(hydroxysulfanyl)methane (1/1)') and the isotope-stripped skeleton the
-    isotope decorator labels (``rules.isotopes``,: every decorated candidate is read by OPSIN). The twin reads
+    isotope decorator labels (``rules.isotopes``, every decorated candidate is read by OPSIN). The twin reads
     a whole name only and no OPSIN grammar reads the thioperoxol suffix, so a part named so would drop the whole name:
     inside this scope no twin ships and the part is named as before, by the general engine ('(hydroxysulfanyl)methane')."""
     token = _EMBEDDED.set(True)
@@ -137,14 +137,14 @@ def last_resort_scope():
 
 
 def last_resort_active() -> bool:
-    """Whether a call is inside:func:`last_resort_scope`."""
+    """Whether a call is inside :func:`last_resort_scope`."""
     return _LAST_RESORT.get()
 
 
 def ships_at_general_tier(name: str) -> bool:
     """Whether a general tier ships the thioperoxol name ``name`` through its twin: the anion of -S-OH
     ('methane(SO-thioperoxolate)'), for which the engine has no other spelling, always, and a neutral name only
-    inside:func:`last_resort_scope`: it gives way to the name OPSIN reads."""
+    inside :func:`last_resort_scope`: it gives way to the name OPSIN reads."""
     found = thioperoxol_twin(name)
     return found is not None and (found.anion or last_resort_active())
 
@@ -211,7 +211,7 @@ def thioperoxol_twin_round_trip(name: str, smiles: Optional[str]) -> Optional[st
     twin = thioperoxol_twin(name)
     if twin is None or not smiles or _EMBEDDED.get():
         return None
-    if twin.anion:   # 'sulfenate' reads an ester of the group too,:27912): an anion needs its [S-O-]
+    if twin.anion:   # 'sulfenate' reads an ester of the group too: an anion needs its [S-O-]
         mol = Chem.MolFromSmiles(smiles)
         if mol is None or len(mol.GetSubstructMatches(_S_O_ANION)) < twin.count:
             return None

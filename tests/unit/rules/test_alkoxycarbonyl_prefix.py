@@ -1,13 +1,13 @@
-"""Tests for alkoxycarbonyl prefix generation (IUPAC.
+"""Tests for alkoxycarbonyl prefix generation (IUPAC).
 
 When an ester group is NOT the principal characteristic group, it is
 expressed as an alkoxycarbonyl prefix:
-  -COOCH3 -> methoxycarbonyl
-  -COOC2H5 -> ethoxycarbonyl
-  -COOPh -> phenoxycarbonyl
+  -COOCH3   -> methoxycarbonyl
+  -COOC2H5  -> ethoxycarbonyl
+  -COOPh    -> phenoxycarbonyl
 
 NOTE: OPSIN 2.8.0 does not parse alkoxycarbonyl prefixes, so
-round-trip validation is not possible for these names. The names
+round-trip validation is not possible for these names.  The names
 are correct per IUPAC 2013 Blue Book.
 """
 
@@ -23,14 +23,14 @@ from orthonym.namer import name_compound
 class TestAlkoxycarbonylE2E:
     """End-to-end tests: acid-principal in-chain partial (di)esters.
 
-    W2F-P2 (P-65.6.3.3.5 method (1)) SUPERSEDED the old ``R-oxycarbonyl``
+    W2F-P2 (method (1)) SUPERSEDED the old ``R-oxycarbonyl``
     expectations here. For an acid-principal partial ester whose ester
     carbonyl is a MEMBER of the principal chain, spelling that carbonyl as
     ``methoxycarbonyl`` double-counts the carbonyl carbon and names a
     one-carbon-longer HOMOLOG: ``4-methoxycarbonylbutanoic acid`` is methyl
     hydrogen *glutarate* (C5), not the methyl hydrogen *succinate* (C4) that
     ``COC(=O)CCC(=O)O`` actually is. The old raw names were RT-MISMATCH leaks
-    suppressed to ``unknown`` by SELF-01 in production; the unit gate (off)
+    suppressed to ``unknown`` by in production; the unit gate (off)
     let the wrong string through. The PIN is the substitutive ``oxo``+``R-oxy``
     form, OPSIN-RT-verified (golds W2F-P2-01..04). Alkoxycarbonyl remains
     correct for RING parents / off-chain carbonyls (Task-1 guard preserves
@@ -76,9 +76,9 @@ class TestAlkoxycarbonylNegative:
         prefix, never as 'alkoxycarbonyl'.
 
         Asserted word changed from 'palmitoyloxy' to the PIN in Task J3 --
-         (the Blue Book), whose:31723 example prints a
+        (the Blue Book), whose example prints a
         trivial-derived acyloxy prefix as the non-preferred alternative, and
-        Appendix 2:56482 'hexadecanoyl* = palmitoyl' (legend:55416, "The symbol
+        Appendix 2 'hexadecanoyl* = palmitoyl' (legend, "The symbol
         * designates the preferred prefix").
         """
         result = name_compound("CCCCCCCCCCCCCCCC(=O)OC(CCCCC)CCCCCCCCCCCC(=O)[O-]")
@@ -117,8 +117,8 @@ class TestAlkoxycarbonylCIRegression:
         The test name is kept; the old value '(acetyloxy)-1-docosyloxyethanedione' is a
         wrong molecule and the raw name '2-dodecyl-3-hydroxynaphthalene-1,4-dione acetate'
         glued the alcohol's own name in front of 'acetate' (OPSIN reads two molecules).
-         "Definitions" (the Blue Book): an ester is derived from an acid
-        "and an alcohol, phenol, heterol, or enol"; (:31663): "All preferred
+        "Definitions" (the Blue Book): an ester is derived from an acid
+        "and an alcohol, phenol, heterol, or enol";: "All preferred
         IUPAC names for esters are named by functional class nomenclature", the group name
         first ('ethyl acetate'). The ketones rank below the ester, so they are
         'dioxo' inside the group. OPSIN 2.9.0 full-InChIKey exact; pin_verified.

@@ -2,14 +2,14 @@
 
 The additive name cites the chalcogen's locant in the parent's fixed numbering. An automorphism of
 the ring system renumbers it as validly as the map itself, so the lowest locant the chalcogen can
-take is cited, the Blue Book: "Low locants are allocated first in accordance with
+take is cited (the Blue Book: "Low locants are allocated first in accordance with
 the fixed numbering of the ring system"): 'thianthrene 5-oxide', not '10-oxide' (both sulfur atoms
-are equivalent). With the corrected phenoxathiine map (b),:12541: O before S, so O5
+are equivalent). With the corrected phenoxathiine map (: O before S, so O5
 and S10) the oxide is 'phenoxathiine 10-oxide'.
 Every name reads back to the input's full InChIKey with OPSIN 2.9.0.
 
- (:29436) expresses a ring -SO-/-SO2- with the '-one' suffix on a lambda-6 heterocycle
-('5H-λ6-thianthrene-5,5-dione (PIN) thianthrene 5,5-dioxide',:29444): the rows here take that heterone name
+expresses a ring -SO-/-SO2- with the '-one' suffix on a lambda-6 heterocycle
+('5H-λ6-thianthrene-5,5-dione (PIN) thianthrene 5,5-dioxide'): the rows here take that heterone name
 on the catalogue parent (``rules/catalogue_heterones``), with the same lowest locant; the saturated
 monocycle, 'thiolane 1-oxide', has its heterone name ('1λ4-thiolan-1-one', the same test module).
 """

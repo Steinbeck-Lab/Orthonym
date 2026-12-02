@@ -48,7 +48,7 @@ PAIRS = [   # (covalent drawing, ionic drawing of the same molecule)
 def test_a_covalent_drawing_gets_the_name_of_its_ionic_drawing(covalent, ionic):
     a, b = tier_row(covalent, "best-effort"), tier_row(ionic, "best-effort")
     assert a["name"] == b["name"]                                   # one molecule, one name
-    assert a["tier"] == "systematic_verified" and a["is_pin"] is False   #: the drawing is named as drawn
+    assert a["tier"] == "systematic_verified" and a["is_pin"] is False   # the drawing is named as drawn
     assert_full_rt(a["name"], covalent)                             # the key of the covalent input
     declined = tier_row(covalent, "pin")                                # the default tier declines it, with a reason
     assert declined["tier"] == "abstain" and declined["limit_code"] == "NO_VERIFIED_PIN"
@@ -193,8 +193,8 @@ def test_the_offer_is_made_once_per_call_by_the_caller_only(monkeypatch):
     assert calls == ["CCS[Zn]SCC"]
     calls.clear()
     # the twin runs for a pin_verified name; 'zinc dichloride' was the witness until 2026-11-02, when a carbon-free
-    # name left the PIN label, the Blue Book,:2058), so the twin no longer runs for it: the salt of
-    # an acid stands in, 'zinc diacetate', kept pin_verified by the maintainers)
+    # name left the PIN label (the Blue Book), so the twin no longer runs for it: the salt of
+    # an acid stands in ('zinc diacetate', kept pin_verified by the maintainers)
     assert tier_row("CC(=O)[O-].CC(=O)[O-].[Zn+2]", "best-effort")["tier"] == "pin_verified"   # the twin runs for it
     assert calls == ["CC(=O)[O-].CC(=O)[O-].[Zn+2]"]
 
@@ -211,8 +211,8 @@ def test_every_public_entry_names_the_ionic_drawing():
     with pytest.raises(OrthonymLimitError) as raised:
         default.name("Cl[Zn]Cl", raise_on_limit=True)
     assert raised.value.code == "NO_VERIFIED_PIN"
-    # the ionic drawing is carbon-free: a preselected name at most, never a PIN (user decision 2026-11-02;
-    # PREFERRED IUPAC NAMES, the Blue Book,:2058), so the default tier declines it too; best-effort names it
+    # the ionic drawing is carbon-free: a preselected name at most, never a PIN (user decision 2026-11-02
+    # PREFERRED IUPAC NAMES, the Blue Book), so the default tier declines it too; best-effort names it
     assert default.name("[Cl-].[Cl-].[Zn+2]") == ""
     assert namer.name("[Cl-].[Cl-].[Zn+2]") == "zinc dichloride"
 

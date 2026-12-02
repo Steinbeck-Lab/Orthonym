@@ -6,7 +6,7 @@
   parents, a monocycle). 'hetisan', an exact-match list parent the bridged fused builder does
   not name, keeps its name at the default tier (best-effort ships a verified von Baeyer
   name, as before). The names of the exact-match list are no PINs: INTRODUCTION
-  (the Blue Book;:50943) "Preferred IUPAC names (PINs) are not identified for the compounds
+  (the Blue Book) "Preferred IUPAC names (PINs) are not identified for the compounds
   in this Chapter." Their label is systematic_verified, verified 'identity' (lead decision
   2026-10-17, the user delegating it to the Blue Book; names and emission unchanged).
 - The best-effort tier keeps the name of every class member the builder does not complete
@@ -22,7 +22,7 @@ from tests.support.rt_assert import name_is_rt_exact
 
 # NPL 2026-11-01 (these rows kept 'cholesterol' and 'cholesta-4,6-dien-3β-ol' at pin_verified): INTRODUCTION
 # (the Blue Book) "Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter"; the route
-# offers the systematic name of Chapters to first (:50943), so both take it, still pin_verified at both tiers
+# offers the systematic name of Chapters to first, so both take it, still pin_verified at both tiers
 # (OPSIN 2.9.0 reads each back to the full InChIKey; ``test_the_systematic_names_read_back``).
 KEEP_BOTH_TIERS = [
     ("C[C@H](CCCC(C)C)[C@H]1CC[C@H]2[C@@H]3CC=C4C[C@@H](O)CC[C@]4(C)[C@H]3CC[C@]12C",
@@ -70,15 +70,15 @@ def test_the_systematic_names_read_back(smiles, name):
 @pytest.mark.parametrize("tier", ["pin", "best-effort"])
 @pytest.mark.parametrize("smiles,name", KEEP_LIST_NAME_BOTH_TIERS)
 def test_an_exact_match_list_name_is_kept_at_both_tiers_below_the_pin(smiles, name, tier):
-    """ INTRODUCTION (the Blue Book;:50943): "Preferred IUPAC names (PINs) are not identified for
+    """INTRODUCTION (the Blue Book): "Preferred IUPAC names (PINs) are not identified for
     the compounds in this Chapter." The name is the list name (verified 'identity'), labelled systematic_verified;
     mutation: the label assertion fails on the commit before (pin_verified).
-    NPL 2026-11-01: the default tier now gives the systematic name of Chapters to (:50943),
+    NPL 2026-11-01: the default tier now gives the systematic name of Chapters to,
     '(1R,4s,7S)-1,7-dimethyl-4-(propan-2-yl)cyclodecane', pin_unverified (OPSIN 2.9.0 parses no lowercase
     pseudoasymmetric descriptor; its stereo-stripped form reads back to the constitution); the best-effort tier keeps
     the list name."""
     row = _row(smiles, tier)
-    # 2026-11-01 (changed asserted value; advisor ruling, internal notes): was 'germacrane' at best-effort. The default tier ships the systematic name through its stereo-layer carve-out, and a name of the PIN path outranks a list name OPSIN cannot read INTRODUCTION, the Blue Book; user decision 2026-10-31, systematic name first). A name still ships at every tier (user decision 2026-09-30).
+    # 2026-11-01 (changed asserted value; advisor ruling, internal notes): was 'germacrane' at best-effort. The default tier ships the systematic name through its stereo-layer carve-out, and a name of the PIN path outranks a list name OPSIN cannot read (INTRODUCTION, the Blue Book; user decision 2026-10-31, systematic name first). A name still ships at every tier (user decision 2026-09-30).
     if tier in ("pin", "best-effort"):
         assert (row.get("name"), row["tier"]) == (
             "(1R,4s,7S)-1,7-dimethyl-4-(propan-2-yl)cyclodecane", "pin_unverified"), (row.get("name"), row["tier"])
@@ -90,7 +90,7 @@ def test_an_exact_match_list_name_is_kept_at_both_tiers_below_the_pin(smiles, na
 
 @pytest.mark.opsin_gate
 def test_an_exact_match_list_parent_the_builder_does_not_name_keeps_its_name():
-    """'hetisan': no PIN either,:50943 "Preferred IUPAC names (PINs) are not identified for the compounds in
+    """'hetisan': no PIN either ("Preferred IUPAC names (PINs) are not identified for the compounds in
     this Chapter"); labelled systematic_verified. Since 2026-11-02 (user decision "decide what the Blue Book says")
     the PIN tier declines it (it was kept there as an exception); the strict path still builds it, unchanged."""
     from tests.support.default_tier import strict_path_row

@@ -1,8 +1,8 @@
 """SF lane A item 7: the descriptor block of the parent stays at the front of the complete name.
 
- "NAMING OF STEREOISOMERS" (the Blue Book): the descriptors of the parent "are placed at the
-front of the complete name when related to the parent structure"; (:4826); the Blue Book's own
-'(1S,3R)-3-amino-N-(3-amino-3-iminopropyl)cyclopentane-1-carboxamide (PIN)' (:48077) has the block in
+"NAMING OF STEREOISOMERS" (the Blue Book): the descriptors of the parent "are placed at the
+front of the complete name when related to the parent structure";; the Blue Book's own
+'(1S,3R)-3-amino-N-(3-amino-3-iminopropyl)cyclopentane-1-carboxamide (PIN)' has the block in
 front of the N-substituent. The amide, sulfonamide and N-acyl assemblers of decomposition/fragment_assembly
 wrote 'N-<group>' in front of the name of the other fragment, so a fragment name that opens with its block
 shipped 'N-methyl(2S)-2-...butanamide'; the block now goes first. The assembler of the amine names
@@ -10,11 +10,11 @@ shipped 'N-methyl(2S)-2-...butanamide'; the block now goes first. The assembler 
 ('...-N-propyl(2S,3R)-butan-1-amine'); it uses composition_primitives.prefixes_after_front_stereo.
 
 The N-group itself is not moved among the other prefixes: the label of a name whose N-prefix then stands
-out of the alphanumerical order,:3436) is lowered as before (``n_prefix_breaks_citation_order``,
+out of the alphanumerical order is lowered as before (``n_prefix_breaks_citation_order``,
 checked against the name without its block). Changed asserted values: none; the rows below are new.
 Machine-confirmed: OPSIN 2.9.0 reads every name back to the full InChIKey of its structure, and the tests
 fail on the tree before the change (an A/B check). Unverified by the book: the position of the N-group among
-the other prefixes of d1914-like names ('N,3,3-trimethyl' would join the two methyls,, which this
+the other prefixes of d1914-like names ('N,3,3-trimethyl' would join the two methyls), which this
 change does not decide.
 """
 import pytest
@@ -51,11 +51,11 @@ def test_prefixes_after_front_stereo():
 @pytest.mark.parametrize("smiles, expected", [
     # the amide split of an N-methyl amide of a chiral acid (PB final evals, d1914). CHANGED
     # ASSERTED VALUE (SL lane G, 2026-10-16): it was '(2S)-N-methyl-2-{...}-3,3-dimethylbutanamide',
-    # which cites 'methyl' twice. (the Blue Book) "Multiplicative prefixes... are the
+    # which cites 'methyl' twice. (the Blue Book) "Multiplicative prefixes ... are the
     # principal method for describing a multiplicity of identical features of a structure in chemical
-    # names", the italic N first,:3195), the group in the alphabetical place of its members
-    #,:3448): 'N,3,3-trimethyl' follows '2-{...hydroxy...}'; the book's own 'N,N,2-trimethyl-
-    # 3-{...}propanamide (PIN)' (:21624) cites N and numeral locants in one group. Machine-confirmed:
+    # names", the italic N first, the group in the alphabetical place of its members
+    #: 'N,3,3-trimethyl' follows '2-{...hydroxy...}'; the book's own 'N,N,2-trimethyl-
+    # 3-{...}propanamide (PIN)' cites N and numeral locants in one group. Machine-confirmed:
     # OPSIN reads the new name back to the full InChIKey (tests/unit/rules/test_sl_g1_identical_prefix_
     # names.py), and the old one is rejected by the spelling check. The front block is still
     # first, which is what this test is about. The label is NOT pin_verified (see the last test of this
@@ -108,7 +108,7 @@ def test_the_label_still_follows_the_citation_order_of_the_name_without_its_bloc
 
 
 def test_the_marimastat_split_names_a_parent_that_is_not_the_pin_parent():
-    """ (the Blue Book): the amide split carries one amide group in its parent chain while the
+    """(the Blue Book): the amide split carries one amide group in its parent chain while the
     structure has a chain of two; the name is right (read back) and wrong as a PIN, so it never ships as
     pin_verified at either tier (``checks_group_count``)."""
     smiles = "CNC(=O)[C@@H](NC(=O)[C@H](CC(C)C)[C@H](O)C(=O)NO)C(C)(C)C"

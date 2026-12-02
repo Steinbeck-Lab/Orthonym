@@ -1,10 +1,10 @@
 """Printed PINs of the acyl halides and pseudohalides that the PIN tier declined.
 
- "Acyl pseudohalides from suffix acids" (heading:31458, text:31460): the acyl group of the acid, then the
-class word "preceded by a multiplicative prefix, as needed"; 'SCN-CO-CO-NCS oxalyl diisothiocyanate (PIN)' (:31468).
-Table 6.3 (:31416) lists the isothiocyanate class beside the isocyanate, and its order of seniority is
-N3 > CN > NC > NCO > NCS (:31460). "Acyl halides from suffix acids" (:31412): 'Br-O2S-CH2-CH2-SO2-Br
-ethane-1,2-disulfonyl dibromide (PIN)' (:31452).
+"Acyl pseudohalides from suffix acids" (heading, text): the acyl group of the acid, then the
+class word "preceded by a multiplicative prefix, as needed"; 'SCN-CO-CO-NCS oxalyl diisothiocyanate (PIN)'.
+Table 6.3 lists the isothiocyanate class beside the isocyanate, and its order of seniority is
+N3 > CN > NC > NCO > NCS. "Acyl halides from suffix acids": 'Br-O2S-CH2-CH2-SO2-Br
+ethane-1,2-disulfonyl dibromide (PIN)'.
 """
 import pytest
 
@@ -17,8 +17,8 @@ from tests.support.rt_assert import assert_full_rt
 @pytest.mark.unit
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,expected", [
-    ("O=C(N=C=S)C(=O)N=C=S", "oxalyl diisothiocyanate"),                 #:31468 verbatim
-    ("BrS(=O)(=O)CCS(=O)(=O)Br", "ethane-1,2-disulfonyl dibromide"),     #:31452 verbatim
+    ("O=C(N=C=S)C(=O)N=C=S", "oxalyl diisothiocyanate"),                 # verbatim
+    ("BrS(=O)(=O)CCS(=O)(=O)Br", "ethane-1,2-disulfonyl dibromide"),     # verbatim
     ("O=C(N=C=S)CCC(=O)N=C=S", "butanedioyl diisothiocyanate"),
     ("O=C(N=C=S)CC", "propanoyl isothiocyanate"),
     ("O=C(N=C=S)c1ccccc1", "benzoyl isothiocyanate"),
@@ -66,7 +66,7 @@ def test_a_name_checked_against_the_book_keeps_its_label(smiles, expected, why):
 @pytest.mark.opsin_gate
 def test_dimethyliodanuide_is_the_printed_spelling_read_through_its_twin():
     """ "Anions formed by addition of hydride ions", method (1) leads to PINs: 'diphenyliodanuide (PIN)'
-    (:41110). OPSIN 2.9.0 does not read 'uide'; the name is read through the twin 'dimethyl-lambda3-iodanide'
+    . OPSIN 2.9.0 does not read 'uide'; the name is read through the twin 'dimethyl-lambda3-iodanide'
     (``validation.uide_twin``), which is its label's ``opsin_twin``. An OPSIN that reads the name itself (OPSIN's
     main branch) reads it to the input, and the label is ``opsin``."""
     row = _tiered_namer("pin", "pin").name_tiered("C[I-]C")
@@ -88,12 +88,12 @@ def test_dimethyliodanuide_is_the_printed_spelling_read_through_its_twin():
     ("NC(=O)C(=O)N=C=O", "oxamoyl isocyanate"),
     ("NC(=O)C(=O)N=[N+]=[N-]", "oxamoyl azide"),
     ("NC(=O)C(=O)C#N", "oxamoyl cyanide"),
-    ("NC(=O)C(=O)Br", "oxamoyl bromide"),                 #:31456 verbatim
-    ("NC(=O)N=C=S", "carbamoyl isothiocyanate"),          #:31495 'carbamoyl isocyanate (PIN)'
+    ("NC(=O)C(=O)Br", "oxamoyl bromide"),                 # verbatim
+    ("NC(=O)N=C=S", "carbamoyl isothiocyanate"),          # 'carbamoyl isocyanate (PIN)'
     ("NC(=O)N=C=O", "carbamoyl isocyanate"),
 ])
 def test_the_retained_acyl_group_names_the_pseudohalide_too(smiles, expected):
-    """ "Acyl pseudohalides from suffix acids" (:31460-:31462): "The names formyl, acetyl, benzoyl, oxalyl,
+    """ "Acyl pseudohalides from suffix acids": "The names formyl, acetyl, benzoyl, oxalyl,
     and oxamoyl are retained to generate preferred IUPAC names", so 'oxamoyl isothiocyanate' and not
     'amino(oxo)acetyl isothiocyanate'."""
     row = _tiered_namer("pin", "pin").name_tiered(smiles)

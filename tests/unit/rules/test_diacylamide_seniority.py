@@ -1,4 +1,4 @@
-""" — (R-CO)2NH named as N-acyl derivative of the SENIOR primary amide.
+"""— (R-CO)2NH named as N-acyl derivative of the SENIOR primary amide.
 
 BB (Diacylamines): a diacylamide is named as the N-acyl derivative of the
 senior primary amide; verbatim example 'N-acetylbenzamide (PIN)'. The senior acid is

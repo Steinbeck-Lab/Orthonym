@@ -67,7 +67,7 @@ class TestBetaCarbolineEntry:
         assert can in FUSED_HETEROCYCLE_DATA
 
     def test_name_is_the_fusion_name(self):
-        # 'beta-carboline' is no retained name in (the Blue Book-11718): the fusion name is
+        # 'beta-carboline' is no retained name in (the Blue Book): the fusion name is
         # the PIN
         can = _canonical('c1ccc2c(c1)[nH]c1cnccc12')
         assert FUSED_HETEROCYCLE_DATA[can]['name'] == '9H-pyrido[3,4-b]indole'
@@ -180,7 +180,7 @@ class TestFlavonoidEntries:
     """Flavonoid / chromene derivative entries in NATURAL_PRODUCT_DERIVATIVES."""
 
     def test_flavone(self):
-        # Ph4: flavone de-headlined (general-only per,
+        # Ph4: flavone de-headlined (general-only per),
         # removed from NATURAL_PRODUCT_DERIVATIVES so the cyclic-oxo engine emits
         # the PIN 2-phenyl-4H-1-benzopyran-4-one (same pattern as chromone below).
         can = _canonical('O=c1cc(-c2ccccc2)oc2ccccc12')
@@ -204,7 +204,7 @@ class TestFlavonoidEntries:
 
     def test_chromone(self):
         #: chromone de-headlined (removed from NATURAL_PRODUCT_DERIVATIVES)
-        # so the cyclic-oxo engine emits the PIN 4H-1-benzopyran-4-one (d) /.
+        # so the cyclic-oxo engine emits the PIN 4H-1-benzopyran-4-one (/).
         can = _canonical('O=c1ccoc2ccccc12')
         assert NATURAL_PRODUCT_DERIVATIVES.get(can) is None
         from orthonym import name_compound
@@ -231,7 +231,7 @@ class TestNorborneneEntry:
     """Norbornene: bicyclo[2.2.1]hept-2-ene. Not a retained name."""
 
     def test_entry_absent(self):
-        # PIN per R11: "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES" the Blue Book "The retained names adamantane and cubane are used in general nomenclature and as preferred IUPAC names."; "bicyclo[2.2.1]heptane (PIN)":2038; OPSIN RT exact.
+        # PIN per R11: "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES" the Blue Book "The retained names adamantane and cubane are used in general nomenclature and as preferred IUPAC names."; "bicyclo[2.2.1]heptane (PIN)"; OPSIN RT exact.
         # 'norbornene' is not retained, so the table must not carry it.
         can = _canonical('C1=CC2CCC1C2')
         assert can not in BICYCLO_RETAINED_NAMES

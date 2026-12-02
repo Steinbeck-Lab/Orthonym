@@ -1,20 +1,20 @@
 """The anion R2C=[N-] of an imine named as the azanide of its ylidene group: '(propan-2-ylidene)azanide'.
 
- "Anionic centers on other characteristic groups" (the Blue Book): "Anionic centers generated
-formally by the removal of hydrons from atoms of characteristic groups other than those considered in,
-, and are named on the basis of the corresponding anionic parent hydrides": 'acetylazanide
-(PIN)' (:41079). The anion of an imine whose carbon holds groups that the one-carbon and the ketene iminide cannot
+"Anionic centers on other characteristic groups" (the Blue Book): "Anionic centers generated
+formally by the removal of hydrons from atoms of characteristic groups other than those considered in
+and are named on the basis of the corresponding anionic parent hydrides": 'acetylazanide
+(PIN)'. The anion of an imine whose carbon holds groups that the one-carbon and the ketene iminide cannot
 cite (an amidine, a carbon chain, a ring) is the azanide, NH2(-), with the group of the carbon as its '-ylidene'
 prefix, a substituent group of two free valences. The preferred name of the anion of an imine is its
-'iminide',:41047), so the name is recorded as not the PIN; it is read back to the full InChIKey by
+'iminide', so the name is recorded as not the PIN; it is read back to the full InChIKey by
 the caller's gate before it is returned.
 
 A chalcogen double bonded to the nitrogen (O=[N-]) is the '-ylidene' group of one atom ('oxoazanide', as
-'hydroxyazanide (preselected name)' at:41081 names the group of one oxygen atom), and the cumulated X=C=[N-] the
+'hydroxyazanide (preselected name)' at names the group of one oxygen atom), and the cumulated X=C=[N-] the
 group of one carbon atom that holds it ('(oxomethylidene)azanide', '(sulfanylidenemethylidene)azanide'): the
-prefixes 'oxo', 'sulfanylidene', 'selanylidene', 'tellanylidene' of =X "Retained traditional prefixes": '=O oxo (preselected prefix)' at
-:17965; "Chalcogen analogues of aldehydes", Table 6.4: 'sulfanylidene (preferred prefix)', 'selanylidene', 'tellanylidene' at:35033;
-'oxomethylidene' at:24926).
+prefixes 'oxo', 'sulfanylidene', 'selanylidene', 'tellanylidene' of =X ("Retained traditional prefixes": '=O oxo (preselected prefix)' at
+; "Chalcogen analogues of aldehydes", Table 6.4: 'sulfanylidene (preferred prefix)', 'selanylidene', 'tellanylidene' at;
+'oxomethylidene' at).
 """
 from rdkit import Chem
 

@@ -6,16 +6,16 @@ double bonds puts it at 7. So the 7-one is accommodated by (the Blue Book) "When
 the indicated hydrogen atoms of a parent structure cannot be used to accommodate all of the
 principal characteristic groups of the structure, the rules described in are applied":
 "(1) at least one of the indicated hydrogen atoms is assigned to a nonfusion peripheral atom having
-the lowest locants" (1H) and "(3) principal characteristic groups... that cannot be accommodated
-... are accommodated by using 'added indicated hydrogen atoms'" (:24806), cited after the suffix
-locant:24693): '...-1H-4,12-methano[1]benzofuro[3,2-e]isoquinolin-7(7aH)-one'. The
-4a-hydroxy group of oxycodone is a prefix (the ketone is senior, and needs no hydrogen of the
+the lowest locants" (1H) and "(3) principal characteristic groups ... that cannot be accommodated
+... are accommodated by using 'added indicated hydrogen atoms'", cited after the suffix
+locant: '...-1H-4,12-methano[1]benzofuro[3,2-e]isoquinolin-7(7aH)-one'. The
+4a-hydroxy group of oxycodone is a prefix (the ketone is senior) and needs no hydrogen of the
 parent. A 4a-ol suffix (nalbuphine) sits on a fusion atom with no hydrogen in the mancude parent;
-the one indicated hydrogen accommodates it, (:24768) "the indicated hydrogen atoms
+the one indicated hydrogen accommodates it, "the indicated hydrogen atoms
 are placed at peripheral atoms that will accommodate these principal characteristic groups"
-('1,3b,4,5,6,6a,7,7a-octahydro-3aH-cyclopenta[a]pentalene-3a,4-diol (PIN)':24790,
-'1,4-dihydro-3aH-indene-3a-carboxylic acid (PIN)':24778). (:50943): the natural-product
-names ('oxycodone', 'hydromorphone',...) are not PINs. Every name was read back by OPSIN 2.9.0
+('1,3b,4,5,6,6a,7,7a-octahydro-3aH-cyclopenta[a]pentalene-3a,4-diol (PIN)',
+'1,4-dihydro-3aH-indene-3a-carboxylic acid (PIN)').: the natural-product
+names ('oxycodone', 'hydromorphone', ...) are not PINs. Every name was read back by OPSIN 2.9.0
 to the input's full InChIKey; the test reads it back again (``name_is_rt_exact``)."""
 import pytest
 from rdkit import Chem

@@ -8,13 +8,13 @@ standard InChIKey). The drawing with the charge on the NH nitrogen had no name (
 '4-amino-3-methyl-1H-imidazol-3-ium', labelled ``pin_verified``. That is the numbering the PIN tier
 does not give a plain azolium ('1,5-dimethyl-1H-imidazol-3-ium', never '3,4-dimethyl-...'): the Blue
 Book numbers the cation as the neutral compound, (the Blue Book) "This is consistent
-with the choice of lowest locants for corresponding neutral compounds (see ", and
-"NUMBERING" (:3219) ranks (b) the indicated hydrogen (:3246), (c) the suffixes (:3256) and then (f)
+with the choice of lowest locants for corresponding neutral compounds ", and
+"NUMBERING" ranks (b) the indicated hydrogen, (c) the suffixes and then (f)
 "detachable alphabetized prefixes, all considered together in a series of increasing numerical
-order" (:3301). With the indicated hydrogen at 1 and the 'ium' at 3 in both numberings, the set of the
+order". With the indicated hydrogen at 1 and the 'ium' at 3 in both numberings, the set of the
 prefix locants decides: {1,5} ('5-amino-1-methyl-') is lower than {3,4} ('4-amino-3-methyl-'). The
-cation is the added hydron of (:41366) "A cation derived formally by adding one or more
-hydrons to any position of a neutral parent hydride", '1H-imidazol-3-ium (PIN)' (:41396), with the
+cation is the added hydron of "A cation derived formally by adding one or more
+hydrons to any position of a neutral parent hydride", '1H-imidazol-3-ium (PIN)', with the
 substituents replacing hydrogens, so the nitrogen that carries the substituent is the position of
 the indicated hydrogen.
 
@@ -136,10 +136,10 @@ def test_a_plain_azolium_keeps_the_name_the_other_producers_give():
 def test_a_name_keeps_pin_verified_when_the_other_charge_form_has_no_name(smiles, pin, tier):
     """Decision LO9: the exocyclic iminium drawing ('[NH2+]=C1NC(C(=O)[O-])CS1') is a cation that can only
     be a prefix, CATIONIC PREFIX NAMES (the Blue Book), and in a zwitterion
-    INTRODUCTION (:42405),:42411, "anionic centers... become the parent structure, into which the
+    INTRODUCTION, "anionic centers ... become the parent structure, into which the
     cationic part is substituted"; the ring 'ium' holds its cation in the parent, CHOICE OF A
-    PARENT STRUCTURE (:42330), (a) "parent with the maximum number of cationic, including cationic
-    suffixes" (:42334). The Blue Book ranks the ring 'ium' name first whether or not the prefix name
+    PARENT STRUCTURE, (a) "parent with the maximum number of cationic, including cationic
+    suffixes". The Blue Book ranks the ring 'ium' name first whether or not the prefix name
     could be built, so the label stays."""
     jar_or_skip()
     r = _engine(tier).name_tiered(smiles)

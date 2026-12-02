@@ -1,6 +1,6 @@
-"""A chain prefix cites the locant of its free valence, (2)).
+"""A chain prefix cites the locant of its free valence.
 
- Substituent groups derived from parent hydrides with 'ene' or 'yne' endings,
+Substituent groups derived from parent hydrides with 'ene' or 'yne' endings
 (the Blue Book): "Accordingly, for acyclic parent structures, all locants for the free
 valences, including '1', must be cited."
 """
@@ -34,7 +34,7 @@ def _same_radical_graph(smiles: str, name: str) -> bool:
     ("(4Z)-4-oxido-1,6-dioxa-4,5-diazahepta-1,4-dien-4-ium", 0),
 ])
 def test_converter_declines_a_name_that_carries_locants(parent, n):
-    #, the Blue Book (see above): the locants of a parent name belong to the
+    # the Blue Book (see above): the locants of a parent name belong to the
     # numbering of the capped molecule, which does not number the free valence, so a string
     # converter has no free-valence locant to cite and declines
     assert not parent_to_prefix(parent, n, attach_locant=ATTACH_LOCANT_UNKNOWN)
@@ -58,7 +58,7 @@ def test_converter_keeps_the_two_atom_stems(parent, n, prefix):
 ])
 def test_converter_keeps_a_name_whose_locants_are_inside_enclosing_marks(parent, n, prefix):
     # Substitution of diazene (the Blue Book): "The prefix 'diazenyl' is a
-    # preselected prefix"; '(methyldiazenyl)acetic acid (PIN)' (:38740). The locants of a nested
+    # preselected prefix"; '(methyldiazenyl)acetic acid (PIN)'. The locants of a nested
     # prefix are complete in its own numbering; the parent 'diazene' cites none.
     assert parent_to_prefix(parent, n, attach_locant=ATTACH_LOCANT_UNKNOWN) == prefix
 
@@ -78,7 +78,7 @@ def test_converter_keeps_a_name_whose_locants_are_inside_enclosing_marks(parent,
     "CO/N=[N+](\\[O-])CC(=O)N1CCN(S(=O)(=O)c2ccccc2)C1",
 ])
 def test_unsaturated_chain_prefix_is_clean(smiles):
-    #, the Blue Book (see above): the prefix is named from the structure, with
+    # the Blue Book (see above): the prefix is named from the structure, with
     # the locant of its free valence
     assert_clean(smiles)
 
@@ -88,7 +88,7 @@ def test_unsaturated_chain_prefix_is_clean(smiles):
     "C/C(=C\\1/C=CC=CN1C(=C)C(=NCC(F)F)NN=C)/CC2=CC=CC=C2F",
 ])
 def test_ylidene_chain_prefix_is_clean(smiles):
-    #, the Blue Book (see above): the same rule governs the 'ylidene' prefix
+    # the Blue Book (see above): the same rule governs the 'ylidene' prefix
     # of an unsaturated chain
     assert_clean(smiles)
 
@@ -100,7 +100,7 @@ def test_ylidene_chain_prefix_is_clean(smiles):
     "CNS(=O)C(c1ccccc1)(c1ccc(F)cc1)c1ccc(F)cc1",
 ])
 def test_chain_prefix_with_a_heteroatom_spine_is_clean(smiles):
-    #, the Blue Book (see above): a prefix whose chain carries skeletal
+    # the Blue Book (see above): a prefix whose chain carries skeletal
     # heteroatoms is named by the same rule
     assert_clean(smiles)
 
@@ -112,7 +112,7 @@ def test_chain_prefix_with_a_heteroatom_spine_is_clean(smiles):
 ])
 def test_cited_free_valence_locants_stay(smiles, name):
     # (the Blue Book, see above): 'ethenyl' and 'ethynyl' are preferred prefixes;
-    # (:17207, see above): 'prop-1-en-1-yl' cites the locant of its free valence
+    # (see above): 'prop-1-en-1-yl' cites the locant of its free valence
     assert name_row(smiles, tier="pin")["name"] == name
 
 
@@ -135,9 +135,9 @@ def test_cited_free_valence_locants_stay(smiles, name):
 ])
 def test_ring_radical_name_is_clean(smiles):
     # Monovalent radicals, (the Blue Book): "A radical formally derived
-    # by the removal of one hydrogen atom from any position of a parent hydride... is named by
+    # by the removal of one hydrogen atom from any position of a parent hydride ... is named by
     # adding the suffix 'yl' to the name of the parent hydride"; the position of the free
-    # valence is cited General methodology for naming substituent groups,:15814: "the
+    # valence is cited (General methodology for naming substituent groups,: "the
     # locant '1' must be cited")
     row = assert_clean(smiles)
     assert _same_radical_graph(smiles, row["name"]), row["name"]
@@ -170,6 +170,6 @@ def test_converter_declines_a_ring_name_that_carries_locants(parent):
 
 
 def test_ring_prefix_of_a_substituted_ring_cites_its_free_valence():
-    # (2) (the Blue Book): the nitrogen of the pyrrolidine carries the free valence
+    # (the Blue Book): the nitrogen of the pyrrolidine carries the free valence
     smi = "C[C@]1(C[C@H]1N2CCC[C@@H]2C3=C(C=CC(=C3)F)F)S(=O)(=O)NC(=O)C4=C5C=CC=CN5N=C4"
     assert_clean(smi, must_contain="pyrrolidin-1-yl")

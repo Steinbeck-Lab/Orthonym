@@ -2,18 +2,18 @@
 a performance pass, wp7; whole-branch verification panel NIT on 'disodium 2-oxidoethanoate').
 
 ``fragment_naming.FRAGMENT_NAME_CACHE`` short-circuits naming for common fragments. Its
-header says every entry was verified against name_compound; ten had drifted to
+header says every entry was verified against name_compound(); ten had drifted to
 non-PIN names, and they reached shipped names: the carboxylate namer neutralises the
 anion and names the acid through this cache, so OCC(=O)[O-].[Na+] shipped 'sodium
 2-hydroxyethanoate' and the dianion 'disodium 2-oxidoethanoate' at pin_verified while
 the neutral acid was 'hydroxyacetic acid' and the thio analogue 'disodium
-sulfidoacetate'. the Blue Book 'HO-CH2-COOH hydroxyacetic acid (PIN)';:2004
+sulfidoacetate'. the Blue Book 'HO-CH2-COOH hydroxyacetic acid (PIN)'
 acetic acid is the retained PIN; the other nine are cited at their entries.
 
 The amino acids are the one exception: a fragment keeps its retained amino-acid name (a peptide
 residue, a salt component), while the caller's whole molecule takes its systematic name first
-(E-AA, ``rules.amino_acids.systematic_amino_acid_name``; the Blue Book identifies no PIN for
-names,:50943), so an amino-acid entry ('glycine', a stereo-free 'alanine') is not re-derived here.
+(E-AA``rules.amino_acids.systematic_amino_acid_name``; the Blue Book identifies no PIN for
+names), so an amino-acid entry ('glycine', a stereo-free 'alanine') is not re-derived here.
 """
 import pytest
 

@@ -1,10 +1,10 @@
 """LEADS2 topic 5: multiplicative names whose identical units are N-substituted azinium rings.
 
-``## **** Assemblies derived from parent cations`` (the Blue Book),:42113: "Cationic compounds with
+``## Assemblies derived from parent cations`` (the Blue Book),: "Cationic compounds with
 cationic centers derived from the same parent hydride, but located in different parts of a structure, are named, if
-possible, according to the principles of multiplicative nomenclature (see, using the multiplying prefixes
+possible, according to the principles of multiplicative nomenclature, using the multiplying prefixes
 'bis-', 'tris-', etc. where necessary." The book prints '4,4'-(ethane-1,2-diyl)bis(1-methylpyridin-1-ium) (PIN)'
-(:42130), '(1,4-phenylene)bis(phosphanium) (PIN)' and '2,2'-(1,3-phenylene)di(propan-2-ylium) (PIN)'.
+, '(1,4-phenylene)bis(phosphanium) (PIN)' and '2,2'-(1,3-phenylene)di(propan-2-ylium) (PIN)'.
 
 The general multiplicative detector (``rules.multiplicative_general``) declined every molecule with a charge but the nitro
 group (``_scope_ok``), so the PIN tier named none of these and the wider tiers gave the substitutive name of the floor
@@ -23,7 +23,7 @@ from tests.support.pin_tiers import assert_pin_at_both_tiers, name_breadth, name
 pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
 
 ROWS = [
-    ("C[n+]1ccc(CCc2cc[n+](C)cc2)cc1", "4,4'-(ethane-1,2-diyl)bis(1-methylpyridin-1-ium)"),     #:42130 verbatim
+    ("C[n+]1ccc(CCc2cc[n+](C)cc2)cc1", "4,4'-(ethane-1,2-diyl)bis(1-methylpyridin-1-ium)"),     # verbatim
     ("C[n+]1ccc(Cc2cc[n+](C)cc2)cc1", "4,4'-methylenebis(1-methylpyridin-1-ium)"),
     ("C[n+]1cccc(Cc2ccc[n+](C)c2)c1", "3,3'-methylenebis(1-methylpyridin-1-ium)"),
     ("C[n+]1ccc(Oc2cc[n+](C)cc2)cc1", "4,4'-oxybis(1-methylpyridin-1-ium)"),
@@ -45,7 +45,7 @@ def test_identical_azinium_units_are_multiplied(smiles, pin):
     "C[n+]1ccc(-c2cc[n+](C)cc2)cc1",                         # joined by a bond: a ring assembly, not this
     "C[n+]1ccc(C(=O)OCCOC(=O)c2cc[n+](C)cc2)cc1",            # an ester linker
     "[O-][n+]1ccc(Cc2cc[n+]([O-])cc2)cc1",                   # N-oxides: the charge on the oxygen is not read
-    # fix a performance pass (review C2): a cation ranks above acids, alcohols and amines, the Blue Book), so
+    # fix a performance pass (review C2): a cation ranks above acids, alcohols and amines (the Blue Book), so
     # these are bis(pyridin-1-ium) parents with a prefix on the nitrogen, which the units of the detector do not cite;
     # the detector read the alcohol as the parent ('2,2'-[methylenedi(pyridin-1-ium-4,1-diyl)]di(ethan-1-ol)')
     "OCC[n+]1ccc(Cc2cc[n+](CCO)cc2)cc1",

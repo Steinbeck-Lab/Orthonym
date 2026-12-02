@@ -1,4 +1,4 @@
-"""a phase Plan-04 integration tests: Orthonym.name_with_tree round-trip.
+"""a phase Plan-04 integration tests: Orthonym.name_with_tree() round-trip.
 
 Per internal notes + + DECOMP-02: ``Orthonym.name_with_tree(smi)``
 returns a NamingResult(name, tree, atom_to_locant_hint) per the public API.
@@ -53,7 +53,7 @@ def test_name_with_tree_returns_naming_result(
     assert result.name
 
 
-# 'CCO' and 'c1ccccc1' are compared with Orthonym.name the same way by
+# 'CCO' and 'c1ccccc1' are compared with Orthonym.name() the same way by
 # tests/unit/rules/test_hyg02_error_catalog.py and test_tier_a_ring.py; left out here.
 _NAME_FIELD_ROWS = [row for row in REPRESENTATIVE_SMILES if row[0] not in {"CCO", "c1ccccc1"}]
 
@@ -107,7 +107,7 @@ def test_round_trip_on_tree_populated_node():
 
 
 def test_name_with_tree_idempotent(namer):
-    """Two name_with_tree calls on the same SMILES produce same result."""
+    """Two name_with_tree() calls on the same SMILES produce same result."""
     r1 = namer.name_with_tree("CCO")
     r2 = namer.name_with_tree("CCO")
     assert r1.name == r2.name
@@ -125,7 +125,7 @@ def test_name_with_tree_handles_complex_smiles(namer):
 
 
 def test_name_with_tree_invalid_smiles_raises(namer):
-    """Invalid SMILES raises ValueError (matches Orthonym.name contract)."""
+    """Invalid SMILES raises ValueError (matches Orthonym.name() contract)."""
     with pytest.raises(ValueError):
         namer.name_with_tree("not-a-valid-smiles-string-XYZ!!")
 
@@ -141,7 +141,7 @@ def test_name_with_tree_tree_population_status(namer):
 
     # Routes via dispatch_inner -> handler-populated tree.
     # general_acyclic (structured), isocyanate (coarse), sulfoxide (DMSO now dispatches
-    # through its handler: '(methanesulfinyl)methane (PIN)', the Blue Book under
+    # through its handler: '(methanesulfinyl)methane (PIN)', the Blue Book under)
     for smi in ["CCCCO", "CN=C=O", "CS(=O)C"]:
         result = namer.name_with_tree(smi)
         assert isinstance(result.tree, NameTreeNode), (
@@ -171,7 +171,7 @@ def test_noble_gas_emits_tree_round_trip(smi, element, namer):
     a lone atom by its element name before dispatch_inner (``rules.metal_atoms.
     lone_atom_name``), so the tree is the coarse node of that name and still
     round-trips byte-identically. The structured-tree closure is held by the
-    structured probes of ``test_handler_tree_contract.py`` .
+    structured probes of ``test_handler_tree_contract.py``.
     """
     result = namer.name_with_tree(smi)
     assert isinstance(result, NamingResult)

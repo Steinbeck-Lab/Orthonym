@@ -1,6 +1,6 @@
-"""An amide-class group (amide, thioamide, amidine, sulfonamide) that is the senior class takes its suffix
-class 11, the Blue Book;,:33196;,:32971; 'benzenecarbothioamide (PIN)',:33155;
-'pyrrolidine-1-sulfonamide (PIN)',:32758). A single-word name that ends in a bare parent hydride and cites the group only as
+"""An amide-class group (amide, thioamide, amidine, sulfonamide) that is the senior class takes its suffix (
+class 11, the Blue Book;;; 'benzenecarbothioamide (PIN)';
+'pyrrolidine-1-sulfonamide (PIN)'). A single-word name that ends in a bare parent hydride and cites the group only as
 a prefix is correct but no PIN (validation/spelling/checks_amide_class_prefix.py).
 """
 import pytest

@@ -1,10 +1,10 @@
 """The skeletal replacement ('a') PIN of an acyclic chain without a principal group (``rules/skeletal_chain.py``).
 
-``## **** Skeletal replacement ('a') nomenclature in acyclic chains`` (the Blue Book),
-(:23348): four or more heterounits in an unbranched chain, none of them part of the principal characteristic group,
-give an 'a' PIN. The principal chain is chosen by ``## **** SENIORITY OF ACYCLIC CHAINS`` (:20916), the
-numbering by ``### **** NUMBERING`` (:3219) and (:6476): the heteroatoms take the lowest locants
-before anything else, and the name is built on that fixed numbering,:23352).
+``## Skeletal replacement ('a') nomenclature in acyclic chains`` (the Blue Book)
+: four or more heterounits in an unbranched chain, none of them part of the principal characteristic group,
+give an 'a' PIN. The principal chain is chosen by ``## SENIORITY OF ACYCLIC CHAINS``, the
+numbering by ``### NUMBERING`` and: the heteroatoms take the lowest locants
+before anything else, and the name is built on that fixed numbering.
 """
 
 import pytest
@@ -90,17 +90,17 @@ def test_the_legacy_function_returns_the_builder_name(monkeypatch):
     try_skeletal_replacement_name(_mol("C1COCCOCCOCCOCCO1"))
 
 
-#: rows that decide one numbering criterion each (a), (c), (e), (f), (g),:3219;,:6476)
+#: rows that decide one numbering criterion each ((c), (e), (f), (g),)
 NUMBERING = [
     # heteroatom sets tie ({2,4,6,8}); O is cited first, so O takes the lower locants {2,6}, not {4,8}
     ("COCSCOCSC", "2,6-dioxa-4,8-dithianonane"),
-    # everything ties but the prefixes: {3,10} either way; chloro is cited first and takes 3 (g))
+    # everything ties but the prefixes: {3,10} either way; chloro is cited first and takes 3
     ("COC(C)COCCOCC(Cl)OC", "3-chloro-10-methyl-2,5,8,11-tetraoxadodecane"),
-    # the multiple bonds as a set {2,16} tie; the double bond takes the lower locant,:6502)
+    # the multiple bonds as a set {2,16} tie; the double bond takes the lower locant
     ("CC#CCOCCOCCOCCOCC=CC", "5,8,11,14-tetraoxaoctadec-2-en-16-yne"),
     # two methyl groups on each of two atoms: the multiplier counts all four
     ("CC(C)(C)OCCOCCOCCOC(C)(C)C", "2,2,13,13-tetramethyl-3,6,9,12-tetraoxatetradecane"),
-    # an allene: the double bonds are 12 and 13 (the locant of a bond is that of its lower-numbered atom,
+    # an allene: the double bonds are 12 and 13 (the locant of a bond is that of its lower-numbered atom)
     ("C=C=COCCOCCOCCOC", "2,5,8,11-tetraoxatetradeca-12,13-diene"),
 ]
 
@@ -122,7 +122,7 @@ def test_the_atom_order_does_not_matter(smiles):
 
 
 def test_the_principal_chain_is_the_longer_path():
-    """ (:20938), criterion (b): the chain with more skeletal atoms; the iPr group is a methyl on the long chain."""
+    """(), criterion (b): the chain with more skeletal atoms; the iPr group is a methyl on the long chain."""
     mol = _mol("CC(C)OCCOCCOCCOC")
     cands = skeletal_chain._candidates(mol)
     best = max(skeletal_chain._rank(mol, c) for c in cands)
@@ -130,8 +130,8 @@ def test_the_principal_chain_is_the_longer_path():
 
 
 @pytest.mark.parametrize("smiles, name", [
-    ("COCCOCCOCCOC(CCC)C(C)(C)C", "12-tert-butyl-2,5,8,11-tetraoxapentadecane"),   #,:24412
-    ("COCCOCCOCCOC(CCC)C(C)C", "12-(propan-2-yl)-2,5,8,11-tetraoxapentadecane"),   #,:15935
+    ("COCCOCCOCCOC(CCC)C(C)(C)C", "12-tert-butyl-2,5,8,11-tetraoxapentadecane"),   #
+    ("COCCOCCOCCOC(CCC)C(C)C", "12-(propan-2-yl)-2,5,8,11-tetraoxapentadecane"),   #
     ("COCCOCCOCCOC(CCC)CC", "12-ethyl-2,5,8,11-tetraoxapentadecane"),              # the unbranched alkyls, 'ethyl' here
 ])
 def test_branched_pendants(smiles, name):
@@ -144,7 +144,7 @@ def test_branched_pendants(smiles, name):
     "COCCOCCOCCOC(C=C)C=C",                    # a vinyl group is not saturated
     "COCCOCCOCCOC(C(Cl)(Cl)Cl)C(Cl)(Cl)Cl",   # trichloromethyl holds halogens in a part that is not a halogen
     "Cl[SiH2]C[SiH2]C[SiH2]C[SiH2]C",          # a halogen on a heteroatom
-    # the longer chain holds a part outside the vocabulary,:20938, takes the longer chain): the shorter chain,
+    # the longer chain holds a part outside the vocabulary (takes the longer chain): the shorter chain,
     # with that part as a prefix, is not the principal one, so no name; its 'a' PIN is e.g.
     # 13-(butan-2-yl)-2,5,8,11-tetraoxaheptadecane
     "COCCOCCOCCOCC(CCCC)C(C)CC",               # butan-2-yl
@@ -161,7 +161,7 @@ def test_pendants_are_a_closed_vocabulary(smiles):
 
 
 def test_principal_groups_come_before_the_length_of_the_chain():
-    """ (:18875) comes before: the 14-atom chain that ends at the CH2OH group has the -ol group; the
+    """() comes before the 14-atom chain that ends at the CH2OH group has the -ol group; the
     17-atom chain through the butyl group has none, so the shorter chain is the principal one."""
     assert name_a_chain(_mol("COCCOCCOCCOCC(CCCC)CO")) == "13-butyl-2,5,8,11-tetraoxatetradecan-14-ol"
 
@@ -189,7 +189,7 @@ def test_end_to_end(smiles, name):
 # --- Task 4: -ol, -thiol, -amine and the N policy ----------------------------------------------------------------
 
 SUFFIX = [  # the Task 4 rows of "Expected names": SMILES -> name
-    # -ol: the heteroatom set decides before the suffix (a) before (c);,:23352), then -ol is lowest
+    # -ol: the heteroatom set decides before the suffix (before (c)), then -ol is lowest
     ("OCCOCCOCCOCCOC", "2,5,8,11-tetraoxatridecan-13-ol"),
     ("OCCOCCOCCOCCOCC", "3,6,9,12-tetraoxatetradecan-1-ol"),
     ("COCCOCCOCCOCCOCCOCCO", "2,5,8,11,14,17-hexaoxanonadecan-19-ol"),
@@ -197,18 +197,18 @@ SUFFIX = [  # the Task 4 rows of "Expected names": SMILES -> name
     ("OCCOCCOCCOCCOCCO", "3,6,9,12-tetraoxatetradecane-1,14-diol"),
     ("OCCOCCOCCOCCOCC(O)CO", "3,6,9,12-tetraoxapentadecane-1,14,15-triol"),
     ("OCCOCCOCCOCCOCCOCCOCCO", "3,6,9,12,15,18-hexaoxaicosane-1,20-diol"),
-    ("CC(O)[SiH2]C[SiH2]C[SiH2]C[SiH2]CO", "2,4,6,8-tetrasiladecane-1,9-diol"),         # BB:21335
-    ("OCC[SiH2]C[SiH2]C[SiH2]C[SiH2]CO", "2,4,6,8-tetrasiladecane-1,10-diol"),          # BB:21339
+    ("CC(O)[SiH2]C[SiH2]C[SiH2]C[SiH2]CO", "2,4,6,8-tetrasiladecane-1,9-diol"),         # the Blue Book
+    ("OCC[SiH2]C[SiH2]C[SiH2]C[SiH2]CO", "2,4,6,8-tetrasiladecane-1,10-diol"),          # the Blue Book
     # -thiol, -amine
     ("SCCOCCOCCOCCOCCS", "3,6,9,12-tetraoxatetradecane-1,14-dithiol"),
     ("SCCOCCOCCOCCOCC", "3,6,9,12-tetraoxatetradecane-1-thiol"),
     ("NCCOCCOCCOCCOCCN", "3,6,9,12-tetraoxatetradecane-1,14-diamine"),
     ("NCCOCCOCCOCCOCC", "3,6,9,12-tetraoxatetradecan-1-amine"),
     ("COCCOCCOCCOC(CN)C(C)(C)C", "12-tert-butyl-2,5,8,11-tetraoxatridecan-13-amine"),   # the chain runs through CH2NH2
-    # the N policy: the polyamine of (BB:26400) has NH2 on both ends
+    # the N policy: the polyamine of (the Blue Book) has NH2 on both ends
     ("NCCNCCNCCNCCNCCN", "3,6,9,12-tetraazatetradecane-1,14-diamine"),
     ("NCCCNCCCCNCCCNCCCNCCCN", "4,8,12,17-tetraazaicosane-1,20-diamine"),
-    # mixed groups: -ol is senior to -thiol, which is senior to -amine,:18162); the others are prefixes
+    # mixed groups: -ol is senior to -thiol, which is senior to -amine; the others are prefixes
     ("NCCOCCOCCOCCOCCO", "14-amino-3,6,9,12-tetraoxatetradecan-1-ol"),
     ("CCOCCOCC(O)CNCCOCC(C)C", "15-methyl-3,6,13-trioxa-10-azahexadecan-8-ol"),        # N is not principal: K is OH
     ("OCCOCCOCCOCCOCCF", "14-fluoro-3,6,9,12-tetraoxatetradecan-1-ol"),
@@ -228,7 +228,7 @@ def test_suffix_names(smiles, name):
     ("CCOCCOCCOCCP(C)C", "2-methyl-5,8,11-trioxa-2-phosphatridecane"),
 ], ids=lambda smiles: smiles)
 def test_a_phosphane_chain_has_its_a_pin(smiles, name):
-    """ (:23352-23358) gives '3-phospha-2,5,7-trisilaoctane [PIN]' and calls the phosphane name of the same
+    """() gives '3-phospha-2,5,7-trisilaoctane [PIN]' and calls the phosphane name of the same
     chain 'a substitutive name': the phosphane regime of ``mononuclear_hydrides`` leaves a chain that has an 'a' name
     to the skeletal route, at the PIN tier and at the default tier, and the name reads back."""
     row = Orthonym().name_tiered(smiles)
@@ -255,17 +255,17 @@ def test_builder_implies_check(smiles):
     ("OCCOCCOCCOCCOC(C)(C)C", "13,13-dimethyl-3,6,9,12-tetraoxatetradecan-1-ol"),
 ], ids=lambda smiles: smiles)
 def test_junior_groups_are_prefixes(smiles, name):
-    """ / (:18162): every group of the senior kind is a suffix, a junior one is a prefix."""
+    """/: every group of the senior kind is a suffix, a junior one is a prefix."""
     assert name_a_chain(_mol(smiles)) == name
 
 
 #: a chain nitrogen is a skeletal atom only when another group is principal, or in the two-ends polyamine (S2:
-#: Polyamines,:26324, '3,6,9,12-tetraazatetradecane-1,14-diamine (PIN)',:26400)
+#: Polyamines, '3,6,9,12-tetraazatetradecane-1,14-diamine (PIN)')
 N_DECLINED = [
     ("CCNCCCNCCCCNCCCNCC", "secondary amines are the principal group (no NH2 at all)"),
     ("NCCNCCNCCNCCNCC", "one NH2 end: the other nitrogens are amine groups too"),
     ("NCCNCCNCC(N)CNCCNC", "an NH2 on a chain carbon that is not an end"),
-    # (:20938) takes the longer chain, whose NH2 are not on its ends: a shorter chain that the policy accepts
+    # takes the longer chain, whose NH2 are not on its ends: a shorter chain that the policy accepts
     # (ending at the CH(NH2) carbon, the alkyl group as a prefix) is not the principal chain, so nothing is named
     ("CC(N)NCCNCCNCCNCCN", "the longer chain through the methyl group is refused by the N policy"),
     ("CCC(N)NCCNCCNCCNCCN", "the longer chain through the ethyl group is refused by the N policy"),
@@ -323,7 +323,7 @@ PANEL_A_ROWS = [  # the 34 rows of the fold panel that main already names with a
 
 def test_parity_with_legacy(monkeypatch):
     """On the panel rows the builder names, the legacy path (the builder off) gives the same name, or its name breaks
-     (a numbering that is not the lowest: the independent justification of the difference), or it has none."""
+    (a numbering that is not the lowest: the independent justification of the difference), or it has none."""
     built = {}
     for smiles in PANEL_A_ROWS:
         name = name_a_chain(_mol(smiles))
@@ -340,9 +340,9 @@ def test_parity_with_legacy(monkeypatch):
         assert "P-14.4" in rules, (smiles, name, legacy, rules)
 
 
-#: the principal amine NHR or NR2 hangs on the chain carbon, its nitrogen is no skeletal atom,:23348:
+#: the principal amine NHR or NR2 hangs on the chain carbon, its nitrogen is no skeletal atom (:
 #: "none of the heteroatoms constitute all or part of the principal characteristic group"); the N-prefixes as in
-#: '4-ethoxy-N,N,N-trimethyl-3,5,8-trioxa-4-phosphadecan-10-aminium (PIN)' (:23379)
+#: '4-ethoxy-N,N,N-trimethyl-3,5,8-trioxa-4-phosphadecan-10-aminium (PIN)'
 N_SUBSTITUTED = [
     ("COCCOCCOCCOCCN(C)C", "N,N-dimethyl-2,5,8,11-tetraoxatridecan-13-amine"),
     ("COCCOCCOCCOCCNC", "N-methyl-2,5,8,11-tetraoxatridecan-13-amine"),
@@ -369,7 +369,7 @@ def test_n_substituted_amine_declines(smiles, why):
 
 def test_with_a_senior_group_the_nitrogen_stays_a_skeletal_atom():
     """With -ol principal the nitrogen is no part of the principal group, so it is a heterounit of the chain, as in
-    '1-amino-13-oxa-3,6,9-triazahenicosan-11-ol [PIN]' (:23369)."""
+    '1-amino-13-oxa-3,6,9-triazahenicosan-11-ol [PIN]'."""
     assert name_a_chain(_mol("OCCOCCOCCOCCN(C)C")) == "2-methyl-5,8,11-trioxa-2-azatridecan-13-ol"
 
 

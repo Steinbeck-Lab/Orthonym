@@ -1,4 +1,4 @@
-"""Mononuclear parent-hydride namer / / λ-convention).
+"""Mononuclear parent-hydride namer (/ / λ-convention).
 
 (a phase adds a sibling ``name_dinuclear_hydride`` for the two-atom
 Group-14/Group-15 catenated hydride ``germylstibane`` family — — at
@@ -9,18 +9,18 @@ Names a single non-carbon "hub" atom — a Group-15 pnictogen (P/As/Sb/Bi), a
 chalcogen (S/Se/Te) or iodine — as a *substitutive parent hydride*,
 optionally bearing the λ-convention when the hub valence is non-standard::
 
-    FS(F)(F)(F)(F)F -> hexafluoro-lambda6-sulfane (SF6, λ6 nonstandard)
-    FS(F)(F)F -> tetrafluoro-lambda4-sulfane (SF4, λ4)
-    FP(F)(F)(F)F -> pentafluoro-lambda5-phosphane (PF5, λ5)
-    FI(F)(F)(F)F -> pentafluoro-lambda5-iodane (IF5, λ5)
-    ClP(Cl)Cl -> trichlorophosphane (PCl3, standard valence)
-    FS(F) -> difluorosulfane (SF2, standard valence)
-    F[Si](F)(F)F -> tetrafluorosilane (SiF4, Group-14, std valence)
-    Cl[Ge](Cl)(Cl)Cl -> tetrachlorogermane (GeCl4, Group-14)
-    Cl[As](Cl)Cl -> trichloroarsane (AsCl3, Group-15)
-    C[As](C)C -> trimethylarsane (organyl As, Group-15)
-    c1ccccc1[As]... -> triphenylarsane
-    [AsH3] -> arsane (bare parent hydride)
+    FS(F)(F)(F)(F)F   -> hexafluoro-lambda6-sulfane    (SF6, λ6 nonstandard)
+    FS(F)(F)F         -> tetrafluoro-lambda4-sulfane    (SF4, λ4)
+    FP(F)(F)(F)F      -> pentafluoro-lambda5-phosphane  (PF5, λ5)
+    FI(F)(F)(F)F      -> pentafluoro-lambda5-iodane      (IF5, λ5)
+    ClP(Cl)Cl         -> trichlorophosphane              (PCl3, standard valence)
+    FS(F)             -> difluorosulfane                 (SF2, standard valence)
+    F[Si](F)(F)F      -> tetrafluorosilane               (SiF4, Group-14, std valence)
+    Cl[Ge](Cl)(Cl)Cl  -> tetrachlorogermane              (GeCl4, Group-14)
+    Cl[As](Cl)Cl      -> trichloroarsane                 (AsCl3, Group-15)
+    C[As](C)C         -> trimethylarsane                 (organyl As, Group-15)
+    c1ccccc1[As]...   -> triphenylarsane
+    [AsH3]            -> arsane                           (bare parent hydride)
 
 Every emitted name round-trips through OPSIN 2.9.0 to the input structure (the
 λ-convention parses; ``lambda`` ASCII spelling mirrors the spiro gold
@@ -31,7 +31,7 @@ SCOPE (fail-closed, accuracy-first):
     guards and cascades onward — fail-closed):
       - **All-halogen** hub (any element in ``_HUB_STEMS``, hub degree >= 2):
         the halogen-prefix block (no enclosing marks — halogens are simple
-        substituents, + optional λ. Covers SF6/SF4/PF5/IF5 (λ) AND the
+        substituents) + optional λ. Covers SF6/SF4/PF5/IF5 (λ) AND the
         standard-valence PCl3/PF3/SF2/AsCl3/SbBr3/BiCl3 (no λ).
       - **Organyl / bare** hub restricted to **Group-15 As/Sb/Bi only**
         (``_ORGANYL_HUBS``): every substituent a pure unbranched-alkyl or
@@ -72,20 +72,20 @@ from .lambda_convention import LAMBDA, nonstandard_bonding_number
 from .phosphorus import _build_substituent_string
 from .substituent_purity import _fragment_atoms, organyl_prefix_name
 
-# Hub element -> parent-hydride stem / substitutive parent hydrides).
+# Hub element -> parent-hydride stem (/ substitutive parent hydrides).
 _HUB_STEMS = {
     'S': 'sulfane',
     'Se': 'selane',
     'Te': 'tellane',
-    'Po': 'polane',  #, the polonium hydride ('polane')
+    'Po': 'polane',  # the polonium hydride ('polane')
     'P': 'phosphane',
     'As': 'arsane',
     'Sb': 'stibane',
     'Bi': 'bismuthane',
     'I': 'iodane',
     'At': 'astatane',  # gives 'astane', which OPSIN reads not; 'astatane' it reads
-    # a phase: Group-14 Si/Ge for the ALL-HALOGEN regime only +
-    #: "halides of silicic acid are substitutive names") — SiF4 ->
+    # a phase: Group-14 Si/Ge for the ALL-HALOGEN regime only (+
+    # "halides of silicic acid are substitutive names") — SiF4 ->
     # tetrafluorosilane, GeCl4 -> tetrachlorogermane. Kept OUT of _ORGANYL_HUBS so
     # the carbon-substituted forms (tetramethylsilane) stay with the
     # organometallic hydride-parent namer; only the all-halogen tetrahalides are
@@ -98,11 +98,11 @@ _HUB_STEMS = {
     # Si/Ge: carbon-substituted forms stay with the organometallic namer.
     'Sn': 'stannane',
     'Pb': 'plumbane',
-    # Wave-3 / /: Group-13 B/Ga/In/Tl parent
+    # Wave-3 (/ /): Group-13 B/Ga/In/Tl parent
     # hydrides ([BH3] -> borane, C[Ga](C)C -> trimethylgallane). Stems mirror
     # ions.py::_GROUP13_UIDE_STEMS. B standard bonding number is 3, so BH3 ->
-    # borane (no lambda). Al is named on 'alumane' as Ga on 'gallane',
-    # the Blue Book; 'trimethylalumane',:2901). B is kept OUT of _ORGANYL_HUBS so a boron oxoacid
+    # borane (no lambda). Al is named on 'alumane' as Ga on 'gallane' (
+    # the Blue Book; 'trimethylalumane'). B is kept OUT of _ORGANYL_HUBS so a boron oxoacid
     # (methylboronic acid, boronic acid) is never claimed here — it fails the
     # halogen/organyl guards on its O neighbours and cascades to the boron-acid
     # handler; only bare BH3 (bare path) and the mixed halo+organyl regime
@@ -117,7 +117,7 @@ _HUB_STEMS = {
 
 # Hubs that additionally accept ORGANYL / bare substituents (no pre-existing
 # substitutive namer; the organometallic handler mangles them). Restricted
-# to the Group-15 metals As/Sb/Bi + the Group-13 metals Ga/In/Tl
+# to the Group-15 metals As/Sb/Bi + the Group-13 metals Ga/In/Tl (
 # substitutive parent-hydride names: C[Ga](C)C -> trimethylgallane, C[In]C ->
 # dimethylindigane — the trivalent organyl branch is valence-agnostic, so these
 # parallel the working As/Sb/Bi hubs exactly). P stays with name_phosphine,
@@ -125,22 +125,22 @@ _HUB_STEMS = {
 # EXCLUDED: B protects the boron-oxoacid handler (bare BH3 uses the bare-hydride
 # path; mixed CH3-BCl2 uses the mixed regime below).
 # 'I' is added for the HYPERVALENT (λ) pure-organyl iodane only — triaryl-λ3-iodane
-#, the Blue Book): c1ccccc1Ic3ccccc3 -> triphenyl-λ3-iodane. The
+# (the Blue Book): c1ccccc1Ic3ccccc3 -> triphenyl-λ3-iodane. The
 # organyl-regime call site below guards it with `not (halogen and lam is None)` so
 # a mono-iodo alkane (CH3-I, standard valence 1, lam None) is NEVER claimed here
 # and stays an `iodo` substituent — only a hypervalent (degree>=2, λ present) iodine
 # hub reaches the organyl regime.
 _ORGANYL_HUBS = frozenset({'As', 'Sb', 'Bi', 'Al', 'Ga', 'In', 'Tl', 'I'})
 
-# Halogen substituent prefixes (cited alphanumerically,; the
+# Halogen substituent prefixes (cited alphanumerically, the
 # multiplying prefix di/tri/... does NOT count for ordering).
 _HALO_PREFIX = {'F': 'fluoro', 'Cl': 'chloro', 'Br': 'bromo', 'I': 'iodo'}
 _HALOGENS = frozenset(_HALO_PREFIX)
 #: the hub elements whose halogen compounds (the Blue Book) names with halogen prefixes
 _PREFIX_HALIDE_HUBS = frozenset({'B', 'Al', 'In', 'Ga', 'Tl', 'Si', 'Ge', 'Sn', 'Pb', 'Bi'})
 
-# Hubs that accept the MIXED halogen + organyl regime /
-# /: a hub bearing BOTH terminal halogen(s) AND pure-organyl group(s).
+# Hubs that accept the MIXED halogen + organyl regime (/
+# /): a hub bearing BOTH terminal halogen(s) AND pure-organyl group(s).
 # Group-13 (B/Ga/In/Tl) + Group-14 (Si/Ge/Sn/Pb) at standard valence, plus the
 # halogen hub I ONLY when hypervalent (lambda != None) so CH3-I stays a
 # halo-alkane. BB sanctions halogen prefixes on exactly this element
@@ -154,7 +154,7 @@ _MIXED_HALO_ORGANYL_HUBS = frozenset({'B', 'Al', 'Ga', 'In', 'Tl',
 # A Group-14 atom bonded to a senior Group-15 parent hydride. Per the
 # Group-15 element outranks Group-14, so it is the PARENT hydride and the
 # Group-14 element is the -yl substituent prefix:
-# [GeH3][SbH2] -> germylstibane [SiH3][AsH2] -> silylarsane
+#   [GeH3][SbH2] -> germylstibane    [SiH3][AsH2] -> silylarsane
 # Only As/Sb/Bi parents (P stays with rules.phosphorus.name_phosphine — no
 # double-claim; N is not a metal in this family). Only the Group-14 substituent
 # prefixes silyl/germyl/stannyl/plumbyl.
@@ -164,12 +164,12 @@ _GROUP15_HYDRIDE_PARENT = {'As': 'arsane', 'Sb': 'stibane', 'Bi': 'bismuthane'}
 # preselected Group-15 parent hydrides for the bare H2E-NH2 amine
 # (E = P/As/Sb/Bi): the pnictogen skeleton is the parent (phosphane/arsane/
 # stibane/bismuthane), the senior N is the '-amine' suffix -> drop 'e', add
-# 'amine' (phosphan+amine = phosphanamine, arsan+amine = arsanamine,...).
+# 'amine' (phosphan+amine = phosphanamine, arsan+amine = arsanamine, ...).
 _PNICTOGEN_AMINE_STEM = {'P': 'phosphane', **_GROUP15_HYDRIDE_PARENT}
 
 
 def _carbon_free_input_part(mol) -> bool:
-    """True when ``mol`` holds no carbon and is the input of the running ``name`` call or one of its parts (not a
+    """True when ``mol`` holds no carbon and is the input of the running ``name()`` call or one of its parts (not a
     group cut out of a larger molecule for a substituent prefix)."""
     if any(a.GetSymbol() == 'C' for a in atoms_of(mol)):
         return False
@@ -194,8 +194,8 @@ def _find_unique_hub(mol):
         if len(core) == 1 and core[0].GetSymbol() not in _HALOGENS and (
                 core[0].GetSymbol() in _PREFIX_HALIDE_HUBS or _carbon_free_input_part(mol)):
             # gives halogen prefixes on the ten elements of ``_PREFIX_HALIDE_HUBS``; an iodide of P, As, S,
-            # Se, Te is named so only as a carbon-free compound or part (never a PIN,, not as the group of a
-            # larger molecule ('triiodo-λ4-sulfanyl' would reach the PIN path;, the Blue Book: halogens
+            # Se, Te is named so only as a carbon-free compound or part (never a PIN), not as the group of a
+            # larger molecule ('triiodo-λ4-sulfanyl' would reach the PIN path; the Blue Book: halogens
             # on phosphorus or chalcogen atoms make acid halides or esters of inorganic acids)
             return core[0]
     return hubs[0] if len(hubs) == 1 else None
@@ -210,7 +210,7 @@ def _find_senior_phosphane_silyl_hub(mol):
     """Return the phosphane P atom for a senior-atom-parent molecule of the
     shape ``(organyl/H)_n P (SiH3)_m`` (m>=1), else None.
 
-    : P is senior to Si, so P is the parent hydride and each SiH3 is a
+    P is senior to Si, so P is the parent hydride and each SiH3 is a
     'silyl' substituent. Restricted (fail-closed) to: a single P; every other
     heavy atom is either part of a pure-hydrocarbyl organyl or a bare SiH3
     directly on the P; at least one silyl present (else the C-only phosphane
@@ -223,8 +223,8 @@ def _find_senior_phosphane_silyl_hub(mol):
         return None
     # No hub-eligible atom more senior than P may be present (N-P etc. handled
     # elsewhere); a Si is allowed only as a bare-silyl substituent (checked in
-    # _classify_phosphane_subs). S, Se and Te are junior to P,
-    # the Blue Book, "N > P >... > O > S > Se > Te > C") and are allowed
+    # _classify_phosphane_subs). S, Se and Te are junior to P (
+    # the Blue Book, "N > P > ... > O > S > Se > Te > C") and are allowed
     # inside an organyl ('di(methyl)[2-(methylsulfanyl)ethyl]phosphane'; the
     # organyl check is _ether_organyl_prefix_name). Any Ge/Sn/Pb/other-metal hub
     # -> fail closed.
@@ -282,7 +282,7 @@ def _classify_organyls(mol, hub) -> Optional[List[str]]:
     # -FIX Item 9: this used to say the per-neighbour walk "rejects any
     # heteroatom inside a substituent". It does NOT -- `organyl_prefix_name`
     # admits `_PREFIX_ONLY_ELEMENTS = {F, Cl, Br, I, At}` inside the fragment
-    # cites halogens only as prefixes, so one can never demand a
+    # (cites halogens only as prefixes, so one can never demand a
     # suffix). It is THIS all-carbon scan, not the walk, that keeps a halogenated
     # organyl out of this regime, so the halogenated class is unreachable here at
     # both revisions -- a pre-existing coverage limit, deliberately left closed
@@ -300,7 +300,7 @@ def _classify_mixed_halo_organyl(mol, hub) -> Optional[List[str]]:
 
     The pure-halogen regime (``_classify_halogens``) and the pure-organyl regime
     (``_classify_organyls``) handle their own cases; this one fires only for the
-    genuinely MIXED hub / /, e.g. CH3-SiCl3 ->
+    genuinely MIXED hub (/ /), e.g. CH3-SiCl3 ->
     trichloro(methyl)silane, CH3-BCl2 -> dichloro(methyl)borane, CH3-ICl2 ->
     dichloro(methyl)-lambda3-iodane. A stray heteroatom (O/N on a boron oxoacid),
     a non-terminal halide, or an impure organyl -> None."""
@@ -329,7 +329,7 @@ def _classify_mixed_halo_organyl(mol, hub) -> Optional[List[str]]:
             names.append(name)
             n_org += 1
         else:
-            return None  # stray heteroatom (boron oxoacid O, amino N,...)
+            return None  # stray heteroatom (boron oxoacid O, amino N, ...)
     if n_halo == 0 or n_org == 0:
         return None  # not mixed -> a dedicated pure regime handles it
     # Full coverage: every heavy atom is the hub, a counted terminal halogen, or a
@@ -349,14 +349,14 @@ def _classify_mixed_halo_organyl(mol, hub) -> Optional[List[str]]:
 
 
 def _build_mixed_substituent_string(names: List[str]) -> Optional[str]:
-    """The halogen+organyl prefix block of a B/Si/... hub, /: the citation is
+    """The halogen+organyl prefix block of a B/Si/... hub, / the citation is
     :func:`assembly.prefix_marks.mononuclear_substituent_block` (its one home), with this hub's bound of eight
     equal groups (None beyond it).
 
-        ['chloro','chloro','chloro','methyl'] -> 'trichloro(methyl)' (BB 35754)
-        ['chloro','chloro','methyl'] -> 'dichloro(methyl)' (BB 39668)
-        ['chloro','methyl','methyl'] -> 'chlorodi(methyl)' (BB 25866)
-        ['bromo','chloro','phenyl'] -> 'bromo(chloro)(phenyl)' (BB 35750)
+        ['chloro','chloro','chloro','methyl'] -> 'trichloro(methyl)' (the Blue Book)
+        ['chloro','chloro','methyl'] -> 'dichloro(methyl)' (the Blue Book)
+        ['chloro','methyl','methyl'] -> 'chlorodi(methyl)' (the Blue Book)
+        ['bromo','chloro','phenyl'] -> 'bromo(chloro)(phenyl)' (the Blue Book)
     """
     from ..assembly.prefix_marks import mononuclear_substituent_block
     return mononuclear_substituent_block(names, max_count=8)
@@ -364,7 +364,7 @@ def _build_mixed_substituent_string(names: List[str]) -> Optional[str]:
 
 def _assemble(prefix_block: str, lam: Optional[int], stem: str) -> str:
     """Compose ``<prefix><stem>`` (standard valence) or
-    ``<prefix>-lambda<n>-<stem>`` (non-standard valence,."""
+    ``<prefix>-lambda<n>-<stem>`` (non-standard valence)."""
     if lam is None:
         return f"{prefix_block}{stem}"
     if not prefix_block:
@@ -376,15 +376,15 @@ _PNICTOGEN_YL_STEM = {'As': 'arsanyl', 'Sb': 'stibanyl', 'Bi': 'bismuthanyl'}
 
 
 def name_arsanyl_substituent(mol, frag_atoms, attach_idx: int) -> Optional[str]:
-    """ /: a pnictogen-rooted substituent (As/Sb/Bi) named on the
+    """/ a pnictogen-rooted substituent (As/Sb/Bi) named on the
     parent hydride arsane/stibane/bismuthane -> ``{prefixes}{arsanyl|stibanyl|bismuthanyl}``.
 
-        -As(OH)2 -> dihydroxyarsanyl: -COOH is senior to -As(OH)2,
+        -As(OH)2 -> dihydroxyarsanyl (-COOH is senior to -As(OH)2,
                                         so the arsonic acid is cited as a prefix)
-        -AsH2 -> arsanyl
+        -AsH2     -> arsanyl
         -As(CH3)2 -> dimethylarsanyl
-        -Sb(C6H5)2 -> diphenylstibanyl: stibanyl preselected prefix)
-        -BiH2 -> bismuthanyl
+        -Sb(C6H5)2 -> diphenylstibanyl (stibanyl preselected prefix)
+        -BiH2     -> bismuthanyl
 
     Named for the historical As-only origin; now general over the whole Group-15
     (pnictogen) family As/Sb/Bi (Bi added for symmetry; all share the '-anyl' stem).
@@ -424,25 +424,25 @@ def name_arsanyl_substituent(mol, frag_atoms, attach_idx: int) -> Optional[str]:
             return None
     if not prefixes:
         return _stem                                  # bare -AsH2/-SbH2/-BiH2
-    return mononuclear_group_name(prefixes, _stem, max_count=4)    # a substituted group: 'bis', (c),:7035
+    return mononuclear_group_name(prefixes, _stem, max_count=4)    # a substituted group: 'bis'
 
 
 def _name_iodane_diester(mol, hub) -> Optional[str]:
-    """ /: a hypervalent-iodine DIESTER — an iodane hub bearing
+    """/ a hypervalent-iodine DIESTER — an iodane hub bearing
     exactly two IDENTICAL acyloxy groups (-O-CO-R) plus one or more pure-organyl
     groups — is the functional-class ester of the corresponding λ3-iodanediol:
 
-        CC(=O)OI(OC(C)=O)c1ccccc1 -> phenyl-λ3-iodanediyl diacetate (PIDA)
+        CC(=O)OI(OC(C)=O)c1ccccc1  ->  phenyl-λ3-iodanediyl diacetate  (PIDA)
 
     The diol C6H5-I(OH)2 is 'phenyl-λ3-iodanediol (PIN)' (the Blue Book); its
     symmetric diacetate ester is '<organyl>-λ3-iodanediyl di<acid-ate>', exactly as
-    ethane-1,2-diol's diacetate is 'ethane-1,2-diyl diacetate', the
+    ethane-1,2-diol's diacetate is 'ethane-1,2-diyl diacetate' (the
     ``esters._try_functional_class_diol_diester`` path — which is carbon-backbone-only
     and cannot reach an iodine diyl). The two acyloxy oxygens are the two free valences
     of the '-diyl'; iodine is a single atom, so no diyl locants are needed. This is NOT
     the substitutive bis(acetyloxy) PREFIX form (the Blue Book 'bis(acetyloxy)-λ3-iodanyl' is
     a prefix, used only when a more senior group is the suffix — here the ester itself is
-    the senior characteristic group,. Every candidate is OPSIN round-trip gated
+    the senior characteristic group). Every candidate is OPSIN round-trip gated
     downstream (0-wrong).
 
     Fail-closed (returns None): != 2 acyloxy groups, non-identical acids, no organyl,
@@ -499,7 +499,7 @@ def _name_iodane_diester(mol, hub) -> Optional[str]:
     diyl = _assemble(_build_substituent_string(organyls), lam, 'iodanediyl')
     ate = acid_ates[0]
     mult = get_multiplier_prefix(len(acid_ates), ate)
-    #: a 'bis'/'tris' multiplier (a compound / enclosing-mark ate name)
+    # a 'bis'/'tris' multiplier (a compound / enclosing-mark ate name)
     # parenthesises its operand; 'di' before a simple ate name does not.
     ester_word = (f"{mult}{enclose_if_compound(ate)}"
                   if mult in ('bis', 'tris', 'tetrakis', 'pentakis')
@@ -509,7 +509,7 @@ def _name_iodane_diester(mol, hub) -> Optional[str]:
 
 #: the hubs whose polyvalent group a pseudoester can cite (Groups 14 and 13), with the standard bonding number of each;
 #: the Group 13 metals are those the table of admitted metals names on their parent hydrides, and boron, whose group
-#: 'boranetriyl' is in the book,:37266) and whose pseudoesters (:31653) lists among the elements Z
+#: 'boranetriyl' is in the book and whose pseudoesters lists among the elements Z
 #: ('boranetriyl triacetate' for B(OAc)3, read back by OPSIN 2.9.0; the book prints no such ester, so the name is below the PIN,
 #: ``hub_group_esters._PIN_HYDRIDE_HUBS`` leaves boron out)
 _POLYVALENT_HUB_VALENCE = {**{symbol: 4 for symbol in ('Si', 'Ge', 'Sn', 'Pb')},
@@ -522,10 +522,10 @@ def name_hub_polyvalent_group(mol, hub_idx: int, attach_atoms) -> Optional[str]:
     (the oxygens of the acyloxy groups of a pseudoester), named on the parent hydride: '<substituents><hydride>diyl'
     ('dibutylstannanediyl', 'methyl(phenyl)silanediyl', 'stannanetetrayl', 'alumanetriyl'), else None.
 
-     / name the groups of the hydrides 'silanediyl' (:38073), 'stannanediyl' (:38081),
-    'stannanetriyl' (:38113), 'boranetriyl' (:37266); the substituents are cited before the hydride name in the block of
-     (``mononuclear_substituent_block``), as for the hydride itself. The book's own groups of this kind:
-    'dibutylstannanediyl',:38202) and 'alumanetriyl',:37526).
+    / name the groups of the hydrides 'silanediyl', 'stannanediyl',
+    'stannanetriyl', 'boranetriyl'; the substituents are cited before the hydride name in the block of
+    (``mononuclear_substituent_block``), as for the hydride itself. The book's own groups of this kind:
+    'dibutylstannanediyl' and 'alumanetriyl'.
 
     Fail-closed: the hub is acyclic, neutral, with no radical and with its standard bonding number, its bonds to
     ``attach_atoms`` are single and two to four, and every other heavy neighbour is a carbon, single bonded, whose organyl
@@ -565,8 +565,8 @@ def name_hub_polyvalent_group(mol, hub_idx: int, attach_atoms) -> Optional[str]:
 
 
 def name_mononuclear_hydride(mol) -> Optional[str]:
-    """Return the substitutive PIN for a mononuclear parent hydride /
-    , else ``None`` (fail-closed cascade-continuation).
+    """Return the substitutive PIN for a mononuclear parent hydride (/
+    ), else ``None`` (fail-closed cascade-continuation).
 
     The regimes below run first; a molecule none of them names may still have a
     mononuclear senior-atom parent whose organyl groups carry prefix-only
@@ -595,7 +595,7 @@ def _name_mononuclear_hydride_regimes(mol) -> Optional[str]:
 
     hub = _find_unique_hub(mol)
     if hub is None:
-        #: multiple hub-eligible atoms -> the SENIOR element (class
+        # multiple hub-eligible atoms -> the SENIOR element (class
         # order N>P>As>...>Si>...>C) is the parent hydride; the rest are
         # substituents. Restricted to a phosphane P parent bearing a bare silyl
         # (C[PH][SiH3] -> methyl(silyl)phosphane); handled by the dedicated
@@ -614,23 +614,23 @@ def _name_mononuclear_hydride_regimes(mol) -> Optional[str]:
     stem = _HUB_STEMS[hub.GetSymbol()]
     lam = nonstandard_bonding_number(mol, hub_idx)
 
-    # --- Bare parent hydride /: the hub is the ONLY
-    # heavy atom (single-fragment guard above makes zero heavy neighbours
-    # equivalent), saturated with hydrogen. [SiH4] -> silane, [SH2] ->
+    # --- Bare parent hydride (/): the hub is the ONLY
+    #     heavy atom (single-fragment guard above makes zero heavy neighbours
+    #     equivalent), saturated with hydrogen. [SiH4] -> silane, [SH2] ->
     # sulfane, and the lambda-convention hypervalent forms:
-    # [PH5] -> lambda5-phosphane, [SH4] -> lambda4-sulfane,
-    # [IH3] -> lambda3-iodane. ---
+    #     [PH5] -> lambda5-phosphane, [SH4] -> lambda4-sulfane,
+    #     [IH3] -> lambda3-iodane. ---
     if not any(n.GetSymbol() != 'H' for n in hub.GetNeighbors()):
         return _assemble("", lam, stem)
 
     # --- All-halogen regime (every hub element at degree >= 2, which excludes the
-    # diatomic interhalogens ICl/IBr). One halogen on the hub only for the
+    #     diatomic interhalogens ICl/IBr). One halogen on the hub only for the
     # elements "Halogen atoms attached to heteroatoms" (the Blue Book)
-    # names with halogen prefixes, "B, Al, In, Ga, Tl, Si, Ge, Sn, Pb, and Bi"
-    # ([AlH2]Cl -> chloroalumane, Cl[SnH3] -> chlorostannane); a halide of P, S,
-    # As, Se... is a functional-class compound ('CH3-S-Cl methyl thiohypochlorite
-    # (PIN)', 'CH3-PH-Cl methylphosphinous chloride (PIN)',:25888-:25892), so a
-    # one-halogen hub of those keeps declining here. Halogens are simple
+    #     names with halogen prefixes, "B, Al, In, Ga, Tl, Si, Ge, Sn, Pb, and Bi"
+    #     ([AlH2]Cl -> chloroalumane, Cl[SnH3] -> chlorostannane); a halide of P, S,
+    #     As, Se ... is a functional-class compound ('CH3-S-Cl methyl thiohypochlorite
+    # (PIN)', 'CH3-PH-Cl methylphosphinous chloride (PIN)'), so a
+    #     one-halogen hub of those keeps declining here. Halogens are simple
     # substituents: alphanumerical concatenation with NO enclosing marks. ---
     halo_counts = _classify_halogens(mol, hub)
     if halo_counts is not None and (hub.GetDegree() >= 2 or hub.GetSymbol() in _PREFIX_HALIDE_HUBS):
@@ -642,9 +642,9 @@ def _name_mononuclear_hydride_regimes(mol) -> Optional[str]:
         return _assemble(''.join(halo_parts), lam, stem)
 
     # --- Organyl / bare regime (Group-15 As/Sb/Bi + Group-13 Ga/In/Tl, plus a
-    # HYPERVALENT iodine hub: triphenyl-λ3-iodane,. The halogen
-    # guard (`not (halogen and lam is None)`) keeps a mono-iodo alkane out —
-    # CH3-I has lam None so it never reaches the iodane organyl regime. ---
+    # HYPERVALENT iodine hub: triphenyl-λ3-iodane). The halogen
+    #     guard (`not (halogen and lam is None)`) keeps a mono-iodo alkane out —
+    #     CH3-I has lam None so it never reaches the iodane organyl regime. ---
     if hub.GetSymbol() in _ORGANYL_HUBS and not (
             hub.GetSymbol() in _HALOGENS and lam is None):
         organyls = _classify_organyls(mol, hub)
@@ -652,11 +652,11 @@ def _name_mononuclear_hydride_regimes(mol) -> Optional[str]:
             prefix_block = _build_substituent_string(organyls) if organyls else ""
             return _assemble(prefix_block, lam, stem)
 
-    # --- Mixed halogen + organyl regime / /:
-    # Group-13 (B/Ga/In/Tl) + Group-14 (Si/Ge/Sn/Pb) at any valence, plus a
-    # hypervalent iodine hub (lambda != None so CH3-I stays a halo-alkane).
-    # CH3-SiCl3 -> trichloro(methyl)silane, CH3-BCl2 -> dichloro(methyl)borane,
-    # CH3-ICl2 -> dichloro(methyl)-lambda3-iodane. ---
+    # --- Mixed halogen + organyl regime (/ /):
+    #     Group-13 (B/Ga/In/Tl) + Group-14 (Si/Ge/Sn/Pb) at any valence, plus a
+    #     hypervalent iodine hub (lambda != None so CH3-I stays a halo-alkane).
+    #     CH3-SiCl3 -> trichloro(methyl)silane, CH3-BCl2 -> dichloro(methyl)borane,
+    #     CH3-ICl2 -> dichloro(methyl)-lambda3-iodane. ---
     if hub.GetSymbol() in _MIXED_HALO_ORGANYL_HUBS and not (
             hub.GetSymbol() in _HALOGENS and lam is None):
         mixed = _classify_mixed_halo_organyl(mol, hub)
@@ -665,16 +665,16 @@ def _name_mononuclear_hydride_regimes(mol) -> Optional[str]:
             if prefix_block is not None:
                 return _assemble(prefix_block, lam, stem)
 
-    # ---: a phosphane hub bearing a SILYL (SiH3) substituent (with
-    # optional pure-hydrocarbyl organyls). P > Si in the seniority of
-    # classes, so P is the parent; the SiH3 is the 'silyl' substituent
-    # (name_phosphine only counts C neighbours and would silently DROP the
-    # silyl). Only fires when >=1 silyl is present, so plain C-only
-    # phosphanes stay with name_phosphine (no double-path). ---
+    # --- a phosphane hub bearing a SILYL (SiH3) substituent (with
+    #     optional pure-hydrocarbyl organyls). P > Si in the seniority of
+    #     classes, so P is the parent; the SiH3 is the 'silyl' substituent
+    #     (name_phosphine only counts C neighbours and would silently DROP the
+    #     silyl). Only fires when >=1 silyl is present, so plain C-only
+    #     phosphanes stay with name_phosphine (no double-path). ---
     if hub.GetSymbol() == 'P':
         subs = _classify_phosphane_subs(mol, hub)
-        # (:23348), as in ``_name_senior_atom_hub``: a chain with four or more heterounits has the
-        # 'a' name, and (:23352-23358) gives the phosphane name of such a chain as the substitutive one.
+        #, as in ``_name_senior_atom_hub``: a chain with four or more heterounits has the
+        # 'a' name, and gives the phosphane name of such a chain as the substitutive one.
         if subs is not None:
             from .skeletal_replacement import try_skeletal_replacement_name
             if try_skeletal_replacement_name(mol) is not None:
@@ -683,31 +683,31 @@ def _name_mononuclear_hydride_regimes(mol) -> Optional[str]:
             prefix_block = _build_substituent_string(subs)
             return _assemble(prefix_block, lam, stem)
         # "Substitution of phosphanes, arsanes, and stibanes by
-        # organyl groups" (the Blue Book): "Alkyl, aryl, etc. groups... are
-        # always denoted by prefixes" (:39153) -- the phosphane is the parent at
-        # EVERY tier: 'cyclohexylphosphane (PIN)' (:39165), 'ethyl(methyl)(phenyl)
-        # phosphane (PIN)' (:39171), 'tert-butyldi(methyl)phosphane (PIN)' (:16286,
+        # organyl groups" (the Blue Book): "Alkyl, aryl, etc. groups ... are
+        # always denoted by prefixes" -- the phosphane is the parent at
+        # EVERY tier: 'cyclohexylphosphane (PIN)', 'ethyl(methyl)(phenyl)
+        # phosphane (PIN)', 'tert-butyldi(methyl)phosphane (PIN)' (
         # not a propane chain with a dimethylphosphanyl prefix), 'triphenyl-
-        # λ5-phosphane (PIN)' (:2768). _classify_phosphane_subs names every
+        # λ5-phosphane (PIN)'. _classify_phosphane_subs names every
         # organyl (ring organyls included) or returns None, so this branch is the
         # arsane organyl regime above for phosphorus. It used to run at the
         # best-effort tier only, so the PIN tier shipped the chain name or nothing.
         # Every Blue Book example bonds each organyl to P by a single bond. A
         # multiply bonded one is kept at the best-effort tier: R3P=CR2 is an ylide,
-        # and "'Ylides'" (:42499) says "Method (1) is applicable to all
-        # 'ylides' and leads to preferred IUPAC names" (:42509) -- the zwitterionic
+        # and "'Ylides'" says "Method (1) is applicable to all
+        # 'ylides' and leads to preferred IUPAC names" -- the zwitterionic
         # '2-(trimethylphosphaniumyl)propan-2-ide (PIN)', not the λ-convention
-        # 'trimethyl(propan-2-ylidene)-λ5-phosphane' (:42530).
+        # 'trimethyl(propan-2-ylidene)-λ5-phosphane'.
         # 0-wrong: backstops the emission.
         if subs is not None and (best_effort_ctx.get() or all(
                 b.GetBondType() == Chem.BondType.SINGLE for b in hub.GetBonds()
                 if b.GetOtherAtom(hub).GetAtomicNum() > 1)):
             return _assemble(_build_substituent_string(subs), lam, stem)
 
-    # --- /: a hypervalent-iodine DIESTER (PhI(OAc)2 ->
-    # phenyl-λ3-iodanediyl diacetate). Its O-acyloxy neighbours fail every
-    # regime above (stray heteroatom); the diester is the functional-class ester
-    # of the λ3-iodanediol. RT-gated downstream (0-wrong). ---
+    # --- / a hypervalent-iodine DIESTER (PhI(OAc)2 ->
+    #     phenyl-λ3-iodanediyl diacetate). Its O-acyloxy neighbours fail every
+    #     regime above (stray heteroatom); the diester is the functional-class ester
+    #     of the λ3-iodanediol. RT-gated downstream (0-wrong). ---
     if hub.GetSymbol() == 'I':
         diester = _name_iodane_diester(mol, hub)
         if diester is not None:
@@ -716,34 +716,34 @@ def _name_mononuclear_hydride_regimes(mol) -> Optional[str]:
     return None
 
 
-# ===: the senior atom's mononuclear hydride is the parent ===========
+# === the senior atom's mononuclear hydride is the parent ===========
 # (the Blue Book): "The senior parent structure, whether cyclic or
 # acyclic, has the senior atom in accordance with the seniority of classes (see
-# expressed by the following decreasing element order: N > P > As > Sb > Bi >
+#) expressed by the following decreasing element order: N > P > As > Sb > Bi >
 # Si > Ge > Sn > Pb > B > Al > Ga > In > Tl > O > S > Se > Te > C. This criterion is
 # applied to select the senior atom in parents and to choose between rings and
-# chains." (:18919): "A single senior atom is sufficient to give
+# chains.": "A single senior atom is sufficient to give
 # seniority to the parent hydride." So with no principal characteristic group, a
 # mononuclear P/As/Sb/Bi/Si/Ge/Sn/Pb hub is the parent even when its organyl groups
 # carry halogen, ether or junior parent-hydride substituents:
-# 'chloro(2-silylethyl)silane (PIN)' (:6245, the silane with more substituents,
-#, '(1-chloro-2-methylpropan-2-yl)silane (PIN)' (:16288),
-# 'trichloro(iodomethyl)silane (PIN)' (:25870),
-# 'methoxydi(methyl)[2-(trimethylgermyl)phenyl]silane (PIN) (Si is senior to Ge)'
-# (:38258), '(4-stibanylphenyl)arsane (PIN)' (:39268),
-# 'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN) (Ge is senior to S)'
-# (:38232).
+# 'chloro(2-silylethyl)silane (PIN)' (the silane with more substituents,
+#), '(1-chloro-2-methylpropan-2-yl)silane (PIN)',
+# 'trichloro(iodomethyl)silane (PIN)',
+#   'methoxydi(methyl)[2-(trimethylgermyl)phenyl]silane (PIN) (Si is senior to Ge)'
+#, '(4-stibanylphenyl)arsane (PIN)',
+#   'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN) (Ge is senior to S)'
+#.
 # The regimes above name the pure-organyl hubs; this one names only what they leave:
 # a hub whose carbon-attached organyl holds a heteroatom, or a molecule with more
 # than one hub atom.
-# Boron comes next in the same order (B >... > O > S > C), so an acyclic B bonded to
+# Boron comes next in the same order (B > ... > O > S > C), so an acyclic B bonded to
 # carbon, hydrogen and halogen only is the parent too: 'bromo(chloro)(phenyl)borane
-# (PIN)' (:35752), 'chlorodi(methyl)borane (PIN)' (:25866); not
+# (PIN)', 'chlorodi(methyl)borane (PIN)'; not
 # '(dimethylboranyl)cyclohexane'. A B with any other neighbour or in a ring is no hub
 # (:func:`_boron_hub`): a boron acid or ester or a ring of its own.
 _SENIOR_HUB_RANK = {'P': 1, 'As': 2, 'Sb': 3, 'Bi': 4,
                     'Si': 5, 'Ge': 6, 'Sn': 7, 'Pb': 8, 'B': 9}
-# (:25860): "The prefixes 'bromo', 'chloro', 'fluoro', and 'iodo' are
+#: "The prefixes 'bromo', 'chloro', 'fluoro', and 'iodo' are
 # used to name halogen compounds when the halogen atoms are attached to B, Al, In,
 # Ga, Tl, Si, Ge, Sn, Pb, and Bi" -- the hubs of this producer that take a halogen
 # prefix.
@@ -834,7 +834,7 @@ def _boron_hub(atom) -> bool:
 
 # The prefix-only nitrogen groups on a carbon atom: nitro, nitroso, isocyanato, isothiocyanato, azido, diazo, isocyano.
 # None of them is a class of (the Blue Book) or a parent; each is cited only as a prefix
-# ('isocyanato' is "attached directly to a parent hydride",,:26003), so a senior hub stays the senior atom of
+# ('isocyanato' is "attached directly to a parent hydride"), so a senior hub stays the senior atom of
 # the molecule. Only the group atoms match: a ring N, a nitrate or nitrite (an ester, O-N), an N-nitroso amide
 # or a group on the hub itself is another class.
 _N_GROUP_SMARTS = tuple(Chem.MolFromSmarts(s) for s in (
@@ -852,10 +852,10 @@ def _prefix_only_n_group_atoms(mol) -> frozenset:
 
 
 def _scan_senior_hubs(mol, junior=frozenset(), n_groups: bool = False) -> Optional[list]:
-    """The mononuclear hub atoms (acyclic, singly bonded P/As/Sb/Bi/Si/Ge/Sn/Pb; a B of:func:`_boron_hub`) of a neutral
+    """The mononuclear hub atoms (acyclic, singly bonded P/As/Sb/Bi/Si/Ge/Sn/Pb; a B of :func:`_boron_hub`) of a neutral
     one-component molecule whose every other atom is carbon, hydrogen, a terminal halogen, an
     ether-type chalcogen link or an atom of ``junior`` (with ``n_groups``, also an atom of a prefix-only N group on
-    carbon,:func:`_prefix_only_n_group_atoms`); None for any other shape. The isotope second pass
+    carbon, :func:`_prefix_only_n_group_atoms`); None for any other shape. The isotope second pass
     (``isotope_alternative``) asks without the N groups."""
     if mol is None or len(Chem.GetMolFrags(mol)) != 1:
         return None
@@ -907,17 +907,17 @@ def _scan_senior_hubs(mol, junior=frozenset(), n_groups: bool = False) -> Option
 
 
 def senior_hub_parent_expected(mol) -> bool:
-    """True when the PIN of ``mol`` is named on a senior mononuclear hub, the Blue Book):
+    """True when the PIN of ``mol`` is named on a senior mononuclear hub (the Blue Book):
     no principal characteristic group, and a P/As/Sb/Bi/Si/Ge/Sn/Pb/B atom that outranks carbon and every
-    other atom of the molecule, in the shapes:func:`_name_senior_atom_hub` and the regimes ahead of it
+    other atom of the molecule, in the shapes :func:`_name_senior_atom_hub` and the regimes ahead of it
     name. A name of such a molecule on a carbon parent ('1-(methylselanyl)-2-(trimethylsilyl)ethane')
     is correct but is not the PIN. Not these molecules: a skeletal replacement name owns four or more
-    heterounits,:23348), a catenated hydride is another parent, and a hub bonded to a
+    heterounits, a catenated hydride is another parent, and a hub bonded to a
     chalcogen other than the alkoxy oxygen of a Group 14 hub or to a halogen it does not take is a
     class the producers leave. The elements below the hubs (a B that is no hub, Al, Ga, In, Tl) anywhere else in the molecule
     leave the hub the senior atom: 'trimethyl[4-(4,4,5,5-tetramethyl-1,3,2-dioxaborolan-2-yl)phenyl]silane' is the
     PIN, as the book's 'trimethyl[(4,4,5,5-tetramethyl-1,3,2-dioxaborolan-2-yl)methyl]stannane (PIN) (Sn is senior
-    to B)',:37479)."""
+    to B)'."""
     try:
         hubs = _scan_senior_hubs(mol, _BELOW_HUB, n_groups=True)
         if not hubs:
@@ -946,7 +946,7 @@ def senior_hub_parent_expected(mol) -> bool:
 
 
 def _name_senior_atom_hub(mol) -> Optional[str]:
-    """: name a molecule on its senior mononuclear P/As/Sb/Bi/Si/Ge/Sn/Pb/B
+    """name a molecule on its senior mononuclear P/As/Sb/Bi/Si/Ge/Sn/Pb/B
     hub when no principal characteristic group is present and every other atom is
     prefix-only. Fail-closed: None for any other shape, and None inside
     ``isotope_alternative.alternative_skeleton``."""
@@ -959,14 +959,14 @@ def _name_senior_atom_hub(mol) -> Optional[str]:
             return None
         hub_ids = {h.GetIdx() for h in hubs}
         for h in hubs:
-            # a catenated hydride (disilane,...) is a different parent
+            # a catenated hydride (disilane, ...) is a different parent
             if any(n.GetIdx() in hub_ids for n in h.GetNeighbors()):
                 return None
         rank = min(_SENIOR_HUB_RANK[h.GetSymbol()] for h in hubs)
         senior = [h for h in hubs if _SENIOR_HUB_RANK[h.GetSymbol()] == rank]
-        # comes before: identical parent hydrides that can be
+        # comes before identical parent hydrides that can be
         # multiplied give the PIN ('[silanediyldi(ethane-2,1-diyl)]bis(silane)',
-        # '(1,4-phenylene)bis(dimethylsilane) (PIN)':38260). Two symmetry-
+        # '(1,4-phenylene)bis(dimethylsilane) (PIN)'). Two symmetry-
         # equivalent senior hubs leave the molecule to the multiplicative namer.
         sym_rank = list(Chem.CanonicalRankAtoms(mol, breakTies=False))
         if len({sym_rank[h.GetIdx()] for h in senior}) != len(senior):
@@ -974,8 +974,8 @@ def _name_senior_atom_hub(mol) -> Optional[str]:
 
         def _n_prefixes(h):
             return sum(1 for n in h.GetNeighbors() if n.GetAtomicNum() > 1)
-        # (:21600) among hubs of the senior element; a tie (a symmetric
-        # assembly, whose PIN may be multiplicative, declines.
+        # among hubs of the senior element; a tie (a symmetric
+        # assembly, whose PIN may be multiplicative) declines.
         top = max(_n_prefixes(h) for h in senior)
         best = [h for h in senior if _n_prefixes(h) == top]
         if len(best) != 1 or top == 0:
@@ -1012,9 +1012,9 @@ def _name_senior_atom_hub(mol) -> Optional[str]:
             return None
         # "Skeletal replacement ('a') nomenclature in acyclic chains" (the Blue Book): the
         # 'a' name, not a substitutive one, is the PIN of an unbranched chain with a carbon and four or more
-        # heterounits ('7,10-dioxa-2-thia-4-silaundecane (PIN)',,:8026; '3-phospha-2,5,7-
-        # trisilaoctane [PIN]... (methylsilyl)({[(methylsilyl)methyl]silyl}methyl)phosphane (a substitutive
-        # name)',:23358): the skeletal replacement namer owns those molecules.
+        # heterounits ('7,10-dioxa-2-thia-4-silaundecane (PIN)'; '3-phospha-2,5,7-
+        # trisilaoctane [PIN] ... (methylsilyl)({[(methylsilyl)methyl]silyl}methyl)phosphane (a substitutive
+        # name)'): the skeletal replacement namer owns those molecules.
         from .skeletal_replacement import try_skeletal_replacement_name
         if try_skeletal_replacement_name(mol) is not None:
             return None
@@ -1033,9 +1033,9 @@ def _name_senior_atom_hub(mol) -> Optional[str]:
         # to the organometallic namer; this producer adds only the shapes they leave.
         if not new_class:
             return None
-        # (a) (the Blue Book) multiplies a substituted prefix with
+        # (the Blue Book) multiplies a substituted prefix with
         # 'bis', and the Blue Book counts a hydro prefix there:
-        # 'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN)' (:38232). The
+        # 'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN)'. The
         # shared multiplier primitive gives 'di' for such a prefix, so a repeated
         # hydro-prefixed ligand declines here rather than ship that spelling.
         if any(n_count > 1 and 'hydro' in lig_name
@@ -1050,23 +1050,23 @@ def _name_senior_atom_hub(mol) -> Optional[str]:
         return None
 
 
-# --- (BB:34941) / (BB:34720) / +
-# (BB 39117): an added-carbon -carbaldehyde/-carbonitrile/
+# --- (the Blue Book) / (the Blue Book) / +
+# (the Blue Book): an added-carbon -carbaldehyde/-carbonitrile/
 # -carboxylic acid suffix on a Group-14/-15 parent hydride hub is named on the
 # hydride parent, not as a phosphanyl/silyl PREFIX on a one-carbon
 # methanal/methanenitrile/methanoic-acid chain (the generic chain namer's
 # non-PIN '1-phosphanylmethanal' / 'silylmethanenitrile' / 'silylmethanoic acid'):
 #
-# H2P-CHO -> phosphanecarbaldehyde (PIN,
-# H3Si-CN -> silanecarbonitrile (PIN,
-# H3Si-COOH -> silanecarboxylic acid (PIN,
-# CC[SiH2]-COOH -> ethylsilanecarboxylic acid (PIN; ethyl is an organyl PREFIX
-# on the silane parent,
+# H2P-CHO -> phosphanecarbaldehyde (PIN)
+# H3Si-CN -> silanecarbonitrile (PIN)
+# H3Si-COOH -> silanecarboxylic acid (PIN)
+#   CC[SiH2]-COOH -> ethylsilanecarboxylic acid (PIN; ethyl is an organyl PREFIX
+# on the silane parent)
 #
 # seniority is encoded by dispatch position: this producer runs at
 # priority 47.66 -- AHEAD of ORGANOMETALLIC@50 and GENERAL -- so the Group-14
 # parent-hydride candidate is OFFERED and PREFERRED over the C1 methanoic-acid
-# parent the general substitutive namer would otherwise build: the
+# parent the general substitutive namer would otherwise build (the
 # carboxy carbon is an ADDED carbon on the senior parent hydride, not a C1 parent
 # bearing a silyl substituent). The pnictogen P/As/Sb -carboxylic acid bare/chain
 # forms are already owned by rules.phosphorus.name_phosphane_carboxylic_acid at
@@ -1084,7 +1084,7 @@ def _name_senior_atom_hub(mol) -> Optional[str]:
 # Boron joins for the -carbonitrile suffix ALONE: "Suffix nomenclature" (the Blue Book):
 # "Suffixes, when available, are used to denote characteristic groups; prefixes are not recommended.
 # Suffixes containing a carbon atom generate preferred IUPAC names." -- 'H2B-CN boranecarbonitrile
-# (PIN)' (:37393) -- and "Acid halides and pseudohalides" (:35706), which takes the boron
+# (PIN)' -- and "Acid halides and pseudohalides", which takes the boron
 # acids out of the functional-class names of the acids' pseudohalides: "Preferred IUPAC names of acid
 # halides and pseudohalides derived from the boron acids and silicic acid are formed on the basis of the
 # parent hydride names borane and silane". The book prints the one suffix; the aldehyde and the
@@ -1097,9 +1097,9 @@ _ADDED_CARBON_HUB_SUFFIXES = {'B': ('carbonitrile',)}
 
 #: hubs whose -carbonitrile takes organyl substituents that hold a ring ('dimethyl(phenyl)silanecarbonitrile'):
 #: "The suffix 'carbonitrile' is always used to name nitriles having the -CN group attached to a
-#: ring or ring system or to an acyclic heteroatom" (the Blue Book; 'silanecarbonitrile (PIN)',:34722).
+#: ring or ring system or to an acyclic heteroatom" (the Blue Book; 'silanecarbonitrile (PIN)').
 #: A P, As, Sb or Bi hub is the centre of an acid and its cyanide is the functional-class name of the acid
-#:,:35706), named elsewhere. The hub itself is no ring atom.
+#:, named elsewhere. The hub itself is no ring atom.
 _RING_ORGANYL_NITRILE_HUBS = ('B', 'Si', 'Ge', 'Sn', 'Pb')
 
 
@@ -1107,13 +1107,13 @@ def _added_carbon_group(mol, atom) -> Optional[tuple]:
     """If ``atom`` is a terminal added carbon carrying a single characteristic
     group, return ``(hub_neighbour, suffix)``; else None. Three shapes:
 
-      * aldehyde -- degree-2 heavy, one terminal ``=O`` + 1 H -> 'carbaldehyde'
-      * nitrile -- degree-2 heavy, one terminal ``#N`` + 0 H -> 'carbonitrile'
+      * aldehyde  -- degree-2 heavy, one terminal ``=O`` + 1 H   -> 'carbaldehyde'
+      * nitrile   -- degree-2 heavy, one terminal ``#N`` + 0 H   -> 'carbonitrile'
       * carboxylic acid -- degree-3 heavy, one terminal ``=O`` +
-        one terminal ``-OH`` + 0 H (a bare ``-C(=O)OH``) -> 'carboxylic acid'
+        one terminal ``-OH`` + 0 H (a bare ``-C(=O)OH``)         -> 'carboxylic acid'
 
     The hub is the added carbon's sole heavy neighbour that is NOT the
-    characteristic-group O/N: the carboxy/carbonyl/cyano carbon is an
+    characteristic-group O/N (the carboxy/carbonyl/cyano carbon is an
     ADDED carbon on the hub parent hydride)."""
     if atom.GetSymbol() != 'C':
         return None
@@ -1154,11 +1154,11 @@ def _added_carbon_group(mol, atom) -> Optional[tuple]:
 
 # "Substitution of diazene" (the Blue Book): "Diazene is a
 # modified parent hydride derived from the parent hydride diazane": 'diazene-
-# dicarbaldehyde (PIN)', 'phenyldiazenecarbonitrile (PIN)' (:38738).
-# (:38896): "The hydrazide of 'diazenecarboxylic acid', HN=N-CO-NH-NH2, is named
-# systematically 'diazenecarbohydrazide'... Chalcogen analogues are named by
-# using the infixes and the prefixes 'thio', 'seleno', and 'telluro'" (:38898):
-# 'diazenecarbothiohydrazide (PIN)' (:38902). N is senior to C,:18917),
+# dicarbaldehyde (PIN)', 'phenyldiazenecarbonitrile (PIN)'.
+#: "The hydrazide of 'diazenecarboxylic acid', HN=N-CO-NH-NH2, is named
+# systematically 'diazenecarbohydrazide' ... Chalcogen analogues are named by
+# using the infixes and the prefixes 'thio', 'seleno', and 'telluro'":
+# 'diazenecarbothiohydrazide (PIN)'. N is senior to C,
 # so the diazene, not a one-carbon chain, carries the added-carbon suffix.
 _ADDED_CARBON_CHALCOGEN_INFIX = {'O': '', 'S': 'thio', 'Se': 'seleno', 'Te': 'telluro'}
 
@@ -1167,7 +1167,7 @@ def _diazene_added_carbon_suffix(mol, carbon, n_idx: int) -> Optional[tuple]:
     """``(suffix, atoms)`` for a bare added-carbon group on diazene N ``n_idx``:
     carbaldehyde, carbonitrile, carboxylic acid (via ``_added_carbon_group``), and
     -C(=X)-NH2 / -C(=X)-NH-NH2 with X = O, S, Se, Te ('carboxamide',
-    'carbothioamide', 'carbohydrazide', 'carbothiohydrazide',...). None for any
+    'carbothioamide', 'carbohydrazide', 'carbothiohydrazide', ...). None for any
     substituted or other shape."""
     if (carbon.GetSymbol() != 'C' or carbon.IsInRing()
             or mol.GetBondBetweenAtoms(carbon.GetIdx(), n_idx).GetBondType()
@@ -1281,7 +1281,7 @@ def name_mononuclear_hydride_added_carbon(mol) -> Optional[str]:
 
 
 def _name_mononuclear_hub_added_carbon(mol) -> Optional[str]:
-    """ / /: added-carbon
+    """/ / added-carbon
     -carbaldehyde/-carbonitrile/-carboxylic acid on a Group-14/-15 parent
     hydride (see module comment above the lookup tables for the worked examples,
     the seniority rationale, and the element-scope rationale).
@@ -1295,7 +1295,7 @@ def _name_mononuclear_hub_added_carbon(mol) -> Optional[str]:
     restricted to ``_ADDED_CARBON_HUB_STEMS``, standard bonding number (no
     lambda), one of whose heavy neighbours is a single terminal aldehyde,
     nitrile or bare carboxyl carbon; every OTHER heavy hub-neighbour is a pure
-    detachable organyl prefix: ethyl -> ethylsilanecarboxylic acid),
+    detachable organyl prefix (ethyl -> ethylsilanecarboxylic acid),
     and the whole molecule is nothing but the hub, its hydrogens, the
     added-carbon group and those organyl substituents. A ring, charge, radical,
     a non-organyl hub substituent (a silyl/germyl hub-chain, a stray
@@ -1398,10 +1398,10 @@ def _ether_organyl_prefix_name(mol, nbr, hub_idx: int) -> Optional[str]:
     namer; None for anything else (a chalcogen chain such as a disulfanyl group
     is left to the other producers).
 
-     (the Blue Book): "Alkyl, aryl, etc. groups and groups
+    (the Blue Book): "Alkyl, aryl, etc. groups and groups
     derived from parent hydrides containing O, S, Se, and Te atoms are always
-    denoted by prefixes" (:39153). Such groups are prefix-only (no suffix form,
-    , so the phosphane stays the parent -- unless the molecule has a principal
+    denoted by prefixes". Such groups are prefix-only (no suffix form,
+    ), so the phosphane stays the parent -- unless the molecule has a principal
     characteristic group other than the phosphane itself (then that group's parent
     is senior, '2-(dimethylphosphanyl)ethan-1-ol'), which declines here."""
     try:
@@ -1438,7 +1438,7 @@ def _ether_organyl_prefix_name(mol, nbr, hub_idx: int) -> Optional[str]:
                             for b in a.GetBonds())):
                 continue
             # one disulfide link -S-S- between two carbons (an open-chain
-            # 'methyldisulfanyl' group, also prefix-only,:39153)
+            # 'methyldisulfanyl' group, also prefix-only)
             if (sym == 'S' and a.GetDegree() == 2 and a.GetTotalNumHs() == 0
                     and not a.IsInRing()
                     and sorted(n.GetSymbol() for n in a.GetNeighbors()) == ['C', 'S']
@@ -1460,23 +1460,23 @@ def _ether_organyl_prefix_name(mol, nbr, hub_idx: int) -> Optional[str]:
 
 
 # Parent-hydride stems for the mononuclear heterone hubs. The characteristic-group
-# chalcogen suffix (-one/-thione/-selone/-tellone, is applied over
+# chalcogen suffix (-one/-thione/-selone/-tellone) is applied over
 # these by _apply_hydride_suffix, so one table serves =O and its =S/=Se/=Te
 # analogues (silane+one -> silanone, arsane+thione -> arsanethione).
 # Sb, Bi: "Element hydrides of the nitrogen family" (the Blue Book)
-# -- "Preferred and preselected names are chosen as for P, As, and Sb parents and
-# prefixes" -- so the family extends to stibane/bismuthane: triphenyl-lambda5-
-# bismuthanone (:39292), phenylstibanone for C6H5Sb=O (:1671). The mono-heterone
-# family is therefore Si/Ge/P/As/Sb/Bi, WIDER than the P/As-only DIONE below.
+#   -- "Preferred and preselected names are chosen as for P, As, and Sb parents and
+#   prefixes" -- so the family extends to stibane/bismuthane: triphenyl-lambda5-
+# bismuthanone, phenylstibanone for C6H5Sb=O. The mono-heterone
+#   family is therefore Si/Ge/P/As/Sb/Bi, WIDER than the P/As-only DIONE below.
 _HETERONE_STEMS = {'Si': 'silane', 'Ge': 'germane',
                    'P': 'phosphane', 'As': 'arsane',
                    'Sb': 'stibane', 'Bi': 'bismuthane'}
 
 # "Substitutive nomenclature, suffix mode" (the Blue Book): the
 # doubly-bonded chalcogen =O/=S/=Se/=Te is a suffix on the parent-hydride stem --
-# phenylphosphanone (:39121), phenylarsanethione (:39141, "not phenyl(sulfanylidene)
-# arsane"), trimethyl-lambda5-arsanetellone (:39135). The Se word is 'selone'
-# (the Blue Book;:18834 "selone (not selenone)"), NOT 'selenone'.
+# phenylphosphanone, phenylarsanethione ("not phenyl(sulfanylidene)
+# arsane"), trimethyl-lambda5-arsanetellone. The Se word is 'selone'
+# (the Blue Book; "selone (not selenone)"), NOT 'selenone'.
 # This SUPERSEDES the earlier note that an R3P=S thione "would have to be invented":
 # its spelling is fully determined here -- phosphane + thione = phosphanethione,
 # exactly as arsane + thione = arsanethione. Every candidate is OPSIN round-trip
@@ -1486,42 +1486,42 @@ _HETERONE_CHALCOGEN_SUFFIX = {'O': 'one', 'S': 'thione', 'Se': 'selone', 'Te': '
 # The DIONE (-XO2, two doubly-bonded oxygens) is a NARROWER class: OXYGEN-only and
 # P/As-only.
 # "HETERONES" (the Blue Book) enumerates the class as exactly four
-# groups -- "Compounds containing the -PO, -PO2, -AsO or -AsO2 are called heterones
-#... described by the compound prefixes oxophosphanyl, dioxo-lambda5-phosphanyl,
-# oxoarsanyl, and dioxo-lambda5-arsanyl." The two -XO2 members are the DIONES.
-# "Heterones" (:28281): "Heterones are compounds having an oxygen atom
-# formally doubly bonded to a heteroatom... named in the same way as ketones" --
-# so two oxo groups on one parent take the multiplied '-dione' and the hub's
+#   groups -- "Compounds containing the -PO, -PO2, -AsO or -AsO2 are called heterones
+#    ... described by the compound prefixes oxophosphanyl, dioxo-lambda5-phosphanyl,
+#    oxoarsanyl, and dioxo-lambda5-arsanyl." The two -XO2 members are the DIONES.
+# "Heterones": "Heterones are compounds having an oxygen atom
+#   formally doubly bonded to a heteroatom ... named in the same way as ketones" --
+#   so two oxo groups on one parent take the multiplied '-dione' and the hub's
 # bonding number of 5 supplies the lambda descriptor. Worked (PIN)
-# examples, both re-opened at write time:
-# CH3-PO2 methyl-lambda5-phosphanedione (PIN):28287, under
-# C6H5-PO2 phenyl-lambda5-phosphanedione (PIN):25983, under
-# Membership of THIS dict is the element gate for the dione:
+#   examples, both re-opened at write time:
+# CH3-PO2 methyl-lambda5-phosphanedione (PIN), under
+# C6H5-PO2 phenyl-lambda5-phosphanedione (PIN), under
+#   Membership of THIS dict is the element gate for the dione:
 # * Si/Ge/Sb/Bi are absent -- lists only -PO2/-AsO2, and a two-oxo Si/Ge
-# hub is valence-rejected by RDKit, so there is no molecule.
+#       hub is valence-rejected by RDKit, so there is no molecule.
 # * 'arsanedione' is not printed verbatim but is fully DETERMINED: declares
-# -AsO2 a heterone in the same sentence as -PO2 and prints its preselected
-# prefix dioxo-lambda5-arsanyl (:25977, prefix table:55895, structure O2As-);
-# the 'arsane' stem, its lambda5 form and the '-dione' suffix are each printed
-# elsewhere (arsanone PIN:25985, trimethyl-lambda5-arsanone:43057). Every
-# morpheme is printed and the elision follows phosphane+dione exactly.
-# * The CHALCOGEN dione (R-PS2, a two-=S/=Se/=Te hub) is deliberately NOT built:
-# no BB worked example fixes a two-chalcogen dione spelling, so it stays
-# fail-closed in name_heterone. (The MONO-chalcogen -X=S/=Se/=Te heterone IS
-# built above via _HETERONE_CHALCOGEN_SUFFIX.)
+#       -AsO2 a heterone in the same sentence as -PO2 and prints its preselected
+# prefix dioxo-lambda5-arsanyl (prefix table, structure O2As-);
+#       the 'arsane' stem, its lambda5 form and the '-dione' suffix are each printed
+# elsewhere (arsanone PIN, trimethyl-lambda5-arsanone). Every
+#       morpheme is printed and the elision follows phosphane+dione exactly.
+#     * The CHALCOGEN dione (R-PS2, a two-=S/=Se/=Te hub) is deliberately NOT built:
+#       no BB worked example fixes a two-chalcogen dione spelling, so it stays
+#       fail-closed in name_heterone. (The MONO-chalcogen -X=S/=Se/=Te heterone IS
+#       built above via _HETERONE_CHALCOGEN_SUFFIX.)
 # See internal notes
 _HETERONE_DIONE_STEMS = {'P': 'phosphanedione', 'As': 'arsanedione'}
 
 
 def name_heterone(mol) -> Optional[str]:
-    """ / heterone parents (Wave-2 completion C):
+    """/ heterone parents (Wave-2 completion C):
     (CH3)2Si=O -> dimethylsilanone (BB verbatim), CH3SiH=O -> methylsilanone,
     R3P=O -> lambda5-phosphanone forms. Chalcogens are EXCLUDED (sulfoxides /
-    sulfones are compulsory-prefix exceptions per, as is N.
+    sulfones are compulsory-prefix exceptions per), as is N.
 
     Covers BOTH oxo counts of the heterone class -- the mono-oxo -PO/-AsO
     ('-one') and the DIONE -PO2/-AsO2 ('-dione'), CH3-PO2 ->
-    methyl-lambda5-phosphanedione (PIN, BB:28287). The oxo count selects the
+    methyl-lambda5-phosphanedione (PIN, the Blue Book). The oxo count selects the
     stem dict; see _HETERONE_DIONE_STEMS for the derivation and for why Si/Ge
     and the P=S chalcogen analogue stay fail-closed.
 
@@ -1546,7 +1546,7 @@ def name_heterone(mol) -> Optional[str]:
         return None
     oxos = [b.GetOtherAtom(hub) for b in doubles]
     # Every doubly-bonded partner must be a TERMINAL (degree-1) chalcogen
-    # =O/=S/=Se/=Te suffix mode). This keeps =N and =C partners out --
+    # =O/=S/=Se/=Te (suffix mode). This keeps =N and =C partners out --
     # so the phosphanimines stay with name_heteroimine -- and rejects a bridging
     # (degree-2) oxygen, e.g. the P-O-P of a metaphosphate.
     if any(o.GetDegree() != 1 or o.GetSymbol() not in _HETERONE_CHALCOGEN_SUFFIX
@@ -1575,7 +1575,7 @@ def name_heterone(mol) -> Optional[str]:
             continue
         name = organyl_prefix_name(mol, nb.GetIdx(), hub.GetIdx())
         if name is None:
-            # -O-P=O, -NH-As=O,:25985): the ligand of a bonding-number-3 hub
+            # -O-P=O, -NH-As=O: the ligand of a bonding-number-3 hub
             from .heterone_ligands import hetero_ligand_prefix
             name = hetero_ligand_prefix(mol, hub.GetIdx(), nb.GetIdx())
         if name is None:
@@ -1595,17 +1595,17 @@ def name_heterone(mol) -> Optional[str]:
     return _assemble(prefix_str, lam, stem)
 
 
-# Parent-hydride stems (suffix '-imine' elided onto them, for the
+# Parent-hydride stems (suffix '-imine' elided onto them) for the
 # standard-valence heteroimine X=NH. Sb, Bi added per (the Blue Book,
 # "chosen as for P, As, and Sb parents"); the lambda5 multi-organyl imine
-# (Bi,Bi,Bi-triphenyl-lambda5-bismuthanimine,:39294) is owned by
+# (Bi,Bi,Bi-triphenyl-lambda5-bismuthanimine) is owned by
 # name_lambda5_phosphanimine, not here.
 _HETEROIMINE_STEMS = {'P': 'phosphan', 'As': 'arsan', 'Si': 'silan',
                       'Sb': 'stiban', 'Bi': 'bismuthan'}
 
 
 def name_heteroimine(mol) -> Optional[str]:
-    """P-62.3.1.3 (BB 26568): X=NH, X a mononuclear-hydride heteroatom hub
+    """(the Blue Book): X=NH, X a mononuclear-hydride heteroatom hub
     -> '<organyls><stem>imine' (CH3-P=NH -> 1-methylphosphanimine).
 
     Mirrors ``name_heterone`` with =NH in place of =O. Fail-closed: single
@@ -1656,7 +1656,7 @@ def name_heteroimine(mol) -> Optional[str]:
         return None      # multi-organyl locant assembly not built here
     # The organyl follows a locant + hyphen, so a compound prefix takes its
     # marks (`1-(propan-2-yl)phosphanimine`) while the retained
-    # italicized prefix stays bare (b)/(d)).
+    # italicized prefix stays bare (/).
     from ..assembly.naming_utils import enclose_if_compound
     return f"1-{enclose_if_compound(organyls[0])}{stem}imine"
 
@@ -1666,10 +1666,10 @@ _PHOSPHANIMINE_MULT = multiplier_table(4, one='')
 
 
 def name_lambda5_phosphanimine(mol) -> Optional[str]:
-    """P-74.2.1.5 phosphine imide, named substitutively (method 3 = PIN) as a
+    """phosphine imide, named substitutively (method 3 = PIN) as a
     lambda5-phosphanimine (a heterimine on a lambda5 P/As/Sb hub)::
 
-        (C6H5)3P=N-CH2CH3 -> N-ethyl-P,P,P-triphenyl-lambda5-phosphanimine (BB 43076)
+        (C6H5)3P=N-CH2CH3 -> N-ethyl-P,P,P-triphenyl-lambda5-phosphanimine (the Blue Book)
 
     The hub X (P/As/Sb) carries exactly one imine ``=N`` and, at the non-standard
     (lambda5) bonding number, three single-bonded organyls; the imine N may bear
@@ -1772,7 +1772,7 @@ _IO_PREFIX_MULT = multiplier_table(4, one='')
 
 def _apply_hydride_suffix(stem: str, suffix: str) -> str:
     """Attach a suffix to a parent-hydride stem, eliding the stem's terminal 'e'
-    before a vowel-initial suffix (a)): sulfane+one -> sulfanone,
+    before a vowel-initial suffix: sulfane+one -> sulfanone,
     sulfane+imine -> sulfanimine, but sulfane+dione -> sulfanedione (consonant)."""
     if suffix and suffix[0] in 'aeiouy' and stem.endswith('e'):
         return stem[:-1] + suffix
@@ -1789,14 +1789,14 @@ def _compose_io_prefixes(items) -> Optional[str]:
     ``items`` is a list of ``(name, is_complex)`` tuples. Returns the composed
     string, or None if a multiplicity exceeds the supported table.
 
-        [('methylimino', True)] -> '(methylimino)'
+        [('methylimino', True)]                       -> '(methylimino)'
         [('methyl',False),('methyl',False),('phenylimino',True)]
                                                        -> 'dimethyl(phenylimino)'
-        [('phenyl',False),('phenyl',False)] -> 'diphenyl'
-        [('ethyl',False),('methyl',False)] -> 'ethyl(methyl)'
+        [('phenyl',False),('phenyl',False)]           -> 'diphenyl'
+        [('ethyl',False),('methyl',False)]            -> 'ethyl(methyl)'
     """
-    # The citation is the one block (``prefix_marks``): / order, the multiplier outside
-    # the marks (BB 7272; 'tert-butyldi(methyl)phosphane (PIN)',:16286), 'bis' for a compound
+    # The citation is the one block (``prefix_marks``): /order, the multiplier outside
+    # the marks (the Blue Book 'tert-butyldi(methyl)phosphane (PIN)'), 'bis' for a compound
     # group; a group the caller knows to be complex ('methylimino') takes marks as the first too.
     from ..assembly.prefix_marks import mononuclear_substituent_block
     return mononuclear_substituent_block(
@@ -1805,7 +1805,7 @@ def _compose_io_prefixes(items) -> Optional[str]:
 
 
 def name_lambda_sulfane_imine_oxide(mol) -> Optional[str]:
-    """ /.4 /.5 /.6 /.7 /.8: the mononuclear lambda-sulfane
+    """/.4 /.5 /.6 /.7 /.8: the mononuclear lambda-sulfane
     imine/oxide family — a single non-ring chalcogen hub E in {S, Se, Te} of
     non-standard valence (lambda4 / lambda6) bearing any combination of
 
@@ -1820,15 +1820,15 @@ def name_lambda_sulfane_imine_oxide(mol) -> Optional[str]:
     oxo is present the imines are the suffix (``-imine``/``-diimine``/
     ``-triimine``)::
 
-        (C2H5)2S=N-C6H5 -> S,S-diethyl-N-phenyl-lambda4-sulfanimine (.3)
-        CH3-N=S(=O)2 -> (methylimino)-lambda6-sulfanedione (.4)
-        (C6H5)2S(=NH)2 -> diphenyl-lambda6-sulfanediimine (.5)
-        (CH3)2S(=O)=N-C6H5 -> dimethyl(phenylimino)-lambda6-sulfanone (.6)
-        CH3-N=S=N-CH2CH3 -> ethyl(methyl)-lambda4-sulfanediimine (.7)
-        CH3-N=S(=NCH3)=NC6H5 -> dimethyl(phenyl)-lambda6-sulfanetriimine (.8)
+        (C2H5)2S=N-C6H5      -> S,S-diethyl-N-phenyl-lambda4-sulfanimine  (.3)
+        CH3-N=S(=O)2         -> (methylimino)-lambda6-sulfanedione        (.4)
+        (C6H5)2S(=NH)2       -> diphenyl-lambda6-sulfanediimine           (.5)
+        (CH3)2S(=O)=N-C6H5   -> dimethyl(phenylimino)-lambda6-sulfanone   (.6)
+        CH3-N=S=N-CH2CH3     -> ethyl(methyl)-lambda4-sulfanediimine      (.7)
+        CH3-N=S(=NCH3)=NC6H5 -> dimethyl(phenyl)-lambda6-sulfanetriimine  (.8)
 
     Italic element locants (``S,S-`` / ``N-``) are cited ONLY when substituents
-    sit on BOTH the hub AND an imine nitrogen example); when all
+    sit on BOTH the hub AND an imine nitrogen (example); when all
     substituents live on one kind of atom the italic locants are unnecessary and
     omitted (the other five examples). Every emitted name round-trips through
     OPSIN 2.9.0.
@@ -1931,7 +1931,7 @@ def name_lambda_sulfane_imine_oxide(mol) -> Optional[str]:
     i = len(imine_ns)
 
     if o >= 1:
-        #: =O is the principal characteristic group -> -one suffix; every
+        # =O is the principal characteristic group -> -one suffix; every
         # imine becomes an (R-imino) prefix. S-organyls are plain prefixes.
         suffix_mult = _IO_SUFFIX_MULT.get(o)
         if suffix_mult is None:
@@ -1988,11 +1988,11 @@ def name_lambda_sulfane_imine_oxide(mol) -> Optional[str]:
 
 
 def name_sulfine(mol) -> Optional[str]:
-    """ / acyclic thiocarbonyl S-oxides (Wave-2 completion C;
+    """/ acyclic thiocarbonyl S-oxides (Wave-2 completion C;
     W4-I4): CH3-CH2-CH=S=O -> propylidene-lambda4-sulfanone (BB verbatim). Accepts
     BOTH the hypervalent form ``CH3CH2CH=S=O`` (neutral S, two S=X double bonds)
     AND the equivalent charge-separated dipolar form ``CH3CH2CH=[S+]-[O-]``
-    (BB, same InChI): the S bears one double bond to an unbranched
+    (BB same InChI): the S bears one double bond to an unbranched
     all-carbon chain and one bond (double =O, or single -O with the O carrying the
     negative charge) to a terminal oxygen. Ring S-oxides belong to
     ring_chalcogen_oxide; thials (no O) keep their FG path. Fail-closed; pure."""
@@ -2051,7 +2051,7 @@ def name_sulfine(mol) -> Optional[str]:
 
 def name_dinuclear_hydride(mol) -> Optional[str]:
     """Return the substitutive PIN for a two-atom Group-14/Group-15 catenated
-    parent hydride two-class-2-metal substitutive), else ``None``
+    parent hydride (two-class-2-metal substitutive), else ``None``
     (fail-closed cascade-continuation).
 
     A single bond joins EXACTLY one Group-14 atom (Si/Ge/Sn/Pb) and one
@@ -2060,7 +2060,7 @@ def name_dinuclear_hydride(mol) -> Optional[str]:
     senior, so it is the PARENT hydride (arsane/stibane/bismuthane) and the
     Group-14 element is the substituent prefix (silyl/germyl/stannyl/plumbyl)::
 
-        [GeH3][SbH2] -> germylstibane (Sb senior -> stibane parent)
+        [GeH3][SbH2] -> germylstibane       (Sb senior -> stibane parent)
         [SiH3][AsH2] -> silylarsane
         [PbH3][BiH2] -> plumbylbismuthane
 
@@ -2083,11 +2083,11 @@ def name_dinuclear_hydride(mol) -> Optional[str]:
         if atom.GetFormalCharge() != 0 or atom.GetNumRadicalElectrons() != 0:
             return None
 
-    # cls 21 /: the neutral 2-heteroatom H2E-NH2 parent (E = a
+    # cls 21 / the neutral 2-heteroatom H2E-NH2 parent (E = a
     # Group-15 pnictogen P/As/Sb/Bi). N is the senior skeletal class, so the
     # parent is the pnictogen skeleton carrying the senior N as the '-amine'
     # terminal -> phosphanamine / arsanamine / stibanamine / bismuthanamine
-    # (a(ba)n preselected, /. Guard: exactly one pnictogen +
+    # (a(ba)n preselected, /). Guard: exactly one pnictogen +
     # one N, single-bonded, both H-saturated (H2E-NH2), neutral, acyclic,
     # standard bonding number, no other heavy atom. Fail-closed otherwise.
     heavy = [a for a in atoms_of(mol) if a.GetSymbol() != 'H']

@@ -2,9 +2,9 @@
 
 ``rules/fused_rings.py`` named an -O-R, -S-R, -NH-R or -R group of 3 to 6 carbons from a table keyed by the number of
 carbons, so a branched group took the straight-chain name ('7-butoxy-...' for a tert-butoxy group) and the round trip
-withdrew the PIN. The count names an unbranched chain bound by its end only (1), the Blue Book;
+withdrew the PIN. The count names an unbranched chain bound by its end only (the Blue Book;
 ``assembly.straight_alkyl``); every other group is named by the substituent namer: 'tert-butoxy' and '(propan-2-yl)oxy'
-, the Blue Book,:27683: "(propan-2-yl)oxy (preferred prefix)"), '(propan-2-yl)sulfanyl'.
+(the Blue Book,: "(propan-2-yl)oxy (preferred prefix)"), '(propan-2-yl)sulfanyl'.
 """
 import pytest
 

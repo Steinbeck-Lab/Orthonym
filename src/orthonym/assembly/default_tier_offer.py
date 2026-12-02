@@ -38,8 +38,8 @@ its later retries give it, as before) and a molecule that had none gets the firs
 Every entry point agrees: ``name_tiered`` (:func:`offer_default_tier_row`, the last step of
 ``spelling_offer.name_tiered_with_offer``) and the caller's own ``Orthonym.name`` call
 (:func:`default_tier_name_scope`, the decorator of ``name``, which ``name_compound`` and
-``name_with_confidence`` call).:func:`hold_withdrawn` is called by the gate when it withdraws such a
-name and:func:`clear_held` starts every outermost naming.
+``name_with_confidence`` call). :func:`hold_withdrawn` is called by the gate when it withdraws such a
+name and :func:`clear_held` starts every outermost naming.
 
 A second class, the PIN spelling of a thioperoxol (user decision 2026-10-22, "Best-effort ships readable"). A
 general tier (``valid``, ``complete``, ``best-effort``) prefers the name OPSIN reads, the name by prefixes
@@ -54,8 +54,8 @@ would otherwise be named by the default tier and declined by a wider one. No mol
 (141 rows with an S-O group, three tiers, none lost without it). The pass is the tier's own engine, so the row, its
 label and its gate outcome are the ones the twin gave before.
 
-A fourth class, two rings of one seniority joined by =CH- whose parent the criteria of the book choose (h) and
-(k), and whose name the producers cannot build with a specified E/Z link (:func:`other_tie_ring_row`): the
+A fourth class, two rings of one seniority joined by =CH- whose parent the criteria of the book choose (and
+(k)) and whose name the producers cannot build with a specified E/Z link (:func:`other_tie_ring_row`): the
 molecule is named once more with the other ring as the parent, below the PIN, with the row the tier gives it. The
 best-effort tier named such a molecule with that ring before the criteria chose the other one.
 
@@ -86,15 +86,15 @@ from typing import Dict, Optional, Tuple
 _MAX_HELD = 16
 
 _HELD: contextvars.ContextVar = contextvars.ContextVar("orthonym_default_tier_held", default=())
-#: the name the caller's own ``name`` call was offered (:func:`default_tier_name_scope`)
+#: the name the caller's own ``name()`` call was offered (:func:`default_tier_name_scope`)
 _OFFERED: contextvars.ContextVar = contextvars.ContextVar("orthonym_default_tier_offered", default=None)
 
 
 #: True once the recovery of the running naming has rejected, by the exact comparison of canonical SMILES, an
 #: adduct of the whole molecule that the exit's rule accepts (:func:`note_relaxed_adduct`); read by
-#::func:`relaxed_adduct_row`, cleared with the held names
+#: :func:`relaxed_adduct_row`, cleared with the held names
 _RELAXED_SEEN: contextvars.ContextVar = contextvars.ContextVar("orthonym_relaxed_adduct_seen", default=False)
-#: True inside the pass of:func:`relaxed_adduct_row`, where the recovery accepts such an adduct
+#: True inside the pass of :func:`relaxed_adduct_row`, where the recovery accepts such an adduct
 _RELAXED_ON: contextvars.ContextVar = contextvars.ContextVar("orthonym_relaxed_adduct_on", default=False)
 
 
@@ -111,7 +111,7 @@ def clear_held() -> None:
 #: The handlers of the dispatch table that declined the molecule being named when asked the default tier's way and
 #: are offered again with the wider reading (:func:`defer_handler`), in the order deferred; cleared with the held names
 _DEFERRED_HANDLERS: contextvars.ContextVar = contextvars.ContextVar("orthonym_deferred_handlers", default=())
-#: The handlers that read the wider reading in the running pass of:func:`deferred_handler_row`
+#: The handlers that read the wider reading in the running pass of :func:`deferred_handler_row`
 _ADMITTED_HANDLERS: contextvars.ContextVar = contextvars.ContextVar("orthonym_admitted_handlers", default=())
 
 
@@ -136,7 +136,7 @@ def defer_handler(handler_id: str) -> None:
 
 
 def default_tier_first(produce, handler_id: str, part: Optional[str] = None, defer_when=None):
-    """``produce`` the default tier's way when a wider tier runs; else ``produce`` as it is asked.
+    """``produce()`` the default tier's way when a wider tier runs; else ``produce()`` as it is asked.
 
     The producers of a handler of the dispatch table read the tier from the context variables, so a wider tier's
     producer can name a part that the default tier's cascade declines (an organyl group, a ligand) and the handler
@@ -146,7 +146,7 @@ def default_tier_first(produce, handler_id: str, part: Optional[str] = None, def
     Where it names nothing:
 
     * the handler ``handler_id`` is deferred (:func:`defer_handler`) when the producers noted that they declined the
-      part ``part`` (:func:`note_declined_part`; any decline when ``part`` is None) and ``defer_when`` holds (when
+      part ``part`` (:func:`note_declined_part`; any decline when ``part`` is None) and ``defer_when()`` holds (when
       given): the result is nothing, the other routes are asked, and the wider reading is the last
       (:func:`deferred_handler_row`);
     * otherwise the wider reading is asked now, as it always was.
@@ -167,13 +167,13 @@ def default_tier_first(produce, handler_id: str, part: Optional[str] = None, def
 
 
 def handler_admitted(handler_id: str) -> bool:
-    """Whether the running naming is the pass of:func:`deferred_handler_row` that admits the wider reading of
+    """Whether the running naming is the pass of :func:`deferred_handler_row` that admits the wider reading of
     ``handler_id``."""
     return handler_id in _ADMITTED_HANDLERS.get()
 
 
 #: True once the running naming has chosen the parent of two rings of one seniority joined by =CH- (``ring_selection.
-#: _ylidene_tie_parent``,:func:`note_tie_ring`); read by:func:`other_tie_ring_row`, cleared with the held names
+#: _ylidene_tie_parent``, :func:`note_tie_ring`); read by :func:`other_tie_ring_row`, cleared with the held names
 _TIE_RING_SEEN: contextvars.ContextVar = contextvars.ContextVar("orthonym_tie_ring_seen", default=False)
 
 
@@ -185,17 +185,17 @@ def note_tie_ring() -> None:
 
 def note_relaxed_adduct() -> None:
     """The recovery rejected an adduct of the whole molecule that the exit's rule accepts: the molecule is
-    offered the pass of:func:`relaxed_adduct_row` if no other path names it."""
+    offered the pass of :func:`relaxed_adduct_row` if no other path names it."""
     _RELAXED_SEEN.set(True)
 
 
 def relaxed_adduct_active() -> bool:
-    """Whether the running naming is the pass of:func:`relaxed_adduct_row`."""
+    """Whether the running naming is the pass of :func:`relaxed_adduct_row`."""
     return _RELAXED_ON.get()
 
 
 def is_offered(namer, name) -> bool:
-    """Whether ``name`` is the name the caller's own ``name`` call of the best-effort engine ``namer`` was
+    """Whether ``name`` is the name the caller's own ``name()`` call of the best-effort engine ``namer`` was
     offered. The exit check of ``name_with_confidence`` reads it: the default tier's own checks, which the
     round trip of a general tier cannot make for a name OPSIN cannot read, have passed it."""
     return (bool(name) and name == _OFFERED.get() and getattr(namer, "style", None) == "pin"
@@ -223,7 +223,7 @@ def _is_neutral_thioperoxol(name: str) -> bool:
 def hold_withdrawn(name: str, smiles: str, caller_input) -> None:
     """Hold ``name``, which a general-tier gate withdrew for ``smiles`` because OPSIN cannot read it.
 
-    Only a WHOLE-MOLECULE call is held: ``smiles`` is the string the outermost ``name`` was given
+    Only a WHOLE-MOLECULE call is held: ``smiles`` is the string the outermost ``name()`` was given
     (``caller_input``); the names of fragments and of other molecules a producer probes are not. Only a name
     with a stereo layer or a neutral thioperoxol name that has a twin is held: the stereo-layer carve-out is
     licensed by OPSIN reading the stereo-stripped name, so a name without one cannot be a name the default tier
@@ -339,7 +339,7 @@ def other_tie_ring_row(namer, smiles) -> Optional[Dict]:
     """The row of ``namer`` for ``smiles`` named with the OTHER ring of a ring=CH-ring tie as the parent, when the
     complete or best-effort tier left the molecule without a name; else None.
 
-    The ring the criteria of the book choose, (h) and (k),; ``ring_selection.
+    The ring the criteria of the book choose (and (k), ``ring_selection.
     _ylidene_tie_parent``) may be one whose name the producers cannot build with the stereodescriptors of the link (a
     specified E/Z link that no ring-ylidene prefix carries), where the name of the other ring builds (and the tier
     named the molecule with it before the criteria chose the ring). The molecule is named again on an engine of the
@@ -379,7 +379,7 @@ def relaxed_adduct_row(namer, smiles) -> Optional[Dict]:
     whole molecule, when the first pass left the molecule without a name after rejecting such an adduct
     (:func:`note_relaxed_adduct`); else None.
 
-     (Organic adducts): "Names are formed by citing the names of individual compounds in the order of
+    (Organic adducts): "Names are formed by citing the names of individual compounds in the order of
     the formula connected by long (em) dashes". OPSIN draws a delocalised cation on either resonance atom, so
     an adduct whose component reads back to the same species on the other atom differs from the input in its
     canonical SMILES. The pass is the tier's own engine (:func:`general_tier_engine`), so the row, its label
@@ -530,7 +530,7 @@ def confidence_scope(fn):
 
 
 def _offer_scope_body(fn, self, args, kwargs):
-    """The body of:func:`default_tier_name_scope`."""
+    """The body of :func:`default_tier_name_scope`."""
     from ..namer import _BOOK_RETRY_OWNED
     from .fragment_naming import name_scope_depth
     if (not getattr(self, "_general_fallback", False) or getattr(self, "style", None) != "pin"

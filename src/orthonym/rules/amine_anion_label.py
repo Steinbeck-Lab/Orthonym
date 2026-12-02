@@ -1,7 +1,7 @@
 """The label and the aminide of a secondary amine anion that the suffix seam does not name.
 
- "Anions derived from amines and imines" (the Blue Book): the suffix 'aminide' gives the preferred
-name of an amine anion ('methanaminide (PIN)', 'benzenaminide (PIN)'). (:41069, 'acetylazanide (PIN)')
+"Anions derived from amines and imines" (the Blue Book): the suffix 'aminide' gives the preferred
+name of an amine anion ('methanaminide (PIN)', 'benzenaminide (PIN)'). ('acetylazanide (PIN)')
 covers the anions of other characteristic groups, an amide for one: the azanide of an acyl group is a PIN, the azanide
 of the groups of an amine ('diphenylazanide', 'bis(2-hydroxyethyl)azanide') is a valid name that is not.
 
@@ -20,7 +20,7 @@ def arm_is_acyl(atom) -> bool:
 
 def record_non_pin_azanide(mol, anion_idx: int, name: str) -> None:
     """Record ``name`` as no PIN when none of the groups on the nitrogen is an acyl group: the anion is that of an
-    amine, whose PIN is the 'aminide', the Blue Book)."""
+    amine, whose PIN is the 'aminide' (the Blue Book)."""
     if name and not any(arm_is_acyl(n) for n in mol.GetAtomWithIdx(anion_idx).GetNeighbors()):
         from ..metrics.provenance import record_non_pin_fragment
         record_non_pin_fragment(name)
@@ -39,7 +39,7 @@ def _arm_atoms(mol, anion_idx: int):
 
 def ring_aminide(mol, anion_idx: int, style: str) -> str:
     """'N-R-benzenaminide' for R-[N-]-Ar where Ar is a ring whose parent hydride has one kind of position (no locant
-    for the suffix,,:2939) and R is the other group; the ring is the parent. Read back to the
+    for the suffix) and R is the other group; the ring is the parent. Read back to the
     full InChIKey; '' for any other anion."""
     a = mol.GetAtomWithIdx(anion_idx)
     if (a.GetSymbol() != 'N' or a.GetFormalCharge() != -1 or a.GetTotalNumHs() or a.GetDegree() != 2
@@ -76,6 +76,6 @@ def ring_aminide(mol, anion_idx: int, style: str) -> str:
     if not prefix or not parent or ' ' in parent or ',' in parent:
         return ''
     aminide = apply_ion_suffix_to_name((parent[:-1] if parent.endswith('e') else parent) + 'amine', -1)
-    from ..assembly.composition_primitives import prefixes_after_front_stereo   #: block first
+    from ..assembly.composition_primitives import prefixes_after_front_stereo   # block first
     name = prefixes_after_front_stereo(f"N-{enclose_if_compound(prefix)}", aminide) if aminide else ''
     return name if name and _full_inchikey_rt_ok(mol, name) else ''

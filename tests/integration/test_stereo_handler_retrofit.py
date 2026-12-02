@@ -91,8 +91,8 @@ class TestNearMissStereoCompounds:
     @pytest.mark.parametrize("smiles,expected_stereo_pattern", [
         # Suite fix j6 (TRIAGE g5 C11): the stereocentre is C-2 of the
         # substituent's own chain, '2-{[(2R)-3-oxobutan-2-yl]amino}benzoic acid'
-        #, the Blue Book: a substituent's descriptor is "preceded
-        # by a numerical or letter locant"; free valence lowest,. The old
+        # (the Blue Book: a substituent's descriptor is "preceded
+        # by a numerical or letter locant"; free valence lowest). The old
         # '(3R)' matched no correct numbering; the PIN tier abstained until j6.
         # OPSIN 2.9.0: the name is full-key and canonical-SMILES exact.
         ('CC(=O)[C@@H](C)Nc1ccccc1C(=O)O', r'\(2R\)'),
@@ -110,7 +110,7 @@ class TestNearMissStereoCompounds:
         # Fused heterocycle with stereo. The old passing name '(3S,4R,5S,10S,11S,
         # 12R,15R,16R,19R)-24-phenyltetracosyl acetate' (OPSIN cannot parse it)
         # named a fragment of this 45-atom polycycle; bdd69a673 stopped it
-        #, the Blue Book). The raw generator now emits another
+        # (the Blue Book). The raw generator now emits another
         # fragment name without descriptors, which the production gate rejects;
         # production abstained at the PIN tier at 4e0e5c29b too. What ships is
         # asserted in test_near_miss_polycycle_tier_contract below.
@@ -126,10 +126,10 @@ class TestNearMissStereoCompounds:
                 "thiazinone polycycle; the old stereo-bearing name was a fragment "
                 "(bdd69a673) -- TODO in TRIAGE.md 'Suite fix -- j1-regressions'"))],
         ),
-        # Benzofuran, one stereocentre: C2 of the 2,3-dihydro-1-benzofuran, '(2S)'. The
+        # Benzofuran, one stereocentre: C2 of the 2,3-dihydro-1-benzofuran, '(2S)'.  The
         # '7a' atom is an aromatic ring-fusion atom with no stereo, so the old '(7aS)'
         # pattern was unsatisfiable; the input has exactly one stereocentre (the CH(CH3)
-        # carbon, position 2 of the 2,3-dihydro-1-benzofuran). The id keeps the original
+        # carbon, position 2 of the 2,3-dihydro-1-benzofuran).  The id keeps the original
         # pattern's spelling so the row identity is stable.
         pytest.param(
             r'COc1c(Cl)c2c(c(C(=O)O)c1Cl)C[C@H](C)O2',
@@ -305,8 +305,8 @@ class TestHandlerStereoInjection:
 class TestStereoMismatchCompounds:
     """Test the 4 explicit stereo_mismatch compounds from internal notes.
 
-     and may benefit from locant mapping improvements.
-     and have no @/@@ in SMILES, so they cannot produce stereo
+    and may benefit from locant mapping improvements.
+    and have no @/@@ in SMILES, so they cannot produce stereo
     regardless of locant mapping -- documented as unfixable by a phase.
     """
 
@@ -316,7 +316,7 @@ class TestStereoMismatchCompounds:
 
         Has multiple stereocenters in SMILES. Name should contain stereo.
         j7 (TRIAGE g7 C12): the steroid name over-specified the centres the input
-        leaves undefined, the Blue Book) and is now declined; the
+        leaves undefined (the Blue Book) and is now declined; the
         production best-effort name (gate on) is RT exact and carries the stereo.
         """
         from orthonym.namer import Orthonym

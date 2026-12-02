@@ -1,9 +1,9 @@
 """The retained PAH 'benz[a]anthracene' is named tetraphene by every route (lane W, item 25).
 
- "Polyaphenes" (the Blue Book, under "Systematically named hydrocarbon
+"Polyaphenes" (the Blue Book, under "Systematically named hydrocarbon
 parent components"): four ortho-fused benzene rings that form two straight arrangements with a
 common ring and a formal angle of 120 degrees are 'tetraphene'; the book's own example
-'2,6-di(tetraphen-1-yl)pyridine (PIN)' "Structures containing heterocycles",:25762)
+'2,6-di(tetraphen-1-yl)pyridine (PIN)' ("Structures containing heterocycles")
 replaces '2,6-bis(benzo[a]anthracen-1-yl)pyridine'. The substituted forms and the prefixes
 already gave tetraphene (the bridged fused builder); the bare parent and the substituted forms the
 polycyclic PAH table named still said benz[a]anthracene."""
@@ -42,7 +42,7 @@ def test_the_polycyclic_table_has_one_entry_for_the_ring_system():
 
 
 def test_benzo_a_pyrene_is_benzo_pqr_tetraphene():
-    """ (the Blue Book): 'benzo[pqr]tetraphene (PIN) [tetraphene (3 rings in
+    """(the Blue Book): 'benzo[pqr]tetraphene (PIN) [tetraphene (3 rings in
     horizontal row) preferred to chrysene or pyrene (2 rings in horizontal row)]'."""
     from orthonym.data.polycyclic_data import POLYCYCLIC_DATA
     assert "benzo[pqr]tetraphene" in POLYCYCLIC_DATA and "benzo[a]pyrene" not in POLYCYCLIC_DATA

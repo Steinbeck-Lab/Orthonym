@@ -1,15 +1,15 @@
 """Identical substituent prefixes of one scope are cited once, with a multiplying prefix.
 
- "MULTIPLICATIVE PREFIXES 'DI', 'TRI', ETC. vs. 'BIS', 'TRIS', ETC." (the Blue Book),
- (:7027): "Multiplicative prefixes... are the principal method for describing a
+"MULTIPLICATIVE PREFIXES 'DI', 'TRI', ETC. vs. 'BIS', 'TRIS', ETC." (the Blue Book),
+: "Multiplicative prefixes ... are the principal method for describing a
 multiplicity of identical features of a structure in chemical names." The locants of the group
-are cited together whatever their kind: "Lowest set of locants" (:3189), "Italic capital
+are cited together whatever their kind: "Lowest set of locants", "Italic capital
 and lower-case letter locants are lower than Greek letter locants, which, in turn, are lower than
-numerals" (:3195), so the italic N is cited before the numerals, and (:3448) "multiplicative
+numerals", so the italic N is cited before the numerals, and "multiplicative
 prefixes, if necessary, are then inserted and do not alter the alphabetical order already
 established". Preferred names that cite them so: ``N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)``
-(:32879), ``N,N,2-trimethyl-3-{...}propanamide (PIN)`` (:21624), ``N,N,N,1-tetramethylquinolin-1-ium-
-3-aminium (PIN)`` (:42213).
+``N,N,2-trimethyl-3-{...}propanamide (PIN)``, ``N,N,N,1-tetramethylquinolin-1-ium-
+3-aminium (PIN)``.
 
 A producer that cites the prefixes of the parent from several sources (the characteristic-group
 loop, the substituent walk, the N-substituents of an amine or an amide) used to put the
@@ -41,8 +41,8 @@ _MULTIPLIER_WORDS = tuple(sorted(
 
 
 def cited_locants(locants: Sequence) -> List[str]:
-    """``locants`` as strings in the order they are cited in a group,
-    the Blue Book: italic letters before numerals; ``prefix_locant_order_key``)."""
+    """``locants`` as strings in the order they are cited in a group (
+    the Blue Book: italic letters before numerals``prefix_locant_order_key``)."""
     from .composition_primitives import prefix_locant_order_key
     return [str(loc) for loc in sorted(locants, key=prefix_locant_order_key)]
 
@@ -288,8 +288,8 @@ def merge_prefix_into_chain_carboxylate(prefix: str, name: str) -> Optional[str]
     """``name``, a saturated chain carboxylate that cites prefixes of its own
     ('3-(acetyloxy)butanoate'), with the locanted ``prefix`` ('4-(trimethylazaniumyl)') cited
     among them: '3-(acetyloxy)-4-(trimethylazaniumyl)butanoate'. (the Blue Book)
-    and (:3477, a prefix begins with the first letter of its complete name) set the
-    order; (b) (:6936) puts a hyphen after a closing parenthesis that a locant
+    and (a prefix begins with the first letter of its complete name) set the
+    order; puts a hyphen after a closing parenthesis that a locant
     follows, so the prefix is never written in front of a locant of the parent. The carboxylate
     carbon is C1 whatever the prefixes are, so no locant moves. ``None`` when either text is not
     read with certainty or carries an isotopic descriptor.

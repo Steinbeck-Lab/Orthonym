@@ -1,12 +1,12 @@
 """A suffix on the ring nitrogen of an azine is cited with added hydrogen.
 
- "'Added indicated hydrogen'" (the Blue Book) is used "to introduce... a principal characteristic
+"'Added indicated hydrogen'" (the Blue Book) is used "to introduce ... a principal characteristic
 group into a fully unsaturated heteromonocyclic compound or fused polycyclic system in the absence of, or lack of,
-sufficient hydrogen atoms to accommodate the operation at the site of the operation... or on equivalent heteroatoms
+sufficient hydrogen atoms to accommodate the operation at the site of the operation ... or on equivalent heteroatoms
 such as -N=". The nitrogen of pyridine and quinoline has no hydrogen to give, so the suffix on it takes added
 hydrogen and 'hydro' prefixes cover the other saturated positions: 'quinoline-1(2H)-carboxylic acid (PIN)'
-(:24701, and:29894), 'pyridin-1(2H)-yl (preferred prefix)' (:24703), and not '1,2-dihydropyridine-1-ide'
-but 'pyridin-1(2H)-ide (PIN)',:40928).
+(and), 'pyridin-1(2H)-yl (preferred prefix)', and not '1,2-dihydropyridine-1-ide'
+but 'pyridin-1(2H)-ide (PIN)'.
 
 Scope (fail-closed): one neutral fragment without stereo whose only ring system is a six-membered azine or a
 benzo-fused azine of the table below, one of whose nitrogens carries a carboxy, carbamoyl or formyl group, and

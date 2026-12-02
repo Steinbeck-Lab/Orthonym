@@ -1,6 +1,6 @@
 """Spelling checks of where a name places a stereodescriptor and an enclosing mark.
 
- "NAMING OF STEREOISOMERS" (the Blue Book): "In preferred IUPAC names, stereodescriptors are
+"NAMING OF STEREOISOMERS" (the Blue Book): "In preferred IUPAC names, stereodescriptors are
 placed immediately at the front of the part of the name to which they relate. They are placed at the
 front of the complete name when related to the parent structure; they are cited in parentheses
 followed by a hyphen. When they relate to substituent groups, they are cited at the front of the
@@ -11,7 +11,7 @@ A descriptor with a numerical locant that the parent of its own unit has no posi
 relate to that parent: '(1R,4S)-2-(4-methoxyphenyl)-N-{...}ethan-1-amine' puts the '4S' of a
 substituent ring before an ethane that has two positions. The check reads the unit's parent from
 the name alone (an unbranched carbon chain, a carbocyclic, retained or Hantzsch-Widman monocycle,
-naphthalene, anthracene::func:`.models.ring_or_chain_model`) and abstains on any other parent, so
+naphthalene, anthracene: :func:`.models.ring_or_chain_model`) and abstains on any other parent, so
 a reader that does not know a parent can only pass it. It does not decide which prefix a descriptor
 belongs to, only that it is not the unit's own.
 
@@ -20,7 +20,7 @@ the like) has no numbered position at all, so a descriptor with a numerical loca
 unit relates to a substituent whatever the parent: '(1E,4S)-(4-hydroxypent-1-en-1-yl)boronic acid' is
 '[(1E,4S)-4-hydroxypent-1-en-1-yl]boronic acid' (:func:`descriptor_locant_at_a_parent_without_positions`).
 
- "Parentheses" (the Blue Book): "Parentheses are used around compound and complex
+"Parentheses" (the Blue Book): "Parentheses are used around compound and complex
 prefixes". A prefix cited with an N-locant that begins with a numerical locant is such a prefix:
 'N-(2-methoxyethyl)', never 'N-2-methoxyethyl' (the reading of that spelling is 'N-2' of a
 methoxyethyl: ``2-methoxyethyl`` has its own locant). No naming code, no OPSIN.
@@ -39,7 +39,7 @@ _NUMERIC_LOCANT = re.compile(r"(\d+)[a-z]?(?=[RSEZrsez]|\Z)")
 @register('P-91.3')
 def descriptor_locants_fit_their_unit(mol, name):
     """A stereodescriptor set at the front of a unit whose parent has fewer positions than a locant
-    of the set,:44643): the descriptor relates to a substituent, and is cited in the
+    of the set: the descriptor relates to a substituent, and is cited in the
     unit of that prefix."""
     if P10.search(name):
         return None
@@ -65,7 +65,7 @@ def descriptor_locants_fit_their_unit(mol, name):
 
 
 #: the parent tokens of the mononuclear parent hydrides of Groups 13-15 and of their acids, anions and
-#: esters: the names 'borane', 'silane', 'phosphane'... /, the mononuclear parent hydrides,
+#: esters: the names 'borane', 'silane', 'phosphane' ... (/ the mononuclear parent hydrides,
 #: and / the oxoacids of boron, phosphorus, arsenic and antimony with the endings
 #: 'onic', 'inic', 'onous', 'inous' and their 'ate' and 'ite' forms). A parent of one skeletal atom has no
 #: position to cite. 'disilane', 'diphosphane' (two atoms, positions 1 and 2) are not in the set.
@@ -77,12 +77,12 @@ _NO_POSITION_PARENT = re.compile(
 @register('P-91.3')
 def descriptor_locant_at_a_parent_without_positions(mol, name):
     """A stereodescriptor with a numerical locant set at the front of a unit whose parent is a mononuclear
-    heteroatom parent,:44643): "stereodescriptors are placed immediately at the front of the part
+    heteroatom parent: "stereodescriptors are placed immediately at the front of the part
     of the name to which they relate", and a parent of one atom has no position for a numerical locant, so
     the descriptor relates to a substituent and is cited at the front of that prefix. PASS when every unit
     with a locanted descriptor has a parent whose positions are known (a mononuclear parent, or one
     :func:`descriptor_locants_fit_their_unit` counts); ABSTAIN on another parent, on a name of the
-     classes and on a name whose marks do not pair."""
+    classes and on a name whose marks do not pair."""
     if P10.search(name):
         return ABSTAIN
     parsed = read_units(name)
@@ -116,11 +116,11 @@ _BLOCK_AFTER_PREFIX = re.compile(rf"(?<=[a-z0-9\)\]\}}])(-?)\(({_ITEM}(?:,{_ITEM
 
 @register('P-91.3')
 def descriptor_block_after_a_prefix(mol, name):
-    """A stereodescriptor set between a prefix and the part it opens,:44643): the parent's
+    """A stereodescriptor set between a prefix and the part it opens: the parent's
     descriptors are "placed at the front of the complete name", a substituent's "at the front of the
     corresponding prefix", so a set never follows a prefix: '(1E,2E)-N-methylbut-2-en-1-imine', not
     'N-methyl(1E,2E)-but-2-en-1-imine'. A sulfur isotope label of the structure ('3-methyl(34S)-2H-thiopyran',
-     has the same spelling as a set '(34S)' and is not one."""
+    ) has the same spelling as a set '(34S)' and is not one."""
     if P10.search(name):
         return None
     sulfur_masses = ({str(a.GetIsotope()) for a in mol.GetAtoms() if a.GetSymbol() == 'S' and a.GetIsotope()}
@@ -145,7 +145,7 @@ _UNENCLOSED_N_PREFIX = re.compile(r"(?:(?<=[-\s(\[{])|^)N'*(?:,N'*)*-\d+[a-z]?(?
 @register('P-16.5.1.1')
 def n_prefix_with_a_locant_is_enclosed(mol, name):
     """A prefix of an N-locant that begins with a numerical locant is a compound prefix and takes its
-    enclosing marks,:7232)."""
+    enclosing marks."""
     if P10.search(name):
         return None
     m = _UNENCLOSED_N_PREFIX.search(name)

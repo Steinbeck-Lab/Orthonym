@@ -1,16 +1,16 @@
 """Leads program L7 / 40b: the 'L' omission of is a licence of the PEPTIDE.
 
- 'Indication of configuration in peptides' (the Blue Book),:54717:
+'Indication of configuration in peptides' (the Blue Book),:
 "The stereodescriptor 'L' is not indicated in the names nor in the symbolic
 representation of peptides composed of amino acids listed in Table 10.4. In contrast,
 the stereodescriptor 'D' is indicated at the front of the acyl group or name of each
-component having that configuration." Example:54721: 'Leu-D-Glu-L-aThr-D-Val-Leu (the
+component having that configuration." Example: 'Leu-D-Glu-L-aThr-D-Val-Leu (the
 symbol aThr is for allothreonine); L-leucyl-D-glutamyl-L-allothreonyl-D-valyl-L-leucine'.
-Allothreonine is in Table 10.5 (:54220), not Table 10.4 (:54186), and the example cites
+Allothreonine is in Table 10.5, not Table 10.4, and the example cites
 every 'L', the leucines included.
 
 The engine dropped 'L-' on every residue, including residues outside Table 10.4
-(ornithine, sarcosine, dopa,...), e.g. 'glutamylornithine' for L-Glu-L-Orn.
+(ornithine, sarcosine, dopa, ...), e.g. 'glutamylornithine' for L-Glu-L-Orn.
 """
 import pytest
 from rdkit import Chem

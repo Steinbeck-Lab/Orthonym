@@ -5,11 +5,11 @@ Root cause (traced 2026-09-08, internal notes):
 1. Fused-ring `iupac_locants` catalog tables store fusion/prime locants as BARE
    STRINGS (`'4a'`, `'8a'`, `'10b'`). They reach ``compare_locant_sets`` through the
    ring parent-selection pool (``p44_scorer._candidate_locants``) UNCOERCED, and the
-   fast-path ``sorted`` then raised
+   fast-path ``sorted()`` then raised
    ``TypeError: '<' not supported between 'str' and 'int'`` on a str/int-mixed set —
    which crashed ``_classify`` and abstained N fused polycyclics. Fixed by coercing
    bare-string locants to the declared ``int | (int, str)`` contract at the top of
-   ``compare_locant_sets`` -correct: ``4 < 4a < 5``).
+   ``compare_locant_sets`` (-correct: ``4 < 4a < 5``).
 
 2. With the crash fixed, a genuinely combinatorial fused system runs the full main
    path and exhausts the macrocycle-hang budget (``PerfBudgetExceeded``), which used
@@ -40,9 +40,9 @@ class TestCompareLocantSetsBareString:
                                    [1, 2, 3, 4, 5, 6, 7, '3a', '7a']) == 1
 
     def test_bare_string_orders_between_its_integer_neighbours(self):
-        #: locant 4 is lower than 4a, and 4a is lower than 5.
-        assert compare_locant_sets(['4a'], [4]) == 1     # 4 < 4a -> set_b preferred
-        assert compare_locant_sets(['4a'], [5]) == -1    # 4a < 5 -> set_a preferred
+        # locant 4 is lower than 4a, and 4a is lower than 5.
+        assert compare_locant_sets(['4a'], [4]) == 1     # 4 < 4a  -> set_b preferred
+        assert compare_locant_sets(['4a'], [5]) == -1    # 4a < 5  -> set_a preferred
 
     def test_multidigit_bare_strings_sort_numerically_not_lexically(self):
         # '10a' must sort AFTER '4a' (numeric base), not before it (lexical '1' < '4').

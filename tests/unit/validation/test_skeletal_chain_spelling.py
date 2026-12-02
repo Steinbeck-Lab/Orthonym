@@ -1,18 +1,18 @@
-"""Spelling check: an acyclic chain of four or more heterounits has a skeletal replacement ('a') PIN.
+"""Spelling check an acyclic chain of four or more heterounits has a skeletal replacement ('a') PIN.
 
- (``## **** Skeletal replacement ('a') nomenclature in acyclic chains``,
-the Blue Book; text:23348): "Skeletal replacement ('a') nomenclature rather than substitutive or
+(``## Skeletal replacement ('a') nomenclature in acyclic chains``,
+the Blue Book; text): "Skeletal replacement ('a') nomenclature rather than substitutive or
 multiplicative names must be used to generate preferred IUPAC names for acyclic structures when four or more
 heterounits are present in a unbranched chain containing at least one carbon atom and when none of the
 heteroatoms constitute all or part of the principal characteristic group of the compound." A heterounit
-(:23350) "is a set of heteroatoms having a name of its own such as, -SS-, disulfanediyl; -SiH2-O-SiH2-,
-disiloxane-1,3-diyl". (:23405): "The same number of characteristic groups that would be expressed as
+"is a set of heteroatoms having a name of its own such as, -SS-, disulfanediyl; -SiH2-O-SiH2-,
+disiloxane-1,3-diyl".: "The same number of characteristic groups that would be expressed as
 suffixes in substitutive names must be present in skeletal replacement ('a') names." So a substitutive or
 multiplicative name of such a chain is a systematic name, not the PIN, and its label is not ``pin_verified``.
 
 The rows of FAILS are the substitutive names the engine gave, or the Blue Book's own non-PIN spelling
-(2-(2-{2-[2-(carboxymethoxy)ethoxy]ethoxy}ethoxy)acetic acid,:23367). The rows of NO_FAILURE are the
-shapes the check abstains on: the 'a' name itself, three heterounits (:27756), the nitrogen atoms as the
+(2-(2-{2-[2-(carboxymethoxy)ethoxy]ethoxy}ethoxy)acetic acid). The rows of NO_FAILURE are the
+shapes the check abstains on: the 'a' name itself, three heterounits, the nitrogen atoms as the
 principal amine (S2), a branch that carries heteroatoms, a ring, a charge, a second fragment.
 """
 import pytest
@@ -31,7 +31,7 @@ RULE = "P-51.4.1.1"
 FAILS = [  # (smiles, a substitutive name) -> SpellingFailure with rule
     ("OCCOCCOCCOCCOCCO", "2-(2-{2-[2-(2-hydroxyethoxy)ethoxy]ethoxy}ethoxy)ethan-1-ol"),
     ("OC(=O)COCCOCCOCCOCC(O)=O",
-     "2-(2-{2-[2-(carboxymethoxy)ethoxy]ethoxy}ethoxy)acetic acid"),  # BB:23367
+     "2-(2-{2-[2-(carboxymethoxy)ethoxy]ethoxy}ethoxy)acetic acid"),  # the Blue Book
     ("NCCNCCNCCNCCNCCN",
      "N1-(2-aminoethyl)-N2-[2-({2-[(2-aminoethyl)amino]ethyl}amino)ethyl]ethane-1,2-diamine"),
     ("CCCCOCCOCCOCCOCCOCCOCCOCCOCCOCCOC(C)=O",
@@ -41,7 +41,7 @@ FAILS = [  # (smiles, a substitutive name) -> SpellingFailure with rule
 ]
 NO_FAILURE = [  # (smiles, name): not flagged
     ("COCCOCCOCCOC", "2,5,8,11-tetraoxadodecane"),                       # 'a' name present
-    ("COCCOCCOC", "1-methoxy-2-(2-methoxyethoxy)ethane"),                 # three heterounits, BB:27756
+    ("COCCOCCOC", "1-methoxy-2-(2-methoxyethoxy)ethane"),                 # three heterounits, the Blue Book
     ("CCNCCCNCCCCNCCCNCC",
      "N1,N4-bis[3-(ethylamino)propyl]butane-1,4-diamine"),               # the N atoms are the principal amine
     ("CCCOCCOCC(COCCO)OCCOCCO",
@@ -87,8 +87,8 @@ def test_the_check_reads_the_structure_not_the_name():
 
 A_NAMES = [  # names with a block of replacement prefixes on an acyclic stem
     "2,5,8,11-tetraoxadodecane",
-    "3,6,9,12-tetraoxatetradecanedioic acid",                          # BB:23367
-    "dimethyl 2,4,6,8-tetrasilanonan-1-yl phosphate",                  # BB:23401: the 'a' group in a substituent
+    "3,6,9,12-tetraoxatetradecanedioic acid",                          # the Blue Book
+    "dimethyl 2,4,6,8-tetrasilanonan-1-yl phosphate",                  # the Blue Book: the 'a' group in a substituent
     "2,5,8,11-tetraoxatetradec-13-ene",
     "1-iodo-3,6,9,12,15-pentaoxaoctadec-17-yne",
     "7,10-dioxa-2-thia-4-silaundecane",
@@ -180,7 +180,7 @@ def test_more_than_120_heavy_atoms_is_out():
 
 
 def test_heterounits_are_counted_per_run_of_consecutive_heteroatoms():
-    """S1: -SS- and -SiH2-O-SiH2- are one unit each (:23350), -O-SiH2-O- is three, two different atoms are two."""
+    """S1: -SS- and -SiH2-O-SiH2- are one unit each, -O-SiH2-O- is three, two different atoms are two."""
     assert sc.a_chain_applies(_mol("CSSCSSCSSCSSC"))                       # four -SS- units
     assert not sc.a_chain_applies(_mol("CSSCSSCSSC"))                      # three of them: six S atoms, three units
     four_disiloxane = _mol("C[SiH2]O[SiH2]C[SiH2]O[SiH2]C[SiH2]O[SiH2]C[SiH2]O[SiH2]C")
@@ -195,7 +195,7 @@ def test_heterounits_are_counted_per_run_of_consecutive_heteroatoms():
 @pytest.mark.opsin_gate
 def test_integration_label():
     """The alkyl group of the ester is named by skeletal replacement ('a') nomenclature now
-    (``rules.replacement_chain_prefix``), the PIN of; the check passes it."""
+    (``rules.replacement_chain_prefix``), the PIN of the check passes it."""
     pin = "3,6,9,12,15,18,21,24,27-nonaoxahentriacontan-1-yl acetate"
     row = tier_row(BUTOXY_PEG_ACETATE, "best-effort")
     assert (row["name"], row["tier"]) == (pin, "pin_verified") and not row["spelling_failures"], row
@@ -203,7 +203,7 @@ def test_integration_label():
 
 
 def test_an_a_chain_on_the_nitrogen_makes_the_parent():
-    """ (the Blue Book): with an 'a' chain on the nitrogen of the principal amine the parent is that
+    """(the Blue Book): with an 'a' chain on the nitrogen of the principal amine the parent is that
     chain; an 'a' block only in an N-prefix of a substitutive parent is not the PIN (review finding, lane L7)."""
     mol = Chem.MolFromSmiles("COCCOCCOCCOCCN(C)CCOCCOCCOCCOC")
     assert sc.a_chain_amine_parent_check(

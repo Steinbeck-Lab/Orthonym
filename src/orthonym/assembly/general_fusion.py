@@ -131,7 +131,7 @@ def _benzo_annulation_name(mol, target_smiles: str) -> Optional[str]:
         if '[' in base_name:
             continue
         # the heteroatom locants of a base component take brackets after a fusion prefix
-        #, the Blue Book: 'benzo[c][2]benzopyran', not 'benzo[c]2-benzopyran')
+        # (the Blue Book: 'benzo[c][2]benzopyran', not 'benzo[c]2-benzopyran')
         base_name = re.sub(r'^(\d+(?:,\d+)*)-', r'[\1]', base_name)
         for L in _FUSION_LETTERS[:12]:
             cand = f"benzo[{L}]{base_name}"

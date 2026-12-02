@@ -1,6 +1,6 @@
 """An ester on a branch carbon of a chain diacid is one 'alkoxycarbonyl' prefix (program 15 lead, 2026-11-09).
 
- "Esters cited as prefixes" (the Blue Book): beside a senior acid the ester is the prefix
+"Esters cited as prefixes" (the Blue Book): beside a senior acid the ester is the prefix
 'alkoxycarbonyl'. The polyfunctional producer credited the ester match only (it stops one atom into the alkoxy group),
 so the substituent walk named the same branch again as a phantom '(hydroxymethyl)' and built another molecule
 ('3-(ethoxycarbonyl)-3-(hydroxymethyl)pentanedioic acid', rejected by the read-back): the PIN tier declined.

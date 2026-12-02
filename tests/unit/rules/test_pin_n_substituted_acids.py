@@ -1,21 +1,21 @@
 """PIN class program, topic HXL: the substituent on the nitrogen of a hydroxamic, sulfonimidic or imidic acid.
 
- "Substitutive nomenclature, suffix mode" (the Blue Book,:30096): "Acids in which the
+"Substitutive nomenclature, suffix mode" (the Blue Book): "Acids in which the
 carbonyl oxygen atom of a carboxylic acid group has been replaced by =N-OH are named as *N*-hydroxy
 derivatives of imidic acids". The N-hydroxy is one substituent on the N of the group, and the book prints
-the others: 'N-sulfanylcyclopentanecarboximidic acid (PIN)' "Functional replacement in systematic
-names of carboxylic acids",:30271), 'N-ethyl-N-methylcarbamimidic acid (PIN)',:30764),
-'N-hydroxymethanesulfonimidic acid (PIN)' "Hydroximic and hydroxamic acids derived from sulfonic,
-sulfinic, etc. acids",:31230,:31234); a hydroxamic acid is the N-hydroxy amide,:30144;
-"Hydroxamic acids",:32821: 'N-hydroxypropanamide (PIN)'). The substituent is a prefix like the others, cited
-with them in one alphanumerical series,:3436; 'N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)',:32879),
-under an italic locant that is essential,:2869), and one that the parent also carries is one multiplied
-prefix (b),:7067).
+the others: 'N-sulfanylcyclopentanecarboximidic acid (PIN)' ("Functional replacement in systematic
+names of carboxylic acids"), 'N-ethyl-N-methylcarbamimidic acid (PIN)',
+'N-hydroxymethanesulfonimidic acid (PIN)' ("Hydroximic and hydroxamic acids derived from sulfonic,
+sulfinic, etc. acids"); a hydroxamic acid is the N-hydroxy amide (
+"Hydroxamic acids",: 'N-hydroxypropanamide (PIN)'). The substituent is a prefix like the others, cited
+with them in one alphanumerical series ('N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)'),
+under an italic locant that is essential, and one that the parent also carries is one multiplied
+prefix.
 
 The groups were named by handlers that put 'N-hydroxy' in front of the finished name of the parent acid, which
 is right only for a parent with no prefix of its own ('N-hydroxy1-chloromethanesulfonimidic acid', nothing for
 'N-hydroxy-2-methylpropanamide'); an imidic acid with a carbon group on its N was named as an imine and a
-thiol ('1-(methylimino)ethane-1-thiol'), which the acid outranks class 7a,:18172).
+thiol ('1-(methylimino)ethane-1-thiol'), which the acid outranks (class 7a).
 
 A row is the Blue Book's own where the comment quotes its line; the others are what the rules above give for
 a compound the book does not print, and each is read back by OPSIN (``assert_pin_at_both_tiers``) to the input's
@@ -39,16 +39,16 @@ pytestmark = pytest.mark.opsin_gate
 
 # the Blue Book's own (PIN) rows
 BB_ROWS = [
-    ("OC(=NS)C1CCCC1", "N-sulfanylcyclopentanecarboximidic acid"),             #:30271
-    ("CS(=O)(=NO)O", "N-hydroxymethanesulfonimidic acid"),                      #:31234
-    ("ONC(=O)CC", "N-hydroxypropanamide"),                                     #:32825
-    ("ONC(=O)C1CCCCC1", "N-hydroxycyclohexanecarboxamide"),                    #:32827
+    ("OC(=NS)C1CCCC1", "N-sulfanylcyclopentanecarboximidic acid"),             #
+    ("CS(=O)(=NO)O", "N-hydroxymethanesulfonimidic acid"),                      #
+    ("ONC(=O)CC", "N-hydroxypropanamide"),                                     #
+    ("ONC(=O)C1CCCCC1", "N-hydroxycyclohexanecarboxamide"),                    #
 ]
 
 HYDROXAMIC_ROWS = [
     ("CC(C)C(=O)NO", "N-hydroxy-2-methylpropanamide"),
     ("ClCC(=O)NO", "2-chloro-N-hydroxyacetamide"),
-    ("ONC=O", "N-hydroxyformamide"),                                           #,:32699
+    ("ONC=O", "N-hydroxyformamide"),                                           #
     ("ONC(=O)C(C)(C)C", "N-hydroxy-2,2-dimethylpropanamide"),
     ("ONC(=O)CCCl", "3-chloro-N-hydroxypropanamide"),
     ("ONC(=O)Cc1ccccc1", "N-hydroxy-2-phenylacetamide"),
@@ -76,22 +76,22 @@ SULFONIMIDIC_ROWS = [
     ("ClCS(=O)(=NC)O", "chloro-N-methylmethanesulfonimidic acid"),
     ("CCCS(=O)(=NCC)O", "N-ethylpropane-1-sulfonimidic acid"),
     ("CC(O)CS(=O)(=NC)O", "2-hydroxy-N-methylpropane-1-sulfonimidic acid"),
-    # "The locant '1' is omitted:... (c) in monosubstituted homogeneous monocyclic rings" (:2891,:2913,
-    # 'cyclohexanethiol (PIN)',:2917): the substituent on the N is cited with the italic N, outside the ring, as in
-    # 'N-hydroxycyclohexanecarboxamide (PIN)' (:32827) and 'N-sulfanylcyclopentanecarboximidic acid (PIN)' (:30271)
+    # "The locant '1' is omitted: ... (c) in monosubstituted homogeneous monocyclic rings" (
+    # 'cyclohexanethiol (PIN)'): the substituent on the N is cited with the italic N, outside the ring, as in
+    # 'N-hydroxycyclohexanecarboxamide (PIN)' and 'N-sulfanylcyclopentanecarboximidic acid (PIN)'
     ("O=S(=NC)(O)C1CCCCC1", "N-methylcyclohexanesulfonimidic acid"),
     ("O=S(=NO)(O)C1CCCCC1", "N-hydroxycyclohexanesulfonimidic acid"),
     ("O=S(=NCC)(O)C1CCCCC1", "N-ethylcyclohexanesulfonimidic acid"),
     ("S(=NC)(O)C1CCCC1", "N-methylcyclopentanesulfinimidic acid"),
     ("S(=NO)(O)C1CCCCC1", "N-hydroxycyclohexanesulfinimidic acid"),
-    # the suffix takes the lowest locant before the prefixes and the double bond (c),:3256)
+    # the suffix takes the lowest locant before the prefixes and the double bond
     ("O=S(=NC)(O)C1CCC(Cl)CC1", "4-chloro-N-methylcyclohexane-1-sulfonimidic acid"),
     ("O=S(=NO)(O)C1CCC(Cl)CC1", "4-chloro-N-hydroxycyclohexane-1-sulfonimidic acid"),
     ("S(=NC)(O)C1CCC(Cl)CC1", "4-chloro-N-methylcyclohexane-1-sulfinimidic acid"),
     ("O=S(=NC)(O)C1CCC=CC1", "N-methylcyclohex-3-ene-1-sulfonimidic acid"),
     ("O=S(=N)(O)C1CCC(Cl)CC1", "4-chlorocyclohexane-1-sulfonimidic acid"),
     # a prefix of the ring that is also the N's is one multiplied prefix ('N,4-dimethyl-N-(3-methylphenyl)benzamide
-    # (PIN)',:32879; 'N,N,2-trimethyl...propanamide (PIN)',:21624)
+    # (PIN)'; 'N,N,2-trimethyl...propanamide (PIN)')
     ("O=S(=NO)(O)C1CCC(O)C1", "N,3-dihydroxycyclopentane-1-sulfonimidic acid"),
     ("O=S(=NO)(O)C1CCC(O)CC1", "N,4-dihydroxycyclohexane-1-sulfonimidic acid"),
     ("S(=NO)(O)C1CCC(O)C1", "N,3-dihydroxycyclopentane-1-sulfinimidic acid"),
@@ -104,7 +104,7 @@ SULFONIMIDIC_ROWS = [
 ]
 
 N_IMIDIC_ROWS = [
-    # the false PIN: the acid outranks the thiol class 7a,:18172,:18190)
+    # the false PIN: the acid outranks the thiol (class 7a)
     ("CC(=NC)S", "N-methylethanimidothioic acid"),
     ("CC(=NC)O", "N-methylethanimidic acid"),
     ("CC(=NCC)O", "N-ethylethanimidic acid"),
@@ -241,7 +241,7 @@ def test_the_acid_group_is_perceived_only_where_it_is_the_principal_group():
     ("OC(=O)CCC(=NC)O", "4-hydroxy-4-(methylimino)butanoic acid"),
     # change-asserted-value (lane/l15 task A2 follow-up): was "1-carboxy-4-[hydroxy(methylimino)methyl]benzene", the acid
     # cited as a prefix. Primary source: (the Blue Book) "The senior parent structure has the maximum
-    # number of substituents corresponding to the principal characteristic group (suffix)... in accord with the
+    # number of substituents corresponding to the principal characteristic group (suffix) ... in accord with the
     # seniority of classes ": the carboxylic acid is the suffix of 'benzoic acid'. Independent check: the full
     # InChIKey read-back below. Mutation: the row fails at the lane start, which names the carboxy prefix.
     # The group's own name is unchanged: the imidic acid stays the prefix '[hydroxy(methylimino)methyl]'.
@@ -259,16 +259,16 @@ def test_a_demoted_group_keeps_the_name_it_had(smiles, name):
     ("ONC(=O)CCCCCCC(=O)NO", "N1,N8-dihydroxyoctanediamide"),   # two hydroxamic acids, N1,N8 locants
 ])
 def test_hydroxamic_acids_of_one_chain_are_a_diamide(smiles, name):
-    """ (the Blue Book): hydroxamic acids "are named as N-hydroxy amides"; with another amide group
-    on the same chain the chain is a diamide,:18875, the parent with the most principal groups)."""
+    """(the Blue Book): hydroxamic acids "are named as N-hydroxy amides"; with another amide group
+    on the same chain the chain is a diamide (the parent with the most principal groups)."""
     row = Orthonym().name_tiered(smiles)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row
 
 
 def test_a_hydroxamic_acid_under_a_senior_acid_is_hydroxyamino_and_oxo():
-    """ (the Blue Book) names a hydroxamic acid as an N-hydroxy amide; at the end of a chain an amide
-    prefix is 'amino' + 'oxo', method (1) (:32924), and "amino groups may be substituted in the normal
-    way" (:32927)."""
+    """(the Blue Book) names a hydroxamic acid as an N-hydroxy amide; at the end of a chain an amide
+    prefix is 'amino' + 'oxo', method (1), and "amino groups may be substituted in the normal
+    way"."""
     row = Orthonym().name_tiered("ONC(=O)CCC(=O)O")
     assert (row["name"], row["tier"]) == ("4-(hydroxyamino)-4-oxobutanoic acid", "pin_verified"), row
 
@@ -317,7 +317,7 @@ def test_the_group_is_written_with_the_suffix_of_its_parent_acid():
 
 def test_a_ring_suffix_beside_the_group_on_the_n_cites_no_locant_of_its_own():
     """The group on the N is the suffix's, not a substituent of the ring: 'N-sulfanylcyclopentanecarboximidic acid
-    (PIN)' (:30271) has no ring locant, and 'N-methylcyclohexanecarboximidic acid' does not either."""
+    (PIN)' has no ring locant, and 'N-methylcyclohexanecarboximidic acid' does not either."""
     assert name_default("OC(=NC)C1CCCCC1")["name"] == "N-methylcyclohexanecarboximidic acid"
     assert name_default("CC1CCCCC1C(=NO)O")["name"] == "N-hydroxy-2-methylcyclohexane-1-carboximidic acid"
 

@@ -5,7 +5,7 @@ An acylhydrazone R'CO-NH-N=CR2 is the hydrazide 'N'-(R-ylidene)...hydrazide', a 
 "Descriptors 'E' and 'Z' to denote double bonds linked to heteroatoms" (the Blue Book) makes the carbon-parent
 '(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)' and lists the nitrogen-parent
 '(Z)-N-[(4-chlorophenyl)(phenyl)methylidene]hydroxylamine' as another name. By user decision 2026-11-23 such a name
-ships below the PIN, with the descriptor at the front of the '-ylidene' prefix (1)(b), the Blue Book:
+ships below the PIN, with the descriptor at the front of the '-ylidene' prefix ((b), the Blue Book:
 48271: "the stereodescriptor is cited at the front of the name of the substituent group"): 'N'-[(1E)-2-phenyl-
 ethylidene]heptanehydrazide', never a front '(1E)' that cites the ylidene group's own carbon, nor '(N'E)'.
 

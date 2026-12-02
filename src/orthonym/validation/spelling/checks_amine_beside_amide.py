@@ -1,12 +1,12 @@
-"""Spelling check: a name on an amine or aniline parent for a molecule that holds an amide (registered with
+"""Spelling check a name on an amine or aniline parent for a molecule that holds an amide (registered with
 :func:`orthonym.validation.pin_spelling.register`).
 
- (the Blue Book): "11 Amides" (with thioamides, ureas and the amides of sulfonic acids), 12 hydrazides,
+(the Blue Book): "11 Amides" (with thioamides, ureas and the amides of sulfonic acids), 12 hydrazides,
 13 imides and 16 ketones and pseudoketones (a ring-N acyl group, a lactam) all rank above "19 Amines". So a molecule with
-such a group is never named on an amine parent: "Anilides" (:32849), "names expressing N-substitution by a
+such a group is never named on an amine parent: "Anilides", "names expressing N-substitution by a
 phenyl group on an amide are preferred IUPAC names" ('N-(3-bromophenyl)-2H-1,3-benzodioxole-5-carboxamide', not
-'N-(2H-1,3-benzodioxole-5-carbonyl)-3-bromoaniline'); "'Hidden' amides" (:33125), '1-(piperidin-1-yl)ethan-1-one
-(PIN)' (:33129). A name that ends in 'amine' or 'aniline' is then correct but no PIN.
+'N-(2H-1,3-benzodioxole-5-carbonyl)-3-bromoaniline'); "'Hidden' amides", '1-(piperidin-1-yl)ethan-1-one
+(PIN)'. A name that ends in 'amine' or 'aniline' is then correct but no PIN.
 
 Only a sulfonamide whose S and N are both acyclic counts: a sulfonyl on a ring N ('1-(methanesulfonyl)piperidin-4-amine')
 or a ring sulfonamide (a sultam) is no amide suffix the book prints, so those names are left alone. Ions, radicals and

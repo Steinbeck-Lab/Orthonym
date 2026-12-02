@@ -235,7 +235,7 @@ class TestCollectStereodescriptorsFilter:
         atom_to_locant = {i: i + 1 for i in range(mol.GetNumAtoms())}
         descs = collect_stereodescriptors(mol, atom_to_locant)
 
-        # Include lowercase r/s for pseudoasymmetric centers (IUPAC
+        # Include lowercase r/s for pseudoasymmetric centers (IUPAC)
         rs_descs = [(loc, cip) for loc, cip in descs if cip in ('R', 'S', 'r', 's')]
         # Should have at least 1 R/S/r/s descriptor
         assert len(rs_descs) >= 1, (

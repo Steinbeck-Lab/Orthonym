@@ -10,20 +10,20 @@ onto the amine ('N-acetyl-N-methoxymethanamine') and the default tier declined.
 
 Rules:
 - "N-SUBSTITUTION OF AMINES AND IMINES BY HETEROATOMS" (the Blue Book): "Substitution
-  of amines is permitted by -OR, -SR, -SeR, and -TeR groups" (:26596), 'N-methoxyethanamine (PIN)'
-  (:26600).
-- "N,O-Disubstitution of hydroxylamine" (:38372): 'N-methoxymethanamine (PIN)'
-  (:38380).
-- "Hydroxamic acids" (:32821): "named as N-hydroxy amides", 'N-hydroxypropanamide (PIN)'
-  (:32825).
-- "Retained names" (:27665): 'methoxy', 'ethoxy', 'propoxy', 'butoxy', 'phenoxy',
-  'tert-butoxy' are simple prefixes; (:27633): the others are concatenated
+  of amines is permitted by -OR, -SR, -SeR, and -TeR groups", 'N-methoxyethanamine (PIN)'
+  .
+- "N,O-Disubstitution of hydroxylamine": 'N-methoxymethanamine (PIN)'
+  .
+- "Hydroxamic acids": "named as N-hydroxy amides", 'N-hydroxypropanamide (PIN)'
+  .
+- "Retained names": 'methoxy', 'ethoxy', 'propoxy', 'butoxy', 'phenoxy',
+  'tert-butoxy' are simple prefixes;: the others are concatenated
   ('benzyloxy', '(propan-2-yl)oxy').
 
 INFERRED, not verbatim: the Blue Book gives no N-alkoxy amide PIN. The amide names below follow
 from the three rules above (the N-substituent of an amide is cited as a prefix with the locant N,
-,:32774) and from the verbatim 'N'-ethoxy-1H-imidazole-2-carboximidamide (PIN)'
- "Amidoximes (amide oximes)",:34654, example:34671).
+) and from the verbatim 'N'-ethoxy-1H-imidazole-2-carboximidamide (PIN)'
+("Amidoximes (amide oximes)", example).
 """
 import pytest
 
@@ -57,7 +57,7 @@ def test_o_substituted_hydroxylamine_gives_its_alkoxy_prefix(amine, prefix):
 
 
 @pytest.mark.parametrize("amine,prefix", [
-    ("hydroxylamine", "hydroxy"),            #: N-hydroxy amide, unchanged
+    ("hydroxylamine", "hydroxy"),            # N-hydroxy amide, unchanged
     ("methylamine", "methyl"),
     ("aniline", "phenyl"),
 ])
@@ -72,7 +72,7 @@ def test_other_amine_names_are_unchanged(amine, prefix):
     "O-prop-2-en-1-ylhydroxylamine",
 ])
 def test_unconvertible_o_name_has_no_prefix(amine):
-    # 'O-...hydroxyl' is no prefix of the Blue Book, the Blue Book); the base
+    # 'O-...hydroxyl' is no prefix of the Blue Book (the Blue Book); the base
     # returned one from the rule that takes 'amine' off a name, and a PIN was labelled with it
     assert _amine_to_prefix(amine) is None
 
@@ -123,8 +123,8 @@ def test_n_methoxy_n_phenyl_amide_assembly():
 
 
 @pytest.mark.parametrize("amine,expected", [
-    # a compound N-substituent is enclosed, the Blue Book, "Parentheses are used
-    # around compound... prefixes";,:7416, "Brackets enclose substituent prefixes in
+    # a compound N-substituent is enclosed (the Blue Book, "Parentheses are used
+    # around compound ... prefixes";, "Brackets enclose substituent prefixes in
     # which parentheses have already been used"), a simple one is cited bare
     ("O-benzylhydroxylamine", "N-(benzyloxy)methanesulfonamide"),
     ("O-pentylhydroxylamine", "N-(pentyloxy)methanesulfonamide"),

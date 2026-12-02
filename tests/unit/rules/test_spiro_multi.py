@@ -22,7 +22,7 @@ from orthonym.rules.spiro import (
 
 
 class TestDispiro:
-    """Dispiro hydrocarbons — Plan 151-02 D-10 must-ship gate."""
+    """Dispiro hydrocarbons — Plan 151-02 must-ship gate."""
 
     @pytest.mark.unit
     def test_dispiro_canonical_blue_book(self):
@@ -57,7 +57,7 @@ class TestDispiro:
     @pytest.mark.unit
     def test_dispiro_atom_count_invariant(self):
         """Total atom count for dispiro[a.b.c^m.d^n]: a+b+c+d+2 = total ring atoms
-        (the superscripts are spiro-atom locants,, not linking atoms)."""
+        (the superscripts are spiro-atom locants, not linking atoms)."""
         mol = Chem.MolFromSmiles("C1CCC2(CC1)CC1(CCC2)CCCCCC1")
         result = name_spiro_system(mol)
         assert result is not None

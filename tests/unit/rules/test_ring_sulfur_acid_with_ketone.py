@@ -1,7 +1,7 @@
 """A ring sulfur acid group beside a ketone: the acid is the suffix and the ketone an acyl prefix.
 
- (seniority of classes): sulfonic and sulfinic acids, their halides and amides rank above ketones, so the ketone
-is cited as an acyl prefix, 'acetyl'): '4-acetylbenzene-1-sulfonyl chloride'. The benzene producer let
+(seniority of classes): sulfonic and sulfinic acids, their halides and amides rank above ketones, so the ketone
+is cited as an acyl prefix ('acetyl'): '4-acetylbenzene-1-sulfonyl chloride'. The benzene producer let
 the acyl prefix in beside a carbon-attached suffix only, so these fell to the general engine
 ('1-acetyl-4-sulfobenzene', no PIN) (rules.benzene._ring_bears_senior_suffix).
 """

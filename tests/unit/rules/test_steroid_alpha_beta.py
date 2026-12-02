@@ -17,7 +17,7 @@ import pytest
 from orthonym import name_compound
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 pytestmark = pytest.mark.usefixtures("np_producer_only")
 
 
@@ -40,13 +40,13 @@ class TestAlphaBetaAssembly:
         assert name_compound(smiles) == "5α-cholestan-3β-ol"
 
     def test_cholestane_3a_ol(self):
-        """Row 2: 5α-cholestan-3α-ol (Phase 182: undecorated C-20 suppressed)."""
+        """Row 2: 5α-cholestan-3α-ol (a phase: undecorated C-20 suppressed)."""
         from orthonym.rules.steroid_stereo import collect_steroid_alpha_beta  # noqa: F401
         smiles = "CC(C)CCC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3CC[C@H]4C[C@@H](CC[C@]4(C)[C@H]3CC[C@]12C)O"
         assert name_compound(smiles) == "5α-cholestan-3α-ol"
 
     def test_5β_case(self):
-        """Row 3: 5β-cholestan-3α-ol (the D-13 5β requirement; Phase 182: C-20 suppressed)."""
+        """Row 3: 5β-cholestan-3α-ol (the 5β requirement; a phase: C-20 suppressed)."""
         from orthonym.rules.steroid_stereo import collect_steroid_alpha_beta  # noqa: F401
         smiles = "CC(C)CCC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3CC[C@@H]4C[C@@H](CC[C@]4(C)[C@H]3CC[C@]12C)O"
         assert name_compound(smiles) == "5β-cholestan-3α-ol"

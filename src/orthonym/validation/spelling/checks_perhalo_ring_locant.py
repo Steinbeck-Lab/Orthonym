@@ -1,10 +1,10 @@
 """A completely and uniformly halogenated ring parent that cites its locants is no PIN.
 
- (the Blue Book): "All locants are omitted in compounds or substituent groups in which all
+(the Blue Book): "All locants are omitted in compounds or substituent groups in which all
 substitutable positions are completely substituted or modified, for example, by hydro, in the same way. Except for
 hydrogen atoms attached to chalcogen atoms, such as in acids, alcohols, and to the carbon atoms of formyl groups
-(aldehydes), all hydrogen atoms are considered substitutable"; 'heptafluorobutanoic acid (PIN)' (:3017),
-'decahydronaphthalene (PIN)' (:3013), '1-chloro-2-(pentafluoroethyl)benzene (PIN)' (:3023). The engine already
+(aldehydes), all hydrogen atoms are considered substitutable"; 'heptafluorobutanoic acid (PIN)',
+'decahydronaphthalene (PIN)', '1-chloro-2-(pentafluoroethyl)benzene (PIN)'. The engine already
 writes 'hexafluorobenzene' and 'pentachlorophenyl'. So '2,3,4,5,6-pentafluorobenzoic acid',
 '2,3,4,5,6-pentachlorophenol' and '2,3,4,5-tetrabromothiophene' are correct names that are not the PIN
 ('pentafluorobenzoic acid').

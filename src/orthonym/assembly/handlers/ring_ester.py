@@ -68,7 +68,7 @@ def _alcohol_is_ring(mol: Any) -> Optional[str]:
 
     ``find_ester_match`` returns the ``[CX3](=O)[OX2][#6]`` match, so
     ``match[3]`` is the alcohol-side carbon -- the atom the ``<R>yl`` word of a
-     functional-class ester name is numbered from. ``None`` means
+    functional-class ester name is numbered from. ``None`` means
     "not declarable here", never "chain": the acid-side parent of such a name is
     not ``features.principal_chain`` in general, so claiming ``'chain'`` would be
     the same unproven inference this whole fix removes.
@@ -84,9 +84,9 @@ def _alcohol_is_ring(mol: Any) -> Optional[str]:
 
 
 def _functional_class_name(features: Any) -> Optional[str]:
-    """ functional-class name for a mono-ester, or None.
+    """functional-class name for a mono-ester, or None.
 
-     "General methodology": *"All preferred IUPAC names for esters
+    "General methodology": *"All preferred IUPAC names for esters
     are named by functional class nomenclature."* So `cyclohexyl acetate`, not
     the substitutive `acetyloxycyclohexane` this handler otherwise builds.
 
@@ -157,8 +157,8 @@ def name_ring_ester(
         return None
 
     # C1: record WHICH parent this handler numbered the name in, so the
-    # stereo injector does not have to guess it, the Blue Book "NAMING OF
-    # STEREOISOMERS",:44643 -- a front-of-name block is read in the parent's
+    # stereo injector does not have to guess it (the Blue Book "NAMING OF
+    # STEREOISOMERS", -- a front-of-name block is read in the parent's
     # numbering). Neither features.principal_chain nor features.chain_is_parent
     # recovers it here: both say "chain" on the ring-parented rows this handler
     # emits (see composer._inject_stereo_if_missing).
@@ -168,7 +168,7 @@ def name_ring_ester(
         # functional class `<R>yl <acyl>ate`. The front-of-name
         # descriptor is numbered in the ALCOHOL component, so the ring is the
         # scope only when the alkoxy carbon is the ring atom. When it is not
-        # (`methyl...oate`, acid-side parent) the scope stays undeclared and the
+        # (`methyl ...oate`, acid-side parent) the scope stays undeclared and the
         # injector fails closed rather than cite the ring's numbering.
         parent_scope = _alcohol_is_ring(features.mol)
     else:
@@ -184,15 +184,15 @@ def name_ring_ester(
         else:
             # The assembler below cites EVERY principal ester as an acyloxy prefix of the ring, which no PIN does:
             # "All preferred IUPAC names for esters are named by functional class
-            # nomenclature", the other ester groups being the prefixes of the alcoholic component,
-            #:31856: '2-[2-(acetyloxy)ethyl]phenyl acetate (PIN)',:31897). The PIN tier does not take its name, so it
+            # nomenclature", the other ester groups being the prefixes of the alcoholic component (
+            #: '2-[2-(acetyloxy)ethyl]phenyl acetate (PIN)'). The PIN tier does not take its name, so it
             # leaves the molecule to the producers that name one ester by its class (the split of the decomposition
             # engine); a wider tier keeps the name as its fallback and asks the PIN tier first.
             if _names_principal_esters_by_prefixes_only_at_the_pin_tier(features.mol):
                 return None
             # the name of a wider tier that cites the principal esters as prefixes is no name for the split's decision
             # (``assembly.ester_prefix_probe``): the ester is named by its class where the split can
-            # ('4-(acetyloxy)phenyl propanoate', method (2) of,:31831), and this name stays when it cannot
+            # ('4-(acetyloxy)phenyl propanoate', method (2) of), and this name stays when it cannot
             from ..ester_prefix_probe import probe_watched, record_principal_ester_prefix
             if probe_watched():
                 record_principal_ester_prefix()
@@ -200,7 +200,7 @@ def name_ring_ester(
             # Substitutive ring parent by construction -- the assembler numbers the
             # ring and cites every ester as an acyloxy prefix on it.
             parent_scope = 'ring'
-            #... which is the name of a lower class for an ester molecule General methodology, "All
+            # ... which is the name of a lower class for an ester molecule (General methodology, "All
             # preferred IUPAC names for esters are named by functional class nomenclature"): in the probe of the
             # decomposition engine at a wider tier it is no name (``assembly.ester_prefix_probe``), as the Tier-A ring
             # cascade's is.

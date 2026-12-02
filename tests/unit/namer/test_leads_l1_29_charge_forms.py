@@ -9,17 +9,17 @@ and of N,N,N',N'-tetrapropylguanidinium and abstained for the other.
 
 ``namer._charge_forms`` enumerates the charge-only resonance forms of an input (a +1 moved between
 nitrogen atoms, no hydrogen moved, one standard InChIKey) and ``Orthonym._name_with_form_choice`` names
-each as an outermost ``name`` call: the highest label, then the lower locants by (b) indicated
+each as an outermost ``name()`` call: the highest label, then the lower locants by indicated
 hydrogen, (c) the ionic suffix, (e) the hydro prefixes, (f) the set of the prefix locants, (g) the
 prefix cited first, then the first form by canonical SMILES. The form the caller drew is one of them, so
 the result is never lower than the drawing's.
 
- 'NUMBERING' (the Blue Book): 'low locants are assigned to them in the following decreasing
-order of seniority' (:3221); (c) 'principal characteristic groups and free valences (suffixes)' (:3256);
+'NUMBERING' (the Blue Book): 'low locants are assigned to them in the following decreasing
+order of seniority'; (c) 'principal characteristic groups and free valences (suffixes)';
 (f) 'detachable alphabetized prefixes, all considered together in a series of increasing numerical order'
-(:3301); (g) 'lowest locants for the substituent cited first as a prefix in the name' (:3307).
-'General rule for systematically naming cationic centers in parent hydrides' (:41366), example
-'1H-imidazol-3-ium (PIN)' (:41396). Every name is read back by OPSIN's own StdInChIKey against RDKit's key
+; (g) 'lowest locants for the substituent cited first as a prefix in the name'.
+'General rule for systematically naming cationic centers in parent hydrides', example
+'1H-imidazol-3-ium (PIN)'. Every name is read back by OPSIN's own StdInChIKey against RDKit's key
 of the input.
 """
 import random
@@ -112,9 +112,9 @@ BENZIMIDAZOLIUMS = [
 @pytest.mark.parametrize("a, b, pin", BENZIMIDAZOLIUMS)
 def test_the_prefix_locant_set_is_compared_before_the_first_cited_prefix(a, b, pin, tier):
     # 'NUMBERING' (the Blue Book), (f) 'detachable alphabetized prefixes, all considered
-    # together in a series of increasing numerical order' (:3301), then (g) 'lowest locants for the
-    # substituent cited first as a prefix in the name' (:3307): the locant set 4,6 is lower than 5,7
-    # (as in the example of (f),:3305 '5-bromo-8-hydroxy-4-methylazulene-2-carboxylic acid (PIN)
+    # together in a series of increasing numerical order', then (g) 'lowest locants for the
+    # substituent cited first as a prefix in the name': the locant set 4,6 is lower than 5,7
+    # (as in the example of (f), '5-bromo-8-hydroxy-4-methylazulene-2-carboxylic acid (PIN)
     # (the locant set '4,5,8' is lower than '4,7,8')'). Mutation: compare the locants in the order
     # they are cited only, and both drawings give '5-bromo-7-chloro-' / '5-chloro-7-methyl-'.
     assert rdkit_key(a) == rdkit_key(b)
@@ -128,7 +128,7 @@ def test_the_prefix_locant_set_is_compared_before_the_first_cited_prefix(a, b, p
 def test_the_ionic_liquid_cation_is_named_by_the_default_tier_for_both_drawings():
     # it used to decline at the default tier and be named '1-butyl-3-methyl-1,3-diazol-3-ium' by the
     # wider ones: 'diazole' is the Hantzsch-Widman name of a ring whose retained name is imidazole
-    #, the Blue Book), and the cation is that ring's, '1H-imidazol-3-ium (PIN)' (:41396)
+    # (the Blue Book), and the cation is that ring's, '1H-imidazol-3-ium (PIN)'
     a, b = IONIC_LIQUID
     rows = [_engine("pin").name_tiered(s) for s in (a, b)]
     assert [r["name"] for r in rows] == ["1-butyl-3-methyl-1H-imidazol-3-ium"] * 2
@@ -212,22 +212,22 @@ def test_the_enumeration_is_bounded_and_no_hydrogen_moves():
     ("3-methyl-1H-pyrazol-2-ium", "5-methyl-1H-pyrazol-2-ium"),
     ("4-methyl-1H-imidazol-3-ium", "4-methyl-3H-imidazol-1-ium"),
     # (f) 'detachable alphabetized prefixes, all considered together in a series of increasing
-    # numerical order' (:3301) before (g) the first cited (:3307): the set 4,6 is lower than 5,7
+    # numerical order' before (g) the first cited: the set 4,6 is lower than 5,7
     # although the first cited prefix, bromo, has the higher locant in the first
     ("6-bromo-4-chloro-1H-1,3-benzimidazol-3-ium", "5-bromo-7-chloro-1H-1,3-benzimidazol-3-ium"),
     ("6-chloro-4-methyl-1H-1,3-benzimidazol-3-ium", "5-chloro-7-methyl-1H-1,3-benzimidazol-3-ium"),
     # (g) decides only when the sets are equal: the same set 4,5 with the first cited at 4
     ("4-bromo-5-chloro-1H-1,3-benzimidazol-3-ium", "5-bromo-4-chloro-1H-1,3-benzimidazol-3-ium"),
-    # (e)(i) 'low locants are given to hydro/dehydro prefixes' (:3289) before (f): the hydro locants
+    # (e)(i) 'low locants are given to hydro/dehydro prefixes' before (f): the hydro locants
     # 2,3 are lower than 4,5 although the methyl has the higher locant in the first (a comparison of
     # the roles, not a pair of names of one compound)
     ("5-methyl-2,3-dihydro-1H-imidazol-3-ium", "2-methyl-4,5-dihydro-1H-imidazol-3-ium"),
     # the leading configuration block is not part of the skeleton: (f) ranks the locants of the
-    # prefixes whatever the locants of the descriptors (:3301)
+    # prefixes whatever the locants of the descriptors
     ("(4S)-4-methyl-3,4,5,6-tetrahydropyrimidin-1-ium", "(6S)-6-methyl-3,4,5,6-tetrahydropyrimidin-1-ium"),
     ("(4R)-2,4-dimethyl-3,4,5,6-tetrahydropyrimidin-1-ium", "(6R)-2,6-dimethyl-3,4,5,6-tetrahydropyrimidin-1-ium"),
-    # (j) after (f) and (g) (:3346): of equal locants, R on the lower locant before S ('Z, R, M, and
-    # r... are preferred to E, S, P, and s'); the first point of difference decides
+    # (j) after (f) and (g): of equal locants, R on the lower locant before S ('Z, R, M, and
+    # r ... are preferred to E, S, P, and s'); the first point of difference decides
     ("(4R,6S)-2,4,6-trimethyl-3,4,5,6-tetrahydropyrimidin-1-ium", "(4S,6R)-2,4,6-trimethyl-3,4,5,6-tetrahydropyrimidin-1-ium"),
     ("rel-(1R,2S)-1,2-dimethyl-1H-imidazol-3-ium", "rel-(1S,2R)-1,2-dimethyl-1H-imidazol-3-ium"),
     ("(2Z,4E)-hexa-2,4-dien-1-aminium", "(2E,4Z)-hexa-2,4-dien-1-aminium"),

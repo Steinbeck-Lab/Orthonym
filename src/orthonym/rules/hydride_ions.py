@@ -1,18 +1,18 @@
-"""Ions and radicals of homogeneous parent hydrides radicals, anions, cations, radical ions).
+"""Ions and radicals of homogeneous parent hydrides (radicals, anions, cations, radical ions).
 
-A species whose every heavy atom is one element E (a parent-hydride element of on one unbranched acyclic
+A species whose every heavy atom is one element E (a parent-hydride element of) on one unbranched acyclic
 chain is named on the parent hydride of that chain ('sulfane', 'trisulfane', 'hydrazine', 'disilane') with the
 cumulative suffixes that say which hydrogen atoms or hydrons were added or removed at each atom:
 
-- 'ium' (+H+), 'ylium' (-H-), 'ide' (-H+), 'uide' (+H-):,,,;
+- 'ium' (+H+), 'ylium' (-H-), 'ide' (-H+), 'uide' (+H-):
 - 'yl' (-H•):.
 
- "Ionic centers in the same parent structure" cites them in the order 'ium', 'ylium', 'ide', 'uide', and
- "Radical ions derived from parent hydrides" puts the radical suffixes after the ionic ones
+"Ionic centers in the same parent structure" cites them in the order 'ium', 'ylium', 'ide', 'uide', and
+"Radical ions derived from parent hydrides" puts the radical suffixes after the ionic ones
 ('fluoraniumyl', 'boranuidyl', 'ethan-2-id-1-yl', 'methyliumyl'). Two 'ylium' suffixes are 'bis(ylium)'
-: 'diylium' could describe a cation radical). A mononuclear hydride with a nonstandard bonding number
-carries its lambda descriptor ('λ4-sulfanyl',. Group-14 mononuclear hydrides drop 'ane' before 'yl'
-, 'germyl'); other parents keep it, 'sulfanyl', 'boranyl').
+('diylium' could describe a cation radical). A mononuclear hydride with a nonstandard bonding number
+carries its lambda descriptor ('λ4-sulfanyl'). Group-14 mononuclear hydrides drop 'ane' before 'yl'
+('germyl'); other parents keep it ('sulfanyl', 'boranyl').
 
 Every name is carbon-free, so a preselected name at most: the caller's read-back decides whether it ships.
 Radical centres are read from the electron count (odd: one radical, even: lone pairs), as the book names H2N+
@@ -26,7 +26,7 @@ from typing import Dict, List, Optional, Tuple
 
 from rdkit import Chem
 
-#: parent hydride names, Table 2.1); 'hydrazine' for H2N-NH2
+#: parent hydride names (Table 2.1); 'hydrazine' for H2N-NH2
 _PARENT = {'B': 'borane', 'Al': 'alumane', 'Ga': 'gallane', 'In': 'indigane', 'Tl': 'thallane',
            'Si': 'silane', 'Ge': 'germane', 'Sn': 'stannane', 'Pb': 'plumbane',
            'N': 'azane', 'P': 'phosphane', 'As': 'arsane', 'Sb': 'stibane', 'Bi': 'bismuthane',
@@ -43,7 +43,7 @@ _GROUP14 = frozenset(('Si', 'Ge', 'Sn', 'Pb'))
 #: the metals among the parent-hydride elements: named here only where data/metal_scope.py admits them to
 #: PARENT_HYDRIDE_IONS
 _METALS = frozenset(('Al', 'Ga', 'In', 'Tl', 'Sn', 'Pb', 'Bi', 'Po'))
-#: suffixes in citation order, then: ionic first, the radical last
+#: suffixes in citation order (then): ionic first, the radical last
 _ORDER = ('ium', 'ylium', 'ide', 'uide', 'yl')
 _CATION, _ANION = ('ium', 'ylium'), ('ide', 'uide')
 
@@ -87,7 +87,7 @@ def _chain(mol) -> Optional[List[int]]:
 
 
 def _parent_name(element: str, n: int, double: bool) -> Optional[str]:
-    """The chain's parent hydride: 'sulfane', 'trisulfane', 'hydrazine', 'diazene',."""
+    """The chain's parent hydride: 'sulfane', 'trisulfane', 'hydrazine', 'diazene'."""
     if double:
         return 'diazene' if (element, n) == ('N', 2) else None
     if n == 1:
@@ -100,10 +100,10 @@ def _parent_name(element: str, n: int, double: bool) -> Optional[str]:
 
 
 def _numbering_key(ops_by_position: List[Dict[str, int]]) -> Tuple:
-    """: lower locants to all suffix centres, then to radical, anionic and cationic centres: radicals >
-    anions > cations); among anions then to 'uide' "'Ide' and 'uide' centers in the same parent hydride":
+    """lower locants to all suffix centres, then to radical, anionic and cationic centres (radicals >
+    anions > cations); among anions then to 'uide' ("'Ide' and 'uide' centers in the same parent hydride":
     "first to the anionic centers regardless of the kind and then to '-uide' anionic centers"), among cations then to
-    'ylium': "then to the 'ylium' centers")."""
+    'ylium' ("then to the 'ylium' centers")."""
     def locs(kinds):
         return sorted(p + 1 for p, ops in enumerate(ops_by_position) for k in kinds for _ in range(ops[k]))
     return (locs(_ORDER), locs(('yl',)), locs(_ANION), locs(('uide',)), locs(_CATION), locs(('ylium',)))
@@ -183,7 +183,7 @@ def name_hydride_ion(mol) -> Optional[str]:
     if len(order) == 1 or (len(order) == 2 and sum(counts.values()) == 1):
         if (len(order) == 1 and element in _GROUP14 and first in ('ylium', 'yl') and counts[first] == 1
                 and counts['ium'] == 0):
-            name = parent[:-3]                          #: 'silane' -> 'sil' + 'yl'/'ylium'
+            name = parent[:-3]                          # 'silane' -> 'sil' + 'yl'/'ylium'
         else:
             name = parent
         for kind in _ORDER:

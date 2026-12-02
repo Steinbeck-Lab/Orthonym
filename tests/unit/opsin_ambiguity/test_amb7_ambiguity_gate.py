@@ -1,7 +1,7 @@
 """The final validity check withdraws a name that OPSIN reads as ambiguous, after one retry
 with every locant cited.
 
- Citation of locants (the Blue Book): "In preferred IUPAC names, if any locants
+Citation of locants (the Blue Book): "In preferred IUPAC names, if any locants
 are essential for defining the structure of the parent structure or of a unit of structure as
 defined by its appropriate enclosing marks, then all locants must be cited for the parent
 structure or that structural unit." OPSIN raises ``APPEARS_AMBIGUOUS`` when it had to choose
@@ -38,7 +38,7 @@ def _gate(name: str) -> str:
 
 
 def test_ambiguity_messages_read_the_warning():
-    #: 'aziridinyl' names no position of the ring
+    # 'aziridinyl' names no position of the ring
     assert opsin_ambiguity.ambiguity_messages(AZIRIDINE_AMBIGUOUS)
     assert opsin_ambiguity.ambiguity_messages(AZIRIDINE_BOOK) == ()
 
@@ -53,7 +53,7 @@ def test_ambiguity_messages_are_empty_when_in_process_opsin_cannot_answer(monkey
 
 
 def test_gate_suppresses_an_ambiguous_name():
-    #: the ring prefix lacks the locant of its free valence
+    # the ring prefix lacks the locant of its free valence
     out = _gate(AZIRIDINE_AMBIGUOUS)
     assert is_failure_name(out), out
     row = pv.get_provenance()
@@ -62,14 +62,14 @@ def test_gate_suppresses_an_ambiguous_name():
 
 
 def test_gate_suppresses_an_unbracketed_compound_prefix():
-    #: '1-iodoethynyl' can be read as 1-iodo plus 'ethynyl' with no locant
+    # '1-iodoethynyl' can be read as 1-iodo plus 'ethynyl' with no locant
     name = "1-iodoethynyl-4-methylbenzene"
     assert is_failure_name(namer._final_opsin_validity_gate(name, "Cc1ccc(C#CI)cc1"))
 
 
 @pytest.mark.parametrize("name,smiles", [(AZIRIDINE_BOOK, AZIRIDINE), ("ethanol", "CCO")])
 def test_gate_ships_a_name_that_opsin_reads_once(name, smiles):
-    #: a name that cites its locants is read once by OPSIN
+    # a name that cites its locants is read once by OPSIN
     assert namer._final_opsin_validity_gate(name, smiles) == name
     row = pv.get_provenance()
     assert pv.resolve_gate_outcome(row["gate_outcome"], row["gate_outcome_name"], name) == \
@@ -84,7 +84,7 @@ def test_gate_ships_a_name_that_opsin_reads_once(name, smiles):
     "CC1=CC=C(C=C1)[13CH](C)OC(=[18O])C2=C(C(=C(C(=C2F)F)F)F)F",            # the label on one oxygen
 ])
 def test_default_tier_never_ships_ambiguous(smiles):
-    #: the default tier ships a preferred name or declines
+    # the default tier ships a preferred name or declines
     row = name_row(smiles, tier="pin")
     if row["tier"] not in (None, "abstain"):
         assert not ambiguity_messages(row["name"]), row
@@ -103,7 +103,7 @@ def test_gate_retries_with_forced_locants(monkeypatch):
 
 
 def test_the_retry_runs_once_with_locants_forced(monkeypatch):
-    #: one retry with every locant cited, then the name is withdrawn
+    # one retry with every locant cited, then the name is withdrawn
     from orthonym.assembly import locant_omission as lo
     calls = []
     eng = _general_engine()
@@ -122,7 +122,7 @@ def test_the_retry_runs_once_with_locants_forced(monkeypatch):
 
 
 def test_the_retry_does_not_run_for_another_rejection(monkeypatch):
-    #: only a name OPSIN reads as ambiguous is named again with every locant cited
+    # only a name OPSIN reads as ambiguous is named again with every locant cited
     from orthonym.assembly import locant_omission as lo
     calls = []
     eng = _general_engine()
@@ -139,13 +139,13 @@ def test_the_retry_does_not_run_for_another_rejection(monkeypatch):
     "CC(C(=O)NC1(CCCC1)CC2=CC=CC=C2)N3C=NC=N3",
 ])
 def test_best_effort_ships_no_ambiguous_name(smiles):
-    #: a name that ships is read once by OPSIN; a molecule with no such name is not named
+    # a name that ships is read once by OPSIN; a molecule with no such name is not named
     row = name_row(smiles)
     assert row["tier"] == "abstain" or not ambiguity_messages(row["name"]), row
 
 
 def test_exit_withdraws_an_ambiguous_name_that_never_met_the_gate():
-    #: a name from a producer after the gate still ends at the final check, which reads
+    # a name from a producer after the gate still ends at the final check, which reads
     # OPSIN's warnings too; the round trip of this name is exact
     eng = _general_engine()
     assert eng._exit_round_trip_check(AZIRIDINE_BOOK, AZIRIDINE) == AZIRIDINE_BOOK
@@ -153,7 +153,7 @@ def test_exit_withdraws_an_ambiguous_name_that_never_met_the_gate():
 
 
 def test_a_clean_molecule_is_named_as_before():
-    #: the check changes no name that OPSIN reads once
+    # the check changes no name that OPSIN reads once
     assert_clean(AZIRIDINE, must_contain="aziridin-1-yl")
 
 
@@ -184,13 +184,13 @@ def test_default_tier_declines_the_name_that_opsin_reads_as_ambiguous():
 
 
 def test_a_name_kept_as_the_last_resort_is_checked_like_any_name():
-    #: the name kept for the molecule is not withdrawn again by the exit of the call
+    # the name kept for the molecule is not withdrawn again by the exit of the call
     eng = _general_engine()
     assert eng.name(LABELLED_ESTER, on_failure="label") == eng.name_with_confidence(LABELLED_ESTER)["name"]
 
 
 def test_a_withdrawn_name_is_restored_only_for_a_molecule_without_a_name():
-    #: a name OPSIN reads once stands over the withdrawn one
+    # a name OPSIN reads once stands over the withdrawn one
     from orthonym.assembly import memo
     token = memo.push_scope()
     try:
@@ -203,7 +203,7 @@ def test_a_withdrawn_name_is_restored_only_for_a_molecule_without_a_name():
 
 
 def test_a_withdrawn_name_is_restored_only_when_it_is_verified(monkeypatch):
-    #: the last resort is a name that round-trips; a gate outcome that verified nothing
+    # the last resort is a name that round-trips; a gate outcome that verified nothing
     # needs the full round trip
     from orthonym.assembly import memo
     token = memo.push_scope()
@@ -228,8 +228,8 @@ def test_a_withdrawn_name_is_restored_only_when_it_is_verified(monkeypatch):
 def test_the_default_tier_keeps_a_preferred_name_that_opsin_reads_as_ambiguous(smiles, name):
     # 'propylium (PIN)' is printed under Specific method (the Blue Book):
     # "Cations formed formally by the removal of a hydride ion, H-, from a terminal atom of a
-    # saturated unbranched acyclic hydrocarbon... are named by replacing the 'ane' ending in
-    # the name of the parent hydride by the suffix 'ylium'" (example:41557). OPSIN reads the
+    # saturated unbranched acyclic hydrocarbon ... are named by replacing the 'ane' ending in
+    # the name of the parent hydride by the suffix 'ylium'" (example). OPSIN reads the
     # name as ambiguous and gives the right structure; the method names the terminal atom by
     # definition, so the name has one position and is not withdrawn.
     assert ambiguity_messages(name)
@@ -279,7 +279,7 @@ def test_a_label_on_one_oxygen_of_an_ester_is_not_licensed():
 def test_the_pseudoester_of_a_peroxy_chain_is_licensed(smiles, name):
     # Pseudoesters (the Blue Book): "When 'E' is an element belonging to Group
     # 16, the pseudoester is named as a pseudoketone", example '[1-(methylperoxy)sulfanyl]butan-1-one
-    # (PIN)' (:32078). OPSIN reads the name as ambiguous and gives the structure of the input; the
+    # (PIN)'. OPSIN reads the name as ambiguous and gives the structure of the input; the
     # book prints it, so it is not withdrawn.
     assert ambiguity_messages(name)
     assert opsin_ambiguity.licensed_ambiguity(name, smiles) == "P-65.6.3.4.2"
@@ -289,8 +289,8 @@ def test_the_pseudoester_of_a_peroxy_chain_is_licensed(smiles, name):
 @pytest.mark.parametrize("name,smiles", [
     # (the Blue Book): the diacyl analogue is spelled with the locant in front
     ("[1-(acetylperoxy)sulfanyl]ethan-1-one", "CC(=O)OOSC(C)=O"),
-    # (:39473): a chalcogen chain that does not start with a peroxy group, example
-    # '1-{[(methylsulfanyl)oxy]selanyl}propan-1-one (PIN)' (:39497)
+    #: a chalcogen chain that does not start with a peroxy group, example
+    # '1-{[(methylsulfanyl)oxy]selanyl}propan-1-one (PIN)'
     ("{1-[(methylsulfanyl)oxy]selanyl}propan-1-one", "CCC(=O)[Se]OSC"),
     # the name of the class, for another structure of the class
     ("[1-(methylperoxy)sulfanyl]butan-1-one", "CCCC(=O)SOOCC"),
@@ -332,7 +332,7 @@ def test_the_class_of_the_pseudoester_of_a_peroxy_chain(smiles, is_class):
 def test_the_acyl_group_of_a_ring_is_not_the_acyl_chain_of_a_pseudoketone(smiles):
     # Acyl groups derived from systematically named carboxylic acids
     # (the Blue Book): the acyl group of a ring is named from the ring and the suffix
-    # 'carbonyl', example 'cyclohexanecarbonyl (preferred prefix)' (:30628); no chain of the
+    # 'carbonyl', example 'cyclohexanecarbonyl (preferred prefix)'; no chain of the
     # acyl group runs through a ring, so the chain pseudoketone producers decline
     from rdkit import Chem
 

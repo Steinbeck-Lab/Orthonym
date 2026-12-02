@@ -30,7 +30,7 @@ def test_abstention_is_t5():
     nm = Orthonym(_disable_opsin_validity_gate=True)
     row = nm.name_tiered("O=C1CCC2CCCCC2C1")  # was a suppression-class abstention
     # N5b: an ortho-fused carbocycle is named by fusion nomenclature, not von
-    # Baeyer "Five-membered ring requirement", the Blue Book-
+    # Baeyer ("Five-membered ring requirement", the Blue Book-
     # 23710), so this molecule no longer abstains. Gate disabled -> labelled
     # pin_unverified; the name must still read back to the input's full InChIKey.
     from tests.support.rt_assert import assert_full_rt
@@ -53,9 +53,9 @@ def test_engine_emission_is_t3_or_t4():
 def test_t5_row_carries_formula_and_reason():
     nm = Orthonym(_disable_opsin_validity_gate=True)
     # The former witness 'CC1C2C=CC1c1ccccc12' is named now (9-methyl-1,4-dihydro-1,4-
-    # methanonaphthalene, pin_unverified, by the bridged fused builder:, the Blue Book:
+    # methanonaphthalene, pin_unverified, by the bridged fused builder: the Blue Book:
     # 23710), so the abstention row is an organomercury compound: an element outside the
-    # nomenclature this engine covers (organometallics,, which abstains with the engine OFF.
+    # nomenclature this engine covers (organometallics), which abstains with the engine OFF.
     row = nm.name_tiered("C1CCC(=O)C(C1)[Hg]Cl")
     assert row["tier"] == "abstain"
     assert row["formula"] == "C6H9ClHgO"

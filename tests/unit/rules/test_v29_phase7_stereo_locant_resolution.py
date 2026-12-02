@@ -5,7 +5,7 @@ emissions carried a stereodescriptor whose locant does not exist in the name it 
 which OPSIN rejects with `Could not find atom/bond that: <stereoChemistry …> appeared to be
 referring to`. That is a statement about OUR name, not about OPSIN's coverage.
 
-Governing rule — ** "NAMING OF STEREOISOMERS"** (`the Blue Book Blue Book`):
+Governing rule — "NAMING OF STEREOISOMERS"** (`the Blue Book`):
 
     "In preferred IUPAC names, stereodescriptors are placed immediately at the front of the
      part of the name to which they relate. They are placed at the front of the complete
@@ -13,14 +13,14 @@ Governing rule — ** "NAMING OF STEREOISOMERS"** (`the Blue Book Blue Book`):
      hyphen. When they relate to substituent groups, they are cited at the front of the
      corresponding prefix. They are preceded by a numerical or letter locant to describe the
      position of the stereogenic unit when such locants are present; general rules of
-     numbering are applied (see."
+     numbering are applied."
 
 with the section's own boundary PINs `[(1R)-1-chloropropyl]benzene` (descriptor inside the
 enclosing marks, substituent numbering, NOT duplicated at the front) and
 `(5Z)-4-[(1E)-prop-1-en-1-yl]hepta-1,5-diene` (parent block in the PARENT's numbering,
 substituent block in the substituent's — two independent scopes).
 
-Read with ** "Citation of locants"** (`:2869`), whose own worked example makes the
+Read with "Citation of locants"** (`:2869`), whose own worked example makes the
 scoping explicit: "locants are not used for the structural units defined by the parentheses
 even though locants are used for these substituents of the parent structure ethanone."
 
@@ -67,7 +67,7 @@ def _dt_obj_row(namer_obj, smiles):
 # The two defect molecules (FINDINGS.md "The two C1 generator defects")
 # --------------------------------------------------------------------------
 
-# 2a: parent is `methanol` — ONE carbon. (a) ("The locant '1' is omitted:
+# 2a: parent is `methanol` — ONE carbon. ("The locant '1' is omitted:
 # (a) in substituted mononuclear parent hydrides", the Blue Book) means the parent scope has no
 # cited locant at all, so a parent-level `(1R,2R)-` cannot resolve. The two stereocentres
 # both live in the cyclopropyl SUBSTITUENT and are already cited inside its brackets.
@@ -83,7 +83,7 @@ EXPECTED_2B = "(2E)-3-(cyclopenta-2,4-dien-1-yl)-2-methylprop-2-enoic acid"
 
 
 def test_2a_parent_block_not_duplicated_from_substituent_numbering(namer):
-    """: the cyclopropyl centres belong to the SUBSTITUENT scope only."""
+    """the cyclopropyl centres belong to the SUBSTITUENT scope only."""
     assert _dt_obj_name(namer, SMILES_2A) == EXPECTED_2A
 
 
@@ -190,11 +190,11 @@ def test_same_rule_repairs_these(namer, smiles, expected):
 # The third repaired row of the A/B: HEAD emitted NO descriptor at all; the chain map
 # supplies '(3S)'. It is a hidden amide (acyl on a ring N), so its PIN is the
 # pseudoketone: 'Hidden' amides (the Blue Book) "now preferably named
-# as a pseudoketone" (:33127), cf. '1-(piperidin-1-yl)propan-1-one (PIN)
-# 1-propanoylpiperidine' (:29374). The old literal
+# as a pseudoketone", cf. '1-(piperidin-1-yl)propan-1-one (PIN)
+# 1-propanoylpiperidine'. The old literal
 # 'N-[(3S)-...propanoyl]pyrrolidine' was never the PIN and never shipped (its
 # content holds '(' and '[', so it needs braces); what shipped was the doubled
-# 'N-({(3S)-...propanoyl})pyrrolidine':7444: one level per fragment;
+# 'N-({(3S)-...propanoyl})pyrrolidine' (one level per fragment;
 # TRIAGE g7 C10). OPSIN 2.9.0 full-InChIKey: both names below EXACT.
 HIDDEN_AMIDE = "CN1C=C(C2=CC=CC=C21)[C@@H](CC(=O)N3CCCC3)C4=CC(=CC=C4)C(F)(F)F"
 HIDDEN_AMIDE_PIN = ("(3S)-3-(1-methyl-1H-indol-3-yl)-1-(pyrrolidin-1-yl)-3-"
@@ -228,7 +228,7 @@ def test_fails_closed_rather_than_citing_an_unresolvable_locant(namer):
 
     Every stereogenic bond here lies inside a cyclodecene SUBSTITUENT. HEAD cited `(1E)`
     at parent scope, which OPSIN parsed as a DIFFERENT stereoisomer. There is no parent
-    locant these bonds can legitimately take puts them on the prefix), so the
+    locant these bonds can legitimately take (puts them on the prefix), so the
     parent block is dropped: the constitution stays right and the stereo is simply not
     asserted. Per the contributor guide #9 this is pinned so the fallback cannot silently drift into
     a fabricated descriptor.
@@ -294,7 +294,7 @@ EXPECTED_CE1 = "(2E)-3-[(1R,2R)-2-methylcyclopropyl]prop-2-enamide"
 SMILES_CE2 = "C[C@@H]1C[C@H]1/C=C/C(=O)NC"
 # The parent block stands at the front of the complete name, the N-substituent in the
 # prefix series: (the Blue Book) "Stereodescriptors placed at the front of
-# the complete name or name fragment to which they apply"; (:3477).
+# the complete name or name fragment to which they apply";.
 EXPECTED_CE2 = "(2E)-N-methyl-3-[(1R,2R)-2-methylcyclopropyl]prop-2-enamide"
 
 COUNTEREXAMPLES = [(SMILES_CE1, EXPECTED_CE1), (SMILES_CE2, EXPECTED_CE2)]
@@ -451,19 +451,19 @@ def test_corrected_names_round_trip_through_opsin(opsin_jar, smiles, name):
 # Measured over 661 live calls / 176 molecules / 21 distinct call sites
 # (pubchem_2000 + chebi_5000 stereo rows, census in
 # internal notes):
-# * 429 calls pass an explicit `atom_to_locant` -> immune, 0 differ.
-# * 66 calls / 16 molecules resolve DIFFERENTLY under the two candidate scopes.
-# * 14 of those 16 abstain; 2 emit, and in both the LEGACY answer is correct.
-# 0 leak a wrong emission, so the 0-wrong invariant held -- it was a coverage
-# loss, not a wrong name.
+#   * 429 calls pass an explicit `atom_to_locant` -> immune, 0 differ.
+#   * 66 calls / 16 molecules resolve DIFFERENTLY under the two candidate scopes.
+#   * 14 of those 16 abstain; 2 emit, and in both the LEGACY answer is correct.
+#     0 leak a wrong emission, so the 0-wrong invariant held -- it was a coverage
+#     loss, not a wrong name.
 #
 # Two inference attempts were measured and REFUTED, and these tests pin both so
 # neither can be reinstated:
-# * `features.principal_chain` truthy => chain parent -- false, it is a stale
-# 1-2 atom fragment on the two ring-parent rows below.
-# * `features.chain_is_parent` (parent selection's own verdict, namer.py:1447)
-# => chain parent -- false, it is True on 48/48 differing pubchem calls
-# INCLUDING both ring-parent rows.
+#   * `features.principal_chain` truthy => chain parent -- false, it is a stale
+#     1-2 atom fragment on the two ring-parent rows below.
+#   * `features.chain_is_parent` (parent selection's own verdict, namer.py:1447)
+#     => chain parent -- false, it is True on 48/48 differing pubchem calls
+#     INCLUDING both ring-parent rows.
 # So the scope is DECLARED by the producer that chose the parent.
 # ==========================================================================
 
@@ -496,13 +496,13 @@ def test_residual_parent_block_is_not_the_substituent_block(namer):
 PENTAACETATE = "CC(=O)O[C@@H]1[C@H](C([C@H]([C@@H](C1OC(=O)C)OC(=O)C)OC(=O)C)F)OC(=O)C"
 # The pentaacetate's PIN is the polyol-ester functional-class name:
 # (the Blue Book) "All preferred IUPAC names for esters are named by
-# functional class nomenclature"; (:31819) 'propane-1,2,3-triyl
-# triacetate (PIN)' (:31827), '...-2-fluorooxane-3,4,5-triyl triacetate' (:53293).
+# functional class nomenclature"; 'propane-1,2,3-triyl
+# triacetate (PIN)', '...-2-fluorooxane-3,4,5-triyl triacetate'.
 # Both ring directions round-trip (OPSIN 2.9.0 full InChIKey, the molecule is
-# mirror-symmetric through C3/C6); (j) (:3346) gives R the lower locant.
+# mirror-symmetric through C3/C6); gives R the lower locant.
 # The engine emits the acyloxy-prefix name '(1R,2S,4R,5S)-1,2,4,5,6-pentakis
 # (acetyloxy)-3-fluorocyclohexane' at pin_verified (RT exact, but not the PIN, and
-# its numbering misses (g):3307, which gives the first-cited acetyloxy
+# its numbering misses which gives the first-cited acetyloxy
 # 1,2,3,4,5). The old snapshot '(1S,2R,4S,5R)-3-fluoro-1,2,4,5,6-pentakis(acetyloxy)
 # cyclohexane' was the same non-PIN with the fluoro cited out of order
 # and the S-first numbering. What this row guards --
@@ -541,7 +541,7 @@ def test_pentaacetate_ring_parent_keeps_its_descriptors(namer):
     back to the input. The alcohol fragment of the split of the ester is now named from its structure where its own name
     cites the hydroxy group as a prefix (``decomposition.fragment_assembly._alcohol_group_candidates``), and the
     molecule is named by the class of its principal group, '(1R,2S,4R,5S)-2,3,4,5-tetrakis(acetyloxy)-6-fluorocyclohexyl
-    acetate', the Blue Book: esters are named by functional class nomenclature), which OPSIN
+    acetate' (the Blue Book: esters are named by functional class nomenclature), which OPSIN
     reads back to the full InChIKey (checked outside the engine below)."""
     from tests.support.rt_assert import assert_full_rt
     name = _dt_obj_name(namer, PENTAACETATE)
@@ -599,7 +599,7 @@ def test_ring_parent_rows_defeat_both_refuted_inferences(namer):
             "premise gone: principal_chain is falsy, so it could not mislead")
         assert getattr(features, "chain_is_parent", False), (
             "premise gone: chain_is_parent is False, so it could not mislead")
-        #... and yet the chain it points at is a 1-2 atom fragment, not the parent.
+        # ... and yet the chain it points at is a 1-2 atom fragment, not the parent.
         assert len(features.principal_chain) <= 2, features.principal_chain
         checked += 1
     assert checked == len(RING_PARENT_ROWS)
@@ -609,7 +609,7 @@ def test_undeclared_scope_fails_closed_when_the_two_scopes_disagree(namer):
     """`parent_scope=None` and the ring/chain resolutions differ -> no block.
 
     Better a missing stereo block than a locant that may not resolve
-    , the Blue Book "Citation of locants",:2869) -- the same posture
+    (the Blue Book "Citation of locants") -- the same posture
     `_ring_handler_parent_atom_indices` already documents.
     """
     from orthonym.assembly.composer import _inject_stereo_if_missing

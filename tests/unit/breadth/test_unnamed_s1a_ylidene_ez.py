@@ -5,12 +5,12 @@ radical identity + protonation site, a fresh OPSIN call).
 
 Governing rule, 'Specification by stereodescriptors E and Z' of
 'Specification of exo-cyclic double bonds' (the Blue Book): "The stereodescriptors 'E' and
-'Z' are used to specify the configuration of an exo-cyclic double bond." (:48273); method (a) "the
+'Z' are used to specify the configuration of an exo-cyclic double bond."; method (a) "the
 double bond is considered as an integral part of the parent structure; the stereodescriptor is
 placed at the front of the substitutive name, preceded by the locant indicating its point of
-attachment to the parent structure" (:48276), method (b) "the stereodescriptor is cited at the
-front of the name of the substituent group" (:48277); "Method (a) generates preferred IUPAC
-names." (:48279).
+attachment to the parent structure", method (b) "the stereodescriptor is cited at the
+front of the name of the substituent group"; "Method (a) generates preferred IUPAC
+names.".
 
 PIN track: none (best-effort only). Whether these rows have a Blue Book PIN is not decided by the
 read-back, and the lane does not widen the default tier: no row may claim a PIN here.
@@ -74,12 +74,12 @@ def test_default_tier_never_claims_a_pin_without_a_citation(cid, smiles):
 # only where nothing named the row before, and only for a bond the InChIKey checks).
 # ---------------------------------------------------------------------------------------------
 
-# 'General criteria (other than phanes)' (the Blue Book-19413): the senior ring or
+# 'General criteria (other than phanes)' (the Blue Book): the senior ring or
 # ring system "(a) is a heterocycle; (b) has at least one nitrogen atom". These names (verified by a
 # fresh read-back) keep the senior parent; the floor's name of the same molecule has a benzene
 # (CID 21937604) or a pyran (the XCHEBI rows) parent. The XCHEBI rows hold an amide, class 11 of
 # 'SENIORITY ORDER FOR CLASSES' (the Blue Book), senior to the ketones (class 16) and the
-# nitrogen heterocycles (class 21), so their parent is the acetamide,:18875: "the maximum
+# nitrogen heterocycles (class 21), so their parent is the acetamide (: "the maximum
 # number of substituents corresponding to the principal characteristic group (suffix)"), with the
 # pyrrolidine ring as its substituent; the earlier '2-(2-amino-2-oxoethyl)-...-3,5-dioxopyrrolidine'
 # cited the amide as a prefix (lane TI2: the 3,5-dioxopyrrolidin-2-yl prefix is now the strict one).
@@ -89,7 +89,7 @@ SENIOR_PARENT_ROWS = [
      "-3,5-dimethyl-2,3-dihydro-1,3-thiazole"),
     ("XCHEBIb3", "CC(C)C1O/C(=C2\\C(=O)NC(CC(N)=O)C2=O)C=CC1C",
      # the C=C joins C-4 of the pyrrolidinyl prefix to the pyranylidene group: its descriptor stands at the front of
-     # that prefix with the attachment locant, the Blue Book; (1)(a):48276); was
+     # that prefix with the attachment locant (the Blue Book; (a)); was
      # '(2Z)-2-{4-[...]...}acetamide', where C-2 of acetamide has no double bond
      "2-{(4Z)-4-[5-methyl-6-(propan-2-yl)-5,6-dihydro-2H-pyran-2-ylidene]-3,5-dioxopyrrolidin-2-yl}"
      "acetamide"),
@@ -177,5 +177,5 @@ def test_only_bonds_the_inchikey_encodes_count_as_key_visible():
     mol, bond, _, _ = _indolinone_thiazolidinone()
     assert [b.GetIdx() for b in key_visible_ring_ylidene_bonds(mol)] == [bond.GetIdx()]
     blind = Chem.MolFromSmiles(KEY_BLIND_ROW[1])
-    assert len(ring_ylidene_bonds(blind)) == 1  # a ring=ring bond with a defined E/Z...
-    assert key_visible_ring_ylidene_bonds(blind) == []  #... that the key does not encode
+    assert len(ring_ylidene_bonds(blind)) == 1  # a ring=ring bond with a defined E/Z ...
+    assert key_visible_ring_ylidene_bonds(blind) == []  # ... that the key does not encode

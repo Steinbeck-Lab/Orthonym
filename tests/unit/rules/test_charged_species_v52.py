@@ -1,5 +1,5 @@
 """v52 a phase — charged species (cations / anions / zwitterions) name on the
-proper parent-hydride + onium/ide/uide suffix /, not the T4
+proper parent-hydride + onium/ide/uide suffix (/), not the T4
 `-a`/`-onia`-replacement spelling.
 
 SMILES + expected PINs are pulled VERBATIM from the Blue-Book conformance oracle
@@ -68,7 +68,7 @@ CONTROLS = [
     ("[NH-]CC[NH-]", "ethane-1,2-bis(aminide)"),
     ("C[P-]C", "dimethylphosphanide"),
     # Task 6: the >=2-centre poly-ylium / poly-aminium bis-forms the single-atom
-    # bis(ylium) generalization must NOT regress /, the Blue Book).
+    # bis(ylium) generalization must NOT regress (/ the Blue Book).
     ("[CH2+][CH2+]", "ethane-1,2-bis(ylium)"),
     ("[CH2+]C[CH2+]", "propane-1,3-bis(ylium)"),
     ("[NH3+]CC[NH3+]", "ethane-1,2-bis(aminium)"),
@@ -92,7 +92,7 @@ def test_charged_controls(namer, smiles, expected):
 # `ionized` hit an UnboundLocalError — caught upstream as an abstain, so 0-wrong
 # held, but a caught crash is a latent robustness defect. These stay ABSTAINING
 # (blocked residuals: the silicon-chain ylium and the N-onium-ylidene producers, see
-# -ions.md; a mononuclear silylium such as triphenylsilylium is built,,
+# -ions.md; a mononuclear silylium such as triphenylsilylium is built,
 # the Blue Book, tests/unit/rules/test_l2_group14_centres.py);
 # the assertion is only that route_charged TERMINATES without an exception and never
 # ships a name (name_tiered would MASK a regression by catching the exception, so

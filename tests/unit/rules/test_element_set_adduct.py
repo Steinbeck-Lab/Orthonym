@@ -2,11 +2,11 @@
 names joined by em dashes, with the proportions: 'iron—nickel (1/1)' (``rules.adducts._element_set_name``).
 
 The Blue Book does not name inorganic adducts: "In this subsection, only adducts formed from organic compounds are
-considered. Inorganic adducts are discussed in ref. 12,.5." "Organic adducts", the Blue Book). The
-components are cited by "the names of individual compounds" "Mixed organic – inorganic adducts",:4667), so
+considered. Inorganic adducts are discussed in ref. 12,.5." ("Organic adducts", the Blue Book). The
+components are cited by "the names of individual compounds" ("Mixed organic – inorganic adducts"), so
 a neutral atom takes its element name ('chlorine'), not the radical name of its parent hydride ('chloranyl', which
-OPSIN 2.9.0 does not read). A compound without carbon has a preselected name at most "PRESELECTED NAMES",
-:2062): the name is made at the best-effort tier only and never carries the PIN label.
+OPSIN 2.9.0 does not read). A compound without carbon has a preselected name at most ("PRESELECTED NAMES",
+): the name is made at the best-effort tier only and never carries the PIN label.
 """
 import pytest
 
@@ -18,7 +18,7 @@ pytestmark = pytest.mark.opsin_gate
 ROWS = [
     ("[Fe].[Ni]", "iron—nickel (1/1)"),                                 # metals only (the decline at adducts.py:976)
     ("[B].[Ni].[Ni]", "boron—nickel (1/2)"),                            # boron: element name, not 'boranylidyne'
-    ("[Cs].[Ga].[Cl]", "caesium—chlorine—gallium (1/1/1)"),             # a non-metal atom (the decline at:1010)
+    ("[Cs].[Ga].[Cl]", "caesium—chlorine—gallium (1/1/1)"),             # a non-metal atom (the decline at)
     ("[La].[Eu]", "europium—lanthanum (1/1)"),                          # alphanumerical order of the names
     ("[57Fe].[Ni]", "(57Fe)iron—nickel (1/1)"),                         # nuclide symbol before the name
     ("[Si].[Ti].[Zr]", "silicon—titanium—zirconium (1/1/1)"),

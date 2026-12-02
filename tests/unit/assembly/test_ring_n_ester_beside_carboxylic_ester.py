@@ -1,11 +1,11 @@
 """The ester of a ring-nitrogen carboxylic acid beside a carboxylic ester, and beside a lactone (2026-11-09).
 
-: of the esters of a polyester the senior one is the parent, by the seniority of rings and chains
- to; 'phenyl 3-(benzoyloxy)benzoate (PIN)', the Blue Book); a ring-nitrogen acid is a carboxylic
+of the esters of a polyester the senior one is the parent, by the seniority of rings and chains
+(to 'phenyl 3-(benzoyloxy)benzoate (PIN)', the Blue Book); a ring-nitrogen acid is a carboxylic
 acid ranked by its ring (``decomposition.ester_in_alcohol``). The ester route named the acetate and labelled
 '1-(tert-butoxycarbonyl)piperidin-4-yl acetate' a PIN. Two acids on one ring system are one diacid, whose mixed
-diester is named on that diacid ('ethyl methyl benzene-1,3-dicarboxylate (PIN)',:5068).
-A lactone is a heterocyclic pseudoketone, not an ester "Lactones",:32084).
+diester is named on that diacid ('ethyl methyl benzene-1,3-dicarboxylate (PIN)').
+A lactone is a heterocyclic pseudoketone, not an ester ("Lactones").
 """
 import pytest
 

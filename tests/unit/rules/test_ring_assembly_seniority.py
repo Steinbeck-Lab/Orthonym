@@ -1,12 +1,12 @@
 """A ring assembly is one ring system in the seniority of the parent ring.
 
- (``the Blue Book Blue Book``): "Seniority criteria for ring assemblies are based on the
+(the Blue Book): "Seniority criteria for ring assemblies are based on the
 appropriate criteria for rings and ring systems given in ", so '[1,1'-biphenyl]' (2 rings, 12 skeletal atoms)
-is compared with a fused ring system by " The senior ring or ring system has the greater number of skeletal
-atoms" (:19469): it is senior to naphthalene (10) and to indane (9), junior to fluorene (3 rings,,:19461)
+is compared with a fused ring system by "The senior ring or ring system has the greater number of skeletal
+atoms": it is senior to naphthalene (10) and to indane (9), junior to fluorene (3 rings)
 and to a heterocycle. With equal criteria the fused ring system is senior to the ring assembly, the
-printed pair 'benzo[8]annulene (PIN) > 1,1'-biphenyl (PIN) [fused ring system (c) > ring assembly (g)]' (:19563,
- "Polycyclic systems",:19536). The parent of '2-([1,1'-biphenyl]-4-yl)naphthalene' is therefore the biphenyl
+printed pair 'benzo[8]annulene (PIN) > 1,1'-biphenyl (PIN) [fused ring system (c) > ring assembly (g)]' (
+"Polycyclic systems"). The parent of '2-([1,1'-biphenyl]-4-yl)naphthalene' is therefore the biphenyl
 and its name is a valid systematic name and not the PIN; the PIN '4-(naphthalen-2-yl)-1,1'-biphenyl' is not built.
 """
 import pytest

@@ -1,6 +1,6 @@
 """A radical centre on a ring atom is named as the ring's free-valence group, every other group a prefix.
 
- "Radicals... substituent group" (the Blue Book) and (the Blue Book), class 1
+"Radicals ... substituent group" (the Blue Book) and (the Blue Book), class 1
 "Radicals": the free valence is the most senior class, so an amino, amide or hydroxy group on the same molecule is a prefix
 ('2,5-dioxopyrrolidin-1-yl', the Blue Book). The charged route cannot take a ring that carries a principal group (its
 neutral parent becomes the '-ol' or '-amine'), so a ring nitrogen, ring boron (one electron) and a ring carbene carbon (two

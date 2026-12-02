@@ -7,7 +7,7 @@ Phase-2 plan (§B1, Guard G2) located the producer frame at
 saturated-position set ``sat`` by walking the ring atoms; it used to skip any
 atom whose RDKit hybridization was not ``SP3``:
 
-    if at.GetHybridization != SP3: # SP2/SP -> remaining unsaturation
+    if at.GetHybridization() != SP3:   # SP2/SP -> remaining unsaturation
         continue
 
 RDKit marks a *conjugated pyridine-type ring* ``-NH-`` as **SP2**, because its
@@ -35,16 +35,16 @@ corpus and a 57-molecule fused/spiro naming sample).
 
 Governing rules (heading + sentence, per the project's citation convention):
 
-* ** "Numbering" note (a)** (``the Blue Book Blue Book``): *"the
+* "Numbering" note (a)** (the Blue Book): *"the
   maximum number of noncumulative double bonds are inserted, and finally
   indicated hydrogen is cited, consistent with the structure of the ring system,
   for all positions that are saturated, i.e., where there are two ring bonds and
   sufficient exo bonds to satisfy the bonding number of the atom"*. The
   conjugated NH is such a saturated position.
-* **** hydro-prefix numbering by lowest locants after indicated hydrogen
-  (``the Blue Book Blue Book``).
-* ** "Monospiro ring systems with different ring components"**
-  (``the Blue Book Blue Book``): the spiro assembly of the two components.
+* hydro-prefix numbering by lowest locants after indicated hydrogen
+  (the Blue Book).
+* "Monospiro ring systems with different ring components"**
+  (the Blue Book): the spiro assembly of the two components.
 
 0-wrong (Guard G4/G5): these rows abstain today, so every emission is net-new; a
 wrong hydro set cannot ship because the SAME shipped gate re-evaluates the
@@ -111,7 +111,7 @@ def _declined_strict_name(smiles):
     used to return). These rows cite their principal characteristic
     group (carboxamide, nitrile, carboxylic acid, imine, ring C=O) as a prefix on
     the spiro parent; that is not the PIN (the principal characteristic
-    group is a suffix,; 'spiro[4.5]decane-1,7-dione (PIN)', the Blue Book),
+    group is a suffix, 'spiro[4.5]decane-1,7-dione (PIN)', the Blue Book),
     so the default (PIN) tier declines it with NO_VERIFIED_PIN and the best-effort
     tier names it, read back exactly (``tests/support/default_tier.py``)."""
     from tests.support.default_tier import declined_pin_row
@@ -138,15 +138,15 @@ def _name_in_fresh_subprocess(smiles):
         capture_output=True, text=True, timeout=180,
     )
     assert proc.returncode == 0, proc.stderr[-2000:]
-    # The child prints repr of a str or None; parse it safely (no eval).
+    # The child prints repr() of a str or None; parse it safely (no eval).
     return ast.literal_eval(proc.stdout.strip())
 
 
 # ---------------------------------------------------------------------------
 # (a) Reclaim: pyrazolo[1,5-a]pyrimidine-spiro rows now full-round-trip. Real
-# census rows (same_atoms_diff_skeleton). The pyrazolo N4 was the dropped
-# saturated nitrogen; every one of these used to emit `6,7-dihydro-5H-` and
-# abstain, and now emits `4,5,6,7-tetrahydro-` and round-trips.
+#     census rows (same_atoms_diff_skeleton). The pyrazolo N4 was the dropped
+#     saturated nitrogen; every one of these used to emit `6,7-dihydro-5H-` and
+#     abstain, and now emits `4,5,6,7-tetrahydro-` and round-trips.
 # ---------------------------------------------------------------------------
 PYRAZOLO_RECLAIM_ROWS = [
     ("163302682", "C1CC12CNC3=CC=NN3C2"),
@@ -177,10 +177,10 @@ def test_pyrazolo_spiro_reclaims_and_full_roundtrips(cid, smiles):
 # be a different, imine-bearing molecule). The pyrazolo[1,5-a]pyrimidine component
 # is cited as its mancude parent, after 'cyclopropane' (alphanumerical order), with
 # its indicated hydrogen and hydro prefixes in front: (the Blue Book)
-# "Indicated hydrogen (see is cited in front of the name if needed in the
+# "Indicated hydrogen is cited in front of the name if needed in the
 # complete structure"; '4'a,5',6',7',8',8'a-hexahydro-1'H-spiro[imidazolidine-4,2'-
-# quinoxaline] (PIN)' (:17050). The indicated hydrogen takes 7' because neither 4'
-# nor 5' can carry it in this structure (b),:3246). Was
+# quinoxaline] (PIN)'. The indicated hydrogen takes 7' because neither 4'
+# nor 5' can carry it in this structure. Was
 # "spiro[4,5,6,7-tetrahydropyrazolo[1,5-a]pyrimidine-6,1'-cyclopropane]".
 GROUNDED_SMILES = "C1CC12CNC3=CC=NN3C2"
 GROUNDED_NAME = "4',5'-dihydro-7'H-spiro[cyclopropane-1,6'-pyrazolo[1,5-a]pyrimidine]"
@@ -194,8 +194,8 @@ def test_grounded_hydro_set_byte_identity():
 
 # ---------------------------------------------------------------------------
 # (b) The fix is structure-derived, not a pyrazolo literal: one reclaiming row
-# from each of THREE other hetero-fused ring systems, each deriving its own
-# hydro set from its own bonds. All round-trip to the input structure.
+#     from each of THREE other hetero-fused ring systems, each deriving its own
+#     hydro set from its own bonds. All round-trip to the input structure.
 # ---------------------------------------------------------------------------
 OTHER_SYSTEM_RECLAIM_ROWS = [
     # (cid, smiles, ring-system tag)
@@ -212,7 +212,7 @@ OTHER_SYSTEM_RECLAIM_ROWS = [
 )
 def test_other_hetero_fused_systems_reclaim(cid, smiles, tag):
     # quick-wins F-Q2c part 1: '[1,2]oxazolo' / '[1,3]oxazolo' are the PIN component
-    # spellings, the Blue Book), so the unbracketed 'isoxazolo' and
+    # spellings (the Blue Book), so the unbracketed 'isoxazolo' and
     # 'oxazolo' names are labelled below the PIN and the PIN tier declines them; the
     # reclaim (breadth) is the best-effort name. All three rows also cite their
     # principal characteristic group as a prefix on the spiro parent
@@ -225,7 +225,7 @@ def test_other_hetero_fused_systems_reclaim(cid, smiles, tag):
     for got in (name, best_effort):
         assert not is_failure_name(got), f"{tag} CID {cid} still abstains: {got!r}"
         # The saturation is now cited on the mancude component as hydro prefixes plus
-        # indicated hydrogen in front of the spiro name, the Blue Book).
+        # indicated hydrogen in front of the spiro name (the Blue Book).
         assert "hydro" in got and "H-spiro[" in got, (
             f"{tag} CID {cid} did not derive its saturation from the structure: {got!r}"
         )
@@ -237,14 +237,14 @@ def test_other_hetero_fused_systems_reclaim(cid, smiles, tag):
 
 # ---------------------------------------------------------------------------
 # (c) 0-wrong: a row that still carries an independent second defect must ABSTAIN
-# (failure sentinel / None) — never ship a wrong skeleton.
-# * 156092259: pyrazolo[1,5-a]pyrimidine-spiro whose gates-off substituent
-# forms (2-amino + a fused-pyridine amide chain) don't round-trip.
-# * 11172275: benzo[b]pyrazine-spiro — the B1 fix corrects its fused
-# component but the spiro-atom locant is then mis-assigned by spiro.py
-# (out of scope); the gate correctly abstains rather than ship it wrong.
-# * 142507996: pyrido[3,2-b]pyridine-spiro — same residual spiro-numbering
-# defect; abstains.
+#     (failure sentinel / None) — never ship a wrong skeleton.
+#       * 156092259: pyrazolo[1,5-a]pyrimidine-spiro whose gates-off substituent
+#         forms (2-amino + a fused-pyridine amide chain) don't round-trip.
+#       * 11172275: benzo[b]pyrazine-spiro — the B1 fix corrects its fused
+#         component but the spiro-atom locant is then mis-assigned by spiro.py
+#         (out of scope); the gate correctly abstains rather than ship it wrong.
+#       * 142507996: pyrido[3,2-b]pyridine-spiro — same residual spiro-numbering
+#         defect; abstains.
 # ---------------------------------------------------------------------------
 ZERO_WRONG_ROWS = [
     ("156092259", "CCOC1=C(C=NC=C1)NC(=O)C2=C3NCC(C4(N3N=C2N)CCCCCCC4)F"),
@@ -267,8 +267,8 @@ def test_zero_wrong_row_abstains_or_is_correct(cid, smiles):
 
 # ---------------------------------------------------------------------------
 # (d) Determinism: the corrected hydro set / numbering is atom-order-invariant.
-# Name in a fresh subprocess three times and require an identical name each
-# time (one pyrazolo + two other ring systems).
+#     Name in a fresh subprocess three times and require an identical name each
+#     time (one pyrazolo + two other ring systems).
 # ---------------------------------------------------------------------------
 DETERMINISM_ROWS = [
     "C1CC12CNC3=CC=NN3C2",                                   # 163302682 pyrazolo (bare)

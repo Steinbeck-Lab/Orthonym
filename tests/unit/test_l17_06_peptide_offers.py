@@ -9,14 +9,14 @@ below pins that, so a route that begins to block a PIN shows.
 L5 of the same file: the two 14-residue witnesses of ``test_peptide_capped_termini.py`` ended at different names. The handler
 prefers the substitutive name of its sub-namer because it is the PIN (decision A); a systematic name that breaks a rule of the
 PIN spelling is offered after the peptide name. The Leu witness got an amido name whose parent is the leucinamide chain, one
-amide group, while the asparagine residue is a chain with two "SENIORITY ORDER FOR PARENT STRUCTURES",,
+amide group, while the asparagine residue is a chain with two ("SENIORITY ORDER FOR PARENT STRUCTURES",
 the Blue Book: "The senior parent structure has the maximum number of substituents corresponding to the principal
-characteristic group (suffix)..."); the Phe witness got none. Both keep the peptide name now.
+characteristic group (suffix) ..."); the Phe witness got none. Both keep the peptide name now.
 
 Why the Phe witness got none: ``rules.diamide_chain_prefixes.chain_carbon_prefixes`` declined a structure with a stereo layer,
 and ``amides.name_chain_diamide`` then left a chiral butanediamide with a substituted amide nitrogen to the general path,
 which names its far carbonyl as a CH2 ('(3S)-3-acetamido-4-(methylamino)butanamide', a different molecule that the round trip
-withdraws). The diamide namer cites the descriptors of its chain now, the Blue Book: at the front of the complete
+withdraws). The diamide namer cites the descriptors of its chain now (the Blue Book: at the front of the complete
 name) when an amide nitrogen is substituted.
 """
 import pytest
@@ -49,8 +49,8 @@ _DIAMIDES = [
 @pytest.mark.parametrize("tier", _TIERS)
 @pytest.mark.parametrize("smiles,name", _DIAMIDES)
 def test_a_chiral_diamide_with_substituted_nitrogens_is_named_on_its_chain(smiles, name, tier):
-    """ (the Blue Book) cites the N-substituents with the locant N on the diamide parent
-    ('N1-methyl...butanediamide'); (:44639) puts the descriptors of the parent at the front of the name."""
+    """(the Blue Book) cites the N-substituents with the locant N on the diamide parent
+    ('N1-methyl...butanediamide'); puts the descriptors of the parent at the front of the name."""
     row = tier_row(smiles, tier)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row
     assert_full_rt(row["name"], smiles)
@@ -76,7 +76,7 @@ _SYMMETRIC = [
     ("CNC(=O)[C@H](O)[C@@H](O)C(=O)NC", "(2R,3R)-2,3-dihydroxy-N1,N4-dimethylbutanediamide"),
     ("CNC(=O)[C@@H](O)[C@H](O)C(=O)NC", "(2S,3S)-2,3-dihydroxy-N1,N4-dimethylbutanediamide"),
     ("CNC(=O)[C@H](C)[C@@H](C)C(=O)NC", "(2R,3R)-N1,N4,2,3-tetramethylbutanediamide"),
-    # meso: '(2R,3S)' or '(2S,3R)' by the numbering, and the R takes the lower locant (j)), whatever the
+    # meso: '(2R,3S)' or '(2S,3R)' by the numbering, and the R takes the lower locant, whatever the
     # direction of the SMILES
     ("CNC(=O)[C@H](O)[C@H](O)C(=O)NC", "(2R,3S)-2,3-dihydroxy-N1,N4-dimethylbutanediamide"),
     ("CNC(=O)[C@@H](O)[C@@H](O)C(=O)NC", "(2R,3S)-2,3-dihydroxy-N1,N4-dimethylbutanediamide"),
@@ -87,8 +87,8 @@ _SYMMETRIC = [
 @pytest.mark.parametrize("tier", _TIERS)
 @pytest.mark.parametrize("smiles,name", _SYMMETRIC)
 def test_a_symmetric_chiral_diamide_is_named_with_the_descriptors_by_criterion_j(smiles, name, tier):
-    """ NUMBERING (the Blue Book), criterion (g) (:3307) "lowest locants for the substituent cited first as a
-    prefix in the name" and (j) (:3346) "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r
+    """NUMBERING (the Blue Book), criterion (g) "lowest locants for the substituent cited first as a
+    prefix in the name" and (j) "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r
     (pseudoasymmetry) that are preferred to E, S, P, and s". 2,3-Dihydroxy-N1,N4-dimethylbutanediamide ties on (f) and (g) in
     both directions; the C2 symmetric diastereomer reads the same either way, and the meso one is numbered so that the R takes
     the lower locant. The PIN tier ships both, full-key read back."""
@@ -110,7 +110,7 @@ _ILE_TO_LEU_NH2 = (
 )
 # what the sub-namer of the handler builds for the Leu witness: a name that reads back to the input. Since the 'a' writer
 # names Asn side chains and side-chain stereocentres (lane oa-side, 2026-11-22) the N-terminal 13 residues are one 'a'
-# acylamino prefix on the prefix chain); the parent is still one amide of a structure with two
+# acylamino prefix (on the prefix chain); the parent is still one amide of a structure with two
 _LEU_AMIDO_NAME = (
     "(2S)-2-{(2S,5S,8S,11S,14S,17S,20S,23S,26S,29S,32S,35S,38S,39S)-38-amino-5,8,29-tris(4-aminobutyl)-35-(2-amino-2-"
     "oxoethyl)-14-benzyl-23-[(2S)-butan-2-yl]-11,17,20,26,39-pentamethyl-2,32-bis(2-methylpropyl)-4,7,10,13,16,19,22,"
@@ -119,7 +119,7 @@ _LEU_AMIDO_NAME = (
 
 
 def test_the_two_witnesses_keep_the_peptide_name():
-    """The handler prefers a substitutive name when it is the PIN; the Leu witness's amido name breaks, so the peptide
+    """The handler prefers a substitutive name when it is the PIN; the Leu witness's amido name breaks so the peptide
     name stands for both witnesses (the Phe one never had a substitutive name)."""
     for smiles, end in ((_ILE_TO_PHE_NH2, "phenylalaninamide"), (_ILE_TO_LEU_NH2, "leucinamide")):
         row = strict_path_row(smiles)
@@ -165,8 +165,8 @@ _HYBRIDS = [
 def test_a_retained_residue_prefix_is_no_indicated_hydrogen_failure_of_the_substitutive_name(smiles, name):
     """The check read 'histidyl' and 'tryptophyl' as an imidazole and an indole named without their indicated hydrogen
     , so the substitutive name was offered after the peptide name. The residue names carry the hydrogen of their
-    ring, Table 10.4;: the name's only failure is the mark every name of the chapter has, and
-    it ships at the best-effort tier as before, like the phenylalanine one (no PIN is identified for it,."""
+    ring (Table 10.4): the name's only failure is the mark every name of the chapter has, and
+    it ships at the best-effort tier as before, like the phenylalanine one (no PIN is identified for it)."""
     assert not _breaks_pin_spelling(name, Chem.MolFromSmiles(smiles))
     row = tier_row(smiles, "best-effort")
     assert (row["name"], row["tier"], row["is_pin"]) == (name, "systematic_verified", False), row

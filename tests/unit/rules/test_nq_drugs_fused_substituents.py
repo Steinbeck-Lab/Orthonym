@@ -5,13 +5,13 @@ only to the chain shape it describes.
 - (the Blue Book): the free valence of a substituent group is locant 1 of the chain;
   '3-hydroxypropyl' says HO-CH2-CH2-CH2-, nothing else. A branched '2-hydroxypropan-2-yl' or a
   '1-hydroxyethyl' read as '3-hydroxypropyl' / '2-hydroxyethyl' is another molecule.
-- 'acetyl' is CH3-CO-,:17959 "for example 'acetyl', CH3-CO-"); -CH2-CHO is
+- 'acetyl' is CH3-CO- ("for example 'acetyl', CH3-CO-"); -CH2-CHO is
   '2-oxoethyl'.
 - A ring-system substituent bonded through a ring nitrogen takes the ring-yl name with its
   free valence ('piperazin-1-yl', '1H-imidazol-1-yl'); walked as a chain, a pyrrolidine was two
   butyl groups ('butan-1-yl(butan-4-ylamino)'). It has the PIN spelling at every public tier
   ('4-carbamoylpiperidin-1-yl', not '4-(amino-oxomethyl)piperidin-1-yl'), and a molecule that
-  joins two identical ring systems by a bond (a ring assembly,,:15542, the parent of
+  joins two identical ring systems by a bond (a ring assembly, the parent of
   its PIN) gets no ring-yl from this route.
 """
 import pytest
@@ -100,7 +100,7 @@ def test_the_terminal_group_chain_shape(smiles):
      "1-cyclopropyl-6-fluoro-4-oxo-7-(piperazin-1-yl)-1,4-dihydroquinoline-3-carboxylic acid"),
     ("OC(=O)c1cnc2ccc(N3CCCC3)cc2c1", "6-(pyrrolidin-1-yl)quinoline-3-carboxylic acid"),
     ("c1cnc2ccc(N3CCCC3)cc2c1", "6-(pyrrolidin-1-yl)quinoline"),
-    # a stereocentre of the ring-yl is cited inside its prefix,:44643)
+    # a stereocentre of the ring-yl is cited inside its prefix
     ("C[C@@H]1CCCN1c1ccc2ncccc2c1", "6-[(2R)-2-methylpyrrolidin-1-yl]quinoline"),
 ])
 def test_ring_nitrogen_substituents_of_a_fused_parent_reach_the_pin(smiles, pin):
@@ -143,7 +143,7 @@ def _ring_n_start(smiles):
 
 
 def test_a_ring_assembly_gets_no_ring_nitrogen_substituent(monkeypatch):
-    # two indoles joined by a bond are the ring assembly 1H,1'H-1,5'-biindole,:15542);
+    # two indoles joined by a bond are the ring assembly 1H,1'H-1,5'-biindole;
     # the best-effort delegate names the N-linked indole, so the screen is what keeps a
     # substitutive name with an indole parent out
     from orthonym.metrics.provenance import best_effort_ctx

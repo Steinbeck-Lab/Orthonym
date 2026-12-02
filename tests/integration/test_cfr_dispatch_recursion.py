@@ -3,14 +3,14 @@
 Per internal notes LOCKED test pyramid floor: ≥ 5 recursive-re-dispatch tests
 covering the five sites named in the audit:
 
--: ion-neutralize-recurse (namer.py:905)
--: poly-anion-neutralize-recurse (namer.py:939)
--: dot-disconnected per-component-recurse (namer.py:988)
+- ion-neutralize-recurse (namer.py:905)
+- poly-anion-neutralize-recurse (namer.py:939)
+- dot-disconnected per-component-recurse (namer.py:988)
 - option (b): ``_skip_decomposition`` flag-threading (namer.py:1851)
 - option (c): zwitterion-character inline mutation (namer.py:1000-1034)
 
-Per RESEARCH invariant: every recursive ``Orthonym.name`` call
-hits a FRESH router instance. Tests assert NAME OUTPUT equality (the byte-
+Per RESEARCH invariant: every recursive ``Orthonym().name()`` call
+hits a FRESH router instance.  Tests assert NAME OUTPUT equality (the byte-
 identical contract) — NOT per-call dispatch_stats accumulation across the
 recursive boundary.
 
@@ -38,27 +38,27 @@ def test_single_anion_neutralize_recursion():
 
     For acetate anion ``CC(=O)[O-]``: outer dispatch hits ANION_RETAINED
     (priority 400 fires first because acetate IS in the retained anion
-    catalog). If the retained lookup misses (e.g., heptanoate), the cascade
+    catalog).  If the retained lookup misses (e.g., heptanoate), the cascade
     falls through to ANION_SMALL whose handler shim recursively instantiates
-    ``Orthonym(style)`` and calls ``name`` on the neutralized SMILES.
+    ``Orthonym(style)`` and calls ``name()`` on the neutralized SMILES.
 
     Per fresh-instance invariant: the recursive call uses a separate
     router; per-call ``dispatch_stats`` counters are NOT cumulative across
-    the recursive boundary. Byte-identical contract is on NAME OUTPUT only.
+    the recursive boundary.  Byte-identical contract is on NAME OUTPUT only.
     """
     # Acetate — retained-anion path (priority 400).
     acetate_name = name_compound("CC(=O)[O-]", style="pin")
     assert acetate_name == "acetate"
 
     # Heptanoate — ANION_SMALL path (priority 600) via the neutralize-recurse
-    # fallback. Heptanoate is NOT in the retained-anion catalog so
+    # fallback.  Heptanoate is NOT in the retained-anion catalog so
     # ANION_RETAINED's predicate returns False; the cascade continues to
-    # ANION_SMALL which fires the recursive name call.
+    # ANION_SMALL which fires the recursive name() call.
     heptanoate = name_compound("C(=O)([O-])CCCCCC", style="pin")
     assert heptanoate == "heptanoate"
 
     # Verify outer dispatch routed through ANION_SMALL (the recursive inner
-    # name hits its own router, but the outer namer's counter records the
+    # name() hits its own router, but the outer namer's counter records the
     # outer routing decision).
     outer_namer = Orthonym(style="pin")
     outer_namer.name("C(=O)([O-])CCCCCC")
@@ -105,7 +105,7 @@ def test_dot_disconnected_recursion():
     """Audit + RESEARCH: dot-disconnected at namer.py:988.
 
     For a dot-disconnected neutral SMILES with ≥ 2 multi-atom fragments,
-    outer dispatch hits MULTI_COMPONENT_NEUTRAL. The handler iterates
+    outer dispatch hits MULTI_COMPONENT_NEUTRAL.  The handler iterates
     fragments, instantiates a fresh ``Orthonym(style)`` per fragment,
     and joins names with a space.
 
@@ -131,8 +131,8 @@ def test_dot_disconnected_recursion():
 
 
 # Five canary fixtures with HA > 15 whose cascade exercised
-# DECOMPOSITION_PRE_GENERAL. Mined from
-# tests/canary/canary_pre_cfr_158.csv on Plan-02-merged HEAD. Each row
+# DECOMPOSITION_PRE_GENERAL.  Mined from
+# tests/canary/canary_pre_cfr_158.csv on Plan-02-merged HEAD.  Each row
 # pairs (smiles, expected_pipeline_only_output) — the same baseline both the
 # cascade and the post-CFR substrate produce.
 _DECOMP_FIXTURES = [
@@ -163,7 +163,7 @@ _DECOMP_FIXTURES = [
 ]
 
 
-# rt75_5 — long-chain alkyne diol acetate. The PIN-path producer cites the 4-OH
+# rt75_5 — long-chain alkyne diol acetate.  The PIN-path producer cites the 4-OH
 # twice ('4-hydroxy' prefix and '-1,4-diol' suffix, a different molecule when the
 # OPSIN validity gate is off), so this fixture is split out of the loop below and
 # pinned as a strict xfail until the producer is fixed (the pinned value is the
@@ -211,7 +211,7 @@ def test_zwitterion_character_inline_mutation_recursion():
     ``CFR.dispatch``.
 
     Per internal notes hard invariant: the mutation is NOT a CFR entry; the
-    predicate factories remain pure. The "before mutation / after mutation"
+    predicate factories remain pure.  The "before mutation / after mutation"
     invariant proof is the ABSENCE of a ZWITTERION_NEUTRALIZE row in
     ``DISPATCH_TABLE``. This test asserts that absence (the (c) lock).
 
@@ -219,7 +219,7 @@ def test_zwitterion_character_inline_mutation_recursion():
     ``Chem.GetFormalCharge(mol) == 0``, AND
     ``_has_true_zwitterion_character(mol)`` (per namer.py:945-948 guard).
     Plan-02's Rule-1 gate-scope fix in this same code path is documented in
-    158-02-SUMMARY.md. For determinism, run a representative SMILES twice
+    158-02-SUMMARY.md.  For determinism, run a representative SMILES twice
     and assert byte-identical names.
     """
     # (c) lock: ZWITTERION_NEUTRALIZE must NOT be a CFR enum member.

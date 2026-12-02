@@ -30,7 +30,7 @@ class TestAlkeneNaming:
 
     @pytest.mark.unit
     def test_propene_no_locant(self):
-        """Unsubstituted propene omits the bond locant (d) PIN);
+        """Unsubstituted propene omits the bond locant (PIN);
         a substituent restores it (3-chloroprop-1-ene)."""
         result = name_compound("C=CC")
         assert result == "propene"
@@ -44,7 +44,7 @@ class TestAlkyneNaming:
     @pytest.mark.unit
     @pytest.mark.parametrize("smiles,expected", [
         ("C#C", "acetylene"),
-        ("C#CC", "propyne"),   # (d): unsubstituted trinuclear omits '1'
+        ("C#CC", "propyne"),   # unsubstituted trinuclear omits '1'
         ("CC#CC", "but-2-yne"),
         ("C#CCC", "but-1-yne"),
         ("C#CCCC", "pent-1-yne"),

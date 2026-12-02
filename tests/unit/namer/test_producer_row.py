@@ -69,7 +69,7 @@ def test_trail_is_closed_after_an_invalid_input():
 
 
 def test_each_call_opens_its_own_record(monkeypatch):
-    # a name that records a string for this call must not leak it into the next call's row
+    # a name() that records a string for this call must not leak it into the next call's row
     seen = []
 
     def fake_name(self, smiles, **k):
@@ -117,7 +117,7 @@ def test_an_abstain_row_has_a_null_producer_even_when_the_name_was_noted(monkeyp
 
 
 def test_the_stashed_default_tier_row_gets_the_key(monkeypatch):
-    # name derives the default tier's row and stashes it; name_tiered returns a copy of it
+    # name() derives the default tier's row and stashes it; name_tiered returns a copy of it
     stash_row = {"name": "ethanol", "tier": "pin_verified"}
 
     def fake_name(self, smiles, **k):

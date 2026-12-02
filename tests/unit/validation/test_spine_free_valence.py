@@ -10,7 +10,7 @@ bug that motivated the fix, and any later enforce mode would have shipped it.
 
 P7 closes that. For a PREFIX binding it reads the actual linkage bond out of
 the graph and compares its order with the morphology the token's own text
-asserts: ``-yl`` one, ``-ylidene`` two, ``-ylidyne`` three).
+asserts (``-yl`` one``-ylidene`` two``-ylidyne`` three).
 
 The discipline is ``token_arity``'s: a CONFIDENT verdict must be correct, so
 anything the morphology oracle cannot decide -- a token that spells no
@@ -102,7 +102,7 @@ class TestConfidentVerdictsAreCorrect:
         assert bs.FREE_VALENCE_UNVERIFIED not in proof.codes()
 
     def test_ylidyne_morphology_is_read(self):
-        """CH3-C(triple)-: atoms 0,1 are the ``ethylidyne`` fragment and the
+        """CH3-C(triple)- : atoms 0,1 are the ``ethylidyne`` fragment and the
         bond 1-2 out of it is a TRIPLE bond, which is the three free valences
         the token asserts."""
         mol = Chem.MolFromSmiles("CC#CC1CCCCC1")

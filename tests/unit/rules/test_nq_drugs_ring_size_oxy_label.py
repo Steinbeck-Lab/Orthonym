@@ -1,10 +1,10 @@
 """The label of a benzene name that carries a ring-size oxy group is decided by the whole name
 the benzene composer built, not by a 14-character fragment of it.
 
-Where a ring assembly, the Blue Book) may be the parent, the benzene parent
-built around '(oxan-2-yl)oxy' / '(oxolan-2-yl)oxy' is not the PIN: (:19461), "The
+Where a ring assembly (the Blue Book) may be the parent, the benzene parent
+built around '(oxan-2-yl)oxy' / '(oxolan-2-yl)oxy' is not the PIN:, "The
 senior ring or ring system has the greater number of rings"; the assembly acid is
-'...[1,1'-biphenyl]-2-carboxylic acid (PIN)' (:49805). The group's writer says so
+'...[1,1'-biphenyl]-2-carboxylic acid (PIN)'. The group's writer says so
 (``'parent_may_not_be_pin'``); ``name_substituted_benzene`` records the whole name. A
 fragment record lowered the label of every name that contains the fragment, the senior
 assembly name of the same molecule included (read back with OPSIN 2.9.0: the two assembly
@@ -75,8 +75,8 @@ def test_a_name_without_the_class_keeps_its_pin(smiles, name):
 
 # the esters, salts and anions of the class: the later composers rewrite '...benzoic acid' to
 # '...benzoate', so the text of the benzene composer's name does not survive to the label
-# step; the structural fact (a benzene parent where an assembly may be the parent,
-# the Blue Book; the assembly acid:49803) lowers them at every tier
+# step; the structural fact (a benzene parent where an assembly may be the parent
+# the Blue Book; the assembly acid) lowers them at every tier
 REWRITTEN_ROWS = [
     ("COC(=O)c1ccc(OC2CCCCO2)cc1-c1ccccc1", "methyl 4-[(oxan-2-yl)oxy]-2-phenylbenzoate"),
     ("[Na+].[O-]C(=O)c1ccc(OC2CCCCO2)cc1-c1ccccc1",

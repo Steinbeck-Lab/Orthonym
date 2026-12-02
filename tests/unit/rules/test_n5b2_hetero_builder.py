@@ -1,12 +1,12 @@
 """The zero-bridge fusion reading of a ring system WITH ring heteroatoms (lane N5b step 2).
 
- (the Blue Book, "Five-membered ring requirement"): "Fusion nomenclature gives
+(the Blue Book, "Five-membered ring requirement"): "Fusion nomenclature gives
 preferred IUPAC names only to compounds having at least two rings of at least five or more
 members. [...] When fusion names are not allowed, unsaturated von Baeyer ring system names are
 preferred IUPAC names", so a fused ring system with a ring heteroatom is never named by a von
 Baeyer descriptor either. ``selection.fused_split`` used to return None for any ring atom that is
 not carbon; it now declines only a ring heteroatom with a charge or a nonstandard bonding number
- :2744,:2756). Every name below is read back by a fresh OPSIN call to the
+. Every name below is read back by a fresh OPSIN call to the
 input's full InChIKey."""
 import pytest
 from rdkit import Chem
@@ -18,7 +18,7 @@ pytestmark = pytest.mark.opsin_gate
 
 # (smiles, name, rule)
 NAMED = [
-    # indicated hydrogen on a ring heteroatom, (:3557), (:24635)
+    # indicated hydrogen on a ring heteroatom
     ("C1Cc2ccccc2N1", "2,3-dihydro-1H-indole", "NH takes the hydro pair and the 1H"),
     ("CN1CCc2ccccc21", "1-methyl-2,3-dihydro-1H-indole", "N-substituent on the indicated-hydrogen atom"),
     ("C1CCC2NCCC2C1", "octahydro-1H-indole", "total hydrogenation, locants omitted"),
@@ -26,7 +26,7 @@ NAMED = [
     ("C1=Cc2ccccc2OC1", "2H-1-benzopyran", "2H, not 4H: lowest locant"),
     ("C1CCc2ccccc2O1", "3,4-dihydro-2H-1-benzopyran", "P-31.2 hydro prefixes, :24673"),
     ("C1CCc2c(C1)[nH]c1ccccc21", "2,3,4,9-tetrahydro-1H-carbazole", "retained carbazole parent"),
-    # added hydrogen and pseudoketones next to a ring heteroatom, (:24687), (:32084)
+    # added hydrogen and pseudoketones next to a ring heteroatom
     ("O=C1C=Cc2ccccc2O1", "2H-1-benzopyran-2-one", "lactone: method (1) gives the PIN"),
     ("O=C1CCc2ccccc2O1", "3,4-dihydro-2H-1-benzopyran-2-one", "lactone, hydro prefixes"),
     ("O=C1CCOc2ccccc12", "2,3-dihydro-4H-1-benzopyran-4-one", "ketone on the ring"),
@@ -44,9 +44,9 @@ NAMED = [
     ("O=C1OCc2ccccc12", "2-benzofuran-1(3H)-one", "five-membered lactone"),
     ("C1CCC2=C(C1)OC1=C2CCCC1", "1,2,3,4,6,7,8,9-octahydrodibenzo[b,d]furan", "retained dibenzofuran parent"),
     # LO4c (``poly_fusion``): three components, two identical benzo prefixes on an oxepine parent, were
-    # declined as "three components, no parent from the tables"; (:13467) "Two or more
+    # declined as "three components, no parent from the tables"; "Two or more
     # components that are identical and both fused to a parent component are indicated by the use of
-    # multiplying prefixes", 'dibenzo[c,e]oxepine (PIN)' (:13481)
+    # multiplying prefixes", 'dibenzo[c,e]oxepine (PIN)'
     ("O=C1OC2=C(C=CC=C2)C(=O)c2ccccc12", "dibenzo[b,e]oxepine-6,11-dione", "dibenzo on an oxepine parent"),
 ]
 
@@ -78,7 +78,7 @@ def test_the_builder_declines(smiles, why):
 
 def test_standard_bonding_is_the_only_new_guard():
     """fused_split took every non-carbon ring atom out; the bonding check puts back exactly the
-    nonstandard ones: 3 for N, P, As, B; 2 for O, S, Se, Te)."""
+    nonstandard ones (3 for N, P, As, B; 2 for O, S, Se, Te)."""
     ok = Chem.MolFromSmiles("c1ccc2sccc2c1")
     bad = Chem.MolFromSmiles("O=S1CCc2ccccc21")
     cation = Chem.MolFromSmiles("c1ccc2[nH+]cccc2c1")

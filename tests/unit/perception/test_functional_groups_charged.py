@@ -2,7 +2,7 @@
 
 The neutral FG layer previously contained ZERO ionic patterns, so a charged
 molecule reaching it (the mis-route exposure) silently lost its group.
-169.7 adds the charged FG SMARTS classes 4/6) and a single shared
+169.7 adds the charged FG SMARTS (classes 4/6) and a single shared
 ``detect_features`` accessor. Every charged pattern requires a formal charge,
 so NEUTRAL molecules never match (the false-positive guard).
 """
@@ -60,5 +60,5 @@ def test_charged_route_unchanged():
     o = Orthonym()
     assert o.name("CC(=O)[O-]") == "acetate"
     assert o.name("CCC(=O)[O-].[K+]") == "potassium propanoate"
-    # the aminiumyl PIN, the Blue Book; ruling R5, RULINGS-ANION.md)
+    # the aminiumyl PIN (the Blue Book; ruling R5, RULINGS-ANION.md)
     assert o.name("C[N+](C)(C)CC(=O)[O-]") == "(N,N-dimethylmethanaminiumyl)acetate"

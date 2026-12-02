@@ -148,9 +148,9 @@ class TestNameLactoneRing:
 
     def test_macrolide_ring_sizes(self):
         """Ring sizes 11+ use replacement nomenclature and cite the 'oxa'
-        locant '1' deny-default: the '-2-one' suffix cites locant 2,
+        locant '1' (deny-default: the '-2-one' suffix cites locant 2,
         so the skeletal-replacement heteroatom locant is cited too --
-        . OPSIN parses these to the same structure as the un-cited
+        ). OPSIN parses these to the same structure as the un-cited
         forms; this is a spelling-conformance fix."""
         assert name_lactone_ring(11) == "1-oxacycloundecan-2-one"
         assert name_lactone_ring(13) == "1-oxacyclotridecan-2-one"
@@ -283,7 +283,7 @@ class TestSubstitutedLactones:
         assert result == "3-methyloxan-2-one", f"Got '{result}'"
 
     def test_macrolide_11_membered(self):
-        """11-membered macrolide -> 1-oxacycloundecan-2-one /:
+        """11-membered macrolide -> 1-oxacycloundecan-2-one (/
         the '-2-one' suffix locant forces the 'oxa' replacement locant '1')."""
         mol = Chem.MolFromSmiles("O=C1CCCCCCCCCO1")
         result = name_monocyclic_lactone(mol)
@@ -343,7 +343,7 @@ class TestSubstitutedLactones:
 
 
 class TestLactoneSeniority:
-    """ (the Blue Book): a lactone is a pseudoketone and ranks LOWER in
+    """(the Blue Book): a lactone is a pseudoketone and ranks LOWER in
     the seniority of classes than an acid or an ester (Table 4.1, the Blue Book:
     Acids/esters > ketones/pseudoketones), but HIGHER than an alcohol, amine or
     imine. These are end-to-end (name_compound) assertions because the seniority

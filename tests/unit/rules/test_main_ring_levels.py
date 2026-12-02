@@ -3,8 +3,8 @@
 ``VonBaeyerAnalyzer._find_main_ring_impl`` used to list every simple path between the two
 bridgeheads of every pair and pair them up; the cost of a ring system of 12 or more rings is that
 listing (``rules/main_ring_paths.py``). It now lists, per bridgehead pair, only the paths that can
-take part in a main ring at least as large as the incumbent's "Selection of the main
-ring", ``the Blue Book Blue Book``: the main ring includes as many skeletal atoms as
+take part in a main ring at least as large as the incumbent's ("Selection of the main
+ring", the Blue Book: the main ring includes as many skeletal atoms as
 possible; the ring size is the first criterion of the score the search keeps). What the change must
 not do is move any result, so these tests pin:
 

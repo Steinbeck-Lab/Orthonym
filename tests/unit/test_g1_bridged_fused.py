@@ -12,13 +12,13 @@ The constructor:
   * cites bridge prefixes (methano/ethano/epoxy/...) and hydro prefixes TOGETHER
     in alphanumerical order ignoring multiplying prefixes
     ('epoxy' < 'ethano' < 'hydro' < 'methano'), each with its own locant set
-    (Blue Book; verified against the PIN examples
+    (Blue Book verified against the PIN examples
     '1,4-dihydro-1,4-methanonaphthalene', '1,4-epoxy-5,8-methanonaphthalene').
 
 Per guardrail A8 these test the rule FAMILY (any single-bridge-over-recognised-
 fused-aromatic-parent) plus determinism and OPSIN constitutional round-trip,
 not just literal canary rows. Systems OUTSIDE the handled class (polycomponent
-fusion, polyspiro) MUST stay G0 fail-closed — never a wrong name.
+fusion polyspiro) MUST stay G0 fail-closed — never a wrong name.
 """
 import pytest
 from rdkit import Chem
@@ -71,12 +71,12 @@ def test_bridged_fused_deterministic(smiles, expected):
 
 
 # --------------------------------------------------------------------------- #
-# Protect: the constructor must NOT perturb pure-fused / pure-bridged systems #
+# Protect: the constructor must NOT perturb pure-fused / pure-bridged systems  #
 # --------------------------------------------------------------------------- #
 PROTECT = [
     ("c1ccc2ccccc2c1", "naphthalene"),
     ("C1CCCc2ccccc12", "1,2,3,4-tetrahydronaphthalene"),  # tetralin (residual core)
-    ("C1CC2CCC1C2", "bicyclo[2.2.1]heptane"),  # R11 (2026-09-25, pre-existing-failures plan, Task 5)::9881, only adamantane/cubane are retained; "bicyclo[2.2.1]heptane (PIN)":2038
+    ("C1CC2CCC1C2", "bicyclo[2.2.1]heptane"),  # R11 (2026-09-25, pre-existing-failures plan, Task 5): only adamantane/cubane are retained; "bicyclo[2.2.1]heptane (PIN)"
     ("C1C2CC3CC1CC(C2)C3", "adamantane"),                 # pure polycyclic-bridged
 ]
 
@@ -95,7 +95,7 @@ def test_protect_unchanged(smiles, expected):
 # OPSIN re-parses to the same structure, so the RT gate cannot catch it). These
 # three used to be refused (no fusion producer for a carbocycle fused to a
 # 6-membered ring that is not a 5-ring pair); the fusion name is the PIN now:
-# "Five-membered ring requirement" (the Blue Book-23710): "Fusion
+# "Five-membered ring requirement" (the Blue Book): "Fusion
 # nomenclature gives preferred IUPAC names only to compounds having at least two
 # rings of at least five or more members. This requirement is not necessarily
 # applied in general nomenclature, in which names such as cyclopropabenzene and

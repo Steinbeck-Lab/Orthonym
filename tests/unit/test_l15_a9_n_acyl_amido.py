@@ -1,17 +1,17 @@
 """A tertiary acyl nitrogen is cited as the N-substituted amido prefix (lane/l15 task A9).
 
- Substituents of the types -NH-CO-R and -NH-SO2-R (the Blue Book): "When a group having preference
-for citation as a principal characteristic group is present, the group R-CO-NH-, or R-SO2-NH-... of an N-substituted
+Substituents of the types -NH-CO-R and -NH-SO2-R (the Blue Book): "When a group having preference
+for citation as a principal characteristic group is present, the group R-CO-NH-, or R-SO2-NH- ... of an N-substituted
 amide is named in two ways: (1) substitutively, by using a prefix formed by changing the final letter 'e' in the
-complete name of the amide to 'o'... (2)... 'acylamino' prefixes... Method (1) generates preferred IUPAC names."
+complete name of the amide to 'o' ... (2) ... 'acylamino' prefixes ... Method (1) generates preferred IUPAC names."
 The book's own example is '2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)' against '2-[methyl(propanoyl)amino]
-benzene-1-sulfonic acid' (:33039-33040). The acyl N of -N(R')-CO-R takes the amide name of the whole group ('N-methyl-2-
-chloroacetamide', the prefixes in the order of, so a decorated acyl (a ring, a halogen, a branch) is as much the
+benzene-1-sulfonic acid'. The acyl N of -N(R')-CO-R takes the amide name of the whole group ('N-methyl-2-
+chloroacetamide', the prefixes in the order of), so a decorated acyl (a ring, a halogen, a branch) is as much the
 prefix as the plain 'acetamido'.
 
 The wider tiers never cite the acyl as a bare 'N-<acyl>' float on a parent that has no nitrogen suffix: the locant N
-designates nothing there, the Blue Book: a locant is placed before the part of the name it relates to; the
-locant N of an N-substituted amide is that of its amide suffix, N-Substitution,:32774).
+designates nothing there (the Blue Book: a locant is placed before the part of the name it relates to; the
+locant N of an N-substituted amide is that of its amide suffix, N-Substitution).
 """
 import re
 
@@ -34,7 +34,7 @@ _CASES = [
     # the book's own example: the acyl is the linear 'propanamido' on a benzene parent
     ("CCC(=O)N(C)c1ccccc1S(=O)(=O)O", "2-(N-methylpropanamido)benzene-1-sulfonic acid"),
     ("OC(=O)c1ccc(N(C)C(=O)C)cc1", "4-(N-methylacetamido)benzoic acid"),
-    # a branched acyl: N and C-2 cite the one methyl multiplied: 'N,2-dimethyl')
+    # a branched acyl: N and C-2 cite the one methyl multiplied ('N,2-dimethyl')
     ("OC(=O)c1ccc(N(CC)C(=O)C(C)C)cc1", "4-(N-ethyl-2-methylpropanamido)benzoic acid"),
     # a decorated acyl: the enclosing marks of the prefix are square brackets
     ("COC(=O)c1ccc(N(C)C(=O)Cc2ccccc2)cc1", "methyl 4-(N-methyl-2-phenylacetamido)benzoate"),
@@ -49,12 +49,12 @@ _CASES = [
     # the control that has always been named
     ("CC(=O)N(C)CCC(=O)O", "3-(N-methylacetamido)propanoic acid"),
     # an amide parent that is senior to the group: the second amide group is the suffix and the tertiary acyl nitrogen the
-    # prefix; the parent chain is the longer one (b), the Blue Book), so is not reached
+    # prefix; the parent chain is the longer one (the Blue Book), so is not reached
     ("ClCC(=O)N(C)C(C)C(N)=O", "2-(2-chloro-N-methylacetamido)propanamide"),
-    # a ring amide is the parent of a chain amide (1),:19336 "Within the same class, a ring or ring system has
+    # a ring amide is the parent of a chain amide ("Within the same class, a ring or ring system has
     # seniority over a chain"): the benzamide takes the acetamido group as a prefix
     ("NC(=O)c1ccc(N(C)C(=O)C)cc1", "4-(N-methylacetamido)benzamide"),
-    # stereo: the descriptors of the acyl and of the N-substituent are cited, none lost: "In preferred
+    # stereo: the descriptors of the acyl and of the N-substituent are cited, none lost ("In preferred
     # IUPAC names, stereodescriptors, preceded by a locant, must be cited to specify each stereogenic unit")
     ("OC(=O)c1ccc(N(C)C(=O)[C@@H](N)C)cc1", "4-[(2S)-2-amino-N-methylpropanamido]benzoic acid"),
     ("OC(=O)c1ccc(N([C@@H](C)CC)C(=O)CCl)cc1", "4-{N-[(2S)-butan-2-yl]-2-chloroacetamido}benzoic acid"),
@@ -65,8 +65,8 @@ _CASES = [
 @pytest.mark.parametrize("tier", ["pin", "best-effort"])
 @pytest.mark.parametrize("smiles,name", _CASES)
 def test_tertiary_acyl_nitrogen_gets_the_n_substituted_amido_prefix(smiles, name, tier):
-    """ (the Blue Book), method (1): the prefix is the complete name of the amide with the final 'e'
-    changed to 'o'; '2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)' (:33040)."""
+    """(the Blue Book), method (1): the prefix is the complete name of the amide with the final 'e'
+    changed to 'o'; '2-(N-methylpropanamido)benzene-1-sulfonic acid (PIN)'."""
     row = tier_row(smiles, tier)
     assert row["name"] == name, row
     assert row["tier"] == "pin_verified", row
@@ -82,7 +82,7 @@ _PIPERAZINE = ("OC(=O)c1ccc(N(C)C(=O)CN2CCN(C)CC2)cc1", "4-[N-methyl-2-(4-methyl
 @pytest.mark.parametrize("tier", ["pin", "best-effort"])
 def test_a_ring_bearing_acyl_with_a_ring_prefix_of_the_rerun_is_the_pin_prefix(tier):
     """The same prefix at every tier as for the NH analog ('4-[2-(4-methylpiperazin-1-yl)acetamido]benzoic acid'):
-     Substituents of the types -NH-CO-R and -NH-SO2-R (the Blue Book): "Method (1) generates preferred
+    Substituents of the types -NH-CO-R and -NH-SO2-R (the Blue Book): "Method (1) generates preferred
     IUPAC names" -- the prefix is the complete name of the amide with the final 'e' changed to 'o'; the PIN tier names it."""
     smiles, name = _PIPERAZINE
     row = tier_row(smiles, tier)
@@ -125,7 +125,7 @@ _AMIDE_PARENT_TIES = [
     ("CC(C)C(=O)C(=O)N(C)[C@H](C(=O)NCCc1c[nH]c2ccccc12)C(C)C",
      "N-[(2S)-1-{[2-(1H-indol-3-yl)ethyl]amino}-3-methyl-1-oxobutan-2-yl]-N,3-dimethyl-2-oxobutanamide",
      "(2S)-2-(N,3-dimethyl-2-oxobutanamido)-N-[2-(1H-indol-3-yl)ethyl]-3-methylbutanamide"),
-    # the group's amide is the ring one: the benzamide is the parent (1)), not a chain amide with the amido prefix
+    # the group's amide is the ring one: the benzamide is the parent, not a chain amide with the amido prefix
     ("NC(=O)C(C)N(C)C(=O)c1ccccc1", "N-(1-amino-1-oxopropan-2-yl)-N-methylbenzamide",
      "2-(N-methylbenzamido)propanamide"),
     # the linear acyl, named '2-(N-methylpropanamido)propanamide' at the lane start (a false PIN of the same class)
@@ -137,7 +137,7 @@ _AMIDE_PARENT_TIES = [
 @pytest.mark.parametrize("tier", ["pin", "best-effort"])
 @pytest.mark.parametrize("smiles,pin_name,false_name", _AMIDE_PARENT_TIES)
 def test_an_amide_parent_the_group_ties_is_not_named_with_the_amido_prefix(smiles, pin_name, false_name, tier):
-    """ (the Blue Book): no tier ships the amido-prefix name as a PIN; the PIN tier gives the name
+    """(the Blue Book): no tier ships the amido-prefix name as a PIN; the PIN tier gives the name
     or abstains, and the name OPSIN reads back to the input is the one the book's rule gives."""
     row = tier_row(smiles, tier)
     assert not (row["tier"] == "pin_verified" and row["name"] == false_name), row
@@ -175,8 +175,8 @@ def _frag(smiles, parent_smarts):
     ("OC(=O)CCN(C)C(=O)C=C", "N-methylprop-2-enamido"),
 ])
 def test_the_builder_names_a_decorated_acyl(smiles, prefix):
-    """ (:32995): "a prefix formed by changing the final letter 'e' in the complete name of the amide to
-    'o'": the amide of -N(CH3)-CO-CH2Cl is '2-chloro-N-methylacetamide' (the prefixes in the order of."""
+    """(): "a prefix formed by changing the final letter 'e' in the complete name of the amide to
+    'o'": the amide of -N(CH3)-CO-CH2Cl is '2-chloro-N-methylacetamide' (the prefixes in the order of)."""
     mol, n, sub, parent = _frag(smiles, "OC(=O)CC")
     assert n_substituted_acyl_amido_prefix(mol, n, sub, parent) == prefix
 
@@ -201,7 +201,7 @@ def test_the_builder_declines_a_hetero_acyl(smiles):
 
 
 def test_a_hydrazide_nitrogen_keeps_the_hydrazinyl_prefix():
-    """-N(NHR)-CO-R is the hydrazin-1-yl unit,; the amido prefix is for a nitrogen whose substituent is a
+    """-N(NHR)-CO-R is the hydrazin-1-yl unit, the amido prefix is for a nitrogen whose substituent is a
     carbon group (task A9 control: the nitrogen of a hydrazide stays '1-acetyl-2-ethylhydrazin-1-yl')."""
     smiles = "CCNN(C(C)=O)c1ccc(C(=O)O)cc1"
     row = tier_row(smiles, "pin")

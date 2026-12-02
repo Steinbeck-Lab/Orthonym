@@ -3,12 +3,12 @@
 The single genuinely-new artifact of Plan 165-01. A side-effect-free transform
 ``List[NameFragment] -> NameTreeNode`` that mirrors the ``_assemble_fragments``
 classification loop (``handlers/_handler_shared.py:779-787``) and parent
-unsaturation-locant unpacking (``:877-880``), producing the structured Name-Tree
+unsaturation-locant unpacking, producing the structured Name-Tree
 IR consumed by SCORE-02 / a phase per-substring scoring.
 
- DUAL-CARRY: every derived node ALSO carries ``fragment_legacy`` — the
+DUAL-CARRY: every derived node ALSO carries ``fragment_legacy`` — the
 pre-assembled final name string — so ``name_tree_to_string`` round-trips
-byte-identically . A single synthetic ``NameFragment`` CANNOT reproduce a
+byte-identically. A single synthetic ``NameFragment`` CANNOT reproduce a
 multi-fragment concatenation (the parent path appends ``"ane"`` via
 ``_build_hydrocarbon_name``), so the byte-identical carrier is the final string
 itself, returned verbatim by the ``name_tree_to_string`` str short-circuit
@@ -63,9 +63,9 @@ def fragments_to_tree(
     Mirrors ``_assemble_fragments`` term-for-term:
     - classification loop (``_handler_shared.py:779-787``)
     - parent ``locants`` is a ``(double_bond_locants, triple_bond_locants)``
-      tuple, unpacked into ``unsaturation_locants`` (``:877-880``)
+      tuple, unpacked into ``unsaturation_locants``
     - prefixes alphabetized via ``_alphabetize_prefixes`` (same ``alpha_sort_key``
-      as the legacy sort at ``:854``); locants canonicalized via
+      as the legacy sort at); locants canonicalized via
       ``_normalize_locants``.
     """
     # Lazy import (cycle avoidance): the multiplicative-prefix helper.

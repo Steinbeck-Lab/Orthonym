@@ -9,22 +9,22 @@ Blue Book basis:
 * "Substituents of the types -NH-CO-R and -NH-SO2-R"
   (the Blue Book): -NH-CO-R is named "(1) substitutively, by using a prefix
   formed by changing the final letter 'e' in the complete name of the amide to 'o'"
-  (:32995) or "(2)... 'acylamino' prefixes" (:32996); "Method (1) generates
-  preferred IUPAC names." (:32998), "(1) 4-formamidobenzoic acid (PIN)" (:33000). An
-  N-substituted glycine is printed on the acetic acid parent at:33213:
+  or "(2) ... 'acylamino' prefixes"; "Method (1) generates
+  preferred IUPAC names.", "(1) 4-formamidobenzoic acid (PIN)". An
+  N-substituted glycine is printed on the acetic acid parent at:
   "[(methanesulfinothioyl)amino]acetic acid (PIN)".
-* "Systematic substitutive names" (:54247),:54251: "When not denoted by a
+* "Systematic substitutive names",: "When not denoted by a
   retained name, amino acids receive systematic substitutive names constructed by
   applying the principles, rules and conventions of substitutive nomenclature."
-* "INTRODUCTION" (:50939),:50943: "Preferred IUPAC names (PINs) are not
+* "INTRODUCTION",: "Preferred IUPAC names (PINs) are not
   identified for the compounds in this Chapter." A trivial name is a PIN-tier name only
   with Blue Book evidence; tricine, taurocyamine, the opines and carnitine
   have 0 Blue Book hits (control 'glycine' 30, 'citrulline' 1).
-* "Derivatives formed by substitution" (:54478),:54480: "Retained names are
+* "Derivatives formed by substitution",: "Retained names are
   used to indicate carbon, nitrogen, oxygen and sulfur substitution" -- general
   nomenclature. Where the engine cannot build the systematic name yet, the N-acyl name
   is kept, labelled below the PIN tier (honest demotion, never an abstention).
-* (:7232): parentheses around compound prefixes, so the demoted
+* parentheses around compound prefixes, so the demoted
   'N-4-hydroxyoctanoylglycine' is spelled 'N-(4-hydroxyoctanoyl)glycine'.
 
 Part 2 (2026-09-27) builds the systematic names part 1 could only demote:
@@ -33,21 +33,21 @@ Part 2 (2026-09-27) builds the systematic names part 1 could only demote:
   ('[(6E)-4-hydroxyoct-6-enamido]acetic acid'; substituent_enumerator._name_amino_branch
   through substituent_naming.acyl_amido_prefix_from_branch);
 * an acyl on a ring N of a ring carrying the carboxylic-acid suffix is an acyl prefix:
-  the 'hidden amide' is a pseudoketone,:33125), a ketone is "cited as
-  prefixes" under a suffix group,:29585), and acyl names denote those
-  substituents unchanged,:31376; '2-acetylbenzoic acid (PIN)':31378):
+  the 'hidden amide' is a pseudoketone, a ketone is "cited as
+  prefixes" under a suffix group, and acyl names denote those
+  substituents unchanged ('2-acetylbenzoic acid (PIN)'):
   '(2S)-1-acetylpyrrolidine-2-carboxylic acid' (rules.heterocycles);
 * the N,N-disubstituted amino prefix with a decorated branch
   ('[carbamimidoyl(methyl)amino]acetic acid', creatine), with the guanidine FG prefix no
   longer double-citing a branch the walk names whole;
 * a located descriptor in a free-valence-numbered substituent ('(1R)-1-carboxyethyl',
-   :44624) and no extra mark level around a braced prefix:7444):
+  ) and no extra mark level around a braced prefix:
   lysopine '(2S)-6-amino-2-{[(1R)-1-carboxyethyl]amino}hexanoic acid';
 * creatine and lysopine then get pin:false rows (the sarcosine precedent).
 
 Carnitine stays as part 1 left it: its PIN is the '-aminiumyl' form
-('(3R)-4-(N,N-dimethylmethanaminiumyl)-3-hydroxybutanoate', after:42473 and
- :42296/:42299), which OPSIN 2.9.0 cannot parse, so no carnitine name can be
+('(3R)-4-(N,N-dimethylmethanaminiumyl)-3-hydroxybutanoate', after and
+), which OPSIN 2.9.0 cannot parse, so no carnitine name can be
 verified as a PIN.
 
 Every asserted name is checked by an independent OPSIN 2.9.0 full-InChIKey round trip
@@ -81,7 +81,7 @@ DEFAULT_TIER_DECLINES = frozenset({
     "C[N+](C)(C)C[C@@H](O)CC(=O)[O-]",
     "C[N+](C)(C)C[C@H](O)CC(=O)[O-]",
 })
-#... whose best-effort name is another one (it reads back exactly)
+# ... whose best-effort name is another one (it reads back exactly)
 BEST_EFFORT_NAMES_IT_OTHERWISE = frozenset({
     "CCCCC[C@@H](/C=C/C=C\\C/C=C\\C/C=C\\CCCC(=O)NCC(=O)[O-])OO",
     "C[N+](C)(C)C[C@@H](O)CC(=O)[O-]",
@@ -140,7 +140,7 @@ def test_deny_row_withdraws_the_table_name(name):
     # was 'tricine' (pin_verified)
     ("OCC(CO)(CO)NCC(=O)O",
      "{[1,3-dihydroxy-2-(hydroxymethyl)propan-2-yl]amino}acetic acid"),
-    # was 'taurocyamine' (pin_verified); 'carbamimidoylamino (preferred prefix)':34268
+    # was 'taurocyamine' (pin_verified); 'carbamimidoylamino (preferred prefix)'
     ("N=C(N)NCCS(=O)(=O)O", "2-(carbamimidoylamino)ethane-1-sulfonic acid"),
 ])
 def test_systematic_name_at_the_pin_tier(namer, smiles, expected):
@@ -161,7 +161,7 @@ def test_systematic_name_at_the_pin_tier(namer, smiles, expected):
     # was 'N-[(2S)-2-acetamidopropanoyl](2S)-2-aminopropanoic acid' (pin_verified)
     ("CC(=O)N[C@@H](C)C(=O)N[C@@H](C)C(=O)O",
      "(2S)-2-[(2S)-2-acetamidopropanamido]propanoic acid"),
-    # lane/l17 item 12 (change-asserted-value; quote:, the Blue Book, "Method (1) generates preferred
+    # lane/l17 item 12 (change-asserted-value; quote: the Blue Book, "Method (1) generates preferred
     # IUPAC names"; independent check: ``assert_full_rt`` below; mutation: the row is demoted at lane/l17 4cadfc641a): the
     # N-acyl float on '2-aminoethyl sulfate' is the amido prefix of the chain substituent of the sulfate ester
     ("CCCCCCCCCCCCCC(=O)NCCOS(=O)(=O)[O-]", "2-tetradecanamidoethyl sulfate"),
@@ -254,8 +254,8 @@ def test_gate_refuses_in_scope_and_demotes_outside():
 def test_carnitine_is_labelled_below_the_pin_tier(namer, smiles, best_effort):
     """0 Blue Book hits; the PIN tier verifies no name for the L and D zwitterions (the strict
     path keeps the amino-acid table's name, labelled non-PIN), and the best-effort tier gives
-    the name, the cation prefix cited among the parent's prefixes
-    the Blue Book, (b):6936) and the descriptor of the whole molecule. The
+    the name, the cation prefix cited among the parent's prefixes (
+    the Blue Book) and the descriptor of the whole molecule. The
     stereo-free one takes the PIN (tests/unit/rules/test_azaniumyl_zwitterions.py)."""
     from tests.support.pin_tiers import tier_row
     res = _dt_obj_row(namer, smiles)
@@ -269,7 +269,7 @@ def test_carnitine_is_labelled_below_the_pin_tier(namer, smiles, best_effort):
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,expected", [
     # (1) a DECORATED acyl on an acyclic parent: the method (1) amido prefix
-    #:32995/:32998). Was 'N-[(6E)-4-hydroxyoct-6-enoyl]glycine'
+    #. Was 'N-[(6E)-4-hydroxyoct-6-enoyl]glycine'
     # (stereo_benchmark row 121), 'N-(4-hydroxyoctanoyl)glycine', 'N-[(6E)-4-
     # hydroxyoct-6-enoyl](2S)-2-aminopropanoic acid', 'N-[(2S)-2-acetamido-3-
     # hydroxypropanoyl]glycine' -- all demoted by part 1.
@@ -282,7 +282,7 @@ def test_carnitine_is_labelled_below_the_pin_tier(namer, smiles, best_effort):
     ("CC(O)CC(=O)NCC(=O)O", "(3-hydroxybutanamido)acetic acid"),
     ("CCCCC(O)CCC(=O)NCCS(=O)(=O)O", "2-(4-hydroxyoctanamido)ethane-1-sulfonic acid"),
     # (2) an acyl on the ring N of a ring carrying the carboxylic-acid suffix: an
-    # acyl PREFIX:33125,:29585,:31376). Was
+    # acyl PREFIX. Was
     # 'N-acetyl(2S)-pyrrolidine-2-carboxylic acid' and 'N-[(2S)-2-methyl-3-
     # sulfanylpropanoyl](2S)-pyrrolidine-2-carboxylic acid' (demoted), and PIN
     # abstentions for the stereo-free forms.
@@ -298,12 +298,12 @@ def test_carnitine_is_labelled_below_the_pin_tier(namer, smiles, best_effort):
     ("CC(C)[C@H]1N([C@H](CS1)C(=O)[O-])C(=O)C2=CC(=CC=C2)F",
      "(2S,4S)-3-(3-fluorobenzoyl)-2-(propan-2-yl)-1,3-thiazolidine-4-carboxylate"),
     # (3) creatine: the N,N-disubstituted amino prefix with a decorated branch
-    # ('carbamimidoylamino (preferred prefix)':34268;:7272). Was
+    # ('carbamimidoylamino (preferred prefix)'). Was
     # 'creatine' (pin_verified).
     ("CN(CC(=O)O)C(=N)N", "[carbamimidoyl(methyl)amino]acetic acid"),
-    # (4) lysopine: the located substituent descriptor:44624,
-    # '[(1R)-1-chloropropyl]benzene (PIN)':44668) and no extra mark level
-    #:7444). Was 'lysopine' (pin_verified).
+    # (4) lysopine: the located substituent descriptor (
+    # '[(1R)-1-chloropropyl]benzene (PIN)') and no extra mark level
+    #. Was 'lysopine' (pin_verified).
     ("C[C@@H](N[C@@H](CCCCN)C(=O)O)C(=O)O",
      "(2S)-6-amino-2-{[(1R)-1-carboxyethyl]amino}hexanoic acid"),
 ])
@@ -336,16 +336,16 @@ def test_amido_prefix_of_a_substituted_acetic_acid_is_the_acetamido_name(monkeyp
     ethanoic acid' (the general-nomenclature alternative, the Blue Book:
     29725), so the name carried '...ethanamido'. The acid now takes the retained parent
     with its alpha descriptor cited bare (TRIAGE j12 findings 2/4/7), and the amido
-    prefix is built on the retained 'acetamide', which keeps its locants
-    :32995;:7304 "Locants are required... for example acetamide"). The
+    prefix is built on the retained 'acetamide', which keeps its locants (
+    ; "Locants are required ... for example acetamide"). The
     label rule for a prefix from a non-PIN acid spelling is covered in
     test_j12_verify_fixes.py.
 
     The name is not the PIN: four ring systems (benzene, thiophene, tetrazole,
     dimethylbenzene) sit on one unbranched chain of eight nodes with ring systems at
-    both ends (2),:23829), and the phane parent cites the principal
+    both ends, and the phane parent cites the principal
     characteristic group, the ester on the thiophene, as often as any other parent
-     :18875; a tie goes to the phane,:23901 "even though the
+    (a tie goes to the phane, "even though the
     compounds could also be named by substitutive or multiplicative nomenclature"). The
     junior amide on the chain is cited as 'oxo' + 'aza'. OPSIN 2.9.0 reads no phane
     name, so the spelling check lowers the label: the default tier declines,
@@ -366,8 +366,8 @@ def test_amido_prefix_of_a_substituted_acetic_acid_is_the_acetamido_name(monkeyp
 @needs_phane_opsin
 @pytest.mark.opsin_gate
 def test_the_substituted_acetamide_with_four_ring_systems_is_a_phane_pin_where_opsin_reads_phane():
-    """The structure of the test above, with an OPSIN that reads phane names: the phane parent of (2)
-    (:23829) and (:23901), on the terms the docstring above gives, is built and read back, so the default
+    """The structure of the test above, with an OPSIN that reads phane names: the phane parent of
+    and, on the terms the docstring above gives, is built and read back, so the default
     tier ships it as the PIN (the spelling check has nothing to lower) and the read-back reaches the input's full
     InChIKey."""
     from orthonym.validation.spelling.cyclophane import is_phane_name
@@ -380,13 +380,13 @@ def test_the_substituted_acetamide_with_four_ring_systems_is_a_phane_pin_where_o
 
 @pytest.mark.unit
 @pytest.mark.parametrize("acid,acyl", [
-    ("acetic acid", "acetyl"),                       #:30442
-    ("formic acid", "formyl"),                       #:30444
-    ("benzoic acid", "benzoyl"),                     #:30446
-    ("propanoic acid", "propanoyl"),                 #:30608
+    ("acetic acid", "acetyl"),                       #
+    ("formic acid", "formyl"),                       #
+    ("benzoic acid", "benzoyl"),                     #
+    ("propanoic acid", "propanoyl"),                 #
     ("(2S)-2-methyl-3-sulfanylpropanoic acid", "(2S)-2-methyl-3-sulfanylpropanoyl"),
-    ("cyclohexanecarboxylic acid", "cyclohexanecarbonyl"),  #:30624
-    ("chloroacetic acid", "chloroacetyl"),           # '(chloroacetyl)oxyl (PIN)':40694
+    ("cyclohexanecarboxylic acid", "cyclohexanecarbonyl"),  #
+    ("chloroacetic acid", "chloroacetyl"),           # '(chloroacetyl)oxyl (PIN)'
     # fail closed: a poly-acid needs a divalent / multiplied prefix; a retained
     # amino-acid name or a functional-replacement acid is not converted
     ("butanedioic acid", None),
@@ -481,7 +481,7 @@ def test_n_n_disubstituted_amino_prefix(namer, smiles, expected):
 
 @pytest.mark.unit
 def test_braced_prefix_takes_no_extra_mark_level():
-    """ (the Blue Book): '{}' is already the third level; a prefix
+    """(the Blue Book): '{[( )]}' is already the third level; a prefix
     that arrives fully enclosed in braces is cited as it is."""
     from orthonym.assembly.naming_utils import format_substituent_prefix
     assert format_substituent_prefix(

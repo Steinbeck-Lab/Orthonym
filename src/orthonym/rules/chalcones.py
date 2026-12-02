@@ -1,10 +1,10 @@
 """The retained name 'chalcone' with the substituents of its two benzene rings.
 
- KETONES, "Retained names", (the Blue Book): "The name 'chalcone' is the only
+KETONES, "Retained names", (the Blue Book): "The name 'chalcone' is the only
 retained name as a preferred IUPAC name and is limited to ring substitution only by characteristic groups lower
 than 'ketone'. Chalcone refers only to the trans- or (E)- stereoisomer." Its examples: 'chalcone (PIN)
-(2E)-1,3-diphenylprop-2-en-1-one' (:28299) and '2',4'-dihydroxy-3,3'-dimethoxychalcone (PIN)
-(2E)-1-(2,4-dihydroxy-3-methoxyphenyl)-3-(3-methoxyphenyl)prop-2-en-1-one' (:28303). The ring of the benzoyl half
+(2E)-1,3-diphenylprop-2-en-1-one' and '2',4'-dihydroxy-3,3'-dimethoxychalcone (PIN)
+(2E)-1-(2,4-dihydroxy-3-methoxyphenyl)-3-(3-methoxyphenyl)prop-2-en-1-one'. The ring of the benzoyl half
 (on C=O) takes the primed locants, the ring of the styryl half (on C-3) the unprimed ones, as in the second
 example: 3 and 3' are methoxy, 2' and 4' hydroxy, 3' bears the methoxy next to the benzoyl carbon.
 
@@ -12,8 +12,8 @@ The structure test is ``validation.spelling.checks_chalcone.chalcone_skeleton``,
 to refuse a chalcone built on the systematic parent; ``name_substituted_chalcone`` is the producer.
 
 The substituents named here are whole characteristic groups (glossary "Characteristic group", the Blue Book:
-"A single heteroatom, such as -Cl, and =O; a heteroatom bearing... hydrogen atoms or other heteroatoms, such as
--NH2, -OH,..."): halo, nitro, nitroso, azido and isocyanato (Table 5.1, prefixes only,:24980), hydroxy, sulfanyl,
+"A single heteroatom, such as -Cl, and =O; a heteroatom bearing ... hydrogen atoms or other heteroatoms, such as
+-NH2, -OH, ..."): halo, nitro, nitroso, azido and isocyanato (Table 5.1, prefixes only), hydroxy, sulfanyl,
 amino and an amino or alkoxy group whose carbon part is a plain saturated alkyl chain. A hydrocarbyl group (methyl)
 is no characteristic group, and a group that carries a ring, another heteroatom or a substituted chain (morpholinyl,
 2-chloroethoxy, trimethylsilyloxy) is more than one: the producer declines and the molecule keeps its systematic name.

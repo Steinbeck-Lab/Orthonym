@@ -1,13 +1,13 @@
 """Every fused-catalogue numbering map equals OPSIN 2.9.0's numbering of the entry's name.
 
- (the Blue Book): peripheral atoms are numbered "including fusion heteroatoms
+(the Blue Book): peripheral atoms are numbered "including fusion heteroatoms
 but not fusion carbon atoms. Each fusion carbon atom is given the same number as the immediately
 preceding nonfusion skeletal atom, modified by a Roman letter". Seven maps broke it (a fusion N
 labelled with a letter: '4a' in 4H-quinolizine for N5, '3a' in pyrrolizine for N4, '5a' in
 imidazo[2,1-b]thiazole for N4) or numbered the system from the wrong side (thianthrene and
 phenoxathiine S/O labels 5/10 swapped; phenanthridine and 1,10-phenanthroline interior atoms
 4b/8a/10a for 6a/10a/10b; phenanthridin-6(5H)-one), and the 7H-purine entry carried purine's
-numbering under the fusion name '1H-imidazo[4,5-d]pyrimidine' ("the PIN is 7H-purine",:11595).
+numbering under the fusion name '1H-imidazo[4,5-d]pyrimidine' ("the PIN is 7H-purine").
 
 The reference is `fused_catalogue_opsin_numbering.json`, written by
 `scripts/gen_fused_catalogue_numbering.py` from OPSIN's `$_AV:` locants (no JVM here). Only ring

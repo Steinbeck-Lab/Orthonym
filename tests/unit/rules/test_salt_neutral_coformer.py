@@ -5,8 +5,8 @@ crystallization) into an ionic-salt name instead of abstaining.
 (`if neutrals: return ''`). A salt with water of crystallization -- e.g.
 cetylpyridinium chloride monohydrate (CHEBI:3566) -- therefore abstained
 even though the ionic part names fine. This relaxes the guard to fold a
-recognized water solvate as a '<salt> <mult>hydrate' suffix /
- general nomenclature) while keeping the hard fail-closed for any
+recognized water solvate as a '<salt> <mult>hydrate' suffix (/
+general nomenclature) while keeping the hard fail-closed for any
 UNRECOGNIZED neutral co-former (0-wrong).
 """
 from orthonym import name_compound

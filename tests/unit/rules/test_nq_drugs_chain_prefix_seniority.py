@@ -4,12 +4,12 @@ kept at every tier but never labelled pin_verified (``assembly.candidate_pool``,
 ``perception.chains.chain_parent_prefix_seniority``).
 
 - (the Blue Book) "the maximum number of substituents cited as prefixes"; the
-  chain parent of example (4),:21624, counts its ring substituent.
-- (:21698) the lower locant set for prefixes.
-- (:21791) "the lower locant or set of locants for substituents cited as prefixes...
+  chain parent of example (4), counts its ring substituent.
+- the lower locant set for prefixes.
+- "the lower locant or set of locants for substituents cited as prefixes ...
   in their order of citation in the name"; '3-bromo-2-(2-bromo-1-hydroxyethyl)-4-hydroxybutanoic
-  acid (PIN) [not 4-bromo-2-(1-bromo-2-hydroxyethyl)-3-hydroxybutanoic acid;... '3,2,4' in the
-  PIN is lower than '4,2,3']' (:22108).
+  acid (PIN) [not 4-bromo-2-(1-bromo-2-hydroxyethyl)-3-hydroxybutanoic acid; ... '3,2,4' in the
+  PIN is lower than '4,2,3']'.
 
 The chain selector excludes ring atoms from chain membership and, before this check, also from
 the prefix count, the prefix locants and the citation-order tie-break, so a chain that ends at a
@@ -34,9 +34,9 @@ pytestmark = pytest.mark.opsin_gate
 
 TIERS = ["pin", "valid", "complete", "best-effort"]
 
-#: (SMILES, the name the producer builds, the PIN by; the first row is the dev2000 row
+#: (SMILES, the name the producer builds, the PIN by); the first row is the dev2000 row
 #: the lane's prefixes first certified, the second main's own certified row (the known positive)
-#:: equal counts and locant sets; citation-order locants (2,3) in the PIN, (3,2) built
+#: equal counts and locant sets; citation-order locants (2,3) in the PIN, (3,2) built
 P4523_ROWS = [
     ("N#CC(CO)Cc1cc([N+](=O)[O-])ccc1N1CCCC1",
      "3-hydroxy-2-{[5-nitro-2-(pyrrolidin-1-yl)phenyl]methyl}propanenitrile",
@@ -68,7 +68,7 @@ P4523_ROWS = [
      "3-(chloromethyl)-4-(4-fluorophenyl)butan-2-one"),
 ]
 
-#:: two prefixes (methyl, phenyl) on the PIN's chain, one (benzyl) on the built one;
+#: two prefixes (methyl, phenyl) on the PIN's chain, one (benzyl) on the built one;
 #: one row per producer that builds these names (the chain catch-all, amide, ester)
 P4521_ROWS = [
     ("OC(=O)C(C)Cc1ccccc1", "2-benzylpropanoic acid", "2-methyl-3-phenylpropanoic acid"),
@@ -79,12 +79,12 @@ P4521_ROWS = [
 
 #: names that are the PIN and keep pin_verified at every tier
 PIN_ROWS = [
-    # the control of the finding:, (2,3) here against (3,2) for
+    # the control of the finding: (2,3) here against (3,2) for
     # 3-(4-chlorophenyl)-2-(hydroxymethyl)propanoic acid
     ("OC(=O)C(CO)Cc1ccc(Cl)cc1", "2-[(4-chlorophenyl)methyl]-3-hydroxypropanoic acid"),
     # the -O- connective: (2,3) against (3,2)
     ("N#CC(CO)COc1ccccn1", "2-(hydroxymethyl)-3-[(pyridin-2-yl)oxy]propanenitrile"),
-    # equal counts and locants in citation order (2,3) both ways; (:22234), 'benzyl'
+    # equal counts and locants in citation order (2,3) both ways;, 'benzyl'
     # before 'chloromethyl'
     ("OC(=O)C(CCl)Cc1ccccc1", "2-benzyl-3-chloropropanoic acid"),
     # the same with a principal ketone: its '=O' is the suffix, not an 'oxo' prefix of the
@@ -131,7 +131,7 @@ SENIOR_CHAIN_ROWS = P4523_ROWS + P4521_ROWS
 @pytest.mark.parametrize("smiles,built,pin", SENIOR_CHAIN_ROWS)
 def test_the_senior_chain_is_built_and_certified(tier, smiles, built, pin):
     # (the Blue Book) 'the maximum number of substituents cited as prefixes',
-    # (:21791): the PIN is built on the chain with the ring prefixes counted, and
+    #: the PIN is built on the chain with the ring prefixes counted, and
     # read back (``test_the_pin_by_p45_2_reads_back``); it was the name below the PIN, labelled
     # systematic_verified, before the selector counted ring prefixes
     row = _tier_row(tier, smiles)
@@ -244,7 +244,7 @@ def test_isolated_provenance_drops_the_records_and_log_entries_of_its_body():
 
 def test_the_p45_5_letters_of_the_cited_prefixes():
     # (the Blue Book): letters in the order they appear, multiplied prefixes as
-    # cited; 'bromo' is earlier than 'dibromo' (:22245), '4-(1,2-difluoropropyl)-5,6-dinitro'
+    # cited; 'bromo' is earlier than 'dibromo', '4-(1,2-difluoropropyl)-5,6-dinitro'
     # earlier than '4-(1,2-dinitropropyl)-5,6-difluoro' (example (4))
     from orthonym.perception.chains import _cited_prefix_letters
     assert _cited_prefix_letters(["bromo", "chloro"]) == "bromochloro"
@@ -285,7 +285,7 @@ def test_the_check_leaves_a_name_that_it_does_not_decide_as_it_is(monkeypatch, s
 def test_the_principal_group_is_the_suffix_not_a_prefix_of_the_key():
     # (the Blue Book) orders "substituents cited as prefixes"; the ketone's '=O'
     # is the suffix. Atoms: C0 C1(=O2) C3(C4 Cl5) C6 c7..: the chain through the ring-bearing
-    # CH2 is the one with the benzyl branch ('benzyl' before 'chloromethyl',:22234),
+    # CH2 is the one with the benzyl branch ('benzyl' before 'chloromethyl'),
     # and the chain through the CH2Cl is the other; 'oxo' on the key moved (3,4,2) of the
     # built chain behind (3,2,4)
     mol, fgs, pg, ring_atoms = _chain_args("CC(=O)C(CCl)Cc1ccccc1")

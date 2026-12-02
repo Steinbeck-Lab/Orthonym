@@ -1,18 +1,18 @@
 """Anions of hydroxy-type groups beyond the 'ol' suffix: the enolate, the imidate and the aminoxide
 (``rules.olate_anions``, ``charged_router._OLATE_GROUPS``).
 
-* enolate: "Anions derived from hydroxy compounds" (the Blue Book),:41013: the anion of "a hydroxy
-  characteristic group... that can be expressed by a suffix such as 'ol'" takes 'olate'; an enol is such a group
-  ('ethenol'), the anion is the parent, class 4 'Anions',:18158) and a ketone of the molecule is the
+* enolate: "Anions derived from hydroxy compounds" (the Blue Book),: the anion of "a hydroxy
+  characteristic group ... that can be expressed by a suffix such as 'ol'" takes 'olate'; an enol is such a group
+  ('ethenol'), the anion is the parent (class 4 'Anions') and a ketone of the molecule is the
   prefix 'oxo'. The metal salts of a beta-diketonate of Groups 3-12 are named in the same spelling and are not PINs:
-  (:39753) puts them into coordination nomenclature (ruling of 2026-11-01, ``metal_labels.
+  puts them into coordination nomenclature (ruling of 2026-11-01, ``metal_labels.
   is_beta_diketonate_salt_of_group_3_12_metal``); the salts of Groups 1 and 2 keep the label of a salt of a hydroxy compound
-  ,:28178).
-* imidate: (:40955) replaces "the 'ic acid'... ending of the acid name by 'ate'" and
-   "Carboximidic acids" (:29978) names the imidic acids ('ethanimidic acid (PIN)',:29994,
-  'benzenecarboximidic acid (PIN)',:30000, 'N-hydroxyethanimidic acid (PIN)',:30106).
-* aminoxide: (:41011): "(CH3)2N-O- dimethylaminoxide (PIN)" (:41031), 'aminoxide'
-  retained and substituted "in the same way as the corresponding alcohols",:28180).
+  .
+* imidate: replaces "the 'ic acid' ... ending of the acid name by 'ate'" and
+  "Carboximidic acids" names the imidic acids ('ethanimidic acid (PIN)',
+  'benzenecarboximidic acid (PIN)', 'N-hydroxyethanimidic acid (PIN)').
+* aminoxide:: "(CH3)2N-O- dimethylaminoxide (PIN)", 'aminoxide'
+  retained and substituted "in the same way as the corresponding alcohols".
 
 Every name is read back by an independent OPSIN call (the full standard InChIKey).
 """
@@ -50,7 +50,7 @@ IMIDATE_ROWS = [
 ]
 
 AMINOXIDE_ROWS = [
-    ("CN(C)[O-]", "dimethylaminoxide"),  # the book's own example,:41031
+    ("CN(C)[O-]", "dimethylaminoxide"),  # the book's own example
     ("CCN(CC)[O-]", "diethylaminoxide"),
     ("CC(C1=CC=CC=C1)N(CC2=CC=CC=C2)[O-]", "benzyl(1-phenylethyl)aminoxide"),
     ("c1ccccc1N(C)[O-]", "methyl(phenyl)aminoxide"),
@@ -60,7 +60,7 @@ AMINOXIDE_ROWS = [
     # the suffix seam named the neutral '2-(methylamino)ethan-1-ol' (its producer drops the N-hydroxy group of
     # CN(O)CCO) and gave '2-(methylamino)ethan-1-olate', a name of another molecule: an N-O(-) anion's seam name must read back
     ("CN(CCO)[O-]", "(2-hydroxyethyl)(methyl)aminoxide"),
-    # (:28180): 'aminoxide' "may be substituted in the same way as the corresponding alcohols": a PIN (ruling of 2026-11-01)
+    #: 'aminoxide' "may be substituted in the same way as the corresponding alcohols": a PIN (ruling of 2026-11-01)
     ("CN[O-]", "methylaminoxide"),
     ("CCN[O-]", "ethylaminoxide"),
     ("c1ccccc1N[O-]", "phenylaminoxide"),
@@ -115,10 +115,10 @@ def test_a_cation_a_radical_a_second_anion_or_a_salt_is_not_this_route(smiles):
 
 #: the salts of the acetylacetonate anion (ruling of 2026-11-01): the label is the metal's, the spelling the olate's
 ACETYLACETONATE_SALTS = [
-    # Groups 1 and 2: a salt of a hydroxy compound keeps pin_verified,:28178)
+    # Groups 1 and 2: a salt of a hydroxy compound keeps pin_verified
     ("CC(=O)C=C([O-])C.[Na+]", "sodium 4-oxopent-2-en-2-olate", "pin_verified"),
     ("CC(=O)C=C([O-])C.CC(=O)C=C([O-])C.[Mg+2]", "magnesium bis(4-oxopent-2-en-2-olate)", "pin_verified"),
-    # Groups 3-12: a coordination compound,:39753), no PIN: the name was 'copper bis(2-oxido-4-oxopent-2-ene)'
+    # Groups 3-12: a coordination compound, no PIN: the name was 'copper bis(2-oxido-4-oxopent-2-ene)'
     ("CC(=O)C=C([O-])C.CC(=O)C=C([O-])C.[Cu+2]", "copper bis(4-oxopent-2-en-2-olate)", "systematic_verified"),
     ("CC(=O)C=C([O-])C.CC(=O)C=C([O-])C.[Zn+2]", "zinc bis(4-oxopent-2-en-2-olate)", "systematic_verified"),
 ]
@@ -133,18 +133,18 @@ def test_the_acetylacetonate_salts_take_the_olate_and_the_label_of_their_metal(s
 
 
 def test_a_neutral_amine_oxide_and_the_neutral_imidic_acid_keep_their_names():
-    # the oxide drawn N+-O- is the amine oxide of, never the aminoxide anion
+    # the oxide drawn N+-O- is the amine oxide of never the aminoxide anion
     for smiles, name in [("C[N+](C)(C)[O-]", "N,N-dimethylmethanamine N-oxide"),
                          ("CC(=N)O", "ethanimidic acid"), ("CN(C)O", "N-hydroxy-N-methylmethanamine")]:
         row = tier_row(smiles, "pin")
         assert (row["name"], row["tier"]) == (name, "pin_verified"), row
 
 
-# (the Blue Book, under " SALTS OF HYDROXY COMPOUNDS..."): "The traditional names methoxide,
-# ethoxide, propoxide, butoxide, phenoxide, and aminoxide... are retained as preferred IUPAC names and may be
-# substituted in the same way as the corresponding alcohols. The traditional name tert-butoxide... cannot be
-# substituted. The traditional name isopropoxide... is retained for general nomenclature but cannot be substituted."
-# (:28203): partial salts of polyols keep the 'olate' name ('sodium 3-hydroxypropan-1-olate (PIN)').
+# (the Blue Book, under "SALTS OF HYDROXY COMPOUNDS ..."): "The traditional names methoxide,
+# ethoxide, propoxide, butoxide, phenoxide, and aminoxide ... are retained as preferred IUPAC names and may be
+# substituted in the same way as the corresponding alcohols. The traditional name tert-butoxide ... cannot be
+# substituted. The traditional name isopropoxide ... is retained for general nomenclature but cannot be substituted."
+#: partial salts of polyols keep the 'olate' name ('sodium 3-hydroxypropan-1-olate (PIN)').
 RETAINED_ALKOXIDES = [
     ("[O-]c1ccc(Cl)cc1", "4-chlorophenoxide"),
     ("[Na+].[O-]c1ccc(Cl)cc1", "sodium 4-chlorophenoxide"),
@@ -155,7 +155,7 @@ RETAINED_ALKOXIDES = [
     ("CC(Cl)CC[O-]", "3-chlorobutoxide"),
 ]
 KEEPS_OLATE = [
-    ("OCCC[O-]", "3-hydroxypropan-1-olate"),        #, the book's own PIN (:28205)
+    ("OCCC[O-]", "3-hydroxypropan-1-olate"),        # the book's own PIN
     ("CC(C)[O-]", "propan-2-olate"),               # isopropoxide is not substituted, and is no PIN
     ("CCCCC[O-]", "pentan-1-olate"),               # no retained word for pentan-1-ol
     ("[O-]C1CC1", "cyclopropanolate"),              # a ring carbon: no retained word

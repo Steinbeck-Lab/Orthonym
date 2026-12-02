@@ -1,8 +1,8 @@
 """ a phase — SATURATED ring chalcogen ketone-analogue SUFFIX.
 
-## **** CHALCOGEN ANALOGUES... (the Blue Book): a C=S / C=Se / C=Te on
+## CHALCOGEN ANALOGUES ... (the Blue Book): a C=S / C=Se / C=Te on
 a ring (or chain) carbon is the ketone analogue expressed with the SUFFIX
-``-thione`` / ``-selone`` / ``-tellone`` (multiplied -> ``-dithione``...), NOT the
+``-thione`` / ``-selone`` / ``-tellone`` (multiplied -> ``-dithione`` ...), NOT the
 ``sulfanylidene`` / ``selanylidene`` / ``tellanylidene`` substitutive PREFIX.
 
 Seniority of the doubly-bonded chalcogen for choosing the principal characteristic
@@ -26,7 +26,7 @@ from orthonym.namer import name_compound
 
 @pytest.mark.unit
 class TestRingThiolactamSuffix:
-    """: a saturated ring carbon's C=S/C=Se/C=Te becomes the
+    """a saturated ring carbon's C=S/C=Se/C=Te becomes the
     -thione/-selone/-tellone SUFFIX (di- -> -dithione), not a *ylidene prefix."""
 
     def test_azepane_2_thione(self):

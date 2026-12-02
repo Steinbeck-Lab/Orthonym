@@ -1,9 +1,9 @@
 """A suffix on a partially saturated fused system takes its low locant before the hydro prefixes.
 
- NUMBERING (the Blue Book-3221): low locants go to, in decreasing seniority, (b) indicated
-hydrogen (:3246), (c) principal characteristic groups and free valences (suffixes) (:3256), (d) added
-indicated hydrogen (:3270), (e) hydro/dehydro prefixes and 'ene'/'yne' endings (:3288-:3289), (f)
-detachable prefixes (:3301). On a symmetric mancude parent the suffix decides before the hydro
+NUMBERING (the Blue Book): low locants go to, in decreasing seniority, (b) indicated
+hydrogen, (c) principal characteristic groups and free valences (suffixes), (d) added
+indicated hydrogen, (e) hydro/dehydro prefixes and 'ene'/'yne' endings, (f)
+detachable prefixes. On a symmetric mancude parent the suffix decides before the hydro
 prefixes: 'quinoxaline-2-carboxylic acid', not '-3-'. Each expected name is read back by OPSIN 2.9.0
 to the input's full InChIKey and FixedH InChI.
 """
@@ -30,7 +30,7 @@ ROWS = [
     ("OC(=O)c1nccc2CCCCc12", "5,6,7,8-tetrahydroisoquinoline-1-carboxylic acid"),
     ("OC(=O)c1n[nH]c2CCCCc12", "4,5,6,7-tetrahydro-1H-indazole-3-carboxylic acid"),
     ("OC(=O)c1nc2CCCCc2[nH]1", "4,5,6,7-tetrahydro-1H-1,3-benzimidazole-2-carboxylic acid"),
-    # prefixes only: (f) the set ({5,6} < {7,8}), then (g) (:3307) the prefix cited first
+    # prefixes only: (f) the set ({5,6} < {7,8}), then (g) the prefix cited first
     ("BrC1CCc2nccnc2C1Cl", "6-bromo-5-chloro-5,6,7,8-tetrahydroquinoxaline"),
     ("Clc1nc2CCCCc2nc1Br", "2-bromo-3-chloro-5,6,7,8-tetrahydroquinoxaline"),
     # controls, right before the fix

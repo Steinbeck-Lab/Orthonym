@@ -3,7 +3,7 @@
 
 RDKit reads no SMILES with a λ3-chlorane or a two-bond chloranuide, so these inputs used to raise
 'Invalid SMILES'. "Nonstandard bonding numbers" (the Blue Book) names the atom with its λ;
- (:6446) keeps the halogens together in the seniority order, so the iodine drawing has the parent and
+keeps the halogens together in the seniority order, so the iodine drawing has the parent and
 the numbering of the input. The name is systematic_verified (another drawing never gives the PIN) and reads back
 to the input's full standard InChIKey.
 """
@@ -76,14 +76,14 @@ def test_the_iodine_drawing_keeps_the_hydrogens_of_the_input():
     ("ethyl(4-fluorophenyl)iodanuide", False),                # the parent, after the 'yl' of a substituent
     ("7λ3-ioda-2-azatricyclo[8.4.0.0^3,8]tetradeca-1(14),2,4,6,8,10,12-heptaene", False),  # parent 'a' prefix
     ("2λ3,3λ3-heptaiodatetracyclo[7.6.1]hexadecane", False),  # after a multiplying prefix, in the parent
-    #: 'chloryl' and 'bromyl' sort before 'chloro', 'fluoro', 'methyl' (and (g) then numbers them)
+    # 'chloryl' and 'bromyl' sort before 'chloro', 'fluoro', 'methyl' (and then numbers them)
     ("2,4-diiodylbenzoic acid", True),
     ("1-chloro-2-iodyl-3-methylbenzene", True),
     ("N-ethyl-N-iodylmethanamine", True),
     ("5-bromo-2-(1λ3-iodacyclohex-2-en-1-yl)pyridine", True),
     # 'difluoro-λ3-chloranyl' sorts before 'difluoroethyl'; 'difluoro-λ3-iodanyl' after it
     ("1-(2,2-difluoroethyl)-3-(difluoro-λ3-iodanyl)benzene", True),
-    #: 'benzo' keeps its 'o' before 'chlor' ('benzochloroxole'), not before 'iod' ('benziodoxole')
+    # 'benzo' keeps its 'o' before 'chlor' ('benzochloroxole'), not before 'iod' ('benziodoxole')
     ("1-hydroxy-1λ3,2-benziodoxol-3(1H)-one", True),
 ])
 def test_stem_may_change_the_spelling(iodine_name, changes):
@@ -128,7 +128,7 @@ def test_every_entry_point_names_it():
 
 @pytest.mark.opsin_gate
 def test_the_benzo_elision_before_iod_is_respelled():
-    """ (f) (the Blue Book) elides the 'o' of 'benzo' only before a vowel: the iodine drawing's
+    """(the Blue Book) elides the 'o' of 'benzo' only before a vowel: the iodine drawing's
     'benziodoxol' is 'benzochloroxol' for the chlorine compound, read back to the input."""
     with jvm_slots(1, purpose="test-halogen-drawing"):
         row = Orthonym(**_BEST_EFFORT).name_tiered("O=C1OCl(O)c2ccccc21")

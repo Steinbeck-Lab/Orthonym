@@ -11,7 +11,7 @@ compares net formal charge.
 
 These tests target the pure verdict function directly (deterministic, no OPSIN
 subprocess / gate-config dependence — the end-to-end fail-close is covered by the
- PIN-conformance gate which runs with all gates enabled).
+PIN-conformance gate which runs with all gates enabled).
 """
 from orthonym.namer import (
     _self_consistency_verdict,
@@ -36,7 +36,7 @@ def test_skeleton_mismatch_still_caught():
 
 
 def test_neutral_input_exempt_from_charge_check():
-    # Policy reversed by baeb8d1ab ("a name must reproduce the input's charge form...
+    # Policy reversed by baeb8d1ab ("a name must reproduce the input's charge form ...
     # compares the net charge and the protonation flag for every input"): a neutral input
     # is NOT exempt from the charge check. OPSIN reads 'methyl phosphate' as the dianion
     # (OP(=O)(O)OC is the neutral ester, whose name is 'methyl dihydrogen phosphate',

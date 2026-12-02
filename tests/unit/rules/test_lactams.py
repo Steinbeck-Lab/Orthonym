@@ -5,7 +5,7 @@ Tests cover:
 - Detection of lactams in ring sizes 4-7 (beta through epsilon)
 - Imide disambiguation (succinimide, maleimide, glutarimide rejected)
 - Naming with correct HW parent + vowel elision + -2-one suffix
-- End-to-end naming via name_compound
+- End-to-end naming via name_compound()
 - Negative tests (lactones, acyclic amides not detected)
 - Substituent handling (N-methyl, C-alkyl)
 """
@@ -24,7 +24,7 @@ from orthonym import name_compound
 
 @pytest.mark.unit
 class TestLactamDetection:
-    """Test is_monocyclic_lactam detection logic."""
+    """Test is_monocyclic_lactam() detection logic."""
 
     def test_beta_lactam_detected(self):
         """4-membered ring lactam (beta-lactam) is detected."""
@@ -120,7 +120,7 @@ class TestLactamDetection:
 
 @pytest.mark.unit
 class TestLactamNaming:
-    """Test name_monocyclic_lactam naming logic."""
+    """Test name_monocyclic_lactam() naming logic."""
 
     def test_beta_lactam_name(self):
         """Beta-lactam named as azetidin-2-one."""
@@ -181,7 +181,7 @@ class TestLactamNaming:
 
 @pytest.mark.unit
 class TestLactamEndToEnd:
-    """Test lactam naming through the full name_compound pipeline."""
+    """Test lactam naming through the full name_compound() pipeline."""
 
     def test_beta_lactam_e2e(self):
         """Beta-lactam through name_compound."""

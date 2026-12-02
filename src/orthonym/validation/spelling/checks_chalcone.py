@@ -1,12 +1,12 @@
-"""Spelling check: a chalcone is named 'chalcone' (registered with
+"""Spelling check a chalcone is named 'chalcone' (registered with
 :func:`orthonym.validation.pin_spelling.register`).
 
- (the Blue Book, under KETONES, Retained names): "The name 'chalcone' is the only
+(the Blue Book, under KETONES, Retained names): "The name 'chalcone' is the only
 retained name as a preferred IUPAC name and is limited to ring substitution only by characteristic groups lower than
 'ketone'. Chalcone refers only to the trans- or (E)- stereoisomer.", 'chalcone (PIN) (2E)-1,3-diphenylprop-2-en-1-one'
-(:28299), '2',4'-dihydroxy-3,3'-dimethoxychalcone (PIN) (2E)-1-(2,4-dihydroxy-3-methoxyphenyl)-3-(3-methoxyphenyl)
-prop-2-en-1-one' (:28303); a group senior to the ketone keeps the systematic name: '4-[(1E)-3-(2,4-dihydroxyphenyl)-3-
-oxoprop-1-en-1-yl]benzamide (PIN) (not 2',4'-dihydroxychalcone-4-carboxamide)' (:28305).
+, '2',4'-dihydroxy-3,3'-dimethoxychalcone (PIN) (2E)-1-(2,4-dihydroxy-3-methoxyphenyl)-3-(3-methoxyphenyl)
+prop-2-en-1-one'; a group senior to the ketone keeps the systematic name: '4-[(1E)-3-(2,4-dihydroxyphenyl)-3-
+oxoprop-1-en-1-yl]benzamide (PIN) (not 2',4'-dihydroxychalcone-4-carboxamide)'.
 
 The structure decides whether the name is the chalcone's (E-1,3-diaryl-prop-2-en-1-one, two benzene rings joined to the
 chain, each ring alone in its system, no group of the ketone's class or a senior one anywhere: nothing outside the chain

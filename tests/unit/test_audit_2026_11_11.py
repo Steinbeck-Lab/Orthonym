@@ -65,7 +65,7 @@ def test_the_polyacid_carve_out_is_bound_to_its_producer():
     from orthonym.validation.carveout_binding import polyacid_carveout_bound as _polyacid_carveout_bound
     name = "1,3-dicyanatodiphosphoric acid"
     smiles = "N#COP(=O)(O)OP(=O)(O)OC#N"
-    opsin_reading = "N#COP(=O)(OC#N)OP(=O)(O)O"       # OPSIN 2.9.0 puts both groups on: an isomer
+    opsin_reading = "N#COP(=O)(OC#N)OP(=O)(O)O"       # OPSIN 2.9.0 puts both groups on an isomer
     assert _polyacid_carveout_bound(name, smiles, opsin_reading)
     assert not _polyacid_carveout_bound(name, "CCO", "CCO")
     assert not _polyacid_carveout_bound("1,3-dichlorodisulfuric acid", "c1ccccc1", "c1ccccc1")

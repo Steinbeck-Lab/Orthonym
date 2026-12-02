@@ -1,7 +1,7 @@
 """
 Natural product scaffold detection via RDKit substructure matching.
 
-IUPAC: Retained names for natural product ring systems (steroids,
+IUPAC Retained names for natural product ring systems (steroids,
 terpenoids, alkaloids). These parent scaffolds have IUPAC-recommended retained
 names that take precedence over systematic von Baeyer nomenclature.
 
@@ -10,13 +10,13 @@ Uses flexible query patterns (bond-generic) so that unsaturated derivatives
 scaffold (cholestane). Stereochemistry is also relaxed in patterns to allow
 matching molecules with undefined or different stereocenters.
 
-IUPAC: Steroid parent hydrides use retained names (androstane,
+IUPAC Steroid parent hydrides use retained names (androstane,
 pregnane, cholestane, etc.) with modification for unsaturation.
 
 Provides:
-- detect_natural_product: Main detection entry point
-- get_non_scaffold_atoms: Identify atoms not part of matched scaffold
-- get_scaffold_substituents: Identify substituents attached to scaffold
+- detect_natural_product(): Main detection entry point
+- get_non_scaffold_atoms(): Identify atoms not part of matched scaffold
+- get_scaffold_substituents(): Identify substituents attached to scaffold
 """
 
 import logging
@@ -142,7 +142,7 @@ def _bfs_substituent(mol, start_idx: int, exclude_set: set) -> list:
 # Main detection functions
 # ---------------------------------------------------------------------------
 
-#: Results by exact graph (see:func:`_graph_signature`), across Mol objects: the PIN
+#: Results by exact graph (see :func:`_graph_signature`), across Mol objects: the PIN
 #: tier's promotion re-run (``namer._name_with_pin_promotion``) parses the same SMILES
 #: into a new Mol, and the per-Mol memo below misses there; the C70 fullerene spent
 #: 8 of its 15 s in two detections. Bounded, least recently used first out.
@@ -176,7 +176,7 @@ def _detect_by_graph(mol) -> Optional[Dict]:
 
 
 def detect_natural_product(mol) -> Optional[Dict]:
-    """Memoising front of:func:`_detect_natural_product_impl` (perf lever A7, 2026-09-13).
+    """Memoising front of :func:`_detect_natural_product_impl` (perf lever A7, 2026-09-13).
 
     ``classify_compound_class``, ``name_natural_product`` and ``select_parent_unified`` each
     call this on the same Mol in one pipeline pass (5,787 calls per 300 molecules, 1.2 s).
@@ -299,7 +299,7 @@ def _np_decoration_kind(mol, idx: int, nbr, in_scaffold: set) -> Optional[str]:
     """Class of the decoration ``nbr`` on scaffold atom ``idx``: a suffix class
     ('fv' / 'one' / 'ol'), a prefix name the NP assembler cites (fluoro, chloro,
     bromo, iodo, methyl, methoxy), or ``None`` for any other prefix (still a
-    detachable prefix for (f); unnamed, so it blocks the (g) tier)."""
+    detachable prefix for unnamed, so it blocks the (g) tier)."""
     from rdkit import Chem as _Chem
     bond = mol.GetBondBetweenAtoms(idx, nbr.GetIdx())
     z = nbr.GetAtomicNum()
@@ -336,20 +336,20 @@ def _canonical_scaffold_match(mol, query_mol, scaffold_smiles: str, first_match:
     ``GetSubstructMatch`` returns the FIRST match RDKit finds, and for a
     symmetric scaffold (tropane: C1<->C5, C2<->C4, C6<->C7) which match comes
     first depends on how the input SMILES is written, so the same molecule got
-    '(1R,3r,5S)-tropan-3-yl...' or '(1S,3r,5R)-tropan-3-yl...' (full gate,
+    '(1R,3r,5S)-tropan-3-yl ...' or '(1S,3r,5R)-tropan-3-yl ...' (full gate,
     determinism). The derivative is named by the rules of to
-    , the Blue Book), so among all matches pick by
-    ``### **** NUMBERING`` (:3219), in order:
+    (the Blue Book), so among all matches pick by
+    ``### NUMBERING``, in order:
 
-      (c):3256 the suffix / free valence -- the senior of ester '-yl', '-one',
+      (c) the suffix / free valence -- the senior of ester '-yl', '-one',
           '-ol' present, exactly as the NP assembler chooses it;
-      (e):3288 "low locants are given first to multiple bonds as a set and then
+      (e) "low locants are given first to multiple bonds as a set and then
           to double bonds";
-      (f):3301 the detachable prefixes "all considered together" (a demoted
+      (f) the detachable prefixes "all considered together" (a demoted
           ketone/hydroxy counts as oxo/hydroxy here);
-      (g):3307 the prefix cited first, by alphanumerical name (only when every
+      (g) the prefix cited first, by alphanumerical name (only when every
           prefix has a known name, so a partial list never ranks against the rule);
-      (j):3346 the CIP stereodescriptors with their locants
+      (j) the CIP stereodescriptors with their locants
           (``naming_utils.cip_locant_rank_key``);
       then the canonical atom ranks, which do not depend on the input spelling
       (any match still tied here gives the same name).

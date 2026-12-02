@@ -9,18 +9,18 @@ Four causes, each a class (every row below is a molecule of the class, none a sp
    numbers naphthalene only (``polycyclics._map_pah_atoms_to_iupac``): every locant was wrong and the
    round trip refused the name. "General methodology for naming substituent groups"
    (the Blue Book): the free valence takes the lowest locant the fixed numbering allows
-    gives anthracene and phenanthrene their numbering).
+   (gives anthracene and phenanthrene their numbering).
 3. A ring prefix with decorations took the multiplier 'di' from its spelling when the stem was one the
    spelling reader does not know ('9,9-dioctyl-9H-fluoren-2-yl', '3,6-di-tert-butyl-9H-carbazol-9-yl'):
-    "General methodology" (c) (the Blue Book): "any component which is substituted
+   "General methodology" (c) (the Blue Book): "any component which is substituted
    automatically requires use of the multiplicative forms 'bis', 'tris', etc."; the writers now record
    it (``assembly.prefix_derivation``).
-4. A spiro system as a ring-yl prefix: 'spirobi' (:10146) with the suffix 'yl'
-   ; ``9,9'-spirobi[fluoren]-3-yl``.
+4. A spiro system as a ring-yl prefix: 'spirobi' with the suffix 'yl'
+   ``9,9'-spirobi[fluoren]-3-yl``.
 
 A fifth: a molecule with no principal characteristic group whose fragment skeleton repeats (two
 carbazoles) was refused by ``strict_ring_prefix.skeleton_twin`` although a ring system outside the
-fragment is strictly senior: 1,10-phenanthroline, 14 skeletal atoms, against carbazole, 13).
+fragment is strictly senior (1,10-phenanthroline, 14 skeletal atoms, against carbazole, 13).
 """
 import pytest
 from rdkit import RDLogger
@@ -93,7 +93,7 @@ def test_a_decorated_ring_prefix_is_multiplied_by_bis(namer, _id, smiles, pin):
 
 
 def test_an_undecorated_ring_prefix_keeps_the_simple_multiplier(namer):
-    # (a) (the Blue Book): a simple prefix with a locant is enclosed and multiplied by 'di'
+    # (the Blue Book): a simple prefix with a locant is enclosed and multiplied by 'di'
     smiles = "c1cnc2c(c1-n1c3ccccc3c3ccccc13)ccc1c(ccnc12)-n1c2ccccc2c2ccccc12"
     row = namer.name_tiered(smiles)
     assert (row["name"], row["tier"]) == ("4,7-di(9H-carbazol-9-yl)-1,10-phenanthroline", "pin_verified"), row

@@ -1,6 +1,6 @@
-""" - N-substituted urea substituent prefix (W2F p6 Task 1).
+"""- N-substituted urea substituent prefix (W2F p6 Task 1).
 
-BB (the Blue Book,33354): urea substituent = (R-carbamoyl)amino;
+BB (the Blue Book): urea substituent = (R-carbamoyl)amino;
 'ureido'/'3-methylureido' NOT recommended. Distal-N substituents are cited inside the
 carbamoyl acyl name, enclosed.
 

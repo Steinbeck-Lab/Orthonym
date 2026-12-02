@@ -1,9 +1,9 @@
 """Isotope descriptors from OPSIN's locants of the unlabelled name (``rules/isotope_locant_map.py``, lane I).
 
- "nuclide descriptors" (the Blue Book): the nuclide symbols with their locants, in parentheses,
+"nuclide descriptors" (the Blue Book): the nuclide symbols with their locants, in parentheses,
 before the part of the name they refer to ('trichloro(12C)methane (PIN)'); an integer locant is repeated per atom
-('(1,1,1,3,3-2H5)pentan-2-one',:44208). A descriptor inside a substituent steps its marks up,
-'1,2-di[(13C)methyl]benzene',:7492). The decorator runs after the offset search finds nothing; every name reads back
+('(1,1,1,3,3-2H5)pentan-2-one'). A descriptor inside a substituent steps its marks up (
+'1,2-di[(13C)methyl]benzene'). The decorator runs after the offset search finds nothing; every name reads back
 to the full standard InChIKey (isotopic layer included) and is systematic_verified.
 """
 import pytest

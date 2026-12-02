@@ -9,14 +9,14 @@ ONE acid group, the first match of the perception, so the atom order decided whi
 spelling. lane/l16 b3 cut every group of one polyacid, in the order of the canonical ranks; this file pins
 the class on more rows and more spellings than that commit's test (other seeds, other acids, other metals).
 
- "Polyesters derived from a single acid component", (the Blue Book): "Fully esterified
+"Polyesters derived from a single acid component", (the Blue Book): "Fully esterified
 acids derived from a single acid are systematically named by placing the name(s) of the hydroxylic component denoted by an
-organyl group(s)... in front of the name of the acid component... Multiplicative prefixes are used to denote a
-multiplicity of identical organyl groups", 'dimethyl butanedioate (PIN)' (:31775). "Pseudoesters",
-(:32049): when E of R-CO-O-E is one of B, Al, In, Ga, Tl, Si, Ge, Sn, Pb,..., "the pseudoester is named as a traditional
+organyl group(s) ... in front of the name of the acid component ... Multiplicative prefixes are used to denote a
+multiplicity of identical organyl groups", 'dimethyl butanedioate (PIN)'. "Pseudoesters"
+: when E of R-CO-O-E is one of B, Al, In, Ga, Tl, Si, Ge, Sn, Pb, ..., "the pseudoester is named as a traditional
 ester, unless other names must be selected in accordance with the seniority order of classes, in decreasing order: salts >
 acids > anhydrides > esters", so the ester of a Group 14 organyl is named as the ester of the whole acid: 'bis(trimethylsilyl)
-butanedioate'. SENIORITY ORDER FOR CLASSES, Table 4.1 (:18158 ff.): class 9 esters rank above class 16 ketones and class 41
+butanedioate'. SENIORITY ORDER FOR CLASSES, Table 4.1: class 9 esters rank above class 16 ketones and class 41
 ethers, so the name that cites the second ester in an 'oxo[(...)oxy]methyl' prefix or as '1,4-dioxo-...butane' is a name of a
 lower class.
 """

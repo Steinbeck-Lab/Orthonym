@@ -1,4 +1,4 @@
-""" — / enclosing-marks fix for the mixed-acetal class.
+""" — /enclosing-marks fix for the mixed-acetal class.
 
 `_name_ether_substituted_chain` assembled >=2 DISTINCT unlocanted alkoxy
 prefixes with a bare ``''.join`` (``ethoxymethoxymethyl``); OPSIN then reads the
@@ -79,9 +79,9 @@ def test_besteffort_prefers_marked_substitutive_and_rts(smi, opsin_gate):
     # a-replacement rescue must NOT be what ships any more.
     assert 'oxa' not in out
     assert 'cyclohexa-1,3,5-triene' not in out
-    # the marked substitutive substituent must be present...
+    # the marked substitutive substituent must be present ...
     assert 'ethoxy(' in out
-    #... and it must still round-trip (/ 0-wrong preserved).
+    # ... and it must still round-trip (/ 0-wrong preserved).
     assert _rt_ok(out, smi), f"{out!r} did not round-trip to {smi}"
 
 
@@ -89,8 +89,8 @@ def test_besteffort_prefers_marked_substitutive_and_rts(smi, opsin_gate):
 def test_genuine_chain_areplacement_pins_unbroken():
     from orthonym import name_compound
     # fix a performance pass: (the Blue Book) needs four heterounits;
-    # '(1) 1-methoxy-2-(2-methoxyethoxy)ethane (PIN)' (:27756), '(4) 2,5,8,11-
-    # tetraoxadodecane (PIN)' (:27762). Was '2,5,8-trioxanonane'.
+    # '(1) 1-methoxy-2-(2-methoxyethoxy)ethane (PIN)', '(4) 2,5,8,11-
+    # tetraoxadodecane (PIN)'. Was '2,5,8-trioxanonane'.
     assert name_compound('COCCOCCOC') == '1-methoxy-2-(2-methoxyethoxy)ethane'
     assert name_compound('COCCOCCOCCOC') == '2,5,8,11-tetraoxadodecane'
     assert name_compound('COCOCOCOC') == '2,4,6,8-tetraoxanonane'

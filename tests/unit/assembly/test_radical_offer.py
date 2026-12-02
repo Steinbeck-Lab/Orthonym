@@ -4,10 +4,10 @@ A molecule with radical centres that nothing else names is named by the floor wi
 (``assembly/radical_offer.py``). The offer is made only for a molecule that every other path of the tier, the other
 offers included, has left without a name (``default_tier_offer.default_tier_row_for``), and what it cites is cited
 inside ``read_back_policy.radical_last_resort`` only: the lambda convention for a divalent or trivalent centre
- "The λ-convention", the Blue Book, sentence:40562: "This method is only for general nomenclature"),
-the free valences of one parent for several monovalent ones "CHOICE OF PARENT RADICAL",:40788, and
-"Multiple radical centers (polyradicals)",:40524), and for a monovalent centre on a ring atom the group of
-(:40426), with no bonding number cited for it.
+("The λ-convention", the Blue Book, sentence: "This method is only for general nomenclature"),
+the free valences of one parent for several monovalent ones ("CHOICE OF PARENT RADICAL", and
+"Multiple radical centers (polyradicals)"), and for a monovalent centre on a ring atom the group of
+, with no bonding number cited for it.
 """
 import pytest
 from rdkit import Chem

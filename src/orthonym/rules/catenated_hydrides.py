@@ -1,17 +1,17 @@
-"""Catenated Group-14/Group-15 / chalcogen(+N) hydride namer /.
+"""Catenated Group-14/Group-15 / chalcogen(+N) hydride namer (/).
 
 Alternating homonuclear a(ba)n catenated parent hydrides — a chain of identical
 Group-14 {Si, Ge, Sn, Pb} OR Group-15 {P, As, Sb, Bi} hub atoms linked by
 identical bridge heteroatoms {O, N, S, Se, Te}, terminated at both ends by a hub
 atom, everything else saturated with hydrogen::
 
-    [SiH3]O[SiH3] -> disiloxane (2 Si, 1 O)
-    [SiH3]O[SiH2]O[SiH3] -> trisiloxane (3 Si, 2 O)
-    [SiH3]N[SiH3] -> N-silylsilanamine (N bridge -> amine,
-    [SiH3]S[SiH3] -> disilathiane (S bridge; linking 'a')
-    [SnH3]O[SnH3] -> distannoxane (Sn)
-    [GeH3]O[GeH3] -> digermoxane (Ge)
-    P[Se]P -> diphosphaselenane (Group-15 hub, BB 8020 PIN)
+    [SiH3]O[SiH3]              -> disiloxane          (2 Si, 1 O)
+    [SiH3]O[SiH2]O[SiH3]       -> trisiloxane         (3 Si, 2 O)
+    [SiH3]N[SiH3] -> N-silylsilanamine (N bridge -> amine)
+    [SiH3]S[SiH3]              -> disilathiane        (S bridge; linking 'a')
+    [SnH3]O[SnH3]              -> distannoxane        (Sn)
+    [GeH3]O[GeH3]              -> digermoxane         (Ge)
+    P[Se]P -> diphosphaselenane (Group-15 hub, the Blue Book PIN)
 
 A nitrogen bridge is the exception: an '-azane' parent hydride is non-PIN for
 these, so N-bridged chains are named substitutively as amines on the
@@ -44,7 +44,7 @@ from .substituent_purity import organyl_prefix_name
 _GROUP14_STEM = {'Si': 'sil', 'Ge': 'germ', 'Sn': 'stann', 'Pb': 'plumb'}
 # Group-15 (pnictogen) hub stems, bare (trailing 'a' of the full 'a' term
 # phospha/arsa/stiba/bisma stripped) so the SAME stem+link+suffix elision
-# scheme below applies unmodified BB 8020: PH2-Se-PH2 ->
+# scheme below applies unmodified (the Blue Book: PH2-Se-PH2 ->
 # diphosphaselenane; 'phospha' + 'selenane' with no elision needed since
 # 'selenane' begins with a consonant -> stem 'phosph' + link 'a' + 'selenane').
 _GROUP15_STEM = {'P': 'phosph', 'As': 'ars', 'Sb': 'stib', 'Bi': 'bism'}
@@ -124,13 +124,13 @@ def name_catenated_hydride(mol) -> Optional[str]:
             if nonstandard_bonding_number(mol, a.GetIdx()) is not None:
                 return None
 
-    # (BB 26243/23547/16015): a NITROGEN-bridged hub a(ba)n chain is
+    # (the Blue Book): a NITROGEN-bridged hub a(ba)n chain is
     # NOT named as an '-azane' parent hydride — 'disilazane'/'trisilazane' are
     # explicitly non-PIN ("disilazane is not a recommended parent hydride, see
     # "). Nitrogen carries the amine functionality, so the PIN is built
-    # substitutively on the hub hydride 'silane'/'germane'/...:
-    # SiH3-NH-SiH3 -> N-silylsilanamine (preselected name, BB 26243)
-    # SiH3-NH-SiH2-NH-SiH3 -> N,N'-disilylsilanediamine (BB 23547)
+    # substitutively on the hub hydride 'silane'/'germane'/... :
+    # SiH3-NH-SiH3 -> N-silylsilanamine (preselected name, the Blue Book)
+    # SiH3-NH-SiH2-NH-SiH3 -> N,N'-disilylsilanediamine (the Blue Book)
     # (Documented only for the Group-14 family; a Group-15 hub falls through
     # this renderer's dict lookups and returns None, cascade-continuation.)
     if bridge_sym == 'N':
@@ -147,9 +147,9 @@ def _parent_name(hub_sym: str, bridge_sym: str, n_hubs: int) -> str:
     # not silthiane; siloxane keeps no linker — vowel-initial).
     link = '' if suffix[0] in _VOWELS else 'a'
     base = f"{stem}{link}{suffix}"
-    # The prefix counts the hub atoms of the chain, 'disiloxane',
+    # The prefix counts the hub atoms of the chain ('disiloxane',
     # 'diphosphaselenane'): a basic numerical term, never the 'bis' of a
-    # multiplied component (c) concerns multiplied components).
+    # multiplied component (concerns multiplied components).
     from ..assembly.naming_utils import simple_multiplier_word
     multiplier = simple_multiplier_word(n_hubs) or get_multiplier_prefix(n_hubs, base)
     return f"{multiplier}{base}"
@@ -165,13 +165,13 @@ _GROUP14_YL_NAME = {'Si': 'silyl', 'Ge': 'germyl', 'Sn': 'stannyl',
 
 def _name_nitrogen_bridged_group14(g14_sym: str, n_g14: int) -> Optional[str]:
     """Return the substitutive amine PIN for a nitrogen-bridged homonuclear
-    Group-14 a(ba)n chain /, else ``None`` (fail-closed).
+    Group-14 a(ba)n chain (/), else ``None`` (fail-closed).
 
     Only the two Blue-Book-documented members are built — a longer N-bridged chain
     is not a documented PIN and fails closed (cascade-continuation):
 
-        SiH3-NH-SiH3 -> N-silylsilanamine (BB 26243, preselected)
-        SiH3-NH-SiH2-NH-SiH3 -> N,N'-disilylsilanediamine (BB 23547)
+        SiH3-NH-SiH3 -> N-silylsilanamine (the Blue Book, preselected)
+        SiH3-NH-SiH2-NH-SiH3 -> N,N'-disilylsilanediamine (the Blue Book)
     """
     from ..assembly.naming_utils import apply_vowel_elision
     hydride = _GROUP14_HYDRIDE_NAME.get(g14_sym)
@@ -180,11 +180,11 @@ def _name_nitrogen_bridged_group14(g14_sym: str, n_g14: int) -> Optional[str]:
         return None
     if n_g14 == 2:
         # One Group-14 hydride is the parent bearing the amine; the far -EH3 is an
-        # N-'yl' substituent method 1, BB 26243).
+        # N-'yl' substituent (method 1, the Blue Book).
         return f"N-{yl}{apply_vowel_elision(hydride, 'amine')}"
     if n_g14 == 3:
         # The central Group-14 hydride bears both amines (a diamine); each amine
-        # nitrogen bears an -EH3 -> N,N'-di'yl' (BB 23547).
+        # nitrogen bears an -EH3 -> N,N'-di'yl' (the Blue Book).
         return f"N,N'-di{yl}{apply_vowel_elision(hydride, 'diamine')}"
     return None  # longer N-bridged chains: not a BB-documented PIN, fail closed
 
@@ -194,12 +194,12 @@ def _name_nitrogen_bridged_group14(g14_sym: str, n_g14: int) -> Optional[str]:
 # ---------------------------------------------------------------------------
 # The pnictogen (P/As/Sb/Bi) analogue of the polyazane family (N -> polyazane):
 # an unbranched chain of >=2 IDENTICAL Group-15 atoms, fully H-saturated,
-# neutral, acyclic, standard valence -> <multiplier><stem>, no elision
+# neutral, acyclic, standard valence -> <multiplier><stem> (no elision
 # of the multiplier vowel):
-# PP -> diphosphane (BB 39081; not 'diphosphine')
-# AsAsAsAsAs -> pentaarsane (BB 39083) H2Bi-BiH2 -> dibismuthane (BB 39278)
+# PP -> diphosphane (the Blue Book; not 'diphosphine')
+# AsAsAsAsAs -> pentaarsane (the Blue Book) H2Bi-BiH2 -> dibismuthane (the Blue Book)
 # Mirrors polyazane's saturated homonuclear-chain logic. Nitrogen deliberately
-# routes to polyazane (higher functionality of amines,; this family
+# routes to polyazane (higher functionality of amines); this family
 # is P/As/Sb/Bi only.
 _PNICTOGEN_STEM = {'P': 'phosphane', 'As': 'arsane', 'Sb': 'stibane',
                    'Bi': 'bismuthane'}
@@ -275,9 +275,9 @@ def name_homonuclear_pnictogen_chain(mol) -> Optional[str]:
 # distinct elements and TERMINATED at both ends by the element coming LATER in
 # the seniority order O > S > Se > Te (the JUNIOR terminal element)::
 #
-# HS-O-SH -> dithioxane (2 terminal S junior, 1 central O senior)
-# CH3-S-O-SH -> methyldithioxane (BB: not methylsulfane-OS-thioperoxol)
-# CH3-S-O-S-CH3 -> dimethyldithioxane
+#     HS-O-SH        -> dithioxane          (2 terminal S junior, 1 central O senior)
+#     CH3-S-O-SH     -> methyldithioxane    (BB: not methylsulfane-OS-thioperoxol)
+#     CH3-S-O-S-CH3  -> dimethyldithioxane
 #
 # Name = <multiplier(# terminal atoms)> + 'a'-term of the JUNIOR
 # terminal element + 'a'-term of the SENIOR central element + 'ane' (with 'a'
@@ -306,7 +306,7 @@ def _join_aterms(terms) -> str:
 
 
 def _try_aba_parent(mol, order, chal_set) -> Optional[str]:
-    """Attempt the direct a[ba]n PARENT match / over an
+    """Attempt the direct a[ba]n PARENT match (/) over an
     already-ordered single unbranched chalcogen chain: exactly two distinct
     elements strictly alternating, both termini the same JUNIOR element,
     terminal organyls only (internal atoms H-only). Returns the parent name
@@ -357,7 +357,7 @@ def _try_aba_parent(mol, order, chal_set) -> Optional[str]:
         return None
     base = _join_aterms([_CHALCOGEN_ATERM[terminal_elem],
                          _CHALCOGEN_ATERM[central_elem], 'ane'])
-    parent = f"{mult}{base}"                      # dithioxane / trithioxane...
+    parent = f"{mult}{base}"                      # dithioxane / trithioxane ...
     if not subs:
         return parent
 
@@ -367,25 +367,25 @@ def _try_aba_parent(mol, order, chal_set) -> Optional[str]:
     #: the organyl guard above is now the shared chokepoint, so a prefix
     # reaching here may carry LOCANTS ('propan-2-yl'), a retained italicized
     # prefix ('tert-butyl') or its own enclosing marks ('(4-bromophenyl)methyl').
-    # Raw `sorted` + bare concatenation was correct only for the letters-only
+    # Raw `sorted()` + bare concatenation was correct only for the letters-only
     # class the retired narrow walker could return, so ordering and marks are
     # delegated to the shared primitives — no local copy of either decision:
-    # * / `prefix_citation_sort_key` — alphanumerical citation
-    # order, which ignores enclosing marks and the italicized prefix;
-    # * BB 25719 `1,4-di(propan-2-yl)cyclohexane` (PIN) — a compound prefix is
-    # enclosed and the SIMPLE multiplier sits OUTSIDE the marks;
-    # * BB 16286 `*tert*-butyldi(methyl)phosphane` (PIN) + — a retained
-    # italicized prefix is cited bare and keeps its hyphen under a multiplier
-    # ('di-tert-butyl', never 'ditert-butyl').
+    # * /`prefix_citation_sort_key` — alphanumerical citation
+    #     order, which ignores enclosing marks and the italicized prefix;
+    # * the Blue Book `1,4-di(propan-2-yl)cyclohexane` (PIN) — a compound prefix is
+    #     enclosed and the SIMPLE multiplier sits OUTSIDE the marks;
+    # * the Blue Book `*tert*-butyldi(methyl)phosphane` (PIN) + — a retained
+    #     italicized prefix is cited bare and keeps its hyphen under a multiplier
+    #     ('di-tert-butyl', never 'ditert-butyl').
     from ..assembly.prefix_marks import mononuclear_substituent_block
     block = mononuclear_substituent_block(subs, max_count=max(_SUB_MULT_ABA))
     return None if block is None else f"{block}{parent}"
 
 
 def name_heterochalcogen_aba(mol) -> Optional[str]:
-    """Return the PIN for a pure-chalcogen a[ba]n parent hydride /
-    : dithioxane / methyldithioxane / dimethyldithioxane), or that
-    same parent bearing a terminal ``-ol`` suffix: HO-S-O-SH ->
+    """Return the PIN for a pure-chalcogen a[ba]n parent hydride (/
+    dithioxane / methyldithioxane / dimethyldithioxane), or that
+    same parent bearing a terminal ``-ol`` suffix (HO-S-O-SH ->
     dithioxanol) when exactly one terminal chalcogen is a bare ``-OH``
     principal group, else ``None`` (fail-closed cascade-continuation). Pure: no
     mol mutation.
@@ -416,7 +416,7 @@ def name_heterochalcogen_aba(mol) -> Optional[str]:
     if len(Chem.GetMolFrags(mol)) != 1:
         return None
     # The chalcogen chain itself is acyclic; a terminal organyl may be a ring
-    # ('C6H5-S-O-S-CH3 methyl(phenyl)dithioxane (PIN)',,
+    # ('C6H5-S-O-S-CH3 methyl(phenyl)dithioxane (PIN)',
     # the Blue Book), named by the organyl guard of _try_aba_parent. A
     # chalcogen ring atom (a thiophene or oxolane organyl) declines here.
     _ring_info = mol.GetRingInfo()

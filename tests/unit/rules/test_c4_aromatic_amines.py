@@ -1,4 +1,4 @@
-"""C4 — aromatic / diaryl amines named substitutively (completes task 1.6,.
+"""C4 — aromatic / diaryl amines named substitutively (completes task 1.6).
 
 The aliphatic secondary/tertiary amine case (CCCNCCC -> N-propylpropan-1-amine)
 was already substitutive. This cluster fixes the AROMATIC subfamily: an amine N
@@ -88,7 +88,7 @@ def test_c4_guard_iminodibenzoic_acid_stays_multiplicative():
     """4,4'-azanediyldibenzoic acid: fragments carry a senior PCG (CO2H) so the
     _all_fragments_are_simple_carbocycles guard is False -> the -NH- (azanediyl)
     multiplicative bridge is retained (NOT reclassified to an aniline).
-    Wave2: the divalent -NH- bridge PIN is 'azanediyl' (was 'imino')."""
+    Wave2 the divalent -NH- bridge PIN is 'azanediyl' (was 'imino')."""
     assert _pin("OC(=O)c1ccc(Nc2ccc(C(=O)O)cc2)cc1") == "4,4'-azanediyldibenzoic acid"
 
 
@@ -96,7 +96,7 @@ def test_c4_guard_amine_prefix_when_senior_group_present():
     """anilino / (N-alkylamino) must stay a PREFIX when a senior group (COOH)
     is on the ring — the amine is only promoted to the aniline suffix when it
     is the molecule-level principal group. OPSIN-verified fallback PIN. The amino
-    prefix cites its substituent without 'N-':, '4,4-bis(methylamino)
+    prefix cites its substituent without 'N-': '4,4-bis(methylamino)
     butanoic acid (PIN)' (the Blue Book)."""
     assert _pin("CNc1ccc(C(=O)O)cc1") == "4-(methylamino)benzoic acid"
 
@@ -114,7 +114,7 @@ def test_c4_guard_amine_prefix_when_senior_group_present():
 # ---------------------------------------------------------------------------
 
 # 2026-09-25 (pre-existing-failures plan, Task 5, TRIAGE row 98) change-asserted-value:
-# (the Blue Book): "Superscript arabic numbers, which are the locants of the parent structure, are used to differentiate the nitrogen atoms of di- and polyamines"; "N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine (PIN)" (:26404). Every substituted N of a diamine carries its ring locant, so 'N1-', never a
+# (the Blue Book): "Superscript arabic numbers, which are the locants of the parent structure, are used to differentiate the nitrogen atoms of di- and polyamines"; "N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine (PIN)". Every substituted N of a diamine carries its ring locant, so 'N1-', never a
 # bare 'N-'. OPSIN full-InChIKey RT exact.
 @pytest.mark.parametrize("smiles,expected", [
     ("Nc1ccc(Nc2ccccc2)cc1", "N1-phenylbenzene-1,4-diamine"),

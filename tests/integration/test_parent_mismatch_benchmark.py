@@ -10,10 +10,10 @@ a phase audit (55 compounds from v13 benchmark) found:
   - 28 hit cascade (correct parent selection, name wrong for other reasons)
   - 9 no ring systems (acyclic -- parent selection not applicable)
   - 7 "unclear" fallback (PG separated from ring/chain by 2+ hops -- a phase+)
-  - 5 (a) chain only
-  - 3 (a) ring only
+  - 5 chain only
+  - 3 ring only
   - 2 hydrocarbon rules
-  - 1 (b) PG count comparison
+  - 1 PG count comparison
 
 a phase changes:
   - Fixed is_principal_group_on_ring self-check (symmetry with chain counterpart)
@@ -29,7 +29,7 @@ import pytest
 from orthonym import name_compound
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 pytestmark = pytest.mark.usefixtures("np_producer_only")
 
 
@@ -46,7 +46,7 @@ EXPECTED_FIXED = [
     # cholestane: (b) furostan (gold row P14-NP-FUROSTAN, "was
     # non-retained epoxy-name"); the old 'cholest' substring named a different
     # skeleton. OPSIN 2.9.0 full-InChIKey: 'furostan' EXACT. (the Blue Book:
-    # 50943) identifies no PIN for Chapter; the stereoparent name is kept at the
+    # 50943) identifies no PIN for Chapter the stereoparent name is kept at the
     # PIN tier by the controller ruling (TRIAGE.md 'Controller rulings'; TRIAGE g5
     # C14).
     (
@@ -61,7 +61,7 @@ EXPECTED_FIXED = [
     # name ('stigmast'/'ergost'). Commit fa7a9a109 (2026-09-27, 'an undefined implied centre
     # declines the stereoparent') made the producer decline it on purpose; the name that
     # ships is the fully systematic one on the cyclopenta[a]phenanthrene fusion parent
-    #; OPSIN 2.9.0 full InChIKey exact). The stereoparent path is still
+    # (OPSIN 2.9.0 full InChIKey exact). The stereoparent path is still
     # asserted by the stereo-defined steroid rows of this list.
     (
         "CCC(CCC(C)C1CCC2C3C(O)C=C4CC(O)CCC4(C)C3CCC12C)C(C)C",
@@ -143,10 +143,10 @@ EXPECTED_FIXED = [
     ),
 
     # --- FUSED HETEROCYCLE ---
-    # a phase: ring_system_score prefers heterocyclic over carbocyclic
+    # a phase: ring_system_score() prefers heterocyclic over carbocyclic
     # quick-wins F-R8: (the Blue Book) keeps 'chromane' and 'isochromane'
     # out of PINs; the parent is the benzopyran, '3,4-dihydro-2H-1-benzopyran' and
-    # '3,4-dihydro-1H-2-benzopyran',:11815). Was 'chroman' / 'isochroman'.
+    # '3,4-dihydro-1H-2-benzopyran'. Was 'chroman' / 'isochroman'.
     (
         "Oc1ccc2c(c1)O[C@H](c1ccc(O)c(O)c1)[C@@H](O)[C@@H]2O",
         "1-benzopyran",
@@ -180,8 +180,8 @@ EXPECTED_FIXED = [
 
     # --- BRIDGED POLYCYCLIC ---
     # a phase: ring_system_score selects correct polycyclic parent
-    # quick-wins F-R8: the bridged fused name is the PIN, the Blue Book;
-    #:19532, fused > bridged fused > von Baeyer), built by bridged fused S2:
+    # quick-wins F-R8: the bridged fused name is the PIN (the Blue Book;
+    # fused > bridged fused > von Baeyer), built by bridged fused S2:
     # '...decahydro-3a,7-methanocyclopenta[8]annulene-3,6-diol'. Was 'tricyclo'.
     (
         "CC1(C)C[C@H](O)[C@]23CC[C@@H](O)[C@](C)(CC[C@@H]12)C3",
@@ -190,8 +190,8 @@ EXPECTED_FIXED = [
     ),
     (
         "CC1=C[C@@H]2/C=C(\\C)CCC[C@H](O)/C=C/C(=O)O[C@]23C(=O)N[C@@H](CC(C)C)[C@@H]3[C@@H]1C",
-        # DT4-B (2026-11-01): a ring of 8+ members fused to the isoindole takes its fusion name,
-        # the Blue Book "Fusion names... are preferred IUPAC names"), not the von Baeyer form
+        # DT4-B (2026-11-01): a ring of 8+ members fused to the isoindole takes its fusion name (
+        # the Blue Book "Fusion names ... are preferred IUPAC names"), not the von Baeyer form
         "oxacyclododecino[2,3-d]isoindole",
         "Bridged: macrocyclic lactone (canary)",
     ),
@@ -410,7 +410,7 @@ class TestPhase88FGInstanceCounting:
 
 
 class TestPhase88RingScoring:
-    """: Ring scoring tuple reorder before."""
+    """: Ring scoring tuple reorder (before)."""
 
     @pytest.mark.integration
     def test_pyridine_is_principal_ring(self):

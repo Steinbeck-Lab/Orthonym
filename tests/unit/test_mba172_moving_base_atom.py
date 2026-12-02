@@ -6,12 +6,12 @@ Blue-Book-cited PIN — NO string post-processing; the fixes are upstream
 (parent_to_prefix aldehyde branch + benzene functionalized-chain emitter).
 
 MBA pattern (AUTONOM / the Blue Book):
-  * suffix side — a terminal C-FG named as a suffix absorbs its central carbon
+  * suffix side  — a terminal C-FG named as a suffix absorbs its central carbon
     INTO the chain (`-dioic`/`-dial`/`-dinitrile` chain-length math). Already
     correct (whole-graph perception); locked here against regression.
-  * prefix side — `-CHO` on a substituent chain is absorbed -> `oxo` at the
-    terminal locant; `1-oxo...yl` acyl form is NON-PIN per the
-    Table-28.1 note); `formyl` ONLY when on a ring, not absorbable).
+  * prefix side  — `-CHO` on a substituent chain is absorbed -> `oxo` at the
+    terminal locant (`1-oxo...yl` acyl form is NON-PIN per the
+    Table-28.1 note); `formyl` ONLY when on a ring (not absorbable).
 """
 
 import pytest
@@ -87,9 +87,9 @@ def test_mba01_suffix_chain_math_locked(namer, smiles, expected):
     assert namer.name(smiles) == expected
 
 
-# --- (SECONDARY) — ester carbon-absorption . Armed/disarmed at ship. ---
+# --- (SECONDARY) — ester carbon-absorption. Armed/disarmed at ship. ---
 
-@pytest.mark.unit  # LANDED via w2f p2 substitutive partial-ester split);
+@pytest.mark.unit  # LANDED via w2f p2 (substitutive partial-ester split);
 # the xfail(strict) marker was removed per its own note ("if lands, remove the marker").
 def test_mba01_ester_carbon_absorption(namer, monkeypatch):
     # monoethyl succinate: ester C absorbed into the 4-C acid chain -> oxo + ethoxy,

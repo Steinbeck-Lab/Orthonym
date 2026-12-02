@@ -1,5 +1,5 @@
 """Pseudoketone routing for acyl-on-ring-nitrogen "hidden amides" (DD1 Fix 3,
-Blue Book / /.
+Blue Book / /).
 
 An acyl group on a *ring-system* nitrogen (or any skeletal heteroatom that is not
 an acyclic amine N) is NOT named as an amide: the ring N is a skeletal atom of a
@@ -8,13 +8,13 @@ ring parent hydride, so the C=O carbon becomes the principal group as a KETONE
 carbonyl carbon::
 
     CC(=O)N1CCCCC1 -> 1-(piperidin-1-yl)ethan-1-one
-    CCC(=O)N1CCCCC1 -> 1-(piperidin-1-yl)propan-1-one
+    CCC(=O)N1CCCCC1  -> 1-(piperidin-1-yl)propan-1-one
     CC(=S)N1CCCC1 -> 1-(pyrrolidin-1-yl)ethane-1-thione
 
 A formyl group (-CHO, -CHS) on the ring heteroatom is an aldehyde group, not a ketone: the name
-is the ring parent hydride with the suffix 'carbaldehyde', 'carbothialdehyde'...::
+is the ring parent hydride with the suffix 'carbaldehyde', 'carbothialdehyde' ...::
 
-    O=CN1CCCC1 -> pyrrolidine-1-carbaldehyde
+    O=CN1CCCC1       -> pyrrolidine-1-carbaldehyde
 
 Detection is on the original graph: the amide N must be a RING member and the
 carbonyl carbon must be EXOCYCLIC to that ring (so a lactam, whose C=O is itself
@@ -51,7 +51,7 @@ _AMIDE_FGS = (
 _CHALCOGEN_KETONE_SUFFIX = {"O": "one", "S": "thione", "Se": "selone", "Te": "tellone"}
 _CHALCOGENS = ("O", "S", "Se", "Te")
 
-# carbonyl chalcogen symbol -> suffix of the -CHX group on a ring,.
+# carbonyl chalcogen symbol -> suffix of the -CHX group on a ring.
 _CHALCOGEN_CARBALDEHYDE_SUFFIX = {
     "O": "carbaldehyde", "S": "carbothialdehyde", "Se": "carboselenaldehyde",
     "Te": "carbotelluraldehyde",
@@ -122,7 +122,8 @@ def is_hidden_amide(mol, amide_match) -> Optional[Tuple[int, int, str]]:
 def _ring_aldehyde_name(mol, ring_atoms, ring_n: int, chalcogen: str) -> Optional[str]:
     """The name of a -CHX group on the heteroatom ``ring_n`` of a single ring that carries
     nothing else, as the ring parent hydride with the suffix of the group: 'pyrrolidine-1-
-    carbaldehyde', 'aziridine-1-carbothialdehyde', the Blue Book;,:35036). The parent and the locant are those of ``monocycle_form``, the numbering
+    carbaldehyde', 'aziridine-1-carbothialdehyde' (the Blue Book
+    Table 6.4). The parent and the locant are those of ``monocycle_form``, the numbering
     of with the free valence on ``ring_n``. ``None`` for a ring system that is not a
     heteromonocycle, or whose free valence sits on a hydro-prefix atom."""
     suffix = _CHALCOGEN_CARBALDEHYDE_SUFFIX.get(chalcogen)
@@ -233,14 +234,14 @@ def name_pseudoketone(features: Any, style: str = "pin") -> Optional[str]:
         return None
 
     length = len(chain)
-    base = f"{get_chain_prefix(length)}ane"  # 'methane', 'ethane', 'propane',...
+    base = f"{get_chain_prefix(length)}ane"  # 'methane', 'ethane', 'propane', ...
     joined = apply_vowel_elision(base, ketone_suffix)  # 'methanone' / 'ethanethione'
     if length == 1:
-        # The carbonyl carbon carries a hydrogen: the group is -CHO (-CHS,...) on a ring
+        # The carbonyl carbon carries a hydrogen: the group is -CHO (-CHS, ...) on a ring
         # heteroatom, an aldehyde group and not a ketone. "Names based on
         # suffixes" (the Blue Book): "The suffix 'carbaldehyde' is used when the -CHO
         # group is attached to a carbon atom of a ring or ring system, or to a heteroatom";
-        # the chalcogen analogues take the suffixes of (:35036).
+        # the chalcogen analogues take the suffixes of.
         aldehyde = _ring_aldehyde_name(mol, ring_atoms, ring_n, chalcogen)
         if aldehyde is not None:
             return aldehyde
@@ -261,8 +262,8 @@ def name_pseudoketone(features: Any, style: str = "pin") -> Optional[str]:
 
 def _senior_to_the_pseudoketone(features: Any, carbonyl_c: int) -> bool:
     """True when the molecule has a group senior to a ketone, or a second ketone, other than this hidden amide: the pseudoketone is a
-    ketone,:33127), so a nitrile or an aldehyde is the principal group and the acyl group on the ring
-    nitrogen its prefix ('4-(piperidine-1-carbonyl)benzonitrile'), (:18162)."""
+    ketone, so a nitrile or an aldehyde is the principal group and the acyl group on the ring
+    nitrogen its prefix ('4-(piperidine-1-carbonyl)benzonitrile'),."""
     from .seniority import seniority_index
     mol = features.mol
     for match in mol.GetSubstructMatches(_ACYL_N):
@@ -289,7 +290,7 @@ def _senior_to_the_pseudoketone(features: Any, carbonyl_c: int) -> bool:
 from rdkit import Chem as _Chem  # noqa: E402
 _ACYL_N = _Chem.MolFromSmarts("[#7]-[#6]=[O,S,Se,Te]")
 
-#: groups cited only as prefixes /, never a principal group beside a ketone
+#: groups cited only as prefixes (/), never a principal group beside a ketone
 _PREFIX_ONLY_GROUPS = frozenset({
     'B', 'Br', 'C', 'Cl', 'F', 'I', 'N', 'O', 'P', 'S', 'bromo', 'chloro', 'fluoro', 'iodo', 'alkene', 'alkyne',
     'ether', 'aromatic_ether', 'vinyl_ether', 'nitro', 'nitroso', 'isocyanate', 'isothiocyanate',
@@ -299,9 +300,9 @@ _PREFIX_ONLY_GROUPS = frozenset({
 def _ring_acyl_methanone(mol, carbonyl_c: int, ring_n: int, n_side: set, chalcogen: str, ringyl) -> Optional[str]:
     """The pseudoketone of a ring acyl group on a ring nitrogen, '{R}({ring-N-yl})methanone': "'Hidden'
     amides" (the Blue Book) "An N-acyl group attached to a nitrogen atom of a heterocyclic system is now
-    preferably named as a pseudoketone (see, ", the methanone carrying both groups as a mononuclear
-    parent ('phenyl(tetrasulfanyl)methanone (PIN)',:24934;:7272). Only when the carbonyl carbon's
-    other neighbour is a ring atom: a chain acyl keeps its chain ('1-(piperidin-1-yl)ethan-1-one (PIN)',:33129), a
+    preferably named as a pseudoketone ", the methanone carrying both groups as a mononuclear
+    parent ('phenyl(tetrasulfanyl)methanone (PIN)',). Only when the carbonyl carbon's
+    other neighbour is a ring atom: a chain acyl keeps its chain ('1-(piperidin-1-yl)ethan-1-one (PIN)'), a
     substituted one too. None otherwise or when a part has no name."""
     from ..assembly.prefix_marks import mononuclear_substituent_block
     from ..assembly.substituent_enumerator import name_substituent
@@ -410,7 +411,7 @@ def _acyl_hub_parts(mol, carbon: Optional[int] = None, hubs: Optional[frozenset]
     # A ring is never an acyclic chain. The longest path runs through ring atoms (benzoyl gives
     # a chain of seven carbons, cyclopropanecarbonyl one of four), and the acyl group of a ring
     # is named from the ring: Acyl groups derived from systematically named
-    # carboxylic acids (the Blue Book, example:30628), 'cyclohexanecarbonyl'.
+    # carboxylic acids (the Blue Book, example), 'cyclohexanecarbonyl'.
     ring_info = mol.GetRingInfo()
     if any(ring_info.NumAtomRings(c) for c in chain):
         return None
@@ -439,11 +440,11 @@ def _acyl_carbon(atom) -> bool:
 
 def _peroxy_pseudoester(catom, hub) -> bool:
     """The class of the pseudoester example of Pseudoesters (the Blue Book,
-    example:32078): an acyl group on S, Se or Te whose other bond goes to a peroxy chain
+    example): an acyl group on S, Se or Te whose other bond goes to a peroxy chain
     -O-O-R' that ends in an organyl carbon, R-CO-E-O-O-R' with R' not an acyl group.
 
-    Its diacyl analogue (R' acyl) is (:32358) and a chalcogen chain that does not start
-    with a peroxy group is (:39473); the book spells both with the locant in front of the
+    Its diacyl analogue (R' acyl) is and a chalcogen chain that does not start
+    with a peroxy group is; the book spells both with the locant in front of the
     marks."""
     others = [nb for nb in hub.GetNeighbors()
               if nb.GetIdx() != catom.GetIdx() and nb.GetAtomicNum() > 1]
@@ -479,17 +480,17 @@ def _group16_pseudoketone_name(mol, catom, hub, hub_frag, chain) -> Optional[str
     if _peroxy_pseudoester(catom, hub):
         # Pseudoesters (the Blue Book, "When 'E' is an element belonging to
         # Group 16, the pseudoester is named as a pseudoketone") prints its example with the locant
-        # inside the marks of the prefix: '[1-(methylperoxy)sulfanyl]butan-1-one (PIN)' (:32078).
+        # inside the marks of the prefix: '[1-(methylperoxy)sulfanyl]butan-1-one (PIN)'.
         # OPSIN reads that spelling as ambiguous, so the validity gate licenses this class
         # (validation.opsin_ambiguity.licensed_ambiguity).
         return f"{apply_enclosing_marks('1-' + hubyl, -1)}{base_name}-1-one"
     # The hub substituent is a prefix of the ketone, cited with the locant of the carbonyl
     # carbon in front of its enclosing marks: (the Blue Book) '1-{[(methylsulfanyl)
-    # oxy]selanyl}propan-1-one (PIN)' (:39497), '1-[(acetylperoxy)sulfanyl]ethan-1-one
-    # (PIN)' (:32368), '1-[(dimethylamino)oxy]ethan-1-one (PIN)' (:32070) and
-    # '1-(methoxydisulfanyl)ethan-1-one (PIN)' (:28277). The marks of the prefix follow
-    # the nesting order of (:7444), so a prefix that has marks of its own takes the next
-    # level. Citation of locants (:2869): the locant stands in front of the marks, and
+    # oxy]selanyl}propan-1-one (PIN)', '1-[(acetylperoxy)sulfanyl]ethan-1-one
+    # (PIN)', '1-[(dimethylamino)oxy]ethan-1-one (PIN)' and
+    # '1-(methoxydisulfanyl)ethan-1-one (PIN)'. The marks of the prefix follow
+    # the nesting order of, so a prefix that has marks of its own takes the next
+    # level. Citation of locants: the locant stands in front of the marks, and
     # OPSIN reads the name once.
     marked = hubyl if _is_fully_enclosed(hubyl) else apply_enclosing_marks(hubyl, -1)
     return f"1-{marked}{base_name}-1-one"
@@ -511,12 +512,12 @@ def pseudoester_book_name(mol) -> Optional[str]:
 def _below_pin_if_other_acyl_is_longer(mol, name: Optional[str], catom, chain_length: int) -> Optional[str]:
     """``name`` of a diacyl chalcogen chain, recorded as not the PIN when its parent is not the senior acyl chain.
 
-     Diacyl derivatives of trioxidane and chalcogen analogues (the Blue Book): the compound is
+    Diacyl derivatives of trioxidane and chalcogen analogues (the Blue Book): the compound is
     "named substitutively as a pseudoketone", and each acyl group is a candidate parent: the parent is the senior
-    chain SENIORITY OF ACYCLIC CHAINS (THE PRINCIPAL CHAIN),:20916, "(b) has the greater number of
-    skeletal atoms"), so 'CH3-CH2-CO-OO-S-CO-CH3' is '1-[(acetylsulfanyl)peroxy]propan-1-one (PIN)' (:39499,
-    under and not the name on the acetyl group, whose hub (the sulfur) is the only one this producer
-    names. Where the two chains are equally long the book decides by alphanumerical order (:32368), which the
+    chain (SENIORITY OF ACYCLIC CHAINS (THE PRINCIPAL CHAIN), "(b) has the greater number of
+    skeletal atoms"), so 'CH3-CH2-CO-OO-S-CO-CH3' is '1-[(acetylsulfanyl)peroxy]propan-1-one (PIN)' (
+    under) and not the name on the acetyl group, whose hub (the sulfur) is the only one this producer
+    names. Where the two chains are equally long the book decides by alphanumerical order, which the
     name built keeps."""
     if not name:
         return name
@@ -540,8 +541,8 @@ def _below_pin_if_other_acyl_is_longer(mol, name: Optional[str], catom, chain_le
 def _longer_acyl_on_the_oxygen_end(mol, catom, hub, chain_length: int):
     """The parts of the acyl group at the far end of the chalcogen chain from ``hub`` when it is bonded to an oxygen
     and its carbon chain is longer: (the Blue Book) names a diacyl chalcogen chain as a pseudoketone
-    on the senior acyl chain (b),:20916, the greater number of skeletal atoms), 'CH3-CH2-CO-OO-S-CO-CH3
-    1-[(acetylsulfanyl)peroxy]propan-1-one (PIN)' (:39499). Else None."""
+    on the senior acyl chain (the greater number of skeletal atoms), 'CH3-CH2-CO-OO-S-CO-CH3
+    1-[(acetylsulfanyl)peroxy]propan-1-one (PIN)'. Else None."""
     prev, cur, prev_symbol = catom.GetIdx(), hub, None
     for _ in range(8):
         nxt = [nb for nb in cur.GetNeighbors() if nb.GetIdx() != prev and nb.GetAtomicNum() > 1]
@@ -560,7 +561,7 @@ def _longer_acyl_on_the_oxygen_end(mol, catom, hub, chain_length: int):
 
 
 def name_acyl_hetero_pseudoketone(mol) -> Optional[str]:
-    """(b) / acyl on Si/Ge/P/As (Wave-2 completion C):
+    """/ acyl on Si/Ge/P/As (Wave-2 completion C):
     CC(=O)[SiH3] -> 1-silylethan-1-one, [PH2]C(=O)CCC -> 1-phosphanylbutan-1-one
     (both BB verbatim). The ketone SMARTS requires C on both flanks, so these
     molecules previously perceived NO functional group and died unnamed.
@@ -580,7 +581,7 @@ def name_acyl_hetero_pseudoketone(mol) -> Optional[str]:
     if hub.GetSymbol() in _CHALCOGEN_HUBS:
         from .chalcogen_peroxyanhydrides import name_chalcogen_peroxy_anhydride
         if name_chalcogen_peroxy_anhydride(mol):
-            return None     # an acyl-S-S-acyl molecule is an anhydride (class 8,:18181), senior to a pseudoketone (:18189)
+            return None     # an acyl-S-S-acyl molecule is an anhydride (class 8), senior to a pseudoketone
         longer = _longer_acyl_on_the_oxygen_end(mol, catom, hub, len(chain))
         if longer is not None:
             return _group16_pseudoketone_name(mol, *longer)
@@ -609,16 +610,16 @@ def name_acyl_hetero_pseudoketone(mol) -> Optional[str]:
         else:
             #: the organyl guard is the shared chokepoint, so a hub organyl
             # may now be cyclic, branched, unsaturated or long — and its prefix may
-            # carry locants, a retained italicized prefix, or its own marks. The
+            # carry locants, a retained italicized prefix, or its own marks.  The
             # hub is a MONONUCLEAR skeleton, so composition follows
-            # (BB 7272, verbatim): "the first cited substituent never has enclosing
-            # marks unless it includes a locant. The second and further
+            # (the Blue Book, verbatim): "the first cited substituent never has enclosing
+            # marks unless it includes a locant.  The second and further
             # substituents are each enclosed with parentheses even for simple
-            # substituents. When the simple substituent groups are accompanied by
+            # substituents.  When the simple substituent groups are accompanied by
             # multiplicative prefixes such as 'di' and 'tri', the multiplicative
-            # prefixes are not included in the parentheses." BB 39228
+            # prefixes are not included in the parentheses." the Blue Book
             # `4-[ethyl(methyl)phosphanyl]-1H-imidazole` (PIN) shows the rule
-            # holding for this SUBSTITUENT-PREFIX shape (silyl analogue: BB 3545
+            # holding for this SUBSTITUENT-PREFIX shape (silyl analogue: the Blue Book
             # `3-[amino(methyl)silyl]...` (PIN)), which is why the bare-concatenated
             # `ethylmethylphosphanyl` this block used to emit was non-PIN.
             #
@@ -640,9 +641,9 @@ def name_acyl_hetero_pseudoketone(mol) -> Optional[str]:
     if not hubyl:
         return None
     # Compound hub names take enclosing marks (1-(trimethylsilyl)propan-2-one
-    # engine precedent); the bare silyl/phosphanyl forms stay unmarked. The marks
+    # engine precedent); the bare silyl/phosphanyl forms stay unmarked.  The marks
     # ESCALATE (-> [ over an inner pair, which a raw f"({hubyl})"
-    # could not do: BB 39228 writes `[ethyl(methyl)phosphanyl]`, never
+    # could not do: the Blue Book writes `[ethyl(methyl)phosphanyl]`, never
     # `(ethyl(methyl)phosphanyl)`.
     from ..assembly.naming_utils import apply_enclosing_marks as _marks
     token = hubyl if hubyl in ('silyl', 'germyl', 'phosphanyl', 'arsanyl') \
@@ -660,7 +661,7 @@ _CHALCOGENCHAIN_MULT = multiplier_table(6)
 
 
 def name_acyl_chalcogenchain_pseudoketone(mol) -> Optional[str]:
-    """ (BB 39389): an acyl group terminating a HOMOGENEOUS chain of
+    """(the Blue Book): an acyl group terminating a HOMOGENEOUS chain of
     >=3 identical chalcogens (``-O-O-OH`` = trioxidane) is named as a pseudoketone
     whose carbonyl component is the parent (``-one``) and the chalcogen chain is
     the ``-yl`` substituent::

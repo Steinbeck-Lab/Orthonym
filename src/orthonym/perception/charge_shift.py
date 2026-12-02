@@ -2,8 +2,8 @@
 
 A cation whose +1 can sit on several nitrogen atoms is one species whatever SMILES draws the charge (the contributor guide core
 principle 4 "Determinism"), and the hydron that names it sits on one atom of the delocalised system:
-"General rule for systematically naming cationic centers in parent hydrides" (the Blue Book),:41368: "A cation
-derived formally by adding one or more hydrons to any position of a neutral parent hydride... is named by replacing the
+"General rule for systematically naming cationic centers in parent hydrides" (the Blue Book),: "A cation
+derived formally by adding one or more hydrons to any position of a neutral parent hydride ... is named by replacing the
 final letter 'e' of the parent hydride name, if any, by the suffix 'ium'".
 
 Give each atom of a Kekule structure p, its number of pi bonds (a double bond counts one, a triple bond two). A shift of
@@ -17,7 +17,7 @@ The +1 does not move in a pi system that holds a carbanion centre, a carbon with
 carbene drawn as the zwitterion ``[N+]=[C-]`` (the +1 would swap between the two nitrogen atoms of N-C(-)=N+), an
 N-ylide, an isocyanide or a dicyanomethanide conjugated with the cation. RDKit's enumeration writes a carbene, an
 N-ylide and an isocyanide as one structure. For a dicyanomethanide it writes more, among them the +1 on the other
-nitrogen, but only with the charge of the carbanion moved onto a nitrile nitrogen, and:func:`accepted_charge_forms`
+nitrogen, but only with the charge of the carbanion moved onto a nitrile nitrogen, and :func:`accepted_charge_forms`
 rejects that drawing because only nitrogen atoms may change their charge. So the forms RDKit gives such a group are the
 drawn one alone, and a form that RDKit's filtered enumeration does not give is not offered here either
 (:meth:`_Drawing.in_carbanion_system`). Measured on the corpus rows that RDKit finished and that hold a carbanion in a
@@ -28,17 +28,17 @@ or cut off from the cation by sp3 atoms, does not stop a shift.
 The contract of every function that answers a question about forms is: an empty answer is a proof (no form, no site),
 and ``None`` is "undecided" with one reason code in ``why``. A caller treats ``None`` as unknown, never as empty.
 Reason codes:
-  ``metal`` a metal bonded in a fragment that holds a mobile nitrogen cation
-  ``radical`` an unpaired electron in such a fragment, for the questions that read structures, not forms
-  ``kekulize`` no Kekule structure
-  ``configurations`` more lost and donor choices or Kekule alternatives than the count allows
-  ``nodes`` more matching nodes than the count allows
-  ``bond_order`` a matching that no bond order draws
-  ``inchi`` no standard InChIKey for the drawing, so no form can be checked against it
-  ``anion`` an anionic pi atom beside a +1 that cannot reach a site without moving the anion too
+  ``metal``           a metal bonded in a fragment that holds a mobile nitrogen cation
+  ``radical``         an unpaired electron in such a fragment, for the questions that read structures, not forms
+  ``kekulize``        no Kekule structure
+  ``configurations``  more lost and donor choices or Kekule alternatives than the count allows
+  ``nodes``           more matching nodes than the count allows
+  ``bond_order``      a matching that no bond order draws
+  ``inchi``           no standard InChIKey for the drawing, so no form can be checked against it
+  ``anion``           an anionic pi atom beside a +1 that cannot reach a site without moving the anion too
 
 Two counts of the graph of pi-capable atoms (:func:`pi_capable`) choose between RDKit's resonance enumeration and this
-module::func:`pi_atoms` for the enumeration with ``UNCONSTRAINED_CATIONS`` (:func:`charge_drawings`) and
+module: :func:`pi_atoms` for the enumeration with ``UNCONSTRAINED_CATIONS`` (:func:`charge_drawings`) and
 :func:`pi_work` for the one without a flag. The graph is the same for every drawing of the charge, so one species takes
 one route.
 """
@@ -50,7 +50,7 @@ from rdkit import Chem
 #: pi atoms of the largest pi system up to which RDKit's enumeration with ``UNCONSTRAINED_CATIONS`` is asked. RDKit
 #: builds every bond-order arrangement of a conjugated group, about x3 to x8 per linked ring.
 RDKIT_RESONANCE_MAX_CONJUGATED = 32
-#::func:`pi_work` up to which RDKit's enumeration without a flag is asked. Its cost follows the acyclic groups that
+#: :func:`pi_work` up to which RDKit's enumeration without a flag is asked. Its cost follows the acyclic groups that
 #: carry charge (azide, diazonium, azo, nitroso: about x7 to x13 each), not the rings.
 RDKIT_RESONANCE0_MAX_WORK = 28
 #: lost and donor choices, and Kekule alternatives, tried in one call before the answer is undecided
@@ -167,7 +167,7 @@ def rdkit_flags0_affordable(mol) -> bool:
 
 def charge_drawings(mol, rdkit_source, *, why=None) -> Optional[List[Chem.Mol]]:
     """The drawings of ``mol`` that the charge-only forms of its species are read from: ``rdkit_source(mol)`` (RDKit's
-    resonance structures, with ``UNCONSTRAINED_CATIONS``) when:func:`rdkit_flags8_affordable`, else
+    resonance structures, with ``UNCONSTRAINED_CATIONS``) when :func:`rdkit_flags8_affordable`, else
     :func:`charge_shift_forms`. RDKit builds every bond-order arrangement of a conjugated group and its C++ call cannot
     be interrupted, so a molecule above the bound never reaches ``rdkit_source``. ``None`` is undecided (``why`` receives
     the reason code): the caller names the input as drawn, it does not ask RDKit."""
@@ -180,7 +180,7 @@ def accepted_charge_forms(mol, smiles: str, candidates) -> Dict[str, Tuple[str, 
     """The charge-only forms of ``mol`` among ``candidates`` (drawings of the same species, as ``Mol`` or ``None``), as
     {canonical SMILES: (string, atom order or None)}: the drawing ``smiles`` itself first (order None), then each
     candidate that is a charge-only form, in the order the candidates come. The candidates are RDKit's resonance
-    structures or the output of:func:`charge_shift_forms`; one filter decides for both. A candidate is a form when every
+    structures or the output of :func:`charge_shift_forms`; one filter decides for both. A candidate is a form when every
     atom keeps its hydrogen count, no atom has an unpaired electron, only nitrogen atoms change their charge, the +1 only
     changes places and goes onto a neutral nitrogen with three connections (a lone pair to give: amidinium, guanidinium,
     azolium), and the number of double bonds between an aromatic and a non-aromatic atom is the drawing's. It is read
@@ -189,7 +189,7 @@ def accepted_charge_forms(mol, smiles: str, candidates) -> Dict[str, Tuple[str, 
 
     The +1 of an azido group does not move (:func:`azide_atoms`): a form in which an atom of the group in either
     drawing loses or gains the +1 is no form. ``namer._charge_forms`` says it: "A cumulated or dipolar nitrogen cation (an
-    azide, a diazo compound, a nitrilium) moves a -1, not a +1, between its resonance structures... such an input is named
+    azide, a diazo compound, a nitrilium) moves a -1, not a +1, between its resonance structures ... such an input is named
     as it is drawn". Without the rule RDKit's enumeration of ``CN(C)N=[N+]=[N-]`` offered ``C[N+](C)=NN=[N-]`` (the +1 on
     the amine nitrogen, a neutral nitrogen with three connections) and the form choice shipped the name of that drawing,
     read by OPSIN to other atoms than the azide the input draws."""
@@ -237,7 +237,7 @@ def accepted_charge_forms(mol, smiles: str, candidates) -> Dict[str, Tuple[str, 
 
 
 def azide_atoms(mol) -> frozenset:
-    """The atoms of the azido groups of ``mol``, in whichever of the three drawings of:data:`_AZIDE_DRAWINGS` it
+    """The atoms of the azido groups of ``mol``, in whichever of the three drawings of :data:`_AZIDE_DRAWINGS` it
     has them. "AZIDES" (the Blue Book): the group -N3 (-N=N+=N-) is named by the prefix 'azido'; its
     charges are the bonding of that prefix, not ionic centres that move."""
     if not any(a.GetFormalCharge() == 1 for a in mol.GetAtoms()):
@@ -249,7 +249,7 @@ def has_mobile_cation(mol) -> bool:
     """True when ``mol`` has a cationic nitrogen (:data:`MOBILE_N_CATION`) that is no atom of an azido group.
 
     The +1 of an azido group does not move (:func:`azide_atoms`), so a molecule whose only such nitrogens are
-    azide atoms is not enumerated::func:`accepted_charge_forms` rejects every candidate that moves the azide's charge.
+    azide atoms is not enumerated: :func:`accepted_charge_forms` rejects every candidate that moves the azide's charge.
     A cation the pattern does not match (a nitrilium beside an amine) then gets no charge form either, as it gets none
     in a molecule without an azide, where the pattern finds nothing and the enumeration is not asked. Asked
     before RDKit's resonance enumeration, which a long chain of azo and azido nitrogens costs 4 times more for each
@@ -263,7 +263,7 @@ def has_mobile_cation(mol) -> bool:
 
 
 def charge_places(forms) -> int:
-    """How many different places the +1 takes among ``forms`` (the values of:func:`accepted_charge_forms`):
+    """How many different places the +1 takes among ``forms`` (the values of :func:`accepted_charge_forms`):
     the set of atoms of the input that carry a +1 in the form, read from its string through its atom order. Two
     forms with the +1 on the same atoms are Kekule structures of one placement, so a count of forms exceeds the
     count of placements wherever a conjugated system that RDKit does not aromatise has more than one."""
@@ -287,7 +287,7 @@ _CONFIGURED_ATOM = frozenset({Chem.ChiralType.CHI_TETRAHEDRAL_CW, Chem.ChiralTyp
 def stereo_elements(mol, order: Optional[Tuple[int, ...]] = None) -> Dict[tuple, bool]:
     """The configured stereo elements of ``mol``: each double bond that carries an E/Z (cis/trans) configuration
     and each atom that carries a tetrahedral chiral tag, keyed by its atoms in the numbering of the INPUT
-    (``order[k]`` is the input's atom of atom k of ``mol``, as in:func:`accepted_charge_forms`; None is the
+    (``order[k]`` is the input's atom of atom k of ``mol``, as in :func:`accepted_charge_forms`; None is the
     identity), and valued by the configuration itself in a way that does not depend on how ``mol`` numbers or
     writes its atoms. A double bond: ``('=', {begin, end})`` is True when the lowest-numbered neighbours at the two
     ends lie on the same side (RDKit's reference atoms of the bond, re-expressed on those neighbours). A chiral atom:
@@ -320,7 +320,7 @@ def stereo_elements(mol, order: Optional[Tuple[int, ...]] = None) -> Dict[tuple,
 
 
 def kept_stereo(mol, forms) -> Optional[Tuple[int, ...]]:
-    """For each form of ``forms`` (the values of:func:`accepted_charge_forms` for ``mol``, in that order), how many of
+    """For each form of ``forms`` (the values of :func:`accepted_charge_forms` for ``mol``, in that order), how many of
     the configured stereo elements of ``mol`` (:func:`stereo_elements`) the form's own string carries with the same
     configuration. A form is written from a Kekule structure whose double bonds are not the drawing's, and a bond that
     is single in it carries no E/Z: the standard InChIKey that admits a form (:func:`accepted_charge_forms`) does not
@@ -714,7 +714,7 @@ def charge_shift_forms(mol, *, lost=None, gained=None, max_moves=3, max_configur
     placement of the charge gives every one of its Kekule structures.
 
     ``lost`` restricts the nitrogen cations that give the charge away and ``gained`` the atoms that take it (collections
-    of atom indices).  means proven: no form. A molecule with no mobile nitrogen cation has none, and neither has one
+    of atom indices). [] means proven: no form. A molecule with no mobile nitrogen cation has none, and neither has one
     with an unpaired electron (every structure of it keeps the electron, and a structure with one is no form). None
     means undecided; ``why`` (a list) receives one reason code. The forms come in a fixed order and each has its own
     canonical SMILES; they carry the atom indices of ``mol``."""
@@ -783,7 +783,7 @@ def hydron_sites(mol, centre, ring_system, *, why=None,
 
 
 def _component_of_atom(drawing: _Drawing, atom: int) -> List[int]:
-    """The pi-capable component that holds ``atom``;  when it holds none."""
+    """The pi-capable component that holds ``atom``; [] when it holds none."""
     k = drawing.component_of.get(atom)
     return [] if k is None else drawing.components[k]
 
@@ -820,7 +820,7 @@ def charge_placements(mol, *, why=None, max_moves=3,
     carry the atom indices of ``mol``; no filter beyond a valid structure is applied, as the analogue of a structure is
     read, not named.
 
-     means proven: no placement of a nitrogen +1. None means undecided; ``why`` receives one reason code. Only the +1
+    [] means proven: no placement of a nitrogen +1. None means undecided; ``why`` receives one reason code. Only the +1
     of a nitrogen moves: an anion, an oxonium or a sulfonium that RDKit's enumeration moves too stays where it is
     drawn, so the set of placements can be narrower than RDKit's. The +1 of a pi system that holds a carbanion centre
     stays where it is drawn (the module docstring), as it does in RDKit's enumeration."""
@@ -843,7 +843,7 @@ def _charge_placements(mol, max_moves, max_configurations) -> List[Chem.Mol]:
 
 
 def forms_past_the_cap(mol, drawings: List, cap: int) -> List:
-    """``drawings``, the resonance drawings RDKit gave for ``mol``, or the forms of:func:`charge_shift_forms` when
+    """``drawings``, the resonance drawings RDKit gave for ``mol``, or the forms of :func:`charge_shift_forms` when
     RDKit stopped at ``cap``: which drawings a full list holds then depends on the order of the input atoms (an
     azide beside an azolium cation fills it, and one spelling kept the form the name needs while another lost it),
     and those forms are found for every spelling."""

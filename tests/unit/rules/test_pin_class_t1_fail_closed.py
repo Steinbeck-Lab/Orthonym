@@ -15,21 +15,21 @@ trip held it back. The fix is at the producer, so the candidate is never built.
 (2) ``rules/skeletal_replacement.py:_try_cyclic_replacement_name``: the cyclic 'a' builder
     spells every ring atom at its standard bonding number and every ring bond as single or
     double. A neutral ring atom with another bonding number needs the λ-convention,
-     "Nonstandard bonding numbers" (the Blue Book): "A nonstandard bonding
+    "Nonstandard bonding numbers" (the Blue Book): "A nonstandard bonding
     number of a **neutral** skeletal atom of a parent hydride is indicated by the symbol
-    'λn', cited in conjunction with an appropriate locant." (:2758); the PIN of the first
-    ring row is '1-oxa-4λ4-thiacyclotetradecane (PIN)',:9486). A triple bond
-    needs the 'yne' ending, (:16489): "The presence of one or more double or
-    triple bonds in an otherwise saturated parent hydride... is denoted by changing the
+    'λn', cited in conjunction with an appropriate locant."; the PIN of the first
+    ring row is '1-oxa-4λ4-thiacyclotetradecane (PIN)'. A triple bond
+    needs the 'yne' ending,: "The presence of one or more double or
+    triple bonds in an otherwise saturated parent hydride ... is denoted by changing the
     ending 'ane' of the name of a saturated parent hydride to 'ene' or 'yne'." The builder
     had no 'yne' form, so it declined such a ring. It now writes the λ form (PIN class
-    program Task 11,:9158 "The symbol λn, where n is the bonding number, is
+    program Task 11, "The symbol λn, where n is the bonding number, is
     cited immediately after the locant denoting the heteroatom with the nonstandard bonding
-    number"), so the λ rings are named: '1-oxa-4λ4-thiacyclotetradecane (PIN)' (:9486); and
-    the 'yne' ending (PIN class program Task 4,:16558 "low locants are assigned
+    number"), so the λ rings are named: '1-oxa-4λ4-thiacyclotetradecane (PIN)'; and
+    the 'yne' ending (PIN class program Task 4, "low locants are assigned
     first to heteroatoms and then to unsaturated sites"), so the triple-bond rings are named:
-    '1,11-disilacycloicosa-5,7-dien-3-yne (PIN)' (:16570), '1,10-disilacycloicosa-12,14,16-
-    trien-18-yne (PIN)' (:16576). It still declines what it has no form for: a ring radical,
+    '1,11-disilacycloicosa-5,7-dien-3-yne (PIN)', '1,10-disilacycloicosa-12,14,16-
+    trien-18-yne (PIN)'. It still declines what it has no form for: a ring radical,
     and one 'ene' with a multiplied 'yne' (no Blue Book spelling). A CHARGED ring atom stays
     in scope: the ring-ion emitters pass the ion and append the charge suffix to the parent
     name the builder returns ('1-oxa-4-azacyclotetradecan-4-ium').
@@ -76,25 +76,25 @@ UIDE_DECLINED = ["C[B-]1(C)CCC2(CCCCC2)C1", "C1C[PH-]2CCC1CC2", "C[B-]1(C)CCCCC1
                  "[B-]12(CCCC1)CCCC2", "C1CC[P-]CC1", "C[Si-]1CCCC1"]
 UIDE_NAMED = [("[B-](C)(C)(C)C", "tetramethylboranuide"), ("C[P-](C)(C)C", "tetramethylphosphanuide"),
               # was 'trifluorophenylboranuide'. change-asserted-value: primary source the Blue Book
-              # 'difluoro(phenyl)sulfanuide (PIN)' and:7272 ("The second and further
+              # 'difluoro(phenyl)sulfanuide (PIN)' and ("The second and further
               # substituents are each enclosed with parentheses even for simple substituents"; 'ethyldi(methyl)
-              # phosphane (PIN)':7290, 'chlorodi(methyl)borane (PIN)':25866); independent check: OPSIN 2.9.0
+              # phosphane (PIN)', 'chlorodi(methyl)borane (PIN)'); independent check: OPSIN 2.9.0
               # reads the new name to the input (tests/unit/rules/test_halogen_uide_names.py asserts the fresh
               # read of the same shape, 'trifluoro(phenyl)boranuide'); mutation: the HEAD emitter spells the old
               # string, so the new value fails at HEAD.
               ("F[B-](F)(F)c1ccccc1", "trifluoro(phenyl)boranuide")]
 HALONIUM_DECLINED = ["C1CC[I+]CC1", "c1ccc2c(c1)[I+]c1ccccc1-2"]
 HALONIUM_NAMED = [("c1ccc(cc1)[I+]c1ccccc1", "diphenyliodanium")]
-# A ring radical; one 'ene' with a multiplied 'yne' (a):7595,:16497).
+# A ring radical; one 'ene' with a multiplied 'yne'.
 RING_DECLINED = ["C1CCCCC[Si]CCOCCCC1", "C1#CC#CC=CCCCCCO1"]
 RING_NAMED = [("C1CCCCCSCCOCCCC1", "1-oxa-4-thiacyclotetradecane"),
               # the 'yne' form (Task 4; OPSIN 2.9.0 read-back FULL)
-              ("C1#CC[SiH2]CCCCCCCCC[SiH2]CCC=CC=C1", "1,11-disilacycloicosa-5,7-dien-3-yne"),  #:16570
+              ("C1#CC[SiH2]CCCCCCCCC[SiH2]CCC=CC=C1", "1,11-disilacycloicosa-5,7-dien-3-yne"),  #
               ("C1#CC[SiH2]CCCCCCCC[SiH2]CC=CC=CC=C1",
-               "1,10-disilacycloicosa-12,14,16-trien-18-yne"),                                  #:16576
+               "1,10-disilacycloicosa-12,14,16-trien-18-yne"),                                  #
               ("C1#CCCCCOCCCCC1", "1-oxacyclododec-6-yne"),
               # the λ form (Task 11; OPSIN 2.9.0 read-back FULL)
-              ("C1CCCCC[SH2]CCOCCCC1", "1-oxa-4λ4-thiacyclotetradecane"),          #:9486
+              ("C1CCCCC[SH2]CCOCCCC1", "1-oxa-4λ4-thiacyclotetradecane"),          #
               ("C1CC[SH2]CCCSCCOC1", "1-oxa-4,8λ4-dithiacyclododecane"),
               ("C1CCCCC[SH4]CCOCCCC1", "1-oxa-4λ6-thiacyclotetradecane"),
               ("C1CC[SiH2]CCCCCCCCC[SiH2]CCC=CC=C1", "1,11-disilacycloicosa-4,6-diene"),

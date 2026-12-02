@@ -10,7 +10,7 @@ from ._helpers import default_tier_row, mol, name_best_effort, needs_phane_opsin
 
 SPELLINGS = 30
 PHANE = "2,4,6-trioxa-1,7(1),3,5(1,4)-tetrabenzenaheptaphan-1^4-yl"
-#: the chain of four benzene rings and three oxygen atoms (:23959) on the aryl group of a parent of another class
+#: the chain of four benzene rings and three oxygen atoms on the aryl group of a parent of another class
 CHAIN = "c1ccc(Oc2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1"
 SILANE = "C[Si](C)(C)" + CHAIN
 #: the rows of the reader's 'phane prefix' tests: the parent of another class cites more of the principal group
@@ -25,7 +25,7 @@ ROWS = [
     ("Nc1nc(Nc2ccc(Oc3ccc(Oc4ccc(Oc5ccccc5)cc4)cc3)cc2)ccn1", f"N4-[{PHANE}]pyrimidine-2,4-diamine"),
     ("OC(=O)CC(C(=O)O)c1ccc(Oc2ccc(Oc3ccc(Oc4ccc(C(=O)O)cc4)cc3)cc2)cc1",
      f"2-[7^4-carboxy-{PHANE}]butanedioic acid"),
-    (SILANE, f"trimethyl[{PHANE}]silane"),               #:19325 shows this prefix of a silane
+    (SILANE, f"trimethyl[{PHANE}]silane"),               # shows this prefix of a silane
 ]
 IDS = ["acetic_acid", "carbamate", "urea", "ethanone", "ethanethione", "ethaneselone", "pyrimidine_diamine",
        "butanedioic_acid", "silane"]
@@ -42,7 +42,7 @@ def _respelled(smiles, seed):
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,name", ROWS, ids=IDS)
 def test_the_parent_of_another_class_cites_the_phane_prefix(smiles, name):
-    # (:16148), (:18875), (:18917): the parent stays the parent, the phane is its prefix
+    #,: the parent stays the parent, the phane is its prefix
     for row in (default_tier_row(smiles), name_best_effort(smiles)):
         assert row["name"] == name and row["tier"] == "pin_verified" and row["spelling_failures"] == [], row
 
@@ -51,8 +51,8 @@ def test_the_parent_of_another_class_cites_the_phane_prefix(smiles, name):
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("line,name,smiles", substituted("phane_as_prefix"), ids=lambda v: str(v)[:30])
 def test_the_book_row_of_a_phane_prefix(line, name, smiles):
-    # (:16148), (:18917): the silane is the parent, the phane its prefix; the pyran amplificant is
-    # numbered by its parent name first,:14967), so the indicated hydrogen is '1^2H' and the attachment '6'
+    #,: the silane is the parent, the phane its prefix; the pyran amplificant is
+    # numbered by its parent name first, so the indicated hydrogen is '1^2H' and the attachment '6'
     for row in (default_tier_row(smiles), name_best_effort(smiles)):
         assert row["name"] == name and row["tier"] == "pin_verified" and row["spelling_failures"] == [], row
 
@@ -60,7 +60,7 @@ def test_the_book_row_of_a_phane_prefix(line, name, smiles):
 @needs_phane_opsin
 @pytest.mark.opsin_gate
 def test_a_phane_prefix_with_a_stereogenic_atom_cites_the_descriptor_in_the_prefix():
-    # (:44639): the descriptor of a substituent group is cited at the front of its prefix; the whole name
+    #: the descriptor of a substituent group is cited at the front of its prefix; the whole name
     # reads back to the full InChIKey of the structure
     for smiles, code in (("C[Si](C)(C)c1ccc([C@H](Cl)c2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1", "R"),
                          ("C[Si](C)(C)c1ccc([C@@H](Cl)c2ccc(Oc3ccc(Oc4ccccc4)cc3)cc2)cc1", "S")):
@@ -134,7 +134,7 @@ TWO_AMINES = "NCCc1ccc(Cc2ccc(Cc3ccc(Cc4ccc(CCN)cc4)cc3)cc2)cc1"
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles", [TWO_ACIDS, TWO_AMINES], ids=["acids", "amines"])
 def test_two_identical_parents_get_no_phane_prefix(smiles):
-    # (:23178): the PIN is the multiplicative name with the phane as its central group ('3,3'-[...phane-1^4,7^4-diyl]
+    #: the PIN is the multiplicative name with the phane as its central group ('3,3'-[...phane-1^4,7^4-diyl]
     # dipropanoic acid'), which is not built here; a name with the phane in the prefix of one parent is no PIN, so no prefix is
     # built and the default tier declines (the best-effort tier names the structure without a phane word)
     assert prefix._whole_structure_cites_a_prefix(mol(smiles)) is False

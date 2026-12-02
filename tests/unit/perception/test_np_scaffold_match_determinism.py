@@ -3,14 +3,14 @@
 perception.natural_products used the FIRST substructure match; for tropane (C1<->C5)
 that depended on how the SMILES was written, so one molecule got '(1R,3r,5S)-...' or
 '(1S,3r,5R)-...' (full gate, determinism). The match is now chosen by the
-ladder (the Blue Book;:52478 applies.. to NP derivatives):
-(c) the suffix / ester '-yl' (:3256), (e) multiple bonds then double bonds
-(:3288), (f) the prefixes together (:3301), (g) the prefix cited first (:3307),
-(j) the CIP descriptors with their locants (:3346), then canonical ranks.
- fix a performance pass (wp2): the first tier used to lump the suffix with the prefixes,
+ladder (the Blue Book; applies..to NP derivatives):
+(c) the suffix / ester '-yl', (e) multiple bonds then double bonds
+, (f) the prefixes together, (g) the prefix cited first,
+(j) the CIP descriptors with their locants, then canonical ranks.
+fix a performance pass (wp2): the first tier used to lump the suffix with the prefixes,
 so '(1R,2S,5S,7S)-2-methyltropan-7-ol' shipped where (c) gives '...-4-methyl-
 tropan-6-ol' (the tropane mirror swaps C2/C4 and C6/C7; '6-hydroxy-8-methyltropan-
-3-one',:29593, has the prefix at 6). Every name below was checked by an
+3-one', has the prefix at 6). Every name below was checked by an
 independent OPSIN full-InChIKey round trip.
 """
 import random

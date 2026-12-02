@@ -12,12 +12,12 @@ B1b closes that: the suffix-free sibling of ``name_cyclic_oxo_compound``
 added-indicated-H machinery with NO ring ketone.
 
 Rule chain (the Blue Book):
-  * (:8069) — an odd-n [n]annulene carries its extra H as INDICATED
+  * — an odd-n [n]annulene carries its extra H as INDICATED
     hydrogen; those annulene names are the PINs for fusion parent components
     . So the parent is spelled ``5H-dibenzo[a,d][7]annulene``.
-  * (:3721) — "in a preferred IUPAC name a locant and the symbol 'H'
+  * — "in a preferred IUPAC name a locant and the symbol 'H'
     must be cited"; the indicated hydrogen precedes the parent stem.
-  * / (:1682) — hydro prefixes are detachable, nonalphabetized,
+  * / — hydro prefixes are detachable, nonalphabetized,
     placed just before the parent, and numbered by lowest locants AFTER priority
     has been given to indicated hydrogen. Order: [hydro]-[indicated H]-[parent]
     -> ``10,11-dihydro-5H-dibenzo[a,d][7]annulene``.
@@ -80,9 +80,9 @@ def test_nonadjacent_dihydro_takes_lowest_locants(namer):
     hydro positions are chosen by LOWEST locants, not realised as an adjacent
     reduced-C=C pair.
 
-     NUMBERING (the Blue Book): low locants are assigned in
-    decreasing seniority to (b) indicated hydrogen (:3246) then (e)(i) 'hydro'
-    prefixes (:3288). With the indicated H fixed at 5, {6,9} < {8,9} by,
+    NUMBERING (the Blue Book): low locants are assigned in
+    decreasing seniority to (b) indicated hydrogen then (e)(i) 'hydro'
+    prefixes. With the indicated H fixed at 5, {6,9} < {8,9} by
     so the PIN is ``6,9-dihydro-5H-benzo[7]annulene``. Non-adjacent 'added
     hydrogen' is standard — cf. 1,4-dihydronaphthalene (PIN), the Blue Book.
     Both spellings round-trip to the same structure, so the old ``8,9-`` form was

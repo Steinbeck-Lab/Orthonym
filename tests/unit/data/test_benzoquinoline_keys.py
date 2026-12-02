@@ -1,7 +1,7 @@
 """benzo[f]quinoline and benzo[h]quinoline in the retained table carry the structures their
 names denote.
 
-A fusion name denotes one structure, the Blue Book, the fusion principles):
+A fusion name denotes one structure (the Blue Book, the fusion principles):
 OPSIN 2.9.0 reads 'benzo[f]quinoline' as c1ccc2c(c1)ccc1ncccc12 (benzo on the quinoline 5,6
 bond) and 'benzo[h]quinoline' as c1ccc2c(c1)ccc1cccnc12 (benzo on the 7,8 bond next to N1).
 The two SMILES keys of `data/retained_names.py` were swapped: the benzo[h]quinoline input got

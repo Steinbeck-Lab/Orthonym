@@ -19,7 +19,7 @@ def chain_stem_ending(stem: str) -> Optional[Tuple[str, int]]:
     ending is one.
 
     Longest first, so a numerical term belongs to its stem: 'undec' -> ('', 11),
-    'dodec' -> ('', 12) 'undeca', 'dodeca'), and 'methoxymeth' ->
+    'dodec' -> ('', 12) ('undeca', 'dodeca'), and 'methoxymeth' ->
     ('methoxy', 1) rather than 'methoxym' on 'eth'; '2-methylprop' -> ('2-methyl', 3).
     """
     global _CHAIN_STEM_CARBONS
@@ -38,9 +38,9 @@ def carries_capped_locants(name: str) -> bool:
     every pair of enclosing marks. A locant inside marks belongs to a nested prefix that is
     numbered, and complete, on its own ('(4-methylphenyl)diazene').
 
-     Substituent groups derived from parent hydrides with 'ene' or 'yne' endings,
+    Substituent groups derived from parent hydrides with 'ene' or 'yne' endings
     (the Blue Book): "for acyclic parent structures, all locants for the free valences,
-    including '1', must be cited"; The principal substituent chain, (:22718): the
+    including '1', must be cited"; The principal substituent chain,: the
     free valence takes the lowest locant of the SUBSTITUENT's own numbering. The name of the
     capped molecule numbers the chain for its own principal characteristic group or its own
     multiple bonds and never numbers the free valence, so a name that cites a locant of its chain
@@ -64,12 +64,12 @@ def terminal_yl_prefix(capped_name: str, candidate: str) -> Optional[str]:
     The capped name cites no locant of its chain, and for a two-carbon chain that is the only
     chain length at which a substituent prefix on 'ethene' or 'ethyne' needs none. A substituent
     X and the free valence stand on the same carbon or on the two carbons of 'ethene' (CH2=C(X)-
-    and XCH=CH-, two isomers:, the Blue Book, '2-chloroethen-1-yl (preferred
+    and XCH=CH-, two isomers: the Blue Book, '2-chloroethen-1-yl (preferred
     prefix)'), so the free-valence locant and the locant of X are cited and the capped name has
     no way to say them. 'ethyne' has one hydrogen on each carbon, so X and the free valence are
-    on different carbons and no isomer exists,:2953; 'oxoethenyl (preferred
-    prefix)',:2983): the prefix cites no locant and, being a compound prefix, takes enclosing
-    marks,:7232). A longer chain with a substituent in front of its stem is declined
+    on different carbons and no isomer exists ('oxoethenyl (preferred
+    prefix)'): the prefix cites no locant and, being a compound prefix, takes enclosing
+    marks. A longer chain with a substituent in front of its stem is declined
     for the same reason as 'ethene'.
 
     ``candidate`` is returned unchanged for a name that is not a substituted chain."""
@@ -91,20 +91,20 @@ def acyclic_n_parent(name: str) -> bool:
 
     'iminyl' is the suffix of a radical, never of a substituent group: (Table 7.2
     "Suffixes for Radicals of Amines, Imines and Amides", the Blue Book); R-CH=N- joined
-    through nitrogen is '(R-ylidene)amino' "Substitutive names for imines",:26529)
-    and R-C(=NH)- an acyl group,:26540).
+    through nitrogen is '(R-ylidene)amino' ("Substitutive names for imines")
+    and R-C(=NH)- an acyl group.
 
     A substituent on the nitrogen of a hydrazine cites the locant that tells which nitrogen
-     "Citation of locants",:2869; "Omission of locants",:2953), and the
+    ("Citation of locants"; "Omission of locants"), and the
     capped name no longer holds it: 'methylhydrazine' gives no 'methylhydrazinyl'. 'hydrazine'
-    itself ('hydrazinyl', (b),:2911) and a hydrazine whose one substituent is an
-    ylidene, which can stand on the far nitrogen only ('ethylidenehydrazinyl',:2959), keep the
+    itself ('hydrazinyl') and a hydrazine whose one substituent is an
+    ylidene, which can stand on the far nitrogen only ('ethylidenehydrazinyl'), keep the
     conversion. ``n_unit_prefix`` builds the prefix of the units this declines, from the
     structure.
 
     The '-ine' of a retained amino-acid or peptide name ('glycine', 'glycylglycine') is no ring ending either: such
-    a name is no PIN, the Blue Book, "Preferred IUPAC names (PINs) are not identified for the compounds
-    in this Chapter"), and 'glycylglycinyl' is no substituent group of; the group gets its systematic
+    a name is no PIN (the Blue Book, "Preferred IUPAC names (PINs) are not identified for the compounds
+    in this Chapter"), and 'glycylglycinyl' is no substituent group of the group gets its systematic
     prefix ('{2-[(carboxymethyl)amino]-2-oxoethyl}amino')."""
     name = name.lower()
     if name.endswith('imine'):

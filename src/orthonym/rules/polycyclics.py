@@ -10,7 +10,7 @@ Handles identification and naming of common polycyclic aromatics:
 
 Also coordinates with fused_rings module for fused heterocyclic systems.
 
-IUPAC 2013 Rules (Blue Book Section:
+IUPAC 2013 Rules (Blue Book Section):
 - PAH numbering is FIXED by IUPAC standard
 - Use retained names as parent
 - Substituents are named with their IUPAC locant position
@@ -77,7 +77,7 @@ def _pah_entry(pah_name: str) -> Optional[Dict[str, Any]]:
 # C5 giant-cage scope guard (identify_polycyclic): no entry in POLYCYCLIC_DATA
 # exceeds ~10 fused rings (max cataloged num_atoms is 40, a cata-fused chain -- see
 # internal notes). A fullerene (C60/C70/
-#...) is an all-carbon mancude cage with 20-40+ SSSR rings and an automorphism group
+# ...) is an all-carbon mancude cage with 20-40+ SSSR rings and an automorphism group
 # so large that matching a cataloged PAH SMARTS against it enumerates a combinatorial
 # number of automorphic matches (measured 63.1s on C70). Fullerenes are explicitly
 # out-of-scope (project the contributor guide Scope section); decline fast rather than spin. The
@@ -130,10 +130,10 @@ def _identify_polycyclic_impl(mol) -> Optional[str]:
         PAH name if identified, None otherwise
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('c1ccc2ccccc2c1') # naphthalene
+        >>> mol = Chem.MolFromSmiles('c1ccc2ccccc2c1')  # naphthalene
         >>> identify_polycyclic(mol)
         'naphthalene'
-        >>> mol = Chem.MolFromSmiles('Cc1ccc2ccccc2c1') # 2-methylnaphthalene
+        >>> mol = Chem.MolFromSmiles('Cc1ccc2ccccc2c1')  # 2-methylnaphthalene
         >>> identify_polycyclic(mol)
         'naphthalene'
     """
@@ -203,7 +203,7 @@ def _identify_polycyclic_impl(mol) -> Optional[str]:
                 # extra ring atoms (a wrong name the RT gate had to suppress).
                 # Ring systems connected only by single bonds
                 # (1-phenylnaphthalene) are separate components and pass.
-                # IUPAC (e): greater number of skeletal ring atoms.
+                # IUPAC greater number of skeletal ring atoms.
                 covered = set()
                 for c in components:
                     if c & match_atoms:
@@ -214,7 +214,7 @@ def _identify_polycyclic_impl(mol) -> Optional[str]:
                 break
 
     # The open series of (rules/hydrocarbon_series.py): a member no table row lists
-    # is recognised from the ring graph. The senior parent ring system wins: (d) "has
+    # is recognised from the ring graph. The senior parent ring system wins: "has
     # the greater number of rings", then (e) "the greater number of skeletal atoms"
     # (the Blue Book); one equal in both keeps the table's name, which the series spells
     # the same way.
@@ -231,7 +231,7 @@ def series_attachment_locant(mol, pah_name: str, attachment_atom: int) -> Option
     """The locant of a free valence on a member of the open hydrocarbon series of
     (``rules/hydrocarbon_series.py``), or ``None`` for any other ring system.
 
-     gives the free valence the lowest locant the numbering allows, so every numbering
+    gives the free valence the lowest locant the numbering allows, so every numbering
     the series' symmetry offers is tried (``get_polycyclic_iupac_locants`` with the attachment
     atom as the substituent). The numbering is the rule's, not a peripheral-order guess
     (``_map_pah_atoms_to_iupac``), which cannot number a polyacene past naphthalene."""
@@ -256,7 +256,7 @@ def get_polycyclic_core_atoms(mol, pah_name: str) -> Optional[Set[int]]:
         Set of atom indices forming the PAH core, or None if no match
     """
     if pah_name not in POLYCYCLIC_DATA:
-        # a member of the open series of: its ring system is the core
+        # a member of the open series of its ring system is the core
         return _series_ring_system_atoms(mol, pah_name)
 
     pah_data = POLYCYCLIC_DATA[pah_name]
@@ -278,13 +278,13 @@ def get_polycyclic_core_atoms(mol, pah_name: str) -> Optional[Set[int]]:
 # already chosen one of these as features.principal_group, no group senior to
 # the amine is present, so the amine is expressed as the '-amine' SUFFIX
 # (anthracen-2-amine) and its ring carbon claims the lowest locant via the PCG
-# tier / (c)). Using the authoritative principal_group avoids
+# tier (/). Using the authoritative principal_group avoids
 # re-deriving seniority here and is fail-safe: any senior group (acid/-ol/...)
 # makes principal_group != amine, so the amine stays the 'amino' prefix.
 #
 # `secondary_amine`/`tertiary_amine` added 2026-07-31: an N-SUBSTITUTED amine is
 # still an amine and still requires it as the suffix
-# (`N-phenylnaphthalen-1-amine`, on the model of:21610
+# (`N-phenylnaphthalen-1-amine`, on the model of
 # `4-methoxy-N-phenylaniline (PIN)`). Excluding them left the PAH path shipping
 # `1-anilinonaphthalene` -- a parent hydride with NO suffix for the senior
 # characteristic group -- and abstaining outright on `CNc1cccc2ccccc12`. The
@@ -294,7 +294,7 @@ _PAH_AMINE_PRINCIPAL_KEYS = frozenset({
     'aromatic_amine', 'primary_amine', 'secondary_amine', 'tertiary_amine',
 })
 
-# Phase C Task 10 /: the principal-group keys under which a ring
+# Phase C Task 10 (/): the principal-group keys under which a ring
 # hydroxy on a polycyclic parent must be expressed as the `-ol` SUFFIX rather than a
 # `hydroxy` PREFIX. MEASURED with a call-trace validated on two known positives
 # (`Nc1cccc2ccccc12` -> naphthalen-1-amine, `OC(=O)c1cccc2ccccc12` ->
@@ -306,17 +306,17 @@ _PAH_AMINE_PRINCIPAL_KEYS = frozenset({
 # promoting a RING substituent would be wrong. Widen only on a measurement, never on a
 # guess.
 _PAH_OL_PRINCIPAL_KEYS = frozenset({'phenol'})
-#: the hydroxy compounds and chalcogen analogues class 17): a ring -OH/-SH of this class is never a bare prefix
+#: the hydroxy compounds and chalcogen analogues (class 17): a ring -OH/-SH of this class is never a bare prefix
 _ALCOHOL_CLASS_KEYS = frozenset({'phenol', 'alcohol', 'primary_alcohol', 'secondary_alcohol', 'tertiary_alcohol', 'thiol'})
 
 
 def _promoted_amine_anchor(mol, core_atoms: Set[int], principal_group: Optional[str]) -> Set[int]:
     """The ring atom of the one N-substituted amine that ``name_substituted_polycyclic`` promotes
-    to the '-amine' suffix (its second pass,: ``N-methylnaphthalen-2-amine``, not
+    to the '-amine' suffix (its second pass``N-methylnaphthalen-2-amine``, not
     ``2-(methylamino)naphthalene``), or an empty set.
 
     The numbering is chosen before that promotion, and a principal characteristic group takes
-    the lowest locant before any prefix does (c)), so the ring atom must be anchored
+    the lowest locant before any prefix does, so the ring atom must be anchored
     as the suffix's. The conditions are those of the promotion: the principal group is an
     amine, no substituent is a suffix, and exactly one substituent starts with a nitrogen
     atom (``amino`` itself is anchored by the caller) and is an amine."""
@@ -342,8 +342,8 @@ def _promoted_amine_anchor(mol, core_atoms: Set[int], principal_group: Optional[
     return {candidates[0][0]} if detected and detected[0] else set()
 
 
-#: The suffix-type substituents of a polycyclic parent, senior first "Classes", the order
-#: of ``_SUFFIX_PRIORITY`` in:func:`name_substituted_polycyclic`, whose first five entries these
+#: The suffix-type substituents of a polycyclic parent, senior first ("Classes", the order
+#: of ``_SUFFIX_PRIORITY`` in :func:`name_substituted_polycyclic`, whose first five entries these
 #: are): acid, sulfonic acid, amide, nitrile, aldehyde.
 _PAH_SUFFIX_KINDS = ('carboxylic acid', 'sulfonic acid', 'sulfinic acid', 'carboxamide', 'sulfonamide', 'carbonitrile',
                      'carbaldehyde')
@@ -354,10 +354,10 @@ def _senior_suffix_anchors(suffix_atoms: Set[int], suffix_kinds: Dict[int, Set[s
     locants first.
 
     Only the principal characteristic group is cited as the suffix; a junior group beside it is a
-    prefix ('carbamoyl', 'cyano'), and a prefix takes no part in the choice that (c)
+    prefix ('carbamoyl', 'cyano'), and a prefix takes no part in the choice that
     (the Blue Book, "principal characteristic groups and free valences (suffixes)") makes
     before the prefixes are considered: '3-carbamoylnaphthalene-2-carboxylic acid (PIN)'
-    (:32944), not '2-carbamoylnaphthalene-3-carboxylic acid'. ``suffix_kinds`` maps a ring atom to
+    , not '2-carbamoylnaphthalene-3-carboxylic acid'. ``suffix_kinds`` maps a ring atom to
     the names of its suffix-type substituents; a ring atom anchored for another reason (the
     amine or the hydroxy that is the principal group) is not in it and stays."""
     kinds = {k for ks in suffix_kinds.values() for k in ks}
@@ -381,7 +381,7 @@ def _pah_numbering_anchors(mol, core_atoms: Set[int], principal_group: Optional[
     # THEM the lowest locants. The subset whose substituent is a
     # principal-characteristic-group suffix (carboxylic acid/aldehyde/amide/
     # nitrile) is tracked separately so it can claim the lowest locant FIRST
-    # (c)) — the PCG-anchor.
+    # — the PCG-anchor.
     _amine_pcg = principal_group in _PAH_AMINE_PRINCIPAL_KEYS
     attach_atoms = set()
     suffix_atoms = set()
@@ -398,15 +398,15 @@ def _pah_numbering_anchors(mol, core_atoms: Set[int], principal_group: Optional[
                 is_pcg = True
                 suffix_kinds.setdefault(idx, set()).add(sub['name'])
             # Fix 2: a bare -NH2 that IS the molecular principal group is the
-            # PCG -> its ring carbon takes the lowest locant (c)) even
+            # PCG -> its ring carbon takes the lowest locant even
             # though it is not tagged is_suffix (kept a prefix candidate so the
             # senior-group cases stay byte-identical).
             elif _amine_pcg and sub and sub.get('name') == 'amino':
                 is_pcg = True
             #: a ring -OH that IS the molecular principal group (phenol,
             # class 17 -- senior to amine class 19, the Blue Book) is the
-            # PCG, so its ring carbon must claim the lowest locant (c),
-            # the Blue Book; naphthalene example:3262) BEFORE a junior prefix (amino)
+            # PCG, so its ring carbon must claim the lowest locant (
+            # the Blue Book; naphthalene example) BEFORE a junior prefix (amino)
             # is considered. `hydroxy` is not tagged is_suffix here (the `-ol`
             # suffix-word promotion runs later, ~:1266), so anchor it explicitly
             # -- mirrors the Fix 2 amine carve-out. Whole-class: any senior ring
@@ -471,7 +471,7 @@ def get_polycyclic_substituents(mol, pah_name: str,
     # pyrene/azulene). The naphthalene-only alpha/beta heuristic
     # (``_map_pah_atoms_to_iupac``) is kept ONLY as the fallback for cataloged
     # PAHs that still lack a populated ``iupac_numbering`` map (fluorene,
-    # acenaphthene,...). A regression test asserts the populated PAHs never
+    # acenaphthene, ...). A regression test asserts the populated PAHs never
     # reach the heuristic.
     atom_to_position = get_polycyclic_iupac_locants(
         mol, pah_name, substituent_atoms=attach_atoms, pcg_atoms=suffix_atoms,
@@ -519,13 +519,13 @@ def _map_pah_atoms_to_iupac(mol, pah_name: str, match_atoms: List[int]) -> Dict[
     Map PAH atom indices to IUPAC position numbers.
 
     For naphthalene, IUPAC numbering is:
-        8 1
-       / \ /
-      7 2
-      | |
-      6 3
-       \ / \
-        5 4
+        8  1
+       /  \ /
+      7    2
+      |    |
+      6    3
+       \  / \
+        5  4
 
     Positions 1, 4, 5, 8 are "alpha" (adjacent to fusion carbons 4a/8a).
     Positions 2, 3, 6, 7 are "beta" (NOT adjacent to fusion carbons).
@@ -618,7 +618,7 @@ def _map_pah_atoms_to_iupac(mol, pah_name: str, match_atoms: List[int]) -> Dict[
     #
     # So in the traversal order, if we start from an alpha atom:
     # alpha - beta - beta - alpha - alpha - beta - beta - alpha
-    # 1 2 3 4 5 6 7 8
+    #   1      2      3      4       5      6      7       8
 
     # Find the best starting point to minimize locants
     n = len(peripheral_order)
@@ -669,7 +669,7 @@ def _engine_canonical_numbering(canonical_mol) -> Dict[int, Any]:
 
     Used by ``get_polycyclic_iupac_locants`` to supply a numbering for cataloged
     PAH entries whose ``iupac_numbering`` was never tabulated (tetracene,
-    chrysene, triphenylene, tetraphene,...). Returns the numbering keyed
+    chrysene, triphenylene, tetraphene, ...).  Returns the numbering keyed
     by the canonical-mol atom index, in the SAME storage form as the tabulated
     maps (plain ``int`` for peripheral atoms, ``'4a'`` strings for fusion
     carbons) so the existing automorphism-minimization downstream is reused
@@ -703,7 +703,7 @@ def get_polycyclic_iupac_locants(
 
     Reads ``POLYCYCLIC_DATA[pah_name]['iupac_numbering']`` (canonical-SMILES
     keyed) and translates canonical-atom indices to mol-atom indices via
-    RDKit substructure match. String fusion locants ('4a', '10b',...)
+    RDKit substructure match. String fusion locants ('4a', '10b', ...)
     are converted to ``(int, str)`` tuples at this boundary per a phase
     Decision (compare_locant_sets tuple-aware after Plan 01).
 
@@ -714,7 +714,7 @@ def get_polycyclic_iupac_locants(
     The 4 populated PAHs in v17 are: naphthalene (10 keys, 2 fusion tuples),
     anthracene (14 keys, 4 fusion tuples), phenanthrene (14 keys, 4 fusion
     tuples), pyrene (16 keys, 6 fusion tuples). Other entries with empty
-    ``iupac_numbering`` (fluorene, acenaphthene,...) return None — a phase
+    ``iupac_numbering`` (fluorene, acenaphthene, ...) return None — a phase
     audit candidates.
 
     Args:
@@ -744,7 +744,7 @@ def get_polycyclic_iupac_locants(
         return None
     # A member of the open series of is matched with its bond orders ignored: a
     # ring system with localized double bonds (octalene) has more than one drawing and one
-    # numbering "Localized double bonds", the Blue Book).
+    # numbering ("Localized double bonds", the Blue Book).
     matcher = canonical_mol
     if entry.get('generic_bonds'):
         params = Chem.AdjustQueryParameters.NoAdjustments()
@@ -755,7 +755,7 @@ def get_polycyclic_iupac_locants(
     if not canonical_numbering:
         # 13B(a) S1: a real PAH entry whose IUPAC numbering was never
         # tabulated (tetracene, chrysene, triphenylene, tetraphene,
-        # picene, pentacene,...). Derive it deterministically from the bare
+        # picene, pentacene, ...).  Derive it deterministically from the bare
         # skeleton with the fusion-numbering engine; the SAME automorphism-
         # minimization below then assigns the lowest substituent locants.
         # Fail-closed: the engine returns {} for peri-fused / helicene /
@@ -793,7 +793,7 @@ def get_polycyclic_iupac_locants(
     # Phase E1 / DD4 (H1): when the caller passes the substituent-bearing
     # core atoms, enumerate ALL automorphic substructure matches of the fixed
     # canonical numbering and choose the one giving the substituents the lowest
-    # locant set (a) +. This replaces the
+    # locant set (+). This replaces the
     # naphthalene-only alpha/beta heuristic for cataloged PAHs and is what makes
     # 2-methylanthracene / anthracen-2-amine / phenanthren-3-amine come out as
     # the PIN instead of an input-order-dependent first match. When
@@ -804,7 +804,7 @@ def get_polycyclic_iupac_locants(
 
         matches = mol.GetSubstructMatches(matcher, uniquify=False)
         sub_set = set(substituent_atoms)
-        # (c) (fix): the principal-characteristic-group atoms (the
+        # (fix): the principal-characteristic-group atoms (the
         # suffix-bearing carbons) get the lowest locant BEFORE detachable prefix
         # substituents — via compare_numbering's 'pcg' tier, ahead of the
         # kind-agnostic substituent set. When pcg_atoms is None/empty the tier is
@@ -830,7 +830,7 @@ def get_polycyclic_iupac_locants(
                 {'pcg': pcg_locs, 'substituents': locs},
                 {'pcg': best_pcg, 'substituents': best_locs})
             if order == 0 and prefix_atoms:
-                # the numberings agree on every locant set: (g), then the canonical rank
+                # the numberings agree on every locant set: then the canonical rank
                 if best_key is None:
                     best_key = _prefix_tie_key(mol, best_map, prefix_atoms)
                 key = _prefix_tie_key(mol, mp, prefix_atoms)
@@ -855,7 +855,7 @@ def _locant_order(locant) -> Tuple[int, str]:
 
 def _prefix_tie_key(mol, numbering: Dict[int, Any], prefix_atoms: Set[int]) -> Tuple[Any, ...]:
     """The key that settles a tie between two numberings of a ring system that give every
-    locant set the same: (g) (the Blue Book) "lowest locants for the substituent
+    locant set the same: (the Blue Book) "lowest locants for the substituent
     cited first as a prefix in the name", the prefixes cited by their real names in the
     alphanumerical order of (``locants._alphabetical_tiebreaker``), and then, for two
     numberings that name every prefix alike, the canonical rank of the atoms in locant order,
@@ -971,7 +971,7 @@ def _identify_pah_substituent(mol, start_idx: int, core_atoms: Set[int]) -> Opti
         }
 
     # task 9: ring-system substituents (phenyl, pyridin-2-yl,
-    # naphthalen-2-yl,...) must NEVER reach the chain identifiers below —
+    # naphthalen-2-yl, ...) must NEVER reach the chain identifiers below —
     # the alkyl namer counted an all-C/H RING as a chain (phenyl -> 'hexyl',
     # a DIFFERENT molecule) and silently dropped heteroaryl fragments.
     # Collect the fragment; if it contains ring atoms, delegate to the
@@ -1028,8 +1028,8 @@ def _identify_pah_substituent(mol, start_idx: int, core_atoms: Set[int]) -> Opti
     if symbol == 'O':
         return _identify_pah_oxygen_group(mol, start_idx, core_atoms)
 
-    # Sulfur oxoacids attached directly to the ring Type 2 /
-    #: -S(=O)(=O)OH -> 'sulfonic acid' suffix (naphthalene-1-sulfonic
+    # Sulfur oxoacids attached directly to the ring (Type 2 /
+    #): -S(=O)(=O)OH -> 'sulfonic acid' suffix (naphthalene-1-sulfonic
     # acid). The S is bonded to the ring carbon + two =O + one -OH; nothing else.
     if symbol == 'S':
         _o_double = 0
@@ -1122,7 +1122,7 @@ def _identify_pah_alkyl_group(mol, start_idx: int, core_atoms: Set[int]) -> Opti
             # Contains heteroatom - not a simple alkyl
             return None
 
-    # Name it by its STRUCTURE through the shared substituent namer: the
+    # Name it by its STRUCTURE through the shared substituent namer (the
     # substituent's own longest chain through the free valence; 'propan-2-yl',
     # 'butan-2-yl', '2-methylpropyl', 'ethenyl'). The old carbon-count table named
     # every branched or unsaturated group as the unbranched alkyl of the same size
@@ -1140,8 +1140,8 @@ def _identify_pah_alkyl_group(mol, start_idx: int, core_atoms: Set[int]) -> Opti
 def _identify_pah_prefix_only_chain(mol, start_idx: int, frag_atoms) -> Optional[Dict]:
     """A chain whose only heteroatoms are ether/sulfide chalcogens, sulfinyl/sulfonyl
     groups between two carbons, and halogens, i.e. groups that are only ever cited as
-    prefixes,,: 'methoxy', 'methylsulfanyl', 'methanesulfonyl';
-    halogens, named by the shared substituent namer ('2-methoxyethyl'). Such a chain carries no characteristic group that could be
+    prefixes ('methoxy', 'methylsulfanyl', 'methanesulfonyl';
+    halogens), named by the shared substituent namer ('2-methoxyethyl'). Such a chain carries no characteristic group that could be
     the principal one, so citing it as a prefix of the ring parent is what the rules
     ask for. Anything else returns None (the caller tries the functional-chain
     identifier)."""
@@ -1461,7 +1461,7 @@ def _identify_pah_functionalized_chain(
 
 
 def _ring_hydroxy_outnumbers_branches(mol, substituents, n_ring: int) -> bool:
-    """True when the ring carries ``n_ring`` >= 1 -OH and no side branch holds more alcohol -OH groups the most
+    """True when the ring carries ``n_ring`` >= 1 -OH and no side branch holds more alcohol -OH groups (the most
     principal groups, then a ring before a chain: '4-(hydroxymethyl)phenol', not a methanol parent); a branch
     with a ring that bears an -OH is a ring-against-ring choice this writer does not make (False)."""
     if not n_ring or mol is None or not substituents:
@@ -1480,8 +1480,8 @@ def _ring_hydroxy_outnumbers_branches(mol, substituents, n_ring: int) -> bool:
 
 def _promote_ring_suffix_words(principal_group, prefix_groups, suffix_groups, mol=None, substituents=None) -> bool:
     """A ring -OH, -SH or -NH2 that is the principal group becomes the '-ol', '-thiol' or '-amine' suffix when no senior
-    suffix is present, in that order classes 17 and 19, the Blue Book,:18192; the chalcogen analogue after
-    -OH): 'naphthalen-1-ol (PIN)' (:26819), 'naphthalene-2-thiol', 'naphthalen-2-amine'. False when a ring hydroxy or
+    suffix is present, in that order (classes 17 and 19, the Blue Book; the chalcogen analogue after
+    -OH): 'naphthalen-1-ol (PIN)', 'naphthalene-2-thiol', 'naphthalen-2-amine'. False when a ring hydroxy or
     sulfanyl of the principal class is left a prefix with no suffix (an alcohol principal group this writer does not
     express, '9-hydroxy-9H-fluorene'): the caller declines."""
     ring_ol = principal_group in _PAH_OL_PRINCIPAL_KEYS or (
@@ -1521,7 +1521,7 @@ def name_substituted_polycyclic(
     - Functional groups as suffixes: parent-locant-suffix (e.g., naphthalene-2-carboxylic acid)
     """
     if not substituents:
-        # (the Blue Book-11400): '(14) fluorene (9H-isomer shown; the PIN
+        # (the Blue Book): '(14) fluorene (9H-isomer shown; the PIN
         # is 9H-fluorene)'; the indicated hydrogen is part of the bare parent's name
         # too, as in the substituted branches below ('9-methyl-9H-fluorene').
         _ih = POLYCYCLIC_DATA.get(pah_name, {}).get('indicated_h')
@@ -1531,7 +1531,7 @@ def name_substituted_polycyclic(
     # only when a senior group holds the suffix (the cyclic-oxo engine names the
     # ketone-principal case). The =O is then an 'oxo' PREFIX on the indicated-
     # hydrogen parent, (the Blue Book) and
-    # (:24862): '9-oxo-9H-fluorene-2-carboxylic acid'. The substituent scan
+    #: '9-oxo-9H-fluorene-2-carboxylic acid'. The substituent scan
     # below has no oxo entry, so it DROPPED the =O ('9H-fluorene-2-carboxylic
     # acid', a different molecule held back only by): build the oxo
     # prefix name or decline.
@@ -1591,12 +1591,12 @@ def name_substituted_polycyclic(
                     _amine_candidates.append(
                         (position, sub_info['name'], _atoms[0]))
 
-    #, SECOND PASS: an N-substituted amine cited as a prefix
+    # SECOND PASS: an N-substituted amine cited as a prefix
     # (`anilino`, `methylamino`) becomes the `-amine` SUFFIX with italic-N
     # prefixes -- `N-phenylnaphthalen-1-amine`, not the suffix-less
-    # `1-anilinonaphthalene`. `4-methoxy-N-phenylaniline (PIN)` (:21610) is the
+    # `1-anilinonaphthalene`. `4-methoxy-N-phenylaniline (PIN)` is the
     # shape; `anilino` stays a legitimate prefix only where a SENIOR group holds
-    # the suffix (:6371's phenol), which is what `not suffix_groups` tests.
+    # the suffix ('s phenol), which is what `not suffix_groups` tests.
     #
     # Deliberately a second pass, not a decision inside `_identify_pah_substituent`:
     # rewriting a prefix to bare `amino` when the promotion then fails to fire
@@ -1616,24 +1616,24 @@ def name_substituted_polycyclic(
             prefix_substituent_groups['amino'].append(_pos)
             amine_n_substituents.extend(_subs)
 
-    # Fix 2 /, mirror of benzene.py C4): when a
+    # Fix 2 (/ mirror of benzene.py C4): when a
     # primary amine IS the molecule-level principal group (no senior suffix, no
     # -OH -> principal_group is an amine key), reclassify it from the 'amino'
     # PREFIX to the '-amine' SUFFIX. Guarded by `not suffix_groups` so any senior
     # suffix keeps the amine as a prefix (aminonaphthalenecarboxylic acid); the
     # authoritative principal_group already encodes "-OH senior to amine", so an
     # amino+ol PAH is not promoted (fails closed to the prior double-prefix).
-    # Phase C Task 10 /: the same promotion for the ALCOHOL suffix,
+    # Phase C Task 10 (/): the same promotion for the ALCOHOL suffix,
     # which was missing entirely — so a ring hydroxy was demoted to a `hydroxy` prefix
     # and we shipped `9-hydroxyanthracene` for `anthracen-9-ol` and
     # `1,4-dihydroxynaphthalene` for `naphthalene-1,4-diol`.
     #
     # BB authority, verified verbatim under § "Retained names" (`:26762`), whose
     # example block prints the non-preferred trivial name immediately ABOVE the (PIN):
-    # `:26817`/`:26819` 1-naphthol / naphthalen-1-ol (PIN)
-    # `:26805`/`:26807` hydroquinone / benzene-1,4-diol (PIN)
+    #   `:26817`/`:26819`  1-naphthol      / naphthalen-1-ol (PIN)
+    #   `:26805`/`:26807`  hydroquinone    / benzene-1,4-diol (PIN)
     # (`:2869`) then requires the locant, hence `naphthalen-1-ol`, and the
-    # existing (a) `e`-elision below handles `naphthalene` + vowel-initial `ol`.
+    # existing `e`-elision below handles `naphthalene` + vowel-initial `ol`.
     #
     # ★ THIS ALONE DOES NOT FIX THE TWO NAPHTHOLS. Measured with the same validated
     # trace: `Oc1cccc2ccccc12` and `Oc1ccc2ccccc2c1` record ZERO calls into this function
@@ -1672,15 +1672,15 @@ def name_substituted_polycyclic(
     # ⚠ NOT "symmetric PAH => omit". (the Blue Book) is deny-by-default, so
     # every locant that could share the scope is excluded FIRST and anything not
     # positively established retains its locant:
-    # * exactly ONE prefix substituent group, ONE numeric locant
-    # * no suffix FG (a suffix cites its own locant; the suffix branch above
-    # owns that case, and a scope with both is not the single omissible locant)
-    # * no promoted N-substituent amine -- its ESSENTIAL italic-N restores all
-    # * a pah_name that is not purely alphabetic, or one carrying an indicated
-    # hydrogen, already cites a locant (`9H-fluorene`)
-    # * no stereodescriptors
-    # * the scope's boundary IS the whole molecule being named -- this licence
-    # empties the name of ALL locants, so it must not fire inside a fragment
+    #   * exactly ONE prefix substituent group, ONE numeric locant
+    #   * no suffix FG (a suffix cites its own locant; the suffix branch above
+    #     owns that case, and a scope with both is not the single omissible locant)
+    #   * no promoted N-substituent amine -- its ESSENTIAL italic-N restores all
+    #   * a pah_name that is not purely alphabetic, or one carrying an indicated
+    #     hydrogen, already cites a locant (`9H-fluorene`)
+    #   * no stereodescriptors
+    #   * the scope's boundary IS the whole molecule being named -- this licence
+    #     empties the name of ALL locants, so it must not fire inside a fragment
     _l3_omit_prefix_locant = False
     if (not suffix_groups and not amine_n_substituents
             and len(prefix_substituent_groups) == 1
@@ -1706,10 +1706,10 @@ def name_substituted_polycyclic(
                 stereo_text="",
             )
 
-    # (b) (the Blue Book) / (a) (:7104): an N-substituent of
+    # (the Blue Book) /: an N-substituent of
     # the promoted amine that shares its name with a ring prefix is ONE multiplied
-    # group with it, locants in the order (:3195, italic N first):
-    # '*N*,1,4-triphenyl-1*H*-1,2,4-triazol-4-ium-3-aminide (PIN)' (:42460) --
+    # group with it, locants in the order (italic N first):
+    # '*N*,1,4-triphenyl-1*H*-1,2,4-triazol-4-ium-3-aminide (PIN)' --
     # 'N-phenyl-9,9-diphenyl-9H-fluoren-3-amine' is 'N,9,9-triphenyl-9H-fluoren-3-
     # amine'. (The L3 licence above never fires with an N-substituent present.)
     _merged_n_counts = {}
@@ -1739,10 +1739,10 @@ def name_substituted_polycyclic(
     # The italic-N prefixes of a promoted N-substituted amine. Cited only when
     # the amine actually became the suffix -- `suffix_groups.get('amine')` is the
     # promotion's own record, so an amine left as a prefix by a senior group
-    # never reaches here.: the amine nitrogen has no numeric locant, so
+    # never reaches here. the amine nitrogen has no numeric locant, so
     # italic N is correct here (unlike a RING nitrogen, which takes its number).
     if amine_n_substituents and cites_n_prefixes(suffix_groups):
-        # Aliased on import: a later function-local `from... import
+        # Aliased on import: a later function-local `from ... import
         # get_multiplier_prefix` in this same function makes the module-level
         # binding a local, so referring to the bare name here raises
         # UnboundLocalError before that import executes.
@@ -1764,11 +1764,11 @@ def name_substituted_polycyclic(
             _n_parts.append(((alpha_sort_key(_nm), 0),
                              f"{','.join(['N'] * _ct)}-"
                              f"{_mc(_ct, _nm, _wrap_n(_enc_n(_nm)))}"))
-        # (the Blue Book, "Simple prefixes... are arranged
-        # alphabetically") and (:3477): the italic-N prefixes are cited in
+        # (the Blue Book, "Simple prefixes ... are arranged
+        # alphabetically") and: the italic-N prefixes are cited in
         # the one alphanumerical series with the ring prefixes, not in front of it;
-        # for one name the italic N comes first,:3195, "Italic capital
-        #... letter locants are lower than... numerals").
+        # for one name the italic N comes first ("Italic capital
+        # ... letter locants are lower than ... numerals").
         prefixes = [p for _k, p in sorted(_n_parts + _keyed_prefixes,
                                           key=lambda kp: kp[0])]
 
@@ -1777,8 +1777,8 @@ def name_substituted_polycyclic(
 
     # Handle suffix-type functional groups
     if suffix_groups:
-        # Pick the highest-priority suffix: carboxylic acid > S-oxoacid >
-        # amide > nitrile > aldehyde...).
+        # Pick the highest-priority suffix (carboxylic acid > S-oxoacid >
+        # amide > nitrile > aldehyde ...).
         _SUFFIX_PRIORITY = [
             'carboxylic acid', 'sulfonic acid', 'sulfinic acid', 'carboxamide', 'sulfonamide', 'carbonitrile',
             'carbaldehyde',
@@ -1824,7 +1824,7 @@ def name_substituted_polycyclic(
 
         # Assemble: prefix-part + parent-locant-suffix
         # e.g., "naphthalene-2-carboxylic acid", "3-chloronaphthalene-2-carbaldehyde"
-        suffix_part = f"-{locant_str}-{_join_multiplied_suffix(multiplier, chosen_suffix)}"   # 'tetrol' (c))
+        suffix_part = f"-{locant_str}-{_join_multiplied_suffix(multiplier, chosen_suffix)}"   # 'tetrol'
 
         # Any remaining suffix groups become prefixes (carboxy, formyl, etc.)
         _SUFFIX_TO_PREFIX = {
@@ -1849,7 +1849,7 @@ def name_substituted_polycyclic(
         # return cites it too ('9H-fluorene').
         _ih = POLYCYCLIC_DATA.get(pah_name, {}).get('indicated_h')
         _stem = f"{_ih}-{pah_name}" if _ih else pah_name
-        # (a): elide the parent stem's terminal 'e' before a suffix that
+        # elide the parent stem's terminal 'e' before a suffix that
         # begins with a vowel. The suffix as written is '-<locant>-<mult><suffix>',
         # so the decisive letter is the first of (multiplier + chosen_suffix):
         # 'amine' (vowel) -> anthracene -> 'anthracen-2-amine'; 'diamine'/'carboxylic
@@ -1872,7 +1872,7 @@ def name_substituted_polycyclic(
     # Build final name (prefix-only, no suffix FGs)
     _ih = POLYCYCLIC_DATA.get(pah_name, {}).get('indicated_h')
     _stem = f"{_ih}-{pah_name}" if _ih else pah_name
-    #: hyphen sets a digit-initial parent stem off from a letter-ending
+    # hyphen sets a digit-initial parent stem off from a letter-ending
     # substituent prefix (same rule as the suffix branch above); _ih stems begin
     # with the indicated-H digit so this subsumes the prior _ih-only guard.
     _sep = '-' if (prefix_part and not prefix_part.endswith('-')
@@ -1903,7 +1903,7 @@ def _join_pah_prefixes(prefixes: List[str]) -> str:
     for i in range(1, len(prefixes)):
         current = prefixes[i]
 
-        # (a)/(b) (the Blue Book,:6944): a hyphen separates a
+        # /(b) (the Blue Book): a hyphen separates a
         # locant from the preceding prefix, whether that prefix ends in a letter
         # or in an enclosing mark, and whether the locant is a numeral or an
         # italic letter ('...-2-yl)-9-phenyl', '...-1-yl)-N-phenyl').
@@ -1945,10 +1945,10 @@ def name_polycyclic(mol) -> Optional[str]:
         >>> mol = Chem.MolFromSmiles('Cc1ccc2ccccc2c1')
         >>> name_polycyclic(mol)
         '2-methylnaphthalene'
-        >>> mol = Chem.MolFromSmiles('c1cc2ccc3cccc4ccc(c1)c2c34') # pyrene
+        >>> mol = Chem.MolFromSmiles('c1cc2ccc3cccc4ccc(c1)c2c34')  # pyrene
         >>> name_polycyclic(mol)
         'pyrene'
-        >>> mol = Chem.MolFromSmiles('c1ccc2c(c1)CCCC2') # tetrahydronaphthalene
+        >>> mol = Chem.MolFromSmiles('c1ccc2c(c1)CCCC2')  # tetrahydronaphthalene
         >>> name_polycyclic(mol)
         '1,2,3,4-tetrahydronaphthalene'
     """
@@ -1970,7 +1970,7 @@ def name_partially_saturated_carbocycle(mol) -> Optional[str]:
     """
     Generate IUPAC name for a partially saturated carbocyclic fused system.
 
-    Thin wrapper over:func:`name_partially_saturated_carbocycle_with_locants`
+    Thin wrapper over :func:`name_partially_saturated_carbocycle_with_locants`
     that discards the numbering. Prefer the sibling whenever the caller has to
     place its own locants — re-deriving a second numbering for the same name is
     a defect class, not an implementation detail (see that function's
@@ -2023,7 +2023,7 @@ def name_partially_saturated_carbocycle_with_locants(
     ``atom_to_locant`` map it was spelled from and the off-ring atoms it
     already spells.
 
-    The map is the one:func:`detect_carbocyclic_partial_saturation` chose (ORIGINAL
+    The map is the one :func:`detect_carbocyclic_partial_saturation` chose (ORIGINAL
     atom idx -> IUPAC ring locant, including the lettered fusion locants ``'4a'``
     / ``'8a'``), never a re-derivation. A consumer that has to place its own
     substituent or suffix locants MUST inherit this map: the hydro locants, the
@@ -2037,7 +2037,7 @@ def name_partially_saturated_carbocycle_with_locants(
         mol: RDKit Mol object
 
     Returns:
-        A:class:`PartialSatName`, or ``None`` when this is not a partially
+        A :class:`PartialSatName`, or ``None`` when this is not a partially
         saturated fused carbocycle this path can name correctly (fail closed).
 
     Examples:
@@ -2071,7 +2071,7 @@ def name_partially_saturated_carbocycle_with_locants(
     if not sat_info.get('pcg_kind') and _principal_group_of(mol) is not None:
         return None
 
-    # Atom-conservation veto (R12,: this path names aromatic-ring
+    # Atom-conservation veto (R12): this path names aromatic-ring
     # substituents itself and relies on enrichment for NON-fusion sp3-ring
     # substituents, but NEITHER can place a substituent on a ring-FUSION atom.
     # A fusion atom bearing an off-ring heavy neighbour (e.g. the two 4a,8a-OH of
@@ -2218,14 +2218,14 @@ def _assemble_partially_saturated_carbocycle_name(
         _stem, _elides = _PARTIAL_SAT_PCG_SUFFIX[pcg_kind]
         _loc_str = render_locants(_locant_display(l) for l in pcg_locants)
         pcg_suffix = f"-{_loc_str}-{_join_multiplied_suffix(_mult, _stem)}"
-        # (a): elide the parent's terminal 'e' before a vowel-initial
+        # elide the parent's terminal 'e' before a vowel-initial
         # suffix. A multiplying prefix ('di', 'tri', 'tetra') is
         # consonant-initial, so it keeps the 'e' -- `naphthalen-2-ol` but
         # `naphthalene-1,3-diol`.
         if _elides and not _mult:
             parent_name = _elide_terminal_e(parent_name)
 
-    #: the detachable substituent prefixes of the whole fused ring
+    # the detachable substituent prefixes of the whole fused ring
     # system, cited (alphanumerically) BEFORE the nonalphabetised 'hydro'
     # prefix. ALL of them are built here, aromatic ring and saturated ring
     # alike, by ONE formatter: makes multiplicity a property of the
@@ -2263,10 +2263,10 @@ def _assemble_partially_saturated_carbocycle_name(
     if not pcg_suffix and _principal_group_has_suffix_form(mol):
         # Suite fix j6: this scoped path spells only the ring -COOH / -OH
         # suffixes. With another suffix-capable principal characteristic group
-        # (amide, nitrile, aldehyde, ketone, amine,...) it cites that group as
+        # (amide, nitrile, aldehyde, ketone, amine, ...) it cites that group as
         # a prefix ('2-carbamoyl-1,2,3,4-tetrahydronaphthalene', '2-cyano-...')
         # -- valid and round-trip verified, but the PIN cites it as the suffix
-        #,; '...-2-carboxamide'). Record it non-PIN: the same
+        # ('...-2-carboxamide'). Record it non-PIN: the same
         # name ships below pin_verified (honest demotion, no breadth change).
         from ..metrics.provenance import record_non_pin_fragment
         record_non_pin_fragment(name)
@@ -2330,8 +2330,8 @@ def exocyclic_substituent_name(mol, sub_atoms, attach_idx, ring_atoms) -> Option
     ``sub_atoms``), or None. A substituted amino group with no ring in it (N-attached, more than one
     heavy neighbour) is spelled by the enumerator's namer: the fragment namer reads such a fragment as
     a carbon chain and writes 'aminomethyl' for 'methylamino' and 'amino-N-methylmethyl' for
-    'dimethylamino' amines as prefixes, enclosing: '(dimethylamino)',
-    'ethyl(methyl)amino'; the guanidine is 'carbamimidoylamino',, the Blue Book).
+    'dimethylamino' (amines as prefixes, enclosing: '(dimethylamino)',
+    'ethyl(methyl)amino'; the guanidine is 'carbamimidoylamino', the Blue Book).
     An N-aryl fragment ('4-chloroanilino') keeps the fragment namer, which spells it right (the
     enumerator's best-effort spelling is '[(4-chlorophenyl)amino]'), and so does a nitrogen with a
     heteroatom neighbour: the enumerator reads N(OH)2 as 'nitro' (another molecule)."""
@@ -2354,9 +2354,9 @@ def exocyclic_substituent_name(mol, sub_atoms, attach_idx, ring_atoms) -> Option
 def _acyl_prefix_on_ring(mol, sub_atoms, attach_idx, ring_atoms) -> Optional[str]:
     """The acyl prefix of a substituent -CO-R on a ring atom, named from its acid, when the fragment namer
     gives none (on a ring nitrogen it spells no acyl group whose R holds a ring: 'benzoyl',
-    '4-fluorobenzoyl', 'oxolane-2-carbonyl'). CARBONYL GROUPS AS PREFIXES (the Blue Book,:29451):
+    '4-fluorobenzoyl', 'oxolane-2-carbonyl'). CARBONYL GROUPS AS PREFIXES (the Blue Book):
     "carbonyl groups in position 1 of a side chain, i.e., -CO-R, are described by the appropriate acyl group
-    name (see for names of acyl groups)"; ``acyl_prefix_from_branch`` names the acid (OPSIN-verified) and
+    name (see for names of acyl groups)"``acyl_prefix_from_branch`` names the acid (OPSIN-verified) and
     converts it ('benzoic acid' -> 'benzoyl'). Returned bare, as the fragment namer returns its names: the
     prefix assembler adds the enclosing marks, and two identical groups then multiply ('di(furan-2-carbonyl)',
     the Blue Book)."""
@@ -2372,11 +2372,11 @@ def _acyl_prefix_on_ring(mol, sub_atoms, attach_idx, ring_atoms) -> Optional[str
 
 
 #: the one-atom ylidene substituents on a ring atom and their prefixes. "Ketones" (the Blue Book):
-#: "The prefix 'oxo'... is used to denote carbonyl groups" when a group of higher seniority takes the suffix
-#: ('9,10-dioxo-9,10-dihydroanthracene-2-carboxylic acid (PIN)',:29471); (:29504)
-#: 'sulfanylidene' for =S ('3-amino-2-sulfanylidene-1,3-thiazolidin-4-one (PIN)',:26312); ****
-#: (:26540) "The prefix 'imino' for =NH is used in presence of characteristic groups having seniority over
-#: imines" ('4-iminonaphthalen-1(4H)-one (PIN)',:24870).
+#: "The prefix 'oxo' ... is used to denote carbonyl groups" when a group of higher seniority takes the suffix
+#: ('9,10-dioxo-9,10-dihydroanthracene-2-carboxylic acid (PIN)')
+#: 'sulfanylidene' for =S ('3-amino-2-sulfanylidene-1,3-thiazolidin-4-one (PIN)')
+#: "The prefix 'imino' for =NH is used in presence of characteristic groups having seniority over
+#: imines" ('4-iminonaphthalen-1(4H)-one (PIN)').
 _YLIDENE_PREFIX = {"O": "oxo", "S": "sulfanylidene", "N": "imino"}
 
 
@@ -2416,10 +2416,10 @@ def bare_terminal_prefix(mol, atom_idx: int, ring_idx: int) -> Optional[str]:
 
 def hydroperoxy_atoms(mol, atom_idx: int, ring_idx: int) -> Optional[Set[int]]:
     """``{atom_idx, other O}`` when atom ``atom_idx`` is the ring-bonded O of a -O-OH group on ring atom ``ring_idx``,
-    else None. ## **** Hydroperoxides (the Blue Book): "The prefix 'hydroperoxy' is formed by concatenation to describe the
+    else None. ## Hydroperoxides (the Blue Book): "The prefix 'hydroperoxy' is formed by concatenation to describe the
     group -OOH as a substituent in the presence of a characteristic group having priority for citation as a suffix.
     Method (1) leads to preferred IUPAC names"; the fragment namer's 'dioxidanyl' is no PIN vocabulary. The caller
-    asks only where a group senior to the peroxol (class 18, Table 4.1:18189) takes the suffix."""
+    asks only where a group senior to the peroxol (class 18, Table 4.1) takes the suffix."""
     atom = mol.GetAtomWithIdx(atom_idx)
     if (atom.GetSymbol() != 'O' or atom.GetDegree() != 2 or atom.GetFormalCharge() or atom.GetIsotope()
             or atom.GetNumRadicalElectrons()):
@@ -2444,18 +2444,18 @@ def _partial_sat_substituent_prefix(
     """Build the alphanumerically-sorted detachable-substituent prefix string
     (with trailing hyphen) for EVERY substituent on a partially-saturated fused
     carbocycle, or None if there are none / any cannot be named (fail-closed).
-     /.
+    /.
 
     This used to skip the SATURATED (sp3) ring, leaving those substituents to
     the composer's enrichment pass. That split could not be made correct:
     multiplicity is a property of the substituent NAME, not of which ring atom
-    carries it (**** ``:7038`` clause (b) ``:7067`` — "the basic
+    carries it (clause (b) — "the basic
     numerical prefixes 'di', 'tri', 'tetra', etc. are used to indicate a
-    multiplicity of:... simple substituent prefixes"), so a methyl on each ring
+    multiplicity of: ... simple substituent prefixes"), so a methyl on each ring
     is ONE group of two and must be cited ``2,6-dimethyl-``. Two independent
     prefix formatters, each holding half the set, can only ever concatenate
     (``2-methyl-6-methyl-``). One formatter over the whole ring system is the
-    only construction that can obey, and it also removes the second
+    only construction that can obey and it also removes the second
     numbering that the enrichment hand-off was deriving.
 
     ``exclude_atoms`` are off-ring atoms already accounted for elsewhere (e.g.
@@ -2469,7 +2469,7 @@ def _partial_sat_substituent_prefix(
     exactly one answer to "what does this name already account for".
 
     ``omit_locants``: the caller has established that the one locant of the one prefix is
-    omitted by (the Blue Book, 'chlorocoronene (PIN)':2947).
+    omitted by (the Blue Book, 'chlorocoronene (PIN)').
 
     ``ylidene_prefixes``: a bare =O, =S or =NH on a ring atom takes its prefix
     (``ring_ylidene_prefix``); off, the fragment namer is asked and declines such an atom.
@@ -2546,8 +2546,8 @@ def _partial_sat_substituent_prefix(
         return None
     parts = []
     from .partial_saturation import _locant_key
-    # R before S whatever the locants: names that tie in differ only in configuration,
-    # the Blue Book;,:45465)
+    # R before S whatever the locants: names that tie in differ only in configuration (
+    # the Blue Book)
     for name in sorted(grouped.keys(), key=alpha_sort_key_rs):
         # (the Blue Book): a letter locant follows its bare number
         # (4 < 4a < 5), so '4a,5,8a-trimethyl', never '5,4a,8a-'.

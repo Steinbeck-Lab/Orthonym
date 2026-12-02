@@ -1,4 +1,4 @@
-""" (BB 33398): "The imidic acid tautomer of urea,
+"""(the Blue Book): "The imidic acid tautomer of urea,
 H2N-C(OH)=NH, is named 'carbamimidic acid'... derivatives of carbamimidic
 acid are named using the locants N and N'."
 Ester: 'carbamimidic acid' -> 'carbamimidate' + alkyl word ->

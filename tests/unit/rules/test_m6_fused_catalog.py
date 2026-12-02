@@ -15,10 +15,10 @@ This module pins the four 2-ring cores added to close that gap, each of
 which was OPSIN-round-trip-validated (constitution-only InChI match to the
 exact bare core, never a hand-guessed name) before being added:
 
-  * 9H-fluorene (tricyclic PAH)
-  * 3,4-dihydro-2H-1,4-benzoxazine (benzomorpholine)
-  * pyrazolo[1,5-a]pyrazine (bridgehead-N 5-6)
-  * 5,6-dihydro[1,2,4]triazolo[3,4-b][1,3,4]thiadiazole (5-5 heteroaromatic)
+  * 9H-fluorene                                          (tricyclic PAH)
+  * 3,4-dihydro-2H-1,4-benzoxazine                       (benzomorpholine)
+  * pyrazolo[1,5-a]pyrazine                              (bridgehead-N 5-6)
+  * 5,6-dihydro[1,2,4]triazolo[3,4-b][1,3,4]thiadiazole  (5-5 heteroaromatic)
 
 Both the bare parents and small substituted derivatives are pinned, plus two
 of the real corpus witnesses that measurably converted from
@@ -44,7 +44,7 @@ from orthonym.data.fused_heterocycles import match_fused_heterocycle_core
         # per the existing engine convention once the ring is substituted
         # only in the way that keeps 9H unambiguous -- OPSIN round-trip is
         # the authority checked below, not this string).
-        # (the Blue Book-11400): '(9H-isomer shown; the PIN is 9H-fluorene)'
+        # (the Blue Book): '(9H-isomer shown; the PIN is 9H-fluorene)'
         ("C1c2ccccc2-c2ccccc21", "9H-fluorene"),
         # 3,4-dihydro-2H-1,4-benzoxazine: bare parent.
         ("C1COc2ccccc2N1", "3,4-dihydro-2H-1,4-benzoxazine"),

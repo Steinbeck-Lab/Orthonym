@@ -1,9 +1,9 @@
 """The numbering of a decorated ring prefix when the free valence leaves the ring two ways round.
 
- NUMBERING (the Blue Book) decides it in this order: (f) "detachable alphabetized prefixes,
-all considered together in a series of increasing numerical order" (:3300), then (g) "lowest locants
-for the substituent cited first as a prefix in the name" (:3307; ``1-methyl-4-nitronaphthalene (PIN)
-(not 4-methyl-1-nitronaphthalene)``), then (j) the CIP descriptors Z, R before E, S (:3346).
+NUMBERING (the Blue Book) decides it in this order: (f) "detachable alphabetized prefixes,
+all considered together in a series of increasing numerical order", then (g) "lowest locants
+for the substituent cited first as a prefix in the name" (``1-methyl-4-nitronaphthalene (PIN)
+(not 4-methyl-1-nitronaphthalene)``), then (j) the CIP descriptors Z, R before E, S.
 
 ``substituent_enumerator._recursive_fragment_substituent_name`` numbered the ring by (f) and left the
 rest to the first of the tied numberings it met, which is the order of the atoms of the input: the
@@ -33,9 +33,9 @@ CASES = [
     ("oxo cited after chloro and methyl",
      "CS(=O)(=O)OC1C(Cl)C(=O)CCC1C",
      "2-chloro-6-methyl-3-oxocyclohexyl methanesulfonate"),
-    # (:22603, under ``### **** CRITERIA RELATED ONLY TO CONFIGURATION``): the groups tie on,
+    # (under ``### CRITERIA RELATED ONLY TO CONFIGURATION``): the groups tie on
     # and 'R' precedes 'S' in the citation, so the R group takes locant 1 and is cited first
-    # (``1-[(1R)-1-bromoethyl]-1-[(1S)-1-bromoethyl]cyclopentane (PIN)``,:22609)
+    # (``1-[(1R)-1-bromoethyl]-1-[(1S)-1-bromoethyl]cyclopentane (PIN)``)
     ("R cited before S: the two N-(1-chloroethyl) groups of an imidazolidine",
      "OCC1N([C@H](C)Cl)CCN1[C@@H](C)Cl",
      "{1-[(1R)-1-chloroethyl]-3-[(1S)-1-chloroethyl]imidazolidin-2-yl}methanol"),
@@ -52,14 +52,14 @@ def _spellings(smiles, n=6):
 
 @pytest.mark.parametrize("what, smiles, name", CASES, ids=[c[0] for c in CASES])
 def test_the_prefix_cited_first_takes_the_lowest_locants_in_every_spelling(what, smiles, name):
-    """ (g) (:3307): one name for every spelling, and it reads back to the input."""
+    """(): one name for every spelling, and it reads back to the input."""
     got = {s: name_best_effort(s).get("name") for s in _spellings(smiles)}
     assert set(got.values()) == {name}, got
     assert name_is_rt_exact(name, smiles)
 
 
 def test_j_key_prefers_the_descriptor_r_at_the_lower_locant():
-    """ (j) (:3346): "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r
+    """(): "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r
     (pseudoasymmetry) that are preferred to E, S, P, and s"."""
     from orthonym.assembly.ring_prefix_numbering import j_key
     from rdkit.Chem import rdCIPLabeler
@@ -112,7 +112,7 @@ def test_a_numbering_that_the_automorphisms_do_not_tie_is_not_offered():
 def test_the_stereogenic_fusion_atoms_of_a_fused_core_take_their_lettered_locants(smiles, letters):
     """ "Numbering of peripheral skeletal atoms" (the Blue Book): "Each fusion carbon atom is given
     the same number as the immediately preceding nonfusion skeletal atom, modified by a Roman letter 'a', 'b', 'c',
-    'd', etc."; (:44624) cites each stereogenic unit. The numbering of a fused core holds the numbered
+    'd', etc."; cites each stereogenic unit. The numbering of a fused core holds the numbered
     atoms only, so the descriptors of the ring-fusion centres were left out of the prefix."""
     from orthonym.assembly.ring_prefix_numbering import with_fusion_locants
     from orthonym.perception.stereo import assign_stereochemistry

@@ -2,10 +2,10 @@
 
 A fragment is named by capping its free valence with hydrogen and naming that molecule. Where the capped
 molecule's parent is the hydride of an element senior to carbon -- "Selection of a senior parent
-hydride" (the Blue Book) "The senior parent structure, whether cyclic or acyclic, has the senior atom...
+hydride" (the Blue Book) "The senior parent structure, whether cyclic or acyclic, has the senior atom ...
 N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl > O > S > Se > Te > C" -- the capped
 -CH2-CH2-SiH3 is 'ethylsilane', and the '-yl' form 'ethylsilyl' puts the free valence on Si, a different
-group. (:15762): "A compound substituent group consists of a simple substituent group (the parent
+group.: "A compound substituent group consists of a simple substituent group (the parent
 substituent group) to which is attached one or more simple substituent groups": the parent substituent group
 carries the free valence, so a carbon attachment cannot be read off such a name. The free-valence-numbered
 chain namer builds the prefix from the structure ('2-silylethyl', '2-(chlorosilyl)ethyl') when the carbon
@@ -13,7 +13,7 @@ skeleton is one unbranched chain; otherwise the fragment declines.
 """
 from typing import Optional
 
-#: Parent hydrides whose skeleton is not carbon,: a capped fragment whose molecule name ends
+#: Parent hydrides whose skeleton is not carbon: a capped fragment whose molecule name ends
 #: in one of these has the heteroatom as its parent.
 NONCARBON_PARENT_HYDRIDE_STEMS = (
     'silane', 'germane', 'stannane', 'plumbane',
@@ -26,7 +26,7 @@ NONCARBON_PARENT_HYDRIDE_STEMS = (
 
 def unbranched_hetero_chain_prefix(mol, sub_atoms, attach_idx) -> Optional[str]:
     """The prefix of an acyclic carbon-attached fragment whose carbon atoms form ONE unbranched chain,
-    numbered from the free valence,: the chain through the attachment atom is then the
+    numbered from the free valence: the chain through the attachment atom is then the
     whole carbon skeleton, so its choice cannot depend on a seniority rule, and every non-carbon branch
     ('silyl', 'chlorosilyl', 'trimethylgermyl', 'chloro') is a located prefix of it: '2-silylethyl',
     '2-(chlorosilyl)ethyl'. None for a ring atom, a branched carbon skeleton, or a fragment the located
@@ -64,7 +64,7 @@ def fragment_parent_to_prefix(mol, sub_atoms, attach_idx, parent_name: str, carb
             # coordination compound ('methylidenealuminium', 'dimethylmercury'): a coordination name has no '-yl' form,
             # and 'methylidenealuminiumyl' reads as no structure. INTRODUCTION (the Blue Book): "those of
             # the transition elements (Groups 3 through 12) and of Groups 1 and 2, that are named additively" are that
-            # case; ORGANOMETALLIC COMPOUNDS INVOLVING THE ELEMENTS OF GROUPS 13 THROUGH 16 (:39739) names a Group
+            # case; ORGANOMETALLIC COMPOUNDS INVOLVING THE ELEMENTS OF GROUPS 13 THROUGH 16 names a Group
             # 13-16 element "by prefixing the appropriate substituent names to the name of a parent hydride", which the
             # stems above recognise and this decline leaves alone. Declined, the fragment is read by the later tiers
             # ('1-aluminaeth-1-en-1-yl'), which the first reading would void.
@@ -74,7 +74,7 @@ def fragment_parent_to_prefix(mol, sub_atoms, attach_idx, parent_name: str, carb
         prefix = unbranched_hetero_chain_prefix(mol, sub_atoms, attach_idx)
         if prefix is not None and not _has_principal_group(mol):
             # (the Blue Book): with no principal characteristic group the senior atom decides
-            # the parent, so a name that cites a hydride of Si, Ge, Sn,... as a prefix is the PIN only where
+            # the parent, so a name that cites a hydride of Si, Ge, Sn, ... as a prefix is the PIN only where
             # a principal group governs. The molecules the senior-atom parent producer names are not here;
             # the name is kept, below the PIN.
             from ..metrics.provenance import record_uncertified_pin_name
@@ -84,19 +84,19 @@ def fragment_parent_to_prefix(mol, sub_atoms, attach_idx, parent_name: str, carb
             and _cites_phosphorus_group_as_prefix(parent_name)):
         # the converse of the case above: capped with hydrogen, the P(=O)(OCH3)2 of a phosphonate is named on a carbon
         # skeleton ('{[methoxy(oxo)-λ5-phosphanyl]oxy}methane', the P-H form), and its '-yl' form puts the free valence
-        # on that carbon, a different group,:15762: the parent substituent group carries the free valence).
+        # on that carbon, a different group (: the parent substituent group carries the free valence).
         # A phosphorus attachment is read off a name whose parent is the phosphorus (a hydride, 'phosphanone') only; the
         # oxoacid-group prefix namer ('dimethoxyphosphoryl', rules.oxoacid_group_prefix) builds the rest from the structure.
         return None
     if parent_name.strip() == 'dioxidane' and _is_bare_hydroperoxy(mol, sub_atoms, attach_idx):
         # Hydroperoxides (the Blue Book): "The prefix 'hydroperoxy' is formed by concatenation to
         # describe the group –OOH as a substituent in the presence of a characteristic group having priority for
-        # citation as a suffix"; the book's PINs cite it ('2-hydroperoxyethan-1-ol (PIN)',:28013;
-        # '2-hydroperoxy-1-phenylethan-1-one (PIN)',:27953). The hydride prefix 'dioxidanyl' is no PIN vocabulary.
+        # citation as a suffix"; the book's PINs cite it ('2-hydroperoxyethan-1-ol (PIN)';
+        # '2-hydroperoxy-1-phenylethan-1-one (PIN)'). The hydride prefix 'dioxidanyl' is no PIN vocabulary.
         return 'hydroperoxy'
     if amide_joined_at_nitrogen(parent_name, mol, sub_atoms, attach_idx):
         # the string converter reads '2-aminoacetamide' as a group joined at the far chain carbon
-        # ('2-amino-2-oxoethyl'); joined at the amide nitrogen it is an acylamino group,
+        # ('2-amino-2-oxoethyl'); joined at the amide nitrogen it is an acylamino group
         # ('2-aminoacetamido'), which a later tier names from the structure
         return None
     from .substituent_naming import ATTACH_LOCANT_UNKNOWN, parent_to_prefix
@@ -144,8 +144,8 @@ def _is_bare_hydroperoxy(mol, sub_atoms, attach_idx) -> bool:
 
 
 def _has_principal_group(mol) -> bool:
-    """True when ``mol`` has a principal characteristic group, Table 4.1), which decides the parent
-    before the senior atom does, the Blue Book)."""
+    """True when ``mol`` has a principal characteristic group (Table 4.1), which decides the parent
+    before the senior atom does (the Blue Book)."""
     try:
         from ..perception.functional_groups import detect_functional_groups
         from ..rules.seniority import get_principal_group

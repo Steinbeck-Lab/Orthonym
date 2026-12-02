@@ -1,8 +1,8 @@
 """A zwitterion drawing named as the neutral compound.
 
- "Ionic centers in the same parent structure" (the Blue Book, sentence:42419): "For nomenclature
+"Ionic centers in the same parent structure" (the Blue Book, sentence): "For nomenclature
 purposes, zwitterionic compounds having the ionic centers in the same parent structure are not considered as
-neutral compounds." "Anionic and cationic centers on different parent structures" (:42462) names such a
+neutral compounds." "Anionic and cationic centers on different parent structures" names such a
 compound by citing the cationic part as a prefix to the anionic parent ('(N,N-dimethylmethanaminiumyl)acetate
 (PIN)'). A name of the neutral compound for a structure drawn as a zwitterion ('2-aminoethanoic acid' for
 ``[NH3+]CC([O-])=O``) is the name of another drawing of the compound, and the standard InChIKey, which

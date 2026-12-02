@@ -1,7 +1,7 @@
 """ FG-capable re-rooted substituent namer (invariant-18 lever).
 
 Names a complex FG-bearing fragment as a substituent rooted at an ARBITRARY
-attachment atom, with structural free-valence numbering / —
+attachment atom, with structural free-valence numbering (/) —
 the proper form the parent_to_prefix band-aid cannot produce. Best-effort-gated,
 so the default/PIN path is byte-identical. See
 internal notes
@@ -67,9 +67,9 @@ def test_fg_enclose():
     assert _fg_enclose('2-hydroxyethyl') == '(2-hydroxyethyl)'   # locant -> enclosed
     assert _fg_enclose('(2-hydroxyethyl)') == '(2-hydroxyethyl)'  # already enclosed
     # fix a performance pass: a token that only STARTS with a mark is a compound organyl
-    # and takes its own marks, the Blue Book "Parentheses are
-    # used around compound... and complex... prefixes"; '2-{[(methylsulfanyl)
-    # methyl]sulfanyl}-...':27838; the same two tokens _is_fully_enclosed's own
+    # and takes its own marks (the Blue Book "Parentheses are
+    # used around compound ... and complex ... prefixes"; '2-{[(methylsulfanyl)
+    # methyl]sulfanyl}-...'; the same two tokens _is_fully_enclosed's own
     # docstring lists as "still need an OUTER enclosing mark"). The old row here,
     # '[x]oxy' -> '[x]oxy' "already enclosed", encoded the defect that spelled
     # -S-S-CH2-S-CH3 '(methylsulfanyl)methylsulfanylsulfanyl'.
@@ -86,17 +86,17 @@ def _frag(smiles, first):
 
 @pytest.mark.parametrize("smiles,first,expected", [
     # ('## Peroxides, disulfides, diselenides, and
-    # ditellurides', the Blue Book), method (1) (:27858): "combining the
+    # ditellurides', the Blue Book), method (1): "combining the
     # prefix name for R' additively with 'peroxy' giving the prefixes 'R'-peroxy'
     # (not R'-dioxy), 'R'-disulfanyl', 'R'-diselanyl' or 'R'-ditellanyl'" --
-    # '(1) (methyldisulfanyl)methane (PIN)' (:27874).
+    # '(1) (methyldisulfanyl)methane (PIN)'.
     ('CCSSCSC', 2, '[(methylsulfanyl)methyl]disulfanyl'),   # was '(methylsulfanyl)methylsulfanylsulfanyl'
     ('CCSSC', 2, 'methyldisulfanyl'),                       # was 'methylsulfanylsulfanyl'
     ('CCOOC', 2, 'methylperoxy'),                           # was 'methoxyoxy'
-    # With no R: 'hydroperoxy', -OOH; 'disulfanyl', -SSH,:28006).
+    # With no R: 'hydroperoxy', -OOH; 'disulfanyl', -SSH.
     ('CCOO', 2, 'hydroperoxy'),                             # was 'hydroxyoxy'
     ('CCSS', 2, 'disulfanyl'),                              # was 'sulfanylsulfanyl'
-    # Three contiguous S are a parent hydride chain,:39327).
+    # Three contiguous S are a parent hydride chain.
     ('CCSSSC', 2, 'methyltrisulfanyl'),                     # was 'methylsulfanylsulfanylsulfanyl'
 ])
 def test_hetero_root_chalcogen_run_is_one_prefix(_best_effort, smiles, first, expected):

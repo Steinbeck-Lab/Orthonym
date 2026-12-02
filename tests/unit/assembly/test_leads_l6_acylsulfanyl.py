@@ -6,10 +6,10 @@ or plain 'benzoyl' (``_acyl_on_chalcogen_name``, v1), so '(2R)-2-acetamido-3-[(2
 propanoyl)sulfanyl]propanoic acid' was never built by the substitutive path: the PIN tier abstained
 and the wider tiers named it through the decomposition fallback.
 
- (the Blue Book): "Parentheses are used around compound... and complex prefixes";
+(the Blue Book): "Parentheses are used around compound ... and complex prefixes";
 an acyl that carries a substituent is a compound prefix, enclosed before the chalcogen stem
-('[(2,3-dihydroxypropanoyl)sulfanyl]'); the unsubstituted '(acetylsulfanyl)carbonyl' (:18128) stays
-as it was. (:32991) for the 'acetamido' prefix of the same parent.
+('[(2,3-dihydroxypropanoyl)sulfanyl]'); the unsubstituted '(acetylsulfanyl)carbonyl' stays
+as it was. for the 'acetamido' prefix of the same parent.
 """
 import pytest
 

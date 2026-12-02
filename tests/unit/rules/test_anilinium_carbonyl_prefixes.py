@@ -1,8 +1,8 @@
 """A ring ketone or ester beside an anilinium is a prefix (program 17 lead, 2026-11-09).
 
- 'SENIORITY ORDER FOR CLASSES' (the Blue Book, Table 4.1) ranks '6 Cations' (:18169) before '7 Acids' and
+'SENIORITY ORDER FOR CLASSES' (the Blue Book, Table 4.1) ranks '6 Cations' before '7 Acids' and
 every class below, so the protonated amine is the principal characteristic group and the anilinium the parent
- :41415 'aniline -> anilinium'); a ketone or an ester of the ring is then cited as 'acetyl' or
+('aniline -> anilinium'); a ketone or an ester of the ring is then cited as 'acetyl' or
 'methoxycarbonyl', as beside a phenol ('4-acetylphenol'). The engine declined 'methyl 4-azaniumylbenzoate' at the PIN
 tier: the benzene writer had no prefix form for the ring ester when the amine was the forced principal group.
 """

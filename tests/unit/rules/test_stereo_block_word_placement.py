@@ -1,7 +1,7 @@
 """A descriptor block stands before the word that holds its unit (program 20, 2026-11-08; SureChEMBL rows with a
 block fronted to an ester's or a salt's first word, 66 of them labelled pin_verified).
 
- "Naming of stereoisomers" (the Blue Book): "When they relate to substituent groups, they are cited at
+"Naming of stereoisomers" (the Blue Book): "When they relate to substituent groups, they are cited at
 the front of the corresponding prefix. They are preceded by a numerical or letter locant to describe the position of
 the stereogenic unit when such locants are present". '(2Z)-ethyl anilino(hydroxyimino)acetate' put the block on
 'ethyl', which has no C-2; the parent's block belongs before the acid word when the unit is in the acid.

@@ -1,4 +1,4 @@
-""" fusion-descriptor hyphen conformance (Wave-2 P0c Task 10).
+"""fusion-descriptor hyphen conformance (Wave-2 P0c Task 10).
 BB the Blue Book: 'Hyphens separate the two parts of a fusion
 descriptor, i.e., numbers and italicized letters.'
 """

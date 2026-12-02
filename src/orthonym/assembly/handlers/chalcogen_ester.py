@@ -4,10 +4,10 @@ Handles selenoester (R-C(=O)-Se-R') and telluroester (R-C(=O)-Te-R') per
 IUPAC + functional-replacement nomenclature. Emits names of the
 form "X-{alkyl} {chain}X{oate}" where X is "Se" or "Te":
 
-    CC(=O)[Se]C -> "Se-methyl ethaneselenoate"
-    CCC(=O)[Se]C -> "Se-methyl propaneselenoate"
-    CCC(=O)[Se]CC -> "Se-ethyl propaneselenoate"
-    CCC(=O)[Te]C -> "Te-methyl propanetelluroate"
+    CC(=O)[Se]C        -> "Se-methyl ethaneselenoate"
+    CCC(=O)[Se]C       -> "Se-methyl propaneselenoate"
+    CCC(=O)[Se]CC      -> "Se-ethyl propaneselenoate"
+    CCC(=O)[Te]C       -> "Te-methyl propanetelluroate"
 
 Structurally mirrors handlers/imidate.py:
 - Predicate consults features.principal_group so the handler defers to higher-
@@ -65,7 +65,7 @@ def name_chalcogen_ester(
     Algorithm:
     1. Identify (C_carbonyl, O, X_chalcogen, C_alkyl) from the SMARTS match.
     2. Render the alkyl side via substituent_enumerator.name_substituent so
-       branched/substituted alkyls (isopropyl, benzyl,...) render correctly.
+       branched/substituted alkyls (isopropyl, benzyl, ...) render correctly.
     3. Render the chain side by walking the longest carbon chain through
        C_carbonyl and enumerating branch substituents via
        composer._integrate_universal_prefixes (same path as anhydrides + ester
@@ -131,16 +131,16 @@ def name_chalcogen_ester(
 
     # Compose: "{X}-{alkyl} {chain}{X-suffix}" - e.g., "Se-methyl propaneselenoate".
     # A compound or locant-bearing alkyl word is enclosed after the element locant
-    #, the Blue Book; '*S*-(2-cyanoethyl) cyclohexanesulfinothioate
-    # (PIN)':31765, '*S*-(trimethylgermyl) ethanesulfonothioate (PIN)':31659), never
-    # 'S-2-cyanoethyl'; a simple one ('S-ethyl hexanethioate (PIN)',:31989) is bare.
+    # (the Blue Book; '*S*-(2-cyanoethyl) cyclohexanesulfinothioate
+    # (PIN)', '*S*-(trimethylgermyl) ethanesulfonothioate (PIN)'), never
+    # 'S-2-cyanoethyl'; a simple one ('S-ethyl hexanethioate (PIN)') is bare.
     from ..naming_utils import enclose_if_compound
     # Stereodescriptors stand "immediately at the front of the part of the name to
     # which they relate"; for a substituent group "at the front of the
-    # corresponding prefix" "NAMING OF STEREOISOMERS", the Blue Book).
+    # corresponding prefix" ("NAMING OF STEREOISOMERS", the Blue Book).
     # An ester names its acid and its organyl group as separate words, each with
-    # its own descriptors: '(2S)-butan-2-yl (4S)-4-chlorohexanoate (PIN)' (:46715),
-    # 'ethyl (R)-4-nitrobenzene-1-sulfinate (PIN)' (:46268). So the acyl chain's
+    # its own descriptors: '(2S)-butan-2-yl (4S)-4-chlorohexanoate (PIN)',
+    # 'ethyl (R)-4-nitrobenzene-1-sulfinate (PIN)'. So the acyl chain's
     # descriptors go in front of the acid word ('S-ethyl (2E)-but-2-enethioate'),
     # and the organyl word carries its own (name_substituent cites them:
     # 'S-[(3S)-3-hydroxybutyl]'); nothing goes in front of the whole name
@@ -182,7 +182,7 @@ def name_chalcogen_ester(
     final_name = cand.name if acid_stereo_placed else _inject_stereo_if_missing(
         features, cand.name, atom_to_locant=None,
     )
-    # the ester of a ring-nitrogen carboxylic acid is senior to a thio ester class 7a, carboxylic before its
+    # the ester of a ring-nitrogen carboxylic acid is senior to a thio ester (class 7a, carboxylic before its
     # chalcogen analogues): the name built on the thio ester is no PIN when the molecule has one
     from .carbamate import demote_below_carbamate_parent
     demote_below_carbamate_parent(features, final_name)
@@ -197,9 +197,9 @@ def _name_bis_chalcogen_diester(features: Any, mol: Any, matches: list,
                                 x_prefix: str, x_suffix: str) -> Optional[str]:
     """The diester of an unbranched alkanedicarbothioic (-seleno, -telluro) S-acid
     with two identical organyl groups: (the Blue Book)
-    'CH3-S-CO-CO-S-CH3 S,S-dimethyl ethanebis(thioate) (PIN)' (:32005). The acid
-    is 'ethanebis(thioic S-acid)': (b) (:7106) cites 'thioic acid' and its
-    Se and Te analogues with 'bis', as in 'butanebis(thioic acid) (PIN)' (:30237).
+    'CH3-S-CO-CO-S-CH3 S,S-dimethyl ethanebis(thioate) (PIN)'. The acid
+    is 'ethanebis(thioic S-acid)': cites 'thioic acid' and its
+    Se and Te analogues with 'bis', as in 'butanebis(thioic acid) (PIN)'.
 
     Fail closed (None, the single-ester path then runs) unless: the two ester
     carbons end one unbranched saturated acyclic carbon chain, the two organyl
@@ -271,7 +271,7 @@ def _name_alkyl_side(
 ) -> Optional[str]:
     """Render the {X}-alkyl-side via substituent_enumerator.name_substituent.
 
-    Handles retained names (methyl, ethyl, isopropyl, benzyl, phenyl,...) +
+    Handles retained names (methyl, ethyl, isopropyl, benzyl, phenyl, ...) +
     systematic + recursive compound names automatically.
     """
     if not atoms:
@@ -304,17 +304,17 @@ def _name_chalcogen_chain(
         return None
 
     # An acyl carbon bonded to a ring heteroatom is the carboxy group of a ring parent
-    #, the Blue Book: "The carboxy group can be attached to any atom, carbon
+    # (the Blue Book: "The carboxy group can be attached to any atom, carbon
     # or heteroatom, of any parent hydride"; the chalcogen analogues take the 'carbothioic',
-    # 'carboselenoic' and 'carbotelluroic' suffixes with the name of the parent hydride,,
-    #:30270), not a methane substituted by the ring.
+    # 'carboselenoic' and 'carbotelluroic' suffixes with the name of the parent hydride,
+    #), not a methane substituted by the ring.
     ring_on_acyl = _ring_heteroatom_on(mol, anchor_idx, set(frag)) if chain_len == 1 else None
     if ring_on_acyl is not None:
         stem = _ring_carbo_stem(mol, anchor_idx, set(frag), ring_on_acyl, x_suffix)
         if stem is not None:
             return stem
 
-    # Chain prefix: methane / ethane / propane / butane / pentane /...
+    # Chain prefix: methane / ethane / propane / butane / pentane / ...
     try:
         from ...data.chain_names import get_chain_prefix
         chain_prefix = get_chain_prefix(chain_len)
@@ -340,7 +340,7 @@ def _name_chalcogen_chain(
     from ..composition_primitives import _build_unsaturation_infix
     infix = _build_unsaturation_infix(double_locants, triple_locants, chain_prefix)
 
-    # IUPAC: 'e' of '{prefix}ane' / '-ene' / '-yne' preserved because
+    # IUPAC 'e' of '{prefix}ane' / '-ene' / '-yne' preserved because
     # '-thioate' / '-selenoate' / '-telluroate' start with consonants.
     base = f"{chain_prefix}{infix}e{x_suffix}"
 
@@ -400,7 +400,7 @@ def _ring_carbo_stem(
 ) -> Optional[str]:
     """'aziridine-1-carbothioate' for an acyl carbon on the heteroatom ``ring_atom`` of a bare
     single ring: the name of the parent hydride, the locant of the free valence and the 'carbo'
-    suffix, the Blue Book: 'pyrrolidine-1-carboxylic acid (PIN)'). The parent
+    suffix (the Blue Book: 'pyrrolidine-1-carboxylic acid (PIN)'). The parent
     and its numbering are those of ``monocycle_form``. ``None`` for a ring that is not a bare
     heteromonocycle: the caller keeps the methane name and records it."""
     from ...rules.monocycle_forms import monocycle_form

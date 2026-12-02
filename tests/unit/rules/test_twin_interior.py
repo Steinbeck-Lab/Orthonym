@@ -1,16 +1,16 @@
 """Fused parents the Blue Book prints with an interior-atom locant, at the default tier.
 
- Numbering of interior carbon atoms (the Blue Book), (:12658): the locant of
+Numbering of interior carbon atoms (the Blue Book),: the locant of
 an interior atom is that of the peripheral atom it is nearest to with a superscript number of bonds; the
 interior atom of phenalene is '3a^1'. (heading LIMITATIONS OF FUSION NOMENCLATURE,
-:14456; the rule:14470): the heteroatoms of such a system are named by skeletal replacement on the
+; the rule): the heteroatoms of such a system are named by skeletal replacement on the
 hydrocarbon, whose numbering "is not altered by the 'a' prefixes"; '1,3a^1,4,9-tetraazaphenalene (PIN)'
-(:14491). (:23474): '1,3a^1,4-triazaphenalene (PIN)' (:23486). (:25319, heading
- Seniority of heteroatoms over suffixes:25297): '1,3a^1,4,9-tetraazaphenalene-3-carboxylic acid
-(PIN)' (:25350).
+.: '1,3a^1,4-triazaphenalene (PIN)'. (heading
+Seniority of heteroatoms over suffixes): '1,3a^1,4,9-tetraazaphenalene-3-carboxylic acid
+(PIN)'.
 
 OPSIN 2.9.0 has no grammar for the superscript locant, so the default tier ships the name through its
-twin spelling with the old locant ('9b',: "The previous rule... recommended that interior
+twin spelling with the old locant ('9b', "The previous rule ... recommended that interior
 atoms follow the highest numbered peripheral atom"); a wider tier keeps the von Baeyer name it has.
 """
 import re
@@ -27,9 +27,9 @@ TETRAAZA = "N1=CC=C2N=CC=C3C=CN=C1N23"
 TRIAZA = "N1=CC=C2N=CC=C3C=CC=C1N23"
 ACID = "N1=CC(=C2N=CC=C3C=CN=C1N23)C(=O)O"
 PRINTED_ROWS = [
-    (TETRAAZA, "1,3a^1,4,9-tetraazaphenalene", "1,9b,4,9-tetraazaphenalene"),                       #:14491
-    (ACID, "1,3a^1,4,9-tetraazaphenalene-3-carboxylic acid", "1,9b,4,9-tetraazaphenalene-3-carboxylic acid"),   #:25350
-    (TRIAZA, "1,3a^1,4-triazaphenalene", "1,9b,4-triazaphenalene"),                                 #:23486
+    (TETRAAZA, "1,3a^1,4,9-tetraazaphenalene", "1,9b,4,9-tetraazaphenalene"),                       #
+    (ACID, "1,3a^1,4,9-tetraazaphenalene-3-carboxylic acid", "1,9b,4,9-tetraazaphenalene-3-carboxylic acid"),   #
+    (TRIAZA, "1,3a^1,4-triazaphenalene", "1,9b,4-triazaphenalene"),                                 #
 ]
 
 
@@ -58,8 +58,8 @@ def test_best_effort_keeps_the_von_baeyer_label():
 
 
 def test_interior_locant_string_order():
-    """ Lowest set of locants (:3189): "3a is lower than 3a^1" (:3213); the book prints the set
-    '1,3a^1,4,9' (:14491): a numeral, then the letter, then the superscript, in ascending order."""
+    """Lowest set of locants: "3a is lower than 3a^1"; the book prints the set
+    '1,3a^1,4,9': a numeral, then the letter, then the superscript, in ascending order."""
     def key(loc):
         m = re.fullmatch(r"(\d+)([a-z]?)(?:\^(\d+))?", loc)
         return int(m[1]), m[2], int(m[3] or 0)
@@ -88,7 +88,7 @@ def test_other_interior_systems_keep_their_behaviour():
 
 def test_mancude_interior_nitrogen_system_takes_its_fusion_name():
     # issue 216: a single interior nitrogen is named by fusion nomenclature, as the book prints
-    # '...[1,4]azaphosphinino[2,1,6-de]quinolizine (PIN)', the Blue Book); the name cites no
+    # '...[1,4]azaphosphinino[2,1,6-de]quinolizine (PIN)' (the Blue Book); the name cites no
     # interior locant, so OPSIN reads it directly (it was the von Baeyer
     # '13-azatricyclo[7.3.1.0^5,13]trideca-1(12),2,4,6,8,10-hexaene' before)
     row = default_tier_row("C1=CC2=CC=CC3=CC=CC(=C1)N23")

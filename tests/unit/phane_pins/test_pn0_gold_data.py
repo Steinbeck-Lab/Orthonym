@@ -12,7 +12,7 @@ from tests.support.rt_assert import _full_inchikey, _independent_parse
 
 from ._helpers import _read, gold, mol, needs_phane_opsin, substituted
 
-# (1) and (2): a cyclic phane skeleton is a cycle of nodes, a linear one a path of nodes
+# and (2): a cyclic phane skeleton is a cycle of nodes, a linear one a path of nodes
 # (edges minus nodes of the node graph is 0 and -1)
 GOLD_COUNTS = {
     ("cycle", False, False): 19, ("cycle", False, True): 4, ("cycle", True, False): 6,

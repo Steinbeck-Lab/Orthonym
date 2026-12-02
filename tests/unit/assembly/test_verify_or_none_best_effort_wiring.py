@@ -10,7 +10,7 @@ proof of any kind). Measured live on a dev split (task-A-report.md A.1): 3
 witnesses shipped this way, e.g.
 
     O=C1C=CC(=O)[C@@]23O[C@@]12C(=O)C(Cl)=CC31Oc2cccc3cccc(c23)O1
-    -> (1S,6R)-8-chloro-2,5,7-trioxospiro[...pentaene] (OPSIN cannot parse it)
+    -> (1S,6R)-8-chloro-2,5,7-trioxospiro[...pentaene]  (OPSIN cannot parse it)
 
 The fix routes this exact branch through ``verify_or_none`` before shipping:
 non-None -> ship (opsin_status="verified" -- fix-a performance pass Finding 3 corrected

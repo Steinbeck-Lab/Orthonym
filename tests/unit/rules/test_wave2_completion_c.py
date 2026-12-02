@@ -3,13 +3,13 @@
 All expected names OPSIN-RT verified. Covers:
   * 13 BB-cited multi-component fusion parents (catalog rows, -.8).
   * Bridged-fused extensions: anthracene/acridine residuals, etheno bridge,
-    hydro-before-bridge citation order.x /.
+    hydro-before-bridge citation order (.x /).
   * Multiplicative composites: carbonothioyl + ring-N units, methylenebis(oxy),
-    oxybis(azanylylidenemethanylylidene) /.x).
+    oxybis(azanylylidenemethanylylidene) (/.x).
   * New namers @dispatch 48.3-48.6: azinic derivatives, heterones, sulfines,
-    acyl-on-Si/Ge/P/As pseudoketones /.x).
+    acyl-on-Si/Ge/P/As pseudoketones (/.x).
   * Additives: carbonyl dicyanide retained row, diazo/imine collision fix,
-    chalcogenylidene substituent prefix / /.
+    chalcogenylidene substituent prefix (/ /).
 """
 
 import pytest
@@ -79,7 +79,7 @@ class TestMultiplicativeComposites:
                 == "1,1'-[oxybis(azanylylidenemethanylylidene)]dibenzene")
 
     @pytest.mark.parametrize("smiles,expected", [
-        # W8-P1 R6: PIN is diphenylmethanone (BB 28326 verbatim
+        # W8-P1 R6: PIN is diphenylmethanone (the Blue Book verbatim
         # "benzophenone diphenylmethanone (PIN) (not 1,1′-carbonyldibenzene)").
         # The multiplicative-split protection still holds — the diaryl ketone must
         # NOT become 1,1'-carbonyldibenzene; only the retained→systematic form changed.
@@ -126,7 +126,7 @@ class TestAdditives:
 
     def test_ethyl_diazoacetate(self):
         # DIAZO COMPOUNDS (the Blue Book): 'N2CH-CO-O-C2H5 ethyl
-        # diazoacetate (PIN)' (:25925), the retained acetic acid (:17646).
+        # diazoacetate (PIN)', the retained acetic acid.
         assert (name_compound("[N-]=[N+]=CC(=O)OCC")
                 == "ethyl diazoacetate")
 
@@ -134,7 +134,7 @@ class TestAdditives:
         assert name_compound("C=[N+]=[N-]") == "diazomethane"
 
     def test_sulfanylidene_prefix(self):
-        # (the Blue Book) nesting order "{[({})]}" (:7446): a
+        # (the Blue Book) nesting order "{[({[( )]})]}" (): a
         # compound prefix inside a parenthesised prefix takes square brackets.
         assert (name_compound("CCC(=S)CC1CCCC(CC(=O)CC)C1")
                 == "1-[3-(2-sulfanylidenebutyl)cyclohexyl]butan-2-one")

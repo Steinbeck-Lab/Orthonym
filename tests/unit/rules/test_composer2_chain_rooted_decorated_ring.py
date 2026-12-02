@@ -1,8 +1,8 @@
 """Composer #2 — chain-rooted ring substituent with MULTI-ATOM ring decorations.
 
- sub-lever A, first increment. `_compound_ring_on_chain_substituent` folded only
+sub-lever A, first increment. `_compound_ring_on_chain_substituent` folded only
 DEGREE-1 ring decorations into the ring-yl, so a multi-atom decoration (methoxy = O-CH3,
-isopropyl,...) landed in the carrier and broke the carrier-path check. Under the
+isopropyl, ...) landed in the carrier and broke the carrier-path check. Under the
 best-effort tier (allow_mancude) fold every non-carrier decoration subgraph into the
 recursively-named ring-yl, so `(4-methoxyphenyl)methyl` and the whole decorated-aryl/
 decorated-cycloalkyl-on-a-simple-carrier class names.
@@ -46,7 +46,7 @@ def test_pin_default_names_decorated_ring_on_chain(smi, expected):
     # The multi-atom ring decoration folds at the PIN tier too (PIN class program
     # Task 2): (the Blue Book) names a substituted benzyl group as
     # the ring-yl on its carrier, 'carboxy(4-carboxyphenyl)methylidene (preferred
-    # prefix)' (:16330). The ring-yl is still built by the strict ring producers.
+    # prefix)'. The ring-yl is still built by the strict ring producers.
     m, frag, fv = _frag(smi)
     assert name_substituent(m, frag, fv, allow_mancude=False) == expected
 

@@ -2,23 +2,23 @@
 
 The rule (the Blue Book):
 
-* (:8318-:8320): "After the maximum number of noncumulative double bonds has been
-  assigned..., any ring atom with a bonding number of three or higher connected to adjacent ring
+* "After the maximum number of noncumulative double bonds has been
+  assigned ..., any ring atom with a bonding number of three or higher connected to adjacent ring
   atoms by single bonds only, and carrying one or more hydrogen atoms, is designated by indicated
-  hydrogen"; for fused systems:14551.
-* (:3721): "In general nomenclature, indicated hydrogen may be omitted... However, in a
-  preferred IUPAC name a locant and the symbol 'H' must be cited"; (:14607),
-   (:24639): in preferred IUPAC names all indicated hydrogen is cited.
-* (:10152) spiro, / (:14245,:14640) bridged fused,
-  (:15593) ring assemblies: the whole skeleton is made mancude first, one indicated-hydrogen group
+  hydrogen"; for fused systems.
+* "In general nomenclature, indicated hydrogen may be omitted ... However, in a
+  preferred IUPAC name a locant and the symbol 'H' must be cited";,
+  : in preferred IUPAC names all indicated hydrogen is cited.
+* spiro, / bridged fused
+  ring assemblies: the whole skeleton is made mancude first, one indicated-hydrogen group
   in front of the name of that system; saturated spiro components keep their saturation; a
   bridge keeps the saturation of its own name.
-*: a heteroatom cited with lambda-n has bonding number n.
-*, (:3725,:24687): added indicated hydrogen ``n(mH)`` after a suffix locant
+* a heteroatom cited with lambda-n has bonding number n.
+* added indicated hydrogen ``n(mH)`` after a suffix locant
   is not the parent's indicated hydrogen and does not replace it.
-* "Retained names of the 'common' amino acids" (:54182, Table 10.4: 'histidine', systematic name
+* "Retained names of the 'common' amino acids" (Table 10.4: 'histidine', systematic name
   '2-amino-3-(1H-imidazol-4-yl)propanoic acid'; 'tryptophan', '2-amino-3-(1H-indol-3-yl)propanoic acid') and
-   "Acyl groups" (:54571): "changing the ending 'ine' (or 'an' in tryptophan) into 'yl', for example alanyl,
+  "Acyl groups": "changing the ending 'ine' (or 'an' in tryptophan) into 'yl', for example alanyl,
   valyl, tryptophyl". The retained name and its acyl group name the imidazole and the indole of the side chain with
   the hydrogen they imply and cite none, so a ring they name is not counted: the systematic name of the same residue
   is the one that cites '1H'.
@@ -217,7 +217,7 @@ def kekule_ring_double(mol, atoms) -> int:
     """Number of endocyclic double bonds (Kekule form) inside the atom set.
 
     A structure without a Kekule form raises (RDKit's KekulizeException): counting its aromatic
-    bonds as single would read a mancude ring as saturated.:func:`analyse` reads a sanitized
+    bonds as single would read a mancude ring as saturated. :func:`analyse` reads a sanitized
     structure, which always has one; elsewhere the error reaches
     :func:`orthonym.validation.pin_spelling.check_pin_spelling`, which logs it and lets the check
     abstain (``strict=True`` re-raises)."""
@@ -235,7 +235,7 @@ def kekule_ring_double(mol, atoms) -> int:
 # ---------------------------------------------------------------- name side
 _LOC = r"\d+(?:'|′)*[a-z]?(?:'|′)*"
 #: the locant of an atom of an amplificant of a phane name is composite: the locant of its superatom with the locant of the
-#: atom in the amplificant as superscript ('1^1H-2,4,6-trioxa-1(5)-indola-...',, the Blue Book)
+#: atom in the amplificant as superscript ('1^1H-2,4,6-trioxa-1(5)-indola-...', the Blue Book)
 _FRONT_LOC = _LOC + r"(?:\^\d+[a-z]?(?:'|′)*)?"
 _FRONT_IH = re.compile(r"(?:(?<=^)|(?<=[\s\-\(\[\{,—–/]))((?:" + _FRONT_LOC + r"H,)*" + _FRONT_LOC
                        + r"H)-(?=[A-Za-z\[\(λ\{0-9])")
@@ -244,7 +244,7 @@ _VB = re.compile(r"((?:undeca|dodeca|trideca|tetradeca|bi|tri|tetra|penta|hexa|h
                  r"(?:di|tri|tetra|penta|hexa)?spiro)\[([0-9.,^\s]+(?:<sup>[0-9,\s]*</sup>[0-9.,\s]*)*)\]")
 _NR = {'bi': 2, 'tri': 3, 'tetra': 4, 'penta': 5, 'hexa': 6, 'hepta': 7, 'octa': 8, 'nona': 9,
        'deca': 10, 'undeca': 11, 'dodeca': 12, 'trideca': 13, 'tetradeca': 14}
-#: retained names of stereoparents and nucleosides,: their skeleton carries no
+#: retained names of stereoparents and nucleosides: their skeleton carries no
 #: indicated hydrogen of its own
 _STEREOPARENT_STEMS = ('gonan', 'gona-', 'estra', 'estr-', 'androst', 'pregn', 'chola', 'chol-', 'cholan',
                        'cholest', 'ergost', 'stigmast', 'campest', 'poriferast', 'gorgost', 'cardanolid',

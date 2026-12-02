@@ -1,7 +1,7 @@
-"""(a) cyclic carbonates as pseudoketones + verify.
+"""cyclic carbonates as pseudoketones + verify.
 
-BB 28258: "(a) 1,3-dioxan-2-one (PIN)" — carbonyl bonded to TWO ring O.
-BB 29314: "Cyclic anhydrides, esters and amides are named as pseudoketones".
+the Blue Book: "(a) 1,3-dioxan-2-one (PIN)" — carbonyl bonded to TWO ring O.
+the Blue Book: "Cyclic anhydrides, esters and amides are named as pseudoketones".
 OPSIN-parse verified: '1,3-dioxan-2-one' and '1,3-dioxolan-2-one' both
 round-trip to the probe SMILES.
 """
@@ -13,7 +13,7 @@ from rdkit import Chem
 
 @pytest.mark.unit
 class TestCyclicCarbonate:
-    def test_dioxanone_pin(self):                       # (a) target
+    def test_dioxanone_pin(self):                       # target
         assert name_compound("O=C1OCCCO1", style="pin") == "1,3-dioxan-2-one"
 
     def test_dioxolanone_pin(self):                     # 5-ring analogue

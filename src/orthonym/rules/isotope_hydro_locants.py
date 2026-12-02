@@ -1,11 +1,11 @@
 """The skeleton of a labelled molecule named again with its hydro locants cited.
 
 A fully saturated fused ring system is named by the count form of the hydro prefix with no locants
-, the Blue Book, "Total hydrogenation is indicated by the appropriate multiplicative prefixes
+(the Blue Book, "Total hydrogenation is indicated by the appropriate multiplicative prefixes
 indicating the total number of hydrogen atoms attached, but locants are omitted"): ``decahydronaphthalene``,
 ``hexadecahydro-1H-cyclopenta[a]phenanthrene``. OPSIN reads no descriptor on that form when two nuclides sit on one
 atom (``decahydro(1,1-2H2)naphthalene`` is refused), so the decorator found no name for a labelled steroid or
-decalin. (:44180): "if isotopic modification requires a locant to specify its position, then all
+decalin.: "if isotopic modification requires a locant to specify its position, then all
 locants must be specified and none are omitted": the decorator runs once more, after every other try has declined,
 with the hydro prefixes of the skeleton citing their locants
 (``1,2,3,4,4a,5,6,7,8,8a-decahydro(5,5-2H2)naphthalene``, which OPSIN reads). The name is not the book's form of the
@@ -48,7 +48,7 @@ def _book_retry_to_come() -> bool:
 
 
 def decorate_with_hydro_locants(stripped, passes):
-    """``passes`` (the decorator's passes on the skeleton) run with the hydro locants cited, or None."""
+    """``passes()`` (the decorator's passes on the skeleton) run with the hydro locants cited, or None."""
     from ..assembly.memo import fresh_scope, pop_sandbox
     from ..metrics.provenance import record_non_pin_label
     from ..opsin_capabilities import phane_names_withheld

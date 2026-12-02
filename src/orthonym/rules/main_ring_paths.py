@@ -8,7 +8,7 @@ nearly all of them are useless: the incumbent main ring already has most of the 
 the system, and a pair of paths below the incumbent is dropped by ``_MainRingBest.consider``
 whatever else it is.
 
- "Selection of the main ring" (``the Blue Book Blue Book``): "The main ring of a
+"Selection of the main ring" (the Blue Book): "The main ring of a
 polycyclic hydrocarbon ring system is selected so as to include as many skeletal atoms of the
 structure as possible." The ring size is the first criterion of the score the search keeps
 (``(ring size, main bridge, balance)``, and after it), so a candidate below
@@ -21,7 +21,7 @@ than bh1 and bh2) the two paths of the pair must cover together, ``ring size - 2
 P from bh1 to v, with ``V`` its atoms, can still be extended to a path p of a pair (p, q) of that
 size only if
 
-    (atoms of P other than bh1) + (atoms outside V that p's rest or q can still use) >= need.
+    (atoms of P other than bh1) + (atoms outside V that p's rest or q can still use)  >=  need.
 
 p's rest runs from v to bh2, and q from bh1 to bh2, both through the atoms outside V; neither
 passes through bh2 before its end. So an atom outside V is out of reach of both unless it lies in
@@ -66,7 +66,7 @@ BOUND_MIN_CHECKS = 50_000
 BOUND_USELESS_PER = 100
 
 #: The levelled search runs only on a ring system of at least this many rings (circuit rank, the
-#: ring count of. Below it the full enumeration of the main-ring search is cheap (about
+#: ring count of). Below it the full enumeration of the main-ring search is cheap (about
 #: 0.05 s for 29 atoms and 12 bridgeheads) and stays as it was, so every system within the 8 rings
 #: of the PIN tier (``vonbaeyer_universal.MAX_CAGE_RINGS``) is searched exactly as before, with the
 #: same result and the units it charged, less one enumeration where Cases 1 and 3 share a list.
@@ -86,7 +86,7 @@ UNLIMITED_ROOM = 1 << 62
 
 class RingGraph:
     """Bitmask view of one ring system: its atoms, each atom's neighbours inside it in the
-    ``GetNeighbors`` order of the molecule (the order the DFS visits them in), and the components
+    ``GetNeighbors()`` order of the molecule (the order the DFS visits them in), and the components
     of the ring atoms outside a set of atoms (``outside``, kept by the set of those atoms as the DFS
     asks for them)."""
 
@@ -323,7 +323,7 @@ def longest_bridge(graph: RingGraph, bh1: int, bh2: int, free: int, spend: Calla
                    room: Optional[int] = 0) -> int:
     """Interior size of the longest simple bh1->bh2 path whose interior atoms all lie in ``free``
     (an atom bitmask), or -1 when there is none: the main bridge of a pair whose two paths use
-    the other ring atoms, "includes as many of the atoms... not included in the main
+    the other ring atoms ("includes as many of the atoms ... not included in the main
     ring as possible"). One perf-budget unit per frame; ``room`` is as for
     :func:`enumerate_paths`.
 

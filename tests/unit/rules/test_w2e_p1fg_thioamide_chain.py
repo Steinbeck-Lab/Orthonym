@@ -1,4 +1,4 @@
-""" (BB 33196): thioamide junior to acid is expressed
+"""(the Blue Book): thioamide junior to acid is expressed
 "(2) by the appropriate prefixes, such as amino, in conjunction with
 sulfanylidene"; BB verbatim PIN: 3-amino-3-sulfanylidenepropanoic acid.
 Mechanism mirrors: the chain-terminal thioamide C

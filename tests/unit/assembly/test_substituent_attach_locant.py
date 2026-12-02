@@ -5,7 +5,7 @@ behind an ``-en-``/``-yn-`` infix.
 
 Root cause (``src/orthonym/assembly/substituent_naming.py``):
 
-* ``m_one`` (the "Locanted ketone: -an-N-one" branch) used
+* ``m_one``   (the "Locanted ketone: -an-N-one" branch) used
   ``re.search(r'an?-(\\d+)-one$', name)`` -- it only fires when a literal
   ``a`` (+ optional ``n``) sits immediately before the locant digit
   (``butan-2-one``). For an unsaturated chain like ``hept-2-en-4-one`` the
@@ -22,13 +22,13 @@ declining. Measured (``.venv/bin/python``, HEAD ``)::
 
     parent_to_prefix("2-methylhept-2-en-4-one", chain_length=7,
                       attach_locant=ATTACH_LOCANT_UNKNOWN)
-    -> 'oxo-2-methylhept-2-en-4-yl' # the '4' locant silently dropped
+    -> 'oxo-2-methylhept-2-en-4-yl'          # the '4' locant silently dropped
 
 This is not a cosmetic omission: OPSIN re-parses an un-cited oxo at the
 lowest available position, which is a DIFFERENT molecule. Structural proof
 (the ``TestCorruptionIsAReal WrongMolecule`` class below) uses the actual
 composed name captured from a a trace trace of
-``name_t4_complete("CC(C)=CC(=O)CC(C)C1CCC2C3C[C@H](O)[C@H]4C[C@@H](O)CCC4(C)C3=CCC12C",...)``,
+``name_t4_complete("CC(C)=CC(=O)CC(C)C1CCC2C3C[C@H](O)[C@H]4C[C@@H](O)CCC4(C)C3=CCC12C", ...)``,
 which builds this exact fragment via the ``/19`` recursive fallback at
 ``substituent_enumerator.py`` (the ``_name_compound_substituent`` "Fallback:
 recursive naming for ring-containing compound fragments" block, which calls
@@ -164,8 +164,8 @@ class TestUnaffectedFormsUnchanged:
     @pytest.mark.parametrize("parent,n,expected", [
         ("propane", 3, "propyl"),
         ("pyridine", 0, "pyridinyl"),
-        ("methanal", 1, "oxomethyl"),               #, one position
-        ("acetamide", 2, "2-amino-2-oxoethyl"),  # method (1),:32940
+        ("methanal", 1, "oxomethyl"),               # one position
+        ("acetamide", 2, "2-amino-2-oxoethyl"),  # method (1)
     ])
     def test_genuinely_unlocated_forms_still_emit(self, parent, n, expected):
         assert parent_to_prefix(
@@ -175,7 +175,7 @@ class TestUnaffectedFormsUnchanged:
 
 # ===========================================================================
 # 3. Structural proof the defect is a REAL wrong-molecule risk, not merely a
-# cosmetic locant omission.
+#    cosmetic locant omission.
 # ===========================================================================
 @pytest.mark.opsin_gate
 @pytest.mark.slow
@@ -214,7 +214,7 @@ class TestCorruptionIsARealWrongMolecule:
 
 # ===========================================================================
 # 4. End-to-end safety: the full pipeline on the repro molecule must never
-# emit a wrong-connectivity name -- abstain or round-trip, nothing between.
+#    emit a wrong-connectivity name -- abstain or round-trip, nothing between.
 # ===========================================================================
 @pytest.mark.opsin_gate
 @pytest.mark.slow

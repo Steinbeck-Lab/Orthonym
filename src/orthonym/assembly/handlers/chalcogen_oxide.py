@@ -1,7 +1,7 @@
 """-6I selenoxide / selenone / telluroxide / tellurone handlers.
 
-Se/Te analogues of the sulfoxide/sulfone handlers, the Blue Book:
-"selenium and tellurium... named in the same way"). The chemical-logic body
+Se/Te analogues of the sulfoxide/sulfone handlers (the Blue Book:
+"selenium and tellurium ... named in the same way"). The chemical-logic body
 is the SHARED, element-generic ``rules.sulfur.name_chalcogen_oxide_substitutive``
 (diaryl multiplicative / ring+chain / two-chain substitutive PINs) with the
 matching functional-class fallback (``dimethyl selenoxide`` style) for shapes
@@ -28,7 +28,7 @@ def _make_chalcogen_oxide_handler(
     """Build (predicate, handler) for one Se/Te oxide FG, mirroring the S shims.
 
     Args:
-        fg_key: functional-group key ('selenoxide', 'selenone',...).
+        fg_key: functional-group key ('selenoxide', 'selenone', ...).
         oxide_kind: substitutive prefix stem ('seleninyl'/'selenonyl'/...).
         class_id: handler/pool class id (== fg_key).
         n_oxo: 1 (seleninyl-type, one =O) or 2 (selenonyl-type, two =O), which
@@ -65,7 +65,7 @@ def _make_chalcogen_oxide_handler(
         if not chalcogen_oxide_fc_covers_molecule(features.mol, matches[0]):
             return None
 
-        #: substitutive is the PIN ('(ethaneseleninyl)benzene',
+        # substitutive is the PIN ('(ethaneseleninyl)benzene',
         # "1,1'-selenonyldibenzene"). Functional class ('dimethyl selenoxide')
         # stays for --trivial and as the fail-open fallback for shapes the
         # substitutive builder declines.

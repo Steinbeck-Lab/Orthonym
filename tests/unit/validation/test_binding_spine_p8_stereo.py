@@ -165,7 +165,7 @@ def test_d_fabricated_descriptor_with_no_real_bond_is_mismatch():
 def test_p8_findings_are_warn_severity_in_audit_mode():
     """Part C: audit-only this task -- P8 findings must never flip ``ok`` to
     False under mode='audit' (the mode every production call site uses), or
-     emissions would change this round."""
+    emissions would change this round."""
     name = "3-bromo-2-chlorobutane"  # descriptor dropped -> real P8 finding
     p = bs.verify_spine(_MOL, _parent_scope_spine(name), name, mode="audit")
     stereo_findings = [f for f in p.findings if f.code.startswith("STEREO")]
@@ -240,7 +240,7 @@ def test_p8b_finds_embedded_ez_mid_token_not_only_at_index_zero():
 
 def test_p8a_finds_leading_block_after_functional_class_word():
     """Root cause 3 (1 of the 8): a functional-class TWO-WORD ester name
-     puts the ester alkyl group's own word before the parent's
+    puts the ester alkyl group's own word before the parent's
     leading descriptor block, so the position-0 anchor finds nothing and
     P8a misreported every real centre as MISSING.
 
@@ -352,7 +352,7 @@ def test_p8a_no_false_mismatch_when_achiral_parent_precedes_by_foreign_word():
     (``butanoate``, achiral -- ``expected_set`` is empty) has no leading
     block of its own; the ONLY block anywhere in the string is the pentyl
     word's own ``(2S)``. ADJACENCY selection must recognise this block does
-    NOT sit at the parent's own word boundary and return ```` for the
+    NOT sit at the parent's own word boundary and return ``[]`` for the
     parent -- an empty ``emitted`` against an empty ``expected_set`` is a
     clean pass, not a fabricated mismatch.
     """
@@ -369,7 +369,7 @@ def test_p8a_no_false_mismatch_when_achiral_parent_precedes_by_foreign_word():
 
 
 def test_p8a_still_flags_genuine_missing_when_parent_has_centres_but_no_block():
-    """Negative control: ```` for "no block at the parent's own word" must
+    """Negative control: ``[]`` for "no block at the parent's own word" must
     NOT become a blanket pass when the parent DOES have real centres --
     only when it genuinely has none. Real centres are
     ``{(2,'S'),(3,'R')}``; the name has a foreign ``(5R)-pentyl`` word but

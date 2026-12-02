@@ -2,7 +2,7 @@
 
 ``book_prefixes.RETRY_KEEP_ORDER`` is the ladder book -> keep-forms rungs -> mechanical (lane
 U1): one failing spelling of a kind that is not kept does not take the kept kinds' names with it.
-This lane adds the kind 'chain' (the N/O group prefixes and the 'cyano' branch,,
+This lane adds the kind 'chain' (the N/O group prefixes and the 'cyano' branch,
 the Blue Book, section General rules, "The chain must be terminated by a C atom or
 one of the following heteroatoms: P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga, In, or Tl") after
 'ring'. ``name_universal_substitutive`` never returns None where an earlier spelling names the

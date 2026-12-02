@@ -1,6 +1,6 @@
 """An ionic centre outside two identical units makes the parent: no multiplicative PIN to wait for.
 
- "SENIORITY ORDER FOR CLASSES" (the Blue Book): anions and cations come before every neutral class, so the
+"SENIORITY ORDER FOR CLASSES" (the Blue Book): anions and cations come before every neutral class, so the
 iodanium is the parent and the two hydroxyphenyl groups its substituents ('bis(4-hydroxyphenyl)iodanium');
 ``pin_vocabulary.multiplicative_candidate`` used to read the phenols as the principal group of two identical units.
 """

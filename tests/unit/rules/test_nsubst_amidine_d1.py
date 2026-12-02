@@ -1,12 +1,12 @@
 """D1 gap-fix tests — N-substituted amidines with N/N' locants (Blue Book
- / /, completes C2 sub-fix (c)).
+/ / completes C2 sub-fix (c)).
 
 D1 EXTENDS the C2 machinery (carbamimidoyl prefix, benzenecarboximidamide
 suffix, chain-count exclusion — all for UNsubstituted amidines) to
 N-/N'-substituted amidines:
 
-  N = the amino (single-bonded, -NH-) nitrogen (OPSIN label /N1)
-  N' = the imino (double-bonded, =N-) nitrogen (OPSIN label /N2)
+  N  = the amino (single-bonded, -NH-) nitrogen   (OPSIN label /N1)
+  N' = the imino (double-bonded, =N-) nitrogen     (OPSIN label /N2)
 
 All expected PINs are OPSIN-verified (style='pin'), and the N vs N' assignment
 is correctness-critical: both tautomers round-trip through OPSIN standalone, so
@@ -14,9 +14,9 @@ each produced name must denote the SPECIFIC input tautomer.
 
 CRITICAL GUARDS (broadening the amidine SMARTS to [CX3](=[NX2])[NX3] overlaps
 the guanidine central carbon):
-  NC(=N)N -> guanidine (guanidine guard MUST suppress the amidine read)
-  NC(=O)N -> urea (=O not =N; no risk, asserted)
-  CNC(=NC)N(C)C -> a guanidine (3 N on the C): must NOT be a wrong amidine name
+  NC(=N)N          -> guanidine   (guanidine guard MUST suppress the amidine read)
+  NC(=O)N          -> urea        (=O not =N; no risk, asserted)
+  CNC(=NC)N(C)C    -> a guanidine (3 N on the C): must NOT be a wrong amidine name
 """
 from orthonym.namer import name_compound
 
@@ -30,11 +30,11 @@ def _pin(smiles):
 # ---------------------------------------------------------------------------
 class TestBenzoicAcidCarbamimidoylPrefix:
     def test_N_methyl_amino_N(self):
-        # CNC(=N)-: methyl on the single-bonded (amino) N = N-methyl
+        # CNC(=N)- : methyl on the single-bonded (amino) N = N-methyl
         assert _pin("CNC(=N)c1ccc(C(=O)O)cc1") == "4-(N-methylcarbamimidoyl)benzoic acid"
 
     def test_Nprime_methyl_imino_N(self):
-        # CN=C(N)-: methyl on the double-bonded (imino) N = N'-methyl
+        # CN=C(N)- : methyl on the double-bonded (imino) N = N'-methyl
         assert _pin("CN=C(N)c1ccc(C(=O)O)cc1") == "4-(N'-methylcarbamimidoyl)benzoic acid"
 
 
@@ -81,7 +81,7 @@ class TestD1Guards:
         assert _pin("NC(=O)N") == "urea"
 
     def test_three_nitrogen_carbon_not_wrong_amidine(self):
-        # CNC(=NC)N(C)C: 3 N on the amidine-candidate C -> guanidine class.
+        # CNC(=NC)N(C)C : 3 N on the amidine-candidate C -> guanidine class.
         # MUST NOT be named as an amidine. Accept any guanidine name or unknown,
         # but never a (wrong) amidine name.
         result = _pin("CNC(=NC)N(C)C")

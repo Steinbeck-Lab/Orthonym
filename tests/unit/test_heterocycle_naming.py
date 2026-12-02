@@ -79,7 +79,7 @@ class TestFiveMemberedSaturatedHeterocycles:
         ("C1CCOC1", "oxolane"),
         # Nitrogen - pyrrolidine
         ("C1CCNC1", "pyrrolidine"),
-        # Sulfur - Wave2 T1d: HW name 'thiolane' is the PIN (mirrors oxolane;
+        # Sulfur - Wave2 T1d: HW name 'thiolane' is the PIN (mirrors oxolane)
         ("C1CCSC1", "thiolane"),
     ])
     def test_retained_names(self, smiles, expected):
@@ -585,7 +585,7 @@ class TestC6bMediumRingHWNames:
 
     @pytest.mark.unit
     @pytest.mark.parametrize("smiles,expected", [
-        # 7-membered, O/S/Se/Te/N + N -> {1,4} set
+        # 7-membered, O/S/Se/Te/N + N  -> {1,4} set
         ("C1CNCCOC1", "1,4-oxazepane"),
         ("C1CNCCNC1", "1,4-diazepane"),
         ("C1CNCCSC1", "1,4-thiazepane"),
@@ -603,9 +603,9 @@ class TestC6bMediumRingHWNames:
         # Retained names MUST be untouched.
         ("C1COCCN1", "morpholine"),
         ("C1CNCCN1", "piperazine"),
-        # Task AA5: was "thiazolidine"., the Blue Book,
+        # Task AA5: was "thiazolidine". the Blue Book,
         # one non-interleaved line: "oxazolidine 1,3-oxazolidine (PIN)
-        # thiazolidine (S instead of O) 1,3-thiazolidine (PIN)...". Note this
+        # thiazolidine (S instead of O) 1,3-thiazolidine (PIN) ...".  Note this
         # very class already asserted the locant-bearing form for the OXYGEN
         # analogue two blocks up ("C1NCCO1" -> "1,3-oxazolidine"); the sulfur row
         # asserting the bare stem was the inconsistency, not the fix.
@@ -652,10 +652,10 @@ class TestC6bBuildHWNameLocants:
 
 
 class TestHeteroarenePCGLowestLocant:
-    """ Fix 5 (c)): on a monocyclic heteroarene whose single
+    """ Fix 5: on a monocyclic heteroarene whose single
     heteroatom fixes locant 1 but leaves a CW/CCW choice, the principal
     characteristic group expressed as a WHOLLY-EXOCYCLIC appended suffix
-    (-carboxylic acid, -carbaldehyde, -carbonitrile,...) must receive the
+    (-carboxylic acid, -carbaldehyde, -carbonitrile, ...) must receive the
     lowest locant BEFORE detachable substituent prefixes. Previously the
     heterocyclic pg-anchor extraction handled only ring-C-bonded heteroatom
     suffixes (-ol/-one/-amine), never the appended suffix, so the tie was broken

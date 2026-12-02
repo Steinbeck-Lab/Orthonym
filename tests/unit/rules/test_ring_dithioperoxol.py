@@ -1,7 +1,7 @@
 """-SSH (and -SeSeH, -TeTeH) is named by the suffix 'dithioperoxol', multiplied with 'bis' and enclosed.
 
-IUPAC 2013 ('ethanedithioperoxol (PIN)', the Blue Book) and (e): 'bis' before a name
-that begins with 'di' (:7190, 'bis(diazonium) (preselected suffix) (not didiazonium)').
+IUPAC 2013 ('ethanedithioperoxol (PIN)', the Blue Book) and 'bis' before a name
+that begins with 'di' ('bis(diazonium) (preselected suffix) (not didiazonium)').
 """
 
 import pytest
@@ -34,8 +34,8 @@ def test_spelling_check(name, flagged):
     ("SSc1ccc(SS)cc1", "benzene-1,4-bis(dithioperoxol)"),
     ("Cc1ccc(SS)cc1", "4-methylbenzene-1-dithioperoxol"),
     ("SSCCSS", "ethane-1,2-bis(dithioperoxol)"),
-    ("NC(=O)c1ccc(SS)c(SS)c1", "3,4-bis(disulfanyl)benzamide"),   #:28021, the amide is senior
-    # the selenium and tellurium analogues of Table 6.1 (:27972)
+    ("NC(=O)c1ccc(SS)c(SS)c1", "3,4-bis(disulfanyl)benzamide"),   # the amide is senior
+    # the selenium and tellurium analogues of Table 6.1
     ("C[Se][SeH]", "methanediselenoperoxol"),
     ("[SeH][Se]CC[Se][SeH]", "ethane-1,2-bis(diselenoperoxol)"),
     ("C[Te][TeH]", "methaneditelluroperoxol"),

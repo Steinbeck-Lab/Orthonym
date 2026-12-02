@@ -1,12 +1,12 @@
-"""Ring-chalcogen oxide namer /, Wave-2 completion).
+"""Ring-chalcogen oxide namer (/ Wave-2 completion).
 
 A NEUTRAL ring sulfur/selenium/tellurium bearing 1-2 exocyclic terminal =O
 is named additively on the intact ring parent — the S-oxide sibling of the
 established ``pyridine 1-oxide`` N-oxide path::
 
-    O=S1c2ccccc2-c2ccccc21 -> dibenzo[b,d]thiophene 5-oxide
-    O=S1(=O)c2ccccc2-c2ccccc21 -> dibenzo[b,d]thiophene 5,5-dioxide
-    O=S1CCCC1 -> thiolane 1-oxide
+    O=S1c2ccccc2-c2ccccc21        -> dibenzo[b,d]thiophene 5-oxide
+    O=S1(=O)c2ccccc2-c2ccccc21    -> dibenzo[b,d]thiophene 5,5-dioxide
+    O=S1CCCC1                     -> thiolane 1-oxide
 
 SCOPE (fail-closed, accuracy-first): a single oxidised ring chalcogen; every
 non-ring heavy atom of the molecule is one of its oxide oxygens (bare ring
@@ -29,7 +29,7 @@ from ..perception.molcache import (  # audit 2026-09-03 (S2): per-call atom/bond
 
 _CHALCOGENS = {'S', 'Se', 'Te'}
 
-#: the prefix of the retained morpholine parent whose chalcogen replaces the oxygen, Table 2.3)
+#: the prefix of the retained morpholine parent whose chalcogen replaces the oxygen (Table 2.3)
 _MORPHOLINE_PREFIX = {'S': 'thio', 'Se': 'seleno', 'Te': 'telluro'}
 
 _HW_RING_SIZES = frozenset(range(3, 11))
@@ -71,7 +71,7 @@ def has_ring_heterone(mol) -> bool:
 
 
 def _ring_heterone_substituents(mol, ring_set, skip) -> Optional[dict]:
-    """The substituents of the ring atoms as ``{ring atom: [name,...]}``; None when one cannot be named."""
+    """The substituents of the ring atoms as ``{ring atom: [name, ...]}``; None when one cannot be named."""
     from ..assembly.substituent_enumerator import name_substituent
     from ..errors import is_refusal_sentinel
     out = {}
@@ -98,21 +98,21 @@ def _ring_heterone_substituents(mol, ring_set, skip) -> Optional[dict]:
 def _name_ring_heterone(mol) -> Optional[str]:
     """ "Thioketone and thioaldehyde oxides" (the Blue Book): "When a group -SO- or -SO2- is part of
     a ring system, oxygen atom(s) are expressed substitutively by the suffix '-one' added to the name of the
-    heterocycle in which the sulfur atoms are designated as lambda4 or lambda6 atoms... This method generates
+    heterocycle in which the sulfur atoms are designated as lambda4 or lambda6 atoms ... This method generates
     preferred IUPAC names rather than those based on functional class nomenclature, in which the class name 'oxide'
     follows the name of the heterocycle". The same suffix names the sultam, sultone and sultine rings:
-    '1lambda6,2-thiazinane-1,1-dione (PIN)',:33260), '1lambda4,2-thiazinan-1-one (PIN)'
-    ,:33290), '3-methyl-1,2lambda6-oxathiane-2,2-dione (PIN)' and '1,2lambda4-oxathiolane-2-thione
-    (PIN)',:32162 ff.): the Hantzsch-Widman name of the saturated heteromonocycle with the lambda
+    '1lambda6,2-thiazinane-1,1-dione (PIN)', '1lambda4,2-thiazinan-1-one (PIN)'
+    , '3-methyl-1,2lambda6-oxathiane-2,2-dione (PIN)' and '1,2lambda4-oxathiolane-2-thione
+    (PIN)': the Hantzsch-Widman name of the saturated heteromonocycle with the lambda
     of the chalcogen cited with its locant, and the suffix 'one', 'dione' or 'thione' at that locant.
 
     Scope (fail-closed): one saturated monocycle of 3-10 members made of carbon, oxygen, nitrogen and chalcogen atoms,
     one chalcogen of which carries one or two terminal =O, or one =S; stereo on ring atoms only (the block of the ring
-    is cited at the front,, and a numbering that ties on everything else gives R the lower locant,
+    is cited at the front, and a numbering that ties on everything else gives R the lower locant
     (j)); no stereo in a substituent or on a double bond; no group of the molecule senior to
-    the ketone class (the heterone takes the suffix only then,, and no ring ketone beside it. The numbering is
-    the Hantzsch-Widman one (the heteroatoms,, then the lowest locant of the suffix, then of all the
-    prefixes together (c), (f)) and of the one cited first (g)). The prefixes are the substituent
+    the ketone class (the heterone takes the suffix only then), and no ring ketone beside it. The numbering is
+    the Hantzsch-Widman one (the heteroatoms), then the lowest locant of the suffix, then of all the
+    prefixes together ((f)) and of the one cited first. The prefixes are the substituent
     names of the ring atoms; an unnameable one leaves the molecule to the producers after this one."""
     from ..assembly.naming_utils import alpha_sort_key, format_substituent_prefix
     from .heterocycles import _monocycle_numberings, build_hw_name
@@ -208,7 +208,7 @@ def _name_ring_heterone(mol) -> Optional[str]:
         return None
     count = len(exo)
     suffix = {1: {'one': 'one', 'thione': 'thione'}, 2: {'one': 'dione', 'thione': 'dithione'}}[count][kind]
-    # 'one' begins with a vowel: the final 'e' of the parent is elided (a)); 'dione' and 'thione' do not
+    # 'one' begins with a vowel: the final 'e' of the parent is elided; 'dione' and 'thione' do not
     stem = parent[:-1] if suffix == 'one' and parent.endswith('e') else parent
     core = f"{stem}-{render_locants([str(site_loc)] * count)}-{suffix}"
 
@@ -223,8 +223,8 @@ def _name_ring_heterone(mol) -> Optional[str]:
         from .stereochemistry import format_stereodescriptor_string
         name = format_stereodescriptor_string(sorted((loc[ring.index(a)], code) for a, code in cip.items())) + name
     if site_symbol != 'S':
-        # words the ring heterone for a ring -SO- or -SO2- (:29436,:29444); selenium and tellurium are
-        # taken by analogy gives the heterone for S, Se and Te, but for the acyclic ones)
+        # words the ring heterone for a ring -SO- or -SO2-; selenium and tellurium are
+        # taken by analogy (gives the heterone for S, Se and Te, but for the acyclic ones)
         from ..metrics.provenance import record_non_pin_label
         record_non_pin_label(name, rule="P-64.4.2",
                              detail="the ring heterone of P-64.4.2 is worded for a ring sulfur; the selenium and tellurium "
@@ -232,7 +232,7 @@ def _name_ring_heterone(mol) -> Optional[str]:
     return name
 
 
-#: (j) (the Blue Book): "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r... that
+#: (the Blue Book): "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r ... that
 #: are preferred to E, S, P, and s"
 _CIP_RANK = {'R': 0, 'r': 0, 'S': 1, 's': 1}
 
@@ -242,7 +242,7 @@ def _ring_cip_codes(mol, ring):
     the engine's labeller on a copy (``perception.stereo.assign_stereochemistry``); {} for a ring without stereo; None
     when a ring atom drawn with a configuration has no code or the labelling fails (the name is then not built here).
     The labels are never recomputed on another drawing: a lone-pair centre is labelled through a SMILES string, and a
-    redrawn sulfoxide written '[S@]1=O' at a ring-closure digit is read the other way ."""
+    redrawn sulfoxide written '[S@]1=O' at a ring-closure digit is read the other way."""
     tagged = [a for a in ring if mol.GetAtomWithIdx(a).GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED]
     if not tagged:
         return {}
@@ -258,7 +258,7 @@ def _ring_cip_codes(mol, ring):
 
 def _mancude_thiophene_heterone(mol) -> Optional[str]:
     """The bare mancude ring of (the Blue Book) with one =O on its chalcogen: '1H-1lambda4-thiophen-1-one
-    (PIN)' (:29440, again:43216), not 'thiophene oxide'. Only the printed shape is built: the bare five-membered
+    (PIN)' (again), not 'thiophene oxide'. Only the printed shape is built: the bare five-membered
     ring with one chalcogen and one =O; selenium and tellurium by analogy, below the PIN as in ``_name_ring_heterone``."""
     from .lambda_convention import LAMBDA
     if mol is None or mol.GetNumAtoms() != 6 or len(Chem.GetMolFrags(mol)) != 1:
@@ -291,8 +291,8 @@ def _mancude_thiophene_heterone(mol) -> Optional[str]:
 
 def _fused_ring_heterone(mol) -> Optional[str]:
     """The heterone name of a fused ring system with =O on a ring chalcogen, built by the fused-ring namer (its
-    =O on a lambda ring atom is the suffix 'one', P-64.4 :29384): '1H-1λ4-benzothiophen-1-one' on the model of
-    '1H-1λ4-thiophen-1-one (PIN)' (:29440), '2H-2λ6-naphtho[1,8-cd][1,2]oxathiole-2,2-dione (PIN)' (:32160)."""
+    =O on a lambda ring atom is the suffix 'one'): '1H-1λ4-benzothiophen-1-one' on the model of
+    '1H-1λ4-thiophen-1-one (PIN)', '2H-2λ6-naphtho[1,8-cd][1,2]oxathiole-2,2-dione (PIN)'."""
     from .fused_rings import name_fused_heterocycle
     from .lambda_convention import LAMBDA
     if mol is None or mol.GetRingInfo().NumRings() < 2 or len(Chem.GetMolFrags(mol)) != 1:
@@ -314,7 +314,7 @@ def name_ring_chalcogen_oxide(mol) -> Optional[str]:
     if mol is None:
         return None
 
-    # and: the heterone (the sultone and the sultam among them)
+    # and the heterone (the sultone and the sultam among them)
     # takes precedence over the additive '...dioxide' form.
     from .catalogue_heterones import catalogue_heterone_name
     heterone = (_name_ring_heterone(mol) or _mancude_thiophene_heterone(mol) or _fused_ring_heterone(mol)
@@ -443,7 +443,7 @@ def _lowest_equivalent_locant(base, site: int, iupac) -> Optional[int]:
 
     An automorphism of the base renumbers it as validly as the map itself, so the
     chalcogen may take the locant of any atom it maps to; the lowest one is cited
-    , low locants within the fixed numbering): 'thianthrene 5-oxide', not
+    (low locants within the fixed numbering): 'thianthrene 5-oxide', not
     '10-oxide' (both sulfur atoms are equivalent).
     """
     loc = _locant_int(iupac.get(site))

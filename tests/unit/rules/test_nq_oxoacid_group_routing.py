@@ -1,10 +1,10 @@
 """Best-effort names a P or S oxoacid group as one substituent prefix (lane nq-forms-ps).
 
 The group prefixes are those of "Compound and complex substituent groups"
-(the Blue Book; examples:36333,:36335,:36337), (:36484;:36488,:36494),
- "Substituent groups derived from polyacids" (:36937) method (1), and
-(:41211,:41213: 'sulfonato', 'phosphonato'). The 'a' chain each name had before ends on O
-,:6465). Every name is read back by a fresh OPSIN call to the input's full
+(the Blue Book; examples), (),
+"Substituent groups derived from polyacids" method (1), and
+(: 'sulfonato', 'phosphonato'). The 'a' chain each name had before ends on O
+. Every name is read back by a fresh OPSIN call to the input's full
 InChIKey; the default tier is unchanged."""
 import pytest
 
@@ -18,7 +18,7 @@ pytestmark = pytest.mark.opsin_gate
 # The 'a' chain each had before is in the comment.
 NAMED = [
     # change-asserted-value (lane/ps): the sulfonic acid is now the suffix of the fused parent (rules.fused_sulfur_suffix):
-    # (the Blue Book) suffix mode for sulfonic acids, (:18162) acids (7a) above ketones (16),
+    # (the Blue Book) suffix mode for sulfonic acids, acids (7a) above ketones (16),
     # so the ring C=O is 'oxo'; it was '1-amino-2,4-dihydroxy-9,10-dioxo-3-sulfo-9,10-dihydroanthracene', a name citing the
     # principal group as a prefix. Read back below by ``assert_full_rt``; mutation: fails on lane/ah (no fused sulfur suffix).
     ("Nc1c(O)c(S(=O)(=O)O)c(O)c2c1C(=O)c1ccccc1C2=O",
@@ -27,8 +27,8 @@ NAMED = [
      "4-amino-1,3-dihydroxy-9,10-dioxo-9,10-dihydroanthracene-2-sulfonate"),
     # change-asserted-value (lane/l17 fix a performance pass; it already failed at c302d83df4, from item 12): the old name was
     # 'N-[2-(sulfooxy)ethyl]acetamide' (before that N-(4,4-dioxo-3,5-dioxa-4λ6-thiapentyl)). (the Blue Book):
-    # "9 Esters" (:18182) above "11 Amides" (:18184); (:35916) 'methyl hydrogen sulfate (PIN)' (:35968); the amide is
-    # the amido prefix,:32991 'Method (1) generates preferred IUPAC names'). Read back below by
+    # "9 Esters" above "11 Amides"; 'methyl hydrogen sulfate (PIN)'; the amide is
+    # the amido prefix ('Method (1) generates preferred IUPAC names'). Read back below by
     # ``assert_full_rt``; mutation: with ``seniority._OXOACID_ESTERS_PROMOTED`` empty the old name returns.
     ("CC(=O)NCCOS(=O)(=O)O", "2-acetamidoethyl hydrogen sulfate"),
     ("CCOP(=S)(OCC)SCC(=O)OC", "methyl [(diethoxyphosphorothioyl)sulfanyl]acetate"),
@@ -39,7 +39,7 @@ NAMED = [
     ("O=C(O)CCS(=O)(=O)N(C)CC", "3-[ethyl(methyl)sulfamoyl]propanoic acid"),
     # "Substituent groups derived from polyacids" (the Blue Book): method (2), the
     # diphosphoxane parent, is the PIN: '3-[(1,3,3-trihydroxy-1,3-dioxo-1λ5,3λ5-diphosphoxan-1-yl)
-    # oxy]propanoic acid (PIN)' (:36949); method (1) is printed beside it
+    # oxy]propanoic acid (PIN)'; method (1) is printed beside it
     ("CC(=O)NCCOP(=O)(O)OP(=O)(O)O",
      "1-acetamido-2-[(1,3,3-trihydroxy-1,3-dioxo-1λ5,3λ5-diphosphoxan-1-yl)oxy]ethane"),
     ("OCCOP(=O)(O)OP(=O)(O)OP(=O)(O)O",
@@ -81,7 +81,7 @@ def test_a_group_the_book_spelling_cannot_verify_keeps_a_verified_name(smiles):
 # the default tier is unchanged: the PIN path is untouched and the wider-tier prefix is
 # not offered there
 @pytest.mark.parametrize("smiles,tier,name", [
-    ("OP(=O)(O)OCC(=O)O", "pin_verified", "(phosphonooxy)acetic acid"),       #:36333
+    ("OP(=O)(O)OCC(=O)O", "pin_verified", "(phosphonooxy)acetic acid"),       #
     ("c1ccccc1S(=O)(=O)O", "pin_verified", "benzenesulfonic acid"),
     ("COP(=O)(O)O", "pin_verified", "methyl dihydrogen phosphate"),
 ])
@@ -94,8 +94,8 @@ def test_default_tier_is_unchanged(smiles, tier, name):
 # issue-7 forms ('1-azaethan-1-yl', 'cyclohexa-1,3,5-triene') before the ligand flag.
 # CHANGED ASSERTED VALUES (SL lane G, G3, 2026-10-16): the two-carbon acids were '2-{[bis(...amino)
 # phosphoryl]oxy}ethanoic acid'. "Retained names as preferred IUPAC names" (the Blue Book):
-# "only acetic acid, benzoic acid, and oxamic acid can be substituted", row:29725 'acetic acid (PIN)
-# ethanoic acid'; the same class at the default tier in this file, '(phosphonooxy)acetic acid' (:36333).
+# "only acetic acid, benzoic acid, and oxamic acid can be substituted", row 'acetic acid (PIN)
+# ethanoic acid'; the same class at the default tier in this file, '(phosphonooxy)acetic acid'.
 # Machine-confirmed: OPSIN reads the new names back to the input, none of the 4,353 names of the book's
 # PIN list has 'ethanoic acid' as its parent and 65 name 'acetic acid', 'acetonitrile' or 'acetamide'
 # as one; the old value fails that property; reverting retained_c2_name restores the old value.

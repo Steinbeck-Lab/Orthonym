@@ -141,7 +141,7 @@ def test_tier_b_high_confidence_passes(smiles, expected_fragment, handler_desc):
     "oxime", "boronic_acid", "sulfoxide", "urea", "carbamate",
 ])
 def test_compute_confidence_accepts_tier_b_handler_ids(handler_id):
-    """compute_confidence works with Tier B handler IDs."""
+    """compute_confidence() works with Tier B handler IDs."""
     features = _make_features("CCCO", functional_groups={}, principal_group=None)
     cand = compute_confidence("propan-1-ol", handler_id, features)
     assert isinstance(cand, CandidateName)

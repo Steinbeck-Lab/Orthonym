@@ -3,10 +3,10 @@ older tables do not number (Task S2b.3), on the phenanthridine skeleton once its
 is corrected (S2b.4), and on the two-component carbocyclic parents no table holds (S2b.5).
 
 Every expected name was read back by OPSIN 2.9.0 to the input's full InChIKey before it was
-written here (S2b planning notes, section 2). Blue Book rows (the Blue Book)::19829
-'4,7-methanocyclopenta[a]indene (PIN)',:23875 'hexadecahydro-1H-8,12-methanobenzo[13]annulene
-(PIN)',:19904 '1,4-methano-10,13-pentanonaphtho[2,3-c][1]benzazocine (PIN)',:14454
-'6,13-ethano-6,13-methanodibenzo[b,g][1,6]diazecine (PIN)',:14448
+written here (S2b planning notes, section 2). Blue Book rows (the Blue Book):
+'4,7-methanocyclopenta[a]indene (PIN)', 'hexadecahydro-1H-8,12-methanobenzo[13]annulene
+(PIN)', '1,4-methano-10,13-pentanonaphtho[2,3-c][1]benzazocine (PIN)'
+'6,13-ethano-6,13-methanodibenzo[b,g][1,6]diazecine (PIN)'
 '6,14:7,14-dimethanobenzo[7,8]cycloundeca[1,2-b]pyridine (PIN)'. The dev rows (milestone1500
 2, dev2000 5) and the class rows (census and the real-data sample, and probes on the new
 parents) abstain at the PIN tier at the base."""
@@ -47,8 +47,8 @@ DEV_TARGETS = [  # milestone1500 (2) and dev2000 (5): terpenoids on the benzo[a]
                  '(2R,5aS,6S,7S,9R,10aS,10bS)-3,6,10b,11,11-pentamethyl-1,4,5,6,7,8,9,10,10a,10b-decahydro-2H-5a,9-methanocyclobuta[a]heptalene-2,7-diol'),
 ]
 CLASS_TARGETS = [
-    # Blue Book parents the older tables did not number (pentalene:11459, dibenzo[b,d]furan
-    #:33050, tetraphene:25762)
+    # Blue Book parents the older tables did not number (pentalene, dibenzo[b,d]furan
+    #, tetraphene)
     pytest.param('C12CC3CC(C1)CC2C3',
                  'octahydro-2,5-methanopentalene'),
     pytest.param('C12CC3CC(C1)C(C2)C3c1ccccc1',
@@ -59,7 +59,7 @@ CLASS_TARGETS = [
                  '1,4-dihydro-1,4-methanodibenzo[b,d]furan'),
     pytest.param('C12CCC(C3=CC=C4C=C5C=CC=CC5=CC4=C13)C2',
                  '1,2,3,4-tetrahydro-1,4-methanotetraphene'),
-    # phenanthridine:11537, once the catalogue map is 's
+    # phenanthridine, once the catalogue map is 's
     pytest.param('C1=CC=CC2=NC=C3C4CCC(C3=C12)C4',
                  '7,8,9,10-tetrahydro-7,10-methanophenanthridine'),
     pytest.param('COC1=CC=CC(=C1)[C@H]2[C@@H]3[C@H]4CC[C@@H](C4)[C@H]3C5=C(N2)C=CC(=C5)C(=O)O',
@@ -84,12 +84,12 @@ ALL_TARGETS = BB_TARGETS + DEV_TARGETS + CLASS_TARGETS
 
 # A dev row of the bridged fused names whose two trimethylsilyl groups decide the parent: with no principal group
 # the senior atom gives the parent, (the Blue Book, "The senior parent structure, whether cyclic or
-# acyclic, has the senior atom in accordance with the seniority of classes... N > P > As > Sb > Bi > Si > Ge > Sn
-# > Pb > B >... > C. This criterion is applied to select the senior atom in parents and to choose between rings and
-# chains", and:18919 "A single senior atom is sufficient to give seniority to the parent hydride"), so
+# acyclic, has the senior atom in accordance with the seniority of classes ... N > P > As > Sb > Bi > Si > Ge > Sn
+# > Pb > B > ... > C. This criterion is applied to select the senior atom in parents and to choose between rings and
+# chains", and "A single senior atom is sufficient to give seniority to the parent hydride"), so
 # the PIN is the multiplicative name of the silanes, as in the book's '(1,4-phenylene)bis(dimethylsilane) (PIN)'
-# (:38260) and '(thiophene-2,5-diyl)bis(trimethylstannane) (PIN) (Sn preferred to S, see ' (:38264), both
-# under "Substituted parent hydrides" (:38218). The fused name below is the correct systematic name of the
+# and '(thiophene-2,5-diyl)bis(trimethylstannane) (PIN) (Sn preferred to S, see)', both
+# under "Substituted parent hydrides". The fused name below is the correct systematic name of the
 # molecule (read back to it), the part of this slice that the row tests, and it is not the PIN: this test used to
 # assert pin_verified. UNVERIFIED for this skeleton: the worked examples are monocyclic diyl groups, the rule text
 # is general; the multiplicative name of a bridged fused diyl is not built.

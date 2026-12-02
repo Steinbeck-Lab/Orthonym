@@ -102,7 +102,7 @@ class TestPolycyclicRetainedNames:
         assert name_compound('c1cc2ccc3cccc4ccc(c1)c2c34') == 'pyrene'
 
     def test_fluorene_retained(self):
-        """Fluorene -> 9H-fluorene: (the Blue Book-11400): '(9H-isomer shown; the PIN is 9H-fluorene)'."""
+        """Fluorene -> 9H-fluorene: (the Blue Book): '(9H-isomer shown; the PIN is 9H-fluorene)'."""
         assert name_compound('c1ccc2c(c1)Cc1ccccc1-2') == '9H-fluorene'
 
     def test_acenaphthene_is_the_hydro_parent(self):
@@ -275,10 +275,10 @@ class TestPolycyclicNamingFunction:
 class TestRetainedFusedStemAzulene:
     """ Phase C- (V-1, theme T10): the empty/malformed-stem bug.
 
-    Azulene is a retained fused-ring hydrocarbon (IUPAC 2013,
+    Azulene is a retained fused-ring hydrocarbon (IUPAC 2013
     Table 28.1): a 5-membered ring ortho-fused to a 7-membered ring, fully
     mancude (aromatic). It was *declared* in resolvers._NAMED_PAH_SYSTEMS but
-    had no entry in POLYCYCLIC_DATA, so identify_polycyclic returned None and
+    had no entry in POLYCYCLIC_DATA, so identify_polycyclic() returned None and
     the molecule fell through name_fused_heterocycle (None: carbocyclic) and
     name_ortho_fused_bicyclic (None: aromatic, so _name_saturated_fused_
     carbocyclic declines) to the acyclic chain catch-all, which emitted the

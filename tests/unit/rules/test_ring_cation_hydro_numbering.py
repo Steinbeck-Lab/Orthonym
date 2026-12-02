@@ -8,18 +8,18 @@ locants lowest) and cited the '-ium' from the numbering of the charged ring ('-3
 numberings in one name, with the '-ium' at 3 where 1 is available. The check of the default
 tier (``validation/spelling``, "suffix/free valence [3] > [1]") withdrew it.
 
- "General rule for systematically naming cationic centers in parent hydrides"
-(the Blue Book),:41368: "A cation derived formally by adding one or more hydrons to any
-position of a neutral parent hydride... or whose degree of hydrogenation has been modified (see
- is named by replacing the final letter 'e' of the parent hydride name, if any, by the suffix
-'ium'". The '-ium' is a suffix of the name, so "NUMBERING" (:3219) ranks it by (c)
-"principal characteristic groups and free valences (suffixes)" (:3256), ahead of (e) "(i) low
-locants are given to hydro/dehydro prefixes" (:3288-:3289); the example of (c) puts the suffix on
-the lowest locant before the double bond ('cyclohex-2-en-1-amine (PIN)',:3266). Indicated
-hydrogen (b) (:3246) is ranked before the suffix, which is why '4,5-dihydro-1H-imidazol-3-ium'
-keeps its '-3-ium' ('1H-imidazol-3-ium (PIN)',:41396); a hydro prefix cited after the
+"General rule for systematically naming cationic centers in parent hydrides"
+(the Blue Book),: "A cation derived formally by adding one or more hydrons to any
+position of a neutral parent hydride ... or whose degree of hydrogenation has been modified (see
+) is named by replacing the final letter 'e' of the parent hydride name, if any, by the suffix
+'ium'". The '-ium' is a suffix of the name, so "NUMBERING" ranks it by (c)
+"principal characteristic groups and free valences (suffixes)", ahead of (e) "(i) low
+locants are given to hydro/dehydro prefixes"; the example of (c) puts the suffix on
+the lowest locant before the double bond ('cyclohex-2-en-1-amine (PIN)'). Indicated
+hydrogen (b) is ranked before the suffix, which is why '4,5-dihydro-1H-imidazol-3-ium'
+keeps its '-3-ium' ('1H-imidazol-3-ium (PIN)'); a hydro prefix cited after the
 alphabetized prefixes stands directly before the parent: '2,2-dimethyl-1,3-dioxo-2,3-dihydro-1H-
-isoindol-2-ium (PIN)' (:41447).
+isoindol-2-ium (PIN)'.
 
 Every name is read back by a FRESH OPSIN call and must give the input's key and fixed-H InChI
 (the hydron stays on the atom the input draws it on).
@@ -50,7 +50,7 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
     # the charge drawn on the substituted nitrogen: one cation, the hydron on the other nitrogen
     ("CC1=[N+](C)CCCN1", "2,3-dimethyl-3,4,5,6-tetrahydropyrimidin-1-ium"),
     ("CC1=[NH+]CCCN1C", "2,3-dimethyl-3,4,5,6-tetrahydropyrimidin-1-ium"),
-    # "NAMING OF STEREOISOMERS" (:44639),:44643: the descriptor is cited in the locants of
+    # "NAMING OF STEREOISOMERS",: the descriptor is cited in the locants of
     # the numbering the name carries
     ("C[C@H]1CC[NH+]=CN1", "(4S)-4-methyl-3,4,5,6-tetrahydropyrimidin-1-ium"),
     ("C[C@@H]1CC[NH+]=CN1", "(4R)-4-methyl-3,4,5,6-tetrahydropyrimidin-1-ium"),
@@ -89,8 +89,8 @@ def test_names_that_were_right_do_not_change(smiles, name):
 # The charge forms of an amidinium (the hydron on the nitrogen near or far from a ring stereocentre)
 # are one species; each is named and the form with the lower locants stands (``Orthonym.
 # _name_with_form_choice``). "NUMBERING" (the Blue Book), (f) "detachable alphabetized
-# prefixes, all considered together in a series of increasing numerical order" (:3301) makes
-# '4-methyl' the name of the species whichever drawing is given, and (j) (:3346) "When there is a
+# prefixes, all considered together in a series of increasing numerical order" makes
+# '4-methyl' the name of the species whichever drawing is given, and (j) "When there is a
 # choice for lower locants related to the presence of stereogenic centers or stereoisomers, the
 # lower locant is assigned to CIP stereodescriptors Z, R, M, and r (pseudoasymmetry) that are
 # preferred to E, S, P, and s" makes (4R,6S) the name of the cis-2,4,6-trimethyl cation, not

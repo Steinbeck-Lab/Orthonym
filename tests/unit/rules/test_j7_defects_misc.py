@@ -44,11 +44,11 @@ def _dt_row(smiles):
 
 # ---------------------------------------------------------------------------
 # g2 G2-C7: a junior anionic group on a carboxylate parent is cited by its
-# anionic prefix, the Blue Book), and a site the prefix step
+# anionic prefix (the Blue Book), and a site the prefix step
 # cannot express fails closed instead of shipping the neutral prefix.
-# -O-P(=O)(O-)2 -> 'phosphonatooxy': (:41213 "–P(O)(O–)2 phosphonato
-# (preselected prefix)"), the anionic twin of 'phosphonooxy',
-#:36333 "(phosphonooxy)acetic acid (PIN)").
+# -O-P(=O)(O-)2 -> 'phosphonatooxy': ("–P(O)(O–)2 phosphonato
+# (preselected prefix)"), the anionic twin of 'phosphonooxy' (
+# "(phosphonooxy)acetic acid (PIN)").
 # ---------------------------------------------------------------------------
 
 PHOSPHONATOOXY_NAMES = [
@@ -95,9 +95,9 @@ def test_unexpressible_junior_site_returns_empty():
 
 
 # ---------------------------------------------------------------------------
-# g5 C13: the partial acid salt method (1), the Blue Book,
-# 'ammonium 3-carboxypropanoate (PIN)':31606) carries the E/Z of a backbone
-# double bond,:46740); it used to drop it at the gate-off raw
+# g5 C13: the partial acid salt (method (1), the Blue Book,
+# 'ammonium 3-carboxypropanoate (PIN)') carries the E/Z of a backbone
+# double bond; it used to drop it at the gate-off raw
 # level and abstain at the PIN tier.
 # ---------------------------------------------------------------------------
 
@@ -126,16 +126,16 @@ def test_partial_acid_salt_ez_gate_off(smiles, expected):
 
 # ---------------------------------------------------------------------------
 # g2 G2-C6 / g7 C12: steroid stereoparent names.
-# * a terminal -COOH on the stereoparent is the '-oic acid' suffix,
-# the Blue Book, '3-oxoandrost-4-en-18-oic acid':52554;:18158),
-# never '26-hydroxy...-26-one';
+# * a terminal -COOH on the stereoparent is the '-oic acid' suffix (
+# the Blue Book, '3-oxoandrost-4-en-18-oic acid'),
+#   never '26-hydroxy...-26-one';
 # * a double bond whose end locants differ by more than one takes the compound
-# locant (1),:16634): 9(11), 24(28);
+# locant: 9(11), 24(28);
 # * every steroid numbering map follows the skeleton bonds (C-9-C-11, C-11-C-12,
-# C-12-C-13); the estrane, cholane, ergostane, campestane and stigmastane maps had
-# C-11/C-12 swapped;
-# * a stereocentre the parent name implies:51047) that the input leaves
-# undefined declines the stereoparent name .
+#   C-12-C-13); the estrane, cholane, ergostane, campestane and stigmastane maps had
+#   C-11/C-12 swapped;
+# * a stereocentre the parent name implies that the input leaves
+# undefined declines the stereoparent name.
 # ---------------------------------------------------------------------------
 
 STEROID_ACID_NAMES = [
@@ -144,7 +144,7 @@ STEROID_ACID_NAMES = [
     # systematic_verified (the best-effort tier gives it; the default tier declines it) and the producer is named
     # with the route's systematic offer off (``np_producer_only``). The last two carry a whole-graph R/S
     # descriptor block (DK-P101CIP, recorded non-PIN): the PIN path built them and
-    # the gate verified them (; name_is_rt_exact below), and the code records
+    # the gate verified them (name_is_rt_exact below), and the code records
     # them as not the PIN, so systematic_verified -- "a correct systematic name that
     # is not the PIN" (user decision 2026-09-30; Methods, "Tiers").
     ("C[C@H](CCC(=O)O)[C@H]1CC[C@H]2[C@@H]3CC[C@@H]4C[C@H](O)CC[C@]4(C)[C@H]3CC[C@]12C",
@@ -192,7 +192,7 @@ def test_steroid_numbering_maps_follow_the_skeleton():
      "estra-1,3,5(10)-triene-3,15α,16α,17β-tetrol"),
 ])
 def test_steroid_compound_locant_and_alpha_beta(smiles, expected, np_producer_only):
-    # NPL 2026-11-01: the producer's spelling, named with the systematic offer off, the Blue Book)
+    # NPL 2026-11-01: the producer's spelling, named with the systematic offer off (the Blue Book)
     r = np_namer().name_tiered(smiles)
     assert r["name"] == expected
     assert name_is_rt_exact(expected, smiles)
@@ -216,15 +216,15 @@ def test_undefined_implied_centre_declines_the_stereoparent(smiles):
 # g6 C07 / g7 C17: the fused-catalog tautomer guard counted skeleton-saturated
 # atoms (a bridge CH2, a three-connected fusion N) as indicated-hydrogen
 # positions and rejected two entries on their own reference tautomer
-#, the Blue Book: indicated hydrogen only where the mancude
-# parent would otherwise carry a double bond). g6 C09: numeric locants are ints.
+# (the Blue Book: indicated hydrogen only where the mancude
+# parent would otherwise carry a double bond).  g6 C09: numeric locants are ints.
 # ---------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,expected", [
     ("C1=C2COc3coc(c31)CO2", "2H-3,5-(epoxymethano)furo[3,4-b]pyran"),
     ("Cc1oc2c3c1OCC(=C3)OC2", "2H-3,5-(epoxymethano)furo[3,4-b]pyran"),
     ("C1=CN2C=CC3=CNOC3=C2O1", "2H-[1,2]oxazolo[5,4-c][1,3]oxazolo[3,2-a]pyridine"),
-    # a real tautomer swap is still re-anchored : the 3H thienoimidazole
+    # a real tautomer swap is still re-anchored: the 3H thienoimidazole
     ("c1[nH]c2sccc2n1", None),
 ])
 def test_fused_catalog_tautomer_guard(smiles, expected):
@@ -245,7 +245,7 @@ def test_skeleton_saturated_set_needs_a_consistent_entry():
 
 
 # ---------------------------------------------------------------------------
-# g3 C12: the Group-1/2 sigma-ligand recogniser names tert-butyl,
+# g3 C12: the Group-1/2 sigma-ligand recogniser names tert-butyl (
 # the Blue Book '*tert*-butyldi(methyl)phosphane (PIN)'), fail closed on
 # other branched ligands.
 # ---------------------------------------------------------------------------
@@ -294,10 +294,10 @@ def test_italicized_prefix_multiplier(smiles, expected):
 # ---------------------------------------------------------------------------
 # g3 C05 / g5 C15: a tripeptide takes the substitutive PIN -- the nested amido
 # prefix is built from the substitutive name of its dipeptide acid fragment
-# method (1), the Blue Book; controller ruling: peptide
-# names are not PINs,:50943) -- and a substituted 2-carbon acid keeps the
+# (method (1), the Blue Book; controller ruling: peptide
+# names are not PINs) -- and a substituted 2-carbon acid keeps the
 # retained 'acetic acid' when its only stereocentres lie inside the prefix
-#,:29717 /:29725;:3031).
+# ().
 # ---------------------------------------------------------------------------
 
 PEPTIDE_PINS = [
@@ -326,9 +326,9 @@ def test_chain_stereocentre_keeps_the_retained_acid():
     """A stereocentre ON the 2-carbon chain keeps the retained parent too; its
     descriptor is cited bare on the locant-free parent (TRIAGE j12 findings
     2/4/7): (the Blue Book) 'acetic acid (PIN) ethanoic acid';
-     (:44643) descriptors take a locant "when such locants are present";
-    '(R)-{bis[(1R)-1-hydroxyethyl]amino}{...}acetic acid (PIN)' (:45731),
-    '(S)-cyclopropyl(hydroxy)acetaldehyde (PIN)' (:45259). Was '(2S)-2-hydroxy-2-
+    descriptors take a locant "when such locants are present";
+    '(R)-{bis[(1R)-1-hydroxyethyl]amino}{...}acetic acid (PIN)',
+    '(S)-cyclopropyl(hydroxy)acetaldehyde (PIN)'. Was '(2S)-2-hydroxy-2-
     phenylethanoic acid' at pin_verified."""
     smiles = "O[C@@H](c1ccccc1)C(=O)O"
     r = _dt_row(smiles)

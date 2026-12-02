@@ -1,6 +1,6 @@
 """Inositol (cyclitol) retained names —.
 
- a phase follow-on (Blue Book audit unit p104-106, finding F1).
+a phase follow-on (Blue Book audit unit p104-106, finding F1).
 
 The nine stereoisomers of cyclohexane-1,2,3,4,5,6-hexol each have a retained
 italic-prefix name (``myo-``, ``scyllo-``, ``cis-``, ``epi-``, ``neo-``,
@@ -36,7 +36,7 @@ from typing import Optional
 from rdkit import Chem
 from rdkit.Chem import inchi
 
-# Standard-InChIKey -> retained name; no PIN,:50943). The shared skeleton block is
+# Standard-InChIKey -> retained name (no PIN). The shared skeleton block is
 # CDAISMWEOUEBRE; the nine distinct stereo blocks are the nine inositols.
 _INOSITOL_BY_INCHIKEY = {
     # The seven ACHIRAL (meso) inositols — RDKit perceives their stereochemistry
@@ -113,7 +113,7 @@ def is_inositol_skeleton(mol) -> bool:
 
 
 def name_inositol(mol) -> Optional[str]:
-    """Return the retained inositol name; no PIN, for a fully-stereodefined
+    """Return the retained inositol name (no PIN) for a fully-stereodefined
     cyclohexanehexol matching one of the seven deterministically-perceived meso
     inositols, else ``None``.
 
@@ -163,7 +163,7 @@ def is_chiral_inositol(mol) -> bool:
 
 
 def is_inositol_name_of(smiles: Optional[str], name: Optional[str]) -> bool:
-    """True iff ``name`` is the inositol name:func:`name_inositol` gives the structure ``smiles``. OPSIN has
+    """True iff ``name`` is the inositol name :func:`name_inositol` gives the structure ``smiles``. OPSIN has
     no grammar for these names, so the best-effort tier ships one only when the recogniser gives it for this
     very structure (an exact InChIKey of the seven meso stereoisomers); makes it no PIN."""
     if name not in INOSITOL_NAMES or not smiles:

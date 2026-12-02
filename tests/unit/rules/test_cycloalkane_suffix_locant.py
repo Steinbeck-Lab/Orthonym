@@ -1,7 +1,7 @@
 """.1 S3 — cycloalkane suffix-locant priority.
 
 The principal characteristic group expressed as a suffix gets the lowest ring
-locant FIRST tier (c)), before detachable prefixes. The legacy
+locant FIRST (tier (c)), before detachable prefixes. The legacy
 `orient_cycloalkane` only knew substituted positions, so the alphabetic
 tie-break handed locant 1 to the alkyl prefix: `1-octylcyclohexan-2-ol`
 instead of the PIN `2-octylcyclohexan-1-ol`.

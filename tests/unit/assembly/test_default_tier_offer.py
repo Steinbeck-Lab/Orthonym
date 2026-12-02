@@ -53,7 +53,7 @@ THREE = [
     "C[C@@]1(Cl)CC[C@H](O)CC1",                      # (1s,4s)-4-chloro-4-methylcyclohexan-1-ol
 ]
 
-#: NPL 2026-11-01: '(1R,3s,5S)-tropan-3-ol' is a Chapter name, no PIN INTRODUCTION, the Blue Book;
+#: NPL 2026-11-01: '(1R,3s,5S)-tropan-3-ol' is a Chapter name, no PIN (INTRODUCTION, the Blue Book;
 #: user decision 2026-10-31): the default tier declines it, and best-effort offers it labelled best_effort
 #: (``default_tier_offer._withheld_chapter_p10_row``); the other five keep the stereo-layer class
 TROPINE = SIX[2]
@@ -84,7 +84,7 @@ def test_the_complete_tier_keeps_the_round_trip_contract():
 
 
 def test_a_name_that_ships_is_never_replaced_by_the_offer():
-    """ (the Blue Book, `` Relative configuration: the stereodescriptors 'cis' and
+    """(the Blue Book, ``Relative configuration: the stereodescriptors 'cis' and
     'trans'``): the best-effort tier names the pair with 'trans', a name OPSIN reads back in full. The
     default tier names it with the lowercase descriptors, a name the gate withdrew at the best-effort tier
     and holds: it is offered only to a molecule left without a name."""
@@ -129,9 +129,9 @@ def test_a_chapter_p10_name_the_default_tier_withholds_ships_at_best_effort_belo
     # gives a name with the lowest label, its constitution read back and its descriptors checked. Since lane/c4
     # (2026-11-19) that is the systematic name the general engine keeps its stereo on at the best-effort request
     # (rules.stereochemistry.inject_stereo_reanchored_rt_gated), as the book's own tropane example cites it first:
-    # '(1R,5S)-3,3-bis(ethylsulfanyl)-8-methyl-8-azabicyclo[3.2.1]octane' (:52568). Independent checks: OPSIN reads
+    # '(1R,5S)-3,3-bis(ethylsulfanyl)-8-methyl-8-azabicyclo[3.2.1]octane'. Independent checks: OPSIN reads
     # '8-methyl-8-azabicyclo[3.2.1]octan-3-ol' to tropine's constitution; RDKit's rdCIPLabeler alone labels the
-    # centres R, s, S (C1, C3, C5; R the lower locant, (j)).
+    # centres R, s, S (C1, C3, C5; R the lower locant).
     from orthonym import name_compound
     default = default_tier_row(TROPINE)
     assert default["tier"] == "abstain" and default["limit_code"] == "NO_VERIFIED_PIN", default
@@ -440,10 +440,10 @@ def test_the_decorator_runs_only_the_callers_own_call_of_the_best_effort_pin_eng
 
 # --- the PIN spelling of a thioperoxol: the safety net of a general tier ---------------------------------------
 # THE SUFFIXES 'SO-THIOPEROXOL', AND CHALOGEN ANALOGUES (the Blue Book): 'CH3-S-OH
-# methane-SO-thioperoxol (PIN) (not methanesulfenic acid)' (:24326). OPSIN 2.9.0 has no grammar for it: a general tier
-# ships the name by prefixes ('(hydroxysulfanyl)methane',,:28005) and the PIN spelling of a neutral name only for
+# methane-SO-thioperoxol (PIN) (not methanesulfenic acid)'. OPSIN 2.9.0 has no grammar for it: a general tier
+# ships the name by prefixes ('(hydroxysulfanyl)methane') and the PIN spelling of a neutral name only for
 # a molecule that has no name OPSIN reads (the safety net, a second pass). The anion of -S-OH has none, so the gate ships
-# it through its twin in the one pass,:41035 'ethane(SO-thioperoxolate) (PIN)').
+# it through its twin in the one pass ('ethane(SO-thioperoxolate) (PIN)').
 THIO = "CS[O-]"
 THIO_PIN = "methane(SO-thioperoxolate)"
 NEUTRAL_PIN = "methane-SO-thioperoxol"
@@ -500,9 +500,9 @@ def test_the_anion_ships_in_the_one_pass_and_the_safety_net_is_not_run(monkeypat
     # The twin of this anion does not verify, so nothing is offered by the safety net (the point of the test: ``built`` stays
     # empty). It no longer abstains: the last rescue of the best-effort cascade (``rules/charged_fallback.py``, the emitter of the
     # chalcogen anions of a heteroatom group) names it by the anionic parent hydride, "Anionic centers on other
-    # characteristic groups" (the Blue Book, sentence:41071: "named on the basis of the corresponding anionic parent
-    # hydrides"), with the preferred prefix 'thiocyanato' for -S-CN "Cyanic acid",:30981, '3-(thiocyanato)propanoic acid
-    # (PIN)':31013). The book has no example of the combination, so the name is below the PIN. OPSIN 2.9.0 reads it back to the
+    # characteristic groups" (the Blue Book, sentence: "named on the basis of the corresponding anionic parent
+    # hydrides"), with the preferred prefix 'thiocyanato' for -S-CN ("Cyanic acid", '3-(thiocyanato)propanoic acid
+    # (PIN)'). The book has no example of the combination, so the name is below the PIN. OPSIN 2.9.0 reads it back to the
     # input (fresh parse, ``name_is_rt_exact``), and reads '(isothiocyanato)oxidanide' to the other constitution, N(=C=S)[O-].
     row = name_best_effort("[O-]SC#N")
     assert (row["name"], row["tier"]) == ("(thiocyanato)oxidanide", "systematic_verified"), row

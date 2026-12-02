@@ -1,4 +1,4 @@
-"""Tests for malformed suffix form corrections .
+"""Tests for malformed suffix form corrections.
 
 Verifies that parent_to_prefix produces correct IUPAC substituent prefix
 forms for retained names, not naive -yl appendages like 'adenineyl'.

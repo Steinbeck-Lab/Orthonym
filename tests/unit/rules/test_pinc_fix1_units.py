@@ -2,12 +2,12 @@
 hydrogen check and the multiplier of an anion word. The names at both tiers are pinned in ``test_pin_class_pinc_built.py``
 and ``test_pin_class_pinc_labels.py``.
 
-* (the Blue Book) with (:3769): class 21 "Nitrogen compounds: heterocycles, polyazanes,
-  hydrazines..." (:18197), 26 "Silicon compounds" (:18202), 35 "Oxygen compounds: heterocycles" (:18211), 40 "Carbon
-  compounds: rings, chains" (:18216), 41 ethers (:18217); (:21033) "has the greater number of multiple bonds".
-* (:21033) before (:21604) for the parent chain of two amides.
-* (:45978), example (:45994) for the cation at the nitrogen of a hydro-azine.
-* (:7029) (a) and (c) (:7035), (e) (:7104) for 'di' against 'bis' before an anion word.
+* (the Blue Book) with: class 21 "Nitrogen compounds: heterocycles, polyazanes,
+  hydrazines ...", 26 "Silicon compounds", 35 "Oxygen compounds: heterocycles", 40 "Carbon
+  compounds: rings, chains", 41 ethers; "has the greater number of multiple bonds".
+* before for the parent chain of two amides.
+*, example for the cation at the nitrogen of a hydro-azine.
+* (a) and (c), for 'di' against 'bis' before an anion word.
 """
 import pytest
 from rdkit import Chem
@@ -28,7 +28,7 @@ def _ordered(smiles):
     ("C[Si](C)(C)C", "c1ccoc1"),
     ("c1ccncc1", "c1ccoc1"),                      # 21 before 35
     ("c1ccoc1", "c1ccccc1"),                      # 35 before 40
-    ("c1ccccc1", "C1CCCCC1"),                     #: three double bonds before none
+    ("c1ccccc1", "C1CCCCC1"),                     # three double bonds before none
     ("c1ccccc1", "C1=CCCCC1"),                    # three before one
     ("c1ccc2ccccc2c1", "c1ccc2CCCCc2c1"),         # naphthalene before tetralin
     ("c1ccccc1", "c1ccc(Oc2ccccc2)cc1"),          # 40 before the ether, 41
@@ -56,13 +56,13 @@ def test_amide_chain_of_equal_length_with_the_multiple_bond_is_the_parent():
 
 
 @pytest.mark.parametrize("name,flagged", [
-    ("1,1-dimethyl-1,2,3,4-tetrahydroquinolin-1-ium", False),               #:45994
+    ("1,1-dimethyl-1,2,3,4-tetrahydroquinolin-1-ium", False),               #
     ("1,2,3,4-tetrahydroquinolin-1-yl", True),
     ("1,2,3,4-tetrahydroquinoline-1-carboxylic acid", True),
     ("1,2,3,4-tetrahydroquinolin-1-ol", True),
     ("1-methyl-1,2,3,4-tetrahydroquinoline", False),
     ("1,2,3,4-tetrahydroquinolin-4-ol", False),
-    # a monocycle: 'pyridin-1(2H)-ide (PIN)', not '1,2-dihydropyridine-1-ide':40928)
+    # a monocycle: 'pyridin-1(2H)-ide (PIN)', not '1,2-dihydropyridine-1-ide'
     ("1,2-dihydropyridine-1-carboxylic acid", True),
     ("1,2-dihydropyridine-1-carboxamide", True),
     ("1,4-dihydropyridin-1-ylium", True),
@@ -82,7 +82,7 @@ def test_added_hydrogen_check_leaves_the_ium_site_alone(name, flagged):
     ("(3E,5E)-hepta-3,5-dienoate", True),
     ("cyclohex-2-ene-1-carboxylate", True),
     ("benzene-1,4-dicarboxylate", True),
-    ("2-ethylhexanoate", False),                  # substituted: 'bis',:7035; 'bis(chloroacetate)':31825
+    ("2-ethylhexanoate", False),                  # substituted: 'bis'; 'bis(chloroacetate)'
     ("(2S)-2-hydroxypropanoate", False),
     ("4-chlorobenzoate", False),
     ("4-oxopent-2-enoate", False),

@@ -1,9 +1,9 @@
 """A phosphorus ylide drawn R3P=CR2 has no PIN of the double-bond kind; the zwitterion is the PIN.
 
- 'Ylides' (the Blue Book): the ylides "may be named in different ways...: (1) as
+'Ylides' (the Blue Book): the ylides "may be named in different ways ...: (1) as
 zwitterionic compounds; (2) by applying the λ-convention when X = P, As, Sb, Bi, S, Se or Te; (3) by
-functional class nomenclature... Method (1) is applicable to all 'ylides' and leads to preferred IUPAC
-names." The phosphorus example (:42519): '(1) 2-(trimethylphosphaniumyl)propan-2-ide (PIN)'; the
+functional class nomenclature ... Method (1) is applicable to all 'ylides' and leads to preferred IUPAC
+names." The phosphorus example: '(1) 2-(trimethylphosphaniumyl)propan-2-ide (PIN)'; the
 λ-convention name '(2) trimethyl(propan-2-ylidene)-λ5-phosphane' carries no PIN label.
 
 The strict path named the uncharged drawing '(triethylphosphanylidene)ethane' (a prefix for a P with five

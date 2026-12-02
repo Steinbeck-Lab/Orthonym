@@ -5,9 +5,9 @@ Both RT-exact targets below were confirmed via OPSIN 2.9.0 round-trip
 (name -> SMILES -> InChIKey, identical to the input SMILES's InChIKey) before
 this engine was written:
 
-    9-methylguanine Cn1cnc2c1nc(N)[nH]c2=O
+    9-methylguanine       Cn1cnc2c1nc(N)[nH]c2=O
         -> 2-amino-9-methyl-1,9-dihydro-6H-purin-6-one
-    9-methylhypoxanthine Cn1cnc2c1[nH]cnc2=O (also O=c1[nH]cnc2n(C)cnc12)
+    9-methylhypoxanthine  Cn1cnc2c1[nH]cnc2=O  (also O=c1[nH]cnc2n(C)cnc12)
         -> 9-methyl-1,9-dihydro-6H-purin-6-one
 
 The C2-amino (guanine family) is placed as an ordinary `2-amino` PREFIX --
@@ -129,7 +129,7 @@ def test_9_methylguanine_end_to_end():
     # 9-methylhypoxanthine: H on N-1
     ("Cn1cnc2c1nc[nH]c2=O", "9-methyl-1,9-dihydro-6H-purin-6-one"),
     # the N-3 tautomer: its indicated hydrogen at the ketone and hydro prefixes at
-    # the saturated positions, the Blue Book), so '3,9-dihydro'.
+    # the saturated positions (the Blue Book), so '3,9-dihydro'.
     # This row used to expect the N-1 name: same standard InChIKey (mobile H), but
     # OPSIN's structure for it is the N-1 tautomer (canonical SMILES differ), not
     # the drawn one (TRIAGE j12 finding 5)

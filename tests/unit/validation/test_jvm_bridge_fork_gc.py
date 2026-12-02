@@ -1,8 +1,8 @@
-"""A fork child of a process whose in-process JVM is running must not hang in garbage collection.
+"""A fork() child of a process whose in-process JVM is running must not hang in garbage collection.
 
 JPype registers ``_jpype._collect`` in ``gc.callbacks`` when it starts the JVM. After a
-``fork`` the JVM does not exist in the child (only the forking thread survives), but the
-callback is still registered: the child's first garbage collection calls ``System.gc``
+``fork()`` the JVM does not exist in the child (only the forking thread survives), but the
+callback is still registered: the child's first garbage collection calls ``System.gc()``
 into a JVM whose VM thread is gone and waits forever (audit 2026-10-13,
 `internal notes`, defect 2). ``jvm_bridge`` removes the
 callback in every forked child.
@@ -10,10 +10,10 @@ callback in every forked child.
 The probe runs in a subprocess so a regression can only hang (and be killed) there.
 
 The check is deterministic by testing the mechanism: whether a collection reaches the dead
-VM thread depends on JPype's own GC heuristics, so a bare ``gc.collect`` in the child hangs
+VM thread depends on JPype's own GC heuristics, so a bare ``gc.collect()`` in the child hangs
 only some of the time on the unfixed code. The parent therefore asserts the callback is
 registered (so the test cannot pass for nothing if JPype stops registering it), and the child
-exits 3 if the callback is still registered after the fork. The ``gc.collect`` and the
+exits 3 if the callback is still registered after the fork. The ``gc.collect()`` and the
 30 s watchdog stay as the behavioural backstop.
 """
 from __future__ import annotations

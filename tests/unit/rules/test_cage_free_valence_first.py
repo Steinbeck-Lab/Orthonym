@@ -1,8 +1,8 @@
 """The free valence of an unsaturated von Baeyer substituent takes its low locant before the 'ene' ending.
 
- (free valences) comes before ('ene' and 'yne' endings); (the Blue Book):
+(free valences) comes before ('ene' and 'yne' endings); (the Blue Book):
 '2-[bicyclo[6.6.1]pentadeca-8(15)-en-1-yl]ethan-1-ol (PIN)'. The 'a' of that line is the book's exception: 'hexadec-
-1(15)-ene' (:16495) and 'oct-1(8)-ene' (:16643) elide it. rules.cage_free_valence.free_valence_first_enes.
+1(15)-ene' and 'oct-1(8)-ene' elide it. rules.cage_free_valence.free_valence_first_enes.
 """
 import pytest
 

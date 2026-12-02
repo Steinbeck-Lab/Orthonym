@@ -42,7 +42,7 @@ def test_stereo_omission_is_tolerated_on_primary_path():
 
 
 def test_stereo_difference_is_ok_when_ignore_stereo():
-    # The:1173 carve-out compares full-stereo input vs a stereo-STRIPPED parse.
+    # The carve-out compares full-stereo input vs a stereo-STRIPPED parse.
     assert namer._self_consistency_verdict(
         "C[C@H](N)C(=O)O", "CC(N)C(=O)O", ignore_stereo=True) == "ok"
 
@@ -55,7 +55,7 @@ def test_neutral_input_charge_ambiguous_name_still_ok():
     # Policy reversed by baeb8d1ab (" compares the net charge and the protonation
     # flag for every input"): a neutral input has no protonation exemption. OPSIN reads
     # 'methyl phosphate' as the dianion; the neutral ester COP(=O)(O)O is 'methyl dihydrogen
-    # phosphate' "Esters of mononuclear noncarbon oxoacids", the Blue Book
+    # phosphate' ("Esters of mononuclear noncarbon oxoacids", the Blue Book
     # 'P(O)(O-CH3)(OH)2 methyl dihydrogen phosphate (PIN)'), so the dianion parse is a
     # different species -> mismatch.
     assert namer._self_consistency_verdict(

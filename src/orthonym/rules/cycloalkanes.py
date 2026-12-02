@@ -60,7 +60,7 @@ def get_ring_triple_bonds(mol, ring_atoms: Tuple[int, ...]) -> List[Tuple[int, i
 
 
 def is_mancude_monocyclic_hydrocarbon(mol, ring_atoms: Tuple[int, ...]) -> bool:
-    """(b) / detection: a mancude monocyclic hydrocarbon
+    """/ detection: a mancude monocyclic hydrocarbon
     that RDKit marks aromatic but which is NOT benzene is named as the
     cyclo-polyene (cyclodeca-1,3,5,7,9-pentaene), never as an [n]annulene
     component prefix.
@@ -105,7 +105,7 @@ def get_ring_substituents(mol, ring_atoms: Tuple[int, ...]) -> Dict[int, List[Li
     """
     from ..perception.rings import get_containing_ring_system
 
-    # Use the complete ring system as BFS boundary (IUPAC
+    # Use the complete ring system as BFS boundary (IUPAC)
     # Prevents walking into fused/bridged partner rings
     ring_set = set(get_containing_ring_system(mol, ring_atoms))
     substituents: Dict[int, List[List[int]]] = defaultdict(list)
@@ -171,7 +171,7 @@ def orient_cycloalkane(
     - Multiple substituents: apply first-point-of-difference rule
 
     When the principal characteristic group sits on ring atoms (expressed as
-    a suffix: -ol, -one, -amine,...), numbering applies instead:
+    a suffix: -ol, -one, -amine, ...), numbering applies instead:
     the suffix anchor takes the lowest locant before any detachable prefix.
 
     Args:
@@ -192,7 +192,7 @@ def orient_cycloalkane(
     # Get substituted positions (indices in ring_list)
     substituted_atom_indices = set(substituent_positions.keys())
 
-    # ---: principal group on ring -> suffix-locant priority ---
+    # --- principal group on ring -> suffix-locant priority ---
     if principal_group_atoms:
         pg_set = {a for a in principal_group_atoms if a in ring_list}
         if pg_set:
@@ -218,15 +218,15 @@ def orient_cycloalkane(
             oriented = _build_oriented_ring(ring_list, start_pos, direction)
 
             # Calculate locants for this orientation.
-            # (f) (the Blue Book): the detachable alphabetized prefixes are
+            # (the Blue Book): the detachable alphabetized prefixes are
             # "all considered together in a series of increasing numerical
             # order" -- i.e. WITH multiplicity, so a gem-disubstituted carbon
             # contributes its locant twice. (the Blue Book) then picks the
             # set that is lower at the first point of difference; only if that
-            # ties does (g) (lowest locant to the prefix cited first)
+            # ties does (lowest locant to the prefix cited first)
             # decide. Collapsing each atom to one locant made {1,1,3} and
             # {1,3,3} both reduce to {1,3}, so the gem-dimethyl direction was
-            # (wrongly) decided by the (g) alpha tie-break instead of
+            # (wrongly) decided by the alpha tie-break instead of
             # -- giving '1,3,3-trimethylcyclohexane' for
             # CC1CCCC(C)(C)C1 where the PIN is '1,1,3-trimethylcyclohexane'.
             # This mirrors the already-multiplicity-aware PG path
@@ -289,23 +289,23 @@ def orient_cycloalkane(
     # position-1 name also ties, the remaining candidates used to be decided by
     # enumeration order (i.e. by the input atom order). Break that tie by the rest
     # of instead: the full first-cited-prefix comparison (the same key the
-    # principal-group path uses), then (j) (the Blue Book): "the lower
+    # principal-group path uses), then (the Blue Book): "the lower
     # locant is assigned to CIP stereodescriptors Z, R, M, and r (pseudoasymmetry)
     # that are preferred to E, S, P, and s". For germacrane's cyclodecane this
     # gives '(1R,4s,7S)', as the Blue Book's own '13-norgermacrane
-    # (1R,4s,7S)-4-ethyl-1,7-dimethylcyclodecane' (:51471), not '(1S,4s,7R)'.
+    # (1R,4s,7S)-4-ethyl-1,7-dimethylcyclodecane', not '(1S,4s,7R)'.
     #
     # 2026-09-26 (fix a performance pass): then the descriptors INSIDE the prefixes, at
     # their attachment locants ('1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene
     # (PIN)', the Blue Bookff: R takes locant 1), then the canonical atom
     # ranks, so the SMILES atom order never decides.
     #
-    # When EVERY prefix on the ring can be named, (g) (the Blue Book)
+    # When EVERY prefix on the ring can be named, (the Blue Book)
     # is applied in full and the legacy position-1 heuristic is dropped: that
     # heuristic named hydrocarbon prefixes only, so a halogen sorted last and
     # 'ClC1CCCC(C)C1' came out '3-chloro-1-methylcyclohexane' at pin_verified,
     # where (g) gives the first-cited 'chloro' the lower locant:
-    # '1-chloro-3-methylcyclohexane' ('1-methyl-4-nitronaphthalene (PIN)',:3318).
+    # '1-chloro-3-methylcyclohexane' ('1-methyl-4-nitronaphthalene (PIN)').
     canon = _canonical_ranks(mol)
     names = _ring_prefix_sort_names(mol, substituent_positions, ring_list)
     all_named = all(nm is not None for nm in names.values())
@@ -336,7 +336,7 @@ def _canonical_ranks(mol) -> List[int]:
 def _alpha_citation_key(mol, oriented: List[int],
                         substituent_positions: Dict[int, List[List[int]]],
                         ring_list: List[int], names=None) -> list:
-    """ first-cited-prefix key: the (name, locant) entries of every prefix,
+    """first-cited-prefix key: the (name, locant) entries of every prefix,
     in alphanumerical order, so the first-cited name's locant decides first.
     ``names`` (from ``_ring_prefix_sort_names``) avoids re-naming each prefix
     for every candidate orientation."""
@@ -364,7 +364,7 @@ def _ring_prefix_sort_names(mol, substituent_positions, ring_list) -> dict:
 
 
 def _cip_orientation_items(mol, oriented: List[int], double_bond_atoms=()) -> list:
-    """``(locant, code)`` of the ring's own CIP stereodescriptors under one numbering, for (j).
+    """``(locant, code)`` of the ring's own CIP stereodescriptors under one numbering, for.
 
     Ring atoms carry R/S/r/s; each ring double bond in ``double_bond_atoms`` carries its Z/E at its
     ring locant (``ring_double_bond_locant``), which is how the Blue Book's '(1Z,3E)-cyclododeca-1,3-diene
@@ -406,10 +406,10 @@ def _prefix_attachments(oriented: List[int], substituent_positions) -> list:
 def _isotope_cip_key(mol, oriented: List[int], attachments, ring_list: List[int],
                      double_bond_atoms=(), names=None) -> tuple:
     """The two criteria of NUMBERING that follow (g) (the Blue Book): (i) the lowest locants
-    to the isotopically modified atoms (:3336), then (j) the ring's own CIP stereodescriptors and those
-    cited inside its prefixes, together, at their locants (:3346; ``1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]
-    benzene (PIN)``,:3399, ``(2Z,4S,8R,9E)-undeca-2,9-diene-4,8-diol (PIN)``,:3403). (g) leaves the
-    descriptors out,:3446), so two prefixes that differ only in R and S tie there and (i) has
+    to the isotopically modified atoms, then (j) the ring's own CIP stereodescriptors and those
+    cited inside its prefixes, together, at their locants (``1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]
+    benzene (PIN)``, , ``(2Z,4S,8R,9E)-undeca-2,9-diene-4,8-diol (PIN)``). (g) leaves the
+    descriptors out, so two prefixes that differ only in R and S tie there and (i) has
     its say before (j). ``attachments`` are ``(locant, sub_atoms)`` of the prefixes."""
     from ..assembly.locant_omission import isotope_locant_key
     from ..assembly.naming_utils import numbering_cip_key
@@ -427,7 +427,7 @@ def _isotope_cip_key(mol, oriented: List[int], attachments, ring_list: List[int]
 def _pg_anchor_multiplicity(mol, pg_set, substituent_positions):
     """How many principal-group suffixes each ring anchor atom carries.
 
-     (c) gives the lowest locants to the suffixes as a SET WITH
+    gives the lowest locants to the suffixes as a SET WITH
     MULTIPLICITY, so the geminal pair of OC1(O)CCC(O)CC1 counts twice:
     {1,1,4} beats {1,4,4} ('cyclohexane-1,1,4-triol'). A suffix that can sit
     twice on one ring carbon is a monovalent -XH group (-ol, -thiol, -amine,
@@ -504,8 +504,8 @@ def _orient_cycloalkane_with_pg(
     pg_set: Set[int]
 ) -> List[int]:
     """
-     numbering for a saturated ring whose principal characteristic
-    group sits on ring atoms (suffix expression: -ol, -one, -amine,...).
+    numbering for a saturated ring whose principal characteristic
+    group sits on ring atoms (suffix expression: -ol, -one, -amine, ...).
 
     Tier order, first-decision-wins:
       (c) lowest locants to the suffix anchor atoms,
@@ -568,7 +568,7 @@ def _orient_cycloalkane_with_pg(
         entries.sort()
         return entries
 
-    # (j) (the Blue Book) decides a tie that survives (g): the ring's
+    # (the Blue Book) decides a tie that survives (g): the ring's
     # own descriptors, then those inside the prefixes, then the canonical ranks.
     canon = _canonical_ranks(mol)
     tied.sort(key=lambda cand: (alpha_citation_key(cand),)
@@ -580,7 +580,7 @@ def _orient_cycloalkane_with_pg(
 def _substituent_locant_multiset(oriented: List[int],
                                  substituent_positions) -> List[int]:
     """Sorted locants of every substituent on ``oriented`` -- one per substituent,
-    so a gem-disubstituted atom counts twice (f), the Blue Book)."""
+    so a gem-disubstituted atom counts twice (the Blue Book)."""
     locants = []
     for i, atom_idx in enumerate(oriented):
         for _sub in (substituent_positions or {}).get(atom_idx, ()):
@@ -642,7 +642,7 @@ def _prefix_name_for_sort(mol, sub_atoms: List[int], ring_list: List[int]) -> Op
     if name is None and all_c_h and not _attached_by_multiple_bond(mol, sub_atoms[0], ring_list):
         name = _get_alkyl_name(carbon_count)
     if name is None:
-        # A heteroatom-bearing prefix (chloro, hydroxy, methoxy,...): the shared
+        # A heteroatom-bearing prefix (chloro, hydroxy, methoxy, ...): the shared
         # substituent namer, in its side-effect-free form (a sort key must not
         # change the real naming). sub_atoms[0] is the attachment atom (BFS start
         # in get_ring_substituents). The unnameable sentinel stays None.
@@ -673,14 +673,14 @@ def orient_cycloalkene(
     Orient an unsaturated carbocycle (double and/or triple ring bonds) for IUPAC naming.
 
     IUPAC 2013 rules:
-    - (c) (the Blue Book): a principal characteristic group on the
+    - (the Blue Book): a principal characteristic group on the
       ring receives the lowest possible locant (ideally 1).
-    - (e)(ii) (:3290): "low locants are given first to multiple bonds as a
-      set and then to double bonds"; (:21366) "lower locants are
+    - (ii): "low locants are given first to multiple bonds as a
+      set and then to double bonds"; "lower locants are
       assigned first to the endings as a set without regard to type and then to
-      'ene' endings" ('cycloicosa-1,3-dien-5-yne (PIN)',:21372).
+      'ene' endings" ('cycloicosa-1,3-dien-5-yne (PIN)').
     - When no principal group is on the ring, one double or triple bond takes
-      the locant 1,:16548).
+      the locant 1.
     - Direction is then chosen to give lowest locants to other substituents.
     - For a ring with a single multiple bond, the locant is omitted in the name.
 
@@ -717,7 +717,7 @@ def orient_cycloalkene(
             for direction in [1, -1]:
                 oriented = _build_oriented_ring(ring_list, start_idx, direction)
 
-                # Calculate principal group locants (one per suffix,
+                # Calculate principal group locants (one per suffix)
                 pg_locants = sorted(
                     oriented.index(atom) + 1
                     for atom in _pg_mult
@@ -730,7 +730,7 @@ def orient_cycloalkene(
                 tb_locants = _ring_bond_locant_list(oriented, triple_bond_atoms, n)
                 mb_locants = sorted(db_locants + tb_locants)
 
-                # Calculate substituent locants: one per substituent (f)
+                # Calculate substituent locants: one per substituent (
                 # "all considered together", with multiplicity, as in the
                 # saturated paths above)
                 sub_locants = _substituent_locant_multiset(
@@ -741,7 +741,7 @@ def orient_cycloalkene(
 
         # Sort: lowest PG locants (c), then lowest multiple-bond locants as a
         # set and then lowest DB locants (e), then lowest prefix locants (f),
-        # then the first-cited prefix (g), then (j) (the Blue Book).
+        # then the first-cited prefix (g), then (the Blue Book).
         # Without (g)/(j) a tie went to candidate order, i.e. to the SMILES
         # atom order.
         canon = _canonical_ranks(mol)
@@ -794,7 +794,7 @@ def orient_cycloalkene(
         return ring_list
 
     # First criterion: lowest locants to the multiple bonds as a set, then to
-    # the double bonds (e)(ii),
+    # the double bonds ((ii))
     best_mb_locants = None
     for _, mb_locants, _, _ in candidates:
         if best_mb_locants is None or _compare_locant_sets(mb_locants, best_mb_locants) < 0:
@@ -825,9 +825,9 @@ def orient_cycloalkene(
             if sub_locants == best_sub_locants]
     if not tied:
         return filtered[0][0]
-    # Third and fourth criteria: the first-cited prefix (g)), then the CIP
-    # stereodescriptors (j), the Blue Book). The first orientation
-    # found used to win, so '(1Z,3E)-cyclododeca-1,3-diene (PIN)' (:3366) came out
+    # Third and fourth criteria: the first-cited prefix, then the CIP
+    # stereodescriptors (the Blue Book). The first orientation
+    # found used to win, so '(1Z,3E)-cyclododeca-1,3-diene (PIN)' came out
     # as '(1E,3Z)-' for half of the SMILES spellings.
     canon = _canonical_ranks(mol)
     tied.sort(key=lambda o: (_alpha_citation_key(mol, o, substituent_positions or {}, ring_list),)
@@ -871,7 +871,7 @@ def _build_oriented_ring(
 def _get_alkyl_name(carbon_count: int) -> Optional[str]:
     """Get alkyl substituent name from carbon count.
 
-    Delegates to the canonical get_alkyl_name in naming_utils.
+    Delegates to the canonical get_alkyl_name() in naming_utils.
     Returns None for invalid or unknown counts.
     """
     try:

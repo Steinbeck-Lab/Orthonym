@@ -1,16 +1,16 @@
 """The esters of carbamothioic and carbamodithioic acid, R-O-C(=S)-NR'2, R-S-C(=O)-NR'2 and R-S-C(=S)-NR'2 (lane/l17 item 3).
 
- (the Blue Book): "Functional replacement in carbonic acid and carbamic acid names by -OO-, -S-, -Se-, and
--Te- is expressed by the infixes 'peroxo', 'thio', 'seleno', and 'telluro'", "Contrary to Rules through,
+(the Blue Book): "Functional replacement in carbonic acid and carbamic acid names by -OO-, -S-, -Se-, and
+-Te- is expressed by the infixes 'peroxo', 'thio', 'seleno', and 'telluro'", "Contrary to Rules through
 functional replacement nomenclature is applied to the retained name 'carbamic acid'": 'carbamothioic O-acid (PIN)' for
-H2N-CS-OH (:30774) and 'carbamothioic S-acid (PIN)' for H2N-CO-SH (:30826); "Substitution of formic acid is not recommended
-for generation of these names",:30756), so '(methylamino)methanethioate' is no name of these esters.
- "Esters of carbonic acid, cyanic acid, and polycarbonic acids modified by functional replacement" (:32023):
+H2N-CS-OH and 'carbamothioic S-acid (PIN)' for H2N-CO-SH; "Substitution of formic acid is not recommended
+for generation of these names", so '(methylamino)methanethioate' is no name of these esters.
+"Esters of carbonic acid, cyanic acid, and polycarbonic acids modified by functional replacement":
 "Names of acids modified by functional replacement are used to generate preferred IUPAC names of corresponding esters. Element
 symbols O, S, etc. and locants are used to designate the location of organyl groups" ('O,S-dimethyl carbonodithioate (PIN)').
 So the ester is 'O-R carbamothioate' (the C=S one), 'S-R carbamothioate' (the C=O one) and, with no tautomer to tell, 'R
 carbamodithioate'; the substituents of the nitrogen are cited in front of the acid word with no italic N, as for 'carbamate'
-,:30766: '2-hydroxypropyl (2-aminoethyl)carbamate (PIN)'). Carbamic acid is a carbonic acid (class 7b,, so
+(: '2-hydroxypropyl (2-aminoethyl)carbamate (PIN)'). Carbamic acid is a carbonic acid (class 7b), so
 the ester ranks as the carbamate does (``handlers.carbamate``).
 
 The carbamate builder of ``composer._name_carbamate`` names the O-esters of carbamic acid; this one names the sulfur analogues
@@ -24,7 +24,7 @@ from typing import Any, List, Optional, Tuple
 from rdkit import Chem
 
 #: (kind, SMARTS) with the match order (N, C, doubly bonded chalcogen, ester chalcogen, R's first atom). Neither the carbon, the
-#: ester chalcogen nor the nitrogen is a ring atom (a ring N is a ring carbothioate, a cyclic unit a heterocycle:, and the
+#: ester chalcogen nor the nitrogen is a ring atom (a ring N is a ring carbothioate, a cyclic unit a heterocycle:), and the
 #: nitrogen bears no other heteroatom (a hydrazine, a hydroxylamine, an N-acylated one is another parent).
 _UNIT_PATTERNS = (
     ('O', '[NX3;!R;!$(N[#7,#8])][CX3;!R](=[SX1])[OX2;!R][#6]'),

@@ -16,30 +16,30 @@ root of one substituent, and every neighbour is a prefix named by the floor's ow
   ``rules.lambda_convention`` (``LAMBDA``, ``nonstandard_bonding_number``), the one home of the
   lambda convention.
 * "Seniority order for classes", Table 4.1 (the Blue Book): class 39 "lambda7, lambda5 and
-  lambda3 halogen compounds in the order F > Cl > Br > I" (:18215) is senior to class 40 "Carbon
+  lambda3 halogen compounds in the order F > Cl > Br > I" is senior to class 40 "Carbon
   compounds: rings, chains". That is the only seniority applied here: ``halane_parent`` makes a
   hypervalent halogen the parent of the whole molecule whatever else it holds, and a ring or chain a
   prefix of it. The classes above 39 are NOT checked: the principal characteristic groups (classes
-  1-20: an acid, an ester, an alcohol, an amine... would take the suffix and the parent) and the
+  1-20: an acid, an ester, an alcohol, an amine ... would take the suffix and the parent) and the
   heteroatom hydrides N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl > O > S > Se > Te
-  (classes 21-38,,:18917). The floor writes no suffix and ranks no class anywhere, so its
+  (classes 21-38). The floor writes no suffix and ranks no class anywhere, so its
   names are systematic, never a PIN; applying to a hypervalent halogen is a lead, not built. A
   second hypervalent halogen of the molecule is the root of a substituent of the first.
 * "The locant '1' is omitted: (a) in substituted mononuclear parent hydrides"
   (the Blue Book): the prefixes of the one-atom parent carry no locant, the second and further
-  enclosed, (:7272: "The second and further substituents are each enclosed with
+  enclosed, (: "The second and further substituents are each enclosed with
   parentheses even for simple substituents"), by the shared assembler
   ``composer._assemble_decorated_amino_prefix`` that spells 'dimethylphosphanyl' and 'hydroxy(methyl)'
   for the other mononuclear parents.
-* "Substituent prefixes derived from mononuclear parent hydrides" (:15856): "Other mononuclear
-  parent hydrides, i.e., those derived from O, F, Cl, Br, I, S,... are named by method (2) in ",
+* "Substituent prefixes derived from mononuclear parent hydrides": "Other mononuclear
+  parent hydrides, i.e., those derived from O, F, Cl, Br, I, S, ... are named by method (2) in ",
   the '-yl' of the hydride name with its final 'e' elided (iodane -> iodanyl, iodanylidene), and "Substituent
-  groups derived from mononuclear parent hydrides modified by the lambda-convention are discussed... in
-   for elements of Group 17".
+  groups derived from mononuclear parent hydrides modified by the lambda-convention are discussed ... in
+  for elements of Group 17".
 * A chlorine or bromine of bonding number 3, 5 or 7 is drawn charge-separated by RDKit
-  (``Cl(=O)(=O)=O`` is ``[Cl+3]([O-])([O-])[O-]``), a 1,2-dipolar drawing "1,2-Dipolar
-  compounds",:42497) of the same oxo groups; each of the ``q`` terminal ``[O-]`` of a ``+q`` halogen is
-  read as the ``oxo`` of the uncharged drawing, whose name is the lambda-convention one of, and
+  (``Cl(=O)(=O)=O`` is ``[Cl+3]([O-])([O-])[O-]``), a 1,2-dipolar drawing ("1,2-Dipolar
+  compounds") of the same oxo groups; each of the ``q`` terminal ``[O-]`` of a ``+q`` halogen is
+  read as the ``oxo`` of the uncharged drawing, whose name is the lambda-convention one of and
   the halogen and those oxygens are the charges the name accounts for.
 
 Off by default (``_Ctx.halane_forms``): ``universal_substituent.name_universal_substitutive`` asks for it
@@ -81,7 +81,7 @@ class HalaneUnit:
     atom: int
     stem: str                        # 'iodane'
     lam: Optional[int]               # the bonding number cited after the lambda, None when standard
-    ending: str = "e"                # 'e' hydride, 'ium' cation, 'ide' anion method (2))
+    ending: str = "e"                # 'e' hydride, 'ium' cation, 'ide' anion (method (2))
     ionic: bool = False              # a genuine +/-1 centre: the charge is accounted for by the name
     oxides: FrozenSet[int] = frozenset()  # terminal [O-] of a charge-separated drawing, cited 'oxo'
 
@@ -94,7 +94,7 @@ def has_halane_candidate(mol) -> bool:
 
 
 def names_the_input(mol) -> bool:
-    """True unless a ``name`` call is running and *mol* is not the molecule it was asked to name:
+    """True unless a ``name()`` call is running and *mol* is not the molecule it was asked to name:
     a nested frame names structures it derives from the input (the neutral skeleton of a cation, a
     capped fragment), and the outer name is built from theirs, so their provenance is the outer name's.
     The molecule is the same when its molecular formula (atoms, hydrogens and charge) is: a drawing the
@@ -121,19 +121,19 @@ def _terminal_oxide(atom) -> bool:
 
 
 def halane_unit(mol, idx: int) -> Optional[HalaneUnit]:
-    """The:class:`HalaneUnit` of atom *idx*, or ``None`` when the floor cannot name it as one.
+    """The :class:`HalaneUnit` of atom *idx*, or ``None`` when the floor cannot name it as one.
 
     * a neutral halogen of non-standard bonding number (3, 5, 7: ``nonstandard_bonding_number``, the
       lambda home): ``-lambda3-iodane``;
     * a ``+q`` halogen with exactly ``q`` terminal ``[O-]`` neighbours, the charge-separated drawing of
       a halogen oxide: bonding number ``valence + q`` of the uncharged drawing, the oxides cited ``oxo``;
-    * a ``+1`` halogen of bonding number 2, ``-ium`` "General rule for systematically naming
+    * a ``+1`` halogen of bonding number 2``-ium`` ("General rule for systematically naming
       cationic centers in parent hydrides", the Blue Book: "replacing the final letter 'e' of the
-      parent hydride name, if any, by the suffix 'ium'"; 'diphenyliodanium (PIN)',:41362), and a ``-1`` one, the anion of "ANIONS FORMED BY ADDITION OF HYDRIDE
-      IONS" (:41089) in its method (2) spelling, ``-lambda3-iodanide`` ("(2) by adding the suffix 'ide' to
+      parent hydride name, if any, by the suffix 'ium'"; 'diphenyliodanium (PIN)'), and a ``-1`` one, the anion of "ANIONS FORMED BY ADDITION OF HYDRIDE
+      IONS" in its method (2) spelling``-lambda3-iodanide`` ("(2) by adding the suffix 'ide' to
       a parent hydride in which the bonding number at the anionic site is higher than the standard bonding
-      number and is expressed by the lambda-convention",:41094; 'diphenyliodanuide (PIN)
-      diphenyl-lambda3-iodanide',:41110). OPSIN 2.9.0 has no grammar for the substituted method (1)
+      number and is expressed by the lambda-convention"; 'diphenyliodanuide (PIN)
+      diphenyl-lambda3-iodanide'). OPSIN 2.9.0 has no grammar for the substituted method (1)
       '-uide' token (``validation.uide_twin``); the method (2) spelling reads, so the floor's own
       round trip verifies it. The number is the one the twin of the default tier cites
       (``rules.ions._UIDE_STD_VALENCE`` + 2).
@@ -174,7 +174,7 @@ def halane_unit(mol, idx: int) -> Optional[HalaneUnit]:
 
 def halane_parent(ctx, component: FrozenSet[int]) -> Optional[HalaneUnit]:
     """The halogen that is the parent of the whole molecule: an ionic centre first (its charge suffix names
-    it on a parent only), then the senior halogen ``F > Cl > Br > I`` class 39), then the
+    it on a parent only), then the senior halogen ``F > Cl > Br > I`` (class 39), then the
     canonical rank (numbering-invariant, never the atom index). A hypervalent halogen is the parent
     whatever else the molecule holds: classes 1-38, which rank above class 39, are not applied here
     (see the module docstring)."""

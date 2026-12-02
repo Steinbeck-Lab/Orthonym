@@ -1,10 +1,10 @@
 """A bis(azo) compound without a suffix group is named on 'diazene'; Orthonym builds no such name yet.
 
- (the Blue Book): "Bis(azo) compounds and more complex analogues, in the absence of a characteristic
-group having seniority to be cited as suffix, are named: (1) on the basis of 'diazene'... Method (1) generates
-preferred IUPAC names": '{7-[(anthracen-2-yl)diazenyl]naphthalen-2-yl}(phenyl)diazene (PIN)' (:38829). The ring
+(the Blue Book): "Bis(azo) compounds and more complex analogues, in the absence of a characteristic
+group having seniority to be cited as suffix, are named: (1) on the basis of 'diazene' ... Method (1) generates
+preferred IUPAC names": '{7-[(anthracen-2-yl)diazenyl]naphthalen-2-yl}(phenyl)diazene (PIN)'. The ring
 parent names ('1,4-bis(phenyldiazenyl)benzene', '2-{[7-(phenyldiazenyl)naphthalen-2-yl]diazenyl}anthracene') were
-labelled as PINs;:func:`note_bis_azo` records them below the PIN.
+labelled as PINs; :func:`note_bis_azo` records them below the PIN.
 """
 from __future__ import annotations
 

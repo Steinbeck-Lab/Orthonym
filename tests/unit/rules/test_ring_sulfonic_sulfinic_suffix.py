@@ -3,10 +3,10 @@ Task R2 (v51) — sulfonic / sulfinic acid (and ring-N sulfonamide) SUFFIX on a
 heterocyclic ring parent, ring-CARBON and ring-NITROGEN alike.
 
 Before R2 the heterocycle namer wired only the carbon-anchored carb* suffixes
-(``-carboxylic acid`` etc.) as ring suffixes. A sulfur-oxo-acid suffix is
+(``-carboxylic acid`` etc.) as ring suffixes.  A sulfur-oxo-acid suffix is
 S-anchored, so ``_identify_suffix_fg`` (which required a carbon anchor) dropped
 it: even the ring-CARBON ``piperidine-4-sulfonic acid`` abstained, while the
-carbocyclic ``cyclohexane-1-sulfonic acid`` named. The ring-NITROGEN forms
+carbocyclic ``cyclohexane-1-sulfonic acid`` named.  The ring-NITROGEN forms
 abstained additionally because the sulfonic/sulfinic perception SMARTS required
 a carbon on sulfur (``$([SX4][#6])`` / ``$([SX3][#6])``), so a ring-N-attached
 sulfonic/sulfinic acid was never even perceived as the acid.
@@ -22,7 +22,7 @@ IUPAC 2013 rule (verbatim):
     to a parent": ``–SO2-OH → sulfonic acid`` (prefix ``sulfo``), ``–S(O)-OH →
     sulfinic acid`` (prefix ``sulfino``) — preselected suffixes.
   * The ring-N attachment is senior to the noncarbon-oxoacid re-framing exactly
-    as the ring-N carboxylic acid is, the Blue Book; the Blue Book). The
+    as the ring-N carboxylic acid is (the Blue Book). The
     ``sulfamic acid`` counter-case is scoped to NONCARBON oxoacids, whose
     whole molecule has no carbon, so it never reaches a ring-N of a carbon
     parent hydride like piperidine — see the R2 report.
@@ -53,12 +53,12 @@ RING_N_TARGETS = [
 CONTROLS = [
     # carbocyclic sulfonic (cycloalkane path, not the heterocycle namer).
     # change-asserted-value (v52 P1 a review-fix a performance pass, Task D2): this used
-    # to assert 'cyclohexane-1-sulfonic acid', which (c)
-    # (the Blue Book) "the locant '1' is omitted... (c) in
+    # to assert 'cyclohexane-1-sulfonic acid', which
+    # (the Blue Book) "the locant '1' is omitted ... (c) in
     # monosubstituted homogeneous monocyclic rings" forbids as a PIN — the
     # verbatim worked example for the SAME sulfonic-acid suffix family is
     # 'benzenesulfonic acid (PIN)' (the Blue Book), unlocanted, and
-    # 'cyclohexanecarboxylic acid (PIN)' (the Blue Book,:29888) is
+    # 'cyclohexanecarboxylic acid (PIN)' (the Blue Book) is
     # the same licence on the same ring for a different multi-atom appended
     # suffix. Confirmed by a mutation test (reverting the D2 fix reproduces
     # the old 'cyclohexane-1-sulfonic acid' value exactly) and by internal
@@ -79,7 +79,7 @@ CONTROLS = [
 @pytest.mark.parametrize("smiles,expected", RING_C_TARGETS + RING_N_TARGETS)
 def test_ring_sulfur_oxoacid_suffix_name(smiles, expected):
     """A ring-attached sulfonic/sulfinic acid (or ring-N sulfonamide) is the
-    ring principal-group suffix, Table 6.2)."""
+    ring principal-group suffix (Table 6.2)."""
     assert name_compound(smiles) == expected
 
 

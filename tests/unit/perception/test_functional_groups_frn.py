@@ -35,7 +35,7 @@ class TestFRNSelenoicAcidDetection:
     """Tier FRN-A — Chalcogen-on-acid SMARTS detection (6 tests)."""
 
     def test_selenoic_Se_acid_detected(self):
-        """R-C(=O)-SeH (propaneselenoic Se-acid; P-65.3; AUDIT § 2.1)."""
+        """R-C(=O)-SeH (propaneselenoic Se-acid; AUDIT)."""
         mol = Chem.MolFromSmiles("CCC(=O)[SeH]")
         groups = detect_functional_groups(mol)
         assert "selenoic_Se_acid" in groups
@@ -141,7 +141,7 @@ class TestFRNIminoesterDetection:
     """Tier FRN-D — Iminoester SMARTS detection (4 tests; baseline scope)."""
 
     def test_iminoester_detected_methyl_propanimidate(self):
-        """R-C(=NH)-O-R'; "alkyl alkanimidate")."""
+        """R-C(=NH)-O-R' ("alkyl alkanimidate")."""
         mol = Chem.MolFromSmiles("CCC(=N)OC")
         assert "iminoester" in detect_functional_groups(mol)
 
@@ -151,7 +151,7 @@ class TestFRNIminoesterDetection:
         assert "iminoester" in detect_functional_groups(mol)
 
     def test_iminoester_N_substituted_out_of_baseline_scope(self):
-        """AUDIT DECISION (AUDIT-FRN § 2.4): N-sub iminoesters deferred to 163.1."""
+        """AUDIT DECISION (AUDIT-FRN): N-sub iminoesters deferred to 163.1."""
         mol = Chem.MolFromSmiles("CCC(=NC)OC")
         assert "iminoester" not in detect_functional_groups(mol)
 
@@ -178,7 +178,7 @@ class TestFRNChalcogenEsterDetection:
 
 @pytest.mark.unit
 class TestFRNSuppressionMaps:
-    """Suppression-map verification (8 tests per RESEARCH §8.1 Section B)."""
+    """Suppression-map verification (8 tests per RESEARCH Section B)."""
 
     def test_selenoic_Se_acid_suppresses_selenol(self):
         """[SeH] in C(=O)[SeH] must NOT also match selenol."""
@@ -280,7 +280,7 @@ class TestFRNEdgeCasesAndNoRegression:
 
         FRN-A SeH/Se SMARTS use [SeX2H1]/[SeX1] (atomic 34); FRN-A TeH/Te
         SMARTS use [TeX2H1]/[TeX1] (atomic 52). These cannot match the
-         thio* SMARTS that use [SX2H1]/[SX1] (atomic 16). Empirical
+        thio* SMARTS that use [SX2H1]/[SX1] (atomic 16). Empirical
         proof: a plain dithioic acid does NOT match any FRN-A SMARTS.
         """
         mol = Chem.MolFromSmiles("CCC(=S)S")  # dithioic acid (thio*)

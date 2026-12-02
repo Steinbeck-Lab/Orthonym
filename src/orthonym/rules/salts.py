@@ -6,9 +6,9 @@ Handles naming of:
 - Zwitterions: Internal ion pairs with combined suffixes
 
 IUPAC 2013 References:
--: Anion nomenclature
--: Cation nomenclature
--: Zwitterion nomenclature
+- Anion nomenclature
+- Cation nomenclature
+- Zwitterion nomenclature
 
 Key naming patterns:
 - Salts: "cation anion" format (sodium acetate, ammonium chloride)
@@ -48,9 +48,9 @@ _BASIC_AMINE_N = Chem.MolFromSmarts(
 
 # === VARIABLE-VALENCE METALS (charged-species fix, 169.6 caveat /) ===
 # Metals that exhibit more than one common oxidation state and therefore carry a
-# Stock oxidation-state numeral in their salt cation word (.4.2.2 /:
+# Stock oxidation-state numeral in their salt cation word (.4.2.2 /):
 # e.g. gold(I) chloride, iron(II/III). FIXED-valence metals (group 1/2, Al, Zn, Ag,
-# Sc, Ge,...) do NOT carry a Stock numeral (sodium chloride, calcium dichloride).
+# Sc, Ge, ...) do NOT carry a Stock numeral (sodium chloride, calcium dichloride).
 # This restores the 169.6-pre 'gold(I) chloride' that the salt path regressed to
 # 'gold chloride' (audit Dim-08 §B Cause 2, with the framing correction).
 _VARIABLE_VALENCE_METALS = frozenset({
@@ -84,7 +84,7 @@ def _with_stock_if_variable_valence(frag_mol, word: str) -> str:
 STOICHIOMETRIC_PREFIXES = multiplier_table(10)
 
 
-# (:41013) / (:41431): a COMPOSITE ion is multiplied
+# /: a COMPOSITE ion is multiplied
 # with the enclosing multipliers bis/tris/tetrakis (name wrapped in parens),
 # NOT the simple di/tri/tetra (which are glued directly onto the name).
 COMPLEX_STOICHIOMETRIC_PREFIXES: Dict[int, str] = multiplier_table(10, kind='complex')
@@ -120,25 +120,25 @@ _DI_COLLISION_ANIONS = frozenset({
 })
 
 
-# (1) (the Blue Book, under Cationic centers on
+# (the Blue Book, under Cationic centers on
 # characteristic groups): the cationic suffixes of Table 7.4 -- 'amidium',
 # 'carboxamidium', 'imidium', 'carboximidium', 'nitrilium', 'carbonitrilium',
 # 'aminium', 'iminium' -- are formed by adding 'ium' to the basic suffix, and
 # "These cationic suffixes are used with the multiplying prefixes 'bis', 'tris',
-# etc. to denote multiplicity"; (c) (:7110) 'bis', 'tris' are used
+# etc. to denote multiplicity"; 'bis', 'tris' are used
 # "before suffixes that are composed of two or more cumulative suffixes", with
 # 'bis(ylium)' and 'bis(nitrilium)'. A salt multiplies the whole cation, and the
 # Blue Book's one PIN of a multiplied organic cation keeps the derived multiplier:
-# (:43564) 'bis(methanaminium) sulfate (PIN)'. Endings of the cation
+# 'bis(methanaminium) sulfate (PIN)'. Endings of the cation
 # word as the organic cation namer derived it (each covers its 'carbo' form).
 _CUMULATIVE_CATION_SUFFIXES = ('aminium', 'iminium', 'amidium', 'imidium',
                                'nitrilium', 'ylium')
 
-# (:41366) parent cations of the mononuclear parent hydrides ('azanium
-# (preselected name)', 'sulfanium', 'chloranium',...) and 'hydrazinium'
-# ('pentamethylhydrazinium (PIN)',:41386). A cation word that ends in one of
+# parent cations of the mononuclear parent hydrides ('azanium
+# (preselected name)', 'sulfanium', 'chloranium', ...) and 'hydrazinium'
+# ('pentamethylhydrazinium (PIN)'). A cation word that ends in one of
 # them after some prefix text is a SUBSTITUTED parent cation ('trimethylsulfanium',
-# 'diphenyliodanium', 'methylsulfanium'), and (c) (:7035) "any component
+# 'diphenyliodanium', 'methylsulfanium'), and "any component
 # which is substituted automatically requires use of the multiplicative forms
 # 'bis', 'tris', etc.".
 _PARENT_CATION_WORDS = (
@@ -151,13 +151,13 @@ _PARENT_CATION_WORDS = (
 def _organic_cation_takes_derived_multiplier(name: str) -> bool:
     """True if an ORGANIC cation word (one the organic cation namer built) takes
     bis/tris/... when the salt multiplies it: a cation named with a cumulative
-    cationic suffix ('methanaminium' -> 'bis(methanaminium)', (1),
-     (c), or a substituted parent cation ('trimethylsulfanium'
-    -> 'bis(trimethylsulfanium)', (c)). A cation with a retained name
-    plus 'ium' ('anilinium', 'guanidinium'; (1) "Retained names... are
+    cationic suffix ('methanaminium' -> 'bis(methanaminium)',
+    ) or a substituted parent cation ('trimethylsulfanium'
+    -> 'bis(trimethylsulfanium)'). A cation with a retained name
+    plus 'ium' ('anilinium', 'guanidinium'; "Retained names ... are
     modified by adding the suffix 'ium' to the name of the neutral entity") keeps
-    'di' (d), retained names), as the monoatomic cations do ('disodium
-    carbonate (PIN)',:31579)."""
+    'di' (retained names), as the monoatomic cations do ('disodium
+    carbonate (PIN)')."""
     if name.endswith(_CUMULATIVE_CATION_SUFFIXES):
         return True
     return any(name.endswith(w) and len(name) > len(w)
@@ -183,7 +183,7 @@ def _ion_needs_enclosing_multiplier(name: str, *, organic_cation: bool = False) 
       - is a bare mononuclear-oxoanion word whose ``di<name>`` collides with a
         real condensed poly species (``_DI_COLLISION_ANIONS``, e.g. phosphate →
         diphosphate=P2O7), or
-      - contains '(', ')' or a space (already enclosed / multi-word), or
+      - contains '(' , ')' or a space (already enclosed / multi-word), or
       - contains any digit (a locant; `di<name>` fuses ambiguously), or
       - contains '-' (catches no-digit stereo prefixes: D-/L-), or
       - starts with a multiplier word, or ends with a stem-collision suffix
@@ -211,9 +211,9 @@ def _ion_needs_enclosing_multiplier(name: str, *, organic_cation: bool = False) 
     # BREADTH-UNVERIFIED (Milestone C3, salt breadth program): the endswith
     # stem-collision check below was not confirmed against an OPSIN round-trip
     # witness at A1 time -- revisit with an OPSIN-RT check when C3 reaches this area.
-    # A word that begins with a multiplying prefix is enclosed (c),
+    # A word that begins with a multiplying prefix is enclosed (
     # the Blue Book 'di(dodecyl)', 'di(tridecyl)'), and one that is substituted
-    # takes bis/tris (c),:7035): 'di' and 'tri' belong to the list as
+    # takes bis/tris: 'di' and 'tri' belong to the list as
     # much as 'tetra' does -- 'calcium ditrifluoroacetate', 'calcium
     # didichloroacetate' and 'ditrimethylsulfanium sulfate' shipped pin_verified;
     # 'calcium bis(trifluoroacetate)', 'calcium bis(dichloroacetate)',
@@ -224,11 +224,11 @@ def _ion_needs_enclosing_multiplier(name: str, *, organic_cation: bool = False) 
     if name.endswith(('azanide', 'phosphinate', 'phosphonate')):
         return True
     # The anion of a mononuclear parent hydride ('azanetriide', 'phosphanetriide',
-    # 'sulfanediide';, the Blue Book-40902): 'di' before it reads
+    # 'sulfanediide'; the Blue Book): 'di' before it reads
     # as the anion of the dinuclear hydride ('diphosphanetriide', of diphosphane),
-    # a component "ambiguous if multiplied by... 'di', 'tri'" (d),
-    #:7037), so it takes 'bis': 'trimagnesium bis(phosphanetriide)'. So does the 'uide' anion of
-    # such a hydride,:41093): 'diboranuide' reads as an anion of diborane,
+    # a component "ambiguous if multiplied by ... 'di', 'tri'" (
+    #), so it takes 'bis': 'trimagnesium bis(phosphanetriide)'. So does the 'uide' anion of
+    # such a hydride: 'diboranuide' reads as an anion of diborane,
     # 'magnesium bis(boranuide)'.
     from .ions import _MONONUCLEAR_ANION_PARENT, _UIDE_STEMS
     for parent, _bonding in _MONONUCLEAR_ANION_PARENT.values():
@@ -265,7 +265,7 @@ RETAINED_AMINO_ACID_ZWITTERIONS = {
     'C[C@@H]([NH3+])C(=O)[O-]': 'D-alanine',
     # NOTE (charged B1): the achiral (stereo-UNDEFINED) 'CC([NH3+])C(=O)[O-]'
     # entry mapping to bare 'alanine' was DELETED. Per the Blue Book
-    # "The stereodescriptors 'D' and 'L'"), a bare retained
+    # ("The stereodescriptors 'D' and 'L'"), a bare retained
     # amino-acid name denotes ONLY the defined (L) configuration -- OPSIN's
     # grammar always resolves 'alanine' to the L stereocentre (verified:
     # opsin_parse('alanine') -> an InChIKey), which
@@ -343,7 +343,7 @@ _HYDROGEN_PREFIXES = {
 def _count_protonated_acid_sites(frag_mol) -> int:
     """Count the number of still-protonated acid -OH sites in a partially
     deprotonated anion — used to insert the ``hydrogen`` / ``dihydrogen`` word in
-    an acid-salt name (IUPAC /.
+    an acid-salt name (IUPAC /).
 
     Counts protonated carboxylic acid groups (-COOH) PLUS residual oxoacid -OH on
     a P/S/Se acid centre (a P/S/Se bearing at least one ``=O``) — the latter for
@@ -367,7 +367,7 @@ def _count_protonated_acid_sites(frag_mol) -> int:
 
 def _acid_oxygen_sites(frag_mol):
     """The anionic atoms of ``frag_mol`` when every one is an acid oxygen (an [O-]
-    on an atom that also carries =O: carboxylate, sulfonate, phosphate...), as
+    on an atom that also carries =O: carboxylate, sulfonate, phosphate ...), as
     (O index, centre index) pairs; None otherwise or for a carbon-free anion."""
     if frag_mol is None or not any(a.GetAtomicNum() == 6 for a in frag_mol.GetAtoms()):
         return None
@@ -390,7 +390,7 @@ def _acid_oxygen_sites(frag_mol):
 def _is_polybasic_oxoacid_anion(frag_mol, n_hydrons: int) -> bool:
     """True iff ``frag_mol`` is an organic polycarboxylate: every anionic atom is
     a carboxylate oxygen, with more such sites than ``n_hydrons``, so that the
-    hydrons leave at least one site ionized method (2): "the
+    hydrons leave at least one site ionized (method (2): "the
     remaining acid hydrogen atom(s)"), and no ester group. An anion of a
     noncarbon oxoacid (a phosphate ester) is named by
     ``_bare_hydrons_on_one_oxoacid_centre``."""
@@ -400,7 +400,7 @@ def _is_polybasic_oxoacid_anion(frag_mol, n_hydrons: int) -> bool:
     if any(frag_mol.GetAtomWithIdx(c).GetAtomicNum() != 6 for _, c in sites):
         return False
     # A partial ESTER cites its hydrocarbyl groups before 'hydrogen'
-    #, the Blue Book); this branch cites none, so it declines.
+    # (the Blue Book); this branch cites none, so it declines.
     ester = Chem.MolFromSmarts('[CX3](=O)[OX2][#6]')
     if ester is not None and frag_mol.HasSubstructMatch(ester):
         return False
@@ -413,11 +413,11 @@ def _bare_hydrons_on_one_oxoacid_centre(mol, anion_frag_atoms, n_hydrons: int):
     (``[O-]P(=O)([O-])OC`` + H+ -> ``O=P(O)([O-])OC``), those oxygens being
     equivalent, so the placement is forced; None for any other anion. The salt is
     then named like any drawn acid salt: method (2) as it applies to
-    esters "Partial esters of polybasic acids and their salts",
-    the Blue Book;:31938 "the components present are cited in the order,
-    cation, hydrocarbyl group, hydrogen, anion";:35944 "sodium methyl hydrogen
-    phosphate (PIN)") and (:31619, "potassium hydrogen
-    methylphosphonate (PIN)", drawn with a bare H+:31625)."""
+    esters ("Partial esters of polybasic acids and their salts",
+    the Blue Book; "the components present are cited in the order,
+    cation, hydrocarbyl group, hydrogen, anion"; "sodium methyl hydrogen
+    phosphate (PIN)") and ("potassium hydrogen
+    methylphosphonate (PIN)", drawn with a bare H+)."""
     anionic = [i for i in anion_frag_atoms if mol.GetAtomWithIdx(i).GetFormalCharge() < 0]
     if not anionic:
         return None
@@ -509,8 +509,8 @@ def _method_2_anion_word_reads_back(frag_mol, word: str) -> bool:
     ``frag_mol``: it cites no acid hydrons itself, and ``'<n>hydrogen <word>'`` --
     what name_salt will write -- reads back to the fragment with its hydrons on the
     same atoms, or on other acid oxygens of equivalent noncarbon oxoacid centres
-    (the licence of validation/protonation_identity rule 2 (c);,
-    the Blue Book;,:36903)."""
+    (the licence of validation/protonation_identity rule 2 (c);
+    the Blue Book)."""
     n_h = _count_protonated_acid_sites(frag_mol) if frag_mol is not None else 0
     if not word or n_h == 0 or _anion_word_expresses_acid_hydrons(word):
         return False
@@ -677,7 +677,7 @@ def _reattach_protons_to_acids(mol):
 
 # -1b: alkali + alkaline-earth (Groups 1-2). A net-0 salt of one of these
 # with an organic ion is a binary salt (in scope, name_salt's domain). Any
-# OTHER true metal is out of scope by default coordination complex), and any
+# OTHER true metal is out of scope by default (coordination complex), and any
 # true metal co-present with a carbanion/hydride is organometallic. The
 # census OUT predicate (internal notes _review_census5.py) — the 1b
 # widening is scoped to exactly the in-scope set.
@@ -725,7 +725,7 @@ def _name_organic_ion_best_effort(ion_smiles: str, *,
         # compound, as the components of an adduct are (``adducts.name_adduct``): two
         # drug-size macrocyclic anions of one salt that share the budgets of one compound
         # run them out in the second, and the whole drawing abstains (a PubChem 1M salt of
-        # three zinc cations and three phthalocyanine anions)., "Neutral salts
+        # three zinc cations and three phthalocyanine anions). "Neutral salts
         # of acids are named by citing the name of the cation(s) followed by the name of
         # the anion", names each ion as a separate word.
         ion_namer = Orthonym(
@@ -815,11 +815,11 @@ def _labelled_or_table_anion_word(frag_mol, smiles: str, cation_list, systematic
     """The anion word of a labelled monoatomic anion or of the inorganic anion table, else ''.
 
     A labelled monoatomic anion ('[18F-]', '[2H-]', '[36Cl-]') takes the name of the lone ion ('(18F)fluoranide',
-    'deuteride', '(36Cl)chloranide': and Table 8.1 of, ``metal_atoms.lone_atom_name_and_basis``);
+    'deuteride', '(36Cl)chloranide': and Table 8.1 of ``metal_atoms.lone_atom_name_and_basis``);
     OPSIN reads no nuclide on the class word ('(18F)fluoride'), and the salt's read-back checks the whole name.
 
     The table word of a one-atom anion of a mononuclear parent hydride ('nitride', 'phosphide', 'carbide') has the
-    systematic '-ide' name as its alternative, the Blue Book-40902: 'azanetriide',
+    systematic '-ide' name as its alternative (the Blue Book: 'azanetriide',
     'phosphanetriide', ``ions._name_mononuclear_hydride_anion``), stored in ``systematic_anion_words`` and used by
     :func:`name_salt` when OPSIN reads the table-word salt name back as nothing."""
     if (labelled_word := _labelled_monoatomic_anion_word(frag_mol)):
@@ -884,7 +884,7 @@ def name_salt(mol, style: str = 'pin', *,
     # (e.g. ``CC(=O)[O-].[Pd+2]``, net +1: one acetate anion + a bare Pd2+
     # cation) is NOT a neutral salt -- it is an unbalanced ionic assembly / a
     # charged coordination complex (out of the contributor guide's declared scope,
-    # organometallics. Naming it with the ordinary "cation anion" salt
+    # organometallics). Naming it with the ordinary "cation anion" salt
     # grammar silently implies balanced stoichiometry the input does not have:
     # measured, this shipped ``palladium(II) acetate``, which OPSIN round-trips
     # to the BALANCED diacetate Pd(OAc)2, not the 1:1 input (a different
@@ -990,11 +990,11 @@ def name_salt(mol, style: str = 'pin', *,
     # method (2) (the Blue Book): an acid salt drawn with its
     # acid hydron(s) as bare [H+] beside the cation(s) of a polybasic oxoacid anion
     # leaves the hydron's site open -- "Method (1) generates preferred IUPAC
-    # names, except when the structure of the acid salt is unknown" (:31596) --
+    # names, except when the structure of the acid salt is unknown" --
     # and is named like the neutral salt with the word 'hydrogen' between the
     # cation(s) and the anion: 'sodium hydrogen 2-(carboxylatomethyl)benzoate
-    # (PIN)' (:31610), 'potassium sodium hydrogen propane-1,2,3-tricarboxylate
-    # (PIN)' (:31612). The hydrons are kept (``bare_acid_hydrons``) and cited below.
+    # (PIN)', 'potassium sodium hydrogen propane-1,2,3-tricarboxylate
+    # (PIN)'. The hydrons are kept (``bare_acid_hydrons``) and cited below.
     # The anion of a noncarbon oxoacid (a phosphate ester, a phosphonate) whose
     # anionic sites all sit on one centre takes the hydron(s) on that centre --
     # its oxygens are equivalent, so the site is forced -- and is named as the
@@ -1023,7 +1023,7 @@ def name_salt(mol, style: str = 'pin', *,
     organic_cation_names = set()
 
     # Process cations (excluding H+ fragments already handled above).
-    #: the cation word is the element name (metal) or 'ammonium'
+    # the cation word is the element name (metal) or 'ammonium'
     # (NH4+). The CATION_WORDS table (data/cation_words.py) is the single source
     # of truth, reusing namer._METAL_NAMES; fall back to the INORGANIC_CATIONS
     # retained-name table and then to organic cation naming for substituted
@@ -1082,7 +1082,7 @@ def name_salt(mol, style: str = 'pin', *,
 
     # fail-closed (0-wrong): every cation fragment IN SCOPE for this loop
     # must have produced a name. `cation_list` already excludes H+ fragments
-    # that were merged/attempted above (:287-330), so this cannot fire on the
+    # that were merged/attempted above, so this cannot fire on the
     # legitimate hydroacid-salt H+ merge -- only on a cation this loop itself
     # could not name (abort-whole:
     # name every fragment or emit nothing).
@@ -1090,7 +1090,7 @@ def name_salt(mol, style: str = 'pin', *,
         return ''
 
     systematic_anion_words = {}
-    # Process anions. /: name the ORGANIC anion via the
+    # Process anions. / name the ORGANIC anion via the
     # route_charged chokepoint (it owns the parent decision: -oate / -olate /
     # -sulfonate / -ide), falling back to name_anion and the INORGANIC_ANIONS
     # retained table (chloride / sulfate / phosphate — which route_charged does
@@ -1163,7 +1163,7 @@ def name_salt(mol, style: str = 'pin', *,
     # a phase Lever A2 (0-wrong preserved): a genuine NEUTRAL fragment
     # reaching this point is unaccounted for. The only two places a neutral
     # fragment is legitimately consumed are the H+-merge hydroacid-salt
-    # branch above (:294-318, which RETURNS directly on success) and -- not
+    # branch above (which RETURNS directly on success) and -- not
     # applicable here -- a zwitterion, which `parse_salt_fragments`
     # (ions.py:551) buckets by WHOLE-FRAGMENT net formal charge, so a
     # net-neutral zwitterion is a SINGLE fragment with no separate
@@ -1188,10 +1188,10 @@ def name_salt(mol, style: str = 'pin', *,
         if any(k != 'O' and k not in _HYDROHALIDE_WORDS for k in kinds):
             return ''  # unrecognized neutral co-former -> fail closed (0-wrong)
         if any(k != 'O' for k in kinds) and not _salt_of_an_organic_base_and_hydrohalogen_acid(frags):
-            return ''  # (3) names salts of organic bases with hydrohalogen acids only
-        # (3) (the Blue Book): "for salts of hydrohalogen acids only, the unaltered name of the base
+            return ''  # names salts of organic bases with hydrohalogen acids only
+        # (the Blue Book): "for salts of hydrohalogen acids only, the unaltered name of the base
         # is followed by hydrofluoride, hydrobromide, hydrochloride, or hydroiodide" ('lysine monohydrochloride',
-        #:54550): a traditional method, below the PIN (_with_solvate_suffix); the hydrohalide before the hydrate
+        #): a traditional method, below the PIN (_with_solvate_suffix); the hydrohalide before the hydrate
         for word in sorted({_HYDROHALIDE_WORDS[k] for k in kinds if k != 'O'}) + (['hydrate'] if 'O' in kinds else []):
             count = sum(1 for k in kinds if (k == 'O') == (word == 'hydrate') and (word == 'hydrate'
                                                                                  or _HYDROHALIDE_WORDS[k] == word))
@@ -1200,7 +1200,7 @@ def name_salt(mol, style: str = 'pin', *,
                 return ''  # a count outside the mono..deca table -> fail closed
             solvate_suffix += ' ' + prefix + word
 
-    # --- Hydrogen prefix for partial salts (IUPAC ---
+    # --- Hydrogen prefix for partial salts (IUPAC) ---
     # When an anion fragment still has protonated carboxylic acid groups
     # (-COOH), it is only partially deprotonated. Insert "hydrogen"
     # between cation and anion names.
@@ -1211,9 +1211,9 @@ def name_salt(mol, style: str = 'pin', *,
         protonated_acids = _count_protonated_acid_sites(anion_frag['mol'])
         # Do NOT insert the method-(2) 'hydrogen' word when the anion name already
         # expresses the acidic hydrogen(s): method (1) organic salts carry a
-        # 'carboxy' prefix ('potassium 6-carboxyhexanoate',, and the
+        # 'carboxy' prefix ('potassium 6-carboxyhexanoate'), and the
         # inorganic acid-anion words already embed 'hydrogen' ('hydrogen carbonate',
-        # 'dihydrogen phosphate',. Only a fully-systematic organic
+        # 'dihydrogen phosphate'). Only a fully-systematic organic
         # '-oate/-dioate' anion takes the separate 'hydrogen' (method 2 general
         # form, e.g. 'sodium hydrogen but-2-enedioate').
         acid_h_expressed = any(_anion_word_expresses_acid_hydrons(a) for a in anion_names)
@@ -1278,13 +1278,13 @@ _ORGANIC_ACID_ANION = Chem.MolFromSmarts('[#6][$([CX3](=O)[OX2H1]),$([SX4](=O)(=
 def _hydrogen_word_of_an_organic_acid(hydrogen_prefix: str, anions) -> bool:
     """True when the word 'hydrogen' (method (2)) stands in the name of the salt of a polybasic ORGANIC acid.
 
-     (the Blue Book): "Method (1) generates preferred IUPAC names, except when the structure of the
-    acid salt is unknown": the free acid is cited as a prefix of the anion, 'potassium 6-carboxyhexanoate (PIN)' (:31602),
+    (the Blue Book): "Method (1) generates preferred IUPAC names, except when the structure of the
+    acid salt is unknown": the free acid is cited as a prefix of the anion, 'potassium 6-carboxyhexanoate (PIN)',
     'sodium 3-carboxypropanoate'; the drawing of a salt gives the site of the hydron, so method (2), 'potassium hydrogen
     heptanedioate', is the name of general nomenclature; a hydron written as a fragment of its own, '[K+].[H+].
     [O-]C(=O)CCCCCC(=O)[O-]', has no site: the structure is unknown and method (2) is the PIN, 'sodium hydrogen
-    2-(carboxylatomethyl)benzoate (PIN)' (:31608). The acid salts of organic derivatives of polybasic INORGANIC
-    oxoacids (carbonic acid, methylphosphonic acid) are named by method (2) in a PIN,:31620), and their
+    2-(carboxylatomethyl)benzoate (PIN)'. The acid salts of organic derivatives of polybasic INORGANIC
+    oxoacids (carbonic acid, methylphosphonic acid) are named by method (2) in a PIN, and their
     acid group is not bonded to carbon: 'sodium hydrogen carbonate (PIN)'."""
     return bool(hydrogen_prefix) and any(
         a['mol'].HasSubstructMatch(_ORGANIC_ACID_ANION) for a in anions)
@@ -1300,20 +1300,20 @@ def _salt_of_an_organic_base_and_hydrohalogen_acid(frags) -> bool:
         f['mol'].GetNumAtoms() == 1 and f['mol'].GetAtomWithIdx(0).GetSymbol() in ('F', 'Cl', 'Br', 'I') for f in anions)
 
 
-#: the neutral hydrogen halide beside a salt (canonical SMILES) -> its word, (3)
+#: the neutral hydrogen halide beside a salt (canonical SMILES) -> its word
 _HYDROHALIDE_WORDS = {'F': 'hydrofluoride', 'Cl': 'hydrochloride', 'Br': 'hydrobromide', 'I': 'hydroiodide'}
 
 
 def _with_solvate_suffix(mol, result: str, solvate_suffix: str, hydrogen_prefix: str = '', anions=()) -> str:
     """``result`` with the water of crystallization cited as the word 'hydrate', labelled below the PIN.
 
-     Organic adducts (the Blue Book): "Solvates, including hydrates (see, are treated as
+    Organic adducts (the Blue Book): "Solvates, including hydrates, are treated as
     adducts and preferred IUPAC names must use the notation for denoting the proportion of components described
     above. In general nomenclature, hydrates may be named by adding the words 'hydrate' to the name preceded by an
-    appropriate numerical prefix". The word 'hydrate' is the general-nomenclature form, and (:4667) gives
+    appropriate numerical prefix". The word 'hydrate' is the general-nomenclature form, and gives
     a mixed organic - inorganic adduct no preferred name. A carbon-free hydrate is labelled the same way (user decision
-    2026-11-01; since 2026-11-02 every carbon-free name is below the PIN,, ``namer._is_carbon_free_compound``).
-    (:37563): "these 'adduct names' are not PINs". Label only: the name is unchanged."""
+    2026-11-01; since 2026-11-02 every carbon-free name is below the PIN``namer._is_carbon_free_compound``).
+    : "these 'adduct names' are not PINs". Label only: the name is unchanged."""
     name = result + solvate_suffix
     if solvate_suffix and result:
         from ..metrics.provenance import record_non_pin_label
@@ -1334,8 +1334,8 @@ _STATED_CHARGE_RE = re.compile(r'\((?:[IVX]+|\d+\+)\)$')
 
 def _anions_of_organic_acids(frags) -> bool:
     """True when every anion of the salt holds carbon and none carries its charge on a carbon: the
-    anions of acids, alcohols, thiols and their analogues,, not a carbanion
-    (an organometallic assembly, and not cyanide."""
+    anions of acids, alcohols, thiols and their analogues, not a carbanion
+    (an organometallic assembly) and not cyanide."""
     anions = (frags or {}).get('anions') or []
     carbon = False
     for frag in anions:
@@ -1377,7 +1377,7 @@ def _charge_fixed_ratio_name(mol, result: str, cation_counts, anion_counts, hydr
 
     A salt of an acid, an alcohol or a thiol cites the cation by its element name and multiplies the
     anion: Salts, 'germanium tetraacetate (PIN)' (the Blue Book); Neutral salts of
-    hydroxy compounds..., 'lead tetraphenoxide (PIN)' (:28196). The book writes no oxidation number or
+    hydroxy compounds ..., 'lead tetraphenoxide (PIN)'. The book writes no oxidation number or
     charge number in the name of such a salt, so a name that states one ('cobalt(II) octadecanoate') is
     not the PIN: the name without it is shipped when OPSIN 2.9.0 reads it back to the input's full
     InChIKey, and the name with it is recorded as not the PIN when it does not. The salts of an anion
@@ -1406,7 +1406,7 @@ def _fixed_ratio_name(mol, result: str, cation_counts, anion_counts) -> str:
     the prefixes add nothing: 'iron(III) oxide', not 'bis[iron(III)] trioxide',
     whose enclosing marks the stoichiometric prefix needed only because the charge
     number is itself in parentheses. Binary names cite "the name of the cation
-    followed by that of the anion", the Blue Book). A name OPSIN
+    followed by that of the anion" (the Blue Book). A name OPSIN
     2.9.0 reads as another ratio or another species ('copper(I) oxide' reads as
     [Cu-]=O) is not read back and keeps ``result``."""
     if len(cation_counts) != 1 or len(anion_counts) != 1:
@@ -1432,14 +1432,14 @@ def _binary_salt_name_read_back(mol, result: str, formatted_cations, anion_count
     """``result`` when OPSIN reads it back to the input's full InChIKey; else the
     same binary name with each one-atom anion cited by its systematic '-ide' name.
 
-     (the Blue Book): salts take "binary names formed by citing the
+    (the Blue Book): salts take "binary names formed by citing the
     name of the cation followed by that of the anion"; the anion of a mononuclear
-    parent hydride is named with the suffix '-ide',:40900-40902).
+    parent hydride is named with the suffix '-ide'.
     OPSIN 2.9.0 reads no structure from 'aluminium nitride', 'trimagnesium
     diphosphide' or 'gallium arsenide', and does read 'aluminium azanetriide',
     'trimagnesium bis(phosphanetriide)'. A multiplied hydride anion takes 'bis' and
-    parentheses: 'diphosphanetriide' reads as an anion of diphosphane (d),
-    :7037, a component "ambiguous if multiplied by... 'di', 'tri'"). Tried with the
+    parentheses: 'diphosphanetriide' reads as an anion of diphosphane (
+    , a component "ambiguous if multiplied by ... 'di', 'tri'"). Tried with the
     stoichiometric prefixes first, then without them (the charges fix the ratio):
     'magnesium phosphanetriide'. The first form OPSIN reads back exactly is used;
     when none is, ``result`` is returned unchanged."""
@@ -1512,13 +1512,13 @@ def _apply_stoichiometric_prefix(name: str, count: int, *,
         return name
 
     if _ion_needs_enclosing_multiplier(name, organic_cation=organic_cation):
-        if not organic_cation and is_unsubstituted_locanted_word(name):      # (:7029), (e) (:7104)
+        if not organic_cation and is_unsubstituted_locanted_word(name):      #
             word = multiplying_prefix(count, table=STOICHIOMETRIC_PREFIXES)
         else:
             word = multiplying_prefix(count, "complex", table=COMPLEX_STOICHIOMETRIC_PREFIXES)
-        # (the Blue Book) nesting order {[({})]}: the mark
+        # (the Blue Book) nesting order {[({[( )]})]}: the mark
         # around the multiplied ion is the next one after the marks the ion name
-        # already carries -.5: indicated hydrogen and fusion / ring
+        # already carries (-.5: indicated hydrogen and fusion / ring
         # assembly brackets ignored, stereodescriptor parentheses counted) --
         # 'calcium bis{2-[4-(2-methylpropyl)phenyl]propanoate}', not
         # 'bis(2-[4-(2-methylpropyl)phenyl]propanoate)'; the shared primitive.
@@ -1536,7 +1536,7 @@ def _apply_stoichiometric_prefix(name: str, count: int, *,
 
 def _breaks_a_pin_spelling_rule_with_a_retained_name_at_hand(mol, name: str, style: str) -> bool:
     """True when the ``name`` of ``mol`` breaks a rule of the PIN spelling (the composed betaine
-    '4-(N,N-dimethylmethanaminiumyl)(3S)-3-hydroxybutanoate' puts its prefix before the locant of the next, and
+    '4-(N,N-dimethylmethanaminiumyl)(3S)-3-hydroxybutanoate' puts its prefix before the locant of the next) and
     the retained table has a name for the molecule: the wider tiers keep the retained name rather than the misspelt one."""
     if style == 'systematic' or Chem.MolToSmiles(mol, canonical=True) not in RETAINED_AMINO_ACID_ZWITTERIONS:
         return False
@@ -1545,9 +1545,9 @@ def _breaks_a_pin_spelling_rule_with_a_retained_name_at_hand(mol, name: str, sty
 
 
 #: True while a part of an ionic mixture is named as drawn (``rules.adducts._zwitterion_drawn_name``): the
-#: best-effort neutral-form fallback of:func:`name_zwitterion` is skipped, so the producers that keep the drawn charges
+#: best-effort neutral-form fallback of :func:`name_zwitterion` is skipped, so the producers that keep the drawn charges
 #: name the part. "Ionic centers in the same parent structure" (the Blue Book): zwitterionic compounds
-#: "are not considered as neutral compounds"; a mixture name cites the names of its components,:4667).
+#: "are not considered as neutral compounds"; a mixture name cites the names of its components.
 NO_NEUTRAL_ZWITTERION_FALLBACK = contextvars.ContextVar("orthonym_no_neutral_zwitterion_fallback", default=False)
 
 
@@ -1580,8 +1580,8 @@ def name_zwitterion(mol, style: str = 'pin') -> str:
 
     # first, at every tier (the maintainers' ruling of 2026-11-01): the anion is the parent and each ammonium group
     # a prefix ('azaniumylacetate', '(2S)-2-azaniumylpropanoate', '(2-azaniumylacetamido)acetate'): (the Blue Book)
-    # names a zwitterion on its anion, "Ionization of characteristic groups" (:54556) gives 'azaniumylacetate glycine
-    # zwitterion' (:54561), and the retained names of Chapter have no PIN,:50943). GUARD 4: the
+    # names a zwitterion on its anion, "Ionization of characteristic groups" gives 'azaniumylacetate glycine
+    # zwitterion', and the retained names of Chapter have no PIN. GUARD 4: the
     # route_charged chokepoint owns the anion-is-parent override + the structured (...azaniumyl) cation prefix. This
     # REPLACES the deleted hardcoded "2-azaniumyl{base}" / "betaine" / "ammonio{base}" f-string band-aids
     # (fix-methodology.md: structured, not literal).
@@ -1590,7 +1590,7 @@ def name_zwitterion(mol, style: str = 'pin') -> str:
     if routed and not _breaks_a_pin_spelling_rule_with_a_retained_name_at_hand(mol, routed, style):
         return routed
 
-    # The retained zwitterion table ('glycine', 'L-alanine',...) is the fallback when no name is built: a name of
+    # The retained zwitterion table ('glycine', 'L-alanine', ...) is the fallback when no name is built: a name of
     # the neutral drawing, no PIN, shipped at the wider tiers (: amino-acid zwitterions + betaines sequenced
     # first). Checked after the route, no longer before it.
     if style != 'systematic':
@@ -1604,9 +1604,9 @@ def name_zwitterion(mol, style: str = 'pin') -> str:
             record_if_non_pin_amino_acid_name(_retained)
             return _retained
 
-    # charged Slice B, correcting the 4782742f over-reach): the
+    # charged Slice B (correcting the 4782742f over-reach): the
     # NEUTRAL-form name of a zwitterion is NOT its PIN. (the Blue Book
-    #:1779 item (e)) makes the IONIC form the PIN — the anion is the parent and
+    # item (e)) makes the IONIC form the PIN — the anion is the parent and
     # each protonated-amine cation is an ``azaniumyl`` prefix — and that form is
     # built by ``route_charged`` GUARD 4 (called just above:
     # ``_name_primary_amine_azaniumyl_zwitterion``). The neutral-form namers below
@@ -1883,7 +1883,7 @@ def _infer_zwitterion_name(
 
     169.6-04: the hardcoded ``betaine`` SMARTS literal and the carbon-counting
     ``ammonium {base}`` f-string band-aids were DELETED. The structured
-     form is produced UPSTREAM by route_charged GUARD 4 (called first in
+    form is produced UPSTREAM by route_charged GUARD 4 (called first in
     name_zwitterion); this function is only reached when the chokepoint declined,
     so it returns the neutral-form name or '' (honest-fail, fix-methodology.md).
     """

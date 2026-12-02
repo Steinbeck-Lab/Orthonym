@@ -4,7 +4,7 @@ The runtime cache stores (canonical SMILES -> name) pairs during a single
 naming session, avoiding redundant re-computation of the same fragment.
 
 Session nesting is an explicit counter (``session_depth``, cdb8db132), not the visited
-set's emptiness, and the fragment cache is owned by the name scope (``name_call_depth``,
+set's emptiness, and the fragment cache is owned by the name() scope (``name_call_depth``,
 60cb5f8f6 / be5449980); the tests that need a nested or open session set those counters.
 """
 
@@ -22,7 +22,7 @@ from orthonym.assembly.fragment_naming import (
 )
 
 
-#: these tests drive the fragment recursion outside a ``name`` scope (tests/conftest.py)
+#: these tests drive the fragment recursion outside a ``name()`` scope (tests/conftest.py)
 pytestmark = pytest.mark.usefixtures("reset_naming_state_after")
 
 
@@ -105,10 +105,10 @@ def test_end_noop_when_nested():
 def test_cache_populates_on_success():
     """Successful naming stores result in runtime cache.
 
-    The cache is owned by the name scope (60cb5f8f6, be5449980) and the session is an explicit
+    The cache is owned by the name() scope (60cb5f8f6, be5449980) and the session is an explicit
     counter; the autouse fixture resets both counters to 0, so the test
     opens the scope itself instead of relying on a depth leaked by an earlier test."""
-    _fragment_guard.name_call_depth = 1   # inside a name scope
+    _fragment_guard.name_call_depth = 1   # inside a name() scope
     _fragment_guard.session_depth = 1     # inside its naming session
     _fragment_guard.cache = {}
 

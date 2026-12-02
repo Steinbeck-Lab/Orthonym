@@ -1,6 +1,6 @@
 """``chains.find_longest_skeletal_chain`` keeps its answer per (elements, neighbour lists, excluded atoms).
 
- /: the longest chain of skeletal atoms (C, N, O, S) is a candidate parent for the pool.
+/ the longest chain of skeletal atoms (C, N, O, S) is a candidate parent for the pool.
 The depth-first search is a function of the elements of the atoms, their neighbour lists and the excluded atoms
 only, and every pass that names a structure asks for it again, so the answer is kept for the life of the
 process. The tests compare it with the search written out as it was, over the atoms and the exclusions the pool

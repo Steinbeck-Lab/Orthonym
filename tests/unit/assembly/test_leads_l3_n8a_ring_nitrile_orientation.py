@@ -1,11 +1,11 @@
 """Leads program L3, item N8a (part 1): a saturated ring with a carbonitrile suffix is numbered from
 the suffix.
 
- 'NUMBERING' (the Blue Book) gives low locants, in order, to "(c) principal
-characteristic groups and free valences (suffixes)" (:3256), so the ring atom that carries the
+'NUMBERING' (the Blue Book) gives low locants, in order, to "(c) principal
+characteristic groups and free valences (suffixes)", so the ring atom that carries the
 carbonitrile carbon is 1, and then to "(f) detachable alphabetized prefixes, all considered together
-in a series of increasing numerical order" (:3301); the Blue Book's own row is
-'4-(disilylamino)cyclohexane-1-carbonitrile (PIN)' (:38198). ``_assemble_ring_nitrile_name`` numbered
+in a series of increasing numerical order"; the Blue Book's own row is
+'4-(disilylamino)cyclohexane-1-carbonitrile (PIN)'. ``_assemble_ring_nitrile_name`` numbered
 the ring in perception order (the atom order of the input), so the prefixes were cited from
 wherever the input listed the ring: '6-(4-ethylphenoxy)cyclohexane-1-carbonitrile' for the PIN
 '2-(4-ethylphenoxy)cyclohexane-1-carbonitrile' and, from one order of the atoms, the wrong-molecule
@@ -67,10 +67,10 @@ def test_every_atom_order_gives_the_one_pin(smiles, pin):
 # The order that gave a wrong molecule: the substituent is on the carbon that carries the nitrile.
 # The numbering is the point of this row. The hydrazine unit is cited with its locants and the free
 # valence's: "Citation of locants" (the Blue Book), '4-(1-acetyl-2-ethylhydrazin-1-yl)
-# benzoic acid (PIN)' (:34042); the nitrile is senior to a hydrazine,:18197), so the
+# benzoic acid (PIN)'; the nitrile is senior to a hydrazine, so the
 # ring carries the suffix. This row used to assert '1-[(tert-butylamino)amino]cyclooctane-1-carbonitrile'
 # below the PIN, because no producer built the unit ('which no producer builds', as this comment said);
-# the PIN is now built. UNVERIFIED (recorded, not machine-confirmed): the spelling is derived from:34042
+# the PIN is now built. UNVERIFIED (recorded, not machine-confirmed): the spelling is derived from
 # and the rule, no worked example has a nitrile parent; OPSIN 2.9.0 reads it back to the full key.
 HYDRAZINE_ROW = ("CC(C)(C)NNC1(CCCCCCC1)C#N", "1-(2-tert-butylhydrazin-1-yl)cyclooctane-1-carbonitrile")
 

@@ -1,11 +1,11 @@
 """A chalcogen onium cation with a branched, unsaturated or substituted carbon group.
 
- "Cationic centers on characteristic groups" (the Blue Book), (:41429) method (2):
+"Cationic centers on characteristic groups" (the Blue Book), method (2):
 a mononuclear chalcogen cation is named on the cationic parent hydride, the groups on the centre being prefixes:
-'ethylideneoxidanium (PIN)' (:41463), 'ethyl(propan-2-ylidene)oxidanium (PIN)' (:41465), 'acetyloxidanium (PIN)'
-(:41474), '(cyclohexanecarbonyl)di(methyl)oxidanium (PIN)' (:41480). The prefix of a carbon group is its
+'ethylideneoxidanium (PIN)', 'ethyl(propan-2-ylidene)oxidanium (PIN)', 'acetyloxidanium (PIN)'
+, '(cyclohexanecarbonyl)di(methyl)oxidanium (PIN)'. The prefix of a carbon group is its
 substituent name, as 'propan-2-yl', '2-methylpropyl', 'tert-butyl', 'prop-2-en-1-yl'; the prefixes are in
-the order and with the marks of 'tert-butyldi(methyl)phosphane (PIN)' (:18929).
+the order and with the marks of 'tert-butyldi(methyl)phosphane (PIN)'.
 
 The producer (``ions.emit_onium_hydride_parent``) named a carbon group by its carbon count ('propyl' for
 propan-2-yl, another constitution: the read-back refused the name and the cation had none) and declined a
@@ -51,8 +51,8 @@ def test_a_branched_or_substituted_carbon_group_on_the_chalcogen_cation(smiles, 
     ("C[OH+]C1CCCCC1", "cyclohexyl(methyl)oxidanium"),
     ("c1ccccc1[OH+]C", "methyl(phenyl)oxidanium"),
     ("C[OH+]Cc1ccccc1", "benzyl(methyl)oxidanium"),
-    ("CC[O+]=C(C)C", "ethyl(propan-2-ylidene)oxidanium"),         #:41465
-    ("C[O+](C)C(=O)C1CCCCC1", "(cyclohexanecarbonyl)di(methyl)oxidanium"),   #:41480
+    ("CC[O+]=C(C)C", "ethyl(propan-2-ylidene)oxidanium"),         #
+    ("C[O+](C)C(=O)C1CCCCC1", "(cyclohexanecarbonyl)di(methyl)oxidanium"),   #
 ])
 def test_the_controls_keep_their_names(smiles, expected):
     assert name_and_tier(smiles) == (expected, "pin_verified")

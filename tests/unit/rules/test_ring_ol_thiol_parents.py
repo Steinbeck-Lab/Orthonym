@@ -1,8 +1,8 @@
 """Ring -OH and -SH suffixes on arene parents and ring assemblies (``rules.polycyclics``, ``rules.ring_assemblies``).
 
- class 17 (the Blue Book): hydroxy compounds and their chalcogen analogues; the most principal groups,
+class 17 (the Blue Book): hydroxy compounds and their chalcogen analogues; the most principal groups,
 then a ring before a chain ('4-(hydroxymethyl)phenol'). Ring assemblies take the suffix on the enclosed parent
-('[1,1'-binaphthalene]-2,2'-diol (PIN)', '[1,1'-biphenyl]-2,4,4',6-tetrol (PIN)':26892). These rows had no PIN.
+('[1,1'-binaphthalene]-2,2'-diol (PIN)', '[1,1'-biphenyl]-2,4,4',6-tetrol (PIN)'). These rows had no PIN.
 """
 import pytest
 
@@ -27,12 +27,12 @@ def test_pin(smiles, expected):
 
 
 def test_a_branch_with_more_hydroxy_groups_is_the_parent():
-    #: the ethane-1,2-diol chain holds two -OH against the ring's one
+    # the ethane-1,2-diol chain holds two -OH against the ring's one
     assert tier_row("OCC(O)c1ccc2cc(O)ccc2c1", "pin")["name"] == "1-(6-hydroxynaphthalen-2-yl)ethane-1,2-diol"
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # the ring -OH suffix takes the lowest locants first (c), the Blue Book)
+    # the ring -OH suffix takes the lowest locants first (the Blue Book)
     ("OCc1cccc2c1ccc1cc(O)ccc12", "8-(hydroxymethyl)phenanthren-2-ol"),
     ("OCc1ccc2ccc3cccc(O)c3c2c1", "6-(hydroxymethyl)phenanthren-4-ol"),
     ("OCc1cc(O)cc2ccccc12", "4-(hydroxymethyl)naphthalen-2-ol"),

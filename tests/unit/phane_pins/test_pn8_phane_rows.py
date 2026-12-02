@@ -6,7 +6,7 @@ pytestmark = [pytest.mark.opsin_gate, needs_phane_opsin]
 
 #: structures whose tests describe OPSIN 2.9.0 (a decline, or a substitutive or von Baeyer name below the PIN) and are
 #: marked release_opsin_only: with an OPSIN that reads phane names the structure gets its phane PIN, read back to the
-#: full InChIKey (1) for the cyclic rows, for the linear ones)
+#: full InChIKey (for the cyclic rows, for the linear ones)
 ROWS = [
     ("C1=CC=C2C(=C1)OC3=CC=C(C=C3)OOS2", "a ten-atom macrocycle with an ortho and a para benzene ring"),
     ("Oc1c2cccc1Cc1cccc(c1O)Cc1cccc(c1O)Cc1cccc(c1O)Cc1cccc(c1O)Cc1cccc(c1O)C2", "calix[6]arene, six meta benzene rings"),

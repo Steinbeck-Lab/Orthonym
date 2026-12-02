@@ -1,7 +1,7 @@
 """The offer of an acyclic ester over a lactone (``rules.seniority._acyclic_ester_offered``) is not made again for a copy
 of the molecule whose offer is being built.
 
- class 9 "Esters" (the Blue Book): "functional class names are given to noncyclic esters; lactones and
+class 9 "Esters" (the Blue Book): "functional class names are given to noncyclic esters; lactones and
 other cyclic esters are named as heterocycles". The offer builds the functional-class name of the ester
 (``rules.esters.name_ester``) to learn that it can be built. Naming the alcohol component asks for the principal group of
 the same molecule again, and answers it as if the offer were not made. The guard that says "being offered" held the ``id``

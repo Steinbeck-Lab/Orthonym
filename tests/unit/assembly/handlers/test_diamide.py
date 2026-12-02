@@ -4,7 +4,7 @@ Mixed primary + N-substituted acyclic diamides (and symmetric variants)
 that previously returned 'unknown organic compound' because the
 primary_amide + secondary_amide combination was mis-counted as
 polyfunctional (double-counting the terminal secondary amide) or the
-N-alkyl carbons were swept into pg_atom_set  and dropped.
+N-alkyl carbons were swept into pg_atom_set and dropped.
 
 Fix: dedicated ``name_chain_diamide`` handler dispatched at inner_dispatch
 priority 1490 (just before ester_family), naming both amide ends with

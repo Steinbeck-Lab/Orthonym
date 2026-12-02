@@ -8,7 +8,7 @@ A. **Order-dependent parent selection.** ``get_principal_group`` normalises an
    tie-broken by ATOM INDEX. For an amine N that BRIDGES two rings the two
    candidate carbons tie, so ``is_principal_group_on_ring`` reported the group on
    whichever ring happened to be spelled first. When the survivor sat in the
-   JUNIOR ring, ``pg_on_senior`` went False at ``namer.py:4337`` and the
+   JUNIOR ring``pg_on_senior`` went False at ``namer.py:4337`` and the
    senior ring (pyridine) was discarded for ``atom_rings[0]`` (benzene). Measured
    at ``: 8 of 12 randomised orderings named the molecule, 4 abstained
    after the OPSIN validity gate suppressed the malformed
@@ -16,26 +16,26 @@ A. **Order-dependent parent selection.** ``get_principal_group`` normalises an
 
 B. **Missing enclosing marks.** Even on the orderings that named it, the italic-N
    compound prefix was cited naked: ``N-2-bromophenylpyridin-2-amine``.
-    requires parentheses around a compound prefix.
+   requires parentheses around a compound prefix.
 
 Governing rules, quoted with their section headings:
 
-* ** ENCLOSING MARKS** -> ** Parentheses (also called curves or
-  round brackets)** -> ****: "Parentheses are used around compound (see
-   and complex (see prefixes; after the multiplicative
-  prefixes 'bis', 'tris', etc.;..." Its first example is exactly this shape --
+* ENCLOSING MARKS** -> Parentheses (also called curves or
+  round brackets)** -> "Parentheses are used around compound (see
+  ) and complex prefixes; after the multiplicative
+  prefixes 'bis', 'tris', etc.; ..." Its first example is exactly this shape --
   a SINGLE, unmultiplied compound prefix: ``Cl-CH2-SiH3`` ->
   ``(chloromethyl)silane`` (PIN).
-* ** "A compound substituent group"**: "A compound substituent group
+* "A compound substituent group"**: "A compound substituent group
   consists of a simple substituent group (the parent substituent group) to which
   is attached one or more simple substituent groups." ``2-bromophenyl`` is
   ``phenyl`` bearing ``bromo``, so it is a compound prefix.
 
 NOTE: is *not* the governing rule here despite its title
 ("Parentheses (round brackets)"). Its own opening sentence limits it to
-MULTIPLIED components -- "Parentheses (round brackets) (see are used to
+MULTIPLIED components -- "Parentheses (round brackets) are used to
 enclose *multiplied* components that are: (a) simple substituent prefixes having
-locants" -- and it sits under the heading " Multiplicative prefixes 'di',
+locants" -- and it sits under the heading "Multiplicative prefixes 'di',
 'tri', etc. vs. 'bis', 'tris', etc." There is a single 2-bromophenyl here.
 """
 
@@ -66,7 +66,7 @@ def _randomised_smiles(base: str, n: int, seed: int):
 
 
 def test_bridging_aryl_heteroaryl_amine_name_is_the_pin():
-    """ picks the pyridine parent; encloses the compound prefix."""
+    """picks the pyridine parent; encloses the compound prefix."""
     assert name_compound(BRIDGING_SMILES) == EXPECTED
 
 
@@ -119,14 +119,14 @@ def test_no_malformed_anamine_fallback_is_emitted():
     ],
 )
 def test_compound_italic_n_prefix_is_enclosed(smiles, expected):
-    """ on a second, independent molecule from the corpus."""
+    """on a second, independent molecule from the corpus."""
     assert name_compound(smiles) == expected
 
 
 def test_simple_italic_n_prefix_stays_bare():
     """Guard the other side: a SIMPLE prefix must NOT gain parentheses.
 
-     encloses compound and complex prefixes only; ``methyl`` and
+    encloses compound and complex prefixes only``methyl`` and
     ``phenyl`` are simple, so ``N-methyl...`` / ``N-phenyl...`` are
     correct as they stand. Without this, a too-broad enclosure fix would read as
     a pass.

@@ -31,7 +31,7 @@ def _names(smiles):
 
 @pytest.mark.parametrize("smiles", TIED_LOCANTS)
 def test_the_name_does_not_depend_on_the_order_of_the_atoms(smiles):
-    # (g) (:3307): of equal locant sets, the prefix cited first takes the lower locant
+    #: of equal locant sets, the prefix cited first takes the lower locant
     names = _names(smiles)
     assert len(names) == 1 and None not in names, names
 
@@ -58,7 +58,7 @@ def test_a_linear_book_name_is_the_same_for_every_order_of_the_atoms(line, name,
 
 
 def test_two_chains_that_tie_give_one_name_for_every_order_of_the_atoms():
-    #:21631: two naphthalene rings could end the chain; (:21604) takes the one that leaves two simple
+    #: two naphthalene rings could end the chain; takes the one that leaves two simple
     # prefixes (the chloro group and the naphthalenyl group) on the parent
     from orthonym.rules.phane_pin import linear_phane_name
     (_, name, smiles), = [r for r in substituted("compound_prefix") if r[0] == "21631"]

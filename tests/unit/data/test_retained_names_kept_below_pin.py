@@ -7,20 +7,20 @@ steroids, N-acetylneuraminic acid) is not part of the decision. The relabel of 2
 (internal notes) extends it to the to names (sugars, all amino
 acids, cyclitols, nucleosides); the list names (steroids) keep their labels.
 
-Blue Book basis, each anchor opened (the Blue Book Blue Book):
+Blue Book basis, each anchor opened (the Blue Book):
 
-* section "PREFERRED IUPAC NAMES" (:1978),:2052: "Preferred IUPAC names (PINs) for the
-  natural products in Chapter are not identified."; section " INTRODUCTION" (:50939),
-  :50943: "Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter."
-* glycine: Table 10.4 "Retained names of 'common' alpha-amino acids" (section,
-  :54182) prints 'glycine / aminoacetic acid' at:54202, no (PIN) tag.
-* nucleosides: section "RETAINED NAMES OF NUCLEOSIDES" (:54943), "The following names are
-  retained." (adenosine... uridine,:54947-:54959), no (PIN) tag; (:54963) for the
-  2'-deoxy names; nucleotides: section "RETAINED NAMES" (:55003), "The following are
+* section "PREFERRED IUPAC NAMES",: "Preferred IUPAC names (PINs) for the
+  natural products in Chapter are not identified."; section "INTRODUCTION",
+  : "Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter."
+* glycine: Table 10.4 "Retained names of 'common' alpha-amino acids" (section
+  ) prints 'glycine / aminoacetic acid' at, no (PIN) tag.
+* nucleosides: section "RETAINED NAMES OF NUCLEOSIDES", "The following names are
+  retained." (adenosine ... uridine), no (PIN) tag; for the
+  2'-deoxy names; nucleotides: section "RETAINED NAMES", "The following are
   traditional names for esters of nucleosides with phosphoric acid."
-* pentazolidine: ':16964 pentazolidine (preselected name; see;...)' (section,
-  :16926), GLOSSARY:1870 "Preselected name. A name chosen for a noncarbon (inorganic) structure to be
-  used as the basis for derivation of a preferred IUPAC name", PREFACE:1639 "the decision to accept
+* pentazolidine: ':16964 pentazolidine (preselected name; see ...)' (section
+  ), GLOSSARY "Preselected name. A name chosen for a noncarbon (inorganic) structure to be
+  used as the basis for derivation of a preferred IUPAC name", PREFACE "the decision to accept
   them as 'preferred IUPAC names' will be made later".
 
 Mechanism (the one the three adenylic acids have had since): a ``pin: false`` row with
@@ -32,7 +32,7 @@ declines it. The glycine ZWITTERION is named from its own lookup (``rules.salts.
 through ``data.amino_acids.record_if_non_pin_amino_acid_name``, which reads the same deny set, so
 the name 'glycine' carries one label whichever drawing is named (the zwitterion drawing is named by its azaniumyl name
 since ruling R6, see ``test_an_amino_acid_zwitterion_is_the_azaniumyl_pin_at_every_tier``). Only 'glycine' is a denied name
-of the amino-acid tables (alanine, serine, beta-alanine... keep pin_verified). A deny WITHOUT hc_override would have withdrawn the name: measured, glycine then ships
+of the amino-acid tables (alanine, serine, beta-alanine ... keep pin_verified). A deny WITHOUT hc_override would have withdrawn the name: measured, glycine then ships
 '2-aminoethanoic acid' and the nucleosides ship long substitutive names labelled pin_verified.
 
 Changed asserted values: none in this file (new rows). Independent check: every best-effort name
@@ -112,9 +112,9 @@ def test_other_table_names_keep_their_pin_label(smiles, name):
 
 
 # the other drawing of glycine, and of the other amino acids: the zwitterions. A zwitterion is named by method (1) of
-# "Zwitterionic amino acids are named in two ways" (the Blue Book, example:54561 'azaniumylacetate
-# glycine zwitterion'): the cationic prefix on the anionic parent,:42473). The retained names glycine,
-# L-alanine, L-serine, beta-alanine name the neutral acid and carry no PIN:50943), so they no longer name
+# "Zwitterionic amino acids are named in two ways" (the Blue Book, example 'azaniumylacetate
+# glycine zwitterion'): the cationic prefix on the anionic parent. The retained names glycine,
+# L-alanine, L-serine, beta-alanine name the neutral acid and carry no PIN, so they no longer name
 # the zwitterion at any tier (ruling R6, RULINGS-ANION.md). Changed asserted values: 'abstain' at the default tier and
 # the retained name at best-effort -> the azaniumyl name, pin_verified at both tiers; independent check:
 # name_is_rt_exact (OPSIN reads the name back to the input); mutation: with the zwitterion producer first removed
@@ -132,9 +132,9 @@ def test_an_amino_acid_zwitterion_is_the_azaniumyl_pin_at_every_tier(smiles, nam
 
 
 @pytest.mark.parametrize("smiles, name", [
-    # E-AA (2026-10-31): the retained names are no PINs INTRODUCTION, the Blue Book); the engine names
+    # E-AA (2026-10-31): the retained names are no PINs (INTRODUCTION, the Blue Book); the engine names
     # the neutral drawing by the systematic substitutive name first, "Systematic substitutive names"
-    # (:54247), Table 10.4 (:54186, glycine 'aminoacetic acid':54202). Independent check: OPSIN reads it back.
+    #, Table 10.4 (glycine 'aminoacetic acid'). Independent check: OPSIN reads it back.
     ("NCC(=O)O", "aminoacetic acid"),
     ("C[C@H](N)C(=O)O", "(2S)-2-aminopropanoic acid"),
     ("N[C@@H](CO)C(=O)O", "(2S)-2-amino-3-hydroxypropanoic acid"),

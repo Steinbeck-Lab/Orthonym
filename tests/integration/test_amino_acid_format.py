@@ -38,7 +38,7 @@ class TestMultiAmineFormat:
         """NC(N)C(=O)O: geminal diamine -> 'diaminoacetic acid' (NO locant).
 
         Both NH2 sit on acetic acid's sole substitutable carbon (C2), so all
-        locants are omitted -- ("All locants are omitted... when all
+        locants are omitted -- ("All locants are omitted ... when all
         substitutable hydrogen atoms have the same locant"), exactly the shape
         the Blue Book itself locks with `difluoroacetic acid (PIN) (not
         2,2-difluoroacetic acid)` (the Blue Book). Contrast the diacid
@@ -51,7 +51,7 @@ class TestMultiAmineFormat:
     def test_geminal_diamine_diacid(self):
         """NC(CC(=O)O)(C(=O)O)N: geminal diamine diacid -> 2,2-diaminobutanedioic
         acid. Butanedioic acid has a second substitutable carbon (C3), so
-         does NOT apply and the '2,2' locants are required."""
+        does NOT apply and the '2,2' locants are required."""
         result = name_compound("NC(CC(=O)O)(C(=O)O)N")
         assert result == "2,2-diaminobutanedioic acid"
 

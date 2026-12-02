@@ -21,12 +21,12 @@ The expected strings are the production ``name_compound(smiles)`` outputs
 legacy ``_assemble_fragments`` assembler.
 
 Gap map (internal notes / internal notes "8 Composition Gaps"):
-  #2 prefix already-has-locant guard -> 2-methylbutane (NOT 2-2-2-methylbut)
+  #2 prefix already-has-locant guard      -> 2-methylbutane (NOT 2-2-2-methylbut)
   #3 mononuclear enclosing -> bromo(chloro)(fluoro)methane
   #5 full suffix grammar (multiplier/elide) -> butan-1-ol / pentanal / butane-1,4-diol
-  #6 unsaturation infix (en/yn + ring) -> hex-3-yne / cyclodecane
-  #7 prefix->parent hyphenation -> 1-chloropentane
-  #8 stereo prepend (no extra hyphen) -> (2S)-butan-2-ol (NOT (2S)--but-2-ol)
+  #6 unsaturation infix (en/yn + ring)      -> hex-3-yne / cyclodecane
+  #7 prefix->parent hyphenation             -> 1-chloropentane
+  #8 stereo prepend (no extra hyphen)       -> (2S)-butan-2-ol (NOT (2S)--but-2-ol)
 """
 from __future__ import annotations
 
@@ -52,7 +52,7 @@ pytestmark = pytest.mark.unit
 
 
 class TestSuffixGrammarGap5:
-    """Gap #5: full suffix grammar via format_suffix_with_locants
+    """Gap #5: full suffix grammar via format_suffix_with_locants (
     elision, multiplier, infix). Bare-stem root + bare suffix + suffix locants."""
 
     def test_butan_1_ol(self):

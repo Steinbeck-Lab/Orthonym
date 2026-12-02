@@ -10,7 +10,7 @@ be OFFERED (as-is, or with the input's stereo COMPOSED on) and verified by the e
 EXACT-ISOMERIC round-trip ``_rt_match(smiles, cand_smi, stereo_flagged=False)``.
 
 Governing rule (heading + decisive sentence):
-   "Recommended stereodescriptors" -> (the Blue Book):
+  "Recommended stereodescriptors" -> (the Blue Book):
   "In preferred IUPAC names, stereodescriptors, preceded by a locant, MUST BE cited to
   specify each stereogenic unit, as illustrated in." An exocyclic C=C (ylidene)
   is not one of the omission classes, so its descriptor is REQUIRED; dropping
@@ -119,7 +119,7 @@ def _emitted(name):
 
 # ============================================================================
 # (a) FALSE-ABSTAIN rows now emit a full-InChIKey name (count-veto reclaim:
-# as-is complete-but-miscounted + exocyclic-ylidene composition).
+#     as-is complete-but-miscounted + exocyclic-ylidene composition).
 # ============================================================================
 BUCKET_A = [
     # 101644479 — symmetric bis-penicillin: the candidate already carries the
@@ -160,21 +160,21 @@ def test_a_false_abstain_reclaimed(cid, smi):
 
 # ============================================================================
 # (b) DEVIATION from the fix-spec (verified 2026-09-14, one fresh subprocess each):
-# the two census-labeled "const_only OMISSION" rows below are NOT general-engine
-# count-veto cases — they are named by CLASS HANDLERS, so `name_general`
-# returns None and they NEVER reach the 6 Phase-1 sites `_stereo_emit_decision`
-# governs:
-# * 98390559 — spiro/complex_ring handler: builds the RIGHT constitution
-# (skeleton InChIKey matches the input) but drops all 6 R/S; the ^-locant
+#     the two census-labeled "const_only OMISSION" rows below are NOT general-engine
+#     count-veto cases — they are named by CLASS HANDLERS, so `name_general()`
+#     returns None and they NEVER reach the 6 Phase-1 sites `_stereo_emit_decision`
+#     governs:
+#       * 98390559  — spiro/complex_ring handler: builds the RIGHT constitution
+#         (skeleton InChIKey matches the input) but drops all 6 R/S; the ^-locant
 # pentacyclo composition is on the pre-existing `_final_opsin_validity_
-# gate` reclaim path (NOT Phase-1) and does not complete.
-# * 169629145 — pyridazinone handler: gate-off it ships an `...2-ethylidene...
-# (3Z)...` name that drops the exocyclic ethylidene E/Z (unexpressible).
-# Both correctly ABSTAIN under Phase-1 (0-wrong; the fix must not make a
-# handler-path molecule emit an incomplete/wrong isomer). This is exactly the
+#         gate` reclaim path (NOT Phase-1) and does not complete.
+#       * 169629145 — pyridazinone handler: gate-off it ships an `...2-ethylidene...
+#         (3Z)...` name that drops the exocyclic ethylidene E/Z (unexpressible).
+#     Both correctly ABSTAIN under Phase-1 (0-wrong; the fix must not make a
+#     handler-path molecule emit an incomplete/wrong isomer). This is exactly the
 # census over-attribution the fix-spec warns of. The general-engine
-# OMISSION->compose path (STEP 4b) IS covered — by bucket (a)'s three ylidene
-# compositions (122493921/166852113/24215632).
+#     OMISSION->compose path (STEP 4b) IS covered — by bucket (a)'s three ylidene
+#     compositions (122493921/166852113/24215632).
 # ============================================================================
 BUCKET_B_OUT_OF_SCOPE = [
     ("169629145",
@@ -199,7 +199,7 @@ def test_b_handler_path_omission_abstains_out_of_scope(cid, smi):
 
 # ============================================================================
 # (c) CONFLICT rows still ABSTAIN (a wrong-config / over-specified candidate
-# must never ship — the emission is None or a failure sentinel).
+#     must never ship — the emission is None or a failure sentinel).
 # ============================================================================
 BUCKET_C = [
     # 122677887 — von-Baeyer bridgehead R/S inversion (S->R). j7 (TRIAGE g7 C09):
@@ -239,8 +239,8 @@ def test_c_conflict_abstains(cid, smi):
 
 # ============================================================================
 # (d) Non-vacuous enantiomer/isomer distinctness (compare NAME STRINGS, never
-# verify_or_none): a completion must use ABSOLUTE descriptors, so two
-# distinct stereoisomers get two DIFFERENT names.
+#     verify_or_none): a completion must use ABSOLUTE descriptors, so two
+#     distinct stereoisomers get two DIFFERENT names.
 # ============================================================================
 def _flip_first_stereo_double_bond(smi):
     """Return a SMILES with the first stereo double bond's geometry flipped, or

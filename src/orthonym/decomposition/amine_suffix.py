@@ -2,8 +2,8 @@
 
 The acyl-prefix branch of ``fragment_assembly.assemble_amide`` writes ``N-<acyl>-<amine name>``: the locant N
 names the nitrogen of the amine, which is the suffix of the name ('N-acetyl-N-methylcyclohexanamine'). When a ring
-heterone stands in the amine fragment, the heterone is the suffix, the Blue Book; the ketone class is
-senior to the amines,,:18158) and the amine is cited as the prefix 'amino': 'N-(acetylcarbamoyl)-3-amino-1λ6-
+heterone stands in the amine fragment, the heterone is the suffix (the Blue Book; the ketone class is
+senior to the amines) and the amine is cited as the prefix 'amino': 'N-(acetylcarbamoyl)-3-amino-1λ6-
 thiolane-1,1-dione' cites an N that belongs to no parent. The caller leaves such an amine to the producers that cite
 the acylated amine as a prefix of the heterone's name ('3-[(acetylcarbamoyl)amino]-1λ6-thiolane-1,1-dione').
 

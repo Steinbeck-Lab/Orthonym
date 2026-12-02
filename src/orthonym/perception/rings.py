@@ -76,10 +76,10 @@ def get_ring_systems(mol, include_spiro: bool = False) -> List[Set[int]]:
 def get_complete_ring_atom_set(mol) -> frozenset:
     """Return ALL atoms in ALL ring systems (fused, bridged, spiro merged).
 
-    IUPAC: Ring system = all atoms in connected ring components.
+    IUPAC Ring system = all atoms in connected ring components.
     Includes bridgehead atoms, bridge atoms, spiro atoms.
     Does NOT include exocyclic atoms (=O, -OH, etc.) per.
-    RDKit's AtomRings correctly reports only ring-member atoms.
+    RDKit's AtomRings() correctly reports only ring-member atoms.
 
     Args:
         mol: RDKit Mol object
@@ -224,10 +224,10 @@ def is_heterocyclic(mol, ring_atoms) -> bool:
 
 
 def get_spiro_atoms(mol) -> Set[int]:
-    """Memoising front of:func:`_get_spiro_atoms_impl` (perf lever A7, 2026-09-13).
+    """Memoising front of :func:`_get_spiro_atoms_impl` (perf lever A7, 2026-09-13).
 
     Ring-classification helpers (``is_spiro_system``, ``classify_ring_system_type``,
-    ``is_bicyclo_system``, ``_spiro_fusion_count``,...) call this about 11 times per
+    ``is_bicyclo_system``, ``_spiro_fusion_count``, ...) call this about 11 times per
     pipeline pass on the same Mol (26,161 calls per 300 molecules, 2.2 s). Ring membership
     depends on bonds only, which cannot change on a ``Chem.Mol`` without an RWMol (never
     cached), so the key is the Mol identity. A fresh ``set`` is returned on every call
@@ -248,7 +248,7 @@ def _get_spiro_atoms_impl(mol) -> Set[int]:
     Returns:
         Set of atom indices that are spiro centers
     """
-    # read once: RDKit builds a new tuple of tuples on every AtomRings call (re-read per atom below, it was
+    # read once: RDKit builds a new tuple of tuples on every AtomRings() call (re-read per atom below, it was
     # 7 of the 42 s that AtomRings took on the typical speed panel)
     rings = mol.GetRingInfo().AtomRings()
     atom_ring_count = {}
@@ -307,11 +307,11 @@ def find_ring_bridgeheads(mol, ring_atoms: Set[int] = None) -> Set[int]:
     VonBaeyerAnalyzer._find_all_bridgeheads, polycyclic.py:425-433). Counts
     only ring-member neighbours, so an exocyclic substituent (camphor's
     gem-dimethyl bridgehead) does NOT disqualify a bridgehead — exactly the
-     fix. This is distinct from get_bridgehead_atoms (count>=2 ring
+    fix. This is distinct from get_bridgehead_atoms() (count>=2 ring
     membership, too loose) which is left unchanged because it is widely
     imported.
 
-    IUPAC: a bridgehead is a skeletal atom bonded to three or more
+    IUPAC a bridgehead is a skeletal atom bonded to three or more
     other skeletal atoms (excluding H); bridgeheads MAY be quaternary/
     substituted.
 
@@ -349,7 +349,7 @@ def classify_ring(mol, ring_atoms: Tuple[int, ...]) -> str:
     5. Cycloalkene - unsaturated, all carbon, has double or triple bonds but not
        aromatic. (the Blue Book): a double or a triple bond turns
        the 'ane' ending into 'ene' or 'yne', so a ring with only triple bonds
-       ('cycloicosyne (PIN)',:21070) is unsaturated too; it used to be called
+       ('cycloicosyne (PIN)') is unsaturated too; it used to be called
        saturated and named 'cycloicosane', another molecule.
 
     All heterocyclic return values start with 'heterocyclic' so callers can use
@@ -364,17 +364,17 @@ def classify_ring(mol, ring_atoms: Tuple[int, ...]) -> str:
         'aromatic', 'cycloalkane', or 'cycloalkene'
 
     Examples:
-        >>> mol = Chem.MolFromSmiles('C1CCCCC1') # cyclohexane
-        >>> classify_ring(mol, mol.GetRingInfo.AtomRings[0])
+        >>> mol = Chem.MolFromSmiles('C1CCCCC1')  # cyclohexane
+        >>> classify_ring(mol, mol.GetRingInfo().AtomRings()[0])
         'cycloalkane'
-        >>> mol = Chem.MolFromSmiles('c1ccccc1') # benzene
-        >>> classify_ring(mol, mol.GetRingInfo.AtomRings[0])
+        >>> mol = Chem.MolFromSmiles('c1ccccc1')  # benzene
+        >>> classify_ring(mol, mol.GetRingInfo().AtomRings()[0])
         'aromatic'
-        >>> mol = Chem.MolFromSmiles('c1ccncc1') # pyridine
-        >>> classify_ring(mol, mol.GetRingInfo.AtomRings[0])
+        >>> mol = Chem.MolFromSmiles('c1ccncc1')  # pyridine
+        >>> classify_ring(mol, mol.GetRingInfo().AtomRings()[0])
         'heterocyclic_aromatic'
-        >>> mol = Chem.MolFromSmiles('C1CCNCC1') # piperidine
-        >>> classify_ring(mol, mol.GetRingInfo.AtomRings[0])
+        >>> mol = Chem.MolFromSmiles('C1CCNCC1')  # piperidine
+        >>> classify_ring(mol, mol.GetRingInfo().AtomRings()[0])
         'heterocyclic_saturated'
     """
     # Check heterocyclic first (highest priority)

@@ -2,13 +2,13 @@
 
 Gap (measured, internal notes): the acylamino
 substituent ``-NHC(=O)R`` declines when R is a substituted acetyl (phenylacetyl,
-chloroacetyl,...). Root cause: ``acid_name_to_amido_prefix`` covers ``-oic acid``,
+chloroacetyl, ...). Root cause: ``acid_name_to_amido_prefix`` covers ``-oic acid``,
 ``carboxylic acid`` and a two-entry retained table, but NOT the retained
 ``acetic acid`` FAMILY, so ``phenylacetic acid`` -> None. The acid names +
 round-trips standalone (``2-phenylacetamidoacetic acid`` RT-verified), so the
 substituent is reachable once the amido converter covers this family.
 
- method (1): amido prefix = amide name with final 'e' -> 'o'.
+method (1): amido prefix = amide name with final 'e' -> 'o'.
 ``acetamide`` is a retained amide PIN, so a substituted acetamide's amido prefix
 is ``<subst>acetamido`` (``phenylacetamido``, ``chloroacetamido``).
 """
@@ -52,12 +52,12 @@ class TestPhenylacetylAcylaminoPIN:
     """Whole-molecule: N-(substituted-acetyl) amino substituents name to the exact PIN.
 
     Asserts the EXACT string (not just round-trip): the amido prefix carries its
-    required C2 locant and is enclosed method (1) +, the
+    required C2 locant and is enclosed (method (1) +), the
     spelling-layer contract the round-trip check alone cannot see.
     """
 
     @pytest.mark.parametrize("smiles,expected", [
-        # acetic-acid parent: parent locant omitted, one substitutable C),
+        # acetic-acid parent: parent locant omitted (one substitutable C),
         # substituted amido enclosed with its own C2 locant.
         ("OC(=O)CNC(=O)Cc1ccccc1", "(2-phenylacetamido)acetic acid"),
         # propanoic/pentanoic parents: parent locant cited.

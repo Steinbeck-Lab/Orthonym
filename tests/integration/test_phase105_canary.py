@@ -10,7 +10,7 @@ Canary compounds exercise:
 - Ring polyfunctional: FGs on ring + FGs on branches
 - Ring prefix conversion: heterocyclic ring substituents (Plan 03)
 - Unsaturation format: 'a' euphonic connector (Plan 02)
-- IUPAC (a): all non-principal groups as prefixes
+- IUPAC all non-principal groups as prefixes
 """
 
 import pytest
@@ -28,22 +28,22 @@ PHASE105_CANARY = [
     ("OC(CC)CC(=O)O", "3-hydroxypentanoic acid"),
     # 'butyrine' is not a retained amino-acid name: 'Systematic substitutive names are
     # given to homologues of glycine and alanine, for example 2-aminobutanoic acid'
-    #, the Blue Book). The id keeps the original spelling (stable row identity).
+    # (the Blue Book). The id keeps the original spelling (stable row identity).
     pytest.param("NC(CC)C(=O)O", "2-aminobutanoic acid", id="butyrine"),
     ("OC(CC=O)CC(=O)O", "3-hydroxy-5-oxopentanoic acid"),
     # -- Ring polyfunctional --
     # 'cyclohexane-1-carboxylic acid': the ring name keeps its 'e' before the
-    # consonant of 'carboxylic acid' (a), the Blue Book; 'cyclohexane-1-carboxylic
+    # consonant of 'carboxylic acid' (the Blue Book; 'cyclohexane-1-carboxylic
     # acid', the Blue Book). The id keeps the original spelling.
     pytest.param("OC1CCCCC1C(=O)O", "2-hydroxycyclohexane-1-carboxylic acid",
                  id="2-hydroxycyclohexan-1-carboxylic_acid"),
     # -- Multi-FG complexity --
-    # (g) (the Blue Book): {2,4} ties, and 'amino' is cited before
-    # 'aminomethyl':3448), so amino takes 2 (d3c164db2, plan ruling
+    # (the Blue Book): {2,4} ties, and 'amino' is cited before
+    # 'aminomethyl', so amino takes 2 (d3c164db2, plan ruling
     # R26; the old snapshot '4-amino-2-(aminomethyl)...' numbered from the other end).
     ("NCC(CC(N)C(=O)O)C(=O)O", "2-amino-4-(aminomethyl)pentanedioic acid"),
     # -- Ring prefix conversion (Plan 03): heterocyclic -ane ring names --
-    # Acetic acid is the retained PIN and takes substituents, the Blue Book), the
+    # Acetic acid is the retained PIN and takes substituents (the Blue Book), the
     # ring is a substituent prefix with a locant, enclosed: '(1,3-thiazol-2-yl)acetic
     # acid (PIN)', the Blue Book. The ids keep the original spellings.
     pytest.param("O=C(O)CC1CCOCC1", "(oxan-4-yl)acetic acid",

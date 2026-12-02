@@ -140,7 +140,7 @@ class TestPhosphateSpecificityChain:
 class TestPhosphoricAcidDocumentedBehavior:
     """
     Phosphoric acid OP(=O)(O)O is the free inorganic oxoacid, NOT a
-    carbon phosphonic acid, which requires a C-P bond).
+    carbon phosphonic acid (which requires a C-P bond).
 
     BBR-PERC / (a phase) FIXED the prior false match: the phosphonic_acid
     SMARTS now carries a recursive-env `$([PX4][#6])` carbon-attachment constraint,

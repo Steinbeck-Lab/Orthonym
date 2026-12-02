@@ -1,9 +1,9 @@
 """The prefix of an acyl halide or pseudohalide group on a ring or a heteroatom: 'carbonochloridoyl'.
 
- 'Acyl halides and pseudohalides as substituent groups' (the Blue Book): "When another group is
-present that has priority for citation as principal group... an acyl halide or pseudohalide is expressed: (1) by
-a prefix formed from the name of the acid, for example, 'carbonochloridoyl';... (3) at the end of an acyclic carbon
-chain by a prefix denoting the halide or pseudohalide group and the prefix 'oxo'... Method (1) leads to preferred
+'Acyl halides and pseudohalides as substituent groups' (the Blue Book): "When another group is
+present that has priority for citation as principal group ... an acyl halide or pseudohalide is expressed: (1) by
+a prefix formed from the name of the acid, for example, 'carbonochloridoyl'; ... (3) at the end of an acyclic carbon
+chain by a prefix denoting the halide or pseudohalide group and the prefix 'oxo' ... Method (1) leads to preferred
 IUPAC names when the suffix '-carboxylic acid' is used to name the corresponding acid; method (3) generates
 preferred IUPAC names for acyclic carbon chains." Examples: '2-carbonochloridoylbenzoic acid (PIN)',
 '2-carbonocyanidoyl-5-methylbenzoyl chloride (PIN)', '2-carbonocyanidothioylbenzoyl chloride (PIN)',
@@ -13,9 +13,9 @@ preferred IUPAC names for acyclic carbon chains." Examples: '2-carbonochloridoyl
 """
 from typing import Iterable, Optional
 
-#: the class word of each halide or pseudohalide in the acid name,
+#: the class word of each halide or pseudohalide in the acid name
 _WORD = {"F": "fluorid", "Cl": "chlorid", "Br": "bromid", "I": "iodid"}
-#: the chalcogen on the acyl carbon: 'carbonochloridoyl', 'carbonochloridothioyl' examples)
+#: the chalcogen on the acyl carbon: 'carbonochloridoyl', 'carbonochloridothioyl' (examples)
 _CHALCOGEN = {"O": "oyl", "S": "othioyl"}
 
 
@@ -61,7 +61,7 @@ _PRINCIPAL_MEMO: list = [None, None]
 
 def holds_principal_group(mol, atom_idx: int) -> bool:
     """True when ``atom_idx`` is an atom of a match of the principal characteristic group of ``mol``. Such a group
-    is the suffix, the Blue Book: a functional suffix represents "the principal characteristic group"),
+    is the suffix (the Blue Book: a functional suffix represents "the principal characteristic group"),
     so these prefix writers leave it to the producers that weigh parents with it ('4-ethoxy-N-[(pyridin-2-yl)methyl]
     naphthalene-1-sulfonamide', never '1-ethoxy-4-{[(pyridin-2-yl)methyl]sulfamoyl}naphthalene')."""
     if _PRINCIPAL_MEMO[0] is not mol:

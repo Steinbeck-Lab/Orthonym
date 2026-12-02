@@ -1,7 +1,7 @@
 """Benzo rings ortho-fused to ovalene or coronene, named with the lettered peripheral sides of the parent.
 
- (the Blue Book): the peripheral sides are lettered beginning with 'a' for the side 1,2, the letters
-as low as possible; (b): the parent component has the most rings (ovalene, 10; coronene, 7), and a system
+(the Blue Book): the peripheral sides are lettered beginning with 'a' for the side 1,2, the letters
+as low as possible; the parent component has the most rings (ovalene, 10; coronene, 7), and a system
 that holds another component with as many rings keeps the name below the PIN."""
 import pytest
 from rdkit import Chem
@@ -30,7 +30,7 @@ def test_benzo_parents_are_pins(name):
 
 
 def test_a_second_seven_ring_component_keeps_the_name_below_the_pin():
-    """trinaphthylene (7 rings) lies in this system as coronene does: (b) does not decide the base."""
+    """trinaphthylene (7 rings) lies in this system as coronene does: does not decide the base."""
     smiles = _smiles("hexabenzo[a,d,g,j,m,p]coronene")
     assert _tiered_namer("pin", "pin").name_tiered(smiles)["tier"] == "abstain"
     row = name_best_effort(smiles)

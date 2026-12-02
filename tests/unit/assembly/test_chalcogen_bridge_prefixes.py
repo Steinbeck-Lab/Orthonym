@@ -1,16 +1,16 @@
-""" / divalent-chalcogen bridge substituent prefixes.
+"""/ divalent-chalcogen bridge substituent prefixes.
 
 The defect these tests lock down was a SILENT ATOM DROP, the worst failure mode
 this system has: a branch that no producer could name was skipped and the rest of
 the molecule was named anyway, so the emitted name described fewer atoms than
 were drawn.
 
-  CC(C)(C)OOCCO 9 heavy atoms -> 'ethan-1-ol' (3 heavy; SIX atoms gone)
-  CC(C)OOCCO 8 heavy atoms -> 'ethan-1-ol' (a DIFFERENT molecule, SAME name)
-  CC(C)(C)SSCCO -> '2-disulfanediyl-2-(tert-butyldisulfanyl)ethan-1-ol'
+  CC(C)(C)OOCCO   9 heavy atoms  ->  'ethan-1-ol'   (3 heavy; SIX atoms gone)
+  CC(C)OOCCO      8 heavy atoms  ->  'ethan-1-ol'   (a DIFFERENT molecule, SAME name)
+  CC(C)(C)SSCCO                  ->  '2-disulfanediyl-2-(tert-butyldisulfanyl)ethan-1-ol'
                                      (the S-S counted TWICE, and 'disulfanediyl' is
-                                      the MULTIPLICATIVE divalent bridge, (3))
-  CC(C)(C)OSCCO -> '2-[(2-hydroxy-2-methylpropyl)sulfanyl]ethan-1-ol'
+                                      the MULTIPLICATIVE divalent bridge)
+  CC(C)(C)OSCCO                  ->  '2-[(2-hydroxy-2-methylpropyl)sulfanyl]ethan-1-ol'
                                      (the O-S bridge REARRANGED into a C-S bond)
 
 The central test here is an INVARIANT over a generated family, not a check of
@@ -26,29 +26,29 @@ at all when no OPSIN jar is present, which is a supported mode, so a producer th
 is wrong-but-gate-rescued still ships wrong names to some users. Everything below
 therefore holds the producers themselves to the Blue Book.
 
-Blue Book authority (verified on disk in the Blue Book Blue Book and against the
+Blue Book authority (verified on disk in the Blue Book and against the
 online edition at https://iupac.qmul.ac.uk/BlueBook/):
-  * (BB 5194) -OO- 'peroxy' preselected; 'dioxy' abolished.
-  * (BB 27858-27860) method (1) is substitutive and gives the PIN:
+  * (the Blue Book) -OO- 'peroxy' preselected; 'dioxy' abolished.
+  * (the Blue Book) method (1) is substitutive and gives the PIN:
     R'-peroxy / R'-disulfanyl. 'disulfanediyl' is method (3), the MULTIPLICATIVE
     divalent bridge -SS-, licensed only when both ends are parent structures.
-  * (BB 23389) '(tert-butylperoxy)dimethylsilyl propanoate (PIN)'
+  * (the Blue Book) '(tert-butylperoxy)dimethylsilyl propanoate (PIN)'
     -- 'tert-butyl' is cited BARE inside the compound prefix, no inner marks.
-  * (BB 27665-27691) retained R-O- contractions: 'tert-butoxy
+  * (the Blue Book) retained R-O- contractions: 'tert-butoxy
     (preferred prefix) (no substitution)', explicitly not 'tert-butyloxy';
     '(propan-2-yl)oxy' is the preferred prefix, 'isopropoxy' general-only.
-  * (BB 24426) 'isopropyl' is barred from preferred IUPAC names.
-  * (BB 27914) '(methoxysulfanyl)cyclohexane (PIN)' for C6H11-S-O-CH3
+  * (the Blue Book) 'isopropyl' is barred from preferred IUPAC names.
+  * (the Blue Book) '(methoxysulfanyl)cyclohexane (PIN)' for C6H11-S-O-CH3
     and '[(methylsulfanyl)oxy]ethane (PIN)' for CH3-CH2-O-S-CH3: the LAST-cited
     chalcogen is the atom bonded to the parent.
-  * (BB 40737) 'tert-butyldisulfanyl (PIN)'.
+  * (the Blue Book) 'tert-butyldisulfanyl (PIN)'.
   * 'tert-butoxytri(phenyl)-λ5-phosphanyl (PIN)' -- tert-butoxy
     concatenated BARE inside a compound prefix of a PIN, with the bracketed
     '[(2-methylpropan-2-yl)oxy]...' variant listed as NOT preferred. This is what
     establishes 'tert-butoxysulfanyl' rather than leaving it a guess.
-  * (BB 18190/18218) hydroxy = class 17, peroxides = class 42, so
-     (BB 18875) picks the ethanol parent in every case below.
-  * (b) + the locant '1' may be elided only for a
+  * (the Blue Book) hydroxy = class 17, peroxides = class 42, so
+    (the Blue Book) picks the ethanol parent in every case below.
+  * + the locant '1' may be elided only for a
     MONOsubstituted two-atom chain, so these disubstituted C2 parents are
     'ethan-1-ol', never 'ethanol'.
 """
@@ -83,7 +83,7 @@ _R_GROUPS = (
     "C",             # methyl
     "CC",            # ethyl
     "CCC",           # propyl
-    "CC(C)",         # propan-2-yl (isopropyl is barred from PINs,
+    "CC(C)",         # propan-2-yl (isopropyl is barred from PINs)
     "CC(C)(C)",      # tert-butyl
     "OCC",           # 2-hydroxyethyl
 )
@@ -101,7 +101,7 @@ _R_GROUPS = (
 _BRIDGES = ("OO", "SS", "OS", "SO")
 
 # Parents whose principal characteristic group outranks the bridge class, so the
-# bridge is always expressed as a PREFIX: 17 and 12 beat 42).
+# bridge is always expressed as a PREFIX (17 and 12 beat 42).
 _PARENTS = (
     "CCO",           # ethan-1-ol
     "CCC(=O)O",      # propanoic acid
@@ -294,20 +294,20 @@ def test_distinct_molecules_never_share_one_name():
 @pytest.mark.parametrize(
     "smiles,expected,cite",
     [
-        # (1) + the bare 'tert-butyl' of BB 23389.
+        # + the bare 'tert-butyl' of the Blue Book.
         ("CC(C)(C)OOCCO", "2-(tert-butylperoxy)ethan-1-ol", "P-63.3.1 / BB 23389"),
         # bars 'isopropyl'; '(propan-2-yl)' keeps its own marks, which
-        # forces square brackets outside -- BB 27876 '1-[(propan-2-yl)diselanyl]propane'.
+        # forces square brackets outside -- the Blue Book '1-[(propan-2-yl)diselanyl]propane'.
         ("CC(C)OOCCO", "2-[(propan-2-yl)peroxy]ethan-1-ol", "P-63.3.1 / BB 27876"),
-        # (BB 40737) spells 'tert-butyldisulfanyl' verbatim.
+        # (the Blue Book) spells 'tert-butyldisulfanyl' verbatim.
         ("CC(C)(C)SSCCO", "2-(tert-butyldisulfanyl)ethan-1-ol", "P-71.3 / BB 40737"),
-        # (BB 27914) template '(methoxysulfanyl)cyclohexane', with
+        # (the Blue Book) template '(methoxysulfanyl)cyclohexane', with
         # 'tert-butoxy' licensed bare in a concatenated PIN prefix by.
         ("CC(C)(C)OSCCO", "2-(tert-butoxysulfanyl)ethan-1-ol", "P-63.3.2 / P-71.2.1.2"),
-        # The exact BB 27914 morphology, with methyl.
+        # The exact the Blue Book morphology, with methyl.
         ("COSCCO", "2-(methoxysulfanyl)ethan-1-ol", "P-63.3.2 / BB 27914"),
         # The OTHER direction of the mixed bridge is attached through O, so it
-        # ends in 'oxy' -- BB 27914 '[(methylsulfanyl)oxy]ethane'.
+        # ends in 'oxy' -- the Blue Book '[(methylsulfanyl)oxy]ethane'.
         ("CCSOCCO", "2-[(ethylsulfanyl)oxy]ethan-1-ol", "P-63.3.2 / BB 27914"),
     ],
 )
@@ -337,8 +337,8 @@ def test_disulfanediyl_is_never_emitted_for_a_monovalent_branch():
     The one family member whose two halves are identical units, HO-CH2-CH2-SS-
     CH2-CH2-OH, takes the multiplicative name: (the Blue Book)
     "methods (3), (4), or (5) generate preferred IUPAC names when the conditions
-    for their use are satisfied", '4,4'-disulfanediyldiphenol (PIN)' (:27892),
-    '2,2'-sulfanediyldi(ethan-1-ol) (PIN)',:5813). There the bridge
+    for their use are satisfied", '4,4'-disulfanediyldiphenol (PIN)',
+    '2,2'-sulfanediyldi(ethan-1-ol) (PIN)'. There the bridge
     joins the two units and is no branch prefix; that row is asserted exactly in
     ``test_identical_units_take_the_multiplicative_pin``."""
     offenders = []
@@ -356,15 +356,15 @@ def test_disulfanediyl_is_never_emitted_for_a_monovalent_branch():
 
 def test_identical_units_take_the_multiplicative_pin():
     """The family's identical-unit disulfide (see the test above): the -SS- bridge
-    multiplies the two ethan-1-ol units, method (3) (:27860,:27866),
-     (:23180) -- '2,2'-sulfanediyldi(ethan-1-ol) (PIN)' (:5813)."""
+    multiplies the two ethan-1-ol units, method (3),
+    -- '2,2'-sulfanediyldi(ethan-1-ol) (PIN)'."""
     identical = [s for s, _c, _h in _family() if _identical_units_across_the_bridge(s)]
     assert identical == ["OCCSSCCO"], identical
     assert _name("OCCSSCCO") == "2,2'-disulfanediyldi(ethan-1-ol)"
 
 
 def test_tert_butoxy_is_never_spelled_tert_butyloxy():
-    """ (BB 27679): (CH3)3C-O- is 'tert-butoxy', explicitly NOT
+    """(the Blue Book): (CH3)3C-O- is 'tert-butoxy', explicitly NOT
     'tert-butyloxy'. Guards the ether-ownership handoff that a too-broad
     fail-closed conversion broke once already."""
     for smiles in ("CC(C)(C)OCCO", "CC(C)(C)OCCC(=O)O"):
@@ -457,13 +457,13 @@ def test_is_dichalcogen_bridge_attach(
     "smiles,frag,attach,parent,expected",
     [
         # Attached through S with an inner O -> the contracted alkoxy + 'sulfanyl',
-        # enclosed per (BB 27914 '(methoxysulfanyl)cyclohexane').
+        # enclosed per (the Blue Book '(methoxysulfanyl)cyclohexane').
         ("CC(C)(C)OSCCO", [0, 1, 2, 3, 4, 5], 5, {6}, "(tert-butoxysulfanyl)"),
         ("COSCCO", [0, 1, 2], 2, {3}, "(methoxysulfanyl)"),
         ("CC(C)OSCCO", [0, 1, 2, 3, 4], 4, {5}, "[(propan-2-yl)oxysulfanyl]"),
         # Attached through O with an inner S -> ends in 'oxy'. The producer returns
         # the BARE compound prefix '(ethylsulfanyl)oxy'; the CITATION path adds the
-        # escalating outer bracket / -- both the locanted
+        # escalating outer bracket (/) -- both the locanted
         # ('2-[(ethylsulfanyl)oxy]ethan-1-ol') and the unlocanted
         # ('CCOSC -> [(methylsulfanyl)oxy]ethane') paths enclose the compound
         # prefix, so self-marking here would double-enclose the many NESTED callers.

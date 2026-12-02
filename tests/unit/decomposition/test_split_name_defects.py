@@ -3,7 +3,7 @@
 - A glycoside name cites its sugars as 'glycosyloxy' prefixes: a fragment that is no sugar ('water',
   'methanol') is no such prefix.
 - A split name with a part that is never a PIN (a demoted N-acyl float, 'N-acetyl-3-amino...oxane') does not replace
-  the pipeline's acceptable name that has none ('N-[...oxan-3-yl]acetamide', the amide as the suffix,.
+  the pipeline's acceptable name that has none ('N-[...oxan-3-yl]acetamide', the amide as the suffix).
 - A fragment of a lipid acyl group is recorded below the PIN only when the general engine named it, not when the
   outer naming's source was the general engine ('acetic acid', and with it every 'acetyloxy').
 """

@@ -2,16 +2,16 @@
 grid (``fusion_orientation.grid_orientations``): one numbering per ring system whatever the
 input atom order, and OPSIN 2.9.0's numbering of the printed name.
 
- (the Blue Book) the permitted ring shapes; (:12081) "Polycyclic
+(the Blue Book) the permitted ring shapes; "Polycyclic
 fused ring systems are oriented in accordance with the following criteria considered in order
 until a decision is reached: (a) maximum number of rings in a horizontal row; (b) maximum
-number of rings in upper right quadrant..."; (:12501) "The numbering of
+number of rings in upper right quadrant ..."; "The numbering of
 peripheral atoms in the preferred orientation starts from the uppermost ring. If there is more
-than one uppermost ring, the ring furthest to the right is chosen."; (:12541) the
+than one uppermost ring, the ring furthest to the right is chosen."; the
 cascade (heteroatoms, fusion carbon atoms, indicated hydrogen). The rules number the ring
 graph, so two drawings of one molecule must get one numbering.
 
- (:12493) "Anthracene, phenanthrene, acridine, carbazole, xanthene and its chalcogen
+"Anthracene, phenanthrene, acridine, carbazole, xanthene and its chalcogen
 analogues, purine, and cyclopenta[a]phenanthrene are exceptions; traditional numberings are
 retained": each keeps its fixed numbering (OPSIN's)."""
 import json
@@ -64,7 +64,7 @@ def test_a_system_above_the_drawing_cap_gets_no_numbering():
 
 @pytest.mark.parametrize("name,smiles,locants", [
     ("9H-telluroxanthene", "C1=CC=CC=2[Te]C3=CC=CC=C3CC12",
-     "1;2;3;4;4a;10;10a;5;6;7;8;8a;9;9a"),                         # Table 2.8:11646
+     "1;2;3;4;4a;10;10a;5;6;7;8;8a;9;9a"),                         # Table 2.8
     ("17H-cyclopenta[a]phenanthrene", "C1=CC=CC2=CC=C3C=4C=CCC4C=CC3=C12",
      "1;2;3;4;5;6;7;8;14;15;16;17;13;12;11;9;10"),
     ("9H-xanthene", "C1=CC=CC=2OC3=CC=CC=C3CC12", "1;2;3;4;4a;10;10a;5;6;7;8;8a;9;9a"),
@@ -72,7 +72,7 @@ def test_a_system_above_the_drawing_cap_gets_no_numbering():
     ("7H-purine", "N1=CN=C2NC=NC2=C1", "1;2;3;4;9;8;7;5;6"),
 ])
 def test_the_traditional_numberings_are_kept(name, smiles, locants):
-    # (:12493): the listed exceptions keep their traditional numbering (OPSIN $_AV)
+    #: the listed exceptions keep their traditional numbering (OPSIN $_AV)
     mol = Chem.MolFromSmiles(smiles)
     got = compute_fused_numbering(mol, set(range(mol.GetNumAtoms())))
     assert got is not None, name

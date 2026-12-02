@@ -36,7 +36,7 @@ class TestCycloalkylRetainedNames:
 
 
 class TestCycloalkylRetainedNameUnit:
-    """Unit tests for _check_retained_substituent cycloalkyl detection."""
+    """Unit tests for _check_retained_substituent() cycloalkyl detection."""
 
     def test_cyclopentyl_direct(self):
         """Cyclopentyl ring fragment should be detected by retained name check."""

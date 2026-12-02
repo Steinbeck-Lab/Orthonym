@@ -2,12 +2,12 @@
 Task R1-FIX (v51) — two PIN defects a a review cross-family review found in R1.
 
 a review-A [regression R1 introduced]: R1 added ``!R`` to the ``urea`` SMARTS to
-reclaim the ring-N carboxamide. That ``!R`` on both nitrogens also stopped
+reclaim the ring-N carboxamide.  That ``!R`` on both nitrogens also stopped
 CYCLIC ureas being perceived, which unmasked an ``oxo``-PREFIX generator on the
-N-substituted ones (``1,3-dimethyl-2-oxoimidazolidine``, non-PIN). The root
+N-substituted ones (``1,3-dimethyl-2-oxoimidazolidine``, non-PIN).  The root
 cause is downstream: ``heterocycles.py``'s ``ring_ketone_suffix`` gate only fired
 for ``secondary_amide`` (the N-H cyclic ureas), so an N-substituted cyclic urea
-(``tertiary_amide``) fell through to the ``oxo`` prefix. A cyclic urea /
+(``tertiary_amide``) fell through to the ``oxo`` prefix.  A cyclic urea /
 ring amide is a cyclic pseudoketone named with the ``-one`` SUFFIX.
 
   * (the Blue Book) "Pseudoketones": "(a) cyclic compounds in which a
@@ -21,8 +21,8 @@ ring amide is a cyclic pseudoketone named with the ``-one`` SUFFIX.
 
 a review-B [symmetric-N locant]: on a ring with two EQUIVALENT nitrogens the ring-N
 suffix took the wrong (higher) locant — ``piperazine-4-carboxylic acid`` where
-the suffix nitrogen should be locant 1. A saturated ring N-H was counted as an
-"indicated hydrogen" and out-ranked the suffix nitrogen for locant 1. Indicated
+the suffix nitrogen should be locant 1.  A saturated ring N-H was counted as an
+"indicated hydrogen" and out-ranked the suffix nitrogen for locant 1.  Indicated
 hydrogen is a MANCUDE-ring concept; a fully saturated ring has none.
 
   * NUMBERING (the Blue Book) criterion (c) "principal
@@ -75,7 +75,7 @@ def test_cyclic_urea_names_as_one_suffix(smiles, expected):
 @pytest.mark.parametrize("smiles,expected", SYMMETRIC_N_LOCANT)
 def test_symmetric_ring_n_suffix_lowest_locant(smiles, expected):
     """The ring-N suffix takes the lowest locant on a symmetric-N ring
-     NUMBERING criterion (c), the Blue Book)."""
+    (NUMBERING criterion (c), the Blue Book)."""
     assert name_compound(smiles) == expected
 
 

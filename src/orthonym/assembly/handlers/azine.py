@@ -1,13 +1,13 @@
 """W3-P15 azine handler — substitutive 'ylidene' derivatives of hydrazine
 .
 
-An azine has the general structure R2C=N-N=CR2 (BB or the
+An azine has the general structure R2C=N-N=CR2 (BB) or the
 unsymmetrical R2C=N-N=CR'2. Preferred IUPAC names are formed
 SUBSTITUTIVELY as 'ylidene' derivatives of the parent hydride hydrazine, NOT by
 functional-class nomenclature ('acetone azine'):
 
-    (CH3)2C=N-N=C(CH3)2 -> di(propan-2-ylidene)hydrazine (symmetric, P-...3.1)
-    CH3CH2C(CH3)=N-N=C6H10 -> (butan-2-ylidene)(cyclohexylidene)hydrazine (P-...3.2)
+    (CH3)2C=N-N=C(CH3)2   -> di(propan-2-ylidene)hydrazine   (symmetric, P-...3.1)
+    CH3CH2C(CH3)=N-N=C6H10 -> (butan-2-ylidene)(cyclohexylidene)hydrazine  (P-...3.2)
 
 The two C=N carbons carry the ylidene fragments. This handler perceives the
 acyclic C=N-N=C motif on the molecule graph (NOT via a global-table SMARTS — the
@@ -99,7 +99,7 @@ def _is_azine(features: Any) -> bool:
 def _ylidene_arm(mol, c_idx: int, n_idx: int) -> Optional[Tuple[str, Set[int]]]:
     """BFS the ylidene fragment rooted at ``c_idx`` (never crossing the imino
     ``n_idx``) and name it via the substituent pipeline, which emits the
-     '-ylidene' directly from the C=N bond order.
+    '-ylidene' directly from the C=N bond order.
     Return ``(ylidene_name, fragment_atom_set)`` or None."""
     frag: Set[int] = {c_idx}
     stack = [c_idx]
@@ -148,7 +148,7 @@ def name_azine(
     if name1 == name2:
         # Symmetric azine: 'di(<X>ylidene)hydrazine'. The BB
         # PIN uses the simple multiplier 'di' even for a locant-bearing ylidene
-        # (BB 38592 'di(propan-2-ylidene)hydrazine', not 'bis(...)').
+        # (the Blue Book 'di(propan-2-ylidene)hydrazine', not 'bis(...)').
         from ..naming_utils import multiplied_component
         name = f"{multiplied_component(2, name1, _enclose(name1))}hydrazine"
     else:

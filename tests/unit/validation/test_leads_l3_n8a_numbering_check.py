@@ -4,9 +4,9 @@ The ring-nitrile producer now numbers the ring from the suffix, so the engine no
 '6-(4-ethylphenoxy)cyclohexane-1-carbonitrile' (the integration row that used to pin its label
 lowering was removed with it, tests/integration/test_pin_spelling_label.py). The check that lowered
 it is the label's second line of defence: it must keep failing the old spelling and passing the PIN.
- 'NUMBERING' (the Blue Book): (c) "principal characteristic groups and free valences
-(suffixes)" (:3256), then (f) "detachable alphabetized prefixes, all considered together in a series
-of increasing numerical order" (:3301).
+'NUMBERING' (the Blue Book): (c) "principal characteristic groups and free valences
+(suffixes)", then (f) "detachable alphabetized prefixes, all considered together in a series
+of increasing numerical order".
 """
 import pytest
 

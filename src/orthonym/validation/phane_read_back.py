@@ -7,23 +7,23 @@ a sample of PubChem cyclophanes were the name of another molecule: the producer 
 holds a double or a triple bond as if it were saturated (the CO audit, 2026-10-17).
 
 This module reads a name of the class the producer builds, the monocycle of benzene amplificants and
-bridge atoms of with the endings of, as the structure it states and compares that
+bridge atoms of with the endings of as the structure it states and compares that
 structure with the input by the FULL InChIKey. It shares no code with ``rules.phane``: the name is
 parsed here (its own numeral words, its own reading of the locants and of the endings), the atoms and
 bonds are built here, and what is compared is the key of the built molecule against the key of the input.
 
 * (the Blue Book): the simplified skeleton has one node per superatom (an amplificant)
   and one per bridge atom, named 'cyclo' + the multiplying affix of the number of nodes + 'phane'.
-*, (:14935,:14939): the superatom locants come first, the attachment locants of each
+* the superatom locants come first, the attachment locants of each
   amplificant in parentheses, 'dibenzena' is two benzene amplificants; identical attachment locants are
-  cited once,:14947). The first attachment locant is the one adjacent to the lower
-  skeleton locant,:14957); a benzene ring is symmetric, so the structure does not depend
+  cited once. The first attachment locant is the one adjacent to the lower
+  skeleton locant; a benzene ring is symmetric, so the structure does not depend
   on which of the two bridge neighbours it faces.
-* (:16793): 'ene' and 'yne' replace the final 'e' of 'phane'; (:16489) the
+* 'ene' and 'yne' replace the final 'e' of 'phane'; the
   locant is the lower one of the two consecutive primary locants of the multiple bond (bridge atoms
   are the only ones with a multiple bond here), 'ene' before 'yne', the 'e' of 'ene' dropped before
   'yne'; the 'e' of 'phane' dropped before a vowel only, 'phan-2-ene', 'phane-2,5-diene'.
-* (:49686): "for up to seven nodes, no descriptor is necessary. When more than seven nodes
+* "for up to seven nodes, no descriptor is necessary. When more than seven nodes
   are present, all descriptors are must be cited": up to seven nodes an uncited double bond is the cis
   one the ring allows, so it is read as 'Z' or as open, and an input that defines it 'E' does not read.
 
@@ -40,9 +40,9 @@ from rdkit import Chem
 PHANE_READ_BACK_RULE = "phane_build"
 
 def _numeral_words() -> Dict[str, int]:
-    """The multiplying affixes of / read as numbers: 'tetra' 4... 'nona' 9, 'deca' 10,
-    'undeca' 11, 'dodeca' 12, 'trideca'... 'nonadeca' 19, 'icosa' 20, 'henicosa' 21, 'docosa' 22,
-    'tricosa' 23... 'triaconta' 30, 'hentriaconta' 31, 'dotriaconta' 32, 'tritriaconta' 33... up to 99."""
+    """The multiplying affixes of / read as numbers: 'tetra' 4 ... 'nona' 9, 'deca' 10,
+    'undeca' 11, 'dodeca' 12, 'trideca' ... 'nonadeca' 19, 'icosa' 20, 'henicosa' 21, 'docosa' 22,
+    'tricosa' 23 ... 'triaconta' 30, 'hentriaconta' 31, 'dotriaconta' 32, 'tritriaconta' 33 ... up to 99."""
     stems = {1: "hen", 2: "do", 3: "tri", 4: "tetra", 5: "penta", 6: "hexa", 7: "hepta", 8: "octa", 9: "nona"}
     tens = {3: "triaconta", 4: "tetraconta", 5: "pentaconta", 6: "hexaconta", 7: "heptaconta",
             8: "octaconta", 9: "nonaconta"}

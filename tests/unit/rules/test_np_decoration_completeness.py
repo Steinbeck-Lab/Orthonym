@@ -13,7 +13,7 @@ plus the decorations its finders recognise. Two paths dropped the rest:
   tropisetron (C8H15N for C17H20N2O2, canary call 182). The carbon-count acylate
   fallback also named tropisetron's indole-3-carboxylate 'nonanoate'.
 
- "SUBSTITUTIVE NOMENCLATURE" (the Blue Book): every substituent is
+"SUBSTITUTIVE NOMENCLATURE" (the Blue Book): every substituent is
 cited as a prefix or suffix. The producer now declines (None -> the systematic
 pipeline) instead.
 """

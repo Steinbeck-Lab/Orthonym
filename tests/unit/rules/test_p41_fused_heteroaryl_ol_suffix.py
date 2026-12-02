@@ -6,25 +6,25 @@ suffix for ``oxo`` (-one) or ``amino`` (-amine). A fused heterocycle whose ONLY
 principal characteristic group is a hydroxy therefore shipped the parent hydride plus
 a ``hydroxy-`` prefix -- a name with NO suffix for the senior characteristic group::
 
-    Oc1cccc2cccnc12 -> 8-hydroxyquinoline (no suffix; non-PIN)
+    Oc1cccc2cccnc12   ->  8-hydroxyquinoline      (no suffix; non-PIN)
                       => quinolin-8-ol (PIN, the Blue Book)
 
 RULE
 ----
- (the Blue Book) ranks hydroxy compounds (class 17) BELOW
+(the Blue Book) ranks hydroxy compounds (class 17) BELOW
 ketones (class 16, -one) and above amines (class 19, -amine).
 (the Blue Book) selects the parent with the maximum number of the principal
 characteristic group expressed as a SUFFIX. So when a hydroxy is the senior group on
 the fused parent -- no carbon-acid/aldehyde/amide/nitrile suffix group, no ketone --
 it must be the ``-ol`` suffix, not a ``hydroxy-`` prefix.
 
-Direct Blue Book PINs: ``quinolin-8-ol`` (the Blue Book,:3944;:8224 notes
+Direct Blue Book PINs: ``quinolin-8-ol`` (the Blue Book; notes
 ``oxine`` as its trivial name) and ``1H-phenalen-4-ol`` (the Blue Book).
 
 WHY THE PREFIX FORM IS NOT AVAILABLE HERE
 -----------------------------------------
 ``hydroxy`` IS a preferred prefix on a parent whose own characteristic group outranks
-the alcohol (a ketone, a carboxylic acid,...). With no senior group present the
+the alcohol (a ketone, a carboxylic acid, ...). With no senior group present the
 alcohol IS the principal one and requires it as the suffix. The ``not
 oxo``/``not amino``/``not suffix_groups`` guard is exactly what keeps the promotion
 scoped to that case -- the same shape as the sibling amine fix
@@ -41,7 +41,7 @@ class TestFusedHeteroarylHydroxyTakesSuffix:
 
     @pytest.mark.unit
     @pytest.mark.parametrize("smiles,expected", [
-        # the reported defect -- a verbatim Blue Book PIN (:3942)
+        # the reported defect -- a verbatim Blue Book PIN
         ("Oc1cccc2cccnc12", "quinolin-8-ol"),
         # isoquinoline / indole share the collector; hydroxy is their only PCG
         ("Oc1nccc2ccccc12", "isoquinolin-1-ol"),

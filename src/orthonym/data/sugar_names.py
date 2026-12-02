@@ -121,11 +121,11 @@ SUGAR_RETAINED_NAMES = {
     "OC[C@H]1O[C@](O)(CO)[C@@H](O)[C@@H]1O": ("β", "D", "fructofuranose"),
 }
 
-# N-acetylated sugars (additional entries). BB : the PIN
+# N-acetylated sugars (additional entries). BB: the PIN
 # cites the whole substituted amino group as 'acetamido' (the PREFERRED prefix per
 # 'acetamido* = acetylamino'), i.e. 2-acetamido-2-deoxy-<anomer>-<config>-...
-# matching the ChEBI corpus refs and the codebase's general acylamino code. The
-# FREE mono sugar names correctly (mono path). N-acetyl sugars embedded in
+# matching the ChEBI corpus refs and the codebase's general acylamino code.  The
+# FREE mono sugar names correctly (mono path).  N-acetyl sugars embedded in
 # glycosides/oligos already fail-closed to 'unknown' at HEAD (the legacy
 # (glycosyloxy)parent fallback in decomposition/engine.py is OPSIN-unparseable once
 # F-CATALOG-JOIN puts a locant first) — acetamido vs acetylamino does not change
@@ -156,7 +156,7 @@ URONIC_ACID_NAMES = {
 }
 
 # ============================================================================
-# Acyclic (open-chain) sugars — PIN retained names (Wave 5,
+# Acyclic (open-chain) sugars — PIN retained names (Wave 5)
 # ============================================================================
 # The OPSIN carbohydrate import (integrated below by _integrate_opsin_carbohydrates)
 # stores these open-chain forms under DEPRECATED synonyms — dextrose / sorbitol /
@@ -164,39 +164,39 @@ URONIC_ACID_NAMES = {
 # makes the small-capital D/L retained name the PIN, so these hand-curated entries
 # (which ALWAYS win over the OPSIN import: the integrator skips any canonical SMILES
 # already in ALL_SUGAR_NAMES) emit the PIN instead. Descriptors are ASCII
-# (``D-``, Pitfall 6; the gold ``normalize`` lower-cases so casing is match-neutral
+# (``D-``, Pitfall 6; the gold ``normalize()`` lower-cases so casing is match-neutral
 # but accuracy-first requires the correct small-capital D for the user-facing name).
 # The standalone join in ``_handle_carbohydrate_lookup`` renders ("", "D", "glucose")
 # -> "D-glucose" and ("", "D", "glucaric acid") -> "D-glucaric acid".
 ACYCLIC_PIN_SUGAR_NAMES = {
-    # aldehydo-D-glucose (open chain) —; OPSIN synonym "dextrose"
+    # aldehydo-D-glucose (open chain) — OPSIN synonym "dextrose"
     "O=C[C@H](O)[C@@H](O)[C@H](O)[C@H](O)CO": ("", "D", "glucose"),
-    # D-glucitol (alditol, ose->itol) —; OPSIN synonym "sorbitol"
+    # D-glucitol (alditol, ose->itol) — OPSIN synonym "sorbitol"
     "OC[C@@H](O)[C@@H](O)[C@H](O)[C@@H](O)CO": ("", "D", "glucitol"),
-    # D-glucaric acid (aldaric, NOT meso) —; OPSIN synonym "saccharic acid"
+    # D-glucaric acid (aldaric, NOT meso) — OPSIN synonym "saccharic acid"
     "O=C(O)[C@@H](O)[C@@H](O)[C@H](O)[C@@H](O)C(=O)O": ("", "D", "glucaric acid"),
     # D-glyceraldehyde — (D/L small-capital); OPSIN stored lower-case
     "O=C[C@H](O)CO": ("", "D", "glyceraldehyde"),
     # xylitol (meso pentitol) —. BB requires the 'meso'
     # prefix ONLY for erythritol/ribitol/galactitol (xylitol is NOT enumerated), so
-    # bare 'xylitol' is the retained name here; OPSIN-RT verified. (NOTE W6-P1:
+    # bare 'xylitol' is the retained name here; OPSIN-RT verified.  (NOTE W6-P1:
     # the true meso-* PINs and D-glucosaminitol are OPSIN-2.9-UNPARSEABLE -> those
     # stay fail-closed, documented in internal notes)
     "OC[C@@H](O)[C@H](O)[C@@H](O)CO": ("", "", "xylitol"),
-    # W6B- 2-amino-2-deoxy-hexitols (aminoalditols,, the reduced
-    # forms of glucosamine/galactosamine/mannosamine. Verbatim OPSIN-generated
-    # PINs (OPSIN-RT verified). NOTE: the retained 'D-glucosaminitol' spelling is
+    # W6B- 2-amino-2-deoxy-hexitols (aminoalditols), the reduced
+    # forms of glucosamine/galactosamine/mannosamine.  Verbatim OPSIN-generated
+    # PINs (OPSIN-RT verified).  NOTE: the retained 'D-glucosaminitol' spelling is
     # OPSIN-2.9-UNPARSEABLE, and the ledger census SMILES for it has an UNDEFINED
     # C2 stereocentre (so no config can be assigned) -> that defective SMILES stays
     # fail-closed; only the fully-stereo-defined forms below are cataloged.
     "N[C@@H](CO)[C@@H](O)[C@H](O)[C@H](O)CO": ("", "", "2-amino-2-deoxy-D-glucitol"),
     "N[C@@H](CO)[C@@H](O)[C@@H](O)[C@H](O)CO": ("", "", "2-amino-2-deoxy-D-galactitol"),
     "N[C@H](CO)[C@@H](O)[C@H](O)[C@H](O)CO": ("", "", "2-amino-2-deoxy-D-mannitol"),
-    # W8-P7b.2 open-chain (aldehydo) uronic acids — (the Blue Book-53783):
+    # W8-P7b.2 open-chain (aldehydo) uronic acids — (the Blue Book):
     # aldose 'ose' -> 'uronic acid', C1 kept on the (potential) aldehyde. The RING
     # forms (alpha/β-D-glucopyranuronic acid) already name via URONIC_ACID_NAMES;
     # these are the open-chain aldehydo forms (currently emit systematic
-    #...-6-oxohexanoic acid). Structures OPSIN name->structure authoritative; all
+    # ...-6-oxohexanoic acid). Structures OPSIN name->structure authoritative; all
     # target names OPSIN-RT-clean (normal gate). Mirrors the D-glucaric acid entry.
     "O=C[C@H](O)[C@@H](O)[C@H](O)[C@H](O)C(=O)O": ("", "D", "glucuronic acid"),
     "O=C[C@H](O)[C@@H](O)[C@@H](O)[C@H](O)C(=O)O": ("", "D", "galacturonic acid"),
@@ -206,16 +206,16 @@ ACYCLIC_PIN_SUGAR_NAMES = {
 }
 
 # ============================================================================
-# Aldonic acids (open-chain sugar acids, — W6-P4
+# Aldonic acids (open-chain sugar acids) — W6-P4
 # ============================================================================
 # Aldonic acids = aldose C1 CHO oxidized to COOH; the PIN is the retained
 # carbohydrate '<config>-<stem>onic acid' (e.g. D-gluconic acid), NOT the
 # systematic '(2R,3S,4R,5R)-...hexanoic acid' the general acid namer emits.
 # Complete D/L aldotetronic + aldopentonic + aldohexonic set (28 rows), generated
 # by OPSIN (name -> SMILES) + RDKit-canonicalized (mirrors the SYSTEMATIC_
-# MONOSACCHARIDE_NAMES generation). The standalone join renders
-# ("", "D", "gluconic acid") -> "D-gluconic acid". Adding these to ALL_SUGAR_NAMES
-# makes classify_compound_class perceive them as 'carbohydrate' so lookup_sugar
+# MONOSACCHARIDE_NAMES generation).  The standalone join renders
+# ("", "D", "gluconic acid") -> "D-gluconic acid".  Adding these to ALL_SUGAR_NAMES
+# makes classify_compound_class() perceive them as 'carbohydrate' so lookup_sugar
 # emits the retained PIN before the general acid namer runs.
 ALDONIC_ACID_NAMES = {
     "O=C(O)[C@H](O)[C@H](O)CO": ("", "D", "erythronic acid"),
@@ -250,7 +250,7 @@ ALDONIC_ACID_NAMES = {
 
 # ============================================================================
 # W6-P4 carbohydrate-derivative catalogs (OPSIN-generated + independently
-# RT-verified in-thread; workflow wf_5feae8ea-b73). Each entry's (anomer,config,
+# RT-verified in-thread; workflow wf_5feae8ea-b73).  Each entry's (anomer,config,
 # base) reproduces the BB PIN through name_free_sugar's join / F-CATALOG-JOIN.
 # ============================================================================
 # Aldonamides: aldonic COOH -> CONH2 -> '<config>-<stem>onamide'
@@ -286,9 +286,9 @@ ALDONAMIDE_NAMES = {
     "NC(=O)[C@@H](O)[C@H](O)[C@@H](O)CO": ("", "L", "xylonamide"),
 }
 
-# Free open-chain aldoses / Table 10.2): the bare retained name is the
+# Free open-chain aldoses (/ Table 10.2): the bare retained name is the
 # acyclic-aldehydic-form PIN (D-glucose already in ACYCLIC_PIN_SUGAR_NAMES; the
-# cyclic pyranose/furanose forms are keyed separately). 27 rows (D/L glyceraldehyde
+# cyclic pyranose/furanose forms are keyed separately).  27 rows (D/L glyceraldehyde
 # + aldotetr/pent/hex, minus the pre-existing D-glucose).
 ACYCLIC_ALDOSE_NAMES = {
     "O=C[C@H](O)[C@H](O)[C@H](O)[C@H](O)CO": ("", "D", "allose"),
@@ -321,8 +321,8 @@ ACYCLIC_ALDOSE_NAMES = {
 }
 
 # Free open-chain 2-ketoses: retained Table-10.3 names are the PIN
-# for C3-C6 acyclic ketoses "customarily used"; mirrors the retained
-# aldose treatment). 14 rows (D/L erythrulose, ribulose, xylulose, psicose,
+# for C3-C6 acyclic ketoses ("customarily used"; mirrors the retained
+# aldose treatment).  14 rows (D/L erythrulose, ribulose, xylulose, psicose,
 # fructose, sorbose, tagatose).
 ACYCLIC_KETOSE_NAMES = {
     "O=C(CO)[C@H](O)CO": ("", "D", "erythrulose"),
@@ -341,12 +341,12 @@ ACYCLIC_KETOSE_NAMES = {
     "O=C(CO)[C@H](O)[C@@H](O)CO": ("", "L", "xylulose"),
 }
 
-# Anhydro sugars /: intramolecular ether cited by the
-# 'n,m-anhydro' prefix. These are BICYCLIC — the SMILES-keyed catalog entry makes
+# Anhydro sugars (/): intramolecular ether cited by the
+# 'n,m-anhydro' prefix.  These are BICYCLIC — the SMILES-keyed catalog entry makes
 # classify_compound_class perceive them as carbohydrate (lookup_sugar is its FIRST
 # check), so CARBOHYDRATE_LOOKUP (priority 1000) fires ABOVE the general bicyclic
 # namer that previously emitted a WRONG-stereo dioxabicyclooctane name (accuracy fix
-# for 1,6-anhydro-β-D-glucopyranose). F-CATALOG-JOIN inserts anomer/config.
+# for 1,6-anhydro-β-D-glucopyranose).  F-CATALOG-JOIN inserts anomer/config.
 ANHYDRO_SUGAR_NAMES = {
     "O[C@H]1[C@@H](O)[C@@H]2OC[C@@H](O2)[C@H]1O": ("β", "D", "1,6-anhydro-allopyranose"),
     "O[C@H]1[C@H](O)[C@@H]2OC[C@@H](O2)[C@H]1O": ("β", "D", "1,6-anhydro-altropyranose"),
@@ -363,7 +363,7 @@ ANHYDRO_SUGAR_NAMES = {
 # Aldaric acids: both termini COOH -> '<config>-<stem>aric acid'.
 # CHIRAL members only (D/L); the SYMMETRIC/meso ones (mucic/galactaric, meso-ribaric,
 # meso-xylaric, meso-allaric) are FAIL-CLOSED — their PIN needs 'meso-' which OPSIN
-# 2.9 cannot parse (see CENSUS). D-glucaric already in ACYCLIC_PIN_SUGAR_NAMES.
+# 2.9 cannot parse (see CENSUS).  D-glucaric already in ACYCLIC_PIN_SUGAR_NAMES.
 ALDARIC_ACID_NAMES = {
     "O=C(O)[C@@H](O)[C@H](O)[C@H](O)[C@H](O)C(=O)O": ("", "D", "altraric acid"),
     "O=C(O)[C@@H](O)C(O)[C@H](O)C(=O)O": ("", "D", "arabinaric acid"),
@@ -377,7 +377,7 @@ ALDARIC_ACID_NAMES = {
 }
 
 # Thio sugars: ring-O replaced by ring-S, '5-thio-<anomer>-<config>-
-# glycopyranose'. Like anhydro, the catalog entry self-heals classify (lookup_sugar
+# glycopyranose'.  Like anhydro, the catalog entry self-heals classify (lookup_sugar
 # runs before the ring-O SMARTS gate) so the sugar handler fires.
 THIO_SUGAR_NAMES = {
     "OC[C@H]1S[C@H](O)[C@H](O)[C@@H](O)[C@H]1O": ("α", "D", "5-thio-galactopyranose"),
@@ -409,20 +409,20 @@ AMINO_SUGAR_NAMES = {
 
 
 # ============================================================================
-# Systematic monosaccharide stereo family (, /
+# Systematic monosaccharide stereo family (/)
 # ============================================================================
 #
 # The complete common-monosaccharide stereochemical family, generated by OPSIN
 # (name -> SMILES) and RDKit-canonicalized, covering every combination the
 # hand-curated tables above missed: aldotetroses / aldopentoses / aldohexoses +
 # 2-ketopentoses / 2-ketohexoses, BOTH D and L configuration, pyranose AND
-# furanose ring forms, and alpha / beta / anomer-unspecified. Each entry was
+# furanose ring forms, and alpha / beta / anomer-unspecified.  Each entry was
 # full-structure OPSIN-round-trip verified (name emitted from the tuple parses
-# back to the stored structure). Extending ALL_SUGAR_NAMES with these both
+# back to the stored structure).  Extending ALL_SUGAR_NAMES with these both
 # (a) grows lookup_sugar's exact-canonical fast-path and (b) grows the
 # _SKELETON_FINGERPRINT_INDEX the structure deriver recognize_sugar_skeleton
 # maps to -- verified to add NO fingerprint collisions and regress NO existing
-# catalog entry . Root-cause completion of the sugar catalog, not a
+# catalog entry. Root-cause completion of the sugar catalog, not a
 # per-molecule special case (the / S2a / S57 OPSIN-derivation pattern).
 SYSTEMATIC_MONOSACCHARIDE_NAMES = {
     # allofuranose
@@ -646,8 +646,8 @@ SYSTEMATIC_MONOSACCHARIDE_NAMES = {
 
 ULOSONIC_ACID_NAMES = {
     # W6B-: 2-ulosonic acids — KDO, KDN, N-glycolylneuraminic
-    # acid. OPSIN-generated verbatim PINs; RT-verified. (Neu5Ac + neuraminic
-    # acid already emit elsewhere.) Cataloging these FIXES the general
+    # acid.  OPSIN-generated verbatim PINs; RT-verified.  (Neu5Ac + neuraminic
+    # acid already emit elsewhere.)  Cataloging these FIXES the general
     # ring-carboxylic namer's stereo-dropping output (e.g. KDN was mis-named
     # '...2-(1,2,3-trihydroxypropyl)oxane-6-carboxylic acid' with no side-chain
     # stereo).
@@ -892,7 +892,7 @@ def _build_nonstereo_fallback():
     ``alpha``/``D`` descriptors (which this function correctly does) is not enough
     to make the answer stereochemistry-free. Naming a stereo-free ring
     ``glucopyranose`` asserts four stereocentres the input never defined, and
-     cannot see it because it compares the InChIKey skeleton block.
+    cannot see it because it compares the InChIKey skeleton block.
 
     Failing closed here is safe rather than lossy: ``recognize_sugar_skeleton``
     already returns None for a stereo-free ring, so the whole sugar path declines
@@ -943,10 +943,10 @@ _build_nonstereo_fallback()
 # ============================================================================
 
 #: The retained carbohydrate name that stands beside a PIN. "Double and triple bonds"
-#: (the Blue Book) prints '(2R)-2,3-dihydroxypropanal (PIN)' (:45194) for D-glyceraldehyde, and
-#: Table 10.2 of PARENT MONOSACCHARIDES (:52737) lists the retained name 'D-glyceraldehyde' after it,
-#: with (:52733): "These retained names are customarily used when the acyclic aldose or ketose has
-#: a carbon chain consisting of four, five, or six carbon atoms"; INTRODUCTION (:50943), "Preferred IUPAC
+#: (the Blue Book) prints '(2R)-2,3-dihydroxypropanal (PIN)' for D-glyceraldehyde, and
+#: Table 10.2 of PARENT MONOSACCHARIDES lists the retained name 'D-glyceraldehyde' after it,
+#: with: "These retained names are customarily used when the acyclic aldose or ketose has
+#: a carbon chain consisting of four, five, or six carbon atoms"; INTRODUCTION, "Preferred IUPAC
 #: names (PINs) are not identified for the compounds in this Chapter". The retained name is no PIN, so the
 #: lookup does not offer it: the structure is named systematically.
 _TRIOSE_WITH_SYSTEMATIC_PIN = frozenset({"glyceraldehyde"})
@@ -976,7 +976,7 @@ def lookup_sugar(canonical_smiles: str) -> Optional[Tuple[str, str, str]]:
     Examples:
         >>> lookup_sugar("OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O")
         ('beta', 'D', 'glucopyranose')
-        >>> lookup_sugar("OCC1OC(O)C(O)C(O)C1O") # non-stereo hexopyranose
+        >>> lookup_sugar("OCC1OC(O)C(O)C(O)C1O")  # non-stereo hexopyranose
         None
         >>> lookup_sugar("CCCC")
         None
@@ -1036,8 +1036,8 @@ def sugar_to_glycosyloxy_prefix(
 def glycosyl_substituent_prefix(mol, frag_atoms, attach_idx) -> Optional[str]:
     """Name an O-linked cyclic monosaccharide substituent, or None.
 
-    Blue Book ** "*O*-Glycosyl compounds"**
-    (``the Blue Book Blue Book``):
+    Blue Book "*O*-Glycosyl compounds"**
+    (the Blue Book):
 
         "The substituent group formed by removal of a hydrogen atom from the
         anomeric -OH group is considered as a compound substituent group formed
@@ -1046,18 +1046,18 @@ def glycosyl_substituent_prefix(mol, frag_atoms, attach_idx) -> Optional[str]:
         characteristic group to be assigned to the monosaccharide or to the
         aglycone component."
 
-    Its worked example (``:53927``) fixes every open question::
+    Its worked example fixes every open question::
 
         1-[4-(β-D-glucopyranosyloxy)phenyl]ethan-1-one
-          [not 4'-(β-D-glucopyranosyloxy)acetophenone...]
+          [not 4'-(β-D-glucopyranosyloxy)acetophenone ...]
           (not 4-acetylphenyl β-D-glucopyranoside;
            a ketone is senior to a hydroxy compound)
 
     The glycosyloxy group is a *detachable prefix on the aglycone parent*, so it
     is cited **at the aglycone's attachment locant** (``4-``) inside enclosing
     marks, and the glycosylated oxygen appears **only** inside that prefix --
-    the parent must not also cite it as a hydroxy. Per ****
-    (``:53896``) "No locant is added to the name of the substituent to indicate
+    the parent must not also cite it as a hydroxy. Per
+    "No locant is added to the name of the substituent to indicate
     the position of the free valence", so the glycosyl token itself carries no
     internal locant.
 
@@ -1069,12 +1069,12 @@ def glycosyl_substituent_prefix(mol, frag_atoms, attach_idx) -> Optional[str]:
     Deliberately fails closed (returns ``None``, so the cascade falls through)
     for every shape whose PIN morphology is a *different* construction:
 
-    * a **substituted** glycosyl -- 's third example (``:53935``)
+    * a **substituted** glycosyl -- 's third example
       spells it ``5-{[4,6-dideoxy-4-(dimethylamino)-α-D-glucopyranosyl]oxy}``,
       i.e. the decorated glycosyl goes inside its own enclosing marks before
       'oxy'. ``sugar_to_glycosyloxy_prefix`` cannot build that, so a base name
       carrying any locant or decoration is refused rather than mis-spelled.
-    * a **uronic** glycosyl -- 's second example (``:53929``) cites
+    * a **uronic** glycosyl -- 's second example cites
       it as ``β-D-glucopyranosyluronic acid``, not as a '...osyloxy' token.
       The naive contraction 'glucuronopyranosyloxy' is a fabricated morpheme
       (measured: OPSIN cannot parse it), so it is refused here.
@@ -1175,10 +1175,10 @@ def sugar_to_glycoside_class_name(
     Transforms the base sugar name ending from ``-ose`` to ``-oside``
     (so ``glucopyranose`` -> ``glucopyranoside``, ``fructofuranose`` ->
     ``fructofuranoside``) and prepends the ASCII ``anomer-config-`` descriptor
-    cluster when both are present /).
+    cluster when both are present (/).
 
     The descriptors stay ASCII (``β-D-``), never Greek ``β`` — the gold
-    harness ``normalize`` does not transliterate (Pitfall 6).
+    harness ``normalize()`` does not transliterate (Pitfall 6).
 
     Args:
         anomer: Anomeric descriptor ("alpha", "beta", or "").
@@ -1213,7 +1213,7 @@ def uronic_glycoside_head(
     """Convert a uronic-acid sugar tuple to its functional-class glycoside head.
 
     The catalog base for a uronic acid is ``glucuronopyranose`` (URONIC_ACID_NAMES
-    :137); but the IUPAC glycoside head form is NOT ``glucuronopyranoside`` — it is
+    ); but the IUPAC glycoside head form is NOT ``glucuronopyranoside`` — it is
     ``glucopyranosiduronic acid`` (the ``-ose`` -> ``-oside`` swap applies to the
     *parent* hexose stem, and the C6-carboxyl becomes the ``-uronic acid`` suffix).
     ``sugar_to_glycoside_class_name`` would wrongly emit ``glucuronopyranoside``.
@@ -1223,7 +1223,7 @@ def uronic_glycoside_head(
     against CHEBI:133504/133517). Galacto is forward-looking (Assumption A1: no corpus
     row, RT unverified) — kept in the map but carries no gold dependency.
 
-    Blue Book : "change 'pyran' to 'pyranoside', elide final
+    Blue Book: "change 'pyran' to 'pyranoside', elide final
     'e', giving 'pyranosiduronic acid'." Example: methyl
     β-D-glucopyranosiduronic acid.
 
@@ -1260,15 +1260,15 @@ def uronic_free_acid_name(
     """Convert a uronic-acid sugar tuple to its FREE-acid (non-glycoside) name.
 
     The catalog base for a uronic acid is ``glucuronopyranose``
-    (``URONIC_ACID_NAMES``:137); but that string is OPSIN-UNPARSEABLE — emitting
-    it as a free name yields ``unknown organic compound`` . The correct
+    (``URONIC_ACID_NAMES``); but that string is OPSIN-UNPARSEABLE — emitting
+    it as a free name yields ``unknown organic compound``. The correct
     IUPAC free-acid form is ``glucopyranuronic acid``: the parent hexose stem
     keeps its ``-pyranose`` ring designator, the final ``-e`` is elided, and the
     C6-carboxyl is named with the ``-uronic acid`` suffix
     (``glucopyranose`` -> ``glucopyran`` + ``uronic acid`` =
     ``glucopyranuronic acid``).
 
-    This is the FREE-acid sibling of:func:`uronic_glycoside_head` (which emits
+    This is the FREE-acid sibling of :func:`uronic_glycoside_head` (which emits
     the ``-osiduronic acid`` *glycoside* head). Both are implemented as explicit
     maps (NOT string surgery — the contributor guide root-cause; avoids the ``gluc`` ->
     ``gluco`` edge cases). ``URONIC_ACID_NAMES`` keeps its base value
@@ -1280,7 +1280,7 @@ def uronic_free_acid_name(
     Galacto is forward-looking (Assumption A1: no corpus/gold row, RT
     unverified) — kept in the map but carries no gold dependency.
 
-    Blue Book : a monosaccharide whose terminal
+    Blue Book: a monosaccharide whose terminal
     ``-CH2OH`` is oxidized to ``-COOH`` is named by changing the ``-ose`` of the
     parent name to ``-uronic acid``.
 
@@ -1291,7 +1291,7 @@ def uronic_free_acid_name(
 
     Returns:
         The free uronic-acid name, e.g. "β-D-glucopyranuronic acid";
-        None for a non-uronic / unknown base (fail-closed,).
+        None for a non-uronic / unknown base (fail-closed).
 
     Examples:
         >>> uronic_free_acid_name("beta", "D", "glucuronopyranose")
@@ -1329,7 +1329,7 @@ def uronic_free_acid_name(
 #
 # recognize_sugar_skeleton derives (anomer, config, base) directly from a
 # molecule's CIP-stereocenter fingerprint, generalizing the exact-stereo
-# catalog (lookup_sugar) past its keyed SMILES. It is hard-gated  to
+# catalog (lookup_sugar) past its keyed SMILES. It is hard-gated to
 # reproduce ALL_SUGAR_NAMES for every structurally-clean stereo entry, and
 # fails closed (returns None) on any deviation from the clean hexose/pentose
 # OH/H/CH2OH fingerprint (deoxy / amino / N-acetyl / uronic / C-modified,
@@ -1339,7 +1339,7 @@ def uronic_free_acid_name(
 #
 # alpha/beta is the configuration-RELATIVE anomeric relationship of
 # — it is NOT the raw anomeric CIP label (which inverts between
-# D and L). We therefore do not read raw anomeric CIP; we map the full
+# D and L).  We therefore do not read raw anomeric CIP; we map the full
 # ordered ring-stereocenter CIP fingerprint to the catalog tuple, which is
 # gate-proven distinguishing across all clean entries.
 
@@ -1356,7 +1356,7 @@ def _ensure_cip(mol) -> None:
 
 
 def _is_clean_sugar_ring(mol, ring) -> bool:
-    """True iff `ring` is the clean hexose/pentose OH/H/CH2OH fingerprint .
+    """True iff `ring` is the clean hexose/pentose OH/H/CH2OH fingerprint.
 
     A single 5- or 6-membered ring with exactly one ring oxygen, every ring
     carbon bearing only OH (or one exocyclic CH2OH-rooted carbon chain), no
@@ -1430,7 +1430,7 @@ def _exocyclic_carbon_descriptor(mol, ring_idx, ringset):
     per-substituent chain descriptors, each entry ``(depth, CIP, has_O)``.
 
     ``has_O`` records whether the exocyclic carbon carries an oxygen neighbour.
-    Without it  a 6-deoxy CH3 tail and a clean CH2OH tail produce an
+    Without it a 6-deoxy CH3 tail and a clean CH2OH tail produce an
     IDENTICAL ``(depth, CIP)`` descriptor — so a NON-idealized deoxy ring would
     collide with a clean hexose fingerprint and recover the wrong parent.
     Encoding the O-distinction makes a leftover deoxy tail structurally distinct
@@ -1563,11 +1563,11 @@ def recognize_sugar_skeleton(
 
     Generalizes the exact-stereo ``lookup_sugar`` catalog: it maps the
     molecule's canonical ring-stereocenter CIP fingerprint to the catalog
-    ``(anomer, config, base)`` tuple. Hard-gated  to reproduce every
+    ``(anomer, config, base)`` tuple. Hard-gated to reproduce every
     structurally-clean stereo catalog entry; returns ``None`` (never a wrong
     tuple) on any deviation from the clean hexose/pentose OH/H/CH2OH
     fingerprint — deoxy / amino / N-acetyl / uronic / C-modified / non-6-ring
-    sugars defer to the catalog or a phase (, fail-closed).
+    sugars defer to the catalog or a phase (fail-closed).
 
     Args:
         mol: RDKit Mol of the free-sugar fragment (anomeric -OH present).
@@ -1605,27 +1605,27 @@ def recognize_sugar_skeleton(
 
 
 # ============================================================================
-# Systematic monosaccharide engine (a phase, -04,
+# Systematic monosaccharide engine (a phase, -04)
 # ============================================================================
 #
 # name_monosaccharide_systematic is a sibling GENERALIZATION of
-# recognize_sugar_skeleton : where the clean-ring deriver fails closed on
+# recognize_sugar_skeleton: where the clean-ring deriver fails closed on
 # a deoxy / amino / uronic ring, the systematic engine classifies the modified
-# positions structurally , PHYSICALLY idealizes the ring to its parent
+# positions structurally, PHYSICALLY idealizes the ring to its parent
 # aldose skeleton (RWMol edit + re-CIP, Pitfall 1 — the raw modified fingerprint
 # does NOT equal the clean parent, so idealization MUST be physical), recovers
 # (anomer, config, base) from the gate-proven _SKELETON_FINGERPRINT_INDEX, and
 # re-applies the modifications as detachable prefixes / the -uronic acid suffix
 # with STRUCTURALLY-derived locants — never string surgery on a derived base
-# (the contributor guide root-cause). Fail-closed : any unrecognized modification,
+# (the contributor guide root-cause). Fail-closed: any unrecognized modification,
 # out-of-scope ring, or unindexed (C7+) fingerprint returns None so the existing
 # pipeline (catalog / oxane / decomposition / acyclic) stays byte-identical.
 
 # Explicit clean-parent-base -> uronic-tagged-base map (Warning 2 / Pitfall 5).
 # The idealized fingerprint lookup recovers the CLEAN parent base
 # ("glucopyranose"), but uronic_free_acid_name's map keys on the uronic-tagged
-# base ("glucuronopyranose"). This is an EXPLICIT map, NEVER inline string
-# substitution (str.replace / re.sub) on a derived base name. An out-of-map
+# base ("glucuronopyranose").  This is an EXPLICIT map, NEVER inline string
+# substitution (str.replace / re.sub) on a derived base name.  An out-of-map
 # skeleton has no verified uronic name -> the URONIC branch FAILS CLOSED.
 #: completed to all 8 aldohexose uronic acids. Every
 # free-acid name is OPSIN-round-trip verified; the idealize->recover chain was
@@ -1666,8 +1666,8 @@ def _o_acid_ester_prefix(mol, o_idx: int):
     an EXTRA substituent ON TOP of the position's own retained hydroxyl
     (``OC(O)...`` — two oxygens at C6) rather than a substitution of its H, so
     they emit a WRONG (extra-oxygen) molecule here. The carbohydrate ``O-``
-    prefix table /.1.3) governs a sugar ring position, never the
-    general / prefix table cited elsewhere in this tree for a
+    prefix table governs a sugar ring position, never the
+    general /prefix table cited elsewhere in this tree for a
     non-carbohydrate parent (``composer.py``/``seniority.py``/``phosphorus.py``).
     """
     o_atom = mol.GetAtomWithIdx(o_idx)
@@ -1714,7 +1714,7 @@ def _n_sulfamate_prefix(mol, n_idx: int) -> Optional[int]:
     """Classify a ring-amino nitrogen further substituted with a sulfo group
     (``-NH-SO3H``, the N-sulfonate/sulfamate of heparin's N-sulfoglucosamine).
 
-    Returns the sulfamate S atom index (for:func:`_idealize_to_parent` to
+    Returns the sulfamate S atom index (for :func:`_idealize_to_parent` to
     strip, leaving a bare amino N idealized to -OH like plain ``amino``), or
     ``None`` when the nitrogen is not this exact neutral shape (bare amino,
     N-acyl, N-alkyl, charged, or an anionic sulfamate — all a different
@@ -1747,8 +1747,8 @@ def _n_sulfamate_prefix(mol, n_idx: int) -> Optional[int]:
 
 def _o_plain_acyl_prefix(mol, o_idx: int) -> Optional[int]:
     """Classify an exocyclic oxygen as a PLAIN carboxylic-ester linker
-    (BB, e.g. an O-acetyl/O-benzoyl on a sugar ring position or
-    its C6 tail) -- distinct from:func:`_o_acid_ester_prefix`'s S/P-centred
+    (BB e.g. an O-acetyl/O-benzoyl on a sugar ring position or
+    its C6 tail) -- distinct from :func:`_o_acid_ester_prefix`'s S/P-centred
     sulfate/phosphate case, which is tried first by every caller.
 
     Returns the acyl (carbonyl) carbon's atom index, or ``None`` when
@@ -1810,10 +1810,10 @@ def _n_plain_acyl_prefix(mol, n_idx: int) -> Optional[int]:
 
 
 def _o_acyl_word(mol, sugar_c: int, ester_o: int, acyl_c: int) -> Optional[str]:
-    """The O-acyl PREFIX word (``acetyl`` / ``benzoyl`` /...) for a plain
-    ester at a sugar position (BB, e.g. ``6-O-acetyl-``).
+    """The O-acyl PREFIX word (``acetyl`` / ``benzoyl`` / ...) for a plain
+    ester at a sugar position (BB e.g. ``6-O-acetyl-``).
 
-    Mirrors:func:`_acyl_to_ate_word`'s fragment-isolation recipe (cleave
+    Mirrors :func:`_acyl_to_ate_word`'s fragment-isolation recipe (cleave
     ``sugar_c—ester_o``, keep the acyl side -- the freed ester-O
     resanitizes to a bare -OH, reconstructing the free acid R-COOH) but
     converts the recovered acid name to its ACYL form (via
@@ -1862,9 +1862,9 @@ def _o_acyl_word(mol, sugar_c: int, ester_o: int, acyl_c: int) -> Optional[str]:
 
 
 def _n_acyl_amido_word(mol, ring_n: int, acyl_c: int) -> Optional[str]:
-    """The N-acyl AMIDO prefix word (``acetamido`` / ``benzamido`` /...)
+    """The N-acyl AMIDO prefix word (``acetamido`` / ``benzamido`` / ...)
     for a ring nitrogen bearing a plain acyl group (BB +
-     method (1); GlcNAc's own catalogued trivial name already
+    method (1); GlcNAc's own catalogued trivial name already
     spells this exact group ``2-acetamido``, so this generalizes the SAME
     convention to an N-acyl the catalog does not carry).
 
@@ -1919,11 +1919,11 @@ def _n_acyl_amido_word(mol, ring_n: int, acyl_c: int) -> Optional[str]:
 def _build_o_acyl_prefix_terms(o_acyl_mods):
     """Group O-acyl ``(locant, acyl_word)`` pairs sharing the SAME acyl word
     into an alphabetized detachable prefix term (``6-O-acetyl`` /
-    ``3,6-di-O-acetyl``), mirroring:func:`_build_o_acid_prefix_terms`'s
+    ``3,6-di-O-acetyl``), mirroring :func:`_build_o_acid_prefix_terms`'s
     locant-marker convention. A MIXED-acyl ring (different acyl words at
     different locants) is out of scope for this grouping -> ``None``
-    (fail-closed, mirrors:func:`_name_sugar_acyl_ester`'s own "mixed acyl
-    -> fail-closed" rule); an empty input -> ```` (no-op)."""
+    (fail-closed, mirrors :func:`_name_sugar_acyl_ester`'s own "mixed acyl
+    -> fail-closed" rule); an empty input -> ``[]`` (no-op)."""
     if not o_acyl_mods:
         return []
     words = {w for _loc, w in o_acyl_mods}
@@ -1991,7 +1991,7 @@ def _strip_o_esters_for_catalog_check(mol):
 
 def _build_o_acid_prefix_terms(o_sulfo, o_phospho):
     """Group O-sulfo/O-phospho ``(locant, word)`` pairs by protonation word
-    into alphabetized detachable prefix terms (BB P-102.5.6.1.2/.1.3's
+    into alphabetized detachable prefix terms (BB 's
     ``O-`` locant-marker form, e.g. ``"2,3-di-O-sulfo"``).
 
     Returns a list of ``(alpha_key, rendered_term)`` tuples (the alpha key
@@ -2016,7 +2016,7 @@ def _build_o_acid_prefix_terms(o_sulfo, o_phospho):
 
 
 def _classify_sugar_positions(mol, ring, ring_oxygen, anomeric_idx):
-    """Classify a single sugar ring's modified positions structurally .
+    """Classify a single sugar ring's modified positions structurally.
 
     Numbers the ring per IUPAC carbohydrate locants (anomeric C = C1; walk away
     from the ring-O for C2..C5 on a pyranose / C2..C4 on a furanose; the
@@ -2025,17 +2025,17 @@ def _classify_sugar_positions(mol, ring, ring_oxygen, anomeric_idx):
 
     * a ring carbon whose only exocyclic carbon is a bare terminal methyl
       (no exocyclic O, degree 1) -> DEOXY at that exocyclic carbon's locant
-      (the 6-deoxy methyl tail,;
+      (the 6-deoxy methyl tail);
     * a ring carbon bearing an exocyclic nitrogen -> AMINO at the ring carbon's
-      locant, cited ``x-amino-x-deoxy`` — the N replaces the C-OH);
+      locant, cited ``x-amino-x-deoxy`` (— the N replaces the C-OH);
     * a ring carbon whose exocyclic carbon is oxidized to a carboxyl
       (CH2OH -> COOH, an exocyclic carbon with two O neighbours incl. a double
       bond) -> URONIC at that exocyclic carbon's locant.
 
     Returns a dict ``{"deoxy": [locants], "amino": [locants], "uronic":
     [locants]}`` of STRUCTURALLY-derived locants, or ``None`` if the ring carries
-    a modification this classifier does not recognize (fail-closed,) — so
-    the engine never emits a partial / guessed sugar name. A clean ring yields
+    a modification this classifier does not recognize (fail-closed) — so
+    the engine never emits a partial / guessed sugar name.  A clean ring yields
     all-empty lists (-> the engine returns None: a clean ring is
     recognize_sugar_skeleton's / lookup_sugar's job).
     """
@@ -2080,11 +2080,11 @@ def _classify_sugar_positions(mol, ring, ring_oxygen, anomeric_idx):
             sym = nbr.GetSymbol()
             if sym == "O":
                 # Engine-2: an O-sulfate/O-phosphate-MONOester ring
-                # substituent (BB /.1.3) — everything else
+                # substituent (BB) — everything else
                 # (a plain hydroxyl, the anomeric -OR, a glycosidic bridge —
                 # already relaxed to -OH by the unit isolator) is clean —
                 # UNLESS it is a plain carboxylic ester (.2, BB
-                #: an O-acyl ring substituent, tried second so
+                #): an O-acyl ring substituent, tried second so
                 # the S/P-centred check above keeps first claim.
                 acid = _o_acid_ester_prefix(mol, nbr.GetIdx())
                 if acid is not None:
@@ -2107,7 +2107,7 @@ def _classify_sugar_positions(mol, ring, ring_oxygen, anomeric_idx):
                 # 2-deoxy-2-fluoro-D-galactopyranose, + halogeno prefix).
                 # Only a terminal monovalent halogen substituting the ring C-OH
                 # is in scope; the halogen idealizes back to -OH (halogen -> O),
-                # so the position is BOTH deoxy and halo. A halogen that is not a
+                # so the position is BOTH deoxy and halo.  A halogen that is not a
                 # simple ring-carbon substituent (degree != 1) is out of scope ->
                 # fail closed (never a wrong / partial name).
                 if nbr.GetDegree() != 1:
@@ -2123,7 +2123,7 @@ def _classify_sugar_positions(mol, ring, ring_oxygen, anomeric_idx):
                 # distinct (out-of-scope) regime: its decoration is invisible to
                 # the ring-CIP fingerprint, so classifying it as plain `amino`
                 # would silently DROP the substituent and ship a wrong name
-                # . Fail closed instead (the contributor guide fail-closed mandate):
+                #. Fail closed instead (the contributor guide fail-closed mandate):
                 # the structure cascade-continues to the catalog / decomposition.
                 # Bare -NH2 == the N's only heavy-atom neighbour is this ring
                 # carbon (heavy degree 1), neutral, and carries its two H.
@@ -2190,7 +2190,7 @@ def _classify_sugar_positions(mol, ring, ring_oxygen, anomeric_idx):
     # missing on a non-terminal carbon) it would surface as a clean carbon here;
     # this engine handles the terminal 6-deoxy + amino + uronic classes only —
     # additional deoxy positions are out of scope and would idealize-mismatch,
-    # caught downstream by the fingerprint lookup. Record the last ring locant
+    # caught downstream by the fingerprint lookup.  Record the last ring locant
     # so the caller can sanity-check hexose vs pentose if needed.
     found["_last_ring_locant"] = last_ring_locant
     return found
@@ -2204,30 +2204,30 @@ def _idealize_to_parent(mol):
     each edit VERIFIED to reproduce the canonical SMILES of clean
     β-D-glucopyranose):
 
-    * DEOXY -> add an exocyclic O to each bare terminal ring-attached methyl C
+    * DEOXY  -> add an exocyclic O to each bare terminal ring-attached methyl C
       (CH3 -> CH2OH);
     * URONIC -> ``RemoveAtom`` the double-bonded O on each ring-attached COOH
       carbon (COOH -> CH2OH);
-    * AMINO -> ``SetAtomicNum(8)`` on each (bare primary) nitrogen
+    * AMINO  -> ``SetAtomicNum(8)`` on each (bare primary) nitrogen
       (C-N -> C-OH).
 
     A modified sugar may carry SEVERAL of these at once (e.g. a 6-deoxy-2-amino
-    hexose). Treating them as mutually exclusive ``if/elif/else``  only
+    hexose). Treating them as mutually exclusive ``if/elif/else`` only
     idealizes ONE position and leaves the rest, producing a structure whose
     fingerprint does NOT represent the true idealized parent — and shipping a
-    wrong recovered base/anomer/config. We therefore enumerate ALL modification
+    wrong recovered base/anomer/config.  We therefore enumerate ALL modification
     sites up-front (on the un-edited copy, so index/degree tests are stable) and
-    apply every edit; nothing is left un-idealized. The downstream
+    apply every edit; nothing is left un-idealized.  The downstream
     ``_is_clean_sugar_ring`` re-check + the fingerprint lookup then either
     recover a clean parent or fail closed (never a partially-idealized guess).
 
     Idealization MUST be physical, not analytic: the raw modified-sugar CIP
     fingerprint does NOT match the clean parent (Pitfall 1 — e.g. the uronic C6
-    carboxyl re-ranks C5 R->S). After the edits the molecule is sanitized and
+    carboxyl re-ranks C5 R->S).  After the edits the molecule is sanitized and
     re-CIP'd by the caller before fingerprinting.
 
     Mirrors the in-tree RWMol-edit-then-sanitize analog
-    ``rules/lipids.py::_acid_fragment_name``. Returns the idealized (NEW) mol,
+    ``rules/lipids.py::_acid_fragment_name``.  Returns the idealized (NEW) mol,
     or ``None`` on sanitize failure (T-183-04: never crash on a malformed ring).
     The input mol is never mutated (pure — operates on an RWMol copy).
     """
@@ -2241,7 +2241,7 @@ def _idealize_to_parent(mol):
     nitrogen_idxs = [a.GetIdx() for a in rw.GetAtoms() if a.GetSymbol() == "N"]
     # Halo (deoxy-halogeno): each monovalent halogen substituting a ring C-OH is
     # restored to -OH (halogen -> O -> -OH after sanitize), mirroring the amino
-    # N -> O edit. classify has already gated these to degree-1 ring-carbon
+    # N -> O edit.  classify has already gated these to degree-1 ring-carbon
     # substituents, so a plain SetAtomicNum(8) is valence-safe.
     halogen_idxs = [
         a.GetIdx() for a in rw.GetAtoms()
@@ -2266,10 +2266,10 @@ def _idealize_to_parent(mol):
         for a in rw.GetAtoms()
         if a.GetSymbol() == "C" and a.GetDegree() == 1
     ]
-    # Engine-2: O-SULFO / O-PHOSPHONO ester branches (BB /.1.3)
+    # Engine-2: O-SULFO / O-PHOSPHONO ester branches (BB)
     # — the linker O/N keeps its OWN index (it idealizes to a bare hydroxyl /
     # amino below); the acid centre (S/P) + its own oxygens are collected here
-    # for removal. N-SULFO (heparin's N-sulfoglucosamine): the sulfamate S
+    # for removal.  N-SULFO (heparin's N-sulfoglucosamine): the sulfamate S
     # branch on an amino nitrogen is stripped the same way; the nitrogen
     # itself is still flipped N -> O by the AMINO edit (it is also in
     # ``nitrogen_idxs`` above).
@@ -2302,13 +2302,13 @@ def _idealize_to_parent(mol):
             acid_branch_atoms |= _bfs_branch(rw, n_acyl_c, idx)
 
     try:
-        # AMINO / N-SULFO: every (bare or sulfamated) nitrogen -> O. No index shift.
+        # AMINO / N-SULFO: every (bare or sulfamated) nitrogen -> O.  No index shift.
         for idx in nitrogen_idxs:
             rw.GetAtomWithIdx(idx).SetAtomicNum(8)
-        # HALO: every ring-carbon halogen -> O (-> -OH). No index shift.
+        # HALO: every ring-carbon halogen -> O (-> -OH).  No index shift.
         for idx in halogen_idxs:
             rw.GetAtomWithIdx(idx).SetAtomicNum(8)
-        # DEOXY: add the exocyclic O on each bare terminal carbon. Additions
+        # DEOXY: add the exocyclic O on each bare terminal carbon.  Additions
         # append new indices and never shift existing ones, so do them before
         # any RemoveAtom.
         for methyl in deoxy_methyl_idxs:
@@ -2339,7 +2339,7 @@ def _idealize_to_parent(mol):
 def _mono_name_rt_ok(mol, name: str) -> bool:
     """Return True iff the systematic-mono ``name`` OPSIN-round-trips to ``mol``.
 
-    Defense-in-depth RT backstop  mirroring
+    Defense-in-depth RT backstop mirroring
     ``rules.oligosaccharides._sugar_name_rt_ok`` and
     ``rules.natural_products._alpha_beta_rt_ok``: the disaccharide path gates
     every assembled name on an OPSIN round-trip, but the mono path shipped its
@@ -2349,7 +2349,7 @@ def _mono_name_rt_ok(mol, name: str) -> bool:
 
     Fail-OPEN: when OPSIN/Java is unavailable the round-trip cannot be checked,
     so the name is shipped (the validity-gate posture; CI without Java is
-    unaffected). When OPSIN IS available, a name that does not round-trip to the
+    unaffected).  When OPSIN IS available, a name that does not round-trip to the
     input structure is rejected (-> ``None`` -> existing pipeline), guaranteeing
     no wrong name ships even if a future modification class slips the classifier.
 
@@ -2375,7 +2375,7 @@ def _mono_name_rt_ok(mol, name: str) -> bool:
 def name_monosaccharide_systematic(mol, for_glycosidic_unit: bool = False) -> Optional[str]:
     """Systematic name for a non-cataloged deoxy/amino/uronic sugar ring.
 
-    A sibling GENERALIZATION of:func:`recognize_sugar_skeleton` : for a
+    A sibling GENERALIZATION of :func:`recognize_sugar_skeleton`: for a
     single 5/6-membered sugar ring that the clean-ring deriver fails closed on
     (because it carries a deoxy / amino / uronic modification), this engine
 
@@ -2383,30 +2383,30 @@ def name_monosaccharide_systematic(mol, for_glycosidic_unit: bool = False) -> Op
        :func:`_locate_anomeric_carbon`) and derives the ring size ->
        ``pyranose`` (6) / ``furanose`` (5);
     2. classifies the modified positions STRUCTURALLY with IUPAC-derived locants
-       (:func:`_classify_sugar_positions`,);
+       (:func:`_classify_sugar_positions`);
     3. PHYSICALLY idealizes the ring to its parent aldose skeleton
        (:func:`_idealize_to_parent`, the three RESEARCH edits), re-runs
        ``rdCIPLabeler.AssignCIPLabels``, and recovers ``(anomer, config, base)``
-       from the gate-proven:data:`_SKELETON_FINGERPRINT_INDEX` (Pitfall 1 — the
+       from the gate-proven :data:`_SKELETON_FINGERPRINT_INDEX` (Pitfall 1 — the
        raw modified fingerprint does NOT equal the clean parent);
-    4. assembles the name :
+    4. assembles the name:
 
        * URONIC: map the idealized clean ``base`` to the
-         uronic-tagged base via the explicit:data:`_URONIC_STEM_MAP`
+         uronic-tagged base via the explicit :data:`_URONIC_STEM_MAP`
          (Warning 2 — NEVER inline ``str.replace``/``re.sub``), then emit
          :func:`uronic_free_acid_name` -> ``β-D-glucopyranuronic acid``;
-       * DEOXY / AMINO /: emit alphabetized detachable
+       * DEOXY / AMINO (/): emit alphabetized detachable
          prefixes with their derived locants ->
          ``{prefixes}-{anomer}-{config}-{base}`` (e.g. ``6-deoxy-β-D-
          glucopyranose``, ``3-amino-3-deoxy-β-D-glucopyranose``); ``amino``
          alphabetizes before ``deoxy``.
 
-    Fail-closed : returns ``None`` for a non-sugar, a clean cataloged ring
-    (that is ``lookup_sugar``'s job,), a C-glycoside / anhydro ring (no
+    Fail-closed: returns ``None`` for a non-sugar, a clean cataloged ring
+    (that is ``lookup_sugar``'s job), a C-glycoside / anhydro ring (no
     clean idealized fingerprint), an out-of-map uronic skeleton, or a C7+ cyclic
-    sugar (no:data:`_SKELETON_FINGERPRINT_INDEX` entry, Assumption A3) — so the
-    existing pipeline stays byte-identical. Descriptors are ASCII (``β-D-``,
-    Pitfall 6). The input mol is never mutated.
+    sugar (no :data:`_SKELETON_FINGERPRINT_INDEX` entry, Assumption A3) — so the
+    existing pipeline stays byte-identical.  Descriptors are ASCII (``β-D-``,
+    Pitfall 6).  The input mol is never mutated.
 
     Args:
         mol: RDKit Mol of a free monosaccharide (anomeric -OH present).
@@ -2459,7 +2459,7 @@ def name_monosaccharide_systematic(mol, for_glycosidic_unit: bool = False) -> Op
 
     ring_form = "pyranose" if len(set(ring)) == 6 else "furanose"
 
-    # (2) Classify the modified positions structurally .
+    # (2) Classify the modified positions structurally.
     modifications = _classify_sugar_positions(mol, ring, ring_oxygen, anomeric_idx)
     if modifications is None:
         return None
@@ -2486,7 +2486,7 @@ def name_monosaccharide_systematic(mol, for_glycosidic_unit: bool = False) -> Op
         # A clean ring is recognize_sugar_skeleton's / lookup_sugar's job.
         return None
     if (o_sulfo_mods or o_phospho_mods) and not for_glycosidic_unit:
-        # Engine-2: defer to ``name_sugar_ester`` (BB /.1.3's
+        # Engine-2: defer to ``name_sugar_ester`` (BB 's
         # FUNCTIONAL-CLASS suffix form) whenever the ester-STRIPPED residual
         # is an EXACT-CATALOG sugar (``lookup_sugar``, a retained trivial
         # name like L-fucose) -- that is the established PIN: "α-L-
@@ -2515,7 +2515,7 @@ def name_monosaccharide_systematic(mol, for_glycosidic_unit: bool = False) -> Op
             return None
 
     # (3) Physically idealize the ring to its parent skeleton and recover
-    # (anomer, config, base) from the proven fingerprint index .
+    # (anomer, config, base) from the proven fingerprint index.
     idealized = _idealize_to_parent(mol)
     if idealized is None:
         return None
@@ -2547,14 +2547,14 @@ def name_monosaccharide_systematic(mol, for_glycosidic_unit: bool = False) -> Op
     if ring_form not in base:
         return None
 
-    # (4) Assemble  -> a single `candidate`, gated by the RT backstop
-    #  at the function tail so no wrong name ships.
+    # (4) Assemble -> a single `candidate`, gated by the RT backstop
+    # at the function tail so no wrong name ships.
     if uronic_locants:
         # A uronic sugar is named purely by the -uronic acid suffix; it must not
         # co-occur with deoxy/amino/halo in this engine's scope (fail-closed;
-        # DEFERRED: KDO/ulosonic uronic+deoxy + Delta4,5-ene-uronate,
+        # DEFERRED: KDO/ulosonic uronic+deoxy + Delta4,5-ene-uronate
         # Engine-2). O-SULFO/O-PHOSPHONO DO co-occur (heparin's IdoA-2-sulfate /
-        # GlcA-2-sulfate units, BB /.1.3 +.
+        # GlcA-2-sulfate units, BB +).
         if deoxy_locants or amino_locants or halo_locants or n_acyl_mods:
             return None
         uronic_base = _URONIC_STEM_MAP.get(base)
@@ -2606,7 +2606,7 @@ def name_monosaccharide_systematic(mol, for_glycosidic_unit: bool = False) -> Op
         # ``2-acetamido``, GlcNAc's own catalogued spelling) -- each locant keeps its OWN term rather than being
         # grouped/multiplied, since a mixed-acyl ring (two different acyl groups) is legitimate here and a single
         # shared multiplier would misdescribe it. A compound term is enclosed: '2-(2-hydroxyacetamido)'.
-        from ..assembly.naming_utils import alpha_sort_key, enclose_if_compound   #: by the complete name
+        from ..assembly.naming_utils import alpha_sort_key, enclose_if_compound   # by the complete name
         for loc, amido_word in n_acyl_mods:
             prefix_terms.append((alpha_sort_key(amido_word), f"{loc}-{enclose_if_compound(amido_word)}"))
         # HALO: group by halogen, cite locants + multiplier, alpha-key = halogen
@@ -2629,27 +2629,27 @@ def name_monosaccharide_systematic(mol, for_glycosidic_unit: bool = False) -> Op
             prefix_terms.append(
                 ("deoxy", f"{','.join(str(x) for x in all_deoxy)}-deoxy")
             )
-        # O-SULFO / O-PHOSPHONO (Engine-2, BB /.1.3): NOT a
+        # O-SULFO / O-PHOSPHONO (Engine-2, BB): NOT a
         # deoxy position (an O-substitution replaces the hydroxyl's H, not the
         # whole OH), so these are added as their own prefix term(s) only.
         acid_prefix_terms = _build_o_acid_prefix_terms(o_sulfo_mods, o_phospho_mods)
         if acid_prefix_terms is None:
             return None  # >4 of one acid ester -> out of scope, fail-closed
         prefix_terms.extend(acid_prefix_terms)
-        # O-ACYL (.2, BB: likewise NOT a deoxy
+        # O-ACYL (.2, BB): likewise NOT a deoxy
         # position -- its own prefix term(s) only.
         o_acyl_prefix_terms = _build_o_acyl_prefix_terms(o_acyl_mods)
         if o_acyl_prefix_terms is None:
             return None  # mixed / >4 acyl -> out of scope, fail-closed
         prefix_terms.extend(o_acyl_prefix_terms)
-        # Alphabetize the detachable prefixes (amino < bromo < chloro < deoxy <...).
+        # Alphabetize the detachable prefixes (amino < bromo < chloro < deoxy < ...).
         prefix_terms.sort(key=lambda t: t[0])
         prefix_str = "-".join(term for _, term in prefix_terms)
 
         # Emit the configurational descriptor whenever it is known, even if the
         # anomeric configuration is undefined (the anomeric C carries no stereo):
         # "2-deoxy-2-fluoro-D-galactopyranose" (anomer unspecified) is the correct
-        # PIN, not the D-dropped "…-galactopyranose". config is always recovered
+        # PIN, not the D-dropped "…-galactopyranose".  config is always recovered
         # from the gate-proven fingerprint index, so it is reliable.
         if anomer and config:
             descriptor = f"{anomer}-{config}-"
@@ -2662,9 +2662,9 @@ def name_monosaccharide_systematic(mol, for_glycosidic_unit: bool = False) -> Op
         else:
             candidate = f"{descriptor}{base}"
 
-    # RT backstop (, defense-in-depth): before shipping the systematic name,
+    # RT backstop (defense-in-depth): before shipping the systematic name,
     # verify it OPSIN-round-trips to the input structure (fail-OPEN when Java/JAR
-    # absent). This makes the whole engine fail-closed by construction even if a
+    # absent).  This makes the whole engine fail-closed by construction even if a
     # future modification class slips the structural classifier.
     if candidate is None:
         return None
@@ -2680,7 +2680,7 @@ def name_free_sugar(mol, canonical_smiles: str) -> Optional[str]:
     handler used inline (``routing/dispatch_table._handle_carbohydrate_lookup``);
     factored here so the free-sugar-ester path (:func:`name_sugar_ester`) can name
     the residual sugar through the SAME code (DRY, no drift). Returns the sugar
-    name or ``None`` (a catalog uronic-base whose:func:`uronic_free_acid_name`
+    name or ``None`` (a catalog uronic-base whose :func:`uronic_free_acid_name`
     fails, or an out-of-scope ring). Byte-identical to the handler's prior logic.
     """
     sugar_info = lookup_sugar(canonical_smiles)
@@ -2704,7 +2704,7 @@ def name_free_sugar(mol, canonical_smiles: str) -> Optional[str]:
 
 def _sugar_carbon_locants(mol, ring, ring_oxygen, anomeric_idx):
     """Map each sugar carbon (ring carbon + its exocyclic carbon) to its IUPAC
-    carbohydrate locant. Mirrors the numbering walk in
+    carbohydrate locant.  Mirrors the numbering walk in
     :func:`_classify_sugar_positions` (anomeric C = C1; step to the ring neighbour
     that is NOT the ring oxygen, then walk the ring; the exocyclic carbon of ring
     carbon *n* is locant *n+1*, so C5's exocyclic CH2OH is C6 on a hexopyranose).
@@ -2735,8 +2735,8 @@ def _sugar_carbon_locants(mol, ring, ring_oxygen, anomeric_idx):
         prev, cur = cur, nxt[0]
     ring_carbons = [i for i in order if mol.GetAtomWithIdx(i).GetSymbol() == "C"]
     # 2-ketose numbering: the anomeric carbon of a ketose (fructose,
-    # sorbose,...) bears an exocyclic carbon — the C1 CH2OH — so the anomeric
-    # carbon is C2, not C1. An aldose anomeric carbon has NO exocyclic carbon
+    # sorbose, ...) bears an exocyclic carbon — the C1 CH2OH — so the anomeric
+    # carbon is C2, not C1.  An aldose anomeric carbon has NO exocyclic carbon
     # (only -OH/-H there), so this branch never fires and aldose numbering below
     # stays byte-identical.
     anomeric_exo_c = [
@@ -2765,11 +2765,11 @@ def _sugar_carbon_locants(mol, ring, ring_oxygen, anomeric_idx):
 def _find_sugar_oxoacid_ester(mol):
     """Cheap STRUCTURAL detector for free-sugar phosphate/sulfate ester(s).
 
-    Returns a LIST ``[(sugar_c_idx, ester_o_idx, central_idx, locant, word),...]``
+    Returns a LIST ``[(sugar_c_idx, ester_o_idx, central_idx, locant, word), ...]``
     (1–3 esters) for a single sugar ring bearing ``-O-PO(...)`` / ``-O-SO2(...)``
-    ester(s) on ring or exocyclic carbons, else ``None`` (fail-closed). Pure RDKit
+    ester(s) on ring or exocyclic carbons, else ``None`` (fail-closed).  Pure RDKit
     walks + the class-agnostic protonation->word maps — NO OPSIN, so it is safe to
-    call from the dispatch predicate. A P-O-P bridge (di/tri-phosphate, 183/184
+    call from the dispatch predicate.  A P-O-P bridge (di/tri-phosphate, 183/184
     territory) returns ``None`` per-ester; >3 esters returns ``None``.
     """
     if mol is None:
@@ -2794,7 +2794,7 @@ def _find_sugar_oxoacid_ester(mol):
         return None
 
     # Find the ester linker(s): an O with no H bonded to a sugar carbon AND to a
-    # P or S acid centre. 1-3 -> named; else fail-closed.
+    # P or S acid centre.  1-3 -> named; else fail-closed.
     esters = []  # (sugar_carbon_idx, ester_o_idx, central_idx)
     for atom in atoms_of(mol):
         if atom.GetAtomicNum() != 8 or atom.GetTotalNumHs() > 0:
@@ -2853,12 +2853,12 @@ def _find_sugar_oxoacid_ester(mol):
 
 
 def _find_sugar_acyl_esters(mol):
-    """Cheap STRUCTURAL detector for free-sugar O-acyl ester(s) (BB.
+    """Cheap STRUCTURAL detector for free-sugar O-acyl ester(s) (BB).
 
-    Returns a locant-sorted list ``[(sugar_c, ester_o, acyl_c, locant),...]`` for
+    Returns a locant-sorted list ``[(sugar_c, ester_o, acyl_c, locant), ...]`` for
     every ester O (Z=8, no H, degree 2) bonding a NON-anomeric sugar carbon to a
-    carbonyl carbon (an acyl C=O), else ``None`` (fail-closed). Pure RDKit walks —
-    NO OPSIN — so it is safe to call from the dispatch predicate. An O-acyl at the
+    carbonyl carbon (an acyl C=O), else ``None`` (fail-closed).  Pure RDKit walks —
+    NO OPSIN — so it is safe to call from the dispatch predicate.  An O-acyl at the
     ANOMERIC position is a glycosyl ester (183/184 territory, out of scope) -> the
     whole molecule fails closed.
     """
@@ -2866,9 +2866,9 @@ def _find_sugar_acyl_esters(mol):
         return None
     ri = mol.GetRingInfo()
     # An acyl group MAY carry its own ring (benzoate -> phenyl), so — unlike the
-    # phosphate/sulfate detector — do NOT require a single ring. Identify THE
+    # phosphate/sulfate detector — do NOT require a single ring.  Identify THE
     # sugar ring: a 5/6-membered ring with exactly one ring oxygen and the rest
-    # carbons. Require exactly one such ring (a glycoside/oligo has >1).
+    # carbons.  Require exactly one such ring (a glycoside/oligo has >1).
     sugar_rings = [
         r for r in ri.AtomRings()
         if len(r) in (5, 6)
@@ -2922,7 +2922,7 @@ def _has_sugar_n_acyl_amide(mol) -> bool:
     2-amino sugar).
 
     This is the ONE ring decoration class with NO O/S/P-ester equivalent, so
-    none of:func:`_find_sugar_oxoacid_ester` /:func:`_find_sugar_acyl_esters`
+    none of :func:`_find_sugar_oxoacid_ester` / :func:`_find_sugar_acyl_esters`
     (both O/S/P-ester detectors) ever see it, and the carbohydrate dispatch
     predicate (:func:`~orthonym.routing.dispatch_table._is_carbohydrate_lookup`)
     would otherwise never fire for it -- letting the molecule fall through to
@@ -2930,10 +2930,10 @@ def _has_sugar_n_acyl_amide(mol) -> bool:
     identity (e.g. names it as an N-substituted oxan-3-yl amide instead of a
     deoxy-amido-pyranose).
 
-    Pure RDKit (reuses:func:`_n_plain_acyl_prefix`'s cheap shape check and
+    Pure RDKit (reuses :func:`_n_plain_acyl_prefix`'s cheap shape check and
     :func:`_locate_anomeric_carbon`'s hemiacetal gate); NO OPSIN, so it is
     safe to call from the dispatch predicate -- the handler's own RT gate
-    (:func:`_mono_name_rt_ok`, inside:func:`name_monosaccharide_systematic`)
+    (:func:`_mono_name_rt_ok`, inside :func:`name_monosaccharide_systematic`)
     is what actually verifies the emitted name.
     """
     if mol is None:
@@ -2972,9 +2972,9 @@ def _is_uncataloged_ulosonic_acid(mol, canonical_smiles):
     The general ring-carboxylic namer ships a stereo-DROPPING (RT-failing)
     '...oxane-carboxylic acid' name for these (an uncataloged KDN/Neu5Ac
     stereoisomer), so the carbohydrate handler fails closed (returns '') instead of
-    letting it fall through. Returns False for cataloged ulosonics (lookup_sugar
+    letting it fall through.  Returns False for cataloged ulosonics (lookup_sugar
     names them) and for ordinary oxane-carboxylic acids (no ketal-OH, or no polyol
-    tail). Pure RDKit; NO OPSIN, so it is safe in the dispatch predicate.
+    tail).  Pure RDKit; NO OPSIN, so it is safe in the dispatch predicate.
     """
     if mol is None:
         return False
@@ -3036,10 +3036,10 @@ def _is_uncataloged_ulosonic_acid(mol, canonical_smiles):
 def _acyl_to_ate_word(mol, acyl_c, ester_o, sugar_c):
     """Reconstruct the free carboxylic acid R-C(=O)-OH of an O-acyl ester and
     return its acylate word (``benzoate`` / ``acetate`` / ``formate`` /
-    ``propanoate`` /...). Cleaves the sugar_c—ester_o bond, keeps the acyl-side
+    ``propanoate`` / ...).  Cleaves the sugar_c—ester_o bond, keeps the acyl-side
     fragment (its ester-O relaxes to the acid -OH), names it via the acid path, and
     applies the acid->ester transform (``…oic acid``->``…oate``;
-    ``…ic acid``->``…ate``). ``None`` if the fragment does not name as a
+    ``…ic acid``->``…ate``).  ``None`` if the fragment does not name as a
     carboxylic acid (fail-closed)."""
     bond = mol.GetBondBetweenAtoms(sugar_c, ester_o)
     if bond is None:
@@ -3093,7 +3093,7 @@ def _acyl_to_ate_word(mol, acyl_c, ester_o, sugar_c):
 def _name_sugar_acyl_ester(mol) -> Optional[str]:
     """Free-sugar O-acyl ester -> functional-class ester name
     (``β-D-glucopyranose 6-benzoate``, ``β-D-glucopyranose
-    2,3,4,6-tetraacetate``; BB. All acyls must be identical (the
+    2,3,4,6-tetraacetate``; BB). All acyls must be identical (the
     functional-class ester form multiplies one acylate word); mixed acyls (the
     ``x-O-acetyl-y-O-benzoyl`` prefix form) and anomeric O-acyl -> fail-closed.
     OPSIN-RT gated; the input mol is never mutated."""
@@ -3157,7 +3157,7 @@ def _name_sugar_acyl_ester(mol) -> Optional[str]:
     mult = _OMETHYL_MULT.get(n)
     if mult is None:
         return None
-    #: a complex acylate word (carrying a locant/space) takes the
+    # a complex acylate word (carrying a locant/space) takes the
     # bis/tris multiplier and enclosing marks; a simple word (acetate) does not.
     # The marks nest by ('tris[(4-hydroxyphenyl)acetate]'). One compound word is left to the
     # systematic ester name, the PIN ('...oxan-4-yl 6-(1-hydroxyethyl)phenazine-1-carboxylate').
@@ -3177,26 +3177,26 @@ def _name_sugar_acyl_ester(mol) -> Optional[str]:
 
 
 def name_sugar_ester(mol, canonical_smiles: str) -> Optional[str]:
-    """Free-sugar mono-phosphate / sulfate ester (BB /.
+    """Free-sugar mono-phosphate / sulfate ester (BB /).
 
     The sugar is the parent; the ester is cited after the sugar name with its
-    locant: ``D-glucopyranose 6-(dihydrogen phosphate)`` (BB 53209),
+    locant: ``D-glucopyranose 6-(dihydrogen phosphate)`` (the Blue Book),
     ``α-D-glucopyranose 2-sulfate`` (ionized) / ``2-(hydrogen sulfate)``
-    (acid, BB 53231), ``α-D-glucopyranose 1-phosphate`` (ionized glycosyl
-    phosphate) / ``1-(dihydrogen phosphate)`` (acid, BB 53213). The
+    (acid, the Blue Book)``α-D-glucopyranose 1-phosphate`` (ionized glycosyl
+    phosphate) / ``1-(dihydrogen phosphate)`` (acid, the Blue Book). The
     protonation-state word is derived IN PLACE from the acid centre (never
     neutralize-then-rename), reusing the class-agnostic
     :mod:`~orthonym.rules.conjugate_controller` primitives.
 
-    Multi-ester (W6B-T3, BB: 2-3 mono-phosphate esters of one
+    Multi-ester (W6B-T3, BB): 2-3 mono-phosphate esters of one
     sugar -> ``D-fructofuranose 1,6-bis(dihydrogen phosphate)`` (bis/tris, the
-     complex multiplier since the ester word carries a space).
+    complex multiplier since the ester word carries a space).
 
     Fail-closed (accuracy-first) on: >3 esters, a di/tri-phosphate or P-O-P bridge
     (183/184 territory), mixed protonation states, any non-sugar-ring molecule, or
-    a residual the free-sugar namer cannot name. Every emitted name is
+    a residual the free-sugar namer cannot name.  Every emitted name is
     OPSIN-round-trip gated (:func:`_mono_name_rt_ok`) so a wrong locant/anomer
-    cascade-continues rather than shipping. The input mol is never mutated.
+    cascade-continues rather than shipping.  The input mol is never mutated.
     """
     found = _find_sugar_oxoacid_ester(mol)
     if found is None:
@@ -3257,7 +3257,7 @@ def name_sugar_ester(mol, canonical_smiles: str) -> Optional[str]:
         ester_term = f"({word})" if " " in word else word
         candidate = f"{sugar_name} {locs[0]}-{ester_term}"
     else:
-        #: a word carrying a space/locant takes bis/tris + enclosing
+        # a word carrying a space/locant takes bis/tris + enclosing
         # marks; a simple word (ionized 'sulfate') takes di/tri.
         if any(ch in word for ch in " -("):
             mult = multiplier_table(3, kind="complex").get(n)
@@ -3283,7 +3283,7 @@ def name_free_sugar_decorated_prefix(mol) -> Optional[str]:
       sugar is cited by its ``acetamido``-style PREFIX even standalone, e.g.
       the catalog's own ``2-acetamido-2-deoxy-glucopyranose``), so a
       NON-catalog N-acyl (e.g. N-propanoyl) has nowhere else to go;
-    *:func:`name_sugar_ester`'s O-acyl strip-and-recurse
+    * :func:`name_sugar_ester`'s O-acyl strip-and-recurse
       (:func:`_name_sugar_acyl_ester`) names its residual via
       :func:`name_free_sugar`, which hits the SAME
       ``for_glycosidic_unit=False`` fence on any N-acyl left in that residual
@@ -3293,17 +3293,17 @@ def name_free_sugar_decorated_prefix(mol) -> Optional[str]:
     Reuses the IDENTICAL prefix-embedding engine.2 proved correct
     for the oligosaccharide glycosidic-unit path
     (``name_monosaccharide_systematic(mol, for_glycosidic_unit=True)``, BB
-     / -- for a STANDALONE ring that assembled string
+    /) -- for a STANDALONE ring that assembled string
     IS already the complete systematic name; no glycosidic wrapping needed.
 
-    Tried ONLY after:func:`name_free_sugar` and:func:`name_sugar_ester`
+    Tried ONLY after :func:`name_free_sugar` and :func:`name_sugar_ester`
     have both declined (dispatch order in
     ``routing.dispatch_table._handle_carbohydrate_lookup``), so it never
     preempts the preferred functional-class spelling (``β-D-glucopyranose
     6-acetate``) for the uniform-single-word, N-acyl-free O-acyl case that
     route already names correctly.
 
-    Fail-closed / RT-gated::func:`name_monosaccharide_systematic`'s own
+    Fail-closed / RT-gated: :func:`name_monosaccharide_systematic`'s own
     OPSIN round-trip backstop (:func:`_mono_name_rt_ok`) already guards this
     path, so a candidate that does not verify never ships (returns ``None``
     -> the existing pipeline cascade-continues).
@@ -3312,14 +3312,14 @@ def name_free_sugar_decorated_prefix(mol) -> Optional[str]:
 
 
 def name_aldonate_ester(mol, canonical_smiles: str) -> Optional[str]:
-    """Open-chain ALDONATE ester (BB: the C1-COOH of an open-chain
+    """Open-chain ALDONATE ester (BB): the C1-COOH of an open-chain
     aldonic acid is esterified -> ``<R> <config>-<stem>onate``
     (``propan-2-yl D-gluconate``).
 
     Strip-and-name: the alkyl (R) group is named via the ester machinery
     (:func:`~orthonym.rules.esters.get_alkyl_fragment_name`); the residual free
     sugar-acid must be a RECOGNIZED aldonic acid (:func:`name_free_sugar`), else
-    fail-closed. OPSIN-RT gated; input mol never mutated.
+    fail-closed.  OPSIN-RT gated; input mol never mutated.
 
     The aldarate PARTIAL ester is DEFERRED fail-closed: the
     residual free diacid canonicalizes identically regardless of which terminus
@@ -3449,7 +3449,7 @@ def name_aldonate_ester(mol, canonical_smiles: str) -> Optional[str]:
         return None
     if not acid_name.endswith("onic acid"):
         return None
-    acylate = acid_name[: -len("ic acid")] + "ate"  #...onic acid ->...onate
+    acylate = acid_name[: -len("ic acid")] + "ate"  # ...onic acid -> ...onate
     candidate = f"{alkyl_name} {acylate}"
     if not _mono_name_rt_ok(mol, candidate):
         return None
@@ -3477,7 +3477,7 @@ def _glyco_ring_atoms(mol):
 
 
 def name_glycosyloxy_yl_parent(mol, canonical_smiles: str) -> Optional[str]:
-    """Glycosyloxy ``n-O-yl`` substituent on a senior parent (BB.
+    """Glycosyloxy ``n-O-yl`` substituent on a senior parent (BB).
 
     A monosaccharide bonded through a **non-anomeric** ring-position oxygen to a
     senior parent (e.g. acetic acid) is cited as the substituent
@@ -3633,7 +3633,7 @@ def _is_c_substituted_sugar_shape(mol) -> bool:
 
 
 def name_c_substituted_sugar(mol, canonical_smiles: str) -> Optional[str]:
-    """Memoising front of:func:`_name_c_substituted_sugar_impl` (Lever M, 2026-09-12).
+    """Memoising front of :func:`_name_c_substituted_sugar_impl` (Lever M, 2026-09-12).
 
     The impl enumerates every stereoisomer of the reconstructed parent and OPSIN-checks each
     candidate name; on the 60 slowest molecules of a 7,000-row sample it ran 321 times and
@@ -3671,7 +3671,7 @@ def _sugar_catalog_constitutions() -> frozenset:
 
 
 def _c_sugar_parent_can_be_a_sugar(parent) -> bool:
-    """Necessary condition of a C-substituted sugar name "Substitution at a nonterminal carbon atom":
+    """Necessary condition of a C-substituted sugar name ("Substitution at a nonterminal carbon atom":
     "The compound is named as a C-substituted monosaccharide"): some stereoisomer of the rebuilt ``parent`` is a sugar to ``lookup_sugar`` (a catalogued constitution) or to
     ``recognize_sugar_skeleton`` (one ring, a clean sugar ring, one ring oxygen, one anomeric carbon). Neither
     reads stereo, and enumeration keeps the constitution, so False means no isomer is a sugar. An unreadable
@@ -3694,7 +3694,7 @@ def _c_sugar_parent_can_be_a_sugar(parent) -> bool:
 
 
 def _name_c_substituted_sugar_impl(mol, canonical_smiles: str) -> Optional[str]:
-    """C-substituted monosaccharide (BB /.3.2).
+    """C-substituted monosaccharide (BB).
 
     A non-terminal ring carbon bearing an extra C-substituent (or a halogen):
       * keeps its OH -> ``<n>-C-<substituent>-<sugar>``;
@@ -3794,7 +3794,7 @@ def _name_c_substituted_sugar_impl(mol, canonical_smiles: str) -> Optional[str]:
 def _has_open_chain_acid_ester(mol) -> bool:
     """Cheap NO-OPSIN detector (W6B-T8) for a candidate aldonate/aldarate ester: a
     fully acyclic molecule with exactly one -C(=O)-O-C ester and >=2 hydroxylated
-    carbons (a polyol acid chain). Safe for the dispatch predicate; the handler
+    carbons (a polyol acid chain).  Safe for the dispatch predicate; the handler
     (:func:`name_aldonate_ester`) does the real name_free_sugar + RT validation and
     fails closed on a non-sugar-acid residual."""
     if mol is None or mol.GetRingInfo().NumRings() > 0:
@@ -3829,13 +3829,13 @@ def _has_open_chain_acid_ester(mol) -> bool:
 
 
 def name_amino_deoxy_open_sugar(mol, canonical_smiles: str) -> Optional[str]:
-    """N-alkylamino open-chain aldose (BB: a backbone carbon of an
+    """N-alkylamino open-chain aldose (BB): a backbone carbon of an
     open-chain aldose bears -N(H)R (R = alkyl) in place of -OH ->
     ``<n>-(<R>amino)-<n>-deoxy-<config>-<stem>`` (``2-(butylamino)-2-deoxy-D-glucose``).
 
     Strip-and-name: replace the N (and its R group) with -OH IN PLACE (preserving
-    the backbone stereo tag), name the parent aldose via:func:`name_free_sugar`,
-    and cite the N-substituent. OPSIN-RT gated. Fail-closed on a ring form,
+    the backbone stereo tag), name the parent aldose via :func:`name_free_sugar`,
+    and cite the N-substituent.  OPSIN-RT gated.  Fail-closed on a ring form,
     N-acyl / N-hydroxyalkyl (R carries O), or more than one amino carbon.
     """
     if mol is None or mol.GetRingInfo().NumRings() > 0:
@@ -3940,7 +3940,7 @@ _GLYCOSYLOXY_SENIOR_SUFFIXES = (
 def _escalate_enclosing_marks(name: str, token: str, replacement: str) -> Optional[str]:
     """Replace the single WHOLE-WORD ``token`` inside its enclosing ``(...)`` group
     with ``replacement`` (which itself carries parentheses), and escalate that
-    group's delimiters from ``(...)`` to ``[...]`` nesting). Returns the
+    group's delimiters from ``(...)`` to ``[...]`` (nesting). Returns the
     rebuilt name, or ``None`` if ``token`` is absent/ambiguous or unenclosed.
 
     LEFT-boundary match is essential: a substituent token concatenates onto its
@@ -3954,7 +3954,7 @@ def _escalate_enclosing_marks(name: str, token: str, replacement: str) -> Option
     if len(pat.findall(name)) != 1:
         return None
     i = pat.search(name).start()
-    # the '' group that holds the token: only parentheses count here, a '[' or '{' inside is not seen
+    # the '( )' group that holds the token: only parentheses count here, a '[' or '{' inside is not seen
     from ..assembly.naming_utils import (
         enclosing_closer,
         enclosing_opener,
@@ -3968,9 +3968,9 @@ def _escalate_enclosing_marks(name: str, token: str, replacement: str) -> Option
         return None
     # A group that holds NOTHING but the token is a prefix of the parent in its own right
     # ('(4-hydroxyphenyl)(methoxy)acetonitrile': the second prefix of a one-position parent is
-    # enclosed,, the Blue Book), not a methoxy inside a compound prefix. The
+    # enclosed, the Blue Book), not a methoxy inside a compound prefix. The
     # splice would double-enclose it ('[(glycosyloxy)]') and leave the glycosyloxy where
-    # 'methoxy' sorted, not where its own name does,:3446): decline, so the structural
+    # 'methoxy' sorted, not where its own name does: decline, so the structural
     # route cites the prefixes in order ('(β-D-glucopyranosyloxy)(4-hydroxyphenyl)acetonitrile').
     if name[open_i + 1:close_i] == token:
         return None
@@ -3984,7 +3984,7 @@ def _escalate_enclosing_marks(name: str, token: str, replacement: str) -> Option
 
 
 def name_glycosyloxy_aglycone(mol, canonical_smiles: str) -> Optional[str]:
-    """Glycosyloxy on a senior aglycone (BB: a sugar O-glycosidically
+    """Glycosyloxy on a senior aglycone (BB): a sugar O-glycosidically
     bonded to an aglycone that bears a characteristic group SENIOR to hydroxy is
     named as a ``(<config>-glycosyloxy)`` substituent PREFIX on the aglycone parent
     (``1-[4-(β-D-glucopyranosyloxy)phenyl]ethan-1-one``).
@@ -3993,7 +3993,7 @@ def name_glycosyloxy_aglycone(mol, canonical_smiles: str) -> Optional[str]:
     (-> the aglycone methyl ether, which Orthonym names natively), require the
     aglycone to carry a senior-group suffix (else it is a simple glycoside ->
     fail-closed for the glycoside path), then swap the single ``methoxy`` token for
-    ``(<glycosyloxy>)`` and escalate its enclosing marks nesting ORDER (BB 7444; escalation, BB 7509) under the marks requirement (BB 7232)). Fail-closed on
+    ``(<glycosyloxy>)`` and escalate its enclosing marks (nesting ORDER (the Blue Book; escalation the Blue Book) under the marks requirement (the Blue Book)). Fail-closed on
     >1 sugar ring, a free/undefined anomeric, a non-senior aglycone, or an RT-fail.
     """
     if mol is None:
@@ -4097,11 +4097,11 @@ def name_glycosyloxy_aglycone(mol, canonical_smiles: str) -> Optional[str]:
 def _is_sugar_o_ether_leak(mol) -> bool:
     """VETO (W6B-T13, accuracy-first): True for a sugar ring whose NON-anomeric
     ring carbon bears an -O-R ether where R is neither a bare methyl (O-methyl,
-    named by:func:`name_sugar_o_methyl`) nor an acyl carbonyl (O-acyl ester,
-    named by:func:`name_sugar_ester`) -- e.g. the n-O-yl shape
-    (sugar-C-O-CH2-COOH). The general chain namer drops the whole sugar for these
+    named by :func:`name_sugar_o_methyl`) nor an acyl carbonyl (O-acyl ester,
+    named by :func:`name_sugar_ester`) -- e.g. the n-O-yl shape
+    (sugar-C-O-CH2-COOH).  The general chain namer drops the whole sugar for these
     (-> a wrong 'ethanoic acid' name), so the carbohydrate handler must fail closed
-    instead. Pure RDKit; NO OPSIN."""
+    instead.  Pure RDKit; NO OPSIN."""
     if mol is None:
         return False
     ri = mol.GetRingInfo()
@@ -4148,7 +4148,7 @@ def _is_sugar_o_ether_leak(mol) -> bool:
                 continue
             # SUGAR-NESS gate (review W6B finding): only veto when the ring is a
             # REAL sugar -- cap the ether (restore its -OH) and require the isolated
-            # ring to recognize as a monosaccharide. A plain (non-sugar)
+            # ring to recognize as a monosaccharide.  A plain (non-sugar)
             # tetrahydropyran/-furan ether is NOT vetoed (it stays nameable).
             from orthonym.rules.conjugate_controller import _extract_capped_sugar
             capped = _extract_capped_sugar(mol, idx, nb.GetIdx())
@@ -4178,7 +4178,7 @@ def sugar_to_glycosyl_prefix(anomer: str, config: str, base_name: str) -> str:
 
 
 def name_c_glycosyl_aglycone(mol, canonical_smiles: str) -> Optional[str]:
-    """C-glycosyl on a senior aglycone (BB: a sugar bonded by a C-C
+    """C-glycosyl on a senior aglycone (BB): a sugar bonded by a C-C
     bond from its anomeric carbon to an aglycone that is the parent ->
     ``n-(<config>-glycosyl)`` substituent prefix
     (``2-(β-D-glucopyranosyl)benzene-1,3,5-triol``).
@@ -4186,7 +4186,7 @@ def name_c_glycosyl_aglycone(mol, canonical_smiles: str) -> Optional[str]:
     Placeholder mechanism (RT-gated): cap the anomeric-C — aglycone-C bond to
     recognize the sugar, then replace the sugar with a methyl (-> the aglycone
     methyl-substituted parent, named natively), and swap the single ``methyl``
-    token for ``(<glycosyl>)``. Fail-closed on >1 sugar ring, an exocyclic-O
+    token for ``(<glycosyl>)``.  Fail-closed on >1 sugar ring, an exocyclic-O
     anomeric (that is an O-glycoside, T12), an unrecognized sugar, or an RT-fail."""
     if mol is None:
         return None
@@ -4282,7 +4282,7 @@ def name_c_glycosyl_aglycone(mol, canonical_smiles: str) -> Optional[str]:
 
 
 def _has_c_glycosyl_aglycone(mol) -> bool:
-    """Cheap NO-OPSIN precondition for:func:`name_c_glycosyl_aglycone`: exactly one
+    """Cheap NO-OPSIN precondition for :func:`name_c_glycosyl_aglycone`: exactly one
     sugar ring whose anomeric carbon has a C-C bond to a non-sugar carbon (no
     exocyclic O on that anomeric)."""
     if mol is None:
@@ -4319,7 +4319,7 @@ def _has_c_glycosyl_aglycone(mol) -> bool:
 
 
 def _has_glycosyloxy_aglycone(mol) -> bool:
-    """Cheap NO-OPSIN precondition for:func:`name_glycosyloxy_aglycone`: exactly one
+    """Cheap NO-OPSIN precondition for :func:`name_glycosyloxy_aglycone`: exactly one
     sugar ring whose anomeric carbon is O-linked (no H) to a non-sugar aglycone
     carbon."""
     if mol is None:
@@ -4353,7 +4353,7 @@ def _has_glycosyloxy_aglycone(mol) -> bool:
 
 def _has_open_chain_amino_aldose(mol) -> bool:
     """Cheap NO-OPSIN detector (W6B-T9): an acyclic molecule with a terminal
-    aldehyde, a secondary alkyl-amine N-H, and >=3 hydroxylated carbons. The
+    aldehyde, a secondary alkyl-amine N-H, and >=3 hydroxylated carbons.  The
     handler (:func:`name_amino_deoxy_open_sugar`) RT-gates the real name."""
     if mol is None or mol.GetRingInfo().NumRings() > 0:
         return False
@@ -4382,17 +4382,17 @@ _OMETHYL_MULT = multiplier_table(6, one="")
 
 
 def name_sugar_o_methyl(mol, canonical_smiles: str) -> Optional[str]:
-    """O-methyl ether sugar (BB: non-anomeric ring/exocyclic C-OH
+    """O-methyl ether sugar (BB): non-anomeric ring/exocyclic C-OH
     methylated -> ``<locants>-<mult>-O-methyl-<sugar>`` (e.g.
     ``2,3,4,6-tetra-O-methyl-β-D-glucopyranose``, ``2-O-methyl-α-L-
     rhamnopyranose``).
 
     Strip-and-name (safe against sugar-ring-oxygen-drop): every -O-CH3 is stripped to -OH, the
     residual must be a RECOGNIZED free sugar (name_free_sugar), else fail-closed
-    (a non-sugar oxane's residual is not recognized). An -O-CH3 at the ANOMERIC
+    (a non-sugar oxane's residual is not recognized).  An -O-CH3 at the ANOMERIC
     position is a glycoside (methyl glycopyranoside), NOT an O-methyl ether ->
-    fail-closed so the glycoside path handles it. Only bare -O-CH3 is in scope
-    (O-acyl / O-alkyl-larger / mixed-ester -> fail-closed). OPSIN-RT gated;
+    fail-closed so the glycoside path handles it.  Only bare -O-CH3 is in scope
+    (O-acyl / O-alkyl-larger / mixed-ester -> fail-closed).  OPSIN-RT gated;
     input mol never mutated.
     """
     if mol is None:
@@ -4415,7 +4415,7 @@ def name_sugar_o_methyl(mol, canonical_smiles: str) -> Optional[str]:
         return None
 
     # Collect every non-anomeric O-methyl (an ether O bonded to a sugar carbon and
-    # to a bare -CH3). Any O-substituent that is NOT a bare -CH3 -> fail-closed.
+    # to a bare -CH3).  Any O-substituent that is NOT a bare -CH3 -> fail-closed.
     methyl_locants = []
     methyl_atoms = []  # (ester_o_idx, methyl_c_idx)
     for atom in atoms_of(mol):
@@ -4464,7 +4464,7 @@ def name_sugar_o_methyl(mol, canonical_smiles: str) -> Optional[str]:
     sugar_name = name_free_sugar(residual_mol, residual_canon)
     if sugar_name is None:
         return None
-    # The residual must be a plain sugar (anomer/config first). If it carries its
+    # The residual must be a plain sugar (anomer/config first).  If it carries its
     # OWN detachable prefix (e.g. a 6-deoxy residual for a methylated rhamnose), the
     # O-methyl prefix would need to be merged + re-alphabetized with it — out of
     # scope here -> fail-closed (never a mis-alphabetized name).
@@ -4485,7 +4485,7 @@ def name_sugar_o_methyl(mol, canonical_smiles: str) -> Optional[str]:
 def _has_o_methyl_sugar(mol) -> bool:
     """Cheap STRUCTURAL predicate (NO OPSIN): a single sugar ring with a free
     anomeric -OH and >=1 non-anomeric ring/exocyclic C bearing a bare -O-CH3.
-    Routes to:func:`name_sugar_o_methyl` (which RT-gates the name)."""
+    Routes to :func:`name_sugar_o_methyl` (which RT-gates the name)."""
     if mol is None:
         return False
     ri = mol.GetRingInfo()
@@ -4526,8 +4526,8 @@ def _has_o_methyl_sugar(mol) -> bool:
 def _locate_anomeric_hetero(mol, ring, ring_oxygen, hetero_syms):
     """Find the anomeric carbon whose exocyclic substituent is a single bare
     heteroatom in ``hetero_syms`` (``{"N"}`` for a glycosylamine, the halogens for
-    a glycosyl halide) INSTEAD of the usual -OH. Returns ``(anomeric_idx,
-    hetero_idx)`` or ``None`` (fail-closed). Distinct from
+    a glycosyl halide) INSTEAD of the usual -OH.  Returns ``(anomeric_idx,
+    hetero_idx)`` or ``None`` (fail-closed).  Distinct from
     :func:`_locate_anomeric_carbon`, which requires an exocyclic O.
     """
     ringset = set(ring)
@@ -4572,10 +4572,10 @@ def _residual_sugar_from_anomeric_hetero(mol, anomeric_idx, hetero_idx):
 
 
 def name_glycosylamine(mol, canonical_smiles: str) -> Optional[str]:
-    """Glycosylamine (BB /: anomeric -OH replaced by a
+    """Glycosylamine (BB /): anomeric -OH replaced by a
     bare -NH2, named ``<anomer>-<config>-glyco...osylamine`` (e.g.
-    ``β-D-glucopyranosylamine``). Bare primary amine only (N-substituted ->
-    fail-closed). Every emitted name OPSIN-RT gated. Input mol never mutated.
+    ``β-D-glucopyranosylamine``).  Bare primary amine only (N-substituted ->
+    fail-closed).  Every emitted name OPSIN-RT gated.  Input mol never mutated.
     """
     if mol is None:
         return None
@@ -4616,8 +4616,8 @@ _HALIDE_WORD = {"F": "fluoride", "Cl": "chloride", "Br": "bromide", "I": "iodide
 
 def _has_anomeric_hetero_sugar(mol) -> bool:
     """Cheap STRUCTURAL predicate (NO OPSIN): a single sugar ring whose anomeric C
-    bears a bare -NH2 (glycosylamine) or a single halogen (glycosyl halide). Used
-    by the dispatch predicate to route to:func:`name_glycosylamine` /
+    bears a bare -NH2 (glycosylamine) or a single halogen (glycosyl halide).  Used
+    by the dispatch predicate to route to :func:`name_glycosylamine` /
     :func:`name_glycosyl_halide` (which RT-gate the actual name)."""
     if mol is None:
         return False
@@ -4644,11 +4644,11 @@ def _has_anomeric_hetero_sugar(mol) -> bool:
 
 
 def name_glycosyl_halide(mol, canonical_smiles: str) -> Optional[str]:
-    """Glycosyl halide (BB: anomeric -OH replaced by a single halogen,
+    """Glycosyl halide (BB): anomeric -OH replaced by a single halogen,
     named by the functional-class two-word form
     ``<anomer>-<config>-glyco...osyl <halide>`` (e.g.
-    ``α-D-glucopyranosyl bromide``). Mono-halo at the anomeric only;
-    fail-closed otherwise. OPSIN-RT gated. Input mol never mutated.
+    ``α-D-glucopyranosyl bromide``).  Mono-halo at the anomeric only;
+    fail-closed otherwise.  OPSIN-RT gated.  Input mol never mutated.
     """
     if mol is None:
         return None

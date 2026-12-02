@@ -104,7 +104,7 @@ def test_plain_pyrrolizine_keeps_its_pin():
     ("C1=CC=C2C(=C1)C(=C3C(=N2)C4=CC=CN4C3=O)OC5=CC=C(C=C5)Cl", "9-(4-chlorophenoxy)-10H-pyrrolizino[1,2-b]quinolin-10-one"),
 ])
 def test_pyrrolizine_as_a_fusion_component_keeps_its_pin(smiles, name):
-    """A fused system numbers its own atoms, so main's alias on pyrrolizine's C7a is not reached;
+    """A fused system numbers its own atoms, so main's alias on pyrrolizine's C7a is not reached
     (the Blue Book) keeps the retained component name ('pyrrolizino', not 'pyrrolo[1',2':1,2]pyrrolo')."""
     row = _row(smiles, "pin")
     assert (row["name"], row["tier"]) == (name, "pin_verified")
@@ -113,7 +113,7 @@ def test_pyrrolizine_as_a_fusion_component_keeps_its_pin(smiles, name):
 @pytest.mark.skipif(not release_opsin_in_use(), reason="OPSIN main names the parent dibenzo[b,i][1]oxacycloundecine")
 def test_withheld_bare_parent_takes_the_bracketed_benzo_name():
     """With 'dibenzo[b,i][1]oxacycloundecine' withheld, the bare parent is named by benzo annulation; the base
-    component's heteroatom locant takes brackets after the prefix, the Blue Book:
+    component's heteroatom locant takes brackets after the prefix (the Blue Book:
     'benzo[c][2]benzopyran')."""
     smiles = "C1=CC=CC2=C1OC=C1C(=CC=CC=C2)C=CC=C1"
     row = _row(smiles, "best-effort")

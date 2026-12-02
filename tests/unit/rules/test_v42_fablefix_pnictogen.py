@@ -4,14 +4,14 @@ BLOCKER 1 — the multiplicative pnictogen-oxoacid guard was too narrow (it decl
 only NAKED diaryl rings). A SUBSTITUTED diaryl phosphinic/arsinic acid, and a
 diaryl phosphinate/arsinate ESTER, still shipped the wrong multiplicative name
 (``1,1'-(hydroxyphosphoryl)bis(4-methylbenzene)`` etc.). The guard is now a
-SENIORITY comparison, the Blue Bookff / the Blue Bookff): decline the
+SENIORITY comparison (the Blue Book): decline the
 multiplicative name → acid/ester parent when NO ring fragment carries a group
 SENIOR to the pnictogen oxoacid (class 7c). A carboxylic-acid ring (class 7a) is
 senior, so ``4,4'-(hydroxyarsoryl)dibenzoic acid`` STAYS multiplicative.
 
 BLOCKER 2 — ``phosphinolizine`` shipped bare but is the 6+6 QUINOLIZINE analogue,
 so it carries indicated hydrogen exactly like its N parent (the Blue Book "the PIN is
-4H-quinolizine"; the Blue Book + the Blue Book require indicated H to
+4H-quinolizine"; the Blue Book require indicated H to
 be cited). The 5+6 indolizine-type analogues (arsindolizine / phosphindolizine)
 are fully mancude and STAY bare.
 """
@@ -19,7 +19,7 @@ from orthonym import name_compound
 
 
 class TestBlocker1PnictogenAcidEster:
-    """P-41 Table 4.1 (BB:18143): a phosphinic/arsinic acid (class 7c) or its ester
+    """(the Blue Book): a phosphinic/arsinic acid (class 7c) or its ester
     (class 9) is senior to a ring's hydroxy/amine/halogen/alkyl, so the acid/ester
     is the parent and the rings are ``bis(aryl)`` prefixes — not a multiplicative
     ``(…oryl)`` bridge name."""

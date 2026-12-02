@@ -1,9 +1,9 @@
-"""The groups of a benzene whose retained names number nothing of them (IUPAC 2013,.
+"""The groups of a benzene whose retained names number nothing of them (IUPAC 2013).
 
- 'Location of nuclides on positions not normally denoted by locants' (the Blue Book),
-: "When the nuclide is located at a position in a retained name that is not numbered a systematic
+'Location of nuclides on positions not normally denoted by locants' (the Blue Book),
+"When the nuclide is located at a position in a retained name that is not numbered a systematic
 name that identifies separately the relevant atom is used for the IUPAC preferred name." Its examples
-(:44253,:44255): 'benzene(13C)carbonitrile (PIN)', 'benzene(13C)carboxylic acid (PIN)', not
+: 'benzene(13C)carbonitrile (PIN)', 'benzene(13C)carboxylic acid (PIN)', not
 '(cyano-13C)benzonitrile' and '(carboxyl-13C)benzoic acid'.
 
 The retained 'benzonitrile', 'benzoic acid', 'benzamide', 'benzohydrazide' and 'benzaldehyde' number the ring
@@ -65,7 +65,7 @@ def retained_benzene_group_is_labelled(mol, name: str) -> bool:
 def systematic_group_name(prefix_groups: Dict[str, List[int]], group_locant: int, suffix: str) -> str:
     """The systematic name of a benzene with one group of ``UNNUMBERED_GROUP_SUFFIXES`` and the substituents
     ``prefix_groups``: its locant is cited beside any other substituent, as for the sulfonic acids
-    ('4-aminobenzene-1-sulfonic acid',, the Blue Book: deny by default)."""
+    ('4-aminobenzene-1-sulfonic acid', the Blue Book: deny by default)."""
     from .benzene import _build_prefix_string_with_locants, _renumber_relative_to
     if not prefix_groups:
         return f"benzene{suffix}"

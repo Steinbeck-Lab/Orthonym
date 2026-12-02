@@ -1,7 +1,7 @@
 """Wave-8 P8 unit tests: the phane PIN subsystem.
 
 Per docs/the workflow tooling/plans/2026-07-16-wave8-p8-phane.md: OPSIN 2.9 cannot
-parse ANY phane name (verified 2026-07-16 -- neither the /.3
+parse ANY phane name (verified 2026-07-16 -- neither the
 simplified-skeletal PIN nor the legacy bracket-prefix
 '[2.2]paracyclophane'), so there is no round-trip oracle for this
 subsystem. Verification is BB-name-exact (the verbatim `(PIN)` string quoted
@@ -10,15 +10,15 @@ from the Blue Book at the cited line) + the source-level
 validity-gate carve-out (namer.py, modeled on `_DIANHYDRIDE_PIN_RE`).
 
 Test classes / functions map 1:1 onto the plan's tasks:
-- Task 8.2 test_amplification_prefix_transform
-- Task 8.3 test_simplified_skeletal_name
-- Task 8.4 test_multiplied_amplificant
-- Task 8.1 TestSimplify (design-contract: perception + skeleton graph)
-- Task 8.5 TestNumberSkeleton (design-contract: superatom-locant numbering)
-- Task 8.6 TestAttachmentLocants (design-contract: attachment ordering)
-- Task 8.7 TestBuildPhanePin (integration: the 5 verified homophane golds)
-- Task 8.8 test_composite_locant_sort_key (design-contract, pure, BB tuple)
-- Task 8.9 test_apply_skeletal_replacement (design-contract, pure, BB trithia)
+- Task 8.2  test_amplification_prefix_transform
+- Task 8.3  test_simplified_skeletal_name
+- Task 8.4  test_multiplied_amplificant
+- Task 8.1  TestSimplify (design-contract: perception + skeleton graph)
+- Task 8.5  TestNumberSkeleton (design-contract: superatom-locant numbering)
+- Task 8.6  TestAttachmentLocants (design-contract: attachment ordering)
+- Task 8.7  TestBuildPhanePin (integration: the 5 verified homophane golds)
+- Task 8.8  test_composite_locant_sort_key (design-contract, pure, BB tuple)
+- Task 8.9  test_apply_skeletal_replacement (design-contract, pure, BB trithia)
             + test_simplify_rejects_heteroatom_bridge (safety-net veto)
 - Task 8.11 test_phane_amplificant_seniority_key_matches_bb_order (design-
             contract, pure, reuses ring_selection.ring_system_score)
@@ -62,7 +62,7 @@ from tests.support.opsin_marks import release_opsin_only
     ("furan", "furana"),      # no final 'e' -> add 'a'
     ("pyran", "pyrana"),
     ("pyridine", "pyridina"),
-    ("[1,2]oxazole", "[1,2]oxazola"),  # bracketed locants retained note)
+    ("[1,2]oxazole", "[1,2]oxazola"),  # bracketed locants retained (note)
 ])
 def test_amplification_prefix_transform(parent, expected):
     assert _amplification_prefix(parent) == expected
@@ -227,8 +227,8 @@ class TestAttachmentLocants:
 @pytest.mark.unit
 class TestBuildPhanePin:
     """BB-name-exact fixtures. `[2.2]paracyclophane` / `[2.2]metacyclophane`
-    are BB (:14947) / (:15024) `(PIN)` verbatim. The
-    [3.3]/[3.2] homologs apply the SAME cited rules /.3.1/.3.2/.3.2.1)
+    are BB / `(PIN)` verbatim. The
+    [3.3]/[3.2] homologs apply the SAME cited rules
     to already-topology-verified fixtures from
     tests/fixtures/cyclophane/{blue_book_examples,corpus_mined}.json --
     not independently BB-cited with these exact node counts, but derived by
@@ -269,7 +269,7 @@ class TestBuildPhanePin:
 
 @pytest.mark.unit
 def test_composite_locant_sort_key_matches_bb_heptachloro_order():
-    """BB (:15101) verbatim citation order:
+    """BB verbatim citation order:
     '1(4),1(5),1(6),3,3,4(2),4(3)-heptachloro-...' (ASCII form of the
     superscript original `1⁴,1⁵,1⁶,3,3,4²,4³`). Sorting via
     `_composite_locant_sort_key` must reproduce this exact order: primary
@@ -293,7 +293,7 @@ def test_composite_locant_sort_key_rejects_malformed_input():
 
 @pytest.mark.unit
 def test_apply_skeletal_replacement_matches_bb_trithia_example():
-    """BB (:15155) `(PIN)`:
+    """BB `(PIN)`:
     '2,4,6-trithia-1,7(1),3,5(1,4)-tetrabenzenaheptaphane'."""
     base_name = "1,7(1),3,5(1,4)-tetrabenzenaheptaphane"
     result = _apply_skeletal_replacement({2: "S", 4: "S", 6: "S"}, base_name)
@@ -316,12 +316,12 @@ def test_apply_skeletal_replacement_orders_mixed_elements_by_bb_seniority():
 
 @pytest.mark.unit
 def test_phane_amplificant_seniority_key_matches_bb_worked_example_order():
-    """BB (:14998) worked example:
+    """BB worked example:
     `1(8,5)-quinolina-4(1,4)-phenanthrena-7(1,4)-naphthalenacyclononaphane`
     -- quinoline (N-heterocycle) is senior to phenanthrene (3 all-carbon
-    rings), senior to naphthalene (2 all-carbon rings) on; the most
+    rings), senior to naphthalene (2 all-carbon rings) on the most
     senior amplificant gets the LOWEST superatom locant. Reuses the existing
-     `ring_system_score` (no reimplementation) to derive each
+    `ring_system_score` (no reimplementation) to derive each
     amplificant's seniority rank, then verifies `_phane_amplificant_seniority_key`
     sorts them into exactly the BB citation order."""
     from orthonym.rules.ring_selection import ring_system_score
@@ -375,7 +375,7 @@ def test_phane_formula_veto_rejects_none():
 @pytest.mark.unit
 def test_dispatch_emits_phane_pin():
     """Task 8.12 Step 1 acceptance test: production (gate-ON) now EMITS the
-     PIN for the anchor instead of 'unknown organic compound'."""
+    PIN for the anchor instead of 'unknown organic compound'."""
     from orthonym import Orthonym
 
     namer_on = Orthonym(style="pin")

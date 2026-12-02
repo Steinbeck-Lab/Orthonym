@@ -1,9 +1,9 @@
-"""Spelling check: of two identical benzene rings, the parent is the one with more prefixes, then the one with
-the lower locant set (registered with:func:`orthonym.validation.pin_spelling.register`).
+"""Spelling check of two identical benzene rings, the parent is the one with more prefixes, then the one with
+the lower locant set (registered with :func:`orthonym.validation.pin_spelling.register`).
 
- "CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS" (the Blue Book): (:21604) the
+"CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS" (the Blue Book): the
 preferred name is "based on the senior parent structure that has the maximum number of substituents cited as prefixes"
-('1-methyl-4-(phenoxymethyl)benzene (PIN) [not [(4-methylphenyl)methoxy]benzene]',:21618); (:21698) "... that
+('1-methyl-4-(phenoxymethyl)benzene (PIN) [not [(4-methylphenyl)methoxy]benzene]'); "... that
 has the lower locant or set of locants for substituents cited as prefixes". So '[(4-chlorophenoxy)methyl]benzene' (PIN
 '1-(benzyloxy)-4-chlorobenzene') or '1-(2,4-dinitrophenoxy)-4-methylbenzene' (PIN '1-(4-methylphenoxy)-2,4-
 dinitrobenzene') is correct but no PIN.
@@ -138,7 +138,7 @@ def twin_suffix_ring_parent_check(mol, name):
     """Of two benzene rings that each carry the suffix group of a retained benzene parent ('phenol', 'aniline',
     'benzoic acid', 'benzonitrile', 'benzaldehyde'), the name's parent has fewer prefixes, or as many with a higher
     locant set: '4-chloro-2-[(3-cyanophenyl)methyl]benzonitrile (PIN) [not 3-[(5-chloro-2-cyanophenyl)methyl]
-    benzonitrile]' (the Blue Book), (:21698)."""
+    benzonitrile]' (the Blue Book),."""
     if not name or ' ' in name.strip().replace(' acid', '') or "'" in name or P10.search(name):
         return None
     parsed = read_units(name)
@@ -202,7 +202,7 @@ _AMINE_N = Chem.MolFromSmarts('[NX3;!R;+0;!$(N-[#6,#16,#15]=[O,S,N]);!$(N-[#7,#8
 
 def _aniline_key(mol, ring, n_idx, ring_atom):
     """(prefix count, lowest locant set with 'N' as 0) of the ring as an aniline parent: its ring prefixes plus the
-    substituents on the nitrogen,:3195, an italic letter locant is lower than a numeral)."""
+    substituents on the nitrogen (an italic letter locant is lower than a numeral)."""
     n_subs = sum(1 for nb in mol.GetAtomWithIdx(n_idx).GetNeighbors() if nb.GetIdx() != ring_atom and nb.GetAtomicNum() > 1)
     cycle = next(list(r) for r in mol.GetRingInfo().AtomRings() if set(r) == set(ring))
     start = cycle.index(ring_atom)
@@ -221,7 +221,7 @@ def _aniline_key(mol, ring, n_idx, ring_atom):
 def aniline_twin_parent_check(mol, name):
     """Of two benzene rings that each carry an amine nitrogen (their own, or one N they share), the 'aniline' name's
     parent has fewer prefixes (N-substituents counted), or as many with a higher locant set: '4-methoxy-N-
-    phenylaniline (PIN)' (the Blue Book); "the locant set 'N,2' in the PIN is lower than '2,5'" (:21704)."""
+    phenylaniline (PIN)' (the Blue Book); "the locant set 'N,2' in the PIN is lower than '2,5'"."""
     if not name or ' ' in name.strip() or "'" in name or P10.search(name):
         return None
     parsed = read_units(name)

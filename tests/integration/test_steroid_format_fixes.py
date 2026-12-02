@@ -22,7 +22,7 @@ from orthonym.rules.natural_products import (
 )
 
 # NPL 2026-11-01: the subject is the natural-product producer's own name; the route now offers the systematic
-# name first INTRODUCTION, the Blue Book), so the producer is named with that offer off.
+# name first (INTRODUCTION, the Blue Book), so the producer is named with that offer off.
 pytestmark = pytest.mark.usefixtures("np_producer_only")
 
 
@@ -127,15 +127,15 @@ class TestSteroidScaffoldCoverage:
 
 # 11 steroid compounds from the format-issue category in the v7.0 benchmark.
 # Each entry: (SMILES, expected_stem_in_name, current_baseline_name,
-# opsin_status, comment)
+#              opsin_status, comment)
 BENCHMARK_STEROIDS = [
     pytest.param(
         "O=C1C[C@@H](O)[C@]2(C)C3=CC=C4C[C@@H](O)CC[C@@]4(C)[C@H]3CC[C@]12[C@@H](C)CC[C@H](C)C(C)C",
         # Task 4 continuation (2026-09-25): was stem "androst" and the baseline
         # '(3S,9R,10S,13R,14R,15R,18S)-3,15-dihydroxy-14,18-dimethylandrosta-5,7-
         # dien-17-one', an androstane that DROPPED the C8 side chain (OPSIN cannot
-        # parse it; C28H44O3 input). The NP producer now declines
-        #:4722), so this row asserts the tier contract (test_tier_contract).
+        # parse it; C28H44O3 input). The NP producer now declines (
+        #), so this row asserts the tier contract (test_tier_contract).
         None,
         None,
         "tier_contract",
@@ -144,10 +144,10 @@ BENCHMARK_STEROIDS = [
     pytest.param(
         "C/C=C(/CC[C@@H](C)[C@H]1CC[C@H]2C3=CC[C@H]4C[C@@H](O)CC[C@]4(C)[C@H]3CC[C@]12C)C(C)C",
         "stigmast",
-        # j7: the C-24=C-28 bond takes the compound locant '24(28)' (1),
+        # j7: the C-24=C-28 bond takes the compound locant '24(28)' (
         # the Blue Book; the old '...-7,24-dien-3-ol' read C-24=C-25 and OPSIN
         # could not parse it), and with the stigmastane map fixed (C-11/C-12 were
-        # swapped) the alpha/beta form resolves:51053).
+        # swapped) the alpha/beta form resolves.
         # OPSIN full-InChIKey exact.
         "(24Z)-5α-stigmasta-7,24(28)-dien-3β-ol",
         "likely_success",
@@ -158,7 +158,7 @@ BENCHMARK_STEROIDS = [
         # Task 4 continuation (2026-09-25): was stem "androst", met only by the
         # NP name '(8S,9S,10S,13R,14S,18S)-14,18-dimethylandrostan-17-one', which
         # DROPPED the whole thioester arm (C30H48N2O5S input). The NP producer
-        # now declines:4722): tier contract (test_tier_contract).
+        # now declines: tier contract (test_tier_contract).
         None,
         None,
         "tier_contract",
@@ -179,9 +179,9 @@ BENCHMARK_STEROIDS = [
         # CIP list '(3S,9S,10R,13R,14R,17R,20R)-cholesta-5,7-dien-3-ol'): the
         # stereoparent implies its configuration and the changed centre takes the
         # alpha/beta form, 'Stereochemical configuration of parent
-        # structures' (the Blue Book,:51047 "The name of a fundamental parent
+        # structures' (the Blue Book, "The name of a fundamental parent
         # structure usually implies the absolute configuration"), BB style
-        # '5α-cholestane-3β,6α-diol' (:31979); kept at the PIN tier by the controller
+        # '5α-cholestane-3β,6α-diol'; kept at the PIN tier by the controller
         # ruling on stereoparents (TRIAGE.md 'Controller rulings'). OPSIN 2.9.0
         # full-InChIKey exact (an InChIKey).
         "cholesta-5,7-dien-3β-ol",
@@ -193,7 +193,7 @@ BENCHMARK_STEROIDS = [
         # Task 4 continuation (2026-09-25): was stem "androst", met only by the
         # NP name '(3S,9R,10S,13R,14R,15R,18S)-3,15-dihydroxy-14,18-dimethyl-
         # androsta-5,7-dien-17-yl formate', which DROPPED the C8 side chain
-        # (C29H46O4 input). The NP producer now declines:4722): tier
+        # (C29H46O4 input). The NP producer now declines: tier
         # contract (test_tier_contract).
         None,
         None,
@@ -306,7 +306,7 @@ class TestBenchmarkSteroidRegression:
     )
     def test_tier_contract(self, smiles, expected_stem, expected_name, opsin_status):
         """Rows whose old baseline was an NP name that dropped atoms (Task 4
-        continuation). No NP-parent name is a PIN, the Blue Book);
+        continuation). No NP-parent name is a PIN (the Blue Book);
         the PIN tier has no other producer and fails closed, as it already did
         in production. The tier contract (tests/support/rt_assert.py), gate ON:
         the best-effort name round-trips to the full InChIKey."""
@@ -341,11 +341,11 @@ class TestTerminalEElision:
 
     # Task 12 fix a performance pass (wp6-tests), change-asserted-value (were
     # 'androstan-3,17-dione' / 'androstan-3,17-diol', whose docstrings had the rule
-    # backwards): (a) (heading ' ELISION OF VOWELS',
-    # the Blue Book,:7595) elides the terminal 'e' only "when followed by a
-    # suffix... beginning with 'a', 'e', 'i', 'o', 'u', or 'y'"; '-dione' and
-    # '-diol' begin with 'd', so the 'e' stays: '5α-cholestane-3β,6α-diol' (:31979),
-    # 'undeca-2,9-diene-4,8-diol (PIN)' (:3403). String-assembler tests (no
+    # backwards): (heading 'ELISION OF VOWELS',
+    # the Blue Book) elides the terminal 'e' only "when followed by a
+    # suffix ... beginning with 'a', 'e', 'i', 'o', 'u', or 'y'"; '-dione' and
+    # '-diol' begin with 'd', so the 'e' stays: '5α-cholestane-3β,6α-diol',
+    # 'undeca-2,9-diene-4,8-diol (PIN)'. String-assembler tests (no
     # molecule); the elided '...androstan-3-one' case is
     # test_saturated_hydroxy_ketone_elision.
     def test_saturated_dione_elision(self):

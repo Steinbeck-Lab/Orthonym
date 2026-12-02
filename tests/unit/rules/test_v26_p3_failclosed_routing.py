@@ -71,9 +71,9 @@ GOOD_CASES = [
     # PIN (no plan ruling; derived from the quoted rules): "(1) substitutively
     # using the retained name 'aniline' or the suffix 'amine' and the name of a parent
     # hydride with further N-substitution" the Blue Book, "Method (1) generates
-    # preferred IUPAC names.":26231; "N,N-dimethylpent-1-yn-3-amine (PIN)":26278;
+    # preferred IUPAC names."; "N,N-dimethylpent-1-yn-3-amine (PIN)"
     # uses the prefix 'amino' only "when the –NH2 group is not the principal characteristic
-    # group":26298. OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8). The test ids are now
+    # group". OPSIN RT exact (TRIAGE.csv; re-checked in Task 7/8). The test ids are now
     # '...-N,N-dimethylquinolin-2-amine'.
     ("CN(C)c1ccc2ccccc2n1", "N,N-dimethylquinolin-2-amine"),
     ("c1ccc2[nH]ccc2c1", "1H-indole"),
@@ -85,28 +85,28 @@ GOOD_CASES = [
 # full InChIKey.)
 #
 # Pre-existing-failures plan, Task 9 (TRIAGE.csv rows 138-141):
-# * The first three were asserted to fail closed. User decision D-b (plan 'User
-# decisions (answered 2026-09-24)'): "D-b -> the policy wins: where a
-# wider-tier name round-trips EXACTLY, change the test to assert an exact
-# round-trip." complete now names all three, OPSIN 2.9.0 RT exact (full
-# InChIKey; the selanyl radical with OPSIN -r), so the test asserts the
-# round trip, not the spellings: two are von Baeyer names of a quinoline
-# (best-effort names; the fusion name would be the PIN,
+#   * The first three were asserted to fail closed. User decision D-b (plan 'User
+#     decisions (answered 2026-09-24)'): "D-b -> the policy wins: where a
+#     wider-tier name round-trips EXACTLY, change the test to assert an exact
+#     round-trip." complete now names all three, OPSIN 2.9.0 RT exact (full
+#     InChIKey; the selanyl radical with OPSIN -r), so the test asserts the
+#     round trip, not the spellings: two are von Baeyer names of a quinoline
+# (best-effort names; the fusion name would be the PIN
 # the Blue Book) and the radical is '(quinolin-2-yl)selanyl'.
-# * The silyl row (no plan ruling; derived from the quoted rule), was
+#   * The silyl row (no plan ruling; derived from the quoted rule), was
 # '4-silyl-5-aza...': "Bi- and polycyclic von Baeyer heterocycles
-# named by skeletal replacement ('a') nomenclature" (:16697) "low locants
-# are assigned to heteroatoms, in accord with the fixed numbering of the
-# system, then to unsaturated sites": N is next to a bridgehead, so it takes
-# locant 2, not 5, and the silyl carbon 3. RT exact; old value
-# mutation-checked. test_v26_p4_multifragment.py already asserts this
-# spelling for the same fragment.
+# named by skeletal replacement ('a') nomenclature" "low locants
+#     are assigned to heteroatoms, in accord with the fixed numbering of the
+#     system, then to unsaturated sites": N is next to a bridgehead, so it takes
+#     locant 2, not 5, and the silyl carbon 3. RT exact; old value
+#     mutation-checked. test_v26_p4_multifragment.py already asserts this
+#     spelling for the same fragment.
 RT_EXACT = "<any name that round-trips exactly>"
 COMPLETE_EXPECT = {
     "CB(O)Oc1ccc2ccccc2n1": RT_EXACT,
     "CS(=O)(=O)c1ccc2ccccc2n1": RT_EXACT,
     "[Se]c1ccc2ccccc2n1": RT_EXACT,
-    # roadmap N5b (name-quality lane L2): the fusion name,
+    # roadmap N5b (name-quality lane L2): the fusion name (
     # the Blue Book); was '3-silyl-2-azabicyclo[4.4.0]deca-1(10),2,4,6,8-pentaene'
     "[SiH3]c1ccc2ccccc2n1": "2-silylquinoline",
 }
@@ -117,10 +117,10 @@ COMPLETE_EXPECT = {
 # derived from the quoted rule) change-asserted-value, was '4-(...)': the ene
 # locant set is '1(10),2,4,6,8' in both numberings, so NUMBERING
 # (the Blue Book) criterion "(f) detachable alphabetized prefixes, all
-# considered together in a series of increasing numerical order" (:3301)
+# considered together in a series of increasing numerical order"
 # decides: 3 < 4. OPSIN 2.9.0 RT exact (full InChIKey); old values
 # mutation-checked. These are best-effort von Baeyer names of a substituted
-# naphthalene (the fusion name would be the PIN,:23710; the PIN
+# naphthalene (the fusion name would be the PIN, the PIN
 # tier abstains, test_coverage_pin_abstains).
 COVERAGE_CASES = [
     ("[SiH3]c1ccccn1", "2-silylpyridine"),
@@ -129,8 +129,8 @@ COVERAGE_CASES = [
 # fix a performance pass (wp5) change-asserted-value: the two naphthalenes above now get
 # their fusion PIN at the PIN tier (they used to abstain there: the PAH substituent
 # identifier named 'butan-2-yl' as 'butyl' by carbon count and dropped the
-# 2-methoxyethyl group, and the gate rejected both). (:23710) the fusion
-# name is the PIN; / 'butan-2-yl (preferred prefix)';
+# 2-methoxyethyl group, and the gate rejected both). the fusion
+# name is the PIN; / 'butan-2-yl (preferred prefix)'
 # ethers as prefixes. OPSIN 2.9.0 full-InChIKey round trip: exact. A decline that
 # becomes an RT-exact name: the test asserts the name (TRIAGE.md 'User decisions' D-b).
 # The complete tier takes the same PIN-tier name.

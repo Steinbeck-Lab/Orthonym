@@ -1,6 +1,6 @@
 """Integration tests for a phase OPSIN grammar pre-validation layer.
 
-Pipes through `Orthonym.name` (NOT the validator directly) per
+Pipes through `Orthonym.name()` (NOT the validator directly) per
 internal notes to assert the chokepoint wires correctly and the
 round-trip gate is enforced.
 
@@ -55,10 +55,10 @@ _SKIP = pytest.mark.skipif(
 
 
 class TestChokepointWraps:
-    """Assert Orthonym.name chokepoint wires to the grammar layer.
+    """Assert Orthonym.name() chokepoint wires to the grammar layer.
 
     Per internal notes the chokepoint is the single write-site;
-     forbids per-handler instrumentation. These tests prove
+    forbids per-handler instrumentation. These tests prove
     the chokepoint is reached.
     """
 
@@ -98,7 +98,7 @@ class TestChokepointWraps:
 
     @_SKIP
     def test_chokepoint_stats_persist_across_calls(self):
-        # Per-instance stats persist across name invocations .
+        # Per-instance stats persist across name() invocations ().
         namer = Orthonym()
         before = namer.get_validation_stats()
         namer.name("CCO")
@@ -129,7 +129,7 @@ class TestKwargDisablesLayer:
     """
 
     def test_kwarg_disables_grammar_attribute(self):
-        # _grammar is None when disabled .
+        # _grammar is None when disabled.
         namer = Orthonym(_disable_grammar_validation=True)
         assert namer._grammar is None
 
@@ -332,7 +332,7 @@ class TestWarningOnUnrepairable:
 
 
 class TestRoundTripGate:
-    """The round-trip gate  ensures every repair candidate
+    """The round-trip gate ensures every repair candidate
     OPSIN-parses back to the source SMILES (InChI L1 match).
 
     Per internal notes the oracle signature is `(smiles, name)` —
@@ -487,7 +487,7 @@ class TestTelemetry:
     """Per-instance counter histogram per internal notes +."""
 
     def test_get_validation_stats_returns_defensive_copy(self):
-        #: get_validation_stats returns a defensive copy.
+        #: get_validation_stats() returns a defensive copy.
         # Mutating the returned dict does NOT affect future reads.
         namer = Orthonym()
         snapshot = namer.get_validation_stats()

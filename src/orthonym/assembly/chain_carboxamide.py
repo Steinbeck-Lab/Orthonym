@@ -7,10 +7,10 @@ from .decorated_n_branch import acceptable_n_branch
 def is_chain_carboxamide(mol, sub_atoms, attach_idx) -> bool:
     """True for a substituent that is an acyclic carbon chain of two or more
     carbons, attached at a carbon, ending in a carboxamide -C(=O)-N< whose N
-    carries only hydrogen, saturated carbon or ring-bearing groups:
+    carries only hydrogen, saturated carbon or ring-bearing groups (
     "Carbamoyl and amino groups may be substituted in the normal way",
     the Blue Book; 'C6H5-NH-CO-CH2– 2-anilino-2-oxoethyl (preferred prefix)',
-    ,:24603). Apart from the ring-bearing groups on the N, the fragment holds
+    ). Apart from the ring-bearing groups on the N, the fragment holds
     no other heteroatom, no ring atom, no charge and no radical, so the chain's name
     is the method (1) 'amino' + 'oxo' form and nothing else in it is decided here;
     a ring-bearing group on the N is named by the ring namer as the substituent of
@@ -79,7 +79,7 @@ def _chain_carboxamide_core(mol, sub_set, attach_idx, n_branches) -> bool:
             return False          # the amide carbon ends a chain of >= 2 carbons
         # The amide carbon is reached from the attachment through carbon atoms
         # only: an N between them is the reversed amide -NH-CO-R (an acylamino
-        # group,, not a carboxamide at the chain end.
+        # group), not a carboxamide at the chain end.
         seen, stack = {attach_idx}, [attach_idx]
         while stack:
             cur = stack.pop()
@@ -105,7 +105,7 @@ def _chain_carboxamide_core(mol, sub_set, attach_idx, n_branches) -> bool:
 def is_ring_amino(mol, sub_atoms, attach_idx) -> bool:
     """True for an amino group attached at its nitrogen to an acyclic acyl carbon, whose other substituents are
     hydrogen, ring-bearing groups and saturated alkyl groups ('ethylamino'): the 'anilino', '(cyclohexylamino)' prefix of the amide nitrogen of a chain
-    carboxamide, the Blue Book; '2-anilino-2-oxoethyl (preferred prefix)',:24603)."""
+    carboxamide (the Blue Book; '2-anilino-2-oxoethyl (preferred prefix)')."""
     sub_set = set(sub_atoms)
     if attach_idx not in sub_set:
         return False
@@ -140,7 +140,7 @@ def _component(mol, start: int, n_idx: int, sub_set) -> set:
 
 def _saturated_alkyl_branch(mol, start: int, n_idx: int, sub_set) -> bool:
     """True when the branch of ``sub_set`` that starts at ``start`` (away from the nitrogen ``n_idx``) is all
-    saturated acyclic carbon: the alkyl group of 'ethylamino', as:func:`is_chain_carboxamide` reads the
+    saturated acyclic carbon: the alkyl group of 'ethylamino' (as :func:`is_chain_carboxamide` reads the
     N-substituents of a carboxamide)."""
     seen, stack = {start}, [start]
     while stack:

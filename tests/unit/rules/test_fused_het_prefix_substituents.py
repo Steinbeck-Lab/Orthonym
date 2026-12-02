@@ -5,7 +5,7 @@ whenever ``_detect_fused_het_inner_subs`` found no substituent it could name, so
 branches) on the core was dropped: '3-(1-benzofuran-5-yl)propan-1-ol' for the 2-phenylbenzofuran, withdrawn only by the
 round trip. The detector now answers None for a substituent it does not name and the general ring namer names the
 decorated core; the bare prefix is for a core without substituents only. A substituent prefix names the whole group
-,: no atom of the structure may be left out of the name.
+: no atom of the structure may be left out of the name.
 """
 import pytest
 

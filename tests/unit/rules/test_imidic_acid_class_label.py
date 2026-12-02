@@ -1,5 +1,5 @@
-"""Imidic and hydrazonic acids are 'suffix' acids ("7a 'Suffix' acids... each followed in turn by the corresponding
-peroxy, imidic, and hydrazonic acids", the Blue Book; 'propanimidic acid (PIN)',:17574), senior to amides,
+"""Imidic and hydrazonic acids are 'suffix' acids ("7a 'Suffix' acids ... each followed in turn by the corresponding
+peroxy, imidic, and hydrazonic acids", the Blue Book; 'propanimidic acid (PIN)'), senior to amides,
 ketones, alcohols, thiols and amines. A name that cites an acyclic C(=N)-OH or C(=N)-SH group by prefixes on a junior
 parent is no PIN (validation/spelling/checks_parent.py).
 """
@@ -26,7 +26,7 @@ def test_an_imidic_acid_on_a_junior_parent_is_flagged(smiles, name):
 
 @pytest.mark.parametrize("smiles,name", [
     ("COc1ccccc1N=C(C)S", "N-(2-methoxyphenyl)ethanimidothioic acid"),
-    ("CCC(=N)O", "propanimidic acid"),                                       #:17574
+    ("CCC(=N)O", "propanimidic acid"),                                       #
     ("Oc1ccccn1", "pyridin-2-ol"),                                           # a ring C(OH)=N
     ("CC(=N)OC", "methyl ethanimidate"),                                     # no OH on the carbon
     ("CC(N)=NO", "N'-hydroxyethanimidamide"),                                # an amidoxime

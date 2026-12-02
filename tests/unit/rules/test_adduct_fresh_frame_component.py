@@ -1,7 +1,7 @@
 """A mixture component that the nested naming refuses only because it is a part of the caller's input is named once
 more as a fresh outermost naming (``rules.adducts._name_component_once``, ``fragment_naming.name_in_fresh_frame``).
 
-"Names are formed by citing the names of individual compounds" "Mixed organic – inorganic adducts",
+"Names are formed by citing the names of individual compounds" ("Mixed organic – inorganic adducts",
 the Blue Book): a component is a compound of its own. The whole name still ships only when OPSIN reads it back
 to the drawing, and "preferred IUPAC names cannot be assigned to mixed adducts".
 """
@@ -28,7 +28,7 @@ def test_component_named_as_a_compound_of_its_own(smiles, expected):
 
 
 # The component producers behind these rows build names the Blue Book does not use (an 'a' chain that ends on S or N,
-#; an 'a' chain without carbon,: only the read-back and the tier are asserted here, not the
+# an 'a' chain without carbon): only the read-back and the tier are asserted here, not the
 # spelling (roadmap lead).
 _READ_BACK_ONLY = ["NS(=O)[O-].NCl"]
 
@@ -65,7 +65,7 @@ def _reads_radical_adducts() -> bool:
 @pytest.mark.parametrize("smiles", ["N.N.O([Si])[Si]", "[B][B].B(F)(F)F"])
 def test_radical_component_named_as_a_compound_of_its_own(smiles):
     # radical parts: the last producer names them only where OPSIN reads adducts with a radical component; the
-    # spelling ('a' chains without carbon) is not asserted, roadmap lead)
+    # spelling ('a' chains without carbon) is not asserted (roadmap lead)
     res = name_best_effort(smiles)
     assert res["name"] and res["verified"] in ("opsin", "opsin_twin") and not res["is_pin"], res
 

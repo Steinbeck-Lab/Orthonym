@@ -1,18 +1,18 @@
-""" organo-oxoacids of the heavier pnictogens (As, Sb).
+"""organo-oxoacids of the heavier pnictogens (As, Sb).
 
 An arsonic acid is NOT an organometallic -- it is a oxoacid, the exact
-analogue of a phosphonic acid. The Blue Book gives all four as *preselected
-names* (BB L36051-36054):
+analogue of a phosphonic acid.  The Blue Book gives all four as *preselected
+names* (the Blue Book):
 
-    AsH(O)(OH)2 arsonic acid AsH2(O)OH arsinic acid
-    SbH(O)(OH)2 stibonic acid SbH2(O)OH stibinic acid
+    AsH(O)(OH)2  arsonic acid    AsH2(O)OH  arsinic acid
+    SbH(O)(OH)2  stibonic acid   SbH2(O)OH  stibinic acid
 
 and gives the substituent-prefix PIN forms verbatim:
 
-    CH3-P(O)(OH)2 methylphosphonic acid (PIN) BB L36062
-    CH3-CH2-SbH(O)OH ethylstibinic acid (PIN) BB L36064
-    C6H5-As(CH3)(O)OH methyl(phenyl)arsinic acid (PIN) BB L36066
-    (4-acetamido-3-methylphenyl)arsonic acid (PIN) BB L33010
+    CH3-P(O)(OH)2 methylphosphonic acid (PIN) the Blue Book
+    CH3-CH2-SbH(O)OH ethylstibinic acid (PIN) the Blue Book
+    C6H5-As(CH3)(O)OH methyl(phenyl)arsinic acid (PIN) the Blue Book
+    (4-acetamido-3-methylphenyl)arsonic acid (PIN) the Blue Book
 
 Bismuth has NO oxoacid analogue in the Blue Book (there is no "bismuthonic
 acid"), so the family is bounded to P / As / Sb -- matching the existing
@@ -34,12 +34,12 @@ def gated_namer(monkeypatch):
     """A namer with the OPSIN validity gate ON (production behaviour).
 
     ``tests/conftest.py`` has an autouse fixture that disables the gate for the
-    whole suite so tests can assert RAW producer output. Every assertion in this
+    whole suite so tests can assert RAW producer output.  Every assertion in this
     module about the CONTRACT -- what may and may not leave the engine -- is
     about what actually SHIPS, so it must re-enable the gate; otherwise the test
     asserts an ungated candidate string and proves nothing about production.
     (Before, without this, the benzyl case asserted against the raw
-    'methylbenzene' candidate rather than the abstention.) Tests that must hold
+    'methylbenzene' candidate rather than the abstention.)  Tests that must hold
     even with no JRE take the opposite tack and disable the gate explicitly --
     see ``test_benzyl_case_names_correctly_even_without_the_opsin_gate``.
     """
@@ -69,7 +69,7 @@ def test_pnictogen_oxoacid_functional_group_detected(smiles, fg):
 
 # --------------------------------------------------------------------------
 # 2. The carbon guard: a FREE inorganic oxoacid must NOT be claimed
-# (arsoric acid As(O)(OH)3 / stiboric acid are separate preselected names)
+#    (arsoric acid As(O)(OH)3 / stiboric acid are separate preselected names)
 # --------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,fg", [
@@ -88,17 +88,17 @@ def test_free_inorganic_oxoacid_is_not_an_organo_oxoacid(smiles, fg):
 # --------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,expected", [
-    # -onic (one C, two OH) -- BB L36051 / L36054
+    # -onic (one C, two OH) -- the Blue Book
     ("C[As](=O)(O)O",            "methylarsonic acid"),
     ("CC[As](=O)(O)O",           "ethylarsonic acid"),
     ("CCC[As](=O)(O)O",          "propylarsonic acid"),
     ("c1ccccc1[As](=O)(O)O",     "phenylarsonic acid"),
     ("C[Sb](=O)(O)O",            "methylstibonic acid"),
     ("CC[Sb](=O)(O)O",           "ethylstibonic acid"),
-    # -inic (two C, one OH) -- BB L36052 / L36054
+    # -inic (two C, one OH) -- the Blue Book
     ("C[As](C)(=O)O",            "dimethylarsinic acid"),
     ("C[Sb](C)(=O)O",            "dimethylstibinic acid"),
-    # BB L36066 verbatim PIN: C6H5-As(CH3)(O)OH
+    # the Blue Book verbatim PIN: C6H5-As(CH3)(O)OH
     ("c1ccccc1[As](C)(=O)O",     "methyl(phenyl)arsinic acid"),
 ])
 def test_pnictogen_oxoacid_pin_name(namer, smiles, expected):
@@ -123,14 +123,14 @@ def test_phosphorus_oxoacid_names_unchanged(namer, smiles, expected):
 
 # --------------------------------------------------------------------------
 # 4b. DI-ARYL pnictogen -inic acids: the acid is SENIOR to the ring, so
-# the two identical carbocycles are cited as ``diphenyl``/``dicyclohexyl``
-# prefixes on the acid parent.x -inic acid). They must NOT be
-# named multiplicatively with the acid demoted to a ``(hydroxy...oryl)``
-# bridge (``1,1'-(hydroxyarsoryl)dibenzene``) — a right-molecule, wrong-PIN
+#     the two identical carbocycles are cited as ``diphenyl``/``dicyclohexyl``
+# prefixes on the acid parent (.x -inic acid). They must NOT be
+#     named multiplicatively with the acid demoted to a ``(hydroxy...oryl)``
+#     bridge (``1,1'-(hydroxyarsoryl)dibenzene``) — a right-molecule, wrong-PIN
 # regression that surfaced once the acyl-prefix bridge
-# generalised from phosphoryl to arsoryl/stiboryl (rules/multiplicative.py).
-# The multiplicative PIN is correctly retained ONLY when the ring units bear
-# a senior PCG of their own (4,4'-(hydroxyarsoryl)dibenzoic acid).
+#     generalised from phosphoryl to arsoryl/stiboryl (rules/multiplicative.py).
+#     The multiplicative PIN is correctly retained ONLY when the ring units bear
+#     a senior PCG of their own (4,4'-(hydroxyarsoryl)dibenzoic acid).
 # --------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,expected", [
@@ -161,31 +161,31 @@ def test_pnictogen_acyl_bridge_multiplicative_retained_on_senior_ring_pcg(
 # 5. A complex organyl is NAMED, and named CORRECTLY.
 #
 # a phase (2026-07-26) lifted the fail-closed contract this section used
-# to encode. The refusal was never a nomenclature rule: it was an artefact
-# of the handler-private carbon-skeleton walker, which miscounts a ring or a
-# branch as a linear chain (benzyl -> 'heptyl', cyclohexyl -> 'hexyl'). The
-# guard was right to refuse ITS OWN walker's output; the walker was the
-# defect. The organyl now goes through the shared substituent chokepoint
-# (``assembly.substituent_enumerator.name_substituent``), so these molecules
-# are named instead of refused.
+#    to encode.  The refusal was never a nomenclature rule: it was an artefact
+#    of the handler-private carbon-skeleton walker, which miscounts a ring or a
+#    branch as a linear chain (benzyl -> 'heptyl', cyclohexyl -> 'hexyl').  The
+#    guard was right to refuse ITS OWN walker's output; the walker was the
+#    defect.  The organyl now goes through the shared substituent chokepoint
+#    (``assembly.substituent_enumerator.name_substituent``), so these molecules
+#    are named instead of refused.
 #
-# THE SAFETY PROPERTY IS UNCHANGED AND STILL ASSERTED BELOW: no emission may
-# carry a fabricated constitution. Only the mechanism moved, from "refuses"
-# to "names correctly", and every assertion below therefore pins the EXACT
-# string rather than merely "something was produced" -- a test that only
-# checked for the absence of a failure marker would pass on a wrong name.
+#    THE SAFETY PROPERTY IS UNCHANGED AND STILL ASSERTED BELOW: no emission may
+#    carry a fabricated constitution.  Only the mechanism moved, from "refuses"
+#    to "names correctly", and every assertion below therefore pins the EXACT
+#    string rather than merely "something was produced" -- a test that only
+#    checked for the absence of a failure marker would pass on a wrong name.
 #
-# Blue Book authority for the names asserted here:
-# * (BB 16272): benzyl is a retained PREFERRED prefix, cited bare
-# -- '2-benzylpyridine' (PIN), BB 16280.
-# * (BB 16270/16286): 'tert-butyl' likewise, cited bare --
-# '*tert*-butyldi(methyl)phosphane' (PIN); (b)/(d) 'N-tert-butyl' NOT
-# the enclosed form (BB 3465 cites it bare).
-# * / BB L36066: for a mononuclear parent the FIRST cited group
-# takes no marks and each subsequent one is enclosed --
-# 'methyl(phenyl)arsinic acid' (PIN).
-# * BB 35461: 'C2H5-P(O)(OH)2 ethylphosphonic acid (PIN) (not
-# ethanephosphonic acid)' -- the organyl-prefix form IS the PIN.
+#    Blue Book authority for the names asserted here:
+# * (the Blue Book): benzyl is a retained PREFERRED prefix, cited bare
+# -- '2-benzylpyridine' (PIN), the Blue Book.
+# * (the Blue Book): 'tert-butyl' likewise, cited bare --
+# '*tert*-butyldi(methyl)phosphane' (PIN); / 'N-tert-butyl' NOT
+# the enclosed form (the Blue Book cites it bare).
+# * / the Blue Book: for a mononuclear parent the FIRST cited group
+#        takes no marks and each subsequent one is enclosed --
+#        'methyl(phenyl)arsinic acid' (PIN).
+# * the Blue Book: 'C2H5-P(O)(OH)2 ethylphosphonic acid (PIN) (not
+#        ethanephosphonic acid)' -- the organyl-prefix form IS the PIN.
 # --------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,expected", [
@@ -196,8 +196,8 @@ def test_complex_organyl_is_named_correctly(gated_namer, smiles, expected):
     """The user-reported abstention, now named -- and named EXACTLY right.
 
     Asserting the exact string is the point: "a name was produced" would be
-    satisfied by a fabricated 'heptylarsonic acid' just as well. Run with the
-     OPSIN gate ON, so this is what actually SHIPS.
+    satisfied by a fabricated 'heptylarsonic acid' just as well.  Run with the
+    OPSIN gate ON, so this is what actually SHIPS.
     """
     from orthonym.errors import is_failure_name
     name = gated_namer.name(smiles)
@@ -208,7 +208,7 @@ def test_complex_organyl_is_named_correctly(gated_namer, smiles, expected):
 @pytest.mark.parametrize("rules_fn,fg,smiles,expected", [
     ("name_arsonic_acid", "arsonic_acid", "C1=CC=C(C=C1)C[As](=O)(O)O",
      "benzylarsonic acid"),
-    # / (b)/(d) (BB 16286): the retained italicized prefix is BARE.
+    # / /(the Blue Book): the retained italicized prefix is BARE.
     ("name_arsonic_acid", "arsonic_acid", "CC(C)(C)[As](=O)(O)O",
      "tert-butylarsonic acid"),
     ("name_stibonic_acid", "stibonic_acid", "C1=CC=C(C=C1)C[Sb](=O)(O)O",
@@ -224,7 +224,7 @@ def test_producer_itself_returns_the_exact_right_string(rules_fn, fg, smiles, ex
     Asserting only the shipped string is too weak: the OPSIN gate would
     mask a producer that fabricates a wrong name (a mutation that made the
     namer emit 'methylarsonic acid' for benzylarsonic acid survived a
-    shipped-output-only test). The OPSIN gate also fails OPEN when no JRE is
+    shipped-output-only test).  The OPSIN gate also fails OPEN when no JRE is
     present, so the producer level is where the real safety property lives.
 
     That rationale is why this test still exists after the fail-closed contract
@@ -263,9 +263,9 @@ def test_cyclic_substituent_is_never_renamed_as_a_linear_chain(
     acid', cyclohexyl(methyl) -> 'hexyl(methyl)'.
 
     Phase B stopped that by REFUSING. a phase stops it by naming the ring
-    correctly through the shared chokepoint. The guarantee is the same and is
+    correctly through the shared chokepoint.  The guarantee is the same and is
     now checked from BOTH sides: the fabricated linear token must be absent AND
-    the correct name must be present. Only the second half would let a
+    the correct name must be present.  Only the second half would let a
     'heptyl'-free but still wrong name through; only the first half would be
     satisfied by an abstention.
 
@@ -296,13 +296,13 @@ def test_benzyl_case_names_correctly_even_without_the_opsin_gate(
     """Correctness here must not depend on Java being installed.
 
     The OPSIN validity gate fails OPEN when no JAR is present, so a guarantee
-    that only holds inside the gate is not a guarantee. Before Phase B the
+    that only holds inside the gate is not a guarantee.  Before Phase B the
     engine emitted the constitutionally-WRONG 'methylbenzene' for benzylarsonic
     acid and relied entirely on to suppress it.
 
     Naming CORRECTLY with the gate disabled is the strongest form of that
     contract -- stronger than the refusal this test used to assert, because a
-    refusal is also what a broken producer yields. The historical wrong tokens
+    refusal is also what a broken producer yields.  The historical wrong tokens
     stay asserted so the specific old leak cannot come back.
     """
     from orthonym.errors import is_failure_name
@@ -316,8 +316,8 @@ def test_benzyl_case_names_correctly_even_without_the_opsin_gate(
 # dedicated namer first, so the three rows below are the PINs the docstring describes.
 # Blue Book, "Substitution of mononuclear noncarbon oxoacids with hydrogen atoms
 # attached to the central atom (substitutable hydrogen)" (the Blue Book): 'ethylphosphonic
-# acid (PIN) (not ethanephosphonic acid)' (:35461), and (:36534) '[2-(methoxysulfonyl)
-# phenyl]phosphonic acid (PIN)' (:36540). OPSIN 2.9.0 reads each name back to the full InChIKey
+# acid (PIN) (not ethanephosphonic acid)', and '[2-(methoxysulfonyl)
+# phenyl]phosphonic acid (PIN)'. OPSIN 2.9.0 reads each name back to the full InChIKey
 # of its SMILES (the old suffix spellings read back too, so a read-back alone does not decide
 # them; the Blue Book does). The old strings were '2-hydroxyethane-1-phosphonic acid',
 # '2-hydroxyethan-1-arsonic acid' and '2-hydroxyethane-1-stibonic acid'.
@@ -346,42 +346,42 @@ def test_heteroatom_organyl_defers_to_the_generic_path_on_every_element(
     shipped behaviour on phosphorus, so this test pins that As/Sb behave the SAME
     as P rather than diverging in either direction.
 
-    NOT THE PIN -- caveat CONFIRMED against the Blue Book (, 2026-07-26).
+    NOT THE PIN -- caveat CONFIRMED against the Blue Book (2026-07-26).
     The earlier version of this docstring asserted the PIN without a citation;
     the citations exist and are stronger than claimed:
 
-      * BB 35461 (verbatim): ``C2H5-P(O)(OH)2 ethylphosphonic acid (PIN) (not
+      * the Blue Book (verbatim): ``C2H5-P(O)(OH)2 ethylphosphonic acid (PIN) (not
         ethanephosphonic acid)`` -- the Blue Book explicitly REJECTS the
         parent-hydride-stem shape that these three names use.
-      * BB 36540 (verbatim): ``[2-(methoxysulfonyl)phenyl]phosphonic acid (PIN)
+      * the Blue Book (verbatim): ``[2-(methoxysulfonyl)phenyl]phosphonic acid (PIN)
         (an acid is senior to an ester)`` -- a HETEROATOM-bearing organyl cited
         as an enclosed prefix on a phosphonic acid, with 's seniority
         reasoning spelled out. So ``(2-hydroxyethyl)phosphonic acid`` is the PIN.
-      * BB 36540 also gives ``(HO)2P(O)-CH2-COOH -> phosphonoacetic acid (PIN)``
-        and BB 36542 ``(4-arsonobutyl)phosphonic acid (PIN) (a phosphorus acid is
+      * the Blue Book also gives ``(HO)2P(O)-CH2-COOH -> phosphonoacetic acid (PIN)``
+        and the Blue Book ``(4-arsonobutyl)phosphonic acid (PIN) (a phosphorus acid is
         senior to an arsenic acid)``: when the organyl carries an acid SENIOR to
         the hub, the hub becomes the ``phosphono``/``arsono`` prefix instead.
         Orthonym already emits ``phosphonoacetic acid`` correctly by deferring,
         which is exactly why the guard must keep refusing that shape.
 
-    NOT ACHIEVABLE BY WIDENING THIS GUARD -- MEASURED, not assumed. The obvious
+    NOT ACHIEVABLE BY WIDENING THIS GUARD -- MEASURED, not assumed.  The obvious
     reading is that the C/H/halogen bound is what blocks the PIN, and it is
-    wrong. Probed directly :
+    wrong. Probed directly:
 
       * With ``_fragment_atoms`` widened to admit heteroatoms, the producer
         returns the PIN outright: ``name_phosphonic_acid`` -> '(2-hydroxyethyl)
         phosphonic acid', ``name_arsonic_acid`` -> '(2-hydroxyethyl)arsonic
-        acid'. So the guard and the chokepoint are BOTH already capable.
+        acid'.  So the guard and the chokepoint are BOTH already capable.
       * But for these molecules the producer is invoked **zero times** --
         the shipped '2-hydroxyethane-1-phosphonic acid' comes from a different
-        path entirely. Widening the guard therefore changes nothing here; a
+        path entirely.  Widening the guard therefore changes nothing here; a
         mutation test that widened it left this whole module green.
 
     The blocker is UPSTREAM, in which handler claims a polyfunctional oxoacid --
     the secondary blocker recorded in the a phase design (``p44_scorer``
     Pre-empt 2 / ``parent_selection.SKELETAL_SUFFIX_PGS``), assigned to a phase.
     Closing it is a DISPATCH change, so it needs the full gate, not this
-    boundary. The guard-side half is also still required and is specified: a
+    boundary.  The guard-side half is also still required and is specified: a
     hub-seniority parameter admitting a heteroatom fragment iff every
     characteristic group lying ENTIRELY inside it is strictly junior to the hub's
     own acid (``rules.seniority.compare_seniority`` already ranks phosphonic 26 <
@@ -399,18 +399,18 @@ def test_heteroatom_organyl_defers_to_the_generic_path_on_every_element(
 
 
 @pytest.mark.parametrize("smiles", [
-    "CCP(=O)O",     # ethylphosphinic acid (P sibling)
-    "CC[As](=O)O",  # ethylarsinic acid (As)
-    "CC[Sb](=O)O",  # ethylstibinic acid (Sb, BB L36064 PIN)
+    "CCP(=O)O",     # ethylphosphinic acid  (P sibling)
+    "CC[As](=O)O",  # ethylarsinic acid     (As)
+    "CC[Sb](=O)O",  # ethylstibinic acid (Sb, the Blue Book PIN)
 ])
 def test_monosubstituted_inic_acid_is_a_symmetric_shared_gap(gated_namer, smiles):
     """AUDITED PRE-EXISTING GAP, deliberately left symmetric.
 
-    BB L36064 gives ``ethylstibinic acid`` as a PIN, so a MONO-substituted
+    the Blue Book gives ``ethylstibinic acid`` as a PIN, so a MONO-substituted
     -inic acid (one C + one H on the central atom) is a real class member.
     The shipped phosphorus path has never covered it -- ``CCP(=O)O`` perceives
     no functional group and fails closed -- and this phase mirrors that scope
-    rather than making As/Sb silently better than P. Widening it must be done
+    rather than making As/Sb silently better than P.  Widening it must be done
     for all three elements at once.
 
     This test exists to PIN the symmetry: if any one element starts naming
@@ -426,7 +426,7 @@ def test_complex_organyl_never_named_as_the_bare_parent(gated_namer):
     Kept verbatim through the contract change -- the leak it guards
     (emitting the benzyl fragment's own parent and silently discarding the
     arsonic acid) is an atom-dropping WRONG name whether the handler refuses or
-    names, so the guard is orthogonal to which of the two it does. The exact
+    names, so the guard is orthogonal to which of the two it does.  The exact
     name is pinned as well now that there is one.
     """
     name = gated_namer.name("C1=CC=C(C=C1)C[As](=O)(O)O")
@@ -437,7 +437,7 @@ def test_complex_organyl_never_named_as_the_bare_parent(gated_namer):
 
 # --------------------------------------------------------------------------
 # 6. Element routing: genuine organometallics and organo-pnictogen hydrides
-# are NOT stolen by the new acid path
+#    are NOT stolen by the new acid path
 # --------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,expected", [
@@ -485,14 +485,14 @@ def test_pnictogen_oxoacids_are_not_organometallic(smiles):
 def test_organo_arsenic_compound_is_named_not_labelled(gated_namer):
     """C7H9AsO3 bearing a benzyl group is an ORGANO-arsenic compound.
 
-    RE-DERIVED . This test's premise -- that the molecule FAILS and
+    RE-DERIVED. This test's premise -- that the molecule FAILS and
     therefore gets a descriptive label -- is gone: the producer now names
-    it. Its guarantee is re-expressed at full strength.
+    it.  Its guarantee is re-expressed at full strength.
 
     The dropped assertion was ``"arsenic" in name``, which asserted that the
     descriptive FALLBACK said 'arsenic compound' rather than 'inorganic
-    compound'. It cannot be kept: there is no fallback string to inspect, and
-    the real name legitimately says 'arsonic', not 'arsenic'. What the old
+    compound'.  It cannot be kept: there is no fallback string to inspect, and
+    the real name legitimately says 'arsonic', not 'arsenic'.  What the old
     assertion was protecting -- that a carbon-bearing arsenic compound is never
     mislabelled -- is now protected more strongly by pinning the actual name and
     by asserting no descriptive-label vocabulary appears at all.

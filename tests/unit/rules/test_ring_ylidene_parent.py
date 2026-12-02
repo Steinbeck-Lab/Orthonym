@@ -1,28 +1,28 @@
 """Two rings joined through a ring-YLIDENE carbon: the senior RING is the parent.
 
- "Unsymmetrical substituent groups having terminal atoms with different types of
+"Unsymmetrical substituent groups having terminal atoms with different types of
 free valencies" (the Blue Book) gives the example verbatim:
 
     (cyclohexylidenemethyl)benzene (PIN)
-    [not (phenylmethylidene)cyclohexane; benzene is senior to cyclohexane (see ] (:6390-6392)
+    [not (phenylmethylidene)cyclohexane; benzene is senior to cyclohexane ]
 
-The linker (=CH-) never overrules the ring seniority of /: the parent is the
+The linker (=CH-) never overrules the ring seniority of / the parent is the
 senior ring system and the other ring is cited as a ring-ylidene prefix on the carrier carbon.
 ``ring_selection.select_principal_ring_system`` used to force the ring on the double-bond side
 (W2E-D2) because that prefix had no producer at the default tier; it now has one
 (``rules.ring_ylidene_carrier``), and the linker decides only between two rings that tie on.
 
 The expected names are the Blue Book's own worked example for the first row, and the
-application of the same rules to the others heterocycle > carbocycle, more
-multiple bonds, more skeletal atoms; ylidene + alkyl-yl compound prefix;
+application of the same rules to the others (heterocycle > carbocycle, more
+multiple bonds, more skeletal atoms; ylidene + alkyl-yl compound prefix
 enclosing marks). Each expected name is also read back by OPSIN to the input structure. Only the first
 row is a Blue Book worked example; every other expected name is that rule applied (reasoning-backed,
 not confirmed by a worked example of the book).
 
 The ring-ylidene prefix of an unsaturated monocycle ('cyclohex-2-en-1-ylidene', '2H-pyrrol-2-ylidene')
-is built by ``rules.ring_ylidene_prefix``, "mancude rings... method (2)",
+is built by ``rules.ring_ylidene_prefix`` ("mancude rings ... method (2)"
 lowest locants: free valence, then 'ene'; the indicated-hydrogen form is the Blue Book's own
-'4H-thiopyran-4-ylidene (PIN)',, the Blue Book).
+'4H-thiopyran-4-ylidene (PIN)', the Blue Book).
 """
 import pytest
 from rdkit import Chem
@@ -38,7 +38,7 @@ pytestmark = pytest.mark.opsin_gate
 
 # Ring B (single-bonded to the carrier) is senior to ring A (double-bonded): B is the parent.
 SENIOR_SINGLE_BONDED_RING = [
-    # (:6390): benzene > cyclohexane multiple bonds)
+    #: benzene > cyclohexane (multiple bonds)
     ("C(=C1CCCCC1)c1ccccc1", "(cyclohexylidenemethyl)benzene"),
     ("C(=C1CCCC1)c1ccccc1", "(cyclopentylidenemethyl)benzene"),
     ("C(=C1CC1)c1ccccc1", "(cyclopropylidenemethyl)benzene"),
@@ -73,15 +73,15 @@ SENIOR_SINGLE_BONDED_RING = [
     ("C(=C1C=CCCC1)c1ccc2ccccc2c1", "2-[(cyclohex-2-en-1-ylidene)methyl]naphthalene"),
     ("CC(=C1C=CCCC1)c1ccccc1", "[1-(cyclohex-2-en-1-ylidene)ethyl]benzene"),
     # one heteroatom in the ylidene ring: the ylidene atom is the indicated-hydrogen position;
-    # the other ring is senior, nitrogen) so it is the parent
+    # the other ring is senior (nitrogen) so it is the parent
     ("C(=C1C=CC=CO1)c1ccccn1", "2-[(2H-pyran-2-ylidene)methyl]pyridine"),
     ("C(=C1C=COC=C1)c1ccncc1", "4-[(4H-pyran-4-ylidene)methyl]pyridine"),
     ("C(=C1C=CSC=C1)c1ccncc1", "4-[(4H-thiopyran-4-ylidene)methyl]pyridine"),
-    #: lowest locants for indicated hydrogen, 1H-pyrrole is senior to 2H-pyrrole
+    # lowest locants for indicated hydrogen, 1H-pyrrole is senior to 2H-pyrrole
     ("C1=CC(=Cc2ccc[nH]2)N=C1", "2-[(2H-pyrrol-2-ylidene)methyl]-1H-pyrrole"),
 ]
 
-# A chain parent with the unsaturated ring-ylidene prefix, acetic acid keeps its retained name).
+# A chain parent with the unsaturated ring-ylidene prefix (acetic acid keeps its retained name).
 CHAIN_PARENT = [
     ("OC(=O)C=C1C=CCCC1", "(cyclohex-2-en-1-ylidene)acetic acid"),
     ("OC(=O)CC(C)=C1C=CCCC1", "3-(cyclohex-2-en-1-ylidene)butanoic acid"),
@@ -103,7 +103,7 @@ def test_senior_ring_is_the_parent(smiles, pin):
 
 
 def test_blue_book_example_is_the_pin_and_the_old_name_is_not():
-    """ (:6390,:6392): the PIN, and the form the Blue Book marks 'not'."""
+    """(): the PIN, and the form the Blue Book marks 'not'."""
     smiles = "C(=C1CCCCC1)c1ccccc1"
     assert name_is_rt_exact("(cyclohexylidenemethyl)benzene", smiles)
     # the old name describes the same structure, so only the label can tell them apart
@@ -119,7 +119,7 @@ SENIOR_DOUBLE_BONDED_RING = [
     ("C(=C1CCOCC1)c1ccccc1", "4-benzylideneoxane"),                     # heterocycle
     ("C(=C1CCNCC1)c1ccccc1", "4-benzylidenepiperidine"),
     ("C(=C1CC2CCC1C2)c1ccccc1", "2-benzylidenebicyclo[2.2.1]heptane"),  # more rings
-    ("O=C1CCC(=Cc2ccccc2)CC1", "4-benzylidenecyclohexan-1-one"),        #: the group
+    ("O=C1CCC(=Cc2ccccc2)CC1", "4-benzylidenecyclohexan-1-one"),        # the group
 ]
 
 
@@ -132,7 +132,7 @@ def test_tie_on_p44_2_with_the_same_group_on_both_sides_is_decided_by_alphanumer
     """Two rings that tie on (cyclohexane, cyclohexane) and carry the same group: "Criteria
     related to alphanumerical order of names" (the Blue Book), "The preferred IUPAC name is the name
     that is earlier in alphanumerical order": '-ylidenemethyl' is earlier than '-ylmethylidene', as in
-     example (2) (:6398). The single-bonded ring is the parent.
+    example (2). The single-bonded ring is the parent.
     change-asserted-value: above; read back by assert_pin_at_both_tiers (OPSIN, fresh call);
     mutation = tests/unit/rules/test_pin_class_t14_parent_seniority.py (RING_ROWS fails on the old source)."""
     assert_pin_at_both_tiers("C(=C1CCCCC1)C1CCCCC1", "(cyclohexylidenemethyl)cyclohexane")
@@ -202,18 +202,18 @@ def test_ring_ylidene_bond_with_a_stereo_flag_is_not_named_here():
     ("cyclohexylmethyl", True),
 ])
 def test_ring_ylidene_alkyl_prefix_is_a_compound_prefix(token, complex_):
-    """ (the Blue Book): a compound prefix takes enclosing marks."""
+    """(the Blue Book): a compound prefix takes enclosing marks."""
     from orthonym.assembly.naming_utils import is_complex_substituent
     assert is_complex_substituent(token) is complex_
 
 
 def test_two_drawings_of_the_guanidine_prefix_are_two_prefixes():
-    """ "Guanidine and its derivatives", (the Blue Book-34272;
-    the prefix tables of the appendix agree,:55473 and:55818): the prefix for H2N-C(=NH)-NH- is
+    """ "Guanidine and its derivatives", (the Blue Book;
+    the prefix tables of the appendix agree, and): the prefix for H2N-C(=NH)-NH- is
     'carbamimidoylamino (preferred prefix)', the prefix for (H2N)2C=N- is
     '(diaminomethylidene)amino (preferred prefix)', and the Blue Book's own (PIN) example
-    '4-[(diaminomethylidene)amino]butanoic acid' (:34282) is drawn (H2N)2C=N-CH2-CH2-CH2-COOH.
-    Arginine, (:54193), is drawn H2N-C(=NH)-NH-[CH2]3-CH(NH2)-COOH and named
+    '4-[(diaminomethylidene)amino]butanoic acid' is drawn (H2N)2C=N-CH2-CH2-CH2-COOH.
+    Arginine, is drawn H2N-C(=NH)-NH-[CH2]3-CH(NH2)-COOH and named
     '2-amino-5-(carbamimidoylamino)pentanoic acid'. The name follows the DRAWN tautomer."""
     amidino_drawing = "NC(=N)NCCCC(=O)O"      # H2N-C(=NH)-NH-R
     ylidene_drawing = "NC(N)=NCCCC(=O)O"      # (H2N)2C=N-R, the Blue Book's drawing
@@ -225,13 +225,13 @@ def test_two_drawings_of_the_guanidine_prefix_are_two_prefixes():
 # other ring is built without the descriptor, which the carrier takes at its front with the locant of its own
 # atom ('[(1E)-(...-4-ylidene)methyl]'). Specification by stereodescriptors 'E' and 'Z'
 # (the Blue Book): method (a), "the stereodescriptor is placed at the front of the substitutive name,
-# preceded by the locant indicating its point of attachment to the parent structure" (:48276); "Method (a)
-# generates preferred IUPAC names" (:48279). The wide tiers had no producer for that prefix, so a molecule with
+# preceded by the locant indicating its point of attachment to the parent structure"; "Method (a)
+# generates preferred IUPAC names". The wide tiers had no producer for that prefix, so a molecule with
 # such a bond and a p-block metal (no strict-path name) abstained.
 STEREO_RING_YLIDENE = [
     ("C\\1COC2=C(/C1=C/C3=CN(C=N3)[Tl])C=C(C=C2)Br",
      "4-[(1E)-(6-bromo-3,4-dihydro-2H-1-benzopyran-4-ylidene)methyl]-1-(1λ1-thallamethyl)-1H-imidazole"),
-    # the whole input is an Al radical: named on its parent hydride "General method")
+    # the whole input is an Al radical: named on its parent hydride ("General method")
     ("C1=CC=C2C(=C1)C=CC(=N2)/C=C\\3/C4=CC=CC=C4S(=O)(=O)N3[Al]",
      "{(9Z)-7,7-dioxo-9-[(quinolin-2-yl)methylidene]-7λ6-thia-8-azabicyclo[4.3.0]nona-1,3,5-trien-8-yl}alumanylidene"),
 ]

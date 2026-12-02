@@ -4,17 +4,17 @@
 The decomposition engine names an amide by cutting its C(=O)-N bond, naming the
 two fragments, and joining the names. For a POLY-acid fragment both joins
 converted EVERY acid group, although only ONE was cut: the acyl prefix
-'butanedioyl' is the DIVALENT -CO-CH2-CH2-CO-, the Blue Book), so
+'butanedioyl' is the DIVALENT -CO-CH2-CH2-CO- (the Blue Book), so
 the free CH2-COOH vanished from 'N-({(2S)-2-[methyl(7-nitro2,1,3-benzoxadiazol-
 4-yl)amino]butanedioyl})(2S)-2-aminopropanoic acid' (TRIAGE row 17,
 CHEBI:139249), and the amide 'butanediamide' makes the free acid an amide. The
-free acid is the senior class,:18158: acids above amides), so
+free acid is the senior class (: acids above amides), so
 neither form is the name; both joins now decline, as the ester assembler already
 did.
 
 Measured and NOT changed: an 'N-<acyl>' float onto an amine fragment whose name
 has no amine suffix ('N-octadecanoyl(2S,3R,4E)-2-amino-...-1,3-diol'). It is not
-IUPAC grammar,:26225, puts N- on the amine suffix), but OPSIN reads it
+IUPAC grammar (puts N- on the amine suffix), but OPSIN reads it
 as intended and it round-trips exactly on 10 m1500 rows, so refusing it is a
 spelling change, not a 0-wrong fix.
 """

@@ -115,7 +115,7 @@ class TestNucleosideRetainedNames:
     @pytest.mark.parametrize("smiles,expected", NUCLEOSIDE_ENTRIES,
                              ids=[f"{e[1]}-e2e" for e in NUCLEOSIDE_ENTRIES])
     def test_nucleoside_e2e(self, smiles, expected):
-        """name_compound returns the systematic PIN of a nucleoside when there is one (K2: INTRODUCTION,
+        """name_compound() returns the systematic PIN of a nucleoside when there is one (K2: INTRODUCTION,
         the Blue Book, identifies no PIN for the retained name), else the retained name."""
         result = name_compound(smiles)
         expected = SYSTEMATIC_FIRST.get(expected, expected)
@@ -183,7 +183,7 @@ class TestSialicAcidRetainedName:
 
     @pytest.mark.unit
     def test_sialic_acid_e2e(self):
-        """name_compound should return N-acetylneuraminic acid."""
+        """name_compound() should return N-acetylneuraminic acid."""
         result = name_compound(self.SIALIC_SMILES)
         assert result == "N-acetylneuraminic acid"
 
@@ -232,7 +232,7 @@ class TestAminoSugarNames:
     @pytest.mark.parametrize("smiles,anomer,config,name", AMINO_SUGAR_ENTRIES,
                              ids=[f"{e[1]}-{e[3]}-lookup" for e in AMINO_SUGAR_ENTRIES])
     def test_amino_sugar_lookup(self, smiles, anomer, config, name):
-        """lookup_sugar should return correct tuple for amino sugars."""
+        """lookup_sugar() should return correct tuple for amino sugars."""
         result = lookup_sugar(smiles)
         assert result is not None, f"lookup_sugar returned None for {smiles}"
         assert result == (anomer, config, name)

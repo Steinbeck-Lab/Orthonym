@@ -13,7 +13,7 @@ from tests.support.opsin_marks import composite_or_primed
 def test_easy_cases_stay_match(smiles, expected):
     assert name_compound(smiles) == expected
 
-# --- Sub-pattern A: ring assemblies of naphthalene, ---
+# --- Sub-pattern A: ring assemblies of naphthalene ---
 @pytest.mark.parametrize("smiles,expected", [
     # base 2,2'-binaphthalene (unit regression, not a gold row)
     ("c1ccc2cc(-c3ccc4ccccc4c3)ccc2c1", "2,2'-binaphthalene"),
@@ -87,7 +87,7 @@ def test_d6_guard_keeps_unsubstituted_targets(smiles, expected):
     assert name_added_h_fused_carbocycle_suffix(Chem.MolFromSmiles(smiles)) == expected
 
 
-# --- a review defects D4/D5: per-COMPONENT numbering /. The
+# --- a review defects D4/D5: per-COMPONENT numbering (/). The
 # T2/ per-atom automorphism minimisation gave a fused component with a
 # non-trivial junction stabiliser (anthracene 9/10; a doubly-linked middle
 # naphthalene) an inconsistent NON-numbering that voided -> abstain.
@@ -115,7 +115,7 @@ def test_d5_ternaphthalene_middle_junctions_distinct():
     # (follow-on) -- _order_systems_along_path picks min(terminals) by index and
     # the downstream compare_locant_sets only reorders SINGLE-ring components.
     #
-    # With composite locants, the Blue Book, where the OPSIN in use reads them) the junction locants
+    # With composite locants (the Blue Book, where the OPSIN in use reads them) the junction locants
     # are chosen over the whole assembly, ring first: 1^2,2^2:2^6,3^2 (the lowest written order of the set), and the
     # non-numbering is 1^2,2^2:2^2,3^2.
     out = name_compound("c1ccc2cc(-c3ccc4cc(-c5ccc6ccccc6c5)ccc4c3)ccc2c1")

@@ -1,7 +1,7 @@
 """The best-effort offer of a name whose stereodescriptors OPSIN cannot read (user decision 2026-11-19).
 
 The best-effort tier ships a name only when OPSIN reads it back to the input's full InChIKey, and withdraws one
-OPSIN refuses for its stereo layer alone: the lowercase ``r``/``s`` of a pseudoasymmetric centre
+OPSIN refuses for its stereo layer alone: the lowercase ``r``/``s`` of a pseudoasymmetric centre (
 "Achiral cyclic compounds", '(1R,3r,5S)-tropan-3-ol') or a ring system on which OPSIN cannot assign CIP labels (the
 inositols). The default tier ships such a name when the strict path built it (the stereo-layer carve-out of
 ``namer._final_opsin_validity_gate``: OPSIN reads the stereo-stripped name to the input's constitution, and every
@@ -68,7 +68,7 @@ def stereo_unread_row(namer, smiles, held) -> Optional[Dict]:
 
 def unread_stereo_admitted(namer, smiles, name, gate_outcome) -> bool:
     """Whether a general tier shows ``name`` for ``smiles`` without a full read-back: at the best-effort tier, an
-    inositol name, exact InChIKey, ``rules.inositols``) or, while this module's offer labels its row, a name the
+    inositol name (exact InChIKey``rules.inositols``) or, while this module's offer labels its row, a name the
     stereo-layer carve-out accepted for this string (``gate_outcome``) on whose cited units both CIP labellers agree."""
     if not getattr(namer, "_general_fallback_unverified", False):
         return False

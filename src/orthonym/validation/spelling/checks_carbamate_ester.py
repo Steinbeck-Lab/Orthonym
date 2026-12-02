@@ -1,11 +1,11 @@
-"""Spelling check: a carbamate ester named on a junior parent with the ester as an '(alkoxycarbonyl)' prefix
-(registered with:func:`orthonym.validation.pin_spelling.register`).
+"""Spelling check a carbamate ester named on a junior parent with the ester as an '(alkoxycarbonyl)' prefix
+(registered with :func:`orthonym.validation.pin_spelling.register`).
 
- (the Blue Book): "All preferred IUPAC names for esters are named by functional class nomenclature";
- (:18182) ranks "9 Esters" above acid halides (10), amides and ureas (11), hydrazides, imides, nitriles,
+(the Blue Book): "All preferred IUPAC names for esters are named by functional class nomenclature";
+ranks "9 Esters" above acid halides (10), amides and ureas (11), hydrazides, imides, nitriles,
 aldehydes, ketones, alcohols, amines, imines and the classes of the heteroatom parents (21-40); '2-hydroxypropyl
-(2-aminoethyl)carbamate (PIN)' (:30766). So a molecule whose senior class is one carbamate ester (an open O on carbon) is
-named as the ester ('tert-butyl piperidine-1-carboxylate', 'benzyl phenylcarbamate', '2-imidodicarbonate' esters,:31049),
+(2-aminoethyl)carbamate (PIN)'. So a molecule whose senior class is one carbamate ester (an open O on carbon) is
+named as the ester ('tert-butyl piperidine-1-carboxylate', 'benzyl phenylcarbamate', '2-imidodicarbonate' esters),
 and a name on a ring, urea, sulfonyl halide or silane parent ('2-({[(9H-fluoren-9-yl)methoxy]carbonyl}amino)ethane-1-
 sulfonyl chloride') is correct but no PIN.
 
@@ -23,19 +23,19 @@ from rdkit import Chem
 from ..pin_spelling import SpellingFailure, register
 from .checks_polyol_ester import _on_one_parent
 
-# the N of an azide or an isocyanate on the carbonyl makes another acid: 'carbonazidic acid (PIN)',:30834),
+# the N of an azide or an isocyanate on the carbonyl makes another acid: 'carbonazidic acid (PIN)',
 # 'ethyl carbonazidate', not a carbamate
 _CARBAMATE_ESTER = Chem.MolFromSmarts('[#7;!$(N=[N+]=[N-]);!$(N=N#N);!$(N=C=[O,S,Se,Te])][CX3](=O)[OX2;!R][#6]')
 _CHARGE_PAIRS = tuple(Chem.MolFromSmarts(s) for s in ('[N+](=O)[O-]', '[#7]=[N+]=[N-]', '[#6]=[N+]=[N-]'))
 _SENIOR_OR_OTHER_ESTER = tuple(Chem.MolFromSmarts(s) for s in (
     '[CX3](=[O,S,Se,N])[OX2H1,SX2H1,SeX2H1]',               # carboxylic, chalcogen and imidic acids
-    '[B,P,As,Sb,S,Se,Te,Si,N;!$([N+](=O)[O-])][OX2H1,SX2H1]',  # acids of noncarbon centres (boronic, arsonic,...)
+    '[B,P,As,Sb,S,Se,Te,Si,N;!$([N+](=O)[O-])][OX2H1,SX2H1]',  # acids of noncarbon centres (boronic, arsonic, ...)
     '[CX3](=[O,S])[OX2][OX2H1]', '[!#6;!#1](=O)[OX2][OX2H1]',   # peroxy acids
     '[CX3](=[O,S])[OX2,SX2][CX3]=[O,S]',                    # anhydrides
     '[!#6;!#1](=O)[OX2][!#6;!#1]=O', '[!#6;!#1](=O)[OX2][CX3]=[O,S]',   # anhydrides of noncarbon acids
     '[CX3;!$(C[#7])](=[O,S,Se])[OX2,SX2,SeX2;!R][#6]',       # other open esters on carbon (carboxylic, carbonate, thio)
     '[CX3;$(C[#7])](=S)[OX2,SX2;!R][#6]',                   # thiocarbamate esters
-    '[CX3](=[NX2])[OX2,SX2;!R][#6]',                        # imidic esters ('ethyl...propanimidate')
+    '[CX3](=[NX2])[OX2,SX2;!R][#6]',                        # imidic esters ('ethyl ...propanimidate')
     '[!#6;!#1;!#7](=O)[OX2;!R][#6]',                        # esters of noncarbon oxoacids
     '[CX3](=O)[OX2][Si,Ge,Sn,Pb,B,Al,Ga,In,Tl,P,As,Sb,Bi,$([#7;R;+0])]',   # pseudoesters
 ))
@@ -61,12 +61,12 @@ def carbamate_ester_name_check(mol, name):
 
 # ------------------------------------------------------------------ two or more carbamate esters
 #: Two or more carbamate esters have a name of their own: a ring-N one is the ester of a ring carboxylic acid, senior to
-#: the carbamic (carbonic) acid of an open N,:29886, 'pyrrolidine-1-carboxylic acid (PIN)'; 7a before
-#: 7b,:18172/:18174), so the name ends in '-carboxylate'; open NH carbamates on one parent, or esters of one polyol, take
-#: a multiplicative name: carbamic acid is a functional parent with substitutable hydrogen (d),:5166),
-#: "Multiplicative nomenclature is preferred to substitutive nomenclature",:23178), and of its esters "Method
-#: (1) leads to preferred IUPAC names" ('ethyl methyl 3,3'-oxydibenzoate (PIN)',,:31794-:31803;
-#: 'propane-1,3-diyl bis(chloroacetate) (PIN)',,:31819). A name that cites one carbamate ester as a
+#: the carbamic (carbonic) acid of an open N ('pyrrolidine-1-carboxylic acid (PIN)'; 7a before
+#: 7b), so the name ends in '-carboxylate'; open NH carbamates on one parent, or esters of one polyol, take
+#: a multiplicative name: carbamic acid is a functional parent with substitutable hydrogen,
+#: "Multiplicative nomenclature is preferred to substitutive nomenclature", and of its esters "Method
+#: (1) leads to preferred IUPAC names" ('ethyl methyl 3,3'-oxydibenzoate (PIN)';
+#: 'propane-1,3-diyl bis(chloroacetate) (PIN)'). A name that cites one carbamate ester as a
 #: prefix ('benzyl (4-{[(benzyloxy)carbonyl]amino}phenyl)carbamate', PIN 'dibenzyl 1,4-phenylenebis(carbamate)') is then
 #: correct but no PIN.
 _CARBAMATE_GROUP = Chem.MolFromSmarts('[#7;!$(N=[N+]=[N-]);!$(N=N#N);!$(N=C=[O,S,Se,Te])][CX3;!R](=O)[OX2;!R][#6]')
@@ -110,7 +110,7 @@ def multi_carbamate_ester_name_check(mol, name):
     end = name.strip()
     if any(mol.GetAtomWithIdx(g[0]).IsInRing() for g in groups):
         # (method (1) of one diol may cite the carbamate anion last: 'ethane-1,2-diyl azetidine-1-carboxylate
-        # methylcarbamate',,:31831)
+        # methylcarbamate')
         if not re.search(r'carboxylate(?![a-z])', end):
             return SpellingFailure('P-65.1.2.2.2', "the ester of a ring-N carboxylic acid is senior to an open carbamate "
                                                    "(carbonic) ester: the name ends in '-carboxylate'")

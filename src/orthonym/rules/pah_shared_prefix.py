@@ -5,10 +5,10 @@ suffix groups on the ring; any other carbon group left the whole molecule unname
 naphthalene-2-carboxylic acid', where the benzene writer names '2-(methoxycarbonyl)benzoic acid'). The prefix of such a
 group is the one the shared substituent namer builds for every ring parent (``assembly.substituent_naming.
 name_substituent_fragment``): 'methoxycarbonyl', '(acetylsulfanyl)carbonyl', '3-methoxy-3-oxopropyl'; an ester is a
-prefix when an acid holds the suffix:31709, 'alkoxy...oxo' / 'alkoxycarbonyl'), and names the
-thioanhydride link of 'acetic 3-[(acetylsulfanyl)carbonyl]naphthalene-2-carboxylic anhydride (PIN)' (:32459) the same way.
+prefix when an acid holds the suffix ('alkoxy...oxo' / 'alkoxycarbonyl'), and names the
+thioanhydride link of 'acetic 3-[(acetylsulfanyl)carbonyl]naphthalene-2-carboxylic anhydride (PIN)' the same way.
 
-The prefix is declined when the group holds an atom of the molecule's principal characteristic group:18169): that
+The prefix is declined when the group holds an atom of the molecule's principal characteristic group: that
 group is then a suffix of another parent, or a second suffix of this one, which this writer does not build.
 """
 from typing import Dict, Optional, Sequence, Set
@@ -41,7 +41,7 @@ def shared_pah_prefix(mol, start_idx: int, core_atoms: Set[int], frag_atoms: Seq
     if _acyl_head(mol, start_idx, frag):
         from ..assembly.acyl_prefix import is_acyl_prefix
         if not is_acyl_prefix(name):
-            return None     # '3-methoxy-1,3-dioxopropyl' is the general form of '3-methoxy-3-oxopropanoyl':30430)
+            return None     # '3-methoxy-1,3-dioxopropyl' is the general form of '3-methoxy-3-oxopropanoyl'
     return {'name': name, 'atoms': sorted(frag)}
 
 
@@ -55,7 +55,7 @@ def _acyl_head(mol, start_idx: int, frag) -> bool:
 
 def _shape_has_book_prefix(mol, start_idx: int, frag) -> bool:
     """False for the shapes whose book prefix the shared namer does not spell: a hydrazide ('hydrazinecarbonyl',
-     :33990, not 'aminocarbamoyl') or any N-N bond, and a C=N group ('C-methoxycarbonimidoyl', not
+    not 'aminocarbamoyl') or any N-N bond, and a C=N group ('C-methoxycarbonimidoyl', not
     '[imino(methoxy)methyl]')."""
     from rdkit import Chem
     for b in mol.GetBonds():

@@ -98,7 +98,7 @@ def test_lint_detects_a_planted_bad_key():
 # scripts/audit_smiles_dict_integrity.py (run offline when entries change).
 #
 # FIX (a phase): the naphthyridine pair was corrected
-# (c1cnc2cccnc2c1 -> 1,5-naphthyridine; c1cnc2ccncc2c1 -> 1,6-naphthyridine)
+#   (c1cnc2cccnc2c1 -> 1,5-naphthyridine; c1cnc2ccncc2c1 -> 1,6-naphthyridine)
 # so it is NOT allowlisted (it now matches).
 #
 # KEEP allowlist below = entries whose name legitimately differs from the key
@@ -111,15 +111,15 @@ _EXPECTED_CANON_PATH = _Path(__file__).parent / "fused_heterocycle_expected_cano
 
 _KEEP_NAME_STRUCTURE_MISMATCH = frozenset({
     # --- KEEP-tautomer: intentional Phase-142 purine tautomer entries. Standard
-    # InChI normalizes the mobile ring N-H, so OPSIN emits a different (but
-    # equivalent) tautomer's canonical SMILES for the trivial name — same
+    #     InChI normalizes the mobile ring N-H, so OPSIN emits a different (but
+    #     equivalent) tautomer's canonical SMILES for the trivial name — same
     # molecule, NOT a mislabel. After the fused-heterocycle
-    # data-integrity sweep (46 mislabeled entries corrected + heptalene key
-    # fixed), these five are the ONLY remaining name<->structure mismatches.
-    # The earlier KEEP-deferred block (the 43 isomer mislabels) and the
-    # heptalene KEEP-aromaticity entry are now FIXED and removed (ratchet
-    # shrinks). The adenine, guanine and hypoxanthine entries left the
-    # catalogue (quick-wins: not Blue Book names; purine names them). ---
+    #     data-integrity sweep (46 mislabeled entries corrected + heptalene key
+    #     fixed), these five are the ONLY remaining name<->structure mismatches.
+    #     The earlier KEEP-deferred block (the 43 isomer mislabels) and the
+    #     heptalene KEEP-aromaticity entry are now FIXED and removed (ratchet
+    #     shrinks). The adenine, guanine and hypoxanthine entries left the
+    #     catalogue (quick-wins: not Blue Book names; purine names them). ---
     "O=c1[nH]c(=O)c2nc[nH]c2[nH]1", # xanthine
 })
 
@@ -143,7 +143,7 @@ def _name_structure_drift(expected_canon):
 
 @pytest.mark.unit
 def test_fused_heterocycle_name_structure_lint():
-    """GATE : no fused-heterocycle entry's key may drift from its committed
+    """GATE: no fused-heterocycle entry's key may drift from its committed
     name-structure unless it is in the documented FIX/KEEP allowlist. Catches the
     silent wrong-molecule label-swap class (e.g. the naphthyridine bug, now fixed)."""
     expected_canon = _json.load(open(_EXPECTED_CANON_PATH))["expected_canon"]

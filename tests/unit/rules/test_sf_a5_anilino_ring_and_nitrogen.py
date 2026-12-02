@@ -1,15 +1,15 @@
 """SF lane A item 5: an anilino prefix whose ring AND whose nitrogen are substituted.
 
- "Retained names" (the Blue Book): "The prefix name 'anilino' is retained as the
+"Retained names" (the Blue Book): "The prefix name 'anilino' is retained as the
 preferred prefix for C6H5-NH- with full substitution allowed. The name 'phenylamino' may be used in
-general nomenclature." Its examples (:26153) '4-chloroanilino (preferred prefix) | (4-chlorophenyl)amino';
- (:26308) '3-(N-methylanilino)phenol (PIN) | 3-[methyl(phenyl)amino]phenol'.
+general nomenclature." Its examples '4-chloroanilino (preferred prefix) | (4-chlorophenyl)amino';
+'3-(N-methylanilino)phenol (PIN) | 3-[methyl(phenyl)amino]phenol'.
 
 The substituents of the ring and the substituent of the nitrogen are cited in ONE alphanumerical
-sequence "ALPHANUMERICAL ORDER",:3436), as in the name of the aniline parent
-('2-bromo-4-chloro-N-(2,4-dibromophenyl)aniline (PIN)',:22250); a substituent that is also on the ring
-joins that group with the locant N first ('N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)',:32879). A
-substituted benzene ring on the nitrogen stays the aniline of the other drawing,:21604), so
+sequence ("ALPHANUMERICAL ORDER"), as in the name of the aniline parent
+('2-bromo-4-chloro-N-(2,4-dibromophenyl)aniline (PIN)'); a substituent that is also on the ring
+joins that group with the locant N first ('N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)'). A
+substituted benzene ring on the nitrogen stays the aniline of the other drawing, so
 that pair is not changed. Every expected name here was read back by OPSIN to the input's InChIKey (the
 run of the lane); the round trip proves the structure only, the rules above the spelling.
 
@@ -115,7 +115,7 @@ ESTER_SMILES = "CC(OC(=O)c1ccccc1)C(=O)N(C)c1ccc(Cl)cc1"
 def test_spelling_check_lowers_the_general_form_with_the_phenyl_cited_first(smiles, name):
     """The check of read '(phenyl)amino' and '(X-phenyl)amino' but not the phenyl group
     cited FIRST of two ('(4-chlorophenyl)(methyl)amino'), which is how the target row shipped at
-    pin_verified. (:26308) '3-(N-methylanilino)phenol (PIN) | 3-[methyl(phenyl)amino]phenol'."""
+    pin_verified. '3-(N-methylanilino)phenol (PIN) | 3-[methyl(phenyl)amino]phenol'."""
     from orthonym.validation.pin_spelling import check_pin_spelling
     rules = [f.rule for f in check_pin_spelling(Chem.MolFromSmiles(smiles), name, strict=True)]
     assert "P-62.2.1.1.1" in rules

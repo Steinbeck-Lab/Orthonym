@@ -1,9 +1,9 @@
 """A λ5-phosphanyl group on a chain substituent, numbered from the free valence.
 
- (the Blue Book, "The preferred IUPAC name is based on the senior parent structure
+(the Blue Book, "The preferred IUPAC name is based on the senior parent structure
 that has the lower locant or set of locants for substituents cited as prefixes"), example (9) at
-:21749: '5-bromo-3-[3-nitro-1-(λ5-phosphanyl)propyl]-4-(λ5-phosphanyl)hexanoic acid (PIN)';
-(:21791) example (11) at:22152: '3-[2-bromo-1-(λ5-phosphanyl)propyl]-5-chloro-4-(λ5-phosphanyl)
+: '5-bromo-3-[3-nitro-1-(λ5-phosphanyl)propyl]-4-(λ5-phosphanyl)hexanoic acid (PIN)'
+example (11) at: '3-[2-bromo-1-(λ5-phosphanyl)propyl]-5-chloro-4-(λ5-phosphanyl)
 hexanoic acid (PIN)'. The free valence of the chain substituent takes locant 1 and its
 prefixes are numbered from it.
 
@@ -11,9 +11,9 @@ The chain-substituent namer placed nitro, halogen and 'phosphanyl' but returned 
 λ5-hydride -PH4; the capped-name path built the first name, and since the string converter
 declines a prefixed chain stem (its locants are the capped molecule's) the default tier abstained
 on it. The namer places '(λ5-phosphanyl)' now where the numbering has no choice: an unbranched
-chain whose free valence is on a terminal carbon. Where a chain or direction is chosen,
-(:22770) first ranks the substituents of the highest bonding number, which the branched and
-internal namers do not apply; two λ5-phosphanyl groups take 'bis' (:22784); those decline.
+chain whose free valence is on a terminal carbon. Where a chain or direction is chosen
+first ranks the substituents of the highest bonding number, which the branched and
+internal namers do not apply; two λ5-phosphanyl groups take 'bis'; those decline.
 Names read back by OPSIN 2.9.0 to the input's full InChIKey.
 """
 import pytest
@@ -57,12 +57,12 @@ def test_lambda5_phosphanyl_is_numbered_from_the_free_valence(smiles, prefix):
 def test_lambda5_phosphanyl_is_cited_before_phosphanyl(smiles, prefix):
     """The letters of 'λ5-phosphanyl' and 'phosphanyl' are the same; the Blue Book cites the λ5
     group first even where it has the higher locant, so this is not the lower-locant-first order
-    of. (h) (### NUMBERING, the Blue Book) example at:3334:
+    of. (### NUMBERING, the Blue Book) example at:
     '1-(λ5-phosphanyl)-3-phosphanylpropan-2-ol (PIN) (λ5-phosphanyl is cited before phosphanyl
     and is given the lower locant)'; (## THE PRINCIPAL SUBSTITUENT CHAIN) at
-    :22756: '5-(λ5-phosphanyl)-2,3-bis(phosphanyl)heptan-4-yl (preferred prefix)'; at
-    :22798: '2-(λ5 phosphanyl)-3-phosphanyl-1-[2-(λ5 phosphanyl)-1 phosphanylpropyl]butyl'.
-    Two phosphanyl groups take 'bis' (a),:7140 and:7146)."""
+    : '5-(λ5-phosphanyl)-2,3-bis(phosphanyl)heptan-4-yl (preferred prefix)'; at
+    : '2-(λ5 phosphanyl)-3-phosphanyl-1-[2-(λ5 phosphanyl)-1 phosphanylpropyl]butyl'.
+    Two phosphanyl groups take 'bis' (and)."""
     assert _branch_name(smiles) == prefix
 
 
@@ -108,7 +108,7 @@ def test_blue_book_rows_are_the_pin_at_both_tiers(smiles, pin):
      "3-[3-(λ5-phosphanyl)-1,2-bis(phosphanyl)propyl]nonanoic acid"),
 ])
 def test_lambda5_and_phosphanyl_on_one_substituent_at_both_tiers(smiles, pin):
-    # λ5 cited first (:3334,:22756,:22798) and 'bis(phosphanyl)' (a),:7140).
+    # λ5 cited first and 'bis(phosphanyl)'.
     assert_pin_at_both_tiers(smiles, pin)
 
 

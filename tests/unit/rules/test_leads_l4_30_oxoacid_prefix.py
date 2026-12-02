@@ -1,11 +1,11 @@
 """Leads program L4, item 30(b): an oxoacid with a substitutable hydrogen is a functional parent.
 
- "Substitution of mononuclear noncarbon oxoacids with hydrogen atoms attached to the
+"Substitution of mononuclear noncarbon oxoacids with hydrogen atoms attached to the
 central atom (substitutable hydrogen)" (the Blue Book): the carbon framework is a prefix on
-the acid word -- 'ethylphosphonic acid (PIN) (not ethanephosphonic acid)' (:35461),
-'[2-(methoxysulfonyl)phenyl]phosphonic acid (PIN)',:36540). Its Note (:35457):
+the acid word -- 'ethylphosphonic acid (PIN) (not ethanephosphonic acid)',
+'[2-(methoxysulfonyl)phenyl]phosphonic acid (PIN)'. Its Note:
 "Another method has been suggested which would treat the acid as a suffix (like sulfonic acid)
-leading to names such as benzenephosphonic acid. This suggestion has been rejected...".
+leading to names such as benzenephosphonic acid. This suggestion has been rejected ...".
 
 The polyfunctional suffix assembly wrote '<parent>-1-phosphonic acid' for an acid with a junior
 group; it now OFFERS the dedicated namer first (``rules.phosphorus.name_oxoacid_functional_parent``)
@@ -87,8 +87,8 @@ def test_sulfamoylphenyl_phosphonic_acid_at_default_tier():
 
 
 def test_arsonobutyl_phosphonic_acid_book_name():
-    # (the Blue Book), '(4-arsonobutyl)phosphonic acid (PIN)' (:36542); 'arsono' is a preselected
-    # prefix,:36030) that the fragment namer spells (rules/phosphorus.carbon_free_phospho_prefix)
+    # (the Blue Book), '(4-arsonobutyl)phosphonic acid (PIN)'; 'arsono' is a preselected
+    # prefix that the fragment namer spells (rules/phosphorus.carbon_free_phospho_prefix)
     assert_pin_at_both_tiers("O=P(O)(O)CCCC[As](=O)(O)O", "(4-arsonobutyl)phosphonic acid")
 
 

@@ -10,7 +10,7 @@ metal-complex names from exact-match lists, a few name forms outside OPSIN's
 grammar, and stereodescriptors OPSIN cannot parse), returned without that full
 read-back, and a few PIN spellings OPSIN has no grammar for, read back through
 a twin spelling of the same structure; the provenance row marks each of them
-(``Orthonym.name_tiered``). When
+(``Orthonym().name_tiered``). When
 no name passes, you get a label that says so instead of a name; the wider tiers
 also return names that are not the preferred name.
 
@@ -36,7 +36,7 @@ from .errors import OrthonymLimitError
 from .namer import Orthonym, classify_limit, name_compound, name_with_tree
 from .assembly.stereo_group_names import install as _install_stereo_group_names
 
-_install_stereo_group_names(Orthonym)  # 'rel-'/'rac-' names of a whole-molecule stereo group,
+_install_stereo_group_names(Orthonym)  # 'rel-'/'rac-' names of a whole-molecule stereo group
 
 __all__ = [
     "name_compound",

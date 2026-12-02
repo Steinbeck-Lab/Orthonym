@@ -9,7 +9,7 @@ to signal the subtraction or addition of one or more hydrogen atoms"; "The suffi
 is the name of a radical or a substituent group, never of the closed-shell molecule.
 
 The policy (``validation/read_back_policy.py``): ``-r`` only when the input handed to the outermost
-``name`` has radical electrons; outside a ``name`` call the legacy reading (``-r``) stays.
+``name()`` has radical electrons; outside a ``name()`` call the legacy reading (``-r``) stays.
 """
 import pytest
 from rdkit import Chem
@@ -48,7 +48,7 @@ def oracle():
 
 @pytest.fixture
 def named_input():
-    """Open a ``name`` frame for ``smiles`` (what the policy reads: the innermost live frame)."""
+    """Open a ``name()`` frame for ``smiles`` (what the policy reads: the innermost live frame)."""
     opened = []
 
     def _set(smiles):
@@ -84,7 +84,7 @@ def test_inside_a_name_call_the_input_decides(named_input):
 
 
 def test_the_innermost_name_frame_decides_and_the_outer_one_returns(named_input):
-    """The engine names a radical fragment of a closed-shell input through a nested name call
+    """The engine names a radical fragment of a closed-shell input through a nested name() call
     (the nitro group is named for ``O=[N+][O-]``): that frame reads for its fragment."""
     named_input("CCCCCCCOP=O")
     named_input("O=[N+][O-]")
@@ -107,7 +107,7 @@ def test_after_name_returns_the_base_input_is_read():
 
 
 def test_the_full_round_trip_that_promotes_a_shipped_name_reads_for_the_input():
-    """``name_tiered`` sets the label of the name it ships after ``name`` returned, where no name
+    """``name_tiered`` sets the label of the name it ships after ``name()`` returned, where no name()
     frame is live: ``_shipped_name_round_trip`` must read for the input there, not with ``-r``."""
     from orthonym.namer import _shipped_name_round_trip
     assert _shipped_name_round_trip(RADICAL_ONLY_NAME, CLOSED_SHELL) == "verified"      # legacy reading
@@ -195,7 +195,7 @@ def test_a_producer_that_spells_the_old_radical_only_prefix_cannot_ship(monkeypa
     OPSIN reads only with ``-r``. Positive control: with the legacy reading the same patched
     producer ships it (that is the hole).
 
-    The input has a senior group (an ester): the prefix is then cited "HETERONES",
+    The input has a senior group (an ester): the prefix is then cited ("HETERONES",
     the Blue Book, "In the presence of a more senior characteristic group they are described by
     the compound prefixes oxophosphanyl"). A bare ``CCCCCCCOP=O`` is the heterone itself since SL lane H
     (``(heptyloxy)phosphanone``) and never reaches the prefix producer."""

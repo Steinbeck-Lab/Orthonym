@@ -5,7 +5,7 @@ may carry. Their bonded drawings are named through their ionic drawing, as a com
 named by citing the names of ligands, including hydrogen atom(s), in alphanumerical order, followed by the name of the
 metal", Compounds with at least one metal-carbon single bond), or as a adduct of their components. The
 Blue Book gives such a name no PIN ("Coordination nomenclature is the primary nomenclature method used to name
-organometallic compounds containing elements of Groups 3 through 12",; Mixed organic - inorganic
+organometallic compounds containing elements of Groups 3 through 12", Mixed organic - inorganic
 adducts), so every name here is systematic_verified at the best-effort tier and ships only when OPSIN reads it back to
 the input's full standard InChIKey. The element is spelled as SPELLING asks (the Blue Book, "aluminium not
 aluminum").
@@ -13,9 +13,9 @@ aluminum").
 Lane B2 admits 38 more metals (``MORE_BONDED_METAL_VALENCES``) to the same mechanisms, tin and lead to
 ``PARENT_HYDRIDE_IONS`` ('tributylstannylium', Cationic centers in parent hydrides, Specific
 method, the Blue Book:
-"stannane, SnH4, and plumbane, PbH4... by replacing the 'ane' ending... by the suffix 'ylium'"), and the metals of
+"stannane, SnH4, and plumbane, PbH4 ... by replacing the 'ane' ending ... by the suffix 'ylium'"), and the metals of
 ``BONDED_NAMES`` to the organic ligands joined by a double or a triple bond ('methylidene', 'ethylidyne', 'phenylimino':
- Definitions of terms, "names for substituent groups as defined in Section can also be used as ligand
+Definitions of terms, "names for substituent groups as defined in Section can also be used as ligand
 names") and to the halides beside a multiply bonded ligand ('dichloro(methylidene)titanium').
 """
 import pytest
@@ -71,8 +71,8 @@ def test_pin_tier_ships_no_pin(smiles, _expected):
 
 
 def test_aluminium_is_spelled_as_the_book_asks():
-    """ SPELLING (the Blue Book): "aluminium not aluminum", in the metal name of a centre that is no
-    derivative of alumane (a radical); the neutral R3Al is 'trimethylalumane',:2901)."""
+    """SPELLING (the Blue Book): "aluminium not aluminum", in the metal name of a centre that is no
+    derivative of alumane (a radical); the neutral R3Al is 'trimethylalumane'."""
     for smiles, name in (("C[Al]c1ccccc1", "methyl(phenyl)aluminium"), ("C[Al](C)C", "trimethylalumane")):
         res = name_best_effort(smiles)
         assert res["name"] == name, res
@@ -92,7 +92,7 @@ def test_the_table_admits_the_eight_metals_to_every_mechanism():
     assert sorted(BONDED_METAL_VALENCES) == ["Al", "Hg", "Pd", "Pt", "Ru", "Ti", "V", "W"]
     assert METAL_SCOPE["Zn"].mechanisms == ALL_MECHANISMS
     for symbol, valences in BONDED_METAL_VALENCES.items():
-        # aluminium takes the cations of alumane as well, the Blue Book)
+        # aluminium takes the cations of alumane as well (the Blue Book)
         extra = {PARENT_HYDRIDE_IONS} if symbol in GROUP_13_HYDRIDE_METALS else set()
         assert METAL_SCOPE[symbol].mechanisms == ALL_MECHANISMS | extra, symbol
         assert METAL_SCOPE[symbol].valences == frozenset(valences), symbol
@@ -109,7 +109,7 @@ MOVED_ROWS = [
     ("[Hg]", "mercury"),
     ("[Hg+2]", "mercury(2+)"),
     ("[Pt]", "platinum"),
-    ("CCS[Hg]SCC", "mercury diethanethiolate"),                          # was the refusal 'mercury compound...'
+    ("CCS[Hg]SCC", "mercury diethanethiolate"),                          # was the refusal 'mercury compound ...'
     # the drawings of test_group12_inorganic_ligands.OTHER_METALS that the admission moves (BONDED_NAMES)
     ("CC[Hg]O", "ethyl(hydroxy)mercury"),
     ("O=[Hg]", "oxomercury"),
@@ -145,7 +145,7 @@ def test_a_dative_platinum_ammine_is_named_through_its_split_drawing():
 
 @pytest.mark.parametrize("smiles", ["[Hg]", "[Hg+2]", "[Pt]"])
 def test_the_atoms_and_ions_decline_at_the_default_tier(smiles):
-    """No PIN for an atom or an ion named by its element name (ELEMENT,: the default tier declines, as for
+    """No PIN for an atom or an ion named by its element name (ELEMENT): the default tier declines, as for
     zinc."""
     res = _tiered_namer("pin", "pin").name_tiered(smiles)
     assert (res["tier"], res["limit_code"], res["is_pin"]) == ("abstain", "NO_VERIFIED_PIN", False), res
@@ -199,9 +199,9 @@ def _best_effort_row_checks(smiles, expected):
 
 
 #: organic groups joined to the metal by a double or a triple bond, and halides beside a multiply bonded ligand: the
-#: ligand prefixes are those of ('methylidene', 'ethylidyne'; 'imino',, cited as ligands in
-#: alphanumerical order before the metal Compounds with at least one metal-carbon single bond); the halide is
-#: 'chlorido', the Blue Book: an anion name ending in 'ide' ends in 'ido' as a ligand; the active OPSIN
+#: ligand prefixes are those of ('methylidene', 'ethylidyne'; 'imino'), cited as ligands in
+#: alphanumerical order before the metal (Compounds with at least one metal-carbon single bond); the halide is
+#: 'chlorido' (the Blue Book: an anion name ending in 'ide' ends in 'ido' as a ligand; the active OPSIN
 #: reads the name through its 'chloro' twin; LEADS2 fix round R2, advisor ruling 2026-11-01, changed asserted values: the
 #: rows were 'dichloro(...)') and the terminal =O is 'oxo'. The name states the bond order: the
 #: single-bonded name of the same atoms ('methyl') would read back as another structure
@@ -226,9 +226,9 @@ def test_a_multiply_bonded_ligand_is_named_with_the_order_of_its_bond(smiles, ex
 def test_a_halide_is_cited_as_chlorido_beside_a_multiply_bonded_ligand_as_in_the_books_example():
     """The ionic drawing of such a complex breaks only the single bonds, so the charge it gives the metal is not the
     metal's: the halide is cited as a ligand beside a multiply bonded one, with the ligand word of the book's own example,
-    'trichlorido(methyl)titanium' Compounds with at least one metal-carbon single bond), and not as 'chloro'.
-    LEADS2 fix round R2 (advisor ruling 2026-11-01): 'chlorido' is the only book form on a Group 3-12 metal,
-    the Blue Book); no coordination name is a PIN,:39753): the label ceiling is systematic_verified, and
+    'trichlorido(methyl)titanium' (Compounds with at least one metal-carbon single bond), and not as 'chloro'.
+    LEADS2 fix round R2 (advisor ruling 2026-11-01): 'chlorido' is the only book form on a Group 3-12 metal (
+    the Blue Book); no coordination name is a PIN: the label ceiling is systematic_verified, and
     the PIN tier declines. The names are read through their 'chloro' twin."""
     plain = name_best_effort("C[Ti](Cl)(Cl)Cl")
     assert (plain["name"], plain["tier"], plain["is_pin"]) == ("trichlorido(methyl)titanium", "systematic_verified",
@@ -241,12 +241,12 @@ def test_a_halide_is_cited_as_chlorido_beside_a_multiply_bonded_ligand_as_in_the
 
 
 def test_a_multiplied_simple_ligand_of_a_metal_takes_no_enclosing_marks():
-    """ (:39789) 'trichlorido(methanido)titanium'; a metal is no mononuclear parent hydride, so
-    (:7272, 'tert-butyldi(methyl)phosphane') does not reach it: 'benzylidenedichloridoruthenium', not
-    'benzylidenedi(chlorido)ruthenium' (advisor ruling 2026-11-01, R4); bis/tris only for a compound ligand
-    ,:7232). An organyl ligand keeps its marks where the bare name would read as another structure
-    ('(chloromethyl)silane [PIN; the name chloro(methyl)silane would describe ClSiH2CH3]',; OPSIN reads
-    'hydroxydimethylzinc(1-)' as hydroxymethyl(methyl)zinc), and 'bis(sulfanyl)' keeps its own (:7140; the rows of ``test_group12_inorganic_ligands``)."""
+    """() 'trichlorido(methanido)titanium'; a metal is no mononuclear parent hydride, so
+    ('tert-butyldi(methyl)phosphane') does not reach it: 'benzylidenedichloridoruthenium', not
+    'benzylidenedi(chlorido)ruthenium' (advisor ruling 2026-11-01, R4); bis()/tris() only for a compound ligand
+    . An organyl ligand keeps its marks where the bare name would read as another structure
+    ('(chloromethyl)silane [PIN; the name chloro(methyl)silane would describe ClSiH2CH3]', OPSIN reads
+    'hydroxydimethylzinc(1-)' as hydroxymethyl(methyl)zinc), and 'bis(sulfanyl)' keeps its own (the rows of ``test_group12_inorganic_ligands``)."""
     assert name_best_effort("Cl[Ru](Cl)=Cc1ccccc1")["name"] == "benzylidenedichloridoruthenium"
     assert name_best_effort("Cl[Mo](Cl)(=O)=O")["name"] == "dichloridodioxomolybdenum"
     assert name_is_rt_exact("benzylidenedichlororuthenium", "Cl[Ru](Cl)=Cc1ccccc1")
@@ -254,15 +254,15 @@ def test_a_multiplied_simple_ligand_of_a_metal_takes_no_enclosing_marks():
 
 
 def test_one_component_twice_has_no_pin_and_the_pin_tier_declines_it():
-    """'oxozinc oxozinc' (R3, advisor ruling 2026-11-01): the book has no form for one component twice,:4667;
-    ,:3765 uses distinct components with ratios): systematic_verified at best, the PIN tier declines."""
+    """'oxozinc oxozinc' (R3, advisor ruling 2026-11-01): the book has no form for one component twice (
+    uses distinct components with ratios): systematic_verified at best, the PIN tier declines."""
     for smiles in ("O=[Zn].O=[Zn]", "CCO.CCO"):
         row = name_best_effort(smiles)
         assert row["tier"] == "systematic_verified" and row["is_pin"] is False, row
         assert _tiered_namer("pin", "pin").name_tiered(smiles)["tier"] == "abstain"
 
 
-#: the cations of tin and lead on their parent hydrides: PINs ('triphenylsilylium (PIN)',:41557, is the Group 14 example
+#: the cations of tin and lead on their parent hydrides: PINs ('triphenylsilylium (PIN)', is the Group 14 example
 #: of the paragraph that names 'stannane' and 'plumbane' too), at every tier
 @pytest.mark.parametrize("smiles,expected", [
     ("CCCC[Sn+](CCCC)CCCC", "tributylstannylium"),
@@ -291,7 +291,7 @@ def test_a_dibutyltin_dication_with_two_acetates_is_named_and_read_back():
     smiles = "CCCC[Sn+2]CCCC.CC(=O)[O-].CC(=O)[O-]"
     res = name_best_effort(smiles)
     # (the Blue Book): the multivalent group, then the multiplied anion ('dibutylstannanediyl
-    # diacetate', as the book's 'dimethyl dibutylstannanediyl dibutanedioate',,:38202); no PIN label
+    # diacetate', as the book's 'dimethyl dibutylstannanediyl dibutanedioate'); no PIN label
     assert (res["name"], res["tier"], res["is_pin"]) == (
         "dibutylstannanediyl diacetate", "systematic_verified", False), res
     assert name_is_rt_exact(res["name"], smiles)
@@ -353,7 +353,7 @@ PIN_KEPT_ROWS = [
 #: that name (``RETAINED_ION_METALS`` are not admitted to ELEMENT). Changed asserted labels (2026-11-02, user decision
 #: "decide what the Blue Book says"; were pin_verified at both tiers): a carbon-free name is a preselected name at
 #: most, never a PIN. PREFERRED IUPAC NAMES (the Blue Book): the label 'PIN' goes to names of compounds
-#: "that also contain at least one carbon atom in their structure";:2058 "... the label 'preselected name' is added
+#: "that also contain at least one carbon atom in their structure"; "... the label 'preselected name' is added
 #: to appropriate names". The PIN tier declines them; best-effort gives the name, systematic_verified.
 PRESELECTED_KEPT_ROWS = [
     ("[Cl-].[Cl-].[Cd+2]", "cadmium dichloride"),
@@ -382,7 +382,7 @@ def test_the_admission_keeps_the_carbon_free_names(smiles, expected):
 
 
 def test_a_carbonyl_drawn_with_double_bonds_is_carbonyl():
-    """ Definitions of terms (the Blue Book): "Exceptionally, the molecules H2O, NH3, CO, and NO are
+    """Definitions of terms (the Blue Book): "Exceptionally, the molecules H2O, NH3, CO, and NO are
     named 'aqua', 'ammine', 'carbonyl', and 'nitrosyl' when used as ligands" -- never the prefix 'formylidene'."""
     smiles = "O=C=[Fe](=C=O)(=C=O)(=C=O)=C=O"
     res = name_best_effort(smiles)
@@ -391,8 +391,8 @@ def test_a_carbonyl_drawn_with_double_bonds_is_carbonyl():
 
 
 def test_caesium_is_spelled_as_the_book_asks():
-    """ SPELLING (the Blue Book): "caesium not cesium". Changed asserted label (2026-11-02; was
-    pin_verified): a carbon-free salt has a preselected name at most, the Blue Book,:2058)."""
+    """SPELLING (the Blue Book): "caesium not cesium". Changed asserted label (2026-11-02; was
+    pin_verified): a carbon-free salt has a preselected name at most (the Blue Book)."""
     res = name_best_effort("[Cs+].[Cl-]")
     assert (res["name"], res["tier"]) == ("caesium chloride", "systematic_verified"), res
     assert name_is_rt_exact(res["name"], "[Cs+].[Cl-]"), res

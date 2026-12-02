@@ -56,7 +56,7 @@ def _build(mol: Chem.Mol) -> Optional[str]:
 
 
 def general_phane_name(mol: Optional[Chem.Mol]) -> Optional[str]:
-    """The phane name of a cyclophane (1)) as writes it, or None when the structure is
+    """The phane name of a cyclophane as writes it, or None when the structure is
     outside what is built. Memoised for the last molecule."""
     global _MEMO_MOL, _MEMO
     if mol is None:
@@ -69,8 +69,8 @@ def general_phane_name(mol: Optional[Chem.Mol]) -> Optional[str]:
 
 
 def _build_linear(mol: Chem.Mol) -> Optional[str]:
-    """: the phane name of the chain that makes the linear phane the parent (the reader's verdict),
-    or None. A structure with a cyclophane is named by it: cyclic phane before linear phane)."""
+    """the phane name of the chain that makes the linear phane the parent (the reader's verdict),
+    or None. A structure with a cyclophane is named by it (cyclic phane before linear phane)."""
     from ...validation.spelling.linear_phane import linear_phane_chains, linear_phane_pin_expected
     from .linear import perceive_linear
     from .naming import phane_candidate
@@ -98,7 +98,7 @@ def _build_linear(mol: Chem.Mol) -> Optional[str]:
 
 
 def linear_phane_name(mol: Optional[Chem.Mol]) -> Optional[str]:
-    """The linear phane name of a structure whose PIN is one (2),, as writes it, or
+    """The linear phane name of a structure whose PIN is one, as writes it, or
     None when the structure is outside what is built. Memoised for the last molecule."""
     global _LINEAR_MEMO_MOL, _LINEAR_MEMO
     if mol is None:

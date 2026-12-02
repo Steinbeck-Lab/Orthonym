@@ -1,14 +1,14 @@
 """Two quaternary N+ on the ends of one carbon chain take the substitutive
 '-bis(aminium)' PIN, which the round-trip parser reads, so it is emitted and verified.
 
- names a carbon-substituted N+ by the cationic suffix 'aminium'
+names a carbon-substituted N+ by the cationic suffix 'aminium'
 ('*N*,*N*,*N*-trimethylmethanaminium (PIN)', the Blue Book, not
-'tetramethylazanium':41354). "Polycations with cationic centers on
+'tetramethylazanium'). "Polycations with cationic centers on
 characteristic groups are named by substitutive nomenclature or multiplicative
-nomenclature" (:42138): '*N*^1,*N*^1,*N*^3,*N*^3,*N*^3-hexamethylpropanebis(amidium)
-(PIN)' (:42154), 'butanebis(nitrilium) (PIN)' beside the non-PIN multiplicative
-'butanediylidynebis(azanium)' (:42160-42162); '3-(azaniumylmethyl)pentane-1,5-
-bis(aminium) (PIN)' (:42366). N-locants carry the chain locant:26348).
+nomenclature": '*N*^1,*N*^1,*N*^3,*N*^3,*N*^3-hexamethylpropanebis(amidium)
+(PIN)', 'butanebis(nitrilium) (PIN)' beside the non-PIN multiplicative
+'butanediylidynebis(azanium)'; '3-(azaniumylmethyl)pentane-1,5-
+bis(aminium) (PIN)'. N-locants carry the chain locant.
 The multiplicative 'hexane-1,6-diylbis(trimethylazanium)' stays as the verified
 general-tier fallback (emit_bis_quaternary_ammonium).
 """

@@ -13,10 +13,10 @@ component is cited as 'ammonia' when every true metal of the assembly is admitte
 
 Blue Book: Mixed organic - inorganic adducts (the Blue Book), "preferred IUPAC names
 cannot be assigned to mixed adducts because preferred IUPAC names have not yet been determined for
-inorganic components", so no such name is a PIN; Retained names (:7954), "The common
-names water, ammonia,... are used in these recommendations but their use as preferred IUPAC names
-is deferred... thus, no PIN label will be assigned in names including them (see ";
- Definitions of terms (:39781), 'ammine' is the ligand name of NH3 in a coordination name
+inorganic components", so no such name is a PIN; Retained names, "The common
+names water, ammonia, ... are used in these recommendations but their use as preferred IUPAC names
+is deferred ... thus, no PIN label will be assigned in names including them ";
+Definitions of terms, 'ammine' is the ligand name of NH3 in a coordination name
 (OPSIN 2.9.0 does not read it, so the component of an adduct is cited by its own name).
 
 Every name is read back by a fresh OPSIN call that does not go through the engine, to the full
@@ -87,7 +87,7 @@ def test_the_two_drawings_of_the_ammine_have_one_name():
 
 
 def test_the_ammonia_component_is_cited_as_ammonia():
-    """ (:7954): the common name ammonia is used in these recommendations; the table of
+    """(): the common name ammonia is used in these recommendations; the table of
     the other single-atom components cites water and hydrogen chloride alike."""
     assert metal_atoms.AMMINE_COMPONENT_NAMES == {"N": "ammonia"}
     assert "N" not in SINGLE_ATOM_COMPONENT_NAMES        # the table of the other metals is unchanged
@@ -169,7 +169,7 @@ ZINCATES = [
 
 @pytest.mark.parametrize("smiles,name", ZINCATES)
 def test_a_zincate_is_named_and_read_back(smiles, name):
-    """A drawing as written is named through its ionic drawing: the drawing as written is
+    """A drawing as written is named through its ionic drawing (the drawing as written is
     named too, and the better name ships), so the label is that of a rewritten drawing."""
     row = tier_row(smiles, "best-effort")
     assert row["name"] == name, row
@@ -182,7 +182,7 @@ def test_an_ionic_zincate_takes_the_label_of_a_carbon_free_salt():
     """Changed asserted labels (2026-11-02, user decision "decide what the Blue Book says", replacing user answer
     3 of 2026-10-13; were pin_verified at both tiers): a carbon-free salt has a preselected name at most, never a
     PIN, as 'sodium chloride'. PREFERRED IUPAC NAMES (the Blue Book): the label 'PIN' goes to
-    names of compounds "that also contain at least one carbon atom in their structure";:2058 "... the label
+    names of compounds "that also contain at least one carbon atom in their structure"; "... the label
     'preselected name' is added to appropriate names". The PIN tier declines it; the best-effort tier gives the name."""
     smiles = "[Na+].[Na+].[Cl-].[Cl-].[Cl-].[Cl-].[Zn+2]"
     assert (tier_row(smiles, "pin")["tier"], tier_row(smiles, "pin")["limit_code"]) == ("abstain", "NO_VERIFIED_PIN")
@@ -209,13 +209,13 @@ START_ROWS = {
     "N.N.O": (
         ('inorganic compound (not supported)', 'abstain', False, 'UNSUPPORTED_ELEMENT'),
         ('ammonia—water (2/1)', 'systematic_verified', False, None)),
-    # carbon-free: no PIN since 2026-11-02 (changed asserted labels, were pin_verified at both tiers;
-    # the Blue Book "... and that also contain at least one carbon atom in their structure";:2058)
+    # carbon-free: no PIN since 2026-11-02 (changed asserted labels, were pin_verified at both tiers
+    # the Blue Book "... and that also contain at least one carbon atom in their structure")
     "[NH4+].[Cl-]": (
         ('unknown organic compound', 'abstain', False, 'NO_VERIFIED_PIN'),
         ('ammonium chloride', 'systematic_verified', False, None)),
     # Groups 1 and 2 are admitted to AMMINE since 2026-11-18 (rerun-5 triage 2b): best-effort names the ammonia as a
-    # component, the Blue Book; 'ammonia',:7954, no PIN); OPSIN 2.9.0 and main read the names
+    # component (the Blue Book; 'ammonia', no PIN); OPSIN 2.9.0 and main read the names
     "[Na+].[Cl-].N": (
         ('sodium compound (not supported)', 'abstain', False, 'UNSUPPORTED_ELEMENT'),
         ('ammonia—chloride—sodium(1+) (1/1/1)', 'systematic_verified', False, None)),

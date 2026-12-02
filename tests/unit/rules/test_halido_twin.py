@@ -9,12 +9,12 @@ The rules:
 
 * Compounds with at least one metal-carbon single bond (the Blue Book): "Compounds are named by
   citing the names of ligands, including hydrogen atom(s), in alphanumerical order, followed by the name of the
-  metal"; '[Ti(CH3)Cl3] trichlorido(methanido)titanium, trichlorido(methyl)titanium' (:39789).
-* Definitions of terms (:39761): "The names of anionic ligands, whether organic or inorganic, end in
+  metal"; '[Ti(CH3)Cl3] trichlorido(methanido)titanium, trichlorido(methyl)titanium'.
+* Definitions of terms: "The names of anionic ligands, whether organic or inorganic, end in
   'o'. If the anion name ends in 'ate', 'ite', or 'ide', the final letter 'e' is replaced by 'o', giving 'ato',
-  'ito', or 'ido'"; (:39767) "Because of a long established tradition, names for substituent groups as defined
+  'ito', or 'ido'"; "Because of a long established tradition, names for substituent groups as defined
   in Section can also be used as ligand names." OPSIN reads 'trichloro(methyl)titanium'.
-* INTRODUCTION (:39735): "neither preferred IUPAC names or preselected names (see for
+* INTRODUCTION: "neither preferred IUPAC names or preselected names for
   organometallic compounds involving the transition elements (including the Group 3 elements) and Groups 1 and 2
   elements, except for 'ocene' compounds, are noted": the name is no PIN, so its label is below it and the
   default tier declines it (the wider tiers keep it).
@@ -28,7 +28,7 @@ from tests.support.rt_assert import _canon, _independent_parse, assert_full_rt, 
 
 # (smiles, the name, its wider-tier spelling = the twin)
 ROWS = [
-    ("C[Ti](Cl)(Cl)Cl", "trichlorido(methyl)titanium", "trichloro(methyl)titanium"),           #:39789
+    ("C[Ti](Cl)(Cl)Cl", "trichlorido(methyl)titanium", "trichloro(methyl)titanium"),           #
     ("C[Pt](C)(C)Br", "bromidotris(methyl)platinum", "bromotris(methyl)platinum"),
     ("Cl[Pt](C1=CC=CC=C1)(C1=CC=CC=C1)Cl", "dichloridobis(phenyl)platinum", "dichlorobis(phenyl)platinum"),
     ("C1(=CC=CC=C1)[Fe]I", "iodido(phenyl)iron", "iodo(phenyl)iron"),
@@ -61,13 +61,13 @@ def test_the_name_is_read_back_through_its_twin(smiles, name, twin):
     row = strict_path_row(smiles)
     assert row["name"] == name, row
     assert row["gate_outcome"] == "twin_verified:halido_o" and row["verified"] == "opsin_twin", row
-    assert row["tier"] == "systematic_verified" and row["is_pin"] is False, row     #: no PIN
+    assert row["tier"] == "systematic_verified" and row["is_pin"] is False, row     # no PIN
 
 
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,name,twin", ROWS)
 def test_the_default_tier_declines_a_name_that_is_no_pin(smiles, name, twin):
-    """It gave the name through a carve-out with no read-back; (:39735) notes no PIN for these metals."""
+    """It gave the name through a carve-out with no read-back; notes no PIN for these metals."""
     assert_default_tier_declines(smiles)
 
 
@@ -76,7 +76,7 @@ def test_the_default_tier_declines_a_name_that_is_no_pin(smiles, name, twin):
 def test_best_effort_names_the_compound_in_the_blue_book_spelling(smiles, name, twin):
     """The 'chlorido' name had no read-back, so no wider tier gave it (best-effort abstained). The best-effort tier
     gives the Blue Book spelling -- (the Blue Book): an anion name ending in 'ide' ends in 'ido' as a
-    ligand; prints '[Ti(CH3)Cl3]... trichlorido(methyl)titanium' (:39789) -- read back through its 'chloro'
+    ligand; prints '[Ti(CH3)Cl3] ... trichlorido(methyl)titanium' -- read back through its 'chloro'
     twin, which OPSIN reads to the input's full InChIKey (CO topic, user decision 2026-10-18)."""
     row = name_best_effort(smiles)
     assert row["name"] == name and row["tier"] == "systematic_verified", row
@@ -95,7 +95,7 @@ def test_a_name_that_cites_another_ligand_is_not_read_back():
 
 @pytest.mark.opsin_gate
 def test_a_hapto_name_ships_nowhere_unverified():
-    """A name with an eta descriptor has no spelling OPSIN reads (dan2097/opsin#350), no twin and no PIN
+    """A name with an eta descriptor has no spelling OPSIN reads (dan2097/opsin#350), no twin and no PIN (
     INTRODUCTION, the Blue Book), so it does not ship (user decision 2026-11-01); the adduct name that reads
     back stands in its place."""
     row = default_tier_row("C=C.C=C.[Ni]")

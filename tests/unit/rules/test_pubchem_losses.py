@@ -7,11 +7,11 @@ small analogue for the universal floor itself. Every shipped name is checked by
 an independent OPSIN full-InChIKey round trip (tests/support/rt_assert).
 
 Classes (causing commit at the time -> root cause at HEAD):
-  A the universal floor cites a '-ylidene' double bond twice. A branch attached
+  A  the universal floor cites a '-ylidene' double bond twice. A branch attached
      to its host by a double bond is one stereogenic unit with an end in each
-     scope; the host's block cites it with the host's locant (1)
+     scope; the host's block cites it with the host's locant (
      method (a), the Blue Book, "Method (a) generates preferred IUPAC
-     names":48279) and the ylidene prefix cited it again (method (b),:48277),
+     names") and the ylidene prefix cited it again (method (b)),
      e.g. '3-{(1Z)-1-[(1Z)-2-azaethan-1-ylidene]-...}', which OPSIN cannot read,
      so the floor fell back to its stereo-free spelling and the round trip
      refused it. Until 49a0e838f the chain host did not cite the bond at all, and
@@ -54,7 +54,7 @@ pytestmark = pytest.mark.opsin_gate
 
 
 # --------------------------------------------------------------------------
-# A a '-ylidene' double bond is cited once, by its host (1)(a))
+# A a '-ylidene' double bond is cited once, by its host ((a))
 # --------------------------------------------------------------------------
 
 YLIDENE_ROWS = [
@@ -70,14 +70,14 @@ YLIDENE_ROWS = [
 
 # Every E/Z bond of rows 1, 3 and 4 lies in a substituent: the parent ring has
 # none, so a descriptor block at the front of the whole name has no parent double
-# bond to refer to, the Blue Book: "When they relate to substituent
+# bond to refer to (the Blue Book: "When they relate to substituent
 # groups, they are cited at the front of the corresponding prefix").
 _LEADING_EZ_BLOCK = re.compile(r"^\((?:\d+[EZ],?)+\)-")
 
 # Row 5's carboxylic acid is the suffix since the drug lane's Task L3.4 (before it,
 # the best-effort name cited no suffix and a ring was the parent), so its E/Z bond
 # is C-2=C-3 of the parent chain 'prop-2-enoic acid' and its block stands at the
-# front of the complete name, the Blue Book: "They are placed at the
+# front of the complete name (the Blue Book: "They are placed at the
 # front of the complete name when related to the parent structure"). The block
 # and the parent ending the name must agree.
 PARENT_EZ_BLOCK = {
@@ -90,7 +90,7 @@ def test_ylidene_rows_name_rt_exact(smiles):
     res = name_best_effort(smiles)
     name = assert_full_rt(res.get("name"), smiles)
     # (lane rdc) row 3 is a certified PIN now: chain length first, (the Blue Book), and the descriptors
-    # of a substituent at the front of its prefix, (:44643; '(2Z,4E,5E)-4-ethylidenehepta-2,5-diene (PIN)',:3360)
+    # of a substituent at the front of its prefix, ('(2Z,4E,5E)-4-ethylidenehepta-2,5-diene (PIN)')
     if smiles != YLIDENE_ROWS[1]:
         assert res.get("tier") != "pin_verified"
     mol = Chem.MolFromSmiles(smiles)
@@ -130,8 +130,8 @@ def test_double_cited_form_is_unreadable():
 
 def test_ring_ylidene_branch_leaves_the_bond_to_its_chain_host():
     """A ring branch whose ylidene bond goes to a chain atom of the host leaves the bond to the host, which cites it
-    with its own locant: (1) method (a) (the Blue Book), "Method (a) generates preferred IUPAC
-    names" (:48279). One bond, one descriptor."""
+    with its own locant: method (a) (the Blue Book), "Method (a) generates preferred IUPAC
+    names". One bond, one descriptor."""
     from orthonym.rules.stereochemistry import collect_stereodescriptors
     from orthonym.assembly.universal_substituent import _branch_stereo_block
     # 2-(2-methylcyclohexylidene)ethanol analogue: host C of the chain, the
@@ -186,10 +186,10 @@ def test_p_stereocentre_row_ships_nothing_opsin_misreads():
 
 
 # --------------------------------------------------------------------------
-# C a verified floor stand-in does not pre-empt the clean-context engine name
+# C  a verified floor stand-in does not pre-empt the clean-context engine name
 # --------------------------------------------------------------------------
 
-# milestone1500 row (not a holdout split). Inside name the rung builds a candidate
+# milestone1500 row (not a holdout split). Inside name() the rung builds a candidate
 # that fails its round trip and the universal floor's verified spelling stands in
 # for it; the clean fall-through (depth 0, fresh memo) builds the engine's own
 # verified name. With the class-A fix the floor now verifies for this molecule,
@@ -208,7 +208,7 @@ def test_clean_engine_name_outranks_a_floor_stand_in():
     # thiazole parent '2-amino-4-[...]-1,3-thiazole', which cites both carboxylic acids as prefixes. Primary source:
     # "Maximum number of substituents corresponding to the principal characteristic group"
     # (the Blue Book): "The senior parent structure has the maximum number of substituents corresponding to the
-    # principal characteristic group (suffix)... in accord with the seniority of classes ": the hexanoic acid is
+    # principal characteristic group (suffix) ... in accord with the seniority of classes ": the hexanoic acid is
     # the parent, its acid group the suffix, and the thiazole ring a '(2-amino-1,3-thiazol-4-yl)' prefix. Independent
     # check: ``assert_full_rt`` reads the name back with OPSIN to the input's full InChIKey. Mutation: the test fails
     # at the lane start, which names the thiazole parent. The test still pins the floor stand-in out.
@@ -221,7 +221,7 @@ def test_clean_engine_name_outranks_a_floor_stand_in():
 
 def test_acyclic_floor_stand_in_keeps_its_principal_chain():
     """An acyclic molecule keeps the floor's principal chain (the Blue Book
-    :20922: "(a) contains the greater number of heteroatoms of any kind; (b) has
+    : "(a) contains the greater number of heteroatoms of any kind; (b) has
     the greater number of skeletal atoms"): the clean recovery's ring-first rung,
     with no ring to choose, gives '1-(3-methyl-5-oxa-1,3,4-triazapent-4-en-1-yl)-
     1-oxoethane' (an ethane parent), which must not replace it."""

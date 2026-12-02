@@ -1,10 +1,10 @@
-"""Spelling check: the chalcogen analogues of carbamic and carbonic acid (registered with
+"""Spelling check the chalcogen analogues of carbamic and carbonic acid (registered with
 :func:`orthonym.validation.pin_spelling.register`).
 
- (the Blue Book-:30832), "functional replacement nomenclature is applied to the retained name
-'carbamic acid'": 'H2N-CS-OH carbamothioic O-acid (PIN)' (:30774), 'H2N-CO-SH carbamothioic S-acid (PIN)'
-(:30826), 'HO-CO-SH carbonothioic S-acid (PIN) (not sulfanylformic acid)' (:30778), 'carbonothioic O,O-acid
-(PIN)' (:30861); "Substitution of formic acid is not recommended". Two spellings are therefore not the PIN:
+(the Blue Book), "functional replacement nomenclature is applied to the retained name
+'carbamic acid'": 'H2N-CS-OH carbamothioic O-acid (PIN)', 'H2N-CO-SH carbamothioic S-acid (PIN)'
+, 'HO-CO-SH carbonothioic S-acid (PIN) (not sulfanylformic acid)', 'carbonothioic O,O-acid
+(PIN)'; "Substitution of formic acid is not recommended". Two spellings are therefore not the PIN:
 
 * the formic-acid spelling of an N-substituted one, '(methylamino)methanethioic O-acid' or '(diethylamino)methane-
   (dithioic acid)', where the PIN is 'methylcarbamothioic O-acid', 'diethylcarbamodithioic acid';
@@ -46,7 +46,7 @@ def _acid_centres(mol):
 
 
 def _expected_locant(centre):
-    """The book's italic locant for one acid carbon (this check's own reading of, independent of the
+    """The book's italic locant for one acid carbon (this check's own reading of independent of the
     producer's ``rules.chalcogen_acid_locant``): the acidic atom of a carbamic acid ('O-acid'); for a carbonic acid two
     acidic atoms of one element other than O ('Se,Se-acid'), one beside -OH and =O ('S-acid'), two -OH ('O,O-acid')."""
     has_n, _elements, double, acidic = centre
@@ -61,7 +61,7 @@ def _expected_locant(centre):
 
 @register('P-65.2.1.2')
 def carbamothioic_acid_check(mol, name):
-    """: a formic-acid spelling of a carbamic analogue, or a mixed-chalcogen acid word with no O-/S- locant."""
+    """a formic-acid spelling of a carbamic analogue, or a mixed-chalcogen acid word with no O-/S- locant."""
     for has_n, elements, _double, _acidic in _acid_centres(mol):
         if elements == {'O'}:
             continue

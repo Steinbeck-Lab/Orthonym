@@ -9,8 +9,8 @@ D/L-configured name stay LOG-ONLY (no descriptor added by the backstop).
 These tests call ``_final_stereo_check`` directly against its POST-Task-3
 target signature (gains an ``atom_to_locant`` keyword) — so they are RED until
 Task 3 flips the backstop. Decisions: (threaded authoritative map),
- (allowlist = chain + non-phenol benzene), (detect-only where no map),
- (missing beats wrong).
+(allowlist = chain + non-phenol benzene), (detect-only where no map),
+(missing beats wrong).
 """
 
 import pytest
@@ -36,14 +36,14 @@ class TestBackstopInjectsChain:
 
     def test_chain_with_threaded_map_injects(self):
         # butan-2-ol: SMILES "CC[C@H](C)O" -> atoms
-        # 0=CH3(ethyl end), 1=CH2, 2=C(@H) stereocenter, 3=CH3, 4=O.
+        #   0=CH3(ethyl end), 1=CH2, 2=C(@H) stereocenter, 3=CH3, 4=O.
         # The oriented IUPAC chain places the OH-bearing carbon at locant 2:
-        # locant 1 = atom 0, 2 = atom 1, 3 = atom 2, 4 = atom 3 (butane chain)
+        #   locant 1 = atom 0, 2 = atom 1, 3 = atom 2, 4 = atom 3  (butane chain)
         # but PIN numbers from the end giving the OH the lowest locant -> the
-        # stereocenter (atom 2) is locant 2. Build that authoritative map.
+        # stereocenter (atom 2) is locant 2.  Build that authoritative map.
         mol = _mol_with_cip("CC[C@H](C)O")
         # Oriented principal chain so atom 2 (stereocenter, OH-bearing) = locant 2.
-        oriented_chain = [3, 2, 1, 0]  # CH3 - C(@) - CH2 - CH3 -> locants 1,2,3,4
+        oriented_chain = [3, 2, 1, 0]  # CH3 - C(@) - CH2 - CH3  -> locants 1,2,3,4
         atom_to_locant = build_atom_to_locant(oriented_chain)
         assert atom_to_locant[2] == 2  # stereocenter is locant 2
 

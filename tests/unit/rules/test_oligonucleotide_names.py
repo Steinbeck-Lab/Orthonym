@@ -1,12 +1,12 @@
-"""Oligonucleotides are named with the prefix names of their nucleotides,.
+"""Oligonucleotides are named with the prefix names of their nucleotides.
 
- "DERIVATIVES OF NUCLEOTIDES" (the Blue Book; the paragraph at:55065): "Oligonucleotides are named using
+"DERIVATIVES OF NUCLEOTIDES" (the Blue Book; the paragraph at): "Oligonucleotides are named using
 the prefix names derived from the traditional names for the nucleotides", with the example
-`2'-deoxyguanylyl-(3'->5')-2'-deoxyuridylyl-(3'->5')-2'-deoxyguanosine`. (:55055): the prefix names replace
+`2'-deoxyguanylyl-(3'->5')-2'-deoxyuridylyl-(3'->5')-2'-deoxyguanosine`.: the prefix names replace
 'ic acid' by 'yl'; "the substituent prefix name from inosinic acid is an exception; it is named inosinylyl".
- (:55071): "When a phosphorothioic acid is used (HS-P in place of HO-P), the prefix P-thio is added at the
+: "When a phosphorothioic acid is used (HS-P in place of HO-P), the prefix P-thio is added at the
 front of the name of the nucleotide", with `2'-deoxy-P-thioguanylyl-(3'->5')-2'-deoxy-P-thiouridylyl-(3'->5')-
-2'-deoxyguanosine`. INTRODUCTION (:50939): "Preferred IUPAC names (PINs) are not identified for the compounds in
+2'-deoxyguanosine`. INTRODUCTION: "Preferred IUPAC names (PINs) are not identified for the compounds in
 this Chapter": the name is a systematic one, `systematic_verified`, and the PIN tier does not ship it.
 
 Every expected name is read back by an independent OPSIN call (``name_is_rt_exact``); the structures are built from
@@ -31,7 +31,7 @@ _BOOK_DGSUSG = _BOOK_DGUDG.replace("P(=O)", "P(=S)")
 _APU = oligo([("r", "A"), ("r", "U")])
 
 _NAMED = [
-    # (:55065) and (:55071): the book's examples, verbatim
+    # and: the book's examples, verbatim
     (_BOOK_DGUDG, "2'-deoxyguanylyl-(3'→5')-2'-deoxyuridylyl-(3'→5')-2'-deoxyguanosine"),
     (_BOOK_DGSUSG, "2'-deoxy-P-thioguanylyl-(3'→5')-2'-deoxy-P-thiouridylyl-(3'→5')-2'-deoxyguanosine"),
     # the same through the builder: the structure of the builder is the book's
@@ -42,7 +42,7 @@ _NAMED = [
     (oligo([("d", "T"), ("d", "T")]), "thymidylyl-(3'→5')-thymidine"),         # thymidine states the 2'-deoxy itself
     (oligo([("r", "A")] * 3), "adenylyl-(3'→5')-adenylyl-(3'→5')-adenosine"),
     (oligo([("r", "C"), ("r", "G")]), "cytidylyl-(3'→5')-guanosine"),
-    # (:55055): inosinylyl is the exception; xanthylyl follows xanthylic acid,:55003)
+    #: inosinylyl is the exception; xanthylyl follows xanthylic acid
     (oligo([("r", "I"), ("r", "X")]), "inosinylyl-(3'→5')-xanthosine"),
     (oligo([("r", "X"), ("r", "I"), ("d", "T")]), "xanthylyl-(3'→5')-inosinylyl-(3'→5')-thymidine"),
     (oligo([("d", "I"), ("d", "I")]), "2'-deoxyinosinylyl-(3'→5')-2'-deoxyinosine"),
@@ -175,8 +175,8 @@ def test_the_nucleoside_route_takes_an_oligonucleotide(monkeypatch):
 
 
 def test_the_systematic_pin_is_offered_first(monkeypatch):
-    """ INTRODUCTION (:50939): when the systematic name of the whole molecule reads as a PIN it stands before the
-     name, which is the fallback (ruling 2026-11-01, internal notes item 1)."""
+    """INTRODUCTION: when the systematic name of the whole molecule reads as a PIN it stands before the
+    name, which is the fallback (ruling 2026-11-01, internal notes item 1)."""
     monkeypatch.setattr(nuc, "systematic_nucleoside_name", lambda mol: "the systematic PIN")
     assert _handle(_APU) == (True, "the systematic PIN")
 
@@ -191,7 +191,7 @@ def test_the_name_ships_at_best_effort_below_the_pin(smiles, expected):
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles, expected", [_NAMED[0], _NAMED[1], _NAMED[4], _NAMED[5]])
 def test_the_pin_tier_does_not_ship_it(smiles, expected):
-    """No PIN is identified for an oligonucleotide INTRODUCTION,:50939): the PIN tier declines."""
+    """No PIN is identified for an oligonucleotide (INTRODUCTION): the PIN tier declines."""
     row = name_default(smiles)
     assert row.get("name") != expected and row.get("tier") != "pin_verified" and not row.get("is_pin"), row
 
@@ -223,7 +223,7 @@ def test_an_isotope_labelled_chain_keeps_its_isotopic_name():
 
 
 def test_the_producer_names_only_the_whole_input():
-    """Inside a ``name`` of another molecule (a capped fragment, a part of an adduct) the producer declines."""
+    """Inside a ``name()`` of another molecule (a capped fragment, a part of an adduct) the producer declines."""
     from orthonym.assembly import fragment_naming as fn
     guard = fn._fragment_guard
     saved = getattr(guard, "name_inputs", None)

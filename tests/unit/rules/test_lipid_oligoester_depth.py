@@ -1,6 +1,6 @@
 """The acyl groups of a linear oligoester of a hydroxy acid are named down to the innermost acid it needs.
 
- "Esters cited as prefixes" (the Blue Book): an ester group is indicated by an 'acyloxy' prefix when
+"Esters cited as prefixes" (the Blue Book): an ester group is indicated by an 'acyloxy' prefix when
 another group has priority, e.g. "3-(benzoyloxy)propanoic acid (PIN)". The 3-hydroxybutanoate pentamer of milestone1500
 names its acid fragments three levels deep (``rules.lipids._MAX_FRAGMENT_DEPTH``); with two the inner acid fell to the
 general engine, which records its name as a non-PIN fragment, and the same name was labelled systematic_verified.

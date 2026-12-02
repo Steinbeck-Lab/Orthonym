@@ -4,8 +4,8 @@ Moved out of ``composer._name_n_attached_substituent_fallback`` (a function of t
 so that the branch that is a sulfonamide can be named the way the book names it.
 
 * ``-NH-SO2-R``: "Substituents of the types -NH-CO-R and -NH-SO2-R" (the Blue Book):
-  'Method (1) generates preferred IUPAC names': '3-(methanesulfonamido)propanoic acid (PIN)':33019,
-  '(1-cyclohexylmethanesulfonamido)acetic acid':33024; the form '[(cyclohexylmethanesulfonyl)amino]'
+  'Method (1) generates preferred IUPAC names': '3-(methanesulfonamido)propanoic acid (PIN)',
+  '(1-cyclohexylmethanesulfonamido)acetic acid'; the form '[(cyclohexylmethanesulfonyl)amino]'
   is method (2), a general-nomenclature name. The shared helper builds the method (1) prefix and fails
   closed on a branch it cannot spell, so it is tried first.
 * any other branch (audit 2026-09-03, Bug B): name the CARBON side that hangs off the nitrogen and wrap
@@ -55,7 +55,7 @@ def n_branch_last_resort_prefix(mol: Any, atom: Any, attach_atom: int, sub_set: 
 
 def hetero_root_prefix(mol: Any, sub_atoms: List[int], attach_idx: int, parent_chain=()) -> Optional[str]:
     """The prefix of a branch rooted at O, S or N for the functional-group namer of the wider tiers: an
-    ``-NH-SO2-R`` branch is the method (1) '{R}sulfonamido' prefix, the Blue Book), as at the PIN
+    ``-NH-SO2-R`` branch is the method (1) '{R}sulfonamido' prefix (the Blue Book), as at the PIN
     tier ('[(1E)-2-phenylethene-1-sulfonamido]acetate', not '{[...sulfonyl]amino}'); a branch rooted at a hydrazine
     nitrogen is named as at the PIN tier (:func:`_hydrazine_root_prefix`); any other branch is named by
     ``substituent_naming._located_fg_hetero_root``."""
@@ -67,8 +67,8 @@ def hetero_root_prefix(mol: Any, sub_atoms: List[int], attach_idx: int, parent_c
         sulfonamido = sulfonamido_prefix(mol, attach_idx, sub_atoms, parent)
         if sulfonamido:
             return sulfonamido
-        # an -NH-CO-X-R branch (a carbamate ester: Boc, Cbz, alkoxycarbonyl) is '(tert-butoxycarbonyl)amino',
-        #:31698; 'N2-(tert-butoxycarbonyl)-L-lysine',:54417), from the enumerator's chalcogen-rooted core
+        # an -NH-CO-X-R branch (a carbamate ester: Boc, Cbz, alkoxycarbonyl) is '(tert-butoxycarbonyl)amino' (
+        #; 'N2-(tert-butoxycarbonyl)-L-lysine'), from the enumerator's chalcogen-rooted core
         from .substituent_enumerator import ACYL_CHALCOGEN_UNNAMEABLE, chalcogen_rooted_acyl_amino_core
         for nb in atom.GetNeighbors():
             if nb.GetIdx() in sub_atoms and nb.GetSymbol() == 'C':

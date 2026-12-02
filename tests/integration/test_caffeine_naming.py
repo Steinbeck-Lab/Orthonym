@@ -68,7 +68,7 @@ class TestTheophyllineNaming:
         # Same family form as caffeine/theobromine: the 2,6-dione needs the hydro prefixes
         # plus indicated hydrogen ('7H-purine-2,6-dione' under-counts hydrogen and is not
         # the PIN). Commit 921908d55 (purine-2,6-dione class: "theophylline emitted the
-        # non-preferred 7H- form (PIN is 3,7-dihydro-1H-)");: 'added indicated
+        # non-preferred 7H- form (PIN is 3,7-dihydro-1H-)"); 'added indicated
         # hydrogen' atoms are not cited when a pair of principal characteristic groups
         # simply removes a double bond.
         expected = '1,3-dimethyl-3,7-dihydro-1H-purine-2,6-dione'

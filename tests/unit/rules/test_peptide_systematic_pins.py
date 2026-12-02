@@ -1,9 +1,9 @@
 """Peptides with acidic side chains at the PIN tier: the systematic substitutive name.
 
- (the Blue Book) gives the peptide names ('aspartylglycylglycine') no PIN, so the PIN is the substitutive
-name: the chain with the most carboxylic acid groups, then the longest, is the parent,; an amide on
-a terminal chain atom is 'amino' + 'oxo',:32920); an N-acyl amino group is an acylamino prefix
-. A hydroxamic acid is an N-hydroxy amide,:30144) and counts with the amides."""
+(the Blue Book) gives the peptide names ('aspartylglycylglycine') no PIN, so the PIN is the substitutive
+name: the chain with the most carboxylic acid groups, then the longest, is the parent; an amide on
+a terminal chain atom is 'amino' + 'oxo'; an N-acyl amino group is an acylamino prefix
+. A hydroxamic acid is an N-hydroxy amide and counts with the amides."""
 import pytest
 
 from orthonym.cli import _tiered_namer
@@ -47,18 +47,18 @@ def test_a_stereo_diamide_keeps_its_pin():
      "carbamate"),
 ])
 def test_a_hydroxamic_acid_behind_an_amide_nitrogen_stays_in_its_prefix(smiles, name):
-    """ (the Blue Book): a hydroxamic acid that shares no carbon parent with the amide stands in the
-    amide's N-substituent, and that prefix names it; the amide keeps its suffix,:32920) where no group of a
-    senior class is present, and with a carbamate ester the ester is the parent,:18182 and:18184).
+    """(the Blue Book): a hydroxamic acid that shares no carbon parent with the amide stands in the
+    amide's N-substituent, and that prefix names it; the amide keeps its suffix where no group of a
+    senior class is present, and with a carbamate ester the ester is the parent (and).
 
     change-asserted-value (lane/l17 fix a performance pass), second row: '(2S)-2-{[(benzyloxy)carbonyl]amino}-N-[(2S)-1-(hydroxyamino)-4-methyl-
     1-oxopentan-2-yl]-3-(4-hydroxyphenyl)propanamide' -> 'benzyl [(2S)-1-{[(2S)-1-(hydroxyamino)-4-methyl-1-oxopentan-2-yl]amino}-3-
-    (4-hydroxyphenyl)-1-oxopropan-2-yl]carbamate'. Quote: SENIORITY ORDER FOR CLASSES, Table 4.1 (:18158): "9 Esters
-    (functional class names are given to noncyclic esters;...)" ranks above "11 Amides" (:18184), and the carbamate is an ester
-    of carbamic acid,:30766: '2-hydroxypropyl (2-aminoethyl)carbamate (PIN)', the ester named by its organyl group
-    with the junior amine in a prefix); (:31698): an ester group is cited by a prefix only "when... another group
+    (4-hydroxyphenyl)-1-oxopropan-2-yl]carbamate'. Quote: SENIORITY ORDER FOR CLASSES, Table 4.1: "9 Esters
+    (functional class names are given to noncyclic esters; ...)" ranks above "11 Amides", and the carbamate is an ester
+    of carbamic acid (: '2-hydroxypropyl (2-aminoethyl)carbamate (PIN)', the ester named by its organyl group
+    with the junior amine in a prefix);: an ester group is cited by a prefix only "when ... another group
     is present that has priority for citation as the principal group", which an amide has not. The hydroxamic acid stays in
-    its prefix, as '(hydroxyamino)...oxo' of the organyl group,:32920). Independent check: a fresh OPSIN call
+    its prefix, as '(hydroxyamino)...oxo' of the organyl group. Independent check: a fresh OPSIN call
     reads the new name to the input's full InChIKey (``test_the_carbamate_ester_name_of_a_z_dipeptide_hydroxamate``). Mutation:
     with the carbamate ester not ranked above the amides (``seniority.ESTER_ACID_ORDER`` without 7b) the amide parent is named
     and this row fails."""

@@ -1,8 +1,8 @@
 """A nitric ester group on a chain substituent is the prefix '(nitrooxy)' at the PIN tier.
 
- (the Blue Book): "-O-NO2 nitrooxy (preselected prefix)"; (:25963):
+(the Blue Book): "-O-NO2 nitrooxy (preselected prefix)";:
 '2-(tert-butylimino)-3-methyl-3-(nitrooxy)butanoic acid (PIN)'. A carbamate is an ester of carbamic acid, a carbon
-acid senior to nitric acid, Table 4.1), so the nitrate is the prefix.
+acid senior to nitric acid (Table 4.1), so the nitrate is the prefix.
 """
 import pytest
 
@@ -39,7 +39,7 @@ def test_a_polyol_with_two_different_anions_is_below_the_pin(smiles, name):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    # a urea is an amide class 11), junior to the ester of nitric or nitrous acid (class 9)
+    # a urea is an amide (class 11), junior to the ester of nitric or nitrous acid (class 9)
     ("NC(=O)NCCO[N+](=O)[O-]", "2-(carbamoylamino)ethyl nitrate"),
     ("CNC(=O)NCCO[N+](=O)[O-]", "2-[(methylcarbamoyl)amino]ethyl nitrate"),
     ("NC(=O)NCCON=O", "2-(carbamoylamino)ethyl nitrite"),

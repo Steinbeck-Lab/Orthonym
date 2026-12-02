@@ -1,9 +1,9 @@
 """Isotope locants on the nitrogens of a hydrazide or a hydrazine parent (2026-11-09, found in the hydrazine review).
 
-A hydrazide cites its nitrogens N and N', 'N'-methylacetohydrazide'), not the numbered N1, N2 of the di- and
-polyamides, the Blue Book); OPSIN reads both, so the read-back could not choose and '(N1-2H)acetohydrazide'
-shipped as a PIN. The parent hydride hydrazine "is numbered by numerical locants, 1 and 2, not N and N'",
-:38507). The isotopic descriptor sits before the name with its locant,:43824, '(N-2H1)acetamide (PIN)').
+A hydrazide cites its nitrogens N and N' ('N'-methylacetohydrazide'), not the numbered N1, N2 of the di- and
+polyamides (the Blue Book); OPSIN reads both, so the read-back could not choose and '(N1-2H)acetohydrazide'
+shipped as a PIN. The parent hydride hydrazine "is numbered by numerical locants, 1 and 2, not N and N'" (
+). The isotopic descriptor sits before the name with its locant ('(N-2H1)acetamide (PIN)').
 """
 import pytest
 

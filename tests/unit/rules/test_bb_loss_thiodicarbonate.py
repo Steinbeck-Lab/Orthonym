@@ -16,11 +16,11 @@ Blue Book: (the Blue Book, "Anions derived from acids"):
 chalcogen atom (O, S, Se, and Te) of an acid or peroxyacid characteristic group
 or functional parent compound is formed by replacing the 'ic acid' or 'ous
 acid' ending of the acid name by 'ate' or 'ite', respectively."
- (:32025, "Esters of carbonic acid, cyanic acid, and
+("Esters of carbonic acid, cyanic acid, and
 polycarbonic acids modified by functional replacement"): "3-ethyl 1-S-methyl
-1-thiodicarbonate (PIN)" (:32029), the ester of the dianion
-'1-thiodicarbonate'. The acid PINs are (:31021-31023 'dicarbonic
-acid (PIN)', 'tricarbonic acid (PIN)') and (:31047-31053
+1-thiodicarbonate (PIN)", the ester of the dianion
+'1-thiodicarbonate'. The acid PINs are ('dicarbonic
+acid (PIN)', 'tricarbonic acid (PIN)') and (
 '2-thiodicarbonic acid (PIN)', '2-imidodicarbonic acid (PIN)',
 '2-peroxydicarbonic acid (PIN)', '1-imidodicarbonic acid (PIN)').
 
@@ -37,7 +37,7 @@ from tests.support.rt_assert import name_is_rt_exact
 
 
 CARBONIC_DIANIONS = [
-    ("O=C([O-])OC([O-])=S", "1-thiodicarbonate"),     # the BB row,
+    ("O=C([O-])OC([O-])=S", "1-thiodicarbonate"),     # the BB row
     ("O=C([O-])OC([O-])=O", "dicarbonate"),
     ("O=C([O-])SC([O-])=O", "2-thiodicarbonate"),
     ("O=C([O-])NC([O-])=O", "2-imidodicarbonate"),
@@ -72,7 +72,7 @@ def test_carbonic_parent_holds_both_sites(smiles, name):
 
 def test_site_left_after_the_carbonic_claim_is_junior():
     """Every carboxylate site the '-carbonate' parent did not claim is junior
-     'carboxylato'), not discounted by the '-oate' multiplicity: the
+    ('carboxylato'), not discounted by the '-oate' multiplicity: the
     unconverted 'carboxymethyl' name denotes the dianion (OPSIN key differs)."""
     smi = "O=C([O-])N(CC(=O)[O-])C([O-])=O"
     mol = Chem.MolFromSmiles(smi)

@@ -1,7 +1,7 @@
 """The general engine's fused parent cites a simple suffix group (``assembly.fused_ring_suffix``).
 
- (the Blue Book): fusion names for systems of two or more rings of five or more members; the suffix locants
-come first after indicated hydrogen (c)). These best-effort names were von Baeyer polyenes
+(the Blue Book): fusion names for systems of two or more rings of five or more members; the suffix locants
+come first after indicated hydrogen. These best-effort names were von Baeyer polyenes
 ('bicyclo[4.4.0]deca-1(10),2,4,6,8-pentaene-3-carboxylic acid').
 """
 import pytest
@@ -30,7 +30,7 @@ def test_a_branch_with_more_acid_groups_than_the_ring_stays_the_parent():
 @pytest.mark.parametrize("smiles,expected", [
     # the parent resolver reads linear 5-5-5 as a bicyclic annulene (an inner bond lost): the von Baeyer name stays
     ("SC1CC2CC3CCCC3C2C1", "tricyclo[6.3.0.0^2,6]undecane-4-thiol"),
-    # a hyphen before an italic prefix: (d) (the Blue Book), '*as*-indacene' (:6966)
+    # a hyphen before an italic prefix: (the Blue Book), '*as*-indacene'
     ("SC1CC2CCC3CCCC3C2C1", "dodecahydro-as-indacene-2-thiol"),
 ])
 def test_review_rows(smiles, expected):

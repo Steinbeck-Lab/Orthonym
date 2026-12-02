@@ -1,19 +1,19 @@
 """The last false PINs of lane/l17: polyesters of ring acids, and the choice of the ester the name is built on.
 
- "When anions are identical functional class multiplicative nomenclature is used" (the Blue Book):
+"When anions are identical functional class multiplicative nomenclature is used" (the Blue Book):
 a diester of one diol and two identical acids is 'ethane-1,2-diyl di(oxolane-2-carboxylate)', not the lateral name
 '2-[(oxolane-2-carbonyl)oxy]ethyl oxolane-2-carboxylate'. A ring parent has no principal chain, so the route of the
 polyfunctional namer that offers the multiplicative name was never reached for an acid with a ring that is no mancude
 carbocycle (a ring ether, a saturated ring with a hydroxy group).
 
- "All preferred IUPAC names for esters are named by functional class nomenclature" (:31663): a name that
+"All preferred IUPAC names for esters are named by functional class nomenclature": a name that
 cites the molecule's principal ester as a prefix on a polycyclic parent
 ('2-{[4-(methoxycarbonyl)phenoxy]carbonyl}naphthalene') is no PIN.
 
- "Polyester names formed by using substitutive nomenclature, and/or multiplicative nomenclature, and functional
-class nomenclature" (:31856): the functional class name is built on the senior ester, and the senior parent hydride
-comes before the number of substituents INTRODUCTION,:21551; "The senior ring or ring system has the
-greater number of rings",:19461), so a naphthalenecarboxylic acid is senior to a benzoic acid with more substituents.
+"Polyester names formed by using substitutive nomenclature, and/or multiplicative nomenclature, and functional
+class nomenclature": the functional class name is built on the senior ester, and the senior parent hydride
+comes before the number of substituents (INTRODUCTION; "The senior ring or ring system has the
+greater number of rings"), so a naphthalenecarboxylic acid is senior to a benzoic acid with more substituents.
 """
 import pytest
 from rdkit import Chem
@@ -64,8 +64,8 @@ def test_the_benzodioxole_diester_is_named_by_the_class_name_and_is_no_pin_by_th
 def test_an_ester_cited_as_a_prefix_on_a_polycyclic_parent_is_not_the_name(smiles, name, tier):
     """The ring cascade named these '2-{[4-(methoxycarbonyl)phenoxy]carbonyl}naphthalene' with the PIN label. The probe of
     the decomposition engine now reads that name as no name at the PIN tier too, and the split names the ester by
-    functional class: the senior ester is the naphthalenecarboxylic acid, two rings before one,
-    , a name OPSIN reads back."""
+    functional class (the senior ester is the naphthalenecarboxylic acid, two rings before one,
+    ), a name OPSIN reads back."""
     row = tier_row(smiles, tier)
     assert row["name"] == name, row
     assert row["tier"] == "pin_verified" and row["is_pin"], row

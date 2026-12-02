@@ -1,7 +1,7 @@
 """A nuclide of a carboxamide group goes before the 'carboxamide' suffix, as for the other 'carbo' suffixes.
 
- (heading 'NAMES', the Blue Book): the nuclide symbol goes "before the part of the compound
-that is isotopically substituted"; (:44256): 'benzene(13C)carbonitrile (PIN)', 'benzene(13C)carboxylic
+(heading 'NAMES', the Blue Book): the nuclide symbol goes "before the part of the compound
+that is isotopically substituted";: 'benzene(13C)carbonitrile (PIN)', 'benzene(13C)carboxylic
 acid (PIN)'. The carbocyclic path used to put the descriptor in front of the whole name
 ('(15N)naphthalene-2-carboxamide', pin_verified) while the heterocyclic one wrote 'quinoline-6-(15N)carboxamide'.
 """

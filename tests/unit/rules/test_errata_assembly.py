@@ -14,7 +14,7 @@ from orthonym.rules.phosphorus import _build_substituent_string
 # ===========================================================================
 
 class TestComputeNestingDepth:
-    """Test the new compute_nesting_depth function per subsections."""
+    """Test the new compute_nesting_depth() function per subsections."""
 
     def test_plain_name_depth_zero(self):
         """A plain name without any brackets has depth 0."""
@@ -26,43 +26,43 @@ class TestComputeNestingDepth:
         assert compute_nesting_depth("(2-methylpropyl)") >= 1
 
     def test_indicated_hydrogen_ignored(self):
-        """: Indicated hydrogen parentheses like (1H) do NOT count."""
+        """Indicated hydrogen parentheses like (1H) do NOT count."""
         # A name containing (1H) should have depth 0 from (1H) alone
         assert compute_nesting_depth("(1H)-indol-3-yl") == 0
 
     def test_indicated_hydrogen_with_locant_ignored(self):
-        """: Indicated hydrogen (3H) or (9aH) also ignored."""
+        """Indicated hydrogen (3H) or (9aH) also ignored."""
         assert compute_nesting_depth("(3H)-furan-2-yl") == 0
         assert compute_nesting_depth("(9aH)-carbazol-3-yl") == 0
 
     def test_fusion_brackets_ignored(self):
-        """: Fusion brackets like [2,3-b] do NOT count."""
+        """Fusion brackets like [2,3-b] do NOT count."""
         assert compute_nesting_depth("thieno[2,3-b]furan") == 0
 
     def test_spiro_brackets_ignored(self):
-        """: Spiro brackets like [4.3.0] do NOT count."""
+        """Spiro brackets like [4.3.0] do NOT count."""
         assert compute_nesting_depth("spiro[4.5]decane") == 0
 
     def test_von_baeyer_brackets_ignored(self):
-        """: Von Baeyer brackets like [2.2.1] do NOT count."""
+        """Von Baeyer brackets like [2.2.1] do NOT count."""
         assert compute_nesting_depth("bicyclo[2.2.1]heptane") == 0
 
     def test_stereo_descriptors_counted(self):
-        """: Stereo descriptors (R), (S), (E), (Z) DO count."""
+        """Stereo descriptors (R), (S), (E), (Z) DO count."""
         assert compute_nesting_depth("(R)-butan-2-yl") >= 1
         assert compute_nesting_depth("(S)-1-phenylethyl") >= 1
 
     def test_compound_stereo_descriptors_counted(self):
-        """: Compound stereo like (1R,2S) also counts."""
+        """Compound stereo like (1R,2S) also counts."""
         assert compute_nesting_depth("(1R,2S)-cyclohexyl") >= 1
 
     def test_ez_stereo_counted(self):
-        """: E/Z stereo descriptors count."""
+        """E/Z stereo descriptors count."""
         assert compute_nesting_depth("(E)-but-2-enyl") >= 1
         assert compute_nesting_depth("(Z)-but-2-enyl") >= 1
 
     def test_consecutive_same_level_escalation(self):
-        """: Consecutive same-level marks escalate.
+        """Consecutive same-level marks escalate.
 
         If a name starts with '(' and we'd add another '(', the effective
         depth should be >= 1 to escalate to '['.
@@ -135,9 +135,9 @@ class TestBuildSubstituentStringErrata10:
 
     def test_two_different_groups_ethyl_dimethyl(self):
         """ethyl first (no marks); the multiplicative prefix 'di' stays OUTSIDE
-        the parentheses -> 'ethyldi(methyl)', the Blue Book: multiplying
+        the parentheses -> 'ethyldi(methyl)' (the Blue Book: multiplying
         prefixes are not enclosed; verbatim PIN 'tert-butyldi(methyl)phosphane',
-        BB 16286). Source corrected in 47a8624a; this expectation was stale."""
+        the Blue Book). Source corrected in 47a8624a; this expectation was stale."""
         result = _build_substituent_string(["ethyl", "methyl", "methyl"])
         assert result == "ethyldi(methyl)"
 
@@ -155,7 +155,7 @@ class TestBuildSubstituentStringErrata10:
 
     def test_two_unique_substituents_diphenyl_methyl(self):
         """methyl first (no marks); 'di' stays OUTSIDE the parentheses ->
-        'methyldi(phenyl)', the Blue Book). Stale expectation from the
+        'methyldi(phenyl)' (the Blue Book). Stale expectation from the
         pre-errata assembler; source corrected in 47a8624a."""
         result = _build_substituent_string(["methyl", "phenyl", "phenyl"])
         assert result == "methyldi(phenyl)"

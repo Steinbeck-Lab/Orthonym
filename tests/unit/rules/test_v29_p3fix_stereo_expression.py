@@ -1,46 +1,46 @@
 """-FIX Item 1 — the widened organyl prefix must EXPRESS its stereo or REFUSE.
 
 The a phase organyl migration widened ``rules.substituent_purity.organyl_prefix_name``
-from a hydrocarbon-only walker to the shared 5-tier chokepoint. The retired walker
+from a hydrocarbon-only walker to the shared 5-tier chokepoint.  The retired walker
 refused every unsaturated fragment; the chokepoint names them -- but
 ``_add_substituent_stereo`` reads only **atom** ``_CIPCode``, never **bond**
 ``_CIPCode`` (its own sibling says so verbatim at
 ``substituent_naming.py:150-152``), so an E/Z double bond inside the fragment was
-silently dropped. Both geometric isomers of ``C/C=C/[AsH2]`` therefore emitted the
+silently dropped.  Both geometric isomers of ``C/C=C/[AsH2]`` therefore emitted the
 single name ``(prop-1-en-1-yl)arsane`` -- two distinct compounds, one name, and
 neither round-trips.
 
 This module pins BOTH halves of the repair:
 
-**(a) express what is derivable.** ``_name_unsaturated_chain`` already derives the
-substituent's own numbering (free valence lowest,, so it -- and only it
--- can locate the descriptor. The located form is the verbatim Blue Book PIN:
+**(a) express what is derivable.**  ``_name_unsaturated_chain`` already derives the
+substituent's own numbering (free valence lowest), so it -- and only it
+-- can locate the descriptor.  The located form is the verbatim Blue Book PIN:
 
-* ``## **** NAMING OF STEREOISOMERS`` (``the Blue Book``):
+* ``## NAMING OF STEREOISOMERS`` (the Blue Book):
   ``(5Z)-4-[(1E)-prop-1-en-1-yl]hepta-1,5-diene (PIN)`` -- the token
   ``(1E)-prop-1-en-1-yl`` verbatim.
-* ``### Example 2`` under ``## **** NAMING OF STEREOISOMERS``
-  (``the Blue Book``):
+* ``### Example 2`` under ``## NAMING OF STEREOISOMERS``
+  (the Blue Book):
   ``(2Z,5Z,7S,11Z)-5-[(2E)-but-2-en-1-yl]-9-[(2Z)-but-2-en-1-yl]trideca-2,5,8,11-tetraen-7-ol (PIN)``
   -- the token ``(2E)-but-2-en-1-yl`` verbatim.
-* ``## **** PRINCIPAL SUBSTITUENT CHAINS IN COMPOUNDS WITH STEREOGENIC CENTERS``
-  (``the Blue Book``): ``[(2Z,4R,5E)-4-methylhepta-2,5-dien-4-yl]siline (PIN)``
+* ``## PRINCIPAL SUBSTITUENT CHAINS IN COMPOUNDS WITH STEREOGENIC CENTERS``
+  (the Blue Book): ``[(2Z,4R,5E)-4-methylhepta-2,5-dien-4-yl]siline (PIN)``
   -- a MIXED R/S + E/Z located block on an alkenyl organyl prefix, cited on a
-  mononuclear Group-14 parent hydride: exactly the class this phase widened. It
+  mononuclear Group-14 parent hydride: exactly the class this phase widened.  It
   also fixes the citation ORDER question: descriptors run in LOCANT order (2,4,5),
   not R/S-before-E/Z.
 * ``### Stereodescriptors used in substitutive nomenclature``
-  (``the Blue Book``): "*In preferred IUPAC names, stereodescriptors,
+  (the Blue Book): "*In preferred IUPAC names, stereodescriptors,
   preceded by a locant, **must be** cited to specify each stereogenic unit*" --
   so the locant is REQUIRED, not optional.
-* ``## **** Stereogenic units`` (``the Blue Book``): "*In preferred
+* ``## Stereogenic units`` (the Blue Book): "*In preferred
   IUPAC names, all stereogenic units must be specified, unless an omission is
-  allowed according to.*" ``### **** Omission of
-  stereodescriptors`` (``the Blue Book``) licenses omission ONLY for 3-7
+  allowed according to.*" ``### Omission of
+  stereodescriptors`` (the Blue Book) licenses omission ONLY for 3-7
   membered unsaturated alicyclics, the 8-ring carve-out, von Baeyer, spiro, fused,
   cyclophane and ring assemblies -- an acyclic side chain is in none of them.
 
-**(b) prove the rest, and fail closed.** Everything the emitters cannot locate
+**(b) prove the rest, and fail closed.**  Everything the emitters cannot locate
 (multi-centre acyclic R/S, whose locants the rule forbids fabricating) must
 make ``organyl_prefix_name`` return None rather than ship a stereo-stripped name.
 The obligation is a COUNT identity, not a pattern: the name must express exactly as
@@ -87,10 +87,10 @@ def ungated_namer(monkeypatch):
 # --------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,expected", [
-    # BB 44686 verbatim token, both geometries.
+    # the Blue Book verbatim token, both geometries.
     ("C/C=C/[AsH2]",  "(1E)-prop-1-en-1-yl"),
     ("C/C=C\\[AsH2]", "(1Z)-prop-1-en-1-yl"),
-    # BB 45437 verbatim token, both geometries.
+    # the Blue Book verbatim token, both geometries.
     ("C/C=C/C[AsH2]",  "(2E)-but-2-en-1-yl"),
     ("C/C=C\\C[AsH2]", "(2Z)-but-2-en-1-yl"),
     # Internal attachment: the free valence still takes the lowest locant
@@ -115,7 +115,7 @@ def test_the_two_geometric_isomers_never_share_a_name():
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # BB 23014's shape: R/S and E/Z in ONE block, cited in LOCANT order.
+    # the Blue Book's shape: R/S and E/Z in ONE block, cited in LOCANT order.
     ("C/C=C/[C@@H](C)[AsH2]", "(2R,3E)-pent-3-en-2-yl"),
     ("C/C=C/[C@H](C)[AsH2]",  "(2S,3E)-pent-3-en-2-yl"),
 ])
@@ -130,16 +130,16 @@ def test_mixed_rs_and_ez_share_one_locant_ordered_block(smiles, expected):
 # UPDATED (a phase L3-2a): this pair was NOT a case of "cannot be
 # located" -- it was a case of nobody having wired the existing locator in.
 # `_add_substituent_stereo`'s multi-centre branch now calls
-# `_acyclic_alkyl_located_stereo_name` (the SAME /.12 chain-position
+# `_acyclic_alkyl_located_stereo_name` (the SAME chain-position
 # deriver the single-centre branch above already trusted, since it ships
 # `pin_form` in place of the caller's `name`) whenever the fragment is a
 # plain/decorated acyclic alkyl chain. For THIS shape the numbering threads
 # cleanly, so both diastereomers now get distinct, located descriptors
 # instead of an identical stereo-free name -- which is what
-# (the Blue Book, "stereodescriptors... must be cited") and
-# (:44718, "all stereogenic units must be specified, unless an omission is
+# (the Blue Book, "stereodescriptors ... must be cited") and
+# ("all stereogenic units must be specified, unless an omission is
 # allowed according to ") require once the locant is determinable;
-# (:44635) licenses omission only for specific ring classes, never
+# licenses omission only for specific ring classes, never
 # for an acyclic side chain. Verified independently of this codebase: OPSIN
 # parses BOTH `[(2R,3R)-3-methylpentan-2-yl]dimethylarsane` and
 # `[(2S,3R)-3-methylpentan-2-yl]dimethylarsane` back to the exact InChIKey of
@@ -240,7 +240,7 @@ def test_branched_alkenyl_geometric_isomers_never_share_a_name():
     ("N[C@@H](C/C=C\\Cl)C(=O)O", 2, 1, "3-chloropropyl"),
     # -CH=CH-Cl is ethenyl, NOT ethyl.
     ("N[C@@H](C/C=C\\Cl)C(=O)O", 3, 2, "2-chloroethyl"),
-    #...and with the geometry UNDEFINED, where no stereo check can help.
+    # ...and with the geometry UNDEFINED, where no stereo check can help.
     ("NC(CC=CCl)C(=O)O", 2, 1, "3-chloropropyl"),
     ("NC(CC=CCl)C(=O)O", 3, 2, "2-chloroethyl"),
 ])
@@ -293,17 +293,17 @@ def test_a_double_bond_that_leaves_the_fragment_is_not_the_guard_s_business(smil
 def test_removing_the_saturation_guard_really_does_delete_the_double_bond():
     """MUTATION PROOF of the guard above — the reproduction nobody had done.
 
-    The two tests above assert only that the guarded function DECLINES. That is
+    The two tests above assert only that the guarded function DECLINES.  That is
     not evidence the guard is load-bearing: a function that declined for some
-    other reason would pass them identically. This test removes the saturation
+    other reason would pass them identically.  This test removes the saturation
     decline from the live source and shows the atom/bond loss appear.
 
     Measured here:
 
-        fragment guarded (HEAD) guard removed
-        -CH2-CH=CH-Cl None '3-chloropropyl'
-        -CH=CH-Cl None '2-chloroethyl'
-        -CH2CH2CH2-Cl '3-chloropropyl' '3-chloropropyl' <- CONTROL
+        fragment          guarded (HEAD)   guard removed
+        -CH2-CH=CH-Cl     None             '3-chloropropyl'
+        -CH=CH-Cl         None             '2-chloroethyl'
+        -CH2CH2CH2-Cl     '3-chloropropyl' '3-chloropropyl'   <- CONTROL
 
     The control is what makes it a collision rather than merely a wrong name:
     `3-chloropropyl` is the CORRECT name of the saturated chain, so without the
@@ -394,7 +394,7 @@ def test_p91_2_2_small_ring_double_bond_is_not_a_demanded_descriptor():
     OMITTING its descriptor — it must not be counted as an obligation the prefix
     failed to meet.
 
-    `### **** Omission of stereodescriptors` (`the Blue Book`):
+    `### Omission of stereodescriptors` (`the Blue Book`):
     "*The omission of stereodescriptors specifying double bonds is recommended in
     the case of three- through seven-membered unsaturated alicyclic compounds where
     any double bond has a fixed configuration*".

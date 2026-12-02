@@ -1,15 +1,15 @@
-"""The retained alkoxide names, substituted: '4-chlorophenoxide', '2-chloroethoxide',.
+"""The retained alkoxide names, substituted: '4-chlorophenoxide', '2-chloroethoxide'.
 
 ``## SALTS OF HYDROXY COMPOUNDS, HYDROPEROXY COMPOUNDS AND THEIR CHALCOGEN ANALOGUES`` (the Blue Book),
- (:28180): "The traditional names methoxide, ethoxide, propoxide, butoxide, phenoxide, and aminoxide... are
+: "The traditional names methoxide, ethoxide, propoxide, butoxide, phenoxide, and aminoxide ... are
 retained as preferred IUPAC names and may be substituted in the same way as the corresponding alcohols. The
-traditional name tert-butoxide... is also retained as a preferred IUPAC name but cannot be substituted. The
-traditional name isopropoxide... is retained for general nomenclature but cannot be substituted." Examples: 'sodium
-propoxide (PIN) sodium propan-1-olate', 'lithium phenoxide (PIN) lithium phenolate' (:28186,:28190);
-"Anions derived from hydroxy compounds" says the same (:41017).
+traditional name tert-butoxide ... is also retained as a preferred IUPAC name but cannot be substituted. The
+traditional name isopropoxide ... is retained for general nomenclature but cannot be substituted." Examples: 'sodium
+propoxide (PIN) sodium propan-1-olate', 'lithium phenoxide (PIN) lithium phenolate'
+"Anions derived from hydroxy compounds" says the same.
 
- (:28204): "Partial salts of polyols and their chalcogen analogues are named substitutively on the basis of the
-corresponding anion": 'sodium 3-hydroxypropan-1-olate (PIN)' (:28208), so a molecule with another hydroxy-class
+: "Partial salts of polyols and their chalcogen analogues are named substitutively on the basis of the
+corresponding anion": 'sodium 3-hydroxypropan-1-olate (PIN)', so a molecule with another hydroxy-class
 group (O, S, Se, Te; an acid OH and an enol included) keeps the 'olate' name. A group senior to OH (an acid, an ester)
 makes another parent than the alcohol, so the senior-group route keeps 'olate' too.
 
@@ -26,7 +26,7 @@ from typing import Optional
 
 from rdkit import Chem
 
-#: the 'olate' word of the alcohol parent and the retained word that replaces it,:28180)
+#: the 'olate' word of the alcohol parent and the retained word that replaces it
 _CHAIN_WORDS = (("methanolate", "methoxide"), ("ethan-1-olate", "ethoxide"), ("propan-1-olate", "propoxide"),
                 ("butan-1-olate", "butoxide"))
 _HYDROXY_CLASS = Chem.MolFromSmarts("[$([O,S,Se,Te;X2;H1][#6]),$([O,S,Se,Te;X1;-1][#6])]")
@@ -34,7 +34,7 @@ _HYDROXY_CLASS = Chem.MolFromSmarts("[$([O,S,Se,Te;X2;H1][#6]),$([O,S,Se,Te;X1;-
 
 def _centre(mol: Chem.Mol) -> Optional[Chem.Atom]:
     """The carbon of the one O- of a mono-anion that holds no other hydroxy-class group, or None."""
-    # a nitro group's N+ and O- are no anionic centre of the compound: '2-nitrophenoxide')
+    # a nitro group's N+ and O- are no anionic centre of the compound ('2-nitrophenoxide')
     if Chem.GetFormalCharge(mol) != -1 or any(
             a.GetFormalCharge() > 0 and not (a.GetSymbol() == "N" and any(
                 n.GetSymbol() == "O" and n.GetFormalCharge() == -1 for n in a.GetNeighbors()))

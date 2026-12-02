@@ -6,14 +6,14 @@ pnictogen hydride (phosphane) is named on the parent hydride + the '-ium' suffix
 the cationic-centre locant, NOT the '-a'/'-onia'-replacement form and NOT the
 linearized ``name_quaternary_aminium`` spelling.
 
-Governing rule (VERIFIED, verbatim): ** "General rule for systematically
-naming cationic centers in parent hydrides"** (``the Blue Book``): "A cation
+Governing rule (VERIFIED, verbatim): "General rule for systematically
+naming cationic centers in parent hydrides"** (the Blue Book): "A cation
 derived formally by adding one or more hydrons to any position of a neutral parent
-hydride... is named by replacing the final letter 'e' of the parent hydride name,
-if any, by the suffix 'ium'... These names for mononuclear cations derived from the
+hydride ... is named by replacing the final letter 'e' of the parent hydride name,
+if any, by the suffix 'ium' ... These names for mononuclear cations derived from the
 mononuclear parent hydrides of the Group 15, 16, and 17 elements are the preferred
 IUPAC names and not those given in Table 7.3." All five expected names appear
-verbatim as ``(PIN)`` at ``the Blue Book-41390`` (and the dioxidane family at
+verbatim as ``(PIN)`` at the Blue Book (and the dioxidane family at
 ``:41429/:41474``); every ``expected`` string round-trips through OPSIN 2.9.0 to the
 input InChIKey (the 0-wrong RT gate the router applies before shipping).
 
@@ -61,7 +61,7 @@ def test_catenated_cation_direct(smiles, expected, bb):
 
 @pytest.mark.parametrize("smiles,expected,bb", CATENATED_CATIONS)
 def test_catenated_cation_end_to_end(namer, smiles, expected, bb):
-    """The router, RT-gated) ships the PIN via name_tiered."""
+    """The router (RT-gated) ships the PIN via name_tiered."""
     assert namer.name_tiered(smiles)["name"] == expected
 
 
@@ -94,7 +94,7 @@ TIE_BREAK_PAIRS = [
 
 @pytest.mark.parametrize("smi_a,smi_b,expected", TIE_BREAK_PAIRS)
 def test_catenated_cation_orientation_tiebreak_p1452(smi_a, smi_b, expected):
-    """: atom-order-reversed SMILES of one molecule -> one PIN."""
+    """atom-order-reversed SMILES of one molecule -> one PIN."""
     def nm(s):
         mol = Chem.MolFromSmiles(s)
         return ions.emit_catenated_hydride_cation(
@@ -134,7 +134,7 @@ def test_catenated_cation_declines_out_of_scope(smiles):
 # and len(locs_sorted) > 1``); a count-1 complex prefix fell to the ``else`` and lost
 # its marks, shipping ``…-1-propan-2-yldisulfan-1-ium``. A detachable ``propan-2-yl``
 # prefix is ALWAYS parenthesized — BB ``2-methyl-5-(propan-2-yl)phenol`` (PIN,
-# the Blue Book), ``1,4-di(propan-2-yl)cyclohexane`` (PIN,:25719). RT is blind
+# the Blue Book)``1,4-di(propan-2-yl)cyclohexane`` (PIN). RT is blind
 # to this (all forms round-trip), so it is asserted as a string PIN AND an RT pass.
 COMPLEX_SUB_CATIONS = [
     ("CC(C)[SH+]SC", "2-methyl-1-(propan-2-yl)disulfan-1-ium"),
@@ -159,7 +159,7 @@ def test_count1_complex_substituent_roundtrips(smiles, expected):
 
 def test_multiplied_complex_substituent_still_di_and_enclosed():
     """Non-regression: a MULTIPLIED complex substituent keeps ``di(propan-2-yl)``
-     — a bare-locant simple-prefix parent multiplier, NOT ``bis``, NOT the
+    (— a bare-locant simple-prefix parent multiplier, NOT ``bis``, NOT the
     bare ``dipropan-2-yl``). The fix must not disturb the already-correct case."""
     smi = "CC(C)[SH+]SC(C)C"
     mol = Chem.MolFromSmiles(smi)

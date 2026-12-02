@@ -1,12 +1,12 @@
-""" *O*-Glycosyl compounds: the glycosidic oxygen is expressed ONCE.
+"""*O*-Glycosyl compounds: the glycosidic oxygen is expressed ONCE.
 
-Blue Book ** "*O*-Glycosyl compounds"** (``the Blue Book Blue Book``):
+Blue Book "*O*-Glycosyl compounds"** (the Blue Book):
 
     "The substituent group formed by removal of a hydrogen atom from the anomeric
     -OH group is considered as a compound substituent group formed by the
     'glycosyl' group and an 'oxy' group."
 
-and its worked example (``:53927``)::
+and its worked example::
 
     1-[4-(β-D-glucopyranosyloxy)phenyl]ethan-1-one
       (not 4-acetylphenyl β-D-glucopyranoside;
@@ -50,10 +50,10 @@ class TestGlycosidicOxygenCountedOnce:
         the sugar back to the parent is the 7-O, it is the group's free valence ('-7-yl'), and
         the 3- and 5-hydroxy groups stay 'hydroxy' prefixes; the name is shipped only after it
         round-trips to the parent. "Names" (the Blue Book): "Glycosides are
-        named by using functional class nomenclature.... The class name is preceded, as a
+        named by using functional class nomenclature. ... The class name is preceded, as a
         separate word, by the name of the substituent group that is part of the acetal or
         ketal function." A second hydroxy group is not senior to the glycosidic one (only a
-        senior group turns a glycoside substitutive,,:53915), so the functional
+        senior group turns a glycoside substitutive), so the functional
         class form stands. The oxygen is counted once and the locant 7 is cited, as the test
         always required; the old text asserted '7-(glycosyloxy)-3,5-dihydroxy-...-benzopyran',
         a name with hydroxy groups cited as prefixes and no suffix. OPSIN 2.9.0 full-InChIKey
@@ -86,7 +86,7 @@ class TestGlycosidicOxygenCountedOnce:
         assert "oxolan-2-yl" not in name
 
     def test_bluebook_worked_example(self):
-        """BB:53927 verbatim. CHARACTERIZATION, not a regression guard for this
+        """the Blue Book verbatim. CHARACTERIZATION, not a regression guard for this
         change: measured to already hold before it (HEAD 62c77fa0)."""
         name = _name("CC(=O)c1ccc(O[C@@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)cc1")
         assert name == "1-[4-(β-D-glucopyranosyloxy)phenyl]ethan-1-one"
@@ -169,7 +169,7 @@ class TestGlycosylSubstituentPrefix:
             "α-L-rhamnopyranosyloxy"
 
     def test_refuses_a_uronic_glycosyl(self):
-        """BB:53929 cites a uronic glycosyl as 'β-D-glucopyranosyluronic
+        """the Blue Book cites a uronic glycosyl as 'β-D-glucopyranosyluronic
         acid', not as a '...osyloxy' token; the naive contraction
         'glucuronopyranosyloxy' is a fabricated morpheme OPSIN cannot parse."""
         mol, frag, o = _glyco_fragment(
@@ -225,7 +225,7 @@ class TestGlycosylSubstituentPrefix:
         ``('β', 'D', '2-acetamido-2-deoxy-glucopyranose')`` -- non-uronic, with
         both descriptors -- so only the decorated-base guard can refuse it.
         Concatenating would give 'β--acetamido-2-deoxy-glucopyranosyloxy',
-        whereas (:53935) requires the decorated glycosyl inside its
+        whereas requires the decorated glycosyl inside its
         own enclosing marks before 'oxy'.
         """
         mol, frag, o = _glyco_fragment(
@@ -295,7 +295,7 @@ class TestGlycosylSubstituentPrefix:
 
 
 # --------------------------------------------------------------------------
-# Negatives: the sugar->sugar (oligosaccharide, path is untouched
+# Negatives: the sugar->sugar (oligosaccharide) path is untouched
 # --------------------------------------------------------------------------
 
 @pytest.mark.unit

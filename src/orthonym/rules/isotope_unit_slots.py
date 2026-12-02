@@ -7,8 +7,8 @@ can open a multiplied substituent, and the generator of the slots of a skeleton 
 import re
 
 #: The multiplying prefixes that can open a multiplied substituent and the number
-#: of copies each states /: 'di', 'tri',... for a simple
-#: substituent, 'bis', 'tris',... for a compound one). Longest first, so 'tetrakis'
+#: of copies each states (/ 'di', 'tri', ... for a simple
+#: substituent, 'bis', 'tris', ... for a compound one). Longest first, so 'tetrakis'
 #: is not read as 'tetra'.
 UNIT_MULTIPLIER_COUNT = {
     "tetrakis": 4, "tris": 3, "bis": 2, "hepta": 7, "octa": 8, "nona": 9,
@@ -23,10 +23,10 @@ def multiplied_unit_slots(skeleton: str):
     substituent, as ``(copies, head, base, tail, enclosed)``: the name up to and
     including the multiplier, the substituent word, and what follows it.
 
-     (the Blue Book): the descriptor is inserted "before the part of the
+    (the Blue Book): the descriptor is inserted "before the part of the
     compound that is isotopically substituted"; for a multiplied substituent that is
-    the substituent word, inside the multiplier's marks:43770; the verbatim
-    '1,2-di[(13C)methyl]benzene (PIN)',:43734). The multiplier may lead the name
+    the substituent word, inside the multiplier's marks (the verbatim
+    '1,2-di[(13C)methyl]benzene (PIN)'). The multiplier may lead the name
     ('tetramethylsilane', 'dimethyl sulfate'), follow locants ('1,2-diethylbenzene',
     'N,N,N-trimethyl...') or sit inside the marks of an outer group ('...-2,3-bis(
     hexadecanoyloxy)propoxy...'). A multiplied word is enclosed ('bis(hexadecanoyloxy)')

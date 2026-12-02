@@ -2,11 +2,11 @@
 ('(methylamino)', '(hexyloxy)', '[(...)sulfamoyl]') count as covered, and three readings no check decides abstain
 so that such a re-run name stays uncertified (``validation.spelling.checks_certificate_reach``).
 
- "Nondetachable hydro prefixes vs. indicated hydrogen" (the Blue Book): "Names formed by the 'added
-indicated hydrogen' method are preferred to names using 'hydro' prefixes". (:18875): "The senior parent
+"Nondetachable hydro prefixes vs. indicated hydrogen" (the Blue Book): "Names formed by the 'added
+indicated hydrogen' method are preferred to names using 'hydro' prefixes".: "The senior parent
 structure has the maximum number of substituents corresponding to the principal characteristic group".
-"Preferred IUPAC multiplicative names" (:23178): "Multiplicative nomenclature is preferred to substitutive
-nomenclature... to express multiple occurrences of identical parent structures".
+"Preferred IUPAC multiplicative names": "Multiplicative nomenclature is preferred to substitutive
+nomenclature ... to express multiple occurrences of identical parent structures".
 """
 import pytest
 from rdkit import Chem

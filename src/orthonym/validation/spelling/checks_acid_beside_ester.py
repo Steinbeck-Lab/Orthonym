@@ -1,19 +1,19 @@
-"""Spelling check: a free acid group (carboxylic, sulfonic or sulfuric, phosphonic or phosphoric) cited as
-a prefix under a carboxylate ester name (registered with:func:`orthonym.validation.pin_spelling.register`).
+"""Spelling check a free acid group (carboxylic, sulfonic or sulfuric, phosphonic or phosphoric) cited as
+a prefix under a carboxylate ester name (registered with :func:`orthonym.validation.pin_spelling.register`).
 
- (the Blue Book) ranks acids (7) above esters (9). "Esters cited as prefixes" (:31696):
-"When... another group is present that has priority for citation as the principal group... an ester group is indicated
-by prefixes as 'acyloxy'" ('3-(benzoyloxy)propanoic acid (PIN)', '2-(acetyloxy)ethane-1-sulfonic acid (PIN)');
-"Partial esters of polybasic acids and their salts" (:31935) '2-chloro-6-(ethoxycarbonyl)benzoic acid (PIN)'. An ester
-of an inorganic acid that keeps an acid OH is named by the method of 'hydrogen salts',:40993; 'methyl
-dihydrogen phosphate (PIN)',:35940; 'methyl hydrogen sulfate (PIN)',:35968). So 'butyl 10-(sulfooxy)octadecanoate'
+(the Blue Book) ranks acids (7) above esters (9). "Esters cited as prefixes":
+"When ... another group is present that has priority for citation as the principal group ... an ester group is indicated
+by prefixes as 'acyloxy'" ('3-(benzoyloxy)propanoic acid (PIN)', '2-(acetyloxy)ethane-1-sulfonic acid (PIN)')
+"Partial esters of polybasic acids and their salts" '2-chloro-6-(ethoxycarbonyl)benzoic acid (PIN)'. An ester
+of an inorganic acid that keeps an acid OH is named by the method of 'hydrogen salts' ('methyl
+dihydrogen phosphate (PIN)'; 'methyl hydrogen sulfate (PIN)'). So 'butyl 10-(sulfooxy)octadecanoate'
 (PIN '1-butoxy-1-oxooctadecan-10-yl hydrogen sulfate') or '...{[(2-aminoethoxy)hydroxyphosphoryl]oxy}propane-1,2-diyl
-dihexadecanoate' (PIN '2-aminoethyl... hydrogen phosphate') is correct but no PIN.
+dihexadecanoate' (PIN '2-aminoethyl ... hydrogen phosphate') is correct but no PIN.
 
 Not this group: a name with the word 'acid' or 'hydrogen'; an acid OH on a ring P or S; an ion, a radical, a second
 fragment; the classes (nucleotides, sugars, amino acids and peptides: 'L-serine'); a carbonic half-ester (one group).
-A mixed anhydride beside the free acid is caught too, rightly: "an acid is preferred to an anhydride",:36973;
-'(acetyloxy)phosphonic acid (PIN)',:36999). Reads the structure and the name.
+A mixed anhydride beside the free acid is caught too, rightly: "an acid is preferred to an anhydride" (
+'(acetyloxy)phosphonic acid (PIN)'). Reads the structure and the name.
 """
 from __future__ import annotations
 

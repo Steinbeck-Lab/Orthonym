@@ -22,12 +22,12 @@ from typing import Dict, Optional
 # Keys MUST be in RDKit canonical SMILES format
 BICYCLO_RETAINED_NAMES: Dict[str, str] = {
     # NO norbornane / norbornene rows. "RETAINED NAMES FOR VON BAEYER
-    # PARENT HYDRIDES" (the Blue Book; sentence:9881): "The retained names
+    # PARENT HYDRIDES" (the Blue Book; sentence): "The retained names
     # adamantane and cubane are used in general nomenclature and as preferred
     # IUPAC names." No other von Baeyer hydride keeps a retained PIN. The Blue
     # Book's only 'norbornane' is the subtractive '10-norbornane' of bornane in
-    # Table 1.2, next to 'bicyclo[2.2.1]heptane (PIN)' (:2037-2038). The rows
-    # "C1CC2CCC1C2": "norbornane", "C1=CC2CCC1C2": "norbornene"
+    # Table 1.2, next to 'bicyclo[2.2.1]heptane (PIN)'. The rows
+    #   "C1CC2CCC1C2": "norbornane", "C1=CC2CCC1C2": "norbornene"
     # made the PIN tier emit the non-PIN trivial name (gold row
     # DD7-bridged-protect-norbornane). With them gone the von Baeyer namer
     # emits 'bicyclo[2.2.1]heptane' / 'bicyclo[2.2.1]hept-2-ene'.
@@ -37,11 +37,11 @@ BICYCLO_RETAINED_NAMES: Dict[str, str] = {
     # Note: Strained system, used in drug design
     "C1C2CC12": "bicyclo[1.1.0]butane",
 
-    # === Bornane : 1,7,7-trimethylbicyclo[2.2.1]heptane ===
+    # === Bornane: 1,7,7-trimethylbicyclo[2.2.1]heptane ===
     # Terpene scaffold retained name per IUPAC
     "CC12CCC(CC1)C2(C)C": "bornane",
 
-    # === Pinane : 2,6,6-trimethylbicyclo[3.1.1]heptane ===
+    # === Pinane: 2,6,6-trimethylbicyclo[3.1.1]heptane ===
     # Monoterpene scaffold retained name per IUPAC
     "CC1CCC2CC1C2(C)C": "pinane",
 
@@ -50,27 +50,27 @@ BICYCLO_RETAINED_NAMES: Dict[str, str] = {
     # two independent reasons, either of which is sufficient.
     #
     # (1) WRONG STRUCTURE. That SMILES is not quinuclidine. Both strings are
-    # already RDKit-canonical, so this was not a harmless dead-key typo but a
-    # canonical key pointing at a different molecule:
-    # C1CC2CCC1CN2 InChIKey KPUSZZFAYGWAHZ 2-azabicyclo[2.2.2]octane
-    # (isoquinuclidine)
-    # C1CN2CCC1CC2 InChIKey SBYHFKPVCBCYGV quinuclidine (1-aza)
-    # Confirmed by building 2-azabicyclo[2.2.2]octane independently from
-    # `C1CC2CCC1NC2`, which reproduces KPUSZZFAYGWAHZ. Both are C7H13N
-    # isomers, which is why the error survived review. Contrary to the audit
-    # that found it, the key was NOT unreachable: `get_retained_bicyclo_name`
-    # is live via rules/bicyclo.py and rules/polycyclic.py, and
-    # `C1CC2CCC1CN2` emitted the wrong name "quinuclidine" until this
-    # deletion. Same bug class as the `cubane` note below.
+    #     already RDKit-canonical, so this was not a harmless dead-key typo but a
+    #     canonical key pointing at a different molecule:
+    #         C1CC2CCC1CN2  InChIKey KPUSZZFAYGWAHZ  2-azabicyclo[2.2.2]octane
+    #                                                (isoquinuclidine)
+    #         C1CN2CCC1CC2  InChIKey SBYHFKPVCBCYGV  quinuclidine (1-aza)
+    #     Confirmed by building 2-azabicyclo[2.2.2]octane independently from
+    #     `C1CC2CCC1NC2`, which reproduces KPUSZZFAYGWAHZ. Both are C7H13N
+    #     isomers, which is why the error survived review. Contrary to the audit
+    #     that found it, the key was NOT unreachable: `get_retained_bicyclo_name`
+    #     is live via rules/bicyclo.py and rules/polycyclic.py, and
+    #     `C1CC2CCC1CN2` emitted the wrong name "quinuclidine" until this
+    #     deletion. Same bug class as the `cubane` note below.
     #
     # (2) NON-PIN. Even re-keyed to the correct SMILES the row must not exist:
     # the Blue Book "The name quinuclidine is retained for general
     # nomenclature only"; the Blue Book "quinuclidine 1-azabicyclo[2.2.2]octane
-    # (PIN)". This table is NOT gated by the iupac_2013_pin_list.json deny
-    # set, so an entry here would bypass that governance and re-introduce the
-    # non-PIN headline the deny was added to stop. The von Baeyer namer
-    # already emits the PIN `1-azabicyclo[2.2.2]octane`, and the trivial name
-    # stays reachable under --trivial via GENERAL_RETAINED_NAMES.
+    #     (PIN)". This table is NOT gated by the iupac_2013_pin_list.json deny
+    #     set, so an entry here would bypass that governance and re-introduce the
+    #     non-PIN headline the deny was added to stop. The von Baeyer namer
+    #     already emits the PIN `1-azabicyclo[2.2.2]octane`, and the trivial name
+    #     stays reachable under --trivial via GENERAL_RETAINED_NAMES.
 
     # === Decalin (bicyclo[4.4.0]decane / decahydronaphthalene) ===
     # Retained name per IUPAC 2013
@@ -81,7 +81,7 @@ BICYCLO_RETAINED_NAMES: Dict[str, str] = {
     "C1C2CC3CC1CC(C2)C3": "adamantane",
 
     # === Cubane: pentacyclo[4.2.0.0(2,5).0(3,8).0(4,7)]octane; retained name AND PIN
-    # per IUPAC / Blue Book line 9881 ("adamantane and cubane... as
+    # per IUPAC / Blue Book line 9881 ("adamantane and cubane ... as
     # preferred IUPAC names"). a phase: rekeyed from the stale C12C3C4C1C1C3C2C41
     # (InChIKey BOLISNSTKUABPW -- a DIFFERENT (CH)8 cage isomer, NOT cubane) to the true
     # cubane canonical SMILES (InChIKey TXWRERCHRDBNLG, what OPSIN emits for both "cubane"
@@ -120,11 +120,11 @@ def get_retained_bicyclo_name(canonical_smiles: str) -> Optional[str]:
     Examples:
         >>> get_retained_bicyclo_name("C1C2CC3CC1CC(C2)C3")
         'adamantane'
-        >>> get_retained_bicyclo_name("C1CC2CCC1C2") # bicyclo[2.2.1]heptane,
+        >>> get_retained_bicyclo_name("C1CC2CCC1C2") # bicyclo[2.2.1]heptane
         None
-        >>> get_retained_bicyclo_name("C1CC2CCC1CN2") # isoquinuclidine, PA1 R6
+        >>> get_retained_bicyclo_name("C1CC2CCC1CN2")  # isoquinuclidine, PA1 R6
         None
-        >>> get_retained_bicyclo_name("C1CC2CCC1CC2") # bicyclo[2.2.2]octane
+        >>> get_retained_bicyclo_name("C1CC2CCC1CC2")  # bicyclo[2.2.2]octane
         None
     """
     return BICYCLO_RETAINED_NAMES.get(canonical_smiles)
@@ -141,11 +141,11 @@ def is_retained_bicyclo(canonical_smiles: str) -> bool:
         True if compound has a retained name
 
     Examples:
-        >>> is_retained_bicyclo("C1C2CC3CC1CC(C2)C3") # adamantane
+        >>> is_retained_bicyclo("C1C2CC3CC1CC(C2)C3")  # adamantane
         True
-        >>> is_retained_bicyclo("C1CC2CCC1C2") # bicyclo[2.2.1]heptane,
+        >>> is_retained_bicyclo("C1CC2CCC1C2") # bicyclo[2.2.1]heptane
         False
-        >>> is_retained_bicyclo("C1CC2CCC1CC2") # bicyclo[2.2.2]octane
+        >>> is_retained_bicyclo("C1CC2CCC1CC2")  # bicyclo[2.2.2]octane
         False
     """
     return canonical_smiles in BICYCLO_RETAINED_NAMES

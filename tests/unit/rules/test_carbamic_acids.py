@@ -1,11 +1,11 @@
-"""Tests for carbamic acid detection and naming (IUPAC.
+"""Tests for carbamic acid detection and naming (IUPAC).
 
 Carbamic acid (H2N-COOH) is a retained name for aminoformic acid.
 It should be detected as its own principal group, NOT as carboxylic acid.
 N-substituted forms produce names like methylcarbamic acid:
 (the Blue Book) cites them without the italic-N locant,
-'(CH3)2N-COOH dimethylcarbamic acid (PIN)' (:30762), 'phenylcarbamic acid (PIN)'
-(:6798), '2-hydroxypropyl (2-aminoethyl)carbamate (PIN)' (:30766).
+'(CH3)2N-COOH dimethylcarbamic acid (PIN)', 'phenylcarbamic acid (PIN)'
+, '2-hydroxypropyl (2-aminoethyl)carbamate (PIN)'.
 """
 
 import pytest

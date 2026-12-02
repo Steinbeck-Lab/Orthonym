@@ -1,11 +1,11 @@
 """Leads program L4, item 42: phosphoric-acid tri- and diesters rank with the esters.
 
- "SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1: "9 Esters (functional
+"SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1: "9 Esters (functional
 class names are given to noncyclic esters; lactones and other cyclic esters are named as
-heterocycles; see 16 below)" (:18182) ranks above "16 Ketones" (:18189), "17 Hydroxy
-compounds" (:18190) and "19 Amines" (:18192); "Esters of mononuclear noncarbon
-oxoacids" (:35916): 'trimethyl phosphate (PIN)' (:35936), 'methyl dihydrogen phosphate
-(PIN)' (:35940). ASSUMED (not stated): the acidic diester counts as class 9 rather than 7d;
+heterocycles; see 16 below)" ranks above "16 Ketones", "17 Hydroxy
+compounds" and "19 Amines"; "Esters of mononuclear noncarbon
+oxoacids": 'trimethyl phosphate (PIN)', 'methyl dihydrogen phosphate
+(PIN)'. ASSUMED (not stated): the acidic diester counts as class 9 rather than 7d;
 either reading puts it above the amines, hydroxy compounds, ketones, aldehydes and nitriles.
 
 The class is OFFERED, not returned: ``get_principal_group`` ranks the ester only when
@@ -105,9 +105,9 @@ def test_the_ring_system_owner_of_the_ester_is_named():
 
 def test_ester_above_amide_follow_up():
     """The follow-up of lane L4 (a strict xfail until lane/l17 item 12 built it): (the Blue Book) puts
-    esters (class 9) above amides (class 11,:18184), so the PIN is the ester '2-amino-2-oxoethyl dimethyl phosphate', the
-    amide its prefix '2-amino-2-oxoethyl',:32920, '5-(2-amino-2-oxoethyl)furan-2-carboxylic acid (PIN)',
-    :32940). change-asserted-value: the strict xfail and the head-order row ('primary_amide') move here; independent
+    esters (class 9) above amides (class 11), so the PIN is the ester '2-amino-2-oxoethyl dimethyl phosphate', the
+    amide its prefix '2-amino-2-oxoethyl' ('5-(2-amino-2-oxoethyl)furan-2-carboxylic acid (PIN)',
+    ). change-asserted-value: the strict xfail and the head-order row ('primary_amide') move here; independent
     check: ``name_is_rt_exact`` (a fresh OPSIN read to the input's full key). Mutation: with
     ``seniority._OXOACID_ESTERS_PROMOTED`` empty the head is the amide and this test fails."""
     smiles = "NC(=O)COP(=O)(OC)OC"

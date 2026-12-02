@@ -143,12 +143,12 @@ class TestCollectStereodescriptorsEZ:
         keeps its historical name; it no longer EXCLUDES the bond).
 
         This used to be excluded ("one atom not in mapping"); 49a0e838f dropped the
-        ring-only condition: (1)(a) "the double bond is considered as an
+        ring-only condition: (a) "the double bond is considered as an
         integral part of the parent structure; the stereodescriptor is placed at the
         front of the substitutive name, preceded by the locant indicating its point of
-        attachment to the parent structure" (the Blue Book;:48279 "Method (a)
+        attachment to the parent structure" (the Blue Book; "Method (a)
         generates preferred IUPAC names", '(2E)-1-chloro-2-ethylidene-2H-indene (PIN)'
-        :48283)."""
+        )."""
         mol = Chem.MolFromSmiles('C/C=C/C')
         rdCIPLabeler.AssignCIPLabels(mol)
 
@@ -160,10 +160,10 @@ class TestCollectStereodescriptorsEZ:
 
     def test_double_bond_to_a_ring_ylidene_atom_is_cited_by_the_chain(self):
         """A chain atom's double bond to the ring atom of a ring '-ylidene' group is cited by the chain
-        scope with the chain locant: (1) (the Blue Book), method (a), "the
+        scope with the chain locant: (the Blue Book), method (a), "the
         stereodescriptor is placed at the front of the substitutive name, preceded by the locant indicating
         its point of attachment to the parent structure"; "Method (a) generates preferred IUPAC names"
-        (:48279). The ring prefix leaves it out."""
+        . The ring prefix leaves it out."""
         mol = Chem.MolFromSmiles('C/C=C1\\CCCCC1C')
         rdCIPLabeler.AssignCIPLabels(mol)
 
@@ -469,10 +469,10 @@ def test_format_stereodescriptor_parametrized(descriptors, expected):
 # =============================================================================
 
 class TestAssignStereochemistryIdempotent:
-    """Tests for the marker-based idempotent guard in assign_stereochemistry."""
+    """Tests for the marker-based idempotent guard in assign_stereochemistry()."""
 
     def test_assign_stereochemistry_sets_marker(self):
-        """assign_stereochemistry sets the marker property after first call."""
+        """assign_stereochemistry() sets the marker property after first call."""
         from orthonym.perception.stereo import assign_stereochemistry, _CIP_ASSIGNED_PROP
 
         mol = Chem.MolFromSmiles('C[C@@H](O)CC')
@@ -490,11 +490,11 @@ class TestAssignStereochemistryIdempotent:
         assert mol.GetProp(_CIP_ASSIGNED_PROP) == '1'
 
     def test_assign_stereochemistry_idempotent_with_marker(self):
-        """assign_stereochemistry skips re-assignment when marker already set."""
+        """assign_stereochemistry() skips re-assignment when marker already set."""
         from orthonym.perception.stereo import assign_stereochemistry, _CIP_ASSIGNED_PROP
 
         mol = Chem.MolFromSmiles('C[C@@H](O)CC')
-        # Simulate the authoritative call in namer.py _perceive
+        # Simulate the authoritative call in namer.py _perceive()
         rdCIPLabeler.AssignCIPLabels(mol)
         mol.SetProp(_CIP_ASSIGNED_PROP, '1')
 
@@ -516,7 +516,7 @@ class TestAssignStereochemistryIdempotent:
             assert atom.GetProp('_CIPCode') == code
 
     def test_assign_stereochemistry_idempotent_bonds_with_marker(self):
-        """assign_stereochemistry preserves E/Z bond codes when marker set."""
+        """assign_stereochemistry() preserves E/Z bond codes when marker set."""
         from orthonym.perception.stereo import assign_stereochemistry, _CIP_ASSIGNED_PROP
 
         mol = Chem.MolFromSmiles('C/C=C/C')  # (E)-but-2-ene
@@ -541,7 +541,7 @@ class TestAssignStereochemistryIdempotent:
             assert bond.GetProp('_CIPCode') == code
 
     def test_assign_stereochemistry_assigns_if_no_marker(self):
-        """assign_stereochemistry assigns CIP labels when no marker is present."""
+        """assign_stereochemistry() assigns CIP labels when no marker is present."""
         from orthonym.perception.stereo import assign_stereochemistry, _CIP_ASSIGNED_PROP
 
         mol = Chem.MolFromSmiles('C[C@@H](O)CC')
@@ -675,7 +675,7 @@ class TestClusterBSpiroCipCeiling:
     """Wave-8 P6 Cluster B reproduce-first (D-B1, load-bearing): does the CIP
     engine (centres OR rdCIPLabeler) assign R/S to the ring CH-Cl carbons of
     `Cl[C@H]1C[C@]2(C1)C[C@@H](Cl)C2` (2,6-dichlorospiro[3.3]heptane, BB
-     / BB L49267)?
+    / the Blue Book)?
 
     Reproduced: NEITHER engine assigns a `_CIPCode` to either CH-Cl carbon
     (both show a defined chiral tag / RDKit's ``FindMolChiralCenters``

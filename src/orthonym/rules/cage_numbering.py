@@ -1,24 +1,24 @@
 """The numbering criteria of a von Baeyer cage that follow the detachable prefixes' locant set.
 
 ``VonBaeyerAnalyzer._locant_criteria_key`` ranks the numberings that leaves open on
- and on (c) principal groups, (e) unsaturation and (f) the locant set of the
+and on principal groups, (e) unsaturation and (f) the locant set of the
 detachable prefixes. When those tie, the Blue Book has four more criteria, (g) to (j), and an engine that
 stops at (f) leaves the choice to the input atom order, so one molecule gets one name per SMILES
 spelling (``3-bromo-5-chloro...`` or ``5-bromo-3-chloro...`` for one cage).
 
- NUMBERING (the Blue Book), after (f) "detachable alphabetized prefixes, all considered
-together in a series of increasing numerical order" (:3300):
+NUMBERING (the Blue Book), after (f) "detachable alphabetized prefixes, all considered
+together in a series of increasing numerical order":
 
-* (g) (:3307) "lowest locants for the substituent cited first as a prefix in the name", with
+* (g) "lowest locants for the substituent cited first as a prefix in the name", with
   ``1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-nitronaphthalene)``. The prefixes are cited in
-  alphanumerical order, ``alpha_sort_key``); after the first, the next cited is compared
+  alphanumerical order (``alpha_sort_key``); after the first, the next cited is compared
   in turn.
-* (h) (:3319) "When a choice is needed between the same skeletal atom in different valence states, the
-  one in a nonstandard valence state is assigned the lower locant... the one in the higher valence
+* (h) "When a choice is needed between the same skeletal atom in different valence states, the
+  one in a nonstandard valence state is assigned the lower locant ... the one in the higher valence
   state" (the atoms that carry a cited lambda, ``ring_replacement.vb_lambda_for_atom``).
-* (i) (:3340) isotopically modified atoms take the lowest locants considered together as a set, then the
+* (i) isotopically modified atoms take the lowest locants considered together as a set, then the
   higher atomic number, then the higher mass number.
-* (j) (:3346) "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r (pseudoasymmetry)
+* (j) "the lower locant is assigned to CIP stereodescriptors Z, R, M, and r (pseudoasymmetry)
   that are preferred to E, S, P, and s" (``naming_utils.cip_locant_rank_key``).
 
 The Blue Book decides nothing beyond (j); the canonical atom ranks that come last only stop the atom
@@ -28,7 +28,7 @@ order of the components of a spiro system, say) tells them apart, and the first 
 analysis made.
 
 (j) reads the stereodescriptors of the branches as well as those of the cage: ``1-[(2R)-butan-2-yl]-3-[(2S)-butan-2-yl]benzene
-(PIN)`` (:3399, an example of (j)) takes the R prefix to the lower locant. A descriptor of a branch is keyed at the
+(PIN)`` (an example of (j)) takes the R prefix to the lower locant. A descriptor of a branch is keyed at the
 locant of the cage atom that carries the branch, then by its place in the name of the branch (``(2R,3S)-...`` cites
 2R before 3S), after the descriptors of the cage atom itself.
 
@@ -189,7 +189,7 @@ def _numbered_structure(mol, desc) -> str:
 
 def choose_numbering(mol, ring_atoms: Set[int], candidates: list, suffix_pairs: Set[Tuple[int, int]],
                      substituent_atoms: Optional[Set[int]] = None):
-    """The descriptor among the tied ``candidates`` that (g), (h), (i), then (j) prefer.
+    """The descriptor among the tied ``candidates`` that (h), (i), then (j) prefer.
 
     Each candidate has a ``numbering`` (atom index to locant). Candidates with one numbering are one.
     ``candidates`` come in the order of the analysis, which the caller makes independent of the input atom

@@ -2,13 +2,13 @@
 Tests verifying the thiol-vs-hydroperoxide seniority (BBR-HYG/, a phase).
 
 CORRECTION: the prior version of this file asserted the INVERSE (hydroperoxide
-outranks thiol, mis-citing " Class 19/20"). That was the audit's
- inversion bug. Per IUPAC 2013 Blue Book (the Blue Book lines
+outranks thiol, mis-citing "Class 19/20"). That was the audit's
+inversion bug. Per IUPAC 2013 Blue Book (the Blue Book lines
 ~18190-18191, verbatim):
 
-    17 Hydroxy compounds and chalcogen analogues (alcohols, phenols, -ol, -thiol,
+    17  Hydroxy compounds and chalcogen analogues  (alcohols, phenols, -ol, -thiol,
         -selenol, -tellurol)
-    18 Hydroperoxides (peroxols), i.e. -OOH
+    18  Hydroperoxides (peroxols), i.e. -OOH
 
 so class 17 (hydroxy + thiol/selenol/tellurol) is SENIOR to class 18 (hydroperoxide).
 The 169.7 swap moved hydroperoxide BELOW the chalcogen-ols; these tests now assert
@@ -25,7 +25,7 @@ class TestHydroperoxideThiolSeniority:
 
     def test_thiol_before_hydroperoxide_in_order(self):
         """Thiol (class 17) must have a lower index (higher seniority) than
-        hydroperoxide (class 18) — P-41 Table 4.1."""
+        hydroperoxide (class 18) — """
         th_idx = SENIORITY_ORDER.index("thiol")
         hp_idx = SENIORITY_ORDER.index("hydroperoxide")
         assert th_idx < hp_idx, (

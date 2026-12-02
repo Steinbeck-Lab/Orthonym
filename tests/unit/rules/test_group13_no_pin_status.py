@@ -4,7 +4,7 @@
 the Blue Book: "Names of organic compounds based on aluminium, gallium, indium,
 and thallium are not followed by the parenthetical abbreviation (PIN), because the
 decision to choose between a name based on organic or inorganic principles has not yet
-been reached.":2062: names based on alumane, gallane, indigane and thallane "currently
+been reached.": names based on alumane, gallane, indigane and thallane "currently
 do not have PIN status". C[Al]C shipped 'dimethylaluminum' at pin_verified (the name is
 right: OPSIN parses it to the same radical graph).
 """

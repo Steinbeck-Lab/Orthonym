@@ -1,8 +1,8 @@
 """Peptides named systematically at the PIN tier (``assembly.decorated_n_branch``).
 
- (the Blue Book): "Preferred IUPAC names (PINs) for the natural products in Chapter are not identified", so
+(the Blue Book): "Preferred IUPAC names (PINs) for the natural products in Chapter are not identified", so
 'aspartylleucylalanine' is no PIN; the PIN is the substitutive name, whose amide nitrogens carry 'carboxyalkyl' groups and
-further chain carboxamides:32928, "Carbamoyl and amino groups may be substituted in the normal way").
+further chain carboxamides ("Carbamoyl and amino groups may be substituted in the normal way").
 """
 import pytest
 

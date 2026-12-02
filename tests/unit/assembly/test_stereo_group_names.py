@@ -1,9 +1,9 @@
 """'rel'/'rac' names for a molecule whose whole configuration is one OR or AND stereo group
 (orthonym.assembly.stereo_group_names; program 20, from the SureChEMBL study).
 
- 'Relative configuration', (the Blue Book): "This prefix 'rel' with plain
-stereodescriptors is preferred in preferred IUPAC names"; 'Racemates' (:45914): "This prefix 'rac'
-with plain stereodescriptors is preferred in preferred IUPAC names... the stereodescriptor... is cited for
+'Relative configuration', (the Blue Book): "This prefix 'rel' with plain
+stereodescriptors is preferred in preferred IUPAC names"; 'Racemates': "This prefix 'rac'
+with plain stereodescriptors is preferred in preferred IUPAC names ... the stereodescriptor ... is cited for
 the chirality center having the lowest locant". Each expected name below is a (PIN) example of the book.
 """
 import pytest
@@ -23,15 +23,15 @@ def _mirror(smiles):
 
 
 BOOK = [
-    #:45905
+    #
     ("OC(=O)[C@H]1CCC[C@@H]1Cl |o1:3,7|", "rel-(1R,2S)-2-chlorocyclopentane-1-carboxylic acid"),
-    #:45925
+    #
     ("OC(=O)[C@H]1CCC[C@@H]1Cl |&1:3,7|", "rac-(1R,2S)-2-chlorocyclopentane-1-carboxylic acid"),
-    #:45931
+    #
     ("C[C@H](O)[C@H](C)Br |&1:1,3|", "rac-(2R,3R)-3-bromobutan-2-ol"),
-    #:45940
+    #
     ("C[C@@H](Br)CC |&1:1|", "rac-(2R)-2-bromobutane"),
-    #:48167 (the cis acid),:48183,:48213
+    # (the cis acid)
     ("O=C(O)[C@@H]1CCC[C@@H]1Cl |o1:3,7|", "rel-(1R,2R)-2-chlorocyclopentane-1-carboxylic acid"),
     ("Br[C@@H]1CC[C@H](Br)[C@H](Br)C1 |o1:1,4,6|", "rel-(1R,2S,4S)-1,2,4-tribromocyclohexane"),
     ("O=C(O)[C@@]1(Cl)CCC[C@@H]1Cl |o1:3,8|", "rel-(1R,2R)-1,2-dichlorocyclopentane-1-carboxylic acid"),
@@ -99,7 +99,7 @@ def test_leading_descriptor(name, code):
     ("methyl (1R,2S)-2-[(1'R)-x]", "rel", None),
 ])
 def test_general_form(name, prefix, expected):
-    #:45901 ('R*', 'S*'),:45914 ('RS', 'SR'): the general forms
+    # ('R*', 'S*'), ('RS', 'SR'): the general forms
     assert general_form(name, prefix) == expected
 
 
@@ -124,7 +124,7 @@ def test_a_non_tetrahedral_centre_is_outside_the_scope():
     assert _forms("C[C@H](O)[C@@H](C)Cl.[Pt@SP1](Cl)(Cl)(N)N |&1:1,3|") is None
 
 
-# ---- part 2: one group beside absolute centres:45910,:45914) ----------------------------------
+# ---- part 2: one group beside absolute centres ----------------------------------
 
 def _invert(smiles, atoms):
     body, _, ext = smiles.partition(" |")
@@ -138,7 +138,7 @@ def _invert(smiles, atoms):
 
 
 @pytest.mark.parametrize("smiles, members, expected, tier", [
-    # the book's own example (:45912), named as a checked systematic name by the engine
+    # the book's own example, named as a checked systematic name by the engine
     ("CC[C@H](C)O[C@H]1C[C@@H](Cl)C[C@@H]([N+](=O)[O-])C1 |o1:5,7,10|", [5, 7, 10],
      None, None),
     ("C[C@H](O)C[C@@H](C)[C@H](C)Cl |o1:4,6|", [4, 6], "(2S,4R*,5S*)-5-chloro-4-methylhexan-2-ol", "pin_verified"),

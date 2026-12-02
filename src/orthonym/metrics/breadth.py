@@ -70,7 +70,7 @@ def ring_systems(mol) -> List[Set[int]]:
 # ------------------------------------------------------------------- outcome
 
 def classify_outcome(result: Dict[str, Any]) -> str:
-    """``EMIT`` or ``ABSTAIN`` for one ``name_tiered`` result.
+    """``EMIT`` or ``ABSTAIN`` for one ``name_tiered()`` result.
 
     Uses the production failure predicate (``errors.is_failure_name``) rather
     than a local truthiness check, because the PIN tier signals abstention with
@@ -166,7 +166,7 @@ _SELF01_PAYLOAD_RE = re.compile(
 def parse_suppressed_candidates(log_lines: Iterable[str]) -> Dict[str, Any]:
     """The candidate(s) rejected for ONE molecule, from its log lines.
 
-    Returns ``{}`` when nothing was suppressed, so a caller can ``row.update``
+    Returns ``{}`` when nothing was suppressed, so a caller can ``row.update()``
     it without introducing null keys onto rows the gate never touched.
 
     The LAST suppression is reported as *the* suppressed candidate because the
@@ -287,11 +287,11 @@ def residual_refusal_code(row: Dict[str, Any]) -> str | None:
 
 #: The two attribution bases, and WHY there are two rather than one.
 #:
-#: ``log`` — every producer-refusal-slug / ``producer_refused:*`` / gate
-#: code scraped from the engine's own log stream for that
-#: molecule.
+#: ``log``      — every producer-refusal-slug / ``producer_refused:*`` / gate
+#:                code scraped from the engine's own log stream for that
+#:                molecule.
 #: ``terminal`` — the ONE mechanism the typed abstention channel
-#: (``metrics.abstention``) recorded as having ended the naming.
+#:                (``metrics.abstention``) recorded as having ended the naming.
 _BASES = ("log", "terminal")
 
 #: Prefix for a site attributed by the typed abstention channel.
@@ -318,11 +318,11 @@ def terminal_site(row: Dict[str, Any]) -> str | None:
     function exists for::
 
         [I-](CCO)c1ccccc1
-          log codes: substituent_is_bare_functional_group:fg_only,
+          log codes : substituent_is_bare_functional_group:fg_only,
                       ring_fragment_declined_by_ring_engine:ring_fragment_declined…,
                       n_branch_ring_substituent_unnameable,
                       producer_refused:branch unnameable
-          terminal: GATE_SUPPRESSED / charge_dropped (namer.py:3916)
+          terminal  : GATE_SUPPRESSED / charge_dropped   (namer.py:3916)
 
     A name WAS built for that molecule; a structure-conservation veto removed
     it. On the log basis four innocent sites collect ``first``/``ONLY`` credit
@@ -379,9 +379,9 @@ def terminal_site(row: Dict[str, Any]) -> str | None:
 #: censuses cannot drift into two vocabularies for the same axis:
 #:
 #: * ``needs_engine`` — the pipeline produced NO candidate. Only new naming
-#: CAPABILITY recovers these.
-#: * ``suppressed`` — a candidate WAS built and a gate/downgrade removed it.
-#: * ``other`` — the channel fired but named no specific mechanism.
+#:   CAPABILITY recovers these.
+#: * ``suppressed``   — a candidate WAS built and a gate/downgrade removed it.
+#: * ``other``        — the channel fired but named no specific mechanism.
 #: * ``uninstrumented`` — no channel record; the site came from the log stream.
 #:
 #: ⚠ ``suppressed`` is NOT the same as "recoverable by re-emitting". A
@@ -474,9 +474,9 @@ def refusal_structure(rows: Sequence[Dict[str, Any]],
     promoted to a defect class):
 
     * ``touched`` — abstainers on which the site fired at all. NOT additive.
-    * ``first`` — abstainers where it fired first. Systematically over-credits
+    * ``first``   — abstainers where it fired first. Systematically over-credits
       whichever site happens to sit earliest in the pipeline.
-    * ``only`` — abstainers naming this site and NO other. The honest ceiling
+    * ``only``    — abstainers naming this site and NO other. The honest ceiling
       of a one-site fix.
 
     ``single_site_ceiling`` = ``(emitted + Σ only) / n`` and is an OPTIMISTIC
@@ -485,12 +485,12 @@ def refusal_structure(rows: Sequence[Dict[str, Any]],
     "total_refuse=1 does NOT mean single-blocked … 1 of 10 emitted").
 
     Depth-0 abstainers are reported as ``uncoded_abstainers`` and attributed
-    separately via:func:`residual_refusal_code`. They are NEVER folded into
+    separately via :func:`residual_refusal_code`. They are NEVER folded into
     ``only`` or the ceiling: uncoded is the opposite of known-single, and
     counting them would inflate the ceiling with rows whose blocker is unknown.
 
     ``basis`` (-T4) selects the ATTRIBUTION source; see
-    :func:`row_attribution` and:func:`terminal_site` for why there are two.
+    :func:`row_attribution` and :func:`terminal_site` for why there are two.
 
     * ``"log"`` (default, unchanged) — every code the engine logged. ``first``
       and ``ONLY`` therefore go to whichever EXPLORATORY producer code fired
@@ -513,8 +513,8 @@ def refusal_structure(rows: Sequence[Dict[str, Any]],
     abst = [r for r in rows if r.get("outcome") != "EMIT"]
     n_ab = len(abst)
 
-    # Parallel to `abst` by INDEX, not keyed by id: a caller may legitimately
-    # pass the same row dict twice, and an id key would silently merge them.
+    # Parallel to `abst` by INDEX, not keyed by id(): a caller may legitimately
+    # pass the same row dict twice, and an id() key would silently merge them.
     attributions = [row_attribution(r, basis) for r in abst]
 
     # DISTINCT sites per molecule, over the UNION. Must use the same dedup'd
@@ -631,8 +631,8 @@ def molecule_components(mol) -> List[Dict[str, Any]]:
 
     ring_atoms = {a for s in systems for a in s}
     # Heavy atoms only. RDKit keeps ISOTOPIC hydrogens as explicit graph atoms
-    # (unlike implicit H), so on a deuterated input GetAtoms and
-    # GetNumHeavyAtoms disagree; without this filter the partition silently
+    # (unlike implicit H), so on a deuterated input GetAtoms() and
+    # GetNumHeavyAtoms() disagree; without this filter the partition silently
     # covers H nodes and breaks this function's documented contract.
     heavy = {a.GetIdx() for a in mol.GetAtoms() if a.GetAtomicNum() > 1}
     acyclic = [i for i in sorted(heavy) if i not in ring_atoms]

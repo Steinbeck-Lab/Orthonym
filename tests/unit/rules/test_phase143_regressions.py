@@ -116,7 +116,7 @@ class TestOPSINParseRegressions:
     # for a decorated input (the scaffold has no numbering map): the two OH groups
     # of ajmaline and the four OMe groups of tetrahydropalmatine were dropped, and
     # 'berberine' is a different compound. (the Blue Book): every
-    # substituent is cited; (a) (:51382 'ajmalan',:51391
+    # substituent is cited; (a) ('ajmalan'
     # 'berbine') names the parents. OPSIN 2.9.0 reads neither 'ajmaline' nor
     # 'berberine'. The producer now declines, and the best-effort tier names each
     # molecule with a name OPSIN reads back to its full InChIKey.

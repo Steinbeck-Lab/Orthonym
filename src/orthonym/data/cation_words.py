@@ -1,10 +1,10 @@
-"""Element -> cation word table for salt composition (IUPAC 2013.
+"""Element -> cation word table for salt composition (IUPAC 2013).
 
 a phase Plan 04 (CHOKE-01, /).
 
- (verbatim, the Blue Book): "Neutral salts of acids are named
+(verbatim, the Blue Book): "Neutral salts of acids are named
 by citing the name of the cation(s) followed by the name of the anion (see
- as a separate word. Different cations are cited in alphabetical
+) as a separate word. Different cations are cited in alphabetical
 order. Formation of salts is a functionalization and not a substitution."
 
 A salt = cation word(s) (alphabetical) + the anion name as separate words
@@ -25,14 +25,14 @@ from typing import Optional
 def get_cation_word(frag_mol) -> Optional[str]:
     """Return the salt-composition cation word for a counter-cation fragment.
 
-     (metals) / (ammonium). Handles:
-      - a monatomic metal cation ([Na+], [K+], [Ca+2],...) -> the element word
-        from ``namer._METAL_NAMES`` (sodium / potassium / calcium /...);
+    (metals) / (ammonium). Handles:
+      - a monatomic metal cation ([Na+], [K+], [Ca+2], ...) -> the element word
+        from ``namer._METAL_NAMES`` (sodium / potassium / calcium / ...);
       - the ammonium cation [NH4+] -> ``ammonium``.
 
     Returns the cation word, or None for a cation that is NOT a simple
     metal/ammonium counter-cation (an organic cation, a coordination complex,
-    etc.) -> the caller composes it via route_charged / honest-fails .
+    etc.) -> the caller composes it via route_charged / honest-fails.
     """
     if frag_mol is None:
         return None

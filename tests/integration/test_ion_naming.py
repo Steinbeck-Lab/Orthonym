@@ -19,7 +19,7 @@ class TestCationNaming:
     # "(1) adding the suffix 'ium' to the name of the amine or imine, [...] (3) by
     # substituting the parent hydride 'ammonium', NH4+, for quaternary salts only.
     # Method (1) leads to preferred IUPAC names." (examples: 'methanaminium chloride
-    # (PIN)',:26672; 'N,N,N-trimethylmethanaminium iodide (PIN)',:26683). The
+    # (PIN)'; 'N,N,N-trimethylmethanaminium iodide (PIN)'). The
     # substitutive aminium names replaced the '(alkyl)ammonium' forms in commit 12541211e.
 
     def test_dimethylammonium(self):

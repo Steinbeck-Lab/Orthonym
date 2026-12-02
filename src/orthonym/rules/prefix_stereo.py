@@ -1,7 +1,7 @@
 """The input's stereo composed on a stereo-free name with each descriptor at the front of the part it relates to.
 
- NAMING OF STEREOISOMERS (the Blue Book),:44643: "In preferred IUPAC names, stereodescriptors are
-placed immediately at the front of the part of the name to which they relate.... When they relate to substituent
+NAMING OF STEREOISOMERS (the Blue Book),: "In preferred IUPAC names, stereodescriptors are
+placed immediately at the front of the part of the name to which they relate. ... When they relate to substituent
 groups, they are cited at the front of the corresponding prefix. They are preceded by a numerical or letter locant
 to describe the position of the stereogenic unit when such locants are present". The composer of the best-effort
 tier (``namer._try_compose_input_stereo``) cites every descriptor at the front of the complete name, in OPSIN's
@@ -11,7 +11,7 @@ and the name does not read back. Here each stereo unit is placed on its own: at 
 front of an enclosed prefix (``4-[(Z)-(2-aminophenyl)...methyl]pyridazine``), with the locant OPSIN gives its atom
 in the stereo-free name or with none, and a place is kept only when OPSIN reads the name with that one descriptor
 to the input with only that unit's stereo. The units then go into one name, one block per place, the enclosing
-marks around each block are derived again,:7446: a descriptor block nests,:7478), and the
+marks around each block are derived again (: a descriptor block nests), and the
 name must read back to the input as an exact isomeric match and pass the enclosing-marks spelling check. The name
 is recorded as non-PIN: the caller labels it below the PIN. Nothing is guessed: a unit no place reads back leaves
 the name to the caller's decline.
@@ -69,7 +69,7 @@ def _single_unit_smiles(mol, unit) -> str:
 def _places(name: str) -> List[int]:
     """The front of every enclosed part that begins with a letter, a locant or another enclosed part, the
     innermost first (a descriptor stands at the front of the smallest part it relates to), then the front of each
-    word, the last word first: in an ester the acid word holds the unit of the acid ('methyl (2Z)-but-2-enoate';,
+    word, the last word first: in an ester the acid word holds the unit of the acid ('methyl (2Z)-but-2-enoate';
     the Blue Book, the descriptor at the front of the part it relates to), and a front OPSIN reads only on the
     groups of its own word."""
     places, words, depth = [], [], 0
@@ -98,8 +98,8 @@ def _word_front(name: str, place: int) -> int:
 
 def _texts(mol, unit, locants: Dict[int, object]) -> List[str]:
     """The descriptors tried for ``unit``: with the locant of its atom (of a double bond, the lower locant first:
-    , the Blue Book, "Only the lower locant for a multiple bond is cited"); bare only when no
-    atom of the unit has a locant,:44643: a locant "when such locants are present")."""
+    the Blue Book, "Only the lower locant for a multiple bond is cited"); bare only when no
+    atom of the unit has a locant (: a locant "when such locants are present")."""
     from .stereochemistry import _render_locant_token
     kind, idx, code = unit
     atoms = [idx] if kind == "a" else [mol.GetBondWithIdx(idx).GetBeginAtomIdx(),
@@ -114,7 +114,7 @@ def _attachment_texts(name: str, place: int, code: str) -> Tuple[int, List[str],
     enclosed prefix around it), ``texts`` one descriptor per locant cited before the prefix ('2-(propylidene)' ->
     '2E'; '1,5-di(...ylidene)' -> '1E', '5E'), bare without one ('[(...-5-ylidene)methyl]' -> 'E'), ``attached`` the
     prefix's own locant of its attachment atom ('prop-2-en-1-ylidene' -> '1', 'propan-2-ylidene' -> '2',
-    'ethylidene' -> '1') or 'N' for an 'imino' group. Else ``(0, , '')``."""
+    'ethylidene' -> '1') or 'N' for an 'imino' group. Else ``(0, [], '')``."""
     end, opens = None, []
     for i, ch in enumerate(name[:place - 1]):
         if ch in _OPEN:
@@ -226,7 +226,7 @@ def _without_word_front_blocks(name: str) -> str:
 def place_pair_by_scope(flat_name: str, smiles: str, labelled, swapped: frozenset) -> Optional[Tuple[str, str]]:
     """``(name, twin)`` for the CIP dialect judge (``validation.cip_dialect``): ``labelled`` is the input labelled
     with the letters OPSIN reads right (the record's, with the letter of each unit of ``swapped`` -- ``('a', atom)``
-    or ``('b', bond)`` -- changed to the other one). The places are found exactly as:func:`place_stereo_by_scope`
+    or ``('b', bond)`` -- changed to the other one). The places are found exactly as :func:`place_stereo_by_scope`
     finds them, with those letters, and the name with them (the twin) must read back to the input; the name returned
     first cites the same places and locants with the record's letter at the units of ``swapped``. None when a unit
     has no place or the twin does not read back."""
@@ -235,7 +235,7 @@ def place_pair_by_scope(flat_name: str, smiles: str, labelled, swapped: frozense
 
 
 def _placed(flat_name: str, smiles: str, labelled=None, swapped: frozenset = frozenset(), kept_inside=None):
-    """The placement of:func:`placed_in_prefixes`. The double bond that joins an '-ylidene' prefix to a NITROGEN of the
+    """The placement of :func:`placed_in_prefixes`. The double bond that joins an '-ylidene' prefix to a NITROGEN of the
     part that holds it keeps its descriptor at the front of the prefix (method (b), ``rules.ylidene_nitrogen_stereo``);
     with ``kept_inside`` (a set) its bond index is added to the set."""
     from ..namer import (Orthonym, _has_lone_pair_stereocentre, _lone_pair_as_written, _self_consistency_full_key,
@@ -365,7 +365,7 @@ def _ylidene_carbon_on_host_nitrogen(mol, bond_idx: int, locants: Dict[int, obje
 
 
 def _descriptor_key(text: str):
-    """ (the Blue Book): "Multiple stereodescriptors are cited in the increasing order of their
+    """(the Blue Book): "Multiple stereodescriptors are cited in the increasing order of their
     respective locants" (a bare descriptor has none and stands first)."""
     digits = "".join(ch for ch in text if ch.isdigit())
     return (int(digits) if digits else -1, text)

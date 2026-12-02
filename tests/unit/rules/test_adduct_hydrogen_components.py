@@ -1,7 +1,7 @@
 """Hydrogen, hydride and ammonia components of a mixture, and the neutral metal atom of a charged assembly.
 
- (the Blue Book): "Names are formed by citing the names of individual compounds in the order of the formula
-connected by long (em) dashes". gives a mixed organic-inorganic adduct no PIN (:4667), so these names are made at
+(the Blue Book): "Names are formed by citing the names of individual compounds in the order of the formula
+connected by long (em) dashes". gives a mixed organic-inorganic adduct no PIN, so these names are made at
 the best-effort tier only, and each ships only when OPSIN reads it back to the drawn structure. Dihydrogen and the hydride
 ion have no heavy atom and no name from the single-component pipeline; bare nitrogen stays out of the PIN table. A neutral
 metal atom beside charged components keeps the oxidation number zero in the name ('zinc(0)'): OPSIN reads 'zinc—benzenide
@@ -65,7 +65,7 @@ def test_zero_oxidation_number_is_for_metals_only():
 
 
 def test_hydrogen_words_opsin_does_not_read_ship_through_the_component_reader():
-    # OPSIN reads no 'hydron' and no doubly labelled dihydrogen, the Blue Book;:
+    # OPSIN reads no 'hydron' and no doubly labelled dihydrogen (the Blue Book):
     # the component reader reads each component alone and requires the drawn structure exactly
     for smiles, name in (("[H+].Oc1ccccc1", "phenol—hydron (1/1)"),
                          ("[2H][2H].CCO", "ethanol—(2H2)dihydrogen (1/1)")):
@@ -81,7 +81,7 @@ def test_hydrogen_words_opsin_does_not_read_ship_through_the_component_reader():
     ("[2HH].C1=CSC=C1Br", "3-bromothiophene—hydrogen deuteride (1/1)"),
 ])
 def test_hydrogen_deuteride_and_tritide_take_the_binary_name_opsin_reads(smiles, name):
-    """HD and HT take the binary name from the anion names 'deuteride' and 'tritide' "Names for hydrogen
+    """HD and HT take the binary name from the anion names 'deuteride' and 'tritide' ("Names for hydrogen
     atoms and ions", Table 8.1, the Blue Book), which OPSIN 2.9.0 reads in any position of an adduct name; no
     OPSIN reads the nuclide name '(2H1)dihydrogen'. Carbon-free, so no PIN either way."""
     res = name_best_effort(smiles)

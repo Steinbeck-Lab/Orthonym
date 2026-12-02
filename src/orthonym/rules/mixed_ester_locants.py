@@ -1,9 +1,9 @@
 """The organyl words of a diester whose two organyl groups differ and whose two acid positions are not equivalent.
 
- "Fully esterified acids derived from a single acid" (the Blue Book): the organyl groups are cited
+"Fully esterified acids derived from a single acid" (the Blue Book): the organyl groups are cited
 as separate words before the anion, in alphanumerical order, with locants where needed: '1,1-diethyl 3-methyl
-butane-1,1,3-tricarboxylate (PIN)' (:31783). Where the two acid positions are equivalent no locant is needed: 'ethyl
-methyl benzene-1,3-dicarboxylate (PIN)' (:5068), 'ethyl methyl butanedioate (PIN)' (:31779). Without the locants
+butane-1,1,3-tricarboxylate (PIN)'. Where the two acid positions are equivalent no locant is needed: 'ethyl
+methyl benzene-1,3-dicarboxylate (PIN)', 'ethyl methyl butanedioate (PIN)'. Without the locants
 'ethyl methyl 4-methylbenzene-1,3-dicarboxylate' names two molecules.
 
 The anion's own name gives the two acid locants; which organyl group takes which locant is read back: both assignments
@@ -29,7 +29,7 @@ def located_organyl_words(mol, organyls: List[str], ate: str, sort_key: Callable
     """'1-ethyl 3-methyl 4-methylbenzene-1,3-dicarboxylate', '1,1-diethyl 3-methyl butane-1,1,3-tricarboxylate' for the
     organyl groups ``organyls`` (one per ester) of ``mol``, or None when the anion ``ate`` gives no locant per ester or
     not exactly one assignment of the locants reads back to ``mol``. A chain '-dioate' cites no terminal locant
-    , the Blue Book): its acid positions are 1 and ``chain_length``."""
+    (the Blue Book): its acid positions are 1 and ``chain_length``."""
     from itertools import permutations
 
     from ..assembly.naming_utils import enclose_if_compound, multiplied_component, render_locants
@@ -47,7 +47,7 @@ def located_organyl_words(mol, organyls: List[str], ate: str, sort_key: Callable
         words = []
         for org in sorted(held, key=sort_key):
             locs = sorted(held[org], key=lambda x: (int(re.match(r"\d+", x).group(0)), x))
-            # a compound organyl behind its locant is enclosed, the Blue Book): '1-(2-methylbutyl)'
+            # a compound organyl behind its locant is enclosed (the Blue Book): '1-(2-methylbutyl)'
             marked = enclose_if_compound(org)
             words.append(f"{render_locants(locs)}-" + (multiplied_component(len(locs), org, marked) if len(locs) > 1
                                                        else marked))
@@ -63,7 +63,7 @@ def located_organyl_words(mol, organyls: List[str], ate: str, sort_key: Callable
 
 def _has_unlocanted_prefix(ate: str) -> bool:
     """True when a prefix of the anion has no locant, or the anion cannot be read: the acid dropped it because its
-    two acid positions were alike ('chlorobutanedioic acid (PIN)',, the Blue Book); the
+    two acid positions were alike ('chlorobutanedioic acid (PIN)', the Blue Book); the
     organyl locants tell those positions apart, so the prefix needs its locant again ('4-ethyl 1-methyl
     2-methylbutanedioate'), which this does not build."""
     from ..validation.spelling.models import read_units

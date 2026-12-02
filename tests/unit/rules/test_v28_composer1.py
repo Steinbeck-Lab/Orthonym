@@ -62,7 +62,7 @@ def test_detach_and_name_isolated_cage_fragment():
 def test_decorated_ring_substituent_emits_via_engine(smi):
     """A decorated ring substituent must EMIT — that is what this test protects.
 
-     a phase relaxed the provenance assertion from `== "general_engine"` to
+    a phase relaxed the provenance assertion from `== "general_engine"` to
     "engine or better". The tert-butylsulfanyl case now resolves on the PIN path
     as `2-[4-(tert-butylsulfanyl)phenyl]quinazolin-4(3H)-one` (T1, round-trips to
     the input) because the decorated-CARBOCYCLIC producer added in a phase can
@@ -97,23 +97,23 @@ def test_polycyclic_decorated_substituent_is_named(smi, expected):
     -T1c: this test used to assert ``row["source"] == "general_engine"``.
     That pinned an internal ROUTE, and the route changed when the composer's
     ring-substituent path gained access to the general tier -- these molecules are
-    now named earlier, by the composer. The PROVENANCE NOTE at:101-104 of this
+    now named earlier, by the composer. The PROVENANCE NOTE at of this
     file already documented route assertions as fragile for exactly this reason,
     so the assertion is now on the NAME, which is the property that matters.
 
     Both expected names are the ones this test's own parametrisation comments
     named from the start, and neither route ever produced the second one before:
 
-    * ``acetic acid`` is the PIN, not ``ethanoic acid``. ** / Table 28.1
-      context, stated at ``the Blue Book Blue Book``**: *"A special class of
-      parent structures having retained names... is called functional parent
+    * ``acetic acid`` is the PIN, not ``ethanoic acid``. / Table 28.1
+      context, stated at the Blue Book**: *"A special class of
+      parent structures having retained names ... is called functional parent
       compounds, for example, phenol and acetic acid. These two names are
       preferred IUPAC names; the corresponding systematic alternatives, benzenol
       and ethanoic acid, may be used in general IUPAC nomenclature."*
     * ``adamantan-1-yl`` is the PIN stem, not ``tricyclo[3.3.1.1^3,7]decan-3-yl``.
-      ** "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"** (``:9879``):
+      "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"**:
       *"The retained names adamantane and cubane are used in general nomenclature
-      and as preferred IUPAC names."* Table 2.6 (``:9885``) prints *"adamantane
+      and as preferred IUPAC names."* Table 2.6 prints *"adamantane
       (PIN) tricyclo[3.3.1.1^3,7]decane"* -- retained name PIN, descriptor the
       alternative.
     * Both names round-trip through OPSIN 2.9.0 to the input's FULL InChIKey
@@ -247,7 +247,7 @@ def test_ring_on_chain_amino_carrier_direct_composer():
     but for the N (amino) connective: an ordinary ``-CH2-NH-(ring)`` secondary
     amine carrier. Reviewer finding (fix): a neutral, non-aromatic,
     degree-2 bridging N ALWAYS carries exactly 1 implicit H (unlike O/S,
-    which carry 0), so the original ``GetTotalNumHs == 0`` guard applied
+    which carry 0), so the original ``GetTotalNumHs() == 0`` guard applied
     uniformly to S/O/N made the 'amino' connective branch permanently
     unreachable dead code. PIN default (allow_mancude=False) MUST decline ->
     byte-identity guard; allow_mancude=True must emit a real linker name
@@ -328,10 +328,10 @@ def test_general_substituent_never_returns_sentinel_when_decomposable():
     name = name_substituent(mol, ring_atoms, attach, allow_mancude=True)
     assert name is None or (name != "substituent" and " " not in name)
     # -T1c: was ``tricyclo[3.3.1.1^3,7]decan-3-yl``. The retained name is
-    # the PIN -- ** "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"**
-    # (``the Blue Book Blue Book``): *"The retained names adamantane and
+    # the PIN -- "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"**
+    # (the Blue Book): *"The retained names adamantane and
     # cubane are used in general nomenclature and as preferred IUPAC names."*
-    # Table 2.6 (``:9885``) prints *"adamantane (PIN) tricyclo[3.3.1.1^3,7]
+    # Table 2.6 prints *"adamantane (PIN) tricyclo[3.3.1.1^3,7]
     # decane"*, i.e. the descriptor is the ALTERNATIVE. The locant also drops
     # 3 -> 1 because the free valence now takes the lowest locant;
     # OPSIN resolves ``adamantan-N-ol`` and ``tricyclo[3.3.1.1^3,7]decan-N-ol``
@@ -377,10 +377,10 @@ def test_substituent_off_amide_nitrogen_is_partitioned():
     assert "N-(3-fluorophenyl)" in row["name"], row
     assert "unknown" not in row["name"] and " substituent" not in row["name"]
     # Decision A part 2 (2026-09-27): was '2-({4-[...]piperidin-1-yl})-...', one mark
-    # level too many. (the Blue Book) nests {}; the braced prefix
+    # level too many. (the Blue Book) nests {[( )]}; the braced prefix
     # is already fully enclosed, so format_substituent_prefix no longer wraps it again.
     # OPSIN 2.9.0 full-InChIKey exact. a performance pass: the N-prefix is cited in the one
-    # alphanumerical series, the Blue Book;,:3477), so
+    # alphanumerical series (the Blue Book), so
     # 'N-(3-fluorophenyl)' before '2-methyl'.
     assert row["name"] == (
         "2-{4-[4-(1-benzofuran-2-yl)-1,3-thiazol-2-yl]piperidin-1-yl}"

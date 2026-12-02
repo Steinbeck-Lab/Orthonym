@@ -1,6 +1,6 @@
-"""The multiplying prefixes: ``di, tri, tetra,...`` and ``bis, tris, tetrakis,...``.
+"""The multiplying prefixes: ``di, tri, tetra, ...`` and ``bis, tris, tetrakis, ...``.
 
-This module is the one source for those words (IUPAC 2013, Table 1.4, the
+This module is the one source for those words (IUPAC 2013 Table 1.4, the
 basic numerical terms, up to ``icosa`` / ``icosakis`` at 20). The words above 20 are composed,
 not tabulated: ``data.chain_names.multiplying_prefix`` spells any count from 2 to 9999.
 ``assembly.naming_utils`` re-exports ``SIMPLE_MULTIPLIERS`` and ``COMPLEX_MULTIPLIERS``
@@ -69,8 +69,8 @@ def multiplier_table(
 ) -> Dict[int, str]:
     """A new ``{count: prefix}`` dict for the counts ``2..max_n``, in ascending key order.
 
-    ``kind`` picks the words: ``"simple"`` (``di, tri,...``) or ``"complex"``
-    (``bis, tris,...``). ``one`` is the word for a count of 1: ``None`` leaves key 1
+    ``kind`` picks the words: ``"simple"`` (``di, tri, ...``) or ``"complex"``
+    (``bis, tris, ...``). ``one`` is the word for a count of 1: ``None`` leaves key 1
     out, a string adds it as the first key (``""`` where one unit takes no multiplier,
     ``"mono"`` where it is spelled out). The values come from ``SIMPLE_MULTIPLIERS`` /
     ``COMPLEX_MULTIPLIERS``, so a site states only the range it needs.

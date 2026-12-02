@@ -2,15 +2,15 @@
 
 The names of acyclic substituent prefixes (radicals and the prefixes of ordinary molecules alike)
 depended on the order of the atoms of the input, and the names of some orders were not the PIN.
- 'THE PRINCIPAL SUBSTITUENT CHAIN' (the Blue Book) chooses the principal chain by
-criteria "applied successively in the order given": (b) the longest chain,:22660);
-(d) the greater number of multiple bonds regardless of type, then of double bonds,
-:22682); (h) the lowest locant for the free valence,:22718); (i) the lowest locants
-for multiple bonds, then for double bonds,:22726; 'hept-1-en-6-yn-4-yl (preferred
-prefix)',:17256); (k) the greatest number of substituents,:22740); (l) their lowest
-locants,:22768; '4-hydroxy-3-(2-hydroxyethyl)pentan-2-yl (preferred prefix)',
-:22780); (m) the lowest locants for the substituent cited first in alphanumerical order
-,:22802).
+'THE PRINCIPAL SUBSTITUENT CHAIN' (the Blue Book) chooses the principal chain by
+criteria "applied successively in the order given": (b) the longest chain;
+(d) the greater number of multiple bonds regardless of type, then of double bonds (
+); (h) the lowest locant for the free valence; (i) the lowest locants
+for multiple bonds, then for double bonds ('hept-1-en-6-yn-4-yl (preferred
+prefix)'); (k) the greatest number of substituents; (l) their lowest
+locants ('4-hydroxy-3-(2-hydroxyethyl)pentan-2-yl (preferred prefix)',
+); (m) the lowest locants for the substituent cited first in alphanumerical order
+.
 
 ``substituent_naming._located_acyclic_alkyl_name``, ``_located_fg_assemble`` and
 ``_name_branched_alkenyl_substituent`` took the first of tied arms (or the first of tied chains) in
@@ -48,15 +48,15 @@ def _orders(smiles, n=12, seed=20261009):
 
 #: (molecule, the preferred name, the criterion that chooses it)
 PREFERRED = [
-    # (l) lowest locants for substituents, {3,4} not {3,5}: the book's own pair,:22780
+    # (l) lowest locants for substituents, {3,4} not {3,5}: the book's own pair
     ("C[CH]C(CCO)C(C)O", "4-hydroxy-3-(2-hydroxyethyl)pentan-2-yl", "(l)"),
     ("OC(=O)c1ccc(cc1)C(C)C(CCO)C(C)O", "4-[4-hydroxy-3-(2-hydroxyethyl)pentan-2-yl]benzoic acid", "(l)"),
     # (d) the greater number of double bonds, as many multiple bonds in each chain
     ("C#CCC([CH]C)CC=C", "3-(prop-2-yn-1-yl)hex-5-en-2-yl", "(d)"),
     ("OC(=O)c1ccc(cc1)C(C)C(CC#C)CC=C", "4-[3-(prop-2-yn-1-yl)hex-5-en-2-yl]benzoic acid", "(d)"),
-    # (i) the multiple bonds at {1,6} either way, the double bond at 1,:16489)
+    # (i) the multiple bonds at {1,6} either way, the double bond at 1
     ("C#CC[CH]CC=C", "hept-1-en-6-yn-4-yl", "(i)"),
-    # (k) the maximum number of substituents: the book's pair at:22746
+    # (k) the maximum number of substituents: the book's pair at
     ("C[CH]CCC(CC(C)Cl)C(Cl)C(C)Cl", "6,7-dichloro-5-(2-chloropropyl)octan-2-yl", "(k)"),
 ]
 
@@ -78,13 +78,13 @@ def test_the_pin_holds_at_both_tiers(smiles, pin, criterion):
 
 
 #: preferred prefixes the Blue Book prints, each of which was named from the first of tied arms
-#: or not at all: (:22744,:22746), (:22774,:22778,:22780), (:22806)
+#: or not at all:
 BOOK_PREFIXES = [
-    ("OC[CH]C", "1-hydroxypropan-2-yl"),                                    #:22744
-    ("OCC[CH]C(C)O", "1,4-dihydroxypentan-3-yl"),                           #:22774
-    ("BrCC[CH]C(C)C", "1-bromo-4-methylpentan-3-yl"),                       #:22778
-    ("CC(Br)[CH]C(C)Cl", "2-bromo-4-chloropentan-3-yl"),                    #:22806, (m)
-    ("CC[CH]CC(CC)CC(C)CC", "5-ethyl-7-methylnonan-3-yl"),                  #:22806
+    ("OC[CH]C", "1-hydroxypropan-2-yl"),                                    #
+    ("OCC[CH]C(C)O", "1,4-dihydroxypentan-3-yl"),                           #
+    ("BrCC[CH]C(C)C", "1-bromo-4-methylpentan-3-yl"),                       #
+    ("CC(Br)[CH]C(C)Cl", "2-bromo-4-chloropentan-3-yl"),                    #, (m)
+    ("CC[CH]CC(CC)CC(C)CC", "5-ethyl-7-methylnonan-3-yl"),                  #
     ("C=CC[CH]CC=C", "hepta-1,6-dien-4-yl"),
     ("OC[C](C)C", "1-hydroxy-2-methylpropan-2-yl"),
     ("OCC(C)(C)[CH]C", "4-hydroxy-3,3-dimethylbutan-2-yl"),
@@ -102,12 +102,12 @@ def test_the_books_preferred_prefixes_come_from_every_atom_order(smiles, name):
 def test_the_pantoyl_chain_goes_through_the_arm_with_more_substituents():
     """The acyl-CoA pantoyl chain has three one-carbon arms at its quaternary C-3. The chain through
     the CH2-O has five substituents (1-oxo, 2-hydroxy, 3,3-dimethyl, 4-oxy) against four through a
-    methyl; (:22740) 'greatest number of substituents of any kind' takes the first."""
+    methyl; 'greatest number of substituents of any kind' takes the first."""
     coa = ("CCCCCCCCCCCCCC[C@@H](O)C(=O)SCCNC(=O)CCNC(=O)[C@H](O)C(C)(C)COP(=O)(O)"
            "OP(=O)(O)OC[C@H]1O[C@@H](n2cnc3c(N)ncnc32)[C@H](O)[C@@H]1OP(=O)(O)O")
     res = name_best_effort(coa)
     name = res["name"]
-    # lane TI2: the N-acyl group is the amido prefix method (1), the Blue Book), so the chain
+    # lane TI2: the N-acyl group is the amido prefix (method (1), the Blue Book), so the chain
     # through the CH2-O is '(2R)-4-[...]-2-hydroxy-3,3-dimethylbutanamido', not '...-1-oxobutyl}amino'
     assert "(2R)-4-[" in name and "-2-hydroxy-3,3-dimethylbutanamido" in name, name
     assert "3-methylbutanamido" not in name and "3-methyl-1-oxobutyl" not in name, name

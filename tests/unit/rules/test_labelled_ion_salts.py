@@ -1,8 +1,8 @@
 """A salt whose nuclide labels all sit on one-atom anions names each such anion by the name of the lone ion
 (still-unnamed PubChem plan of 2026-11-11, Topic 8).
 
- NAMES, (the Blue Book): "The name of an isotopically substituted compound is formed by adding or
-inserting the nuclide symbol(s) enclosed in parentheses... before the part of the compound that is isotopically
+NAMES, (the Blue Book): "The name of an isotopically substituted compound is formed by adding or
+inserting the nuclide symbol(s) enclosed in parentheses ... before the part of the compound that is isotopically
 substituted". OPSIN 2.9.0 reads no nuclide on the class word ('potassium (18F)fluoride' is unreadable) and reads the
 name of the lone ion ('(18F)fluoranide', Table 8.1 'deuteride', ``rules.metal_atoms.lone_atom_name_and_basis``). That
 spelling is not the PIN spelling, so the name is ``systematic_verified`` at most.

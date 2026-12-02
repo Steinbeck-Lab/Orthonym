@@ -1,43 +1,43 @@
-""" is an ORDERED CASCADE, and it must terminate in the STRUCTURE.
+"""is an ORDERED CASCADE, and it must terminate in the STRUCTURE.
 
- Phase C Task 9b. Task 9 (``) implemented criterion **(c)** and left
+Phase C Task 9b. Task 9 (``) implemented criterion **(c)** and left
 the cascade to fall through to RDKit's ring-atom enumeration order -- i.e. to the
 input SMILES. Consequence, one command:
 
     scripts/diagnose.py "c1(O)c(Cl)cccc1C" "Cc1cccc(Cl)c1O"
-      c1(O)c(Cl)cccc1C -> 6-chloro-2-methylphenol
-      Cc1cccc(Cl)c1O -> 2-chloro-6-methylphenol # THE SAME MOLECULE
+      c1(O)c(Cl)cccc1C  ->  6-chloro-2-methylphenol
+      Cc1cccc(Cl)c1O    ->  2-chloro-6-methylphenol      # THE SAME MOLECULE
 
 Which one is right, derived at source
 -------------------------------------
-§** "NUMBERING"** (``the Blue Book Blue Book``): *"When several
+(the Blue Book): *"When several
 structural features appear in cyclic and acyclic compounds, low locants are
 assigned to them in the following decreasing order of seniority:"*
 
-    :3227 (a) fixed numbering... -- benzene has none
-    :3246 (b) indicated hydrogen... -- benzene has none
-    :3256 (c) principal characteristic groups and free valences (suffixes);
-    :3270 (d) 'added indicated hydrogen' -- benzene has none
-    :3288 (e) saturation/unsaturation -- benzene has no choice
-    :3301 (f) detachable alphabetized prefixes, all considered together in a
+    (a) fixed numbering ... -- benzene has none
+    (b) indicated hydrogen ... -- benzene has none
+    (c) principal characteristic groups and free valences (suffixes);
+    (d) 'added indicated hydrogen' -- benzene has none
+    (e) saturation/unsaturation -- benzene has no choice
+    (f) detachable alphabetized prefixes, all considered together in a
            series of increasing numerical order;
-    :3307 (g) lowest locants for the substituent cited first as a prefix in the
+    (g) lowest locants for the substituent cited first as a prefix in the
            name;
-    :3320 (h) nonstandard valence state -- all carbons
+    (h) nonstandard valence state -- all carbons
 
 After (c) fixes the ``-ol`` at locant 1, BOTH orientations give the prefix set
-{2,6}, so **(f)** ties (worked at ``:3305``: *"the locant set '4,5,8' is lower than
+{2,6}, so **(f)** ties (worked at: *"the locant set '4,5,8' is lower than
 '4,7,8'"*) and **(g)** decides. ``chloro`` is cited before ``methyl``, so chloro
 takes the lower locant: the PIN is ``2-chloro-6-methylphenol``.
 
 The decisive worked examples for (g):
-  * ``:3315`` ``4-methyl-5-nitrooctanedioic acid (PIN)``
-  * ``:3317`` ``1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-nitronaphthalene)``
+  * ``4-methyl-5-nitrooctanedioic acid (PIN)``
+  * ``1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-nitronaphthalene)``
 
-and (g) is stated a SECOND time, with a benzene example, as §** "Low
-locants are assigned to the prefix cited first in the name"** (``:26085``):
+and (g) is stated a SECOND time, with a benzene example, as "Low
+locants are assigned to the prefix cited first in the name"**:
   * ``1-bromo-2-chloroethane (PIN)``
-  * ``:26094`` ``1-azido-4-isocyanatobenzene (PIN)``
+  * ``1-azido-4-isocyanatobenzene (PIN)``
 
 So this was an **accuracy** defect as much as a determinism one, and neither the
 gold set nor ``scripts/determinism_eval.py`` could see it: the gate has 27 aryl-OH
@@ -126,36 +126,36 @@ G_TARGETS = [
 
 @pytest.mark.parametrize("smiles,expected", G_TARGETS)
 def test_g_decides_and_every_spelling_agrees(smiles, expected):
-    """(g)/: one molecule, one PIN, whatever the input SMILES."""
+    """/one molecule, one PIN, whatever the input SMILES."""
     names = [name_compound(s) for s in _respellings(smiles)]
     assert set(names) == {expected}, sorted(set(names))
 
 
 # The BB's own (g) example transposed onto benzene, where we can actually run it:
-#:3317 is 1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-nitronaphthalene).
+# is 1-methyl-4-nitronaphthalene (PIN) (not 4-methyl-1-nitronaphthalene).
 # methyl is cited before nitro, so methyl takes locant 1.
 BB_G_ANALOGUES = [
     ("Cc1ccc([N+](=O)[O-])cc1", "1-methyl-4-nitrobenzene"),
     ("Cc1cccc([N+](=O)[O-])c1", "1-methyl-3-nitrobenzene"),
     ("Cc1ccccc1[N+](=O)[O-]", "1-methyl-2-nitrobenzene"),
-    #:26085's own example is 1-bromo-2-chloroethane; on a ring, bromo < chloro.
+    # 's own example is 1-bromo-2-chloroethane; on a ring, bromo < chloro.
     ("Brc1ccccc1Cl", "1-bromo-2-chlorobenzene"),
 ]
 
 
 @pytest.mark.parametrize("smiles,expected", BB_G_ANALOGUES)
 def test_bb_g_worked_examples_on_benzene(smiles, expected):
-    """The prefix cited first takes the lower locant (the Blue Book, the Blue Book)."""
+    """The prefix cited first takes the lower locant (the Blue Book)."""
     names = [name_compound(s) for s in _respellings(smiles)]
     assert set(names) == {expected}, sorted(set(names))
 
 
 # --------------------------------------------------------------------------
-# (g) must use the / alphanumerical key, not raw string order.
+# (g) must use the /alphanumerical key, not raw string order.
 # Witness derived after a MUTATION SURVIVED: replacing ``alpha_sort_key`` with a
-# plain ``sorted`` in the (g) key was invisible to every other test here.
+# plain ``sorted()`` in the (g) key was invisible to every other test here.
 #
-# §**** (``the Blue Book Blue Book``): *"When an alphanumerical
+# (the Blue Book): *"When an alphanumerical
 # ordering is required and Roman letters do not permit a decision for the order of
 # citation, italicized letters are considered."* So the italicized ``tert`` is NOT
 # part of the primary comparison -- the BB's own example cites
@@ -185,7 +185,7 @@ ALPHA_KEY_WITNESSES = [
 
 @pytest.mark.parametrize("smiles,expected", ALPHA_KEY_WITNESSES)
 def test_g_uses_the_iupac_alphanumerical_key(smiles, expected):
-    """: the italicized ``tert`` is not part of the Roman-letter order."""
+    """the italicized ``tert`` is not part of the Roman-letter order."""
     names = [name_compound(s) for s in _respellings(smiles)]
     assert set(names) == {expected}, sorted(set(names))
 
@@ -193,7 +193,7 @@ def test_g_uses_the_iupac_alphanumerical_key(smiles, expected):
 def test_the_alpha_key_and_raw_string_order_really_disagree_here():
     """Proves the witnesses above are load-bearing rather than incidental.
 
-    If ``alpha_sort_key`` ever stopped differing from ``sorted`` on this pair,
+    If ``alpha_sort_key`` ever stopped differing from ``sorted()`` on this pair,
     the rows above would silently stop testing anything.
     """
     from orthonym.assembly.naming_utils import alpha_sort_key
@@ -201,7 +201,7 @@ def test_the_alpha_key_and_raw_string_order_really_disagree_here():
     pair = ["tert-butyl", "chloro"]
     assert sorted(pair, key=alpha_sort_key) == ["tert-butyl", "chloro"]
     assert sorted(pair) == ["chloro", "tert-butyl"]
-    #...and they AGREE on the control pair.
+    # ...and they AGREE on the control pair.
     control = ["bromo", "tert-butyl"]
     assert sorted(control, key=alpha_sort_key) == sorted(control) == control
 
@@ -321,7 +321,7 @@ def test_promotion_authority_promotes_hydroxy_when_nothing_senior_holds_the_slot
 
 
 def test_promotion_authority_demotes_a_junior_suffix_but_not_a_senior_one():
-    """: -ol outranks -thiol, and a carboxylic acid outranks -ol."""
+    """-ol outranks -thiol, and a carboxylic acid outranks -ol."""
     assert benzene_prefix_suffix_promotion(
         {"thiol"}, {"hydroxy"}, {},
     ) == ("ol", frozenset({"hydroxy"}))
@@ -384,9 +384,9 @@ def test_functional_class_keys_all_exist_in_the_detector_registry():
 
 
 def test_azido_does_not_block_the_ol_promotion_p61_7():
-    """§ AZIDES (the Blue Book): azido is a substitutive PREFIX and gives PINs.
+    """§AZIDES (the Blue Book): azido is a substitutive PREFIX and gives PINs.
 
-    ``:25997`` ``3-azidonaphthalene-2-sulfonic acid (PIN)`` shows azido cited as a
+    ``3-azidonaphthalene-2-sulfonic acid (PIN)`` shows azido cited as a
     detachable prefix while a SUFFIX governs the parent, so an azide cannot stop
     the -OH from being the principal characteristic group. The dead ``'azide'``
     key was producing this right answer for the wrong reason; removing it keeps the
@@ -421,7 +421,7 @@ def test_azido_does_not_block_the_ol_promotion_p61_7():
 def test_isocyanato_should_not_block_the_ol_promotion_p61_9():
     # The mono case, where the consequence is easiest to read.
     assert name_compound("Oc1ccc(N=C=O)cc1") == "4-isocyanatophenol"
-    #...and the penta case from the Task 9 target family.
+    # ...and the penta case from the Task 9 target family.
     assert (
         name_compound("Oc1c(O)c(O)c(O)c(O)c1N=C=O")
         == "6-isocyanatobenzene-1,2,3,4,5-pentol"
@@ -499,7 +499,7 @@ def test_the_mirror_pair_is_protected_by_BOTH_g_tiers(monkeypatch):
     green-but-blind: ``orient_benzene``'s (g) and ``_renumber_relative_to``'s (g)
     each produce the PIN on their own, so disabling either leaves the other to do
     it. With BOTH disabled the pair collapses onto the NON-PIN
-    ``6-chloro-2-methylphenol`` -- both spellings agree, but on the name (g)
+    ``6-chloro-2-methylphenol`` -- both spellings agree, but on the name
     forbids. (It no longer SPLITS, because the split needed the crude "position 1
     goes to the alphabetically first substituent at position 1" tier that (g)
     replaced; that tier's key was constant across every survivor, so its stable
@@ -613,7 +613,7 @@ def test_preferred_benzene_parent_ring_is_exercised_and_anchors(monkeypatch):
     assert len(seen) == 2, (
         "expected the anchor once per candidate ring: %s" % (seen,)
     )
-    #...and it actually anchored the -OH ring rather than returning nothing.
+    # ...and it actually anchored the -OH ring rather than returning nothing.
     assert any(pcg for _ring, pcg in seen), seen
 
     # positive 2: a different two-candidate shape
@@ -636,7 +636,7 @@ def test_parent_selection_hint_needs_no_hand_assigned_principal_group():
 
     The Task 9 test concealed this by ASSIGNING the attribute itself, so the
     anchor looked wired while being a no-op for all four external callers
-    (rules/ring_chalcogen_oxide.py:277, rules/multiplicative.py:1795 and:2454,
+    (rules/ring_chalcogen_oxide.py:277, rules/multiplicative.py:1795 and,
     rules/ions.py:2240). Nothing is assigned here.
     """
     from orthonym.namer import (

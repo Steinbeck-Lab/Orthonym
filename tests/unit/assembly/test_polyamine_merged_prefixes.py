@@ -1,7 +1,7 @@
 """A polyamine cites an identical simple prefix on its nitrogens and on its chain as ONE multiplied prefix.
 
-: identical prefixes are one multiplied prefix with all their locants; the N-locants come first
-('N,4-dimethyl-N-(3-methylphenyl)benzamide', the Blue Book; 'N,2-dimethylpropanamide',:21624).
+identical prefixes are one multiplied prefix with all their locants; the N-locants come first
+('N,4-dimethyl-N-(3-methylphenyl)benzamide', the Blue Book; 'N,2-dimethylpropanamide').
 ``composition_primitives.merged_n_and_c_entries``; the old form 'N1,N4-dimethyl-2-methyl...' failed the check.
 """
 import pytest

@@ -10,10 +10,10 @@ with a vocabulary guard (classes M01, M03, M04, M05 of the breadth plan).
 * M03 -- names that carry vocabulary no PIN contains are labelled below the PIN
   (``rules.pin_vocabulary.non_pin_vocabulary``), and the spelling defects of the
   producers the re-run reaches are fixed at the producer: 'acetamide' and the
-  locant-free 'acetate' / 'acetic acid',, 'ethen-1-yl'
-   (d)), the gem-disubstituted ring locant set (f)), 'ene' before
-  prefixes (e)), the indicated hydrogen before the suffix (b)), the
-  hyphen before a locant (a)) and the enclosing-mark order.
+  locant-free 'acetate' / 'acetic acid', 'ethen-1-yl'
+  , the gem-disubstituted ring locant set, 'ene' before
+  prefixes, the indicated hydrogen before the suffix, the
+  hyphen before a locant and the enclosing-mark order.
 * M04 -- descriptors inside substituent prefixes now reach the PIN tier.
 * M05 -- fallbacks that described a different molecule decline instead, so the right
   producer names it ('4-chloronaphthalen-1-yl', 'pyridine-4-carboxamide').
@@ -53,9 +53,9 @@ def _be(smiles):
 # best-effort composition producers, so the name is not certified as the PIN (the
 # paper: "The label pin_unverified means a name in PIN form that only a breadth
 # producer built"; the re-run also built right-molecule non-PINs, e.g. 'methyl
-#...-3-(methoxycarbonyl)pent-3-enoate' for the diester,
+# ...-3-(methoxycarbonyl)pent-3-enoate' for the diester,
 # the Blue Book, and an oxolan-2-one parent beside a senior
-# 1-benzopyran-4-one,:29628). The rows below are the re-run's; every
+# 1-benzopyran-4-one). The rows below are the re-run's; every
 # other row is named by the first (strict) run and stays pin_verified.
 RERUN_BUILT = frozenset({
     # (PB lane R, T1) six rows left this list: 'NCc1csc(-c2cccs2)n1', 'C=C1CC1C(C)=O',
@@ -68,23 +68,23 @@ RERUN_BUILT = frozenset({
     # '3-hydroxy-2,2-dimethyl-3,4-dihydro-2H-1-benzopyran-6-yl' is built by the fusion form.
     # (PIN class program Task 2) '2,5-bis[(4-methoxyphenyl)methyl]-4-methylpyrimidine'
     # is built by the strict first run now (the decorated ring-yl fold at every tier):
-    # (b) (the Blue Book) the pyrimidine is the senior ring, the two
+    # (the Blue Book) the pyrimidine is the senior ring, the two
     # benzene units are its substituents, '7,7-bis[(2-butoxyethoxy)methyl]-...-dioic
-    # acid (PIN)' (:18899) for 'bis[...]' on a senior parent; pin_verified.
+    # acid (PIN)' for 'bis[...]' on a senior parent; pin_verified.
     # (PB lane R, T4) 'C1C2CC3CC1CC(C2)(C3)COC(=O)CCl' left too: its only re-run piece is the cage prefix
-    # 'adamantan-1-yl', built by ``assembly.strict_ring_prefix``, the Blue Book).
+    # 'adamantan-1-yl', built by ``assembly.strict_ring_prefix`` (the Blue Book).
     # '2-[3-methyl-4-(propan-2-yl)phenoxy]-N-[4-(piperidin-1-yl)phenyl]acetamide' is
     # built by the strict first run since the drug lane's Task L3.5 (ring-yl prefixes of
     # two ring systems, the -NH-/-O-/-S- connective): (the Blue Book-
-    # 32693) 'acetamide (PIN)' can be substituted; (:32849) "names
+    # 32693) 'acetamide (PIN)' can be substituted; "names
     # expressing N-substitution by a phenyl group on an amide are preferred IUPAC
-    # names", 'N-phenylacetamide (PIN)' (:32859); pin_verified.
+    # names", 'N-phenylacetamide (PIN)'; pin_verified.
     # (lane L7, item 10) 'C=C1C[C@@H](O)CC(C)(C)[C@@H]1/C=C/C1=CC(=O)OC1' left: its 'methylidene' prefix is no
     # ylidene prefix with an E/Z of its own, and the re-run certificate now certifies it (assembly.pin_rerun)
     # '2-[(4-methoxy-3,5-dimethylpyridin-2-yl)methanesulfinyl]-1H-1,3-benzimidazol-6-ol' left this list: a CH2
     # between a ring and the sulfur of a sulfinyl group is the parent of that group, not the ring's methyl
-    #; rules.parent_selection.single_carbon_hosts_suffix), so the strict first run spells the
-    # prefix 'methanesulfinyl', the Blue Book-28094; ':28150 2-(methanesulfonyl)ethan-1-ol
+    # (rules.parent_selection.single_carbon_hosts_suffix), so the strict first run spells the
+    # prefix 'methanesulfinyl' (the Blue Book; ':28150 2-(methanesulfonyl)ethan-1-ol
     # (PIN)') and it is pin_verified.
     "Cc1nnc(C(C)C)n1C1CC2CCC(C1)N2CC[C@H](NC(=O)C1CCC(F)(F)CC1)c1ccc(O)cc1",
     # (L4, 2026-10-09) '(1R)-2-(cyclopropylamino)-2-oxo-1-phenylethyl 2-cyclopropylquinoline-
@@ -94,8 +94,8 @@ RERUN_BUILT = frozenset({
     # '(2R)-N-cyclopropyl-2-hydroxy-2-phenylacetamide 2-cyclopropylquinoline-4-carboxylate',
     # which the gate rejected) and it is pin_verified: (the Blue Book) "All
     # preferred IUPAC names for esters are named by functional class nomenclature"; the
-    # ester is senior to the amide,:18158), so the amide stays in the group as the
-    # prefixes '2-(cyclopropylamino)-2-oxo' (enclosing marks,,:7232).
+    # ester is senior to the amide, so the amide stays in the group as the
+    # prefixes '2-(cyclopropylamino)-2-oxo' (enclosing marks).
     "CO[C@H]1[C@H](O)[C@@H](O)[C@H](OCc2cc3cc(O)cc(O)c3c(=O)o2)O[C@@H]1CO",
     "CC/C=C\\C[C@H](O)/C=C/[C@@H]1[C@@H](C/C=C\\CCCC(=O)[O-])[C@@H](O)C[C@H]1O",
     "O=C(O)CCCCCC[C@H]1C(=O)C[C@@H](O)[C@@H]1/C=C/[C@@H](O)CCCCCO",
@@ -131,9 +131,9 @@ def _assert_pin(smiles, expected):
 # ---------------------------------------------------------------------------
 
 M01 = [
-    # (the Blue Book) ring-on-chain, '(thiophen-2-yl)methyl' (:16442)
+    # (the Blue Book) ring-on-chain, '(thiophen-2-yl)methyl'
     ("NCc1csc(-c2cccs2)n1", "1-[2-(thiophen-2-yl)-1,3-thiazol-4-yl]methanamine"),  #
-    #:16280 '2-[(4-bromophenyl)methyl]pyridine (PIN)': the decorated ring folds in
+    # '2-[(4-bromophenyl)methyl]pyridine (PIN)': the decorated ring folds in
     ("COc1ccc(Cc2ncc(Cc3ccc(OC)cc3)c(C)n2)cc1",
      "2,5-bis[(4-methoxyphenyl)methyl]-4-methylpyrimidine"),
     ("C=C1CC1C(C)=O", "1-(2-methylidenecyclopropyl)ethan-1-one"),
@@ -155,10 +155,10 @@ def test_m01_best_effort_label_stays_below_the_pin_when_a_breadth_piece_builds_i
     # (PB lane R, T6) 'NCc1csc(-c2cccs2)n1' left this test: its ring-yl is built by
     # ``assembly.strict_ring_prefix``, the twin ships the same name, and both tiers label it pin_verified.
     # (PB lane P) the sulfinylbenzimidazole used here before is named by the strict first run now
-    # ('methanesulfinyl',; the Blue Book row of stood in ('CC(=S)c1ccc(C(=O)O)cc1': its
-    # re-run name '4-(1-sulfanylideneethyl)benzoic acid' was not the PIN '4-(ethanethioyl)benzoic acid',:30246)
+    # ('methanesulfinyl'); the Blue Book row of stood in ('CC(=S)c1ccc(C(=O)O)cc1': its
+    # re-run name '4-(1-sulfanylideneethyl)benzoic acid' was not the PIN '4-(ethanethioyl)benzoic acid')
     # until the thioacyl prefix was built from its acid (test_pin_class_t12_acid_suffixes.py); the dev2000 row
-    # whose re-run name cites '(sulfooxy)',:35916) stands in now.
+    # whose re-run name cites '(sulfooxy)' stands in now.
     smi = "O=S(=O)(O)OC/C=C/c1ccc(O)cc1"
     row = _be(smi)
     assert not is_failure_name(row["name"]), row
@@ -178,7 +178,7 @@ def test_m01_a_non_pin_rerun_name_is_not_shipped_at_the_pin_tier():
     # the only name the re-run can build comes from a best-effort ring writer (the
     # terminal ring namer is never a PIN-tier producer); it carried
     # '1-oxacyclopropan-2-yl' and, since roadmap N5d, the Hantzsch-Widman 'oxiran-2-yl'
-    #, the Blue Book). The PIN tier stays as it was; best-effort
+    # (the Blue Book). The PIN tier stays as it was; best-effort
     # still names it, labelled below the PIN: pin_unverified now that its spelling
     # carries no part the code records as not the PIN, never is_pin (the label of a
     # name a breadth producer built, ``metrics.provenance``). Tier labels -- paper semantics (user decision
@@ -197,7 +197,7 @@ def test_m01_a_non_pin_rerun_name_is_not_shipped_at_the_pin_tier():
 
 def test_m01_systematic_generators_are_not_promoted():
     # terminal_fragment numbers this von Baeyer core with the free valence at 4
-    # ('...-7-oxabicyclo[4.1.0]hept-3-en-4-yl'); (c) before (e)
+    # ('...-7-oxabicyclo[4.1.0]hept-3-en-4-yl'); before (e)
     # (the Blue Book) gives it 3. The PIN tier declines rather than ship it.
     smi = ("CC(C)=CCC/C(C)=C/CC/C(C)=C/C[C@@]12O[C@@H]1C(=O)C(COC(=O)CC(C)(O)CC(=O)O)"
            "=CC2=O")
@@ -213,53 +213,53 @@ def test_m01_systematic_generators_are_not_promoted():
 
 M03 = [
     # (the Blue Book) 'acetic acid (PIN) (substitution allowed)';
-    # 'ethyl diazoacetate (PIN)' (:25925): locants of the alpha carbon omitted
+    # 'ethyl diazoacetate (PIN)': locants of the alpha carbon omitted
     ("C1C2CC3CC1CC(C2)(C3)COC(=O)CCl", "(adamantan-1-yl)methyl chloroacetate"),
     ("CCCCCCCCCCOC(=O)CN1CCCCC1", "decyl (piperidin-1-yl)acetate"),
     ("C/C=C/C(=O)NCC(=O)O", "[(2E)-but-2-enamido]acetic acid"),
     ("CCCCCCCC/C=C\\CCCCCCCC(=O)NCC(=O)[O-]", "[(9Z)-octadec-9-enamido]acetate"),
-    # (:32691-32693) 'acetamide (PIN)', locants kept
+    # 'acetamide (PIN)', locants kept
     ("CC1=C(C=CC(=C1)OCC(=O)NC2=CC=C(C=C2)N3CCCCC3)C(C)C",
      "2-[3-methyl-4-(propan-2-yl)phenoxy]-N-[4-(piperidin-1-yl)phenyl]acetamide"),
     ("C1=CC(=C(C=C1Cl)Cl)CNC(=O)CC#N",
      "2-cyano-N-[(2,4-dichlorophenyl)methyl]acetamide"),
     ("CC(=O)Nc1n[nH]c(-c2ccccc2)c1C#Cc1ccccc1",
      "N-[5-phenyl-4-(phenylethynyl)-1H-pyrazol-3-yl]acetamide"),
-    # (d) (:2891), '2-chloroethen-1-yl (preferred prefix)' (:3003)
+    #, '2-chloroethen-1-yl (preferred prefix)'
     ("O=C(O)/C=C/c1ccc(C(=O)O)o1", "5-[(1E)-2-carboxyethen-1-yl]furan-2-carboxylic acid"),
-    # (f) (:3301): the gem-dimethyl carrier counts twice -> {2,2,4,6}; (:7446) the
+    #: the gem-dimethyl carrier counts twice -> {2,2,4,6}; the
     # marks of the group that holds a '[...]' are braces, the parentheses of the descriptor being
-    # the first level,:7488)
+    # the first level
     ("C=C1C[C@@H](O)CC(C)(C)[C@@H]1/C=C/C1=CC(=O)OC1",
      "4-{(1E)-2-[(1S,4S)-4-hydroxy-2,2-dimethyl-6-methylidenecyclohexyl]ethen-1-yl}"
      "furan-2(5H)-one"),
-    # (e) (:3288-3290): 'ene' before the prefixes
+    #: 'ene' before the prefixes
     ("CC1=CCC(CC1)C(=C)CCO", "3-(4-methylcyclohex-3-en-1-yl)but-3-en-1-ol"),
-    # (b) before (c) (:3246): the indicated hydrogen first
+    # before (c): the indicated hydrogen first
     ("Oc1ccc2nc[nH]c2c1", "1H-1,3-benzimidazol-6-ol"),
     ("Cc1nc2ccc(C(=O)O)cc2[nH]1", "2-methyl-1H-1,3-benzimidazole-6-carboxylic acid"),
     ("Clc1ccc2nc[nH]c2c1", "6-chloro-1H-1,3-benzimidazole"),
     ("COc1c(C)cnc(CS(=O)c2nc3ccc(O)cc3[nH]2)c1C",
      "2-[(4-methoxy-3,5-dimethylpyridin-2-yl)methanesulfinyl]-1H-1,3-benzimidazol-6-ol"),
-    # (a) (:6938): a hyphen separates a locant from a word
+    #: a hyphen separates a locant from a word
     ("COc1ccc(C2=C(Cc3ccc4c(c3)CC(O)C(C)(C)O4)[C@H](OC)OC2=O)cc1",
      "(5R)-4-[(3-hydroxy-2,2-dimethyl-3,4-dihydro-2H-1-benzopyran-6-yl)methyl]-5-methoxy-"
      "3-(4-methoxyphenyl)furan-2(5H)-one"),
-    # (:2869) the ring suffix keeps its locant once a ring prefix is cited,
-    # and N- and ring prefixes form one alphanumerical series,:3477)
+    # the ring suffix keeps its locant once a ring prefix is cited,
+    # and N- and ring prefixes form one alphanumerical series
     ("Cc1nnc(C(C)C)n1C1CC2CCC(C1)N2CC[C@H](NC(=O)C1CCC(F)(F)CC1)c1ccc(O)cc1",
      "4,4-difluoro-N-[(1S)-1-(4-hydroxyphenyl)-3-{3-[3-methyl-5-(propan-2-yl)-4H-1,2,4-"
      "triazol-4-yl]-8-azabicyclo[3.2.1]octan-8-yl}propyl]cyclohexane-1-carboxamide"),
     ("O=C(NC1CCCC1)C1CCC(F)(F)CC1", "N-cyclopentyl-4,4-difluorocyclohexane-1-carboxamide"),
     ("O=C(Nc1ccccc1)C1CCC(O)CC1", "4-hydroxy-N-phenylcyclohexane-1-carboxamide"),
-    # (:7232) a compound prefix is enclosed: '2-(cyclopropylamino)-2-oxo'
+    # a compound prefix is enclosed: '2-(cyclopropylamino)-2-oxo'
     ("C1CC1C2=NC3=CC=CC=C3C(=C2)C(=O)O[C@H](C4=CC=CC=C4)C(=O)NC5CC5",
      "(1R)-2-(cyclopropylamino)-2-oxo-1-phenylethyl 2-cyclopropylquinoline-4-carboxylate"),
-    # with '*S*-(2-cyanoethyl)... (PIN)' (:31765): a complex S-alkyl
-    # word is enclosed; 'ethanethioic S-acid (PIN)' (:6662)
+    # with '*S*-(2-cyanoethyl) ... (PIN)': a complex S-alkyl
+    # word is enclosed; 'ethanethioic S-acid (PIN)'
     ("CC(=O)SCCCO", "S-(3-hydroxypropyl) ethanethioate"),
     ("CC(=O)SC(C)C", "S-(propan-2-yl) ethanethioate"),
-    # (:7444-7446) nesting order {}
+    # () nesting order {[( )]}
     ("CO[C@H]1[C@H](O)[C@@H](O)[C@H](OCc2cc3cc(O)cc(O)c3c(=O)o2)O[C@@H]1CO",
      "3-({[(2R,3R,4R,5S,6R)-3,4-dihydroxy-6-(hydroxymethyl)-5-methoxyoxan-2-yl]oxy}"
      "methyl)-6,8-dihydroxy-1H-2-benzopyran-1-one"),
@@ -317,7 +317,7 @@ def test_m04_substituent_stereo_at_the_pin_tier(smiles, expected):
 def test_m05_fused_ring_is_not_read_as_a_decorated_monocycle():
     # was '2-chloro-5-[(3-fluorobenzoyl)oxy]bicyclo[4.4.0]deca-...' at best-effort and
     # nothing at the PIN tier; a monocycle reading of the fused ring gave
-    # '2,3-dibutyl-4-chlorophenyl': the fused system is named as a whole)
+    # '2,3-dibutyl-4-chlorophenyl' (the fused system is named as a whole)
     _assert_pin("C1=CC=C2C(=C1)C(=CC=C2Cl)OC(=O)C3=CC(=CC=C3)F",
                 "4-chloronaphthalen-1-yl 3-fluorobenzoate")
 
@@ -340,7 +340,7 @@ def test_m05_ring_on_ring_prefix_keeps_its_decorations():
     # the two-ring compound prefix named only the ring skeletons and dropped the
     # chloro ('1-(1-phenylpiperazin-4-yl)', a different molecule the round trip
     # rejected); it now declines a decorated ring and the ring-by-ring producers
-    # name the group, the Blue Book)
+    # name the group (the Blue Book)
     _assert_pin("CC1=CC(=C(C=C1)C)OCC(CN2CCN(CC2)C3=CC(=CC=C3)Cl)O",
                 "1-[4-(3-chlorophenyl)piperazin-1-yl]-3-(2,5-dimethylphenoxy)propan-2-ol")
     from orthonym.rules.ring_assemblies import (
@@ -359,7 +359,7 @@ def test_m05_ring_on_ring_prefix_keeps_its_decorations():
 # ---------------------------------------------------------------------------
 
 GUARDED = [
-    # '{1-[(adamantan-1-yl)methyl]ethyl}', the Blue Book 'not
+    # '{1-[(adamantan-1-yl)methyl]ethyl}' (the Blue Book 'not
     # 1-(hydroxymethyl)ethyl'); the PIN prefix is 1-(adamantan-1-yl)propan-2-yl
     "CC(CC12CC3CC(C1)CC(C3)C2)NCCO",
     # '1-benzylethyl' (benzyl is phenylmethyl; the prefix chain is propan-2-yl)
@@ -371,7 +371,7 @@ GUARDED = [
     # a ring assembly '3-(...-1H-indol-3-yl)-1H-indole-...' is not the
     # '[3,3'-bi-1H-indole]' PIN
     # ('N#Cc1ccccc1Cc1ccccc1C#N' left this list: the strict path now builds its PIN
-    # '2,2'-methylenedibenzonitrile', the Blue Book),
+    # '2,2'-methylenedibenzonitrile' (the Blue Book),
     # test_the_guarded_multiplicative_is_now_the_pin)
     "Oc1cc2[nH]cc(-c3c[nH]c4cc(O)c(O)cc34)c2cc1O",
     # ('CNC(=O)C1CCC(C)CC1' left this list: the strict path now builds its PIN
@@ -380,14 +380,14 @@ GUARDED = [
 
 
 def test_the_guarded_multiplicative_is_now_the_pin():
-    # (the Blue Book); '2,2'-methylenedibenzonitrile (PIN)' (:2648),
+    # (the Blue Book); '2,2'-methylenedibenzonitrile (PIN)',
     # built by the general multiplicative detector (PIN class program, Task 10)
     _assert_pin("N#Cc1ccccc1Cc1ccccc1C#N", "2,2'-methylenedibenzonitrile")
 
 
 def test_the_guarded_amide_is_now_the_pin():
     # the N- and C-methyl are one multiplied prefix and the suffix keeps its locant
-    # (b), the Blue Book;,:2869; ':32879
+    # (the Blue Book;; ':32879
     # N,4-dimethyl-N-(3-methylphenyl)benzamide (PIN)'); the strict path's first run
     # builds it, so no re-run is involved
     smi = "CNC(=O)C1CCC(C)CC1"
@@ -413,7 +413,7 @@ def test_guarded_rerun_name_is_not_labelled_pin(smiles):
 ])
 def test_m03_located_prefix_numbers_its_substituent_low(smiles, expected):
     # the free valence sits at the centre of the three-carbon prefix chain either
-    # way (c)); the substituent then takes the lower locant, (f)
+    # way; the substituent then takes the lower locant
     # (the Blue Book) -- never '3-(adamantan-1-yl)propan-2-yl'
     be = _be(smiles)
     assert be["name"] == expected, be

@@ -5,14 +5,14 @@ The standard InChI moves every hydron of a protonated (onium) atom into one
 mobile /p layer, so the full standard InChIKey cannot tell WHICH atom carries
 the charge. Protonation isomers of one cation share one key:
 
-    C[NH2+]CCC(=O)NC vs CNCCC(=O)[NH2+]C (aminium vs amidium)
-    C[NH2+]CCC#N vs CNCCC#[NH+] (aminium vs nitrilium)
-    C[NH+](C)CCN vs CN(C)CC[NH3+] (tertiary vs primary aminium)
+    C[NH2+]CCC(=O)NC   vs  CNCCC(=O)[NH2+]C   (aminium vs amidium)
+    C[NH2+]CCC#N       vs  CNCCC#[NH+]        (aminium vs nitrilium)
+    C[NH+](C)CCN       vs  CN(C)CC[NH3+]      (tertiary vs primary aminium)
 
 Every gate that accepts a name on full-key equality alone is therefore blind to
 a name that puts the '-ium' on the wrong nitrogen ('N-methyl-3-(methylamino)-
 propanamidium' for the protonated amine). (the Blue Book) and
-Table 7.4 (:41417-41424) define 'amidium', 'nitrilium', 'aminium' as the
+Table 7.4 define 'amidium', 'nitrilium', 'aminium' as the
 cationic form OF that characteristic group, so such a name denotes a different
 species.
 
@@ -21,17 +21,18 @@ charge sits on a substituted atom. The standard InChI adds the missing hydron
 back (or takes the extra one off) and records it in the /p layer, so these
 share one key too:
 
-    O=C([O-])Cc1ccccc1C(=O)O.[Na+] vs O=C(O)Cc1ccccc1C(=O)[O-].[Na+]
-    C[N+]1=CNc2ccccc21 vs C[NH+]1C=Nc2ccccc21
+    O=C([O-])Cc1ccccc1C(=O)O.[Na+]  vs  O=C(O)Cc1ccccc1C(=O)[O-].[Na+]
+    C[N+]1=CNc2ccccc21              vs  C[NH+]1C=Nc2ccccc21
 
 'sodium 2-(carboxymethyl)benzoate' is the second salt (the ring carboxylate is
 the anion); the first is 'sodium (2-carboxyphenyl)acetate'. "Acid
-salts" (the Blue Book-31596): method (1) cites "the free acid... as a
-prefix to the name of the anion", and an anion is senior to an acid, '4 Anions' before '7 Acids',:18167). '1-methyl-1H-benzimidazol-1-ium'
+salts" (the Blue Book): method (1) cites "the free acid ... as a
+prefix to the name of the anion", and an anion is senior to an acid (
+Table 4.1, '4 Anions' before '7 Acids'). '1-methyl-1H-benzimidazol-1-ium'
 puts the added hydron on N-1, beside the methyl group; the first cation, with the
-hydron on N-3, is '1-methyl-1H-benzimidazol-3-ium',:41368: the
+hydron on N-3, is '1-methyl-1H-benzimidazol-3-ium' (: the
 'ium' cation is formed "by adding one or more hydrons to any position"; the
-example '1H-imidazol-3-ium (PIN)',:41396).
+example '1H-imidazol-3-ium (PIN)').
 
 Two rules, applied in order:
 
@@ -65,7 +66,7 @@ Two rules, applied in order:
        ammonium N to the carboxylate of the same R-CH(NH3+)-COO- unit
        (``_neutralised_pair_matches``). This is the part-molecule case of the
        zwitterion that (the Blue Book) names as the neutral
-       amino acid ('2-aminopropanoic acid rather than... 2-azaniumylpropanoate');
+       amino acid ('2-aminopropanoic acid rather than ... 2-azaniumylpropanoate');
        another pairing (the ammonium with a side-chain carboxylate or a sulfonate)
        is another protomer.
    (c) only for a name that cites the acid hydrons with the method (2) word
@@ -76,11 +77,11 @@ Two rules, applied in order:
        A name that multiplies an ion word citing hydrogen ('disodium bis(methyl
        hydrogen phosphate)') names identical units: when the input is those
        identical units as drawn, their hydrons are pooled across the units
-       (``_names_multiplied_hydrogen_unit``, ``_oxoacid_fragments_identical``).
+       (``_names_multiplied_hydrogen_unit````_oxoacid_fragments_identical``).
        (the Blue Book) names the acid salts of di- and polynuclear noncarbon
        oxoacids "in the same way as neutral salts, the remaining acid hydrogen
        atom(s) being indicated by the word 'hydrogen' (or 'dihydrogen', etc., as
-       appropriate)", and (:31619) the acid salts of organic
+       appropriate)", and the acid salts of organic
        derivatives of polybasic inorganic oxoacids by the same method (2); such a
        name does not place the hydrons among equivalent groups ('disodium
        dihydrogen diphosphate' and 'disodium dihydrogen methanediphosphonate' are
@@ -145,7 +146,7 @@ _ISOELECTRONIC_NEUTRAL = {
 
 def _neutral_analogue_inchi(mol):
     """Standard InChI (stereo off) of ``mol`` with every singly charged main-group
-    atom replaced by its isoelectronic neutral atom (N+ -> C, O- -> F,...) keeping
+    atom replaced by its isoelectronic neutral atom (N+ -> C, O- -> F, ...) keeping
     its bonds and hydrogens, and every unbonded charged atom without hydrogen (a
     metal cation, a halide) left out. In the analogue the charges are fixed atoms,
     so its mobile-H groups hold only the NEUTRAL heteroatoms' hydrons: two
@@ -293,13 +294,13 @@ def _neutralised_pair_matches(mi, mo, fixed_h_parse) -> bool:
 
 
 #: Central atoms of the noncarbon oxoacids whose acid salts the Blue Book names
-#: with a separate 'hydrogen' word whatever the hydron's site,
-#:, and the chalcogens of their acid groups (-OH / -O(-) and their
+#: with a separate 'hydrogen' word whatever the hydron's site (
+#:), and the chalcogens of their acid groups (-OH / -O(-) and their
 #: chalcogen analogues).
 _OXOACID_CENTRES = frozenset({5, 14, 15, 16, 33, 34, 51, 52})
 _ACID_CHALCOGENS = frozenset({8, 16, 34, 52})
 
-#: The method (2) acid-salt word: 'hydrogen', 'dihydrogen',...
+#: The method (2) acid-salt word: 'hydrogen', 'dihydrogen', ...
 _HYDROGEN_WORD_RE = re.compile(r"^(?:di|tri|tetra|penta|hexa|hepta|octa)?hydrogen$")
 #: A multiplied ion word whose unit cites acid hydrogen: 'bis(methyl hydrogen phosphate)'.
 _MULTIPLIED_UNIT_RE = re.compile(r"^(?:bis|tris|tetrakis)\((?P<unit>.+)\)$")
@@ -326,8 +327,8 @@ def _top_level_words(name: str):
 
 def _names_acid_hydrons_without_site(name) -> bool:
     """True iff ``name`` cites acid hydrons with the method (2) word in the salt
-    position: a 'hydrogen' / 'dihydrogen'... word outside enclosing marks,
-    after at least one word (the cation or cations, (2) "inserted as
+    position: a 'hydrogen' / 'dihydrogen' ... word outside enclosing marks,
+    after at least one word (the cation or cations, "inserted as
     a separate word between the name(s) of the cation(s) and the name of the
     anion", the Blue Book) and before the anion word."""
     words = _top_level_words(name) if name else []
@@ -462,7 +463,7 @@ def protonation_site_verdict(input_smiles: str, parsed_smiles: str,
         lambda: _protonation_site_verdict_impl(input_smiles, parsed_smiles, name))
 
 
-#: The cationic suffix of an amidine group (1), Table 7.4): 'imidamide' / 'carboximidamide'
+#: The cationic suffix of an amidine group (Table 7.4): 'imidamide' / 'carboximidamide'
 #: with 'ium' added, as in '5lambda5-quinolizin-5-ylium-2-carboximidamidium (PIN)'.
 _AMIDINIUM_SUFFIX_RE = re.compile(r"imidamidium(?![a-z])")
 
@@ -486,11 +487,11 @@ def _amidinium_site_left_open(mi, mo, name) -> bool:
     """True iff the name cites the cationic amidine suffix ('...imidamidium') and the parse ``mo`` is
     the input ``mi`` with the hydron on the other nitrogen of the one amidine group.
 
-     (the Blue Book) "Cationic suffixes derived from names of... amides, imides,
+    (the Blue Book) "Cationic suffixes derived from names of ... amides, imides,
     nitriles, amines, and imines are formed by adding the suffix 'ium' to the basic suffix": the
     amidine group is expressed by 'imidamide', so its cation by 'imidamidium', a suffix
     that does not say which of the two nitrogens holds the hydron; the Blue Book draws the charge
-    delocalised over both ('5lambda5-quinolizin-5-ylium-2-carboximidamidium (PIN)',:42217, a
+    delocalised over both ('5lambda5-quinolizin-5-ylium-2-carboximidamidium (PIN)', a
     carbon bearing =NH2(+) and -NH2). OPSIN reads the suffix with the hydron on the amide
     nitrogen (CC(=N)[NH3+]), which the fixed-H InChI tells from the delocalised amidinium
     (CC(N)=[NH2+]). The two are the same species when removing one hydron from the amidine

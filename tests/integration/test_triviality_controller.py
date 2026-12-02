@@ -2,7 +2,7 @@
 
 Verify retained-name + multiplier transitions stay IUPAC-compliant after
 a phase's retained-name expansion. Each test cites:
-  - The QMUL P-section URL,,,
+  - The QMUL P-section URL
   - AUTONOM-1990 section 10 (Wisniewski 1990, J. Chem. Inf. Comput. Sci. 30, 324-332)
   - V18 plan section 6 line 1031 (triviality controller scope-extension mandate)
   - a phase internal notes +
@@ -44,9 +44,9 @@ class TestRetainedNameMultiplierTransitions:
 
     Each parametrized case verifies that when a retained name is substituted
     for a systematic-name fragment during assembly, the multiplier choice
-    (di- for retained simple substituents per, bis- for substituents
-    with internal locants per and the alphabetization first-letter
-    citation order + stay IUPAC-compliant.
+    (di- for retained simple substituents per bis- for substituents
+    with internal locants per) and the alphabetization first-letter
+    citation order (+) stay IUPAC-compliant.
 
     Per internal notes: tests verify pre-existing assembly behavior; failures
     filed as a phase IM (multiplicative.py completion).
@@ -75,7 +75,7 @@ class TestRetainedNameMultiplierTransitions:
             # 1,4-dicarbamoylbenzene; expect 'carbamoyl' multiplier transition
             # a phase -T2: composer.py emits 'benzene-1,4-dicarboxamide'
             # via the carboxamide handler; the retained 'carbamoyl' substituent
-            # form is not selected when both groups are PG-equivalent
+            # form is not selected when both groups are PG-equivalent (
             # carboxamide-as-suffix path wins over carbamoyl-as-prefix retained
             # substitution). a phase multiplicative.py + carbamoyl-prefix path.
             pytest.param(
@@ -174,16 +174,16 @@ class TestRetainedNameMultiplierTransitions:
 
 
 class TestMultiplierAlphabetization:
-    """V18 section 6 line 1031 - alphabetization first-letter rule +.
+    """V18 section 6 line 1031 - alphabetization first-letter rule (+).
 
     Multiplicative prefixes (di-, tri-, tetra-, bis-, tris-, tetrakis-) are
-    IGNORED for alphabetical citation order per; the first letter of
+    IGNORED for alphabetical citation order per the first letter of
     the substituent stem governs citation order per.
     """
 
     @pytest.mark.integration
     def test_di_prefix_does_not_affect_alphabetization(self):
-        """: multiplicative prefixes do NOT alter alphabetical order.
+        """multiplicative prefixes do NOT alter alphabetical order.
 
         For 1-bromo-3,5-diacetoxybenzene (or its IUPAC PIN equivalent), the
         citation order should be acetoxy < bromo (acetoxy starts with 'a',
@@ -203,7 +203,7 @@ class TestMultiplierAlphabetization:
         # change-asserted-value (lane l17 suite fix, item 2): 1-bromo-3,5-diacetoxybenzene is named by functional class,
         # '5-bromo-1,3-phenylene diacetate', and its 'acet' is the anion of the ester, which follows the organyl group, not a
         # prefix to order against 'bromo'. Primary source: "Polyesters formed from a single 'alcoholic'
-        # component",: "When anions are identical functional class multiplicative nomenclature is used. Names
+        # component", "When anions are identical functional class multiplicative nomenclature is used. Names
         # are formed by citing the multivalent group, the multiplicative prefix, and the multiplied anionic component name."
         # (the Blue Book). Independent check: ``assert_full_rt`` reads the name back with OPSIN to the full InChIKey.
         # Mutation: the name at the lane base is '1,5-bis(acetyloxy)-3-bromobenzene'.
@@ -213,7 +213,7 @@ class TestMultiplierAlphabetization:
         assert name == "5-bromo-1,3-phenylene diacetate", name
         assert_full_rt(name, smiles)
         # The alphanumerical order of the detachable prefixes where the acetyloxy groups stay prefixes (a carboxylic acid is
-        # senior to the ester): 'acet' < 'brom' although the multiplied prefix is 'bis',.
+        # senior to the ester): 'acet' < 'brom' although the multiplied prefix is 'bis'.
         smiles = "CC(=O)Oc1cc(C(=O)O)cc(OC(C)=O)c1Br"
         name = name_compound(smiles)
         assert name == "3,5-bis(acetyloxy)-4-bromobenzoic acid", name
@@ -374,7 +374,7 @@ class TestType3Branch:
     def test_xylene_no_italic_locant_reach_bound(self, smiles):
         # HONEST reach-bound: the dimethylbenzene node is COARSE, so the swap to "1,2-xylene" does
         # NOT fire end-to-end (the swap LOGIC is proven by TestXyleneStemAssembly). Invariant: the
-        # controller NEVER emits an italic o-/m-/p- locant , fired or not.
+        # controller NEVER emits an italic o-/m-/p- locant, fired or not.
         out = name_compound(smiles, enable_triviality_controller=True).lower()
         assert not any(t in out for t in ("o-xylene", "m-xylene", "p-xylene"))
 
@@ -392,12 +392,12 @@ class TestMultiplierFeedback:
     def test_complex_substituent_uses_bis(self):
         # (Test id kept.) An UNSUBSTITUTED retained component such as '1,2-xylene' takes
         # 'di', not 'bis' (no plan ruling; derived from the quoted rules): "General
-        # methodology" "(a)... Simple components are unsubstituted parent hydrides...; or
+        # methodology" "(a) ... Simple components are unsubstituted parent hydrides ...; or
         # retained names, such as acetic acid. All of these are multiplied by the
         # multiplicative prefixes 'di', 'tri', etc." the Blue Book; "(c) any component
         # which is substituted automatically requires use of the multiplicative forms 'bis',
-        # 'tris', etc.":7035; "1,4-di(propan-2-yl)cyclohexane (PIN)":25719 against
-        # "1,2-bis(bromomethyl)benzene (PIN)":25811 (the predicate is 'substituted', see
+        # 'tris', etc."; "1,4-di(propan-2-yl)cyclohexane (PIN)" against
+        # "1,2-bis(bromomethyl)benzene (PIN)" (the predicate is 'substituted', see
         # _recompute_multiplicative_prefix). Non-name assert: no round trip applies.
         from orthonym.assembly.retained_substitution import _build_rewrite
         from orthonym.data.triviality_controller_seed import SEED_TABLE
@@ -448,10 +448,10 @@ class TestType2aNonPrincipalSubstituent:
 
 class TestXyleneStemAssembly:
     """ regression (code review 2026-05-30). The swap output for a xylene is built by
-    ``_build_rewrite``, NOT a hand-assembled ``NameTreeNode(parent_stem="xylene",...)`` the
+    ``_build_rewrite``, NOT a hand-assembled ``NameTreeNode(parent_stem="xylene", ...)`` the
     controller never produces. ``_build_rewrite`` sets ``parent_stem`` to the FULL seed name
     ("1,2-xylene") and — because the retained name already embeds the locant cluster — RESETS
-    ``node.locants`` to  so the serializer does NOT prepend a second cluster. The pre-fix code
+    ``node.locants`` to () so the serializer does NOT prepend a second cluster. The pre-fix code
     kept ``locants=(1,2)`` AND ``parent_stem="1,2-xylene"`` and emitted the malformed
     "1,2-1,2-xylene". This test exercises the REAL swap path so the bug cannot hide again."""
 

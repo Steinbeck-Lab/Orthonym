@@ -52,7 +52,7 @@ def test_a_salt_whose_name_omits_the_configuration_keeps_its_name():
     ("C/C(N)=N/C", "(1Z)-N'-methylethanimidamide", "N'-methylethanimidamide"),
 ])
 def test_the_key_blind_configuration_is_cited_in_the_pin(smiles, name, plain_name):
-    """ Stereodescriptors used in substitutive nomenclature (the Blue Book): "In preferred IUPAC
+    """Stereodescriptors used in substitutive nomenclature (the Blue Book): "In preferred IUPAC
     names, stereodescriptors, preceded by a locant, must be cited to specify each stereogenic unit". The producer
     cites the configuration the key does not encode, and the gate checks it on the isomeric SMILES; the same
     drawing without a configuration keeps its plain PIN."""
@@ -73,7 +73,7 @@ def test_the_key_blind_configuration_is_cited_in_the_pin(smiles, name, plain_nam
     ("OC(=O)c1cc(/C=N/O)ccc1C(N)=NC", ""),
 ])
 def test_the_prefix_descriptor_belongs_to_the_one_ring_amidine(smiles, descriptor):
-    """Review fix: (b) (the Blue Book) cites a substituent group's descriptor at its front, so the
+    """Review fix: (the Blue Book) cites a substituent group's descriptor at its front, so the
     descriptor must be the configuration of that group's own C=N."""
     from orthonym.rules.amidine_stereo import amidine_prefix_descriptor
     assert amidine_prefix_descriptor(Chem.MolFromSmiles(smiles)) == descriptor

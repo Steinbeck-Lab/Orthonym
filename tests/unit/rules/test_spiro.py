@@ -34,7 +34,7 @@ from orthonym.perception.rings import get_spiro_atoms
 
 
 class TestIsSpiroSystem:
-    """Tests for is_spiro_system function."""
+    """Tests for is_spiro_system() function."""
 
     @pytest.mark.unit
     def test_spiro_4_5_decane(self):
@@ -75,7 +75,7 @@ class TestIsSpiroSystem:
 
 
 class TestGetSpiroRingSizes:
-    """Tests for get_spiro_ring_sizes function."""
+    """Tests for get_spiro_ring_sizes() function."""
 
     @pytest.mark.unit
     def test_spiro_4_5_ring_sizes(self):
@@ -126,7 +126,7 @@ class TestGetSpiroRingSizes:
 
 
 class TestGenerateSpiroDescriptor:
-    """Tests for generate_spiro_descriptor function."""
+    """Tests for generate_spiro_descriptor() function."""
 
     @pytest.mark.unit
     def test_spiro_4_5_descriptor(self):
@@ -183,7 +183,7 @@ class TestGenerateSpiroDescriptor:
 
 
 class TestNameSpiroSystem:
-    """Tests for name_spiro_system function."""
+    """Tests for name_spiro_system() function."""
 
     @pytest.mark.unit
     def test_spiro_4_5_decane(self):
@@ -227,7 +227,7 @@ class TestNameSpiroSystem:
 
 
 class TestGetSpiroNumbering:
-    """Tests for get_spiro_numbering function."""
+    """Tests for get_spiro_numbering() function."""
 
     @pytest.mark.unit
     def test_numbering_covers_all_atoms(self):
@@ -308,7 +308,7 @@ class TestEdgeCases:
 
 
 class TestGetRingsFromSpiroCenter:
-    """Tests for get_rings_from_spiro_center function."""
+    """Tests for get_rings_from_spiro_center() function."""
 
     @pytest.mark.unit
     def test_returns_two_rings(self):
@@ -331,7 +331,7 @@ class TestGetRingsFromSpiroCenter:
 
 
 class TestGetSpiroSubstituents:
-    """Tests for get_spiro_substituents function."""
+    """Tests for get_spiro_substituents() function."""
 
     @pytest.mark.unit
     def test_unsubstituted_empty(self):
@@ -452,8 +452,8 @@ class TestDispiroNaming:
     @pytest.mark.unit
     def test_dispiro_descriptor_format(self):
         """Dispiro descriptor has format dispiro[a.b.c^m.d^n]: the superscript
-        locants of the spiro atoms reached a second time,
-        the Blue Book; 'dispiro[3.2.3^7.2^4]dodecane (PIN)':9981)."""
+        locants of the spiro atoms reached a second time (
+        the Blue Book; 'dispiro[3.2.3^7.2^4]dodecane (PIN)')."""
         mol = Chem.MolFromSmiles('C1CC12CC1(CC1)C2')
         name = name_spiro_system(mol)
         assert name is not None

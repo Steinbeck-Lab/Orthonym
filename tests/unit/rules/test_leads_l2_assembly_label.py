@@ -1,24 +1,24 @@
 """Leads L2 (A): a ring assembly that a non-assembly producer takes apart is not a PIN (item 32 part A
 and the label half of N9b).
 
-``### **** DEFINITIONS`` (the Blue Book),:15542 "Two or more cyclic systems (single rings
+``### DEFINITIONS`` (the Blue Book), "Two or more cyclic systems (single rings
 or fused systems, alicyclic von Baeyer systems, spiro systems, phane systems, fullerenes) that are
 directly joined to each other by single or double bonds are called 'ring assemblies' when the number
 of such direct ring junctions is one less than the number of cyclic systems involved.";
-``### **** Preferred IUPAC names and numbering for ring assemblies`` (:24070), ``****``
-(:24072) "Preferred IUPAC names for assemblies of two or more identical cyclic systems joined by a
+``### Preferred IUPAC names and numbering for ring assemblies``````
+"Preferred IUPAC names for assemblies of two or more identical cyclic systems joined by a
 single bond are formed using the names of parent hydrides rather than the names of substituent
-groups", example:24076 "2,2'-bi(bicyclo[2.2.2]octane) (PIN)"; ``## **** UNSATURATION IN RING
-ASSEMBLIES COMPOSED OF MONOCYCLIC MANCUDE AND SATURATED RINGS`` (:24151),:24153 "the use of hydro
+groups", example "2,2'-bi(bicyclo[2.2.2]octane) (PIN)"; ``## UNSATURATION IN RING
+ASSEMBLIES COMPOSED OF MONOCYCLIC MANCUDE AND SATURATED RINGS``, "the use of hydro
 prefixes is preferred, except in the case of a two ring assembly consisting of one benzene ring and a
-cyclohexane ring",:24159 "1,2,3,4,5,6-hexahydro-2,2'-bipyridine (PIN) 2-(piperidin-2-yl)pyridine";
-``### **** Ring assemblies composed of monocyclic components`` (:17077),:17083
-"2,3-dihydro-1,1'-biphenyl (PIN) (numbering shown) (cyclohexa-1,3-dien-1-yl)benzene";:16884
+cyclohexane ring", "1,2,3,4,5,6-hexahydro-2,2'-bipyridine (PIN) 2-(piperidin-2-yl)pyridine";
+``### Ring assemblies composed of monocyclic components``
+"2,3-dihydro-1,1'-biphenyl (PIN) (numbering shown) (cyclohexa-1,3-dien-1-yl)benzene"
 "1',2',3',4'-tetrahydro-1,2'-binaphthalene (PIN)".
 
 Seven producers build the substitutive names below (ring_assemblies.py cannot take them: its
 ``detect_ring_assembly`` needs every ring system joined), and all of them pass the one call site of
-the spelling checks (``namer.py`` ``check_pin_spelling``), so the check ````
+the spelling checks (``namer.py`` ``check_pin_spelling``), so the check
 (``validation/spelling/checks_assembly.py``) decides the class. The round trip cannot: OPSIN reads
 both spellings of each molecule back to the same full InChIKey, which the last test shows.
 """
@@ -79,7 +79,7 @@ ENGINE_IDS = [row[0] for row in ENGINE_SPLIT]
 
 #: DT3 step A (``assembly/pin_rerun.py``): the default tier's first run of this row is the split name above, which
 #: the check declines; the promotion re-run then builds the PIN of the row (the construction of
-#: "Substituent prefixes derived from ring assemblies", the Blue Book, example:16118
+#: "Substituent prefixes derived from ring assemblies", the Blue Book, example
 #: '[1,1'-biphenyl]-4-yl (preferred prefix)'), so the default tier no longer declines the row but ships the PIN
 RERUN_NAMED = {"assembly-in-a-prefix"}
 DECLINED_SPLIT = [row for row in ENGINE_SPLIT if row[0] not in RERUN_NAMED]
@@ -89,10 +89,10 @@ DECLINED_IDS = [row[0] for row in DECLINED_SPLIT]
 CONTROLS = [
     ("COc1ccc(-c2ccccn2)nc1", "5-methoxy-2,2'-bipyridine"),
     ("OCCc1ccc(-c2ccccn2)nc1", "2-([2,2'-bipyridin]-5-yl)ethan-1-ol"),
-    #:24153 "except in the case of a two ring assembly consisting of one benzene ring and a
-    # cyclohexane ring" (:24157 'cyclohexylbenzene (PIN)')
+    # "except in the case of a two ring assembly consisting of one benzene ring and a
+    # cyclohexane ring" ('cyclohexylbenzene (PIN)')
     ("C1CCC(CC1)c1ccccc1", "cyclohexylbenzene"),
-    # (a): the heterocycle is the senior ring; benzene and pyridine are no assembly
+    # the heterocycle is the senior ring; benzene and pyridine are no assembly
     ("Cc1ccc(cc1Oc1ccccn1)-c1ccccc1", "2-[(4-methyl[1,1'-biphenyl]-3-yl)oxy]pyridine"),
     # a book PIN whose assembly is a ring-nitrogen junction of two different-element ring members
     ("n1ccccc1-c1ccccc1", "2-phenylpyridine"),
@@ -140,15 +140,15 @@ def test_the_pin_reads_back_to_the_full_inchikey(_id, smiles, split, pin, _why):
     ("[1,1'-biphenyl]-4-yl", 1),
     ("1,1':4',1''-terphenyl", 1),
     ("1,1':2',1''-ter(cyclopropane)", 1),
-    ("1^1,2^1:2^2,3^1-tercyclopropane", 1),               # composite locants (:15655), never primes
+    ("1^1,2^1:2^2,3^1-tercyclopropane", 1),               # composite locants, never primes
     ("4H-2,4'-bi-1,4-oxazine", 1),                        # the hyphen form of a locant-initial component
-    ("1,1'-bistibinane", 1),                              #:39103: 'bi' + 'stibinane' is no 'bis'
+    ("1,1'-bistibinane", 1),                              #: 'bi' + 'stibinane' is no 'bis'
     ("4,4'-bis(4-chlorophenyl)benzene", 0),               # 'bis' before an enclosing mark multiplies
     ("2,2'-di-tert-butylbenzene", 0),                     # 'tert-' is no 'ter'
     ("2,2'-terephthaloyldibenzene", 0),
-    ("[1,1'-bi(cyclohexan)]-4-yl-4'-ylidene", 1),         #:16122
+    ("[1,1'-bi(cyclohexan)]-4-yl-4'-ylidene", 1),         #
     ("1λ4,1'λ4-bithiophene", 1),                          # a lambda convention inside the junction locants
-    ("3a,3'a-biindene", 1),                               #:15609 (PIN)
+    ("3a,3'a-biindene", 1),                               # (PIN)
     ("(2-(pyridin-2-yl)pyridine)", 0),
 ])
 def test_the_assembly_texts_are_counted_lexically(name, count):
@@ -156,7 +156,7 @@ def test_the_assembly_texts_are_counted_lexically(name, count):
 
 
 def test_a_group_of_seven_ring_systems_is_a_phane_and_is_not_decided_here():
-    # (:24088): phane names are the PINs there; checks_phane decides, this one abstains
+    #: phane names are the PINs there; checks_phane decides, this one abstains
     septi = "c1ccc(-c2ccc(-c3ccc(-c4ccc(-c5ccc(-c6ccc(-c7ccccc7)cc6)cc5)cc4)cc3)cc2)cc1"
     assert _failures(septi, "1-phenyl-4-(4-phenylphenyl)benzene") == []
 
@@ -206,7 +206,7 @@ def test_the_default_tier_declines_the_split_name_with_its_reason(namers, _id, s
                          ids=sorted(RERUN_NAMED))
 def test_the_default_tier_ships_the_pin_the_promotion_rerun_builds(namers, _id, smiles, split, pin, _why):
     """Changed asserted value (DT3 step A): the row was declined with the split name and its reason; the
-    re-run now answers with the PIN. Rests on the book's construction,:16118), on the check that
+    re-run now answers with the PIN. Rests on the book's construction, on the check that
     flags the split name and passes the PIN (reads the name and the structure only), and on OPSIN reading the
     PIN back to the input."""
     row = namers["pin"].name_tiered(smiles)
@@ -229,8 +229,8 @@ def test_best_effort_keeps_the_round_tripped_name_as_a_verified_non_pin(namers, 
                          ids=sorted(RERUN_NAMED))
 def test_best_effort_cites_the_assembly_of_a_prefix_as_the_pin_tier_does(namers, _id, smiles, split, pin, _why):
     """ "Substituent prefixes derived from ring assemblies" (the Blue Book): "Names of substituent groups
-    derived from ring assemblies are written in two ways:... (2) names denoted by locants are placed in brackets",
-    with '[2,2'-bipyridin]-5-yl (preferred prefix)' (:16130). The branch of this row holds an assembly of two identical
+    derived from ring assemblies are written in two ways: ... (2) names denoted by locants are placed in brackets",
+    with '[2,2'-bipyridin]-5-yl (preferred prefix)'. The branch of this row holds an assembly of two identical
     rings, so best-effort cites it ('4-([2,2'-bithiophen]-5-yl)-...', task A3 of lane/l15) where it kept the ring-by-ring
     split name 'a verified non-PIN'; the name is the PIN tier's and OPSIN reads it back to the input."""
     row = namers["best-effort"].name_tiered(smiles)

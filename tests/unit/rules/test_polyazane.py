@@ -1,6 +1,6 @@
 """Unit tests for the polyazane parent-hydride namer (a phase).
 
- / /: chains of N atoms joined by N-N bonds.
+/ / chains of N atoms joined by N-N bonds.
 hydrazine / diazene are retained PINs; longer members systematic. Azo R-N=N-R is
 a substituted diazene. Fail-closed on amines / diamines / hydroxylamine /
 hydrazones / azides / rings.
@@ -31,7 +31,7 @@ class TestBareSaturated:
 class TestBareUnsaturated:
     @pytest.mark.parametrize("smiles,expected", [
         ("N=N", "diazene"),
-        # (d) (the Blue Book; verbatim example `H2N-N=NH triazene`,:2937):
+        # (the Blue Book; verbatim example `H2N-N=NH triazene`):
         # an unsubstituted monounsaturated homogeneous di-/trinuclear chain omits
         # the double-bond locant, so `triazene`, NOT `triaz-1-ene`.
         ("N=NN", "triazene"),
@@ -49,7 +49,7 @@ class TestSubstituted:
         ("CCNN", "ethylhydrazine"),
         ("c1ccccc1NN", "phenylhydrazine"),
         # hydrazine (N-N) KEEPS its locants: each N takes 2 subs, so 1,1- vs 1,2-
-        # is a real distinction;.
+        # is a real distinction.
         ("CNNC", "1,2-dimethylhydrazine"),
         ("CN(C)N", "1,1-dimethylhydrazine"),
         ("CN=N", "methyldiazene"),               # mono diazene -> no locant
@@ -70,9 +70,9 @@ class TestSubstituted:
 
 class TestDiazeneStereo:
     """ "NAMING OF STEREOISOMERS" (the Blue Book heading; decisive
-    sentence:44643): the lone skeletal N=N E/Z descriptor is cited with a locant
+    sentence): the lone skeletal N=N E/Z descriptor is cited with a locant
     "when such locants are present". The 2-N diazene constitution cites no
-    numeral omits the substituent locants; (d) elides the
+    numeral (omits the substituent locants; elides the
     parent N=N locant), so the descriptor locant is OMITTED -> `(Z)-` /`(E)-`.
     This is the bb_conformance target `(Z)-diphenyldiazene`, and it
     mirrors `(E)-cyclooctene` (_handler_shared.py:1532)."""
@@ -133,7 +133,7 @@ class TestParentScopeNumeral:
 class TestKeepCanariesUnchanged:
     """The three Phase-10 KEEP canaries must be untouched by the diazene E/Z
     injection: two carry cited parent locants and the third has
-    four R/S descriptors multiplicity, `len != 1`), so all three keep
+    four R/S descriptors (multiplicity, `len != 1`), so all three keep
     their descriptor locants. None routes through the polyazane path, but pin the
     full-engine output so a future numeral strip that DID reach them is caught."""
 

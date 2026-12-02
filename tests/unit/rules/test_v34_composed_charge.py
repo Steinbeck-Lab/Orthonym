@@ -1,4 +1,4 @@
-""" composed-charge lever — control acceptance tripwire .
+""" composed-charge lever — control acceptance tripwire.
 
 These two round-trip TODAY (verified) and must never regress across the
 composed-charge workstreams. Do NOT edit the expected values to match a future
@@ -19,7 +19,7 @@ BE = dict(general_fallback=True, general_fallback_unverified=True, allow_aromati
 
 CONTROLS = [
     ("C[N+](C)(C)CC(=O)[O-]", "(trimethylazaniumyl)acetate"),   # betaine — Z3 prefix already works
-    # (the Blue Book, example:54561): the zwitterion is named azaniumylacetate (ruling R6)
+    # (the Blue Book, example): the zwitterion is named azaniumylacetate (ruling R6)
     ("C(C(=O)[O-])[NH3+]", "azaniumylacetate"),
 ]
 
@@ -31,7 +31,7 @@ def test_composed_charge_controls_unchanged(smi, expected):
 
 
 # --------------------------------------------------------------------------
-# review a performance pass — synthetic branch coverage for v34_charged_probe.probe's
+# review a performance pass — synthetic branch coverage for v34_charged_probe.probe()'s
 # RT classifier. The real charged corpus backlog measured B=0 (no wrong/
 # unparseable rows), so the `wrong` and `unparseable` branches — and the
 # falsy-InChIKey fail-closed guard the Critical finding was about — are
@@ -106,11 +106,11 @@ def test_probe_falsy_want_with_genuine_have_classified_wrong_not_full(monkeypatc
 # (`_try_neutralize_and_name`) already inherits best-effort from
 # `general_fallback_ctx` -- for every backlog witness probed, the BACKBONE
 # itself already named correctly under best-effort. The actual blocker was
-# ONE STEP LATER, in `_apply_anionic_substituent_prefixes`, "cite a
+# ONE STEP LATER, in `_apply_anionic_substituent_prefixes` ("cite a
 # JUNIOR anionic centre by its anionic prefix"): it computed
 # `junior_carb = n_carb - 1`, silently assuming the parent suffix ALWAYS
 # consumes exactly one carboxylate. A genuine POLYACID parent
-# ('-dioate'/'-tricarboxylate'/...) consumes 2, 3,... -- so a real
+# ('-dioate'/'-tricarboxylate'/...) consumes 2, 3, ... -- so a real
 # tricarboxylate anion (a '-dioate' parent + ONE junior 'carboxy' arm) was
 # undercounted as TWO junior sites, tripped the (deliberately fail-closed)
 # `total_junior != 1` guard, and shipped the junior COOH as the NEUTRAL
@@ -154,10 +154,10 @@ def _full_ik_rt(smi, name):
 
 
 def test_ws1_tricarboxylate_amide_junior_prefix_converts():
-    """WS0 bucket-A witness (dev500): a carboxylate TRIANION whose parent
+    """ bucket-A witness (a dev split): a carboxylate TRIANION whose parent
     chain (a heptanedioate) cannot express all three -COO- in its suffix, so
     one rides as a JUNIOR 'carboxylato' prefix. Pre-fix this abstained
-    (SELF-01 suppressed the charge-dropping 'carboxy' spelling); post-fix it
+    (suppressed the charge-dropping 'carboxy' spelling); post-fix it
     must emit and round-trip FULL. VERIFIED via py2opsin (see module docstring
     above) — do not hand-edit this expected string without re-deriving it."""
     smi = "O=C([O-])CCC(=O)N[C@@H](CCCC(=O)C(=O)[O-])C(=O)[O-]"
@@ -220,7 +220,7 @@ def test_ws1_mixed_junior_classes_still_fail_closed():
     Declining means '' (j7, TRIAGE g2 G2-C7): the old "return the name
     unchanged" shipped the neutral prefixes, and '3-carboxy-3-hydroxy-
     pentanedioate' denotes the DIANION (OPSIN 2.9.0 full InChIKey differs from
-    this tetra-anion's), a different species, BB:41197: the junior
+    this tetra-anion's), a different species (the Blue Book: the junior
     anionic centres "expressed as anionic substituent group(s)"). The full
     pipeline still names the molecule '2-oxidopropane-1,2,3-tricarboxylate'
     (RT exact) through route_charged."""
@@ -293,9 +293,9 @@ def test_ws7_net_anion_dithiocarbamate_carboxylate_names_and_full_rt():
     # (RT-identical InChIKey; pure spelling).
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     assert name == ("3-{[(dimethylamino)(sulfanylidene)methyl]sulfanyl}-1-oxido-"
                     "1-oxopropane")
     assert verified == name
@@ -311,9 +311,9 @@ def test_ws7_diglycine_zwitterion_skeletal_ium_plus_oxido_leaves_full_rt():
     name, verified = _floor_name_and_verify(smi)
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     assert name == ("1-oxido-2-({2-[(2-oxido-2-oxoethyl)azaniumyl]ethyl}amino)-1-"
                     "oxoethane")
     assert verified == name
@@ -327,9 +327,9 @@ def test_ws7_net_dianion_triacetate_amine_names_and_full_rt():
     name, verified = _floor_name_and_verify(smi)
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     assert name == ("2-({2-[di(2-oxido-2-oxoethyl)azaniumyl]ethyl}amino)-1-oxido-"
                     "1-oxoethane")
     assert verified == name
@@ -348,12 +348,12 @@ def test_ws7_stereo_carboxylate_now_ships_full_stereo_ws_stereo_win():
     OPSIN's own parse-back + full-InChIKey compare (not just re-run of the
     generator): reverting the STEREO splice (``_stereo_prefix`` forced to
     ``''``) reproduces the exact former value (name without the ``(...)-``
-    block, ``verified is None``) -- see task-STEREO-report.md's mutation
+    block``verified is None``) -- see task-STEREO-report.md's mutation
     check. Do NOT revert this value without re-deriving it the same way.
 
     Lane L2 proper-fix round, Task 11 (2026-10-06): the vinyl branch's own locant is
-    stale against this round's fix (the Blue Book, 'ethenyl':24547,
-    'ethenylbenzene (PIN)':2002) -- a bare -CH=CH2 substituent with no prefix of its
+    stale against this round's fix (the Blue Book, 'ethenyl',
+    'ethenylbenzene (PIN)') -- a bare -CH=CH2 substituent with no prefix of its
     own cites no free-valence locant, same as the bare top-level case. Re-verified
     independently: ``verify_or_none`` on the new name FULL-RT-matches (unchanged from
     before); this test's own OPSIN parse-back + InChIKey compare below also re-checks
@@ -365,9 +365,9 @@ def test_ws7_stereo_carboxylate_now_ships_full_stereo_ws_stereo_win():
     # D3: plain C1 methyls -> retained 'trimethyl', not 'tri(methan-1-yl)'.
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     assert name == ("(1R,2R,5R,10R,11S)-5-ethenyl-1,5,11-trimethyl-11-"
                     "[oxido(oxo)methyl]tricyclo[8.4.0.0^2,7]tetradec-7-ene")
     assert verified == name  # full-InChIKey CONFIRMED (constitution+stereo+charge)
@@ -410,16 +410,16 @@ def test_ws_stereo_branch_buried_stereocentre_still_omits_not_wrong():
     # 0-wrong intent (never ship a PARTIAL descriptor) is met by a complete one:
     # OPSIN 2.9.0 (fresh call, outside the engine) gives the input's full InChIKey.
     # A producer-level best-effort name, not a PIN claim. The test id is kept.
-    # Roadmap N5f: the alkyl prefix of (1) (the Blue Book: "The atom
+    # Roadmap N5f: the alkyl prefix of (the Blue Book: "The atom
     # with the free valence terminates a chain and always has the locant '1', which is
     # omitted from the name"), '1-methylpropyl', not '1-methylpropan-1-yl'. Roadmap
     # N5e: a carbonyl group in position 1 of a side chain takes its acyl group name
-    # (2),:29451), 'acetyl' (:30442 'acetyl (preferred prefix) ethanoyl
+    #, 'acetyl' ('acetyl (preferred prefix) ethanoyl
     # 1-oxoethyl'), not '1-oxoethyl'.
     name, verified = _floor_name_and_verify(smi)
     # PREC2: '[(2S)-butan-2-yl]' for '[(1S)-1-methylpropyl]': (the Blue Book), the free valence of a
     # group that does not end its longest chain takes a locant of that chain ('propan-2-yl (preferred prefix)
-    # 1-methylethyl',:15830, section "GENERAL METHODOLOGY FOR NAMING SUBSTITUENT GROUPS"). Read back below
+    # 1-methylethyl', section "GENERAL METHODOLOGY FOR NAMING SUBSTITUENT GROUPS"). Read back below
     # (``verified == name``, ``assert_full_rt``); HEAD spells '(1S)-1-methylpropyl'.
     assert name == ("(5S)-3-acetyl-5-[(2S)-butan-2-yl]-2,4-dioxo-"
                      "1-azacyclopentan-3-ide")
@@ -515,9 +515,9 @@ def test_ws7_offers_lane_healthy_verified_floor_offer_still_ships():
 def test_ws7_selenido_leaf_roundtrips():
     """MEDIUM: the Se-anion leaf spelling is `selenido` (NOT the OPSIN-rejected
     `selanido`). The floor names `[Se-]CC` -> `selenidoethane` (properfix a performance pass,
-    review I4: (b), the Blue Book, omits the locant of a
+    review I4: the Blue Book, omits the locant of a
     monosubstituted two-atom homogeneous chain unconditionally -- its own example
-    'hydrazinyl (not hydrazin-1-yl)' (:2911) keeps no locant for a charge-adjacent
+    'hydrazinyl (not hydrazin-1-yl)' keeps no locant for a charge-adjacent
     branch either) and `verify_or_none` CONFIRMs FULL, so the docstring's OPSIN-RT
     claim is true."""
     name, verified = _floor_name_and_verify("CC[Se-]")
@@ -549,7 +549,7 @@ def test_ws7_azaniumyl_leaf_requires_three_h_not_a_nitrenium():
 
 
 # --------------------------------------------------------------------------
-# STEREO : the coverage floor now emits stereo descriptors. Root
+# STEREO: the coverage floor now emits stereo descriptors. Root
 # cause: `_build_ctx` already computes CIP via `assign_stereochemistry` but
 # nothing downstream ever consulted `general_engine._stereo_prefix` /
 # `collect_stereodescriptors`. Fix: prepend the TOP-LEVEL spine's OWN stereo
@@ -569,13 +569,13 @@ def test_ws_stereo_bicyclic_carnitine_ester_converts_block1_to_full():
     smi = "CCCCOC(=O)C[N+](C)(C)CCO[C@H]1C[C@H]2CC[C@@]1(C2(C)C)C"
     name, verified = _floor_name_and_verify(smi)
     # D3: plain C1 methyls -> 'dimethyl'/'trimethyl'; with the inner
-    # parens gone the outer enclosure de-escalates  -> .
+    # parens gone the outer enclosure de-escalates [ ] -> ( ).
     # RT-verified identical InChIKey.
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     assert name == ("(1R,2S,4R)-2-{2-[(2-butoxy-2-"
                     "oxoethyl)di(methyl)azaniumyl]ethoxy}-1,7,7-"
                     "trimethylbicyclo[2.2.1]heptane")
@@ -589,12 +589,12 @@ def test_ws_stereo_cyclohexene_ammonium_ester_converts_block1_to_full():
     smi = "CC[N+](C)(CC)CC(=O)OC[C@H]1[C@@H](CC(=C[C@@H]1C)C)C"
     name, verified = _floor_name_and_verify(smi)
     # D3: plain C1 ethyl/methyls -> 'ethyl'/'methyl'/'trimethyl'; the
-    # outer enclosure de-escalates  -> . RT-verified identical.
+    # outer enclosure de-escalates [ ] -> ( ). RT-verified identical.
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     assert name == ("(3S,4S,5R)-4-({2-[diethyl(methyl)azaniumyl]-1-"
                     "oxoethoxy}methyl)-1,3,5-trimethylcyclohex-1-ene")
     assert verified == name
@@ -611,18 +611,18 @@ def test_ws_stereo_long_chain_phosphocholine_thioester_converts_block1_to_full()
            "COP(=O)(O)OCC[N+](C)(C)C")
     name, verified = _floor_name_and_verify(smi)
     # D3: plain C1 methyls -> 'dimethyl'; outer enclosure de-escalates
-    #  -> . RT-verified identical InChIKey.
+    # [ ] -> ( ). RT-verified identical InChIKey.
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     # nq-forms-ps: the phosphoester group is the one prefix of
     # (the Blue Book, "Compound and complex substituent groups"),
     # '{[hydroxy(R-oxy)phosphoryl]oxy}', not the 'a' chain '3-oxo-2,4-dioxa-3-phosphaoctan-1-yl'
-    #,:6465: a chain is not terminated by O).
+    # (: a chain is not terminated by O).
     # PREC2: the glycerol group is '[(2R)-1-(hexadecyloxy)-3-(...)propan-2-yl]sulfanyl': a free valence inside the
-    # longest chain takes a locant of it, (the Blue Book;:15830), not the chain from the
+    # longest chain takes a locant of it, (the Blue Book), not the chain from the
     # free valence '1-[(...)methyl]-2-(hexadecyloxy)ethyl' of HEAD. Read back below (``verified == name``).
     assert name == ("(5Z,8Z,11Z,14Z)-1-{[(2R)-1-(hexadecyloxy)-3-({hydroxy[2-"
                     "(trimethylazaniumyl)ethoxy]phosphoryl}oxy)propan-2-yl]sulfanyl}-"
@@ -631,7 +631,7 @@ def test_ws_stereo_long_chain_phosphocholine_thioester_converts_block1_to_full()
 
 
 # --------------------------------------------------------------------------
-# NOABSTAIN  -- class 1: fused mancude/aromatic ring anion/cation
+# NOABSTAIN -- class 1: fused mancude/aromatic ring anion/cation
 # (flavonoid/isoflavone phenolate + protonated heteroaromatic).
 #
 # Root cause (empirically established via direct probing of
@@ -655,7 +655,7 @@ def test_ws_stereo_long_chain_phosphocholine_thioester_converts_block1_to_full()
 # Fix (`rules/vonbaeyer_universal.py`): try the ORIGINAL self-consistency
 # check UNCHANGED first (so every existing, already-working caller is
 # byte-identical); only on failure, retry against a re-aromatized COPY with
-# every atom's already-correct `GetTotalNumHs` re-pinned as EXPLICIT
+# every atom's already-correct `GetTotalNumHs()` re-pinned as EXPLICIT
 # (`SetNoImplicit(True)` + `SetNumExplicitHs`) before serializing -- without
 # this, `MolToSmiles` silently drops a pyrrole-type ring N-H (e.g. the
 # protonated-purine witness below) that Kekulize had demoted from explicit to
@@ -664,7 +664,7 @@ def test_ws_stereo_long_chain_phosphocholine_thioester_converts_block1_to_full()
 # `allow_mancude=True` -- the SAME opt-in `ring_substituents.py`'s
 # `_universal_cage_substituent_name` already uses -- since this module is the
 # unconditional best-effort FLOOR (`t4_coverage.py`: "Reachable ONLY on the
-# best-effort path... so PIN is untouched"), never reached at PIN tier.
+# best-effort path ... so PIN is untouched"), never reached at PIN tier.
 #
 # Witnesses are the REAL NOABSTAIN-brief rows (a dev split, in-scope charged
 # abstains). Expected strings are OPSIN-RT re-derived via
@@ -677,18 +677,18 @@ def test_ws_noabstain_flavonoid_phenolate_mancude_cage_names_full_rt():
     post-fix: emits a von-Baeyer polyene floor name that FULL-RT-verifies."""
     smi = "COc1cc(-c2cc(=O)c3c(O)cc([O-])cc3o2)ccc1O"
     name, verified = _floor_name_and_verify(smi)
-    # roadmap N5d: the benzene ring is 'phenyl', the Blue Book "The
-    # retained prefixes 'methylene', 'phenyl',... have been used as fully
+    # roadmap N5d: the benzene ring is 'phenyl' (the Blue Book "The
+    # retained prefixes 'methylene', 'phenyl', ... have been used as fully
     # substitutable substituent groups"), never 'cyclohexa-1,3,5-trien-1-yl'
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     # Roadmap N5b: a fusable ring system takes its fusion name, not a von Baeyer name
-    #, the Blue Book "Fusion nomenclature gives preferred IUPAC names
+    # (the Blue Book "Fusion nomenclature gives preferred IUPAC names
     # only to compounds having at least two rings of at least five or more members";
-    #:24221 hydro prefixes;:24864 a ring C=O cited as 'oxo').
+    # hydro prefixes; a ring C=O cited as 'oxo').
     # OPSIN 2.9.0 reads this name back to the input's full InChIKey.
     assert name == ("5-hydroxy-2-(4-hydroxy-3-methoxyphenyl)-7-oxido-4-oxo-4H-1-"
                     "benzopyran")
@@ -705,23 +705,23 @@ def test_ws_noabstain_isoflavone_phenolate_mancude_cage_names_full_rt():
     # (it keyed at its inner locant '4', before every letter). OPSIN RT exact.
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     # Roadmap N5b: a fusable ring system takes its fusion name, not a von Baeyer name
-    #, the Blue Book "Fusion nomenclature gives preferred IUPAC names
+    # (the Blue Book "Fusion nomenclature gives preferred IUPAC names
     # only to compounds having at least two rings of at least five or more members";
-    #:24221 hydro prefixes;:24864 a ring C=O cited as 'oxo').
+    # hydro prefixes; a ring C=O cited as 'oxo').
     # OPSIN 2.9.0 reads this name back to the input's full InChIKey.
     # change-asserted-value, was '6-methoxy-3-(4-methoxy-7,9-dioxabicyclo[4.3.0]nona-1,3,5-trien-3-yl)-7-oxido-4-oxo-4H-1-
     # benzopyran': the benzodioxole is a fusable ring system the catalogue has no entry for, and the writers of the floor
     # now take its parent from the tables of the PIN fusion lane (``fused_forms._printed_parents``). (1)
     # "Five-membered ring requirement" (the Blue Book): "Fusion nomenclature gives preferred IUPAC names only to
-    # compounds having at least two rings of at least five or more members" (6 + 5 here); "Citation of indicated hydrogen" (:14603,:14624) "Omission of
-    # indicated hydrogen is also permitted in general nomenclature... for example 1,3-benzodioxole, rather than
+    # compounds having at least two rings of at least five or more members" (6 + 5 here); "Citation of indicated hydrogen" "Omission of
+    # indicated hydrogen is also permitted in general nomenclature ... for example 1,3-benzodioxole, rather than
     # 2H-1,3-benzodioxole": the PIN cites the 2H. (2) OPSIN 2.9.0 reads the name to the input's full InChIKey (the
     # assertion below), and the PIN tier already names the ring '2H-1,3-benzodioxol-5-yl'. (3) mutation: with
-    # ``_printed_parents`` returning  the von Baeyer name comes back and this assertion fails.
+    # ``_printed_parents`` returning [] the von Baeyer name comes back and this assertion fails.
     assert name == ("6-methoxy-3-(6-methoxy-2H-1,3-benzodioxol-5-yl)-7-oxido-4-oxo-4H-1-"
                     "benzopyran")
     assert verified == name  # full-InChIKey CONFIRMED
@@ -746,18 +746,18 @@ def test_ws_noabstain_protonated_purine_mancude_cage_block1_safe_omission():
     # A producer-level best-effort name, not a PIN claim. The test id is kept.
     name, verified = _floor_name_and_verify(smi)
     # roadmap N5d: a heteromonocycle of ten or fewer members takes its retained or
-    # Hantzsch-Widman name with its own numbering, the Blue Book
+    # Hantzsch-Widman name with its own numbering (the Blue Book
     # "Mancude and saturated heteromonocyclic compounds with up to and including ten
-    # ring members are named by the extended Hantzsch-Widman system";
-    #:23682): 'piperidin-3-yl', never '3-azacyclohexan-1-yl'
-    # Roadmap N5e: the acyl group by its acyl name (2), the Blue Book
+    # ring members are named by the extended Hantzsch-Widman system"
+    #): 'piperidin-3-yl', never '3-azacyclohexan-1-yl'
+    # Roadmap N5e: the acyl group by its acyl name (the Blue Book
     # "carbonyl groups in position 1 of a side chain, i.e., -CO-R, are described by
     # the appropriate acyl group name"): 'prop-2-enoyl', not '1-oxoprop-2-en-1-yl'
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     assert name == ("5-{[(3R,6S)-6-methyl-1-(prop-2-enoyl)piperidin-3-yl]amino}-"
                     "2,4,9-triazabicyclo[4.3.0]nona-1,3,5,7-tetraen-4-ium")
     assert verified == name
@@ -776,9 +776,9 @@ def test_ws_noabstain_naphthalene_mancude_cage_no_longer_voids():
     r = name_universal_substitutive(Chem.MolFromSmiles("c1ccc2ccccc2c1"))
     assert r is not None
     # Roadmap N5b: a fusable ring system takes its fusion name, not a von Baeyer name
-    #, the Blue Book "Fusion nomenclature gives preferred IUPAC names
+    # (the Blue Book "Fusion nomenclature gives preferred IUPAC names
     # only to compounds having at least two rings of at least five or more members";
-    #:24221 hydro prefixes;:24864 a ring C=O cited as 'oxo').
+    # hydro prefixes; a ring C=O cited as 'oxo').
     # OPSIN 2.9.0 reads this name back to the input's full InChIKey.
     assert r.name == "naphthalene"
 
@@ -800,7 +800,7 @@ def test_ws_noabstain_achiral_saturated_bicycle_self_check_unchanged():
 
 
 # --------------------------------------------------------------------------
-# NOABSTAIN  -- class 2: cyclic phosphate diester (ring-embedded P,
+# NOABSTAIN -- class 2: cyclic phosphate diester (ring-embedded P,
 # nucleotide).
 #
 # No dedicated code fix needed: this witness's abstain was a DOWNSTREAM
@@ -822,11 +822,11 @@ def test_ws_noabstain_ring_phosphate_bromopurine_nucleotide_full_rt():
     smi = ("Nc1nc2c(nc(Br)n2[C@@H]2O[C@@H]3COP(=O)([O-])O[C@H]3[C@H]2O)"
            "c(=O)[nH]1")
     name, verified = _floor_name_and_verify(smi)
-    # Roadmap N5b: the purine ring takes its fusion name, the Blue Book);
-    # (:24768) "When there are an equal number of indicated hydrogen atoms and
-    #... free valences to be accommodated, the indicated hydrogen atoms are placed at
-    # peripheral atoms that will accommodate these... free valences": N9 takes the
-    # indicated hydrogen, the hydro prefixes come after Example 5,:25477,
+    # Roadmap N5b: the purine ring takes its fusion name (the Blue Book);
+    # "When there are an equal number of indicated hydrogen atoms and
+    # ... free valences to be accommodated, the indicated hydrogen atoms are placed at
+    # peripheral atoms that will accommodate these ... free valences": N9 takes the
+    # indicated hydrogen, the hydro prefixes come after (Example 5,
     # '1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl'): '6-oxo-1,6-dihydro-9H-purin-9-yl'. The
     # sugar-phosphate bicycle has no catalogue parent and keeps its von Baeyer name. OPSIN
     # 2.9.0 reads this name back to the input's full InChIKey.
@@ -837,7 +837,7 @@ def test_ws_noabstain_ring_phosphate_bromopurine_nucleotide_full_rt():
 
 
 # --------------------------------------------------------------------------
-# NOABSTAIN  -- class 3: phosphinate P-H + poly-anion (3 independent
+# NOABSTAIN -- class 3: phosphinate P-H + poly-anion (3 independent
 # charged leaves).
 #
 # Root cause (measured, NOT the brief's "net-charge/coverage composition in
@@ -891,7 +891,7 @@ def test_ws_noabstain_methylphosphinate_leaf_full_rt():
     charge). Confirms the shortcut alone, independent of the composite
     3-charged-leaf witness below."""
     name, verified = _floor_name_and_verify("C[PH](=O)[O-]")
-    # roadmap N5f: (a) (the Blue Book), no locant on methane
+    # roadmap N5f: (the Blue Book), no locant on methane
     assert name == "[oxido(oxo)phosphanyl]methane"
     assert verified == name  # full-InChIKey CONFIRMED
 
@@ -900,7 +900,7 @@ def test_ws_noabstain_ethylphosphinate_leaf_full_rt():
     """Unit witness: same shortcut, one carbon longer -- generalization
     proof (not a single hard-coded molecule)."""
     name, verified = _floor_name_and_verify("CC[PH](=O)[O-]")
-    # properfix a performance pass (review I4): (b) omits the locant unconditionally
+    # properfix a performance pass (review I4): omits the locant unconditionally
     assert name == "[oxido(oxo)phosphanyl]ethane"
     assert verified == name  # full-InChIKey CONFIRMED
 
@@ -910,17 +910,17 @@ def test_ws_noabstain_triple_charged_leaf_phosphinate_polyanion_block1():
     polyanion -- two independent carboxylates plus the phosphinate leaf above,
     all on one short unsaturated backbone. The floor now writes the E/Z of the
     central C=C with the chain locant ('(3Z)-'), method (a)
-    (the Blue Book,:48276,:48279), so the name round-trips to the full InChIKey and
+    (the Blue Book), so the name round-trips to the full InChIKey and
     ``verify_or_none`` returns it (it used to omit the descriptor: block1)."""
     smi = "O=C([O-])C/C(=C/[PH](=O)[O-])C(=O)[O-]"
     name, verified = _floor_name_and_verify(smi)
-    # roadmap N5f: 'methylidene' (1), the Blue Book;:15876
-    # 'methylidene (preferred prefix)'), no locant on its prefix (a))
+    # roadmap N5f: 'methylidene' (the Blue Book
+    # 'methylidene (preferred prefix)'), no locant on its prefix
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     assert name == ("(1Z)-4-oxido-2-[oxido(oxo)methyl]-1-[oxido(oxo)phosphanyl]-"
                     "4-oxobut-1-ene")
     assert verified == name  # full-InChIKey CONFIRMED
@@ -950,7 +950,7 @@ def test_ws_noabstain_phosphinate_leaf_excluded_from_chain_continuation():
 
 
 # --------------------------------------------------------------------------
-# NOABSTAIN  -- class 4: reverse-prenyl substituent riding a
+# NOABSTAIN -- class 4: reverse-prenyl substituent riding a
 # zwitterion (a GENERAL chain/unsaturation defect, not a charge defect per
 # the brief).
 #
@@ -983,13 +983,13 @@ def test_ws_noabstain_reverse_prenyl_indole_zwitterion_block1_safe_omission():
     name, verified = _floor_name_and_verify(smi)
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     # Roadmap N5b: a fusable ring system takes its fusion name, not a von Baeyer name
-    #, the Blue Book "Fusion nomenclature gives preferred IUPAC names
+    # (the Blue Book "Fusion nomenclature gives preferred IUPAC names
     # only to compounds having at least two rings of at least five or more members";
-    #:24221 hydro prefixes;:24864 a ring C=O cited as 'oxo').
+    # hydro prefixes; a ring C=O cited as 'oxo').
     # OPSIN 2.9.0 reads this name back to the input's full InChIKey.
     assert name == ("3-[(2S)-2-azaniumyl-3-oxido-3-oxopropyl]-7-(3-methylbut-2-"
                     "en-1-yl)-1H-indole")
@@ -1013,7 +1013,7 @@ def test_ws_stereo_achiral_floor_name_unaffected_no_stereo_block():
 
 
 # --------------------------------------------------------------------------
-# NOABSTAIN  -- class 5: fold-in, the skeletal-`ium`
+# NOABSTAIN -- class 5: fold-in, the skeletal-`ium`
 # `_p74_bare_ring_stem` spurious `-2-yl` bug (name QUALITY, not an abstain --
 # 's floor already masked this with a valid, full-RT name).
 #
@@ -1101,8 +1101,8 @@ def test_ws_noabstain_p74_end_to_end_still_ships_full_via_floor():
     # D3: plain C1 methyl -> retained 'methyl'.
     # Roadmap N5c: an acyclic 'a' chain is a book form only with four or more
     # heteroatoms, a carbon atom and C (or P, As, Sb, Bi, Si, Ge, Sn, Pb, B, Al, Ga,
-    # In, Tl) ends, the Blue Book;:23348); otherwise the
+    # In, Tl) ends (the Blue Book); otherwise the
     # spine is the carbon chain and each heteroatom roots a prefix ('methoxy',
-    # '(R)amino', 'azaniumyl';:27633,:27667).
+    # '(R)amino', 'azaniumyl').
     assert r.name == "(2S)-1-methyl-2-[oxido(oxo)methyl]pyrrolidin-1-ium"
     assert verify_or_none(r.name, smi) == r.name  # full-InChIKey CONFIRMED

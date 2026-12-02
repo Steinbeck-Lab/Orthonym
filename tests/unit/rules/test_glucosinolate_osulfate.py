@@ -126,7 +126,7 @@ def test_integration_full_glucosinolate_failclosed(namer):
 
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smi,expected", [
-    # Slice A regressions plain C-anchored ester owner) must
+    # Slice A regressions (plain C-anchored ester owner) must
     # stay byte-identical -- the new N-anchored sibling must never intercept
     # or change these.
     ("CCCCCCCCCCCCOS(=O)(=O)[O-]", "dodecyl sulfate"),

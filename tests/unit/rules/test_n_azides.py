@@ -1,12 +1,12 @@
 """An azido group on nitrogen: the +1 of the group does not move, and the group is the prefix 'azido'.
 
- "AZIDES" (the Blue Book): "Compounds containing a -N3 (-N=N+=N-) group attached to a parent hydride,
+"AZIDES" (the Blue Book): "Compounds containing a -N3 (-N=N+=N-) group attached to a parent hydride,
 are named using substitutive nomenclature and the prefix 'azido'. This method gives preferred IUPAC names rather
-than names based on the class name 'azido' in functional class nomenclature (see also."
- "Azides may be named by three methods" (:43298): "(1) substitutively, using the compulsory prefix
+than names based on the class name 'azido' in functional class nomenclature (see also)."
+"Azides may be named by three methods": "(1) substitutively, using the compulsory prefix
 azido; (2) by functional class nomenclature using the class name azide; (3) as derivatives of the
 zwitterionic parent hydride 'triazadien-2-ium-1-ide.' Method (1) yields preferred IUPAC names".
-"N-SUBSTITUTION OF AMINES AND IMINES BY HETEROATOMS" (:26588): "substitution on the nitrogen atom of amines and
+"N-SUBSTITUTION OF AMINES AND IMINES BY HETEROATOMS": "substitution on the nitrogen atom of amines and
 imines was allowed for all characteristic groups cited as prefixes (see Table 5.1)".
 
 ``namer._charge_forms`` says that "a cumulated or dipolar nitrogen cation (an azide, a diazo compound, a
@@ -18,8 +18,8 @@ the name of THAT drawing, '4,4-dimethyltetraaz-1,3-dien-4-ium-1-ide', as pin_ver
 ``azide_atoms``) loses or gains the +1.
 
 The N-azido amine, amide and sulfonamide have their preferred names ('N-azido-N-methylmethanamine',
-'N-azidoacetamide', ``rules/n_hetero_amines.py``; ASSUMED reading, the book prints no N-azido amine: and
- above). The names asserted for the rows that remain are the best-effort names, read back by a FRESH OPSIN call
+'N-azidoacetamide'``rules/n_hetero_amines.py``; ASSUMED reading, the book prints no N-azido amine: and
+above). The names asserted for the rows that remain are the best-effort names, read back by a FRESH OPSIN call
 to the canonical SMILES of the input. The preferred name of the others ('3-[4-(azidoamino)phenyl]propanoic acid') is
 not built: the polyfunctional assembler of ``composer`` carries the carbon-only N-substituent walk.
 """
@@ -34,10 +34,10 @@ RDLogger.DisableLog("rdApp.*")
 pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
 
 # the preferred names (PIN): the amine, the carboxamide and the sulfonamide are the class, the azido group a prefix of
-# the N:26588,:25989,:18184 amides,:18192 amines).
+# the N (amides, amines).
 # UNVERIFIED against the book: it prints no N-azido amine, amide or sulfonamide, so these names rest on the
 # reading of 's general sentence ("all characteristic groups cited as prefixes (see Table 5.1)", azido is in
-# Table 5.1:24990) and on the docstring above, which named 'N-azido-N-methylmethanamine' as the PIN before the
+# Table 5.1) and on the docstring above, which named 'N-azido-N-methylmethanamine' as the PIN before the
 # producer existed. What would make them wrong: a Blue Book ruling that a nitrogen chain is the parent.
 PIN_ROWS = [
     ("CNN=[N+]=[N-]", "N-azidomethanamine"),
@@ -49,7 +49,7 @@ PIN_ROWS = [
 
 ROWS = [
     ("C1=CC=CC=C1N(CC[N+](=O)[O-])N=[N+]=[N-]", "[azido(2-nitroethyl)amino]benzene"),
-    # (g) (the Blue Book, section " NUMBERING":3219): the locants {1,4} are equal either way and the
+    # (the Blue Book, section "NUMBERING"): the locants {1,4} are equal either way and the
     # prefix cited first ('azidoamino' before 'hydroxy...') takes the lower one, 1 (it was 4); read back below
     ("OC(=O)CCc1ccc(NN=[N+]=[N-])cc1", "1-(azidoamino)-4-(3-hydroxy-3-oxopropyl)benzene"),
     ("CC(C)(C)OC(=O)N[C@@H](CCCCNN=[N+]=[N-])C(=O)O",
@@ -120,11 +120,11 @@ def test_the_atoms_of_the_group_in_each_drawing():
 
 
 def test_hydrazoic_acid_keeps_its_zwitterionic_name():
-    """HN3 has no host for the prefix 'azido': 'triaz-1,2-dien-2-ium-1-ide' is the only name it has
+    """HN3 has no host for the prefix 'azido': 'triaz-1,2-dien-2-ium-1-ide' is the only name it has (
     method (3) names the group of an azide, method (1) needs a parent hydride to carry it), so it keeps its name.
     Changed asserted label (2026-11-02, user decision "decide what the Blue Book says"; was pin_verified at the PIN
-    tier): HN3 has no carbon, so its name is a preselected name, never a PIN PREFERRED IUPAC NAMES,
-    the Blue Book, "... and that also contain at least one carbon atom in their structure";:2058)."""
+    tier): HN3 has no carbon, so its name is a preselected name, never a PIN (PREFERRED IUPAC NAMES,
+    the Blue Book, "... and that also contain at least one carbon atom in their structure")."""
     from orthonym import Orthonym
     from tests.support.default_tier import strict_path_row
     jar_or_skip()
@@ -153,7 +153,7 @@ def test_the_zwitterion_name_is_not_offered_for_the_azide_drawing():
 
 
 def test_azidobenzene_and_the_twin_of_an_azide_on_carbon_are_unchanged():
-    """: 'azidobenzene (PIN)'; an azide on carbon is not an azide on nitrogen."""
+    """'azidobenzene (PIN)'; an azide on carbon is not an azide on nitrogen."""
     from orthonym import Orthonym
     jar_or_skip()
     for smiles, name in (("[N-]=[N+]=Nc1ccccc1", "azidobenzene"), ("CC[N-][N+]#N", "azidoethane")):

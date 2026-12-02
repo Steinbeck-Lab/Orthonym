@@ -1,7 +1,7 @@
 """The additive branch records its halido names for the read-back of their 'chloro' spelling
 (``validation.halido_twin.note_bonded_halido_name``).
 
- names the halide ligands 'chlorido' ('trichlorido(methyl)titanium'); OPSIN reads the 'chloro' spelling of the
+names the halide ligands 'chlorido' ('trichlorido(methyl)titanium'); OPSIN reads the 'chloro' spelling of the
 same structure, so the name ships through that twin (label ``opsin_twin``). No PIN.
 """
 import pytest

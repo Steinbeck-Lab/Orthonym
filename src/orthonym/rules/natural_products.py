@@ -13,11 +13,11 @@ Algorithm:
 5. Return None for non-natural-product molecules
 
 Decoration enumeration (steroids):
-- Hydroxyl groups -> prefix "hydroxy" with locant
-- Ketone groups -> suffix "-one" with locant
-- Double bonds -> suffix "-ene" with locant
-- Triple bonds -> suffix "-yne" with locant
-- Ester groups -> functional class format: parent-yl acylate (IUPAC
+- Hydroxyl groups  -> prefix "hydroxy" with locant
+- Ketone groups    -> suffix "-one" with locant
+- Double bonds     -> suffix "-ene" with locant
+- Triple bonds     -> suffix "-yne" with locant
+- Ester groups -> functional class format: parent-yl acylate (IUPAC)
 """
 
 import contextvars
@@ -31,7 +31,7 @@ from ..data.multipliers import multiplier_table
 from ..data.natural_products import (
     get_natural_product_name,
 )
-from ..data.natural_products import NATURAL_PRODUCT_DERIVATIVES  # noqa: F401 re-exported: imported FROM this module by namer.py, tests/unit/data/*
+from ..data.natural_products import NATURAL_PRODUCT_DERIVATIVES  # noqa: F401  re-exported: imported FROM this module by namer.py, tests/unit/data/*
 from ..perception.natural_products import (
     detect_natural_product,
     get_scaffold_substituents,
@@ -46,8 +46,8 @@ from ..data.locant_text import render_locants
 # these constants define the ring junction atoms where angular methyls attach.
 #
 # IUPAC steroid nomenclature:
-# C-18: angular methyl at ring C/D junction (bonded to C-13)
-# C-19: angular methyl at ring A/B junction (bonded to C-10)
+#   C-18: angular methyl at ring C/D junction (bonded to C-13)
+#   C-19: angular methyl at ring A/B junction (bonded to C-10)
 #
 # Nor-detection: if a scaffold's numbering includes locant 18 or 19, but the
 # actual molecule is missing the methyl carbon at that position, it's a nor-
@@ -78,11 +78,11 @@ def detect_np_modifications(
 
     Args:
         mol: RDKit Mol object.
-        scaffold_info: Dict from detect_natural_product with keys:
+        scaffold_info: Dict from detect_natural_product() with keys:
             scaffold_name, scaffold_stem, scaffold_class, scaffold_smiles,
             matched_atoms, non_scaffold_atoms.
         numbering: Target atom index -> IUPAC locant mapping from
-            _build_target_to_iupac.
+            _build_target_to_iupac().
 
     Returns:
         List of modification dicts, each with keys:
@@ -179,7 +179,7 @@ def format_np_modification_prefix(modifications: List[Dict]) -> str:
     (homo < nor < seco) and concatenated with hyphens.
 
     Args:
-        modifications: List of modification dicts from detect_np_modifications.
+        modifications: List of modification dicts from detect_np_modifications().
 
     Returns:
         Combined prefix string (e.g., '19-nor', 'D-homo-19-nor-9,10-seco')
@@ -246,23 +246,23 @@ def format_np_modification_prefix(modifications: List[Dict]) -> str:
 # aromatic-ring double bonds at C1=C2, C3=C4, C5=C10 (the (10) marker
 # disambiguates between C5-C6 and C5-C10).
 #
-# Source: IUPAC Blue Book § + §
+# Source: IUPAC Blue Book §+ §
 # Cross-reference: opsin/opsin-core/.../steroidGroupNames.xml
 # ----------------------------------------------------------------------------
 _NP_AROMATIC_RING_LOCANTS: Dict[str, List[Tuple[int, int, Optional[int]]]] = {
     # estra-1,3,5(10)-triene: aromatic ring A of estrane (estradiol class).
     # Three canonical aromatic double bonds: 1=2, 3=4, 5=10 (the (10) marks
-    # the ring-junction double bond per; without it, the 5-en
+    # the ring-junction double bond per without it, the 5-en
     # is ambiguous between C5-C6 and C5-C10).
     "estrane": [(1, 2, None), (3, 4, None), (5, 10, 10)],
     # Future aromatic-NP scaffolds attach by adding rows here as a phase+
     # ships them; e.g.:
-    # "morphinan": [(1, 2, None), (3, 4, None),...],
-    # "ergoline": [...],
+    #   "morphinan": [(1, 2, None), (3, 4, None), ...],
+    #   "ergoline": [...],
 }
 
 
-#: True inside the naming of:func:`systematic_name_before_natural_product`: no natural-product name is offered
+#: True inside the naming of :func:`systematic_name_before_natural_product`: no natural-product name is offered
 _NP_NAMES_OFF: contextvars.ContextVar = contextvars.ContextVar("orthonym_natural_product_names_off", default=False)
 
 
@@ -274,10 +274,10 @@ def natural_product_names_off() -> bool:
 def systematic_name_before_natural_product(mol) -> Optional[str]:
     """The systematic PIN of the caller's whole molecule, offered before its natural-product name, or None.
 
-     INTRODUCTION (the Blue Book): "Preferred IUPAC names (PINs) are not identified for the compounds in
-    this Chapter"; the parents (steroids, alkaloids, terpenes,...:51409) are in it, so '5α-cholestan-3β-ol'
+    INTRODUCTION (the Blue Book): "Preferred IUPAC names (PINs) are not identified for the compounds in
+    this Chapter"; the parents (steroids, alkaloids, terpenes, ...) are in it, so '5α-cholestan-3β-ol'
     is no PIN (user decision 2026-10-31). A name built by Chapters to alone is the systematic name
-    points to (:50943), on a fusion parent such as cyclopenta[a]phenanthrene,:12493). The molecule is
+    points to, on a fusion parent such as cyclopenta[a]phenanthrene. The molecule is
     named with the natural-product names left out and taken only as a PIN (``rules/systematic_offer.py``)."""
     from .systematic_offer import systematic_pin_offer
     return systematic_pin_offer(mol, _NP_NAMES_OFF, "systematic_name_before_natural_product", stereo_unread_ok=True)
@@ -362,7 +362,7 @@ def name_natural_product(mol) -> Optional[str]:
     #
     # Scoped to scaffold_class == "steroid" ONLY (fix a performance pass, unchanged): a coordinator
     # a trace found ALL 25 fabrication witnesses in this codebase are steroid-class and ZERO
-    # are alkaloid-class. Alkaloid retained names (tropane, berberine, ajmaline,...) are
+    # are alkaloid-class. Alkaloid retained names (tropane, berberine, ajmaline, ...) are
     # constitutional parents that do not assert the flagged ring configuration (e.g.
     # tropane's bridgehead centres are ring-closure-constrained, not a free config the
     # name implies), so applying this guard to them was an over-broad breadth regression,
@@ -384,7 +384,7 @@ def name_natural_product(mol) -> Optional[str]:
             return None
         # j7 (TRIAGE g7 C12): the tightening the note above anticipated. The parent
         # name implies the configuration of every centre its scaffold defines
-        #, the Blue Book: "The name of a fundamental parent
+        # (the Blue Book: "The name of a fundamental parent
         # structure usually implies the absolute configuration of all chirality
         # centers"): for cholestane C-8, 9, 10, 13, 14, 17 and 20. When one of
         # those is a stereocentre the INPUT leaves undefined, the name asserts a
@@ -491,7 +491,7 @@ def name_natural_product(mol) -> Optional[str]:
                     # branch was built to fix, reproduced on
                     # "CCC1CC[C@H]2[C@@H]3CC[C@@H]4CCCC[C@]4(C)[C@H]3CC[C@]12C" (shipped the
                     # wrong '(5S,8S,9S,10S,13R,14S)-pregnane' pre-fix). Neither candidate
-                    # round-tripping -> fall through to the bare-name path below;
+                    # round-tripping -> fall through to the bare-name path below
                     # catches the resulting stereo omission downstream (never a wrong molecule).
                     wg_name = _assemble_sat(_whole_graph_rs_prefix(mol, numbering, scaffold_info), {})
                     if _alpha_beta_rt_ok(mol, wg_name):
@@ -545,7 +545,7 @@ def name_natural_product_with_substituents(
 
     Args:
         mol: RDKit Mol object.
-        scaffold_info: Dict from detect_natural_product with keys:
+        scaffold_info: Dict from detect_natural_product() with keys:
             - scaffold_name: str
             - scaffold_stem: str
             - scaffold_class: str
@@ -569,7 +569,7 @@ def name_natural_product_with_substituents(
         # is reached only when heavy atoms lie outside the scaffold (the bare and
         # hydrogen-only cases return earlier). The bare scaffold name would drop
         # them -- 'aporphine' for the 1,2-diol, 'berbine' for tetrahydropalmatine,
-        # a different molecule -- so decline, the Blue Book: every
+        # a different molecule -- so decline (the Blue Book: every
         # substituent is cited); the systematic pipeline names the molecule.
         return None
 
@@ -579,7 +579,7 @@ def name_natural_product_with_substituents(
     stereo_prefix, ring_ab = _collect_np_stereo(mol, numbering, scaffold_info)
 
     # 0. Find ester decorations first (they consume atoms that would otherwise
-    # be counted as hydroxyls or ketones)
+    #    be counted as hydroxyls or ketones)
     esters = _find_ester_decorations(mol, scaffold_info, numbering)
     ester_consumed_atoms = set()
     for e in esters:
@@ -589,8 +589,8 @@ def name_natural_product_with_substituents(
     # mono-phosphate ester, glycosyl/uronyl. Each finder delegates fragment classification
     # to conjugate_controller.classify_conjugate and returns ester-shaped dicts carrying a
     # `word` key. Consuming these atoms here automatically dissolves the `androstan-3-olate`
-    # mis-assignment : once the conjugate-O linker is excluded, the OH/oxo finders no
-    # longer see it. Fires ONLY when a finder returns a non-empty list  — non-conjugate
+    # mis-assignment: once the conjugate-O linker is excluded, the OH/oxo finders no
+    # longer see it. Fires ONLY when a finder returns a non-empty list — non-conjugate
     # inputs reach an empty `conjugates` list and stay byte-identical.
     conjugates = (
         _find_sulfate_conjugates(mol, scaffold_info, numbering)
@@ -664,7 +664,7 @@ def name_natural_product_with_substituents(
     n_alkyls = _find_n_alkyl(mol, matched_set, numbering,
                              exclude_atoms=all_exclude)
 
-    # a phase (-03,): multi-conjugate seniority. The single-conjugate cohort is
+    # a phase (-03): multi-conjugate seniority. The single-conjugate cohort is
     # binding this phase; if >1 conjugate fragment is present (e.g. a disulfate) there is no
     # confidently-nameable prefix form for the non-senior fragments yet, so honest-fail
     # (return None → systematic pipeline) rather than guess. The completeness invariant below
@@ -673,7 +673,7 @@ def name_natural_product_with_substituents(
     if len(conjugates) > 1:
         return None
 
-    # a phase (-03,): a conjugate mixed with a real acyl ester (e.g. a steroid
+    # a phase (-03): a conjugate mixed with a real acyl ester (e.g. a steroid
     # 17-acetate 3-sulfate) is NOT expressible as a single functional-class join — the
     # `_assemble_np_ester_name` mixed-acid `else` branch keys on `ester["acylate"]`, which a
     # conjugate dict (carrying `word`) does not have. There is no confidently-correct PIN for
@@ -683,7 +683,7 @@ def name_natural_product_with_substituents(
     if conjugates and esters:
         return None
 
-    # a phase (-03,): no-silent-drop completeness invariant. Runs ONLY when a
+    # a phase (-03): no-silent-drop completeness invariant. Runs ONLY when a
     # conjugate fired (— non-conjugate inputs are entirely untouched), so it can never
     # false-fail a name that does not go through the conjugate path. Assert every heavy atom
     # in a scaffold-substituent subgraph is claimed by exactly one named feature; any
@@ -756,7 +756,7 @@ def name_natural_product_with_substituents(
     if heavy_unclaimed:
         return None  # honest-fail → systematic pipeline; NEVER emit a name omitting atoms
 
-    # If no decorations found, return bare scaffold name. a phase : also require
+    # If no decorations found, return bare scaffold name. a phase: also require
     # `not conjugates` so a scaffold carrying ONLY a conjugate (and no other decoration)
     # still enters assembly instead of short-circuiting to the bare scaffold name.
     #
@@ -783,7 +783,7 @@ def name_natural_product_with_substituents(
     # absent (same posture as the validity gate) so the path is verifiable, not mandatory.
     def _assemble_steroid(sp, rab):
         # a phase (-03): a conjugate (sulfate / mono-phosphate / glycosyl) takes the
-        # senior `-yl` attachment exactly like an ester ; pass conjugates as
+        # senior `-yl` attachment exactly like an ester; pass conjugates as
         # ester-shaped dicts carrying a `word` key into the proven `_assemble_np_ester_name`
         # emitter (which already demotes scaffold OH/=O to hydroxy/oxo prefixes and renders
         # α/β). For the binding single-conjugate cohort `esters` is empty, so `joined` is the
@@ -805,8 +805,8 @@ def name_natural_product_with_substituents(
             )
         # Only the conjugate spelling of the ester emitter still writes a terminal acid
         # as 'hydroxy' + 'oxo'; _assemble_np_name and the ester spelling cite it as the
-        # '-oic acid' suffix, the Blue Book '3-oxoandrost-4-en-18-oic
-        # acid':52554), so only a conjugate name is marked non-PIN.
+        # '-oic acid' suffix (the Blue Book '3-oxoandrost-4-en-18-oic
+        # acid'), so only a conjugate name is marked non-PIN.
         if conjugates:
             _record_if_acid_as_prefixes(out, hydroxyls, ketones)
         return out
@@ -823,7 +823,7 @@ def name_natural_product_with_substituents(
     # decorations only. A candidate without the input's epoxy bridge, N-alkyl,
     # methoxy or glycosyloxy groups, or without its skeletal modification, names a
     # different molecule ('morphinan-6-yl acetate' for a 4,5-epoxy-3-methoxy-17-
-    # methylmorphinan-6-yl acetate), so the producer declines,
+    # methylmorphinan-6-yl acetate), so the producer declines (
     # the Blue Book).
     if (esters or conjugates) and (epoxy_bridges or n_alkyls or methoxys
                                    or glycosyloxys or modification_prefix):
@@ -839,7 +839,7 @@ def name_natural_product_with_substituents(
         # (a phase). This single check covers the conjugate path too, since the
         # conjugate name carries α/β when ring_ab is present.
         fallback = _assemble_steroid(_whole_graph_rs_prefix(mol, numbering, scaffold_info), {})
-        # a phase : for a conjugate we must NEVER ship a name that does not RT —
+        # a phase: for a conjugate we must NEVER ship a name that does not RT —
         # prior behaviour on these rows is already RT-False (the conjugate was dropped), so a
         # non-RT R/S fallback is no better. If the R/S conjugate name also fails RT, honest-fail
         # (None) to the systematic pipeline rather than ship a worse name. Fail-OPEN when OPSIN
@@ -847,7 +847,7 @@ def name_natural_product_with_substituents(
         if conjugates and not _alpha_beta_rt_ok(mol, fallback):
             return None
         return fallback
-    # a phase : a conjugate with no α/β (ring_ab empty) skipped the gate above; still
+    # a phase: a conjugate with no α/β (ring_ab empty) skipped the gate above; still
     # require the conjugate name to OPSIN-round-trip before shipping, else honest-fail.
     if conjugates and not ring_ab and not _alpha_beta_rt_ok(mol, name_ab):
         return None
@@ -860,7 +860,7 @@ def name_natural_product_with_substituents(
 
 def _scaffold_implied_query_atoms(scaffold_smiles: Optional[str]) -> frozenset:
     """Query-atom indices whose configuration the stereoparent name implies: the
-    atoms that carry a chiral tag in the scaffold SMILES,:51047)."""
+    atoms that carry a chiral tag in the scaffold SMILES."""
     return _SCAFFOLD_IMPLIED_CACHE.get(scaffold_smiles) or _scaffold_implied_compute(
         scaffold_smiles)
 
@@ -885,7 +885,7 @@ def _build_target_to_iupac(scaffold_info: Dict) -> Optional[Dict[int, int]]:
     Uses numbering maps from the data module (steroid and alkaloid).
 
     Args:
-        scaffold_info: Dict from detect_natural_product.
+        scaffold_info: Dict from detect_natural_product().
 
     Returns:
         Dict mapping target atom index to IUPAC locant, or None if
@@ -917,13 +917,13 @@ def _collect_np_stereo(mol, numbering: Dict[int, int], scaffold_info: Optional[D
       and ``ring_ab`` is ``{locant: 'alpha'/'beta'}`` for the cited ring stereocentres.
       The assembler interleaves ``ring_ab`` INLINE at each locant + on the stem (/).
     - For a non-steroid NP, or a steroid where the converter signals the per-molecule
-      no-mix fallback , ``leading_prefix`` is the existing whole-graph R/S block
+      no-mix fallback``leading_prefix`` is the existing whole-graph R/S block
       (e.g. ``"(5R,8S,...)-"``, byte-identical to prior behaviour) and ``ring_ab`` is ``{}``.
 
     Args:
         mol: RDKit Mol object with stereocenters.
         numbering: Dict mapping atom index -> IUPAC locant.
-        scaffold_info: detect_natural_product result; gates the steroid α/β branch.
+        scaffold_info: detect_natural_product() result; gates the steroid α/β branch.
 
     Returns:
         (leading_prefix: str, ring_ab: Dict[int, str]).
@@ -950,7 +950,7 @@ def _collect_np_stereo(mol, numbering: Dict[int, int], scaffold_info: Optional[D
 
 def _whole_graph_rs_prefix(mol, numbering: Dict[int, int],
                           scaffold_info: Optional[Dict] = None) -> str:
-    """Build the legacy whole-graph R/S leading block (the α/β fallback name, Phase 181)."""
+    """Build the legacy whole-graph R/S leading block (the α/β fallback name, a phase)."""
     from ..rules.stereochemistry import collect_stereodescriptors, format_stereodescriptor_string
 
     descriptors = collect_stereodescriptors(mol, numbering)
@@ -963,12 +963,12 @@ def _record_if_acid_as_prefixes(name, hydroxyls, ketones) -> None:
     carboxylic acid carbon (a carbon cannot bear a third bond to either and stay neutral
     with two skeletal neighbours), written here as '26-hydroxy...-26-one' or '21-hydroxy
     -21-oxo'. The acid is the senior class and is expressed as the suffix: "Seniority
-    order for classes" (the Blue Book; 7a carboxylic acids:18172, 17 alcohols);
+    order for classes" (the Blue Book; 7a carboxylic acids, 17 alcohols)
     ('-oic acid'). The name is valid and round-trip verified, so it still ships; this marks
     it as a non-PIN fragment (name-scoped). The name is unchanged. j7: only the ester /
     conjugate spelling of the emitter (``_assemble_np_ester_name``) still writes the acid
     this way; ``_assemble_np_name`` and the ester spelling cite it as the suffix
-    , the Blue Book)."""
+    (the Blue Book)."""
     if name and hydroxyls and ketones and set(hydroxyls) & set(ketones):
         from ..metrics.provenance import record_non_pin_fragment
         record_non_pin_fragment(name)
@@ -1006,7 +1006,7 @@ def _find_hydroxyls(
 
     Args:
         mol: RDKit Mol object.
-        scaffold_info: Dict from detect_natural_product.
+        scaffold_info: Dict from detect_natural_product().
         numbering: Target atom index to IUPAC locant mapping.
         exclude_atoms: Set of atom indices consumed by esters (skip these).
     """
@@ -1047,7 +1047,7 @@ def _find_ketones(
 
     Args:
         mol: RDKit Mol object.
-        scaffold_info: Dict from detect_natural_product.
+        scaffold_info: Dict from detect_natural_product().
         numbering: Target atom index to IUPAC locant mapping.
         exclude_atoms: Set of atom indices consumed by esters (skip these).
     """
@@ -1087,7 +1087,7 @@ def _find_methyls(
 
     Args:
         mol: RDKit Mol object.
-        scaffold_info: Dict from detect_natural_product.
+        scaffold_info: Dict from detect_natural_product().
         numbering: Target atom index to IUPAC locant mapping.
         exclude_atoms: Set of atom indices consumed by esters (skip these).
     """
@@ -1130,7 +1130,7 @@ def _find_halogens(
 
     Args:
         mol: RDKit Mol object.
-        scaffold_info: Dict from detect_natural_product.
+        scaffold_info: Dict from detect_natural_product().
         numbering: Target atom index to IUPAC locant mapping.
         exclude_atoms: Set of atom indices consumed by esters (skip these).
     """
@@ -1200,10 +1200,10 @@ def _find_scaffold_unsaturation(
 ) -> Dict[str, object]:
     """Find double and triple bonds within the scaffold.
 
-    Detects explicit DOUBLE and TRIPLE bonds directly. For aromatic rings
-    (IUPAC, Kekulizes a *copy* of the molecule to resolve
+    Detects explicit DOUBLE and TRIPLE bonds directly.  For aromatic rings
+    (IUPAC), Kekulizes a *copy* of the molecule to resolve
     aromatic bonds into canonical alternating DOUBLE/SINGLE pattern, then
-    counts the resulting DOUBLE bonds between aromatic C-C atoms. The
+    counts the resulting DOUBLE bonds between aromatic C-C atoms.  The
     original molecule is never mutated.
 
     Aromatic bonds that are *inherent* to the scaffold pattern (e.g.
@@ -1258,7 +1258,7 @@ def _find_scaffold_unsaturation(
     # the scaffold's aromatic region.
     #
     # The trigger condition uses the molecule's RUNTIME aromaticity (any
-    # scaffold-matched atom with GetIsAromatic == True), NOT the SMARTS-
+    # scaffold-matched atom with GetIsAromatic() == True), NOT the SMARTS-
     # inherent aromaticity passed via scaffold_aromatic_atoms. This is
     # because steroid scaffolds (e.g., estrane) use C atoms in their SMARTS
     # (not aromatic c) but the actual molecule can have an aromatic Ring A
@@ -1310,7 +1310,7 @@ def _find_scaffold_unsaturation(
         break
 
     # Kekulize a COPY to resolve aromatic bonds into explicit DOUBLE/SINGLE.
-    # clearAromaticFlags=False preserves GetIsAromatic for filtering.
+    # clearAromaticFlags=False preserves GetIsAromatic() for filtering.
     kek_mol = None
     if has_novel_aromatic:
         try:
@@ -1359,7 +1359,7 @@ def _find_scaffold_unsaturation(
                 if b_idx in scaffold_aromatic_atoms and e_idx in scaffold_aromatic_atoms:
                     continue  # Inherent scaffold aromaticity
             ene_locants.append(lower_loc)
-            # (1) (the Blue Book): "A compound locant is used for
+            # (the Blue Book): "A compound locant is used for
             # a double bond if the locants of the atoms at each end of the bond do
             # not differ by a value of one. When a compound locant is required, the
             # higher locant is cited in parentheses." -- steroid 9(11), 8(14),
@@ -1386,7 +1386,7 @@ def _find_epoxy_bridges(
     """Find epoxy bridges (oxygen bridging two scaffold atoms).
 
     An epoxy bridge is an oxygen atom whose ONLY heavy-atom neighbors are both
-    scaffold atoms with IUPAC locants. Phenolic/enol oxygens (aromatic or
+    scaffold atoms with IUPAC locants.  Phenolic/enol oxygens (aromatic or
     doubly bonded) are excluded.
 
     Returns sorted list of (lower_locant, higher_locant) tuples.
@@ -1478,7 +1478,7 @@ def _find_n_alkyl(
 def _trace_alkyl_chain(mol, start_idx: int, exclude_set: set) -> int:
     """Trace a simple unbranched alkyl chain starting from start_idx.
 
-    Returns the chain length (number of carbons). Returns 0 if the
+    Returns the chain length (number of carbons).  Returns 0 if the
     fragment is not a simple unbranched all-carbon chain.
     """
     visited = set()
@@ -1575,7 +1575,7 @@ def _find_generic_glycosyloxy(
     exclude_atoms: Optional[set] = None,
 ) -> List[Tuple[int, str, frozenset]]:
     """Find GENERIC (stereo-undefined) glycosyloxy / ring-oxy decorations
-    (tail #13,.
+    (tail #13).
 
     A scaffold atom bearing ``-O-(anomeric C of a ring system)`` — a glycosidic
     or any ring-to-ring ether link — that the DEFINED-sugar conjugate finder
@@ -1636,7 +1636,7 @@ def _find_generic_glycosyloxy(
 
 def _np_parent_e(next_word: str) -> str:
     """Return the parent-hydride terminal 'e' (``…ane``/``…ene``/``…yne``) that
-    precedes a following suffix, applying IUPAC (a) vowel elision.
+    precedes a following suffix, applying IUPAC vowel elision.
 
     The 'e' is ELIDED before a vowel-initial suffix (single ``-ol``/``-one``) and
     RETAINED before a consonant-initial (i.e. multiplied) suffix (``-diol`` /
@@ -1655,9 +1655,9 @@ def _np_parent_e(next_word: str) -> str:
 def _e_before_multiplied_yl(stem: str, scaffold_name: str, unsat_suffix: str, multiplier: str) -> str:
     """The 'e' of 'ane', 'ene' or 'yne' of a stereoparent before a multiplied 'yl' ('diyl', 'triyl').
 
-     (a) and: the final 'e' is elided only before a vowel, and the multiplying prefix starts
-    with a consonant, so it stays: 'but-2-ene-1,4-diyl' (the Blue Book), 'cyclopent-3-ene-1,2-diyl' (:17278),
-    '5α-cholestane-3β,6α-diyl diacetate' (:31979), never 'androst-5-en-3β,17β-diyl'. ``unsat_suffix`` is the
+    and the final 'e' is elided only before a vowel, and the multiplying prefix starts
+    with a consonant, so it stays: 'but-2-ene-1,4-diyl' (the Blue Book), 'cyclopent-3-ene-1,2-diyl',
+    '5α-cholestane-3β,6α-diyl diacetate', never 'androst-5-en-3β,17β-diyl'. ``unsat_suffix`` is the
     unsaturation ending built without its 'e' ('an' for a saturated parent, '-5-en', '-yn')."""
     if unsat_suffix == "an":
         return _saturated_parent_e(stem, scaffold_name, f"{multiplier}yl")
@@ -1668,11 +1668,11 @@ def _saturated_parent_e(stem: str, scaffold_name: str, next_word: str) -> str:
     """The terminal 'e' of a fully saturated stereoparent name before ``next_word``
     (``_np_parent_e``), or none at all for a retained name that ends in 'an'.
 
-     (the Blue Book): "Existing names of parent structures in
+    (the Blue Book): "Existing names of parent structures in
     which endings are different from those indicated above, for example morphinan
     and ibogamine, are exceptions and treated as retained names." The retained
-    name keeps its own ending: '4,5alpha-epoxymorphinan' (:52332),
-    '...-17-methyl-7,8-didehydromorphinan-3,6alpha-diol' (:2680), never
+    name keeps its own ending: '4,5alpha-epoxymorphinan',
+    '...-17-methyl-7,8-didehydromorphinan-3,6alpha-diol', never
     'morphinane' or 'morphinane-3,6-diol'. ``scaffold_name`` is the retained name
     of the parent table; a name that is the stem plus 'an' has no 'e'."""
     if scaffold_name == f"{stem}an":
@@ -1738,8 +1738,8 @@ def _assemble_np_name(
     # A stereoparent carbon carrying both an '-OH' and an '=O' decoration is a
     # carboxylic-acid carbon (the side-chain terminus C-21/C-24/C-26 of a steroid).
     # The acid is the senior class, (the Blue Book; 7a carboxylic acids
-    #:18172, above ketones and alcohols), cited as the '-oic acid' suffix of the
-    # parent; the steroid form '5beta-cholan-24-oic acid',; the
+    #, above ketones and alcohols), cited as the '-oic acid' suffix of the
+    # parent (the steroid form '5beta-cholan-24-oic acid'); the
     # ketones become 'oxo' and the other -OH 'hydroxy' prefixes. It used to be
     # written '21-hydroxy...-21-one' (TRIAGE g2 G2-C6, g7 C12).
     acids = sorted(set(hydroxyls) & set(ketones))
@@ -1750,11 +1750,11 @@ def _assemble_np_name(
         ketones = []
 
     # a phase (-02): render a ring locant with its ring-face α/β descriptor when one
-    # was cited (Latin, no hyphen between locant and greek per; else plain.
+    # was cited (Latin, no hyphen between locant and greek per); else plain.
     def _greek_locant(loc):
         return f"{loc}{ring_ab[loc]}" if loc in ring_ab else str(loc)
 
-    # --- Build prefix parts in alphabetical order (IUPAC ---
+    # --- Build prefix parts in alphabetical order (IUPAC) ---
     # Collect all prefix entries as (sort_key, prefix_str) for alphabetical ordering
     prefix_entries = []
 
@@ -1792,10 +1792,10 @@ def _assemble_np_name(
 
     # Acyloxy prefixes (an ester of the parent's hydroxy group when a senior class holds
     # the suffix): "Esters cited as prefixes" (the Blue Book), "when,
-    # in an ester... another group is present that has priority for citation as the
-    # principal group... an ester group is indicated by prefixes as 'acyloxy'";
+    # in an ester ... another group is present that has priority for citation as the
+    # principal group ... an ester group is indicated by prefixes as 'acyloxy'";
     # '2-(acetyloxy)-5-butoxy-2-methyl-5-oxopentanoic acid (PIN)' (the Blue Book).
-    # Identical acyloxy groups take 'bis' (a compound prefix,, the Blue Book).
+    # Identical acyloxy groups take 'bis' (a compound prefix, the Blue Book).
     _acyloxy_by_word: Dict[str, List[int]] = defaultdict(list)
     for _loc, _word in acyloxys:
         _acyloxy_by_word[_word].append(_loc)
@@ -1809,8 +1809,8 @@ def _assemble_np_name(
     # (line 957-965) where hydroxyl is a non-principal group prefix.
     # When hydroxyl is the principal group (no ketones), the hydroxyl-only path
     # at line 942-949 uses non_oh_prefix (which strips hydroxy) and adds -ol suffix.
-    # IUPAC: principal group as suffix only.
-    # IUPAC: non-principal groups as prefixes only.
+    # IUPAC principal group as suffix only.
+    # IUPAC non-principal groups as prefixes only.
     if hydroxyls:
         locant_str = render_locants(_greek_locant(loc) for loc in hydroxyls)
         count = len(hydroxyls)
@@ -1818,7 +1818,7 @@ def _assemble_np_name(
         prefix_entries.append(("hydroxy", f"{locant_str}-{multiplier}hydroxy"))
 
     # Alkyl prefixes: C-methyl on scaffold carbons and N-alkyl on scaffold
-    # nitrogens (e.g. "17-methyl" for N-methyl at position 17). (b)
+    # nitrogens (e.g. "17-methyl" for N-methyl at position 17).
     # (the Blue Book): a multiplying prefix counts identical PREFIXES,
     # whatever atom kind carries them, so a C-methyl and an N-methyl are one
     # group: '4,5-epoxy-17-methyl-7,8-didehydromorphinan-3,6-diol' has one
@@ -1836,19 +1836,19 @@ def _assemble_np_name(
         multiplier = multiplying_prefix(count) if count > 1 else ""
         prefix_entries.append((alkyl_name, f"{locant_str}-{multiplier}{alkyl_name}"))
 
-    # Oxo prefixes: ketones below a principal carboxylic acid order above).
+    # Oxo prefixes: ketones below a principal carboxylic acid (order above).
     if oxos:
         locant_str = render_locants(oxos)
         count = len(oxos)
         multiplier = multiplying_prefix(count) if count > 1 else ""
         prefix_entries.append(("oxo", f"{locant_str}-{multiplier}oxo"))
 
-    # Sort alphabetically by name (IUPAC
+    # Sort alphabetically by name (IUPAC)
     prefix_entries.sort(key=lambda x: x[0])
     prefix = "-".join(entry[1] for entry in prefix_entries)
 
     # --- Build unsaturation suffix ---
-    # IUPAC: When the total number of unsaturation locants is >= 2,
+    # IUPAC When the total number of unsaturation locants is >= 2,
     # a terminal 'a' is added to the stem for euphony (e.g., cholesta-5,7-dien,
     # not cholest-5,7-dien). For a single locant, no 'a' (cholest-5-en).
     ene_locs = unsaturation.get("ene", [])
@@ -1858,7 +1858,7 @@ def _assemble_np_name(
     ene_indicated_h = unsaturation.get("ene_indicated_h", {})
     total_unsat_locants = len(ene_locs) + len(yne_locs)
 
-    # Add terminal 'a' to stem when multiple unsaturation locants (IUPAC
+    # Add terminal 'a' to stem when multiple unsaturation locants (IUPAC)
     effective_stem = stem
     if total_unsat_locants >= 2:
         effective_stem = stem + "a"
@@ -1866,7 +1866,7 @@ def _assemble_np_name(
     def _fmt_ene_locant(loc: int) -> str:
         """Render an ene locant with optional indicated-H marker.
 
-        Per IUPAC: ring-junction double bonds emit the
+        Per IUPAC ring-junction double bonds emit the
         parenthetical indicated-H locant (e.g., '5(10)'). Plain integer
         for non-junction locants.
         """
@@ -1901,7 +1901,7 @@ def _assemble_np_name(
 
     # --- Build ketone suffix ---
     ketone_suffix = ""
-    ketone_word = ""  # the multiplier+suffix word (one/dione/trione) for (a) elision
+    ketone_word = ""  # the multiplier+suffix word (one/dione/trione) for elision
     if ketones:
         locant_str = render_locants(ketones)
         count = len(ketones)
@@ -1913,7 +1913,7 @@ def _assemble_np_name(
     # locant (typically C-5, and any cited inverted bridgehead with no decoration) are
     # prepended to the stem as "{loc}{greek}-" — INLINE on the stem, NEVER a leading
     # parenthesised block (the OPSIN-unparseable anti-pattern). The side-chain R/S block
-    # (stereo_prefix) stays at the very front .
+    # (stereo_prefix) stays at the very front.
     _consumed = (set(hydroxyls) | set(methyls) | set(methoxys) | set(ketones)
                  | set(oxos) | set(acids) | {loc for loc, _ in acyloxys}
                  | {loc for loc, _ in halogens} | {loc for loc, _ in n_alkyls})
@@ -1928,7 +1928,7 @@ def _assemble_np_name(
         return f"{pre}{stem_stereo}{body}"
 
     # Principal carboxylic acid (see ``acids`` above): '{prefixes}{stem}{unsat}-N-oic
-    # acid'. (a): the parent's terminal 'e' is elided before the vowel of
+    # acid'. the parent's terminal 'e' is elided before the vowel of
     # '-oic' and kept before a multiplied '-dioic' (_np_parent_e), e.g.
     # 'cholest-5-en-26-oic acid', 'cholan-24-oic acid'.
     if acids:
@@ -1963,11 +1963,11 @@ def _assemble_np_name(
         locant_str = render_locants(_greek_locant(loc) for loc in hydroxyls)
         count = len(hydroxyls)
         multiplier = multiplying_prefix(count) if count > 1 else ""
-        #: elide the multiplier-final 'a' before '-ol' (tetra+ol -> tetrol).
+        # elide the multiplier-final 'a' before '-ol' (tetra+ol -> tetrol).
         from ..assembly.naming_utils import _join_multiplied_suffix
         ol_word = _join_multiplied_suffix(multiplier, 'ol')
         ol_suffix = f"-{locant_str}-{ol_word}"
-        # (a): the parent-hydride terminal 'e' is elided before the vowel-initial
+        # the parent-hydride terminal 'e' is elided before the vowel-initial
         # single '-ol' but RETAINED before a consonant-initial multiplied '-diol'/'-triol'
         # (estradiol -> 'triene-3,17-diol'; 5alpha-androstane-3,17-diol).
         e = (_saturated_parent_e(stem, scaffold_name, ol_word)
@@ -1980,7 +1980,7 @@ def _assemble_np_name(
     # e.g., "17beta-hydroxy-5alpha-androstan-3-one"
     if unsat_suffix == "an":
         # Saturated: prefix + modification_prefix + stem + "an" + ketone
-        # (a): terminal 'e' of "-ane" is elided before the vowel-initial single
+        # terminal 'e' of "-ane" is elided before the vowel-initial single
         # '-one' but RETAINED before a consonant-initial multiplied '-dione'/'-trione'
         # (androstane-3,17-dione), and kept when no suffix follows (bare name).
         if ketone_suffix:
@@ -2016,7 +2016,7 @@ def _name_ester_acid_via_general(
     General method (no per-acid special case): extract the acid fragment as a
     METHYL-ester surrogate (cap the ester oxygen with a CH3), name the whole
     surrogate with the general namer -- always ``"methyl <acid-word>"`` in
-    functional-class form, "All preferred IUPAC names for esters
+    functional-class form ("All preferred IUPAC names for esters
     are named by functional class nomenclature") -- and return ``<acid-word>``.
     For a simple acyl this reproduces the carbon-count result
     (``methyl acetate`` -> ``acetate``); for a carbamate it yields
@@ -2094,7 +2094,7 @@ def _find_ester_decorations(
 
     Args:
         mol: RDKit Mol object.
-        scaffold_info: Dict from detect_natural_product.
+        scaffold_info: Dict from detect_natural_product().
         numbering: Target atom index to IUPAC locant mapping.
 
     Returns:
@@ -2167,7 +2167,7 @@ def _find_ester_decorations(
             # different molecule: 'nonanoate' for tropisetron's
             # 1H-indole-3-carboxylate (canary call 182). Such an ester is left
             # unrecorded, so its atoms stay unclaimed and the completeness
-            # invariant below declines the whole name, the Blue Book).
+            # invariant below declines the whole name (the Blue Book).
             if not _acid_fragment_is_unbranched_alkanoyl(
                     mol, carbonyl_idx, first_idx, matched_set):
                 continue
@@ -2206,7 +2206,7 @@ def _find_ester_decorations(
 # skips substituents whose attachment is not in the numbering, requires the linker
 # atom to be an ester-type O (no H, so an -OH hydroxyl is never treated as a linker),
 # and delegates the fragment classification to the class-agnostic
-# `conjugate_controller.classify_conjugate` primitive . Detection is purely
+# `conjugate_controller.classify_conjugate` primitive. Detection is purely
 # structural — never molecule-specific (no CHEBI literals, no name lookups).
 #
 # Returns `[{locant, kind, word, all_atoms, linker_kind}]` where `all_atoms` is the
@@ -2347,10 +2347,10 @@ def _acylate_to_acyloxy(acylate: str) -> str:
     (-yloxy) for use in substitutive naming of mixed-acid esters.
 
     Examples:
-        "acetate" -> "acetyloxy"
+        "acetate"    -> "acetyloxy"
         "propanoate" -> "propanoyloxy"
-        "benzoate" -> "benzoyloxy"
-        "formate" -> "formyloxy"
+        "benzoate"   -> "benzoyloxy"
+        "formate"    -> "formyloxy"
 
     Args:
         acylate: Acylate name (e.g., "acetate", "propanoate").
@@ -2381,7 +2381,7 @@ def _assemble_np_ester_name(
     Format: {stereo_prefix}{prefix}{stem}{unsaturation}-{locant}-yl {acylate}
     Example: "(5R,8S)-3-oxoandrost-4-en-17-yl acetate"
 
-    In functional class format (IUPAC:
+    In functional class format (IUPAC):
     - Ketone groups become "oxo" prefixes (not "-one" suffix)
     - Hydroxyl groups become "hydroxy" prefixes
     - The scaffold ends with "-yl" at the ester attachment locant
@@ -2411,8 +2411,8 @@ def _assemble_np_ester_name(
     # A stereoparent carbon that carries both an '-OH' and an '=O' is a carboxylic acid
     # carbon (the side-chain terminus of a steroid). The acid is senior to the ester, so it
     # owns the suffix and the ester becomes an 'acyloxy' PREFIX: (the Blue Book
-    #:31696), "Seniority order for classes" (:18158; 7a carboxylic acids above
-    # 9 esters), (:52550; '3-oxoandrost-4-en-18-oic acid'). Writing it as
+    #), "Seniority order for classes" (7a carboxylic acids above
+    # 9 esters), ('3-oxoandrost-4-en-18-oic acid'). Writing it as
     # '21-hydroxy...-21-oxo' with a functional-class ester word ('...-3-yl acetate') cited
     # the acid as two prefixes and the ester as the principal group (TRIAGE DK-ACIDPFX).
     # The suffix, the prefix order and the stereo handling are the ones of
@@ -2492,7 +2492,7 @@ def _assemble_np_ester_name(
     ene_indicated_h = unsaturation.get("ene_indicated_h", {})
 
     # -C3: euphonic terminal 'a' on the stem when >= 2 unsaturation locants
-    # (IUPAC -- 'estra-1,3,5(10)-trien', not 'estr-1,3,5(10)-trien'.
+    # (IUPAC) -- 'estra-1,3,5(10)-trien', not 'estr-1,3,5(10)-trien'.
     # This mirrors the identical rule in the non-ester assembler
     # `_assemble_np_name` (see `effective_stem` there); the ester path used to
     # concatenate the bare `stem` with the multiplied `-trien` suffix and dropped

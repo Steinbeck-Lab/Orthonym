@@ -3,7 +3,7 @@
 a phase-03 Task 1: Verify that halogens and heteroatom-containing groups
 on heterocyclic rings appear in the generated IUPAC name.
 
-Root cause: _identify_hetero_substituent only recognized 5 patterns
+Root cause: _identify_hetero_substituent() only recognized 5 patterns
 (amino, hydroxy, nitro, sulfanyl, oxo), silently dropping halogens and
 all multi-atom heteroatom groups.
 """
@@ -32,7 +32,7 @@ class TestHeterocycleHalogens:
 
 class TestHeterocycleExistingPatterns:
     """Ring principal characteristic groups are expressed as SUFFIXES,
-    not detachable prefixes. a phase / BBR-RSFX : the prior
+    not detachable prefixes. a phase / BBR-RSFX: the prior
     `amino`/`hydroxy`-as-prefix forms were the defect the Blue Book audit flagged;
     the PIN is the suffix form. Both corrected names OPSIN-round-trip."""
 

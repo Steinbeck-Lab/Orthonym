@@ -17,10 +17,10 @@ from .esters import (_acid_name_to_ate, _free_acid_name, _multiplied_anion, _non
 def _acid_substitution(acid_mol) -> Tuple[bool, bool]:
     """``(substituted, plain)`` of the anion of the free carboxylic acid ``acid_mol`` (one carboxyl, sanitised).
 
-     "General methodology" (the Blue Book): the "simple components" ("unsubstituted parent hydrides...;
+    "General methodology" (the Blue Book): the "simple components" ("unsubstituted parent hydrides ...;
     functionalized parent hydrides, such as benzenesulfonic acid; or retained names, such as acetic acid") "are
-    multiplied by the multiplicative prefixes 'di', 'tri', etc." (:7033) and "(c) any component which is substituted
-    automatically requires use of the multiplicative forms 'bis', 'tris', etc." (:7035). Read from the structure of the
+    multiplied by the multiplicative prefixes 'di', 'tri', etc." and "(c) any component which is substituted
+    automatically requires use of the multiplicative forms 'bis', 'tris', etc.". Read from the structure of the
     acid, the one source of both the anion name and its multiplier:
 
     * ``substituted`` False: formic acid; an acid whose carboxyl sits on a hetero atom that holds no group (the retained
@@ -78,11 +78,11 @@ def anion_of_free_acid(acid_smi: str) -> Optional[Tuple[str, bool, bool]]:
     ``_acid_substitution`` that picks its multiplier. The one reading of an acid from its structure that the hub groups
     (``name_polyvalent_group_ester``) and the carbon polyol esters (``_try_functional_class_diol_diester``) share.
 
-    ``plain`` also needs the anion not to begin with a multiplying prefix of: (c) "simple substituent
+    ``plain`` also needs the anion not to begin with a multiplying prefix of "simple substituent
     prefixes and functionalized parent hydrides beginning with a multiplicative prefix" (the Blue Book,
     'di(dodecyl)', 'di(pentanal)') and (d) 'dec' enclose it, and the multiplied spelling is bare here
     (``_multiplied_anion``), so the spelling is not certain for 'dodecanoate' or 'docosanoate' alike. The prefixes are all
-    of the table (``anhydrides._begins_with_multiplier``: 'henicosa', 'docosa', 'hentriaconta',... as well as 'di'
+    of the table (``anhydrides._begins_with_multiplier``: 'henicosa', 'docosa', 'hentriaconta', ... as well as 'di'
     to 'icosa')."""
     acid_mol = Chem.MolFromSmiles(acid_smi)
     if acid_mol is None or len(acid_mol.GetSubstructMatches(_compiled_smarts("[CX3](=O)[OX2H1]"))) != 1:
@@ -103,8 +103,8 @@ def name_polyvalent_group_ester(mol, group: list) -> Optional[str]:
     used when anions are unsubstituted; when substituted, prefixes 'bis', 'tris', etc." -- the organyl of the
     ester is one atom of a Group 13 or 14 hydride that bears every group of ``group`` ('dibutylstannanediyl diacetate',
     'alumanetriyl tris(pentafluoropropanoate)'; the book prints 'dimethyl dibutylstannanediyl dibutanedioate (PIN)',
-    ,:38202, '1,1,3,3-tetramethyldistannoxane-1,3-diyl dipropanoate (PIN)',:38252, and 'alumanetriyl
-    tri(octadecanoate) (a pseudoester)',,:37526).
+    , '1,1,3,3-tetramethyldistannoxane-1,3-diyl dipropanoate (PIN)', and 'alumanetriyl
+    tri(octadecanoate) (a pseudoester)').
 
     The group is named on the parent hydride (``mononuclear_hydrides.name_hub_polyvalent_group``), the acid is the one
     free acid of every group (the same SMILES, with one carboxyl): it gives the anion name and, through
@@ -112,11 +112,11 @@ def name_polyvalent_group_ester(mol, group: list) -> Optional[str]:
     polyol esters (``_try_functional_class_diol_diester``). An acid the free-acid namer names is the acid of the name,
     a ring acid included.
 
-    The label. "PRESELECTED NAMES" (:2062): "the names based on these parent hydrides [alumane, gallane,
+    The label. "PRESELECTED NAMES": "the names based on these parent hydrides [alumane, gallane,
     indigane and thallane] currently do not have PIN status", so those names are labelled below the PIN (the default
     tier gives no name, a wider tier gives this one). The hydrides of Si, Ge, Sn and Pb are the parents of PINs
-     "PREFERRED IUPAC NAMES",:2056: "the label 'PIN' is added to the names of compounds whose parent hydride
-    contains at least one of the following elements: B, Si, Ge, Sn, Pb... and that also contain at least one carbon
+    ("PREFERRED IUPAC NAMES",: "the label 'PIN' is added to the names of compounds whose parent hydride
+    contains at least one of the following elements: B, Si, Ge, Sn, Pb ... and that also contain at least one carbon
     atom"), the book prints the PIN of the stannanediyl and the distannoxanediyl esters above, and their groups are the
     ones of this rule, so the name of one of them is the PIN where every word of it is certain: an acid that
     ``_acid_substitution`` reads as plain (formic acid, an unbranched chain, an aromatic or saturated monocycle) whose
@@ -150,6 +150,6 @@ def name_polyvalent_group_ester(mol, group: list) -> Optional[str]:
     return name
 
 
-#: the hubs whose hydrides are the parents of PINs, the Blue Book): the polyvalent group of one of them
-#: with a plain anion is the PIN of its pseudoester; the Group 13 metals are preselected parents only,:2062)
+#: the hubs whose hydrides are the parents of PINs (the Blue Book): the polyvalent group of one of them
+#: with a plain anion is the PIN of its pseudoester; the Group 13 metals are preselected parents only
 _PIN_HYDRIDE_HUBS = ("Si", "Ge", "Sn", "Pb")

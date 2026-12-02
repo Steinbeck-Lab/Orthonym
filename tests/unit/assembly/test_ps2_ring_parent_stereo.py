@@ -71,7 +71,7 @@ def test_vonbaeyer_cage_diol_rs_complete():
     ),
 )
 def test_pseudoasymmetric_lowercase_rs():
-    """Pseudoasymmetric centres emit lowercase r/s /.4.4)."""
+    """Pseudoasymmetric centres emit lowercase r/s."""
     _, name = _name_via_engine("C[C@H]1CC2CCC(C1)[C@@H]2C")
     assert name
     assert ("r" in name or "s" in name)  # (3s,8s)-... form

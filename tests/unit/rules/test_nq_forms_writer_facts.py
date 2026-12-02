@@ -1,6 +1,6 @@
 """Lane L2 proper fix: the writers decide a form from facts they hold, never from the text
-of a part they built the Blue Book,:3007, (a):2893,
- (1):15813). A test re-spells a part and checks that the decision does not move."""
+of a part they built (the Blue Book,
+). A test re-spells a part and checks that the decision does not move."""
 import pytest
 from rdkit import Chem
 

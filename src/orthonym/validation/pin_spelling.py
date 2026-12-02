@@ -9,23 +9,23 @@ code or OPSIN, so it cannot inherit a defect of the code that built the name.
 
 Interface (binding for every lane that adds a check):
 
-*:class:`SpellingFailure` -- ``rule`` (the Blue Book rule id the name breaks) and ``detail``.
-*:func:`register` -- ``@register("")`` on a function ``fn(mol, name) -> SpellingFailure | None``.
+* :class:`SpellingFailure` -- ``rule`` (the Blue Book rule id the name breaks) and ``detail``.
+* :func:`register` -- ``@register("")`` on a function ``fn(mol, name) -> SpellingFailure | None``.
   Several functions may share one rule id. A function returns a failure only when it has decided
   that the name breaks its rule; pass and abstain (a name or structure the reader cannot read with
   certainty) both return None.
-  A check may say more (DT3 step B): it returns:data:`PASS` when it read the name and decided that
-  the rule holds,:data:`ABSTAIN` when it could not read what the rule is about, and None keeps its
+  A check may say more (DT3 step B): it returns :data:`PASS` when it read the name and decided that
+  the rule holds, :data:`ABSTAIN` when it could not read what the rule is about, and None keeps its
   old meaning, "no failure, and the check does not say whether it decided" (an UNDECIDED check in
   :func:`pin_spelling_report`). A label never reads the difference: PASS, ABSTAIN and None are all
   "no failure".
-*:func:`check_pin_spelling` -- every registered check on ``(mol, name)``; the list of failures.
-*:func:`pin_spelling_report` -- the same run, kept check by check as PASS / FAIL / ABSTAIN /
+* :func:`check_pin_spelling` -- every registered check on ``(mol, name)``; the list of failures.
+* :func:`pin_spelling_report` -- the same run, kept check by check as PASS / FAIL / ABSTAIN /
   UNDECIDED, with the coverage of the name (``spelling.coverage``: the units of the name whose
   parent a reader models, of all the units). A pass of a check on a name no reader models is
   not evidence, and the report is what says so.
 
-The built-in checks live in the modules of:data:`BUILTIN_CHECK_MODULES`, imported on first use.
+The built-in checks live in the modules of :data:`BUILTIN_CHECK_MODULES`, imported on first use.
 A lane adds a check by adding its module there.
 
 The caller (``Orthonym._tier_row_and_pin_form``) runs the checks on a name it would label
@@ -44,7 +44,7 @@ logger = logging.getLogger(__name__)
 
 #: what one check said about one name (:func:`pin_spelling_report`). A check returns PASS when it read the
 #: name and decided that its rule holds, ABSTAIN when it could not read what the rule is about, a
-#::class:`SpellingFailure` for FAIL; None is the old contract, which does not say whether the check
+#: :class:`SpellingFailure` for FAIL; None is the old contract, which does not say whether the check
 #: decided (UNDECIDED).
 PASS = "pass"
 FAIL = "fail"
@@ -54,7 +54,7 @@ UNDECIDED = "undecided"
 
 @dataclass(frozen=True)
 class SpellingFailure:
-    """A name breaks the Blue Book rule ``rule`` (for example ``""``); ``detail`` says how."""
+    """A name breaks the Blue Book rule ``rule`` (for example ``""``)``detail`` says how."""
     rule: str
     detail: str
 
@@ -172,7 +172,7 @@ def _run(mol, name, strict: bool):
 
 
 def check_pin_spelling(mol, name: Optional[str], *, strict: bool = False) -> list:
-    """Every registered check on ``(mol, name)``: the list of:class:`SpellingFailure`.
+    """Every registered check on ``(mol, name)``: the list of :class:`SpellingFailure`.
 
     A check that raises is a defect of the check, not of the name: it is logged and counts as an
     abstention, so a reader bug can never lower a label by itself. ``strict=True`` re-raises

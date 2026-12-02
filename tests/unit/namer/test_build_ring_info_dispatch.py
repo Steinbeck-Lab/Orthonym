@@ -3,9 +3,9 @@
 
 Source: https://iupac.qmul.ac.uk/BlueBook/P4.html
 Source: a phase internal notes (7-branch dispatch order),
-         (reuse handler orient functions),
-         (spiro/VB stubs),
-         (preserve fused-hetero byte-identical path).
+        (reuse handler orient functions),
+        (spiro/VB stubs),
+        (preserve fused-hetero byte-identical path).
 """
 
 import pytest
@@ -13,7 +13,7 @@ from rdkit import Chem
 
 
 def test_compute_features_returns_molecularfeatures():
-    """compute_features(mol) wraps Orthonym._perceive (fix).
+    """compute_features(mol) wraps Orthonym()._perceive (fix).
 
     Source: a phase.
     """
@@ -113,9 +113,9 @@ def test_pah_pyrene_w1_regression():
 def test_benzene_only_toluene_bl2_regression():
     """Branch 3 fix regression: toluene's methyl-bearing aromatic
     carbon (mol idx 1) gets locant 1 because get_benzene_substituents is
-    used (not a {idx: } placeholder).
+    used (not a {idx: []} placeholder).
 
-    Source: https://iupac.qmul.ac.uk/BlueBook/P4.html (g)
+    Source: https://iupac.qmul.ac.uk/BlueBook/P4.html
     Source: a phase internal notes fix.
     """
     from orthonym.namer import (

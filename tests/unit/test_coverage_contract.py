@@ -223,7 +223,7 @@ def test_retained_name_boost_is_not_a_coverage_measurement():
 def test_atom_coverage_is_never_measured_in_the_production_path():
     """No production caller supplies parent_atom_indices -- so nothing is measured.
 
-    ``CandidatePool.add`` withholds it deliberately ("Risk 1": passing it
+    ``CandidatePool.add()`` withholds it deliberately ("Risk 1": passing it
     would change atom_coverage and break the byte-identical guarantee) and
     attaches it to the CandidateName POST-HOC instead. This test pins that
     fact so it cannot be forgotten while reading ``atom_coverage``.
@@ -344,7 +344,7 @@ def test_empty_store_is_unverified_not_a_zero_verdict():
     assert rec['confidence'] is None, '0.0 is a fabricated FAIL'
     assert rec['verification'] == VERIFICATION_UNVERIFIED
     assert rec['factors'] == {}
-    # Preserved on purpose: the name quality gates use handler != 'unknown'
+    # Preserved on purpose: the name() quality gates use handler != 'unknown'
     # as their "was anything scored?" guard, and the store's never-written
     # state is exactly that.
     assert rec['handler'] == 'unknown'

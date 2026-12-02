@@ -1,22 +1,22 @@
 """Slice S2c-1 makes two-component fused heterocycles nameable as spiro components; the spiro
 writers keep the PIN label only for the book's spellings of such names.
 
- (the Blue Book, heading "MONOSPIRO RING SYSTEMS WITH DIFFERENT RING COMPONENTS"):
+(the Blue Book, heading "MONOSPIRO RING SYSTEMS WITH DIFFERENT RING COMPONENTS"):
 "When Roman letters are inadequate to distinguish alphabetically between two ring components,
 criteria based on italic fusion letters and numbers, heteroatom locants, and von Baeyer
 descriptor numbers are used"; the printed order of heteroatom locants is the order of the
-lowest set,:3191): 'spiro[[3,1]benzoxazine-7,6'-[2,3]benzoxazine] (PIN)
-(3,1-benzoxazine before 2,3-benzoxazine)' (:10318), 'spiro[[1,2]benzodithiole-3,2'-
-[1,3]benzodithiole] (PIN)' (:10312); fusion locants and letters as written:
-'2'H,5H-spiro[thieno[2,3-b]furan-4,3'-thieno[3,2-b]furan] (PIN)' (:10310),
-'1H,2'H-spiro[benzo[g]isoquinoline-8,9'-benzo[h]isoquinoline] (PIN)' (:10301).
+lowest set: 'spiro[[3,1]benzoxazine-7,6'-[2,3]benzoxazine] (PIN)
+(3,1-benzoxazine before 2,3-benzoxazine)', 'spiro[[1,2]benzodithiole-3,2'-
+[1,3]benzodithiole] (PIN)'; fusion locants and letters as written:
+'2'H,5H-spiro[thieno[2,3-b]furan-4,3'-thieno[3,2-b]furan] (PIN)',
+'1H,2'H-spiro[benzo[g]isoquinoline-8,9'-benzo[h]isoquinoline] (PIN)'.
 
- (:10152): "Indicated hydrogen of individual components is not cited... If
+: "Indicated hydrogen of individual components is not cited ... If
 indicated hydrogen is needed, it is cited in front of the spiro atom locants"
-('2'H,4H-2,4'-spirobi[[1,3]dioxolo[4,5-c]pyran] (PIN)',:10172). The spirobi writer's branch
+('2'H,4H-2,4'-spirobi[[1,3]dioxolo[4,5-c]pyran] (PIN)'). The spirobi writer's branch
 without a front citation declines a component name that still carries indicated hydrogen, and
 the von Baeyer spiro writer labels such a name below the PIN (as it does for a component's own
-hydro prefixes,.
+hydro prefixes).
 """
 import pytest
 from rdkit import Chem
@@ -39,10 +39,10 @@ def _row(smiles, tier):
 
 
 @pytest.mark.parametrize("a,b,first", [
-    ("[2,3]benzoxazine", "[3,1]benzoxazine", "[3,1]benzoxazine"),          #:10318
-    ("[1,3]benzodithiole", "[1,2]benzodithiole", "[1,2]benzodithiole"),    #:10312
-    ("thieno[3,2-b]furan", "thieno[2,3-b]furan", "thieno[2,3-b]furan"),    #:10310
-    ("benzo[h]isoquinoline", "benzo[g]isoquinoline", "benzo[g]isoquinoline"),  #:10301
+    ("[2,3]benzoxazine", "[3,1]benzoxazine", "[3,1]benzoxazine"),          #
+    ("[1,3]benzodithiole", "[1,2]benzodithiole", "[1,2]benzodithiole"),    #
+    ("thieno[3,2-b]furan", "thieno[2,3-b]furan", "thieno[2,3-b]furan"),    #
+    ("benzo[h]isoquinoline", "benzo[g]isoquinoline", "benzo[g]isoquinoline"),  #
     ("[1,3]oxazole", "indene", "indene"),                                  # Roman letters first
 ])
 def test_the_order_of_two_spiro_components(a, b, first):
@@ -61,7 +61,7 @@ def test_two_benzoxazine_components_take_the_book_order(tier):
 
 @pytest.mark.opsin_gate
 def test_a_spirobi_component_hydrogen_inside_the_bracket_is_not_the_pin():
-    # the PIN is '2'H,4H-2,4'-spirobi[[1,3]dioxolo[4,5-c]pyran]' (:10172); no writer
+    # the PIN is '2'H,4H-2,4'-spirobi[[1,3]dioxolo[4,5-c]pyran]'; no writer
     # builds that front citation for this component yet, so the default tier declines and
     # best-effort keeps the read-back name below the PIN
     assert spiro._name_spirobi_core(Chem.MolFromSmiles(DIOXOLOPYRANS)) is None

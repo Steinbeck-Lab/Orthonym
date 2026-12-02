@@ -1,8 +1,8 @@
 """The names of the exact-match natural-product list are labelled systematic_verified, not pin_verified.
 
- INTRODUCTION (the Blue Book), the sentence at:50943: "Preferred IUPAC names (PINs) are not identified
+INTRODUCTION (the Blue Book), the sentence at: "Preferred IUPAC names (PINs) are not identified
 for the compounds in this Chapter." The list names are the semisystematic parents of ("Semisystematic
-names of recommended parent structures are listed in Table 10.1",:51375), so they are no PINs. The user delegated
+names of recommended parent structures are listed in Table 10.1"), so they are no PINs. The user delegated
 the decision to the Blue Book (2026-10-17) and the lead decided: the label is systematic_verified (verified
 'identity': the exact structure match, since OPSIN reads none of these names), which supersedes the decision of
 2026-09-30 (c), "paper-run labels", for this class only. Since 2026-11-02 (user decision "decide what the Blue
@@ -46,12 +46,12 @@ def test_the_name_is_the_list_entry_of_the_exact_structure(smiles):
     assert _independent_parse(name) is None        # OPSIN reads no list name: the label cannot be an OPSIN verdict
 
 
-# NPL 2026-11-01: the route offers the systematic name of the whole molecule before a list name INTRODUCTION,
-# the Blue Book,:50943), so germacrane and hopane take their systematic names at the default tier. The label
+# NPL 2026-11-01: the route offers the systematic name of the whole molecule before a list name (INTRODUCTION,
+# the Blue Book), so germacrane and hopane take their systematic names at the default tier. The label
 # of a list name is the subject of the test below, so it names with that offer off: the list name is the fallback.
 # Since 2026-11-02 (user decision "decide what the Blue Book says", R1-NP) the default tier declines a list name
-# instead of emitting it as an exception: it is no PIN INTRODUCTION, the Blue Book, "Preferred IUPAC
-# names (PINs) are not identified for the compounds in this Chapter";,:2050). The label and the name of the
+# instead of emitting it as an exception: it is no PIN (INTRODUCTION, the Blue Book, "Preferred IUPAC
+# names (PINs) are not identified for the compounds in this Chapter"). The label and the name of the
 # list name are those of the strict path (the emission rule switched off), unchanged.
 @pytest.mark.usefixtures("np_producer_only")
 @pytest.mark.parametrize("smiles", LIST_ROWS)
@@ -66,7 +66,7 @@ def test_the_default_tier_declines_the_list_name_labelled_below_the_pin(smiles):
 
 
 def test_best_effort_ships_the_systematic_name_the_default_tier_ships():
-    # 2026-11-01 (changed asserted value; advisor ruling, internal notes): was 'germacrane' at best-effort. The default tier ships the systematic name through its stereo-layer carve-out, and a name of the PIN path outranks a list name OPSIN cannot read INTRODUCTION, the Blue Book; user decision 2026-10-31, systematic name first). A name still ships at every tier (user decision 2026-09-30).
+    # 2026-11-01 (changed asserted value; advisor ruling, internal notes): was 'germacrane' at best-effort. The default tier ships the systematic name through its stereo-layer carve-out, and a name of the PIN path outranks a list name OPSIN cannot read (INTRODUCTION, the Blue Book; user decision 2026-10-31, systematic name first). A name still ships at every tier (user decision 2026-09-30).
     row = Orthonym(**_emit_tier_flags("best-effort")).name_tiered("CC(C)[C@@H]1CC[C@H](C)CCC[C@H](C)CC1")
     assert (row["name"], row["tier"], row["is_pin"]) == ("(1R,4s,7S)-1,7-dimethyl-4-(propan-2-yl)cyclodecane", "pin_unverified", False), row
 
@@ -84,7 +84,7 @@ def test_best_effort_keeps_the_list_name_as_the_last_resort_labelled_below_the_p
 
 def test_a_steroid_name_that_is_no_list_entry_keeps_pin_verified():
     # NPL 2026-11-01: cholesterol is no list entry; the route offers the systematic name of Chapters to
-    # INTRODUCTION, the Blue Book) and it is the PIN: pin_verified (OPSIN 2.9.0 full-key exact).
+    # (INTRODUCTION, the Blue Book) and it is the PIN: pin_verified (OPSIN 2.9.0 full-key exact).
     row = Orthonym().name_tiered(CHOLESTEROL)
     assert row["name"] == ("(3S,8S,9S,10R,13R,14S,17R)-10,13-dimethyl-17-[(2R)-6-methylheptan-2-yl]-"
                            "2,3,4,7,8,9,10,11,12,13,14,15,16,17-tetradecahydro-1H-cyclopenta[a]phenanthren-3-ol"), row

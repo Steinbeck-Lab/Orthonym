@@ -1,10 +1,10 @@
 """The -uide anion of a hypervalent centre: the hydride adduct of its lambda hydride.
 
- 'ANIONS FORMED BY ADDITION OF HYDRIDE IONS' (the Blue Book): the suffix 'uide' describes an anion
+'ANIONS FORMED BY ADDITION OF HYDRIDE IONS' (the Blue Book): the suffix 'uide' describes an anion
 formally derived by adding a hydride ion, H-, to a parent hydride name, and a hypervalent centre adds it to its
-lambda hydride: 'hexafluoro-λ5-iodanuide (preselected name)' (:41112, IF6-), 'octafluoro-λ6-tellanediuide
-(preselected name)' (:41114). The bonding number of the anion is one above the lambda number of the hydride, so
-a sulfur anion with three bonds is 'sulfanuide' (:41139, 'sulfanuida (preselected name)'), with five bonds
+lambda hydride: 'hexafluoro-λ5-iodanuide (preselected name)' (IF6-), 'octafluoro-λ6-tellanediuide
+(preselected name)'. The bonding number of the anion is one above the lambda number of the hydride, so
+a sulfur anion with three bonds is 'sulfanuide' ('sulfanuida (preselected name)'), with five bonds
 'λ4-sulfanuide' and with seven 'λ6-sulfanuide'.
 """
 from typing import Optional
@@ -72,7 +72,7 @@ def double_bonded_ligand(atom) -> bool:
 def doubled_ligand_not_pin(center, name: str) -> str:
     """``name`` of the -uide centre ``center``, recorded as not the PIN when a ligand is held by a multiple bond
     ('(ethynylimino)di(methyl)boranuide'): the book's boranuides and sulfanuides carry single-bonded groups
-    ('tetramethylboranuide (PIN)', 'difluoro(phenyl)sulfanuide (PIN)',, the Blue Book-41108) and gives no
+    ('tetramethylboranuide (PIN)', 'difluoro(phenyl)sulfanuide (PIN)', the Blue Book) and gives no
     example of an 'imino', 'oxo' or 'methylidene' group on one. The name is the same string."""
     if name and double_bonded_ligand(center):
         from ..metrics.provenance import record_non_pin_fragment
@@ -97,12 +97,12 @@ def lambda_uide_name(mol, center_idx: int, lam: int, suffix: str) -> str:
     the centre as prefixes (``centre_name``), '-λ<n>-' and the ending of the parent hydride.
 
     A centre above its standard bonding number is the -uide of its lambda hydride, 'amino(imino)(oxo)-λ4-sulfanuide'
-    , 'hexafluoro-λ5-iodanuide (preselected name)', the Blue Book): the name of a parent hydride, not the PIN
+    ('hexafluoro-λ5-iodanuide (preselected name)', the Blue Book): the name of a parent hydride, not the PIN
     of a substituted one, so the name is recorded as not the PIN.
 
     A centre at its standard bonding number that holds a double bond ('oxo') is the 'ide' of the lambda hydride that has
-    the two more bonds: 'benzenesulfinyl anion oxo(phenyl)-λ4-sulfanide (PIN)' Functional class
-    nomenclature,:40880). That name is the PIN of a sulfinyl anion R-S(=O)(-); for any other group on such a centre
+    the two more bonds: 'benzenesulfinyl anion oxo(phenyl)-λ4-sulfanide (PIN)' (Functional class
+    nomenclature). That name is the PIN of a sulfinyl anion R-S(=O)(-); for any other group on such a centre
     the book gives no example and the name is recorded as not the PIN. '' when a ligand has no name."""
     from ..metrics.provenance import record_non_pin_fragment
     from .centre_ligands import centre_name

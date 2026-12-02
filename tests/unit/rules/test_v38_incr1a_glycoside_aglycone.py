@@ -1,7 +1,7 @@
 """ Composition Increment 1a -- O-glycoside of a COMPLEX/retained-named aglycone.
 
 The glycoside namer builds the functional-class ``<aglycone-yl> <sugar>oside`` form
- and already names simple aglycones (``cyclohexyl``/``menthyl``/
+and already names simple aglycones (``cyclohexyl``/``menthyl``/
 ``phenyl`` β-D-glucopyranoside). It USED to decline when the aglycone's ``-yl``
 prefix could only be produced by the string rule ``_alcohol_to_alkyl`` and that rule
 FABRICATED an OPSIN-unparseable token -- e.g. the retained alcohol ``borneol`` ->
@@ -41,7 +41,7 @@ DEFAULT_TIER_DECLINES = frozenset({
 # change-asserted-value 2026-11-13: the best-effort name of the adamantyl glucoside was the strict path's
 # 'tricyclo[3.3.1.1^3,7]decan-1-yl β-D-glucopyranoside'. A split name with a part that is never a PIN (the von Baeyer
 # name of a retained parent, 'adamantane (PIN)', the Blue Book) no longer replaces the pipeline's name that has
-# none; the glycoside class name carries no PIN label either Names,:53239, examples without '(PIN)').
+# none; the glycoside class name carries no PIN label either (Names, examples without '(PIN)').
 # OPSIN 2.9.0 reads the new name back to the full InChIKey; undoing decomposition.engine._pin_part_lost restores the
 # old name.
 BEST_EFFORT_OWN = {
@@ -82,7 +82,7 @@ BORNYL_GLUCOSIDE = "CC1(C)C2CCC1(C)C(O[C@@H]1O[C@H](CO)[C@@H](O)[C@H](O)[C@H]1O)
 # 2026-09-26 (wp7) change-asserted-value: was '(4,7,7-trimethylbicyclo[2.2.1]heptan-
 # 5-yl) β-D-glucopyranoside'. With the OPSIN-import trivial 'borneol' out of the PIN lookup
 # (no Blue Book PIN evidence; 0 BB hits) the aglycone is named from structure: the free
-# valence takes the lowest locant the von Baeyer numbering allows (2 < 5,,
+# valence takes the lowest locant the von Baeyer numbering allows (2 < 5),
 # exactly as the Blue Book numbers camphor, '(1R,4R)-1,7,7-trimethylbicyclo[2.2.1]heptan-
 # 2-one' (the Blue Book). OPSIN 2.9.0 full-InChIKey exact.
 BORNYL_EXPECTED = "1,7,7-trimethylbicyclo[2.2.1]heptan-2-yl β-D-glucopyranoside"
@@ -200,11 +200,11 @@ class TestGlycosideByteIdentityControls:
         # Breadth job 1 change-asserted-value: were 'decahydronaphthalenyl' and
         # 'tricyclo[3.3.1.1^3,7]decyl'. The alcohol-part prefix now keeps its free-
         # valence locant for a parent that is not a saturated chain or monocycle:
-        # (the Blue Book, "Locants... are placed immediately before
-        # that part of the name to which they relate";:2864 'naphthalen-2-yl
-        # (preferred prefix)'), (c) (:2913, the locant '1' is omitted
+        # (the Blue Book, "Locants ... are placed immediately before
+        # that part of the name to which they relate"; 'naphthalen-2-yl
+        # (preferred prefix)'), (the locant '1' is omitted
         # only in monosubstituted homogeneous MONOcyclic rings) and
-        # (:16374 '... tricyclo[3.3.1.1^3,7]decan-2-yl', the von Baeyer prefix keeps
+        # ('... tricyclo[3.3.1.1^3,7]decan-2-yl', the von Baeyer prefix keeps
         # its locant). OPSIN 2.9.0 full-InChIKey exact for both.
         "OC[C@H]1O[C@@H](OC2CCCC3CCCCC23)[C@H](O)[C@@H](O)[C@@H]1O":
             "decahydronaphthalen-1-yl β-D-glucopyranoside",

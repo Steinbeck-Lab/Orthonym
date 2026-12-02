@@ -1,4 +1,4 @@
-""" /: isotope labels in several scopes of one name.
+"""/ isotope labels in several scopes of one name.
 
 The decorator of ``rules.isotopes`` places one descriptor per attachment atom, each found alone,
 and asks for integer locants only. ``rules.isotope_scopes`` composes the name from what OPSIN
@@ -8,19 +8,19 @@ per slot and read back whole.
 
 Cited rules (the Blue Book, with their section headings):
 
-* NAMES,: the descriptor stands "before the part of the compound that is
+* NAMES, the descriptor stands "before the part of the compound that is
   isotopically substituted"; several independently scoped descriptors in one name
   ('1-(13C)methyl(2-13C)benzene (PIN)'), one descriptor per unit of a multiplied group
   ('1,2-di[(13C)methyl]benzene (PIN)'); nuclide symbols "at the same place in the name" are cited
   together, alphabetically and then by mass number.
 * Different isotopic modifications on otherwise identical substituents: "they are
   cited separately" when they cannot be combined with 'di-', 'bis-'.
-*: in a name of several words the descriptor stands before the word or part that holds
+* in a name of several words the descriptor stands before the word or part that holds
   the nuclide.
-* ORDER OF NUCLIDE SYMBOLS, /: alphabetical, then increasing mass number.
+* ORDER OF NUCLIDE SYMBOLS, / alphabetical, then increasing mass number.
 * Omission of locants, (all locants cited once one is needed) and
   (none for a completely labelled group): '(2H5)phenyl'.
-* Multiple types of enclosing marks,: the parentheses of a descriptor count
+* Multiple types of enclosing marks, the parentheses of a descriptor count
   in the nesting order.
 
 The expected names are what OPSIN reads back to the input (each is checked again here by an
@@ -198,7 +198,7 @@ def test_composed_name(smiles, skeleton, expected):
 @pytest.mark.unit
 def test_no_name_for_an_isotope_induced_stereocentre():
     """The deuterium of CH2D beside a CH makes that CH a stereocentre; the name has no descriptor
-    for it, so the composed name reads back without its configuration and is not returned
+    for it, so the composed name reads back without its configuration and is not returned (
     is the decorator's, for a single descriptor)."""
     smiles = "[2H]C[C@@H](C)OS(=O)(=O)C1=CC=C(C=C1)Br"
     assert _compose(smiles, "propan-2-yl 4-bromobenzene-1-sulfonate") is None
@@ -211,9 +211,9 @@ def test_no_name_for_an_isotope_induced_stereocentre():
     ("[2H]OC(=O)CC[13CH2]C(=O)O", "pentanedioic acid"),
 ])
 def test_bare_heteroatom_letter_is_never_cited_where_the_parent_holds_two(smiles, skeleton):
-    """ (the Blue Book, under ' Omission of locants'): "if isotopic modification
+    """(the Blue Book, under 'Omission of locants'): "if isotopic modification
     requires a locant to specify its position, then all locants must be specified and none are
-    omitted"; (:44202): "Locants are not omitted when there is a possibility of isomers".
+    omitted";: "Locants are not omitted when there is a possibility of isomers".
     OPSIN reads a bare 'O' as the first oxygen, so '(O,6-2H2)benzene-1,4-diol' reads back, but its text
     licenses the other oxygen too; the oxygen is cited by its number, 'O1'."""
     name = _compose(smiles, skeleton)
@@ -268,12 +268,12 @@ def test_multiplied_groups_cited_apart(skeleton, texts):
 
 
 def test_one_descriptor_per_slot_in_one_place_cited_together():
-    """ /: the nuclides of one place are one descriptor, alphabetical (the carbon
-    before the hydrogen), and: every locant is cited."""
+    """/ the nuclides of one place are one descriptor, alphabetical (the carbon
+    before the hydrogen), and every locant is cited."""
     mol = Chem.MolFromSmiles("[2H][13C]([13CH3])([13CH3])[13C](=O)[13C](=O)O")
     model = S._Model(mol)
     # the heavy atoms in the order of the SMILES: C(D), CH3, CH3, C, C; the name numbers the chain
-    # C-1 (carboxyl).. C-4, with the carbon that holds the hydrogen nuclide at C-3
+    # C-1 (carboxyl) .. C-4, with the carbon that holds the hydrogen nuclide at C-3
     c3, _methyl_a, methyl_b, c2, c1 = sorted(model.need)
     pieces = [("3", (c3,)), ("4", (methyl_b,)), ("2", (c2,)), ("1", (c1,))]
     text = S._descriptor(model, pieces, False, False)

@@ -1,9 +1,9 @@
 """N-acyl ring nitrogens ('hidden' amides) named as pseudoketones (``rules.pseudoketones``).
 
- "'Hidden' amides" (the Blue Book): "An N-acyl group attached to a nitrogen atom of a heterocyclic system
-is now preferably named as a pseudoketone (see, and not as an acyl substituent on the nitrogen as in
-previous recommendations": '1-(piperidin-1-yl)ethan-1-one (PIN)' (:33129). A ring acyl group gives the methanone with
-both groups as a mononuclear parent ('phenyl(tetrasulfanyl)methanone (PIN)',:24934;:7272). A group
+"'Hidden' amides" (the Blue Book): "An N-acyl group attached to a nitrogen atom of a heterocyclic system
+is now preferably named as a pseudoketone and not as an acyl substituent on the nitrogen as in
+previous recommendations": '1-(piperidin-1-yl)ethan-1-one (PIN)'. A ring acyl group gives the methanone with
+both groups as a mononuclear parent ('phenyl(tetrasulfanyl)methanone (PIN)',). A group
 senior to a ketone, or a second ketone, keeps its own parent.
 """
 import pytest
@@ -14,7 +14,7 @@ pytestmark = pytest.mark.opsin_gate
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    ("CC(=O)N1CCCCC1", "1-(piperidin-1-yl)ethan-1-one"),                         #:33129, unchanged
+    ("CC(=O)N1CCCCC1", "1-(piperidin-1-yl)ethan-1-one"),                         #, unchanged
     ("O=C(c1ccccc1)N1CCCC1", "phenyl(pyrrolidin-1-yl)methanone"),
     ("O=C(c1ccccc1)N1CCOCC1", "(morpholin-4-yl)(phenyl)methanone"),
     ("O=C(C1CCCCC1)N1CCCCC1", "cyclohexyl(piperidin-1-yl)methanone"),
@@ -43,7 +43,7 @@ def test_no_pseudoketone_beside_a_senior_group(smiles):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # a carbamate is an ester (class 9), senior to the pseudoketone (a ketone, class 16;:18180-18190)
+    # a carbamate is an ester (class 9), senior to the pseudoketone (a ketone, class 16)
     ("CC(=O)N1CCC(CC1)NC(=O)OC(C)(C)C", "tert-butyl (1-acetylpiperidin-4-yl)carbamate"),
     ("O=C(c1ccccc1)N1CCN(CC1)C(=O)OCc1ccccc1", "benzyl 4-benzoylpiperazine-1-carboxylate"),
     ("CC(=O)N1CCN(CC1)C(=O)OCC", "ethyl 4-acetylpiperazine-1-carboxylate"),
@@ -54,7 +54,7 @@ def test_a_carbamate_keeps_the_parent(smiles, expected):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # (:7442) nesting {}: a ring prefix that holds marks of its own takes brackets
+    # () nesting {[( )]}: a ring prefix that holds marks of its own takes brackets
     ("CC(=O)N1CCC[C@H]1C", "1-[(2R)-2-methylpyrrolidin-1-yl]ethan-1-one"),
     ("CC(=O)N1CCN(CC1)c1ccc(Cl)cc1", "1-[4-(4-chlorophenyl)piperazin-1-yl]ethan-1-one"),
 ])

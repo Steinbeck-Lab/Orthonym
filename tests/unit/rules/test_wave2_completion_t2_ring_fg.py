@@ -1,4 +1,4 @@
-"""Wave-2 completion Tier 2: benzene ring-FG walker root /.
+"""Wave-2 completion Tier 2: benzene ring-FG walker root (/).
 
 Explicit recognizers for azido / isocyano / iodosyl / iodyl / oxophosphanyl ring
 substituents that the plain-symbol walker branches mis-named or dropped. All

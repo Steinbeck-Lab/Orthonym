@@ -1,23 +1,23 @@
-"""Two carboxamides of one molecule that tie as parent structures:, then, on the names of their prefixes.
+"""Two carboxamides of one molecule that tie as parent structures: then on the names of their prefixes.
 
-``rules.amide_parent`` ranks the amides of a molecule by,,,, and,
+``rules.amide_parent`` ranks the amides of a molecule by and
 which are criteria of structures. Two amides that tie on all of them are told apart by the criteria that read the names of
 the prefixes (the same step ``rules.ring_tie_names`` takes for two rings):
 
 * "the senior parent structure that has the lower locant or set of locants for substituents cited as prefixes to the
   parent structure (other than 'hydro/dehydro' prefixes) in their order of citation in the name" (the Blue Book, under
-  " CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS",:21596): the locants of the prefixes as the name
-  cites them, group by group; the locant 'N' is lower than a numeral "Lowest set of locants",:3189: "Italic capital
+  "CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS"): the locants of the prefixes as the name
+  cites them, group by group; the locant 'N' is lower than a numeral ("Lowest set of locants",: "Italic capital
   and lower-case letter locants are lower than Greek letter locants, which, in turn, are lower than numerals"). In
   'N-ethyl-2-[2-(methylamino)acetamido]acetamide' the prefixes are cited 'ethyl, (methylamino)acetamido' at 'N,2'; the other
   parent of the same molecule cites 'N,2' too ('N-[2-(ethylamino)-2-oxoethyl]-2-(methylamino)acetamide'), and the amide of
   'C[C@@H]1CCCC[C@@H]1NC(=O)CNCC(=O)NC' that has the N-methyl group cites 'methyl' before 'methylcyclohexylamino...' at 'N,2'
   where the other cites '2,N'.
-* and (:22172,:22208) come between the two criteria. They are not worked out: a prefix with a nonstandard
+* and come between the two criteria. They are not worked out: a prefix with a nonstandard
   bonding number (a 'lambda' in its name) or an isotopically modified atom outside the parents leaves a tie of
   undecided.
-* "CRITERIA RELATED TO ALPHANUMERICAL ORDER OF NAMES" (:22234): "The preferred IUPAC name is the name that is earlier in
-  alphanumerical order (see. Alphabetic letters are considered first in the order that they appear in the name; all
+* "CRITERIA RELATED TO ALPHANUMERICAL ORDER OF NAMES": "The preferred IUPAC name is the name that is earlier in
+  alphanumerical order. Alphabetic letters are considered first in the order that they appear in the name; all
   Roman letters are considered before any italic letters, unless the latter are used as locants or are a part of a compound
   or composite locant, for example, 'N' and '4a'. Then, if still there is a choice, numerical locants are considered in the
   order of their appearance in the name." Two amides that tie have the same parent skeleton, so the letters that decide are
@@ -36,7 +36,7 @@ from ..errors import is_failure_name
 from .lambda_convention import LAMBDA
 
 #: the locant of a prefix on the amide nitrogen, and the one of a prefix on the chain, as the lowest-set comparison reads them
-#:: the italic capital 'N' is lower than every numeral)
+#: (the italic capital 'N' is lower than every numeral)
 _N_LOCANT = "N"
 
 
@@ -122,7 +122,7 @@ def _cited(prefixes: Sequence[Tuple[object, str]]) -> List[Tuple[str, Tuple[obje
 
 
 def _parent_key(mol, carbonyl: int) -> Optional[tuple]:
-    """`` locants in the order of citation, Roman letters, italic prefixes, numerals, between)`` of the amide parent
+    """``(locants in the order of citation, Roman letters, italic prefixes, numerals, between)`` of the amide parent
     at ``carbonyl`` (the smallest over the chains that tie), or None when it cannot be read. ``between`` is True when
     or would be the next criterion (a nonstandard bonding number in a name, an isotope outside the parent)."""
     from ..assembly.naming_utils import prefix_roman_and_italic
@@ -147,7 +147,7 @@ def _parent_key(mol, carbonyl: int) -> Optional[tuple]:
 def senior_amide_by_names(mol, carbonyls: Sequence[int]) -> Optional[int]:
     """The carbonyl carbon, among ``carbonyls``, of the amide that and then make the parent; None when they
     do not decide (a ring amide, a prefix without a name, equal keys, one string of letters the start of the other, or
-     next after a tie of the locants). ``carbonyls`` are amides that tie on every criterion of
+    next after a tie of the locants). ``carbonyls`` are amides that tie on every criterion of
     ``rules.amide_parent.amide_parent_key``, one for each class of atoms the symmetry of the molecule maps onto each other."""
     try:
         from ..metrics.provenance import isolated_provenance
@@ -170,7 +170,7 @@ def senior_amide_by_names(mol, carbonyls: Sequence[int]) -> Optional[int]:
             return tied[0]
         if any(keys[c][4] for c in tied):                                    # / come next
             return None
-        letters = sorted({keys[c][1] for c in tied})                         #: the Roman letters first
+        letters = sorted({keys[c][1] for c in tied})                         # the Roman letters first
         if len(letters) > 1:
             if letters[1].startswith(letters[0]):
                 return None

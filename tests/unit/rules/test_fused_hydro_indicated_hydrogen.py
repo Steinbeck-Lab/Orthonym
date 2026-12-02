@@ -1,12 +1,12 @@
 """Partially saturated two-ring fused systems: hydro prefixes on the mancude parent, with every
 indicated hydrogen of the parent cited, and the spellings that are not the PIN labelled below it.
 
- (the Blue Book-14607): "In preferred IUPAC names, all indicated hydrogen atoms must
+(the Blue Book): "In preferred IUPAC names, all indicated hydrogen atoms must
 be cited" -- '4,5,6,7-tetrahydroimidazo[4,5-c]pyridine' omitted the 1H of its mancude parent (the
 standard InChIKey cannot see which N carries the H; the FixedH InChI of OPSIN's read-back can).
- (:11813): a benzene ring fused to a heteromonocycle of five or more members is a benzo
-name ('2-benzofuran (PIN)... benzo[c]furan'; the catalogue gives '1H-benzimidazole'), and
- (:17026, '6,7-dihydro-5H-benzo[7]annulene (PIN)':17032): saturation is given by
+: a benzene ring fused to a heteromonocycle of five or more members is a benzo
+name ('2-benzofuran (PIN) ... benzo[c]furan'; the catalogue gives '1H-benzimidazole'), and
+('6,7-dihydro-5H-benzo[7]annulene (PIN)'): saturation is given by
 'hydro' prefixes, not by indicated hydrogen on every saturated position.
 """
 import pytest
@@ -35,13 +35,13 @@ PIN_ROWS = [
     # F-Q3a); was the non-PIN '5H,6H,7H,8H,9H-cyclohepta[b]pyridine' below
     ("C1CCCc2ncccc2C1", "6,7,8,9-tetrahydro-5H-cyclohepta[b]pyridine"),
     # a ketone on the saturated ring: the indicated hydrogen of the mancude parent sits on the
-    # suffix position, hydro prefixes before it:24768,:16880; was the
+    # suffix position, hydro prefixes before it (was the
     # declined non-PIN '4-(prop-2-en-1-yl)-6H,7H-cyclopenta[c]pyridin-5-one' below)
     ("C=CCc1cncc2c1C(=O)CC2", "4-(prop-2-en-1-yl)-6,7-dihydro-5H-cyclopenta[c]pyridin-5-one"),
     ("C1Cc2cc[nH]c2C1", "1,4,5,6-tetrahydrocyclopenta[b]pyrrole"),   # LO3, was 4H,5H,6H-cyclopenta[b]pyrrole
 ]
 # LO3 (rules/fused_pin_offer.py): '4H,5H,6H-cyclopenta[b]pyrrole' (the fused namer's spelling, indicated
-# hydrogen on every saturated position, recorded as not a PIN::17026) gave way to the
+# hydrogen on every saturated position, recorded as not a PIN:) gave way to the
 # builder's PIN, a row of PIN_ROWS now: the mancude parent 'cyclopenta[b]pyrrole' (OPSIN: N1=C2C(C=C1)=CC=C2)
 # has no indicated hydrogen to cite, and the hydro prefixes '1,4,5,6-tetrahydro' put the hydrogen on N1 as the
 # input has it (the FixedH check of ``test_hydro_name_cites...``).

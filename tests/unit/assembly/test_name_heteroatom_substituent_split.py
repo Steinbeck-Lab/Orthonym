@@ -333,7 +333,7 @@ class TestCAttachedRingHelper:
             # The recursive paths are guarded by len(sub_atoms) <= 25; either:
             # - a phase-02 returns None (no fused het matches)
             # - a phase-01 direct-ring guard returns None (full sub atoms not all-ring)
-            # - Recursive paths skipped (size guard)
+            #   - Recursive paths skipped (size guard)
             # -> final result: None
             assert result is None, f"expected None for >25 atom sub; got {result!r}"
 

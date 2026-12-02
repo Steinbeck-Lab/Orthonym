@@ -3,7 +3,7 @@
 `_name_quality_is_acceptable` rejects on a character count in several places.
 The FIRST of them,
 
-    if heavy_atoms > 15 and len(name) < heavy_atoms // 2: # chars/HA < ~0.5
+    if heavy_atoms > 15 and len(name) < heavy_atoms // 2:   # chars/HA < ~0.5
 
 is the strictest, and it is written without a division -- so a grep for
 `len(name) /` does not find it, and an audit that greps for the formula

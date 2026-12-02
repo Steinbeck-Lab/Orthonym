@@ -1,8 +1,8 @@
 """A carboxamido prefix built on a ring parent hydride is enclosed in marks.
 
- (a prefix that includes the name of a parent hydride is enclosed, '4-(cyclohexanecarbonyl)benzene-1-
+(a prefix that includes the name of a parent hydride is enclosed, '4-(cyclohexanecarbonyl)benzene-1-
 carbothioic acid (PIN)', the Blue Book) with "Substituents of the types -NH-CO-R and -NH-SO2-R"
-(:32991, method (1) "generates preferred IUPAC names": '3-(methanesulfonamido)propanoic acid (PIN)'). The shared rule
+(method (1) "generates preferred IUPAC names": '3-(methanesulfonamido)propanoic acid (PIN)'). The shared rule
 ``naming_utils.needs_brackets`` knew 'carbonyl' on a ring stem but not 'carboxamido', so
 '4-cyclohexanecarboxamidobutanoic acid' shipped below the PIN.
 """

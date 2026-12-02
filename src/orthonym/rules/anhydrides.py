@@ -2,16 +2,16 @@
 Anhydride naming using IUPAC functional class nomenclature.
 
 Anhydrides use "functional class" naming:
-    Symmetric: "{acid name} anhydride"
-    Mixed: "{acid1} {acid2} anhydride" (alphabetical order)
-    Cyclic: "{diacid name} anhydride"
+    Symmetric:  "{acid name} anhydride"
+    Mixed:      "{acid1} {acid2} anhydride" (alphabetical order)
+    Cyclic:     "{diacid name} anhydride"
 
 Examples:
-    CC(=O)OC(=O)C -> ethanoic anhydride (symmetric)
-    CC(=O)OC(=O)CC -> ethanoic propanoic anhydride (mixed, alphabetical)
-    CCC(=O)OC(=O)CCC -> butanoic anhydride (symmetric)
-    O=C1CCC(=O)O1 -> butanedioic anhydride (cyclic, from succinic acid)
-    O=C1CCCC(=O)O1 -> pentanedioic anhydride (cyclic, from glutaric acid)
+    CC(=O)OC(=O)C       -> ethanoic anhydride (symmetric)
+    CC(=O)OC(=O)CC      -> ethanoic propanoic anhydride (mixed, alphabetical)
+    CCC(=O)OC(=O)CCC    -> butanoic anhydride (symmetric)
+    O=C1CCC(=O)O1       -> butanedioic anhydride (cyclic, from succinic acid)
+    O=C1CCCC(=O)O1      -> pentanedioic anhydride (cyclic, from glutaric acid)
 
 The acid name derives from the acyl fragment:
     ethanoyl + ethanoyl -> ethanoic acid -> "ethanoic anhydride"
@@ -41,28 +41,28 @@ _CHALCOGEN_ANHYDRIDE_SMARTS = "[CX3](=O)[SX2,SeX2,TeX2][CX3](=O)"    #
 _PEROXY_ANHYDRIDE_SMARTS = "[CX3](=O)[OX2][OX2][CX3](=O)"           #
 
 # Two-word functional-class halide words, alphabetical order bromide<chloride<
-# fluoride<iodide /.
+# fluoride<iodide (/).
 _HALIDE_WORD = {"F": "fluoride", "Cl": "chloride", "Br": "bromide", "I": "iodide"}
 
-# W8-P4 mixed organic/inorganic anhydride; cyanic acid):
+# W8-P4 (mixed organic/inorganic anhydride; cyanic acid):
 # acyl-O-C#N / acyl-S-C#N core -> the retained inorganic-acid word paired with
-# the acyl side's acid name (BB 30979 'NC-OH cyanic acid (PIN)'; BB 30984
+# the acyl side's acid name (the Blue Book 'NC-OH cyanic acid (PIN)'; the Blue Book
 # 'NC-SH thiocyanic acid (PIN)'). Scoped ONLY to cyanic/thiocyanic this cycle
-# also lists carbonic/boric/phosphinous mixed anhydrides -- those
+# (also lists carbonic/boric/phosphinous mixed anhydrides -- those
 # need their own acid-parent naming and are out of scope here).
 _ACYL_O = "[CX3;$([CX3]([#6])(=O)O),$([CH1](=O)O)](=O)[OX2]"
 _MIXED_INORGANIC_ANHYDRIDE_SMARTS = {
     "cyanic": "[CX3](=O)[OX2][CX2]#[NX1]",
     "thiocyanic": "[CX3](=O)[SX2][CX2]#[NX1]",
-    # nitric acid HO-NO2, the charge-separated drawing,:32272; OPSIN
+    # nitric acid HO-NO2, the charge-separated drawing (OPSIN
     # 2.9.0 reads 'acetic nitric anhydride' to CC(=O)O[N+](=O)[O-])
     # (the acyl carbon bears carbon or hydrogen only, as in the perception fold)
     "nitric": "[CX3;$([CX3]([#6])(=O)O),$([CH1](=O)O)](=O)[OX2][NX3+](=[OX1])[OX1-]",
     # nitrous acid HO-N=O ('acetic nitrous anhydride'; an '-ous' inorganic acid as
-    # in 'benzoic phosphinous anhydride (PIN)',:32280); OPSIN 2.9.0 reads it to
+    # in 'benzoic phosphinous anhydride (PIN)'); OPSIN 2.9.0 reads it to
     # CC(=O)ON=O
     "nitrous": "[CX3;$([CX3]([#6])(=O)O),$([CH1](=O)O)](=O)[OX2][NX2]=[OX1]",
-    # the hypohalous acids X-OH:35520-:35528); 'benzoic hypoiodous anhydride (PIN)':35998)
+    # the hypohalous acids X-OH; 'benzoic hypoiodous anhydride (PIN)'
     **{w: f"{_ACYL_O}[{x}X1]" for w, x in (("hypofluorous", "F"), ("hypochlorous", "Cl"), ("hypobromous", "Br"),
                                           ("hypoiodous", "I"))},
 }
@@ -107,7 +107,7 @@ def _name_anhydride_impl(features) -> Optional[str]:
     _cn = _name_chalcogen_anhydride(mol)         # R-CO-S/Se/Te-CO-R'
     if _cn:
         return _cn
-    _tn = _name_thioacyl_anhydride(mol)          # /.3 R-C(=X)-Y-C(=X)-R'
+    _tn = _name_thioacyl_anhydride(mol)          # R-C(=X)-Y-C(=X)-R'
     if _tn:
         return _tn
     from .chalcogen_peroxyanhydrides import name_chalcogen_peroxy_anhydride   # -SS-, -OS-, -SSe-
@@ -174,8 +174,8 @@ def _name_anhydride_impl(features) -> Optional[str]:
             break
 
     if is_cyclic:
-        # PIN method 1): the heterocyclic-pseudoketone dione
-        # (oxolane-2,5-dione, furan-2,5-dione, 2-benzofuran-1,3-dione,...).
+        # PIN (method 1): the heterocyclic-pseudoketone dione
+        # (oxolane-2,5-dione, furan-2,5-dione, 2-benzofuran-1,3-dione, ...).
         # Produced from WITHIN this priority-1200 handler so the lactone
         # handler (which also matches a cyclic anhydride) cannot grab + mis-name it.
         dione = _name_cyclic_anhydride_dione(mol, c1_idx, c2_idx, bridge_o, ring_set)
@@ -185,7 +185,7 @@ def _name_anhydride_impl(features) -> Optional[str]:
         # valid decomposition when the ring holds nothing but the bridge O, the
         # two carbonyl carbons and ordinary chain carbons -- i.e. a REAL diacid.
         # A ring heteroatom besides the bridge O (e.g. the ring N of the cyclic
-        # imide/anhydride hybrid 1,3-oxazetidine-2,4-dione,, where the
+        # imide/anhydride hybrid 1,3-oxazetidine-2,4-dione, where the
         # SMARTS core also matches because the ring O happens to bridge both
         # carbonyls directly) is not part of any diacid and `total_chain_length`
         # (a plain count of ring carbons) silently DROPS it -- 'ethanedioic
@@ -219,7 +219,7 @@ def _name_anhydride_impl(features) -> Optional[str]:
     # X-CO-O-CO-X. BOTH carbonyl carbons are 'carbono' units (bridge O + one =O +
     # exactly one halide, NO carbon neighbour) -> 'dicarbonic <halide word(s)>'
     # (dicarbonic dichloride; mixed -> alphabetical 'dicarbonic bromide chloride',
-    # BB 31492/31496). Checked BEFORE _name_acyl_acid (which would mis-read each
+    # the Blue Book). Checked BEFORE _name_acyl_acid (which would mis-read each
     # Cl-CO- side as '1-chloromethanoic acid'). Fails closed (falls through) if
     # either side has a carbon neighbour (a real acid anhydride) or lacks a halide.
     _dc = _name_dicarbonic_dihalide(mol, c1_idx, c2_idx, bridge_o)
@@ -227,7 +227,7 @@ def _name_anhydride_impl(features) -> Optional[str]:
         return _dc
 
     # Acyclic anhydride: name each acyl fragment as its corresponding acid.
-    # Uses _name_acyl_acid which calls _integrate_universal_prefixes
+    # Uses _name_acyl_acid() which calls _integrate_universal_prefixes()
     # per to discover branch substituents on acyl chains.
     acid1_name, sub1 = _name_acyl_acid(mol, c1_idx, bridge_o, anhydride_info['o1'])
     acid2_name, sub2 = _name_acyl_acid(mol, c2_idx, bridge_o, anhydride_info['o2'])
@@ -236,7 +236,7 @@ def _name_anhydride_impl(features) -> Optional[str]:
         return None
 
     if acid1_name == acid2_name:
-        # Symmetric anhydride.: a SYMMETRICALLY SUBSTITUTED
+        # Symmetric anhydride. a SYMMETRICALLY SUBSTITUTED
         # monocarboxylic-acid anhydride is named 'bis({acid}) anhydride'
         # (bis(6-aminohexanoic) anhydride, bis(chloroacetic) anhydride). An
         # unsubstituted symmetric acid keeps '{acid} anhydride' (acetic /
@@ -245,9 +245,9 @@ def _name_anhydride_impl(features) -> Optional[str]:
             return f"{_bis(acid1_name)} anhydride"
         return f"{acid1_name} anhydride"
     else:
-        # Mixed/asymmetric anhydride: alphabetical order /.
+        # Mixed/asymmetric anhydride: alphabetical order (/).
         from ..assembly.naming_utils import alpha_sort_key_total
-        #: alphabetical order of the acid names, locants not counted
+        # alphabetical order of the acid names, locants not counted
         # ('chloroacetic 4-nitrobenzene-1-sulfonic anhydride (PIN)', the Blue Book);
         # two acids that differ only in configuration: the descriptor order
         acids = sorted([acid1_name, acid2_name], key=alpha_sort_key_total)
@@ -256,7 +256,7 @@ def _name_anhydride_impl(features) -> Optional[str]:
 
 def _bis(acid: str) -> str:
     """'bis' + the acid word in the next enclosing mark: 'bis(chloroacetic)', 'bis[(2S)-2-aminopropanoic]'
-     nesting;, the Blue Book)."""
+    (nesting; the Blue Book)."""
     opening, closing = ("{", "}") if "[" in acid else ("[", "]") if "(" in acid else ("(", ")")
     return f"bis{opening}{acid}{closing}"
 
@@ -291,7 +291,7 @@ def _bfs_side_atoms(mol, start: int, blocked: set) -> set:
 
 
 def _name_sulfonic_anhydride(mol) -> Optional[str]:
-    """: R-SO2-O-SO2-R' -> '<sulfonic acid stem(s)> anhydride'.
+    """R-SO2-O-SO2-R' -> '<sulfonic acid stem(s)> anhydride'.
 
     Each sulfonyl side is capped with -OH into its free sulfonic acid, named via
     the recursive fragment namer, and the ' acid' word stripped. Symmetric ->
@@ -342,7 +342,7 @@ def _name_sulfonic_anhydride(mol) -> Optional[str]:
             return f"{_bis(a1)} anhydride"
         return f"{a1} anhydride"
     from ..assembly.naming_utils import alpha_sort_key_total
-    acids = sorted([a1, a2], key=alpha_sort_key_total)   #,:32270
+    acids = sorted([a1, a2], key=alpha_sort_key_total)   #
     return f"{acids[0]} {acids[1]} anhydride"
 
 
@@ -357,11 +357,11 @@ _C_S_ACID_LINK = f"[{_ACID_CENTRE_C_S}][OX2;!R][{_ACID_CENTRE_C_S}]"
 
 def _name_sulfur_linked_polyanhydride(mol) -> Optional[str]:
     """ "Di- and polyanhydrides" (the Blue Book): "Di- and polyanhydrides have two or more -CO-O-CO-
-    or related groups, such as -SO2-O-SO2-": 'acetic methanedisulfonic propanoic dianhydride (PIN)' (:32388), and by
-    method (1) of 'acetic butanedioic [(acetyloxy)sulfonyl]methanesulfonic dianhydride (PIN)' (:32417).
+    or related groups, such as -SO2-O-SO2-": 'acetic methanedisulfonic propanoic dianhydride (PIN)', and by
+    method (1) of 'acetic butanedioic [(acetyloxy)sulfonyl]methanesulfonic dianhydride (PIN)'.
     Two or more links, at least one at a sulfur centre (the all-carboxylic case is the -CO-O-CO- walk below); the
-    name is the one:func:`_offered_poly_anhydride` builds and reads back. None for a configuration at a sulfinic S
-    , as in:func:`_name_sulfur_mixed_anhydride`)."""
+    name is the one :func:`_offered_poly_anhydride` builds and reads back. None for a configuration at a sulfinic S
+    (as in :func:`_name_sulfur_mixed_anhydride`)."""
     pattern = _compiled_smarts(_C_S_ACID_LINK)
     if pattern is None:
         return None
@@ -372,7 +372,7 @@ def _name_sulfur_linked_polyanhydride(mol) -> Optional[str]:
     if any(mol.GetAtomWithIdx(c).GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED for c in centres):
         return None
     # a residue linked at a carboxylic C and at a sulfur centre names one of them as a prefix ('diacetic
-    # 3-sulfopropanoic dianhydride'), a form the book never gives (as a carboxy prefix,:32433)
+    # 3-sulfopropanoic dianhydride'), a form the book never gives (as a carboxy prefix)
     bridges = set(links)
     for c in centres:
         side = _bfs_side_atoms(mol, c, bridges)
@@ -382,9 +382,9 @@ def _name_sulfur_linked_polyanhydride(mol) -> Optional[str]:
 
 def _name_sulfur_mixed_anhydride(mol) -> Optional[str]:
     """ "Mixed anhydrides" (the Blue Book): "Anhydrides derived from different monobasic acids are named
-    by citing in alphabetical order the names of the two acids... without the class name 'acid' followed by the class
-    name 'anhydride'": 'benzenesulfinic ethanesulfonic anhydride (PIN)' (:32261), 'chloroacetic
-    4-nitrobenzene-1-sulfonic anhydride (PIN)' (:32270). One R-S(O)x-O-X bridge (X a sulfinyl S or a carboxylic acyl C)
+    by citing in alphabetical order the names of the two acids ... without the class name 'acid' followed by the class
+    name 'anhydride'": 'benzenesulfinic ethanesulfonic anhydride (PIN)', 'chloroacetic
+    4-nitrobenzene-1-sulfonic anhydride (PIN)'. One R-S(O)x-O-X bridge (X a sulfinyl S or a carboxylic acyl C)
     and nothing else of the kind; each side is capped with -OH and named as its acid, as in
     :func:`_name_sulfonic_anhydride`. None when a side is not one clean acid name or the core is cyclic."""
     matches = mol.GetSubstructMatches(_compiled_smarts(_SULFUR_MIXED_ANHYDRIDE), uniquify=True)
@@ -393,7 +393,7 @@ def _name_sulfur_mixed_anhydride(mol) -> Optional[str]:
     a, bridge_o, b = matches[0]
     if b in _bfs_side_atoms(mol, a, {bridge_o}):
         return None
-    # a configuration at a sulfinic sulfur belongs in front of its acid word,:44642), which the acid namer
+    # a configuration at a sulfinic sulfur belongs in front of its acid word, which the acid namer
     # does not write for the capped fragment: no name here rather than a descriptor in front of the whole name
     if any(mol.GetAtomWithIdx(c).GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED for c in (a, b)):
         return None
@@ -414,7 +414,7 @@ def _name_sulfur_mixed_anhydride(mol) -> Optional[str]:
                 return None
             nm = word + " acid"
         names.append(nm[:-5].strip())
-    if names[0] == names[1]:      # /: 'bis(2-chloroethane-1-sulfinic) anhydride (PIN)' (:32251)
+    if names[0] == names[1]:      # / 'bis(2-chloroethane-1-sulfinic) anhydride (PIN)'
         return f"{_bis(names[0])} anhydride" if substituted else f"{names[0]} anhydride"
     return " ".join(sorted(names, key=alpha_sort_key_total)) + " anhydride"
 
@@ -452,9 +452,9 @@ _THIOACYL_ANHYDRIDE_SMARTS = (
 
 _NUMERIC_MULT = multiplier_table(6)
 
-#: 'bis'/'tris'/... wrap the chalcogen-anhydride class word of a chalcogen di-/poly-anhydride,
-#: BB 32446 'bis(thioanhydride)'), unlike the plain numeric-prefixed 'dianhydride'/'trianhydride' of the
-#: O-bridge case, and multiply a substituted acid word (c))
+#: 'bis'/'tris'/... wrap the chalcogen-anhydride class word of a chalcogen di-/poly-anhydride (
+#: the Blue Book 'bis(thioanhydride)'), unlike the plain numeric-prefixed 'dianhydride'/'trianhydride' of the
+#: O-bridge case, and multiply a substituted acid word
 _COMPLEX_MULT = multiplier_table(6, kind="complex")
 
 #: an acid group of a free acid: the carboxyl group
@@ -462,18 +462,18 @@ _CARBOXYL = Chem.MolFromSmarts("[CX3](=O)[OX2H1]")
 
 @lru_cache(maxsize=1)
 def _multiplying_syllables() -> Tuple[str, ...]:
-    """The numerical terms of (di, tri,... deca, undeca, dodeca... icosa, henicosa, docosa...), longest
-    first: the syllables a name begins with when (c)/(d) enclose it ('hexadecanoic', 'undecanoic')."""
+    """The numerical terms of (di, tri, ... deca, undeca, dodeca ... icosa, henicosa, docosa ...), longest
+    first: the syllables a name begins with when /(d) enclose it ('hexadecanoic', 'undecanoic')."""
     from ..assembly.naming_utils import simple_multiplier_word
     words = {simple_multiplier_word(n) for n in range(2, 200)} - {None}
     return tuple(sorted(words, key=lambda w: (-len(w), w)))
 
 
 def _begins_with_multiplier(stem: str) -> bool:
-    """ (c) "simple substituent prefixes and functionalized parent hydrides beginning with a multiplicative
+    """ "simple substituent prefixes and functionalized parent hydrides beginning with a multiplicative
     prefix" are enclosed when multiplied (the Blue Book; 'di(pentanal)', 'di(dodecyl)', and the PIN
-    '5,5'-(...)di(pentanal)',:38243), (d) those beginning with 'dec'. An acid name is such a functionalized parent
-    hydride: 'di(hexadecanoic)', 'di(undecanoic)'. The ester anion 'dihexadecanoate' of:55180 stands in the
+    '5,5'-(...)di(pentanal)'), (d) those beginning with 'dec'. An acid name is such a functionalized parent
+    hydride: 'di(hexadecanoic)', 'di(undecanoic)'. The ester anion 'dihexadecanoate' of stands in the
     lipid examples of (a name not marked PIN) and is not the reading taken here."""
     return stem.startswith(_multiplying_syllables())
 
@@ -505,9 +505,9 @@ def _residue_acid_smiles(mol, frag_atoms, carbonyls):
 def _free_labels_are_whole_labels(mol, cut, keep) -> bool:
     """Whether every stereo element of the residue ``keep`` has, in the free acid ``cut``, the CIP descriptor it has
     in the whole molecule ``mol`` (the project's labelling, ``perception.stereo.assign_stereochemistry``).
-     (the Blue Book): descriptors "are placed at the front of the part of the name to which they relate"
+    (the Blue Book): descriptors "are placed at the front of the part of the name to which they relate"
     and are those of the structure named; the acid word cites the descriptors of the FREE acid, and where a carbonyl
-    that is linked changes the CIP ranking (an alpha carbon with two carboxyl-type groups, 'acetic... (2S)-... but
+    that is linked changes the CIP ranking (an alpha carbon with two carboxyl-type groups, 'acetic ... (2S)-... but
     R in the whole molecule') the word would state another configuration than the molecule has."""
     from ..perception.stereo import _CIP_ASSIGNED_PROP, assign_stereochemistry
     if not (any(cut.GetAtomWithIdx(i).GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED for i in keep)
@@ -537,10 +537,10 @@ def _free_labels_are_whole_labels(mol, cut, keep) -> bool:
 
 
 def _acid_is_simple(acid) -> bool:
-    """ (a) (the Blue Book): whether the acid is a simple component, multiplied by 'di', 'tri':
-    "Simple components are unsubstituted parent hydrides...; functionalized parent hydrides, such as
+    """(the Blue Book): whether the acid is a simple component, multiplied by 'di', 'tri':
+    "Simple components are unsubstituted parent hydrides ...; functionalized parent hydrides, such as
     benzenesulfonic acid; or retained names, such as acetic acid." Its atoms are its carboxyl groups and an
-    unbranched carbon chain, or ring atoms only. A substituted acid is a compound component (c)): it
+    unbranched carbon chain, or ring atoms only. A substituted acid is a compound component: it
     takes 'bis', 'tris'."""
     groups = {i for match in acid.GetSubstructMatches(_CARBOXYL) for i in match}
     rest = [atom for atom in acid.GetAtoms() if atom.GetIdx() not in groups]
@@ -557,10 +557,10 @@ def multiplied_acid_word(stem: str, count: int, acid_smiles: str) -> str:
 
 
 def _multiplied_acid_word(stem: str, count: int, simple: bool) -> str:
-    """``stem`` cited ``count`` times: 'di' before a simple acid ('diacetic',, the Blue Book),
-    enclosed when it has a locant or begins with a multiplying syllable (a)-(d),:7085-7104:
-    'di(hexadecanoic)'); 'bis(...)' before a substituted one (c),:7035; 'bis(chloroacetic) anhydride (PIN)',
-    :32249)."""
+    """``stem`` cited ``count`` times: 'di' before a simple acid ('diacetic', the Blue Book),
+    enclosed when it has a locant or begins with a multiplying syllable (-(d),:
+    'di(hexadecanoic)'); 'bis(...)' before a substituted one ('bis(chloroacetic) anhydride (PIN)',
+    )."""
     from ..assembly.naming_utils import apply_enclosing_marks, has_structural_hyphen
     if count == 1:
         return stem
@@ -573,7 +573,7 @@ def _multiplied_acid_word(stem: str, count: int, simple: bool) -> str:
 
 #: the acids whose retained names are preferred IUPAC names: (the Blue Book) "Only the following
 #: five carboxylic acids retained names and are also preferred IUPAC names" (formic, oxalic, acetic, benzoic and
-#: oxamic acid), and carbamic and carbonic acid,:17650)
+#: oxamic acid), and carbamic and carbonic acid
 _PIN_RETAINED_ACID_STEMS = frozenset({"formic", "acetic", "oxalic", "benzoic", "oxamic", "carbamic", "carbonic"})
 _SYSTEMATIC_ACID_STEM = re.compile(r"(?:oic|carboxylic|sulfonic|sulfinic|phosphonic|phosphinic|peroxoic)$")
 
@@ -581,7 +581,7 @@ _SYSTEMATIC_ACID_STEM = re.compile(r"(?:oic|carboxylic|sulfonic|sulfinic|phospho
 @lru_cache(maxsize=1)
 def _trivial_acid_stems() -> frozenset:
     """The trivial acid names of the retained-name table that no rule makes a PIN: 'suberic', 'azelaic',
-    'sebacic', 'orotic'...,:29725 keeps names such as 'adipic' for general nomenclature only)."""
+    'sebacic', 'orotic' ... (keeps names such as 'adipic' for general nomenclature only)."""
     from ..data import ALL_RETAINED_NAMES
     stems = {name[:-len(" acid")] for name in ALL_RETAINED_NAMES.values() if name.endswith(" acid")}
     return frozenset(stem for stem in stems
@@ -631,7 +631,7 @@ def _residue_acid_name(mol, frag_atoms, carbonyls) -> Optional[Tuple[str, bool]]
     if _STEREO_NAME_WITHOUT_DESCRIPTORS.match(stem):
         return None     # 'L-glutamic': a descriptor the stereo layer of the name does not count
     if _CARBOXY_PREFIX.search(stem):
-        return None     # a carboxyl group of the residue is cited as a prefix, not as a suffix: (:32433)
+        return None     # a carboxyl group of the residue is cited as a prefix, not as a suffix:
     if stem in _trivial_acid_stems():
         # no PIN: the acid has its systematic name when it is an unbranched alkanedioic acid
         stem = _alkanedioic_stem(acid)
@@ -646,7 +646,7 @@ def _residue_acid_name(mol, frag_atoms, carbonyls) -> Optional[Tuple[str, bool]]
 
 
 def _linear_polyanhydride_words(mol, links) -> Optional[List[str]]:
-    """ (the Blue Book): the acid words of a LINEAR poly-anhydride, ``links`` being its
+    """(the Blue Book): the acid words of a LINEAR poly-anhydride``links`` being its
     ``(carbonyl carbon, bridge atom, carbonyl carbon)`` triples: "citing the acid groups in their order of
     occurrence in the structure beginning with the end acid group lower in alphabetical order"; identical
     acids are cited once, with a multiplier. None for a branched or ring topology or an acid with no name."""
@@ -670,7 +670,7 @@ def _linear_polyanhydride_words(mol, links) -> Optional[List[str]]:
     if len(ends) != 2:
         return None  # not a simple linear chain
     # the end acid lower in alphabetical order; acids that differ in configuration only ('(2R)-2-hydroxypropanoic'
-    # and '(2S)-...') by (j): "'R' precedes 'S'" (the Blue Book), whichever way the structure is drawn
+    # and '(2S)-...') by "'R' precedes 'S'" (the Blue Book), whichever way the structure is drawn
     first = min(ends, key=lambda f: (alpha_sort_key(named[f][0]), cip_descriptor_rank_key(named[f][0])))
     order, visited, previous, current = [], set(), None, first
     while current is not None and current not in visited:
@@ -693,8 +693,8 @@ def _offered_poly_anhydride(mol, links, class_word: str) -> Optional[str]:
     """The name of the poly-anhydride of ``mol`` with the ``links`` ``(carbonyl carbon, bridge atom, carbonyl
     carbon)`` and the class word ``class_word``, or None when the producer has no PIN to offer.
 
-     (the Blue Book) names the dianhydride by its acid groups; with three links or more
-     (:32394) "Method (1) generates preferred IUPAC names" (``polyanhydride_method_one``): a dianhydride
+    (the Blue Book) names the dianhydride by its acid groups; with three links or more
+    "Method (1) generates preferred IUPAC names" (``polyanhydride_method_one``): a dianhydride
     of the preferred dicarboxylic acid and its two substituted neighbours; the numerically multiplied
     'trianhydride' is method (2), no PIN, and is not built. The name is offered only when
     its acids read back to ``mol`` (``validation.anhydride_acids``); a name they do not read leaves the molecule to
@@ -727,12 +727,12 @@ def _offered_poly_anhydride(mol, links, class_word: str) -> Optional[str]:
 
 
 def _name_dianhydride(mol, matches) -> Optional[str]:
-    """: dianhydride (two -CO-O-CO- linkages) ->
+    """dianhydride (two -CO-O-CO- linkages) ->
     '<acid groups in occurrence order> dianhydride'.
 
     The acid groups are cited in their order of occurrence in the structure, beginning with the end acid
     group lower in alphabetical order; identical residues collapse with a multiplier ('diacetic butanedioic
-    dianhydride', BB 32386). Handles the LINEAR topology (mono-diacid-mono); fail-closed (None) for
+    dianhydride', the Blue Book). Handles the LINEAR topology (mono-diacid-mono); fail-closed (None) for
     branched/complex topologies, whereupon name_anhydride falls through to the single-linkage path."""
     links = []
     for match in matches:
@@ -744,7 +744,7 @@ def _name_dianhydride(mol, matches) -> Optional[str]:
 
 
 def _hydrazido_class_word(mol, nb, ctr_idx: int) -> Optional[str]:
-    """ class word for a hydrazido leaving group (ctr-NH-NH2) on a
+    """class word for a hydrazido leaving group (ctr-NH-NH2) on a
     carbonic carbon -> 'hydrazide', else None. Kept LOCAL to the di-/polycarbonic
     anhydride builder so the shared ``_halide_pseudohalide_class_word`` (also used
     by the phosphorus FRN namer, where a -NH-NH2 is classified differently) is
@@ -767,7 +767,7 @@ def _hydrazido_class_word(mol, nb, ctr_idx: int) -> Optional[str]:
 
 
 def _name_dicarbonic_dihalide(mol, c1: int, c2: int, bridge_o: int) -> Optional[str]:
-    """ /: X-CO-O-CO-Y (X, Y halide, pseudohalide, or
+    """/ X-CO-O-CO-Y (X, Y halide, pseudohalide, or
     hydrazido) -> 'dicarbonic <class word(s)>'.
 
     BOTH carbonyl carbons must be 'carbono' units: bonded to the bridge O (single
@@ -776,7 +776,7 @@ def _name_dicarbonic_dihalide(mol, c1: int, c2: int, bridge_o: int) -> Optional[
     isocyanate / isothiocyanate / cyanide / azide, or hydrazido -> 'hydrazide') are
     cited in ALPHABETICAL order; identical ones collapse with a numeric multiplier
     ('dicarbonic dichloride', 'dicarbonic diisocyanate', 'dicarbonic dihydrazide',
-    BB 31492/31500/34111); different ones -> two words ('dicarbonic bromide
+    the Blue Book); different ones -> two words ('dicarbonic bromide
     chloride'). Returns None (fail-closed) if either side is a real acyl (has a
     carbon neighbour) or lacks a recognised halide/pseudohalide/hydrazido."""
     from ..assembly.naming_utils import get_multiplier_prefix
@@ -817,14 +817,14 @@ def _name_dicarbonic_dihalide(mol, c1: int, c2: int, bridge_o: int) -> Optional[
 
 
 def _name_mixed_inorganic_anhydride(mol) -> Optional[str]:
-    """: R-CO-O-C#N / R-CO-S-C#N -> '<acid> {cyanic|thiocyanic}
-    anhydride' (acids cited alphabetically; BB 30979 'CH3-CO-O-CN acetic
+    """R-CO-O-C#N / R-CO-S-C#N -> '<acid> {cyanic|thiocyanic}
+    anhydride' (acids cited alphabetically; the Blue Book 'CH3-CO-O-CN acetic
     cyanic anhydride (PIN)'). Scoped ONLY to cyanic (acyl-O-C#N) and
-    thiocyanic (acyl-S-C#N) per (BB 30979/30984) -- other
+    thiocyanic (acyl-S-C#N) per (the Blue Book) -- other
     mixed anhydrides (carbonic/boric/phosphinous/...) are out of scope this
     cycle. Returns None (fall through) when no acyl-[O,S]-C#N core is present,
     or when the acyl side cannot be named."""
-    # a second anhydride link makes a dianhydride, the Blue Book), not '<acid> cyanic anhydride'
+    # a second anhydride link makes a dianhydride (the Blue Book), not '<acid> cyanic anhydride'
     if any(mol.HasSubstructMatch(_compiled_smarts(sm)) for sm in (ANHYDRIDE_SMARTS, _CHALCOGEN_ANHYDRIDE_SMARTS,
                                                                     _PEROXY_ANHYDRIDE_SMARTS)):
         return None
@@ -844,12 +844,12 @@ def _name_mixed_inorganic_anhydride(mol) -> Optional[str]:
         if acid1 is None:
             # An acid the acyl namer cannot build ('pyridine-4-carboxylic'): the
             # acid component is named as the free acid R-CO-OH by the acid producer
-            # cites the names of the two acids,:32255).
+            # (cites the names of the two acids).
             acid1 = _free_acid_component_name(mol, c1, bridge)
         if acid1 is None:
             return None
         from ..assembly.naming_utils import alpha_sort_key
-        acids = sorted([acid1, inorganic_word], key=alpha_sort_key)   #,:32270
+        acids = sorted([acid1, inorganic_word], key=alpha_sort_key)   #
         return f"{acids[0]} {acids[1]} anhydride"
     return None
 
@@ -864,19 +864,19 @@ _SENIOR_LINK_SMARTS = {
 def _senior_anhydride_link(mol, symbol: str) -> bool:
     """True when ``mol`` has an anhydride linkage -CO-Y-CO- of a chalcogen senior to ``symbol`` (O > S > Se > Te).
 
-     (the Blue Book), "When different chalcogen atoms are present in the anhydride linkages, the
+    (the Blue Book), "When different chalcogen atoms are present in the anhydride linkages, the
     usual order of seniority established for chalcogen atoms, O > S > Se > Te, is used to choose the senior
     anhydride. The senior anhydride chosen as the basis for the name can be an anhydride (see through
-     or a di- or polyanhydride. Other anhydride linkages are named substitutively":
-    'acetic 5-(acetylsulfanyl)-5-oxopentanoic anhydride (PIN)' (:32455)."""
+    ) or a di- or polyanhydride. Other anhydride linkages are named substitutively":
+    'acetic 5-(acetylsulfanyl)-5-oxopentanoic anhydride (PIN)'."""
     return any(mol.HasSubstructMatch(pat) for pat in
                (_compiled_smarts(smarts) for smarts in _SENIOR_LINK_SMARTS.get(symbol, ())) if pat is not None)
 
 
 def _name_chalcogen_anhydride(mol) -> Optional[str]:
-    """: R-CO-X-CO-R' (X = S/Se/Te) -> '<acid stem(s)> {class}anhydride'.
+    """R-CO-X-CO-R' (X = S/Se/Te) -> '<acid stem(s)> {class}anhydride'.
 
-    Each acyl side is named as its corresponding acid (benzoic, acetic,...); the
+    Each acyl side is named as its corresponding acid (benzoic, acetic, ...); the
     class term is thio/seleno/telluroanhydride per the bridge element. Symmetric
     -> '{acid} thioanhydride' (benzoic thioanhydride); mixed -> alphabetical two
     words. Returns None when no -CO-X-CO- core is present."""
@@ -887,7 +887,7 @@ def _name_chalcogen_anhydride(mol) -> Optional[str]:
     if not matches:
         return None
     # W8-P4: TWO or more -CO-X-CO- linkages is the chalcogen
-    # di-/poly-anhydride ('diacetic butanedioic bis(thioanhydride)', BB 32446),
+    # di-/poly-anhydride ('diacetic butanedioic bis(thioanhydride)', the Blue Book),
     # not the single acyclic bis-acid shape below -- must be handled BEFORE
     # taking matches[0] (whose BFS would otherwise cross the 2nd linkage and
     # mis-name the whole chain, exactly the O-bridge dianhydride precedent).
@@ -902,8 +902,8 @@ def _name_chalcogen_anhydride(mol) -> Optional[str]:
     if class_term is None:
         return None
     if _senior_anhydride_link(mol, mol.GetAtomWithIdx(x).GetSymbol()):
-        return None   #: the senior anhydride is the basis, this linkage is named substitutively
-    # W8-P4 / atom-drop safety floor): a CYCLIC -CO-X-CO- core
+        return None   # the senior anhydride is the basis, this linkage is named substitutively
+    # W8-P4 (/ atom-drop safety floor): a CYCLIC -CO-X-CO- core
     # (c1 reaches c2 through the ring WITHOUT crossing the bridge X) is a
     # chalcogen analogue of a CYCLIC anhydride (e.g. the thio analogue of
     # phthalic anhydride), not the acyclic bis-acid shape below. The BFS-per-
@@ -911,7 +911,7 @@ def _name_chalcogen_anhydride(mol) -> Optional[str]:
     # carbonyls and mis-collapse it to a fictitious symmetric acid (verified
     # gate-off leak: 'O=C1SC(=O)c2ccccc12' -> wrongly 'benzoic thioanhydride',
     # dropping the ring fusion). Route to the dedicated cyclic-dione namer
-    # method 1, the PIN) instead; fail-closed if it declines.
+    # (method 1, the PIN) instead; fail-closed if it declines.
     if c2 in _bfs_side_atoms(mol, c1, {x}):
         return _name_cyclic_chalcogen_dione(mol, c1, c2, x)
     acid1, sub1 = _name_acyl_acid(mol, c1, x, o1)
@@ -919,12 +919,12 @@ def _name_chalcogen_anhydride(mol) -> Optional[str]:
     if acid1 is None or acid2 is None:
         return None
     if acid1 == acid2:
-        # Symmetric-substituted -> bis(...) extends to chalcogen anhydrides).
+        # Symmetric-substituted -> bis(...) (extends to chalcogen anhydrides).
         if sub1:
             return f"{_bis(acid1)} {class_term}"
         return f"{acid1} {class_term}"
     from ..assembly.naming_utils import alpha_sort_key_total
-    acids = sorted([acid1, acid2], key=alpha_sort_key_total)   #,:32270
+    acids = sorted([acid1, acid2], key=alpha_sort_key_total)   #
     return f"{acids[0]} {acids[1]} {class_term}"
 
 
@@ -961,8 +961,8 @@ def _name_acyl_acid_component(mol, acyl_c: int, acyl_x: int, bridge: int):
     ``(name_without_acid_word, is_substituted)``.
 
     The component's affix is fixed by the ACYL chalcogen ``acyl_x`` (=O -> the
-    retained/plain '...oic' acid via:func:`_name_acyl_acid`; =S -> '...thioic';
-    =Se -> '...selenoic';. The name is INDEPENDENT of the bridge
+    retained/plain '...oic' acid via :func:`_name_acyl_acid`; =S -> '...thioic';
+    =Se -> '...selenoic'). The name is INDEPENDENT of the bridge
     (the bridge picks the class word). Fail-closed (``(None, False)``) if it
     cannot build the component."""
     x_sym = mol.GetAtomWithIdx(acyl_x).GetSymbol()
@@ -978,7 +978,7 @@ def _name_acyl_acid_component(mol, acyl_c: int, acyl_x: int, bridge: int):
     from ..assembly.fragment_naming import name_fragment_recursively
     from .esters import _extract_fragment_smiles
     keep = _bfs_side_atoms(mol, acyl_c, {bridge})
-    # 'substituted' bis(...) wrap): any heteroatom on R other than the
+    # 'substituted' (bis(...) wrap): any heteroatom on R other than the
     # acyl chalcogen itself (C/H/O/S/Se are the acid's own atoms).
     substituted = any(
         mol.GetAtomWithIdx(a).GetAtomicNum() not in (1, 6, 8, 16, 34)
@@ -1025,13 +1025,13 @@ def _name_acyl_acid_component(mol, acyl_c: int, acyl_x: int, bridge: int):
 
 
 def _name_thioacyl_anhydride(mol) -> Optional[str]:
-    """/.3: acyclic thio-/seleno-ACYL anhydride R-C(=X1)-Y-C(=X2)-R'
+    """acyclic thio-/seleno-ACYL anhydride R-C(=X1)-Y-C(=X2)-R'
     where at least one acyl chalcogen X is S/Se (a '...thioic'/'...selenoic'
     component). Each component acid is named with its acyl-chalcogen affix
     (:func:`_name_acyl_acid_component`), the two are cited in ALPHABETICAL order
     , and the class word is fixed by the BRIDGE chalcogen Y
     (O -> anhydride, S -> thioanhydride, Se -> selenoanhydride, Te ->
-    telluroanhydride;.
+    telluroanhydride).
 
     Examples: CCC(=S)OC(=S)CC -> 'propanethioic anhydride'; CC(=S)OC(=O)CC ->
     'ethanethioic propanoic anhydride'; CC(=O)[Se]C(=S)CC -> 'acetic
@@ -1076,12 +1076,12 @@ def _name_thioacyl_anhydride(mol) -> Optional[str]:
 
 
 def _name_chalcogen_dianhydride(mol, matches) -> Optional[str]:
-    """: chalcogen analogue of a dianhydride, BOTH linkages the SAME chalcogen ->
-    '<residues in occurrence order> bis({chalcogen}anhydride)' (BB 32446: 'CH3-CO-S-CO-CH2-CH2-CO-S-CO-CH3
-    diacetic butanedioic bis(thioanhydride) (PIN)'). The residue walk is that of:func:`_name_dianhydride`
+    """chalcogen analogue of a dianhydride, BOTH linkages the SAME chalcogen ->
+    '<residues in occurrence order> bis({chalcogen}anhydride)' (the Blue Book: 'CH3-CO-S-CO-CH2-CH2-CO-S-CO-CH3
+    diacetic butanedioic bis(thioanhydride) (PIN)'). The residue walk is that of :func:`_name_dianhydride`
     (:func:`_linear_polyanhydride_words`) but the class term is 'bis-' WRAPPING the singular
     chalcogen-anhydride word, per -- NOT the plain numeric-prefixed 'dianhydride' used for the
-    O-bridge case. Fail-closed (None) for mixed chalcogens seniority tie-break -- out of scope
+    O-bridge case. Fail-closed (None) for mixed chalcogens (seniority tie-break -- out of scope
     this cycle), non-linear topologies, or any residue the walk can't name."""
     links, elements = [], set()
     for match in matches:
@@ -1097,17 +1097,17 @@ def _name_chalcogen_dianhydride(mol, matches) -> Optional[str]:
 
 
 def _name_cyclic_chalcogen_dione(mol, c1: int, c2: int, bridge_x: int) -> Optional[str]:
-    """ method 1 (the PIN): the chalcogen analogue of a cyclic
+    """method 1 (the PIN): the chalcogen analogue of a cyclic
     anhydride, named as a heterocyclic pseudoketone (dione) with S/Se/Te
     replacing the ring oxygen -- e.g. the thio analogue of phthalic anhydride,
-    'O=C1SC(=O)c2ccccc12' -> '2-benzothiophene-1,3-dione' (BB 32546:
+    'O=C1SC(=O)c2ccccc12' -> '2-benzothiophene-1,3-dione' (the Blue Book:
     'hexahydro-2-benzothiophene-1,3-dione (PIN)' is the SATURATED benzo form;
     dropping 'hexahydro' gives the mancude/aromatic form here).
 
     Exact-canonical-SMILES lookup only (mirrors the O-bridge dione's retained-
-    table branch in:func:`_name_cyclic_anhydride_dione`) -- no general
+    table branch in :func:`_name_cyclic_anhydride_dione`) -- no general
     saturated-chalcogen-oxa-dione engine is built this cycle (P4-8 design-
-    contract item; the O-only:func:`_name_saturated_oxa_dione` stems are not
+    contract item; the O-only :func:`_name_saturated_oxa_dione` stems are not
     generalised to S/Se/Te). Fail-closed (None) for anything not in the table,
     so the caller (:func:`_name_chalcogen_anhydride`) abstains rather than
     mis-name a cyclic structure it cannot fully resolve.
@@ -1120,7 +1120,7 @@ def _name_cyclic_chalcogen_dione(mol, c1: int, c2: int, bridge_x: int) -> Option
 
 
 def _name_peroxy_anhydride(mol) -> Optional[str]:
-    """: R-CO-OO-CO-R' -> '<acid stem(s)> peroxyanhydride'.
+    """R-CO-OO-CO-R' -> '<acid stem(s)> peroxyanhydride'.
 
     Each acyl side is named as its corresponding acid; the class term 'acid' is
     replaced by 'peroxyanhydride'. Symmetric -> '{acid} peroxyanhydride' (acetic
@@ -1165,8 +1165,8 @@ def _name_peroxy_anhydride(mol) -> Optional[str]:
         if acids[0][1]:
             return f"{_bis(acids[0][0])} peroxyanhydride"
         return f"{acids[0][0]} peroxyanhydride"
-    # (:32253) "citing in alphabetical order the names of the two acids", alphanumerical order without the
-    # locants and marks: 'chloroacetic 4-nitrobenzene-1-sulfonic anhydride (PIN)' (:32270)
+    # "citing in alphabetical order the names of the two acids", alphanumerical order without the
+    # locants and marks: 'chloroacetic 4-nitrobenzene-1-sulfonic anhydride (PIN)'
     from ..assembly.naming_utils import alpha_sort_key_total
     names = sorted((a[0] for a in acids), key=alpha_sort_key_total)
     return f"{names[0]} {names[1]} peroxyanhydride"
@@ -1287,7 +1287,7 @@ def _find_longest_chain(mol, start: int, frag_atoms: set) -> list:
 
     Uses DFS to find the longest simple path of carbon atoms. A nitrile carbon
     (C#N) is not a chain atom: under the acid suffix the group is the prefix
-    'cyano'; 'cyanoacetic', not 'propanoic' with the N dropped).
+    'cyano' ('cyanoacetic', not 'propanoic' with the N dropped).
 
     Args:
         mol: RDKit Mol object.
@@ -1295,7 +1295,7 @@ def _find_longest_chain(mol, start: int, frag_atoms: set) -> list:
         frag_atoms: Set of atom indices in the fragment.
 
     Returns:
-        Ordered list of atom indices [start,..., end].
+        Ordered list of atom indices [start, ..., end].
     """
     from ..perception.fullerene import cage_atoms
     cage = cage_atoms(mol)          # a fullerene cage is no chain: its paths are too many to list
@@ -1330,7 +1330,7 @@ def _name_acyl_acid(mol, carbonyl_c: int, bridge_o: int, carbonyl_o: int):
     configuration (:func:`_stereo_acid_word`; (None, False) when that fails): / (the Blue Book),
     each acid word carries its own descriptors ('acetic (2S)-2-methylbutanoic anhydride', 'acetic
     (2S)-2-methylbutanoic thioanhydride'), never one block in front of the whole name. The 'substituted' flag is the
-    plain namer's: a descriptor is no substituent 'bis' for a substituted acid; other callers, such as the
+    plain namer's: a descriptor is no substituent ('bis' for a substituted acid; other callers, such as the
     polyol esters, multiply with it: 'ethane-1,2-diyl di[(2E)-but-2-enoate]')."""
     name, substituted = _name_acyl_acid_plain(mol, carbonyl_c, bridge_o, carbonyl_o)
     if name is None or not _side_has_stereo(mol, carbonyl_c, bridge_o):
@@ -1344,9 +1344,9 @@ def _name_acyl_acid(mol, carbonyl_c: int, bridge_o: int, carbonyl_o: int):
 def _name_acyl_acid_plain(mol, carbonyl_c: int, bridge_o: int, carbonyl_o: int):
     """Name an acyl fragment as its corresponding acid, with substituent prefixes.
 
-    Uses _integrate_universal_prefixes (per) to discover branch
+    Uses _integrate_universal_prefixes() (per) to discover branch
     substituents on the acyl chain. For simple linear chains, falls back
-    to the fast _build_acid_name path.
+    to the fast _build_acid_name() path.
 
     Args:
         mol: RDKit Mol object.
@@ -1389,7 +1389,7 @@ def _name_acyl_acid_plain(mol, carbonyl_c: int, bridge_o: int, carbonyl_o: int):
     # retained acid names ARE the PINs cited in the anhydride functional-class
     # name (acetic anhydride, benzoic anhydride), so the systematic-only
     # _build_acid_name path produced the wrong stem (ethanoic; heptanoic for a
-    # linearised benzene ring). Branched or heteroatom-substituted *acyclic*
+    # linearised benzene ring).  Branched or heteroatom-substituted *acyclic*
     # acids still need the substituent-prefix path below.
     from .esters import acid_is_ring_acid, get_acid_fragment_name
     frag_list = list(frag_atoms)
@@ -1397,8 +1397,8 @@ def _name_acyl_acid_plain(mol, carbonyl_c: int, bridge_o: int, carbonyl_o: int):
         # A ring acid with anything beyond its ring and the carbonyl group
         # ('4-nitrobenzoic'): the ring namer below gives the bare ring acid
         # ('benzoic'), a different acid, so the free acid R-CO-OH is named by the
-        # acid producer instead cites the substituted acid names,
-        # 'chloroacetic 4-nitrobenzene-1-sulfonic anhydride (PIN)',:32270).
+        # acid producer instead (cites the substituted acid names,
+        # 'chloroacetic 4-nitrobenzene-1-sulfonic anhydride (PIN)').
         ring_atoms = set()
         for ring in mol.GetRingInfo().AtomRings():
             if set(ring) <= frag_atoms:
@@ -1413,7 +1413,7 @@ def _name_acyl_acid_plain(mol, carbonyl_c: int, bridge_o: int, carbonyl_o: int):
         # value every caller of _name_acyl_acid checks.
         return (get_acid_fragment_name(mol, frag_list) or None), False
 
-    # Branched or has heteroatom substituents: use _integrate_universal_prefixes
+    # Branched or has heteroatom substituents: use _integrate_universal_prefixes()
     # per to discover and name substituents on the acyl chain.
     principal_chain = _find_longest_chain(mol, carbonyl_c, frag_atoms)
     chain_set = set(principal_chain)
@@ -1440,7 +1440,7 @@ def _name_acyl_acid_plain(mol, carbonyl_c: int, bridge_o: int, carbonyl_o: int):
     # W3-P06 Task 5: a substituted 2-carbon acid uses the RETAINED
     # 'acetic' stem with UNLOCANTED substituent prefixes (chloroacetic,
     # dichloroacetic) — acetic has a single substitutable carbon, so no locant is
-    # cited (BB 30346 'difluoroacetic acid (not 2,2-difluoroacetic acid)'; BB
+    # cited (the Blue Book 'difluoroacetic acid (not 2,2-difluoroacetic acid)'; BB
     # 32571 'bis(chloroacetic) anhydride'). Guard: only for SIMPLE substituents
     # (no '(' complex substituent, whose own internal locants must not be
     # stripped) — a complex-substituted C2 acid keeps the systematic 'ethanoic'.
@@ -1461,8 +1461,8 @@ def _name_acyl_acid_plain(mol, carbonyl_c: int, bridge_o: int, carbonyl_o: int):
             # A substituted formic acid. (the Blue Book): -Cl, -CN,
             # -NH2 and the other listed groups on formic acid are named from carbonic
             # acid ('carbonochloridic acid (PIN)'; 'NC-CO-OH carbonocyanidic acid (PIN)',
-            #:30832); (:30692) keeps the retained stem for the rest
-            # ('nitroformic acid (PIN)',:30696). 'cyanomethanoic' and the like read
+            #); keeps the retained stem for the rest
+            # ('nitroformic acid (PIN)'). 'cyanomethanoic' and the like read
             # back to the right molecule but are never the PIN: labelled below it (the
             # best-effort tier keeps the name, the PIN tier declines). A nitrile carbon
             # is no chain atom, so NC-CO- is such a one-carbon acid.
@@ -1488,7 +1488,7 @@ def _build_acid_name(chain_length: int) -> str:
 def _name_cyclic_anhydride(num_carbons: int) -> str:
     """Name a cyclic anhydride from a dicarboxylic acid.
 
-     METHOD (2) ('{diacid} anhydride') — NOT the PIN (method 1 = the
+    METHOD (2) ('{diacid} anhydride') — NOT the PIN (method 1 = the
     heterocyclic-pseudoketone dione). Retained only as the last-resort general-
     nomenclature fallback for a cyclic anhydride the dione namer declines.
 
@@ -1503,7 +1503,7 @@ def _name_cyclic_anhydride(num_carbons: int) -> str:
 
 
 # Saturated monocyclic oxa-heterocycle stems (the anhydride bridge O is the ring
-# heteroatom at locant 1). D-FOLLOWON item 6 method 1).
+# heteroatom at locant 1). D-FOLLOWON item 6 (method 1).
 _SATURATED_OXA_STEMS = {
     3: "oxirane", 4: "oxetane", 5: "oxolane", 6: "oxane",
     7: "oxepane", 8: "oxocane", 9: "oxonane", 10: "oxecane",
@@ -1511,7 +1511,7 @@ _SATURATED_OXA_STEMS = {
 
 
 def _name_cyclic_anhydride_dione(mol, c1: int, c2: int, bridge_o: int, ring) -> Optional[str]:
-    """Heterocyclic-pseudoketone (dione) PIN for a cyclic anhydride
+    """Heterocyclic-pseudoketone (dione) PIN for a cyclic anhydride (
     method 1, the PREFERRED form): succinic -> oxolane-2,5-dione, glutaric ->
     oxane-2,6-dione, maleic -> furan-2,5-dione, phthalic -> 2-benzofuran-1,3-dione,
     methylsuccinic -> 3-methyloxolane-2,5-dione. Returns None (fail-closed) for
@@ -1531,7 +1531,7 @@ def _name_cyclic_anhydride_dione(mol, c1: int, c2: int, bridge_o: int, ring) -> 
     # (a2) A SUBSTITUTED mancude / unsaturated anhydride ring (bromomaleic, methyl-
     # maleic, dichloromaleic anhydride) has no retained entry; the cyclic-oxo engine
     # builds its dione PIN: '3-bromofuran-2,5-dione (PIN) bromomaleic anhydride'
-    # (the Blue Book), next to 'furan-2,5-dione (PIN) maleic anhydride' (:32490).
+    # (the Blue Book), next to 'furan-2,5-dione (PIN) maleic anhydride'.
     # (Before, this fell through to the method (2) '{diacid} anhydride', which drops
     # the ring C=C and the substituent: 'butanedioic anhydride', a different molecule
     # that the validity gate had to reject.)
@@ -1548,7 +1548,7 @@ def _name_cyclic_anhydride_dione(mol, c1: int, c2: int, bridge_o: int, ring) -> 
 
 def _holds_group_senior_to_ketone(mol, atoms) -> bool:
     """True when ``atoms`` hold a group the order ranks above ketones and pseudoketones, the class of the dione
-    name Seniority order for classes, the Blue Book): an acid, ester, acid halide or amide carbon
+    name (Seniority order for classes, the Blue Book): an acid, ester, acid halide or amide carbon
     (C(=O) single-bonded to O, N, S or a halogen), a nitrile, an aldehyde, or a sulfur or phosphorus acid group."""
     from rdkit import Chem
     for i in atoms:
@@ -1644,7 +1644,7 @@ def _name_saturated_oxa_dione(mol, c1: int, c2: int, bridge_o: int, ring) -> Opt
                 break
         if not ok:
             continue
-        # lowest locants, then the lowest to the prefix cited first (g), the Blue Book)
+        # lowest locants, then the lowest to the prefix cited first (the Blue Book)
         key = (sorted(l for l, _ in subs), [l for _, l in sorted((alpha_sort_key(nm), l) for l, nm in subs)])
         if best is None or key < best[0]:
             best = (key, loc, subs)
@@ -1676,7 +1676,7 @@ def get_anhydride_consumed_atoms(functional_groups: dict) -> set:
     from ester FG detection to prevent double-counting.
 
     Args:
-        functional_groups: Dict from detect_functional_groups.
+        functional_groups: Dict from detect_functional_groups().
 
     Returns:
         Set of all atom indices that are part of anhydride groups.

@@ -1,9 +1,9 @@
 """An acyl pseudohalide at the end of a chain under a senior group: 'oxo' plus the pseudohalide prefix.
 
- 'Acyl halides and pseudohalides as substituent groups' (the Blue Book): "(3) at the end of an
-acyclic carbon chain by a prefix denoting the halide or pseudohalide group and the prefix 'oxo'... method (3)
+'Acyl halides and pseudohalides as substituent groups' (the Blue Book): "(3) at the end of an
+acyclic carbon chain by a prefix denoting the halide or pseudohalide group and the prefix 'oxo' ... method (3)
 generates preferred IUPAC names for acyclic carbon chains"; '(3) 4-bromo-3,4-dioxobutanoic acid (PIN)'. On a ring,
-method (1): '2-carbonocyanidoyl-5-methylbenzoyl chloride (PIN)' (:31543). The chain took the cyano carbon of an
+method (1): '2-carbonocyanidoyl-5-methylbenzoyl chloride (PIN)'. The chain took the cyano carbon of an
 acyl cyanide as a chain member and the chain producer cited the group again as '(azidocarbonyl)', a different
 molecule ('4-(azidocarbonyl)butanoic acid'), so these had no PIN (perception.chains, rules.polyfunctional).
 """

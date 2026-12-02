@@ -2,7 +2,7 @@
 
 Asserts `alpha_beta_at` returns the expected ring-face descriptor for the 6 pinned
 gold structures (internal notes Pattern 1 evidence). This is the empirical sign-convention
-tripwire : the `+1 → beta, -1 → alpha` mapping is pinned against this RDKit build;
+tripwire: the `+1 → beta, -1 → alpha` mapping is pinned against this RDKit build;
 if a future RDKit upgrade flips neighbour-ordering semantics, these assertions fail loudly
 and `_SIGN` is flipped ONCE globally — never per-molecule.
 
@@ -43,9 +43,9 @@ def _wiring(info):
 
 
 # (smiles, {locant: expected α/β}, {locants that must be ABSENT/None})
-# The descriptors are the Greek letters the Blue Book writes, the Blue Book: "the
-# stereochemistry at 'C-5', when relevant, is indicated by α, β or ξ... called 'α' if it lies below or
-# 'β' if it lies above the plane of the paper"); b946aa5e0  moved the emitters from the ASCII words
+# The descriptors are the Greek letters the Blue Book writes (the Blue Book: "the
+# stereochemistry at 'C-5', when relevant, is indicated by α, β or ξ ... called 'α' if it lies below or
+# 'β' if it lies above the plane of the paper"); b946aa5e0 moved the emitters from the ASCII words
 # to α/β. The literals are spelled out here, not imported, so the tripwire pins the spelling itself.
 PINNED = [
     ("CC(C)CCC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3CC[C@H]4C[C@H](CC[C@]4(C)[C@H]3CC[C@]12C)O",

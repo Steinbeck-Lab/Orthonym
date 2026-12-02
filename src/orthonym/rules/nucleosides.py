@@ -1,19 +1,19 @@
-"""Nucleoside / nucleotide decoration engine (Blue Book /.
+"""Nucleoside / nucleotide decoration engine (Blue Book /).
 
- a phase. Bare nucleosides (adenosine, guanosine, inosine, xanthosine,
+a phase. Bare nucleosides (adenosine, guanosine, inosine, xanthosine,
 cytidine, thymidine, uridine + the 2'-deoxy series) are named by exact-SMILES
-retained-name lookup (``data/retained_names.py``). This module handles the
+retained-name lookup (``data/retained_names.py``).  This module handles the
 **decorated** species that those exact keys cannot reach:
 
 * nucleoside 5'-phosphates / di- / tri-phosphates — ``adenosine 5'-(tetrahydrogen
   triphosphate)`` (ATP), ``adenosine 5'-(trihydrogen diphosphate)`` (ADP),
-  ``2'-deoxyadenosine 5'-(dihydrogen phosphate)`` (dAMP); /.2)
+  ``2'-deoxyadenosine 5'-(dihydrogen phosphate)`` (dAMP)
 * O-acyl esters on the sugar — ``adenosine 2',3',5'-triacetate``.
 
 The engine is **strip-and-recognise**: it perceives the nucleoside *core* (a
 furanose N-glycosidically bonded to a nucleobase), strips the recognised sugar
 decorations back to the free hydroxyls, canonicalises the bare nucleoside and
-looks it up in the retained-name catalog. Anything it cannot account for —
+looks it up in the retained-name catalog.  Anything it cannot account for —
 a modified base, a phosphate at a non-5' ring position it cannot number, a
 cyclic phosphate, a mixed decoration set it has no grammar for — makes it
 **return ``None`` (fail-closed)**, so the molecule falls through to the general
@@ -34,24 +34,24 @@ from rdkit.Chem import RWMol
 from ..data.locant_text import render_locants
 from ..data.multipliers import multiplier_table
 
-# Phosphate H-count -> word /.2). The "<n>hydrogen" multiplier counts
+# Phosphate H-count -> word. The "<n>hydrogen" multiplier counts
 # the free acidic -OH groups on the linear terminal polyphosphate ester:
-# mono: -O-P(=O)(OH)2 -> 2 OH -> dihydrogen phosphate
-# di: -O-P(=O)(OH)-O-P(=O)(OH)2 -> 3 OH -> trihydrogen diphosphate
-# tri: -O-P(=O)(OH)-O-P(=O)(OH)-O-P(=O)(OH)2 -> 4 OH -> tetrahydrogen triphosphate
+#   mono:  -O-P(=O)(OH)2                          -> 2 OH -> dihydrogen phosphate
+#   di:    -O-P(=O)(OH)-O-P(=O)(OH)2              -> 3 OH -> trihydrogen diphosphate
+#   tri:   -O-P(=O)(OH)-O-P(=O)(OH)-O-P(=O)(OH)2  -> 4 OH -> tetrahydrogen triphosphate
 _HYDROGEN_MULT = multiplier_table(7, one="")
 _PHOSPHATE_STEM = {1: "phosphate", 2: "diphosphate", 3: "triphosphate", 4: "tetraphosphate"}
 
-# O-acyl ester: acyl carbon count -> functional-class ester word. Straight-chain only.
+# O-acyl ester: acyl carbon count -> functional-class ester word.  Straight-chain only.
 _ACYL_NAME = {1: "formate", 2: "acetate", 3: "propanoate", 4: "butanoate"}
 _PRIME_MULT = multiplier_table(4)
 
 # ---------------------------------------------------------------------------
-# Base-ring numbering + tautomer-robust base classification ring
-# substitution). The base TYPE is read off the EXOCYCLIC heteroatom markers
+# Base-ring numbering + tautomer-robust base classification (ring
+# substitution).  The base TYPE is read off the EXOCYCLIC heteroatom markers
 # (N=amino/imino, O=oxo/hydroxy) at each ring locant — this is robust to the
 # amino<->imino / keto<->enol tautomer (and the m7G charge) that ring-N
-# alkylation forces. Carbon groups on a ring atom (or on an exocyclic amino N)
+# alkylation forces.  Carbon groups on a ring atom (or on an exocyclic amino N)
 # are SUBSTITUENTS, cited by base locant.
 # ---------------------------------------------------------------------------
 _PURINE_SMARTS = Chem.MolFromSmarts("[#7:1]1~[#6:2]~[#7:3]~[#6:4]2~[#7:9]~[#6:8]~[#7:7]~[#6:5]2~[#6:6]~1")
@@ -65,10 +65,10 @@ _BASE_SIG = {                                     # {(ring-locant, exo-element)}
     frozenset([(2, "O"), (4, "O")]): "uracil",
     frozenset([(2, "O"), (4, "N")]): "cytosine",
 }
-# (base, sugar) -> retained nucleoside stem. The 2'-deoxy series uses the same stem: '2'-deoxy'
+# (base, sugar) -> retained nucleoside stem.  The 2'-deoxy series uses the same stem: '2'-deoxy'
 # is a prefix cited in alphanumerical order with the base prefixes, not part of the stem
-# "Nucleosides having retained names can be fully substituted...", the Blue Book;
-# example `2'-deoxy-1-methylguanosine`,:54967).
+# ("Nucleosides having retained names can be fully substituted ...", the Blue Book;
+# example `2'-deoxy-1-methylguanosine`).
 _NUCLEOSIDE_STEM = {
     ("adenine", "ribo"): "adenosine", ("adenine", "deoxy"): "adenosine",
     ("guanine", "ribo"): "guanosine", ("guanine", "deoxy"): "guanosine",
@@ -78,7 +78,7 @@ _NUCLEOSIDE_STEM = {
     ("cytosine", "ribo"): "cytidine", ("cytosine", "deoxy"): "cytidine",
 }
 
-# The configuration every retained nucleoside name states (beta-D-ribofuranosyl,: the CIP
+# The configuration every retained nucleoside name states (beta-D-ribofuranosyl): the CIP
 # labels of the sugar carbons, which the base substituents cannot change (C1' ranks O4' > N > C2'
 # whatever the base carries; C2', C3' and C4' are decided inside the sugar).
 _SUGAR_CIP = {"ribo": {"1'": "R", "2'": "R", "3'": "S", "4'": "R"},
@@ -87,10 +87,10 @@ _SUGAR_CIP = {"ribo": {"1'": "R", "2'": "R", "3'": "S", "4'": "R"},
 
 def _base_numbering(mol: Chem.Mol, base_n: int) -> Optional[Dict[int, int]]:
     """{atom idx -> IUPAC base locant}, anchored so the glycosidic N is 9 (purine)
-    or 1 (pyrimidine). None if the base is neither purine nor pyrimidine."""
+    or 1 (pyrimidine).  None if the base is neither purine nor pyrimidine."""
     # uniquify=False: the pyrimidine ring is symmetric between N1 and N3 (both flank
     # C2), so the default uniquify drops one of the two anchorings non-deterministically
-    # by atom order. Enumerate all and pick the one anchoring the glycosidic N at its
+    # by atom order.  Enumerate all and pick the one anchoring the glycosidic N at its
     # canonical locant (9 purine / 1 pyrimidine) — deterministic.
     for patt, glyc in ((_PURINE_SMARTS, 9), (_PYRIMIDINE_SMARTS, 1)):
         for match in mol.GetSubstructMatches(patt, uniquify=False):
@@ -140,8 +140,8 @@ def _classify_base(mol: Chem.Mol, core: _Core):
     'ribo' or 'deoxy' and the stem carries no '2'-deoxy' (``_NUCLEOSIDE_STEM``).
 
     Reads the base TYPE from exocyclic N/O markers (tautomer/charge robust) and the
-    sugar type (ribo vs 2'-deoxy) from C2'. Carbon groups on a ring atom or on an
-    exocyclic amino N become substituents (locant = ``L`` or ``N<L>``). Fail-closed
+    sugar type (ribo vs 2'-deoxy) from C2'.  Carbon groups on a ring atom or on an
+    exocyclic amino N become substituents (locant = ``L`` or ``N<L>``).  Fail-closed
     on any non-alkyl base group it cannot name."""
     num = _base_numbering(mol, core.base_n)
     if num is None:
@@ -217,8 +217,8 @@ def _classify_base(mol: Chem.Mol, core: _Core):
 def _assemble_base_substituents(stem: str, sugar: str,
                                 subs: List[Tuple[str, str]]) -> Optional[str]:
     """Assemble the base prefixes and, in the 2'-deoxy series, the ``2'-deoxy`` prefix in
-    alphanumerical order in front of the retained stem, the Blue Book:
-    `2'-deoxy-1-methylguanosine`,:54967; order. The base prefixes are one word,
+    alphanumerical order in front of the retained stem (the Blue Book:
+    `2'-deoxy-1-methylguanosine`; order). The base prefixes are one word,
     single or multiplied; mixed words -> None."""
     if not subs:
         return None
@@ -239,7 +239,7 @@ def _assemble_base_substituents(stem: str, sugar: str,
 
 def _sugar_configuration_ok(mol: Chem.Mol, core: _Core, sugar: str) -> bool:
     """Whether every sugar stereocentre is defined with the configuration a retained
-    nucleoside name states (``_SUGAR_CIP``). An undefined or other centre is not what the
+    nucleoside name states (``_SUGAR_CIP``).  An undefined or other centre is not what the
     name says, so the name is not built."""
     from ..perception.stereo import assign_stereochemistry
     assign_stereochemistry(mol)
@@ -259,7 +259,7 @@ def _sugar_labels_ok(mol: Chem.Mol, core: _Core, sugar: str) -> bool:
 def _sugar_is_plain(mol: Chem.Mol, core: _Core) -> bool:
     """Whether the furanose carries nothing but what the names of this module express: C1'
     the base, C2' at most one O, C3' and C5' one O each, C4' only C5', every bond to these
-    groups single and no charge on a sugar atom. A 3'-azido, 3'-deoxy, 5'-deoxy, 2'-fluoro,
+    groups single and no charge on a sugar atom.  A 3'-azido, 3'-deoxy, 5'-deoxy, 2'-fluoro,
     4'-substituted or keto sugar is a different compound and is refused here."""
     allowed = {"1'": (0, 0), "2'": (0, 1), "3'": (1, 1), "4'": (0, 0), "5'": (1, 1)}
     c5 = core.idx_for("5'")
@@ -318,7 +318,7 @@ def _find_core(mol: Chem.Mol) -> Optional[_Core]:
     A furanose candidate is a 5-membered non-aromatic ring with exactly one ring
     O and four ring C, where one ring C (the anomeric C1') is bonded to a ring
     nitrogen of an N-heterocycle (the base) and another ring C (C4') bears an
-    exocyclic carbon (C5'). Returns ``None`` (fail-closed) on any ambiguity.
+    exocyclic carbon (C5').  Returns ``None`` (fail-closed) on any ambiguity.
     """
     return next(_iter_cores(mol), None)
 
@@ -533,7 +533,7 @@ def _lookup_bare(bare: Chem.Mol) -> Optional[str]:
 
 def _name_base_substituted(mol: Chem.Mol, core: _Core) -> Optional[str]:
     """Name a base-substituted nucleoside e.g. 1-methyladenosine,
-    N6-methyladenosine, 5-methyluridine. None if the base is unsubstituted (->
+    N6-methyladenosine, 5-methyluridine.  None if the base is unsubstituted (->
     retained-name path) or carries a group the classifier cannot name."""
     res = _classify_base(mol, core)
     if res is None:
@@ -555,7 +555,7 @@ RETAINED_NUCLEOSIDE_NAMES = frozenset({
     "2'-adenylic acid", "3'-adenylic acid", "5'-adenylic acid", "5'-inosinic acid",
 })
 
-#: True inside the naming of:func:`systematic_nucleoside_name`: no nucleoside or nucleotide name is offered
+#: True inside the naming of :func:`systematic_nucleoside_name`: no nucleoside or nucleotide name is offered
 _NUCLEOSIDE_NAMES_OFF: contextvars.ContextVar = contextvars.ContextVar(
     "orthonym_nucleoside_names_off", default=False)
 
@@ -568,8 +568,8 @@ def nucleoside_names_off() -> bool:
 def systematic_nucleoside_name(mol) -> Optional[str]:
     """The systematic substitutive name of the molecule being named, offered before its nucleoside or nucleotide name.
 
-     INTRODUCTION (the Blue Book): "Preferred IUPAC names (PINs) are not identified for the compounds in
-    this Chapter", so 'adenosine' and '5'-adenylic acid':54943,:55003) are no PINs; the same
+    INTRODUCTION (the Blue Book): "Preferred IUPAC names (PINs) are not identified for the compounds in
+    this Chapter", so 'adenosine' and '5'-adenylic acid' are no PINs; the same
     paragraph: "When the full structure is known, a 'systematic name' may be generated in accordance with Rules
     described in Chapters through ". As for the amino acids (``amino_acids.systematic_amino_acid_name``) the
     molecule is named once more with the nucleoside names left out and taken only as a PIN with its stereodescriptors

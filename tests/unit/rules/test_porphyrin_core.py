@@ -6,12 +6,12 @@ Governing text, the tetrapyrrole recommendations that Blue Book (reference 17) p
 
 .1 "The fundamental macrocyclic tetrapyrrolic ring system shown in Fig. 2 is named porphyrin. It
 is tautomeric with respect to the location of the two hydrogen atoms not involved in the peripheral
-conjugated system.... However, for nomenclature purposes, the name "porhyrin" [sic] implies that the
+conjugated system. ... However, for nomenclature purposes, the name "porhyrin" [sic] implies that the
 saturated nitrogen atoms are at positions 21 and 23 unless specifically indicated otherwise."
 
-.2 "The 1-24 numbering system... is adopted for the porphyrin nucleus and is shown in Fig. 2. The
-2,3,7,8,12,13,17 and 18 positions have commonly been referred to generically as "beta- positions"...
-positions at 1,4,6,9,11,14,16 and 19... "alpha- positions," while those at 5,10,15 and 20 are referred
+.2 "The 1-24 numbering system ... is adopted for the porphyrin nucleus and is shown in Fig. 2. The
+2,3,7,8,12,13,17 and 18 positions have commonly been referred to generically as "beta- positions" ...
+positions at 1,4,6,9,11,14,16 and 19 ... "alpha- positions," while those at 5,10,15 and 20 are referred
 to generically as "meso- positions.""
 
 Blue Book INTRODUCTION: "Preferred IUPAC names (PINs) are not identified for the compounds in

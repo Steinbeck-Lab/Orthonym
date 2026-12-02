@@ -1,20 +1,20 @@
 """A carbon-substituted N+ cited as '...azaniumyl' / '...azanium' is never labelled a PIN.
 
 Rule. A carbon group on N+ makes the cation an AMINE cation, named by the cationic
-suffix 'aminium', the Blue Book; '*N*,*N*,*N*-trimethylmethanaminium
-(PIN)':41438). Its PIN prefix is built on that cation name: method (1) "all
+suffix 'aminium' (the Blue Book; '*N*,*N*,*N*-trimethylmethanaminium
+(PIN)'). Its PIN prefix is built on that cation name: method (1) "all
 prefix names are formed by adding the suffixes 'yl', 'ylidene', etc. to the cation name"
-(:42296), "Method (1) leads to preferred IUPAC names" (:42299) -- hence
-'(*N*,*N*-dimethylmethanaminiumyl)acetate (PIN)':42473) and
-'2-(*N*,*N*-dimethylmethanaminiumyl)propan-2-ide (PIN)':42517). The
+, "Method (1) leads to preferred IUPAC names" -- hence
+'(*N*,*N*-dimethylmethanaminiumyl)acetate (PIN)' and
+'2-(*N*,*N*-dimethylmethanaminiumyl)propan-2-ide (PIN)'. The
 round-trip parser reads none of the '-aminiumyl' forms. For the one group of the book's own example, a nitrogen with three
 methyl groups, the default tier spells the PIN '(N,N-dimethylmethanaminiumyl)acetate' and verifies it through the twin
 '(trimethylazaniumyl)acetate' (``validation.twin_spellings``, rule ``aminiumyl_azaniumyl``; the maintainers' ruling of
 2026-11-01); every other nitrogen with a carbon group (ethyl, propyl, tert-butyl) has no such rule yet, so the engine keeps
 the verified azanium name and labels it general-tier, as below.
 
-A cation also outranks every neutral class: '6 Cations' before
-'7 Acids',:18169-18170), so '3-(methylazaniumyl)propanoic acid' (an azaniumyl prefix on
+A cation also outranks every neutral class ('6 Cations' before
+'7 Acids'), so '3-(methylazaniumyl)propanoic acid' (an azaniumyl prefix on
 an acid parent) is not a PIN either.
 
 Two quaternary N+ on the ends of one chain: the multiplicative 'hexane-1,6-diylbis(
@@ -68,7 +68,7 @@ def _row(smiles, namer=None):
     ("CC[N+](CC)(CC)CC(=O)[O-]", "(triethylazaniumyl)acetate"),
     (_PC, "[(2R)-2,3-bis(hexadecanoyloxy)propyl] 2-(trimethylazaniumyl)ethyl phosphate"),
     # The protonated amines beside a carboxylic acid ('3-azaniumylpropanoic acid') now get the
-    # aminium-principal PIN, the Blue Book): tests/unit/rules/test_protonated_aminium.py.
+    # aminium-principal PIN (the Blue Book): tests/unit/rules/test_protonated_aminium.py.
 ])
 def test_unverifiable_pin_form_ships_demoted(smiles, expected):
     row = _row(smiles)
@@ -77,13 +77,13 @@ def test_unverifiable_pin_form_ships_demoted(smiles, expected):
     assert name_is_rt_exact(expected, smiles)
 
 
-# The nitrogen with three methyl groups is the '-aminiumyl' PIN of the book's own example, the Blue Book;
-#,:42517), spelled at the default tier and read through its twin (the maintainers' ruling of 2026-11-01).
+# The nitrogen with three methyl groups is the '-aminiumyl' PIN of the book's own example (the Blue Book;
+#), spelled at the default tier and read through its twin (the maintainers' ruling of 2026-11-01).
 # The twin '(trimethylazaniumyl)...' is what OPSIN reads, and the independent read-back below reads it.
 @release_aminiumyl_only
 @pytest.mark.parametrize("smiles,expected", [
-    ("C[N+](C)(C)CC(=O)[O-]", "(N,N-dimethylmethanaminiumyl)acetate"),                 #:42473
-    ("C[N+](C)(C)[C-](C)C", "2-(N,N-dimethylmethanaminiumyl)propan-2-ide"),            #:42517
+    ("C[N+](C)(C)CC(=O)[O-]", "(N,N-dimethylmethanaminiumyl)acetate"),                 #
+    ("C[N+](C)(C)[C-](C)C", "2-(N,N-dimethylmethanaminiumyl)propan-2-ide"),            #
     ("C[N+](C)(C)CCCC(=O)[O-]", "4-(N,N-dimethylmethanaminiumyl)butanoate"),
     ("C[N+](C)(C)CCOS(=O)(=O)[O-]", "2-(N,N-dimethylmethanaminiumyl)ethyl sulfate"),
 ])
@@ -106,14 +106,14 @@ def test_the_plasmalogen_choline_is_named_at_best_effort_with_the_azaniumyl_pref
 
 # Controls: nothing here cites a carbon-substituted N+ as azanium(yl).
 # PS lane 1 a performance pass change-asserted-value (user decision 2026-10-20): the glycine zwitterion left this
-# list. 'glycine' is a retained name of Table 10.4, the Blue Book 'glycine /
-# aminoacetic acid', no (PIN) tag) and (:1978),:2052 says "Preferred IUPAC names (PINs) for the
+# list. 'glycine' is a retained name of Table 10.4 (the Blue Book 'glycine /
+# aminoacetic acid', no (PIN) tag) and, says "Preferred IUPAC names (PINs) for the
 # natural products in Chapter are not identified."; the name is kept at best-effort, labelled
 # systematic_verified, and the default tier declines it (tests/unit/data/
 # test_retained_names_kept_below_pin.py).
 @pytest.mark.parametrize("smiles,expected", [
     # wp7 change-asserted-value: (the Blue Book) '2-chloroethan-1-ol is the
-    # PIN'; '2-aminoethan-1-aminium chloride (PIN)' (:43572). Was '...trimethylethanaminium'
+    # PIN'; '2-aminoethan-1-aminium chloride (PIN)'. Was '...trimethylethanaminium'
     # (the elided locant). OPSIN 2.9.0 full-InChIKey exact.
     ("C[N+](C)(C)CCO", "2-hydroxy-N,N,N-trimethylethan-1-aminium"),
     ("C[N+](C)(C)C", "N,N,N-trimethylmethanaminium"),
@@ -123,7 +123,7 @@ def test_the_plasmalogen_choline_is_named_at_best_effort_with_the_azaniumyl_pref
     # assembler (whose candidate the gate rejects): not demoted by that attempt
     ("CCCCCCCCCCCCCCCCCC(=O)OCC(COP(=O)(O)OCC[N+](C)(C)C)OC(=O)C",
      "2-({[2-(acetyloxy)-3-(octadecanoyloxy)propoxy]hydroxyphosphoryl}oxy)-"
-     "N,N,N-trimethylethan-1-aminium"),  # wp7::2869; was '...ethanaminium'
+     "N,N,N-trimethylethan-1-aminium"),  # wp7: was '...ethanaminium'
 ])
 def test_controls_stay_pin_verified(smiles, expected):
     row = _row(smiles)
@@ -131,7 +131,7 @@ def test_controls_stay_pin_verified(smiles, expected):
 
 
 # wp7: without an oxoacid on the cation the swap is replaced by the aminium-principal
-# PIN, '6 Cations' before the neutral classes, the Blue Book; the
+# PIN ('6 Cations' before the neutral classes, the Blue Book; the
 # charged-router re-derivation through the systematic amine parent, RT-gated). Was the
 # demoted swap ('2-(diethylazaniumyl)ethan-1-ol'). Each name OPSIN 2.9.0 full-InChIKey
 # exact (fresh java run outside the engine).
@@ -177,8 +177,8 @@ def test_multiplicative_fallback_unit_records_its_fragment():
 
 def test_label_is_stable_in_one_warm_instance():
     # memo / cache hits must not lose (or leak) the label across calls. The glycine zwitterion is the
-    # name 'azaniumylacetate' example, the Blue Book), a PIN, since ruling R6 (RULINGS-ANION.md);
-    # the retained 'glycine' that it used to take names the neutral acid and carried no PIN:50943).
+    # name 'azaniumylacetate' (example, the Blue Book), a PIN, since ruling R6 (RULINGS-ANION.md);
+    # the retained 'glycine' that it used to take names the neutral acid and carried no PIN.
     namer = Orthonym(style="pin")
     seq = [(_PC, False), (_PLASMALOGEN, False), (_PLASMALOGEN, False),
            ("C[N+](C)(C)CC(=O)[O-]", True), ("C[N+](C)(C)CC(=O)[O-]", True),
@@ -205,11 +205,11 @@ def test_replay_merges_recorded_fragments():
 
 # (the Blue Book) on the mononuclear onium centre: first cited bare,
 # second and further enclosed, multiplier outside; order ignores 'tert-';
-# the whole prefix then takes the next enclosing mark,:7446).
+# the whole prefix then takes the next enclosing mark.
 @pytest.mark.parametrize("smiles,expected,is_pin", [
     ("C[P+](c1ccccc1)(c1ccccc1)CC(=O)[O-]",
-     "[methyldi(phenyl)phosphaniumyl]acetate", True),              #:42468 form
-    ("CC[S+](C)CC(=O)[O-]", "[ethyl(methyl)sulfaniumyl]acetate", True),  #:41777 form
+     "[methyldi(phenyl)phosphaniumyl]acetate", True),              # form
+    ("CC[S+](C)CC(=O)[O-]", "[ethyl(methyl)sulfaniumyl]acetate", True),  # form
     ("CC[P+](C)(C)[C-](C)C", "2-[ethyldi(methyl)phosphaniumyl]propan-2-ide", True),
     ("CC[N+](C)(C)CC(=O)[O-]", "[ethyldi(methyl)azaniumyl]acetate", False),
     ("CC(C)(C)[N+](C)(C)CC(=O)[O-]", "[tert-butyldi(methyl)azaniumyl]acetate", False),

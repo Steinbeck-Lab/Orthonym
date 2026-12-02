@@ -1,7 +1,7 @@
 """Alkoxy prefixes on a ring assembly are spelled by the substituent namer.
 
- "Retained names" (the Blue Book): "Some contracted names are retained for R-O- substituent
-groups.... They are: methoxy, ethoxy, propoxy, butoxy, phenoxy, tert-butoxy." A longer chain takes the
+"Retained names" (the Blue Book): "Some contracted names are retained for R-O- substituent
+groups. ... They are: methoxy, ethoxy, propoxy, butoxy, phenoxy, tert-butoxy." A longer chain takes the
 systematic '{alkyl}oxy' form ('hexyloxy'); the ring-assembly route used to build 'hexoxy' and 'octoxy' from a
 carbon count, which OPSIN reads, so '4,4'-dihexoxy-1,1'-biphenyl' shipped labelled pin_verified. Counting carbons
 also missed branches and multiple bonds; the substituent namer reads the chain.

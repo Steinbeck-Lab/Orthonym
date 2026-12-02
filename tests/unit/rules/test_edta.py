@@ -12,9 +12,9 @@ PIN status is DERIVED from the two rules below, see the note at the example):
   * (the Blue Book) "MULTIPLICATION OF IDENTICAL SENIOR PARENT
     STRUCTURES": "Multiplicative nomenclature is senior to substitutive
     nomenclature for generating preferred IUPAC names to express multiple
-    occurrences of identical senior parent structures, other than alkanes..."
-  * (the Blue Book): "When two or more parent structures...
-    satisfy the requirements for multiplicative nomenclature (see, the
+    occurrences of identical senior parent structures, other than alkanes ..."
+  * (the Blue Book): "When two or more parent structures ...
+    satisfy the requirements for multiplicative nomenclature, the
     structure chosen as the parent structure to be multiplied is the more
     numerous." Its worked example (the Blue Book) is EDTA itself:
     ``2,2',2'',2'''-(ethane-1,2-diyldinitrilo)tetraacetic acid`` — the
@@ -22,11 +22,11 @@ PIN status is DERIVED from the two rules below, see the note at the example):
     glycine-based name ``N,N'-(ethane-1,2-diyl)bis[N-(carboxymethyl)glycine]``
     (two units) by 's more-numerous-parent rule and 's
     multiplicative>substitutive seniority. Cross-cited at the Blue Book
-    with "(see ". NB: the BB attaches no explicit ``(PIN)`` tag to
-    either name in any of the four occurrences (:7669/:21586/:29809/:29970);
+    with "". NB: the BB attaches no explicit ``(PIN)`` tag to
+    either name in any of the four occurrences;
     the tetraacetic form is the PIN by this DERIVATION, not by a verbatim label.
   * The 3-arm single-hub analogue ``2,2',2''-nitrilotriacetic acid``
-    (the Blue Book,:2648) already ships via the sibling nitrilo handler;
+    (the Blue Book) already ships via the sibling nitrilo handler;
     it and iminodiacetic acid are asserted here as class boundaries.
 
 Every emission is round-tripped through OPSIN to the input full InChIKey; a

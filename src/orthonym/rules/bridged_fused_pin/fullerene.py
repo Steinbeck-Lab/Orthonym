@@ -1,13 +1,13 @@
 """The fused parent of a (C60-Ih)[5,6]fullerene with at most one addend on a [6,6] bond (lane J1).
 
- Systematic names (the Blue Book): "(C60-Ih)[5,6]fullerene (PIN)"; NUMBERING OF
-FULLERENES (:15336): the systematic numbering is the CAS one, the table of ``data/fullerene_c60``.
- Fullerenes and modified fullerenes ortho fused to organic rings or ring systems (:15464-15480):
-"Organic ring systems, including monocyclic rings... are always cited as prefixes to the name of the
+Systematic names (the Blue Book): "(C60-Ih)[5,6]fullerene (PIN)"; NUMBERING OF
+FULLERENES: the systematic numbering is the CAS one, the table of ``data/fullerene_c60``.
+Fullerenes and modified fullerenes ortho fused to organic rings or ring systems:
+"Organic ring systems, including monocyclic rings ... are always cited as prefixes to the name of the
 fullerene or modified fullerene which is always the parent component. Each system retains its own name
 and numbering, both for indicating fusion sites and for indicating positions of substitution. The
 fullerene or modified fullerene locants are always unprimed, and primes are added to the fused organic ring
-or ring systems... The fusion is described by citing the primed locants of the organic ring or ring
+or ring systems ... The fusion is described by citing the primed locants of the organic ring or ring
 system component and the unprimed locants of the fullerene or modified fullerene in that order, enclosed
 in brackets and separated by a colon. Locants for monocyclic hydrocarbons are omitted in preferred IUPAC
 names." The book's names: '3'H-cyclopropa[1,9](C60-Ih)[5,6]fullerene (PIN)', '[1,3]dioxolo[4',5':1,9]
@@ -22,10 +22,10 @@ The skeleton is a fused parent for ``selection.fused_split`` (and ``parents.fuse
 numberings) at the best-effort tier only: the name is read back by ``validation.fullerene_read_back``, the
 engine's own reader, because OPSIN reads no fullerene name, and ``record_non_pin_fragment`` keeps it from
 every PIN tier. The numberings are the template numbering composed with the symmetries of the cage that put the
-addend's bond on 1,9 then chooses among them), the attached ring's numbering is its own
+addend's bond on 1,9 (then chooses among them), the attached ring's numbering is its own
 (``fusion_components.mono_numberings`` for a heteromonocycle; a monocyclic hydrocarbon puts its fusion atoms
 on 1',2'), and the descriptor cites the attached locants in the order of the fullerene locants 1,9, as low as
-the numbering allows, the Blue Book: "These numbers are chosen to be as low as is
+the numbering allows (the Blue Book: "These numbers are chosen to be as low as is
 consistent with the numbering of the compound").
 """
 from functools import lru_cache
@@ -57,7 +57,7 @@ def _component(elements: Tuple[int, ...]):
 
     A heteromonocycle is a Hantzsch-Widman or retained component (``fusion_components``) numbered by its own
     rule, its prefix the component's attached form ('pyrrolo', '[1,3]dioxolo'); a monocyclic
-    hydrocarbon is 'benzo' or 'cyclo...a', the Blue Book) and numbers its fusion atoms
+    hydrocarbon is 'benzo' or 'cyclo...a' (the Blue Book) and numbers its fusion atoms
     1',2'. Each numbering is a tuple of locant numbers by position."""
     n = len(elements)
     if not 3 <= n <= 7:

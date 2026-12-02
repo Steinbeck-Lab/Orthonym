@@ -1,8 +1,8 @@
-""" (j) (the Blue Book): "When there is a choice for lower locants related to the
+"""(the Blue Book): "When there is a choice for lower locants related to the
 presence of stereogenic centers or stereoisomers, the lower locant is assigned to CIP
-stereodescriptors Z, R, M, and r... that are preferred to E, S, P, and s, respectively".
+stereodescriptors Z, R, M, and r ... that are preferred to E, S, P, and s, respectively".
 The meso 2,3-diols of 1,2,3,4-tetrahydro-1,4-methanonaphthalene: the mirror numbering of
-the parent maps the constitution onto itself, so and (a)-(g) tie and
+the parent maps the constitution onto itself, so and -(g) tie and
 only the descriptors differ. OPSIN 2.9.0 reads both spellings to the input's full
 InChIKey: only these tests hold the PIN spelling."""
 import pytest

@@ -104,7 +104,7 @@ class TestClassifyAnion:
     def test_iminide(self):
         """Imine anion (=N-) should be classified as iminide, NOT aminide.
 
-         (the Blue Book): an imine bearing a negative charge on the
+        (the Blue Book): an imine bearing a negative charge on the
         nitrogen takes the 'iminide' suffix. The discriminator vs. 'aminide' is a
         double bond on the anionic nitrogen (the Blue Book butaniminide CCCC=[N-]).
         """
@@ -252,7 +252,7 @@ class TestNameCation:
     """Test cation naming."""
 
     def test_ammonium_retained(self):
-        """NH4+ PIN is 'azanium', the Blue Book -- the mononuclear
+        """NH4+ PIN is 'azanium' (the Blue Book -- the mononuclear
         parent-hydride cation, "not those given in Table 7.3"); mirrors
         [PH4+]->phosphanium. Was 'ammonium' (Table-7.3 retained)."""
         mol = Chem.MolFromSmiles('[NH4+]')
@@ -276,7 +276,7 @@ class TestNameCation:
 
     def test_ammonium_pin_is_azanium(self):
         """NH4+ PIN is the parent-hydride cation 'azanium', NOT the Table-7.3
-        'ammonium', the Blue Book: "the preferred IUPAC names and not
+        'ammonium' (the Blue Book: "the preferred IUPAC names and not
         those given in Table 7.3"). 'ammonium' is general/common only."""
         assert name_cation(Chem.MolFromSmiles('[NH4+]')) == 'azanium'
         assert name_cation(Chem.MolFromSmiles('[NH4+]'),
@@ -296,7 +296,7 @@ class TestNameCation:
         assert name == 'methylium'
 
     def test_oxonium_retained(self):
-        """OH3+ PIN is 'oxidanium', the Blue Book -- mononuclear
+        """OH3+ PIN is 'oxidanium' (the Blue Book -- mononuclear
         parent-hydride cation, "not those given in Table 7.3"); mirrors
         [PH4+]->phosphanium. Was 'oxonium' (Table-7.3 retained)."""
         mol = Chem.MolFromSmiles('[OH3+]')
@@ -304,7 +304,7 @@ class TestNameCation:
         assert name == 'oxidanium'
 
     def test_phosphanium_pin(self):
-        """H4P+ PIN is 'phosphanium' (W4-I3; BB 41378/42393 'phosphanium
+        """H4P+ PIN is 'phosphanium' (W4-I3; the Blue Book 'phosphanium
         (preselected name) phosphonium'). Traditional 'phosphonium' is the alt."""
         mol = Chem.MolFromSmiles('[PH4+]')
         name = name_cation(mol)
@@ -673,7 +673,7 @@ class TestSUB01ChargeAwareNaming:
 
     def test_carboxylate_dianion_not_misrouted(self):
         # Regression guard for the fix: a pure CARBOXYLATE dianion must
-        # NOT enter the oxoacid branch. W3-P09 /: the PIN
+        # NOT enter the oxoacid branch. W3-P09 (/): the PIN
         # is the systematic 'butanedioate' ('succinate' is retained for general
         # nomenclature only), reached via the now-PIN-aware retained lookup.
         assert name_compound("[O-]C(=O)CCC(=O)[O-]") == "butanedioate"
@@ -723,10 +723,10 @@ class TestSUB01ChargeAwareNaming:
         # /C2 Plan 02: azido SMARTS fixed -> the azide is no longer dropped.
         # The azido branch is now numbered from the free valence by the
         # polyfunctional substituent namer (Pass 1c3), '3-azidopropyl', not the
-        # string path's wrong-end '1-azidopropyl';
+        # string path's wrong-end '1-azidopropyl' (
         # the Blue Book "named using substitutive nomenclature and the prefix
-        # 'azido'", '(2-azidoethyl)benzene (PIN)':25995; '4-amino-4-oxobutanoic acid
-        # (PIN)':30384). OPSIN 2.9.0 full-InChIKey exact (TRIAGE g7 C14,
+        # 'azido'", '(2-azidoethyl)benzene (PIN)'; '4-amino-4-oxobutanoic acid
+        # (PIN)'). OPSIN 2.9.0 full-InChIKey exact (TRIAGE g7 C14,
         # 'Suite fix -- j5-pin-labels-b').
         name = name_compound("[N-]=[N+]=NCCCNC(=O)CCCC(=O)O")
         assert name == "5-[(3-azidopropyl)amino]-5-oxopentanoic acid"

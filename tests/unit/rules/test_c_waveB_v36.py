@@ -26,14 +26,14 @@ BUILD 2 — recursive-fragment retained-table reach (C4 glycan aglycone + C3 Sit
     solved, so no code change lands (a project rule — the named site is off-path).
       * ``assembly/fragment_naming.py::name_fragment_recursively`` ALREADY reaches
         the steroid/NP retained table: it calls ``namer.name_compound`` (line 543),
-        which owns ``rules/natural_products.py``. Proven: it names estradiol ->
+        which owns ``rules/natural_products.py``.  Proven: it names estradiol ->
         ``(8R,9S,13S,14S,17S)-estra-1,3,5(10)-triene-3,17-diol``.
       * The 25-atom cap at ``substituent_enumerator.py:4283`` is OFF-PATH for this
         population: a >25-atom ring substituent (the steroid in cholesteryl
         glucoside) is named by a DIFFERENT substituent path not subject to it.
         Lifting the cap 25->999 converts 0/3 glycan witnesses and 0 net on a
         40-molecule large-abstention sample (the 2 that named there also name at
-        cap=25). Lifting it only adds garbage-name + giant-molecule-hang exposure
+        cap=25).  Lifting it only adds garbage-name + giant-molecule-hang exposure
         for zero yield, so it is NOT lifted.
       * Steroid glycosides whose aglycone IS retained-table-nameable ALREADY name
         and round-trip today (estradiol 3-glucoside, cholesteryl glucoside).
@@ -41,8 +41,8 @@ BUILD 2 — recursive-fragment retained-table reach (C4 glycan aglycone + C3 Sit
         unnameable (``name_compound`` -> ``unknown``) — a cardenolide / sapogenin /
         macrolide fused steroid+lactone skeleton absent from the retained table and
         unbuildable by the systematic ring namer (its bare ring core is itself
-        MULTI-FRAGMENT). That is C1/C2 ring-topology + NP-table COVERAGE work,
-        out of Build-2's scope. The tests below are regression guards for the
+        MULTI-FRAGMENT).  That is C1/C2 ring-topology + NP-table COVERAGE work,
+        out of Build-2's scope.  The tests below are regression guards for the
         already-working class + the reach wiring, and a 0-wrong guard on the
         witnesses.
 
@@ -63,7 +63,7 @@ import pytest
 # ---------------------------------------------------------------------------
 
 # A phthalazinone (fused N-N-C=O ring) spiro-joined at its sp3 carbon to a
-# cyclohexane. The KIH cyclic-oxo preempt used to name only the phthalazinone
+# cyclohexane.  The KIH cyclic-oxo preempt used to name only the phthalazinone
 # ("3,4-dihydrophthalazin-1(2H)-one") and drop the cyclohexane -> abstain.
 SPIRO_JOINED_KETONE_CONVERT = "O=C1NNC2(CCCCC2)c2ccccc21"
 
@@ -114,7 +114,7 @@ def test_spiro_joined_ring_ketone_names_and_round_trips():
 
 def test_w16_spiro_ketone_never_emits_wrong_partial():
     """w16 must NEVER ship the atom-incomplete tetralone partial (a wrong
-    molecule). It either round-trips or abstains cleanly (0-wrong)."""
+    molecule).  It either round-trips or abstains cleanly (0-wrong)."""
     res = _cn_rt(W16_DIAGNOSED_ABSTAIN)
     name = res.get("name") or ""
     if name and "unknown" not in name:
@@ -170,7 +170,7 @@ GLYCAN_COVERAGE_GAP_WITNESSES = [
 
 def test_recursive_fragment_naming_reaches_steroid_retained_table():
     """Build-2 a trace: ``name_fragment_recursively`` ALREADY reaches the steroid/NP
-    retained table (it delegates to ``name_compound``). Regression guard against
+    retained table (it delegates to ``name_compound``).  Regression guard against
     breaking that wiring — if this fails, the retained table is unreachable from
     the recursive substituent path (the exact gap the charter feared)."""
     out = subprocess.run(
@@ -248,7 +248,7 @@ def _name_one(smiles):
 if __name__ == "__main__":
     if len(sys.argv) >= 3 and sys.argv[1] == "--reach":
         # NPL 2026-11-01: the trace asks whether the retained table is reached, so the route's systematic offer is off
-        # INTRODUCTION, the Blue Book: with it the estradiol fragment takes its systematic name)
+        # (INTRODUCTION, the Blue Book: with it the estradiol fragment takes its systematic name)
         import orthonym.rules.natural_products as _np
         _np.systematic_name_before_natural_product = lambda mol: None
         print(json.dumps(_reach_one(sys.argv[2])))

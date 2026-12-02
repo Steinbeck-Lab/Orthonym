@@ -1,5 +1,5 @@
 """
- (backbone-substitutive peptide -- CIP-locanted splice + ester C-terminus).
+(backbone-substitutive peptide -- CIP-locanted splice + ester C-terminus).
 
 This increment extends `rules.peptides._try_backbone_substitutive` (the
 last-resort, RT-gated peptide fallback added in a phase) with two new
@@ -10,7 +10,7 @@ reachable end-to-end:
     name carries a leading stereodescriptor + locant (e.g.
     '(2S)-2-aminohexanoic acid') is now a valid "open" swap parent, and a
     residue is spliced into its real '(stereo)-N-amino' token as a systematic
-    '(2S)-2-...amido' prefix, enclosure), rather than
+    '(2S)-2-...amido' prefix (enclosure), rather than
     only the retained 'alanyl'/'glycyl' acyl-prepend form. So
     `CCCC[C@H](NC(=O)[C@H](C)N)C(=O)O` (Ala->norleucine, a free-COOH
     C-terminus that already dispatched) names
@@ -18,7 +18,7 @@ reachable end-to-end:
 
   * Site B -- ESTER C-terminus parent: a peptide whose C-terminal residue's
     alpha-carboxyl is esterified ('...oate', NO free -COOH) is now named with
-    a fully systematic 'methyl...oate' parent via
+    a fully systematic 'methyl ...oate' parent via
     `_name_ester_parent_systematic`, exposing the same '(stereo)-N-amino'
     splice point. So `COC(=O)[C@H](CC(C)C)NC(=O)[C@@H](N)CC(C)C` (Leu-Leu
     methyl ester) names

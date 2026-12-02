@@ -57,8 +57,8 @@ def test_complex_arm_names_substitutively():
     r = _be().name_tiered(smi)
     # '4-(benzylsulfinyl)pyridine' became '4-(phenylmethanesulfinyl)pyridine': the CH2 between the ring and the
     # sulfur is the parent of the sulfinyl group and the prefix is the acid-stem form
-    # 'methanesulfinyl', the Blue Book; '1-methyl-4-[(R)-phenyl(18O1)methanesulfonyl]benzene
-    # (PIN)':46030; '1-(methanesulfinyl)-2-(methylsulfanyl)ethane (PIN)':18284). change-asserted-value:
+    # 'methanesulfinyl' (the Blue Book; '1-methyl-4-[(R)-phenyl(18O1)methanesulfonyl]benzene
+    # (PIN)'; '1-(methanesulfinyl)-2-(methylsulfanyl)ethane (PIN)'). change-asserted-value:
     # OPSIN reads the new name back to the input (below); mutation =
     # tests/unit/rules/test_ring_methane_sulfonyl_suffix.py.
     assert r["name"] == "4-(phenylmethanesulfinyl)pyridine"

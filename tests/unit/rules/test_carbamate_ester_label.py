@@ -1,7 +1,7 @@
-"""A carbamate ester that is the senior class is named as the ester, the Blue Book: "All preferred
-IUPAC names for esters are named by functional class nomenclature";,:18182, "9 Esters" above acid halides,
+"""A carbamate ester that is the senior class is named as the ester (the Blue Book: "All preferred
+IUPAC names for esters are named by functional class nomenclature";, "9 Esters" above acid halides,
 amides and ureas, nitriles, ketones, alcohols, amines and the heteroatom classes; '2-hydroxypropyl (2-aminoethyl)carbamate
-(PIN)',:30766). A name on a junior parent with an '(alkoxycarbonyl)' prefix is correct but no PIN: the spelling check
+(PIN)'). A name on a junior parent with an '(alkoxycarbonyl)' prefix is correct but no PIN: the spelling check
 (validation/spelling/checks_carbamate_ester.py) lowers its label; the name is kept.
 """
 import pytest
@@ -27,14 +27,14 @@ def test_a_non_ester_name_is_flagged(smiles, name):
 @pytest.mark.parametrize("smiles,name", [
     ("CC(C)(C)OC(=O)N1CCCCC1", "tert-butyl piperidine-1-carboxylate"),
     ("COC(=O)N[Si](C)(C)C", "methyl (trimethylsilyl)carbamate"),
-    ("CC(C)(C)OC(=O)N(C(=O)OC(C)(C)C)c1ccccc1", "di-tert-butyl phenyl-2-imidodicarbonate"),   #:31049
+    ("CC(C)(C)OC(=O)N(C(=O)OC(C)(C)C)c1ccccc1", "di-tert-butyl phenyl-2-imidodicarbonate"),   #
     ("OB(O)c1ccc(NC(=O)OC(C)(C)C)cc1", "{4-[(tert-butoxycarbonyl)amino]phenyl}boronic acid"),   # an acid outranks it
     ("CC(C)(C)OC(=O)NCC(=O)O", "[(tert-butoxycarbonyl)amino]acetic acid"),
     ("COC(=O)NCCC(=O)OC", "methyl 3-[(methoxycarbonyl)amino]propanoate"),                     # another ester: own rule
     ("CCOC(=N)CCNC(=O)OC", "ethyl 3-[(methoxycarbonyl)amino]propanimidate"),                   # an imidic ester
     ("O=C1OCCN1", "1,3-oxazolidin-2-one"),                                                     # a cyclic carbamate
     ("COC(=O)NCC[NH3+].[Cl-]", "2-[(methoxycarbonyl)amino]ethan-1-aminium chloride"),          # a salt
-    ("CCOC(=O)N=[N+]=[N-]", "ethyl carbonazidate"),                 # 'carbonazidic acid (PIN)',:30834
+    ("CCOC(=O)N=[N+]=[N-]", "ethyl carbonazidate"),                 # 'carbonazidic acid (PIN)'
     ("CCOC(=O)NCC(=O)OO", "[(ethoxycarbonyl)amino]ethaneperoxoic acid"),                        # a peroxy acid
     ("CCOC(=O)NCCS(=O)(=O)OS(=O)(=O)CCNC(=O)OCC",
      "bis{2-[(ethoxycarbonyl)amino]ethane-1-sulfonic} anhydride"),                              # a noncarbon anhydride

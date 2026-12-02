@@ -1,12 +1,12 @@
-"""/.3.2 — first cited substituent bare, each subsequent one enclosed.
+"""— first cited substituent bare, each subsequent one enclosed.
 
 On a single-substitutable retained parent (acetic acid) or a mononuclear parent
 hydride (silane), 2+ substituents are cited first-bare / second-and-further-enclosed;
 a multiplicative prefix stays OUTSIDE the marks:
 
-    anilino(oxo)acetic acid, the Blue Book)
+    anilino(oxo)acetic acid (the Blue Book)
     hydroxydi(phenyl)acetic acid (the Blue Book -- 'di' outside, not '(diphenyl)')
-    (R)-methyl(propyl)silanol, cf. ethyl(methyl)(propyl)phosphane:7282)
+    (R)-methyl(propyl)silanol (cf. ethyl(methyl)(propyl)phosphane)
 
 Every emitted name OPSIN-round-trips.
 """

@@ -21,7 +21,7 @@ Tests decomposition quality gate:
 - Small molecules with short names still pass
 - Fragment context uses appropriate thresholds
 
-Tests retained name exact-match :
+Tests retained name exact-match:
 - Exact benzene SMILES -> "benzene"
 - Toluene SMILES -> NOT bare "benzene"
 - Large benzene-containing molecule -> NOT bare "benzene"

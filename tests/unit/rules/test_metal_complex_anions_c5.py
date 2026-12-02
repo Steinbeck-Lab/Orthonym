@@ -61,7 +61,7 @@ def test_group_2_disconnect_admissions():
 
 
 # ChEBI lane C1 (2026-11-20): carbon-free rows with a name OPSIN reads. Every name is carbon-free, so a preselected
-# name at most,, never a PIN.
+# name at most, never a PIN.
 CARBON_FREE = [
     # the oxide ion as a ligand: "an anion name ending in 'ide' ends in 'ido' as a ligand"
     ("[O]=[V](=[O])[O-]", "oxidodioxovanadium"),                     # CHEBI:75224

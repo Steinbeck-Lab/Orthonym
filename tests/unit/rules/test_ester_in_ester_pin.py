@@ -1,7 +1,7 @@
 """An ester of a junior acid on the acid side of a senior chain ester is its acyloxy prefix (2026-11-09).
 
- (the Blue Book): of the esters of a polyester the senior one is the functional class name and the
-others are prefixes ('phenyl 3-(benzoyloxy)benzoate (PIN) [not 3-(phenoxycarbonyl)phenyl benzoate...]',:31873). The
+(the Blue Book): of the esters of a polyester the senior one is the functional class name and the
+others are prefixes ('phenyl 3-(benzoyloxy)benzoate (PIN) [not 3-(phenoxycarbonyl)phenyl benzoate ...]'). The
 strict path classified these as independent esters and built '(acetyloxy) methyl propanoate', which the read-back
 rejected; only a decomposition re-run named them, below the PIN.
 """
@@ -25,7 +25,7 @@ def test_ester_in_ester_pin(smiles, name):
 
 
 @pytest.mark.parametrize("smiles, name", [
-    # three esters of ONE polyacid are named on that acid, not on one of its esters,:31781/:31783)
+    # three esters of ONE polyacid are named on that acid, not on one of its esters
     ("COC(=O)C(C)CC(C(=O)OC)C(=O)OC", "trimethyl butane-1,1,3-tricarboxylate"),
     ("CCOC(=O)C(CC(C)C(=O)OC)C(=O)OCC", "1,1-diethyl 3-methyl butane-1,1,3-tricarboxylate"),
 ])

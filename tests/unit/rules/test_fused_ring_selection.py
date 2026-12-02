@@ -5,7 +5,7 @@ fallback architecture; 61% Beilstein-expert agreement validates the approach).
 
 Each test cites:
   - The QMUL.3 URL (https://iupac.qmul.ac.uk/fusedring/FR23.html)
-  - The IUPAC rule code /.3(letter))
+  - The IUPAC rule code (/.3(letter))
   - AUTONOM-1990 reference
   - The a phase internal notes decision (D-XX) being verified
 
@@ -472,7 +472,7 @@ class TestCriterionEHeteroatomVariety:
         """Variety = set cardinality of distinct heteroatom species.
 
         Per internal notes audit:.3(e) is set cardinality, not the
-        per-element-count vector (which is (g), a different clause).
+        per-element-count vector (which is a different clause).
 
         For 1,3,5-triazine (3 N atoms), variety is 1 (single species
         {N}), NOT 3.
@@ -497,7 +497,7 @@ class TestCriterionEHeteroatomVariety:
 
 
 class TestCriterionFAltOrder:
-    """.3(f) — Heteroatoms by alt priority (F > Cl > Br > I > O >... > Hg).
+    """.3(f) — Heteroatoms by alt priority (F > Cl > Br > I > O > ... > Hg).
 
     Per V18 Appendix A.6 line 2319-2325 the alt order DIFFERS from primary:
     F at rank 20 (not N); N at rank 12 (not 20). Hg present, Al/Ga absent.
@@ -511,7 +511,7 @@ class TestCriterionFAltOrder:
 
         For pyridine (1 N), alt_het_tuple has -1 at the index of 'N' in
         _FR23_ALT_ORDER and 0 elsewhere. Per V18 Appendix A.6 line 2406-2407
-        the alt order is ('F', 'Cl', 'Br', 'I', 'O', 'S', 'Se', 'Te', 'N',...);
+        the alt order is ('F', 'Cl', 'Br', 'I', 'O', 'S', 'Se', 'Te', 'N', ...);
         N is at index 8.
 
         Source: https://iupac.qmul.ac.uk/fusedring/FR23.html.3(f)
@@ -538,8 +538,8 @@ class TestCriterionFAltOrder:
         """In the alt tuple, F (index 0) beats N (index 8) at first non-zero index.
 
         Construct two ranks with everything tied (a)-(e) except (f):
-        - ring with F: alt_het_tuple = (-1, 0,..., 0) (F at index 0)
-        - ring with N: alt_het_tuple = (0, 0,..., 0, -1, 0,...) (N at index 8)
+        - ring with F: alt_het_tuple = (-1, 0, ..., 0)  (F at index 0)
+        - ring with N: alt_het_tuple = (0, 0, ..., 0, -1, 0, ...)  (N at index 8)
 
         At index 0, the F-tuple has -1 vs N-tuple's 0 → F-tuple < N-tuple.
 
@@ -615,13 +615,13 @@ class TestCriterionFAltOrder:
 class TestCriterionGOrientStub:
     """.3(g) — Preferred orientation. FILLED (Wave-2 P5 fused, Task 6).
 
-    (g): greatest number of rings in a horizontal row. The field is
+    greatest number of rings in a horizontal row. The field is
     now a COMPUTED per-component structural descriptor (negated horizontal-row
     count) instead of the deferred constant 0. It is deterministic and
     spelling-invariant, and only decides when (a)-(f) tie.
 
     Source: https://iupac.qmul.ac.uk/fusedring/FR23.html.3(g)
-    Source: the Blue Book (g)
+    Source: the Blue Book
     """
 
     def test_orient_computed_from_ring_span(self):
@@ -659,12 +659,12 @@ class TestCriterionGOrientStub:
 class TestCriterionHHetLocantsStub:
     """.3(h) — Lower heteroatom locants. FILLED (Wave-2 P5 fused, Task 6).
 
-    (h): a component with lower locants for heteroatoms. The field is
+    a component with lower locants for heteroatoms. The field is
     now the ascending tuple of heteroatom locants under a spelling-invariant
     per-component canonical numbering (empty for a carbocycle).
 
     Source: https://iupac.qmul.ac.uk/fusedring/FR23.html.3(h)
-    Source: the Blue Book (h)
+    Source: the Blue Book
     """
 
     def test_het_locants_populated_for_het_component(self):
@@ -698,12 +698,12 @@ class TestCriterionHHetLocantsStub:
 class TestCriterionIHetTypeLocantsStub:
     """.3(i) — Locant ordering by heteroatom type. FILLED (Wave-2 P5, Task 6).
 
-    (i): lower locants for heteroatoms in seniority order. The field is
+    lower locants for heteroatoms in seniority order. The field is
     now a computed tuple (senior element's locants first). Deterministic,
     spelling-invariant, empty for a carbocycle.
 
     Source: https://iupac.qmul.ac.uk/fusedring/FR23.html.3(i)
-    Source: the Blue Book (i)
+    Source: the Blue Book
     """
 
     def test_het_type_locants_populated_for_het_component(self):
@@ -735,13 +735,13 @@ class TestCriterionIHetTypeLocantsStub:
 class TestCriterionJBridgeheadStub:
     """.3(j) — Lower peripheral fusion-carbon locants. FILLED (Wave-2 P5, Task 6).
 
-    (j): lower locants for peripheral fusion carbon atoms. The field is
+    lower locants for peripheral fusion carbon atoms. The field is
     now the ascending tuple of fusion-carbon locants (carbons shared by >=2 rings
     of the component), computed under the spelling-invariant per-component
     numbering. Empty for a monocycle (no fusion carbons).
 
     Source: https://iupac.qmul.ac.uk/fusedring/FR23.html.3(j)
-    Source: the Blue Book (j)
+    Source: the Blue Book
     """
 
     def test_bridgehead_locants_populated_for_fused_component(self):
@@ -834,7 +834,7 @@ class TestSelectBaseComponentAPI:
     """
 
     def test_raises_on_single_component(self):
-        """Edge case: fusion naming undefined for single component .
+        """Edge case: fusion naming undefined for single component.
 
         Source: V18_MILESTONE_PLAN a phase SC #1 ValueError lock.
         Source: https://iupac.qmul.ac.uk/fusedring/FR23.html
@@ -846,7 +846,7 @@ class TestSelectBaseComponentAPI:
             select_base_component(mol, [{0, 1, 2, 3, 4, 5}])
 
     def test_raises_on_zero_components(self):
-        """Edge case: empty list also raises ValueError .
+        """Edge case: empty list also raises ValueError.
 
         Source: https://iupac.qmul.ac.uk/fusedring/FR23.html
         Source: AUTONOM-1990
@@ -947,7 +947,7 @@ class TestP25224BenzoFusion:
     edit ships in sub-phase 155.C.
 
     Source: 155-internal notes.
-    Source: internal notes-C.md " Regression Cases (cross-check)".
+    Source: internal notes-C.md "Regression Cases (cross-check)".
     Source: IUPAC Jan 2022 errata.
     """
 
@@ -1016,9 +1016,9 @@ class TestP25224BenzoFusion:
         )
 
     def test_d13_no_op_dataclass_defaults_unchanged(self):
-        """D-13 NO-OP guard: ComponentRank (g)-(j) stubs MUST stay at
-        dataclass defaults — Phase 155.C did NOT edit fused_ring_selection.py
-        per 155-AUDIT-C.md §"D-13 Activation Verdict"."""
+        """ NO-OP guard: ComponentRank (g)-(j) stubs MUST stay at
+        dataclass defaults — a phase.C did NOT edit fused_ring_selection.py
+        per internal notes-C.md §" Activation Verdict"."""
         # Get default values for the (g)-(j) stub fields by constructing
         # ComponentRank with only the (a)-(f) required positional args.
         rank = ComponentRank(

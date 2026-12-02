@@ -1,8 +1,8 @@
-""" inside a SUBSTITUENT (enclosing-mark) scope -- Phase C Task 5a.
+"""inside a SUBSTITUENT (enclosing-mark) scope -- Phase C Task 5a.
 
-Governing rule chain, verbatim from ``the Blue Book Blue Book`` with headings.
+Governing rule chain, verbatim from the Blue Book with headings.
 
-```` "Citation of locants" (``:2869``) is the **DENY-DEFAULT**, and its
+"Citation of locants" is the **DENY-DEFAULT**, and its
 scoping clause is the entire mechanism of this class --
 
     "In preferred IUPAC names, if any locants are essential for defining the structure
@@ -10,7 +10,7 @@ scoping clause is the entire mechanism of this class --
      enclosing marks**, then all locants must be cited for the parent structure or
      that structural unit."
 
-```` (``:3007``), under ```` "Omission of locants", grants the
+, under "Omission of locants", grants the
 licence -- and is the ONLY one of the six sub-licences whose text says *"compounds or
 **substituent groups**"* --
 
@@ -20,25 +20,25 @@ licence -- and is the ONLY one of the six sub-licences whose text says *"compoun
      such as in acids, alcohols, and to the carbon atoms of formyl groups (aldehydes),
      all hydrogen atoms are considered substitutable."
 
-and its counter-clause ``:3009`` is the tripwire --
+and its counter-clause is the tripwire --
 
     "In case of partial substitution or modification, all numerical prefixes must be
      indicated. The prefix 'per-' is no longer recommended."
 
 ★ ONE MOLECULE, TWO SCOPES, OPPOSITE ANSWERS. The single verbatim ``(PIN)`` witness is
-``:3023`` ``1-chloro-2-(pentafluoroethyl)benzene (PIN)``: inside the parentheses the
+``1-chloro-2-(pentafluoroethyl)benzene (PIN)``: inside the parentheses the
 ethyl group is completely and uniformly substituted and omits, while outside the
-benzene ring is only partially substituted and keeps ``1,2``. (NOT ``:3027`` -- that
-line is an OCR image placeholder, ``!(_page_73_Picture_8.jpeg)``.)
+benzene ring is only partially substituted and keeps ``1,2``. (NOT -- that
+line is an OCR image placeholder, ``![](_page_73_Picture_8.jpeg)``.)
 
 ★ THE ARITHMETIC that makes the licence count HYDROGENS, not positions: ethyl has FIVE
-substitutable hydrogens after the free valence is formed -- 2 at C1, 3 at C2,
-``:15813``: *"the atom with the free valence terminates a chain and always has the
+substitutable hydrogens after the free valence is formed -- 2 at C1, 3 at C2 (
+: *"the atom with the free valence terminates a chain and always has the
 locant '1', which is omitted from the name"*). That is why the Blue Book prints
 ``penta``fluoro. Measured here as ``*CC -> {1: 2, 2: 3}``.
 
-THE CLASS IS OPEN. ``:3009`` retires the ``per-`` contraction, which *was* exactly a
-closed-list mechanism; the 2013 recommendations replaced it with counting. ``:3023`` is
+THE CLASS IS OPEN. retires the ``per-`` contraction, which *was* exactly a
+closed-list mechanism; the 2013 recommendations replaced it with counting. is
 the ONLY printed instance of any of ``pentafluoroethyl`` / ``pentachloroethyl`` /
 ``heptafluoropropyl`` / ``pentafluorophenyl`` (verified by grep over the whole Blue
 Book), so ``pentachloroethyl`` and ``pentabromoethyl`` below are DERIVED, not verbatim.
@@ -89,7 +89,7 @@ def _split_ring_and_branch(smiles):
     off the molecule's ring system.
 
     Derived from the structure, never hardcoded atom indices -- and per-branch, so a
-    molecule with more than one ring substituent (the ``:3023`` target carries both a
+    molecule with more than one ring substituent (the target carries both a
     chloro and the pentafluoroethyl) yields the branch under test rather than an
     assertion. Fragments are grown by BFS that never crosses back into the ring.
     """
@@ -124,11 +124,11 @@ def _split_ring_and_branch(smiles):
 
 
 # --------------------------------------------------------------------------- #
-# 1. The licence fires -- whole emitted name asserted #
+# 1. The licence fires -- whole emitted name asserted                          #
 # --------------------------------------------------------------------------- #
 class TestLicensedOmission:
     def test_the_verbatim_pin_witness(self, namer):
-        """★ ``:3023`` ``1-chloro-2-(pentafluoroethyl)benzene (PIN)``.
+        """★ ``1-chloro-2-(pentafluoroethyl)benzene (PIN)``.
 
         Both scopes at once: the substituent omits, the ring keeps ``1,2``.
         """
@@ -141,7 +141,7 @@ class TestLicensedOmission:
             "(pentafluoroethyl)cyclohexane"
 
     @pytest.mark.parametrize("smiles,expected", [
-        # DERIVED from:3007 -- the class is OPEN, none of these is printed in the BB.
+        # DERIVED from -- the class is OPEN, none of these is printed in the BB.
         ("ClC(Cl)(Cl)C(Cl)(Cl)c1ccccc1", "(pentachloroethyl)benzene"),
         ("BrC(Br)(Br)C(Br)(Br)c1ccccc1", "(pentabromoethyl)benzene"),
         ("FC(F)(F)C(F)(F)C1CCC1", "(pentafluoroethyl)cyclobutane"),
@@ -156,7 +156,7 @@ class TestLicensedOmission:
         enclosing marks were LOST. ``is_complex_substituent`` returns True on the
         first digit it sees, so while these names carried locants the digit check was
         the gate and ``_HALOALKYL_RE`` never mattered; its multiplier alternation
-        stopped at ``hexa``, so ``hepta``+ fell through to "simple". ``:3023`` prints
+        stopped at ``hexa``, so ``hepta``+ fell through to "simple". prints
         ``1-chloro-2-(pentafluoroethyl)benzene (PIN)`` WITH the marks, and bare
         ``heptafluoropropylbenzene`` also reads as ``heptafluoro`` +
         ``propylbenzene``. Fixed by completing the multiplier set from
@@ -173,19 +173,19 @@ class TestLicensedOmission:
 
 
 # --------------------------------------------------------------------------- #
-# 2. The deny-default holds -- every reachable Blue Book negative #
+# 2. The deny-default holds -- every reachable Blue Book negative              #
 # --------------------------------------------------------------------------- #
 class TestDenyByDefault:
     def test_flagship_parent_scope_tripwire(self, namer):
-        """``:3019`` ``2,2,3,3,3-pentafluoropropan-1-ol (PIN)``.
+        """:3019 ``2,2,3,3,3-pentafluoropropan-1-ol (PIN)``.
 
         ★ The same five fluorines as the target, a DIFFERENT scope: here the parent
-        is fluorinated and C1 (``-CH2-OH``) keeps two hydrogens => partial => ``:3009``.
+        is fluorinated and C1 (``-CH2-OH``) keeps two hydrogens => partial =>.
         """
         assert _name(namer, "OCC(F)(F)C(F)(F)F") == "2,2,3,3,3-pentafluoropropan-1-ol"
 
     def test_the_near_miss_attachment_carbon_keeps_its_hydrogen(self, namer):
-        """★ ``:46359`` ``(1,1,1,3,3,3-hexafluoropropan-2-yl)oxy...``.
+        """★ ``(1,1,1,3,3,3-hexafluoropropan-2-yl)oxy...``.
 
         A *substituent group*, fully fluorinated at C1 and C3, but the ATTACHMENT
         carbon C2 keeps its H. Guards against a predicate that only checks terminal
@@ -195,15 +195,15 @@ class TestDenyByDefault:
             "(1,1,1,3,3,3-hexafluoropropan-2-yl)cyclohexane"
 
     def test_the_minimal_pair_same_ethyl_skeleton(self, namer):
-        """★ ``:41664`` ``(2,2-dichloroethyl)sulfanylium (PIN)`` -- the same ethyl
+        """★ ``(2,2-dichloroethyl)sulfanylium (PIN)`` -- the same ethyl
         skeleton as the target, differing only in that 2 of 5 H are replaced."""
         assert _name(namer, "ClC(Cl)CC1CCCCC1") == "(2,2-dichloroethyl)cyclohexane"
 
     @pytest.mark.parametrize("smiles,expected", [
-        #:3529 '6-(1-chloroethyl)-5-(2-chloroethyl)-1H-indole (PIN)' -- 1 of 5 H.
+        # '6-(1-chloroethyl)-5-(2-chloroethyl)-1H-indole (PIN)' -- 1 of 5 H.
         ("CC(Cl)c1ccccc1", "(1-chloroethyl)benzene"),
         ("ClCCc1ccccc1", "(2-chloroethyl)benzene"),
-        # 4 of 5 H -- the last hydrogen is what keeps every locant (:3009).
+        # 4 of 5 H -- the last hydrogen is what keeps every locant.
         ("FC(F)C(F)(F)c1ccccc1", "(1,1,2,2-tetrafluoroethyl)benzene"),
         ("CC(F)(F)C(F)(F)c1ccccc1", "(1,1,2,2-tetrafluoropropyl)benzene"),
         # partial, and NOT uniform.
@@ -218,8 +218,8 @@ class TestDenyByDefault:
         All seven substitutable hydrogens ARE uniformly replaced, so 's
         completeness test is satisfied -- yet the scope must still cite them, because
         the free-valence locant ``2`` is itself essential (it distinguishes
-        propan-2-yl from propan-1-yl) and (``:2869``) then requires *"all
-        locants... for that structural unit"*. The Blue Book prints no
+        propan-2-yl from propan-1-yl) and then requires *"all
+        locants ... for that structural unit"*. The Blue Book prints no
         fully-substituted substituent group with an internal free valence, so
         deny-by-default picks retention. If this ever elides to
         ``(heptafluoropropan-2-yl)benzene``, that boundary was crossed deliberately
@@ -229,7 +229,7 @@ class TestDenyByDefault:
             "(1,1,1,2,3,3,3-heptafluoropropan-2-yl)benzene"
 
     def test_zero_h_everywhere_but_not_by_the_same_group(self, namer):
-        """★ ``:29619`` -- the Blue Book cites BY NAME to explain a
+        """★ -- the Blue Book cites BY NAME to explain a
         NEGATIVE: every carbon has 0 H, yet the locants are required, because C1 is
         substituted by something other than fluoro. Guards against a
         'zero-H-everywhere' predicate instead of 'zero-H-everywhere BY THE SAME
@@ -265,14 +265,14 @@ class TestDenyByDefault:
         [
             # Reaches the licence via _located_acyclic_alkyl_name (the aryl cascade).
             ("ClC(Cl)(C(F)(F)F)c1ccccc1", "(1,1-dichloro-2,2,2-trifluoroethyl)benzene"),
-            #...and via _name_saturated_substituted_chain (the generic cascade), so
+            # ...and via _name_saturated_substituted_chain (the generic cascade), so
             # BOTH live sites are covered by this discriminator, not just one.
             ("FC(F)(F)C(Cl)(Cl)C1CCCCC1",
              "(1,1-dichloro-2,2,2-trifluoroethyl)cyclohexane"),
         ],
     )
     def test_uniformity_broken_by_a_second_halogen_kind(self, namer, smiles, expected):
-        """★ ``:29619``'s discriminator, on a path that ACTUALLY REACHES the licence.
+        """★ 's discriminator, on a path that ACTUALLY REACHES the licence.
 
         This is the production-reachable replacement for
         :meth:`test_zero_h_everywhere_but_not_by_the_same_group`, which a review
@@ -281,9 +281,9 @@ class TestDenyByDefault:
         Both carbons of the ethyl scope have **zero** substitutable hydrogen left --
         so a naive "no H remain" predicate fires and strips the locants -- but the
         replacements are **two different kinds** (chloro and fluoro), so
-        ``:3007``'s *"in the same way"* is violated and every locant must be cited.
+        's *"in the same way"* is violated and every locant must be cited.
         That is exactly why the Blue Book keeps the locants in
-        ``pentadecafluorooctan-1-one`` (``:29619``) while citing by name.
+        ``pentadecafluorooctan-1-one`` while citing by name.
 
         Measured 2026-07-29: the licence helper is called for both rows and correctly
         returns ``None``. The whole name is asserted (a project rule) because the
@@ -296,7 +296,7 @@ class TestDenyByDefault:
     @pytest.mark.parametrize(
         "smiles,expected,why",
         [
-            # A formal charge on the scope: the helper's own GetFormalCharge guard
+            # A formal charge on the scope: the helper's own GetFormalCharge() guard
             # is load-bearing here (unlike the sibling no-op guards the contributor guide warns
             # about), because _name_saturated_substituted_chain has no charge check.
             ("[NH3+]CCC(F)(F)C(F)(F)c1ccccc1",
@@ -315,7 +315,7 @@ class TestDenyByDefault:
     ):
         """Charge coverage, added after review found it verified-but-untested.
 
-        the contributor guide records that on a sibling predicate **both** ``GetFormalCharge``
+        the contributor guide records that on a sibling predicate **both** ``GetFormalCharge()``
         guards were measured to be **no-ops**, because the molecule arrives
         neutralised. These two rows pin the behaviour that was measured to be correct
         here, so that a future neutralisation change cannot silently make this
@@ -326,8 +326,8 @@ class TestDenyByDefault:
     def test_amide_nh_are_substitutable_so_the_amide_keeps(self, namer):
         """★ The sharpest boundary pair in Phase C: identical fluorination, the ACID
         omits (Task 5b, parent scope) and the AMIDE keeps -- because an acid ``-OH``
-        hydrogen sits on a chalcogen (excluded, ``:3007``) while an amide ``N-H``
-        does not (included; proven independently by ``:2889``
+        hydrogen sits on a chalcogen (excluded) while an amide ``N-H``
+        does not (included; proven independently by
         ``N1,N3-dimethylpropanediamide (PIN)``). Substituent scope should not reach
         it -- asserted anyway."""
         assert _name(namer, "FC(F)(F)C(F)(F)C(=O)N") == \
@@ -335,7 +335,7 @@ class TestDenyByDefault:
 
     @pytest.mark.parametrize("smiles,expected", [
         # Parent-scope L5 -- SHIPPED by Task 5b (2026-07-30), so these two rows now
-        # carry the Blue Book spelling. ``:3017`` prints `heptafluorobutanoic acid
+        # carry the Blue Book spelling. prints `heptafluorobutanoic acid
         # (PIN)` verbatim; the propanoic row is the same licence one carbon shorter.
         # They are kept here as the cross-scope tripwire: the substituent licence must
         # not be what produces them (it is not -- they route through
@@ -352,7 +352,7 @@ class TestDenyByDefault:
         ("Fc1c(F)c(F)c(F)c(F)c1F", "hexafluorobenzene"),
         ("Clc1c(Cl)c(Cl)c(Cl)c(Cl)c1Cl", "hexachlorobenzene"),
         ("Oc1c(O)c(O)c(O)c(O)c1O", "benzenehexol"),
-        # Monosubstituted urea omits the italic-N locant,:2943).
+        # Monosubstituted urea omits the italic-N locant.
         ("CNC(=O)N", "methylurea"),
         ("CNC(=O)CC(=O)NC", "N1,N3-dimethylpropanediamide"),
         # Plain alkyl / branched substituents the licence must never touch.
@@ -366,7 +366,7 @@ class TestDenyByDefault:
 
 
 # --------------------------------------------------------------------------- #
-# 3. The helper in isolation -- the C8 dummy-atom marshalling #
+# 3. The helper in isolation -- the C8 dummy-atom marshalling                  #
 # --------------------------------------------------------------------------- #
 class TestParentHydrideMarshalling:
     @pytest.mark.parametrize("chain_len,k,expected_h", [
@@ -404,7 +404,7 @@ class TestHelperPredicate:
         assert _l5_substituent_prefix(mol, sub, chain, 1, groups) == "pentafluoro"
 
     def test_hexafluoropropan_2_yl_shape_returns_none(self):
-        """★ The ``:46359`` shape at the helper level: internal free valence, and
+        """★ The shape at the helper level: internal free valence, and
         the attachment carbon keeps a hydrogen. TWO independent reasons to deny."""
         mol, sub, attach, _ = _split_ring_and_branch(
             "FC(F)(F)C(C1CCCCC1)C(F)(F)F")
@@ -415,8 +415,8 @@ class TestHelperPredicate:
         assert _l5_substituent_prefix(mol, sub, chain, 2, groups) is None
 
     def test_internal_free_valence_is_denied_even_when_complete(self):
-        """k >= 2 cites the free-valence locant, which is essential;
-        (``:2869``) then requires every locant in that structural unit."""
+        """k >= 2 cites the free-valence locant, which is essential
+        then requires every locant in that structural unit."""
         mol, sub, attach, _ = _split_ring_and_branch(
             "FC(F)(F)C(F)(C(F)(F)F)c1ccccc1")
         cs = [n.GetIdx() for n in mol.GetAtomWithIdx(attach).GetNeighbors()
@@ -452,7 +452,7 @@ class TestHelperPredicate:
         {"chloro": [1, 2], "fluoro": [1, 2, 2]},
     ])
     def test_two_kinds_at_one_position_returns_none(self, groups):
-        """Not 'in the same way' (``:3007``) => ``:3009`` restores every locant."""
+        """Not 'in the same way' => restores every locant."""
         mol, sub, attach, _ = _split_ring_and_branch("FC(F)(F)C(F)(F)C1CCCCC1")
         chain = [attach] + [
             n.GetIdx() for n in mol.GetAtomWithIdx(attach).GetNeighbors()
@@ -492,11 +492,11 @@ class TestHelperPredicate:
 
 class TestForcedLocantScope:
     def test_helper_declines_inside_a_forced_scope(self):
-        """ as an ambient scope. The isotope path names an isotope-STRIPPED
+        """as an ambient scope. The isotope path names an isotope-STRIPPED
         molecule, so a structural ``has_isotope`` test at this depth is blind by
-        construction (measured: ``GetIsotope`` reads 0 for every scope atom even
+        construction (measured: ``GetIsotope()`` reads 0 for every scope atom even
         for a 13C input). This ContextVar is the ONLY live guard, and neither
-         (which ``namer.py`` states verbatim *"ignores isotopes"*) nor the
+        (which ``namer.py`` states verbatim *"ignores isotopes"*) nor the
         gold set can see a failure here -- gold exposure for this class is zero.
         """
         mol, sub, attach, _ = _split_ring_and_branch("FC(F)(F)C(F)(F)C1CCCCC1")
@@ -518,10 +518,10 @@ class TestForcedLocantScope:
         ``rules/isotopes.py`` enters the FORCED scope only once ``_enumerate`` has
         established that the descriptor needs a locant. For
         ``FC(F)(F)[13C](F)(F)C1CCCCC1`` it never does, so at this depth
-        ``locants_are_forced`` is False AND every ``GetIsotope`` reads 0 -- both
+        ``locants_are_forced()`` is False AND every ``GetIsotope()`` reads 0 -- both
         signals negative, while the finished name still carries ``(13C1)``. Keying
         the licence on the forced flag alone emptied that scope of all its locants,
-        which (``:44180``) forbids because the ethyl group's two carbons
+        which forbids because the ethyl group's two carbons
         are inequivalent.
         """
         mol, sub, attach, _ = _split_ring_and_branch("FC(F)(F)C(F)(F)C1CCCCC1")
@@ -550,10 +550,10 @@ class TestIsotopeEndToEnd:
         # cites locants in its unmodified name ('1,2,2,2-tetrafluoroethyl'), so the
         # descriptor cites its locant too: (heading Omission of
         # locants, the Blue Book) "locants are omitted if no locants are
-        # necessary in unmodified names"; (:44208,:44210) "all locants must
-        # be cited"; '1,1,1-trifluoro(2-2H1)ethane (PIN)' (:44155).
-        # Square brackets by (:7478), as '{[(2H1)methoxy(2H2)methyl]
-        # sulfanyl}methaneperoxol (PIN)' (:44188).
+        # necessary in unmodified names"; "all locants must
+        # be cited"; '1,1,1-trifluoro(2-2H1)ethane (PIN)'.
+        # Square brackets by, as '{[(2H1)methoxy(2H2)methyl]
+        # sulfanyl}methaneperoxol (PIN)'.
         ("FC(F)(F)C(F)([2H])C1CCCCC1", "[1,2,2,2-tetrafluoro(1-2H)ethyl]cyclohexane"),
         ("[13CH3]CO", "(2-13C)ethan-1-ol"),
     ])
@@ -562,7 +562,7 @@ class TestIsotopeEndToEnd:
 
 
 # --------------------------------------------------------------------------- #
-# 4. One test per MEASURED-LIVE site, so a refactor that drops one fails #
+# 4. One test per MEASURED-LIVE site, so a refactor that drops one fails       #
 # --------------------------------------------------------------------------- #
 class TestLiveSitesStayWired:
     def test_site_located_acyclic_alkyl_name(self):

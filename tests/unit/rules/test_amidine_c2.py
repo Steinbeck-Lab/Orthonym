@@ -1,7 +1,7 @@
-"""C2 gap-fix tests — amidines (Blue Book, completes task 1.3).
+"""C2 gap-fix tests — amidines (Blue Book completes task 1.3).
 
 Three sub-fixes, each OPSIN-verified:
-  (a) aliphatic-chain amidine — SUPERSEDED by, BB 34338):
+  (a) aliphatic-chain amidine — SUPERSEDED by (the Blue Book):
       a chain-terminal amidine C stays IN the chain and is cited as amino+imino
       ('4-amino-4-iminobutanoic acid'), NOT 'carbamimidoyl' (that prefix is the
       PIN only for RING / off-chain amidine carbons).
@@ -12,9 +12,9 @@ Three sub-fixes, each OPSIN-verified:
       provably safe (guanidine guard must hold, N/N' must be correct).
 
 CRITICAL GUARDS (must stay correct after every step):
-  NC(=N)N -> guanidine (SMARTS must NOT swallow guanidine)
-  N=C(N)C1CCCCC1 -> cyclohexanecarboximidamide (non-aromatic ring path unchanged)
-  CC(=N)N -> ethanimidamide (chain amidine-as-PCG unchanged)
+  NC(=N)N          -> guanidine                    (SMARTS must NOT swallow guanidine)
+  N=C(N)C1CCCCC1   -> cyclohexanecarboximidamide   (non-aromatic ring path unchanged)
+  CC(=N)N          -> ethanimidamide               (chain amidine-as-PCG unchanged)
   N=C(N)c1ccc(C(=O)O)cc1 -> 4-carbamimidoylbenzoic acid (already-working prefix case)
 """
 from orthonym.namer import name_compound
@@ -28,7 +28,7 @@ def _pin(smiles):
 # FIX (a) — aliphatic chain off-by-one (amidine C excluded from chain)
 # ---------------------------------------------------------------------------
 class TestAmidineChainOffByOne:
-    #, BB 34338): the chain-terminal amidine carbon stays IN
+    # (the Blue Book): the chain-terminal amidine carbon stays IN
     # the chain and is expressed as amino (-NH2) + imino (=NH), NOT the
     # 'carbamimidoyl' prefix. The new forms are OPSIN-RT canonical-equal to the
     # same SMILES (was '3-carbamimidoylpropanoic acid' etc. before).

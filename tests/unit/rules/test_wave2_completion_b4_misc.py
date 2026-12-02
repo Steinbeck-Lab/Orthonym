@@ -1,18 +1,18 @@
 """Wave-2 completion batch B4 — investigation-driven fixes across subsystems.
 
 Every expected name OPSIN-RT verified against its evidence SMILES. Rows:
-  * ring_chalcogen_oxide.py (NEW, dispatch 49.5) — / additive
+  * ring_chalcogen_oxide.py (NEW, dispatch 49.5) — /additive
     oxide on the intact ring parent (dibenzothiophene 5-oxide/5,5-dioxide).
   * PREFIX_FORMS sulfinimidamide → 'S-aminosulfinimidoyl'.
-  * NEW peroxy_acid + imidic_acid FG classes /.
-  * benzenesulfinohydrazonohydrazide, benzene + chain wiring).
-  * selenazolo fusion coverage (f)).
-  * 1,6-dihydropyrrolo[2,3-b]pyrrole catalog row, corrected
+  * NEW peroxy_acid + imidic_acid FG classes (/).
+  * benzenesulfinohydrazonohydrazide (benzene + chain wiring).
+  * selenazolo fusion coverage.
+  * 1,6-dihydropyrrolo[2,3-b]pyrrole catalog row (corrected
     PIN — the bare mancude name is a different molecule).
   * fluorene cata-fused skip + 9H indicated-H.
-  * didehydrobenzene, benzyne).
-  * internal-charge zwitterion mask, azido+nitro coexistence).
-  * ring-assembly acid suffix, [1,1'-biphenyl]-4,4'-dicarboxylic).
+  * didehydrobenzene (benzyne).
+  * internal-charge zwitterion mask (azido+nitro coexistence).
+  * ring-assembly acid suffix ([1,1'-biphenyl]-4,4'-dicarboxylic).
 """
 
 import pytest
@@ -25,12 +25,12 @@ from orthonym.namer import name_compound
 class TestRingChalcogenOxide:
     @pytest.mark.parametrize("smiles,expected", [
         # change-asserted-value (lane L7): the heterone on the catalogue parent, as '5H-λ6-thianthrene-5,5-dione
-        # (PIN) thianthrene 5,5-dioxide', the Blue Book); rules/catalogue_heterones.py
+        # (PIN) thianthrene 5,5-dioxide' (the Blue Book); rules/catalogue_heterones.py
         ("O=S1c2ccccc2-c2ccccc21", "5H-5λ4-dibenzo[b,d]thiophen-5-one"),
         ("O=S1(=O)c2ccccc2-c2ccccc21", "5H-5λ6-dibenzo[b,d]thiophene-5,5-dione"),
         # 2026-10-26 (PINB lane), change-asserted-value: were 'thiolane 1-oxide' and 'thiolane 1,1-dioxide'.
         # (the Blue Book): "When a group -SO- or -SO2- is part of a ring system, oxygen
-        # atom(s) are expressed substitutively by the suffix '-one'... This method generates preferred
+        # atom(s) are expressed substitutively by the suffix '-one' ... This method generates preferred
         # IUPAC names rather than those based on functional class nomenclature, in which the class name
         # 'oxide' follows the name of the heterocycle"; the OPSIN read-back is in
         # test_pin_class_t21_lambda_ones.py.
@@ -69,7 +69,7 @@ class TestPrefixAndFrnClasses:
     def test_cyclohexanecarboperoxoic_acid(self):
         # fix a performance pass (wp6-tests), change-asserted-value (was
         # 'cyclohexane-1-carboperoxoic acid'): (the Blue Book) and the
-        # BB's own 'cyclohexanecarboperoxoic acid (PIN)' (:30184); a single suffix on a
+        # BB's own 'cyclohexanecarboperoxoic acid (PIN)'; a single suffix on a
         # ring of identical positions takes no locant. OPSIN 2.9.0 full-InChIKey exact.
         assert (name_compound("OOC(=O)C1CCCCC1")
                 == "cyclohexanecarboperoxoic acid")
@@ -114,7 +114,7 @@ class TestFusedRingRows:
         # S2c-1 (change-asserted-value, was 'thiazolo[5,4-d]thiazole'):
         # 'Heteromonocycles' (the Blue Book), the Hantzsch-Widman name 1,3-thiazole
         # with its locants in square brackets, as the sibling above
-        # ('[1,3]selenazolo[5,4-d][1,3]thiazole (PIN)',:12311). OPSIN 2.9.0 full-InChIKey
+        # ('[1,3]selenazolo[5,4-d][1,3]thiazole (PIN)'). OPSIN 2.9.0 full-InChIKey
         # exact.
         assert name_compound("c1nc2scnc2s1") == "[1,3]thiazolo[5,4-d][1,3]thiazole"
 
@@ -133,7 +133,7 @@ class TestFusedRingRows:
                 == "9-methyl-9H-fluorene")
 
     @pytest.mark.parametrize("smiles,expected", [
-        ("C1CC2CCC1C2", "bicyclo[2.2.1]heptane"),  # R11 (2026-09-25, pre-existing-failures plan, Task 5)::9881, only adamantane/cubane are retained; "bicyclo[2.2.1]heptane (PIN)":2038
+        ("C1CC2CCC1C2", "bicyclo[2.2.1]heptane"),  # R11 (2026-09-25, pre-existing-failures plan, Task 5): only adamantane/cubane are retained; "bicyclo[2.2.1]heptane (PIN)"
         ("C12C3C4C1C5C2C3C45", "cubane"),
         ("C1Cc2cccc3cccc1c23", "1,2-dihydroacenaphthylene"),  # no name 'acenaphthene' in the Blue Book; hydro prefixes
     ])
@@ -186,7 +186,7 @@ class TestRingAssemblyAcidSuffix:
 
     def test_biphenyl_diol_suffix(self):
         # OH is the PCG -> cited as the -diol suffix on the enclosed assembly
-        # parent + /, never as a 'dihydroxy' prefix.
+        # parent (+ /), never as a 'dihydroxy' prefix.
         assert (name_compound("Oc1ccc(-c2ccc(O)cc2)cc1")
                 == "[1,1'-biphenyl]-4,4'-diol")
 

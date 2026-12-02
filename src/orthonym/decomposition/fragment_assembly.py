@@ -51,7 +51,7 @@ from .amide_n_substituents import amide_n_substituent_block
 
 # The top of the hydroxy band. primary_alcohol (== 54) admits
 # methanol/ethanol/2-aminoethanol/phenol; everything senior to hydroxy (ketone,
-# aldehyde, acid,...) has a strictly smaller rank and is gated out (Pitfall 5:
+# aldehyde, acid, ...) has a strictly smaller rank and is gated out (Pitfall 5:
 # this is primary_alcohol, NOT phenol/57 -- 57 would wrongly block ethanol).
 HYDROXY_TOP = SENIORITY_ORDER.index("primary_alcohol")
 
@@ -68,11 +68,11 @@ def _join_components(left: str, right: str) -> str:
     - Left ends with a letter or an enclosing mark and right starts with uppercase
       letter (N-substitution, L/D/R/S stereodescriptors)
 
-     Multiple types of enclosing marks (the Blue Book): "the nesting order is
-    as follows: {[({})]}", so a term that ends in any of ')', ']' and '}' takes the
+    Multiple types of enclosing marks (the Blue Book): "the nesting order is
+    as follows: {[({[( )]})]}", so a term that ends in any of ')', ']' and '}' takes the
     hyphen before a following locant alike.
 
-    This matches the logic in composer.py _join_prefix_to_name.
+    This matches the logic in composer.py _join_prefix_to_name().
 
     Args:
         left: Left name component.
@@ -96,7 +96,7 @@ def _join_components(left: str, right: str) -> str:
 
 
 # ============================================================================
-# Ring parent -> substituent prefix conversion (IUPAC
+# Ring parent -> substituent prefix conversion (IUPAC)
 # ============================================================================
 
 # When a fragment name is used as a substituent prefix (e.g., wrapped in
@@ -140,9 +140,9 @@ _TRIVIAL_ACID_TO_ACYL = {
 # them ('carbamyl', 'sulfamyl', 'butanimidyl'). Blue Book 2013:
 # prefix list, "H2N-CO- carbamoyl (preferred prefix)"
 # (the Blue Book); "H2N-C(=NH)- carbamimidoyl (preferred prefix)"
-# (:17772); "H2N-CO-CO- oxamoyl (preferred prefix)" (:17784);
-# "sulfamoyl (preselected prefix)" (:31330);
-# "butanimidoyl (PIN)" (:40610).
+#; "H2N-CO-CO- oxamoyl (preferred prefix)";
+# "sulfamoyl (preselected prefix)";
+# "butanimidoyl (PIN)".
 # Shared by rules.lipids._acid_to_acyl and rules.radicals._acyl_from_acid_name.
 ACID_ENDINGS_TO_OYL_ACYL = (
     ("carbamic acid", "carbamoyl"),
@@ -219,16 +219,16 @@ _TRIVIAL_ALCOHOL_TO_ALKYL = {
     "phenylmethanol": "benzyl",
     # "Retained prefixes that are preferred prefixes" (the Blue Book): "The
     # retained name 'tert-butyl' has never been recommended for further substitution";
-    # (:24412) "-C(CH3)3 tert-butyl (preferred prefix)"; "Monoesters"
-    # (:31743, example:31751) "tert-butyl octanoate (PIN)". ('2-methylpropan-2-yl (PIN)' at
-    #:40453 names the radical: (1),:40376, "the preferred IUPAC name for a radical may
+    # "-C(CH3)3 tert-butyl (preferred prefix)"; "Monoesters"
+    # (example) "tert-butyl octanoate (PIN)". ('2-methylpropan-2-yl (PIN)' at
+    # names the radical:, "the preferred IUPAC name for a radical may
     # not be the same as the preferred prefix".) The key is the unsubstituted alcohol
-    # 2-methylpropan-2-ol "Retained names",:26848): a substituted one
-    # ('1-chloro-2-methylpropan-2-ol') keeps the systematic '1-chloro-2-methylpropan-2-yl' (:16288).
+    # 2-methylpropan-2-ol ("Retained names"): a substituted one
+    # ('1-chloro-2-methylpropan-2-ol') keeps the systematic '1-chloro-2-methylpropan-2-yl'.
     "2-methylpropan-2-ol": "tert-butyl",
 }
 
-# Alcohol/parent -> alkoxy prefix (retained alkoxy names per IUPAC
+# Alcohol/parent -> alkoxy prefix (retained alkoxy names per IUPAC)
 _RETAINED_ALKOXY = {
     "methanol": "methoxy",
     "ethanol": "ethoxy",
@@ -250,7 +250,7 @@ _TRIVIAL_AMINE_TO_PREFIX = {
     "aniline": "phenyl",
     "cyclohexanamine": "cyclohexyl",
     "cyclohexylamine": "cyclohexyl",
-    #: hydroxylamine (HO-NH2) as an N-substituent on an amide/sulfonamide
+    # hydroxylamine (HO-NH2) as an N-substituent on an amide/sulfonamide
     # contributes the -OH prefix 'hydroxy', NOT 'hydroxyl'. Stripping the retained
     # name to 'hydroxyl' (its systematic-looking '...yl' tail) mis-spells the -OH
     # prefix -- 'hydroxyl' is not a prefix form. Gives N-hydroxymethanesulfonamide.
@@ -366,7 +366,7 @@ def _assemble_by_bond_type(
 
     Routes each fragment pair through the appropriate assembler based on
     the bond type that connected them. This replaces the naive space-join
-    in _try_iterative_mixed_decompose.
+    in _try_iterative_mixed_decompose().
 
     Args:
         named_fragments: List of (frag_dict, name_str) tuples.
@@ -456,7 +456,7 @@ def _assemble_by_bond_type(
     # More than one part. The groups above are keyed on the bond type that was
     # CUT, not on how the parts connect, so nothing here knows how to join them
     # into ONE name. The old code blank-joined them "functional class style";
-    # a functional class name has a fixed grammar, that
+    # a functional class name has a fixed grammar that
     # a list of independently assembled names does not follow. Measured on the
     # GPI mannoside: 4 parts glued into a string OPSIN reads as a different
     # formula (C38H75N2O31PS vs the input's C38H71N2O28PS). Void the assembly;
@@ -465,7 +465,7 @@ def _assemble_by_bond_type(
 
 
 # ============================================================================
-# N-substituent grouping (IUPAC
+# N-substituent grouping (IUPAC)
 # ============================================================================
 
 def _group_n_substituents(name: str) -> str:
@@ -473,7 +473,7 @@ def _group_n_substituents(name: str) -> str:
 
     Detects patterns like "N-acetyl-N-acetyltetrahydropyranamine" and
     collapses them to "N,N-diacetyltetrahydropyranamine" using IUPAC
-     multiplicative prefixes (di/tri for simple substituents,
+    multiplicative prefixes (di/tri for simple substituents,
     bis/tris for complex ones).
 
     This operates WITHIN the decomposition assembly pipeline, not as a
@@ -491,7 +491,7 @@ def _group_n_substituents(name: str) -> str:
         >>> _group_n_substituents("N-acetyl-N-acetylpiperidine")
         'N,N-diacetylpiperidine'
         >>> _group_n_substituents("N-formyl-N-acetyl-N-acetylpiperidine")
-        'N-acetyl-N,N-diformylpiperidine' # sorted alphabetically
+        'N-acetyl-N,N-diformylpiperidine'  # sorted alphabetically
         >>> _group_n_substituents("N-methylacetamide")
         'N-methylacetamide'
     """
@@ -645,12 +645,12 @@ def _group_n_substituents(name: str) -> str:
 # alcohol part as a monovalent GROUP word. The alcohol fragment arrives named as an alcohol,
 # and the string rule ``_alcohol_to_alkyl`` turns '...-ol' into '...yl'. That rule can only
 # be right when the '-ol' IS the one hydroxy group of the fragment. It is not right when
-# * the name has no '-ol' (a ketone, an ester or a lactone ranks above the hydroxy, so
-# the alcohol O is cited as a 'hydroxy' prefix and the name does not say which carbon
-# it sat on: '2-dodecyl-3-hydroxynaphthalene-1,4-dione' + 'acetate'), or
-# * the name has a multiplied '-ol' ('ethane-1,2-diol' -> 'ethane-1,2-diyl', a group
-# with two free valences), or
-# * the fragment has other hydroxy groups, so no name can say which one is the ester's.
+#   * the name has no '-ol' (a ketone, an ester or a lactone ranks above the hydroxy, so
+#     the alcohol O is cited as a 'hydroxy' prefix and the name does not say which carbon
+#     it sat on: '2-dodecyl-3-hydroxynaphthalene-1,4-dione' + 'acetate'), or
+#   * the name has a multiplied '-ol' ('ethane-1,2-diol' -> 'ethane-1,2-diyl', a group
+#     with two free valences), or
+#   * the fragment has other hydroxy groups, so no name can say which one is the ester's.
 # ``_is_monovalent_group_word`` rejects the second case at every caller. The ester
 # producer (``_alcohol_group_candidates``) and the glycoside producer
 # (``_aglycone_polyol_group``) build the group word from the STRUCTURE of the fragment in the
@@ -658,7 +658,7 @@ def _group_n_substituents(name: str) -> str:
 
 #: A multiplied '-ol' suffix: the alcohol fragment's name cites several hydroxy groups
 #: ('-diol', '-triol', '-tetrol'/'-tetraol', '-pentol', '-hexol': the multiplier's final 'a' is
-#: elided before the vowel of 'ol', "Elision of vowels", (c), the Blue Book).
+#: elided before the vowel of 'ol', "Elision of vowels", the Blue Book).
 _POLYOL_NAME_RE = _re.compile(r'(?:di|tri|tetra?|penta?|hexa?|hepta?|octa?|nona?|deca?)ol$')
 
 #: A free-valence multiplier on a group word: '-diyl', '-triyl', '-tetrayl'.
@@ -747,10 +747,10 @@ def _alcohol_sites_joined_to_parent(
     the constitution equals the parent's. Sites that are symmetry-equivalent in the
     fragment are one site; when two sites differ only in their stereo environment (the
     two ends of a hexitol) the stereo-aware condensation picks the one that gives the
-    parent's isomeric SMILES. Returns  when no site, or two different sites, reproduce
+    parent's isomeric SMILES. Returns [] when no site, or two different sites, reproduce
     the parent (the caller then declines).
 
-    With one hydroxy site the answer is that site; with several and no SMILES pair, .
+    With one hydroxy site the answer is that site; with several and no SMILES pair, [].
     Returns ``(sites, joined)``: ``joined`` is the condensed molecule of the chosen site
     (the parent, rebuilt), in which the alcohol keeps its atom indices, built only when
     ``want_joined`` is true and None when it could not be rebuilt.
@@ -807,8 +807,8 @@ def _alcohol_structural_group(
 
     The linking oxygen is located (``_alcohol_sites_joined_to_parent``), removed, and the
     rest of the fragment is named as a substituent group whose free valence sits on the
-    carbon that bore it, through the substituent namer free-valence morphology;
-     lowest locant for the free valence). Every other hydroxy group stays in the
+    carbon that bore it, through the substituent namer (free-valence morphology;
+    lowest locant for the free valence). Every other hydroxy group stays in the
     group as a 'hydroxy' prefix: '4-hydroxyphenyl'.
 
     The group is named in the internal notes of the molecule it belongs to when that can be
@@ -853,7 +853,7 @@ _UNLOCANTED_CIP_RE = _re.compile(r'\((?:[RS])(?:,[RS])*\)')
 def _has_unlocanted_cip_descriptor(word: str) -> bool:
     """True when ``word`` cites an R/S descriptor without its locant ('(S)-6-hydroxy-...-8-yl').
 
-     "Naming of stereoisomers" (the Blue Book, the paragraph after the heading):
+    "Naming of stereoisomers" (the Blue Book, the paragraph after the heading):
     descriptors "are preceded by a numerical or letter locant to describe the position of the
     stereogenic unit when such locants are present". A ring group has such locants. The
     substituent namer drops the locant for the stereocentre of some hydro-fused ring groups, and a
@@ -918,7 +918,7 @@ def _alcohol_group_candidates(
             alcohol_smiles, (fragment_smiles or {}).get("acid"), parent_smiles)
         if structural and structural != word:
             # the string word of a name that does not state the oxygen cannot be the group, so the group built from the
-            # structure is the first candidate: the alcohol may be an alcohol, phenol, heterol or enol)
+            # structure is the first candidate (the alcohol may be an alcohol, phenol, heterol or enol)
             out.insert(0 if not states_the_oxygen else len(out), (structural, True))
     return out
 
@@ -935,7 +935,7 @@ def _assemble_ester(
     Args:
         fragment_names: {"acid": acid_name, "alkyl": alkyl_name}
         style: Naming style.
-        fragment_smiles: Optional {"acid":..., "alkyl":...} SMILES of the two capped
+        fragment_smiles: Optional {"acid": ..., "alkyl": ...} SMILES of the two capped
             fragments. When present, the group word is derived from the alcohol's
             STRUCTURE whenever its name cannot carry it (see
             ``_alcohol_group_candidates``).
@@ -948,10 +948,10 @@ def _assemble_ester(
     Returns:
         Ester name like "ethyl acetate", or None.
 
-     "General methodology", (the Blue Book): "All preferred
+    "General methodology", (the Blue Book): "All preferred
     IUPAC names for esters are named by functional class nomenclature" -- 'ethyl acetate'
-    (:31667), 'trimethylsilyl acetate' (:31657): the first word is the name of the
-    organyl GROUP, never the name of the alcohol. "Definitions" (:31649): the
+    , 'trimethylsilyl acetate': the first word is the name of the
+    organyl GROUP, never the name of the alcohol. "Definitions": the
     alcohol may be an "alcohol, phenol, heterol, or enol", so the group word is a
     substituent name for any of them, ('2-hydroxyethyl', '4-hydroxyphenyl', '...-2-yl').
     """
@@ -961,9 +961,9 @@ def _assemble_ester(
     if not acid_name or not alkyl_name:
         return None
 
-    # seniority /: a mono-ester of a POLY-acid is
+    # (seniority /): a mono-ester of a POLY-acid is
     # a PARTIAL ester — the un-esterified free -COOH is the senior principal group
-    # (carboxylic acid > ester), so the ester functional-class 'alkyl...dicarboxylate'
+    # (carboxylic acid > ester), so the ester functional-class 'alkyl ...dicarboxylate'
     # is NOT the PIN. It also silently drops the 'hydrogen' the free acid needs, and
     # OPSIN then reads the name as an anion (-> RT-MISMATCH: 'ethyl benzene-1,2-
     # dicarboxylate' for ethyl hydrogen phthalate). Decline so the acid-senior path
@@ -1026,10 +1026,10 @@ def _is_poly_acid_name(acid_name: str) -> bool:
 # Blue Book only when the fragment name has no stereodescriptor block at its front and no
 # alphanumerically ordered prefix that sorts before the N-prefix:
 # (the Blue Book) "Stereodescriptors placed at the front of the complete name";
-# (:3448) "Simple prefixes... are arranged alphabetically; multiplicative
-# prefixes, if necessary, are then inserted"; (:3477) "The name of a prefix for
-# a substituent is considered to begin with the first letter of its complete name";
-# (:3440) the order does not include "the detachable saturation prefixes, hydro and
+# "Simple prefixes ... are arranged alphabetically; multiplicative
+# prefixes, if necessary, are then inserted"; "The name of a prefix for
+# a substituent is considered to begin with the first letter of its complete name"
+# the order does not include "the detachable saturation prefixes, hydro and
 # dehydro", which follow the alphanumerically ordered prefixes. The ordinary
 # substitutive path orders every prefix ('(1S,2S,5R)-5-hydroxy-2-phenyl-N-(prop-2-en-1-
 # yl)cyclohexane-1-carboxamide'); the concatenation gives 'N-(prop-2-en-1-yl)(4R,...)-9-
@@ -1038,7 +1038,7 @@ def _is_poly_acid_name(acid_name: str) -> bool:
 # name is recorded as not the PIN (``record_non_pin_label``, label only: the name still
 # ships at the wider tiers); it is never rewritten.
 
-#:: a stereodescriptor block at the front of a name ('(4R,4aS,12bS)-',
+#: a stereodescriptor block at the front of a name ('(4R,4aS,12bS)-',
 #: '(2E)-', '(R)-', "(N'E)-", 'rel-(1R,2S)-')
 _FRONT_STEREO_RE = _re.compile(
     r"^(?:rel-|rac-)?\((?:(?:[0-9]+[a-z]*'*|N'*)?(?:[RSEZrsMP]\*?|RS|SR))"
@@ -1048,7 +1048,7 @@ _FRONT_STEREO_RE = _re.compile(
 def split_front_stereo(name: str) -> Tuple[str, str]:
     """('(2S)-', '2-...') for a name that opens with a stereodescriptor block, else ('', name).
 
-     "NAMING OF STEREOISOMERS" (the Blue Book): the descriptors of the parent "are placed
+    "NAMING OF STEREOISOMERS" (the Blue Book): the descriptors of the parent "are placed
     at the front of the complete name when related to the parent structure" -- so an N-block that
     is put in front of the name of its parent follows the block, never stands between the block
     and the parent: '(2S)-N-methyl-2-...butanamide', not 'N-methyl(2S)-2-...butanamide'."""
@@ -1058,7 +1058,7 @@ def split_front_stereo(name: str) -> Tuple[str, str]:
 
 def n_prefixed(prefix: str, name: str) -> str:
     """'N-' + ``prefix`` joined to ``name``, after the stereodescriptor block that opens ``name``
-    , see:func:`split_front_stereo`): '(2S)-N-(methoxyacetyl)-2-...', not 'N-(methoxyacetyl)(2S)-2-...'."""
+    (see :func:`split_front_stereo`): '(2S)-N-(methoxyacetyl)-2-...', not 'N-(methoxyacetyl)(2S)-2-...'."""
     front, rest = split_front_stereo(name)
     return f"{front}N-{_join_components(prefix, rest)}"
 
@@ -1066,8 +1066,8 @@ def n_prefixed(prefix: str, name: str) -> str:
 #: one locant set at the front of a name: '3', '4a,7', "2'", 'N', "N,N'"
 _LOCANT_SET_RE = _re.compile(r"^(?:[0-9]+[a-z]?'*|N'*)(?:,(?:[0-9]+[a-z]?'*|N'*))*$")
 #: a first token that is not an alphanumerically ordered prefix, so none precedes it:
-#: hydro prefixes,:3440), bridge prefixes, nondetachable), skeletal
-#: replacement 'a' prefixes, nondetachable), and parent names that begin with heteroatom
+#: hydro prefixes, bridge prefixes (nondetachable), skeletal
+#: replacement 'a' prefixes (nondetachable), and parent names that begin with heteroatom
 #: locants (Hantzsch-Widman names, benzo names, ring assemblies: '1,3-thiazole',
 #: '1,3-dioxolane', '1-benzofuran', "2,2'-bipyridine")
 _NOT_ORDERED_FIRST_RE = _re.compile(
@@ -1091,11 +1091,11 @@ _ENCLOSED_FIRST_RE = _re.compile(
     r"^(?:di|tri|tetra|penta|hexa|hepta|octa|nona|deca"
     r"|bis|tris|tetrakis|pentakis|hexakis|heptakis|octakis|nonakis|decakis)?(?=[(\[{])")
 #: the italic structural prefixes an unenclosed simple prefix carries with a hyphen
-#: ('4-tert-butyl'); (:3495) considers italic letters only "When... Roman letters
+#: ('4-tert-butyl'); considers italic letters only "When ... Roman letters
 #: do not permit a decision", so 'tert-butyl' is ordered as 'butyl' ('1-(butan-2-yl)-3-
-#: tert-butylbenzene (PIN)',:3507)
+#: tert-butylbenzene (PIN)')
 _ITALIC_FIRST = frozenset({"tert", "sec"})
-#: (:15935): the substituent suffixes 'yl', 'ylidene', 'ylidyne'; a simple
+#:: the substituent suffixes 'yl', 'ylidene', 'ylidyne'; a simple
 #: prefix of the vocabulary that ends in 'yl' can go on as '-ylidene' or '-ylidyne'
 #: ('propylidene')
 _YL_EXTENSIONS = ("idene", "idyne")
@@ -1117,13 +1117,13 @@ def _first_ordered_prefix(first: str) -> Optional[str]:
     top-level token ``first``, or None when the token does not show where it ends.
 
     An enclosed prefix is the text inside its marks, a multiplying prefix in front left out
-    ,:3448: multiplicative prefixes "do not alter the alphabetical order already
+    (: multiplicative prefixes "do not alter the alphabetical order already
     established"). An unenclosed token is a simple prefix, joined to the parent name or not
     ('methylpentanamide', 'methylidenebutanamide'): the longest word of the simple-prefix
     vocabulary its letters begin with, extended by '-idene' or '-idyne' after 'yl'. Where
     the prefix ends decides the order of two prefixes one of which begins with the other:
-    the shorter sorts first,:3477, the first letter of the complete name; ex.
-    :21663 '4-methyl-3-methylidenehexanoic acid (PIN)')."""
+    the shorter sorts first (the first letter of the complete name; ex.
+    '4-methyl-3-methylidenehexanoic acid (PIN)')."""
     from ..assembly.naming_utils import prefix_citation_sort_key
     m = _ENCLOSED_FIRST_RE.match(first)
     if m:
@@ -1150,10 +1150,10 @@ def n_prefix_breaks_citation_order(n_prefixes: List[str], name: str) -> bool:
     (see the comment above): ``name`` begins with a stereodescriptor block, or its first
     alphanumerically ordered prefix (``_first_ordered_prefix`` of the token after its first
     locant set) sorts before an N-prefix or equals it. Equal means the same Roman letters,
-    the same own locants,:3517, decides identical letters by "the lowest
+    the same own locants (decides identical letters by "the lowest
     locant(s) at the first point of difference": '4-(2-methylbutyl)-N-(3-methylbutyl)-
-    aniline (PIN)',:3523) and the same configuration symbols: identical prefixes are
-    cited once with a multiplicative prefix: 'N,2-dimethyl...'), and a tie the
+    aniline (PIN)') and the same configuration symbols: identical prefixes are
+    cited once with a multiplicative prefix ('N,2-dimethyl...'), and a tie the
     book does not break cannot be ordered by the concatenation either way. Where the token
     does not show where its prefix ends (no vocabulary word begins it), the whole token is
     compared, and a token that begins with the N-prefix's letters counts as the same prefix.
@@ -1200,11 +1200,11 @@ def _expand_n_locant_for_multiplier(prefix: str) -> str:
 
     When an amine fragment is named with a multiplier (e.g., "dimethyl" from
     "dimethylamine"), the N-locant must repeat for each substituent on nitrogen:
-      "dimethyl" -> "N,N-" (two methyls on N)
+      "dimethyl" -> "N,N-"  (two methyls on N)
       "triethyl" -> "N,N,N-" (three ethyls on N)
-      "methyl" -> "N-" (one methyl on N)
+      "methyl"   -> "N-"    (one methyl on N)
 
-    IUPAC: When identical substituents on nitrogen, use N,N- prefix
+    IUPAC When identical substituents on nitrogen, use N,N- prefix
     with multiplying prefix.
 
     Args:
@@ -1241,7 +1241,7 @@ def _assemble_amide(fragment_names: Dict[str, str], style: str,
     For simple amines, uses amide suffix: "N-methylacetamide".
     For complex amines, uses acyl prefix: "N-acetylcyclohexanamine".
 
-    After assembly, passes the result through _group_n_substituents to
+    After assembly, passes the result through _group_n_substituents() to
     collapse any repeated N-prefix patterns (e.g., "N-acetyl-N-acetyl..."
     becomes "N,N-diacetyl...") per IUPAC.
 
@@ -1260,12 +1260,12 @@ def _assemble_amide(fragment_names: Dict[str, str], style: str,
 
     # 2026-09-25 (pre-existing-failures plan, Task 4): both forms below convert
     # EVERY acid group of the acid fragment, but the decomposition cut ONE amide
-    # bond. 'butanedioyl' is the DIVALENT group -CO-CH2-CH2-CO-,
+    # bond. 'butanedioyl' is the DIVALENT group -CO-CH2-CH2-CO- (
     # the Blue Book), so the free CH2-COOH vanished:
     # 'N-({(2S)-2-[...]butanedioyl})(2S)-2-aminopropanoic acid' (TRIAGE row 17,
     # CHEBI:139249); 'butanediamide' makes the free acid an amide. The same guard
-    # as the ester assembler's: the free acid is the senior class,
-    #:18158, class 7 acids above amides), so neither amide form is the name.
+    # as the ester assembler's: the free acid is the senior class (
+    #, class 7 acids above amides), so neither amide form is the name.
     if _is_poly_acid_name(acid_name) or second_amide_on_acid_ring((fragment_smiles or {}).get("acid")):
         return None
 
@@ -1291,7 +1291,7 @@ def _assemble_amide(fragment_names: Dict[str, str], style: str,
             front, amide_name = split_front_stereo(amide_name)
             if amine_prefix.startswith("N-") or amine_prefix.startswith("N,"):
                 # The amine is a secondary amine ('N-methylcyclohexanamine'): both groups
-                # stay on the amide N and each is cited with the locant N,
+                # stay on the amide N and each is cited with the locant N (
                 # the Blue Book). A prefix that merges them ('N-methylcyclohexyl')
                 # names one group, so no amide is built from it; the acyl-prefix branch
                 # below takes the amine instead.
@@ -1300,7 +1300,7 @@ def _assemble_amide(fragment_names: Dict[str, str], style: str,
                 if n_cited and n_prefix_breaks_citation_order(n_cited[1], amide_name):
                     # NAMING OF STEREOISOMERS (the Blue Book): stereodescriptors
                     # "are placed at the front of the complete name when related to the parent
-                    # structure"; ALPHANUMERICAL ORDER (:3440): "Alphanumerical order is
+                    # structure"; ALPHANUMERICAL ORDER: "Alphanumerical order is
                     # used to establish the order of citation of detachable substituent
                     # prefixes". The N block cannot stand in front of such an amide name and
                     # the concatenation does not sort it among the prefixes, so this split
@@ -1327,7 +1327,7 @@ def _assemble_amide(fragment_names: Dict[str, str], style: str,
                     wrapped_prefix = _wrap_n_substituent(enclose_if_compound(amine_prefix))
                 # (the Blue Book): a substituent the amide name already cites is
                 # one multiplied prefix with the N ('N,3,3-trimethyl...'), the prefixes in the
-                # order of; any other block stays in front as written.
+                # order of any other block stays in front as written.
                 from ..assembly.identical_prefixes import merge_n_block_into_name
                 merged = merge_n_block_into_name(f"{n_locant}{wrapped_prefix}", amide_name)
                 result = merged or f"{n_locant}{_join_components(wrapped_prefix, amide_name)}"
@@ -1356,15 +1356,15 @@ def _assemble_amide(fragment_names: Dict[str, str], style: str,
             if amine_rest.startswith("N-") or amine_rest.startswith("N,"):
                 # Amine already has N-prefix(es) from recursive naming.
                 # Insert the acyl as an additional N-substituent:
-                # amine = "N-methylcyclohexanamine"
-                # acyl = "acetyl"
-                # -> "N-acetyl-N-methylcyclohexanamine"
+                #   amine = "N-methylcyclohexanamine"
+                #   acyl  = "acetyl"
+                #   -> "N-acetyl-N-methylcyclohexanamine"
                 # This keeps each N-substituent as a separate "N-X" segment
                 # so _group_n_substituents can properly merge identical ones.
                 result = f"N-{_wrap_n_substituent(enclose_if_compound(acyl_prefix))}-{amine_rest}"
                 order_parts = (acyl_prefix, amine_rest)
             else:
-                #: a parent-hydride-derived acyl prefix (furan-2-carbonyl,
+                # a parent-hydride-derived acyl prefix (furan-2-carbonyl,
                 # cyclohexanecarbonyl) must be parenthesised so two parent hydrides
                 # are not read as one -- 'N-(furan-2-carbonyl)furan-2-carboxamide',
                 # not 'N-furan-2-carbonylfuran-2-carboxamide'. _wrap_n_substituent
@@ -1384,7 +1384,7 @@ def _assemble_amide(fragment_names: Dict[str, str], style: str,
     while result.startswith("N-N-"):
         result = result[2:]  # strip one "N-"
 
-    # Group repeated N-prefix patterns (IUPAC
+    # Group repeated N-prefix patterns (IUPAC)
     # This handles cases where recursive fragment naming already produced
     # an "N-acetyl..." prefix, and our assembly adds another "N-acetyl",
     # resulting in "N-acetyl-N-acetyl..." which should be "N,N-diacetyl...".
@@ -1435,8 +1435,8 @@ def _aglycone_to_substituent(
     glycoside form it must be cited as a preceding monovalent substituent word
     (``methyl``, ``ethyl``, ``2-aminoethyl``, ``phenyl``).
 
-    Structural seniority guard (,: if the aglycone bears a
-    characteristic group *senior to hydroxy* (ketone, aldehyde, acid,...), the
+    Structural seniority guard (): if the aglycone bears a
+    characteristic group *senior to hydroxy* (ketone, aldehyde, acid, ...), the
     functional-class glycoside form is NOT used -- the ``-ose`` ending is
     retained and the aglycone is cited as an O-substituent instead. We detect
     that structurally via ``get_principal_group`` (NOT by string-matching the
@@ -1457,7 +1457,7 @@ def _aglycone_to_substituent(
     if not aglycone_name:
         return None
 
-    # Structural seniority guard . Without the SMILES we cannot make the
+    # Structural seniority guard. Without the SMILES we cannot make the
     # structural decision, so fail closed to the legacy form.
     if not aglycone_smiles:
         return None
@@ -1518,14 +1518,14 @@ def _aglycone_polyol_group(
     '-diyl'). The glycosylated oxygen is found by condensing each hydroxy group of the
     aglycone with the sugar back to the parent (``_alcohol_structural_group``) and the other
     hydroxy groups stay in the group as 'hydroxy' prefixes. "Names"
-    (the Blue Book): "Glycosides are named by using functional class nomenclature....
+    (the Blue Book): "Glycosides are named by using functional class nomenclature. ...
     The class name is preceded, as a separate word, by the name of the substituent group
     that is part of the acetal or ketal function."
 
-    Same seniority guard as ``_aglycone_to_substituent`` : a group senior to hydroxy
-    keeps the substitutive form,:53915). An aglycone that is itself a
+    Same seniority guard as ``_aglycone_to_substituent``: a group senior to hydroxy
+    keeps the substitutive form. An aglycone that is itself a
     carbohydrate ring (a pyranose or furanose with its hydroxy groups) makes the molecule an
-    oligosaccharide, named by "Disaccharides and oligosaccharides" (:54101, "Names of
+    oligosaccharide, named by "Disaccharides and oligosaccharides" ("Names of
     disaccharides and oligosaccharides are formed by the principles, rules, and conventions
     described above for monosaccharides") and not by a functional-class group word built here;
     it keeps the name of the general pipeline. The caller round-trips the result.
@@ -1564,7 +1564,7 @@ def _aglycone_structural_substituent(aglycone_smiles: Optional[str]) -> Optional
     first, so the von-Baeyer / ring numbering the chokepoint assigns is independent of
     the incoming atom order (that numbering is otherwise order-dependent).
 
-    Structural seniority guard (,: a group senior to hydroxy keeps
+    Structural seniority guard (): a group senior to hydroxy keeps
     the substitutive form -> return None. Fail closed (None) on a multi-hydroxy,
     purely acyclic, or unnameable aglycone -- the caller then keeps its legacy path.
     """
@@ -1577,7 +1577,7 @@ def _aglycone_structural_substituent(aglycone_smiles: Optional[str]) -> Optional
     mol = _Chem.MolFromSmiles(_Chem.MolToSmiles(mol))
     if mol is None:
         return None
-    # Seniority guard (structural,) -- mirrors _aglycone_to_substituent so a
+    # Seniority guard (structural) -- mirrors _aglycone_to_substituent so a
     # ketone/acid/aldehyde aglycone is never flipped to the functional-class form.
     try:
         pg, _atoms = get_principal_group(mol, detect_functional_groups(mol))
@@ -1620,7 +1620,7 @@ def _assemble_glycoside(
 
     Emits the Blue-Book functional-class two-word form
     ``<aglycone-substituent> <sugar>oside``, e.g.
-    ``methyl beta-D-glucopyranoside``, when the self-gating triad  holds:
+    ``methyl beta-D-glucopyranoside``, when the self-gating triad holds:
 
       1. the sugar skeleton is recognized (lookup_sugar catalog fast-path FIRST
          per, then the structure-derived recognize_sugar_skeleton); AND
@@ -1631,7 +1631,7 @@ def _assemble_glycoside(
 
     If ANY gate fails -- including the back-compat case where no fragment_smiles
     was threaded -- it falls through to the EXISTING legacy substitutive form
-    ``(glycosyloxy)aglycone``. Zero regression is the default failure mode (,
+    ``(glycosyloxy)aglycone``. Zero regression is the default failure mode (
     the project guarded-primitive standard).
 
     Accepts both key conventions from the decomposition engine:
@@ -1658,7 +1658,7 @@ def _assemble_glycoside(
         return None
 
     # --- Functional-class flip attempt (//) -------------------
-    # Only attempted when the fragment SMILES were threaded . Every gate
+    # Only attempted when the fragment SMILES were threaded. Every gate
     # failure falls through to the legacy logic below (zero regression).
     if fragment_smiles:
         sugar_smiles = fragment_smiles.get("sugar") or fragment_smiles.get("acid")
@@ -1666,7 +1666,7 @@ def _assemble_glycoside(
             fragment_smiles.get("aglycone") or fragment_smiles.get("alkyl")
         )
 
-        # SUGAR gate : catalog fast-path FIRST, then the deriver on miss.
+        # SUGAR gate: catalog fast-path FIRST, then the deriver on miss.
         sugar_tuple = None
         if sugar_smiles:
             sugar_mol = _Chem.MolFromSmiles(sugar_smiles)
@@ -1683,7 +1683,7 @@ def _assemble_glycoside(
         # AGLYCONE gate (/): substituent prefix + structural seniority.
         aglycone_prefix = _aglycone_to_substituent(aglycone_name, aglycone_smiles)
 
-        # SINGLE-SUGAR gate : this assembler is only reached for the
+        # SINGLE-SUGAR gate: this assembler is only reached for the
         # single-glycosidic-bond path (>=2 -> _assemble_multi_glycoside, which
         # is untouched). Defensive guard: a multi-sugar prefix would carry the
         # glycosyloxy stem more than once.
@@ -1708,12 +1708,12 @@ def _assemble_glycoside(
             if head:
                 # Functional-class form "<substituent> <sugar>oside";
                 # the alpha/beta + D/L descriptors come from the sugar tuple and are
-                # never dropped . Two aglycone-substituent sources:
-                # - the string rule (`aglycone_prefix`), byte-identical for every
-                # already-working glycoside (menthyl/cyclohexyl/phenyl/...);
+                # never dropped. Two aglycone-substituent sources:
+                #   - the string rule (`aglycone_prefix`), byte-identical for every
+                #     already-working glycoside (menthyl/cyclohexyl/phenyl/...);
                 # - Incr-1a: the aglycone '-yl' derived from STRUCTURE, which
-                # rescues a retained-named aglycone whose string token is
-                # fabricated and OPSIN-unparseable (borneol -> 'borneyl').
+                #     rescues a retained-named aglycone whose string token is
+                #     fabricated and OPSIN-unparseable (borneol -> 'borneyl').
                 string_form = f"{aglycone_prefix} {head}" if aglycone_prefix else None
                 # Incr-1a: the aglycone '-yl' derived from STRUCTURE
                 # (canonicalised -> deterministic), used to (a) recognise when the
@@ -1742,7 +1742,7 @@ def _assemble_glycoside(
                         structural_form = f"{polyol_prefix} {head}"
                 elif structural_prefix:
                     # Enclose a complex substituent (locants/brackets) per
-                    #; a bare 'cyclohexyl'/'phenyl' stays unenclosed.
+                    # a bare 'cyclohexyl'/'phenyl' stays unenclosed.
                     wrapped = (
                         structural_prefix
                         if _re.fullmatch(r"[a-z]+yl", structural_prefix)
@@ -1754,7 +1754,7 @@ def _assemble_glycoside(
                 # derivation AGREES with it, or when there is no structural
                 # alternative. This covers every already-working glycoside whose
                 # token is a genuine substituent (cyclohexyl/phenyl/methyl/ethyl/
-                #...): their OPSIN behaviour is UNCHANGED, so nothing perturbs the
+                # ...): their OPSIN behaviour is UNCHANGED, so nothing perturbs the
                 # rest of the naming run. (Back-compat: with no parent_smiles the
                 # structural branch is off, so this is the sole path, as before.)
                 #
@@ -1888,7 +1888,7 @@ _POSITION_INVARIANT_PARENTS = frozenset({
 
 def _parent_is_position_invariant(parent_name: str) -> bool:
     """True when *parent_name* is a bare parent whose substitutable positions
-    are all equivalent: no locant needed). Unsubstituted
+    are all equivalent (no locant needed). Unsubstituted
     monocycloalkanes qualify; anything carrying locants, substituents or a
     positional suffix (benzonitrile, phenol, naphthalene) does not."""
     import re as _re
@@ -1898,7 +1898,7 @@ def _parent_is_position_invariant(parent_name: str) -> bool:
 
 
 def _assemble_ether(fragment_names: Dict[str, str], style: str) -> Optional[str]:
-    """Assemble ether name as 'alkoxy + parent' (IUPAC.
+    """Assemble ether name as 'alkoxy + parent' (IUPAC).
 
     The smaller fragment (alkyl side, which retains the ether oxygen as an
     alcohol) is converted to an alkoxy prefix. The larger fragment (acid side)
@@ -1935,7 +1935,7 @@ def _assemble_ether(fragment_names: Dict[str, str], style: str) -> Optional[str]
 
 
 def _assemble_thioether(fragment_names: Dict[str, str], style: str) -> Optional[str]:
-    """Assemble thioether name as 'alkylthio + parent' (IUPAC.
+    """Assemble thioether name as 'alkylthio + parent' (IUPAC).
 
     The smaller fragment (alkyl side, retaining the sulfur as a thiol)
     is converted to an alkylthio prefix. The larger fragment (acid side)
@@ -2021,8 +2021,8 @@ def _assemble_thioester(fragment_names: Dict[str, str], style: str) -> Optional[
     return f"{s_prefix} {thioate}"
 
 
-#: the acid-fragment name of a polyphosphoric acid (preselected
-# names, the Blue Book:36901) -> the '<hydrogen> <anion>' words of its
+# the acid-fragment name of a polyphosphoric acid (preselected
+# names, the Blue Book) -> the '<hydrogen> <anion>' words of its
 # monoester (one ester group; the rest of the acid hydrogens stay).
 _POLYPHOSPHORIC_MONOESTER_WORDS = {
     "diphosphoric acid": "trihydrogen diphosphate",
@@ -2044,13 +2044,13 @@ def _assemble_phosphodiester(fragment_names: Dict[str, str], style: str) -> Opti
     Returns:
         Phosphodiester name, or None.
 
-     "Esters of mononuclear noncarbon oxoacids" (BB:35918): "Partial
+    "Esters of mononuclear noncarbon oxoacids" (the Blue Book): "Partial
     acid esters of polybasic acids are named by citing alkyl groups, aryl
     groups, etc. as separate words, in alphanumeric order if more than one,
     followed by the word 'hydrogen' (with the appropriate multiplying prefix, as
     necessary) also cited as a separate word, and the name of the appropriate
-    anion." BB:35940 'methyl dihydrogen phosphate (PIN)' (one ester group) and
-    :35944 'sodium methyl hydrogen phosphate (PIN)' (two groups, one H).
+    anion." the Blue Book 'methyl dihydrogen phosphate (PIN)' (one ester group) and
+    'sodium methyl hydrogen phosphate (PIN)' (two groups, one H).
 
     So the acid fragment must itself be the monoester '<R> dihydrogen
     phosphate', and the diester is '<A> <B> hydrogen phosphate'. Anything else
@@ -2061,10 +2061,10 @@ def _assemble_phosphodiester(fragment_names: Dict[str, str], style: str) -> Opti
     'ethyl 2-(phosphonooxy)ethan-1-amine', which OPSIN parses to a DIFFERENT
     molecule (C(C)C(COP(=O)(O)O)N; the GPI mannoside's single-bond
     decomposition, TRIAGE T3). Two identical groups take the multiplying
-    prefix: (BB:4857) "Identical simple substituent groups are
-    indicated by multiplicative prefixes, such as 'di', 'tri', etc.... For
-    compound or complex substituent groups... the multiplicative prefixes
-    'bis', 'tris', 'tetrakis-', etc.... are used"; BB:35946 'dimethyl
+    prefix: (the Blue Book) "Identical simple substituent groups are
+    indicated by multiplicative prefixes, such as 'di', 'tri', etc. ... For
+    compound or complex substituent groups ... the multiplicative prefixes
+    'bis', 'tris', 'tetrakis-', etc. ... are used"; the Blue Book 'dimethyl
     phosphonate (PIN)'.
 
     Examples:
@@ -2083,15 +2083,15 @@ def _assemble_phosphodiester(fragment_names: Dict[str, str], style: str) -> Opti
         return None
 
     # "Esters of polynuclear noncarbon oxoacids" (the Blue Book
-    #:36917): "Partial (acid) esters... are named by the procedures for
+    #): "Partial (acid) esters ... are named by the procedures for
     # neutral esters and acid salts, except that the name 'hydrogen' denoting
     # acid hydrogen atoms is indicated by the separate word 'hydrogen' (with
     # the appropriate multiplying prefix denoting multiplicity) inserted
-    # between the name of... the organic group and the name of the anion"
-    # ('methyl hydrogen dithiohypodiphosphonite (PIN)',:36921). A monoester of
-    # diphosphoric acid (preselected name,:36901) keeps three acid hydrogens:
+    # between the name of ... the organic group and the name of the anion"
+    # ('methyl hydrogen dithiohypodiphosphonite (PIN)'). A monoester of
+    # diphosphoric acid (preselected name) keeps three acid hydrogens:
     # '<R> trihydrogen diphosphate' (cf. 'xanthosine 3'-(trihydrogen
-    # diphosphate)',:55031). The old body glued '<R> diphosphoric acid' (two
+    # diphosphate)'). The old body glued '<R> diphosphoric acid' (two
     # standalone names; Task 3 of 16f45443a declined it), which left the
     # polyprenyl diphosphates past the general engine's reach unnamed.
     polyphosphate = _POLYPHOSPHORIC_MONOESTER_WORDS.get(acid_name)
@@ -2163,7 +2163,7 @@ def _assemble_sulfonamide(fragment_names: Dict[str, str], style: str) -> Optiona
 
     amine_prefix = _amine_to_prefix(amine_name)
     if amine_prefix:
-        # a compound N-substituent is enclosed, the Blue Book), as the amide
+        # a compound N-substituent is enclosed (the Blue Book), as the amide
         # assembler does: 'N-(benzyloxy)methanesulfonamide', not 'N-benzyloxy...'
         wrapped = _wrap_n_substituent(enclose_if_compound(amine_prefix))
         front, sulfonamide_rest = split_front_stereo(sulfonamide_parent)
@@ -2186,7 +2186,7 @@ def _assemble_multi_ester(
 
     The core fragment is identified by role label preference:
     1. Fragments with side="middle" (backbone between cleavage points)
-    2. Fall back to score_fragment_seniority (existing behavior)
+    2. Fall back to score_fragment_seniority() (existing behavior)
 
     Args:
         named_fragments: List of (fragment_dict, name_str) tuples. Each
@@ -2518,8 +2518,8 @@ def _assemble_multi_amide(
 def _alcohol_to_alkoxy(name: str) -> Optional[str]:
     """Convert an alcohol or fragment name to its alkoxy form.
 
-    Uses retained alkoxy names first (IUPAC, then falls back
-    to converting via _alcohol_to_alkyl + replacing -yl with -oxy.
+    Uses retained alkoxy names first (IUPAC), then falls back
+    to converting via _alcohol_to_alkyl() + replacing -yl with -oxy.
 
     Args:
         name: Alcohol or fragment name (e.g., "methanol", "ethanol",
@@ -2700,7 +2700,7 @@ def _acid_to_ate(acid_name: str) -> Optional[str]:
         'benzoate'
         >>> _acid_to_ate("cyclohexanecarboxylic acid")
         'cyclohexanecarboxylate'
-        >>> _acid_to_ate("ethanol") # non-acid -> None
+        >>> _acid_to_ate("ethanol")  # non-acid -> None
     """
     name = acid_name.strip()
 
@@ -2764,7 +2764,7 @@ def _acid_to_amide(acid_name: str) -> Optional[str]:
         'benzamide'
         >>> _acid_to_amide("cyclohexanecarboxylic acid")
         'cyclohexanecarboxamide'
-        >>> _acid_to_amide("ethanol") # non-acid -> None
+        >>> _acid_to_amide("ethanol")  # non-acid -> None
     """
     name = acid_name.strip()
 
@@ -2850,7 +2850,7 @@ def _acid_to_acyl_impl(acid_name: str) -> Optional[str]:
         'N-methylbenzoyl'
         >>> _acid_to_acyl("propanedioate")
         'propanedioyl'
-        >>> _acid_to_acyl("cyclohexane") # non-convertible -> None
+        >>> _acid_to_acyl("cyclohexane")  # non-convertible -> None
     """
     name = acid_name.strip()
 
@@ -3015,7 +3015,7 @@ def _acid_to_thioate(acid_name: str) -> Optional[str]:
 def _thiol_to_s_prefix(thiol_name: str) -> Optional[str]:
     """Convert thiol name to S-alkyl prefix for thioester naming.
 
-    Per IUPAC, the sulfur-bearing fragment is designated
+    Per IUPAC the sulfur-bearing fragment is designated
     with an "S-" locant prefix followed by the alkyl name.
 
     Args:
@@ -3052,7 +3052,7 @@ def _thiol_to_s_prefix(thiol_name: str) -> Optional[str]:
             if base.endswith("yl"):
                 return f"S-{base}"
             # Try converting what's left to alkyl
-            # "propane" -> "propyl" (if base is "propane")
+            # "propane" -> "propyl"  (if base is "propane")
             if base.endswith("ane"):
                 return f"S-{base[:-3]}yl"
             if base.endswith("an"):
@@ -3063,7 +3063,7 @@ def _thiol_to_s_prefix(thiol_name: str) -> Optional[str]:
     # This handles cases where the fragment is named as an alcohol instead
     alkyl = _alcohol_to_alkyl(name)
     if alkyl and alkyl != name:
-        # (the Blue Book), '*S*-(2-cyanoethyl)... (PIN)' (:31765):
+        # (the Blue Book), '*S*-(2-cyanoethyl) ... (PIN)':
         # a compound or locant-bearing alkyl is enclosed after the element locant.
         from ..assembly.naming_utils import enclose_if_compound
         return f"S-{enclose_if_compound(alkyl)}"
@@ -3148,12 +3148,12 @@ def _alcohol_to_alkyl(alcohol_name: str) -> str:
     return _alcohol_to_alkyl_by_rule(alcohol_name)[0]
 
 
-#: The rule of:func:`_alcohol_to_alkyl_by_rule` that reads no '-ol' from the name: it cuts the 'ane' of a hydrocarbon name.
+#: The rule of :func:`_alcohol_to_alkyl_by_rule` that reads no '-ol' from the name: it cuts the 'ane' of a hydrocarbon name.
 ALKANE_FORM_RULE = "alkane"
 
 
 def _alcohol_to_alkyl_by_rule(alcohol_name: str) -> Tuple[str, str]:
-    """``(word, rule)`` of:func:`_alcohol_to_alkyl`: ``rule`` names the branch that built the word ('trivial', 'alkyl',
+    """``(word, rule)`` of :func:`_alcohol_to_alkyl`: ``rule`` names the branch that built the word ('trivial', 'alkyl',
     'polyol', 'ol', 'alkane', 'as-is'). Only the first four read the linking oxygen from the name: a name of an alcohol
     states it as '-ol' (or is a group word already), and the 'alkane' rule cuts the 'ane' of a name that does not, so
     that a hydroxy group cited as a prefix stays in the word ('9-hydroxy-...nonyl') and the free valence has no
@@ -3175,9 +3175,9 @@ def _alcohol_to_alkyl_by_rule(alcohol_name: str) -> Tuple[str, str]:
     # ``_is_monovalent_group_word``.
     if _POLYOL_NAME_RE.search(name):
         return name, "polyol"
-    # A retained inositol name ('myo-inositol', names a cyclohexanehexol: no hydroxy group of it is the
+    # A retained inositol name ('myo-inositol') names a cyclohexanehexol: no hydroxy group of it is the
     # linking one, and the recommendations give it no group form ('myo-inosityl' is read by no parser). Its
-    # substituent is the systematic '2,3,4,5,6-pentahydroxycyclohexyl', the Blue Book).
+    # substituent is the systematic '2,3,4,5,6-pentahydroxycyclohexyl' (the Blue Book).
     if name.endswith("inositol"):
         return name, "polyol"
 
@@ -3189,7 +3189,7 @@ def _alcohol_to_alkyl_by_rule(alcohol_name: str) -> Tuple[str, str]:
         import re
         # Match pattern: base-N-ol or baseol, CAPTURING the locant.
         # The locant may carry a fusion letter and the 'added indicated hydrogen' of a ring
-        # parent ('3a(4H)',, the Blue Book): '...furan-3a(4H)-ol' is
+        # parent ('3a(4H)', the Blue Book): '...furan-3a(4H)-ol' is
         # '...furan-3a(4H)-yl', never '...furan-3a(4H)yl'.
         match = re.match(r'^(.+?)(?:-(\d+[a-z]?(?:\(\d*[a-z]?H(?:,\d*[a-z]?H)*\))?))?-ol$', name)
         if match:
@@ -3205,9 +3205,9 @@ def _alcohol_to_alkyl_by_rule(alcohol_name: str) -> Tuple[str, str]:
             if locant is not None and locant != "1":
                 return f"{base}-{locant}-yl", "ol"
             # (the Blue Book): the locant 1 is omitted, and 'ane'
-            # becomes 'yl', only for a SATURATED chain (and,, a saturated
+            # becomes 'yl', only for a SATURATED chain (and, a saturated
             # monocycle: 'cyclohexyl'). Every other parent keeps its free-valence
-            # locant: 'prop-2-en-1-yl (preferred prefix)' (:17216), a fixed-
+            # locant: 'prop-2-en-1-yl (preferred prefix)', a fixed-
             # numbering ring such as naphthalene ('4-chloronaphthalen-1-yl', never
             # '4-chloronaphthalenyl'), a von Baeyer or retained cage
             # ('bicyclo[2.2.1]heptan-1-yl', 'adamantan-1-yl').
@@ -3252,18 +3252,18 @@ def _o_substituted_hydroxylamine_prefix(name: str) -> Optional[str]:
     the group R-O-, and that group is the prefix ``methoxy``. The name cannot be turned into
     a prefix by taking off 'amine': that leaves ``O-methylhydroxyl``, which is no prefix of the
     Blue Book. "N-SUBSTITUTION OF AMINES AND IMINES BY HETEROATOMS" (the Blue Book):
-    "Substitution of amines is permitted by -OR, -SR, -SeR, and -TeR groups" (:26596),
-    ``N-methoxyethanamine (PIN)`` (:26600); "N,O-Disubstitution of
-    hydroxylamine" (:38372): ``N-methoxymethanamine (PIN)`` (:38380). A group on the nitrogen
-    of an amide is cited the same way: ``N-hydroxypropanamide (PIN)``,
-    "Hydroxamic acids" (:32825). No verbatim N-alkoxy amide PIN is in the book, so the amide
+    "Substitution of amines is permitted by -OR, -SR, -SeR, and -TeR groups",
+    ``N-methoxyethanamine (PIN)``; "N,O-Disubstitution of
+    hydroxylamine": ``N-methoxymethanamine (PIN)``. A group on the nitrogen
+    of an amide is cited the same way: ``N-hydroxypropanamide (PIN)``
+    "Hydroxamic acids". No verbatim N-alkoxy amide PIN is in the book, so the amide
     name is INFERRED from these rules.
 
     The prefix is the one the Blue Book forms for every R-O- group, through the shared
     alkoxy-prefix primitive: "Names of substituent groups R'-O-, R'-S-, R'-Se-, and
-    R'-Te-" (:27629), the retained contracted prefixes ``methoxy``.. ``butoxy``, ``phenoxy``,
-    ``tert-butoxy`` under "Retained names" (:27665), the concatenated
-    ``(propan-2-yl)oxy`` and ``benzyloxy`` under (:27633). None unless the name is
+    R'-Te-", the retained contracted prefixes ``methoxy``.. ``butoxy``, ``phenoxy``,
+    ``tert-butoxy`` under "Retained names", the concatenated
+    ``(propan-2-yl)oxy`` and ``benzyloxy`` under. None unless the name is
     ``O-<one group>hydroxylamine``: a name that also carries an N-substituent, a second
     O-group or a suffix is not converted, and ``_amine_to_prefix`` then gives it no prefix.
     """
@@ -3342,8 +3342,8 @@ def _amine_to_prefix(amine_name: str) -> Optional[str]:
 
         # Systematic: "propan-1-amine" -> "propyl", "2-methylcyclohexan-1-amine" -> "2-methylcyclohexyl". The free valence
         # of the group stands where the amino group stood, so the group is the one of the alcohol of the same name
-        #, the Blue Book: the locant 1 is omitted for a saturated chain and a saturated monocycle,
-        # '2-methylcyclopentyl (preferred prefix)',:16204; every other parent keeps it).
+        # (the Blue Book: the locant 1 is omitted for a saturated chain and a saturated monocycle,
+        # '2-methylcyclopentyl (preferred prefix)'; every other parent keeps it).
         if base.endswith("-") or base.endswith("an"):
             word, rule = _alcohol_to_alkyl_by_rule(base + "ol")
             if rule == "ol" and _is_monovalent_group_word(word):

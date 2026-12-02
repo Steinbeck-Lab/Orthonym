@@ -1,41 +1,41 @@
 """The principal amide of a molecule that holds two carboxamide groups on different chains.
 
- "SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1, has one class of amides: the primary, secondary and
+"SENIORITY ORDER FOR CLASSES" (the Blue Book), Table 4.1, has one class of amides: the primary, secondary and
 tertiary amide have the one rank, so no amide is the principal group because of the number of hydrogens on its nitrogen.
 ``SENIORITY_ORDER`` lists the three subtypes in a row (primary first), which made the primary amide the parent of
 'CCC(=O)N(C)C(C)C(N)=O' ('2-(N-methylpropanamido)propanamide', a name that cites the better parent as a prefix). Which
 amide is the parent is a choice between parent structures of the one class, by the criteria in this order:
 
 0. "The senior parent structure has the maximum number of substituents corresponding to the principal
-   characteristic group (suffix)" (:18875): the parent that holds more carboxamide groups outranks one that holds fewer,
+   characteristic group (suffix)": the parent that holds more carboxamide groups outranks one that holds fewer,
    whatever the rings are ('5-(pyridine-4-carboxamido)benzene-1,3-dicarboxamide': the benzene with two groups outranks the
    pyridine with one). The groups of one ring system are counted together, as the suffix 'dicarboxamide' counts them; a
    chain holds one (``comparable_amide_units`` does not compare two groups of one chain).
-1. "Systems composed of rings and chains" (:19336) (1) "Within the same class, a ring or ring system has
+1. "Systems composed of rings and chains" (1) "Within the same class, a ring or ring system has
    seniority over a chain". Of two ring carboxamides the one on the senior ring system is the parent:
-   "SENIORITY ORDER ONLY FOR RINGS AND RING SYSTEMS" (:19402), (heterocycle, nitrogen, the senior
-   heteroatom, the number of rings, the skeletal atoms,...) and the criteria of that decide between rings
+   "SENIORITY ORDER ONLY FOR RINGS AND RING SYSTEMS", (heterocycle, nitrogen, the senior
+   heteroatom, the number of rings, the skeletal atoms, ...) and the criteria of that decide between rings
    (``rules.ring_selection.ring_system_score``). Two ring carboxamides that tie on the ring system are compared by
    (criterion 4), as two acyl chains are.
-2. "The principal chain has the greater number of skeletal atoms" (:20938). The chains are the acyl chains
+2. "The principal chain has the greater number of skeletal atoms". The chains are the acyl chains
    through acyclic carbon atoms, so (skeletal heteroatoms) does not arise.
-3. "If the criteria of through, where applicable, do not effect a choice of a senior parent
-   structure, the following criteria are applied successively until there are no alternatives remaining" (:21016), as
+3. "If the criteria of through where applicable, do not effect a choice of a senior parent
+   structure, the following criteria are applied successively until there are no alternatives remaining", as
    far as they can differ between two carbon chains whose first atom is the carbonyl carbon: (a) "the greater number of
    multiple bonds", (b) "the greater number of double bonds", (j) "the lower locant(s) for
    endings or prefixes that express changes in the level of hydrogenation, i.e., for 'ene' and 'yne' endings"
-   ; "lower locants are assigned first to the endings as a set without regard to type and
-   then to 'ene' endings"), (k) "one or more isotopically modified atoms":.1 the greater number of
-   modified atoms,.2 the greater number of nuclides of higher atomic number,.3 of higher mass number,.4 the lowest
-   locants,.5 the lower locants for the nuclides of higher atomic number,.6 for those of higher mass number). Criteria
+   ("lower locants are assigned first to the endings as a set without regard to type and
+   then to 'ene' endings"), (k) "one or more isotopically modified atoms" (.1 the greater number of
+   modified atoms, .2 the greater number of nuclides of higher atomic number, .3 of higher mass number, .4 the lowest
+   locants, .5 the lower locants for the nuclides of higher atomic number, .6 for those of higher mass number). Criteria
    (c) to (g) and (i) need a heteroatom, a ring or a free valence and (h) ties (the carbonyl carbon is C-1 of every chain).
    (l) "The senior ring, ring system, or principal chain has one or more stereogenic centers [criterion (l)
-   in ]" (:21529) is read as its rules and examples show it. "'cis/trans' Isomerism, the 'E/Z'
+   in ]" is read as its rules and examples show it. "'cis/trans' Isomerism, the 'E/Z'
    convention": "When there is a choice between parent structures that differ only by 'Z' and 'E' configurations, the
    senior parent structure contains the greater number of double bonds with 'Z' configuration" ((Z)-cyclooctene over
    (E)-cyclooctene, (2Z)- over (2E)-2-methylbut-2-enoic acid, (4Z)- over (4E)-hex-4-enenitrile); the rule for chirality
    centres begins "When there is a choice between parent structures differing only by the configurations of the
-   chirality centers" (:21541). Every example compares parents of one constitution, so (l) does not make a stereogenic
+   chirality centers". Every example compares parents of one constitution, so (l) does not make a stereogenic
    chain senior to a non-stereogenic one of another constitution (ruling of the lead, 2026-11-05); example (5) is
    of a kind with them: "3-[5-(3-amino-2-methyl-3-oxopropyl)-2-methylphenyl]-N-methylpropanamide (PIN) [not 2-methyl-3-{4-
    methyl-3-[3-(methylamino)-3-oxopropyl]phenyl}propanamide; the locant set 'N,3' in the PIN is lower than '2,3']" compares
@@ -45,11 +45,11 @@ amide is the parent is a choice between parent structures of the one class, by t
    stereogenic centers"), so a name whose parent chose over a chain that (l) read literally would make senior (two
    chains that tie up to (k), the one that leaves junior holds a stereogenic centre or double bond and the parent holds
    none) is labelled below the PIN (:func:`stereo_criterion_could_differ`).
-4. "CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS" (:21596): "the senior parent
-   structure that has the maximum number of substituents cited as prefixes (other than 'hydro/dehydro')" (:21604;
+4. "CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS": "the senior parent
+   structure that has the maximum number of substituents cited as prefixes (other than 'hydro/dehydro')" (
    example (4), the N-substituents counted: 'N,N,2-trimethyl-3-{...}propanamide (PIN)'), then "the lower locant
-   or set of locants for substituents cited as prefixes" (:21698), whose example (1) reads the locant 'N' as lower than a
-   numeral ('the locant set N,2 in the PIN is lower than 2,5'; "Lowest set of locants" (:3189): "Italic
+   or set of locants for substituents cited as prefixes", whose example (1) reads the locant 'N' as lower than a
+   numeral ('the locant set N,2 in the PIN is lower than 2,5'; "Lowest set of locants": "Italic
    capital and lower-case letter locants are lower than Greek letter locants, which, in turn, are lower than numerals").
    The two criteria rank the amides of two ring systems that tie in the same way: 'N-(4-carbamoylphenyl)benzamide'
    (the locant N) is the PIN of 'c1ccc(cc1)C(=O)Nc1ccc(cc1)C(N)=O', not '4-benzamidobenzamide' (the locant 4), and
@@ -60,8 +60,8 @@ amide is the parent is a choice between parent structures of the one class, by t
 
 5. Two amides that tie on all of those (``tied_amide_parents``: the same number of prefixes at the same locants, and not a
    symmetric copy of one another) are told apart by the names of their prefixes, which the key of the structures does not
-   carry: "the lower locant set for substituent groups in order of citation in the name" (:21791) and "the
-   name that is earlier in alphanumerical order" (:22234), ``rules.amide_tie_names`` (the decomposition engine applies it to
+   carry: "the lower locant set for substituent groups in order of citation in the name" and "the
+   name that is earlier in alphanumerical order"``rules.amide_tie_names`` (the decomposition engine applies it to
    the amide splits, ``decomposition.amide_ties``).
 
 ``senior_carboxamide_group`` re-selects the principal group among the amide subtypes by those criteria. A key that ties
@@ -70,17 +70,17 @@ amide groups lie on one chain (a diamide) are not touched: the suffix 'diamide' 
 """
 from typing import Dict, Iterable, List, Optional, Tuple
 
-#: the amide subtypes of the one class, class of amides), in the order of ``SENIORITY_ORDER``
+#: the amide subtypes of the one class (class of amides), in the order of ``SENIORITY_ORDER``
 CARBOXAMIDE_CLASSES = ("primary_amide", "secondary_amide", "tertiary_amide")
 
-#: the first term of the rank of a ring parent: a ring outranks every chain (1))
+#: the first term of the rank of a ring parent: a ring outranks every chain
 _RING_RANK = 0
 
-#: locant terms of the lowest-set comparison of: 'N' is lower than every numeral
+#: locant terms of the lowest-set comparison of 'N' is lower than every numeral
 _N_TERM = (0, 0)
 
 #: the positions of the amide nitrogen and of the carbonyl oxygen in the locant comparison of the isotopic criteria
-#: (an italic capital is lower than a numeral,, and N comes before O)
+#: (an italic capital is lower than a numeral, and N comes before O)
 _N_POSITION, _O_POSITION = -2, -1
 
 
@@ -123,7 +123,7 @@ def _acyl_paths(mol, carbonyl_c: int) -> List[Tuple[int, ...]]:
 
 
 def _label_map(mol) -> Dict[int, List[Tuple[int, int]]]:
-    """``{heavy atom: [(atomic number, mass number),...]}``: the isotopic modifications of the atom itself and of its
+    """``{heavy atom: [(atomic number, mass number), ...]}``: the isotopic modifications of the atom itself and of its
     isotopic hydrogens, read from ``mol`` when it carries them, else from the labelled molecule whose isotope-stripped
     skeleton ``mol`` is (``assembly.locant_omission.skeleton_label_maps``: the decorator names the skeleton, so no label
     is on its atoms). A symmetric skeleton fits the labelled molecule more than once; the first fit is read, the
@@ -147,25 +147,25 @@ def _label_map(mol) -> Dict[int, List[Tuple[int, int]]]:
 
 
 def _isotope_key(parent_positions: Dict[int, int], labels: Dict[int, List[Tuple[int, int]]]) -> tuple:
-    """Criterion (k) of to.6) for the parent atoms ``parent_positions`` (atom -> locant
+    """Criterion (k) of (to.6) for the parent atoms ``parent_positions`` (atom -> locant
     position); the smaller key is the senior parent. The modifications of an atom are cited at its position, those
     of its hydrogens too."""
     found = [(pos, z, m) for atom, pos in parent_positions.items() for z, m in labels.get(atom, ())]
     if not found:
         return (0, (), (), (), (), ())
     by_z = sorted(found, key=lambda t: (-t[1], -t[2]))
-    return (-len(found),                                           #.1 the greater number of modified atoms or groups
-            tuple(-z for _, z, _ in by_z),                          #.2 the greater number of nuclides of higher atomic number
-            tuple(-m for _, _, m in by_z),                          #.3 of higher mass number
-            tuple(sorted(pos for pos, _, _ in found)),              #.4 the lowest locants
-            tuple(sorted((-z, pos) for pos, z, _ in found)),        #.5 the lower locants for the higher atomic number
-            tuple(sorted((-z, -m, pos) for pos, z, m in found)))    #.6 and for the higher mass number
+    return (-len(found),                                           # .1 the greater number of modified atoms or groups
+            tuple(-z for _, z, _ in by_z),                          # .2 the greater number of nuclides of higher atomic number
+            tuple(-m for _, _, m in by_z),                          # .3 of higher mass number
+            tuple(sorted(pos for pos, _, _ in found)),              # .4 the lowest locants
+            tuple(sorted((-z, pos) for pos, z, _ in found)),        # .5 the lower locants for the higher atomic number
+            tuple(sorted((-z, -m, pos) for pos, z, m in found)))    # .6 and for the higher mass number
 
 
 def _path_key(mol, path: Tuple[int, ...], nitrogen: Optional[int], oxygen: Optional[int] = None,
               labels: Optional[Dict[int, List[Tuple[int, int]]]] = None) -> tuple:
     """``(-skeletal atoms, -multiple bonds, -double bonds, ene/yne locants, ene locants, isotopes, -prefixes, prefix
-    locants)``: the smaller key is the senior chain, (a), (b), (j), (k),,.
+    locants)``: the smaller key is the senior chain ((b), (j), (k)).
     The carbonyl carbon is C-1; every heavy neighbour of a chain atom off the chain, and every heavy substituent of the
     amide nitrogen, is one substituent cited as a prefix; its locant is the position on the chain, or N."""
     on_path = set(path)
@@ -233,10 +233,10 @@ def _ring_prefix_terms(mol, system: set, suffix_carbons: List[int]) -> tuple:
     """``(-prefixes, -N terms, ring locants)`` of the ring carboxamide parent on the ring system ``system`` that holds
     the carboxamide groups ``suffix_carbons`` (the carbonyl carbons): "the senior parent structure that has the
     maximum number of substituents cited as prefixes" (the Blue Book) counts every substituent of the ring, other
-    than the groups of the suffix, and every substituent of the amide nitrogens (cited with the locant N); (:21698)
+    than the groups of the suffix, and every substituent of the amide nitrogens (cited with the locant N)
     compares the locants, 'N' lower than a numeral (example (1), 'the locant set N,2 in the PIN is lower than 2,5'). The
     locants of the N terms come first, so the number of N terms decides before the numerals do, and the numerals are
-    the lowest set of the numbering of ``_monocycle_prefix_locants`` (```` for a ring that is not a monocycle: the
+    the lowest set of the numbering of ``_monocycle_prefix_locants`` (``()`` for a ring that is not a monocycle: the
     two parents of a tie are then judged by what the count and the N terms say)."""
     suffix = set(suffix_carbons)
     n_terms = sum(1 for c in suffix_carbons for nb in mol.GetAtomWithIdx(c).GetNeighbors() if nb.GetAtomicNum() == 7
@@ -260,11 +260,11 @@ def amide_parent_key(mol, carbonyl_c: int, labels: Optional[Dict[int, List[Tuple
     """The rank of the amide whose carbonyl carbon is ``carbonyl_c`` as a parent structure: the smaller is the senior.
 
     ``(-groups, 0, score of the ring system, terms)`` for the amide of a ring carboxamide, where ``groups`` is the
-    number of carboxamide groups on its ring system, the maximum number of principal characteristic groups,
+    number of carboxamide groups on its ring system (the maximum number of principal characteristic groups,
     comes before the seniority of the rings: the benzene of 'benzene-1,3-dicarboxamide' outranks a pyridine with one),
-    then (1) and between the ring systems, then (see the module docstring); else
+    then and between the ring systems, then (see the module docstring); else
     ``(-1, 1)`` and the key of the best acyl chain by the criteria of the module docstring (a chain holds one amide
-    group of the comparison). The chain runs through acyclic carbon atoms only. ``labels`` is:func:`_label_map` of
+    group of the comparison). The chain runs through acyclic carbon atoms only. ``labels`` is :func:`_label_map` of
     ``mol`` where the caller has it; ``carbonyls`` are the carbonyl carbons of the amides that can be parents
     (:func:`comparable_amide_units`), found from ``mol`` when the caller has not got them."""
     atom = mol.GetAtomWithIdx(carbonyl_c)
@@ -286,10 +286,10 @@ def amide_parent_key(mol, carbonyl_c: int, labels: Optional[Dict[int, List[Tuple
 
 
 def _is_carboxamide_unit(mol, match) -> bool:
-    """A match ``(C, O, N,...)`` that is the carboxamide of a carbon chain or ring and may be a parent structure: the
+    """A match ``(C, O, N, ...)`` that is the carboxamide of a carbon chain or ring and may be a parent structure: the
     carbonyl carbon holds a carbon (or a hydrogen, a formamide) and is not in a ring with its nitrogen (a lactam is a
     pseudoketone, "Cyclic anhydrides, esters and amides are named as pseudoketones", the Blue Book), and its
-    nitrogen is not a ring atom (an acyl on a heterocyclic nitrogen is a pseudoketone too,: ``is_hidden_amide``).
+    nitrogen is not a ring atom (an acyl on a heterocyclic nitrogen is a pseudoketone too``is_hidden_amide``).
     The carbonyl carbon of a urea or a carbamate has no carbon neighbour and is another class."""
     from .pseudoketones import is_hidden_amide
     if len(match) < 3:
@@ -313,7 +313,7 @@ def _chain_units(mol, functional_groups: Dict[str, List[tuple]]) -> Dict[str, Li
 
 def comparable_amide_units(mol, functional_groups: Optional[Dict[str, List[tuple]]] = None
                            ) -> Optional[List[Tuple[str, tuple]]]:
-    """``[(subtype, match),...]``: the carboxamide groups of ``mol`` that are candidate parent structures of one
+    """``[(subtype, match), ...]``: the carboxamide groups of ``mol`` that are candidate parent structures of one
     choice, or None when ``mol`` has no choice to make or the choice is not one between parents: fewer than two amides,
     two amide groups on one chain (one diamide, not two parents) or a nitrogen acylated twice (an imide: which acyl
     group is the parent is not asked here)."""
@@ -382,11 +382,11 @@ def parent_amide_is_junior(mol, parent_carbonyls) -> bool:
 
 
 def tied_amide_parents(mol, parent_atoms) -> Optional[List[Tuple[int, bool]]]:
-    """``[(carbonyl carbon, is the name's own),...]``, one amide for each class of atoms that the symmetry of the molecule
+    """``[(carbonyl carbon, is the name's own), ...]``, one amide for each class of atoms that the symmetry of the molecule
     maps onto each other, when the amide that a name takes as its parent ranks equal (:func:`amide_parent_key`) with another
     carboxamide of the molecule that is not a symmetric copy of it; None otherwise. The Blue Book then decides between the
-    parents by "the lower locant set for substituent groups in order of citation in the name" (:21791) and
-    "the name that is earlier in alphanumerical order" (:22234), criteria of the names that the key of the structures does
+    parents by "the lower locant set for substituent groups in order of citation in the name" and
+    "the name that is earlier in alphanumerical order", criteria of the names that the key of the structures does
     not carry (``rules.amide_tie_names``).
 
     ``parent_atoms`` are the atoms of the part of the molecule that the name takes its parent from, as for
@@ -418,7 +418,7 @@ def tied_amide_parents(mol, parent_atoms) -> Optional[List[Tuple[int, bool]]]:
         return None
 
 
-#: the part of:func:`amide_parent_key` of a chain amide that and (a), (b), (j), (k) decide: ``(-1, 1)``, the
+#: the part of :func:`amide_parent_key` of a chain amide that and (b), (j), (k) decide: ``(-1, 1)``, the
 #: chain length, the multiple and double bonds and their locants (5 terms), the isotope key (6 terms); the terms follow
 _KEY_THROUGH_CRITERION_K = 13
 
@@ -448,7 +448,7 @@ def stereo_criterion_could_differ(mol, parent_carbonyls) -> bool:
     parent; the two readings differ for exactly this molecule, and the name is not shown to be the preferred one. A centre or
     double bond counts when the drawing gives its configuration: the criterion compares the parents of names that cite the
     descriptors ("When there is a choice between parent structures differing only by the configurations of the chirality
-    centers",:21541), and a centre the input leaves open is cited by no name, so the plain alanyl chain of the rows
+    centers"), and a centre the input leaves open is cited by no name, so the plain alanyl chain of the rows
     keeps their label. False for ring amides, where the key is no chain's, and where the choice cannot be decided."""
     try:
         flat = comparable_amide_units(mol)

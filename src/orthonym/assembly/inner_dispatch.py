@@ -31,7 +31,7 @@ Anti-pattern hygiene:
 - -13: module-global mutable state for inner-dispatch_stats — keep
   per-Orthonym-instance counter mirror of a phase; stats helpers
   are stateful but per-instance-isolated.
-- -15 / hard invariant: ``side_effect_inventory == `` for every
+- -15 / hard invariant: ``side_effect_inventory == ()`` for every
   entry; ``_register_inner`` raises ``ValueError`` if a non-empty tuple is
   passed.
 - -10 banned: invent-as-you-go INNER_DISPATCH_TABLE entries not in
@@ -69,24 +69,24 @@ class InnerDispatchEntry:
     at the INNER dispatch layer. The 7-field schema is locked per internal notes
     :
 
-        handler_id HANDLER_POLICIES key (lowercase snake_case)
-        priority spaced int; lower = earlier; first-match-wins
-        predicate Callable[..., bool]; MolecularFeatures → bool;
+        handler_id            HANDLER_POLICIES key (lowercase snake_case)
+        priority              spaced int; lower = earlier; first-match-wins
+        predicate             Callable[..., bool]; MolecularFeatures → bool;
                               PURE per (no mutation of features / mol /
                               module-global state)
-        handler Callable[..., Optional[NamingResult]]; the
+        handler               Callable[..., Optional[NamingResult]]; the
                               handler module's name_<handler_id> entry point
-        iupac_section Blue Book P-section cite (audit metadata)
-        description one-line summary for audit logging
-        side_effect_inventory MUST be  per hard invariant; non-empty
+        iupac_section         Blue Book P-section cite (audit metadata)
+        description           one-line summary for audit logging
+        side_effect_inventory MUST be () per hard invariant; non-empty
                               tuples raise ValueError in _register_inner.
 
-    Per internal notes + -15: ``side_effect_inventory == `` is the
+    Per internal notes + -15: ``side_effect_inventory == ()`` is the
     HARD invariant; the integrity test
     ``test_side_effect_inventory_is_empty`` (Plan-04) asserts emptiness for
     every entry. -26 explicitly bans any predicate that mutates
     ``MolecularFeatures``, ``mol``, module-global state, or thread-local
-    state. Handler invocations MAY call ``pool.add`` (the SOLE accepted
+    state. Handler invocations MAY call ``pool.add()`` (the SOLE accepted
     shared-state interaction per a phase contract); recursive
     ``orthonym.name_compound(...)`` calls are PERMITTED in the N-oxide
     handler (audited per of internal notes-DECOMP.md).
@@ -151,7 +151,7 @@ INNER_DISPATCH_TABLE: "OrderedDict[str, InnerDispatchEntry]" = OrderedDict()
 # dispatch after registration rebuilds and freezes the tuple. The registration
 # order does NOT match priority order (priorities are not monotonically
 # increasing across the _register_inner calls), so we cannot iterate
-# INNER_DISPATCH_TABLE.values directly without breaking dispatch.
+# INNER_DISPATCH_TABLE.values() directly without breaking dispatch.
 _SORTED_ENTRIES_CACHE: "Optional[Tuple[InnerDispatchEntry, ...]]" = None
 
 # Registration-freezing sentinel per internal notes. Plan-04 may toggle this
@@ -168,8 +168,8 @@ _INNER_REGISTRATION_FROZEN: bool = False
 # so concurrent Orthonym instances + ``ContextVar``-isolated test contexts
 # see their own counter dict (per-instance isolation per -13's
 # documented contract). Mirrors the ``namer.py:30`` ``_name_with_tree_capture``
-# precedent. The lazy-init ``_get_stats_dict`` helper materialises the dict
-# on first touch; ``get_inner_dispatch_stats`` / ``reset_inner_dispatch_stats``
+# precedent. The lazy-init ``_get_stats_dict()`` helper materialises the dict
+# on first touch; ``get_inner_dispatch_stats()`` / ``reset_inner_dispatch_stats()``
 # / the dispatch-success increment all route through it.
 _INNER_DISPATCH_STATS: contextvars.ContextVar = contextvars.ContextVar(
     "inner_dispatch_stats", default=None
@@ -202,8 +202,8 @@ def _register_inner(
     """a phase / DECOMP-01: register one inner-dispatch entry.
 
     Module-import-time-only helper; raises ``RuntimeError`` after the
-    table is frozen via ``freeze_inner_table``. Per internal notes +
-    -15 + -26: every ``side_effect_inventory`` MUST be ````;
+    table is frozen via ``freeze_inner_table()``. Per internal notes +
+    -15 + -26: every ``side_effect_inventory`` MUST be ``()``;
     non-empty tuples raise ``ValueError`` immediately.
 
     Raises:
@@ -211,7 +211,7 @@ def _register_inner(
             the same ``handler_id`` is registered twice; or if the same
             ``priority`` is registered twice (priority uniqueness ensures
             deterministic first-match-wins iteration).
-        ValueError: if ``side_effect_inventory != `` (hard invariant
+        ValueError: if ``side_effect_inventory != ()`` (hard invariant
             per -15).
     """
     global _INNER_REGISTRATION_FROZEN  # noqa: PLW0603 — module-import-time sentinel
@@ -223,7 +223,7 @@ def _register_inner(
             f"table modification."
         )
 
-    # hard invariant per -15: side_effect_inventory MUST be .
+    # hard invariant per -15: side_effect_inventory MUST be ().
     if side_effect_inventory != ():
         raise ValueError(
             f"Inner-dispatch registration for {handler_id!r} violates D-25 "
@@ -275,7 +275,7 @@ def freeze_inner_table() -> None:
 
     Plan-02 / Plan-03 atomic commits do NOT call this — the table stays
     open across the migration. Plan-04 is the FIRST plan that calls
-    ``freeze_inner_table`` after registering all 30 entries.
+    ``freeze_inner_table()`` after registering all 30 entries.
     """
     global _INNER_REGISTRATION_FROZEN  # noqa: PLW0603
     _INNER_REGISTRATION_FROZEN = True
@@ -304,7 +304,7 @@ def dispatch_inner(
 
     Predicate purity (a phase) preserved verbatim: predicates report
     whether a handler CAN POSSIBLY apply (cheap structural check);
-    handlers may perform internal pool.add side effects per their
+    handlers may perform internal pool.add() side effects per their
     individual contracts.
 
     Args:
@@ -328,7 +328,7 @@ def dispatch_inner(
     """
     #: use cached priority-sorted tuple instead of re-sorting per call.
     # The cache is invalidated by _register_inner; once frozen by
-    # freeze_inner_table, the cache is stable. Cost: O(n log n) once;
+    # freeze_inner_table(), the cache is stable. Cost: O(n log n) once;
     # O(n) per dispatch thereafter (vs prior O(n log n) per dispatch).
     global _SORTED_ENTRIES_CACHE  # noqa: PLW0603
     if _SORTED_ENTRIES_CACHE is None:
@@ -407,19 +407,19 @@ def dispatch_inner(
         # Handler succeeded. Increment per-handler stats (successful
         # handler only per, mirroring outcome semantics over
         # predicate-match semantics). a phase Plan-04-02:
-        # route through _get_stats_dict so each ContextVar context
+        # route through _get_stats_dict() so each ContextVar context
         # mutates its own dict.
         _stats = _get_stats_dict()
         _stats[entry.handler_id] = _stats.get(entry.handler_id, 0) + 1
-        # (the Blue Book) with (:18158): when urea is
+        # (the Blue Book) with: when urea is
         # senior to the perceived principal group, the PIN is a urea name. Any other
         # handler's name for such a molecule (the urea handler declined, or never
         # ran) is correct but not the PIN: it is labelled below the PIN, the name is
         # kept -- '3-[(methylcarbamoyl)amino]propanenitrile' for the urea
         # "N-(2-cyanoethyl)-N'-methylurea".
-        # The same holds for guanidine, ranked at that class too,:34266
+        # The same holds for guanidine, ranked at that class too (
         # "In the presence of a characteristic group having seniority over guanidine (see
-        # item 11 in "): '2-[(diaminomethylidene)amino]ethan-1-ol' for
+        # item 11 in)"): '2-[(diaminomethylidene)amino]ethan-1-ol' for
         # N-(2-hydroxyethyl)guanidine.
         if (entry.handler_id not in ("urea", "guanidine")
                 and getattr(features, "principal_group", None) is not None):
@@ -431,8 +431,8 @@ def dispatch_inner(
                     from ..metrics.provenance import record_non_pin_label
                     record_non_pin_label(_junior)
         # (the Blue Book): the ester of an imidic or hydrazonic acid is class 9, senior to the
-        # imine, so a name that cites its group as an imine is correct and is not the PIN,
-        #:31983); the handler that builds the ester name returns it as the PIN. A molecule whose ester it does
+        # imine, so a name that cites its group as an imine is correct and is not the PIN (
+        #); the handler that builds the ester name returns it as the PIN. A molecule whose ester it does
         # not build ('1-(methylsulfanyl)-1-(pyridin-4-yl)methanimine') is labelled below the PIN, the name is kept.
         if entry.handler_id not in ("imidic_ester", "imidate"):
             from .handlers.imidic_ester import imidic_ester_parent_expected
@@ -442,7 +442,7 @@ def dispatch_inner(
                 record_non_pin_label(
                     _imine, rule="P-65.6.3.3.7.1",
                     detail="the PIN is the ester of the imidic or hydrazonic acid, not an imine")
-        # "The senior parent structure, whether cyclic or acyclic, has the senior atom..."
+        # "The senior parent structure, whether cyclic or acyclic, has the senior atom ..."
         # (the Blue Book, N > P > As > Sb > Bi > Si > Ge > Sn > Pb > B > Al > Ga > In > Tl > O > S >
         # Se > Te > C): with no principal characteristic group the PIN of a molecule with a P/As/Sb/Bi/Si/
         # Ge/Sn/Pb/B hub is named on the hub's parent hydride. A handler's name for it is built on a carbon
@@ -497,7 +497,7 @@ def reset_inner_dispatch_stats() -> None:
     """a phase: clear the per-handler dispatch counters.
 
     Called by tests + Plan-04 benchmarks to isolate counter state across
-    runs. Mirrors a phase ``reset_dispatch_counter`` per -13.
+    runs. Mirrors a phase ``reset_dispatch_counter()`` per -13.
 
     a phase Plan-04-02: clears the current ``ContextVar``
     context's dict only; other concurrent contexts keep their counters.
@@ -529,7 +529,7 @@ _register_inner(
 )
 
 # --- Plan-02 commit 02-02: hydrazone (Tier-1 LIFT; composer.py:785-794
-# inline branch removed; shared body with oxime at composer.py:1906-2042;
+#     inline branch removed; shared body with oxime at composer.py:1906-2042;
 # the audit row 'hydrazone' + predicate purity proof).
 from .handlers.hydrazone import _is_hydrazone, name_hydrazone  # noqa: E402
 
@@ -625,12 +625,12 @@ _register_inner(
     side_effect_inventory=(),
 )
 
-# --- R3: chalcogen analogues of urea; retained parent
-# thiourea / selenourea / tellurourea with N,N' letter locants).
-# Priority 810 sits immediately after urea (800): the two predicates are
-# mutually exclusive (different FG keys, and the perception collision
-# resolver gives each unit to exactly one of them), so the order between
-# them is not load-bearing — it keeps the chalcogen-urea rows adjacent.
+# --- R3: chalcogen analogues of urea (retained parent
+#     thiourea / selenourea / tellurourea with N,N' letter locants).
+#     Priority 810 sits immediately after urea (800): the two predicates are
+#     mutually exclusive (different FG keys, and the perception collision
+#     resolver gives each unit to exactly one of them), so the order between
+#     them is not load-bearing — it keeps the chalcogen-urea rows adjacent.
 from .handlers.thiourea import _is_thiourea, name_thiourea  # noqa: E402
 
 _register_inner(
@@ -656,9 +656,9 @@ _register_inner(
     side_effect_inventory=(),
 )
 
-# ---: cyanamide; retained parent with N-substitution).
-# Priority 950 sits between guanidine (900) and boronic_acid (1000);
-# predicate is mutex on principal_group is None (same as urea/guanidine).
+# ---: cyanamide (retained parent with N-substitution).
+#     Priority 950 sits between guanidine (900) and boronic_acid (1000);
+#     predicate is mutex on principal_group is None (same as urea/guanidine).
 from .handlers.cyanamide import _is_cyanamide, name_cyanamide  # noqa: E402
 
 _register_inner(
@@ -671,12 +671,12 @@ _register_inner(
     side_effect_inventory=(),
 )
 
-# --- W2F-p4 /2): nitrile_oxide (neutral functional-class '... oxide'
-# suffix). Priority 975 places it in the specialty-intercept tier BEFORE the
+# --- W2F-p4: nitrile_oxide (neutral functional-class '... oxide'
+#     suffix). Priority 975 places it in the specialty-intercept tier BEFORE the
 # acid/ester handlers (acid_halide.. ester_family) so the senior
-# zwitterion-class nitrile oxide wins and a co-present ester/acid demotes to a
+#     zwitterion-class nitrile oxide wins and a co-present ester/acid demotes to a
 # prefix. Neutral-only predicate; the anion/salt prefix path
-# (benzene.py, GetFormalCharge<0) is disjoint. Mirrors nitrite_ester.
+#     (benzene.py, GetFormalCharge<0) is disjoint. Mirrors nitrite_ester.
 from .handlers.nitrile_oxide import _is_nitrile_oxide, name_nitrile_oxide  # noqa: E402
 
 _register_inner(
@@ -690,9 +690,9 @@ _register_inner(
 )
 
 # --- Plan-02 commit 02-10: boronic_acid (Tier-1 LIFT; the audit row +).
-# Note: source inline branch is at composer.py:1205-1214 (far below the
-# other Tier-1 leaves). Cross-predicate mutex via principal_group string
-# guarantees byte-identical preservation regardless of priority position.
+#     Note: source inline branch is at composer.py:1205-1214 (far below the
+#     other Tier-1 leaves). Cross-predicate mutex via principal_group string
+#     guarantees byte-identical preservation regardless of priority position.
 from .handlers.boronic_acid import _is_boronic_acid, name_boronic_acid  # noqa: E402
 
 _register_inner(
@@ -718,10 +718,10 @@ _register_inner(
     side_effect_inventory=(),
 )
 
-# --- W3-P11 / /: sulfonyl/sulfinyl halide.
-# Acid-halide tier, just after the carbon acyl halide (priority 1150), before
-# anhydride (1200). Distinct principal_group string -> predicate mutex with
-# acid_halide. Cap-and-rename functional-class name '{stem}sulfonyl {halide}'.
+# --- W3-P11 (/ /): sulfonyl/sulfinyl halide.
+#     Acid-halide tier, just after the carbon acyl halide (priority 1150), before
+#     anhydride (1200). Distinct principal_group string -> predicate mutex with
+#     acid_halide. Cap-and-rename functional-class name '{stem}sulfonyl {halide}'.
 from .handlers.sulfonyl_halide import (  # noqa: E402
     _is_sulfonyl_halide,
     name_sulfonyl_halide,
@@ -738,10 +738,10 @@ _register_inner(
 )
 
 # --- a phase: imidoyl / carbothioyl / carboselenoyl halide.
-# Acid-halide tier (priority 1175, between the sulfonyl halide and anhydride).
-# Distinct principal_group strings -> predicate mutex with the other halide
-# handlers. Functional-class name '{parent}carbo{imidoyl|thioyl|selenoyl}
-# {halide}' / '{chain-stem}{imidoyl|thioyl|selenoyl} {halide}'.
+#     Acid-halide tier (priority 1175, between the sulfonyl halide and anhydride).
+#     Distinct principal_group strings -> predicate mutex with the other halide
+#     handlers. Functional-class name '{parent}carbo{imidoyl|thioyl|selenoyl}
+#     {halide}' / '{chain-stem}{imidoyl|thioyl|selenoyl} {halide}'.
 from .handlers.imidoyl_thioyl_halide import (  # noqa: E402
     _is_imidoyl_thioyl_halide,
     name_imidoyl_thioyl_halide,
@@ -773,7 +773,7 @@ _register_inner(
 
 # --- Plan-02 commit 02-13: lactone (Tier-1.5 SHIM with coverage gate; audit
 # +). Coverage gate (ring_size > 8 OR total_heavy <= ring_size + 8)
-# preserved verbatim from composer.py:828-834.
+#     preserved verbatim from composer.py:828-834.
 from .handlers.lactone import _is_lactone, name_lactone  # noqa: E402
 
 _register_inner(
@@ -801,9 +801,9 @@ _register_inner(
 )
 
 # --- Plan-02 commit 02-15 (renumbered; original plan's 02-15 was
-# polyfunctional, deferred to Plan-03 per deferred-items.md): sulfoxide
+#     polyfunctional, deferred to Plan-03 per deferred-items.md): sulfoxide
 # (Tier-1.5 SHIM; the audit +; predicate mutex with ester via
-# principal_group string; safe to extract before ring_ester).
+#     principal_group string; safe to extract before ring_ester).
 from .handlers.sulfoxide import _is_sulfoxide, name_sulfoxide  # noqa: E402
 
 _register_inner(
@@ -817,7 +817,7 @@ _register_inner(
 )
 
 # --- Plan-02 commit 02-16: sulfone (Tier-1.5 SHIM; the audit +;
-# parallel to sulfoxide via principal_group string mutex).
+#     parallel to sulfoxide via principal_group string mutex).
 from .handlers.sulfone import _is_sulfone, name_sulfone  # noqa: E402
 
 _register_inner(
@@ -830,9 +830,9 @@ _register_inner(
     side_effect_inventory=(),
 )
 
-# --- -6I: Se/Te oxide handlers, the Blue Book). Clones of the
-# sulfoxide/sulfone shims over the shared element-generic body; predicates
-# are FG-disjoint from S so priority spacing is cosmetic (right after S).
+# --- -6I: Se/Te oxide handlers (the Blue Book). Clones of the
+#     sulfoxide/sulfone shims over the shared element-generic body; predicates
+#     are FG-disjoint from S so priority spacing is cosmetic (right after S).
 from .handlers.chalcogen_oxide import (  # noqa: E402
     _is_selenone, _is_selenoxide, _is_tellurone, _is_telluroxide,
     name_selenone, name_selenoxide, name_tellurone, name_telluroxide,
@@ -876,7 +876,7 @@ _register_inner(
 )
 
 # --- Plan-02 commit 02-17: thioether (Tier-1.5 SHIM; the audit +;
-# cyclic + fused-heterocycle skip guards mirrored from inline branch).
+#     cyclic + fused-heterocycle skip guards mirrored from inline branch).
 from .handlers.thioether import _is_thioether, name_thioether  # noqa: E402
 
 _register_inner(
@@ -890,7 +890,7 @@ _register_inner(
 )
 
 # --- Plan-02 commit 02-18: phosphine_oxide (Tier-1.5 SHIM; the audit +;
-# direct-return; pool.add + _inject_stereo_if_missing).
+#     direct-return; pool.add() + _inject_stereo_if_missing).
 from .handlers.phosphine_oxide import (  # noqa: E402
     _is_phosphine_oxide,
     name_phosphine_oxide,
@@ -907,7 +907,7 @@ _register_inner(
 )
 
 # --- Plan-02 commit 02-19: phosphate_ester (Tier-1.5 SHIM; the audit +;
-# direct-return; principal_group in {phosphate_triester/diester/monoester}).
+#     direct-return; principal_group in {phosphate_triester/diester/monoester}).
 from .handlers.phosphate_ester import (  # noqa: E402
     _is_phosphate_ester,
     name_phosphate_ester,
@@ -924,8 +924,8 @@ _register_inner(
 )
 
 # --- v50 B2: sulfate ester (esters of sulfuric acid).
-# principal_group in {sulfate_diester, sulfate_monoester}. The sulfur analogue
-# of phosphate_ester; abstained before v50 B2.
+#     principal_group in {sulfate_diester, sulfate_monoester}. The sulfur analogue
+#     of phosphate_ester; abstained before v50 B2.
 from .handlers.sulfate_ester import (  # noqa: E402
     _is_sulfate_ester,
     name_sulfate_ester,
@@ -942,7 +942,7 @@ _register_inner(
 )
 
 # --- a review: pnictogen -inate ester (P/As/Sb) R2E(=O)(OR').
-# principal_group in {phosphinate_ester, arsinate_ester, stibinate_ester}.
+#     principal_group in {phosphinate_ester, arsinate_ester, stibinate_ester}.
 from .handlers.pnictogen_inate_ester import (  # noqa: E402
     _is_pnictogen_inate_ester,
     name_pnictogen_inate_ester,
@@ -959,8 +959,8 @@ _register_inner(
 )
 
 # --- Plan-02 commit 02-20: phosphine (Tier-1.5 SHIM; the audit +;
-# covers tertiary/secondary/primary phosphine variants with benzene-parent
-# skip guard).
+#     covers tertiary/secondary/primary phosphine variants with benzene-parent
+#     skip guard).
 from .handlers.phosphine import _is_phosphine, name_phosphine  # noqa: E402
 
 _register_inner(
@@ -973,11 +973,11 @@ _register_inner(
     side_effect_inventory=(),
 )
 
-# --- a phase: phosphonic_acid substituent-prefix PIN). Parallel
+# --- a phase: phosphonic_acid (substituent-prefix PIN). Parallel
 # to phosphinic_acid; so it intercepts an organyl phosphonic acid
-# (principal_group == 'phosphonic_acid') BEFORE the generic suffix assembler
-# emits the rejected 'ethanephosphonic' parent-hydride-stem form. Fail-closed
-# (None -> cascade-continuation) for a complex organyl.
+#     (principal_group == 'phosphonic_acid') BEFORE the generic suffix assembler
+#     emits the rejected 'ethanephosphonic' parent-hydride-stem form. Fail-closed
+#     (None -> cascade-continuation) for a complex organyl.
 from .handlers.phosphonic_acid import (  # noqa: E402
     _is_phosphonic_acid,
     name_phosphonic_acid,
@@ -993,11 +993,11 @@ _register_inner(
     side_effect_inventory=(),
 )
 
-# --- Phase B: the organo-oxoacids of As and Sb (BB L36051-36054), exact
-# analogues of phosphonic/phosphinic above and registered immediately after
-# them so an organyl As/Sb oxoacid reaches the ACID suffix path. These are
+# --- Phase B: the organo-oxoacids of As and Sb (the Blue Book), exact
+#     analogues of phosphonic/phosphinic above and registered immediately after
+#     them so an organyl As/Sb oxoacid reaches the ACID suffix path. These are
 # oxoacids, NOT organometallics. Fail-closed (None -> cascade-
-# continuation) for a complex organyl, same as the phosphorus siblings.
+#     continuation) for a complex organyl, same as the phosphorus siblings.
 from .handlers.pnictogen_oxoacid import (  # noqa: E402
     _is_arsinic_acid,
     _is_arsinous_acid,
@@ -1023,7 +1023,7 @@ from .handlers.pnictogen_oxoacid import (  # noqa: E402
 
 # a phase: the six trivalent -ous organo-oxoacids register in the same
 # + acid-suffix window as their -onic/-inic siblings, so an organyl -ous
-# acid reaches its substituent-prefix PIN (BB L35465 diphenylarsinous acid)
+# acid reaches its substituent-prefix PIN (the Blue Book diphenylarsinous acid)
 # instead of the round-trippable-but-wrong substitutive form
 # ((hydroxy(phenyl)arsanyl)benzene). Fail-closed for a complex organyl.
 for _pn_priority, _pn_id, _pn_pred, _pn_handler in (
@@ -1053,7 +1053,7 @@ for _pn_priority, _pn_id, _pn_pred, _pn_handler in (
 del _pn_priority, _pn_id, _pn_pred, _pn_handler
 
 # --- Plan-02 commit 02-21: phosphinic_acid (Tier-1.5 SHIM; the audit +;
-# direct-return; pool.add + _inject_stereo_if_missing).
+#     direct-return; pool.add() + _inject_stereo_if_missing).
 from .handlers.phosphinic_acid import (  # noqa: E402
     _is_phosphinic_acid,
     name_phosphinic_acid,
@@ -1070,8 +1070,8 @@ _register_inner(
 )
 
 # --- Plan-02 commit 02-22: ring_assembly (Tier-1.5 SHIM; the audit +;
-# direct-return; predicate = ring_assembly_info AND not chain_is_parent;
-# fires BEFORE complex_ring per composer.py:979 dispatch ordering).
+#     direct-return; predicate = ring_assembly_info AND not chain_is_parent;
+#     fires BEFORE complex_ring per composer.py:979 dispatch ordering).
 from .handlers.ring_assembly import (  # noqa: E402
     _is_ring_assembly,
     name_ring_assembly,
@@ -1089,9 +1089,9 @@ _register_inner(
 
 # --- Plan-02 commit 02-23: polycyclic (Tier-1.5 SHIM with mutex; the audit +
 #; predicate gates on (polycyclic_name AND not chain_is_parent AND
-# not _is_complex_ring_system) to mirror inline gate semantics. Cases that
-# fall through complex_ring rejection are captured by the inline fallback
-# block still present at composer.py:1116+ in Plan-02 (closed in Plan-03).
+#     not _is_complex_ring_system) to mirror inline gate semantics. Cases that
+#     fall through complex_ring rejection are captured by the inline fallback
+#     block still present at composer.py:1116+ in Plan-02 (closed in Plan-03).
 from .handlers.polycyclic import _is_polycyclic, name_polycyclic  # noqa: E402
 
 _register_inner(
@@ -1106,8 +1106,8 @@ _register_inner(
 
 # --- Plan-02 commit 02-24: partial_sat (Tier-1.5 SHIM with same complex_ring
 # mutex pattern as polycyclic; the audit + Predicate gates on
-# (is_cyclic AND not chain_is_parent AND not _is_complex_ring_system);
-# post-complex_ring rejection fallback retained in inline block.
+#     (is_cyclic AND not chain_is_parent AND not _is_complex_ring_system);
+#     post-complex_ring rejection fallback retained in inline block.
 from .handlers.partial_sat import _is_partial_sat, name_partial_sat  # noqa: E402
 
 _register_inner(
@@ -1121,9 +1121,9 @@ _register_inner(
 )
 
 # --- Plan-02 commit 02-25: simple_molecule (LIFT; the audit +).
-# Predicate `not principal_chain and not ring_systems` is mutually
-# exclusive with all other Plan-02 handlers (atom-only molecules); safe
-# to fire at any priority. Priority 2800 per audit.
+#     Predicate `not principal_chain and not ring_systems` is mutually
+#     exclusive with all other Plan-02 handlers (atom-only molecules); safe
+#     to fire at any priority. Priority 2800 per audit.
 from .handlers.simple_molecule import (  # noqa: E402
     _is_simple_molecule,
     name_simple_molecule,
@@ -1140,10 +1140,10 @@ _register_inner(
 )
 
 # --- imidic_ester@90: the imidic acid esters the =NH oxygen-ester handler below does not own
-# (S esters, N-substituted esters, hydrazonates;, the Blue Book-31999).
-# 90 sits ahead of oxime@100 and hydrazone@200, which claim the C=N of such an ester, and ahead
+# (S esters, N-substituted esters, hydrazonates; the Blue Book).
+#     90 sits ahead of oxime@100 and hydrazone@200, which claim the C=N of such an ester, and ahead
 # of ester_family / thioether / imine; the predicate is exact and the handler
-# returns None outside its scope, so every other molecule reaches the same handlers as before.
+#     returns None outside its scope, so every other molecule reaches the same handlers as before.
 from .handlers.imidic_ester import _is_imidic_ester, name_imidic_ester  # noqa: E402
 
 _register_inner(
@@ -1156,9 +1156,9 @@ _register_inner(
     side_effect_inventory=(),
 )
 
-# --- diacylhydrazide: R-CO-NH-NH-CO-R', the Blue Book), ahead of chain_diamide,
+# --- diacylhydrazide: R-CO-NH-NH-CO-R' (the Blue Book), ahead of chain_diamide,
 # noncarbon_ester and ester_family, whose names for the class are wrong (the OPSIN gate holds
-# them off the output); the predicate requires the hydrazide principal group and exactly two acyl groups.
+#     them off the output); the predicate requires the hydrazide principal group and exactly two acyl groups.
 from .handlers.diacylhydrazide import _is_diacylhydrazide, name_diacylhydrazide_handler  # noqa: E402
 
 _register_inner(
@@ -1175,14 +1175,14 @@ _register_inner(
 # internal notes-FRN.md LOCK at priority 2900).
 # Rationale per AUDIT + RESEARCH:
 # - Sits in "specialty intercept" tier alongside simple_molecule
-# (structurally parallel: SMARTS-match intercept BEFORE Tier-A ring/
-# chain composite fires).
+#       (structurally parallel: SMARTS-match intercept BEFORE Tier-A ring/
+#       chain composite fires).
 # - Fires AFTER partial_sat (partial_sat doesn't match acyclic
-# iminoesters).
+#       iminoesters).
 # - Fires BEFORE tier_a_ring (prevents Tier-A from omitting =NH
-# in ring/chain assembly for compounds where iminoester is the
-# defining feature).
-# - Handler internal gate (returns None on no-match) preserves
+#       in ring/chain assembly for compounds where iminoester is the
+#       defining feature).
+#     - Handler internal gate (returns None on no-match) preserves
 # cascade-continuation per -04 first-match-AND-succeeds-wins.
 from .handlers.imidate import _is_imidate, name_imidate  # noqa: E402
 
@@ -1197,12 +1197,12 @@ _register_inner(
 )
 
 # --- a phase closure: chalcogen_ester (Tier-E FRN handler;
-# selenoester + telluroester functional-class). Priority 2950 sits in the
+#     selenoester + telluroester functional-class). Priority 2950 sits in the
 # specialty-intercept tier alongside imidate — fires BEFORE Tier-A
-# ring/chain composite so the {X-alkyl} {chain}X-suffix form is emitted
-# correctly for R-C(=O)-Se-R' and R-C(=O)-Te-R'. The audit originally
+#     ring/chain composite so the {X-alkyl} {chain}X-suffix form is emitted
+#     correctly for R-C(=O)-Se-R' and R-C(=O)-Te-R'. The audit originally
 # backlogged this to a phase; closed inline as part of the FRN canary
-# Tier-A push.
+#     Tier-A push.
 from .handlers.chalcogen_ester import (  # noqa: E402
     _is_chalcogen_ester,
     name_chalcogen_ester,
@@ -1218,10 +1218,10 @@ _register_inner(
     side_effect_inventory=(),  # predicate purity invariant
 )
 
-# --- -05 (a phase): nitrite_ester functional-class). Priority 2960
+# --- -05 (a phase): nitrite_ester (functional-class). Priority 2960
 # in the specialty-intercept tier (after chalcogen_ester, before
 # tier_a_ring). Co-shipped with the nitroso [#6] guard so R-O-N=O ->
-# "<alkyl> nitrite" instead of leaving CCON=O nameless.
+#     "<alkyl> nitrite" instead of leaving CCON=O nameless.
 from .handlers.nitrite_ester import (  # noqa: E402
     _is_nitrite_ester,
     name_nitrite_ester,
@@ -1237,10 +1237,10 @@ _register_inner(
     side_effect_inventory=(),  # predicate purity invariant
 )
 
-# --- nitrate_ester functional-class '<organyl> nitrate').
+# --- nitrate_ester (functional-class '<organyl> nitrate').
 # Priority 2962 in the specialty-intercept tier, beside nitrite_ester.
-# Fires only for one nitric-acid ester group and no principal group, so a
-# molecule with a senior group keeps the 'nitrooxy' prefix.
+#     Fires only for one nitric-acid ester group and no principal group, so a
+#     molecule with a senior group keeps the 'nitrooxy' prefix.
 from .handlers.nitrate_ester import (  # noqa: E402
     _is_nitrate_ester,
     name_nitrate_ester,
@@ -1259,8 +1259,8 @@ _register_inner(
 # --- W3-P08: thiocyanate_ester (<organyl> thiocyanate).
 # Priority 2965 in the specialty-intercept tier (after nitrite_ester,
 # before tier_a_ring). Fires only when principal_group is None so a
-# senior-group molecule (thiocyanate as a plain prefix) is never hijacked.
-# Distinct from isothiocyanate (C-N=C=S -> substitutive isothiocyanato).
+#     senior-group molecule (thiocyanate as a plain prefix) is never hijacked.
+#     Distinct from isothiocyanate (C-N=C=S -> substitutive isothiocyanato).
 from .handlers.thiocyanate import (  # noqa: E402
     _is_thiocyanate,
     name_thiocyanate,
@@ -1278,13 +1278,13 @@ _register_inner(
 
 # --- Plan-02 commit 02-26: ion_dispatch (a phase addition; the audit +).
 # Per internal notes, ion / salt / zwitterion / radical species use a
-# PRE-POOL inline bypass at composer.py:751-768 — that call site STAYS
-# unchanged. This inner-dispatch entry exists for architectural
+#     PRE-POOL inline bypass at composer.py:751-768 — that call site STAYS
+#     unchanged. This inner-dispatch entry exists for architectural
 # uniformity (so all HANDLER_POLICIES + a phase additions appear in
-# the table) but is structurally unreachable: the inline bypass at
-# composer.py:751-768 returns BEFORE control reaches dispatch_inner.
-# Priority 50 places ion_dispatch first in priority order per the
-# audit (lowest priority = first iteration).
+#     the table) but is structurally unreachable: the inline bypass at
+#     composer.py:751-768 returns BEFORE control reaches dispatch_inner.
+#     Priority 50 places ion_dispatch first in priority order per the
+#     audit (lowest priority = first iteration).
 from .handlers.ion_dispatch import (  # noqa: E402
     _is_ion_dispatch,
     name_ion_dispatch,
@@ -1301,9 +1301,9 @@ _register_inner(
 )
 
 # --- Plan-03 commit 03-01: ring_nitrile (Tier-2 mid-tier; the audit +).
-# Predicate: principal_group == 'nitrile' AND is_cyclic AND not chain_is_parent.
-# Body lift: composer.py:4537-4605 (_assemble_ring_nitrile_name, 69 LOC).
-# Inline branch composer.py:1337-1348 REMOVED at this commit.
+#     Predicate: principal_group == 'nitrile' AND is_cyclic AND not chain_is_parent.
+#     Body lift: composer.py:4537-4605 (_assemble_ring_nitrile_name, 69 LOC).
+#     Inline branch composer.py:1337-1348 REMOVED at this commit.
 from .handlers.ring_nitrile import _is_ring_nitrile, name_ring_nitrile  # noqa: E402
 
 _register_inner(
@@ -1318,15 +1318,15 @@ _register_inner(
 
 # --- Plan-03 commit 03-02: amide (Tier-2 mid-tier with polyfunctional + Tier-A
 # mutex; the audit +). Predicate:
-# principal_group in {primary_amide, secondary_amide, tertiary_amide}
-# AND pg_count == 1
-# AND NOT is_polyfunctional (mutex with polyfunctional inline branch at
-# composer.py:870, which fires BEFORE amide in inline cascade order)
-# AND (NOT is_cyclic OR chain_is_parent) (Tier-A mutex — same pattern
-# as partial_sat handler in Plan-02 commit 02-24)
-# Body lift: composer.py:4154-4295 (_assemble_amide_name, 142 LOC).
-# Inline branch composer.py:1343-1356 RETAINED as Tier-A-rejection fallback
-# (composer.py thinning in commit 03-10 consolidates this).
+#       principal_group in {primary_amide, secondary_amide, tertiary_amide}
+#       AND pg_count == 1
+#       AND NOT is_polyfunctional (mutex with polyfunctional inline branch at
+#           composer.py:870, which fires BEFORE amide in inline cascade order)
+#       AND (NOT is_cyclic OR chain_is_parent) (Tier-A mutex — same pattern
+#           as partial_sat handler in Plan-02 commit 02-24)
+#     Body lift: composer.py:4154-4295 (_assemble_amide_name, 142 LOC).
+#     Inline branch composer.py:1343-1356 RETAINED as Tier-A-rejection fallback
+#     (composer.py thinning in commit 03-10 consolidates this).
 from .handlers.amide import _is_amide, name_amide  # noqa: E402
 
 _register_inner(
@@ -1339,26 +1339,26 @@ _register_inner(
     side_effect_inventory=(),
 )
 
-# The hydroxamic acid (-C(=O)-NH-OH, / and the N-substituted sulfonimidic acid
+# The hydroxamic acid (-C(=O)-NH-OH, /) and the N-substituted sulfonimidic acid
 # have no handler of their own: the substituent on the N of the group is a prefix like the others
 # and is built where the other prefixes are (``rules/n_substituted_acids.py``, read by ``general_acyclic`` and
 # ``polyfunctional``).
 
 # --- Task V: N-substituted sulfonamide handler.
-# secondary/tertiary_sulfonamide were PERCEIVED and carried a SUFFIX_FORMS
-# row, but no producer rendered the N-substituent: the suffix paths emitted
-# `methanesulfonamide` for CS(=O)(=O)NC (N-methyl carbon DROPPED) and
-# `sulfanylbenzene` for c1ccccc1S(=O)(=O)NC, both killed one gate later by
+#     secondary/tertiary_sulfonamide were PERCEIVED and carried a SUFFIX_FORMS
+#     row, but no producer rendered the N-substituent: the suffix paths emitted
+#     `methanesulfonamide` for CS(=O)(=O)NC (N-methyl carbon DROPPED) and
+#     `sulfanylbenzene` for c1ccccc1S(=O)(=O)NC, both killed one gate later by
 #.
 #
 # Priority 2970 -- it MUST fire before tier_a_ring. Measured: at 5213
-# (after tier_a_ring) EVERY ring-bearing member of the class was still lost,
-# because Tier-A claimed the molecule first and emitted `sulfanylbenzene`
-# for CNS(=O)(=O)c1ccccc1. The predicate is narrow -- principal_group is
-# secondary/tertiary_sulfonamide only -- so this takes from Tier-A exactly
-# the rows Tier-A was naming WRONG; primary_sulfonamide is excluded, leaving
-# `benzenesulfonamide` / `4-methylbenzenesulfonamide` on the Tier-A path
-# byte-identical. Fail-safe: returns None, so Tier-A and then
+#     (after tier_a_ring) EVERY ring-bearing member of the class was still lost,
+#     because Tier-A claimed the molecule first and emitted `sulfanylbenzene`
+#     for CNS(=O)(=O)c1ccccc1. The predicate is narrow -- principal_group is
+#     secondary/tertiary_sulfonamide only -- so this takes from Tier-A exactly
+#     the rows Tier-A was naming WRONG; primary_sulfonamide is excluded, leaving
+#     `benzenesulfonamide` / `4-methylbenzenesulfonamide` on the Tier-A path
+#     byte-identical. Fail-safe: returns None, so Tier-A and then
 # general_acyclic remain the backstops.
 from .handlers.n_substituted_sulfonamide import (  # noqa: E402
     _is_n_substituted_sulfonamide,
@@ -1377,11 +1377,11 @@ _register_inner(
 
 # --- Plan-03 commit 03-03: amine (Tier-2 mid-tier with polyfunctional + Tier-A
 # mutex; the audit +). Predicate:
-# principal_group in {secondary_amine, tertiary_amine}
-# AND NOT is_polyfunctional
-# AND (NOT is_cyclic OR chain_is_parent) (Tier-A mutex)
-# Body lift: composer.py:4296-4536 (_assemble_amine_name, 241 LOC).
-# Inline branch composer.py:1374-1386 RETAINED as Tier-A-rejection fallback.
+#       principal_group in {secondary_amine, tertiary_amine}
+#       AND NOT is_polyfunctional
+#       AND (NOT is_cyclic OR chain_is_parent) (Tier-A mutex)
+#     Body lift: composer.py:4296-4536 (_assemble_amine_name, 241 LOC).
+#     Inline branch composer.py:1374-1386 RETAINED as Tier-A-rejection fallback.
 from .handlers.amine import _is_amine, name_amine  # noqa: E402
 
 _register_inner(
@@ -1395,9 +1395,9 @@ _register_inner(
 )
 
 # --- Wave2 T2a: N-substituted acyclic imine. BB VERBATIM
-# 'N-methylethanimine (PIN)'. Bare imines keep the generic suffix path;
-# this fires only when the broadened imine SMARTS perceived an
-# N-substituent on the imine nitrogen (amine-handler mutex gates).
+#     'N-methylethanimine (PIN)'. Bare imines keep the generic suffix path;
+#     this fires only when the broadened imine SMARTS perceived an
+#     N-substituent on the imine nitrogen (amine-handler mutex gates).
 from .handlers.imine import _is_n_substituted_imine, name_imine  # noqa: E402
 
 _register_inner(
@@ -1412,8 +1412,8 @@ _register_inner(
 
 # --- functional-group perception fix (a phase): hydroxylamine handler. Parent hydride "hydroxylamine"
 # with N-/O- substituent locants. Fires when the perceived
-# hydroxylamine FG is the PCG (senior to amine in SENIORITY_ORDER) — otherwise
-# the N,O are dropped and the molecule names as the bare chain (CCCNO -> propane).
+#     hydroxylamine FG is the PCG (senior to amine in SENIORITY_ORDER) — otherwise
+#     the N,O are dropped and the molecule names as the bare chain (CCCNO -> propane).
 from .handlers.hydroxylamine import _is_hydroxylamine, name_hydroxylamine  # noqa: E402
 
 _register_inner(
@@ -1428,11 +1428,11 @@ _register_inner(
 
 # --- W3-P15: azine handler. Substitutive 'ylidene' derivatives of hydrazine
 #: R2C=N-N=CR2 -> di(propan-2-ylidene)hydrazine (symmetric) /
-# (butan-2-ylidene)(cyclohexylidene)hydrazine (unsymmetric). pg=None (no
-# characteristic group); the predicate perceives the acyclic C=N-N=C motif
-# on the graph directly (NOT a global-table SMARTS — the motif recurs
-# ring-internally in kekulised diazines). Fail-closed; reuses the ylidene
-# BFS + substituent pipeline.
+#     (butan-2-ylidene)(cyclohexylidene)hydrazine (unsymmetric). pg=None (no
+#     characteristic group); the predicate perceives the acyclic C=N-N=C motif
+#     on the graph directly (NOT a global-table SMARTS — the motif recurs
+#     ring-internally in kekulised diazines). Fail-closed; reuses the ylidene
+#     BFS + substituent pipeline.
 from .handlers.azine import _is_azine, name_azine  # noqa: E402
 
 _register_inner(
@@ -1447,16 +1447,16 @@ _register_inner(
 
 # --- Plan-03 commit 03-04: ring_ester (Tier-2 mid-tier direct-return; audit
 # +). Predicate:
-# principal_group == 'ester'
-# AND exocyclic_esters from rules.esters.detect_exocyclic_esters(mol)
-# AND NOT _is_complex_ring_system(mol)
-# ring_ester fires BEFORE polyfunctional + ester-family + Tier-A in the
-# inline cascade order (composer.py:850), AND BEFORE partial_sat (which
-# can match cyclic-ester molecules and return None, blocking ring_ester).
-# Priority 1450 places ring_ester between lactam (1400) and the reserved
-# polyfunctional slot (1500), preserving inline cascade order.
-# Body lift: composer.py:3204-3455 (_assemble_ring_with_ester_prefixes, 254 LOC).
-# Inline branch composer.py:850-865 REMOVED at this commit.
+#       principal_group == 'ester'
+#       AND exocyclic_esters from rules.esters.detect_exocyclic_esters(mol)
+#       AND NOT _is_complex_ring_system(mol)
+#     ring_ester fires BEFORE polyfunctional + ester-family + Tier-A in the
+#     inline cascade order (composer.py:850), AND BEFORE partial_sat (which
+#     can match cyclic-ester molecules and return None, blocking ring_ester).
+#     Priority 1450 places ring_ester between lactam (1400) and the reserved
+#     polyfunctional slot (1500), preserving inline cascade order.
+#     Body lift: composer.py:3204-3455 (_assemble_ring_with_ester_prefixes, 254 LOC).
+#     Inline branch composer.py:850-865 REMOVED at this commit.
 from .handlers.ring_ester import _is_ring_ester, name_ring_ester  # noqa: E402
 
 _register_inner(
@@ -1471,13 +1471,13 @@ _register_inner(
 
 
 # --- D3: chain_diamide (acyclic diamide with optional N-substituents).
-# Priority 1490 places it between ring_ester(1450) and ester_family(1500),
-# intercepting mixed primary + N-substituted acyclic diamides BEFORE the
-# polyfunctional / ester_family path double-counts the terminal secondary
+#     Priority 1490 places it between ring_ester(1450) and ester_family(1500),
+#     intercepting mixed primary + N-substituted acyclic diamides BEFORE the
+#     polyfunctional / ester_family path double-counts the terminal secondary
 # amide (-> 'unknown') or principal_group_branch_overlap sweeps the N-alkyl carbons.
-# TIGHT predicate (exactly 2 chain-end amides) so mono-amides, diacids,
-# esters, and triamides fall through unchanged. oxamide (2-C diamide) is
-# caught upstream at dispatch and never reaches here.
+#     TIGHT predicate (exactly 2 chain-end amides) so mono-amides, diacids,
+#     esters, and triamides fall through unchanged. oxamide (2-C diamide) is
+#     caught upstream at dispatch and never reaches here.
 from .handlers.diamide import _is_chain_diamide, name_chain_diamide_handler  # noqa: E402
 
 _register_inner(
@@ -1497,10 +1497,10 @@ _register_inner(
 # --- Plan-07 commit 07-01: ester_family composite (closes 3 of 8 deferred
 # handlers: polyfunctional, multi_ester, ester). Per internal notes +
 # -02 Option A composite-handler resolution path. Priority
-# 1500 fires AFTER ring_ester(1450) per inline cascade order.
+#     1500 fires AFTER ring_ester(1450) per inline cascade order.
 # --- W3-P07: non-carbon ester handler (pseudoester / sulfonic ester / sulfinic
-# ester). Distinct principal_group values ('pseudoester' / 'sulfonic_ester' /
-# 'sulfinic_ester') that never collide with 'ester', so priority 1495 (just
+#     ester). Distinct principal_group values ('pseudoester' / 'sulfonic_ester' /
+#     'sulfinic_ester') that never collide with 'ester', so priority 1495 (just
 # before ester_family) fires them via a disjoint predicate. IUPAC
 # / /.
 from .handlers.noncarbon_ester import (  # noqa: E402
@@ -1556,7 +1556,7 @@ _register_inner(
 # --- a phase Plan-03-02: tier_a_ring composite (a phase Plan-06
 # substrate; UNCHANGED handler body). Per internal notes + -02
 # Option A: encodes the Tier-A pool-compete cascade
-# (composer.py:1006-1322, ~316 LOC) as a SINGLE composite handler
+#     (composer.py:1006-1322, ~316 LOC) as a SINGLE composite handler
 # so the dispatch_inner first-match-wins interface (a phase
 # internal notes / a phase amendment) stays untouched.
 #
@@ -1601,11 +1601,11 @@ _register_inner(
 
 # --- a phase Plan-02-03: general_acyclic catch-all (DECOMP-01 closure).
 # Per internal notes + -02 + -04 first-match-AND-succeeds-wins.
-# Predicate _is_general_acyclic returns True for the chain-fallback
+#     Predicate _is_general_acyclic returns True for the chain-fallback
 # section's effective domain (per.2-06 CASE B refinement: defers
-# to inline amide/amine cascade branches in composer.py:917-931 since
-# handler-side _is_amide/_is_amine predicates are stricter than the
-# inline guards). Priority 99999 fires LAST so all specialized handlers
+#     to inline amide/amine cascade branches in composer.py:917-931 since
+#     handler-side _is_amide/_is_amine predicates are stricter than the
+#     inline guards). Priority 99999 fires LAST so all specialized handlers
 # get first chance. Closes the general_acyclic deferral from a phase
 # Plan-03 SUMMARY + brings INNER_DISPATCH_TABLE to 33 entries.
 from .handlers.general_acyclic import (  # noqa: E402
@@ -1634,10 +1634,10 @@ _register_inner(
 
 # --- a phase Plan-02-03: lock the inner dispatch table per a phase
 # internal notes + fix (160.1-REVIEW). Eager freeze eliminates the
-# lazy-init race in _SORTED_ENTRIES_CACHE (lines 304-308). All 33 entries
+#     lazy-init race in _SORTED_ENTRIES_CACHE (lines 304-308). All 33 entries
 # have now been registered: 32 from a phase + 160.1 + 1 from a phase
 # (general_acyclic). Per.2-04 the freeze MUST land in the
-# SAME commit as the last _register_inner call.
+#     SAME commit as the last _register_inner call.
 freeze_inner_table()
 
 # Eagerly populate the sorted cache to close entirely (no lazy-init race):

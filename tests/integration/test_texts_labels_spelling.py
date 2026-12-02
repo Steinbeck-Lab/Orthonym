@@ -1,15 +1,15 @@
 """Texts, labels and spelling (user decisions of 2026-09-29), the two engine classes.
 
 A. Carbon-free compounds carry a preselected name at most, never a PIN.
-    PREFERRED IUPAC NAMES (the Blue Book): "the label 'PIN' is added to
+   PREFERRED IUPAC NAMES (the Blue Book): "the label 'PIN' is added to
    the names of compounds whose parent hydride contains at least one of the
    following elements: B, Si, Ge, Sn, Pb, N, P, As, Sb, Bi, O, S, Se, Te, Po, F, Cl,
    Br, I, At, and that also contain at least one carbon atom in their structure";
-   :2058 the PIN rules for such compounds "that do not contain carbon... will be
-   discussed in a further publication... the label 'preselected name' is added to
-   appropriate names"; PRESELECTED NAMES (:2062); '(HO)3PO phosphoric acid
-   (preselected name)' (:2076), 'sulfuric acid (preselected name)' (:35449),
-   'tetrachlorosilane (preselected name)' (:35758). The Blue Book labels no
+   the PIN rules for such compounds "that do not contain carbon ... will be
+   discussed in a further publication ... the label 'preselected name' is added to
+   appropriate names"; PRESELECTED NAMES; '(HO)3PO phosphoric acid
+   (preselected name)', 'sulfuric acid (preselected name)',
+   'tetrachlorosilane (preselected name)'. The Blue Book labels no
    carbon-free structure '(PIN)'; the online errata (iupac.qmul.ac.uk/bibliog/BBerrors.html)
    read "For phosphane (PIN) read phosphane (preselected name)". User decision
    2026-11-02 ("decide what the Blue Book says", which replaces the paper-run label
@@ -17,17 +17,17 @@ A. Carbon-free compounds carry a preselected name at most, never a PIN.
    systematic_verified with is_pin False, and the PIN tier declines it. The name is
    unchanged. A carbon-containing compound keeps its label.
 
-B. A multiplied organic cation in a salt takes 'bis', 'tris',... when it carries a
+B. A multiplied organic cation in a salt takes 'bis', 'tris', ... when it carries a
    cumulative cationic suffix or is a substituted parent cation, and every
-   multiplied ion takes the nesting mark. (:43564)
-   'bis(methanaminium) sulfate (PIN)'; (1) (:41431) "These cationic
+   multiplied ion takes the nesting mark.
+   'bis(methanaminium) sulfate (PIN)'; "These cationic
    suffixes are used with the multiplying prefixes 'bis', 'tris', etc. to denote
-   multiplicity"; (c) (:7110); (c) (:7035) "any component which is
+   multiplicity";; "any component which is
    substituted automatically requires use of the multiplicative forms 'bis',
-   'tris', etc."; (c) (:7104) a component beginning with a multiplicative
-   prefix is enclosed; (:7446) nesting order {[({})]}. A retained name
-   plus 'ium' ('anilinium') and a metal cation ('disodium carbonate (PIN)',:31579)
-   keep 'di'; so does a simple anion ('calcium diacetate (PIN)',:31571).
+   'tris', etc."; a component beginning with a multiplicative
+   prefix is enclosed; () nesting order {[({[( )]})]}. A retained name
+   plus 'ium' ('anilinium') and a metal cation ('disodium carbonate (PIN)')
+   keep 'di'; so does a simple anion ('calcium diacetate (PIN)').
 
 Every shipped name is read back by a FRESH OPSIN call outside the engine
 (``tests.support.rt_assert.assert_full_rt``, full InChIKey). Fixtures are Blue Book
@@ -71,14 +71,14 @@ def _row(smiles, tier):
 # ---------------------------------------------------------------------------
 
 CARBON_FREE = [
-    ("OS(=O)(=O)O", "sulfuric acid"),                    # (preselected name):35449
+    ("OS(=O)(=O)O", "sulfuric acid"),                    # (preselected name)
     ("N", "ammonia"),
     ("[O-]S(=O)O", "hydrogen sulfite"),
-    ("Cl[Si](Cl)(Cl)Cl", "tetrachlorosilane"),           # (preselected name):35758
+    ("Cl[Si](Cl)(Cl)Cl", "tetrachlorosilane"),           # (preselected name)
     ("F[P-](F)(F)(F)(F)F", "hexafluoro-λ5-phosphanuide"),
-    ("O=P(O)(O)O", "phosphoric acid"),                   # (preselected name):2076
+    ("O=P(O)(O)O", "phosphoric acid"),                   # (preselected name)
     ("P", "phosphane"),                                  # BB row 12.1, 'preselected'
-    ("[NH4+]", "azanium"),                               # (preselected name):41373
+    ("[NH4+]", "azanium"),                               # (preselected name)
 ]
 
 
@@ -98,10 +98,10 @@ def test_a_carbon_free_compound_is_a_preselected_name_below_the_pin(smiles, expe
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    ("[Na+].OC([O-])=O", "sodium hydrogen carbonate"),               # (PIN):31623
+    ("[Na+].OC([O-])=O", "sodium hydrogen carbonate"),               # (PIN)
     ("CC[NH+](CC)CC.OS(=O)(=O)[O-]",
-     "N,N-diethylethanaminium hydrogen sulfate"),                    # (PIN):43566
-    ("C[NH3+].[Cl-]", "methanaminium chloride"),                     #:4712
+     "N,N-diethylethanaminium hydrogen sulfate"),                    # (PIN)
+    ("C[NH3+].[Cl-]", "methanaminium chloride"),                     #
     ("C", "methane"),
 ])
 def test_a_a_compound_with_carbon_keeps_its_pin_label(smiles, expected):
@@ -116,21 +116,21 @@ def test_a_a_compound_with_carbon_keeps_its_pin_label(smiles, expected):
 # ---------------------------------------------------------------------------
 
 MULTIPLIED = [
-    # the Blue Book PIN,:43564) and its hydrogen-anion sibling
+    # the Blue Book PIN and its hydrogen-anion sibling
     ("C[NH3+].C[NH3+].[O-]S(=O)(=O)[O-]", "bis(methanaminium) sulfate"),
     ("C[NH3+].C[NH3+].OP(=O)([O-])[O-]", "bis(methanaminium) hydrogen phosphate"),
-    # other cumulative cationic suffixes (Table 7.4, (1))
+    # other cumulative cationic suffixes (Table 7.4)
     ("CC[NH3+].CC[NH3+].CC[NH3+].[O-]P(=O)([O-])[O-]", "tris(ethanaminium) phosphate"),
     ("C1CCC(CC1)[NH3+].C1CCC(CC1)[NH3+].[O-]S(=O)(=O)[O-]",
      "bis(cyclohexanaminium) sulfate"),
     ("CC=[NH2+].CC=[NH2+].[O-]S(=O)(=O)[O-]", "bis(ethaniminium) sulfate"),
     ("CC(=O)[NH3+].CC(=O)[NH3+].[O-]S(=O)(=O)[O-]", "bis(acetamidium) sulfate"),
     ("CC#[NH+].CC#[NH+].[O-]S(=O)(=O)[O-]", "bis(acetonitrilium) sulfate"),
-    # substituted parent cations (c))
+    # substituted parent cations
     ("C[S+](C)C.C[S+](C)C.[O-]S(=O)(=O)[O-]", "bis(trimethylsulfanium) sulfate"),
     ("c1ccc(cc1)[I+]c1ccccc1.c1ccc(cc1)[I+]c1ccccc1.[O-]S(=O)(=O)[O-]",
      "bis(diphenyliodanium) sulfate"),
-    # anions that begin with a multiplying prefix (c), (c))
+    # anions that begin with a multiplying prefix
     ("[Ca+2].[O-]C(=O)C(F)(F)F.[O-]C(=O)C(F)(F)F", "calcium bis(trifluoroacetate)"),
     ("[Ca+2].[O-]C(=O)C(Cl)Cl.[O-]C(=O)C(Cl)Cl", "calcium bis(dichloroacetate)"),
     # nesting of the enclosing mark
@@ -149,14 +149,14 @@ def test_b_multiplied_ion_spelling(smiles, expected, tier):
 
 
 def test_b_milestone1500_aluminium_salt_takes_brackets():
-    # milestone1500 row; (:7478) stereodescriptor parentheses count,
-    # (:7509) consecutive marks of one level take the next. Aluminium:
+    # milestone1500 row; stereodescriptor parentheses count,
+    # consecutive marks of one level take the next. Aluminium:
     # no PIN status (the Blue Book), so systematic_verified.
     # PINC lane (fix a performance pass): an anion word of an unsubstituted parent with locants and stereodescriptors takes 'tri'
-    # and the enclosing marks, not 'tris': General methodology (:7029) (a) "simple components... functionalized
-    # parent hydrides... are multiplied by... 'di', 'tri'", (c) "any component which is substituted automatically
-    # requires use of the multiplicative forms 'bis', 'tris'" (:7035); (e) (:7104) "functionalized parent
-    # hydrides with locants"; (2R)-3-hydroxypropane-1,2-diyl di[(3E,5E)-hepta-3,5-dienoate] (PIN) (:47993). OPSIN 2.9.0
+    # and the enclosing marks, not 'tris': General methodology (a) "simple components ... functionalized
+    # parent hydrides ... are multiplied by ... 'di', 'tri'", (c) "any component which is substituted automatically
+    # requires use of the multiplicative forms 'bis', 'tris'"; "functionalized parent
+    # hydrides with locants"; (2R)-3-hydroxypropane-1,2-diyl di[(3E,5E)-hepta-3,5-dienoate] (PIN). OPSIN 2.9.0
     # reads 'aluminium tri[(2E,4E)-hexa-2,4-dienoate]' to the full key.
     smiles = "C/C=C/C=C/C(=O)[O-].C/C=C/C=C/C(=O)[O-].C/C=C/C=C/C(=O)[O-].[Al+3]"
     for tier in ("pin", "best-effort"):
@@ -167,13 +167,13 @@ def test_b_milestone1500_aluminium_salt_takes_brackets():
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    # retained name + 'ium' (1)) keeps 'di' (d))
+    # retained name + 'ium' keeps 'di'
     ("[NH3+]c1ccccc1.[NH3+]c1ccccc1.[O-]S(=O)(=O)[O-]", "dianilinium sulfate"),
     ("NC(N)=[NH2+].NC(N)=[NH2+].[O-]C([O-])=O", "diguanidinium carbonate"),
     # a simple anion and a metal cation keep 'di'
-    ("CC(=O)[O-].CC(=O)[O-].[Ca+2]", "calcium diacetate"),           # (PIN):31571
+    ("CC(=O)[O-].CC(=O)[O-].[Ca+2]", "calcium diacetate"),           # (PIN)
     ("[Mg+2].CS(=O)(=O)[O-].CS(=O)(=O)[O-]", "magnesium dimethanesulfonate"),
-    ("[Na+].[Na+].[O-]C([O-])=O", "disodium carbonate"),             # (PIN):31579
+    ("[Na+].[Na+].[O-]C([O-])=O", "disodium carbonate"),             # (PIN)
 ])
 def test_b_simple_ions_keep_di(smiles, expected):
     row = _row(smiles, "pin")

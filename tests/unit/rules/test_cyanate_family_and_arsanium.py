@@ -1,8 +1,8 @@
 """The chalcogen cyanic acids and their anions, and the arsanium and tellanium cations.
 
- "Cyanic acid" (the Blue Book): "Cyanic acid is the retained name for NC-OH"; 'thiocyanic acid (PIN)'
-(:30987); the prefixes 'thiocyanato', 'selenocyanato', 'tellurocyanato' (:30981); an '-ic acid' gives the '-ate' anion
-.: a substituted mononuclear parent hydride cation is the hydride name + 'ium', as
+"Cyanic acid" (the Blue Book): "Cyanic acid is the retained name for NC-OH"; 'thiocyanic acid (PIN)'
+; the prefixes 'thiocyanato', 'selenocyanato', 'tellurocyanato'; an '-ic acid' gives the '-ate' anion
+. a substituted mononuclear parent hydride cation is the hydride name + 'ium', as
 'chlorotri(methyl)phosphanium (PIN)'.
 """
 import pytest

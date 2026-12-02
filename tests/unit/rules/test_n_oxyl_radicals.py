@@ -1,9 +1,9 @@
 """N-oxyl (aminoxyl) radicals R2N-O. --.
 
-the Blue Book (:40677-40705): the radical is named "(1) additively,
+the Blue Book: the radical is named "(1) additively,
 using the term 'oxyl'", and "Method (1) generates preferred IUPAC names";
-'aminoxyl' is retained (:40681,:40699) and its substituted form is the PIN
-'(ClCH2)2N-O. bis(chloromethyl)aminoxyl (PIN)' (:40703).
+'aminoxyl' is retained and its substituted form is the PIN
+'(ClCH2)2N-O. bis(chloromethyl)aminoxyl (PIN)'.
 
 Every expected name is checked two ways: the exact string, and a strict OPSIN
 -r round trip (canonical SMILES with the radical dot), because the full
@@ -23,8 +23,8 @@ def _name(smiles: str, tier: str = "pin") -> dict:
 
 
 N_OXYL = [
-    ("N[O]", "aminoxyl"),                                    # BB:40699 (preselected)
-    ("ClCN(CCl)[O]", "bis(chloromethyl)aminoxyl"),           # BB:40703 (PIN)
+    ("N[O]", "aminoxyl"),                                    # the Blue Book (preselected)
+    ("ClCN(CCl)[O]", "bis(chloromethyl)aminoxyl"),           # the Blue Book (PIN)
     ("CN(C)[O]", "dimethylaminoxyl"),
     ("CN[O]", "methylaminoxyl"),
     ("CC(C)(C)N([O])C(C)(C)C", "di-tert-butylaminoxyl"),

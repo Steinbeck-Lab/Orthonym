@@ -2,11 +2,11 @@
 End-to-end tests for a phase accuracy bug fixes.
 
 Tests validate fixes for:
--: Aromatic substituent detection (phenyl -> hexyl)
--: Bicyclo substituent and unsaturation naming
--: Fused ring partial saturation (tetrahydronaphthalene)
--: Heterocycle-as-substituent naming (partially addressed)
--: N-substituent stereochemistry
+- Aromatic substituent detection (phenyl -> hexyl)
+- Bicyclo substituent and unsaturation naming
+- Fused ring partial saturation (tetrahydronaphthalene)
+- Heterocycle-as-substituent naming (partially addressed)
+- N-substituent stereochemistry
 
 These tests ensure all accuracy fixes work together without regression
 and cover the compound classes identified in GAP_ANALYSIS.md.

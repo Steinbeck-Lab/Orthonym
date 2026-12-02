@@ -2,19 +2,19 @@
 
 The rule
 --------
- (the Blue Book): "The name of an isotopically substituted compound is formed by
+(the Blue Book): "The name of an isotopically substituted compound is formed by
 adding or inserting the nuclide symbol(s) enclosed in parentheses, preceded by any necessary
 locant(s), letters, and/or numerals, before the part of the compound that is isotopically
-substituted."; '1-(aminomethyl)cyclopentan-1-(18O)ol (PIN)' (:43744).
+substituted."; '1-(aminomethyl)cyclopentan-1-(18O)ol (PIN)'.
 
- (:44180): "In preferred IUPAC names, locants are omitted if no locants are necessary
+: "In preferred IUPAC names, locants are omitted if no locants are necessary
 in unmodified names. However, if isotopic modification requires a locant to specify its
 position, then all locants must be specified and none are omitted."; 'ethan(2H)ol (PIN) (as in
-ethanol)' (:44184); '(2-13C)ethan-1-ol [not (2-13C)ethanol]' (:44186). (:44190):
+ethanol)'; '(2-13C)ethan-1-ol [not (2-13C)ethanol]'.:
 "Locants are omitted when there is only one atom of a given element."
 
- (:43834): 'methan(2H,18O)ol (PIN)' (:43840). (:44208): '(1-2H1)ethan-1-(2H)ol
-(PIN)' (:44214) -- a carbon label in front of the parent, the label of the '-ol' oxygen before
+: 'methan(2H,18O)ol (PIN)'.: '(1-2H1)ethan-1-(2H)ol
+(PIN)' -- a carbon label in front of the parent, the label of the '-ol' oxygen before
 the suffix.
 
 So the nuclide of the oxygen (sulfur, selenium, tellurium) that a '-ol' ('-thiol', '-selenol',
@@ -24,12 +24,12 @@ free spelling of the unlabelled name when that label needs no locant ('ethan(18O
 
 A multiplied suffix
 -------------------
- (:43770): "When two characteristic groups are isotopically modified in different ways
+: "When two characteristic groups are isotopically modified in different ways
 so that they cannot be combined using multiplicative terms such as 'di-', 'bis-', etc., the
 isotopically modified characteristic group with the greater number of modifications is chosen as
 the principal characteristic group to be cited as a suffix; the other characteristic is then
 cited as a prefix."; copies modified the same way: 'cyclohexane-1,1-di[(14C)carboxylic acid]
-(PIN)' (:43774). Neither form is built, so a name with the descriptor in front of a multiplied
+(PIN)'. Neither form is built, so a name with the descriptor in front of a multiplied
 '-XH' suffix ('(18O)ethane-1,2-diol', PIN '2-hydroxyethan-1-(18O)ol') is never labelled a PIN;
 best-effort keeps its RT-exact name.
 
@@ -39,23 +39,23 @@ analogue on a locanted spelling ('ethane-1-(34S)thiol'), all labelled pin_verifi
 
 Controls: a carbon label keeps its locant and its front place; an amine nitrogen keeps the
 combined front descriptor (gold V47-/03); a label on a 'hydroxy' prefix stays before the
-prefix ('(2R)-2-(2H)hydroxy-3-hydroxy(1-2H)propanal (PIN)',:44219).
+prefix ('(2R)-2-(2H)hydroxy-3-hydroxy(1-2H)propanal (PIN)').
 
 A retained one-word name (fix a performance pass)
 --------------------------------------
- (:43824): "In a name consisting of one word, the isotopic descriptor is placed before
+: "In a name consisting of one word, the isotopic descriptor is placed before
 the name, with an appropriate locant. This method is preferred to that of placing the
 descriptor before the implied name of the characteristic group." ('(N-2H1)acetamide (PIN)',
-:43828; '(N-2H2)aniline (PIN)',:43830). The retained name 'phenol',:26764) is not
+; '(N-2H2)aniline (PIN)'). The retained name 'phenol' is not
 a parent-hydride stem plus an '-ol' suffix, so it offers no slot before its 'ol' ('phen(18O)ol'
 is the placement disprefers): the descriptor stands before the name, after any
-substituent prefix ('2-methoxy(3,4,5,6-3H4)phenol (PIN)',,:44168), and the one oxygen
-takes no locant,:44190): '(18O)phenol', '4-methyl(18O)phenol'.
+substituent prefix ('2-methoxy(3,4,5,6-3H4)phenol (PIN)'), and the one oxygen
+takes no locant: '(18O)phenol', '4-methyl(18O)phenol'.
 
 One letter locant cited both for a hydrogen nuclide and for the nuclide of the element it
 names ('(O-2H,O-18O)phenol') is not a Blue Book spelling: the Blue Book gives that heteroatom
-nuclide no locant, '(O-2H,18O)acetic acid (PIN)',:43808), '(18O-2H,18O)acetic acid
-(PIN)' (:43810). The search shares one locant across the descriptor and does not build that
+nuclide no locant, '(O-2H,18O)acetic acid (PIN)', '(18O-2H,18O)acetic acid
+(PIN)'. The search shares one locant across the descriptor and does not build that
 form, so the name is labelled below the PIN; best-effort keeps it RT-exact.
 """
 import re
@@ -77,24 +77,24 @@ from tests.support.pin_tiers import (
 pytestmark = pytest.mark.opsin_gate
 
 PIN_ROWS = [
-    ("NCC1([18OH])CCCC1", "1-(aminomethyl)cyclopentan-1-(18O)ol"),     #:43744
-    ("CC[18OH]", "ethan(18O)ol"),                                        # as:44184
-    ("C[18OH]", "methan(18O)ol"),                                        # as:43840
+    ("NCC1([18OH])CCCC1", "1-(aminomethyl)cyclopentan-1-(18O)ol"),     #
+    ("CC[18OH]", "ethan(18O)ol"),                                        # as
+    ("C[18OH]", "methan(18O)ol"),                                        # as
     ("CC(C)[18OH]", "propan-2-(18O)ol"),
     ("[18OH]C1CCCCC1", "cyclohexan(18O)ol"),
     ("[SiH3][18OH]", "silan(18O)ol"),
     ("CC[34SH]", "ethane(34S)thiol"),
     ("C[34SH]", "methane(34S)thiol"),
-    ("C[13CH2][18OH]", "(1-13C)ethan-1-(18O)ol"),                        # as:44214
-    ("[2H]C([2H])([2H])C[18OH]", "(2,2,2-2H3)ethan-1-(18O)ol"),          # as:44214
+    ("C[13CH2][18OH]", "(1-13C)ethan-1-(18O)ol"),                        # as
+    ("[2H]C([2H])([2H])C[18OH]", "(2,2,2-2H3)ethan-1-(18O)ol"),          # as
 ]
 
 CONTROL_ROWS = [
-    ("[13CH3]CO", "(2-13C)ethan-1-ol"),                                  #:44186
+    ("[13CH3]CO", "(2-13C)ethan-1-ol"),                                  #
     ("CCC[34SH]", "propane-1-(34S)thiol"),
     ("C[13CH2][15NH2]", "(1-13C,15N)ethan-1-amine"),                     # gold V47-ISO
     ("OC(=O)CC[18OH]", "3-(18O)hydroxypropanoic acid"),
-    ("N[14CH2]C1(O)CCCC1", "1-[amino(14C)methyl]cyclopentan-1-ol"),     #:43742
+    ("N[14CH2]C1(O)CCCC1", "1-[amino(14C)methyl]cyclopentan-1-ol"),     #
     ("OC1CCC(CC[18OH])CC1", "4-[2-(18O)hydroxyethyl]cyclohexan-1-ol"),
     ("CC(=[18O])C", "propan-2-(18O)one"),
     ("OC[13CH2]O", "(13C)ethane-1,2-diol"),
@@ -111,22 +111,22 @@ MULTIPLIED_SUFFIX_ROWS = [
 ]
 
 
-# fix a performance pass: the retained one-word name 'phenol',:43824)
+# fix a performance pass: the retained one-word name 'phenol'
 RETAINED_NAME_ROWS = [
     ("c1ccccc1[18OH]", "(18O)phenol"),
     ("Cc1ccc(cc1)[18OH]", "4-methyl(18O)phenol"),
-    ("COc1ccccc1[18OH]", "2-methoxy(18O)phenol"),                       # as:44168
+    ("COc1ccccc1[18OH]", "2-methoxy(18O)phenol"),                       # as
 ]
 
 RETAINED_NAME_CONTROL_ROWS = [
-    ("c1ccccc1O[2H]", "(O-2H)phenol"),                                   # as:43830
-    ("COc1c([3H])c([3H])c([3H])c([3H])c1O", "2-methoxy(3,4,5,6-3H4)phenol"),  #:44168
+    ("c1ccccc1O[2H]", "(O-2H)phenol"),                                   # as
+    ("COc1c([3H])c([3H])c([3H])c([3H])c1O", "2-methoxy(3,4,5,6-3H4)phenol"),  #
 ]
 
 # (smiles, a letter locant cited for a hydrogen nuclide and for its own element's nuclide)
 SHARED_LETTER_LOCANT_ROWS = [
     ("c1ccccc1[18O][2H]", "(O-2H,O-18O)phenol"),
-    ("CC(=O)[18O][2H]", "(O-2H,O-18O)acetic acid"),                      # PIN:43810
+    ("CC(=O)[18O][2H]", "(O-2H,O-18O)acetic acid"),                      # PIN
 ]
 
 # (unlabelled name, offset of its '-ol' / '-thiol', a slot before that suffix)
@@ -149,7 +149,7 @@ SLOT_ROWS = [
 def test_pin(smiles, pin):
     if is_carbon_free(smiles):
         # a preselected name, no PIN: changed asserted label 2026-11-02 (user decision "decide what the Blue Book
-        # says"; was pin_verified), ``pin_tiers.CARBON_FREE_RULE``, the Blue Book,:2058)
+        # says"; was pin_verified)``pin_tiers.CARBON_FREE_RULE`` (the Blue Book)
         assert_preselected_at_both_tiers(smiles, pin)
         return
     assert_pin_at_both_tiers(smiles, pin)
