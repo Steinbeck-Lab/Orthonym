@@ -1720,8 +1720,10 @@ def _name_aromatic_n_oxide(mol, matches, features: Any = None) -> Optional[str]:
 
     # Name the base compound recursively
     from .fragment_naming import name_fragment_recursively
+    from ..rules.ring_pnictogen_heterone import heterone_as_prefix
     try:
-        base_name = name_fragment_recursively(modified_smiles)
+        with heterone_as_prefix():          # an amine oxide outranks a heterone: it stays 'oxo'
+            base_name = name_fragment_recursively(modified_smiles)
     except Exception:
         return None
 
@@ -1772,8 +1774,10 @@ def _name_aliphatic_n_oxide(mol, matches) -> Optional[str]:
 
     # Name the base amine recursively
     from .fragment_naming import name_fragment_recursively
+    from ..rules.ring_pnictogen_heterone import heterone_as_prefix
     try:
-        base_name = name_fragment_recursively(modified_smiles)
+        with heterone_as_prefix():          # an amine oxide outranks a heterone: it stays 'oxo'
+            base_name = name_fragment_recursively(modified_smiles)
     except Exception:
         return None
 
@@ -1826,8 +1830,10 @@ def _name_imine_n_oxide(mol, matches) -> Optional[str]:
         return None
 
     from .fragment_naming import name_fragment_recursively
+    from ..rules.ring_pnictogen_heterone import heterone_as_prefix
     try:
-        base_name = name_fragment_recursively(modified_smiles)
+        with heterone_as_prefix():          # an amine oxide outranks a heterone: it stays 'oxo'
+            base_name = name_fragment_recursively(modified_smiles)
     except Exception:
         return None
 
@@ -5679,7 +5685,7 @@ def _build_bicyclo_principal_suffix(
         suffix_str = f"-{locant_str}-{full_suffix}"
     else:
         suffix_str = f"-{full_suffix}"
-    return suffix_str, (not multiplier)
+    return suffix_str, (not multiplier and full_suffix[:1] in "aeiouy")  # 'e' elided before a vowel only
 
 
 def _heteromonocycle_oxo_prefix_ring(features: Any) -> Optional[Set[int]]:
