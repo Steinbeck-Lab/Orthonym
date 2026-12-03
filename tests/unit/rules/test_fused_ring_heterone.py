@@ -6,8 +6,13 @@ book: '1H-1λ4-thiophen-1-one (PIN)', '2H-2λ6-naphtho[1,8-cd][1,2]oxathiole-2,2
 mancude parent, so it counts in the indicated hydrogen, and its =O takes two of its hydrogen atoms.
 A benzo name cites the lambda token at its heteroatom locant: '1λ4,5-benzodithiepine (PIN)'.
 
-These parents are not printed with a lambda state in the book, so the names are labelled below the PIN
-(``data.halogen_ring_parents``) and ship at the best-effort tier.
+The ring sulfur heterones take the PIN ("When a group -SO- or -SO2- is part of a ring system ... This method generates
+preferred IUPAC names", thioketone oxides): the site's one indicated hydrogen is that of its λ parent hydride
+, not an excess one. Moved from systematic_verified on 2026-12-03; evidence: the old count gave 0 for the
+book's own '1H-1λ4-thiophen-1-one (PIN)' and '5H-λ6-thianthrene-5,5-dione (PIN)', which cite one each, and an
+independent matching count gives 1 for every sulfur row here; the 2,3-dihydro rows follow '2,3-dihydro-1H-inden-1-one
+(PIN)', the triones the imide '2-phenyl-1H-isoindole-1,3(2H)-dione (PIN)'. The iodine heterone's parent is
+not printed with a lambda state in the book, so it is labelled below the PIN (``data.halogen_ring_parents``).
 """
 import pytest
 from rdkit import Chem
@@ -18,18 +23,18 @@ pytestmark = pytest.mark.unit
 
 
 @pytest.mark.opsin_gate
-@pytest.mark.parametrize("smiles,name", [
-    ("OI1(=O)OC(=O)c2ccccc12", "1-hydroxy-1λ5,2-benziodoxole-1,3-dione"),
-    ("O=C1NS(=O)(=O)c2ccccc12", "1H-1λ6,2-benzothiazole-1,1,3(2H)-trione"),
-    ("CN1C(=O)c2ccccc2S1(=O)=O", "2-methyl-1H-1λ6,2-benzothiazole-1,1,3(2H)-trione"),
-    ("O=S1C=Cc2ccccc21", "1H-1λ4-benzothiophen-1-one"),
-    ("O=S1(=O)C=Cc2ccccc21", "1H-1λ6-benzothiophene-1,1-dione"),
-    ("O=S1(=O)CCc2ccccc21", "2,3-dihydro-1H-1λ6-benzothiophene-1,1-dione"),
-    ("O=S1CCc2ccccc21", "2,3-dihydro-1H-1λ4-benzothiophen-1-one"),
+@pytest.mark.parametrize("smiles,name,tier", [
+    ("OI1(=O)OC(=O)c2ccccc12", "1-hydroxy-1λ5,2-benziodoxole-1,3-dione", "systematic_verified"),
+    ("O=C1NS(=O)(=O)c2ccccc12", "1H-1λ6,2-benzothiazole-1,1,3(2H)-trione", "pin_verified"),
+    ("CN1C(=O)c2ccccc2S1(=O)=O", "2-methyl-1H-1λ6,2-benzothiazole-1,1,3(2H)-trione", "pin_verified"),
+    ("O=S1C=Cc2ccccc21", "1H-1λ4-benzothiophen-1-one", "pin_verified"),
+    ("O=S1(=O)C=Cc2ccccc21", "1H-1λ6-benzothiophene-1,1-dione", "pin_verified"),
+    ("O=S1(=O)CCc2ccccc21", "2,3-dihydro-1H-1λ6-benzothiophene-1,1-dione", "pin_verified"),
+    ("O=S1CCc2ccccc21", "2,3-dihydro-1H-1λ4-benzothiophen-1-one", "pin_verified"),
 ])
-def test_fused_ring_heterone(smiles, name):
+def test_fused_ring_heterone(smiles, name, tier):
     row = name_best_effort(smiles)
-    assert row["name"] == name and row["tier"] == "systematic_verified", row
+    assert row["name"] == name and row["tier"] == tier, row
     assert_full_rt(row["name"], smiles, what="best-effort: ")
 
 

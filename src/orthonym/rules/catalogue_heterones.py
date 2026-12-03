@@ -77,8 +77,11 @@ def catalogue_heterone_name(mol: Optional[Chem.Mol]) -> Optional[str]:
         from ..metrics.provenance import record_non_pin_fragment
         record_non_pin_fragment(name)
         return name
+    # the lambda token joins the benzo heteroatom locants ('1λ4,5-benzodithiepine (PIN)', fused ring systems with skeletal
+    # atoms with nonstandard bonding numbers, the Blue Book)
+    lam_stem = merge_lambda_into_benzo_locants(stem, mol, ring_atoms, atom_to_locant) or f"{token}-{stem}"
     if len(nh) == 1:
-        name = f"{token}-{stem}-{suffix_locants}({nh[0]}H)-{suffix}"
+        name = f"{lam_stem}-{suffix_locants}({nh[0]}H)-{suffix}"
         n_atom = next(i for i in ring_atoms if atom_to_locant[i] == nh[0])
         if mol.GetBondBetweenAtoms(n_atom, host.GetIdx()) is None:
             # the book's added-hydrogen spelling is the sultam's, an N-H beside the lambda atom; an N-H
@@ -91,11 +94,18 @@ def catalogue_heterone_name(mol: Optional[Chem.Mol]) -> Optional[str]:
             return name
     elif not nh and not any(mol.GetAtomWithIdx(i).GetTotalNumHs() and mol.GetAtomWithIdx(i).GetSymbol() != "C"
                             for i in ring_atoms):
-        name = f"{loc}H-{token}-{stem}-{suffix_locants}-{suffix}"
+        name = f"{loc}H-{lam_stem}-{suffix_locants}-{suffix}"
     else:
         return None
     from .charged_router import _full_inchikey_rt_ok
-    return name if _full_inchikey_rt_ok(mol, name) else None
+    if not _full_inchikey_rt_ok(mol, name):
+        return None
+    if host.GetSymbol() != "S":
+        # thioketone oxides word the ring heterone for a ring -SO- or -SO2- (the Blue Book); Se and Te by analogy
+        from ..metrics.provenance import record_non_pin_label
+        record_non_pin_label(name, rule="P-64.4.2", detail="the ring heterone of P-64.4.2 is worded for a ring sulfur; "
+                                                           "the selenium and tellurium ring heterones are named by analogy")
+    return name
 
 
 def _core_of_the_bare_parent(mol: Chem.Mol, outside) -> Optional[tuple]:

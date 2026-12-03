@@ -58,7 +58,7 @@ from orthonym.data import ALL_RETAINED_NAMES, GENERAL_RETAINED_NAMES
 from orthonym.data.pin_policy import is_pin_denied
 from orthonym.data.retained_names import RETAINED_NAMES
 from tests.support.pin_tiers import (
-    assert_declined_at_default, assert_not_pin_labelled, assert_pin_at_both_tiers,
+    assert_not_pin_labelled, assert_pin_at_both_tiers,
 )
 
 pytestmark = pytest.mark.opsin_gate
@@ -99,11 +99,13 @@ def test_the_systematic_pin_is_emitted_at_both_tiers(smiles, trivial, pin):
     assert_not_pin_labelled(smiles, trivial)
 
 
-def test_saccharin_is_no_pin_and_the_default_tier_declines_it():
-    """(): the sultam PIN is a heterone, not a trivial name. No PIN is built for this
-    structure (the lambda-6 ring-sulfur heterone class), so the default tier declines; best-effort
-    still names it, systematically and RT-exact."""
-    assert_declined_at_default(_SACCHARIN)
+def test_saccharin_is_no_pin_and_the_heterone_is():
+    """The sultam PIN is a heterone, not a trivial name (sultams, the Blue Book). Since 2026-12-03 the heterone
+    is built with the PIN label (before, the sulfur site's own indicated hydrogen counted as excess and the default
+    tier declined). Evidence for the move: the imide pattern '2-phenyl-1H-isoindole-1,3(2H)-dione (PIN)'; an
+    independent matching count gives the one indicated hydrogen the name cites, and the old count gave 0 for the
+    book's own '1H-1λ4-thiophen-1-one (PIN)'; reverting the count fails this test."""
+    assert_pin_at_both_tiers(_SACCHARIN, "1H-1λ6,2-benzothiazole-1,1,3(2H)-trione")
     assert_not_pin_labelled(_SACCHARIN, "saccharin")
 
 

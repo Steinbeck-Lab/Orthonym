@@ -311,7 +311,21 @@ def _fused_ring_heterone(mol) -> Optional[str]:
     except Exception:  # noqa: BLE001 -- the additive form below stays the answer
         return None
     name = got[0] if isinstance(got, tuple) else got
-    return name if isinstance(name, str) and LAMBDA in name and name.endswith('one') else None
+    if not (isinstance(name, str) and LAMBDA in name and name.endswith('one')):
+        return None
+    from ..metrics.provenance import record_non_pin_label
+    if any(a.GetSymbol() in ('Se', 'Te') and a.IsInRing() and any(
+            b.GetBondTypeAsDouble() == 2.0 and b.GetOtherAtom(a).GetSymbol() == 'O' and not b.IsInRing()
+            for b in a.GetBonds()) for a in mol.GetAtoms()):
+        # thioketone oxides word the ring heterone for a ring -SO- or -SO2-; Se and Te by analogy, as above
+        record_non_pin_label(name, rule="P-64.4.2", detail="the ring heterone of P-64.4.2 is worded for a ring sulfur; the "
+                                                          "selenium and tellurium ring heterones are named by analogy")
+    if Chem.GetFormalCharge(mol):
+        # an ion's parent holds its ionic centre: anions and cations rank above the ketone class,
+        # so a heterone suffix with the ionic centre cited as a prefix ('2-(3-sulfonatopropyl)-...-trione') is no PIN
+        record_non_pin_label(name, rule="P-41", detail="an ion named with a heterone suffix and its ionic centre as a "
+                                                       "prefix: the ionic centre belongs to the parent")
+    return name
 
 
 def name_ring_chalcogen_oxide(mol) -> Optional[str]:
