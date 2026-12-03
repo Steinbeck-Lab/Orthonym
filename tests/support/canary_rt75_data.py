@@ -986,7 +986,9 @@ CANARY_COMPOUNDS = [
         # a phase-01: decomposition now produces more complete fragment name
         # a phase: ring ketone -> -one suffix (this sentinel name
         # is malformed both before & after — RT=False unchanged, no RT regression).
-        "N-heptanoyl(2S)-5-aminoazol-3-one",
+        # 2026-12-03 (lane fri: the decorated fused prefix gets its tautomer check on its own side of the molecule):
+        # the amide parent with the fusion prefix, OPSIN 2.9.0 fixed-H InChI and full key equal to the input.
+        "N-[(7aS)-1-oxo-5,6,7,7a-tetrahydro-1H-pyrrolizin-3-yl]heptanamide",
     ),
     # Failure taxonomy sentinels: stereo_mismatch (2 compounds)
     (

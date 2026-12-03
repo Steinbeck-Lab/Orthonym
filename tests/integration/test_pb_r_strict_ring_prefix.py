@@ -434,10 +434,19 @@ def test_fix1_an_n_yl_takes_added_hydrogen():
     assert_full_rt(row["name"], smiles)
 
 
+def test_fix1_the_tetrahydroquinolinyl_row_takes_the_pin_prefix():
+    # row 'F3' was a decline while only '2-methyl-1,2,3,4-tetrahydroquinolin-1-yl' (the retained-hydro catalogue) was
+    # built; the PIN prefix is '2-methyl-3,4-dihydroquinolin-1(2H)-yl' ('1-(3,4-dihydroquinolin-1(2H)-yl)ethan-1-
+    # one (PIN)'), and since 2026-12-03 (lane fri: a fused prefix with substituents gets its tautomer check on its own side of the molecule)
+    # the strict path builds it (OPSIN 2.9.0 fixed-H InChI and key equal)
+    smiles = "CC1CCc2ccccc2N1c1ccc(C(C)NC)nc1"
+    row = _row(smiles)
+    assert row["name"] == "N-methyl-1-[5-(2-methyl-3,4-dihydroquinolin-1(2H)-yl)pyridin-2-yl]ethan-1-amine", row
+    assert row["tier"] == "pin_verified" and row["is_pin"], row
+    assert_full_rt(row["name"], smiles)
+
+
 @pytest.mark.parametrize("label,smiles", [
-    # '2-methyl-1,2,3,4-tetrahydroquinolin-1-yl' (the retained-hydro catalogue); the PIN prefix is
-    # '2-methyl-3,4-dihydroquinolin-1(2H)-yl'
-    ("F3 tetrahydroquinolin-1-yl", "CC1CCc2ccccc2N1c1ccc(C(C)NC)nc1"),
     # two pyridines tie on the amine nitrogen; the lower prefix locants decide
     ("F2 tied pyridines", "CN1C(=C(C(=N1)Br)[N+](=O)[O-])N2CCC(CC2)N(C3=CN=C(C=C3)OC(F)F)C4=C(C=CN=C4)OC"),
     # the PIN of an azo compound with no senior group is a diazene

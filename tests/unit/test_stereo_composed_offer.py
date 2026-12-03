@@ -33,9 +33,13 @@ _AZABICYCLO = "C[C@H]1CCOC[C@@H]2N1C3=NC(=NC4=C3C(=NC(=C4F)Cl)N2C5CC5)OC[C@@]67C
 _AZABICYCLO_REPEATED = (
     "(3S,3R,5S,8R)-12-chloro-9-cyclopropyl-13-fluoro-16-[(3-fluoro-1-azabicyclo[3.3.0]octan-5-yl)methoxy]-3-methyl-"
     "6-oxa-2,9,11,15,17-pentaazatetracyclo[8.7.1.0^2,8.0^14,18]octadeca-1(18),10,12,14,16-pentaene")
+# 2026-12-03: the pyrrolizine group takes its fusion name (two five-membered rings: a fusion name, not von Baeyer,
+# the Blue Book; every position modified by hydro, so 'tetrahydro' cites no locants) since the fused prefix
+# builder checks the tautomer of a prefix with substituents on its own side; was '{[(3R,5S)-3-fluoro-1-azabicyclo
+# [3.3.0]octan-5-yl]methoxy}'. OPSIN reads the new name to the input (fixed-H InChI, stereo and full key equal).
 _AZABICYCLO_PLACED = (
-    "(3S,8R)-12-chloro-9-cyclopropyl-13-fluoro-16-{[(3R,5S)-3-fluoro-1-azabicyclo[3.3.0]octan-5-yl]methoxy}-3-methyl-"
-    "6-oxa-2,9,11,15,17-pentaazatetracyclo[8.7.1.0^2,8.0^14,18]octadeca-1(18),10,12,14,16-pentaene")
+    "(3S,8R)-12-chloro-9-cyclopropyl-13-fluoro-16-{[(2R,7aS)-2-fluorotetrahydro-1H-pyrrolizin-7a(5H)-yl]methoxy}-"
+    "3-methyl-6-oxa-2,9,11,15,17-pentaazatetracyclo[8.7.1.0^2,8.0^14,18]octadeca-1(18),10,12,14,16-pentaene")
 # PubChem CID57339753: one descriptor at each repeated locant, and every stereo unit stated (16 of 16)
 _SULFOOXY = (
     "C1=C[C@H]([C@H]([C@@H]([C@H]1N([C@H]2C=C[C@H]([C@H]([C@@H]2OS(=O)(=O)O)OS(=O)(=O)O)OS(=O)(=O)O)"

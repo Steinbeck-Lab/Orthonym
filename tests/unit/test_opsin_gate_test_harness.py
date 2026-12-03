@@ -55,8 +55,14 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 # phenyl}-4-(2-methylpropyl)-1H-pyrrole-2,5-dione', the count-keyed 'pentyloxy' prefix fixed at its producer), so the
 # pair stopped disagreeing, as designed. The new one is canary call 179 (DK-NOTEXACT in
 # tests/unit/rules/test_opsin_format_compliance.py): its ungated name is a wrong molecule and the gate voids it.
-CANARY = "CCCCCCC(=O)NC1=CC(=O)[C@@H]2CCCN12"
-CANARY_UNGATED_NAME = "(7aS)-N-heptanoyl-3-amino-5,6,7,7a-tetrahydro-1H-pyrrolizin-1-one"
+#
+# 2026-12-03 (lane fri: a fused prefix with substituents gets its tautomer check on its own side of the molecule): canary call 179 is named correctly with the gate off now
+# ('N-[(7aS)-1-oxo-5,6,7,7a-tetrahydro-1H-pyrrolizin-3-yl]heptanamide'), so the pair stopped disagreeing, as designed.
+# The new one is canary call 182 (tropisetron hydrochloride, `_NOT_RT_EXACT_SHIP_DEFECTS` of
+# tests/unit/rules/test_opsin_format_compliance.py): its ungated name leaves out the hydrogen chloride, a different
+# molecule, and the gate voids it.
+CANARY = "CN1[C@@H]2CC[C@H]1C[C@@H](OC(=O)c1c[nH]c3ccccc13)C2.Cl"
+CANARY_UNGATED_NAME = "(1R,3r,5S)-tropan-3-yl 1H-indole-3-carboxylate"
 
 
 # ---------------------------------------------------------------------------

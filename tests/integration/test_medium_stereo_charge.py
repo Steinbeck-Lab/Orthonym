@@ -65,7 +65,9 @@ STEREO_AUTOUNLOCK = [
     ),
     pytest.param(
         _TRICYCLIC_AZA,
-        "(11S,12R)",
+        # 2026-12-03 (lane fri: a fused prefix with substituents gets its tautomer check on its own side of the molecule): the fused prefix takes its fusion name, '(7S,8R)-...-hexahydro-2H-benzo[e]isoindol-2-yl'
+        # (OPSIN 2.9.0 fixed-H InChI, stereo and key equal); was the von Baeyer prefix with '(11S,12R)'
+        "(7S,8R)",
         id="tricyclic-aza-11S12R",
         # tier contract (see test_stereo_auto_unlock): runs with the OPSIN validity gate
         # on, as the engine ships.

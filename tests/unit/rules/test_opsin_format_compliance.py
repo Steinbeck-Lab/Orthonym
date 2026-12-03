@@ -425,10 +425,8 @@ CANARY_KNOWN_DEFECTS = {
         "unknown organic compound",
         "DK-NOTEXACT", (174,),
     ),
-    "CCCCCCC(=O)NC1=CC(=O)[C@@H]2CCCN12": (
-        "N-heptanoyl(7aS)-3-amino-5,6,7,7a-tetrahydropyrrolizin-1(3aH)-one",
-        "DK-NOTEXACT", (179,),
-    ),
+    # call 179 left the list 2026-12-03 (lane fri: a fused prefix with substituents gets its tautomer check on its own side of the molecule): named
+    # 'N-[(7aS)-1-oxo-5,6,7,7a-tetrahydro-1H-pyrrolizin-3-yl]heptanamide', OPSIN 2.9.0 full-key exact
     "CN1[C@@H]2CC[C@H]1C[C@@H](OC(=O)c1c[nH]c3ccccc13)C2.Cl": (
         "(1R,3r,5S)-tropan-3-yl 1H-indole-3-carboxylate—hydrogen chloride (1/1)",
         "DK-NOTEXACT", (182,),

@@ -376,7 +376,9 @@ _RT_BREADTH_GAPS = {
     "021_udp_sugar",
     # "023_serine_succinate" -- REMOVED 2026-08-21: now round-trips
     # (verify_or_none True): '4-[(S)-2-amino-2-carboxyethoxy]-4-oxobutanoic acid'.
-    "025_pyrrolizinone_amide",
+    # "025_pyrrolizinone_amide" -- REMOVED 2026-12-03 (lane fri, the decorated fused prefix gets its tautomer check on
+    # its own side of the molecule): 'N-[(7aS)-1-oxo-5,6,7,7a-tetrahydro-1H-pyrrolizin-3-yl]heptanamide', OPSIN 2.9.0
+    # fixed-H InChI and full key equal to the input.
 }
 
 _RT_GAP_REASON = (
@@ -402,7 +404,7 @@ _RT_PARAMS = [
     for p in DEPTH_LIMIT_COMPOUNDS
 ]
 
-assert len(_RT_BREADTH_GAPS) == 4, "the measured gap list changed size"  # 6 until 017 left it (PB lane S, 2026-10-16), 5 until 002 left it (lane/l17 item 12)
+assert len(_RT_BREADTH_GAPS) == 3, "the measured gap list changed size"  # 4 until 025 left it (2026-12-03), 6 until 017 left it (PB lane S, 2026-10-16), 5 until 002 left it (lane/l17 item 12)
 assert _RT_BREADTH_GAPS <= {p.id for p in DEPTH_LIMIT_COMPOUNDS}, (
     "a _RT_BREADTH_GAPS id does not match any DEPTH_LIMIT_COMPOUNDS param"
 )

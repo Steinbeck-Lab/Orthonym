@@ -78,7 +78,9 @@ TIER_PROPAGATION_WITNESSES = [
 # abstain byte-identically both before and after the fix -- the default-tier
 # non-widening witnesses.
 DEFAULT_STILL_ABSTAINS = [
-    "CCC[C@H](N)C(=O)N(C)[C@H]1CC[C@@H]2CN(Cc3ccc(C(F)(F)F)cc3)C[C@@H]21",  # row 23
+    # row 23 left the list 2026-12-03 (lane fri: a fused prefix with substituents gets its tautomer check on its own side of the molecule): the default tier names it
+    # '(2S)-2-amino-N-methyl-N-[(3aR,4S,6aS)-2-{[4-(trifluoromethyl)phenyl]methyl}octahydrocyclopenta[c]pyrrol-4-yl]
+    # pentanamide' (pin_verified; OPSIN 2.9.0 fixed-H InChI, stereo and key equal), which this fix did not cause
     "O=C(c1c2ccccc2cc2ccccc12)N1CCN(c2ccc(C(F)(F)F)cn2)CC1",                # row 31
     "O=C(Nc1ccc(Cl)c(C(=O)N(Cl)/N=C/CC(F)(F)F)c1)C1C(c2cc(Cl)cc(Cl)c2)C1(Cl)Cl",  # row 121
     "CN=C(NCC1(O)CCSC1)N1CCN(C(C)C(F)(F)F)CC1",                            # row 132
@@ -145,7 +147,7 @@ def test_tier_propagation_roundtrips(eng, smi):
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smi", DEFAULT_STILL_ABSTAINS)
 def test_default_tier_unchanged(pin_eng, smi):
-    # These 6 rows abstain at PIN default both BEFORE and AFTER the fix
+    # These rows abstain at PIN default both BEFORE and AFTER the fix
     # (verified via scripts/an A/B check on src/orthonym/assembly/
     # substituent_enumerator.py) -- best_effort_ctx is unset at default tier,
     # so name_substituent's effective allow_mancude is unchanged there. Needs

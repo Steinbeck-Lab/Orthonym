@@ -73,7 +73,9 @@ def test_a_substituent_descriptor_stands_in_front_of_its_prefix():
     row = Orthonym(general_fallback=True, general_fallback_unverified=True,
                    allow_aromatic_general=True).name_tiered("C1CN([C@@H](C2=C1NC=N2)C3=CC4=CC=CC=C4C=N3)C(=O)C5=C6C=CC(=CN6N=C5)C7=NC=CN=C7")
     assert row["verified"] == "opsin_cip_dialect"
-    assert row["name"].startswith("[(2S)-2-(isoquinolin-3-yl)-3,7,9-triazabicyclo[4.3.0]nona-1(6),8-dien-3-yl]")
+    # 2026-12-03 (lane fri: a fused prefix with substituents gets its tautomer check on its own side of the molecule): the prefix takes its fusion name; was '[(2S)-2-(isoquinolin-3-yl)-3,7,9-
+    # triazabicyclo[4.3.0]nona-1(6),8-dien-3-yl]'. The descriptor still stands in front of its prefix.
+    assert row["name"].startswith("[(4S)-4-(isoquinolin-3-yl)-1,4,6,7-tetrahydro-5H-imidazo[4,5-c]pyridin-5-yl]")
 
 
 def test_a_block_that_cites_a_locant_twice_is_refused():
@@ -87,7 +89,8 @@ def test_a_block_that_cites_a_locant_twice_is_refused():
 # judge only consults at D, labels the input with the name's letter there (checked here without the judge)
 MANCUDE_CONFLICTS = [
     ("CC(C)(C)C1=NC=C(O1)C(=O)N2CCC3=C([C@@H]2C4=CC5=CC=CC=C5C=N4)N=CN3",
-     "(2-tert-butyl-1,3-oxazol-5-yl)[(2R)-2-(isoquinolin-3-yl)-3,7,9-triazabicyclo[4.3.0]nona-1(6),8-dien-3-yl]"
+     # 2026-12-03 (lane fri: a fused prefix with substituents gets its tautomer check on its own side of the molecule): the prefix takes its fusion name (was '3,7,9-triazabicyclo[4.3.0]...')
+     "(2-tert-butyl-1,3-oxazol-5-yl)[(4R)-4-(isoquinolin-3-yl)-1,4,6,7-tetrahydro-5H-imidazo[4,5-c]pyridin-5-yl]"
      "methanone", {16: ("R", "S")}),
     ("C1C[C@H]2C3=NC4=CC5=C(C=C4N=C3[C@@H]1C6=NC(=C(N=C26)C#N)C#N)N=C7[C@@H]8CC[C@H](C7=N5)C9=NC(=C(N=C89)C#N)C#N",
      None, {26: ("S", "R"), 29: ("R", "S")}),

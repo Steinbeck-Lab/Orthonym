@@ -879,11 +879,60 @@ def _same_tautomer(mol, name: str) -> bool:
     return tautomer_verdict(Chem.MolToSmiles(mol), parsed) == "ok"
 
 
+def _side_hydride(mol, system: Set[int], exo: FrozenSet[int]):
+    """The substituent side of ``mol``: every atom reached from ``system`` without crossing an ``exo`` atom (the parent
+    side), each bond to the parent side replaced by hydrogen atoms (one per bond order; the caller cuts one single bond),
+    sanitized; None when it fails or when the side reaches every atom."""
+    seen, stack = set(), list(system)
+    while stack:
+        a = stack.pop()
+        if a in seen or a in exo:
+            continue
+        seen.add(a)
+        stack.extend(nb.GetIdx() for nb in mol.GetAtomWithIdx(a).GetNeighbors())
+    if len(seen) == mol.GetNumAtoms():
+        return None
+    rw = Chem.RWMol(Chem.Mol(mol))
+    for a in seen:
+        atom = rw.GetAtomWithIdx(a)
+        cut = sum(1 if b.GetIsAromatic() else int(round(b.GetBondTypeAsDouble()))
+                  for b in atom.GetBonds() if b.GetOtherAtomIdx(a) not in seen)
+        atom.SetNumExplicitHs(atom.GetTotalNumHs() + cut)
+        atom.SetNoImplicit(True)
+    for a in sorted(set(range(rw.GetNumAtoms())) - seen, reverse=True):
+        rw.RemoveAtom(a)
+    try:
+        side = rw.GetMol()
+        Chem.SanitizeMol(side)
+        return side
+    except Exception:  # noqa: BLE001 -- a side RDKit cannot draw is no check: the caller declines
+        return None
+
+
+def _decorated_tautomer_ok(mol, system: Set[int], exo: FrozenSet[int], name: str) -> bool:
+    """The radical read-back of ``name`` (``_same_tautomer_as_radical``) for a bare prefix (no ``exo``: ``mol`` is the
+    ring system), or for a decorated one on its side of the molecule (``_side_hydride``) with the name read without its
+    stereodescriptors; False when the side cannot be cut."""
+    if not exo:
+        return _same_tautomer_as_radical(mol, name)
+    from ...assembly.memo import ion_parent_var
+    if ion_parent_var.get():
+        # the neutral ring of a ring ion is named with that ring as the parent (``ion_locants``): a decorated prefix
+        # here would let a group outside the ring take the parent ('...urea' for a ring '-ium'), so it is declined
+        return False
+    side = _side_hydride(mol, system, exo)
+    if side is None:
+        return False
+    from ..stereochemistry import strip_stereo
+    return _same_tautomer_as_radical(side, strip_stereo(name))
+
+
 def _same_tautomer_as_radical(mol, name: str) -> bool:
     """OPSIN's reading of the '-yl' prefix ``name`` (a radical), its free valence capped with a
     hydrogen atom, is the input's tautomer: equal fixed-H InChIs (``validation.protonation_identity.
     tautomer_verdict``), the check ``_same_tautomer`` makes for a whole name. ``mol`` is the ring
-    system with the broken bond left as a hydrogen atom, so the capped parse is that hydride.
+    system, or the prefix's side of the molecule (``_side_hydride``), with the broken bond left as a hydrogen atom, so
+    the capped parse is that hydride.
     False when OPSIN cannot read the name or the verdict is not 'ok'. A C60 name is read by the engine's own
     reader where it ships (``_same_tautomer``)."""
     from ...data.fullerene_c60 import C60_CORE_TOKEN
@@ -960,8 +1009,9 @@ def build_fused_decorated_substituent(mol, attach: int, outside: Set[int]) -> Op
     whole molecule's CIP labels on the ring locants, so the attachment atom's is the one in context; a stereogenic unit
     of a prefix of the system is cited by that prefix's namer at the front of the prefix ('17-[(2R)-6-methylheptan-2-
     yl]'), and the read-back of the whole name checks it. None when a step declines (the caller keeps its older path):
-    a ring system bonded to the parent side more than once, a tautomer-sensitive hydrogen placement, isotope labels
-    pending, a lone-pair centre."""
+    a ring system bonded to the parent side more than once, a hydrogen placement whose tautomer the read-back on the
+    prefix's own side of the molecule does not confirm (``_decorated_tautomer_ok``), isotope labels pending, a lone-pair
+    centre."""
     if mol is None or attach is None or not outside:
         return None
     system = next((s for s in selection.ring_systems(mol) if attach in s), None)
@@ -1023,8 +1073,10 @@ def _substituent_name(mol, system: Set[int], attach: int, options, exo: FrozenSe
     if picked is None:
         return None
     name, parent, bps = picked
-    # the radical read-back compares the whole of ``mol``; a decorated substituent has no such molecule
-    if sensitive and (exo or not _same_tautomer_as_radical(mol, name)):
+    # the radical read-back compares the whole of ``mol``; a decorated substituent is compared on its own side of the
+    # molecule (``_side_hydride``), the name read without its stereodescriptors (the verdict does not read stereo, and
+    # OPSIN reads no radical name with a descriptor on its free-valence atom)
+    if sensitive and not _decorated_tautomer_ok(mol, system, exo, name):
         return None
     if any(not bp.is_pin_form for bp in bps):
         from ..bridged_fused import _record_general_bridge

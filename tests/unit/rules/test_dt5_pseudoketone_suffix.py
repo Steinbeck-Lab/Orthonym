@@ -39,13 +39,16 @@ def test_a_senior_group_takes_the_suffix_and_the_lactone_is_oxo(smiles, name):
     assert (d.get("name"), d.get("tier"), d.get("is_pin")) == (name, "pin_verified", True), d
 
 
-def test_an_ester_senior_to_the_lactone_still_declines_at_the_pin_tier():
-    """An acyclic ester is class 9, senior to a pseudoketone: the builder does not name it (the class name
-    'acetate' is not a suffix it spells), and the breadth tier keeps a name."""
+def test_an_ester_senior_to_the_lactone_takes_the_ring_as_an_oxo_prefix():
+    """An acyclic ester is class 9, senior to a pseudoketone: the ester is the parent and the lactone ring an organyl
+    group with 'oxo', as '...-4-oxo-2,3,4,5-tetrahydro-1,5-benzothiazepin-3-yl acetate (PIN)' (the Blue Book).
+    Changed 2026-12-03 from a decline at the PIN tier: the fused prefix builder now checks the tautomer of a prefix with
+    substituents on its own side of the molecule; OPSIN reads the name to the input (fixed-H InChI and key equal)."""
     smiles = 'CC(=O)Oc1ccc2n1CC(=O)OC2'
-    assert name_default(smiles).get("tier") != "pin_verified"
-    b = name_breadth(smiles)
-    assert b.get("name") and name_is_rt_exact(b["name"], smiles), b
+    name = '3-oxo-3,4-dihydro-1H-pyrrolo[2,1-c][1,4]oxazin-6-yl acetate'
+    assert name_is_rt_exact(name, smiles)
+    d = name_default(smiles)
+    assert (d.get("name"), d.get("tier")) == (name, "pin_verified"), d
 
 
 def test_a_cyclic_hydrazonamide_unit_is_skeletal():
