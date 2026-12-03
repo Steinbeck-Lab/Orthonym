@@ -225,7 +225,7 @@ POLYCYCLIC_VB_FIXES = [
         "c3ccccc32)NC1=O",
         "indol",
         id="indolinone-derivative",
-marks=_XF_INDOLONE,
+        # the strict xfail went XPASS 2026-12-03 (lane fri: a fused prefix with substituents gets its tautomer check on its own side of the molecule): the decorated 2,3-dihydro-1H-indol-2-one substituent is built
     ),
     pytest.param(
         "CC(C)=CCC/C(C)=C/CC[C@]1(C)Cc2c(c(O)cc3c2"
@@ -519,8 +519,9 @@ SMALL_STEREO_PARENT_BASELINE = [
     ),
     pytest.param(
         "CCCCCCC(=O)NC1=CC(=O)[C@@H]2CCCN12",
-        # a phase-01: decomposition now produces acyl prefix form
-        "heptanoyl",
+        # 2026-12-03 (lane fri: a fused prefix with substituents gets its tautomer check on its own side of the molecule): the amide is the parent, 'N-[(7aS)-1-oxo-5,6,7,7a-tetrahydro-1H-pyrrolizin-3-yl]heptanamide'
+        # (OPSIN 2.9.0 fixed-H InChI and key equal); was the acyl prefix form 'heptanoyl...'
+        "heptanamide",
         id="ster04-pyrrolizinone-amide",
     ),
     # Breadth job 1: with the suite's gate off this row passed on a wrong molecule,

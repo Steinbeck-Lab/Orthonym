@@ -79,16 +79,49 @@ def _reads_back(mol, name: str) -> bool:
         return False
 
 
+def core_outranked(mol, name: str) -> bool:
+    """True when another ring system of ``mol`` outranks the fused core ``name`` is built on as the parent.
+
+    ``name_fused_heterocycle`` matches a retained core before it weighs the other ring systems; the ring that ranks
+    higher is the parent: "general criteria for determining ring seniority ... are applied successively", a
+    heterocycle, a nitrogenous one, more rings, ... (the Blue Book), '2-[(naphthalen-2-yl)methyl]pyridine
+    (PIN) (pyridine > naphthalene)'. Declining the junior core leaves the molecule to the route that takes
+    the senior system as the parent ('3-methyl-4-(1-methyl-1H-indol-3-yl)-9H-pyridazino[3,4-b]indole', not the
+    pyridazino[3,4-b]indol-4-yl prefix on the indole). The test is the label guard's
+    (``ring_parent_seniority``): a name with a suffix or a charge is not judged."""
+    try:
+        from rdkit import Chem
+
+        from .ring_parent_seniority import ring_parent_seniority_rows
+        return bool(ring_parent_seniority_rows(Chem.MolToSmiles(mol), name))
+    except Exception:  # noqa: BLE001 - an undecided test keeps the core
+        return False
+
+
+def name_fused_parent(mol) -> Optional[tuple]:
+    """``fused_rings.name_fused_heterocycle(mol)`` for a caller that chooses the parent of the whole molecule (the
+    complex-ring assembly): None when another ring system outranks the matched core (:func:`core_outranked`), except
+    while the neutral ring of a ring ion is named (``memo.ion_parent_var``). Callers that need the ring as the parent
+    whatever its rank (a spiro component) call the namer itself."""
+    from ..assembly.memo import ion_parent_var
+    from .fused_rings import name_fused_heterocycle
+    named = name_fused_heterocycle(mol)
+    # the neutral ring that a ring '-ium' is added to is named with that ring as the parent, whatever its rank as a
+    # neutral parent: a cation outranks every neutral class ('4-(pteridin-6-yl)quinolin-1-ium')
+    if named is None or (not ion_parent_var.get() and core_outranked(mol, named[0])):
+        return None
+    return named
+
+
 def name_fused_with_pin_offer(mol, covers_ring_system: Callable) -> Optional[tuple]:
-    """``fused_rings.name_fused_heterocycle(mol)``, or the bridged fused PIN builder's
+    """:func:`name_fused_parent`, or the bridged fused PIN builder's
     tuple for the same molecule when it is a verified, PIN-form replacement of a name that
     carries a recorded non-PIN part (see the module doc). Both are the complex-ring tuple
     ``(name, ring_atoms, atom_to_locant, substituents_included)``, or None.
 
     ``covers_ring_system(mol, atom_to_locant)`` is the caller's coverage check of a fused
     core (``composer._fused_core_covers_ring_system``), applied to the offered tuple."""
-    from .fused_rings import name_fused_heterocycle
-    older = name_fused_heterocycle(mol)
+    older = name_fused_parent(mol)
     if older is None:
         return None
     from ..metrics.provenance import get_provenance

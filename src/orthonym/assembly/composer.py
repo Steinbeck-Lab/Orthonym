@@ -68,7 +68,7 @@ from ..rules.fused_rings import (
     name_fused_heterocycle,
     name_ortho_fused_bicyclic,
 )
-from ..rules.fused_pin_offer import name_fused_with_pin_offer
+from ..rules.fused_pin_offer import name_fused_parent, name_fused_with_pin_offer
 
 # Partial saturation imports for fused heterocycles
 from ..rules.partial_saturation import (
@@ -4440,8 +4440,8 @@ def _assemble_complex_ring_name(mol, features):
 
         elif ring_type in ('ortho-fused', 'ortho-peri-fused'):
             # Fused ring naming - try heterocycle first, then carbocyclic
-            # Heterocycles have retained names like indole, quinoline
-            result = name_fused_heterocycle(mol)
+            # Heterocycles have retained names like indole, quinoline; a core another ring system outranks is declined
+            result = name_fused_parent(mol)
             if result:
                 name, ring_atoms, atom_to_locant, subs_included = result
                 # G0 fail-closed safety (DD7 S1): when the matched fused-ring

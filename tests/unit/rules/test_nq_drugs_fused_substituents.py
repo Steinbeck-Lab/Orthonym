@@ -160,12 +160,14 @@ def test_a_ring_assembly_gets_no_ring_nitrogen_substituent(monkeypatch):
 
 
 def test_the_best_effort_call_runs_only_after_the_strict_call_declines(monkeypatch):
-    # 6-methoxy-1H-indol-1-yl on a quinoline: the strict call (allow_mancude=False, the
-    # best-effort context cleared) declines the group, the best-effort call names it, and the
-    # best-effort context is set again after the call
+    # a 2,1-benzothiazole dioxide on a quinoline (9 ring atoms: quinoline stays the parent): the strict call
+    # (allow_mancude=False, the best-effort context cleared) declines the group (the fused builder takes no
+    # lambda-6 ring sulfur), the best-effort call names it, and the
+    # best-effort context is set again after the call. The witness was 6-methoxy-1H-indol-1-yl until 2026-12-03, when
+    # the strict call began to name that decorated prefix (its tautomer checked on its own side of the molecule).
     from orthonym.metrics.provenance import best_effort_ctx
     from orthonym.rules import ring_substituents
-    smiles = "c1cnc2ccc(cc2c1)-n1ccc2ccc(OC)cc21"
+    smiles = "c1cnc2ccc(cc2c1)-N1CS(=O)(=O)c2ccccc21"
     mol, n, core = _ring_n_start(smiles)
     real = ring_substituents.name_ring_system_substituent
     calls, depth = [], [0]

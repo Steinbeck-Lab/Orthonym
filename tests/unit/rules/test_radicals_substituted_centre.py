@@ -75,6 +75,9 @@ PINS = [
     ("C[B]c1ccccc1", "methyl(phenyl)boranyl"),
     ("[B]c1ccccc1", "phenylboranylidene"),
     ("C[Si](C)(C)", "trimethylsilyl"),
+    # no stereodescriptor: the row stood below the PIN only while the decorated indolyl prefix was declined; a PIN
+    # since 2026-12-03 (lane fri: a fused prefix with substituents gets its tautomer check on its own side of the molecule) (OPSIN 2.9.0 fixed-H InChI and key equal)
+    ("CC1=CC2=C(C=C1)N(C(=C2)[Si](C)C)C(=O)OC(C)(C)C", "[1-(tert-butoxycarbonyl)-5-methyl-1H-indol-2-yl]di(methyl)silyl"),
 ]
 
 
@@ -88,10 +91,8 @@ def test_the_substituted_centre_is_named_on_its_parent_hydride_radical(smiles, p
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,name", [
     ("[B](CCC/C=C/C)C(=O)CCCCCCC/C=C/C", "[(4E)-hex-4-en-1-yl][(9E)-undec-9-enoyl]boranyl"),
-    ("CC1=CC2=C(C=C1)N(C(=C2)[Si](C)C)C(=O)OC(C)(C)C",
-     "[1-(tert-butoxycarbonyl)-5-methyl-1H-indol-2-yl]di(methyl)silyl"),
     ("[B][C@@H]1CCCO1", "[(2R)-oxolan-2-yl]boranylidene"),
-], ids=["enoyl", "indolyl", "oxolanyl"])
+], ids=["enoyl", "oxolanyl"])
 def test_a_ligand_that_states_a_descriptor_is_named_but_not_labelled_a_pin(smiles, name):
     """The hand-written names of the lane brief, read back by the independent OPSIN call. A stereodescriptor
     inside a radical's prefix keeps the name out of the PIN tier (``radicals._ship``, brief item B10): the

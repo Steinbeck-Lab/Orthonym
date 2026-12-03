@@ -121,7 +121,7 @@ STILL_NOT_PIN_ROWS = [
     # puts "9 Esters" above the ketone-like '-one' ring group (class 16), so the phosphate ester is the parent
     # ('methyl dihydrogen phosphate (PIN)') and the quinazolinone a prefix of its organyl group; the
     # name is in PIN form with the hydro-prefix spelling of a drawn 1H tautomer that no strict producer certifies, so it is
-    # pin_unverified (a breadth producer built it) and the default tier declines it. Read back below by ``name_is_rt_exact``;
+    # pin_unverified until 2026-12-03 (a breadth producer built it); now certified (test below). Read back below by ``name_is_rt_exact``;
     # mutation: with ``seniority._OXOACID_ESTERS_PROMOTED`` empty the old name returns.
     ("O=c1nc(-c2cc(Cl)ccc2OP(=O)(O)O)[nH]c2ccc(Cl)cc12",
      "4-chloro-2-(6-chloro-4-oxo-1,4-dihydroquinazolin-2-yl)phenyl dihydrogen phosphate"),
@@ -129,11 +129,17 @@ STILL_NOT_PIN_ROWS = [
 
 
 @pytest.mark.parametrize("smiles,name", STILL_NOT_PIN_ROWS)
-def test_offer_that_is_also_non_pin_changes_nothing(smiles, name):
+def test_the_phosphate_row_is_certified_by_the_decorated_prefix(smiles, name):
+    """Changed 2026-12-03 from pin_unverified (no strict producer certified the drawn 1H tautomer of the decorated
+    quinazolinone prefix): the fused prefix builder now checks that tautomer on the prefix's own side of the molecule,
+    so the strict path builds the same name; OPSIN reads it to the input (fixed-H InChI and key equal). The 'oxo' +
+    hydro spelling of an organyl prefix is the book's ('7-(1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl)naphthalene-1-
+    carboxylic acid (PIN)', the Blue Book)."""
     assert name_is_rt_exact(name, smiles), name
     b = name_breadth(smiles)
-    assert (b.get("name"), b.get("tier")) == (name, "pin_unverified"), b
-    assert name_default(smiles).get("tier") != "pin_verified"
+    assert (b.get("name"), b.get("tier")) == (name, "pin_verified"), b
+    d = name_default(smiles)
+    assert (d.get("name"), d.get("tier")) == (name, "pin_verified"), d
 
 
 # A PIN already: the older namer's name carries no non-PIN part, so the builder is not asked.
