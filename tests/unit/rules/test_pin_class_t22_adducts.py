@@ -50,7 +50,9 @@ CONTROL_ROWS = [
 # an organic component with an inorganic one (not water) has no PIN.
 MIXED_ROWS = [
     "C(CCC(=N)N)C[C@@H](C(=O)O)N.Cl",      # (2S)-2,7-diamino-7-iminoheptanoic acid—hydrogen chloride (1/1)
-    "CC(CCCC(C)(C)O)N1CCOCC1.Cl",          # 2-methyl-6-(morpholin-4-yl)heptan-2-ol—hydrogen chloride (1/1)
+    # the book's salt of indefinite structure, '2-ethylbenzene-1,4-diamine—hydrogen chloride (1/1)'; the
+    # morpholine row that stood here has one N, so its site is definite and it is named as its salt (test below)
+    "CCc1cc(N)ccc1N.Cl",
     "CN1CCCC1c1cccnc1.Cl",                 # nicotine—hydrogen chloride, the pattern of
     # "Retained names": "no PIN label will be assigned in names including" 'water'
     "O.OC(=O)C(=O)O",                      # oxalic acid—water (1/1)
@@ -72,6 +74,14 @@ def test_mixed_adduct_is_declined_at_the_pin_tier(smiles):
 def test_mixed_adduct_keeps_its_name_at_the_default_tier():
     from tests.support.rt_assert import name_best_effort
     row = name_best_effort(MIXED_ROWS[1])
-    assert row["name"] == "2-methyl-6-(morpholin-4-yl)heptan-2-ol—hydrogen chloride (1/1)", row
+    assert row["name"] == "2-ethylbenzene-1,4-diamine—hydrogen chloride (1/1)", row
     assert row["tier"] == "systematic_verified" and row["is_pin"] is False, row
     assert any(f.get("rule") == "P-14.8.2" for f in row.get("spelling_failures") or ()), row
+
+
+def test_an_amine_hydrogen_halide_with_one_site_is_named_as_its_salt():
+    """One N: the salt's site is definite and the binary salt name is the PIN ('methanaminium chloride (PIN)',
+    ). Changed 2026-12-03 from '2-methyl-6-(morpholin-4-yl)heptan-2-ol—hydrogen chloride (1/1)' below the
+    PIN; OPSIN 2.9.0 reads the new name with the hydron on the morpholine N (fixed-H InChI equal to the salt drawn by
+    hand) and to the input's standard InChIKey."""
+    assert_pin_at_both_tiers("CC(CCCC(C)(C)O)N1CCOCC1.Cl", "4-(6-hydroxy-6-methylheptan-2-yl)morpholin-4-ium chloride")

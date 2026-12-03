@@ -59,22 +59,22 @@ class TestSubgap1RouteMisses:
         # Decision A part 2 (2026-09-27): was '4-[(R)-1-hydroxy-...'; the substituent
         # descriptor carries its locant (the Blue Book;
         # '[(1R)-1-chloropropyl]benzene (PIN)').
-        assert name == (
-            "4-[(1R)-1-hydroxy-2-(methylamino)ethyl]benzene-1,2-diol "
-            "hydrochloride"
-        )
+        # 2026-12-03: one N, a definite site: the salt name is the PIN (the Blue Book), the cation its
+        # parent; was '4-[(1R)-1-hydroxy-2-(methylamino)ethyl]benzene-1,2-diol hydrochloride', a traditional name
+        #. OPSIN reads the new name to the salt drawn by hand (fixed-H InChI, stereo kept).
+        assert name == "(2R)-2-(3,4-dihydroxyphenyl)-2-hydroxy-N-methylethan-1-aminium chloride"
         assert _rt_matches(name, smi)
 
     def test_s_amphetamine_hydrochloride(self):
         smi = "C[C@H](N)Cc1ccccc1.[Cl-].[H+]"
         name = name_compound(smi, style="pin")
-        assert name == "(2S)-1-phenylpropan-2-amine hydrochloride"
+        assert name == "(2S)-1-phenylpropan-2-aminium chloride"   # 2026-12-03, was '... hydrochloride' (see above)
         assert _rt_matches(name, smi)
 
     def test_r_amphetamine_hydrochloride(self):
         smi = "C[C@@H](N)Cc1ccccc1.[Cl-].[H+]"
         name = name_compound(smi, style="pin")
-        assert name == "(2R)-1-phenylpropan-2-amine hydrochloride"
+        assert name == "(2R)-1-phenylpropan-2-aminium chloride"   # 2026-12-03, was '... hydrochloride' (see above)
         assert _rt_matches(name, smi)
 
     def test_stereo_hydrobromide_route_miss(self):
@@ -82,14 +82,14 @@ class TestSubgap1RouteMisses:
         smi = "CNC[C@H](O)c1ccc(O)c(O)c1.[Br-].[H+]"
         name = name_compound(smi, style="pin")
         assert name and "unknown" not in name
-        assert name.endswith("hydrobromide")
+        assert name == "(2R)-2-(3,4-dihydroxyphenyl)-2-hydroxy-N-methylethan-1-aminium bromide"   # 2026-12-03
         assert _rt_matches(name, smi)
 
     def test_nonstereo_route_miss_still_works(self):
         # Control: the achiral case always worked (na==0 short-circuit); it must
         # keep working after the full-InChIKey short-circuit is added.
         smi = "CCN.[Cl-].[H+]"
-        assert name_compound(smi, style="pin") == "ethanamine hydrochloride"
+        assert name_compound(smi, style="pin") == "ethanaminium chloride"   # 2026-12-03, was 'ethanamine hydrochloride'
 
 
 # ---------------------------------------------------------------------------

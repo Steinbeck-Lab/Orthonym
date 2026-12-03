@@ -180,8 +180,12 @@ def test_h_plus_base_hemisalt(namer, smi, expected):
 
 @pytest.mark.opsin_gate
 def test_h_plus_controls_unchanged(namer):
-    # halide hydroacid path still works (organic base . [H+] . [Cl-])
-    assert namer.name("CCN.[H+].[Cl-]") == "ethanamine hydrochloride"
+    # an organic base beside a bare hydron and a halide ion: one N, so the site is definite and the salt name is the
+    # PIN ('methanaminium chloride (PIN)', the Blue Book). Changed 2026-12-03 from 'ethanamine
+    # hydrochloride', a traditional name; OPSIN reads the new name to the salt drawn by hand (fixed-H InChI)
+    assert namer.name("CCN.[H+].[Cl-]") == "ethanaminium chloride"
+    # two unlike N: the site is indefinite and the traditional name stays, below the PIN
+    assert namer.name_tiered("NCCN(C)C.[H+].[Br-]")["tier"] == "abstain"
     # a bare proton + halide with NO base must still fail closed (0-wrong)
     assert is_failure_name(namer.name("[H+].[Cl-]"))
 

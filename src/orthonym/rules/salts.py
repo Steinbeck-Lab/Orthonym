@@ -927,8 +927,7 @@ def name_salt(mol, style: str = 'pin', *,
                     from ..assembly.fragment_naming import name_fragment_recursively
                     organic_name = name_fragment_recursively(main_frag['smiles'])
                     if organic_name:
-                        salt_suffix = ' '.join(sorted(hydroacid_names))
-                        return f"{organic_name} {salt_suffix}"
+                        return _hydrohalide_word_name(organic_name, hydroacid_names)
                 except (RecursionError, ValueError, RuntimeError):
                     pass
 
@@ -1298,6 +1297,20 @@ def _salt_of_an_organic_base_and_hydrohalogen_acid(frags) -> bool:
     return bool(cations and anions) and all(
         any(a.GetSymbol() == 'C' for a in f['mol'].GetAtoms()) for f in cations) and all(
         f['mol'].GetNumAtoms() == 1 and f['mol'].GetAtomWithIdx(0).GetSymbol() in ('F', 'Cl', 'Br', 'I') for f in anions)
+
+
+def _hydrohalide_word_name(organic_name: str, hydroacid_names) -> str:
+    """'<base> hydrochloride' for a base beside a bare hydron and a halide ion, recorded below the PIN.
+
+    The unaltered name of the base followed by 'hydrochloride' is one of the "traditional methods" for a salt of a
+    hydrohalogen acid (salts of organic bases, the Blue Book), and 'ethane-1,2-diamine monohydrochloride'
+    stands beside the preferred '2-aminoethan-1-aminium chloride (PIN)'. A salt whose site is definite gets its
+    preferred name first (``assembly.hx_salt_drawing``). Label only: the name is unchanged."""
+    name = f"{organic_name} {' '.join(sorted(hydroacid_names))}"
+    from ..metrics.provenance import record_non_pin_label
+    record_non_pin_label(name, rule="P-77.1.3",
+                         detail="'hydrochloride' after the name of the base is general nomenclature")
+    return name
 
 
 #: the neutral hydrogen halide beside a salt (canonical SMILES) -> its word
