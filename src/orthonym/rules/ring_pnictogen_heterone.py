@@ -25,6 +25,9 @@ an O-carbon ester ligand, the latter in a ring that also holds a ring oxygen or 
 nitrogen, halogen, hydroxy, sulfanyl or S-carbon ligand on a site (the amide, acid halide, acid and thioester readings
 of the same atom), and an O-carbon ligand on a ring with no ring oxygen or nitrogen, are named the same way below the
 PIN (an open ruling: the book prints no such ring).
+
+The von Baeyer cage helper :func:`cage_heterone_fg` also cites the ring -SO- and -SO2- groups of a cage with the suffix
+('9λ6-thiabicyclo[3.3.1]nonane-9,9-dione'), with the sites of ``ring_chalcogen_oxide.cage_sulfur_sites``.
 """
 
 import contextlib
@@ -113,23 +116,28 @@ def heterone_as_prefix_active() -> bool:
     return _AS_PREFIX.get()
 
 
-def _heterone_sites(mol, pnictogens=_PNICTOGENS, chalcogens=None) -> Optional[Dict[int, int]]:
-    """{site: its terminal chalcogen} when ``mol`` is one neutral fragment with carbon, no radical and no double-bond
-    stereo, outside the neutral ring of an ion (``memo.ion_parent_var``) and outside :func:`heterone_as_prefix`, and
-    every P, As and Sb atom is a heterone site (:func:`pnictogen_heterone_site`) of an element in ``pnictogens``, all
-    with one chalcogen (of ``chalcogens`` when given); else None."""
+def _plain_fragment(mol) -> bool:
+    """True when ``mol`` is one neutral fragment with carbon, no radical and no double-bond stereo, outside the neutral
+    ring of an ion (``memo.ion_parent_var``) and outside :func:`heterone_as_prefix`."""
     from ..assembly.memo import ion_parent_var
     if mol is None or len(Chem.GetMolFrags(mol)) != 1 or ion_parent_var.get() or _AS_PREFIX.get():
-        return None              # the neutral ring of an ion or radical, or of a senior class, keeps the 'oxo' form
+        return False             # the neutral ring of an ion or radical, or of a senior class, keeps the 'oxo' form
+    if not any(a.GetSymbol() == 'C' for a in atoms_of(mol)):
+        return False             # a compound without carbon has a preselected name at most, from the inorganic namers
+    if any(a.GetFormalCharge() != 0 or a.GetNumRadicalElectrons() != 0 for a in atoms_of(mol)):
+        return False
+    return all(b.GetStereo() == Chem.BondStereo.STEREONONE for b in bonds_of(mol))
+
+
+def _heterone_sites(mol, pnictogens=_PNICTOGENS, chalcogens=None) -> Optional[Dict[int, int]]:
+    """{site: its terminal chalcogen} when ``mol`` is a plain fragment (:func:`_plain_fragment`) and every P, As and Sb
+    atom is a heterone site (:func:`pnictogen_heterone_site`) of an element in ``pnictogens``, all with one chalcogen (of
+    ``chalcogens`` when given); else None."""
+    if not _plain_fragment(mol):
+        return None
     all_pn = [a.GetIdx() for a in atoms_of(mol) if a.GetSymbol() in _PNICTOGENS]
-    if not all_pn or not any(a.GetSymbol() == 'C' for a in atoms_of(mol)):
-        return None              # a compound without carbon has a preselected name at most, from the inorganic namers
-    for atom in atoms_of(mol):
-        if atom.GetFormalCharge() != 0 or atom.GetNumRadicalElectrons() != 0:
-            return None
-    for b in bonds_of(mol):
-        if b.GetStereo() != Chem.BondStereo.STEREONONE:
-            return None
+    if not all_pn:
+        return None
     exo_of = {}
     for i in all_pn:
         x = pnictogen_heterone_site(mol, i)
@@ -171,30 +179,40 @@ _PREFIX = {'O': 'oxo', 'S': 'sulfanylidene', 'Se': 'selanylidene'}
 
 
 def cage_heterone_fg(mol, ring_atoms, numbering, fg_atoms, seniority: int) -> Optional[dict]:
-    """The suffix of the ring P/As heterone sites of a von Baeyer ring system, as one detected group of
-    ``polycyclic._detect_ring_functional_groups`` ({'type': 'heterone', 'suffix': 'one'/'thione'/'selone', 'locants',
-    'seniority' = the ketone's, ...}), with each site's chalcogen added to ``fg_atoms``; else None and the system keeps
-    the 'oxo' prefix.
+    """The suffix of the ring P/As heterone sites, or of the ring -SO-/-SO2- groups, of a von Baeyer ring system, as one
+    detected group of ``polycyclic._detect_ring_functional_groups`` ({'type': 'heterone', 'suffix': 'one'/'thione'/'selone',
+    'locants', 'seniority' = the ketone's, ...}), with each site's chalcogen added to ``fg_atoms``; else None and the
+    system keeps the 'oxo' prefix.
 
     A cyclic ester of a phosphorus acid is "named as a heterocycle" (cyclic esters, the Blue Book,
     '1,3,2λ5-dioxaphosphepan-2-one (PIN)'), and the heterone takes the suffix (phosphine oxides, "Method (3) leads
     to preferred IUPAC names"; the suffix mode of phosphorus compounds); the cage is the heterocycle's
-    von Baeyer form ('2,6-dioxa-7-aza-1-phosphabicyclo[2.2.2]octane (PIN)'). The book prints no cage with the
-    suffix: the label rests on those rules. The site, charge, double-bond and principal-group guards are the monocycles'
-    (:func:`name_ring_pnictogen_heterone`; its saturated-ring and ring-size guards do not apply to a von Baeyer system),
-    stricter where the cage numbering asks for it: every site lies in ``ring_atoms``; no other atom of the system has a nonstandard bonding
-    number; no double bond other than C=C outside the sites; NO other principal group at all (the cage numbering reads
-    the perceived principal group, so an amine, thiol or alcohol would number the system for itself); no stereocentre
-    outside the system; each site's other ligands are carbon, hydrogen, or an O-carbon whose site has a ring oxygen or
-    nitrogen as a neighbour (the printed rings). Any other ligand (a halogen, OH, SH, N) leaves today's prefix name."""
+    von Baeyer form ('2,6-dioxa-7-aza-1-phosphabicyclo[2.2.2]octane (PIN)'). The book prints no phosphorus cage
+    with the suffix: that label rests on those rules. A ring sulfur oxide has its own rule: "When a group -SO- or -SO2- is
+    part of a ring system, oxygen atom(s) are expressed substitutively by the suffix '-one'" (thioketone oxides);
+    its sites come from ``ring_chalcogen_oxide.cage_sulfur_sites``, and one -SO2- cites its locant twice
+    ('9λ6-thiabicyclo[3.3.1]nonane-9,9-dione'). The site, charge, double-bond and principal-group guards are the
+    monocycles' (:func:`name_ring_pnictogen_heterone`; its saturated-ring and ring-size guards do not apply to a von Baeyer
+    system), stricter where the cage numbering asks for it: every site lies in ``ring_atoms``; no other atom of the system
+    has a nonstandard bonding number; no double bond other than C=C outside the sites; NO other principal group at all
+    (the cage numbering reads the perceived principal group, so an amine, thiol or alcohol would number the system for
+    itself); no stereocentre outside the system; each P/As site's other ligands are carbon, hydrogen, or an O-carbon
+    whose site has a ring oxygen or nitrogen as a neighbour (the printed rings). Any other ligand (a halogen, OH, SH, N)
+    leaves today's prefix name."""
     ring_set = set(ring_atoms)
     exo_of = _heterone_sites(mol, _CAGE_PNICTOGENS, _CAGE_CHALCOGENS)
-    if exo_of is None or not set(exo_of) <= ring_set:
+    if exo_of is not None:
+        sites = {i: [x] for i, x in exo_of.items()}
+    else:
+        from .ring_chalcogen_oxide import cage_sulfur_sites
+        sites = cage_sulfur_sites(mol, ring_set) if _plain_fragment(mol) else None
+    if not sites or not set(sites) <= ring_set:
         return None
     from .lambda_convention import nonstandard_bonding_number
-    if any(i not in exo_of and nonstandard_bonding_number(mol, i) is not None for i in ring_set):
+    if any(i not in sites and nonstandard_bonding_number(mol, i) is not None for i in ring_set):
         return None
-    owned = set(exo_of) | set(exo_of.values())
+    exo = {x for xs in sites.values() for x in xs}
+    owned = set(sites) | exo
     if _other_double_bond(mol, owned):
         return None
     found, pg = _other_principal_group(mol, owned)
@@ -202,20 +220,23 @@ def cage_heterone_fg(mol, ring_atoms, numbering, fg_atoms, seniority: int) -> Op
         return None
     if any(a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED and a.GetIdx() not in ring_set for a in atoms_of(mol)):
         return None
-    for i, x in exo_of.items():
+    for i, xs in sites.items():
         atom = mol.GetAtomWithIdx(i)
+        if atom.GetSymbol() not in _CAGE_PNICTOGENS:
+            continue             # a ring sulfur site carries its oxygen atoms only
         ring_o_or_n = any(nb.GetIdx() in ring_set and nb.GetSymbol() in ('O', 'N') for nb in atom.GetNeighbors())
         for nb in atom.GetNeighbors():
-            if nb.GetIdx() in ring_set or nb.GetIdx() == x:
+            if nb.GetIdx() in ring_set or nb.GetIdx() in xs:
                 continue
             k = _ligand_class(mol, i, nb)
             if k not in _PIN_LIGANDS or (k == 'OC' and not ring_o_or_n):
                 return None
-    locants = sorted(numbering.get(i, 0) for i in exo_of)
+    # one locant per terminal chalcogen: a -SO2- group is '-9,9-dione'
+    locants = sorted(numbering.get(i, 0) for i, xs in sites.items() for _x in xs)
     if not locants or locants[0] <= 0:
         return None
-    chalcogen = mol.GetAtomWithIdx(next(iter(exo_of.values()))).GetSymbol()
-    fg_atoms.update(exo_of.values())
+    chalcogen = mol.GetAtomWithIdx(next(iter(exo))).GetSymbol()
+    fg_atoms.update(exo)
     return {'seniority': seniority, 'type': 'heterone', 'locants': locants, 'suffix': _SUFFIX[chalcogen],
             'suffix_type': 'inline', 'prefix_name': _PREFIX[chalcogen]}
 

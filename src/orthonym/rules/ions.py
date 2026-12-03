@@ -4577,8 +4577,9 @@ def _neutral_parent_ium_names(res, x: int, ring_system) -> List[str]:
         return []
     try:
         from ..namer import Orthonym
-        parent = Orthonym(style='pin', _disable_opsin_validity_gate=True
-                          ).name(Chem.MolToSmiles(neutral))
+        from .ring_pnictogen_heterone import heterone_as_prefix
+        with heterone_as_prefix():  # the cation outranks a ring heterone: its 'oxo' prefix stays ('...-1,3-dioxo-...-2-ium')
+            parent = Orthonym(style='pin', _disable_opsin_validity_gate=True).name(Chem.MolToSmiles(neutral))
     except (RecursionError, ValueError, RuntimeError):
         return []
     if not parent or is_failure_name(parent):
