@@ -42,6 +42,7 @@ from .locants import compound_aware_multibond_set  # /(2), shared w/ bicyclo.py
 from . import main_ring_paths  # the bounded main-ring path search (its LEVEL_* knobs are read live)
 from . import main_ring_cycles  # the longest-cycle main-ring search of a system of many rings
 from .main_ring_paths import RingGraph, enumerate_paths, longest_bridge, uses_bound
+from .ring_pnictogen_heterone import cage_heterone_fg as _cage_heterone_fg  # a ring P/As heterone takes the suffix
 from . import main_ring_pairs  # the pair searches of the main-ring search (its PAIR_SCAN_MAX_PATHS is read live)
 from .main_ring_pairs import best_disjoint_pair, interior_masks, offered_multiatom_pairs
 from ..assembly.fragment_naming import (  # M2.5 macrocycle-hang budgets
@@ -4274,7 +4275,7 @@ def _detect_ring_functional_groups(
             'prefix_name': 'cyano',
         })
 
-    # --- No FGs detected ---
+    detected_fgs.extend(filter(None, [_cage_heterone_fg(mol, ring_atoms, numbering, fg_atoms, _FG_SENIORITY['ketone'])]))
     if not detected_fgs:
         return {'suffix': None, 'prefixes': [], 'fg_atoms': fg_atoms}
 

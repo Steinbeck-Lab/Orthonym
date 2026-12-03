@@ -27,6 +27,8 @@ of the same atom), and an O-carbon ligand on a ring with no ring oxygen or nitro
 PIN (an open ruling: the book prints no such ring).
 """
 
+import contextlib
+import contextvars
 from typing import Dict, List, Optional, Tuple
 
 from rdkit import Chem
@@ -89,18 +91,38 @@ def _ligand_class(mol, site: int, nb) -> Optional[str]:
     return None
 
 
-def name_ring_pnictogen_heterone(mol) -> Optional[str]:
-    """The suffix name of a ring P/As/Sb heterone (module docstring), or None."""
-    from ..assembly.naming_utils import alpha_sort_key, format_substituent_prefix
-    from .heterocycles import _monocycle_numberings, build_hw_name
-    from .lambda_convention import nonstandard_bonding_number
-    from .ring_chalcogen_oxide import _CIP_RANK, _ring_cip_codes, _ring_heterone_substituents
+#: True while the neutral parent of a compound whose class outranks the heterone is named (a ring N-oxide: "amine and
+#: imine oxides are placed with zwitterions in the order of compound classes", the Blue Book): the heterone is then
+#: a prefix of that parent ('3,8-dimethyl-8-oxo-3-aza-8λ5-phosphabicyclo[3.2.1]octane 3-oxide'), so no producer here
+#: gives it the suffix
+_AS_PREFIX: "contextvars.ContextVar[bool]" = contextvars.ContextVar("orthonym_heterone_as_prefix", default=False)
 
+
+@contextlib.contextmanager
+def heterone_as_prefix():
+    """While this block runs, the ring P/As/Sb heterone producers of this module name nothing."""
+    token = _AS_PREFIX.set(True)
+    try:
+        yield
+    finally:
+        _AS_PREFIX.reset(token)
+
+
+def heterone_as_prefix_active() -> bool:
+    """True inside :func:`heterone_as_prefix`."""
+    return _AS_PREFIX.get()
+
+
+def _heterone_sites(mol, pnictogens=_PNICTOGENS, chalcogens=None) -> Optional[Dict[int, int]]:
+    """{site: its terminal chalcogen} when ``mol`` is one neutral fragment with carbon, no radical and no double-bond
+    stereo, outside the neutral ring of an ion (``memo.ion_parent_var``) and outside :func:`heterone_as_prefix`, and
+    every P, As and Sb atom is a heterone site (:func:`pnictogen_heterone_site`) of an element in ``pnictogens``, all
+    with one chalcogen (of ``chalcogens`` when given); else None."""
     from ..assembly.memo import ion_parent_var
-    if mol is None or len(Chem.GetMolFrags(mol)) != 1 or ion_parent_var.get():
-        return None              # the neutral ring of an ion or radical keeps the 'oxo' form (assembly.memo)
-    pnictogens = [a.GetIdx() for a in atoms_of(mol) if a.GetSymbol() in _PNICTOGENS]
-    if not pnictogens or not any(a.GetSymbol() == 'C' for a in atoms_of(mol)):
+    if mol is None or len(Chem.GetMolFrags(mol)) != 1 or ion_parent_var.get() or _AS_PREFIX.get():
+        return None              # the neutral ring of an ion or radical, or of a senior class, keeps the 'oxo' form
+    all_pn = [a.GetIdx() for a in atoms_of(mol) if a.GetSymbol() in _PNICTOGENS]
+    if not all_pn or not any(a.GetSymbol() == 'C' for a in atoms_of(mol)):
         return None              # a compound without carbon has a preselected name at most, from the inorganic namers
     for atom in atoms_of(mol):
         if atom.GetFormalCharge() != 0 or atom.GetNumRadicalElectrons() != 0:
@@ -109,13 +131,105 @@ def name_ring_pnictogen_heterone(mol) -> Optional[str]:
         if b.GetStereo() != Chem.BondStereo.STEREONONE:
             return None
     exo_of = {}
-    for i in pnictogens:
+    for i in all_pn:
         x = pnictogen_heterone_site(mol, i)
-        if x is None:
+        if x is None or mol.GetAtomWithIdx(i).GetSymbol() not in pnictogens:
             return None          # a P, As or Sb atom that is no heterone site (an acyclic phosphate, a ring P(III))
         exo_of[i] = x
-    if len({mol.GetAtomWithIdx(x).GetSymbol() for x in exo_of.values()}) != 1:
+    kinds = {mol.GetAtomWithIdx(x).GetSymbol() for x in exo_of.values()}
+    if len(kinds) != 1 or (chalcogens is not None and not kinds <= chalcogens):
         return None              # '-one' and '-thione' together: not built here
+    return exo_of
+
+
+def _other_double_bond(mol, owned) -> bool:
+    """True when a double or triple bond other than C=C lies outside the ``owned`` site atoms: a carbonyl, imine,
+    nitrile or S=O elsewhere is a competing or senior class."""
+    for b in bonds_of(mol):
+        a1, a2 = b.GetBeginAtom(), b.GetEndAtom()
+        if (b.GetBondTypeAsDouble() >= 2.0 and not b.GetIsAromatic() and not owned & {a1.GetIdx(), a2.GetIdx()}
+                and (a1.GetSymbol() != 'C' or a2.GetSymbol() != 'C')):
+            return True
+    return False
+
+
+def _other_principal_group(mol, owned) -> Tuple[bool, Optional[str]]:
+    """(perceived, the principal group of ``mol`` with the ``owned`` site atoms left out, or None)."""
+    from .benzene import molecule_principal_group_and_fgs
+    from .seniority import get_principal_group
+    _pg, fgs = molecule_principal_group_and_fgs(mol)
+    if fgs is None:
+        return False, None
+    others = {key: [m for m in matches if not owned & set(m)] for key, matches in fgs.items()}
+    return True, get_principal_group(mol, others)[0]
+
+
+#: the cage sites: phosphorus and arsenic heterones with =O, =S or =Se (no Sb, no Te in a cage: no book or probe base)
+_CAGE_PNICTOGENS = frozenset({'P', 'As'})
+_CAGE_CHALCOGENS = frozenset({'O', 'S', 'Se'})
+_PREFIX = {'O': 'oxo', 'S': 'sulfanylidene', 'Se': 'selanylidene'}
+
+
+def cage_heterone_fg(mol, ring_atoms, numbering, fg_atoms, seniority: int) -> Optional[dict]:
+    """The suffix of the ring P/As heterone sites of a von Baeyer ring system, as one detected group of
+    ``polycyclic._detect_ring_functional_groups`` ({'type': 'heterone', 'suffix': 'one'/'thione'/'selone', 'locants',
+    'seniority' = the ketone's, ...}), with each site's chalcogen added to ``fg_atoms``; else None and the system keeps
+    the 'oxo' prefix.
+
+    A cyclic ester of a phosphorus acid is "named as a heterocycle" (cyclic esters, the Blue Book,
+    '1,3,2λ5-dioxaphosphepan-2-one (PIN)'), and the heterone takes the suffix (phosphine oxides, "Method (3) leads
+    to preferred IUPAC names"; the suffix mode of phosphorus compounds); the cage is the heterocycle's
+    von Baeyer form ('2,6-dioxa-7-aza-1-phosphabicyclo[2.2.2]octane (PIN)'). The book prints no cage with the
+    suffix: the label rests on those rules. The site, charge, double-bond and principal-group guards are the monocycles'
+    (:func:`name_ring_pnictogen_heterone`; its saturated-ring and ring-size guards do not apply to a von Baeyer system),
+    stricter where the cage numbering asks for it: every site lies in ``ring_atoms``; no other atom of the system has a nonstandard bonding
+    number; no double bond other than C=C outside the sites; NO other principal group at all (the cage numbering reads
+    the perceived principal group, so an amine, thiol or alcohol would number the system for itself); no stereocentre
+    outside the system; each site's other ligands are carbon, hydrogen, or an O-carbon whose site has a ring oxygen or
+    nitrogen as a neighbour (the printed rings). Any other ligand (a halogen, OH, SH, N) leaves today's prefix name."""
+    ring_set = set(ring_atoms)
+    exo_of = _heterone_sites(mol, _CAGE_PNICTOGENS, _CAGE_CHALCOGENS)
+    if exo_of is None or not set(exo_of) <= ring_set:
+        return None
+    from .lambda_convention import nonstandard_bonding_number
+    if any(i not in exo_of and nonstandard_bonding_number(mol, i) is not None for i in ring_set):
+        return None
+    owned = set(exo_of) | set(exo_of.values())
+    if _other_double_bond(mol, owned):
+        return None
+    found, pg = _other_principal_group(mol, owned)
+    if not found or pg is not None:
+        return None
+    if any(a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED and a.GetIdx() not in ring_set for a in atoms_of(mol)):
+        return None
+    for i, x in exo_of.items():
+        atom = mol.GetAtomWithIdx(i)
+        ring_o_or_n = any(nb.GetIdx() in ring_set and nb.GetSymbol() in ('O', 'N') for nb in atom.GetNeighbors())
+        for nb in atom.GetNeighbors():
+            if nb.GetIdx() in ring_set or nb.GetIdx() == x:
+                continue
+            k = _ligand_class(mol, i, nb)
+            if k not in _PIN_LIGANDS or (k == 'OC' and not ring_o_or_n):
+                return None
+    locants = sorted(numbering.get(i, 0) for i in exo_of)
+    if not locants or locants[0] <= 0:
+        return None
+    chalcogen = mol.GetAtomWithIdx(next(iter(exo_of.values()))).GetSymbol()
+    fg_atoms.update(exo_of.values())
+    return {'seniority': seniority, 'type': 'heterone', 'locants': locants, 'suffix': _SUFFIX[chalcogen],
+            'suffix_type': 'inline', 'prefix_name': _PREFIX[chalcogen]}
+
+
+def name_ring_pnictogen_heterone(mol) -> Optional[str]:
+    """The suffix name of a ring P/As/Sb heterone (module docstring), or None."""
+    from ..assembly.naming_utils import alpha_sort_key, format_substituent_prefix
+    from .heterocycles import _monocycle_numberings, build_hw_name
+    from .lambda_convention import nonstandard_bonding_number
+    from .ring_chalcogen_oxide import _CIP_RANK, _ring_cip_codes, _ring_heterone_substituents
+
+    exo_of = _heterone_sites(mol)
+    if exo_of is None:
+        return None
     ri = mol.GetRingInfo()
     rings = [list(r) for r in ri.AtomRings() if any(i in r for i in exo_of)]
     if len(rings) != 1 or not set(exo_of) <= set(rings[0]):
@@ -132,11 +246,8 @@ def name_ring_pnictogen_heterone(mol) -> Optional[str]:
         if i not in exo_of and nonstandard_bonding_number(mol, i) is not None:
             return None          # another λ ring atom: its λ would be lost from the locant set built below
     owned = set(exo_of) | set(exo_of.values())
-    for b in bonds_of(mol):
-        a1, a2 = b.GetBeginAtom(), b.GetEndAtom()
-        if (b.GetBondTypeAsDouble() >= 2.0 and not b.GetIsAromatic() and not owned & {a1.GetIdx(), a2.GetIdx()}
-                and (a1.GetSymbol() != 'C' or a2.GetSymbol() != 'C')):
-            return None          # a carbonyl, imine, nitrile or S=O elsewhere: a competing or senior class
+    if _other_double_bond(mol, owned):
+        return None
     ligands: Dict[int, set] = {}
     for i, x in exo_of.items():
         atom = mol.GetAtomWithIdx(i)
@@ -153,14 +264,10 @@ def name_ring_pnictogen_heterone(mol) -> Optional[str]:
         ligands[i] = kinds
     if any(a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED and a.GetIdx() not in ring_set for a in atoms_of(mol)):
         return None              # a centre in a substituent: its prefix would have to cite it
-    from .benzene import molecule_principal_group_and_fgs
-    from .seniority import SENIORITY_ORDER, get_principal_group
-    _pg, fgs = molecule_principal_group_and_fgs(mol)
-    if fgs is None:
-        return None
-    others = {key: [m for m in matches if not owned & set(m)] for key, matches in fgs.items()}
-    pg, _matches = get_principal_group(mol, others)
-    if pg is not None and (pg not in SENIORITY_ORDER or SENIORITY_ORDER.index(pg) <= SENIORITY_ORDER.index('ketone')):
+    from .seniority import SENIORITY_ORDER
+    found, pg = _other_principal_group(mol, owned)
+    if not found or (pg is not None and (pg not in SENIORITY_ORDER
+                                         or SENIORITY_ORDER.index(pg) <= SENIORITY_ORDER.index('ketone'))):
         return None
     cip = _ring_cip_codes(mol, ring)
     if cip is None:
@@ -223,4 +330,5 @@ def name_ring_pnictogen_heterone(mol) -> Optional[str]:
     return name
 
 
-__all__ = ["name_ring_pnictogen_heterone", "has_ring_pnictogen_heterone", "pnictogen_heterone_site"]
+__all__ = ["name_ring_pnictogen_heterone", "has_ring_pnictogen_heterone", "pnictogen_heterone_site", "cage_heterone_fg",
+           "heterone_as_prefix", "heterone_as_prefix_active"]

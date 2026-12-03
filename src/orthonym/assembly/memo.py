@@ -160,6 +160,9 @@ def _ck(namespace, key):
         tag = tag + ("suffix-n-hydron",)
     if ion_parent_var.get():
         tag = tag + ("ion-parent",)
+    from ..rules.ring_pnictogen_heterone import heterone_as_prefix_active
+    if heterone_as_prefix_active():
+        tag = tag + ("heterone-as-prefix",)  # the parent of an amine oxide keeps a ring P/As heterone as 'oxo'
     if wider_tier_ctx.get():
         tag = tag + ("wider-tier",)       # the PIN spellings are off in a wider-tier call
     from ..rules.adducts import in_component_adduct_scope

@@ -52,13 +52,17 @@ def test_other_names_are_not_judged(smiles, name):
 
 
 @pytest.mark.opsin_gate
-def test_the_cage_name_without_lambda_is_no_longer_a_pin():
+def test_the_cage_heterone_takes_the_suffix_with_lambda():
+    """Changed 2026-12-03 (cage PR 4): was '4-methyl-1-sulfanylidene-2,6,7-trioxa-1λ5-phosphabicyclo[2.2.2]octane' below
+    the PIN; the ring P heterone of a von Baeyer system takes the suffix, as a cyclic phosphorus ester named as a
+    heterocycle (the Blue Book) with the heterone suffix; OPSIN 2.9.0 reads the new
+    name to the input (fixed-H InChI and key equal)."""
     from orthonym.cli import _tiered_namer
     smiles = "CC12COP(=S)(OC1)OC2"
-    assert _tiered_namer("pin", "pin").name_tiered(smiles)["tier"] != "pin_verified"
-    row = _tiered_namer("pin", "best-effort").name_tiered(smiles)
-    assert (row["name"], row["tier"]) == ("4-methyl-1-sulfanylidene-2,6,7-trioxa-1λ5-phosphabicyclo[2.2.2]octane",
-                                          "systematic_verified")
+    name = "4-methyl-2,6,7-trioxa-1λ5-phosphabicyclo[2.2.2]octane-1-thione"
+    for tier in ("pin", "best-effort"):
+        row = _tiered_namer("pin", tier).name_tiered(smiles)
+        assert (row["name"], row["tier"]) == (name, "pin_verified"), row
 
 
 @pytest.mark.parametrize("smiles, name", [
