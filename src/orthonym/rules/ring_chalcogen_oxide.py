@@ -463,4 +463,38 @@ def _lowest_equivalent_locant(base, site: int, iupac) -> Optional[int]:
     return loc
 
 
-__all__ = ["name_ring_chalcogen_oxide"]
+#: the elements of a molecule whose ring sulfur heterones a von Baeyer cage may cite with the suffix
+_CAGE_ELEMENTS = frozenset({'C', 'H', 'N', 'O', 'S', 'F', 'Cl', 'Br', 'I'})
+
+
+def cage_sulfur_sites(mol, ring_set) -> Optional[dict]:
+    """``{ring sulfur: [its terminal oxygen atoms]}`` for the -SO- and -SO2- groups of the ring system ``ring_set``, else None.
+
+    "When a group -SO- or -SO2- is part of a ring system, oxygen atom(s) are expressed substitutively by the suffix '-one'
+    added to the name of the heterocycle in which the sulfur atoms are designated as λ4 or λ6 atoms" (thioketone oxides,
+    the Blue Book; '5H-λ6-thianthrene-5,5-dione (PIN)'). A site is a neutral, non-aromatic sulfur of the
+    system with exactly two neighbours in it and one or two terminal double-bonded oxygen atoms as its only other
+    neighbours. None when the molecule holds no site, holds an element other than C, H, N, O, S and the halogens (a
+    phosphorus, metal, silicon or selenium atom is not built here), or holds a sulfur with a terminal =O that is no site of
+    the system (a sulfoximine, a sulfur with four ring bonds, a sulfonyl outside the system). A ring S=S is not a site; the
+    caller declines it beside a site through its other guards."""
+    if mol is None or any(a.GetSymbol() not in _CAGE_ELEMENTS for a in atoms_of(mol)):
+        return None
+    sites = {}
+    for atom in atoms_of(mol):
+        if atom.GetSymbol() != 'S':
+            continue
+        exo = [nb for nb in atom.GetNeighbors() if nb.GetIdx() not in ring_set]
+        oxo = [nb.GetIdx() for nb in exo if nb.GetSymbol() == 'O' and nb.GetDegree() == 1 and nb.GetTotalNumHs() == 0
+               and nb.GetFormalCharge() == 0
+               and mol.GetBondBetweenAtoms(atom.GetIdx(), nb.GetIdx()).GetBondType() == Chem.BondType.DOUBLE]
+        if not oxo:
+            continue
+        if (atom.GetIdx() not in ring_set or atom.GetIsAromatic() or atom.GetFormalCharge() != 0
+                or len(exo) != len(oxo) or len(oxo) > 2 or atom.GetDegree() - len(exo) != 2):
+            return None
+        sites[atom.GetIdx()] = oxo
+    return sites or None
+
+
+__all__ = ["name_ring_chalcogen_oxide", "cage_sulfur_sites"]
