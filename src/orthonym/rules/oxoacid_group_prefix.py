@@ -500,6 +500,32 @@ def _join_ligands(ligs: List[_Lig]) -> Optional[str]:
     return out
 
 
+#: Charged atoms that are no ionic centre: the neutral groups drawn with a charge pair, nitro, azido, diazo and isocyano
+#: ('nitro' is a compulsory prefix of a neutral compound, the Blue Book)
+_CHARGE_PAIRS = tuple(Chem.MolFromSmarts(s) for s in (
+    "[N+](=O)[O-]", "[#7]=[N+]=[N-]", "[#6]=[N+]=[N-]", "[C-]#[N+]"))
+
+
+def _parent_outranks_acids(ctx: "_Ctx") -> bool:
+    """True when the rest of the group's molecule (its connected component outside the group's fragment) holds an
+    ionic centre and the fragment holds no anionic centre. Anions, zwitterions and cations rank before every acid in
+    the seniority of classes (the Blue Book), so an acid function on the group is then cited in its prefix
+    (the Blue Book). A charge pair of a neutral group (nitro, azido, diazo, isocyano) is no centre; an anion
+    inside the fragment is the senior centre of a zwitterion and makes its own part the parent (the Blue Book);
+    a counter-ion in another component is no part of the molecule. Radical electrons are not read: the callers and the
+    substituent builders mark a free valence with one, so a radical parent keeps the record (the safe side)."""
+    if not ctx.frag:
+        return False
+    mol = ctx.mol
+    paired = {i for patt in _CHARGE_PAIRS for m in mol.GetSubstructMatches(patt) for i in m}
+    component = next((set(c) for c in Chem.GetMolFrags(mol) if next(iter(ctx.frag)) in c), set())
+    centres = [a for a in mol.GetAtoms() if a.GetIdx() in component and a.GetIdx() not in paired
+               and a.GetFormalCharge()]
+    if any(a.GetFormalCharge() < 0 and a.GetIdx() in ctx.frag for a in centres):
+        return False
+    return any(a.GetIdx() not in ctx.frag for a in centres)
+
+
 def _acyl(ctx: _Ctx, x_idx: int, from_idx: Optional[int], depth: int) -> Optional[str]:
     """The acyl prefix of the centre ``x_idx`` (``from_idx`` = the bond towards the
     parent, left out)."""
@@ -594,10 +620,11 @@ def _acyl(ctx: _Ctx, x_idx: int, from_idx: Optional[int], depth: int) -> Optiona
         return None
     if thio and toks == ["hydroxy", "hydroxy"]:
         ctx.preferred = False                           # thiophosphono
-    if any(l.token in ("hydroxy", "oxido") for l in lg):
+    if any(l.token in ("hydroxy", "oxido") for l in lg) and not _parent_outranks_acids(ctx):
         # an acid function left on the centre: whether the group may be cited as a prefix
         # depends on the parent's principal group, which this
-        # producer does not see
+        # producer does not see -- unless the rest of the molecule holds an ionic centre,
+        # which ranks before every acid (see _parent_outranks_acids)
         ctx.preferred = False
     return joined + ("phosphorothioyl" if thio else "phosphoryl")
 
