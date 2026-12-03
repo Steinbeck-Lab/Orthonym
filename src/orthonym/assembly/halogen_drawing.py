@@ -308,9 +308,9 @@ def _reads_back(name: str, drawing: HalogenDrawing) -> bool:
 
 def halogen_drawing_scope(fn):
     """The decorator of ``Orthonym.name``, ``name_tiered`` and ``name_with_confidence`` that names a caller's input
-    through :func:`iodine_drawing_row` (or a substituted metallocene through its cyclopentyl drawing, or a charge-separated
-    drawing that gets no name as drawn through a fallback of ``decline_fallback``); any other input, and a nested
-    call, runs ``fn`` as before. ``name_tiered``
+    through :func:`iodine_drawing_row` (or a substituted metallocene through its cyclopentyl drawing, an amine beside a
+    hydrogen halide through its salt drawing, ``hx_salt_drawing``, or a charge-separated drawing that gets no name as
+    drawn through a fallback of ``decline_fallback``); any other input, and a nested call, runs ``fn`` as before. ``name_tiered``
     returns the row, ``name_with_confidence`` its record, ``name`` its name; a decline gives the label (``name``
     raises the limit with ``raise_on_limit``)."""
     kind = fn.__name__
@@ -318,14 +318,30 @@ def halogen_drawing_scope(fn):
     @functools.wraps(fn)
     def _wrapper(self, smiles, *args, **kwargs):
         from .fragment_naming import is_top_level_naming
-        from .ocene_drawing import ocene_drawing_row      # a substituted metallocene, through its cyclopentyl drawing
+        from .hx_salt_drawing import caller_call, is_open
         top = is_top_level_naming()
+        if not top or is_open():
+            return _named(self, smiles, args, kwargs, top, False)
+        # the caller's own call: an amine beside a hydrogen halide may be named through its salt drawing, and no naming
+        # inside this one (the salt drawing, the drawing as written, a respelling) asks again
+        with caller_call():
+            return _named(self, smiles, args, kwargs, top, True)
+
+    def _named(self, smiles, args, kwargs, top, caller):
+        from .ocene_drawing import ocene_drawing_row      # a substituted metallocene, through its cyclopentyl drawing
         row = iodine_drawing_row(self, smiles) if top else None
         if row is None and top:
             try:
                 row = ocene_drawing_row(self, smiles)
             except Exception:  # noqa: BLE001 -- a drawing that fails to build is no name: the caller names the input
                 logging.getLogger(__name__).debug("ocene drawing failed for %s", smiles, exc_info=True)
+                row = None
+        if row is None and caller:
+            from .hx_salt_drawing import hx_salt_row
+            try:
+                row = hx_salt_row(self, smiles)
+            except Exception:  # noqa: BLE001 -- a salt drawing that fails is no name: the input is named as drawn
+                logging.getLogger(__name__).debug("salt drawing failed for %s", smiles, exc_info=True)
                 row = None
         if row is None and top:
             from .decline_fallback import has_fallback, named_or_fallback
