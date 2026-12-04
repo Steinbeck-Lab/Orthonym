@@ -78,6 +78,7 @@ def name_hydrazone(
     # before the functional-class rebuild. Fail-closed -> functional-class path.
     if not hydrazone_name:
         hydrazone_name = _try_name_hydrazone_substitutive(features)
+    functional_class = not hydrazone_name
     if not hydrazone_name:
         hydrazone_name = _name_oxime_or_hydrazone(features, 'hydrazone')
     if not hydrazone_name:
@@ -93,6 +94,18 @@ def name_hydrazone(
     # Per composer.py:793 inline branch: wrap in _inject_stereo_if_missing
     # with atom_to_locant=None for byte-identical preservation per internal notes.
     final_name = _inject_stereo_if_missing(features, cand.name, atom_to_locant=None)
+    if functional_class:
+        # 'Hydrazones' (the Blue Book): "Method (1) generates preferred IUPAC names. In these
+        # recommendations preferred IUPAC names for hydrazones are generated substitutively as 'ylidene' derivatives of
+        # hydrazine rather than by functional class nomenclature" ('propylidenehydrazine (PIN) propanal hydrazone',
+        #). The functional class name is read back and kept for the wider tiers. The record holds the name
+        # without its stereodescriptor block: a later stereo step may rewrite that block ('(3E,3E)-' -> '(1E,2E)-'),
+        # and a record matches every shipped name that contains it.
+        from ...decomposition.fragment_assembly import split_front_stereo
+        from ...metrics.provenance import record_non_pin_label
+        record_non_pin_label(split_front_stereo(final_name)[1], rule="P-68.3.1.2.2",
+                             detail="a hydrazone is named substitutively as an ylidene hydrazine; the 'hydrazone' of "
+                                    "functional class nomenclature is a general nomenclature name")
     return NamingResult(
         name=final_name,
         tree=NameTreeNode(parent_stem=final_name, class_id="hydrazone", iupac_section_cite="P-68.3.1.2", fragment_legacy=final_name),

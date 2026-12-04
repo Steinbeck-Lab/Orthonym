@@ -748,11 +748,11 @@ def _mancude_indicated_h_count(mol, ring_atom_set: Set[int]) -> int:
     two ring bonds), minus twice a maximum matching of them. Pyrrole 1, furan 0,
     cyclopenta[c]pyridine 1, indolizine 0.
 
-    A ring atom with a nonstandard bonding number, two ring bonds and no exocyclic
-    multiple bond can carry a ring double bond too: '1H-1λ4-thiophene (PIN)' and
-    '3H-1λ4-thiophene (PIN)' (the Blue Book) and
-    '2H-5λ4-dibenzo[b,d]thiophene (PIN)' each take one
-    indicated hydrogen."""
+    A ring atom with a nonstandard bonding number, two ring bonds and no exocyclic multiple bond can carry a ring
+    double bond too: '1H-1λ4-thiophene (PIN)' and '3H-1λ4-thiophene (PIN)' (the Blue Book,
+    ) and '2H-5λ4-dibenzo[b,d]thiophene (PIN)' each take one indicated hydrogen. So can a
+    heterone site (thioketone oxides: '1H-1λ4-thiophen-1-one (PIN)', '5H-λ6-thianthrene-5,5-dione (PIN)'),
+    whose indicated hydrogen goes to the site; its multiple bonds go to a terminal O, S or Se."""
     from .lambda_convention import nonstandard_bonding_number
     ring_atom_set = set(ring_atom_set)
 
@@ -765,9 +765,9 @@ def _mancude_indicated_h_count(mol, ring_atom_set: Set[int]) -> int:
         if sym in ('N', 'P', 'As', 'B') and deg == 2:
             return True
         return (deg == 2 and nonstandard_bonding_number(mol, idx) is not None
-                and not any(b.GetBondTypeAsDouble() >= 2.0
-                            and b.GetOtherAtomIdx(idx) not in ring_atom_set
-                            for b in at.GetBonds()))
+                and all(b.GetOtherAtom(at).GetSymbol() in ('O', 'S', 'Se') and b.GetOtherAtom(at).GetDegree() == 1
+                        for b in at.GetBonds()
+                        if b.GetBondTypeAsDouble() >= 2.0 and b.GetOtherAtomIdx(idx) not in ring_atom_set))
 
     nodes = frozenset(a for a in ring_atom_set if _eligible(a))
     adj = {a: {n.GetIdx() for n in mol.GetAtomWithIdx(a).GetNeighbors()

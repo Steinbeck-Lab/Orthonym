@@ -237,19 +237,21 @@ def merge_lambda_into_benzo_locants(name: str, mol, ring_atoms, atom_to_locant) 
     """``name`` with each lambda token cited at its locant in the heteroatom locants that begin a benzo name, or
     None when ``name`` does not begin with such locants or a lambda atom is not among them: '1λ4,5-benzodithiepine
     (PIN)' (the Blue Book), '2,1λ5-benzoxabismole'; a bracketed fusion name keeps the tokens at its
-    front ('5λ5-phosphinino[2,1-d]phosphinolizine (PIN)')."""
+    front ('5λ5-phosphinino[2,1-d]phosphinolizine (PIN)'). A benzo name whose locants stand in brackets
+    ('[1,3,2]benzodioxathiole' -> '1,3,2λ6-benzodioxathiole') is written without them, as the book writes a benzo name
+    standing alone ('2H-1,3,2-benzodioxabismole', the Blue Book)."""
     import re
-    m = re.match(r'(\d+(?:,\d+)*)-(benzo?[a-z])', name)
+    m = re.match(r'(\d+(?:,\d+)*)-(benzo?[a-z])', name) or re.match(r'\[(\d+(?:,\d+)*)\](benzo?[a-z])', name)
     entries = fused_lambda_entries(mol, ring_atoms, atom_to_locant)
-    if m is None or not entries:
-        return None
+    if m is None or not entries or '[' in name[m.start(2):]:
+        return None      # a bracketed benzo PREFIX of a larger fusion name ('[1,3]benzodioxolo[4,5-g]...') has its own locants
     locs = m.group(1).split(',')
     lam = {str(loc): n for loc, n in entries}
     if not set(lam) <= set(locs):
         return None
     from ..data.locant_text import render_locants
     merged = render_locants(format_lambda_token(int(x), lam[x]) if x in lam else x for x in locs)
-    return merged + name[len(m.group(1)):]
+    return merged + '-' + name[m.start(2):]
 
 
 def fused_lambda_name_and_prefix(name: str, mol, ring_atoms, atom_to_locant):

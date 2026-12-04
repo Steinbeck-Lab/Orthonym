@@ -15,9 +15,10 @@ locant ('dione' and 'thione' keep the final 'e' of the parent, 'one' elides it).
 The additive name ('thiolane 1,1-dioxide') is recorded as not the PIN (rule): the PIN tier declines it
 where no heterone is built (fused rings, unsaturated rings) and the default tier keeps it.
 
-Not built here: the fused rings and the substituted mancude rings ('5H-λ6-thianthrene-5,5-dione',: the
-indicated hydrogen of the lambda parent; the bare '1H-1λ4-thiophen-1-one' is built), rings with a stereocentre,
-and a ring beside a group of the class of the ketone or a senior one.
+Not built here: the substituted mancude rings (the bare '1H-1λ4-thiophen-1-one' is built), rings with a stereocentre,
+and a ring beside a group of the class of the ketone or a senior one. The fused rings are built by the fused and
+catalogue producers ('5H-λ6-thianthrene-5,5-dione'; FUSED_HETERONE_ROWS below), with the indicated hydrogen
+of the lambda parent at the site.
 """
 import pytest
 
@@ -63,7 +64,6 @@ PIN_ROWS_MORE = [
 
 # Not built: the additive name is recorded as not the PIN, so the PIN tier declines it and best-effort keeps it.
 DECLINED_ROWS = [
-    "O=S1(=O)C=Cc2ccccc12",              # 1-benzothiophene 1,1-dioxide
     # selenium and tellurium: words the ring heterone for -SO- and -SO2-; the heterones of Se and
     # Te are named by analogy (gives them for acyclic heterones), so the name is no PIN
     "O=[Se]1CCNCC1",                     # 1λ4-selenomorpholin-1-one at best-effort
@@ -87,6 +87,15 @@ SENIOR_CLASS_ROWS = [
 ]
 
 
+# 1-benzothiophene 1,1-dioxide, declined here before 2026-12-03: its one indicated hydrogen sits at the λ site, which
+# carries a ring double bond in its λ parent hydride (the Blue Book), so it is not excess. Evidence for the
+# move: the old count (site not eligible) gives 0 for the book's own '1H-1λ4-thiophen-1-one (PIN)' and
+# '5H-λ6-thianthrene-5,5-dione (PIN)', which cite one each; an independent matching count gives 1 for all three.
+FUSED_HETERONE_ROWS = [
+    ("O=S1(=O)C=Cc2ccccc12", "1H-1λ6-benzothiophene-1,1-dione"),
+]
+
+
 # the heterone on the catalogue parent, as '5H-λ6-thianthrene-5,5-dione (PIN) thianthrene 5,5-dioxide' (
 # the Blue Book)``rules/catalogue_heterones``
 CATALOGUE_HETERONE_ROWS = [
@@ -95,7 +104,7 @@ CATALOGUE_HETERONE_ROWS = [
 ]
 
 
-@pytest.mark.parametrize("smiles,pin", PIN_ROWS + PIN_ROWS_MORE + CATALOGUE_HETERONE_ROWS)
+@pytest.mark.parametrize("smiles,pin", PIN_ROWS + PIN_ROWS_MORE + CATALOGUE_HETERONE_ROWS + FUSED_HETERONE_ROWS)
 def test_pin_at_both_tiers(smiles, pin):
     assert_pin_at_both_tiers(smiles, pin)
 
