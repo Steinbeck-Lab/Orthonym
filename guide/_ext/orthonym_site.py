@@ -406,8 +406,9 @@ def write_llms(app, exception):
     base = app.config.html_baseurl.rstrip("/")
     titles = {d: (env.titles[d].astext() if d in env.titles else d) for d in seq}
     lines = ["# Orthonym", "",
-             "> Orthonym turns a molecular structure (SMILES) into its IUPAC name, following the IUPAC 2013 "
-             "recommendations. OPSIN reads most names back for a round-trip check by full InChIKey "
+             "> Orthonym turns an organic structure (SMILES) into its IUPAC name, following the IUPAC 2013 "
+             "recommendations for organic chemistry. Inorganic and coordination nomenclature is "
+             "covered only in small part. OPSIN reads most names back for a round-trip check by full InChIKey "
              "before a name is returned; the few names checked another way carry a label that says so "
              "(see checking.html). When no name passes, the engine declines and says why.", "",
              "Install: pip install \"git+https://github.com/Steinbeck-Lab/Orthonym.git\", then "

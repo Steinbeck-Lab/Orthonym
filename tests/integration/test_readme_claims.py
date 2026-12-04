@@ -120,6 +120,46 @@ def test_specimen_xenon_difluoride_declines():
     assert row["tier"] == "abstain" and row["limit_code"] == "UNSUPPORTED_ELEMENT", row
 
 
+# README "Scope: organic chemistry": the names it prints for inorganic compounds and metal
+# compounds at the command line's default tier, and its rule that no name of a compound
+# without carbon carries the PIN label.
+SCOPE = [
+    ("[Na+].[Cl-]", "sodium chloride", "systematic_verified"),
+    ("OS(=O)(=O)O", "sulfuric acid", "systematic_verified"),
+    ("N", "ammonia", "systematic_verified"),
+    ("Cl[Fe](Cl)Cl", "iron(III) chloride", "systematic_verified"),
+    ("N.N.Cl[Pt]Cl", "ammonia—chloride—platinum(2+) (2/2/1)", "systematic_verified"),
+    ("O=[Si]=O", "1,3-dioxa-2-silapropa-1,2-diene", "systematic_verified"),
+    ("CC[Zn]CC", "diethylzinc", "systematic_verified"),
+    ("[CH-]1C=CC=C1.[CH-]1C=CC=C1.[Fe+2]", "ferrocene", "pin_verified"),
+]
+
+
+@pytest.mark.parametrize("smiles,name,label", SCOPE,
+                         ids=["sodium-chloride", "sulfuric-acid", "ammonia", "iron-chloride",
+                              "cisplatin", "silicon-dioxide", "diethylzinc", "ferrocene"])
+def test_scope_section_name(smiles, name, label):
+    row = _row(smiles, "best-effort")
+    assert row["name"] == name, row
+    assert row["tier"] == label and row["verified"] == "opsin", row
+    has_carbon = any(a.GetAtomicNum() == 6 for a in Chem.MolFromSmiles(smiles).GetAtoms())
+    assert has_carbon or row["tier"] != "pin_verified", row
+    assert _key(_independent_parse(name, smiles)) == _key(smiles)
+
+
+def test_scope_section_titanium_name_is_read_back_through_its_twin():
+    row = _row("C[Ti](Cl)(Cl)Cl", "best-effort")
+    assert row["name"] == "trichlorido(methyl)titanium", row
+    assert row["tier"] == "systematic_verified" and row["verified"] == "opsin_twin", row
+
+
+@pytest.mark.parametrize("smiles", ["F[Xe]F", "[NH3][Pt@SP1]([NH3])(Cl)Cl"],
+                         ids=["xenon-difluoride", "cisplatin-with-geometry"])
+def test_scope_section_declines(smiles):
+    row = _row(smiles, "best-effort")
+    assert row["tier"] == "abstain", row
+
+
 # README "Output tiers" / "Checked.": the default tier's marked exceptions
 def test_default_tier_exceptions_are_marked_and_not_shipped_at_the_wider_tiers():
     # an inositol (a name form outside OPSIN's grammar) is no PIN (relabel 2026-10-31): the
