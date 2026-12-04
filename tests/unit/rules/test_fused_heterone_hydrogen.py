@@ -50,17 +50,16 @@ def test_the_fused_heterone_takes_the_pin(opsin_gate, smiles, name):
 
 
 @pytest.mark.opsin_gate
-def test_an_indicated_hydrogen_on_carbon_stays_below_the_pin():
-    """Thioxanthene dioxide: the λ parent takes no indicated hydrogen (count 0 above), so '9H' marks the CH2; the
-    catalogue path records that carbon indicated hydrogen as a non-PIN spelling (the added-hydrogen form
-    '10λ6-thioxanthene-10,10(9H)-dione' is not built yet). The excess-hydrogen record itself is pinned by
-    test_fused_hydro_indicated_hydrogen.py."""
+def test_thioxanthene_dioxide_takes_added_hydrogen_on_its_carbon():
+    """Thioxanthene dioxide: the λ parent takes no indicated hydrogen (count 0 above), so the suffix takes added hydrogen
+    at C9: '10λ6-thioxanthene-10,10(9H)-dione' ('Added indicated hydrogen', the Blue Book, "preferred over the use
+    of nondetachable hydro prefixes"; 'naphthalen-1(2H)-one (PIN)'). Moved on 2026-12-04 from the catalogue's
+    '9H-10λ6-thioxanthene-10,10-dione' below the PIN: an independent count of the λ parent (no orthonym code) predicts
+    added hydrogen for this skeleton, and the indicated-hydrogen spelling reads as 'indicated elsewhere' against it. The
+    excess-hydrogen record itself is pinned by test_fused_hydro_indicated_hydrogen.py."""
     from orthonym import Orthonym
-    from orthonym.tiers import emit_tier_flags
-    smiles = "O=S1(=O)c2ccccc2Cc2ccccc21"
-    assert Orthonym(style="pin").name_tiered(smiles)["tier"] == "abstain"
-    row = Orthonym(style="pin", **emit_tier_flags("best-effort")).name_tiered(smiles)
-    assert row["name"] == "9H-10λ6-thioxanthene-10,10-dione" and row["tier"] != "pin_verified"
+    row = Orthonym(style="pin").name_tiered("O=S1(=O)c2ccccc2Cc2ccccc21")
+    assert (row["name"], row["tier"]) == ("10λ6-thioxanthene-10,10(9H)-dione", "pin_verified")
 
 
 @pytest.mark.opsin_gate

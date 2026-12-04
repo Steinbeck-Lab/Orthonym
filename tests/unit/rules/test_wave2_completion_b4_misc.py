@@ -48,13 +48,14 @@ class TestRingChalcogenOxide:
     def test_protections(self, smiles, expected):
         assert name_compound(smiles) == expected
 
-    def test_substituted_ring_fails_closed(self):
+    def test_substituted_ring_is_named_by_the_fused_ketone_builder(self):
         from orthonym.rules.ring_chalcogen_oxide import (
             name_ring_chalcogen_oxide,
         )
-        # A substituent on the ring is outside the bare-ring scope.
+        # A substituted fused ring heterone is named by the fused-ketone builder, which this producer asks first
+        # (since 2026-12-04; the indicated hydrogen sits at the site, as in '5H-λ6-thianthrene-5,5-dione (PIN)').
         assert name_ring_chalcogen_oxide(
-            Chem.MolFromSmiles("Cc1ccc2c(c1)S(=O)c1ccccc12")) is None
+            Chem.MolFromSmiles("Cc1ccc2c(c1)S(=O)c1ccccc12")) == "3-methyl-5H-5λ4-dibenzo[b,d]thiophen-5-one"
 
 
 @pytest.mark.unit

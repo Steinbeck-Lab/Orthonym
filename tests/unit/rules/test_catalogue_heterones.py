@@ -43,14 +43,17 @@ def test_one_oxo_elides_the_final_e():
 
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles, name", [
-    ("O=S1OCc2ccccc21", "3H-2,1λ4-benzoxathiol-1-one"),
-    ("O=S1(=O)OCc2ccccc21", "3H-2,1λ6-benzoxathiole-1,1-dione"),
-    ("O=S1(=O)Cc2ccccc2O1", "3H-1,2λ6-benzoxathiole-2,2-dione"),
+    ("O=S1OCc2ccccc21", "2,1λ4-benzoxathiol-1(3H)-one"),
+    ("O=S1(=O)OCc2ccccc21", "2,1λ6-benzoxathiole-1,1(3H)-dione"),
+    ("O=S1(=O)Cc2ccccc2O1", "1,2λ6-benzoxathiole-2,2(3H)-dione"),
 ], ids=lambda v: v)
-def test_a_parent_with_hydrogen_on_a_ring_carbon_is_named_below_the_pin(smiles, name):
-    """The certified parent keeps its indicated hydrogen ('3H-2,1-benzoxathiole') and the lambda token joins its
-    heteroatom locants; no book name of this kind is printed, so the name is valid, not the PIN."""
+def test_a_parent_with_hydrogen_on_a_ring_carbon_takes_added_hydrogen(smiles, name):
+    """The λ parent of these heterones takes no indicated hydrogen, so the suffix takes added hydrogen at the CH2
+    ('Added indicated hydrogen', the Blue Book; 'naphthalen-1(2H)-one (PIN)'), as the fused-ketone builder
+    spells it, and the lambda token joins the heteroatom locants. Moved on 2026-12-04 from '3H-2,1λ4-benzoxathiol-1-one'
+    below the PIN: an independent count of the λ parent predicts added hydrogen and reads the old spelling as indicated
+    hydrogen elsewhere; the fused-ketone builder answers first for these parents."""
     row = tier_row(smiles, "best-effort")
     assert row["name"] == name, row
-    assert row["tier"] == "systematic_verified", row
+    assert row["tier"] == "pin_verified", row
     assert_full_rt(name, smiles)

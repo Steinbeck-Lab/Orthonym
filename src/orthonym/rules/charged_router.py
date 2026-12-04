@@ -2453,6 +2453,15 @@ def _hydron_scope(cation):
     return contextlib.nullcontext()
 
 
+def _ion_parent_name(namer, neutral_smi: str) -> str:
+    """``namer``'s name of the neutral skeleton of an ion. The ionic centre ranks above the ketone class (
+    the Blue Book), so a ring heterone of that skeleton is the prefix 'oxo' of its parent, never its suffix
+    ('3-methyl-9,9-dioxo-9λ6-thia-3-azabicyclo[3.3.1]nonan-3-ium chloride'): ``heterone_as_prefix``."""
+    from .ring_pnictogen_heterone import heterone_as_prefix
+    with heterone_as_prefix():
+        return namer.name(neutral_smi)
+
+
 def _reenter(neutral_smi: str, style: str) -> str:
     """Re-enter the FULL pipeline on the neutral skeleton (the chokepoint core).
 
@@ -2465,8 +2474,8 @@ def _reenter(neutral_smi: str, style: str) -> str:
     atom — IMPLEMENTATION-MAP).
     """
     from ..namer import Orthonym
-    return Orthonym(style=style, _disable_opsin_validity_gate=True,
-                     **_best_effort_reenter_kwargs()).name(neutral_smi)
+    return _ion_parent_name(Orthonym(style=style, _disable_opsin_validity_gate=True,
+                     **_best_effort_reenter_kwargs()), neutral_smi)
 
 
 def _reenter_for_cation(neutral_smi: str, style: str, cation) -> str:
@@ -2511,9 +2520,9 @@ def _reenter_forced(neutral_smi: str, style: str, principal_fg: str) -> str:
     default re-entry let a senior neutral acid (carboxylic) take the principal slot,
     so the S/P-oxoacid suffix never appeared and the ionize step found no match."""
     from ..namer import Orthonym
-    return Orthonym(style=style, _disable_opsin_validity_gate=True,
+    return _ion_parent_name(Orthonym(style=style, _disable_opsin_validity_gate=True,
                      _principal_group_override=principal_fg,
-                     **_best_effort_reenter_kwargs()).name(neutral_smi)
+                     **_best_effort_reenter_kwargs()), neutral_smi)
 
 
 def _reenter_forced_at_pin_tier(neutral_smi: str, style: str, principal_fg: str) -> str:
@@ -2533,10 +2542,10 @@ def _reenter_forced_at_pin_tier(neutral_smi: str, style: str, principal_fg: str)
     variables = (general_fallback_ctx, best_effort_ctx, allow_aromatic_general_ctx, full_coverage_ctx)
     tokens = [var.set(False) for var in variables]
     try:
-        return Orthonym(style=style, _disable_opsin_validity_gate=True,
+        return _ion_parent_name(Orthonym(style=style, _disable_opsin_validity_gate=True,
                         _principal_group_override=principal_fg,
                         _seed_excluded_dispatch_classes=frozenset(
-                            {StoutClass.RETAINED_NAME, StoutClass.AMINO_ACID})).name(neutral_smi)
+                            {StoutClass.RETAINED_NAME, StoutClass.AMINO_ACID})), neutral_smi)
     finally:
         for var, token in zip(variables, tokens):
             var.reset(token)
@@ -2556,8 +2565,8 @@ def _reenter_gated(neutral_smi: str, style: str) -> str:
     ``'unknown organic compound'`` (a malformed-parent sentinel) when no covering
     systematic name exists -> the caller then abstains (0-wrong)."""
     from ..namer import Orthonym
-    return Orthonym(style=style,
-                     **_best_effort_reenter_kwargs()).name(neutral_smi)
+    return _ion_parent_name(Orthonym(style=style,
+                     **_best_effort_reenter_kwargs()), neutral_smi)
 
 
 def _reenter_amine_forced_no_retained(neutral_smi: str, style: str,
@@ -2579,10 +2588,10 @@ def _reenter_amine_forced_no_retained(neutral_smi: str, style: str,
         excl = frozenset({StoutClass.RETAINED_NAME})
     except Exception:
         excl = frozenset()
-    return Orthonym(style=style, _disable_opsin_validity_gate=True,
+    return _ion_parent_name(Orthonym(style=style, _disable_opsin_validity_gate=True,
                      _principal_group_override=amine_fg,
                      _seed_excluded_dispatch_classes=excl,
-                     **_best_effort_reenter_kwargs()).name(neutral_smi)
+                     **_best_effort_reenter_kwargs()), neutral_smi)
 
 
 def _reenter_amine_forced_for_cation(neutral_smi: str, style: str, amine_fg: str, cation) -> str:
