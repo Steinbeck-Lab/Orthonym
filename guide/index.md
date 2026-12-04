@@ -6,8 +6,8 @@ layout: landing
 <div class="ot-home">
 <section class="ot-hero" aria-labelledby="ot-promise">
   <div class="ot-hero-text">
-    <h1 id="ot-promise">SMILES in.<br>A checked IUPAC name out.</h1>
-    <p class="ot-lede">Orthonym builds the name from the rules of the IUPAC 2013 recommendations, aiming at the Preferred IUPAC Name. Then OPSIN, which never saw your structure, reads the name back, and the two structures are compared by InChIKey. Every name carries its tier. When no name passes, you get the reason instead of a guess.</p>
+    <h1 id="ot-promise">An organic structure in.<br>A checked IUPAC name out.</h1>
+    <p class="ot-lede">Orthonym names organic structures. It builds the name from the rules of the IUPAC 2013 recommendations for organic chemistry, aiming at the Preferred IUPAC Name. Then OPSIN, which never saw your structure, reads the name back, and the two structures are compared by InChIKey. Every name carries its tier. When no name passes, you get the reason instead of a guess.</p>
     <div class="ot-doors">
       <a class="ot-door" href="start/first-name.html">
         <span class="ot-door-title">Name a molecule</span>

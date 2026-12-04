@@ -474,7 +474,8 @@ def main(args: List[str] = None) -> int:
     from orthonym.diagnostics import enable_crash_traceback
     enable_crash_traceback()
     parser = argparse.ArgumentParser(
-        description=("Orthonym: IUPAC names for chemical structures. Give a SMILES string "
+        description=("Orthonym: IUPAC names for organic structures (inorganic and coordination "
+                     "nomenclature is covered only in small part). Give a SMILES string "
                      "and get its IUPAC name, checked by reading it back with OPSIN. The default "
                      "returns the preferred IUPAC name (PIN) when the strict path builds one, and "
                      "otherwise a systematic name that is not the PIN (--emit-tier pin gives PINs "

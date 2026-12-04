@@ -1,9 +1,10 @@
-"""Orthonym: IUPAC names for chemical structures.
+"""Orthonym: IUPAC names for organic structures.
 
 Orthonym reads a structure written as SMILES and builds its IUPAC name from
-the rules of the IUPAC 2013 recommendations, aiming at the Preferred IUPAC
-Name. Before a name is returned, OPSIN reads it back into a structure and that
-structure is compared with yours. The default tier returns a name only when
+the rules of the IUPAC 2013 recommendations for organic chemistry, aiming at
+the Preferred IUPAC Name. Inorganic and coordination nomenclature is covered
+only in small part. Before a name is returned, OPSIN reads it back into a
+structure and that structure is compared with yours. The default tier returns a name only when
 the strict path for the Preferred IUPAC Name built it and verified it; its only
 exceptions are a few names OPSIN cannot read (retained natural-product and
 metal-complex names from exact-match lists, a few name forms outside OPSIN's

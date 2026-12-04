@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(max-width: 700px)" srcset="assets/readme-banner-narrow.svg">
-  <img src="assets/readme-banner.svg" alt="Orthonym engine. Checked IUPAC Names for Chemical Structures. Deterministic, rule-based, following the IUPAC 2013 recommendations." width="100%">
+  <img src="assets/readme-banner.svg" alt="Orthonym engine. Checked IUPAC Names for Organic Structures. Deterministic, rule-based, following the IUPAC 2013 recommendations for organic nomenclature." width="100%">
 </picture>
 
 <br>
@@ -11,7 +11,9 @@
 
 <br>
 
-**A SMILES string goes in. A verified IUPAC name comes out, or a clear "no". Never a guess.**
+**An organic structure goes in as SMILES. A verified IUPAC name comes out, or a clear "no". Never a guess.**
+
+Built for organic chemistry. For inorganic and metal compounds, read [Scope](#scope-organic-chemistry) first.
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-1a1a1a?style=flat-square)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-1a1a1a?style=flat-square)](https://www.python.org/)
@@ -24,10 +26,33 @@
 
 </div>
 
+## Scope: organic chemistry
+
+Orthonym is built for organic structures. It follows the IUPAC recommendations for organic chemistry (the
+2013 "Blue Book"), and it names many organometallic compounds by them (`diethylzinc`, `ferrocene`). It does
+not implement inorganic or coordination nomenclature (the IUPAC "Red Book"); it uses only a few name forms
+that inorganic chemists also use (`iron(III) chloride`, `trichlorido(methyl)titanium`).
+
+Inorganic compounds and metal complexes often still get a name. What to expect:
+
+- Many simple salts, acids and hydrides get their usual names (`sodium chloride`, `sulfuric acid`, `ammonia`).
+- A metal complex usually gets a list of its parts or a salt-style name, not a coordination name. Cisplatin
+  drawn without its geometry is `ammonia—chloride—platinum(2+) (2/2/1)`, a name that fits transplatin too.
+- Some other inorganic compounds get an organic-style name: silicon dioxide is `1,3-dioxa-2-silapropa-1,2-diene`.
+- Many are declined (`F[Xe]F`, or cisplatin drawn with its geometry).
+
+Each such name is checked: OPSIN reads most of them back to the same atoms and charges, and `--provenance`
+shows how. But the check cannot see which atom a metal is bonded to, or the geometry around it. A name of a
+compound without carbon never carries the PIN label.
+
 <a href="https://steinbeck-lab.github.io/orthonym-pubchem-tracker/"><picture>
   <source media="(max-width: 700px)" srcset="assets/readme-pubchem-narrow.svg">
   <img src="assets/readme-pubchem.svg" alt="Orthonym's PubChem result as a Certificate of Analysis, as of 2026-11-24. Share named: 99.80 %. Of all 124,717,116 compounds in PubChem, 124,475,430 are named, each name read back to its structure by OPSIN; 0 wrong structures. Results: named 124,475,430; not named yet 241,686; wrong structures 0; read back by OPSIN, full InChIKey; filtering none. An area-percent trace shows the named peak at 99.80 % and, on its own baseline drawn 200 times taller, the 241,686 compounds not named yet at 0.20 %. Peak area is proportional to compounds. All of PubChem, no filtering, November 2026. Opens the live PubChem tracker." width="100%">
 </picture></a>
+
+<sub>The count covers every compound in PubChem, inorganic and metal compounds too. Those are named as
+described under [Scope](#scope-organic-chemistry), and for a metal compound the check confirms the atoms and
+charges, not the bonds to the metal.</sub>
 
 ## What it names
 
@@ -87,8 +112,8 @@ emit_tier="pin")`. See [Output tiers](#output-tiers).
   <img src="assets/readme-roundtrip.svg" alt="The round trip for caffeine. Orthonym writes the name 1,3,7-trimethyl-3,7-dihydro-1H-purine-2,6-dione. OPSIN reads that name back into a structure. The InChIKey of your structure and the InChIKey of what OPSIN read are both RYYVLZVUVIJVGH-UHFFFAOYSA-N, so OPSIN confirms that the name describes your structure; the strict PIN path built and certified it, so it is labelled pin_verified. Below, the four tiers a name can land on: PIN, fallback, best effort and no name, with the engine's tier ids." width="100%">
 </picture>
 
-- **Deterministic.** Names are built from the rules of the IUPAC 2013 recommendations (the "Blue
-  Book"). No neural network, no sampling: the same input always gives the same name.
+- **Deterministic.** Names are built from the rules of the IUPAC 2013 recommendations for organic
+  chemistry (the "Blue Book"). No neural network, no sampling: the same input always gives the same name.
 - **Checked.** [OPSIN](https://github.com/dan2097/opsin), which never saw your structure, reads
   every name back. The result must match your structure in constitution, charge and stereo. A few
   name forms OPSIN cannot read are checked another way, and `--provenance` marks them.
@@ -121,8 +146,9 @@ Without OPSIN to read the names back (a host without Java, in the reduced mode),
 
 `--provenance` labels each name: `pin_verified` (the PIN, verified), `pin_unverified` (PIN form,
 preferred status not certified), `systematic_verified` (a correct name that is not the PIN),
-`best_effort` (a last-resort name) or `abstain` (no name). Metal compounds are admitted one metal
-at a time. The exceptions, the labels and the metals are in [Output tiers](guide/tiers.md).
+`best_effort` (a last-resort name) or `abstain` (no name). Inorganic compounds and metal
+complexes are outside what Orthonym is built for ([Scope](#scope-organic-chemistry)). The names it gives them,
+the labels and the metals are in [Output tiers](guide/tiers.md).
 
 ## Documentation
 

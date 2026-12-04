@@ -12,15 +12,18 @@ authors:
     orcid: "https://orcid.org/0000-0001-6966-0814"
 title: "Orthonym"
 abstract: >-
-  Orthonym is a deterministic, rule-based engine that names a molecular
-  structure (SMILES) following the IUPAC 2013 recommendations, aiming at the
-  Preferred IUPAC Name; the same input always gives the same output. Before a
-  name is returned, OPSIN reads it back and the structure it reads is compared
-  with the input; a candidate that fails is withdrawn. A few names OPSIN cannot
-  read in full (names from exact-match lists, a few name forms outside OPSIN's
-  grammar, and stereodescriptors OPSIN cannot parse) are returned by the default
-  tier without that full read-back and are marked in the provenance output. Every name carries a tier label that says
-  whether the engine certifies it as the Preferred IUPAC Name.
+  Orthonym is a deterministic, rule-based engine that names an organic
+  structure (SMILES) following the IUPAC 2013 recommendations for organic
+  chemistry, aiming at the Preferred IUPAC Name; the same input always gives
+  the same output. Before a name is returned, OPSIN reads it back and the
+  structure it reads is compared with the input; a candidate that fails is
+  withdrawn. A few names OPSIN cannot read in full (names from exact-match
+  lists, a few name forms outside OPSIN's grammar, and stereodescriptors OPSIN
+  cannot parse) are returned by the default tier without that full read-back
+  and are marked in the provenance output. Every name carries a tier label
+  that says whether the engine certifies it as the Preferred IUPAC Name.
+  Inorganic and coordination nomenclature (the IUPAC Red Book) is covered only
+  in small part.
 version: 1.1.0 # x-release-please-version
 doi: 10.5281/zenodo.23044199
 license: MIT
@@ -47,6 +50,7 @@ preferred-citation:
 keywords:
   - cheminformatics
   - IUPAC nomenclature
+  - organic nomenclature
   - chemical naming
   - structure to name
   - SMILES
