@@ -57,6 +57,8 @@ The recommendations identify no preferred names for the compounds of their chapt
 
 ## Metal compounds
 
+Orthonym is built for organic nomenclature. It covers inorganic and coordination nomenclature (the IUPAC Red Book) only in small part. Some names in this section are the usual ones (`zinc dichloride`). Others are limited names, not coordination names: cisplatin drawn without its geometry is `ammonia—chloride—platinum(2+) (2/2/1)`, a name that fits transplatin too.
+
 A standard InChIKey does not record the bonds between a metal and its ligands, so one compound drawn in two ways has one key. Orthonym names a metal compound through another drawing of it when the keys are equal and a separate count of atoms and charges agrees ([How every name is checked](checking.md#compounds-of-metals)). That name describes the other drawing, so it is {tier}`systematic_verified`, never {tier}`pin_verified`, and the PIN-only tier declines it.
 
 Zinc is admitted to every mechanism that names a metal compound. Other metals are admitted one at a time. The table shows zinc, drawn in several ways, at three tiers:

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "orthonym"
 version = "1.1.0"
-description = "Open Structure-To-IUPAC-Name Generator - Rule-based IUPAC nomenclature from molecular structures"
+description = "Rule-based IUPAC names for organic structures (SMILES in), checked by an OPSIN round trip"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -18,6 +18,7 @@ keywords = [
     "chemistry",
     "IUPAC",
     "nomenclature",
+    "organic chemistry",
     "cheminformatics",
     "RDKit",
     "SMILES",

@@ -33,6 +33,8 @@ $ orthonym --emit-tier pin "F[Xe]F" --provenance | python -m json.tool
 
 The JSON row is on the normal output. `producer` is `null`: no name ships, so no code is named ([Which code built the name](use/provenance.md#which-code-built-the-name)).
 
+Many inorganic compounds are not declined: they get a limited name ([Metal compounds](tiers.md#metal-compounds)).
+
 ## The reason codes
 
 | `limit_code` | Label (`on_failure="label"`, and the `name` of a provenance row) | When |
