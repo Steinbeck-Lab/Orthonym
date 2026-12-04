@@ -21,14 +21,14 @@ from typing import Dict, List, Optional, Set
 
 from rdkit import Chem
 
-#: (id of the molecule, its ring system) while ``build_fused`` names that molecule; nothing else admits a site
+#: (id of the molecule, its ring system, the molecule) while ``build_fused`` names that molecule; nothing else admits a site
 _ADMIT: "contextvars.ContextVar[Optional[tuple]]" = contextvars.ContextVar("orthonym_fused_heterone_admit", default=None)
 
 
 @contextlib.contextmanager
 def admitted(mol, system):
-    """While this block runs, the ring sulfur heterone sites of ``system`` of ``mol`` are built."""
-    token = _ADMIT.set((id(mol), frozenset(system)) if mol is not None and system else None)
+    """While this block runs, the ring heterone sites (S, P, As) of ``system`` of ``mol`` are built."""
+    token = _ADMIT.set((id(mol), frozenset(system), mol) if mol is not None and system else None)
     try:
         yield
     finally:
@@ -41,6 +41,13 @@ def heterone_sites(mol, system) -> Optional[Dict[int, List[int]]]:
     out: Dict[int, List[int]] = {}
     for a in system:
         atom = mol.GetAtomWithIdx(a)
+        if atom.GetSymbol() in ("P", "As"):
+            site = _pnictogen_site(mol, system, a)
+            if site is False:
+                return None
+            if site is not None:
+                out[a] = [site]
+            continue
         if atom.GetSymbol() not in ("S", "Se", "Te"):
             continue
         exo = [b for b in atom.GetBonds() if b.GetOtherAtomIdx(a) not in system]
@@ -66,13 +73,35 @@ def heterone_sites(mol, system) -> Optional[Dict[int, List[int]]]:
 _NITRO = Chem.MolFromSmarts("[N+](=O)[O-]")
 
 
+def _pnictogen_site(mol, system, a):
+    """The terminal =O of a ring P or As heterone site of ``system`` (λ5, its other exocyclic ligand carbon, hydrogen,
+    or an O-carbon when a ring oxygen or nitrogen stands beside it: the ring classes the cage and monocycle producers
+    name with the suffix, ``ring_pnictogen_heterone``); None when the atom has no exocyclic double bond (a ring P(III)
+    is no site); False when it has one but is no such site (=S, a halogen or OH ligand: today's name stays)."""
+    from ..ring_pnictogen_heterone import _PIN_LIGANDS, _ligand_class, pnictogen_heterone_site
+    atom = mol.GetAtomWithIdx(a)
+    if not any(b.GetBondTypeAsDouble() >= 2.0 and b.GetOtherAtomIdx(a) not in system for b in atom.GetBonds()):
+        return None
+    x = pnictogen_heterone_site(mol, a)
+    if x is None or mol.GetAtomWithIdx(x).GetSymbol() != "O":
+        return False
+    ring_o_or_n = any(nb.GetIdx() in system and nb.GetSymbol() in ("O", "N") for nb in atom.GetNeighbors())
+    for nb in atom.GetNeighbors():
+        if nb.GetIdx() in system or nb.GetIdx() == x:
+            continue
+        k = _ligand_class(mol, a, nb)
+        if k not in _PIN_LIGANDS or (k == "OC" and not ring_o_or_n):
+            return False
+    return x
+
+
 def sites(mol, system) -> Optional[Dict[int, List[int]]]:
     """The one heterone site of ``system`` when it is the admitted system (``admitted``) of a molecule with no ionic
     centre (an ion's parent holds its ionic centre, which ranks above the ketone class; a nitro group is no such
     centre), outside the neutral parent of an ion (``memo.ion_parent_var``) or of a class senior to the heterone
     (``ring_pnictogen_heterone.heterone_as_prefix``), else None. Two sites in one system are not built here."""
     adm = _ADMIT.get()
-    if adm is None or adm != (id(mol), frozenset(system)):
+    if adm is None or adm[:2] != (id(mol), frozenset(system)):
         return None
     from ...assembly.memo import ion_parent_var
     from ..ring_pnictogen_heterone import heterone_as_prefix_active
@@ -81,10 +110,12 @@ def sites(mol, system) -> Optional[Dict[int, List[int]]]:
     nitro = {i for m in mol.GetSubstructMatches(_NITRO) for i in m}
     if any((a.GetFormalCharge() and a.GetIdx() not in nitro) or a.GetNumRadicalElectrons() for a in mol.GetAtoms()):
         return None
-    if any(mol.GetAtomWithIdx(a).GetSymbol() not in ("C", "N", "O", "S") for a in system):
-        return None              # a ring Si, P, Se ... beside the site: its hydrogen form is not checked here
     found = heterone_sites(mol, set(system))
-    return found if found and len(found) == 1 else None
+    if not found or len(found) != 1:
+        return None
+    if any(mol.GetAtomWithIdx(a).GetSymbol() not in ("C", "N", "O", "S") and a not in found for a in system):
+        return None              # a ring Si, Se, a ring P(III) ... beside the site: its hydrogen form is not checked here
+    return found
 
 
 def mixed_hydrogen(parent, added, found, suffix_atoms) -> bool:
@@ -190,11 +221,45 @@ def _more_outside(mol, system, n: int) -> bool:
     return bool(counts) and max(counts.values()) > n
 
 
-def lacking(state, atoms) -> frozenset:
-    """The suffix atoms without enough hydrogen in the mancude parent when a site carries two =O: each =O takes two
-    hydrogen atoms of the λ parent hydride (the site counts as its λ parent, '1H-1λ4-thiophen-1-one (PIN)')."""
+#: True while ``build_fused`` builds the second reading of a P or As site (``one_more_hydrogen``)
+_ONE_MORE: "contextvars.ContextVar[bool]" = contextvars.ContextVar("orthonym_fused_heterone_one_more", default=False)
+
+
+@contextlib.contextmanager
+def one_more_hydrogen():
+    """While this block runs, a P or As site asks its λ parent for one more hydrogen atom than its =O takes."""
+    token = _ONE_MORE.set(True)
+    try:
+        yield
+    finally:
+        _ONE_MORE.reset(token)
+
+
+def pnictogen_sites(mol, system) -> frozenset:
+    """The P and As heterone sites of the admitted ``system`` of ``mol`` (``sites``), else an empty set."""
+    found = sites(mol, system) or {}
+    return frozenset(a for a in found if mol.GetAtomWithIdx(a).GetSymbol() in ("P", "As"))
+
+
+def lacking(state, atoms, extra=frozenset()) -> frozenset:
+    """The suffix atoms without enough hydrogen in the mancude parent: each =O takes two hydrogen atoms of the λ parent
+    hydride (the site counts as its λ parent, '1H-1λ4-thiophen-1-one (PIN)'); a site in ``extra`` asks one more
+    while ``one_more_hydrogen`` runs (the second reading ``build_fused`` compares)."""
     from . import hydro
-    return frozenset(a for a in atoms if hydro.lacks_hydrogen(state, a, 2 * atoms[a]))
+    one_more = _ONE_MORE.get()
+    return frozenset(a for a in atoms
+                     if hydro.lacks_hydrogen(state, a, 2 * atoms[a] + (1 if one_more and a in extra else 0)))
+
+
+def hydrogen_reading_is_forced(name_with, name_without) -> bool:
+    """True when a P or As site's name is the same whether the site asks its λ parent for one more hydrogen atom or not.
+
+    The λ5 site carries a ligand (or keeps a hydrogen) beside its =O. Whether that ligand's hydrogen is a hydro prefix of the
+    parent or makes the suffix take added hydrogen is not settled by the book: added hydrogen is "the consequence of the
+    addition of a suffix" ('Added indicated hydrogen', the Blue Book), and a λ5 P takes a ring double bond in
+    printed mancude parents, while 'naphthalen-1(2H)-one (PIN)' prefers added hydrogen to hydro prefixes.
+    Where the two readings give one name, it is the PIN; where they differ, the name stays below the PIN."""
+    return name_with is not None and name_without is not None and name_with[0] == name_without[0]
 
 
 def lambda_parent_text(mol, system, parent_base: str, atom_to_locant) -> Optional[str]:

@@ -92,7 +92,7 @@ def test_a_sulfone_site_asks_four_hydrogen_atoms():
     import orthonym.rules.bridged_fused_pin.heterone as het
     seen = []
     orig = het.lacking
-    het.lacking = lambda state, atoms: seen.append(dict(atoms)) or frozenset()
+    het.lacking = lambda state, atoms, extra=frozenset(): seen.append(dict(atoms)) or frozenset()
     try:
         _lacking(None, "one", got[2])
     finally:
@@ -162,3 +162,84 @@ def test_the_heterone_is_a_prefix_inside_a_senior_scope():
             assert heterone.sites(mol, system) is None
         finally:
             ion_parent_var.reset(token)
+
+
+@pytest.mark.opsin_gate
+@pytest.mark.parametrize("smiles, name", [
+    # a ring phosphorus heterone: the phosphine oxide is a heterone with the suffix (phosphine oxides, the Blue Book);
+    # a cyclic ester of a phosphorus acid is named as a heterocycle (cyclic esters, '1,3,2λ5-dioxaphosphepan-2-one')
+    ("O=P1(c2ccccc2)C=Cc2ccccc21", "1-phenyl-1H-1λ5-phosphindol-1-one"),
+    ("O=P1(c2ccccc2)c2ccccc2-c2ccccc21", "5-phenyl-5H-5λ5-benzo[b]phosphindol-5-one"),
+    ("CP1(=O)Oc2ccccc2O1", "2-methyl-2H-1,3,2λ5-benzodioxaphosphol-2-one"),
+])
+def test_a_fused_ring_phosphorus_heterone_is_the_pin(opsin_gate, smiles, name):
+    from orthonym import Orthonym
+    row = Orthonym(style="pin").name_tiered(smiles)
+    assert (row["name"], row["tier"]) == (name, "pin_verified")
+
+
+@pytest.mark.parametrize("smiles", [
+    "OP1(=O)Oc2ccccc2O1",               # an OH on the site: the acid reading, not built here
+    "ClP1(=O)Oc2ccccc2O1",              # a halogen on the site
+    "CP1(=S)Oc2ccccc2O1",               # =S on a ring P: not built here
+    "CCOP1(=O)Cc2ccccc2C1",             # an O-carbon ligand with no ring O or N beside the site
+])
+def test_route_b_leaves_these_phosphorus_rings_alone(smiles):
+    from orthonym.rules.bridged_fused_pin import build_fused
+    assert build_fused(Chem.MolFromSmiles(smiles)) is None
+
+
+@pytest.mark.opsin_gate
+def test_a_ring_phosphorus_without_a_double_bond_is_no_site():
+    from orthonym import Orthonym
+    row = Orthonym(style="pin").name_tiered("C1=CC=C2C(=C1)C=CP2c1ccccc1")
+    assert (row["name"], row["tier"]) == ("1-phenyl-1H-phosphindole", "pin_verified")
+
+
+@pytest.mark.opsin_gate
+@pytest.mark.parametrize("parent, derivative", [
+    ("O=[PH]1CC=Cc2ccccc21", "CP1(=O)CC=Cc2ccccc21"),
+    ("O=[PH]1Nc2ccccc2N1", "O=P1(C)Nc2ccccc2N1"),
+    ("O=[PH]1OCc2ccccc21", "CP1(=O)OCc2ccccc21"),
+])
+def test_a_contested_phosphorus_hydrogen_spelling_stays_below_the_pin(opsin_gate, parent, derivative):
+    """Whether a P site's ligand (or kept hydrogen) is a hydro prefix of the parent or makes the suffix take added
+    hydrogen is not settled by the book ('Added indicated hydrogen' vs 'naphthalen-1(2H)-one (PIN)'). A
+    substituent replaces hydrogen of the parent, so the P-H parent and its P-methyl derivative share one spelling; where the
+    two readings differ the name stays below the PIN (``heterone.hydrogen_reading_is_forced``)."""
+    from orthonym import Orthonym
+    from orthonym.tiers import emit_tier_flags
+    pin = Orthonym(style="pin")
+    be = Orthonym(style="pin", **emit_tier_flags("best-effort"))
+    assert pin.name_tiered(parent)["tier"] != "pin_verified"
+    assert pin.name_tiered(derivative)["tier"] != "pin_verified"
+    import re
+    a, b = be.name_tiered(parent)["name"], be.name_tiered(derivative)["name"]
+    assert re.sub(r"^\d+-methyl-", "", b) == a, (a, b)
+
+
+@pytest.mark.opsin_gate
+@pytest.mark.parametrize("smiles, name", [
+    ("C[As]1(=O)C2=CC=CC=C2OC3=CC=CC=C13", "10-methyl-10H-10λ5-phenoxarsinin-10-one"),     # arsenic, forced shape
+])
+def test_a_forced_arsenic_heterone_is_the_pin(opsin_gate, smiles, name):
+    from orthonym import Orthonym
+    row = Orthonym(style="pin").name_tiered(smiles)
+    assert (row["name"], row["tier"]) == (name, "pin_verified")
+
+
+@pytest.mark.parametrize("smiles", [
+    "C[N+](C)(C)CCOP1(=O)Oc2ccccc2O1.[Cl-]",            # a salt
+    "O=C1NC(N)=NC2=C1N=CN2C1OC2COP(=O)(O)OC2C1O",       # a cyclic nucleotide: a P-OH acid reading
+    "CP1(=O)Oc2ccc3c(c2O1)OP(C)(=O)O3",                 # two P sites in one ring system
+    "CP1(=O)Oc2ccccc2P1C",                              # a ring P(III) beside the site
+])
+def test_route_b_declines_these_phosphorus_systems(smiles):
+    from orthonym.rules.bridged_fused_pin import build_fused
+    assert build_fused(Chem.MolFromSmiles(smiles)) is None
+
+
+def test_the_hydrogen_reading_check():
+    assert heterone.hydrogen_reading_is_forced(("a",), ("a",))
+    assert not heterone.hydrogen_reading_is_forced(("a",), ("b",))
+    assert not heterone.hydrogen_reading_is_forced(("a",), None)
