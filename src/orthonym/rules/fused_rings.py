@@ -2985,7 +2985,7 @@ def name_fused_heterocycle(mol):
     # not be expressed correctly on this core -- decline)
     from .lactones import ring_carbonyl_core_checked
     name = ring_carbonyl_core_checked(mol, atom_mapping, _assemble_fused_heterocycle_name(
-        mol, core_name, substituents, atom_mapping))
+        mol, core_name, substituents, atom_mapping), core_name)
     if name is None:
         return None
     # A core drawn in the bond-shift alternation that numbers its substituents
