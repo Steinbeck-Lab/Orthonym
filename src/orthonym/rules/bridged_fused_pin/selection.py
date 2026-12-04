@@ -620,7 +620,8 @@ def _standard_bonding(mol, system: Set[int]) -> bool:
             continue
         if (atom.GetFormalCharge() or atom.GetNumRadicalElectrons()
                 or atom.GetTotalValence() != pt.GetDefaultValence(atom.GetAtomicNum())):
-            return False
+            from .heterone import admits
+            return admits(mol, system)      # the ring sulfur heterone site of ``build_fused``'s own system
     return True
 
 

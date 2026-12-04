@@ -294,6 +294,25 @@ def _mancude_thiophene_heterone(mol) -> Optional[str]:
     return name
 
 
+def _fused_heterone_by_the_ketone_builder(mol) -> Optional[str]:
+    """The name the fused-ketone builder gives a fused ring sulfur heterone (``bridged_fused_pin.heterone``: heterones
+    "are named in the same way as ketones", the Blue Book), asked before the older fused heterone producers below,
+    so that a parent and its substituted derivatives are spelled and labelled alike ('10λ6-thioxanthene-10,10(9H)-dione'
+    and its 9-methyl derivative). None when the builder declines."""
+    if mol is None or len(Chem.GetMolFrags(mol)) != 1 or mol.GetRingInfo().NumRings() < 2:
+        return None
+    if not any(a.GetSymbol() == 'S' and a.IsInRing() and any(
+            b.GetBondTypeAsDouble() == 2.0 and b.GetOtherAtom(a).GetSymbol() == 'O' and not b.IsInRing()
+            for b in a.GetBonds()) for a in mol.GetAtoms()):
+        return None
+    from .bridged_fused import name_fused_carbocycle_pin
+    from .bridged_fused_pin import heterone, selection
+    if not heterone.heterone_sites(mol, selection.ring_system(mol)):
+        return None      # the builder would name another ring system as the parent: not this producer's answer
+    got = name_fused_carbocycle_pin(mol)
+    return got[0] if got else None
+
+
 def _fused_ring_heterone(mol) -> Optional[str]:
     """The heterone name of a fused ring system with =O on a ring chalcogen, built by the fused-ring namer (its
     =O on a lambda ring atom is the suffix 'one'): '1H-1λ4-benzothiophen-1-one' on the model of
@@ -338,7 +357,7 @@ def name_ring_chalcogen_oxide(mol) -> Optional[str]:
     from .catalogue_heterones import catalogue_heterone_name
     from .ring_pnictogen_heterone import name_ring_pnictogen_heterone
     heterone = (_name_ring_heterone(mol) or name_ring_pnictogen_heterone(mol) or _mancude_thiophene_heterone(mol)
-                or _fused_ring_heterone(mol) or catalogue_heterone_name(mol))
+                or _fused_heterone_by_the_ketone_builder(mol) or _fused_ring_heterone(mol) or catalogue_heterone_name(mol))
     if heterone is not None:
         return heterone
 

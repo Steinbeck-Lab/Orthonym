@@ -18,7 +18,7 @@ stereodescriptor itself on its own numbering, because the numbering choice depen
 prefixes only.
 """
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Dict, FrozenSet, List, Optional, Set, Tuple
 
 from rdkit import Chem
@@ -27,7 +27,7 @@ from ...data.locant_text import render_locants
 from ...data.multipliers import multiplier_table
 from ..partial_saturation import _PARTIAL_SAT_PCG_SUFFIX
 from ..stereochemistry import format_stereodescriptor_string
-from . import hydro, numbering, prefixes, selection
+from . import heterone, hydro, numbering, prefixes, selection
 
 
 @dataclass(frozen=True)
@@ -271,6 +271,9 @@ def principal_suffix(mol, system: Set[int]):
     not a group, and its one exocyclic -NH2, if it has one, is an amine
     (``seniority.ring_skeleton_units_resolved``); one with any other exocyclic part declines
     unless a senior group carries the name."""
+    found = heterone.sites(mol, system)
+    if found:
+        return heterone.principal_suffix(mol, system, found)    # a ring sulfur heterone is the ketone class
     from ...perception.functional_groups import detect_functional_groups
     from ..seniority import get_principal_group, ring_skeleton_units_resolved
     # an amidine or guanidine whose carbon is a skeletal atom of the ring system is the ring itself,
@@ -442,6 +445,13 @@ def _assemble(mol, system: Set[int], parent: BridgedParent, suffix, added=frozen
     from ...perception.stereo import assign_stereochemistry
     from ..polycyclics import _offring_substituent_atoms, _partial_sat_substituent_prefix
     from ..stereochemistry import collect_stereodescriptors
+    found = heterone.sites(mol, system)
+    if found:
+        # the parent of a ring sulfur heterone cites the lambda token of its site (``heterone.lambda_parent_text``)
+        base = heterone.lambda_parent_text(mol, system, parent.base, parent.atom_to_locant)
+        if base is None or heterone.mixed_hydrogen(parent, added, found, suffix[2] or ()):
+            return None
+        parent = replace(parent, base=base)
     a2l = parent.atom_to_locant
     status, kind, ring_atoms, exo = suffix
     suffix_text, elide = "", False
@@ -465,7 +475,7 @@ def _assemble(mol, system: Set[int], parent: BridgedParent, suffix, added=frozen
     omit = not descriptors and _single_prefix_locant_is_omitted(
         mol, system, parent, bool(suffix_text), set(exo))
     sub_prefix = _partial_sat_substituent_prefix(
-        mol, a2l, exclude_atoms=set(exo), omit_locants=omit, ylidene_prefixes=True, bare_prefixes=kind == "yl",
+        mol, a2l, exclude_atoms=set(exo), omit_locants=omit, ylidene_prefixes=True, bare_prefixes=kind == "yl" or bool(found),
         hydroperoxy_prefixes=status == "suffix")
     if sub_prefix is None and (_offring_substituent_atoms(mol, a2l) - set(exo)):
         return None
@@ -506,7 +516,8 @@ def _other_ring_systems_are_junior(mol, system: Set[int]) -> bool:
     own = selection.p44_2_1_key(mol, system)
     for other in selection.ring_systems(mol):
         if other != system and selection.p44_2_1_key(mol, other) <= own:
-            return False
+            # a heterone system with every ketone-class =O holds the principal groups: parent before ring seniority
+            return bool(heterone.sites(mol, system)) and heterone.no_other_system_has_a_ketone(mol, system)
     return True
 
 
@@ -519,6 +530,8 @@ def _lacking(state, kind, atoms) -> FrozenSet[int]:
     (preferred prefix)'; '1-(3,4-dihydroquinolin-1(2H)-yl)ethan-1-one')."""
     if kind is None:
         return frozenset()
+    if kind == "one" and isinstance(atoms, Counter) and any(v > 1 for v in atoms.values()):
+        return heterone.lacking(state, atoms)       # a ring sulfur site with two =O asks four hydrogen atoms
 
     def needed(a):
         # a ketone needs two; any other suffix one per group, two for a geminal diol (``_GEMINAL_KINDS``)
@@ -684,13 +697,16 @@ def build_fused(mol) -> Optional[Tuple[str, Set[int], Dict[int, Any], bool]]:
     if mol is None:
         return None
     system = selection.ring_system(mol)
-    if not system or not _other_ring_systems_are_junior(mol, system):
+    if not system:
         return None
-    if _isotope_labels_pending(mol, system):
-        return None
-    if _lone_pair_centre_in(mol, system):
-        return None
-    return _name_options(mol, system, _fused_options(mol, system))
+    with heterone.admitted(mol, system):        # its ring sulfur heterone site, if any, is built (``heterone``)
+        if not _other_ring_systems_are_junior(mol, system):
+            return None
+        if _isotope_labels_pending(mol, system):
+            return None
+        if _lone_pair_centre_in(mol, system):
+            return None
+        return _name_options(mol, system, _fused_options(mol, system))
 
 
 def _name_options(mol, system: Set[int], options):
@@ -802,9 +818,10 @@ def _choose(mol, system, scored, suffix, exo, kind, pcg_atoms):
         # stereodescriptors out, so the prefixes that tie with the first-cited one on it (its R and S
         # twins) are that one prefix here; the choice between them is (j)'s, after (i).
         from ...assembly.naming_utils import alpha_sort_key
+        bare = kind == "yl" or bool(heterone.sites(mol, system))     # the prefixes ``_assemble`` spells
 
         def first_cited(s):
-            groups = _prefix_groups(mol, s[4].atom_to_locant, set(exo), kind == "yl", suffix[0] == "suffix")
+            groups = _prefix_groups(mol, s[4].atom_to_locant, set(exo), bare, suffix[0] == "suffix")
             if not groups:
                 return ()
             k0 = alpha_sort_key(groups[0][0])
@@ -812,7 +829,7 @@ def _choose(mol, system, scored, suffix, exo, kind, pcg_atoms):
                                           if alpha_sort_key(name) == k0 for a in atoms)
         g = min(first_cited(s) for s in tied)
         tied = [s for s in tied if first_cited(s) == g]
-        tied = _isotope_then_cip(mol, tied, exo, kind == "yl", suffix[0] == "suffix")
+        tied = _isotope_then_cip(mol, tied, exo, bare, suffix[0] == "suffix")
     results = {}
     for key, sp, bps, state, nb, ih, hydro_atoms, added, need in tied:
         a2l = nb.atom_to_locant

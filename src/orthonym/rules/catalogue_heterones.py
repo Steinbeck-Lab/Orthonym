@@ -54,6 +54,10 @@ def catalogue_heterone_name(mol: Optional[Chem.Mol]) -> Optional[str]:
     if not entries or len(entries) != 1:
         return None
     loc, lam = entries[0]
+    if re.match(r"^\d+[a-z]?H,", parent):
+        # a parent spelled with more than one indicated hydrogen ('2H,4H-1,3-benzodithiine') is a saturated region spelled
+        # as indicated hydrogen: its heterone is not built here (it would cite three: '3H-3λ4-2H,4H-...-3-one')
+        return None
     held = re.match(r"^(\d+[a-z]?H)-", parent)
     stem = parent[held.end():] if held else parent
     if not stem.endswith("e"):
@@ -81,17 +85,10 @@ def catalogue_heterone_name(mol: Optional[Chem.Mol]) -> Optional[str]:
     # atoms with nonstandard bonding numbers, the Blue Book)
     lam_stem = merge_lambda_into_benzo_locants(stem, mol, ring_atoms, atom_to_locant) or f"{token}-{stem}"
     if len(nh) == 1:
+        # added hydrogen at the N-H: beside the lambda atom (the sultam's spelling) or elsewhere in the system
+        # ('5λ6-phenothiazine-5,5(10H)-dione'): the lambda parent takes no indicated hydrogen, so the suffix takes added
+        # hydrogen ('Added indicated hydrogen'), as the fused-ketone builder spells it
         name = f"{lam_stem}-{suffix_locants}({nh[0]}H)-{suffix}"
-        n_atom = next(i for i in ring_atoms if atom_to_locant[i] == nh[0])
-        if mol.GetBondBetweenAtoms(n_atom, host.GetIdx()) is None:
-            # the book's added-hydrogen spelling is the sultam's, an N-H beside the lambda atom; an N-H
-            # elsewhere in the system ('5λ6-phenothiazine-5,5(10H)-dione') is spelled the same way, valid, not the PIN
-            from .charged_router import _full_inchikey_rt_ok
-            if not _full_inchikey_rt_ok(mol, name):
-                return None
-            from ..metrics.provenance import record_non_pin_fragment
-            record_non_pin_fragment(name)
-            return name
     elif not nh and not any(mol.GetAtomWithIdx(i).GetTotalNumHs() and mol.GetAtomWithIdx(i).GetSymbol() != "C"
                             for i in ring_atoms):
         name = f"{loc}H-{lam_stem}-{suffix_locants}-{suffix}"
