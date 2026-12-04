@@ -120,10 +120,17 @@ def test_ring_name_of_the_guanidine_arm_the_builder_cannot_spell_is_labelled_bel
     """The guanidine builder cannot spell the 2-oxo-tetrahydroquinolinyl arm, so the ring parent
     name ships; it cites the guanidine as a prefix beside the junior ketone suffix, so it is
     labelled systematic_verified, not pin_unverified (the inner dispatch label of a name that is
-    not the guanidine parent, as for urea)."""
+    not the guanidine parent, as for urea).
+
+    change-asserted-value (lane rkh): the ring parent takes the suffix by added hydrogen, '3,4-dihydroquinolin-2(1H)-one',
+    not the hydro-prefix form '1,2,3,4-tetrahydroquinolin-2-one' asserted before. Source: 'Added indicated hydrogen'
+    (the Blue Book) "This method is preferred over the use of nondetachable hydro prefixes for
+    preferred IUPAC names"; pseudoketones 'quinolin-2(1H)-one (PIN) (not 1,2-dihydroquinolin-2-one)'.
+    Independent check: both names read back to the input (``name_is_rt_exact``); only the old one cites a hydro locant
+    at the suffix carbon. Mutation: with the old ring ketone check the old name returns and this test fails."""
     smiles = "O=C1CCc2ccc(CCN=C(N)N)cc2N1"
     # the prefix is '(diaminomethylidene)amino (preferred prefix)', (the Blue Book)
-    ring_name = "7-{2-[(diaminomethylidene)amino]ethyl}-1,2,3,4-tetrahydroquinolin-2-one"
+    ring_name = "7-{2-[(diaminomethylidene)amino]ethyl}-3,4-dihydroquinolin-2(1H)-one"
     b = name_breadth(smiles)
     assert (b.get("name"), b.get("tier")) == (ring_name, "systematic_verified"), b
     assert name_is_rt_exact(ring_name, smiles)
