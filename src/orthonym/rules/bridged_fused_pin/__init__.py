@@ -521,7 +521,7 @@ def _other_ring_systems_are_junior(mol, system: Set[int]) -> bool:
     return True
 
 
-def _lacking(state, kind, atoms) -> FrozenSet[int]:
+def _lacking(state, kind, atoms, extra=frozenset()) -> FrozenSet[int]:
     """The suffix atoms (or the free-valence atom) without enough hydrogen in the mancude
     parent (``hydro.lacks_hydrogen``): a ketone needs two (the Blue Book);
     every other suffix the package spells and a free valence need one, which a bridgehead, a
@@ -530,8 +530,8 @@ def _lacking(state, kind, atoms) -> FrozenSet[int]:
     (preferred prefix)'; '1-(3,4-dihydroquinolin-1(2H)-yl)ethan-1-one')."""
     if kind is None:
         return frozenset()
-    if kind == "one" and isinstance(atoms, Counter) and any(v > 1 for v in atoms.values()):
-        return heterone.lacking(state, atoms)       # a ring sulfur site with two =O asks four hydrogen atoms
+    if kind == "one" and isinstance(atoms, Counter) and (any(v > 1 for v in atoms.values()) or extra):
+        return heterone.lacking(state, atoms, extra)    # a -SO2- site asks four hydrogen atoms (``heterone.lacking``)
 
     def needed(a):
         # a ketone needs two; any other suffix one per group, two for a geminal diol (``_GEMINAL_KINDS``)
@@ -699,14 +699,25 @@ def build_fused(mol) -> Optional[Tuple[str, Set[int], Dict[int, Any], bool]]:
     system = selection.ring_system(mol)
     if not system:
         return None
-    with heterone.admitted(mol, system):        # its ring sulfur heterone site, if any, is built (``heterone``)
+    with heterone.admitted(mol, system):        # its ring heterone site, if any, is built (``heterone``)
         if not _other_ring_systems_are_junior(mol, system):
             return None
         if _isotope_labels_pending(mol, system):
             return None
         if _lone_pair_centre_in(mol, system):
             return None
-        return _name_options(mol, system, _fused_options(mol, system))
+        got = _name_options(mol, system, _fused_options(mol, system))
+        if got is not None and heterone.pnictogen_sites(mol, system):
+            # a P or As site: the name must not depend on whether its ligand's hydrogen is counted at the site
+            with heterone.one_more_hydrogen():
+                other = _name_options(mol, system, _fused_options(mol, system))
+            if not heterone.hydrogen_reading_is_forced(got, other):
+                from ...decomposition.fragment_assembly import split_front_stereo
+                from ...metrics.provenance import record_non_pin_label
+                record_non_pin_label(split_front_stereo(got[0])[1], rule="P-58.2.2",
+                                     detail="a ring P or As heterone whose hydrogen spelling depends on whether its ligand's "
+                                            "hydrogen is a hydro prefix or makes the suffix take added hydrogen")
+        return got
 
 
 def _name_options(mol, system: Set[int], options):
@@ -728,8 +739,9 @@ def _name_options(mol, system: Set[int], options):
     sub_atoms = [a for a in system for nb in mol.GetAtomWithIdx(a).GetNeighbors()
                  if nb.GetIdx() not in system and nb.GetIdx() not in exo]
     scored = []
+    extra = heterone.pnictogen_sites(mol, system)
     for sp, bps, state, nums in options:
-        need = _lacking(state, kind, pcg_atoms)
+        need = _lacking(state, kind, pcg_atoms, extra)
         for nb in nums:
             a2l = nb.atom_to_locant
             got = hydro.accommodate(state, a2l, need)
