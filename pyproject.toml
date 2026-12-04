@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "orthonym"
-version = "1.1.0"
+version = "1.2.0"
 description = "Rule-based IUPAC names for organic structures (SMILES in), checked by an OPSIN round trip"
 readme = "README.md"
 license = "MIT"
