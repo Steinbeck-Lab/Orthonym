@@ -25,6 +25,7 @@ Examples:
     O=C1CCCCCCCCCO1 (10-membered lactone) -> oxacycloundecan-2-one
 """
 
+import re
 from typing import Dict, List, Optional
 
 from rdkit import Chem
@@ -876,22 +877,42 @@ def lactone_parent_checked(features, name):
     return name
 
 
-def ring_carbonyl_core_checked(mol, core_atoms, name):
+def ring_carbonyl_core_checked(mol, core_atoms, name, core_name=None):
     """Return ``name``, a fused-ring name built on ``core_atoms`` with a ketone or pseudoketone suffix ('-one'),
     recorded below the PIN when another ring system with a ring carbonyl outranks the core's system
     (:func:`another_ring_ketone_system_is_senior`; the Blue Book, "no seniority order difference
     between ketones and pseudoketones"; more rings). The fused-core match takes the first
     catalog core it finds: '3-(4-oxo-4H-naphtho[1,2-b]pyran-2-yl)-2H-1-benzopyran-2-one' is not the PIN, the
-    naphthopyran has more rings than the 1-benzopyran."""
+    naphthopyran has more rings than the 1-benzopyran.
+
+    Recorded below the PIN too when the catalogued hydro core ``core_name`` cites a hydro prefix at a ring carbonyl
+    carbon: that is the hydro-prefix form ('1,3-dihydro-2-benzofuran-3-one', '6-acetyl-1,2,3,4-tetrahydroquinolin-
+    2-one'), valid but never the PIN, which accommodates the suffix by added hydrogen ('2-benzofuran-1(3H)-one').
+    'Added indicated hydrogen' (the Blue Book): "This method is preferred over the use of
+    nondetachable hydro prefixes for preferred IUPAC names"; 'quinolin-2(1H)-one (PIN)
+    (not 1,2-dihydroquinolin-2-one)'. Only the name that keeps the catalogued spelling: when the assembler moved the
+    indicated hydrogen to the ketone ('1,2-dihydro-3H-indol-3-one (PIN)'), the hydro locants are no longer those
+    of the catalogue. The record holds the parent and its suffix, the part that isotope labels, adduct names and the
+    stereo step leave as it is."""
     core = {a for a in (core_atoms or ()) if mol.GetAtomWithIdx(a).IsInRing()}   # the map also holds the =O atoms
     if not name or not core or not name.endswith('one'):
         return name
-    if not any(mol.GetAtomWithIdx(a).GetSymbol() == 'C' and any(
-            b.GetBondType() == Chem.BondType.DOUBLE and b.GetOtherAtom(mol.GetAtomWithIdx(a)).GetSymbol() == 'O'
-            and not b.GetOtherAtom(mol.GetAtomWithIdx(a)).IsInRing() for b in mol.GetAtomWithIdx(a).GetBonds())
-            for a in core):
+    carbonyls = [a for a in core if mol.GetAtomWithIdx(a).GetSymbol() == 'C' and any(
+        b.GetBondType() == Chem.BondType.DOUBLE and b.GetOtherAtom(mol.GetAtomWithIdx(a)).GetSymbol() == 'O'
+        and not b.GetOtherAtom(mol.GetAtomWithIdx(a)).IsInRing() for b in mol.GetAtomWithIdx(a).GetBonds())]
+    if not carbonyls:
         return name                                  # the suffix is not on a ring carbonyl of the core
+    from ..metrics.provenance import record_non_pin_label
     if another_ring_ketone_system_is_senior(mol, core):
-        from ..metrics.provenance import record_non_pin_label
         record_non_pin_label(name)
+    hydro = re.match(r'(\d+[a-z]?(?:,\d+[a-z]?)*)-(?:di|tetra|hexa|octa|deca)hydro', core_name or '')
+    if hydro and any(str(core_atoms[a]) in hydro.group(1).split(',') for a in carbonyls):
+        # the catalogued spelling ends the name with its suffix ('...-1,2,3,4-tetrahydroquinolin-2-one', the 'e'
+        # elided before '-one', kept before '-dione'), not a substituent prefix '(2,3-dihydro-1H-indol-1-yl)'
+        stem = core_name[:-1] if core_name.endswith('e') else core_name
+        form = re.search(re.escape(stem) + r'e?-\d+[a-z]?(?:,\d+[a-z]?)*-(?:di|tri|tetra)?one$', name)
+        if form:
+            record_non_pin_label(form.group(0), rule='P-58.2.5',
+                                 detail='a hydro prefix at the ring carbonyl carbon; the PIN uses indicated or added '
+                                        'hydrogen')
     return name
