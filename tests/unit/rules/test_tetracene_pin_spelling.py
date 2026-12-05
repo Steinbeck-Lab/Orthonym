@@ -37,7 +37,11 @@ def test_tetracene_dione(namer):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    (D825, "2,4,6,7,9-pentahydroxy-7,12,12-trimethyl-7,8,9,10-tetrahydrotetracen-5(12H)-one"),
+    # change-asserted-value (lane ahp): was '...-7,8,9,10-tetrahydrotetracen-5(12H)-one'. Added hydrogen takes the
+    # lowest locant valid in the mancude parent before hydro prefixes ('Added indicated hydrogen', the Blue Book;
+    # '1,3,4,5-tetrahydronaphthalene-4a(2H)-carboxylic acid (PIN)', hydro at non-adjacent 1 and 5). Independent
+    # check: an OPSIN-built tetracen-5-one parent admits added hydrogen at 8, not at 6 or 7; both names read back.
+    (D825, "2,4,6,7,9-pentahydroxy-7,12,12-trimethyl-7,9,10,12-tetrahydrotetracen-5(8H)-one"),
     (D1491, "3,10-dichloro-7-(3,5-dichloro-2,4-dihydroxy-6-methylphenyl)-4,6,9-trihydroxy-2-methoxy-"
             "12,12-dimethyltetracen-5(12H)-one"),
 ])
