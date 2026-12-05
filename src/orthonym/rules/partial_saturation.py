@@ -1567,6 +1567,30 @@ def _max_oxo_matching(adj, nodes, locant):
     return set(matched), set(nodes) - set(matched)
 
 
+def _added_h_first(mol, sat, ring_db, locant, ih_locants=()):
+    """``(hydro, added)`` positions of a ring ketone or imine: the fewest added indicated hydrogen atoms, at the lowest
+    locants at which the ring with its suffix still has a Kekule arrangement over every other double-bond atom
+    (``ring_db``: the molecule's ring double-bond atoms); the other saturated positions ``sat`` take hydro prefixes,
+    neighbours or not. 'Added indicated hydrogen' (the Blue Book): "When there is a choice, 'added indicated
+    hydrogen' positions are assigned to periferal ring atoms, with the lowest locants consistent with the arrangement of
+    double bonds in the compound as required. Low locants are assigned to 'added indicated hydrogen' atoms in the
+    presence of hydro prefixes"; '1,3,4,5-tetrahydronaphthalene-4a(2H)-carboxylic acid (PIN)'. So
+    '1,4-dihydroisoquinolin-3(2H)-one', not '1,2-dihydroisoquinolin-3(4H)-one'. The fewest may be none: a pair of suffixes
+    that removes a double bond cites no added hydrogen, '2,3-dihydronaphthalene-1,4-dione (PIN)'. None
+    when a saturated position is the parent's own indicated hydrogen (``ih_locants``; the caller keeps its pairing)."""
+    from itertools import combinations
+    if any(locant[a] in ih_locants for a in sat):
+        return None
+    order = sorted(sat, key=lambda a: _locant_key(locant[a]))
+    for k in range(len(order) + 1):
+        if (len(order) - k) % 2:
+            continue
+        for added in combinations(order, k):
+            if _has_perfect_matching(mol, (set(sat) | set(ring_db)) - set(added)):
+                return set(sat) - set(added), set(added)
+    return None
+
+
 def _mancude_ring_parent(mol, ring_atoms):
     """Aromatic mancude parent of the whole ring system (drop every exocyclic
     bond, force all ring atoms+bonds aromatic, re-sanitise). Returns
@@ -2197,7 +2221,7 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
             return None
 
     carbonyls = set(_suffix_carbons(ring_set))
-    if not carbonyls:
+    if not carbonyls or len(carbonyls) not in suffix_table:  # no suffix word: stop before the added-hydrogen search
         return None
     # v1 imine gate (fail closed): every imine C's RING neighbours must
     # be carbon — a ring-heteroatom neighbour is a cyclic amidine/imidate shape
@@ -2488,7 +2512,7 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
                     continue
                 matched, unmatched = set(sat), set()
             else:
-                matched, unmatched = _max_oxo_matching(adj, sat, loc)
+                matched, unmatched = _added_h_first(mol, sat, mol_ring_db, loc, ih_locants) or _max_oxo_matching(adj, sat, loc)
             added_ih, hydro = unmatched, matched
             # Substituent locants are the LAST numbering criterion (after
             # the suffix, added-IH and hydro).
@@ -2543,11 +2567,10 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
     # N-substituted ring imine: render each N-substituent as an N-locant prefix
     # (N1,N4-dimethylnaphthalene-1,4-diimine), grouped by name with N-locants
     # sorted and groups alphabetized. v1 scope: simple (pure-alpha)
-    # N-substituents only, and no hydro parent (the detachable-vs-hydro front
-    # ordering is a buildable follow-on) — fail closed on either, keeping 0-wrong.
+    # N-substituents only (fail closed otherwise). With no ring substituent (one
+    # is declined above), the N-prefix goes in front of the hydro prefixes:
+    # 'N-methyl-5,8-dihydronaphthalen-1(2H)-imine'.
     if nsub_imine_mode and nsub_by_carbon:
-        if hydro:
-            return None
         from ..assembly.substituent_enumerator import name_substituent
         from ..assembly.naming_utils import get_multiplier_prefix, alpha_sort_key
         from collections import defaultdict
