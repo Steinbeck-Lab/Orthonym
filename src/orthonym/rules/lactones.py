@@ -905,6 +905,11 @@ def ring_carbonyl_core_checked(mol, core_atoms, name, core_name=None):
     from ..metrics.provenance import record_non_pin_label
     if another_ring_ketone_system_is_senior(mol, core):
         record_non_pin_label(name)
+    from .ring_hydrogen import unaccounted_ring_saturation
+    unaccounted = unaccounted_ring_saturation(mol, core, core_atoms, name, core_name)
+    if unaccounted:
+        record_non_pin_label(unaccounted, rule='P-31.2.1',
+                             detail='a saturated ring atom with no hydro prefix, indicated or added hydrogen')
     hydro = re.match(r'(\d+[a-z]?(?:,\d+[a-z]?)*)-(?:di|tetra|hexa|octa|deca)hydro', core_name or '')
     if hydro and any(str(core_atoms[a]) in hydro.group(1).split(',') for a in carbonyls):
         # the catalogued spelling ends the name with its suffix ('...-1,2,3,4-tetrahydroquinolin-2-one', the 'e'

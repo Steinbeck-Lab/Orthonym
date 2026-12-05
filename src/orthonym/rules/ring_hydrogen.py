@@ -36,6 +36,7 @@ their ring bonds -- so a neutral ring nitrogen with three ring bonds, which can 
 kind of hydrogen, is never a position -- and ``accommodate`` applies -.4 and
 ). A ring system without bridges is the same computation with no bridge atoms.
 """
+import re
 from dataclasses import dataclass
 from typing import Any, Dict, FrozenSet, Iterable, Optional, Tuple
 
@@ -161,3 +162,82 @@ def numbering_key(rh: RingHydrogen, atom_to_locant: Dict[int, Any],
             locant_tuple(atom_to_locant[a] for a in suffix_atoms),
             locant_tuple(atom_to_locant[a] for a in rh.added),
             locant_tuple(atom_to_locant[a] for a in rh.hydro))
+
+
+# Ring hydrogen accounting: a name built on a mancude parent hydride ('quinoxaline', 'naphthalene', 'triazine')
+# describes the molecule only when each ring atom with no ring double bond is accounted for, by a hydro prefix,
+# indicated hydrogen, added hydrogen or a suffix. 'Hydro' prefixes "are used to indicate addition and subtraction,
+# respectively, of hydrogen atoms to or from mancude compounds" (the Blue Book). OPSIN reads a name that leaves
+# one out back to the right molecule (it adds the missing hydrogen), so the read-back cannot see the defect.
+
+def valence_at_fusion_atom(sub, attach) -> bool:
+    """True when the free valence of the ring-only fragment ``sub`` sits on a fusion atom (three ring bonds). Such a
+    valence needs added hydrogen, which the hydro-prefix substituent namer does not spell: "When one free valence of
+    the 'yl' type is present at a fusion atom, added hydrogen must also be cited in names" (the Blue Book),
+    'naphthalen-4a(2H)-yl (preferred prefix)'. The fused builder that runs after it names the group
+    ('octahydronaphthalen-4a(2H)-yl', not 'decahydronaphthalen-4a-yl')."""
+    return sub.GetAtomWithIdx(attach).GetDegree() >= 3
+
+
+def aromatic_without_double_bond(mol, ring_atoms) -> bool:
+    """True when RDKit perceives the ring as aromatic but no ring bond is double in the Kekule structure: every ring
+    carbon carries an exocyclic double bond ('O=c1n(C)c(=O)n(C)c(=O)n1C'). The aromatic ring SMILES then matches the
+    mancude retained name ('triazine') although the ring is the saturated parent with ketone suffixes:
+    '1,3,5-triazinane-2,4,6-trione (PIN)', not '1,3,5-triazine-2,4,6(1H,3H,5H)-trione' (the Blue Book)."""
+    ring = set(ring_atoms)
+    if not any(mol.GetAtomWithIdx(a).GetIsAromatic() for a in ring):
+        return False
+    kek = Chem.Mol(mol)
+    try:
+        Chem.Kekulize(kek, clearAromaticFlags=True)
+    except Exception:  # noqa: BLE001 - a ring RDKit cannot kekulize keeps the retained lookup
+        return False
+    return not any(b.GetBondType() == Chem.BondType.DOUBLE for b in kek.GetBonds()
+                   if b.GetBeginAtomIdx() in ring and b.GetEndAtomIdx() in ring)
+
+
+_LOCS = r'\d+[a-z]?(?:,\d+[a-z]?)*'
+_HYDRO = r'(?:(?P<hy>' + _LOCS + r')-)?(?P<hym>di|tetra|hexa|octa|deca|dodeca|tetradeca|hexadeca|octadeca)hydro-?'
+_IH = r'(?P<ih>\d+[a-z]?H(?:,\d+[a-z]?H)*)-'
+
+
+def unaccounted_ring_saturation(mol, core, core_atoms, name, core_name):
+    """The end of ``name`` from the character in front of the parent ('lquinoxaline-2,3-dione') when a ring atom of
+    the core has no ring double bond and the name gives it no hydro prefix, indicated hydrogen, added hydrogen or
+    suffix: the name then describes the mancude parent, not the molecule ('1-methylquinoxaline-2,3-dione' for the
+    1,4-dihydro compound; OPSIN adds the missing hydrogen on read-back). 'Hydro' prefixes "indicate addition ... of
+    hydrogen atoms to ... mancude compounds" (the Blue Book); a pair of suffixes needs none only when it "simply
+    removes a double bond", as in '2,3-dihydronaphthalene-1,4-dione (PIN)'. Ring O, S, Se, Te and a
+    ring-fusion N bear no double bond in the mancude parent and need none. A hydro prefix with no locants modifies
+    every position ('hexahydro-1H-isoindole-1,3(2H)-dione (PIN)'). The returned part keeps the character in
+    front of the parent (and the one before a '-'), so the name with the hydro prefixes ('1-methyl-1,4-dihydro
+    quinoxaline-2,3-dione') does not contain it, and a later rewrite of the prefixes (isotope labels, stereo
+    descriptors) keeps it. With nothing in front of the parent it is the whole name. None when the name or the core
+    does not parse here."""
+    bare = re.sub(r'^(?:' + _HYDRO + r')?(?:' + _IH + r')?', '', core_name or '')
+    if not bare or not bare.endswith('e'):
+        return None
+    form = re.search(r'(?:' + _HYDRO + r')?(?:' + _IH + r')?' + re.escape(bare[:-1]) + r'e?-(?P<suf>' + _LOCS
+                     + r')(?:\((?P<add>\d+[a-z]?H(?:,\d+[a-z]?H)*)\))?-(?:di|tri|tetra)?one$', name)
+    if not form or (form.group('hym') and not form.group('hy')) or any(
+            mol.GetAtomWithIdx(a).GetFormalCharge() for a in core):
+        return None
+    cited = set(form.group('suf').split(','))
+    cited |= set((form.group('hy') or '').split(','))
+    cited |= {x[:-1] for x in (form.group('ih') or '').split(',') + (form.group('add') or '').split(',') if x}
+    kek = Chem.Mol(mol)
+    try:
+        Chem.Kekulize(kek, clearAromaticFlags=True)
+    except Exception:  # noqa: BLE001 - no Kekule structure: not judged here
+        return None
+    for a in core:
+        at = kek.GetAtomWithIdx(a)
+        if at.GetSymbol() in ('O', 'S', 'Se', 'Te') or (at.GetSymbol() == 'N' and sum(
+                1 for n in at.GetNeighbors() if n.GetIdx() in core) == 3):
+            continue
+        if any(b.GetBondType() == Chem.BondType.DOUBLE and b.GetOtherAtom(at).GetIdx() in core for b in at.GetBonds()):
+            continue
+        if str(core_atoms[a]) not in cited:
+            k = form.start() - 1 if form.start() else 0
+            return name[k - 1 if k > 0 and name[k] == '-' else k:]
+    return None

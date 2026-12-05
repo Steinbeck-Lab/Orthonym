@@ -2581,8 +2581,8 @@ def name_heterocycle(mol, ring_atoms, principal_group_atoms=None, substituent_ho
     """
     ring_smiles = get_ring_canonical_smiles(mol, ring_atoms)
 
-    # Check retained names FIRST (cited with a lambda on request: rules/lambda_table_ring.py)
-    retained = get_retained_name(ring_smiles)
+    from . import ring_hydrogen  # retained names FIRST (cited with a lambda on request: rules/lambda_table_ring.py)
+    retained = None if ring_hydrogen.aromatic_without_double_bond(mol, ring_atoms) else get_retained_name(ring_smiles)
     if retained:
         return (cite_lambda_on_table and lambda_on_table_name(mol, ring_atoms, retained)) or retained
 
