@@ -92,6 +92,7 @@ __all__ = [
     "isotope_locant_key",
     "isotope_retained_c2_unit_scope",
     "retained_c2_unit_has_isotope_label",
+    "uniformly_halogenated_ring",
 ]
 
 #: -- "Except for hydrogen atoms attached to chalcogen atoms, such as in
@@ -1775,3 +1776,109 @@ def isotope_locant_key(mol, atom_to_locant) -> tuple:
         if best is None or key < best:
             best = key
     return best if best and best[0] else ()
+
+
+#: the halogen prefixes of a ring parent completely substituted by one halogen
+_HALOGEN_PREFIXES = {9: "fluoro", 17: "chloro", 35: "bromo", 53: "iodo"}
+#: the groups the parent compound of such a ring may carry as its suffix, one kind only (their hydrogen atoms sit on a
+#: chalcogen or a formyl carbon, which does not count as substitutable); an -OH or -SH counts only on a ring
+#: carbon, so an oxime ('N-hydroxy...imine') is no suffix group of this class ('ethaneperoxol (PIN)')
+_SUFFIX_GROUPS = {kind: Chem.MolFromSmarts(smarts) for kind, smarts in (
+    ("ol", "[OX2H1][#6;R;!$([#6]=O)]"), ("thiol", "[SX2H1][#6;R]"), ("peroxol", "[OX2H1][OX2][#6;R]"), ("carboxylic acid", "[CX3](=O)[OX2H1]"),
+    ("al", "[CX3H1]=O"), ("nitrile", "[CX2]#N"), ("sulfonic acid", "[SX4](=O)(=O)[OX2H1]"),
+    ("one", "[R]=[O;!R]"), ("thione", "[R]=[S;!R]"))}
+
+
+def _one_ring_system(mol) -> bool:
+    ring_atoms = {a.GetIdx() for a in mol.GetAtoms() if a.IsInRing()}
+    if not ring_atoms:
+        return False
+    seen, stack = set(), [min(ring_atoms)]
+    while stack:
+        i = stack.pop()
+        if i in seen:
+            continue
+        seen.add(i)
+        stack.extend(b.GetOtherAtomIdx(i) for b in mol.GetAtomWithIdx(i).GetBonds() if b.IsInRing())
+    return seen == ring_atoms
+
+
+def uniformly_halogenated_ring(mol) -> Optional[Tuple[str, int, bool]]:
+    """() for one class of molecule: one neutral ring system whose parent compound (the ring
+    with at most one kind of suffix group) has every substitutable hydrogen replaced by one halogen. Returns
+    ``(prefix, count, lone_suffix_locant)`` -- the halogen prefix ('fluoro'), the number of halogen atoms, and whether
+    the compound has one suffix group on a ring whose substitutable atoms are all alike, so that its one suffix locant
+    is essential to nothing ('pentafluorobenzenethiol', as 'cyclohexanethiol (PIN)') --
+    or None.
+
+    Measured on the PARENT COMPOUND, as 'heptafluorobutanoic acid (PIN)' is: the suffix group belongs to
+    it and its hydrogen atoms are not substitutable ("Except for hydrogen atoms attached to chalcogen atoms, such as in
+    acids, alcohols, and to the carbon atoms of formyl groups (aldehydes), all hydrogen atoms are considered
+    substitutable"), so 'pentafluorophenol' is the five ring positions of phenol substituted alike. The decision is
+    :func:`l5_uniform_complete` on that parent compound. Fails toward retaining: an isotope, a
+    stereodescriptor, a charge, a radical, a second ring system or fragment, a halogen off the ring, any other group,
+    two kinds of suffix group."""
+    if mol is None:
+        return None
+    halogens = [a for a in mol.GetAtoms() if a.GetAtomicNum() in _HALOGEN_PREFIXES]
+    if len(halogens) < 2 or len({a.GetAtomicNum() for a in halogens}) != 1:
+        return None
+    if len(Chem.GetMolFrags(mol)) != 1 or not _one_ring_system(mol):
+        return None
+    if any(a.GetFormalCharge() or a.GetIsotope() or a.GetNumRadicalElectrons()
+           or a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED for a in mol.GetAtoms()):
+        return None
+    if any(b.GetStereo() != Chem.BondStereo.STEREONONE for b in mol.GetBonds()):
+        return None
+    if any(a.GetDegree() != 1 or not a.GetNeighbors()[0].IsInRing() for a in halogens):
+        return None
+    if any(substitutable_h_count(mol, a.GetIdx()) for a in mol.GetAtoms()):
+        return None
+    groups = {kind: mol.GetSubstructMatches(patt) for kind, patt in _SUFFIX_GROUPS.items()}
+    groups = {kind: hits for kind, hits in groups.items() if hits}
+    if len(groups) > 1:
+        return None
+    covered = {i for hits in groups.values() for hit in hits for i in hit}
+    halogen_idx = {a.GetIdx() for a in halogens}
+    if any(not a.IsInRing() and a.GetIdx() not in halogen_idx and a.GetIdx() not in covered for a in mol.GetAtoms()):
+        return None
+    # the parent compound: the halogen atoms taken off, their ring atoms given back the hydrogen atoms
+    rw = Chem.RWMol(mol)
+    for idx in sorted(halogen_idx, reverse=True):
+        rw.RemoveAtom(idx)
+    parent = rw.GetMol()
+    try:
+        Chem.SanitizeMol(parent)
+    except Exception:  # noqa: BLE001 - a parent that cannot be read is not licensed
+        return None
+    new_index = {old: old - sum(1 for h in halogen_idx if h < old) for old in range(mol.GetNumAtoms())
+                 if old not in halogen_idx}
+    counts: Dict[int, int] = {}
+    for a in halogens:
+        ring_atom = new_index[a.GetNeighbors()[0].GetIdx()]
+        counts[ring_atom] = counts.get(ring_atom, 0) + 1
+    prefix = _HALOGEN_PREFIXES[halogens[0].GetAtomicNum()]
+    # each halogen replaces a substitutable hydrogen of the parent (an aromatic P or a ring N that RDKit gives back no
+    # hydrogen is a lambda-convention or indicated-hydrogen parent whose name keeps a locant)
+    if any(substitutable_h_count(parent, i) != n for i, n in counts.items()):
+        return None
+    if not l5_uniform_complete(parent, decoration_of={i: prefix for i in counts}, counts=counts):
+        return None
+    lone = False
+    hits = next(iter(groups.values()), ())
+    if len(hits) == 1:
+        # the ring alone: one orbit of substitutable atoms leaves the one suffix group no locant to need
+        group = {new_index[i] for i in hits[0] if not mol.GetAtomWithIdx(i).IsInRing()}
+        rw = Chem.RWMol(parent)
+        for idx in sorted(group, reverse=True):
+            rw.RemoveAtom(idx)
+        bare = rw.GetMol()
+        try:
+            Chem.SanitizeMol(bare)
+        except Exception:  # noqa: BLE001
+            bare = None
+        orbits = _orbits(bare) if bare is not None else None
+        positions = substitutable_positions(bare) if bare is not None else frozenset()
+        # ('pyrazinecarboxylic acid (PIN)')
+        lone = bool(orbits and positions and len({orbits[i] for i in positions}) == 1)
+    return prefix, len(halogens), lone
