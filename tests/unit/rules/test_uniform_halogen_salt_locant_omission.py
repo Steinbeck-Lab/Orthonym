@@ -58,11 +58,11 @@ def test_salts_outside_the_forced_class_are_unchanged(opsin_gate, smiles, name):
 
 
 @pytest.mark.parametrize("smiles, name", [
-    # a second kind of anion: the producers order the anion words with their locants, so the locant-free word would
-    # stand out of alphanumerical order ('calcium pentafluorobenzoate chloride'); the name stays below the PIN
-    ("[Ca+2].[Cl-].[O-]C(=O)c1c(F)c(F)c(F)c(F)c1F", "calcium 2,3,4,5,6-pentafluorobenzoate chloride"),
-    ("[Ca+2].[Br-].[O-]S(=O)(=O)c1c(F)c(F)c(F)c(F)c1F", "calcium 2,3,4,5,6-pentafluorobenzene-1-sulfonate bromide"),
-    ("[Na+].[O-]C(=O)c1c(F)c(F)c(F)c(F)c1F.[Na+].[Cl-]", "disodium 2,3,4,5,6-pentafluorobenzoate chloride"),
+    # a second kind of anion keeps the cited name below the PIN (the change reads salts of one anion parent only);
+    # the anion words stand in alphanumerical order (``rules.ion_order``)
+    ("[Ca+2].[Cl-].[O-]C(=O)c1c(F)c(F)c(F)c(F)c1F", "calcium chloride 2,3,4,5,6-pentafluorobenzoate"),
+    ("[Ca+2].[Br-].[O-]S(=O)(=O)c1c(F)c(F)c(F)c(F)c1F", "calcium bromide 2,3,4,5,6-pentafluorobenzene-1-sulfonate"),
+    ("[Na+].[O-]C(=O)c1c(F)c(F)c(F)c(F)c1F.[Na+].[Cl-]", "disodium chloride 2,3,4,5,6-pentafluorobenzoate"),
     # a radical cation of a nonmetal (RDKit gives '[NH2+]' two unpaired electrons, as it gives '[Cu+2]' one)
     ("[NH2+].[O-]S(=O)(=O)c1c(F)c(F)c(F)c(F)c1F", "azanylium 2,3,4,5,6-pentafluorobenzene-1-sulfonate"),
 ])
