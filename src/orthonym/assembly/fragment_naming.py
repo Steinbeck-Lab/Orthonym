@@ -796,9 +796,11 @@ def name_in_fresh_frame(fn):
     of one compound, as a compound named alone does. Used for an adduct component that the nested naming refused only
     because it is a part of the caller's input (``rules.adducts._name_component``). The one flag the frame keeps is
     whether the caller's input is being named in another drawing (``metal_offer.INSIDE_METAL_REWRITE``), a fact of
-    the whole call that the producers of a component read."""
+    the whole call that the producers of a component read. The frame marks itself as a component's
+    (``uniform_halogen_twin.COMPONENT_FRAME``), so the top-level exit does not take the component for the input."""
     import contextvars
     from .metal_offer import INSIDE_METAL_REWRITE
+    from .uniform_halogen_twin import COMPONENT_FRAME
     inside = INSIDE_METAL_REWRITE.get()
     slots = _thread_naming_state()
     saved = [dict(vars(slot)) for slot in slots]
@@ -806,6 +808,7 @@ def name_in_fresh_frame(fn):
         vars(slot).clear()
     try:
         fresh = contextvars.Context()
+        fresh.run(COMPONENT_FRAME.set, True)
         if inside:
             fresh.run(INSIDE_METAL_REWRITE.set, True)
         return fresh.run(fn)

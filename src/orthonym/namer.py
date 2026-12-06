@@ -90,6 +90,7 @@ from .assembly.offer_pool import (
     PIN_VERIFIED,
     SYSTEMATIC_VERIFIED,
 )
+from .assembly.uniform_halogen_twin import uniform_halogen_name  # locant-free twin
 from .perception.chains import find_principal_chain
 from .perception.functional_groups import detect_functional_groups
 from .perception.ions import detect_species_type, get_ion_sites, get_radical_sites
@@ -5292,6 +5293,7 @@ class Orthonym:
                     ))
                     from .rules.ylidene_nitrogen_stereo import ylidene_nitrogen_name  # C=N to a parent N: method (b)
                     result = _carried(result, ylidene_nitrogen_name(result, smiles))
+                    result = _carried(result, uniform_halogen_name(result, smiles))  # one halogen everywhere
                     # OPSIN-grammar backstop (a phase) after the stereo one, which may move descriptors.
                     result = _carried(result, _final_grammar_check(
                         result, smiles, handler,

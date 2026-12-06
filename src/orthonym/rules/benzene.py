@@ -5503,7 +5503,7 @@ def _benzene_l5_uniform_licence(
 
     ⚠ The decision is delegated to ``assembly.locant_omission`` -- the ONE place the
     Blue Book licences live -- and this function only marshals benzene's scope into it.
-    Do not re-derive the rule here.
+    Do not re-derive the rule here (parent compound: ``assembly.uniform_halogen_twin``).
 
     ⚠ It counts HYDROGENS, not positions. The whole boundary pair
     (``benzenehexol`` omits, ``cyclohexane-1,2,3,4,5,6-hexol`` retains) turns on the

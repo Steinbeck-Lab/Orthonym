@@ -13,6 +13,11 @@ Read: a ring parent word of the table below (a multiplied benzene unit 'bis(...b
 locant of its own, directly preceded by one halogen prefix whose
 multiplier equals the number of substitutable positions of that parent and which cites a locant set; a parent followed
 by a locant ('pyridine 1-oxide') is not read. Acyl prefixes ('benzoyl') are not read.
+
+With the structure, any ring parent is read: a molecule in the class of ``uniform_halogen_class`` (this package's own
+RDKit reading) whose name cites the locant set of its halogen prefix, with no other locant left once that set goes
+('1,2,3,4,5,6,7,8,9,10-decafluoropyrene'), is no PIN. The top-level exit of ``name()`` ships the locant-free form when
+it reads back (``assembly.uniform_halogen_twin``); this reading lowers the cited form when it does not.
 """
 from __future__ import annotations
 
@@ -37,6 +42,9 @@ def perhalo_ring_locant_check(mol, name):
     """A failure when a completely and uniformly halogenated ring parent of ``name`` cites its locants."""
     if not name or P10.search(name):
         return None
+    structural = _structural_reading(mol, name)
+    if structural is not None:
+        return structural
     for m in _UNIT.finditer(name):
         count, locants = _COUNTS[m.group(2)], m.group(1).split(',')
         # one position of a multiplied benzene unit carries the link: 'bis(pentafluorobenzene)' has five
@@ -45,3 +53,13 @@ def perhalo_ring_locant_check(mol, name):
             return SpellingFailure('P-14.3.4.5', f"'{m.group(0)}' is completely substituted in the same way; all its "
                                                  "locants are omitted ('hexafluorobenzene')")
     return None
+
+
+def _structural_reading(mol, name):
+    from .uniform_halogen_class import locant_free_spelling, uniform_halogen_class
+    found = uniform_halogen_class(mol)
+    twin = locant_free_spelling(name, found) if found else None
+    if twin is None or twin == name:
+        return None
+    return SpellingFailure('P-14.3.4.5', f"'{name}' is completely substituted in the same way; all its locants are "
+                                         f"omitted ('{twin}')")

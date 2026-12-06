@@ -42,7 +42,12 @@ def test_other_names_are_not_flagged(name):
     assert check(None, name) is None
 
 
-def test_the_name_is_kept_below_the_pin_label():
+def test_the_name_is_kept_below_the_pin_label(monkeypatch):
+    # the top-level exit ships the locant-free form ('pentafluorobenzoic acid',
+    # tests/unit/rules/test_uniform_halogen_locant_omission.py); when it is not built, the cited form is no PIN
+    from orthonym import namer
     from orthonym.cli import _tiered_namer
+    monkeypatch.setattr(namer, "uniform_halogen_name", lambda name, smiles: name)
     row = _tiered_namer("pin", "best-effort").name_tiered("OC(=O)c1c(F)c(F)c(F)c(F)c1F")
-    assert row["name"] and not row["is_pin"] and row["tier"] != "pin_verified", row
+    assert row["name"] == "2,3,4,5,6-pentafluorobenzoic acid", row
+    assert not row["is_pin"] and row["tier"] != "pin_verified", row
