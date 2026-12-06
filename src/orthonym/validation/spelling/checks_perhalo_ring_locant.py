@@ -56,8 +56,9 @@ def perhalo_ring_locant_check(mol, name):
 
 
 def _structural_reading(mol, name):
-    from .uniform_halogen_class import locant_free_spelling, salt_class, uniform_halogen_class
-    found = uniform_halogen_class(mol)
+    from .uniform_halogen_class import (locant_free_spelling, salt_class, uniform_halogen_class,
+                                        uniform_substituent_class)
+    found = uniform_halogen_class(mol) or uniform_substituent_class(mol)
     if found:
         twin = locant_free_spelling(name, found)
     else:

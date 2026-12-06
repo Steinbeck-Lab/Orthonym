@@ -47,7 +47,7 @@ import contextvars
 import itertools
 from typing import Dict, FrozenSet, Iterable, List, Mapping, Optional, Tuple
 
-from rdkit import Chem
+from rdkit import Chem, rdBase
 
 from ..perception.substructure import same_graph_matches
 
@@ -93,6 +93,7 @@ __all__ = [
     "isotope_retained_c2_unit_scope",
     "retained_c2_unit_has_isotope_label",
     "uniformly_halogenated_ring",
+    "uniformly_substituted_ring",
 ]
 
 #: -- "Except for hydrogen atoms attached to chalcogen atoms, such as in
@@ -1864,21 +1865,113 @@ def uniformly_halogenated_ring(mol) -> Optional[Tuple[str, int, bool]]:
         return None
     if not l5_uniform_complete(parent, decoration_of={i: prefix for i in counts}, counts=counts):
         return None
-    lone = False
+    return prefix, len(halogens), _lone_suffix_locant(mol, parent, groups, new_index)
+
+
+def _lone_suffix_locant(mol, parent, groups, new_index) -> bool:
+    """One suffix group on a ring whose substitutable atoms form one orbit once the group is gone: its one locant is
+    essential to nothing ('pyrazinecarboxylic acid (PIN)')."""
     hits = next(iter(groups.values()), ())
-    if len(hits) == 1:
-        # the ring alone: one orbit of substitutable atoms leaves the one suffix group no locant to need
-        group = {new_index[i] for i in hits[0] if not mol.GetAtomWithIdx(i).IsInRing()}
-        rw = Chem.RWMol(parent)
-        for idx in sorted(group, reverse=True):
-            rw.RemoveAtom(idx)
-        bare = rw.GetMol()
-        try:
+    if len(hits) != 1:
+        return False
+    group = {new_index[i] for i in hits[0] if not mol.GetAtomWithIdx(i).IsInRing()}
+    rw = Chem.RWMol(parent)
+    for idx in sorted(group, reverse=True):
+        rw.RemoveAtom(idx)
+    bare = rw.GetMol()
+    try:
+        with rdBase.BlockLogs():  # a mancude ring with a ring C=O does not kekulize bare: no licence, no log line
             Chem.SanitizeMol(bare)
-        except Exception:  # noqa: BLE001
-            bare = None
-        orbits = _orbits(bare) if bare is not None else None
-        positions = substitutable_positions(bare) if bare is not None else frozenset()
-        # ('pyrazinecarboxylic acid (PIN)')
-        lone = bool(orbits and positions and len({orbits[i] for i in positions}) == 1)
-    return prefix, len(halogens), lone
+    except Exception:  # noqa: BLE001
+        return False
+    orbits = _orbits(bare)
+    positions = substitutable_positions(bare)
+    return bool(orbits and positions and len({orbits[i] for i in positions}) == 1)
+
+
+#: a group that could be cited as a suffix itself ('hydroxymethyl', 'acetyl', 'methylamino', 'cyanomethyl'): the choice
+#: of parent is then in question ('1-(triacetylpyrazin-2-yl)ethan-1-one'), not only its locants
+_SUFFIX_ABLE = Chem.MolFromSmarts("[$([O,S,Se,Te;X2;H1]),$([#7;!H0]),$([#6]=[O,S,Se,Te,#7]),$([#6]#[#7])]")
+
+
+def uniformly_substituted_ring(mol) -> Optional[Tuple[None, int, bool]]:
+    """The omission of all locants of a completely substituted parent for the class of
+    :func:`uniformly_halogenated_ring` with any one kind of acyclic group in place of the halogen atom: the rule names
+    no kind of substituent ('tetramethyldiboroxane (PIN)',
+    ; 'decahydronaphthalene (PIN)'). One neutral ring system whose parent compound (the ring with
+    at most one kind of suffix group on it) has every substitutable hydrogen replaced by n >= 2 identical groups, each
+    bonded by one single bond to the ring ('2,3,5,6-tetramethylpyrazine' -> 'tetramethylpyrazine'). Returns
+    ``(None, n, lone_suffix_locant)`` -- the prefix is the producer's to spell -- or None. One halogen atom stays with
+    :func:`uniformly_halogenated_ring`. Fails toward retaining: an isotope, a stereo element, a charge, a radical, a
+    second fragment or ring system (a ring group: the parent choice is another question), a suffix group off the ring,
+    a group that could be cited as a suffix (``_SUFFIX_ABLE``), two kinds of suffix group or of group, a double bond
+    to the ring outside a suffix group."""
+    if mol is None or len(Chem.GetMolFrags(mol)) != 1 or not _one_ring_system(mol):
+        return None
+    if any(a.GetFormalCharge() or a.GetIsotope() or a.GetNumRadicalElectrons()
+           or a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED for a in mol.GetAtoms()):
+        return None
+    if any(b.GetStereo() != Chem.BondStereo.STEREONONE for b in mol.GetBonds()):
+        return None
+    ring = {a.GetIdx() for a in mol.GetAtoms() if a.IsInRing()}
+    if any(substitutable_h_count(mol, i) for i in ring):
+        return None
+    groups = {kind: mol.GetSubstructMatches(patt) for kind, patt in _SUFFIX_GROUPS.items()}
+    groups = {kind: hits for kind, hits in groups.items() if hits}
+    if len(groups) > 1:
+        return None
+    covered = {i for hits in groups.values() for hit in hits for i in hit if i not in ring}
+    # a suffix group sits on the ring ('pentamethylbenzoic acid'), never inside a group ('-CH2COOH')
+    for hits in groups.values():
+        for hit in hits:
+            outside = [i for i in hit if i not in ring]
+            if outside and not any(mol.GetBondBetweenAtoms(i, r) for i in outside for r in ring):
+                return None
+    links = [b for b in mol.GetBonds() if (b.GetBeginAtomIdx() in ring) != (b.GetEndAtomIdx() in ring)
+             and not ({b.GetBeginAtomIdx(), b.GetEndAtomIdx()} - ring) <= covered]
+    if len(links) < 2 or any(b.GetBondType() != Chem.BondType.SINGLE for b in links):
+        return None
+    frag = Chem.FragmentOnBonds(mol, [b.GetIdx() for b in links], addDummies=True)
+    kinds, group_atoms = set(), set()
+    for piece in Chem.GetMolFrags(frag):
+        real = [i for i in piece if i < mol.GetNumAtoms()]
+        if any(i in ring for i in real):
+            continue
+        if any(i in covered for i in real) or sum(1 for i in piece if i >= mol.GetNumAtoms()) != 1:
+            return None
+        if any(hit[0] in real for hit in mol.GetSubstructMatches(_SUFFIX_ABLE)):
+            return None
+        group_atoms.update(real)
+        # the group with its attachment point ('*C'); the dummy's isotope (the atom index) is not written
+        kinds.add(Chem.MolFragmentToSmiles(frag, atomsToUse=list(piece), isomericSmiles=False))
+    if len(kinds) != 1:
+        return None
+    only = next(iter(kinds))
+    if only.replace("*", "") in ("F", "Cl", "Br", "I"):
+        return None
+    rw = Chem.RWMol(mol)
+    try:
+        # RDKit reads some saturated rings as aromatic ('pentamethylpentaphospholane': five P lone pairs); the bonds
+        # are taken as drawn before the groups come off
+        Chem.Kekulize(rw, clearAromaticFlags=True)
+        for b in links:
+            # a ring atom written in brackets ('[As](C)') takes its hydrogen atoms back by valence too
+            r = b.GetBeginAtomIdx() if b.GetBeginAtomIdx() in ring else b.GetEndAtomIdx()
+            rw.GetAtomWithIdx(r).SetNoImplicit(False)
+        for idx in sorted(group_atoms, reverse=True):
+            rw.RemoveAtom(idx)
+        parent = rw.GetMol()
+        Chem.SanitizeMol(parent)
+    except Exception:  # noqa: BLE001 - a parent that cannot be read is not licensed
+        return None
+    new_index = {old: old - sum(1 for g in group_atoms if g < old) for old in range(mol.GetNumAtoms())
+                 if old not in group_atoms}
+    counts: Dict[int, int] = {}
+    for b in links:
+        r = b.GetBeginAtomIdx() if b.GetBeginAtomIdx() in ring else b.GetEndAtomIdx()
+        counts[new_index[r]] = counts.get(new_index[r], 0) + 1
+    if any(substitutable_h_count(parent, i) != n for i, n in counts.items()):
+        return None
+    if not l5_uniform_complete(parent, decoration_of={i: only for i in counts}, counts=counts):
+        return None
+    return None, len(links), _lone_suffix_locant(mol, parent, groups, new_index)

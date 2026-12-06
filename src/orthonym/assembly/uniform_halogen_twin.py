@@ -42,7 +42,7 @@ def uniform_halogen_name(name, smiles: str):
     """The locant-free name for the caller's input when it is in the class and the locant-free form reads back; else
     ``name`` (``namer``'s top-level exit)."""
     from ..errors import is_failure_name
-    from .locant_omission import uniformly_halogenated_ring
+    from .locant_omission import uniformly_halogenated_ring, uniformly_substituted_ring
     if not isinstance(name, str) or not name or is_failure_name(name) or COMPONENT_FRAME.get():
         return name
     from .metal_offer import INSIDE_METAL_REWRITE
@@ -50,7 +50,8 @@ def uniform_halogen_name(name, smiles: str):
         return name
     try:
         mol = Chem.MolFromSmiles(smiles)
-        found = uniformly_halogenated_ring(mol) if mol is not None else None
+        # one halogen, else any one kind of group ('2,3,5,6-tetramethylpyrazine' -> 'tetramethylpyrazine')
+        found = (uniformly_halogenated_ring(mol) or uniformly_substituted_ring(mol)) if mol is not None else None
         ion_word = False
         if not found and mol is not None:
             # a salt or anion of such a ring ('sodium 2,3,4,5,6-pentafluorophenoxide'); the class is still this

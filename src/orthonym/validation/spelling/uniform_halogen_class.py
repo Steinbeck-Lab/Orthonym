@@ -15,7 +15,7 @@ from __future__ import annotations
 import re
 from typing import Optional, Tuple
 
-from rdkit import Chem
+from rdkit import Chem, rdBase
 
 _HALOGEN_PREFIXES = {9: "fluoro", 17: "chloro", 35: "bromo", 53: "iodo"}
 #: the suffix groups of the parent compound, one kind only; an -OH or -SH only on a ring carbon (an oxime's -OH is on
@@ -24,7 +24,9 @@ _SUFFIX_GROUPS = {kind: Chem.MolFromSmarts(smarts) for kind, smarts in (
     ("ol", "[OX2H1][#6;R;!$([#6]=O)]"), ("thiol", "[SX2H1][#6;R]"), ("peroxol", "[OX2H1][OX2][#6;R]"),
     ("carboxylic acid", "[CX3](=O)[OX2H1]"), ("al", "[CX3H1]=O"), ("nitrile", "[CX2]#N"),
     ("sulfonic acid", "[SX4](=O)(=O)[OX2H1]"), ("one", "[R]=[O;!R]"), ("thione", "[R]=[S;!R]"))}
-_FORMYL = Chem.MolFromSmarts("[CX3H1]=O")
+#: a formyl carbon whose hydrogen is not substitutable ("the carbon atoms of formyl groups (aldehydes)"): an
+#: aldehyde's, not that of an N-, O- or S-formyl group ('1-formyl-2,3,4-trimethyltetrazetidine'), as the assembly reads it
+_FORMYL = Chem.MolFromSmarts("[CX3H1;!$(C-[#7,#8,#16])]=O")
 _CHALCOGENS = {8, 16, 34, 52}
 #: the nonmetals and the metalloids B, Si, As, Te: a lone cation of one of them with unpaired electrons is a radical
 #: ('[NH2+]', azanylium), not a metal ion that RDKit gives unpaired electrons ('[Cu+2]')
@@ -145,6 +147,134 @@ def uniform_halogen_class(mol) -> Optional[Tuple[str, int, bool]]:
     return _HALOGEN_PREFIXES[halogens[0].GetAtomicNum()], len(halogens), lone
 
 
+#: a group that could be cited as a suffix itself ('hydroxymethyl', 'acetyl', 'methylamino'): not in the class
+_SUFFIX_ABLE = Chem.MolFromSmarts("[$([O,S,Se,Te;X2;H1]),$([#7;!H0]),$([#6]=[O,S,Se,Te,#7]),$([#6]#[#7])]")
+
+
+def uniform_substituent_class(mol) -> Optional[Tuple[None, int, bool]]:
+    """``(None, count, lone_suffix_locant)`` when ``mol`` is in the class of :func:`uniform_halogen_class` with any one
+    kind of acyclic group in place of the halogen atom ('2,3,5,6-tetramethylpyrazine'; the rule names no kind of
+    substituent: 'tetramethyldiboroxane (PIN)', the Blue Book); else None. One halogen atom stays with
+    :func:`uniform_halogen_class`. A suffix group sits on the ring; each group is bonded by one single bond."""
+    if not isinstance(mol, Chem.Mol) or len(Chem.GetMolFrags(mol)) != 1 or not _one_ring_system(mol):
+        return None
+    if any(a.GetFormalCharge() or a.GetIsotope() or a.GetNumRadicalElectrons()
+           or a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED for a in mol.GetAtoms()):
+        return None
+    if any(b.GetStereo() != Chem.BondStereo.STEREONONE for b in mol.GetBonds()):
+        return None
+    ring = {a.GetIdx() for a in mol.GetAtoms() if a.IsInRing()}
+    formyl = {hit[0] for hit in mol.GetSubstructMatches(_FORMYL)}
+    if any(mol.GetAtomWithIdx(i).GetTotalNumHs() and mol.GetAtomWithIdx(i).GetAtomicNum() not in _CHALCOGENS
+           and i not in formyl for i in ring):
+        return None
+    groups = {kind: hits for kind, patt in _SUFFIX_GROUPS.items() if (hits := mol.GetSubstructMatches(patt))}
+    if len(groups) > 1:
+        return None
+    covered = {i for hits in groups.values() for hit in hits for i in hit if i not in ring}
+    if any(not any(mol.GetBondBetweenAtoms(i, r) for i in hit if i not in ring for r in ring)
+           for hits in groups.values() for hit in hits if set(hit) - ring):
+        return None
+    links = [b for b in mol.GetBonds() if (b.GetBeginAtomIdx() in ring) != (b.GetEndAtomIdx() in ring)
+             and ({b.GetBeginAtomIdx(), b.GetEndAtomIdx()} - ring).isdisjoint(covered)]
+    if len(links) < 2 or any(b.GetBondType() != Chem.BondType.SINGLE for b in links):
+        return None
+    pieces = Chem.FragmentOnBonds(mol, [b.GetIdx() for b in links], addDummies=True)
+    kinds, taken = set(), set()
+    for frag in Chem.GetMolFrags(pieces):
+        atoms = [i for i in frag if i < mol.GetNumAtoms()]
+        if ring & set(atoms):
+            continue
+        if covered & set(atoms) or len(frag) - len(atoms) != 1:
+            return None
+        if any(hit[0] in atoms for hit in mol.GetSubstructMatches(_SUFFIX_ABLE)):
+            return None
+        taken.update(atoms)
+        kinds.add(Chem.MolFragmentToSmiles(pieces, atomsToUse=list(frag), isomericSmiles=False))
+    if len(kinds) != 1 or next(iter(kinds)).replace("*", "") in ("F", "Cl", "Br", "I"):
+        return None
+    lost = {}
+    for b in links:
+        r = b.GetBeginAtomIdx() if b.GetBeginAtomIdx() in ring else b.GetEndAtomIdx()
+        lost[r] = lost.get(r, 0) + 1
+    rw = Chem.RWMol(mol)
+    try:
+        Chem.Kekulize(rw, clearAromaticFlags=True)
+        for r in lost:
+            rw.GetAtomWithIdx(r).SetNoImplicit(False)
+        for idx in sorted(taken, reverse=True):
+            rw.RemoveAtom(idx)
+        parent = rw.GetMol()
+        Chem.SanitizeMol(parent)
+    except Exception:  # noqa: BLE001 - a parent that cannot be read gives no licence
+        return None
+    index = {old: old - sum(1 for t in taken if t < old) for old in range(mol.GetNumAtoms()) if old not in taken}
+    # every substitutable hydrogen of the parent compound is one a group replaced, one hydrogen for each group
+    parent_formyl = {hit[0] for hit in parent.GetSubstructMatches(_FORMYL)}
+    held = {a.GetIdx(): a.GetTotalNumHs() for a in parent.GetAtoms()
+            if a.GetTotalNumHs() and a.GetAtomicNum() not in _CHALCOGENS and a.GetIdx() not in parent_formyl}
+    if held != {index[r]: n for r, n in lost.items()}:
+        return None
+    lone = False
+    hits = next(iter(groups.values()), ())
+    if len(hits) == 1:
+        rw = Chem.RWMol(parent)
+        for idx in sorted((index[i] for i in hits[0] if i not in ring), reverse=True):
+            rw.RemoveAtom(idx)
+        bare = rw.GetMol()
+        try:
+            with rdBase.BlockLogs():
+                Chem.SanitizeMol(bare)
+            ranks = list(Chem.CanonicalRankAtoms(bare, breakTies=False))
+            lone = len({ranks[a.GetIdx()] for a in bare.GetAtoms() if a.GetTotalNumHs()}) == 1
+        except Exception:  # noqa: BLE001 - a ring that cannot be read gives no licence
+            lone = False
+    return None, len(links), lone
+
+
+def _closing(text: str) -> Optional[int]:
+    """The index of the mark that closes the enclosing mark ``text`` starts with."""
+    depth = 0
+    for i, ch in enumerate(text):
+        depth += ch in "([{"
+        depth -= ch in ")]}"
+        if depth == 0:
+            return i
+    return None
+
+
+def _any_prefix_spelling(name: str, count: int, lone: bool) -> Optional[str]:
+    """``name`` without the leading locant set of n entries of its one multiplied group prefix ('2,3,5,6-tetramethyl
+    pyrazine', '2,3,4,5-tetrakis(trifluoromethyl)furan'), or None: the multiplier must be the one for n ('tetra',
+    'tetrakis'), a 'kis' or 'bis' form encloses its group, a hydro prefix is no group, and nothing after the group may
+    keep a locant (a digit, a bracket or a letter locant: a locant left is essential, so all are cited)."""
+    head = re.match(rf"({_LOCANT}(?:,{_LOCANT})*)-", name)
+    if head is None or len(head.group(1).split(",")) != count:
+        return None
+    rest = name[head.end():]
+    simple = _multiplier(count)
+    enclosing = {2: "bis", 3: "tris"}.get(count, simple + "kis")
+    mult = enclosing if rest.startswith(enclosing) else simple if rest.startswith(simple) else None
+    if mult is None:
+        return None
+    after = rest[len(mult):]
+    if after.startswith(("hydro", "dehydro")):
+        return None
+    group = ""
+    if after[:1] in ("(", "[", "{"):
+        close = _closing(after)
+        if close is None:
+            return None
+        group, after = after[:close + 1], after[close + 1:]
+    elif mult == enclosing:
+        return None
+    if lone and len(_LONE_SUFFIX_LOCANT.findall(after)) == 1:
+        after = _LONE_SUFFIX_LOCANT.sub("", after, count=1)
+    if re.search(r"[\d\[\]]", after) or _LETTER_LOCANT.search(after):
+        return None
+    return mult + group + after
+
+
 def locant_free_spelling(name: str, found: Tuple[str, int, bool], *, ion_word: bool = False) -> Optional[str]:
     """``name`` without the locants of its uniform halogen prefix, or None when the name is not in the forced form.
 
@@ -163,6 +293,9 @@ def locant_free_spelling(name: str, found: Tuple[str, int, bool], *, ion_word: b
     multiplier = _multiplier(count)
     if multiplier is None:
         return None
+    if prefix is None:
+        # any one kind of group (``uniform_substituent_class``): the producer spells its prefix
+        return None if ion_word else _any_prefix_spelling(name, count, lone)
     sets = [m for m in re.finditer(rf"(?:^|(?<=[\s(]))({_LOCANT}(?:,{_LOCANT})*)-(?={re.escape(multiplier + prefix)})",
                                    name) if len(m.group(1).split(",")) == count]
     if len(sets) != 1:
