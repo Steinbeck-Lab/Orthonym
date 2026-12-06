@@ -42,7 +42,11 @@ def uniform_halogen_name(name, smiles: str):
     """The locant-free name for the caller's input when it is in the class and the locant-free form reads back; else
     ``name`` (``namer``'s top-level exit)."""
     from ..errors import is_failure_name
-    from .locant_omission import uniformly_halogenated_ring, uniformly_substituted_ring
+    from .locant_omission import (
+        uniform_suffix_ring,
+        uniformly_halogenated_ring,
+        uniformly_substituted_ring,
+    )
     if not isinstance(name, str) or not name or is_failure_name(name) or COMPONENT_FRAME.get():
         return name
     from .metal_offer import INSIDE_METAL_REWRITE
@@ -50,14 +54,18 @@ def uniform_halogen_name(name, smiles: str):
         return name
     try:
         mol = Chem.MolFromSmiles(smiles)
-        # one halogen, else any one kind of group ('2,3,5,6-tetramethylpyrazine' -> 'tetramethylpyrazine')
-        found = (uniformly_halogenated_ring(mol) or uniformly_substituted_ring(mol)) if mol is not None else None
+        # one halogen, else any one kind of group ('2,3,5,6-tetramethylpyrazine' -> 'tetramethylpyrazine'), else one
+        # kind of suffix group ('benzene-1,2,3,4,5,6-hexacarboxylic acid' -> 'benzenehexacarboxylic acid'); a ring of
+        # sulfonyl halides is in the last two, and the producer's name decides which spelling applies
+        found = [c for c in (d(mol) for d in (uniformly_halogenated_ring, uniformly_substituted_ring,
+                                              uniform_suffix_ring)) if c] if mol is not None else []
         ion_word = False
         if not found and mol is not None:
             # a salt or anion of such a ring ('sodium 2,3,4,5,6-pentafluorophenoxide'); the class is still this
             # module's predicate, on the anion's neutral parent, and the anion's word is its own unit
             from ..validation.spelling.uniform_halogen_class import salt_class
-            found, ion_word = salt_class(mol, decide=uniformly_halogenated_ring), True
+            salt = salt_class(mol, decide=lambda m: uniformly_halogenated_ring(m) or uniform_suffix_ring(m))
+            found, ion_word = [salt] if salt else [], True
         if not found:
             return name
         from ..namer import _caller_input
@@ -65,7 +73,7 @@ def uniform_halogen_name(name, smiles: str):
         caller_mol = Chem.MolFromSmiles(caller) if caller else None
         if caller_mol is None or Chem.MolToSmiles(mol) != Chem.MolToSmiles(caller_mol):
             return name
-        twin = locant_free_spelling(name, found, ion_word=ion_word)
+        twin = next((t for t in (locant_free_spelling(name, f, ion_word=ion_word) for f in found) if t), None)
         if twin is None or twin == name:
             return name
         from ..metrics.provenance import get_provenance, name_carries_non_pin_part

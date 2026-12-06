@@ -141,8 +141,11 @@ def test_acyclic_n_plus_double_bonded_to_n_is_not_diazonium_unless_terminal(smil
     # (pin_verified), not a PIN claim: "Retained names of heteromonocycles"
     # "pyrazole (1H-isomer shown; the PIN is 1H-pyrazole)", so the
     # Hantzsch-Widman spelling '1,2-diazol-1-ium' is not the preferred name.
+    # 'di(propan-2-yl)': heading "Parentheses ... are used to enclose multiplied components that are",
+    # "(a) simple substituent prefixes having locants; di(propan-2-yl) (preferred prefix)" (the Blue Book);
+    # the general engine wrote 'bis(propan-2-yl)' (lane smp)
     ("CC(C)C1=NC[N+](=N1)C(C)C",
-     "2,5-bis(propan-2-yl)-3H-1,2,4-triazol-2-ium"),
+     "2,5-di(propan-2-yl)-3H-1,2,4-triazol-2-ium"),
     ("CC1C(=C([N+](=N1)C)Cl)C(C)C",
      "5-chloro-1,3-dimethyl-4-(propan-2-yl)-3H-1,2-diazol-1-ium"),
 ])

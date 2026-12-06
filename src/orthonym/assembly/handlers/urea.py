@@ -71,12 +71,37 @@ def _urea_principal_rank(features) -> Optional[str]:
     hydrazine test is defensive and mutation-surviving today: every probed semicarbazide
     with a junior principal group is declined or named on hydrazinecarboxamide before
     this is read.)"""
+    return plain_diamide_rank(features, 'urea')
+
+
+#: groups the seniority list places after the nitrile although they rank above the amides: esters of cyanic, nitric and
+#: nitrous acid and the esters and partial esters (acids) of phosphoric, phosphorous and sulfuric acid (classes 7 and 9
+#: of the class order, the Blue Book; 'ethyl methyl phenyl phosphate (PIN)', 'methyl hydrogen sulfate
+#: (PIN)'); present anywhere, they keep a thiourea from the parent class
+_ESTERS_ABOVE_AMIDES = ('cyanate', 'thiocyanate', 'nitrooxy', 'nitrite', 'phosphate_triester', 'phosphate_diester',
+                        'phosphate_monoester', 'phosphite_triester', 'sulfate_diester', 'sulfate_monoester')
+
+
+def plain_diamide_rank(features, key: str) -> Optional[str]:
+    """``_urea_principal_rank`` for the group ``key``: 'urea', or 'thiourea' (carbonothioic diamide, the Blue Book,
+    an amide of class 11 like urea and junior to it). A thiourea is the parent class only when no urea and no ester of
+    ``_ESTERS_ABOVE_AMIDES`` is present, the principal group is no oxime or hydrazone (their names are built on the
+    aldehyde or ketone), no thiourea atom is in a ring (a cyclic amide is named as a heterocycle by the class 11 note,
+    the Blue Book, so '4-(2-sulfanylideneimidazolidin-1-yl)benzaldehyde'), and no thiourea nitrogen bears a phosphorus or sulfur
+    atom (a phosphoramidate ester is class 9, 'dimethyl N,N-dimethylphosphoramidate (PIN)'). The urea pattern
+    already skips ring atoms."""
     fg = getattr(features, 'functional_groups', None) or {}
-    matches = fg.get('urea') or ()
+    matches = fg.get(key) or ()
     principal = getattr(features, 'principal_group', None)
     mol = getattr(features, 'mol', None)
     if not matches or principal is None or mol is None:
         return None
+    if key == 'thiourea' and (fg.get('urea') or any(fg.get(g) for g in _ESTERS_ABOVE_AMIDES)
+                              or principal in ('oxime', 'hydrazone') or any(
+            mol.GetAtomWithIdx(i).IsInRing() for m in matches for i in m[:2] + m[3:4])):
+        return None
+    if key == 'thiourea' and _charged_species(features):
+        return None   # anions, zwitterions and cations rank above amides (classes 4-6): 'sodium 2-(carbamothioylamino)ethoxide'
     if not urea_is_senior_to(principal):
         return None
     if principal == "imide" and acyclic_imide_present(mol, fg.get('imide')):
@@ -91,6 +116,8 @@ def _urea_principal_rank(features) -> Optional[str]:
                 if nb.GetIdx() == c_idx or nb.GetAtomicNum() == 1:
                     continue
                 sym = nb.GetSymbol()
+                if key == 'thiourea' and sym in ('P', 'S'):
+                    return None
                 if sym == 'N':
                     nitroso = (nb.GetDegree() == 2 and any(
                         b.GetBondType() == Chem.BondType.DOUBLE
@@ -104,6 +131,14 @@ def _urea_principal_rank(features) -> Optional[str]:
                         for b in nb.GetBonds()):
                     return None
     return 'senior'
+
+
+def _charged_species(features) -> bool:
+    """The molecule is an ion, zwitterion or salt, or its neutral skeleton is being named for one (the charged router
+    re-enters the namer): its charged group, not the diamide, carries the name."""
+    from ...rules.charged_router import _route_reentry
+    return bool(getattr(_route_reentry, 'depth', 0)) or \
+        getattr(features, 'species_type', 'neutral') in ('ion', 'zwitterion', 'salt')
 
 
 def urea_parent_expected(features) -> bool:

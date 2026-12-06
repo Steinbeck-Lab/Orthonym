@@ -24,19 +24,38 @@ from typing import Any, Optional
 from ..name_tree import NameTreeNode, NamingResult
 
 
-def _is_thiourea(features: Any) -> bool:
-    """Chalcogen-urea FG present AND no principal characteristic group.
+def thiourea_parent_expected(features: Any) -> bool:
+    """True when the PIN of this molecule is a thiourea name while another group was perceived as principal
+    (``urea.plain_diamide_rank``); the inner dispatch labels any other handler's name below the PIN, as for urea
+    ('1-[4-(carbamothioylamino)phenyl]-2-diazoethan-1-one', which the principal-class check does not read)."""
+    from .urea import plain_diamide_rank
+    try:
+        return plain_diamide_rank(features, 'thiourea') == 'senior'
+    except Exception:  # noqa: BLE001 -- no answer: no label change
+        return False
 
-    Mirrors ``_is_urea``. The ``principal_group is None`` clause is what keeps
-    this handler off acid-bearing molecules such as
-    ``CNC(=S)NCCC(=O)O`` — there the carboxylic acid is senior (
-    class 5 vs the amide class 11), so the thiourea is demoted to the
-    ``(methylcarbamothioyl)amino`` PREFIX built by
-    ``substituent_prefix_forms.get_n_substituted_carbamothioylamino_prefix``.
+
+def _is_thiourea(features: Any) -> bool:
+    """Chalcogen-urea FG present AND no principal group senior to it.
+
+    Mirrors ``_is_urea``. A senior group keeps this handler off the molecule: ``CNC(=S)NCCC(=O)O`` has the
+    carboxylic acid (class 7 against the amide class 11), so the thiourea is the ``(methylcarbamothioyl)amino``
+    PREFIX built by ``substituent_prefix_forms.get_n_substituted_carbamothioylamino_prefix``. A junior principal group
+    (a nitrile, aldehyde, ketone, hydroxy group, amine, ...) does not: thiourea, carbonothioic diamide
+    (the Blue Book), is an amide of class 11 (heading "SENIORITY ORDER FOR CLASSES"), so
+    'N-(2-hydroxyethyl)thiourea', not '2-(carbamothioylamino)ethan-1-ol' (``thiourea_parent_expected``; hydrazide and
+    imide principals keep their handler, as for urea).
     """
+    from .urea import _PRINCIPALS_JUNIOR_TO_UREA_ABOVE_NITRILE
     fg = getattr(features, 'functional_groups', None) or {}
-    return (bool(fg.get('thiourea'))
-            and getattr(features, 'principal_group', None) is None)
+    if not fg.get('thiourea'):
+        return False
+    principal = getattr(features, 'principal_group', None)
+    if principal is None:
+        return True
+    if fg.get('nitrooxy') or fg.get('nitrite') or principal in _PRINCIPALS_JUNIOR_TO_UREA_ABOVE_NITRILE:
+        return False
+    return thiourea_parent_expected(features)
 
 
 def name_thiourea(

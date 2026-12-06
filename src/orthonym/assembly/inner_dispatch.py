@@ -421,11 +421,13 @@ def dispatch_inner(
         # "In the presence of a characteristic group having seniority over guanidine (see
         # item 11 in)"): '2-[(diaminomethylidene)amino]ethan-1-ol' for
         # N-(2-hydroxyethyl)guanidine.
-        if (entry.handler_id not in ("urea", "guanidine")
+        if (entry.handler_id not in ("urea", "thiourea", "guanidine")
                 and getattr(features, "principal_group", None) is not None):
             from .handlers.guanidine import guanidine_parent_expected
+            from .handlers.thiourea import thiourea_parent_expected
             from .handlers.urea import urea_parent_expected
-            if urea_parent_expected(features) or guanidine_parent_expected(features):
+            if urea_parent_expected(features) or thiourea_parent_expected(features) \
+                    or guanidine_parent_expected(features):
                 _junior = getattr(result, "name", None)
                 if _junior:
                     from ..metrics.provenance import record_non_pin_label
@@ -1506,6 +1508,22 @@ _register_inner(
 from .handlers.noncarbon_ester import (  # noqa: E402
     _is_noncarbon_ester,
     name_noncarbon_ester_handler,
+)
+
+# --- an ester of carbonic acid as the senior class ('dimethyl carbonate'): a structural predicate on the 'ester' group
+#     whose matches are the one carbonate carbon; ahead of the noncarbon, ring-N pseudoester and ester-family entries.
+from .handlers.carbonate_ester import (  # noqa: E402
+    _is_carbonate_ester,
+    name_carbonate_ester,
+)
+
+_register_inner(
+    handler_id="carbonate_ester",
+    priority=1489,
+    predicate=_is_carbonate_ester,
+    handler=name_carbonate_ester,
+    iupac_section="P-65.6.3.2",
+    description="Carbonate diester (an ester of carbonic acid) named by functional class",
 )
 
 _register_inner(

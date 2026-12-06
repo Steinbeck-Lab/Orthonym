@@ -508,8 +508,7 @@ BB_SIMPLE_BARE_RING_YL = [
     "triphenylen-2-yl", "pyridin-2-yl", "thiophen-2-yl",
     "1H-imidazol-1-yl", "piperidin-1-yl", "pyrrolidin-1-yl",
     "cyclohexen-1-yl", "isoxazol-3-yl",
-    # bracket-leading FUSION descriptors — verbatim `di([4G2H]benzoyl)`
-    "[1,2,4]triazolo[1,5-a]pyrimidin-2-yl", "[1,3]oxazolo[4,5-b]pyridin-2-yl",
+    # a bracket that is no fusion descriptor (an isotope descriptor) — verbatim `di([4G2H]benzoyl)`
     "[1,2,4]triazin-3-yl", "[1,3]oxazol-2-yl", "[4-2H]benzoyl",
     # retained hydrocarbyls: the Blue Book `...(2,2-dibenzylpropane-1,3-diyl)...
     # (PIN)` uses the BASIC `di` on `benzyl`, and the Blue Book says `benzyl` "cannot
@@ -529,6 +528,20 @@ def test_p3final_simple_class_takes_the_basic_multiplier(name):
     )
     assert get_multiplier_prefix(2, name).rstrip("-") == "di"
     assert get_multiplier_prefix(3, name).rstrip("-") == "tri"
+
+
+# Simple components that open with an attached fusion component take the derived multiplier by
+# (the Blue Book, "before attached components in fusion nomenclature"; 'bis(benzo[a]anthracen-1-yl) (preferred
+# prefix ... whereas dibenzo[a]anthracen-1-yl might be interpreted as a dibenzoanthracene ring system'), a bracketed
+# component locant set too ('benzo[1,2-c:3,4-c']bis([1,2,5]oxadiazole) (PIN)').
+BB_FUSION_FRONT_RING_YL = ["[1,2,4]triazolo[1,5-a]pyrimidin-2-yl", "[1,3]oxazolo[4,5-b]pyridin-2-yl"]
+
+
+@pytest.mark.parametrize("name", BB_FUSION_FRONT_RING_YL)
+def test_fusion_front_ring_yl_is_simple_but_takes_bis(name):
+    assert is_substituted_substituent(name) is False
+    assert get_multiplier_prefix(2, name) == "bis"
+    assert get_multiplier_prefix(3, name) == "tris"
 
 
 @pytest.mark.parametrize("name", BB_REPLACEMENT_FRONT_RING_YL)

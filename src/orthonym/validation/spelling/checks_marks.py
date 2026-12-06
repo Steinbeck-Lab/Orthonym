@@ -164,6 +164,14 @@ def alphanumerical_order_check(mol, name):
 
 
 # ------------------------------------------------------------------ 'bis' for substituted prefixes
+def _organyl_word(s, enc):
+    """The enclosure is the organyl group of an ester or salt word: an '-yl' group followed by a space and the class
+    word ('di(3-formyl-4-nitrophenyl) sulfate'), not a multiplied parent or suffix."""
+    content = enc.unit.encl.content
+    end = enc.unit.encl.start + len(content) + 2
+    return content.endswith('yl') and s[end:end + 1] == ' '
+
+
 @register('P-16.3.5')
 def multiplying_prefix_check(mol, name):
     """() "The numerical prefixes 'bis', 'tris', 'tetrakis', etc. are used to
@@ -179,14 +187,63 @@ def multiplying_prefix_check(mol, name):
     if parsed is None:
         return None
     s, _encs, ps = parsed
-    for m in re.finditer(r"(?:^|[-\s(\[{,'\d])(di|tri|tetra|penta|hexa)(?=[(\[{])", s):
+    hyphened = re.search(r"(?:^|[-\s(\[{,'\d])(di|tri|tetra|penta|hexa|hepta|octa|nona|deca)-[(\[{]", s)
+    if hyphened:
+        # the rule at: "No hyphen is placed after a numerical prefix cited in front of a compound
+        # substituent enclosed by parentheses" ('1,4-di-(tert-butylperoxy)benzene')
+        return SpellingFailure('P-16.2.4.2', f"'{hyphened.group(1)}-' before an enclosed component")
+    for m in re.finditer(r"(?:^|[-\s(\[{,'\d])(di|tri|tetra|penta|hexa|hepta|octa|nona|deca)(?=[(\[{])", s):
         start = m.end(1)
         enc = next((p for p in ps if p.unit.encl is not None and p.unit.encl.start == start), None)
-        if enc is None or 'multiplicative' in enc.notes:
+        if enc is None:
             continue
+        if 'multiplicative' in enc.notes and not _organyl_word(s, enc):
+            continue        # a multiplied parent or suffix ('benzene-1,3,5-tri([13C]carboxylic acid) (PIN)')
         if enc.prefixes or enc.hydro:
             return SpellingFailure('P-16.3.5', f"'{m.group(1)}' before the substituted component "
                                                f"'{show(enc.unit.text)[:50]}' (needs 'bis', 'tris', ...)")
+    return None
+
+
+#: the front of a component that opens with an attached fusion component: locants or indicated hydrogen, then a
+#: component with its fusion descriptor ('benzo[a]', 'thieno[3,2-b]'; not 'bicyclo[', 'spiro[') or a benzo name
+_FUSION_LEAD = re.compile(r"(?:\d[0-9A-Za-zλδ',]*-)+")
+_FUSION_FRONT = re.compile(r"(?:\[[0-9,]+\])?[a-z]+[ao]\[")
+_VON_BAEYER_OR_SPIRO_FRONT = re.compile(r"[a-z]*(?:cyclo|spiro)\[")
+
+
+def _opens_with_fusion_component(content):
+    """The enclosed component opens with an attached component of a fusion name: one with its fusion descriptor, or a
+    benzo name behind locants ('1,3-benzothiazol-2-yl'); 'benzyl', 'benzoyl', 'benzenesulfonyl' are no fusion names."""
+    lead = _FUSION_LEAD.match(content)
+    rest = content[lead.end():] if lead else content
+    if _FUSION_FRONT.match(rest) and not _VON_BAEYER_OR_SPIRO_FRONT.match(rest):
+        return True
+    return bool(lead) and rest.startswith("benz")
+
+
+@register('P-16.3.6')
+def fusion_component_multiplier_check(mol, name):
+    """() 'bis', 'tris', ... "before attached components in fusion nomenclature to distinguish a
+    multiplicative prefix from multiplied attached fusion components": 'bis(benzo[a]anthracen-1-yl) (preferred prefix)
+    ... whereas dibenzo[a]anthracen-1-yl might be interpreted as a dibenzoanthracene ring system'; the locants
+    in between change nothing ('bis(1,2-oxazol-3-yl) ... whereas di(1,2-oxazol-3-yl) might be interpreted as a dioxazole
+    ring system'). 'di', 'tri', ... before an enclosure that opens with an attached fusion component
+    ('di(1,3-benzothiazol-2-yl)', 'di(benzo[c]acridin-7-yl)') fails."""
+    if P10.search(name):
+        return None
+    parsed = read_units(name)
+    if parsed is None:
+        return None
+    s, _encs, ps = parsed
+    for m in re.finditer(r"(?:^|[-\s(\[{,'\d])(di|tri|tetra|penta|hexa)(?=[(\[{])", s):
+        start = m.end(1)
+        enc = next((p for p in ps if p.unit.encl is not None and p.unit.encl.start == start), None)
+        if enc is None:
+            continue                # a multiplied parent or ester word too ('bis(cyclobuta[1,2-c]furan)')
+        if _opens_with_fusion_component(enc.unit.encl.content):
+            return SpellingFailure('P-16.3.6', f"'{m.group(1)}' before the fusion component "
+                                               f"'{show(enc.unit.encl.content)[:50]}' (needs 'bis', 'tris', ...)")
     return None
 
 
@@ -217,6 +274,46 @@ def bis_before_simple_component_check(mol, name):
             continue
         return SpellingFailure('P-16.3.4', f"'{m.group(1)}' before the simple component "
                                            f"'{enc.unit.encl.content[:50]}' (needs 'di', 'tri', ...)")
+    return None
+
+
+#: a retained parent name with indicated hydrogen, bare or with one simple suffix ('1H-indole', '1H-indol-3-yl',
+#: '1H-isoindole-1,3(2H)-dione'); the same closed list as ``assembly.indicated_hydrogen_unit`` (no Hantzsch-Widman,
+#: fusion, locant-led or 'thio' name, no ion: salts keep their own use, 'bis(methanaminium) sulfate (PIN)')
+_IH_RETAINED_STEMS = ("indol", "isoindol", "indazol", "inden", "carbazol", "purin", "pyrrol", "imidazol", "pyrazol",
+                      "pyran", "xanthen", "fluoren", "phenalen", "quinolizin", "pyrrolizin", "perimidin",
+                      "phenothiazin", "phenoxazin", "phenoselenazin", "phenotellurazin")
+_IH_SIMPLE_SUFFIXES = ("yl", "ylidene", "ylidyne", "one", "dione", "thione", "ol", "diol", "thiol", "amine", "diamine",
+                       "imine", "carboxylic acid", "carbaldehyde", "carbonitrile", "carboxamide", "sulfonic acid")
+_IH_SIMPLE_COMPONENT = re.compile(
+    r"\d+[a-z]?H(?:,\d+[a-z]?H)*-(?:" + "|".join(_IH_RETAINED_STEMS) + r")e?"
+    r"(?:-[0-9,]+(?:\(\d+[a-z]?H\))?-(?:" + "|".join(_IH_SIMPLE_SUFFIXES) + r"))?")
+
+
+@register('P-16.3.2')
+def bis_before_indicated_hydrogen_check(mol, name):
+    """Heading "General methodology", (a): "Simple components are unsubstituted parent hydrides ...;
+    unsubstituted prefixes ... All of these are multiplied by the multiplicative prefixes 'di', 'tri', etc."; 'bis' only
+    for an ambiguity; an indicated hydrogen is no substituent ('di(1H-imidazol-1-yl)methanethione (PIN)').
+    'bis', 'tris', ... before an unsubstituted component that is a retained name with indicated hydrogen
+    ("3,3'-methylenebis(1H-indole)", 'tris(1H-indol-3-yl)') fails; 'bis(2H-tetrazol-5-yl)' (Hantzsch-Widman),
+    'bis(1H-pyrrolo[2,3-b]pyridin-3-yl)' (fusion) and 'bis(1H-1,2,4-triazol-1-yl)' (locant-led) keep 'bis'
+    for an ambiguity.
+    """
+    if P10.search(name):
+        return None
+    res = read_units(name)
+    if res is None:
+        return None
+    s, _encs, ps = res
+    for m in re.finditer(r"(bis|tris|tetrakis|pentakis|hexakis)(?=[(\[{])", s):
+        start = m.end(1)
+        enc = next((p for p in ps if p.unit.encl is not None and p.unit.encl.start == start), None)
+        if enc is None or enc.prefixes or enc.hydro or enc.repl:
+            continue
+        if _IH_SIMPLE_COMPONENT.fullmatch(enc.unit.encl.content):
+            return SpellingFailure('P-16.3.2', f"'{m.group(1)}' before the simple component "
+                                               f"'{enc.unit.encl.content[:50]}' (needs 'di', 'tri', ...)")
     return None
 
 

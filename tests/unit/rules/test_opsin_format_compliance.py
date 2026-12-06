@@ -304,11 +304,6 @@ _CANARY_DEFECT_REASONS = {
         "peptide name at the PIN tier; peptides are not PINs, the PIN is the substitutive "
         "name (controller ruling, CHEBI:141425)"
     ),
-    "DK-RINGNLOC": (
-        "'N-' locant for a ring nitrogen; ring atoms take numeric locants "
-        "(1-(4-methoxybenzoyl)...; cf. '1-methylpyrrolidin-2-yl' :4679); also the N-acyl "
-        "lactam PIN form (pseudoketone vs hidden amide, P-66.1.3) needs a ruling"
-    ),
     "DK-SFXNUM": (
         "ring numbering puts 'ene' before the suffixes: the two -OH are 1,3 apart, so the "
         "diol must be -1,3-diol (P-31.1.4 / P-14.4 (c) :3256 suffixes before hydro/ene)"
@@ -417,10 +412,11 @@ CANARY_KNOWN_DEFECTS = {
     # canary call 172 (CC(C)=CCOc1ccc(C2=C(CC(C)C)C(=O)NC2=O)cc1, 'pentyloxy' for the prenyloxy group) is fixed since
     # program 7 (2026-11-06): the fused-heterocycle prefixes name the group's shape, not its carbon count
     # (assembly/straight_alkyl), and the raw name is OPSIN full-InChIKey exact; the row is no known defect any more
-    "COc1ccc(C(=O)N2CCCC2=O)cc1": (
-        "N-(4-methoxybenzoyl)pyrrolidin-2-one",
-        "DK-RINGNLOC", (173, 293),
-    ),
+    # canary calls 173 and 293 (COc1ccc(C(=O)N2CCCC2=O)cc1, 'N-(4-methoxybenzoyl)pyrrolidin-2-one', an 'N-' locant on
+    # a ring nitrogen) are fixed since lane nal (2026-12-05): the lactam namer spells the ring-N acyl group from its acid,
+    # '1-(4-methoxybenzoyl)pyrrolidin-2-one', the lactam ring the parent ("In cyclic pseudoketones, the prefix 'oxo'
+    # and/or acyl group prefixes are used to denote a carbonyl group", the Blue Book), OPSIN full-InChIKey exact;
+    # the row is no known defect any more
     "CC1C/C(=C\\CC(CC(N)=O)CC(=O)O)C(=O)C(C)C1": (
         "unknown organic compound",
         "DK-NOTEXACT", (174,),

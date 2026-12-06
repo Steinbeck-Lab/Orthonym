@@ -6,9 +6,8 @@ describe structural features of components, such as positions of heteroatoms, ar
 the name of the component and are enclosed within square brackets" -- the tetrazolo locant set
 stays on PARENT fusion names (``describe_structure=True``).
 
-The multiplier rows pin the basic multiplier for fused prefixes that the lane no longer
-decides: retained fused names are simple components, and a fused prefix with
-no writer record takes main's 'di'."""
+The multiplier rows: retained fused names are simple components and keep 'di'; a fused prefix that
+opens with an attached component takes 'bis' (the Blue Book), read from its name alone."""
 import pytest
 
 from orthonym import Orthonym
@@ -16,9 +15,9 @@ from orthonym.assembly.naming_utils import format_substituent_prefix
 from tests.support.rt_assert import name_is_rt_exact
 
 
-def test_an_unrecorded_fused_name_takes_the_basic_multiplier():
+def test_a_fused_name_with_an_attached_component_takes_bis():
     assert format_substituent_prefix("imidazo[1,2-a]pyridin-3-yl", [3, 5], 2) == \
-        "3,5-di(imidazo[1,2-a]pyridin-3-yl)"
+        "3,5-bis(imidazo[1,2-a]pyridin-3-yl)"
 
 
 @pytest.mark.opsin_gate

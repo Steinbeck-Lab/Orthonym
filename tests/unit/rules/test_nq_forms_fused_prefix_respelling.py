@@ -27,7 +27,9 @@ ROWS = [
         'c12oc(C(O)c3cc4cc(ccc4o3)C)cc2cc(C)cc1',
         'c12cc(oc2ccc(C)c1)C(c1oc2ccc(C)cc2c1)O',
     ]),
-    ("di(imidazo[1,2-a]pyridin-3-yl)methanol", "pin_verified", [
+    # (the Blue Book, 'bis(benzo[a]anthracen-1-yl)'): a component that opens with an
+    # attached fusion component takes 'bis', 'tris' (OPSIN 2.9.0 reads both names to the input InChIKey)
+    ("bis(imidazo[1,2-a]pyridin-3-yl)methanol", "pin_verified", [
         "OC(c1cnc2ccccn12)c1cnc2ccccn12",
         'C(c1n2c(cccc2)nc1)(O)c1n2ccccc2nc1',
         'n1c2n(cccc2)c(C(c2n3ccccc3nc2)O)c1',
@@ -37,7 +39,7 @@ ROWS = [
         'C(O)(c1n2ccccc2nc1)c1n2c(nc1)cccc2',
         'c1c2ncc(n2ccc1)C(O)c1n2c(nc1)cccc2',
     ]),
-    ("tri(1-benzofuran-2-yl)methanol", "pin_verified", [
+    ("tris(1-benzofuran-2-yl)methanol", "pin_verified", [
         "OC(c1cc2ccccc2o1)(c1cc2ccccc2o1)c1cc2ccccc2o1",
         'o1c(C(O)(c2oc3ccccc3c2)c2cc3c(cccc3)o2)cc2c1cccc2',
         'c1cccc2c1oc(C(O)(c1oc3c(cccc3)c1)c1cc3c(cccc3)o1)c2',

@@ -4641,7 +4641,7 @@ def decorated_ring_substituent_name(mol, ring_atoms, attachment_atom: int,
         _skip = ylidene_bonds_to_chain(mol, ring_list, attachment_atom)    # cited by a chain host, method (a)
         _stereo_prefix = _fmt_sd(_collect_sd(mol, _ring_a2l, include_near_parent_ez=False, skip_bonds=_skip))
         label_ylidene_ez_in_prefix(mol, ring_list, _stereo_prefix, attachment_atom)
-
+    from ..assembly.prefix_derivation import built     # every name below carries prefixes: substituted
     if het:
         if stem is _HW_STEM_FROM_NUMBERING:
             from .heterocycles import build_hw_name
@@ -4655,8 +4655,8 @@ def decorated_ring_substituent_name(mol, ring_atoms, attachment_atom: int,
             if stem[:1].isdigit():
                 # a hyphen separates a locant from a preceding word
                 stem = '-' + stem
-        return f'{_stereo_prefix}{prefix_str}{stem}-{attachment_locant}-yl'
-    return f'{_stereo_prefix}{prefix_str}{stem}'
+        return built(f'{_stereo_prefix}{prefix_str}{stem}-{attachment_locant}-yl', substituted=True)
+    return built(f'{_stereo_prefix}{prefix_str}{stem}', substituted=True)
 
 
 # --------------------------------------------------------------------------- #

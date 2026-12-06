@@ -56,13 +56,19 @@ def perhalo_ring_locant_check(mol, name):
 
 
 def _structural_reading(mol, name):
-    from .uniform_halogen_class import (locant_free_spelling, salt_class, uniform_halogen_class,
-                                        uniform_substituent_class)
-    found = uniform_halogen_class(mol) or uniform_substituent_class(mol)
+    from .uniform_halogen_class import (
+        locant_free_spelling,
+        salt_class,
+        uniform_halogen_class,
+        uniform_substituent_class,
+        uniform_suffix_class,
+    )
+    found = [c for c in (d(mol) for d in (uniform_halogen_class, uniform_substituent_class, uniform_suffix_class)) if c]
     if found:
-        twin = locant_free_spelling(name, found)
+        # a ring of sulfonyl halides is in the last two classes: the name decides which spelling applies
+        twin = next((t for t in (locant_free_spelling(name, f) for f in found) if t), None)
     else:
-        found = salt_class(mol)
+        found = salt_class(mol, decide=lambda m: uniform_halogen_class(m) or uniform_suffix_class(m))
         twin = locant_free_spelling(name, found, ion_word=True) if found else None
     if twin is None or twin == name:
         return None

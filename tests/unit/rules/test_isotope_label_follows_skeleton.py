@@ -18,8 +18,6 @@ from orthonym.rules.isotope_memos import _without_descriptors
 
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles, name", [
-    # the skeleton 'N-(phenylacetyl)piperidin-2-one' is below the PIN (a ring N takes its number)
-    ("[2H]C([2H])(C1=CC=CC=C1)C(=O)N2CCCCC2=O", "N-[phenyl(2H2)acetyl]piperidin-2-one"),
     # amine.HCl adducts with a definite protonation site: the adduct name of the skeleton is below the PIN
     ("Cl.[2H]C([2H])([2H])N(C)CC(C)N1c2ccccc2Sc2ccccc21",
      "N-(2H3)methyl-N-methyl-2-(10H-phenothiazin-10-yl)propan-1-amine—hydrogen chloride (1/1)"),
@@ -37,6 +35,10 @@ def test_labelled_name_on_a_non_pin_skeleton_is_below_the_pin(opsin_gate, smiles
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles, name", [
     ("[2H]C([2H])([2H])Oc1ccccc1", "(2H3)methoxybenzene"),
+    # the skeleton '1-(phenylacetyl)piperidin-2-one' is a PIN (the lactam ring is the parent, the acyl group a prefix);
+    # it was 'N-(phenylacetyl)piperidin-2-one', below the PIN, before lane nal. A descriptor that raises the enclosing
+    # marks of a prefix is checked by test_a_record_is_read_through_the_descriptors_of_a_labelled_name_only
+    ("[2H]C([2H])(C1=CC=CC=C1)C(=O)N2CCCCC2=O", "1-[phenyl(2H2)acetyl]piperidin-2-one"),
     # a labelled spelling the decorator turned down ('(2H1)benzene') says nothing of this one
     ("[2H]C1=CC(=CC(=C1)[2H])[2H]", "(1,3,5-2H3)benzene"),
     ("[2H]N([2H])C(=O)N([2H])C1=CC(=C(C=C1)Cl)Cl", "(3,4-dichlorophenyl)(N3,N3,N1-2H3)urea"),

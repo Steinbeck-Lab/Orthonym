@@ -94,6 +94,8 @@ __all__ = [
     "retained_c2_unit_has_isotope_label",
     "uniformly_halogenated_ring",
     "uniformly_substituted_ring",
+    "uniform_suffix_ring",
+    "SUFFIX_CLASS",
 ]
 
 #: -- "Except for hydrogen atoms attached to chalcogen atoms, such as in
@@ -1892,6 +1894,12 @@ def _lone_suffix_locant(mol, parent, groups, new_index) -> bool:
 #: a group that could be cited as a suffix itself ('hydroxymethyl', 'acetyl', 'methylamino', 'cyanomethyl'): the choice
 #: of parent is then in question ('1-(triacetylpyrazin-2-yl)ethan-1-one'), not only its locants
 _SUFFIX_ABLE = Chem.MolFromSmarts("[$([O,S,Se,Te;X2;H1]),$([#7;!H0]),$([#6]=[O,S,Se,Te,#7]),$([#6]#[#7])]")
+#: the atom of a suffix group of :func:`uniform_suffix_ring`: those of ``_SUFFIX_ABLE`` and a sulfonyl or sulfinyl
+#: halide (a prefix beside a senior suffix: 'pentakis(chlorosulfonyl)benzoic acid')
+_SUFFIX_ATOM = Chem.MolFromSmarts("[$([O,S,Se,Te;X2;H1]),$([#7;!H0]),$([#6]=[O,S,Se,Te,#7]),$([#6]#[#7]),"
+                                  "$([SX4](=O)(=O)[F,Cl,Br,I]),$([SX3](=O)[F,Cl,Br,I])]")
+#: the largest n the group-count spelling check reads from an elided multiplier ('icosol'): no class above it
+_MOST_SUFFIX_GROUPS = 20
 
 
 def uniformly_substituted_ring(mol) -> Optional[Tuple[None, int, bool]]:
@@ -1975,3 +1983,61 @@ def uniformly_substituted_ring(mol) -> Optional[Tuple[None, int, bool]]:
     if not l5_uniform_complete(parent, decoration_of={i: only for i in counts}, counts=counts):
         return None
     return None, len(links), _lone_suffix_locant(mol, parent, groups, new_index)
+
+
+#: the class tuple's word for a group cited as the suffix ('benzenehexacarboxylic acid'), in place of a prefix word
+SUFFIX_CLASS = "(suffix)"
+#: a chalcogen double-bonded to the ring: the group of a ketone or a thioketone ('cyclopropanetrione')
+_RING_CHALCOGEN_IDS = {8, 16, 34, 52}
+
+
+def uniform_suffix_ring(mol) -> Optional[Tuple[str, int, bool]]:
+    """The omission of all locants of a completely substituted parent when the one kind of group is the
+    suffix group of the parent ('benzenehexol (PIN)'): one neutral ring system whose every substitutable
+    hydrogen is replaced or modified by 2 to 20 identical groups, each a '=O'/'=S' or a group that holds a suffix atom
+    (``_SUFFIX_ATOM``) ('hexacarboxylic acid',
+    'hexacarbonitrile', 'tetracarbaldehyde', 'trione' on ring CH2 carbons, 'octol' on four ring CH2 carbons), so no
+    substitutable hydrogen is left anywhere (an acid's, an alcohol's and an aldehyde's formyl hydrogen are not
+    substitutable). Returns ``(SUFFIX_CLASS, n, False)`` or None. A group that is no suffix group is
+    :func:`uniformly_substituted_ring`'s ('tetramethylpyrazine'); a halogen is :func:`uniformly_halogenated_ring`'s.
+    Fails toward retaining: an isotope, a stereo element, a charge, a radical, a second fragment or ring system, a
+    substitutable hydrogen (an amide's or an amine's N-H: 'pyrazine-2,3,5,6-tetracarboxamide'), two kinds of group, a
+    group bonded to the ring twice. Whether the name may lose its locants (a parent locant, indicated hydrogen, a
+    fusion descriptor) is the spelling's to read (``validation.spelling.uniform_halogen_class``)."""
+    if mol is None or len(Chem.GetMolFrags(mol)) != 1 or not _one_ring_system(mol):
+        return None
+    if any(a.GetFormalCharge() or a.GetIsotope() or a.GetNumRadicalElectrons()
+           or a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED for a in mol.GetAtoms()):
+        return None
+    if any(b.GetStereo() != Chem.BondStereo.STEREONONE for b in mol.GetBonds()):
+        return None
+    if any(substitutable_h_count(mol, a.GetIdx()) for a in mol.GetAtoms()):
+        return None
+    ring = {a.GetIdx() for a in mol.GetAtoms() if a.IsInRing()}
+    links = [b for b in mol.GetBonds() if (b.GetBeginAtomIdx() in ring) != (b.GetEndAtomIdx() in ring)]
+    if not 2 <= len(links) <= _MOST_SUFFIX_GROUPS:
+        return None
+    able = {hit[0] for hit in mol.GetSubstructMatches(_SUFFIX_ATOM)}
+    frag = Chem.FragmentOnBonds(mol, [b.GetIdx() for b in links], addDummies=True)
+    kinds = set()
+    for piece in Chem.GetMolFrags(frag):
+        real = [i for i in piece if i < mol.GetNumAtoms()]
+        if any(i in ring for i in real):
+            continue
+        if sum(1 for i in piece if i >= mol.GetNumAtoms()) != 1:
+            return None
+        lone_chalcogen = len(real) == 1 and mol.GetAtomWithIdx(real[0]).GetAtomicNum() in _RING_CHALCOGEN_IDS \
+            and mol.GetAtomWithIdx(real[0]).GetDegree() == 1 and any(
+                b.GetBondType() == Chem.BondType.DOUBLE for b in mol.GetAtomWithIdx(real[0]).GetBonds())
+        if not (lone_chalcogen or able & set(real)):
+            return None
+        # a characteristic group holds no carbon past the atom bonded to the ring: an ester's alkyl group ('tetramethyl
+        # furan-2,3,4,5-tetracarboxylate') or a chain ('-CH2-COOH') is no suffix group of this ring
+        if any(mol.GetAtomWithIdx(i).GetAtomicNum() == 6 and not any(mol.GetBondBetweenAtoms(i, r) for r in ring)
+               for i in real):
+            return None
+        # the group with its bond to the ring ('*=O', '*C(=O)O'); the dummy's isotope (the atom index) is not written
+        kinds.add(Chem.MolFragmentToSmiles(frag, atomsToUse=list(piece), isomericSmiles=False))
+    if len(kinds) != 1:
+        return None
+    return SUFFIX_CLASS, len(links), False

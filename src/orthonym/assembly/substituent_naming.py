@@ -1447,9 +1447,9 @@ def _name_saturated_substituted_chain(
     # BYPASSED, never post-processed. ``ordered`` is attach-first, so the free
     # valence is locant 1.
     _l5 = _l5_substituent_prefix(mol, sub_atoms, ordered, 1, groups)
+    from .prefix_derivation import built     # at least one halogen prefix: substituted, 'bis(2,2,2-trifluoroethyl)'
     if _l5:
-        return f"{_l5}{stem}yl"
-
+        return built(f"{_l5}{stem}yl", substituted=True)
     _MULT = multiplier_table(6, one="")
     # Past 'hexa' the multiplier is composed (the Blue Book;
     # 21 'henicosa') by simple_multiplier_word; the old digit fallback wrote
@@ -1465,7 +1465,7 @@ def _name_saturated_substituted_chain(
         mult = _MULT[len(locs)] if len(locs) in _MULT else (simple_multiplier_word(len(locs)) or "")
         part_strings.append(f"{loc_str}-{mult}{prefix}")
 
-    return f"{'-'.join(part_strings)}{stem}yl"
+    return built(f"{'-'.join(part_strings)}{stem}yl", substituted=True)
 
 
 # Single-atom detachable prefixes this namer enumerates from STRUCTURE, keyed
@@ -4583,15 +4583,23 @@ _NON_PIN_RETAINED_ACID_ENDINGS = ('ethanoic acid', 'methanoic acid',
                                   'benzenecarboxylic acid')
 
 
-def record_prefix_from_acid_status(acid_name: str, prefix: str) -> None:
+def record_prefix_from_acid_status(acid_name: str, prefix: str, acid_smiles: Optional[str] = None) -> None:
     """Carry the PIN status of ``acid_name`` to the prefix built from it by a string
     conversion ('...oic acid' -> '...amido' / '...oyl'): a recorded non-PIN fragment
     in the acid name (``record_derived_non_pin_fragment``), or an acid parent spelled
     with the systematic alternative of a retained PIN acid ('...-2-phenylethanoic
     acid' for a substituted acetic acid), labels the prefix
-    non-PIN, so the name that cites it cannot ship as pin_verified. Label only."""
+    non-PIN, so the name that cites it cannot ship as pin_verified. Label only.
+
+    With ``acid_smiles``, the acid is read on its own by the skeletal replacement ('a') check: 'a' names "must be used
+    to generate preferred IUPAC names for acyclic structures when four or more heterounits are present in a unbranched
+    chain" (the Blue Book), a substituent group too ('1-[5-(2,4,6,8-tetrasilanonan-1-yl)oxan-3-yl]-2,4,6,8-
+    tetraoxanonane (PIN)'), so an acid named without one gives a non-PIN prefix. The reading of the whole
+    molecule does not see that chain once it hangs from a ring through its C=O."""
     if not acid_name or not prefix:
         return
+    if acid_smiles:
+        _record_a_chain_acid(acid_name, prefix, acid_smiles)
     from ..metrics.provenance import (
         record_derived_non_pin_fragment,
         record_non_pin_fragment,
@@ -4603,6 +4611,18 @@ def record_prefix_from_acid_status(acid_name: str, prefix: str) -> None:
     if (acid_name.lower().endswith(_NON_PIN_RETAINED_ACID_ENDINGS)
             and not prefix.endswith('acetamido')):
         record_non_pin_fragment(prefix)
+
+
+def _record_a_chain_acid(acid_name: str, prefix: str, acid_smiles: str) -> None:
+    """Label ``prefix`` non-PIN when its acid fails the skeletal replacement ('a') check of an acyclic chain."""
+    try:
+        from ..metrics.provenance import record_non_pin_fragment
+        from ..validation.spelling.checks_skeletal_chain import a_chain_name_check
+        acid = Chem.MolFromSmiles(acid_smiles)
+        if acid is not None and a_chain_name_check(acid, acid_name) is not None:
+            record_non_pin_fragment(prefix)
+    except Exception:  # noqa: BLE001 -- a check that raises is a defect of the check: no label change (as pin_spelling)
+        logger.warning("a-chain check of the acid %r failed", acid_name, exc_info=True)
 
 
 def fragment_acid_name_verified(acid_name: str, acid_smiles: str) -> bool:
@@ -4748,7 +4768,7 @@ def acyl_prefix_from_branch(mol, carbonyl_c: int, attach_idx: int,
                 acid_name = sys_name
         if not acyl or not fragment_acid_name_verified(acid_name, frag_smi):
             return None
-        record_prefix_from_acid_status(acid_name, acyl)
+        record_prefix_from_acid_status(acid_name, acyl, frag_smi)
         # Lane L2: the acyl group's multiplier and marks, from its atoms
         from .book_prefixes import acyl_derivation
         from .prefix_derivation import with_derivation

@@ -936,7 +936,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "COc1ccc(C(=O)N2CCCC2=O)cc1",  # Sentinel: substituent_loss - methoxybenzamide pyrrolidinone
-        "N-4-methoxybenzoylpyrrolidin-2-one",  # Updated: quality gate now triggers decomposition covering both rings
+        "1-(4-methoxybenzoyl)pyrrolidin-2-one",  # lane nal (2026-12-05): the lactam ring is the parent, OPSIN full-key exact
     ),
     # Failure taxonomy sentinels: parent_mismatch (3 compounds)
     (
