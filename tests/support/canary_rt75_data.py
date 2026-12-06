@@ -2470,7 +2470,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "OCC(O)C(O)C(O)C(O)C(O)C(O)CO",  # acyclic,medium
-        "octane-1,2,3,4,5,6,7,8-octol",  # RB-SFX (BB rule); was '2,3,4,5,6,7-hexahydroxyoctane-1,8-diol'
+        "octan-1,2,3,4,5,6,7,8-octol",  # eel: the complete suffix 'octol' begins with a vowel, so the parent 'e' goes (the Blue Book, "the suffix plus its multiplying prefixes"); was 'octane-1,2,3,4,5,6,7,8-octol'; RB-SFX was '2,3,4,5,6,7-hexahydroxyoctane-1,8-diol'
     ),
     (
         "CC(=O)OCC/C(C)=C/C(=O)O",  # acyclic,polyfunctional,small
