@@ -30,7 +30,7 @@ from __future__ import annotations
 
 from typing import Any, List, Optional
 
-from ..assembly.naming_utils import SIMPLE_MULTIPLIERS
+from ..assembly.naming_utils import SIMPLE_MULTIPLIERS, elides_terminal_e
 from ..data.chain_names import get_chain_prefix
 from ..data.multipliers import multiplier_table
 from ..perception.chains import find_longest_carbon_chain
@@ -427,6 +427,7 @@ def name_added_carbon_parent(features: Any, style: str = "pin") -> Optional[str]
             parent_core = f"{stem}a-{eloc_str}-{emult}ene"
     else:
         parent_core = f"{stem}ane"
+    parent_core = parent_core[:-1] if elides_terminal_e(multiplier + carbo) else parent_core  # 'octacarb...'
 
     if length == 1:
         name = f"{stereo_prefix}{prefix_str}{parent_core}{multiplier}{carbo}"

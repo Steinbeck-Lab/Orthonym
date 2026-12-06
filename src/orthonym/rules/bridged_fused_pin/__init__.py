@@ -442,6 +442,7 @@ def _assemble(mol, system: Set[int], parent: BridgedParent, suffix, added=frozen
     and inserted into the name immediately following the locant(s) for ... principal
     characteristic groups" ('pyrimidine-4,6(1H,5H)-dione (PIN)')."""
     from ...assembly.composition_primitives import _join_prefix_to_name
+    from ...assembly.naming_utils import elides_terminal_e
     from ...perception.stereo import assign_stereochemistry
     from ..polycyclics import _offring_substituent_atoms, _partial_sat_substituent_prefix
     from ..stereochemistry import collect_stereodescriptors
@@ -469,7 +470,8 @@ def _assemble(mol, system: Set[int], parent: BridgedParent, suffix, added=frozen
             mult = mult[:-1]
         extra = f"({hydro.ih_text(added, a2l)})" if added else ""
         suffix_text = f"-{render_locants(locs)}{extra}-{mult}{stem}"
-        elide = elides and not mult
+        # the complete suffix decides the parent's 'e' (the Blue Book): 'dione' keeps it, 'octone' drops it
+        elide = elides_terminal_e(mult + stem) if mult else elides
     assign_stereochemistry(mol)
     descriptors = collect_stereodescriptors(mol, a2l)
     omit = not descriptors and _single_prefix_locant_is_omitted(

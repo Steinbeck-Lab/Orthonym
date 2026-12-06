@@ -4839,6 +4839,13 @@ def apply_vowel_elision(parent_stem: str, suffix: str) -> str:
     return parent_stem + suffix
 
 
+def elides_terminal_e(complete_suffix: str) -> bool:
+    """the Blue Book: "If, and only if, the complete suffix (that is, the suffix plus its multiplying prefixes,
+    if any) begins with a vowel, a terminal letter 'e' (if any) of the parent hydride name is elided" ('...-octol');
+    no conjunctive name; a free valence "when followed immediately by the letter 'y'": '...-octayl(ium)'."""
+    return complete_suffix[:1] in _ELISION_VOWELS and not re.match(r"[a-z]+ay", complete_suffix)
+
+
 def _join_multiplied_suffix(suffix_multiplier: str, suffix: str) -> str:
     """Join a numerical multiplier to a characteristic-group suffix with the
     IUPAC / vowel elision applied.
@@ -4925,10 +4932,11 @@ def format_suffix_with_locants(
     # acid spelling (OPSIN round-trips both to one structure).
     if suffix_multiplier and suffix_takes_derived_multiplier(suffix):
         inner = ' '.join(_CHALCOGEN_LOCANT_INFIX_RE.sub('', suffix).split())
+        e = "" if elides_terminal_e(suffix_multiplier) else "e"
         if suffix_locants:
             locant_str = ",".join(str(loc) for loc in suffix_locants)
-            return f"{base}e-{locant_str}-{suffix_multiplier}({inner})"
-        return f"{base}e{suffix_multiplier}({inner})"
+            return f"{base}{e}-{locant_str}-{suffix_multiplier}({inner})"
+        return f"{base}{e}{suffix_multiplier}({inner})"
 
     # / even at count 1 (no multiplier) 'dithioic acid' and
     # 'dithioate' are ENCLOSED so the 'di' of 'dithio-' is not misread as a
@@ -4954,18 +4962,10 @@ def format_suffix_with_locants(
         # elides multiplier-final 'a' before '-ol' (tetra+ol → tetrol).
         full_suffix = _join_multiplied_suffix(suffix_multiplier, suffix)
 
-        # When there's a multiplier (e.g., 'di'), the base keeps terminal 'e'
-        # because 'diol' starts with 'd' (consonant), so no elision.
-        # When there's no multiplier and suffix starts with vowel, apply elision.
+        # With a multiplier the complete suffix decides ('propane-1,2-diol', 'cyclobutan-1,1,2,2,3,3,4,4-octol').
         if suffix_multiplier:
-            # With multiplier: base + 'e' + '-locants-' + multiplier + suffix
-            # e.g., 'propane-1,2-diol'
-            # The 'e' is added because the next character is '-' (or the
-            # multiplier starts with a consonant like 'd')
-            base_with_e = apply_vowel_elision(base + "e", full_suffix)
-            # But we need to insert locants between base and suffix
-            # So: base+'e' + '-locants-' + full_suffix
-            return f"{base}e-{locant_str}-{full_suffix}"
+            e = "" if elides_terminal_e(full_suffix) else "e"
+            return f"{base}{e}-{locant_str}-{full_suffix}"
         else:
             # Without multiplier: base + '-locants-' + suffix
             # IUPAC vowel elision: drop terminal 'e' of the parent stem

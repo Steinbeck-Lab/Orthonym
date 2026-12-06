@@ -4834,10 +4834,13 @@ def _build_parent_with_unsaturation(
         # Append suffix: "decane-1-carboxylic acid"
         # elide multiplier-final 'a' before '-ol' (tetra+ol -> tetrol);
         # _join_multiplied_suffix is a no-op for 'carb...'/one/amine suffixes.
-        from ..assembly.naming_utils import _join_multiplied_suffix
+        from ..assembly.naming_utils import _join_multiplied_suffix, elides_terminal_e
         count = len(suffix_locants)
         mult = multiplying_prefix(count, table=fg_multipliers)
         full_suffix = _join_multiplied_suffix(mult, suffix_text)
+        # a vowel-initial multiplier drops the parent's 'e' ('...-octacarbonitrile', the Blue Book)
+        if parent_base.endswith('e') and elides_terminal_e(full_suffix):
+            parent_base = parent_base[:-1]
         if suffix_locants:
             locant_str = render_locants(suffix_locants)
             return f"{parent_base}-{locant_str}-{full_suffix}"

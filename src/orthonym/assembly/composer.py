@@ -123,6 +123,7 @@ from .naming_utils import (
     alpha_sort_key,
     alpha_sort_key_rs,
     alpha_sort_key_total,
+    elides_terminal_e,
     alpha_sort_key_with_locants,
     cip_descriptor_rank_key,
     enclose_if_compound,
@@ -5649,8 +5650,10 @@ def _build_bicyclo_principal_suffix(
         multiplied form (``dione`` / ``diol`` / ``diamine``) keeps the ``e``
         (``heptane-2,6-dione``) per IUPAC.
       * appended groups (``carboxylic acid`` / ``carbaldehyde`` / ``carbonitrile``)
-        attach to the full parent with a hyphen and never elide
+        attach to the full parent with a hyphen and keep the ``e``
         (``heptane-2-carboxylic acid``, ``heptane-2,3-dicarboxylic acid``).
+      * either kind drops it after a vowel-initial multiplier ('octone',
+        'octacarbonitrile'): the complete suffix decides (``elides_terminal_e``).
 
     Seniority + multi-FG selection (the senior group becomes the suffix, the rest
     prefixes) is done upstream in ``_detect_ring_functional_groups`` per
@@ -5673,19 +5676,19 @@ def _build_bicyclo_principal_suffix(
     # _join_multiplied_suffix is a no-op for any other suffix ('carb...'/one/amine).
     full_suffix = _join_multiplied_suffix(multiplier, suffix_text)
 
+    # The complete suffix decides the parent's 'e' (`elides_terminal_e`, the Blue Book): 'carb...' and
+    # 'di'/'tri' forms keep it, a vowel-initial multiplier ('octone', 'octacarbonitrile') drops it.
+    elide = elides_terminal_e(full_suffix)
     if suffix_type == 'appended':
-        # consonant-initial 'carb...' -> never elide the parent 'e'.
         if locants:
-            return f"-{locant_str}-{full_suffix}", False
-        return f"-{full_suffix}", False
+            return f"-{locant_str}-{full_suffix}", elide
+        return f"-{full_suffix}", elide
 
-    # inline (one/ol/amine): elide the parent 'e' only before the bare,
-    # vowel-initial suffix; the multiplied di*/tri* form is consonant-initial.
     if locants:
         suffix_str = f"-{locant_str}-{full_suffix}"
     else:
         suffix_str = f"-{full_suffix}"
-    return suffix_str, (not multiplier and full_suffix[:1] in "aeiouy")  # 'e' elided before a vowel only
+    return suffix_str, elide
 
 
 def _heteromonocycle_oxo_prefix_ring(features: Any) -> Optional[Set[int]]:
