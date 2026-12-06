@@ -56,9 +56,13 @@ def perhalo_ring_locant_check(mol, name):
 
 
 def _structural_reading(mol, name):
-    from .uniform_halogen_class import locant_free_spelling, uniform_halogen_class
+    from .uniform_halogen_class import locant_free_spelling, salt_class, uniform_halogen_class
     found = uniform_halogen_class(mol)
-    twin = locant_free_spelling(name, found) if found else None
+    if found:
+        twin = locant_free_spelling(name, found)
+    else:
+        found = salt_class(mol)
+        twin = locant_free_spelling(name, found, ion_word=True) if found else None
     if twin is None or twin == name:
         return None
     return SpellingFailure('P-14.3.4.5', f"'{name}' is completely substituted in the same way; all its locants are "

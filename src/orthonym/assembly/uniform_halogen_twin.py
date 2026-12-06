@@ -31,11 +31,11 @@ from rdkit import Chem
 COMPONENT_FRAME = contextvars.ContextVar("orthonym_component_frame", default=False)
 
 
-def locant_free_spelling(name: str, found: Tuple[str, int, bool]) -> Optional[str]:
+def locant_free_spelling(name: str, found: Tuple[str, int, bool], *, ion_word: bool = False) -> Optional[str]:
     """``name`` without the locants of its uniform halogen prefix, or None when the name is not in the forced form
     (``validation.spelling.uniform_halogen_class.locant_free_spelling``, the one spelling the spelling check reads)."""
     from ..validation.spelling.uniform_halogen_class import locant_free_spelling as spelling
-    return spelling(name, found)
+    return spelling(name, found, ion_word=ion_word)
 
 
 def uniform_halogen_name(name, smiles: str):
@@ -51,6 +51,12 @@ def uniform_halogen_name(name, smiles: str):
     try:
         mol = Chem.MolFromSmiles(smiles)
         found = uniformly_halogenated_ring(mol) if mol is not None else None
+        ion_word = False
+        if not found and mol is not None:
+            # a salt or anion of such a ring ('sodium 2,3,4,5,6-pentafluorophenoxide'); the class is still this
+            # module's predicate, on the anion's neutral parent, and the anion's word is its own unit
+            from ..validation.spelling.uniform_halogen_class import salt_class
+            found, ion_word = salt_class(mol, decide=uniformly_halogenated_ring), True
         if not found:
             return name
         from ..namer import _caller_input
@@ -58,7 +64,7 @@ def uniform_halogen_name(name, smiles: str):
         caller_mol = Chem.MolFromSmiles(caller) if caller else None
         if caller_mol is None or Chem.MolToSmiles(mol) != Chem.MolToSmiles(caller_mol):
             return name
-        twin = locant_free_spelling(name, found)
+        twin = locant_free_spelling(name, found, ion_word=ion_word)
         if twin is None or twin == name:
             return name
         from ..metrics.provenance import get_provenance, name_carries_non_pin_part
