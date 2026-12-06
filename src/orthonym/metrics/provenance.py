@@ -6,6 +6,7 @@ untouched; sites merely record where the shipped name came from.
 from __future__ import annotations
 
 import contextvars
+import re
 from typing import Optional
 
 # ---------------------------------------------------------------------------
@@ -949,6 +950,43 @@ def replay_non_pin_log(items) -> None:
             record_derived_non_pin_fragment(item[1], item[2], item)
 
 
+#: Enclosing marks read alike by :func:`_descriptor_blind`.
+_MARKS = str.maketrans("[]{}", "()()")
+
+
+def _descriptor_blind(text: str) -> str:
+    """``text`` as the unlabelled name spells it: the isotopic descriptors taken out (``rules.isotope_memos``), every
+    enclosing mark read as a parenthesis (a descriptor inside a prefix raises its marks: '(2-oxopropyl)' ->
+    '[2-oxo(2-13C)propyl]') and no hyphen left at the start of a mark or of the name ('[(2,4,5-2H3)-1H-imidazol-1-yl]')."""
+    from ..rules.isotope_memos import _without_descriptors
+    return re.sub(r"\(-", "(", _without_descriptors(text).translate(_MARKS)).lstrip("-")
+
+
+def _holds_part(name: str, parts) -> bool:
+    """True when ``name`` contains one of the recorded ``parts``, and for a name with isotopic descriptors also when
+    its descriptor-blind form contains one: the parts were recorded on the unlabelled skeleton, and "the name of an
+    isotopically substituted compound is formed by adding or inserting the nuclide symbol(s) ... before the part of the
+    compound that is isotopically substituted" (the Blue Book), so the labelled name is a PIN only when the
+    skeleton name is. A plain name is matched as it is, and so is a part that holds a descriptor itself (a labelled
+    spelling the decorator turned down, '(2H1)benzene', says nothing of '(1,3,5-2H3)benzene')."""
+    from ..rules.isotope_memos import _without_descriptors, holds_isotopic_descriptor
+    parts = tuple(parts or ())
+    if not parts or any(p in name for p in parts):
+        return bool(parts)
+    if not holds_isotopic_descriptor(name):
+        return False
+    blind = _descriptor_blind(name)
+    return any(_descriptor_blind(p) in blind for p in parts if p and _without_descriptors(p) == p)
+
+
+def holds_non_pin_record(name: Optional[str]) -> bool:
+    """True when ``name`` contains a recorded label-only part or non-PIN fragment. An uncertified PIN-form name is
+    left out: its status depends on the locants it cites, which a descriptor that needs a locant changes ("all
+    locants must be specified and none are omitted", the Blue Book)."""
+    _log_non_pin(PROVENANCE_READ)
+    return bool(name) and any(_holds_part(name, var.get()) for var in (_NON_PIN_LABELS, _NON_PIN_FRAGMENTS))
+
+
 def name_carries_non_pin_part(prov: dict, name: Optional[str], *,
                               label_forms: bool = True) -> bool:
     """True when ``name`` must not be labelled a PIN: the whole-call
@@ -961,11 +999,11 @@ def name_carries_non_pin_part(prov: dict, name: Optional[str], *,
         return True
     if not name:
         return False
-    if any(f in name for f in (prov.get("uncertified_pin_names") or ())):
+    if any(f in name for f in (prov.get("uncertified_pin_names") or ())):    # locant-sensitive: as it is
         return True
-    if any(f in name for f in (prov.get("non_pin_fragments") or ())):
+    if _holds_part(name, prov.get("non_pin_fragments")):
         return True
-    if label_forms and any(f in name for f in (prov.get("non_pin_labels") or ())):
+    if label_forms and _holds_part(name, prov.get("non_pin_labels")):
         return True
     from ..rules.pin_vocabulary import non_pin_vocabulary
     return non_pin_vocabulary(name, label_forms=label_forms) is not None
@@ -981,7 +1019,7 @@ def non_pin_label_rule_failures(prov: dict, name: Optional[str]) -> list:
     out = []
     for fragment, rule, detail in (prov.get("non_pin_label_rules") or ()):
         entry = {"rule": rule, "detail": detail}
-        if fragment in name and entry not in out:
+        if _holds_part(name, (fragment,)) and entry not in out:
             out.append(entry)
     return out
 
