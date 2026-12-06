@@ -4899,18 +4899,17 @@ def _select_multiplier(parent_name: str, unit_count: int) -> Optional[str]:
 
     from ..assembly.naming_utils import COMPLEX_MULTIPLIERS
 
-    # / trigger (Wave2 T5a): the unit name BEGINS
-    # with a locant — a SUBSTITUTED unit ("2-chlorobenzoic acid",
-    # "4-bromobenzene") or a locant-led ring name ("1,3-thiazole",
-    # "1-azacyclododecane").  'di' would sit ambiguously against the leading
-    # locant, and mandates bis/tris for substituted identical
-    # units: 4,4'-oxybis(2-chlorobenzoic acid) (PIN, BB verbatim),
-    # 1,1'-oxybis(4-bromobenzene) (PIN).
-    # Mid-name SUFFIX locants keep di/tri + parentheses per
-    # 2,2'-oxydi(ethan-1-ol) (PIN), 4,4'-oxydi(cyclohexane-1-carboxylic
-    # acid) (PIN), N1,N1'-methylenedi(benzene-1,4-diamine) (PIN,
-    # — mid-name comma locants do NOT trigger bis).
-    if _unit_name_is_substituted(re.sub(r"^\([^()]*\)-", "", parent_name)):   # a front stereodescriptor is no part of the spelling
+    # The unit name BEGINS with a locant: a substituted unit ("4,4'-oxybis(2-chlorobenzoic acid)", "1,1'-oxybis(4-
+    # bromobenzene)", PINs) or a locant-led ring name ("1,3-thiazole", "1-azacyclododecane") takes bis/tris; mid-name
+    # suffix locants keep di/tri + parentheses ("2,2'-oxydi(ethan-1-ol)", "N1,N1'-methylenedi(benzene-1,4-diamine)").
+    # An indicated hydrogen is no locant of a substituent: a retained name that opens with it ('1H-indole', '7H-purine')
+    # is an unsubstituted parent hydride and takes 'di' (heading "General methodology", the Blue Book; 'bis' only
+    # for an ambiguity; 'di(1H-imidazol-1-yl)methanethione (PIN)'). The list is closed: a Hantzsch-
+    # Widman ('2H-oxete'), fusion or locant-led name after the indicated hydrogen keeps bis.
+    unit = re.sub(r"^\([^()]*\)-", "", parent_name)   # a front stereodescriptor is no part of the spelling
+    from ..assembly.indicated_hydrogen_unit import retained_indicated_hydrogen_unit
+
+    if _unit_name_is_substituted(unit) and not retained_indicated_hydrogen_unit(unit):
         return COMPLEX_MULTIPLIERS.get(unit_count)
 
     # (the Blue Book): 'bis', 'tris' "before skeletal

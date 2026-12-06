@@ -79,9 +79,10 @@ def test_cyclic_esters_and_amides_are_not_the_senior_class(smiles, senior):
     # acetate (glycinate) parent stays; spelled as the systematic '(...amido)acetate' since E-AA / DT4 F2
     ("C[C@H](CCC(=O)NCC(=O)[O-])[C@H]1CC[C@H]2[C@@H]3C(=O)C[C@@H]4C[C@H](O)CC[C@]4(C)"
      "[C@H]3CC[C@]12C", "-24-amido)acetate"),
-    # primary and secondary alcohols are one class: the N-acyl lactam name stays
+    # primary and secondary alcohols are one class: the lactam parent stays (named by the lactam namer since lane
+    # nal, '3-hydroxy-1-[...]piperidin-2-one', the acyl group a prefix)
     ("CC[C@H](C)C[C@H](C)C[C@H](CO)C[C@@H](C)/C=C(C)/C=C(C)/C=C/C=C/C(=O)N1CCCC(O)C1=O",
-     "-3-hydroxypiperidin-2-one"),
+     "]piperidin-2-one"),
 ])
 def test_ions_and_one_class_subtypes_do_not_rule_out_a_split(smiles, ending):
     be = _row(smiles, "best-effort")

@@ -1047,6 +1047,7 @@ from ..data.chain_names import multiplying_prefix  # noqa: E402
 from ..data.locant_text import render_locants  # noqa: E402
 from ..data.multipliers import COMPLEX_MULTIPLIERS, SIMPLE_MULTIPLIERS  # noqa: E402,F401  (re-exported)
 from .multiplied_leader import multiplied_enclosed_leader  # noqa: E402  ('bis[2,4,6-tri(propan-2-yl)phenyl]')
+from .fusion_front import opens_with_fusion_component  # noqa: E402,F401  ('bis(benzo[a]anthracen-1-yl)')
 
 
 def simple_multiplier_word(n: int) -> Optional[str]:
@@ -2402,9 +2403,8 @@ _LEADING_LOCANT_RE = re.compile(
 # (`trimethylsilyl`, `difluoromethyl`).  Only ever peeled when a real morpheme
 # follows, so a chain root that merely begins with one (`tridecyl`) is safe.
 _LEADING_MULTIPLIER_SYLLABLES = (
-    'tetrakis', 'pentakis', 'hexakis', 'tris', 'bis',
-    'tetra', 'penta', 'hexa', 'hepta', 'octa', 'nona', 'deca',
-    'di', 'tri',
+    'undeca', 'dodeca', 'trideca', 'tetradeca', 'pentadeca', 'hexadeca', 'heptadeca', 'octadeca', 'nonadeca', 'icosa',
+    'tetrakis', 'pentakis', 'hexakis', 'tris', 'bis', 'tetra', 'penta', 'hexa', 'hepta', 'octa', 'nona', 'deca', 'di', 'tri',
 )
 
 
@@ -2685,7 +2685,8 @@ def is_substituted_substituent(
     # A bare alkoxy has no `yl` before the `oxy` -- and the six RETAINED
     # contracted alkoxy prefixes were already accepted as single
     # units above, so this cannot misfire on them.
-    if lowered.endswith('yloxy') and len(lowered) > 5:
+    from .substituted_prefix_shapes import substituted_by_shape    # 'R-peroxy', 'di-tert-butylphosphanyl', ...
+    if (lowered.endswith('yloxy') and len(lowered) > 5) or substituted_by_shape(lowered):
         return True
 
     # `acetamido`, `benzamido`, `formamido` -- the contracted spelling of
@@ -3107,10 +3108,9 @@ def opens_with_replacement_prefix(name: Optional[str]) -> bool:
 #: '2,3-dihydroselenopheno[2,3-b]pyridine') still counts; '4-hydroselenophenyl'
 #: (a 'hydroseleno' prefix on 'phenyl') does not. Indicated hydrogen ('1H-') is
 #: not a hydro prefix.
-_HYDRO_PREFIX_RE = re.compile(
-    r"(?<![a-z])\d+[a-z]?'*(?:,\d+[a-z]?'*)*-"
-    r"(?:di|tri|tetra|penta|hexa|hepta|octa|nona|deca|undeca|dodeca|tetradeca"
-    r"|hexadeca|octadeca|icosa)?hydro"
+_HYDRO_MULT = r"di|tri|tetra|penta|hexa|hepta|octa|nona|deca|undeca|dodeca|tetradeca|hexadeca|octadeca|icosa"
+_HYDRO_PREFIX_RE = re.compile(     # with locants, or locant-free with a multiplier at the front ('octahydro-1H-4,7-...')
+    rf"(?:(?<![a-z])\d+[a-z]?'*(?:,\d+[a-z]?'*)*-(?:{_HYDRO_MULT})?|(?:^|(?<=[(\[{{])|(?<=\)-))(?:{_HYDRO_MULT}))hydro"
     r"(?!xy|peroxy|gen|sulf|(?:selen|tellur)(?!ophen(?:e|o|-)))")
 
 
@@ -3222,18 +3222,16 @@ def get_multiplier_prefix(count: int, substituent_name: str) -> str:
     # the derived multiplier "to describe clearly the number of replacement atoms"
     # ('bis(1,2-oxazol-3-yl) ... whereas di(1,2-oxazol-3-yl) might be interpreted as
     # a dioxazole ring system', the Blue Book; 'bis(azacyclododecane)').
-    # The fourth leg is a prefix that carries 'hydro' prefixes of its own. Hydro
-    # prefixes are detachable prefixes that are "not included in the category of
-    # alphabetized detachable prefixes which describe substitution" (the summary
-    # of changes, item 5, the Blue Book), so the rule text of /
-    # does not settle the multiplier; the Blue Book's
-    # one multiplied hydro-prefixed prefix takes 'bis':
-    # 'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN)' (
-    #), and it has no 'di(' before such a prefix. Indicated hydrogen alone
-    # keeps 'di': 'di(1H-imidazol-1-yl)methanethione (PIN)'.
+    # The fourth leg is a prefix that carries 'hydro' prefixes of its own. Hydro prefixes are detachable prefixes that
+    # are "not included in the category of alphabetized detachable prefixes which describe substitution" (the summary
+    # of changes, item 5, the Blue Book), so the rule text of / does not
+    # settle the multiplier; the Blue Book's one multiplied hydro-prefixed prefix takes 'bis':
+    # 'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN)', and it has no 'di(' before such a
+    # prefix. Indicated hydrogen alone keeps 'di': 'di(1H-imidazol-1-yl)methanethione (PIN)'.
+    # The fifth leg is a component that opens with an attached fusion component (``fusion_front``).
     if is_substituted_substituent(substituent_name) \
             or substituent_name in CATENATION_AMBIGUOUS_PREFIXES \
-            or opens_with_replacement_prefix(substituent_name) \
+            or opens_with_replacement_prefix(substituent_name) or opens_with_fusion_component(substituent_name) \
             or carries_hydro_prefix(substituent_name):
         # (the Blue Book): the basic term plus 'kis', for every count.
         return multiplying_prefix(count, "complex")

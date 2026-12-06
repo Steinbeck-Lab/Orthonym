@@ -9861,11 +9861,11 @@ class Orthonym:
         # ('ethane' for CC(=O)OS) or mis-perceiving the chain constitution
         # ('1-(propanoyloxy)methanoic acid' for CC(=O)OC(=O)OC(=O)O). Source-
         # level: independent of OPSIN/Java (the RT-gate fails OPEN with no
-        # Java). Scoped to class_id == GENERAL so a molecule any earlier CFR
-        # entry (nucleoside, inorganic-acid table, anhydride bridge variants)
-        # legitimately owns is never mis-vetoed.
+        # Java). Scoped to class_id == GENERAL (an earlier CFR entry's molecule is never vetoed) and blind
+        # to the name the carbonate-ester handler built for this molecule (handlers.carbonate_ester.claimed).
         if name and result.class_id == StoutClass.GENERAL:
-            if _p4_oxoacid_anhydride_leak_motif(mol):
+            from .assembly.handlers.carbonate_ester import claimed as _carbonate_claimed
+            if _p4_oxoacid_anhydride_leak_motif(mol) and not _carbonate_claimed(mol, name):
                 from .metrics.abstention import AbstentionCode, record_suppression
                 record_suppression(AbstentionCode.GATE_SUPPRESSED,
                                    detail='oxoacid_anhydride_motif',

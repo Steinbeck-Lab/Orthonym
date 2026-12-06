@@ -149,6 +149,12 @@ def uniform_halogen_class(mol) -> Optional[Tuple[str, int, bool]]:
 
 #: a group that could be cited as a suffix itself ('hydroxymethyl', 'acetyl', 'methylamino'): not in the class
 _SUFFIX_ABLE = Chem.MolFromSmarts("[$([O,S,Se,Te;X2;H1]),$([#7;!H0]),$([#6]=[O,S,Se,Te,#7]),$([#6]#[#7])]")
+#: the atom of a suffix group of the suffix class: those of ``_SUFFIX_ABLE`` and a sulfonyl or sulfinyl halide (which
+#: stays a prefix beside a senior suffix: 'pentakis(chlorosulfonyl)benzoic acid')
+_SUFFIX_ATOM = Chem.MolFromSmarts("[$([O,S,Se,Te;X2;H1]),$([#7;!H0]),$([#6]=[O,S,Se,Te,#7]),$([#6]#[#7]),"
+                                  "$([SX4](=O)(=O)[F,Cl,Br,I]),$([SX3](=O)[F,Cl,Br,I])]")
+#: the largest n the group-count check reads from an elided multiplier ('icosol'): no class above it
+_MOST_GROUPS = 20
 
 
 def uniform_substituent_class(mol) -> Optional[Tuple[None, int, bool]]:
@@ -232,6 +238,75 @@ def uniform_substituent_class(mol) -> Optional[Tuple[None, int, bool]]:
     return None, len(links), lone
 
 
+#: the class tuple's word for a group cited as the suffix, in place of a prefix word (the same string as
+#: ``assembly.locant_omission.SUFFIX_CLASS``; a test holds the two equal)
+SUFFIX_CLASS = "(suffix)"
+
+
+def uniform_suffix_class(mol) -> Optional[Tuple[str, int, bool]]:
+    """``(SUFFIX_CLASS, n, False)`` when ``mol`` is one neutral ring system whose every substitutable hydrogen is
+    replaced or modified by 2 to 20 identical groups, each a '=O'/'=S' or a group that holds a suffix atom
+    (``_SUFFIX_ATOM``), so that no substitutable hydrogen is left ('benzenehexacarboxylic acid', 'cyclopropanetrione';
+    'benzenehexol (PIN)', the Blue Book); else None. The class is a reading of the structure: the producer's name
+    decides the spelling, and a group the producer cites otherwise ('pentaphosphonophenyl') gives no twin. A
+    substitutable hydrogen anywhere (an amide's N-H), two kinds of group, a group with no suffix atom or with carbon
+    past the ring atom, a charge, an isotope, a radical or a stereo element give None."""
+    if not isinstance(mol, Chem.Mol) or len(Chem.GetMolFrags(mol)) != 1 or not _one_ring_system(mol):
+        return None
+    if any(a.GetFormalCharge() or a.GetIsotope() or a.GetNumRadicalElectrons()
+           or a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED for a in mol.GetAtoms()):
+        return None
+    if any(b.GetStereo() != Chem.BondStereo.STEREONONE for b in mol.GetBonds()):
+        return None
+    formyl = {hit[0] for hit in mol.GetSubstructMatches(_FORMYL)}
+    if any(a.GetTotalNumHs() and a.GetAtomicNum() not in _CHALCOGENS and a.GetIdx() not in formyl
+           for a in mol.GetAtoms()):
+        return None
+    ring = {a.GetIdx() for a in mol.GetAtoms() if a.IsInRing()}
+    links = [b for b in mol.GetBonds() if (b.GetBeginAtomIdx() in ring) != (b.GetEndAtomIdx() in ring)]
+    if not 2 <= len(links) <= _MOST_GROUPS:
+        return None
+    able = {hit[0] for hit in mol.GetSubstructMatches(_SUFFIX_ATOM)}
+    pieces = Chem.FragmentOnBonds(mol, [b.GetIdx() for b in links], addDummies=True)
+    kinds = set()
+    for frag in Chem.GetMolFrags(pieces):
+        atoms = [i for i in frag if i < mol.GetNumAtoms()]
+        if ring & set(atoms):
+            continue
+        if len(frag) - len(atoms) != 1:
+            return None
+        # '=O', '=S' on the ring (a ketone, a thioketone), else a group holding a suffix atom ('-C(=O)OH', '-C#N')
+        double = len(atoms) == 1 and mol.GetAtomWithIdx(atoms[0]).GetAtomicNum() in _CHALCOGENS and any(
+            b.GetBondType() == Chem.BondType.DOUBLE for b in mol.GetAtomWithIdx(atoms[0]).GetBonds())
+        if not (double or able & set(atoms)):
+            return None
+        # no carbon past the atom bonded to the ring (an ester's alkyl group, a chain): no suffix group of this ring
+        if any(mol.GetAtomWithIdx(i).GetAtomicNum() == 6 and not any(mol.GetBondBetweenAtoms(i, r) for r in ring)
+               for i in atoms):
+            return None
+        kinds.add(Chem.MolFragmentToSmiles(pieces, atomsToUse=list(frag), isomericSmiles=False))
+    return (SUFFIX_CLASS, len(links), False) if len(kinds) == 1 else None
+
+
+def _suffix_spelling(word: str, count: int) -> Optional[str]:
+    """``word`` without its one locant set of n entries between the parent and the multiplied suffix
+    ('benzene-1,2,3,4,5,6-hexacarboxylic acid' -> 'benzenehexacarboxylic acid', 'cyclobutane-1,1,2,2,3,3,4,4-octol'
+    as 'cyclobutan-...-octol' -> 'cyclobutanoctol'), or None: the multiplier must be the one for n (its final 'a' may be
+    elided: 'hexol', 'tetrone'), and nothing else may hold a locant (a parent locant, indicated hydrogen, a fusion or
+    von Baeyer descriptor, a letter locant: a locant left is essential, so all are cited)."""
+    sets = list(re.finditer(rf"-({_LOCANT}(?:,{_LOCANT})*)-", word))
+    if len(sets) != 1 or len(sets[0].group(1).split(",")) != count:
+        return None
+    head, tail = word[:sets[0].start()], word[sets[0].end():]
+    multiplier = _multiplier(count)
+    if not head or not tail.startswith(multiplier[:-1] if multiplier.endswith("a") else multiplier):
+        return None
+    joined = head + tail
+    if re.search(r"[\d\[\]]", joined) or _LETTER_LOCANT.search(joined):
+        return None
+    return joined
+
+
 def _closing(text: str) -> Optional[int]:
     """The index of the mark that closes the enclosing mark ``text`` starts with."""
     depth = 0
@@ -296,6 +371,18 @@ def locant_free_spelling(name: str, found: Tuple[str, int, bool], *, ion_word: b
     if prefix is None:
         # any one kind of group (``uniform_substituent_class``): the producer spells its prefix
         return None if ion_word else _any_prefix_spelling(name, count, lone)
+    if prefix == SUFFIX_CLASS:
+        # the suffix group (``uniform_suffix_class``), in the anion's own word for a salt or an anion
+        if not ion_word:
+            return _suffix_spelling(name, count)
+        # each ion is its own unit: the one anion word ('...ate', '...ide') that spells this way; a cation keeps its
+        # own locants ('tetrakis(pyridin-1-ium)', 'piperazine-1,4-diium')
+        words = name.split(" ")
+        spelt = [(i, w) for i, w in ((i, _suffix_spelling(w, count)) for i, w in enumerate(words)
+                                     if words[i].rstrip(")]}").endswith(("ate", "ide"))) if w]
+        if len(spelt) != 1:
+            return None
+        return " ".join(words[:spelt[0][0]] + [spelt[0][1]] + words[spelt[0][0] + 1:])
     sets = [m for m in re.finditer(rf"(?:^|(?<=[\s(]))({_LOCANT}(?:,{_LOCANT})*)-(?={re.escape(multiplier + prefix)})",
                                    name) if len(m.group(1).split(",")) == count]
     if len(sets) != 1:
@@ -376,4 +463,11 @@ def salt_class(mol, decide=None) -> Optional[Tuple[str, int, bool]]:
         if not cls:
             return None
         found[Chem.MolToSmiles(parent)] = cls
-    return next(iter(found.values())) if len(found) == 1 else None
+    if len(found) != 1:
+        return None
+    cls = next(iter(found.values()))
+    # a suffix class needs every group ionised: a part-ionised anion ('2,4,6-tricarboxybenzene-1,3,5-tricarboxylate')
+    # is no anion of the completely substituted parent
+    if cls[0] == SUFFIX_CLASS and sum(a.GetFormalCharge() < 0 for a in mol.GetAtoms()) != cls[1] * len(anions):
+        return None
+    return cls

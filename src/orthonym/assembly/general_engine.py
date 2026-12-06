@@ -1163,6 +1163,15 @@ def _mult_prefix(n: int, name: str) -> Optional[str]:
     table = _MULT_COMPLEX if _is_complex_prefix(name) else _MULT_SIMPLE
     if n not in table:
         return None
+    # A simple prefix with locants is enclosed but takes 'di' ('di(propan-2-yl)', the Blue Book); the forms are
+    # closed (``simple_locanted_prefix``). A catenation prefix takes 'bis' ('bis(sulfanyl)', not 'disulfanyl', the -SSH
+    # group; 'bis(disulfanyl)'). Every other name keeps the choice of the enclosure test.
+    from .simple_locanted_prefix import simple_prefix_with_locants
+    if table is _MULT_COMPLEX and simple_prefix_with_locants(name):
+        return f"{_MULT_SIMPLE[n]}{_enclose(name)}"
+    from .naming_utils import CATENATION_AMBIGUOUS_PREFIXES
+    if table is _MULT_SIMPLE and name in CATENATION_AMBIGUOUS_PREFIXES:
+        return f"{_MULT_COMPLEX[n]}({name})"
     if table is _MULT_COMPLEX:
         return f"{table[n]}{_enclose(name)}"
     # /second leg: 'di-tert-butyl', never 'ditert-butyl'.

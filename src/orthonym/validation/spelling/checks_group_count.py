@@ -61,9 +61,16 @@ _RETAINED = [
     (re.compile(r"(?:benzaldehyde|acetaldehyde)$"), 'aldehyde'),
 ]
 _RANK = {'acid': 6, 'amide': 10, 'nitrile': 13, 'aldehyde': 14, 'ketone': 15, 'alcohol': 16, 'amine': 18}
-#: a multiplier elided in front of the suffix ('hexol', 'tetramine'): the count it spells
-_ELIDED = re.compile(r"(di|tri|tetr|pent|hex|hept|oct|non|dec)(ol|amine)$")
-_ELIDED_COUNT = {'di': 2, 'tri': 3, 'tetr': 4, 'pent': 5, 'hex': 6, 'hept': 7, 'oct': 8, 'non': 9, 'dec': 10}
+#: a multiplier elided in front of the suffix ('hexol', 'tetramine', 'cyclohexanehexone', 'dodecol' after a parent
+#: whose locants are all omitted): the count it spells; a composite multiplier first ('dodec' is 12, not 'dec'); 'icos'
+#: is 20 only alone ('henicos' 21 and 'tricos' 23 are not read)
+_ELIDED = re.compile(r"((?:un|do|tri|tetra|penta|hexa|hepta|octa|nona)dec|(?<!hen)(?<!tr)icos|di|tri|tetr|pent|hex|hept"
+                     r"|oct|non|dec)"
+                     r"(ol|amine|one)$")
+_ELIDED_COUNT = {'di': 2, 'tri': 3, 'tetr': 4, 'pent': 5, 'hex': 6, 'hept': 7, 'oct': 8, 'non': 9, 'dec': 10,
+                 'icos': 20, **{u + 'dec': n + 10 for n, u in enumerate(
+                     ('un', 'do', 'tri', 'tetra', 'penta', 'hexa', 'hepta', 'octa', 'nona'), 1)}}
+_ELIDED_CLASS = {'ol': 'alcohol', 'amine': 'amine', 'one': 'ketone'}
 #: names this check does not judge: retained trivial names of several groups ('oxamide', 'xylitol',
 #: 'inositol') and the multiplicative names of / ('N,N'-methylenediethanamine': the
 #: parent of such a name is the monoamine that the multiplier repeats, so the groups it holds are not
@@ -173,8 +180,7 @@ def _name_group(name: str):
     sc = _unit_suffix(top[0], [w.unit.text for w in words])
     elided = _ELIDED.search(n)
     if elided and (sc is None or sc[1] < _ELIDED_COUNT[elided.group(1)]):
-        cls = 'alcohol' if elided.group(2) == 'ol' else 'amine'
-        return cls, _ELIDED_COUNT[elided.group(1)]
+        return _ELIDED_CLASS[elided.group(2)], _ELIDED_COUNT[elided.group(1)]
     if sc is not None:
         cls, count, junior = sc
         return None if junior or cls not in _PAT else (cls, count)

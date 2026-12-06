@@ -303,8 +303,7 @@ def name_monocyclic_lactam(mol) -> Optional[str]:
     carbonyl_idx = info["carbonyl_idx"]
     carbonyl_o_idx = info["carbonyl_o_idx"]
 
-    # Build IUPAC locant mapping for lactam ring
-    # Numbering: N atom = 1, carbonyl C = 2, then continue around ring
+    # Lactam ring locants: N atom = 1, carbonyl C = 2, then on around the ring
     ring_list = list(ring_atoms)
     ring_set = set(ring_list)
 
@@ -435,7 +434,8 @@ def name_monocyclic_lactam(mol) -> Optional[str]:
 
     for sub_info in subs:
         attach_idx = _find_attach_idx_in_frag(mol, sub_info, effective_parent)
-        sub_name = name_substituent(mol, sub_info.frag_atoms, attach_idx)
+        sub_name = (ring_n_acyl_prefix(mol, sub_info.frag_atoms, attach_idx, nitrogen_idx)
+                    or name_substituent(mol, sub_info.frag_atoms, attach_idx))
         if sub_name and sub_name != "substituent":
             # Determine if substituent is on nitrogen
             attach_parent_atom = mol.GetAtomWithIdx(sub_info.attach_mol_idx)
@@ -497,6 +497,69 @@ def name_monocyclic_lactam(mol) -> Optional[str]:
         name = f"{stereo_prefix}{name}"
 
     return name
+
+
+def is_carbonyl_carbon(atom) -> bool:
+    """A carbon double-bonded to a chalcogen (C=O, C=S, C=Se, C=Te)."""
+    return atom.GetAtomicNum() == 6 and any(
+        b.GetBondTypeAsDouble() == 2.0 and b.GetOtherAtom(atom).GetAtomicNum() in (8, 16, 34, 52) for b in atom.GetBonds())
+
+
+def is_heterone_atom(atom) -> bool:
+    """An atom other than C, N or O double-bonded to a chalcogen (S=O, P=O, Se=O), or the same bond drawn charge-separated
+    ([S+]-[O-]): a heterone counts its doubly bonded oxygen atoms beside the C=O groups ("the maximum number of carbonyl
+    groups or doubly bonded oxygen atoms", the Blue Book; '1λ6,2-thiazinane-1,1-dione (PIN)'), so a ring
+    sulfone holds two."""
+    if atom.GetAtomicNum() in (6, 7, 8):
+        return False
+    return any((b.GetBondTypeAsDouble() == 2.0 and b.GetOtherAtom(atom).GetAtomicNum() in (8, 16, 34, 52))
+               or (atom.GetFormalCharge() > 0 and b.GetOtherAtom(atom).GetAtomicNum() in (8, 16, 34, 52)
+                   and b.GetOtherAtom(atom).GetFormalCharge() < 0) for b in atom.GetBonds())
+
+
+def ring_n_c_acyl(mol, carbon_idx: int, nitrogen_idx: int) -> bool:
+    """True when the atom ``carbon_idx`` is the C=X carbon of a C-acyl group R-CO- on the ring nitrogen: bonded to the
+    nitrogen and to a carbon (a formyl, carbamoyl or alkoxycarbonyl group is no C-acyl group)."""
+    atom = mol.GetAtomWithIdx(carbon_idx)
+    return is_carbonyl_carbon(atom) and mol.GetBondBetweenAtoms(carbon_idx, nitrogen_idx) is not None and any(
+        nb.GetAtomicNum() == 6 and nb.GetIdx() != nitrogen_idx for nb in atom.GetNeighbors())
+
+
+def ring_n_acyl_prefix(mol, frag_atoms, attach_idx: int, nitrogen_idx: int):
+    """The prefix of a C-acyl group R-CO- on the lactam nitrogen, spelt from its acid ('benzoyl',
+    'cyclohexanecarbonyl', 'chloroacetyl', '2,2-dimethylpropanoyl'); None for any other group (the caller's
+    substituent namer spells it); the refusal word 'substituent' when the group holds a second C=X or a heterone
+    (S=O, P=O), so the parent is in question (the namer then declines).
+
+    The ring N-acyl group is a pseudoketone ("'Hidden' amides", the Blue Book), and so is the lactam
+    ; ketones and pseudoketones are one class whose parent is chosen by the number of C=O groups, then ring
+    over chain, and the senior atom chooses between a ring and a chain ("N > P > ... > C. This criterion is
+    applied ... to choose between rings and chains"): the lactam ring, with its N, is the parent and the other
+    C=O a prefix. "In cyclic pseudoketones, the prefix 'oxo' and/or acyl group prefixes are used to denote a carbonyl
+    group" ('3-propanoylphosphepan-2-one (PIN)'), and "the traditional way of using acyl groups derived from
+    acyclic carboxylic acids to name ketones, pseudoketones, and heterones is maintained". The last sentence of
+    the paragraph at, "Acyl prefixes are used to name pseudoketones ('hidden amides') having the structure R-CO-N<
+    where the nitrogen atom is part of a ring or ring system; however, this method is recommended only for general
+    nomenclature", is about the hidden amide whose acyl C=O is the one suffix candidate ('1-acetylpiperidine',
+    the PIN '1-(piperidin-1-yl)ethan-1-one'); here the lactam C=O is the suffix. A hidden-amide C=O stands as an
+    acyl prefix in a printed PIN ('1-[4-(3,4-dihydroisoquinoline-2(1H)-carbonyl)piperidin-1-yl]-...octan-1-one (PIN)',
+    ). The acyl group is named from its acid ('benzoyl (preferred prefix)'; 'cyclohexanecarbonyl
+    (preferred prefix)'). A second C=X in the group can give its chain as many C=O groups as the lactam ring
+    ('1-(2-oxopyrrolidin-1-yl)butane-1,3-dione'), which is not decided here. A formyl, carbamoyl or alkoxycarbonyl group
+    (the carbonyl carbon bonded to H, N, O or S) is no C-acyl group."""
+    if not ring_n_c_acyl(mol, attach_idx, nitrogen_idx):
+        return None
+    if any(i != attach_idx and (is_carbonyl_carbon(mol.GetAtomWithIdx(i)) or is_heterone_atom(mol.GetAtomWithIdx(i)))
+           for i in frag_atoms):
+        return "substituent"
+    from ..assembly.substituent_naming import acyl_prefix_from_branch
+    try:
+        acyl = acyl_prefix_from_branch(mol, attach_idx, nitrogen_idx, set(frag_atoms))
+    except Exception:  # noqa: BLE001 - no acyl name: the substituent namer is asked
+        return None
+    if not acyl:
+        return None
+    return acyl if acyl.isalpha() else f"({acyl})"
 
 
 def _format_n_prefix(name: str, count: int) -> str:

@@ -115,6 +115,7 @@ from .handlers._handler_shared import (  # noqa: F401 # Local-name shim per inte
     _generate_stereodescriptors,  # was def at composer.py:6634-6704
     _generate_suffix,  # was def at composer.py:3934-4076
 )
+from .ring_group_merge import merge_identical_ring_groups
 from .naming_utils import (
     COMPLEX_MULTIPLIERS,
     SIMPLE_MULTIPLIERS,
@@ -131,7 +132,7 @@ from .naming_utils import (
     get_alkyl_name,
     get_multiplier_prefix,
     is_complex_substituent,
-    multiplied_component,
+    multiplied_component, _is_fully_enclosed,
     rendered_prefix_citation_key,
     should_omit_locant_one,
 )
@@ -8809,8 +8810,8 @@ def _merge_duplicate_prefixes(prefixes: List[NameFragment]) -> List[NameFragment
         for mult in sorted(SIMPLE_MULTIPLIERS.values(), key=len, reverse=True):
             if stripped.startswith(mult):
                 remainder = stripped[len(mult):]
-                if remainder:
-                    return carried(remainder, like=text)
+                if remainder:      # 'di(X)', 'bis(X)' and '(X)' are the same base, 'X'
+                    return carried(remainder[1:-1] if _is_fully_enclosed(remainder) else remainder, like=text)
         for mult in sorted(COMPLEX_MULTIPLIERS.values(), key=len, reverse=True):
             if stripped.startswith(mult):
                 remainder = stripped[len(mult):]
@@ -8819,7 +8820,7 @@ def _merge_duplicate_prefixes(prefixes: List[NameFragment]) -> List[NameFragment
                     return carried(remainder[1:remainder.index(')')], like=text)
                 if remainder:
                     return carried(remainder, like=text)
-        return carried(stripped, like=text)
+        return carried(stripped[1:-1] if _is_fully_enclosed(stripped) else stripped, like=text)
 
     # Group by base name
     groups: Dict[str, List[NameFragment]] = defaultdict(list)
@@ -8897,8 +8898,8 @@ def _count_from_prefix(text: str, base_name: str) -> int:
     # Strip locants
     stripped = re.sub(r'^[\d,]+-', '', text)
     # Check for multiplier before base name
-    for count, mult in sorted(SIMPLE_MULTIPLIERS.items(), key=lambda x: len(x[1]), reverse=True):
-        if stripped.startswith(mult) and stripped[len(mult):] == base_name:
+    for count, mult in sorted((*SIMPLE_MULTIPLIERS.items(), *COMPLEX_MULTIPLIERS.items()), key=lambda x: -len(x[1])):
+        if stripped.startswith(mult) and stripped[len(mult):] in (base_name, f"({base_name})"):
             return count
     return 1
 
@@ -9545,7 +9546,7 @@ def _generate_ring_substituent_prefixes(features: Any) -> List[NameFragment]:
         ring_sub_groups[sub_name].append(locant)
         ring_sub_group_atoms[sub_name].append(frozenset(ring_atom_set))
 
-    # Build prefix fragments
+    merge_identical_ring_groups(features, ring_sub_groups, ring_sub_group_atoms)    # then build the prefix fragments
     # Wave2 (Rule 1): a mononuclear (1-atom) chain parent has a
     # single trivially-1 position, so ring-substituent locants are never cited
     # (phenylmethanol / diphenylmethanone, NOT 1-phenylmethanol). Route the

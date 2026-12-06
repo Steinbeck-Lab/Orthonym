@@ -17,8 +17,9 @@ anywhere in the name, enclosures included.
 The structure decides whether the rule applies (:func:`a_chain_applies`) and the name decides whether it is met
 (:func:`names_an_a_chain`); a name that does not meet it for a molecule the rule applies to is a systematic name,
 not the PIN. The reading is conservative on purpose: it applies only to a shape it can read with certainty, so a
-molecule it cannot read (a branch that carries heteroatoms, a principal group that may sit off the chain, a
-heteroatom with a double bond, a ring, an ion, several fragments) is never a failure. It reads the RDKit
+molecule it cannot read (a branch that carries nitrogen, a ring atom, a double bond or an ortho ester carbon, a principal
+group that may sit off the chain, a heteroatom with a double bond, a ring, an ion, several fragments) is never a
+failure. It reads the RDKit
 structure and the name only: no naming code, no OPSIN.
 
 The chain (S1 of the lane): a simple path of neutral carbons and plain heteroatoms whose ends are carbon or one of
@@ -46,8 +47,12 @@ _HETERO = frozenset({"B", "N", "O", "Si", "P", "S", "Ge", "Se", "Te"})
 _END_HETERO = frozenset({"B", "Si", "P", "Ge"})
 _CHALCOGEN = frozenset({"O", "S", "Se", "Te"})
 _HALOGEN = frozenset({"F", "Cl", "Br", "I"})
-#: a heterounit of three atoms that is one unit ('disiloxane-1,3-diyl', 'dithioxanediyl')
-_ONE_UNIT_OF_THREE = frozenset({("Si", "O", "Si"), ("S", "O", "S")})
+#: the seniority order of the alternating parent hydrides X-Y-X, "terminated by two identical atoms of the element
+#: coming later in the seniority order" (heading "Heterogeneous parent hydrides composed of alternating
+#: heteroatoms", the Blue Book): such a chain has a name of its own ('disilathiane', 'diphosphaselenane';
+#: 'digermoxane'), so it is one heterounit ('disiloxane-1,3-diyl', 'dithioxanediyl'); nitrogen takes
+#: amine names instead and stays out
+_ALTERNATING_ORDER = ("O", "S", "Se", "Te", "P", "As", "Sb", "Bi", "Si", "Ge", "Sn", "Pb", "B", "Al", "Ga", "In", "Tl")
 #: the groups that stand as a suffix in front of the amines (Table 4.1, classes 17 and 19; the acyl and oxo
 #: groups, the acids and their derivatives, are senior to all three)
 _SENIOR = frozenset({"OH", "=O", "SH", "acyl"})
@@ -113,7 +118,45 @@ def _plain(atom) -> bool:
         return False
     if symbol in _CHALCOGEN and atom.GetDegree() != 2:
         return False
+    if _silicic_ester(atom):
+        return False
     return not _oxo_like(atom) and not any(_oxo_like(n) for n in atom.GetNeighbors())
+
+
+def _silicic_ester(atom) -> bool:
+    """An Si atom with four chalcogen neighbours: an ester of silicic acid or a chalcogen analogue (heading "
+    Silicic acid as functional parent compound", the Blue Book, "Names of salts, esters, and anhydrides are
+    derived from the retained name silicic acid"; '*O*-ethyl *S*,*S*,*S*-trimethyl trithiosilicate (PIN)').
+    Such an acid is no unit "when representing the parent compound or the principal group"; with a group senior
+    to the ester it would count as units, and this reading leaves that case unread (a missed flag, never a wrong one).
+    A Ge atom with four is a substituted germane, no ester: the book names no germanium acid and names germanium
+    compounds substitutively (the Blue Book)."""
+    return atom.GetSymbol() == "Si" and sum(1 for n in atom.GetNeighbors() if n.GetSymbol() in _CHALCOGEN) >= 4
+
+
+def _alkoxy_on_silicon(mol, host, comp) -> bool:
+    """A branch on a chain Si or Ge atom of saturated acyclic carbon, plain chalcogen atoms and halogens (an alkoxy or
+    alkylsulfanyl group, or an ether chain bonded by a carbon). An alkoxysilane is a substituted silane, no ester:
+    "all silicon compounds and a large number of germanium, tin, and lead compounds are named in accordance with the
+    principles, rules and conventions of substitutive nomenclature" except silicic acid (the Blue Book),
+    and '3-(trimethoxysilyl)propane-1-thiol (PIN)'. So its O and Si atoms are units of an 'a' chain,
+    -O-SiH2-O- three of them; a substituted chain Si is a unit ("only two heterounits are present:
+    -OO- and -Si-"); an O next to an Si is a unit of its own ('2-oxa-7-thia-3,6-disilaoctane (PIN)', under the
+    entry "Heterogeneous parent hydrides formed by skeletal replacement ('a') nomenclature"); and the
+    branch is a prefix, as an ethoxy group on a chain P is ('4-ethoxy-N,N,N-trimethyl-3,5,8-trioxa-4-phosphadecan-10-
+    aminium (PIN)'). ASSUMED by these analogies: the book prints no alkoxy branch on a chain Si in an 'a'
+    name."""
+    if mol.GetAtomWithIdx(host).GetSymbol() not in ("Si", "Ge"):
+        return False
+    for i in comp:
+        atom = mol.GetAtomWithIdx(i)
+        symbol = atom.GetSymbol()
+        if atom.IsInRing() or not _clean(atom) or _ortho_or_unsaturated(atom):
+            return False
+        if (symbol in _CHALCOGEN and not _plain(atom)) or (symbol not in _CHALCOGEN and symbol != "C"
+                                                             and symbol not in _HALOGEN):
+            return False
+    return True
 
 
 #: a carboxylic acid, its noncyclic ester, acid halide or anhydride: a group senior to an amide (
@@ -147,13 +190,16 @@ def _amide_nitrogen(atom) -> bool:
 def _run_units(run) -> Optional[int]:
     """The heterounits of a run of consecutive heteroatoms (the element symbols), or None for a run that is not
     read: one atom is one unit; two are one when they are the same element ('disulfanediyl') and two when not;
-    three are one for Si-O-Si and S-O-S and three for X-Y-X ('oxysilanediyloxy'); the others are not read."""
+    three X-Y-X are one when Y comes earlier than X in ``_ALTERNATING_ORDER`` (Si-O-Si, S-O-S, Si-S-Si) and
+    three when not ('oxysilanediyloxy'); the others are not read."""
     if len(run) == 1:
         return 1
     if len(run) == 2:
         return 1 if run[0] == run[1] else 2
     if len(run) == 3:
-        if tuple(run) in _ONE_UNIT_OF_THREE:
+        x, y = run[0], run[1]
+        if (run[2] == x != y and x in _ALTERNATING_ORDER and y in _ALTERNATING_ORDER
+                and _ALTERNATING_ORDER.index(y) < _ALTERNATING_ORDER.index(x)):
             return 1
         return 3 if run[0] == run[2] and run[1] != run[0] else None
     return None
@@ -245,10 +291,39 @@ def _guanidine_nitrogen(atom) -> bool:
     return False
 
 
+def _ortho_or_unsaturated(atom) -> bool:
+    """An atom with three or more chalcogen neighbours (an ortho ester carbon) or with a multiple bond (a ketene acetal
+    carbon)."""
+    return (sum(1 for n in atom.GetNeighbors() if n.GetSymbol() in _CHALCOGEN) >= 3
+            or any(b.GetBondType() != _SINGLE for b in atom.GetBonds()))
+
+
+def _ether_branch(mol, host, comp) -> bool:
+    """A branch that is a prefix of the 'a' chain: saturated, acyclic, of carbon, plain chalcogen atoms (two single
+    bonds each) and halogens (one without a chalcogen is the 'alkyl' kind, read first); no free OH or SH (a principal
+    group off the chain is not read) and no nitrogen. Branches like it stand as prefixes of an 'a' PIN: '7,7-bis[(2-butoxyethoxy)methyl]-3,6,10,13-
+    tetrathiapentadecane-1,15-dioic acid (PIN)' (the Blue Book, an example of the rule "The senior parent
+    structure has the maximum number of substituents corresponding to the principal characteristic group");
+    '5-{[(methoxymethyl)sulfanyl]methyl}-4,9-dioxa-2,7λ4-dithiadecan-1-yl (preferred prefix)' (heading "The
+    principal substituent chain"). An ortho ester or ketene acetal carbon, on the host or in the branch, is left
+    unread: the book prints none on an 'a' chain."""
+    if _ortho_or_unsaturated(mol.GetAtomWithIdx(host)):
+        return False
+    for i in comp:
+        atom = mol.GetAtomWithIdx(i)
+        symbol = atom.GetSymbol()
+        if atom.IsInRing() or not _clean(atom) or _ortho_or_unsaturated(atom):
+            return False
+        if (symbol in _CHALCOGEN and not _plain(atom)) or (symbol not in _CHALCOGEN and symbol != "C"
+                                                             and symbol not in _HALOGEN):
+            return False
+    return True
+
+
 def _kind(mol, path, host, root, amides_skeletal: bool = False):
     """What hangs from the path atom ``host`` at ``root`` (the neighbour that is not on the path): one of
     'halogen', 'OH', '=O', 'SH', 'NH2', 'alkyl' (carbon and halogen atoms only), 'NHR' (an NHR or NR2 amine with
-    saturated carbon parts), 'acyl', or None for anything else. The leaves stand on a path carbon, an acyl group on an end atom of the path."""
+    saturated carbon parts), 'acyl', 'ether' (:func:`_ether_branch`), or None for anything else. The leaves stand on a path carbon, an acyl group on an end atom of the path."""
     path_set = set(path)
     comp = _component(mol, root, path_set)
     bond = mol.GetBondBetweenAtoms(host, root)
@@ -284,6 +359,10 @@ def _kind(mol, path, host, root, amides_skeletal: bool = False):
     # an acylamino group on a path carbon when an amide is no principal group ('7,14,21,28-tetraacetamido')
     if amides_skeletal and on_carbon and _amide_nitrogen(first) and _acyl_group(mol, comp - {root}):
         return "acylamino"
+    if on_carbon and _ether_branch(mol, host, comp):
+        return "ether"
+    if _alkoxy_on_silicon(mol, host, comp):
+        return "ether"
     if amides_skeletal:
         # any other branch of a chain whose amide nitrogens are skeletal (a side chain of a peptide, a ring): it
         # holds no group senior to an amide (``_senior_groups_at_ends``), so it is a prefix of the chain, and a
@@ -333,17 +412,24 @@ def _senior_groups_at_ends(mol, path, senior) -> bool:
     return covered == len(senior)
 
 
-def _is_a_chain(mol, path, amides_skeletal: bool = False, senior=frozenset()) -> bool:
+def _is_a_chain(mol, path, amides_skeletal: bool = False, senior=frozenset(), kinds=None) -> bool:
+    """``kinds``: the kinds found for the paths before, by (host, root, host is an end): a path atom is acyclic, so
+    the bond to its branch is no ring bond and the branch beyond it is the same for every path."""
     units = _heterounits(mol, path)
     if units is None or units < 4:
         return False
     path_set = set(path)
+    ends = (path[0], path[-1])
+    kinds = {} if kinds is None else kinds
     hung = []
     for host in path:
         for nb in mol.GetAtomWithIdx(host).GetNeighbors():
             if nb.GetIdx() in path_set:
                 continue
-            kind = _kind(mol, path, host, nb.GetIdx(), amides_skeletal)
+            key = (host, nb.GetIdx(), host in ends)
+            if key not in kinds:
+                kinds[key] = _kind(mol, path, host, nb.GetIdx(), amides_skeletal)
+            kind = kinds[key]
             if kind is None:
                 return False
             hung.append((host, kind))
@@ -378,7 +464,8 @@ def a_chain_applies(mol) -> bool:
     allowed = carbons | plain
     ends = sorted(i for i in allowed
                   if i in carbons or mol.GetAtomWithIdx(i).GetSymbol() in _END_HETERO)
-    return any(_is_a_chain(mol, path, amides_skeletal, senior) for path in _paths(mol, allowed, ends))
+    kinds = {}
+    return any(_is_a_chain(mol, path, amides_skeletal, senior, kinds) for path in _paths(mol, allowed, ends))
 
 
 def _hanging_path(mol, ring_atoms, root):
@@ -609,7 +696,8 @@ def _end_counts(mol, carbon, outer_x, suffix_atoms) -> bool:
     ``carbon`` carries groups cited as suffixes on two or more branches besides the run. No unbranched chain through
     the run can then hold every suffix (the Blue Book), so the parent lies elsewhere, and the run is
     a substituent whose chain ends at the carbon after ``outer_x``:
-    '2-{2-[2-(2-methoxyethoxy)ethoxy]ethoxy}propane-1,3-diol' keeps three units."""
+    '2-{2-[2-(2-methoxyethoxy)ethoxy]ethoxy}propane-1,3-diol' keeps three units. Only the plain reader
+    ``ether_run_units`` uses it: ``branched_ether_run`` keeps such a parent out by its carbon branches instead."""
     branches = 0
     for nb in mol.GetAtomWithIdx(carbon).GetNeighbors():
         if nb.GetIdx() == outer_x:
@@ -677,13 +765,167 @@ def _run_partner(mol, x, first, ethers):
     return [here] if here in ethers else []
 
 
+# --- an ether run over branched carbons ---------------------------------------------------------------------------
+
+#: the centre of an acid other than a carboxylic acid (sulfonic, sulfinic, phosphonic, boronic ...), of its salt or of
+#: a derivative (an ester, amide or halide: a sulfonamide, a sulfonate or phosphonate ester, a sulfonyl chloride), and
+#: a cationic centre (an onium; not the N of a nitro group, an N-oxide, an azide or a diazonium group): groups a chain
+#: must hold to be the parent, beside the suffix groups of ``_SUFFIX_ATOM``
+_ACID_OR_ONIUM = Chem.MolFromSmarts(
+    "[$([S,Se,Te,P,As,Sb,B]-[OX2H1,OX1-,SX2H1]),"
+    "$([S,Se,Te,P,As,Sb;$(*=[O,S,N]);$(*-[O,N,F,Cl,Br,I])]),"
+    "$([#7+,#15+,#33+,#51+,#16+,#34+,#52+,#8+;!$(*~[#8-]);!$(*=[#7,#8]);!$(*#*);!$(*-[#7-])])]")
+
+
+def _run_carbon(atom) -> bool:
+    """A carbon of a branched ether run: saturated, acyclic, neutral and unlabelled, with fewer than three heteroatom
+    neighbours (an ortho carbon stays out, as on the whole-chain reading)."""
+    return (atom.GetSymbol() == "C" and not atom.IsInRing() and atom.GetFormalCharge() == 0 and not atom.GetIsotope()
+            and all(b.GetBondType() == _SINGLE for b in atom.GetBonds())
+            and sum(1 for n in atom.GetNeighbors() if n.GetSymbol() not in ("C", "H")) < 3)
+
+
+def _tree_flag(memo, mol, host, first, leaf, through):
+    """A flag of the branch that starts at ``first`` off ``host``, built over its atoms from the leaves: ``leaf(atom)``
+    is True, False or None (look further), and the walk passes only ``through(atom)`` atoms, which are acyclic, so
+    the branches of one atom are disjoint and each (host, first) pair is read once."""
+    stack = [(host, first, False)]
+    while stack:
+        h, f, expanded = stack.pop()
+        if (h, f) in memo:
+            continue
+        atom = mol.GetAtomWithIdx(f)
+        value = leaf(atom)
+        if value is not None or not through(atom):
+            memo[(h, f)] = bool(value)
+            continue
+        kids = [n.GetIdx() for n in atom.GetNeighbors() if n.GetIdx() != h]
+        if expanded:
+            memo[(h, f)] = any(memo[(f, c)] for c in kids)
+        else:
+            stack.append((h, f, True))
+            stack.extend((f, c, False) for c in kids if (f, c) not in memo)
+    return memo[(host, first)]
+
+
+class _BranchedRun:
+    """The paths of ether atoms and run carbons of ``mol`` (a forest: the path between two atoms is unique, and a
+    branch off a path hangs from one path atom)."""
+
+    def __init__(self, mol):
+        self.mol = mol
+        self.ether = {a.GetIdx() for a in mol.GetAtoms() if _ether_atom(a)}
+        self.carbon = {a.GetIdx() for a in mol.GetAtoms() if _run_carbon(a)}
+        nodes = self.ether | self.carbon
+        self.adj = {i: [n.GetIdx() for n in mol.GetAtomWithIdx(i).GetNeighbors() if n.GetIdx() in nodes]
+                    for i in nodes}
+        # one principal atom per group: the OH or SH of an acid of ``_ACID_OR_ONIUM`` counts with its centre
+        centres = {m[0] for m in mol.GetSubstructMatches(_ACID_OR_ONIUM)}
+        self.principal = centres | {
+            m[0] for m in mol.GetSubstructMatches(_SUFFIX_ATOM)
+            if mol.GetAtomWithIdx(m[0]).GetSymbol() not in ("O", "S")
+            or not any(n.GetIdx() in centres for n in mol.GetAtomWithIdx(m[0]).GetNeighbors())}
+        # per fragment: the principal atoms a path can hold (a heteroatom next to it), or None when one is a carbon
+        self.groups = {}
+        for k, frag in enumerate(Chem.GetMolFrags(mol)):
+            found = [i for i in frag if i in self.principal]
+            count = None if any(mol.GetAtomWithIdx(i).GetSymbol() == "C" for i in found) else len(found)
+            self.groups.update((i, count) for i in frag)
+        self.held = {i: sum(1 for n in mol.GetAtomWithIdx(i).GetNeighbors() if n.GetIdx() in self.principal)
+                     for i in nodes}
+        self._group, self._unplain = {}, {}
+
+    def group_branch(self, host, first) -> bool:
+        """Whether the acyclic carbon branch that starts at ``first`` off ``host`` holds a principal atom (next to one
+        of its carbons)."""
+        def leaf(atom):
+            if atom.GetIdx() in self.principal:
+                return True
+            return None if atom.GetSymbol() == "C" and not atom.IsInRing() else False
+        return _tree_flag(self._group, self.mol, host, first, leaf, lambda atom: True)
+
+    def clean(self, host, *on_path) -> bool:
+        """No carbon branch of ``host`` besides the path atoms ``on_path`` holds a principal atom: the chain could
+        not hold every suffix group, and a carbon branch stays a branch however the path goes on."""
+        return not any(nb.GetSymbol() == "C" and not nb.IsInRing() and nb.GetIdx() not in on_path
+                       and self.group_branch(host, nb.GetIdx()) for nb in self.mol.GetAtomWithIdx(host).GetNeighbors())
+
+    def _plain_atom(self, atom) -> bool:
+        """An atom of an alkyl or alkoxy prefix of the chain."""
+        if atom.IsInRing() or atom.GetFormalCharge() or atom.GetIdx() in self.principal:
+            return False
+        symbol = atom.GetSymbol()
+        if symbol in _HALOGEN or symbol == "H":
+            return True
+        if symbol in ("O", "S"):
+            return atom.GetIdx() in self.ether
+        if symbol != "C":
+            return False
+        # an ortho carbon stays out; a chalcogen on an unsaturated carbon is no ether unit, so its branch is not plain
+        return sum(1 for n in atom.GetNeighbors() if n.GetSymbol() in _CHALCOGEN) < 3
+
+    def other(self, host, *on_path) -> bool:
+        """Whether a branch of ``host`` besides ``on_path`` is neither an alkyl or alkoxy prefix nor a branch whose
+        first atom is a ring atom or a heteroatom that is no ether unit."""
+        for nb in self.mol.GetAtomWithIdx(host).GetNeighbors():
+            first = nb.GetIdx()
+            if first in on_path or nb.IsInRing() or (nb.GetSymbol() != "C" and first not in self.ether):
+                continue
+            if _tree_flag(self._unplain, self.mol, host, first,
+                          lambda atom: None if self._plain_atom(atom) else True, lambda atom: True):
+                return True
+        return False
+
+
+def branched_ether_run(mol) -> bool:
+    """Whether ``mol`` holds a chain of four or more ether units between carbon ends whose carbons are saturated and
+    acyclic but may carry branches (the methyl of a propylene glycol unit, an acetal CH(CH3), a glycerol CH). Such a
+    chain takes an 'a' name wherever it stands (the N-substituent group; the alkyl word of an ester,
+    ; a branch on the chain, '7,7-bis[(2-butoxyethoxy)methyl]-3,6,10,13-tetrathiapentadecane-1,15-dioic acid
+    (PIN)') when no principal group sits on a carbon branch off it, and when it is the parent chain (it holds
+    every principal group of its fragment) or the chain of a substituent that holds its free valence (every
+    branch that is no alkyl or alkoxy prefix hangs from it directly, through a ring atom or a heteroatom that is no
+    ether unit): the principal chain of a substituent holds the free valence ('10-(1,3,5,7-tetrasilanonan-1-yl)-
+    2,5,7,9-tetrasilaundecan-11-yl (preferred prefix)'; the N-substituent group of three heteroatoms "must be
+    named substitutively"). Every ether atom of such a chain is a unit of it. Left unread (no flag): a
+    nitrogen unit; a ring atom, a multiple bond, a 13C-labelled carbon or a carbon with three heteroatoms (an ortho
+    ester or perhalo carbon) on the chain; a principal group at a chain end that the run carbons cannot hold (an acid,
+    aldehyde, ketone or nitrile carbon); a principal group on a carbon branch off the chain.
+
+    One walk from each path end: an end is a carbon next to an atom that is no run carbon (a longer tail of run
+    carbons only moves prefix atoms onto the path); the branches of an inner atom are final, so a walk stops when one
+    of them holds a principal group on a carbon branch, or fails the substituent reading in a fragment the path
+    cannot be the parent of."""
+    run = _BranchedRun(mol)
+    if len(run.ether) < 4:
+        return False
+    ends = {i for i in run.carbon if any(n.GetIdx() not in run.carbon for n in mol.GetAtomWithIdx(i).GetNeighbors())}
+    for start in sorted(ends):
+        groups = run.groups[start]
+        # here, prev, ether atoms, principal atoms held, a branch that fails the substituent reading
+        stack = [(start, -1, 0, run.held[start], False)]
+        while stack:
+            here, prev, units, held, other = stack.pop()
+            if (here in ends and start < here and units >= 4 and run.clean(here, prev)
+                    and ((groups and held == groups) or not (other or run.other(here, prev)))):
+                return True
+            for nxt in run.adj[here]:
+                if nxt == prev or not run.clean(here, prev, nxt):
+                    continue
+                fails = other or run.other(here, prev, nxt)
+                if fails and not groups:
+                    continue                    # neither the parent chain nor a chain that holds its free valence
+                stack.append((nxt, here, units + (nxt in run.ether), held + run.held[nxt], fails))
+    return False
+
+
 @register(RULE)
 def a_ether_run_name_check(mol, name) -> Optional[SpellingFailure]:
-    """A failure when ``mol`` holds an unbranched run of four or more ether units (``ether_run_units``) and ``name``
-    has no 'a' block."""
+    """A failure when ``mol`` holds an unbranched run of four or more ether units (``ether_run_units``) or a run over
+    branched carbons (``branched_ether_run``) and ``name`` has no 'a' block."""
     if not name or mol is None or names_an_a_chain(name):
         return None
-    if re.search(r"(?<!phos)phane", name) or ether_run_units(mol) < 4:
+    if re.search(r"(?<!phos)phane", name) or (ether_run_units(mol) < 4 and not branched_ether_run(mol)):
         return None
     if a_chain_applies(mol) or a_substituent_chain_applies(mol):
         return None                     # read by the whole-chain and hanging-chain checks above

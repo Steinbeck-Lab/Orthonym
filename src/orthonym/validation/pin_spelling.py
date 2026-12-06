@@ -93,6 +93,7 @@ BUILTIN_CHECK_MODULES = (
     "orthonym.validation.spelling.checks_cyanate_ester",
     "orthonym.validation.spelling.checks_ring_n_pseudoester",
     "orthonym.validation.spelling.checks_carbamate_ester",
+    "orthonym.validation.spelling.checks_boron_phosphorus_ester",
     "orthonym.validation.spelling.checks_amine_beside_amide",
     "orthonym.validation.spelling.checks_suffix_class_prefix",
     "orthonym.validation.spelling.checks_amide_class_prefix",
@@ -115,6 +116,7 @@ BUILTIN_CHECK_MODULES = (
     "orthonym.validation.spelling.checks_perhalo_acyl_locant",
     "orthonym.validation.spelling.checks_perhalo_ring_locant",
     "orthonym.validation.spelling.checks_borono_principal",
+    "orthonym.validation.spelling.checks_simple_multiplier",
 )
 
 _loaded = False
