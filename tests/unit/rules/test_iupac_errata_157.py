@@ -514,6 +514,9 @@ _DEHYDRO_SITES = {
     # the cage free-valence step quotes "(hydro/dehydro prefixes and 'ene' and 'yne' endings)" in its
     # docstring (lane/bb, 2026-11-22); it renumbers the free valence of a cage prefix, it builds no dehydro prefix
     "rules/cage_free_valence.py",
+    # the locant-free spelling of a ring completely substituted by one group reads a name and refuses a leading
+    # hydro/dehydro prefix as the group (lane unl, 2026-12-05); it builds no dehydro prefix
+    "validation/spelling/uniform_halogen_class.py",
 }
 
 
