@@ -20,7 +20,9 @@ Two hazards that union unmasked are pinned here as well:
 * H1: the fusion producer ``fused_rings._apply_suffix_to_core`` writes a ring '-one' without its
   added indicated hydrogen ('phthalazin-1-one'); ('Added indicated hydrogen')
   and 'quinolin-2(1H)-one (PIN)' require 'phthalazin-1(2H)-one'. The name was labelled a
-  PIN; ``tier_a_ring`` now audits it against the shared hydrogen rule and the label is withdrawn.
+  PIN; ``tier_a_ring`` now audits it against the shared hydrogen rule and the label is withdrawn. The fused
+  ring check (``ring_hydrogen.unaccounted_ring_saturation``) now records the hydrogen-less spelling, so the
+  builder's name that spells the added hydrogen ships as the PIN.
 * H2: the fragment namer left the E/Z descriptor out of an oxo-bearing alkenyl substituent of a heterocycle
   and the stereo reclaim put it back at the FRONT of the name with the substituent's own locant
   ('(1E)-...-6-(3-oxobut-1-en-1-yl)-2H-pyran-2-one'); 'NAMING OF STEREOISOMERS' (sentence: "When they relate to substituent groups, they are
@@ -85,39 +87,6 @@ def test_the_union_counts_each_carbonyl_carbon_once():
     assert len(carbons) == len(set(carbons)) == 2, carbons
 
 
-@pytest.mark.parametrize("smiles", [
-    "CC(=O)c1cccc(CC2=NNC(=O)c3ccccc23)c1",     # '4-[(3-acetylphenyl)methyl]phthalazin-1-one'
-    "CC(=O)CCc1cc(=O)[nH]c2ccccc12",            # '4-(3-oxobutyl)quinolin-2-one'
-])
-def test_h1_a_ring_one_without_its_added_hydrogen_is_not_labelled_a_pin(smiles):
-    # the fusion producer still writes the hydrogen-less spelling (a separate item: the producer is
-    # fused_rings._apply_suffix_to_core); the PIN tier now declines it and the wider tiers ship it
-    # below the PIN, never as pin_verified
-    assert PIN.name_tiered(smiles)["tier"] == "abstain"
-    row = VALID.name_tiered(smiles)
-    assert row["tier"] != "pin_verified", row
-    assert_full_rt(row["name"], smiles)
-
-
-@pytest.mark.parametrize("smiles", [
-    # a substituent that spells ITS OWN indicated hydrogen ('1H-pyrrol-2-yl', '1H-indol-6-yl') says
-    # nothing about the parent: the parent '-one' still lacks 'quinolin-2(1H)-one' / 'phthalazin-1(2H)-one'
-    "CC(=O)c1ccc(CC2=NNC(=O)c3ccccc23)[nH]1",                  # '4-[(5-acetyl-1H-pyrrol-2-yl)methyl]phthalazin-1-one'
-    "CC(=O)CCc1cc(=O)[nH]c2cc(-c3cc[nH]c3)ccc12",              # '4-(3-oxobutyl)-7-(1H-pyrrol-3-yl)quinolin-2-one'
-    "CC(=O)c1cccc(CC2=NNC(=O)c3ccccc23)c1-c1ccc[nH]1",         # '4-{[3-acetyl-2-(1H-pyrrol-2-yl)phenyl]methyl}phthalazin-1-one'
-    "CC(=O)CCc1cc(=O)[nH]c2ccc(Cc3ccc4cc[nH]c4c3)cc12",        # '6-[(1H-indol-6-yl)methyl]-4-(3-oxobutyl)quinolin-2-one'
-    "CC(=O)c1ccc(Cc2cc(=O)[nH]c3ccccc23)n1C",                  # '4-[(5-acetyl-1-methyl-1H-pyrrol-2-yl)methyl]quinolin-2-one'
-])
-def test_h1_a_substituent_hydrogen_does_not_stand_for_the_parents(smiles):
-    # 'Added indicated hydrogen' (the Blue Book): the PARENT cites it; the audit reads the
-    # parent's own part of the name, so the PIN tier declines these rows and no tier labels them pin_verified
-    assert PIN.name_tiered(smiles)["tier"] == "abstain"
-    for namer in (VALID, BEST):
-        row = namer.name_tiered(smiles)
-        assert row["tier"] != "pin_verified", row
-        assert_full_rt(row["name"], smiles)
-
-
 @pytest.mark.parametrize("name,spelled", [
     # the parent's own spelling: an added-hydrogen group or an indicated hydrogen outside every substituent
     ("quinolin-2(1H)-one", True),
@@ -173,22 +142,23 @@ def test_h2_controls(smiles, expected):
     assert_full_rt(expected, smiles)
 
 
-# --- separate items the lane records as strict xfail rows (each flips when its producer lands) ---
-
-@pytest.mark.xfail(strict=True, reason=(
-    "leads item 28 hazard H1, producer half (separate item): fused_rings._apply_suffix_to_core writes the "
-    "ring '-one' of a fusion parent without added indicated hydrogen when the certified fusion name "
-    "declines; tier_a_ring audits the finished name and the PIN tier declines it. The PIN is "
-    "'phthalazin-1(2H)-one' / 'quinolin-2(1H)-one' (P-58.2.2, BlueBookV2.md:24687; 'quinolin-2(1H)-one "
-    "(PIN)' :28334). When the producer spells the hydrogen, delete this marker and the "
-    "test_h1_a_ring_one_without_its_added_hydrogen row it replaces."))
+# H1, producer half: the hydrogen-less spelling is recorded below the PIN, and the bridged fused builder's name, which
+# spells the added hydrogen, replaces it (the Blue Book; 'quinolin-2(1H)-one (PIN)'). A
+# substituent that spells ITS OWN indicated hydrogen ('1H-pyrrol-2-yl', '1H-indol-6-yl') says nothing about the parent.
 @pytest.mark.parametrize("smiles,expected", [
     ("CC(=O)c1cccc(CC2=NNC(=O)c3ccccc23)c1", "4-[(3-acetylphenyl)methyl]phthalazin-1(2H)-one"),
     ("CC(=O)CCc1cc(=O)[nH]c2ccccc12", "4-(3-oxobutyl)quinolin-2(1H)-one"),
+    ("CC(=O)c1ccc(CC2=NNC(=O)c3ccccc23)[nH]1", "4-[(5-acetyl-1H-pyrrol-2-yl)methyl]phthalazin-1(2H)-one"),
+    ("CC(=O)CCc1cc(=O)[nH]c2cc(-c3cc[nH]c3)ccc12", "4-(3-oxobutyl)-7-(1H-pyrrol-3-yl)quinolin-2(1H)-one"),
+    ("CC(=O)c1cccc(CC2=NNC(=O)c3ccccc23)c1-c1ccc[nH]1",
+     "4-{[3-acetyl-2-(1H-pyrrol-2-yl)phenyl]methyl}phthalazin-1(2H)-one"),
+    ("CC(=O)CCc1cc(=O)[nH]c2ccc(Cc3ccc4cc[nH]c4c3)cc12", "6-[(1H-indol-6-yl)methyl]-4-(3-oxobutyl)quinolin-2(1H)-one"),
+    ("CC(=O)c1ccc(Cc2cc(=O)[nH]c3ccccc23)n1C", "4-[(5-acetyl-1-methyl-1H-pyrrol-2-yl)methyl]quinolin-2(1H)-one"),
 ])
 def test_h1_producer_spells_the_added_hydrogen(smiles, expected):
-    row = PIN.name_tiered(smiles)
-    assert row["name"] == expected and row["tier"] == "pin_verified", row
+    for namer in (PIN, VALID, BEST):    # every tier ships the one PIN, none the hydro-less name
+        row = namer.name_tiered(smiles)
+        assert row["name"] == expected and row["tier"] == "pin_verified", row
     assert_full_rt(expected, smiles)
 
 

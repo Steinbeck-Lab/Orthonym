@@ -1547,12 +1547,12 @@ def _fused_hydro_substituent_name(sub, attach_sub) -> Optional[str]:
     from rdkit import Chem
 
     from ..data.polycyclic_data import POLYCYCLIC_DATA
-    from . import partial_saturation as ps
+    from . import partial_saturation as ps, ring_hydrogen
     from .partial_saturation import _locant_key
     try:
         ring_atoms = set(range(sub.GetNumAtoms()))
         det = ps.detect_carbocyclic_partial_saturation(sub, ring_atoms)
-        if not det:
+        if not det or ring_hydrogen.valence_at_fusion_atom(sub, attach_sub):
             return None
         is_perhydro = bool(det.get('is_perhydro'))
         parent = det['parent_name']
