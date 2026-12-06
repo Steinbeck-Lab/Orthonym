@@ -36,6 +36,7 @@ from ..perception.metals import assembly_has_out_of_scope_metal
 from .ions import name_anion, name_cation
 from .metal_atoms import inorganic_anion_word
 from .salt_multiplier import is_unsubstituted_locanted_word
+from .ion_order import in_citation_order, ion_citation_key
 from ..perception.smarts_cache import compiled as _compiled_smarts
 
 # B2: basic (protonatable) amine nitrogen -- an sp3 N that is not an amide,
@@ -1244,14 +1245,14 @@ def name_salt(mol, style: str = 'pin', *,
 
     # Format cation part with multipliers
     formatted_cations = []
-    for name in sorted(cation_counts.keys()):
+    for name in sorted(cation_counts.keys(), key=ion_citation_key):
         count = cation_counts[name]
         formatted_cations.append(_apply_stoichiometric_prefix(
             name, count, organic_cation=name in organic_cation_names))
 
     # Format anion part with multipliers
     formatted_anions = []
-    for name in sorted(anion_counts.keys()):
+    for name in sorted(anion_counts.keys(), key=ion_citation_key):
         count = anion_counts[name]
         formatted_anions.append(_apply_stoichiometric_prefix(name, count))
 
@@ -1267,7 +1268,10 @@ def name_salt(mol, style: str = 'pin', *,
             mol, result, formatted_cations, anion_counts, systematic_anion_words)
     result = _charge_fixed_ratio_name(mol, result, cation_counts, anion_counts, hydrogen_prefix, frags,
                                       organic_cation_names)
-    return _with_solvate_suffix(mol, result, solvate_suffix, hydrogen_prefix, frags['anions'])
+    named = _with_solvate_suffix(mol, result, solvate_suffix, hydrogen_prefix, frags['anions'])
+    return in_citation_order(mol, named, (cation_counts, anion_counts), lambda: name_salt(
+        mol, style, general_fallback=general_fallback, allow_aromatic_general=allow_aromatic_general,
+        general_fallback_unverified=general_fallback_unverified))
 
 
 #: an acid group bonded to carbon with its hydron drawn on it: the site of the hydron is known
@@ -1370,10 +1374,11 @@ def _name_without_stated_charges(mol, cation_counts, anion_counts, hydrogen_pref
             return None  # two charges of one element: the word would not tell them apart
         bare_counts[bare] = count
     parts = [_apply_stoichiometric_prefix(bare, bare_counts[bare], organic_cation=bare in organic_cations)
-             for bare in sorted(bare_counts)]
+             for bare in sorted(bare_counts, key=ion_citation_key)]
     if hydrogen_prefix:
         parts.append(hydrogen_prefix)
-    parts += [_apply_stoichiometric_prefix(name, anion_counts[name]) for name in sorted(anion_counts)]
+    parts += [_apply_stoichiometric_prefix(name, anion_counts[name])
+              for name in sorted(anion_counts, key=ion_citation_key)]
     candidate = ' '.join(parts)
     try:
         from ..validation.opsin_roundtrip import opsin_roundtrip_check
@@ -1462,26 +1467,34 @@ def _binary_salt_name_read_back(mol, result: str, formatted_cations, anion_count
         if opsin_roundtrip_check(smiles, result).get("passed") is True:
             return result
         from ..assembly.naming_utils import COMPLEX_MULTIPLIERS
-        sys_anions = []
-        for name in sorted(anion_counts):
-            word = systematic_anion_words.get(name, name)
-            count = anion_counts[name]
-            if count > 1 and name in systematic_anion_words:
-                sys_anions.append(f"{COMPLEX_MULTIPLIERS[count]}({word})")
-            else:
-                sys_anions.append(_apply_stoichiometric_prefix(word, count))
-        plain_c = sorted({_strip_stoichiometry(c) for c in formatted_cations})
-        candidates = [
-            # the table words without the stoichiometric prefixes ('lithium nitride')
-            ' '.join(plain_c + sorted(anion_counts)),
-            # the systematic anion names, with the prefixes, then without
-            ' '.join(formatted_cations + sys_anions),
-            ' '.join(plain_c + sorted(systematic_anion_words.get(n, n)
-                                      for n in anion_counts)),
-        ]
-        for cand in candidates:
-            if cand != result and opsin_roundtrip_check(smiles, cand).get("passed") is True:
-                return cand
+        from ..metrics.provenance import record_non_pin_label
+        # the ions in citation order, ordered by the word that is cited ('azanetriide formate'); then in the order of
+        # the plain strings, which OPSIN reads where it misreads the first ('dialuminium methanetetraide dichloride'),
+        # recorded as out of the book's order (``ion_order.in_citation_order``)
+        for in_order, anion_key, word_key in ((True, lambda n: ion_citation_key(systematic_anion_words.get(n, n)),
+                                               ion_citation_key), (False, None, None)):
+            sys_anions = []
+            for name in sorted(anion_counts, key=anion_key):
+                word = systematic_anion_words.get(name, name)
+                count = anion_counts[name]
+                if count > 1 and name in systematic_anion_words:
+                    sys_anions.append(f"{COMPLEX_MULTIPLIERS[count]}({word})")
+                else:
+                    sys_anions.append(_apply_stoichiometric_prefix(word, count))
+            plain_c = sorted({_strip_stoichiometry(c) for c in formatted_cations}, key=word_key)
+            candidates = [
+                # the table words without the stoichiometric prefixes ('lithium nitride')
+                ' '.join(plain_c + sorted(anion_counts, key=word_key)),
+                # the systematic anion names, with the prefixes, then without
+                ' '.join(formatted_cations + sys_anions),
+                ' '.join(plain_c + sorted((systematic_anion_words.get(n, n) for n in anion_counts), key=word_key)),
+            ]
+            for cand in candidates:
+                if cand != result and opsin_roundtrip_check(smiles, cand).get("passed") is True:
+                    if not in_order:
+                        record_non_pin_label(cand, rule="P-65.6.2.1", detail="different anions are cited in "
+                                             "alphanumerical order; the name in that order does not read back")
+                    return cand
     except Exception:  # noqa: BLE001 - keep today's name
         return result
     return result

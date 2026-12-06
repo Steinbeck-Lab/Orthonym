@@ -24,7 +24,9 @@ def test_a_metal_bonded_to_the_nitrogen_keeps_its_name_as_drawn(smiles, name):
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,tail", [
     ("[CH3-].CCCC(CCC)CS(=O)(=O)[N-]C(C1=CC=CC=C1)C(C2=CC=CC=C2)[NH-].Cl[Ru+3]",
-     "ethyl}benzene—methanide—chloride—ruthenium(4+) (1/1/1/1)"),
+     # the salt name with its anion words in alphanumerical order reads back ('azanidyl...' before 'chloride' before
+     # 'methanide', ``rules.ion_order``); the old order did not, and the adduct name was shipped
+     "ruthenium(IV) {1-azanidyl-2-phenyl-2-[(2-propylpentane-1-sulfonyl)azanidyl]ethyl}benzene chloride methanide"),
     ("CC(=O)[N-]CC[N-]C(C)=O.Cl[Zr+2]Cl", "zirconium 1-{[2-(acetylazanidyl)ethyl]azanidyl}-1-oxoethane dichloride"),
 ])
 def test_a_metal_halide_beside_free_amide_anions_is_named_through_its_ionic_drawing(smiles, tail):
