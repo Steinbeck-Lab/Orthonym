@@ -26,6 +26,9 @@ _SUFFIX_GROUPS = {kind: Chem.MolFromSmarts(smarts) for kind, smarts in (
     ("sulfonic acid", "[SX4](=O)(=O)[OX2H1]"), ("one", "[R]=[O;!R]"), ("thione", "[R]=[S;!R]"))}
 _FORMYL = Chem.MolFromSmarts("[CX3H1]=O")
 _CHALCOGENS = {8, 16, 34, 52}
+#: the nonmetals and the metalloids B, Si, As, Te: a lone cation of one of them with unpaired electrons is a radical
+#: ('[NH2+]', azanylium), not a metal ion that RDKit gives unpaired electrons ('[Cu+2]')
+_NONMETALS = {1, 2, 5, 6, 7, 8, 9, 10, 14, 15, 16, 17, 18, 33, 34, 35, 36, 52, 53, 54, 85, 86}
 
 _LOCANT = r"\d+[a-z]?'*"
 #: one suffix locant between the parent and its suffix ('benzene-1-thiol', 'cyclobutan-1-one', 'oxiran-2-one')
@@ -142,26 +145,102 @@ def uniform_halogen_class(mol) -> Optional[Tuple[str, int, bool]]:
     return _HALOGEN_PREFIXES[halogens[0].GetAtomicNum()], len(halogens), lone
 
 
-def locant_free_spelling(name: str, found: Tuple[str, int, bool]) -> Optional[str]:
+def locant_free_spelling(name: str, found: Tuple[str, int, bool], *, ion_word: bool = False) -> Optional[str]:
     """``name`` without the locants of its uniform halogen prefix, or None when the name is not in the forced form.
 
-    ``found`` is the class of the structure. The name must start with one locant set of exactly n entries before the
-    multiplied prefix of n ('2,3,4,5,6-pentafluoro...'); when the compound has one suffix locant that no isomer needs,
+    ``found`` is the class of the structure. The name must hold one locant set of exactly n entries before the
+    multiplied prefix of n ('2,3,4,5,6-pentafluoro...', at the start, or after a space or '(' in the anion word of a
+    salt: 'sodium 2,3,4,5,6-pentafluorophenoxide', 'zinc bis(...)'); when the compound has one suffix locant that no isomer needs,
     that one locant between the parent and the suffix goes too ('-1-', '-2-': the ring has one kind of position). The
     result holds no digit, no letter locant and no fusion descriptor, else None (a locant left is essential, so all are
-    cited)."""
+    cited). ``ion_word``: the name is a salt or an anion, and all of this is decided inside the one word that holds the
+    locant set (the anion's name, 'bis(...)' included): each ion is its own structural unit, so a cation keeps its own
+    locants ('propan-2-aminium', 'pyridin-1-ium') and they do not keep the anion's ("all locants must be cited for the
+    parent structure or that structural unit", the Blue Book)."""
     if not isinstance(name, str) or not name:
         return None
     prefix, count, lone = found
     multiplier = _multiplier(count)
     if multiplier is None:
         return None
-    head = re.match(rf"({_LOCANT}(?:,{_LOCANT})*)-{re.escape(multiplier + prefix)}", name)
-    if head is None or len(head.group(1).split(",")) != count:
+    sets = [m for m in re.finditer(rf"(?:^|(?<=[\s(]))({_LOCANT}(?:,{_LOCANT})*)-(?={re.escape(multiplier + prefix)})",
+                                   name) if len(m.group(1).split(",")) == count]
+    if len(sets) != 1:
         return None
-    rest = name[len(head.group(1)) + 1:]
-    if lone and len(_LONE_SUFFIX_LOCANT.findall(rest)) == 1:
-        rest = _LONE_SUFFIX_LOCANT.sub("", rest, count=1)
-    if re.search(r"[\d\[\]]", rest) or _LETTER_LOCANT.search(rest) or rest.count(prefix) != 1:
+    start, end = 0, len(name)
+    if ion_word:
+        start = max(name.rfind(" ", 0, sets[0].start()), name.rfind("\t", 0, sets[0].start())) + 1
+        space = re.search(r"\s", name[sets[0].end():])
+        end = sets[0].end() + space.start() if space else len(name)
+    word = name[start:sets[0].start()] + name[sets[0].end():end]
+    if lone and len(_LONE_SUFFIX_LOCANT.findall(word)) == 1:
+        word = _LONE_SUFFIX_LOCANT.sub("", word, count=1)
+    if re.search(r"[\d\[\]]", word) or _LETTER_LOCANT.search(word) or word.count(prefix) != 1:
         return None
-    return rest
+    return name[:start] + word + name[end:]
+
+
+def _salt_split(mol):
+    """``(anion parents, neutral fragments)`` of a salt or anion, or None when ``mol`` is no such input: no anion, a
+    fragment with charges of both signs, an anion that is no anion parent, an isotope, a stereo element or a radical
+    anywhere. An anion parent is an anion fragment whose negative atoms are all -O- / -S- on one neighbour, made neutral
+    ('phenoxide' -> phenol, 'sulfonate' -> sulfonic acid); an anion with any other negative atom (a halide, a hydride, a
+    carbanion) makes the input no salt of one anion parent."""
+    if not isinstance(mol, Chem.Mol):
+        return None
+    # RDKit gives a lone metal cation ('[Cu+2]', '[Fe+3]') unpaired electrons: no radical of the salt
+    if any(a.GetIsotope() or a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED
+           or (a.GetNumRadicalElectrons() and not (a.GetDegree() == 0 and a.GetFormalCharge() > 0
+                                                   and a.GetAtomicNum() not in _NONMETALS))
+           for a in mol.GetAtoms()) or any(b.GetStereo() != Chem.BondStereo.STEREONONE for b in mol.GetBonds()):
+        return None
+    if not any(a.GetFormalCharge() < 0 for a in mol.GetAtoms()):
+        return None
+    anions, neutrals = [], []
+    for frag in Chem.GetMolFrags(mol, asMols=True):
+        charges = [a.GetFormalCharge() for a in frag.GetAtoms()]
+        if any(c > 0 for c in charges) and any(c < 0 for c in charges):
+            return None
+        if not any(charges):
+            neutrals.append(frag)
+            continue
+        negative = [a for a in frag.GetAtoms() if a.GetFormalCharge() < 0]
+        if not negative:
+            continue
+        if any(a.GetFormalCharge() != -1 or a.GetAtomicNum() not in (8, 16) or a.GetDegree() != 1 for a in negative):
+            return None
+        rw = Chem.RWMol(frag)
+        for a in negative:
+            atom = rw.GetAtomWithIdx(a.GetIdx())
+            atom.SetFormalCharge(0)
+            atom.SetNumExplicitHs(atom.GetNumExplicitHs() + 1)
+        parent = rw.GetMol()
+        try:
+            Chem.SanitizeMol(parent)
+        except Exception:  # noqa: BLE001 - a parent that cannot be read is no anion parent
+            return None
+        anions.append(parent)
+    return anions, neutrals
+
+
+def salt_class(mol, decide=None) -> Optional[Tuple[str, int, bool]]:
+    """The class of the one anion parent of a salt or anion ('sodium 2,3,4,5,6-pentafluorophenoxide': phenoxide is
+    "substituted in the same way as the corresponding alcohols", the Blue Book), decided by ``decide`` (this
+    module's :func:`uniform_halogen_class` by default; the namer passes its own predicate); None when the input is no
+    salt, a neutral fragment is in the class (an adduct), or the anions are not all of one parent in the class. A salt
+    with a second kind of anion ('calcium 2,3,4,5,6-pentafluorobenzoate chloride') keeps its name: the producers order
+    the anion words with their locants, so the locant-free words would stand out of alphanumerical order."""
+    decide = decide or uniform_halogen_class
+    split = _salt_split(mol)
+    if split is None:
+        return None
+    anions, neutrals = split
+    if any(decide(frag) for frag in neutrals):
+        return None
+    found = {}
+    for parent in anions:
+        cls = decide(parent)
+        if not cls:
+            return None
+        found[Chem.MolToSmiles(parent)] = cls
+    return next(iter(found.values())) if len(found) == 1 else None
