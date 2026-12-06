@@ -137,9 +137,11 @@ def skeleton_names_noted():
         _NOTED_SKELETONS.reset(token)
 
 
-#: An isotopic descriptor of as the decorator splices it ('(13C)', '(2-2H)', '(1,1,2,3,3-2H5)', '(N1,N1-2H2)'),
+#: An isotopic descriptor of as the decorator splices it ('(13C)', '(2-2H)', '(1,1,2,3,3-2H5)', '(N1,N1-2H2)',
+#: '(2-13C,2,2,2-2H3)'), not after a locant (indicated or added hydrogen, 'naphthalen-1(2H)-one', 'naphthalen-4a(2H)-ol');
 #: not after a digit (indicated hydrogen, 'naphthalen-1(2H)-one'); :func:`_is_descriptor` checks each nuclide.
-_DESCRIPTOR = re.compile(r"(?<![0-9])\((?:[0-9A-Za-z,'′″]+-)?(\d+[A-Z][a-z]?\d*(?:,\d+[A-Z][a-z]?\d*)*)\)")
+_DESCRIPTOR = re.compile(
+    r"(?<![0-9])(?<![0-9][a-z])\(((?:[0-9A-Za-z,'′″]+-)?\d+[A-Z][a-z]?\d*(?:,(?:[0-9A-Za-z,'′″]+-)?\d+[A-Z][a-z]?\d*)*)\)")
 _NUCLIDE = re.compile(r"(\d+)([A-Z][a-z]?)\d*")
 
 
@@ -159,6 +161,22 @@ def _is_descriptor(match) -> bool:
 _ATOMIC_NUMBER: dict = {}
 
 
+def holds_isotopic_descriptor(name: Optional[str]) -> bool:
+    """True when ``name`` holds a descriptor the decorator writes: each nuclide a known isotope (RDKit's table, so a
+    stereodescriptor at a high locant is none: '(16S)', no sulfur-16), and not a lone '(2H)' or '(3H)' (the decorator
+    writes '(2H1)')."""
+    if not name:
+        return False
+    table = Chem.GetPeriodicTable()
+    for match in _DESCRIPTOR.finditer(name):
+        if not _is_descriptor(match) or re.fullmatch(r"[23]H", match.group(1)):
+            continue
+        if all(table.GetMassForIsotope(_ATOMIC_NUMBER[symbol], int(mass)) > 0
+               for mass, symbol in _NUCLIDE.findall(match.group(1))):
+            return True
+    return False
+
+
 def _without_descriptors(name: str) -> str:
     return _DESCRIPTOR.sub(lambda m: "" if _is_descriptor(m) else m.group(0), name)
 
@@ -171,15 +189,22 @@ def carry_skeleton_labels(name: Optional[str], skeletons) -> Optional[str]:
     compound is the name of the unlabelled one with the descriptor, so it is the PIN only when that name is; the
     recorded substring does not survive the descriptor ('2-[(4-oxo-4H-1-benzopyran-2-yl)methyl]-2,3-dihydro(3,3-2H2)-
     4H-1-benzopyran-4-one'). Only a skeleton that ``name`` reads as once its descriptors are taken out counts (a
-    skeleton the pass named and did not build on carries nothing over); none matching, nothing is recorded."""
-    from ..metrics.provenance import (record_derived_non_pin_fragment, record_derived_non_pin_label,
-                                      record_derived_uncertified_pin_name)
+    skeleton the pass named and did not build on carries nothing over), or, for a label-only record or a non-PIN
+    fragment, every skeleton when each holds one: ``name`` is built on one of them, and a descriptor can split a
+    multiplied prefix ('N-(2H3)methyl-N-methyl' on 'N,N-dimethyl', '2-(15N)amino-6-amino' on '2,6-diamino'), so no
+    string comparison finds which. None matching, nothing is recorded."""
+    from ..metrics.provenance import (holds_non_pin_record, record_derived_non_pin_fragment,
+                                      record_derived_non_pin_label, record_derived_uncertified_pin_name)
     if not name:
         return name
     bare = _without_descriptors(name)
-    for skeleton in skeletons or ():
-        if skeleton == bare:
+    from ..errors import is_failure_name
+    noted = [skeleton for skeleton in skeletons or () if not is_failure_name(skeleton)]   # a failed naming built nothing
+    every = bool(noted) and all(holds_non_pin_record(skeleton) for skeleton in noted)
+    for skeleton in noted:
+        if every or skeleton == bare:
             record_derived_non_pin_label(skeleton, name)
             record_derived_non_pin_fragment(skeleton, name)
+        if skeleton == bare:    # an uncertified name keeps its status only with every locant as it was
             record_derived_uncertified_pin_name(skeleton, name)
     return name
