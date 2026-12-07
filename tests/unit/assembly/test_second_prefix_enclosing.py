@@ -24,8 +24,8 @@ from tests.support.pin_tiers import tier_row
 
 pytestmark = pytest.mark.opsin_gate  # the names below are built with the validity gate on
 
-# the prefix of the parent 5-methyl-2-oxopyrrolidine (an oxo-substituted ring parent, so the
-# one-carbon group is a prefix of it)
+# the prefix of the parent 5-methylpyrrolidin-2-one (the lactam ring is the parent, so the one-carbon group is a
+# prefix of it; cyclic amides are named as pseudoketones of their ring, heading "PSEUDOKETONES", the Blue Book)
 PYRROLIDINONE = "C1(C)CCC(=O)N1"
 
 
@@ -36,20 +36,20 @@ def _best_effort(smiles):
 @pytest.mark.parametrize("smiles,expected", [
     # the first prefix has a locant: the second is enclosed
     ("OC(C1C=CCCC1)" + PYRROLIDINONE,
-     "5-[(cyclohex-2-en-1-yl)(hydroxy)methyl]-5-methyl-2-oxopyrrolidine"),
+     "5-[(cyclohex-2-en-1-yl)(hydroxy)methyl]-5-methylpyrrolidin-2-one"),
     ("OC(c1ccc(Cl)cc1)" + PYRROLIDINONE,
-     "5-[(4-chlorophenyl)(hydroxy)methyl]-5-methyl-2-oxopyrrolidine"),
+     "5-[(4-chlorophenyl)(hydroxy)methyl]-5-methylpyrrolidin-2-one"),
     # a nitrile is senior to the lactam, a pseudoketone (Table 4.1 classes 14 and 16, the Blue Book)
     ("N#CC(c1ccc(Cl)cc1)" + PYRROLIDINONE,
      "(4-chlorophenyl)(2-methyl-5-oxopyrrolidin-2-yl)acetonitrile"),
     # the second and the third prefix, each enclosed
     ("OC(c1ccccc1)(c1ccc(Cl)cc1)" + PYRROLIDINONE,
-     "5-[(4-chlorophenyl)(hydroxy)(phenyl)methyl]-5-methyl-2-oxopyrrolidine"),
+     "5-[(4-chlorophenyl)(hydroxy)(phenyl)methyl]-5-methylpyrrolidin-2-one"),
     ("OC(C1CCCCC1)(C1CCCO1)" + PYRROLIDINONE,
-     "5-[cyclohexyl(hydroxy)(oxolan-2-yl)methyl]-5-methyl-2-oxopyrrolidine"),
+     "5-[cyclohexyl(hydroxy)(oxolan-2-yl)methyl]-5-methylpyrrolidin-2-one"),
     # the first prefix is simple and stays bare, the later one with marks of its own stays as it is
     ("OC(c1ccccc1)" + PYRROLIDINONE,
-     "5-[hydroxy(phenyl)methyl]-5-methyl-2-oxopyrrolidine"),
+     "5-[hydroxy(phenyl)methyl]-5-methylpyrrolidin-2-one"),
 ])
 def test_the_prefixes_of_a_one_carbon_substituent_after_the_first_are_enclosed(smiles, expected):
     name = _best_effort(smiles)
@@ -60,15 +60,15 @@ def test_the_prefixes_of_a_one_carbon_substituent_after_the_first_are_enclosed(s
 @pytest.mark.parametrize("smiles,expected", [
     # the ring prefix opens with its own descriptor: '[(1S)-...]', and the group is cited in braces
     ("OC([C@@H]1C=CCCC1)" + PYRROLIDINONE,
-     "5-{[(1S)-cyclohex-2-en-1-yl](hydroxy)methyl}-5-methyl-2-oxopyrrolidine"),
+     "5-{[(1S)-cyclohex-2-en-1-yl](hydroxy)methyl}-5-methylpyrrolidin-2-one"),
     ("OC([C@@H]1CCCO1)" + PYRROLIDINONE,
-     "5-{hydroxy[(2S)-oxolan-2-yl]methyl}-5-methyl-2-oxopyrrolidine"),
+     "5-{hydroxy[(2S)-oxolan-2-yl]methyl}-5-methylpyrrolidin-2-one"),
     # the one-carbon group has a descriptor of its own: it stands inside the marks of the group,
     # and the group holds a '[...]', so its marks are braces, not '[' directly inside '['
     ("O[C@H]([C@@H]1CCCO1)" + PYRROLIDINONE,
-     "5-{(1S)-hydroxy[(2S)-oxolan-2-yl]methyl}-5-methyl-2-oxopyrrolidine"),
+     "5-{(1S)-hydroxy[(2S)-oxolan-2-yl]methyl}-5-methylpyrrolidin-2-one"),
     ("OC(c1ccc(C(F)(F)F)cc1)" + PYRROLIDINONE,
-     "5-{hydroxy[4-(trifluoromethyl)phenyl]methyl}-5-methyl-2-oxopyrrolidine"),
+     "5-{hydroxy[4-(trifluoromethyl)phenyl]methyl}-5-methylpyrrolidin-2-one"),
 ])
 def test_a_ring_prefix_with_a_descriptor_takes_the_next_mark_of_the_nesting_order(smiles, expected):
     name = _best_effort(smiles)
