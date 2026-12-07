@@ -1332,10 +1332,74 @@ def get_principal_group(
         Returns (None, []) if no suffix-capable group found
     """
     head = _head_principal_group(mol, functional_groups)
+    head = _ring_amidine_ranks_as_amine(mol, functional_groups, head)
+    head = _ring_thiolactam_after_ring_oxo(mol, functional_groups, head)
     head = senior_carboxamide_group(mol, functional_groups, head)   # one class of amides, the parent by /
     head = _senior_pseudoester_group(mol, functional_groups, head)  # a pseudoester ranks as an ester, by its acid
     promoted = _promoted_oxoacid_ester(mol, functional_groups, head[0], head[1])
     return promoted if promoted is not None else head
+
+
+def _ring_amidine_ranks_as_amine(mol, functional_groups, head):
+    """``head``, or the senior group beside an 'amidine' whose C=N bond lies in a ring.
+
+    Such a group is a heterocycle with an amino group on a ring carbon ('4,5-dihydro-1,3-thiazol-2-amine'), not an
+    amidine of class 11 (heading "AMIDINES, AMIDRAZONES, HYDRAZIDINES, AND AMIDOXIMES", the Blue Book), and "cyclic
+    amides are named as heterocycles" (class 11). For seniority its amino group is an amine (class 19), junior to ketones,
+    pseudoketones and hydroxy compounds: '2-[di(propan-2-yl)amino]-4-(1-phenylethylidene)-1,3-thiazol-5(4H)-one'. The
+    perceived group is kept, so a ring amine with nothing senior beside it is named as before ('...-2-amine')."""
+    if head[0] != 'amidine':
+        return head
+    matches = functional_groups.get('amidine') or ()
+    def _ring_c_n(m):
+        bond = mol.GetBondBetweenAtoms(m[0], m[1]) if len(m) >= 2 else None
+        return bond is not None and bond.IsInRing()
+    if not matches or not all(_ring_c_n(m) for m in matches):
+        return head
+    other = _head_principal_group(mol, {k: v for k, v in functional_groups.items() if k != 'amidine'})
+    if other[0] in SENIORITY_ORDER and SENIORITY_ORDER.index(other[0]) < SENIORITY_ORDER.index('primary_amine'):
+        return other
+    return head
+
+
+def ring_amidine_class(mol, group, matches):
+    """The class an 'amidine' whose C=N lies in a ring has for the seniority order: 'primary_amine' when its amino N is
+    outside the ring (an amino group on a ring carbon, class 19, the Blue Book), None when both N lie in the ring (a
+    heterocycle without a characteristic group: levamisole, '(6S)-6-phenyl-2,3,5,6-tetrahydroimidazo[2,1-b][1,3]thiazole',
+    cited after the phenol bithionol in their adduct, heading "Organic adducts"). Any other group is returned as
+    it is."""
+    if group != 'amidine' or not matches:
+        return group
+    rings = mol.GetRingInfo()
+    if not all(len(m) >= 3 and rings.NumBondRings(mol.GetBondBetweenAtoms(m[0], m[1]).GetIdx()) for m in matches):
+        return group
+    return 'primary_amine' if any(not mol.GetAtomWithIdx(m[2]).IsInRing() for m in matches) else None
+
+
+def _ring_thiolactam_after_ring_oxo(mol, functional_groups, head):
+    """``head``, or the senior group once a ring 'thioamide' is set aside. A C(=S)-N whose C and N lie in one ring is a
+    pseudoketone chalcogen analogue of its ring ("cyclic amides are named as heterocycles", class 11, the Blue Book)
+    and the ketonic suffixes rank C=O > C=S (heading "Seniority order of suffixes"): a group ranked
+    above the ketones and outside any ring, else a C=O ketone in a ring or chain, is the principal group
+    ('4-sulfanylidene-1,3-selenazolidin-2-one', not '2-oxo-1,3-selenazolidine-4-thione'); with none the ring thione
+    stays ('piperidine-2-thione')."""
+    if head[0] != 'thioamide':
+        return head
+    def _ring_c_n(m):
+        bond = mol.GetBondBetweenAtoms(m[0], m[2]) if len(m) >= 3 else None
+        return bond is not None and bond.IsInRing()
+    if not all(_ring_c_n(m) for m in functional_groups.get('thioamide') or ()):
+        return head
+    rest = {k: v for k, v in functional_groups.items() if k != 'thioamide'}
+    other = _ring_amidine_ranks_as_amine(mol, rest, _head_principal_group(mol, rest))
+    def _open(m):           # a group outside any ring: a lactam, imide, sultam or ring C=N is a heterocycle, no class
+        return not any((mol.GetAtomWithIdx(i).GetSymbol() == 'N' and mol.GetAtomWithIdx(i).IsInRing()) or any(
+            b.IsInRing() and b.GetOtherAtomIdx(i) in m for b in mol.GetAtomWithIdx(i).GetBonds()) for i in m)
+    if other[0] in SENIORITY_ORDER and SENIORITY_ORDER.index(other[0]) < SENIORITY_ORDER.index('ketone') and all(
+            _open(m) for m in other[1]):
+        return other
+    ketones = list(functional_groups.get('ketone') or ())
+    return ('ketone', ketones) if ketones else head
 
 
 #: the groups of class 7a (carboxylic acids and their imidic and chalcogen analogues) that a pseudoester of a carboxylic acid

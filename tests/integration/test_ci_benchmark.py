@@ -771,9 +771,11 @@ CI_BENCHMARK = [
         "CC/C=C/CCCC(=O)CCCCCC(=O)O",
         "(11E)-7-oxotetradec-11-enoic acid",
     ),
+    # a ring C(=O)-S is a pseudoketone of its ring ("Cyclic anhydrides, esters and amides are named as pseudoketones",
+    # the Blue Book); the name reads back through OPSIN 2.9.0 to the full InChIKey (lane rte; it was declined)
     pytest.param(
         "C=C/C(C)=C/[C@]1(C)SC(=O)C(CC)=C1O",
-        _declined(),
+        "(5S)-3-ethyl-4-hydroxy-5-methyl-5-[(1E)-2-methylbuta-1,3-dien-1-yl]thiophen-2(5H)-one",
         marks=_GATE,
     ),
     pytest.param(

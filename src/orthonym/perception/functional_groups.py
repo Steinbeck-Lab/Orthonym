@@ -238,10 +238,13 @@ FUNCTIONAL_GROUP_SMARTS = {
     "hydrazonothioic_acid": "[CX3;!$([CX3]([!#6;!#1])(=[NX2][NX3])[SX2H1])](=[NX2][NX3H2])[SX2H1]",
     "hydrazonoselenoic_acid": "[CX3;!$([CX3]([!#6;!#1])(=[NX2][NX3])[SeX2H1])](=[NX2][NX3H2])[SeX2H1]",
     "hydrazonotelluroic_acid": "[CX3;!$([CX3]([!#6;!#1])(=[NX2][NX3])[TeX2H1])](=[NX2][NX3H2])[TeX2H1]",
-    "thioester": "[CX3](=O)[SX2][#6]",
+    # a ring C(=O)-S bond is no functional-class ester but a pseudoketone of its ring ('1,3-thiazolidine-2,4-dione',
+    # 'thiophen-2(5H)-one'): heading "PSEUDOKETONES" (the Blue Book), "Cyclic anhydrides, esters and amides
+    # are named as pseudoketones"; class 9 "lactones and other cyclic esters are named as heterocycles"
+    "thioester": "[CX3](=O)!@[SX2][#6]",
     # a phase Tier FRN-E: chalcogen-ester (ester extension) -- additive per internal notes
-    "selenoester": "[CX3](=O)[SeX2][#6]",         # R-C(=O)-Se-R' (Se-alkyl alkaneselenoate)
-    "telluroester": "[CX3](=O)[TeX2][#6]",        # R-C(=O)-Te-R' (Te-alkyl alkanetelluroate)
+    "selenoester": "[CX3](=O)!@[SeX2][#6]",         # R-C(=O)-Se-R' (Se-alkyl alkaneselenoate)
+    "telluroester": "[CX3](=O)!@[TeX2][#6]",        # R-C(=O)-Te-R' (Te-alkyl alkanetelluroate)
     # W3-P07 (/): PSEUDOESTER — a carboxylic acid whose
     # ester oxygen carries a Group-13/14/15 organyl (Si/Ge/Sn/Pb/B/Al/Ga/In/Tl/
     # P/As/Sb/Bi) instead of carbon (CH3-CO-O-Si(CH3)3 -> 'trimethylsilyl
@@ -1171,8 +1174,8 @@ def _detect_functional_groups_impl(mol) -> Dict[str, List[Tuple[int, ...]]]:
                             and _i not in _carbonyl_cs and _j not in _carbonyl_cs):
                         _res = True
                         break
-            # Only supply the heterone when the SMARTS found no genuine 2-carbon
-            # ketone (never clobber a real acyclic ketone read).
+            _per_class, _res = _saturated_ring_chalcogen_carbonyls(mol, _per_class, _ring_atoms, _res)
+            # Only supply the heterone when no genuine 2-carbon ketone is read (never clobber an acyclic ketone read).
             if _res:
                 for _sym, _cls in _HETERONE_CLASSES:
                     _het_matches = _per_class.get(_sym)
@@ -1342,6 +1345,23 @@ def _reclassify_ring_heterols(mol, results) -> None:
 # A fresh shallow copy is returned each call so a caller mutating its dict/lists can
 # never corrupt the cached value (the tuples inside are immutable).
 _FG_CACHE: "weakref.WeakKeyDictionary" = weakref.WeakKeyDictionary()
+
+
+def _ring_chalcogen_carbonyl(mol, carbon: int, ring_atoms) -> bool:
+    """The ring carbon ``carbon`` is single-bonded to a ring S, Se or Te atom."""
+    return any(_b.GetBondTypeAsDouble() == 1.0 and _b.GetOtherAtom(mol.GetAtomWithIdx(carbon)).GetSymbol() in ('S', 'Se', 'Te')
+               and _b.GetOtherAtomIdx(carbon) in ring_atoms for _b in mol.GetAtomWithIdx(carbon).GetBonds())
+
+
+def _saturated_ring_chalcogen_carbonyls(mol, per_class, ring_atoms, residual):
+    """The ring heterones to register, and whether to register them. A ring with residual unsaturation registers all; a
+    saturated ring keeps its own handlers (lactams, lactones) except for a ring C=O bonded to a ring S, Se or Te atom, a
+    thiolactone-type pseudoketone that no other group reads now that a ring C(=O)-S is no thioester (the Blue Book)."""
+    if residual:
+        return per_class, True
+    kept = {_k: [_m for _m in _v if _ring_chalcogen_carbonyl(mol, _m[0], ring_atoms)] for _k, _v in per_class.items()}
+    kept = {_k: _v for _k, _v in kept.items() if _v}
+    return kept, bool(kept)
 
 
 def detect_functional_groups(mol) -> Dict[str, List[Tuple[int, ...]]]:
