@@ -2969,24 +2969,17 @@ def _fragment_bears_substituent(mol, atoms, attachment: Optional[int]):
 # W3-P03-7 (/(d), the Blue Book): unbranched primary-alkyl prefixes
 # whose NAME begins with a numerical-multiplier syllable take ENCLOSING MARKS
 # when multiplied (count > 1), so the reader cannot fold the multiplier into the
-# alkyl stem — 'di(dodecyl)silane' (PIN), 'di(decyl)', 'di(tridecyl)', 'tri(decyl)'
-# — while KEEPING the BASIC di/tri multiplier (NOT the derived bis/tris; the alkyl
-# name is not otherwise complex). The affected stems are decyl (C10; 'dec-'=deca)
-# and dodecyl..nonadecyl (C12-C19; 'do-'/'tri-'/'tetra-'/…/'nona-' + 'decyl').
-# EXCLUDED: methyl..nonyl (C1-C9, no leading multiplier syllable), undecyl (C11,
-# 'un-' is not a multiplier), and icosyl+ (C20+, 'icos-' is not a leading di/tri
-# syllable). This is orthogonal to is_complex_substituent (which would wrongly
-# switch the multiplier to bis) and to needs_brackets (which never flags them).
+# alkyl stem -- 'di(dodecyl)silane' (PIN), 'di(decyl)', 'di(tridecyl)', 'tri(decyl)'
+# -- while KEEPING the BASIC di/tri multiplier (NOT the derived bis/tris; the alkyl
+# name is not otherwise complex). The stems: decyl (C10; 'dec-', limb (d)), dodecyl..
+# nonadecyl (C12-C19) and docosyl..nonacosyl, triacontyl (C22-C30; 'do-'/'tri-'/
+# 'tetra-'/.../'nona-' + 'cosyl', 'tria-' + 'contyl'). NOT here: methyl..nonyl (no
+# full multiplier syllable), and undecyl, icosyl, henicosyl ('un-', 'icos-', 'hen-':
+# two readings; spelling check ``checks_alkyl_multiplier_marks`` keeps both below the
+# PIN). Orthogonal to is_complex_substituent (bis) and needs_brackets (never flags them).
 _P1634_MARK_ALKYL_STEMS = frozenset({
-    "decyl",        # C10  (dec- = deca)
-    "dodecyl",      # C12  (do-  = di in dodeca)
-    "tridecyl",     # C13
-    "tetradecyl",   # C14
-    "pentadecyl",   # C15
-    "hexadecyl",    # C16
-    "heptadecyl",   # C17
-    "octadecyl",    # C18
-    "nonadecyl",    # C19
+    "decyl", "dodecyl", "tridecyl", "tetradecyl", "pentadecyl", "hexadecyl", "heptadecyl", "octadecyl", "nonadecyl",
+    "docosyl", "tricosyl", "tetracosyl", "pentacosyl", "hexacosyl", "heptacosyl", "octacosyl", "nonacosyl", "triacontyl",
 })
 
 
@@ -2994,10 +2987,10 @@ def needs_p1634_marks(name: str) -> bool:
     """/(d): does this alkyl prefix take enclosing marks when multiplied?
 
     Returns True for unbranched primary-alkyl names beginning with a numerical-
-    multiplier syllable (decyl C10; dodecyl..nonadecyl C12-C19). Such names are
-    parenthesised when count > 1 — 'di(dodecyl)silane' — but keep the basic di/tri
-    multiplier. undecyl (C11) and icosyl+ (C20+) are excluded (no leading
-    multiplier syllable), as are C1-C9. The caller applies the count > 1 gate.
+    multiplier syllable (decyl C10; dodecyl..nonadecyl C12-C19; docosyl..triacontyl
+    C22-C30). Such names are parenthesised when count > 1 — 'di(dodecyl)silane' — but
+    keep the basic di/tri multiplier. undecyl, icosyl, henicosyl and C1-C9 are not in
+    the set (see the comment on the set). The caller applies the count > 1 gate.
 
     Examples:
         >>> needs_p1634_marks("dodecyl")

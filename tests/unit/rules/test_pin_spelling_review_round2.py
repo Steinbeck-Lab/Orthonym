@@ -205,7 +205,6 @@ MULTIPLIER_ROWS = [
     ("CC(C)NCCCCCN", "N1-(propan-2-yl)pentane-1,5-diamine"),
     # unchanged: no marks below C10 or where the Blue Book is silent
     ("CCCCCCOC(=O)C(=O)OCCCCCC", "dihexyl oxalate"),
-    ("CCCCCCCCCCCOC(=O)C(=O)OCCCCCCCCCCC", "diundecyl oxalate"),
     ("CCCCCCCCCCc1ccc(CCCCCCCCCC)cc1", "1,4-di(decyl)benzene"),
     ("CC(C)(C)OP(=O)(O)OC(C)(C)C", "di-tert-butyl hydrogen phosphate"),
 ]
@@ -216,6 +215,14 @@ def test_multiplier_comes_from_the_shared_primitive(smiles, expected):
     name, tier = _pin_verified_name(smiles)
     assert name == expected, name
     assert tier == "pin_verified", tier
+
+
+def test_two_undecyl_groups_stay_below_the_pin():
+    # 'un-' reads as a multiplying syllable or not (heading "The prefix mono", the Blue Book) and the book prints neither
+    # 'diundecyl' nor 'di(undecyl)': two readings, so the name stays below the PIN (spelling check
+    # checks_alkyl_multiplier_marks); it was asserted pin_verified before
+    from tests.support.pin_tiers import assert_not_pin_labelled
+    assert_not_pin_labelled("CCCCCCCCCCCOC(=O)C(=O)OCCCCCCCCCCC", "diundecyl oxalate")
 
 
 def test_p1634_marks_in_the_primitive():

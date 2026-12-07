@@ -93,6 +93,7 @@ BUILTIN_CHECK_MODULES = (
     "orthonym.validation.spelling.checks_cyanate_ester",
     "orthonym.validation.spelling.checks_peroxy_ester",
     "orthonym.validation.spelling.checks_anisole",
+    "orthonym.validation.spelling.checks_alkyl_multiplier_marks",
     "orthonym.validation.spelling.checks_ring_n_pseudoester",
     "orthonym.validation.spelling.checks_carbamate_ester",
     "orthonym.validation.spelling.checks_boron_phosphorus_ester",
