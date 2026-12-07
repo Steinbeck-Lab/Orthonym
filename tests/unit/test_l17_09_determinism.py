@@ -30,8 +30,6 @@ pytestmark = [pytest.mark.unit, pytest.mark.opsin_gate]
 
 # rows that were order-dependent at the parent of 1529f6889b (measured with the seeded spellings below), and their name
 _POLYACID_ROWS = [
-    ("CCCC[Sn](CCCC)(CCCC)OC(=O)CC(=C)C(=O)O[Sn](CCCC)(CCCC)CCCC",
-     "bis(tributylstannyl) methylidenebutanedioate"),
     ("C[Sn](C)(C)OC(=O)c1ccc(C(=O)O[Sn](C)(C)C)cc1",
      "bis(trimethylstannyl) benzene-1,4-dicarboxylate"),
     ("C[Ge](C)(C)OC(=O)CCC(=O)O[Ge](C)(C)C",
@@ -61,6 +59,27 @@ def test_a_polyacid_of_identical_pseudoester_groups_has_one_name_in_every_atom_o
     assert len(rows) > 8, "the random spellings of the row must differ from one another"
     assert {r["name"] for r in rows.values()} == {expected}, {s: r["name"] for s, r in rows.items()}
     assert {r["tier"] for r in rows.values()} == {"pin_verified"}, {s: r["tier"] for s, r in rows.items()}
+    assert_full_rt(expected, smiles)
+
+
+# a symmetric diester of a monosubstituted butanedioic acid has two readings (the symmetric-parent rule omits the locant,
+# the Blue Book; 'diacetic 2-methylbutanedioic dianhydride (PIN)', keeps it): no spelling is the PIN, so
+# every atom order abstains at the PIN tier and gets one name, below the PIN, at best-effort
+_TWO_READING_ROWS = [
+    ("CCCC[Sn](CCCC)(CCCC)OC(=O)CC(=C)C(=O)O[Sn](CCCC)(CCCC)CCCC",
+     "bis(tributylstannyl) methylidenebutanedioate"),
+]
+
+
+@pytest.mark.parametrize("smiles, expected", _TWO_READING_ROWS)
+def test_a_two_reading_pseudoester_has_one_name_and_one_tier_in_every_atom_order(smiles, expected):
+    spellings = _spellings(smiles)
+    assert len(spellings) > 8, "the random spellings of the row must differ from one another"
+    pin = _tiered_namer("pin", "pin")
+    assert {pin.name_tiered(s)["tier"] for s in spellings} == {"abstain"}
+    best = _tiered_namer("pin", "best-effort")
+    rows = {s: best.name_tiered(s) for s in spellings}
+    assert {(r["name"], r["tier"]) for r in rows.values()} == {(expected, "systematic_verified")}, rows
     assert_full_rt(expected, smiles)
 
 

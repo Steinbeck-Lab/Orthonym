@@ -428,15 +428,27 @@ def test_d_a_mono_ester_name_of_a_polyacid_ester_is_not_the_pin(smiles, expected
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    ("COC(=O)CC(C)C(=O)OC", "dimethyl methylbutanedioate"),   #
     ("CCOC(=O)C(C)C(C)C(=O)OCC", "diethyl 2,3-dimethylbutanedioate"),
     ("COC(=O)/C=C/C(=O)OC", "dimethyl (2E)-but-2-enedioate"),
-    ("CCOC(=O)CC(Cc1ccccc1)C(=O)OCC", "diethyl 2-benzylbutanedioate"),
 ])
 def test_d_the_polyester_of_one_acid_is_built_from_its_acid(smiles, expected):
     row = _row(smiles, "pin")
     assert row["name"] == expected, row
     assert row["tier"] == "pin_verified" and row["is_pin"], row
+    assert_full_rt(row["name"], smiles)
+
+
+# a symmetric diester of a monosubstituted butanedioic acid has two readings: the symmetric-parent rule omits the locant
+# (the Blue Book), the book's 'diacetic 2-methylbutanedioic dianhydride (PIN)' keeps it; no spelling is the
+# PIN, and the best-effort tier still names it from its acid
+@pytest.mark.parametrize("smiles,expected", [
+    ("COC(=O)CC(C)C(=O)OC", "dimethyl methylbutanedioate"),
+    ("CCOC(=O)CC(Cc1ccccc1)C(=O)OCC", "diethyl benzylbutanedioate"),
+])
+def test_d_the_polyester_of_a_monosubstituted_butanedioic_acid_is_no_pin(smiles, expected):
+    assert _row(smiles, "pin")["tier"] == "abstain"
+    row = _row(smiles, "best-effort")
+    assert (row["name"], row["tier"]) == (expected, "systematic_verified"), row
     assert_full_rt(row["name"], smiles)
 
 

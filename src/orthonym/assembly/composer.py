@@ -10091,6 +10091,14 @@ def _render_prefix_without_locants(name: str, count: int) -> str:
     # stepped UP to a spurious `[(4-methylphenyl)]`. It is already correctly
     # enclosed at one level, so return it unchanged (idempotent).
     if _is_fully_enclosed(name):
+        # The producer's plain parentheses do not follow the nesting order "{[({[( )]})]}" (the Blue Book) when
+        # the content holds parentheses of its own: '(3-(trifluoromethyl)quinolin-6-yl)' is cited
+        # '[3-(trifluoromethyl)quinolin-6-yl]'. The outer mark is chosen again from the content, exactly as
+        # `format_substituent_prefix` does for the locanted spelling, so both spellings carry the same marks.
+        if name.startswith('('):
+            _remarked = apply_enclosing_marks(name[1:-1], -1)
+            if _remarked[0] != '(':
+                return _mult + _remarked
         return _mult + name
     # A compound prefix that carries an INNER enclosing mark but no locant/hyphen
     # (e.g. '(methylsulfanyl)oxy', 'cyclohexyl(methyl)amino') is still compound and

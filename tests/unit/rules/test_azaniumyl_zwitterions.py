@@ -38,7 +38,6 @@ PIN_ROWS = [
     ("[NH3+]CC(=O)NCC(=O)[O-]", "(2-azaniumylacetamido)acetate"),
     ("[NH3+]C(Cc1ccccc1)C(=O)NC(C)C(=O)[O-]", "2-(2-azaniumyl-3-phenylpropanamido)propanoate"),
     ("[NH3+]CC(=O)N[C@@H](CS)C(=O)[O-]", "(2R)-2-(2-azaniumylacetamido)-3-sulfanylpropanoate"),
-    ("[NH3+]CC(=O)NC(CC(=O)[O-])C(=O)[O-]", "2-(2-azaniumylacetamido)butanedioate"),
     ("[NH3+]C(CCC(=O)NCC(=O)[O-])C(=O)[O-]", "2-azaniumyl-5-[(carboxylatomethyl)amino]-5-oxopentanoate"),
     ("[NH3+]CC(=O)N1CCCC1C(=O)[O-]", "1-(azaniumylacetyl)pyrrolidine-2-carboxylate"),
     # 'anilino' stands between 'amino' and 'azaniumyl': the name is cited and numbered for the ion's prefix,
@@ -57,7 +56,23 @@ def test_the_anion_is_the_parent_and_the_ammonium_a_prefix(smiles, pin, tier):
     assert name_is_rt_exact(row["name"], smiles), row
 
 
-@pytest.mark.parametrize("smiles, pin", PIN_ROWS)
+# a monosubstituted butanedioate has two readings: the symmetric-parent rule omits the locant (the Blue Book), the
+# book's 'diacetic 2-methylbutanedioic dianhydride (PIN)' keeps it; the route builds the name, no tier labels it
+# the PIN (tests/unit/validation/test_symmetric_diacid_locant.py)
+TWO_READING_ROWS = [
+    ("[NH3+]CC(=O)NC(CC(=O)[O-])C(=O)[O-]", "2-(2-azaniumylacetamido)butanedioate"),
+]
+
+
+@pytest.mark.parametrize("smiles, name", TWO_READING_ROWS)
+def test_a_monosubstituted_butanedioate_is_named_below_the_pin(smiles, name):
+    assert _row(smiles, "pin")["tier"] == "abstain"
+    row = _row(smiles, "best-effort")
+    assert (row["name"], row["tier"]) == (name, "systematic_verified"), row
+    assert name_is_rt_exact(row["name"], smiles), row
+
+
+@pytest.mark.parametrize("smiles, pin", PIN_ROWS + TWO_READING_ROWS)
 def test_the_name_is_the_one_the_route_builds(smiles, pin):
     assert charged_router.route_charged(Chem.MolFromSmiles(smiles), "pin") == pin
 
