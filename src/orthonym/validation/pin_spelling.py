@@ -91,6 +91,8 @@ BUILTIN_CHECK_MODULES = (
     "orthonym.validation.spelling.checks_p_oxoacid_parent",
     "orthonym.validation.spelling.checks_halo_chalcogen",
     "orthonym.validation.spelling.checks_cyanate_ester",
+    "orthonym.validation.spelling.checks_peroxy_ester",
+    "orthonym.validation.spelling.checks_anisole",
     "orthonym.validation.spelling.checks_ring_n_pseudoester",
     "orthonym.validation.spelling.checks_carbamate_ester",
     "orthonym.validation.spelling.checks_boron_phosphorus_ester",
