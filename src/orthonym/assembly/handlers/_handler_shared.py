@@ -2066,8 +2066,11 @@ def _l3_prefix_locant_omitted(features: Any, fragments: List["NameFragment"]) ->
         if not _unlocanted or _re.match(r"^\d", _unlocanted):
             return False
 
-    # any other locant cited in the same scope restores them all.
-    if stereos and str(stereos[0].text or "").strip():
+    # any other locant cited in the same scope restores them all. The one descriptor of the substituted
+    # carbon is no such locant: a descriptor takes a locant only "when such locants are present" (the Blue Book;
+    # user decision 2026-12-07), so it is written bare with the licence ('(S)-phenylbutanedioic acid').
+    _stereo_texts = [f for f in stereos if str(f.text or "").strip()]
+    if _stereo_texts and _lone_descriptor_at(_stereo_texts, pf_locants[0]) is None:
         return False
     stem = parents[0].text or ""
     if not stem.isalpha():
@@ -2098,18 +2101,7 @@ def _l3_prefix_locant_omitted(features: Any, fragments: List["NameFragment"]) ->
     # group(s) -- for `chloropropanedioic acid` the three chain carbons and BOTH
     # -COOH. Everything else is the one substitution, and
     # `l3_locant_omitted_for_parent_atoms` proves structurally that it is exactly one.
-    # A chain parent with a ring substituent ('phenylbutanedioic acid') still carries that ring as
-    # `principal_ring`: the ring is the substitution then, not part of the parent compound.
-    parent_atoms = set()
-    seqs = [getattr(features, "principal_chain", None) or ()]
-    if not getattr(features, "chain_is_parent", False):
-        seqs.append(getattr(features, "principal_ring", None) or ())
-    for seq in seqs:
-        for idx in seq:
-            parent_atoms.add(int(idx))
-    for match in (getattr(features, "principal_group_atoms", None) or ()):
-        for idx in match:
-            parent_atoms.add(int(idx))
+    parent_atoms = l3_parent_compound_atoms(features)
     if not parent_atoms:
         return False
 
@@ -2163,6 +2155,57 @@ def mononuclear_locant_required_here(features: Any) -> bool:
         return False
     from ..locant_omission import mononuclear_parent_locant_required
     return mononuclear_parent_locant_required(features)
+
+
+def l3_parent_compound_atoms(features: Any) -> set:
+    """The atoms of the parent compound for the symmetric-parent licence: the parent skeleton plus the principal
+    characteristic groups that sit on it.
+
+    A chain parent with a ring substituent ('phenylbutanedioic acid') still carries that ring as `principal_ring`: the
+    ring is the substitution then, not part of the parent compound. A principal group inside the substitution (the
+    carboxy of an aspartyl or 2-carboxyethyl prefix) is part of the substitution as well; only a match that shares an
+    atom with the skeleton, or is bonded to it, belongs to the parent compound."""
+    skeleton = {int(i) for i in (getattr(features, "principal_chain", None) or ())}
+    if not getattr(features, "chain_is_parent", False):
+        skeleton |= {int(i) for i in (getattr(features, "principal_ring", None) or ())}
+    mol = getattr(features, "mol", None)
+    atoms = set(skeleton)
+    for match in (getattr(features, "principal_group_atoms", None) or ()):
+        match = {int(i) for i in match}
+        if match & skeleton or (mol is not None and any(
+                nb.GetIdx() in skeleton for i in match for nb in mol.GetAtomWithIdx(i).GetNeighbors())):
+            atoms |= match
+    return atoms
+
+
+def _lone_descriptor_at(stereos: List["NameFragment"], locant) -> Optional[str]:
+    """The CIP letter of the one R/S descriptor in ``stereos`` when its locant is ``locant``, else None.
+
+    Read from the descriptor block the producer rendered ('(2S)-'), so that a licence which omits the
+    substitution's locant can cite the same descriptor without it ('(S)-')."""
+    import re as _re
+    if len(stereos) != 1:
+        return None
+    m = _re.fullmatch(r"\((\d+)([RSrs])\)-", str(stereos[0].text or "").strip())
+    if not m or str(m.group(1)) != str(locant):
+        return None
+    return m.group(2)
+
+
+def _l3_fragments_without_locants(fragments: List["NameFragment"]) -> List["NameFragment"]:
+    """The fragments of a scope whose symmetric-parent licence fired: the prefix without its locant
+    (:func:`_prefix_fragments_without_locants`) and the substituted carbon's one descriptor bare ('(S)-').
+
+    Both renderers read the fragments, so the bare descriptor reaches the name-tree serializer as well as
+    ``_assemble_fragments``."""
+    import dataclasses as _dc
+    locant = [f for f in fragments if f.fragment_type == "prefix"][0].locants[0]
+    out = _prefix_fragments_without_locants(fragments)
+    stereos = [f for f in out if f.fragment_type == "stereo" and str(f.text or "").strip()]
+    cip = _lone_descriptor_at(stereos, locant) if stereos else None
+    if cip is None:
+        return out
+    return [_dc.replace(f, text=f"({cip})-") if f is stereos[0] else f for f in out]
 
 
 def _prefix_fragments_without_locants(

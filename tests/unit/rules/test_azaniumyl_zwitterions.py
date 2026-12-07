@@ -60,7 +60,7 @@ def test_the_anion_is_the_parent_and_the_ammonium_a_prefix(smiles, pin, tier):
 # book's 'diacetic 2-methylbutanedioic dianhydride (PIN)' keeps it; the route builds the name, no tier labels it
 # the PIN (tests/unit/validation/test_symmetric_diacid_locant.py)
 TWO_READING_ROWS = [
-    ("[NH3+]CC(=O)NC(CC(=O)[O-])C(=O)[O-]", "2-(2-azaniumylacetamido)butanedioate"),
+    ("[NH3+]CC(=O)NC(CC(=O)[O-])C(=O)[O-]", "(2-azaniumylacetamido)butanedioate"),
 ]
 
 

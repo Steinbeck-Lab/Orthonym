@@ -120,7 +120,7 @@ _DEMOTED = [
     # '(2S)-2-{(2S)-2-[(2S)-pyrrolidine-2-carboxamido]propanamido}propanoic acid',
     # pinned in tests/integration/test_stereo_benchmark.py)
     ("N[C@@H](Cc1ccccc1)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](CC(=O)O)C(=O)O",
-     "(2S)-2-(phenylalanylglutamylamino)butanedioic acid"),
+     "(S)-(phenylalanylglutamylamino)butanedioic acid"),
     # (stereoparent acid as hydroxy + oxo, canary DK-ACIDPFX: left this list in j7 --
     # the steroid producer cites the acid as the '-26-oic acid' suffix,
     # '(25S)-3-oxo-5α-cholestan-26-oic acid' (the Blue Book), kept

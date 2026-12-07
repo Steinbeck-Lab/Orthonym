@@ -9,8 +9,8 @@ propanedioic acid sits on C-2), and 'diethyl ethyl(methyl)propanedioate' (a PIN 
 hydrogens are not substitutable ("Except for hydrogen atoms attached to chalcogen atoms, such as in acids").
 The E/Z of a C-2 ylidene takes its chain locant ("Chain locants are used when double bonds are 'exo' to the chain",
 ), so such a name has one spelling and is left alone. A stereocentre at C-2 of the acid adds no locant (a
-descriptor is "preceded by a numerical or letter locant ... when such locants are present"), but the producer
-does not write that spelling yet, so those names are left alone here too.
+descriptor is "preceded by a numerical or letter locant ... when such locants are present"): the locanted
+spelling of a chiral acid is no PIN either ('(S)-aminobutanedioic acid' is).
 
 Two cases:
 
@@ -117,11 +117,6 @@ def _ylidene_stereo(mol, interior) -> bool:
     return any(b.GetStereo() != Chem.BondStereo.STEREONONE for i in interior for b in mol.GetAtomWithIdx(i).GetBonds())
 
 
-def _stereocentre(mol, interior) -> bool:
-    """A stereocentre on an interior chain carbon."""
-    return any(mol.GetAtomWithIdx(i).GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED for i in interior)
-
-
 @register(RULE)
 def symmetric_diacid_locant_check(mol, name):
     """The one substitution of a symmetric propanedioic or butanedioic acid (or the propanedioate) cited with a locant;
@@ -151,11 +146,9 @@ def symmetric_diacid_locant_check(mol, name):
             return SpellingFailure(RULE, "a monosubstituted symmetric butanedioate has two readings (the locant "
                                          "omitted by the symmetric-parent rule, kept in the book's "
                                          "'diacetic 2-methylbutanedioic dianhydride'); neither spelling is the PIN")
-        # a stereocentre at C-2 of the acid: its unlocanted spelling is the PIN (a descriptor takes a locant "when such
-        # locants are present"), but the producer does not write it yet; left to that follow-on change so the
-        # names are not lowered before the PIN spelling exists. A descriptor inside a prefix does not touch the locant.
-        if _stereocentre(mol, interior):
-            return None
+        # a stereocentre at C-2 of the acid adds no locant: a descriptor takes one "when such locants are present"
+        # so '(S)-aminobutanedioic acid' is the PIN and the locanted spelling is not (user decision
+        # 2026-12-07). A descriptor inside a prefix does not touch the locant either.
         if any(pr.locs for pr in p.prefixes):
             return SpellingFailure(RULE, f"a locant is cited for the substitution of the symmetric '{p.parent}'; "
                                          "every substitutable hydrogen is alike, so the PIN cites none")

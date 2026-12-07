@@ -2064,23 +2064,14 @@ def name_polyfunctional(features: Any) -> Optional[str]:
     # proof fails for every scope that could hold two prefixes. The
     # `len(all_prefixes) == 1` re-check at the application site below is belt and
     # braces against a branch double-counting one component.
-    _l3_parent_atoms = set()
-    for _seq in (principal_chain or (),
-                 getattr(features, 'principal_ring', None) or ()):
-        for _idx in _seq:
-            _l3_parent_atoms.add(int(_idx))
-    for _match in (getattr(features, 'principal_group_atoms', None) or ()):
-        for _idx in _match:
-            _l3_parent_atoms.add(int(_idx))
+    _l3_parent_atoms, _l3_stereo_blocks = _l3_parent_compound(features, principal_chain)
     from ..assembly.handlers._handler_shared import (
         locant_scope_is_a_name_component as _l3_scope_is_nested,
     )
     _l3_scope_ok = bool(
         _l3_parent_atoms
         and not _omit_mononuclear_locants        # that rule already omits
-        and not features.double_bonds and not features.triple_bonds
-        and not features.stereocenters
-        and not getattr(features, 'double_bond_stereo', None)
+        and not _l3_stereo_blocks                # unsaturation or stereo on the parent compound
         # A ring parent's stem cites its own locants in this handler; restrict to a
         # chain parent, deny-by-default (mirrors the `_acetic_context` guard).
         and not (getattr(features, 'is_cyclic', False)
@@ -2092,6 +2083,7 @@ def name_polyfunctional(features: Any) -> Optional[str]:
     #: application below can RE-RENDER it from its parts. Never a string edit of the
     #: already-rendered prefix.
     _l3_render_from = None
+    _l3_unlocanted_alt = {}   # ring and walk prefixes: text -> (locant-free spelling, locant); see _l3_apply
 
     # Atoms of the FG matches whose iteration of the loop below EMITTED a prefix.
     # The substituent walk may hand a branch to the FG loop only when the loop
@@ -2532,7 +2524,7 @@ def name_polyfunctional(features: Any) -> Optional[str]:
                 parent_cites_locants=False,
                 stereo_text="",
             ):
-                _l3_render_from = (prefix_form, count)
+                _l3_render_from = (prefix_form, count, tuple(locants))
 
     if _fg_iter_mark is not None and len(all_prefixes) > _fg_iter_mark[0]:
         _fg_prefix_atoms.update(_fg_iter_mark[1])
@@ -2548,7 +2540,7 @@ def name_polyfunctional(features: Any) -> Optional[str]:
             # alkyl-prefix gate below does (None), never weld a placeholder.
             return None
         for ring_prefix in ring_prefixes:
-            all_prefixes.append(ring_prefix.text)
+            all_prefixes.append(_l3_note_unlocanted(ring_prefix, _l3_unlocanted_alt))
 
     # --- Generate alkyl substituent prefixes ---
     if features.substituents:
@@ -2564,6 +2556,7 @@ def name_polyfunctional(features: Any) -> Optional[str]:
             exclude_branch_atoms=_amidine_excluded_n,
             fg_prefix_atoms=(None if _alpha_arm_names_branches
                              else _fg_prefix_atoms),
+            unlocanted_out=_l3_unlocanted_alt,
         )
         if alkyl_prefixes is None:
             # fail-closed (see the free-valence gate in that function):
@@ -2921,10 +2914,9 @@ def name_polyfunctional(features: Any) -> Optional[str]:
     # the located prefixes, before any locant-free re-render below: the systematic
     # spelling recorded for the acetic arm must keep its locants
     _located_prefixes = list(all_prefixes)
-    if (_l3_render_from is not None and len(all_prefixes) == 1 and not _n_hydroxy
-            and not suffix_locants
-            and not double_locants and not triple_locants):
-        all_prefixes = [format_fg_prefix(_l3_render_from[0], [], _l3_render_from[1])]
+    _l3_applied, all_prefixes, _l3_render_locants = _l3_apply(
+        mol, _l3_parent_atoms, _l3_scope_ok, _l3_render_from, all_prefixes, _l3_unlocanted_alt,
+        not (_n_hydroxy or suffix_locants or double_locants or triple_locants), _acetic_context)
 
     # Aldehyde arm (after any _l3 re-render, the acid arm's prefix list). None -> systematic.
     _ald_result = (
@@ -3010,7 +3002,10 @@ def name_polyfunctional(features: Any) -> Optional[str]:
         if descriptors:
             stereo_prefix = format_stereodescriptor_string(descriptors)
             sys_name = f"{stereo_prefix}{sys_name}"
-            if not _acetic_context:
+            if _l3_applied and not _acetic_context:
+                name = _l3_descriptor_name(descriptors, _l3_render_locants, name,
+                                           lambda: f"{stereo_prefix}{_systematic_assembly(_located_prefixes)}")
+            elif not _acetic_context:
                 name = f"{stereo_prefix}{name}"
             elif (len(descriptors) == 1 and descriptors[0][0] == 2
                     and descriptors[0][1] in ('R', 'S', 'r', 's')):
@@ -3487,6 +3482,7 @@ def _generate_alkyl_prefixes_for_polyfunctional(
     features: Any, skip_acyloxy: bool = False,
     exclude_branch_atoms: Optional[Set[int]] = None,
     fg_prefix_atoms: Optional[Set[int]] = None,
+    unlocanted_out: Optional[dict] = None,
 ) -> Optional[List[str]]:
     """
     Generate alkyl substituent prefixes for polyfunctional compounds.
@@ -3995,15 +3991,82 @@ def _generate_alkyl_prefixes_for_polyfunctional(
 
     # Build formatted prefixes using format_substituent_prefix for proper
     # complex substituent handling (e.g., bis(acetyloxy) not bisacetyloxy)
-    from ..assembly.naming_utils import format_substituent_prefix as _fmt_sub
     prefixes = []
     for name, locants in substituent_groups.items():
-        count = len(locants)
-        sorted_locs = sorted(locants)
-        formatted = _fmt_sub(name, sorted_locs, count)
-        prefixes.append(formatted)
+        prefixes.append(_walk_prefix(name, sorted(locants), unlocanted_out))
 
     return prefixes
+
+
+def _walk_prefix(name: str, sorted_locs: List[int], unlocanted_out: Optional[dict]) -> str:
+    """The walk's prefix, formatted by ``format_substituent_prefix`` (bis(acetyloxy), not bisacetyloxy); for a
+    one-locant prefix its locant-free spelling, from the same renderer, is recorded in
+    ``unlocanted_out`` for the symmetric-parent licence (:func:`_l3_apply`)."""
+    from ..assembly.naming_utils import format_substituent_prefix
+    formatted = format_substituent_prefix(name, sorted_locs, len(sorted_locs))
+    if unlocanted_out is not None and len(sorted_locs) == 1:
+        # the same renderer with no locant: the enclosing marks stay those of the locanted spelling
+        unlocanted_out[formatted] = (format_substituent_prefix(name, [], 1), sorted_locs[0])
+    return formatted
+
+
+def _l3_parent_compound(features: Any, principal_chain) -> Tuple[set, bool]:
+    """``(parent compound atoms, the licence is blocked)`` for the symmetric-parent licence of
+    :func:`name_polyfunctional`.
+
+    A C=C or C#C bond, or an E/Z unit, that touches the parent compound blocks it (a C-2 ylidene's E/Z takes its chain
+    locant, the Blue Book); one inside the substitution does not. A stereodescriptor adds no locant (user
+    decision 2026-12-07): descriptors are "preceded by a numerical or letter locant ... when such locants are present"
+    , so a stereocentre on an interior chain carbon of the parent compound, or one inside the substitution,
+    leaves the licence alone, and the parent's descriptor is written bare ('(S)-aminobutanedioic acid',
+    :func:`_l3_descriptor_name`). Any other stereocentre on the parent compound blocks it."""
+    from ..assembly.handlers._handler_shared import l3_parent_compound_atoms
+    atoms = l3_parent_compound_atoms(features)
+    interior = {int(i) for i in (principal_chain or ())[1:-1]}
+    blocks = any(int(sc.get('idx', -1)) in atoms and int(sc.get('idx', -1)) not in interior
+                 for sc in (features.stereocenters or ()))
+    bonds = list(features.double_bonds or ()) + list(getattr(features, 'triple_bonds', None) or ())
+    blocks = blocks or any(int(i) in atoms for b in bonds for i in b[:2])
+    blocks = blocks or any(int(i) in atoms for db in (getattr(features, 'double_bond_stereo', None) or ())
+                           for i in (db.get('atoms', ()) if isinstance(db, dict) else ()))
+    return atoms, blocks
+
+
+def _l3_note_unlocanted(ring_prefix: Any, unlocanted_out: dict) -> str:
+    """The ring prefix's text, its locant-free spelling recorded for :func:`_l3_apply` when it has one locant."""
+    if ring_prefix.text_without_locants and len(ring_prefix.locants or ()) == 1:
+        unlocanted_out[ring_prefix.text] = (ring_prefix.text_without_locants, ring_prefix.locants[0])
+    return ring_prefix.text
+
+
+def _l3_apply(mol, parent_atoms, scope_ok, render_from, prefixes, unlocanted, scope_free, acetic=False):
+    """``(applied, prefixes, locants)``: the symmetric-parent licence applied to the one prefix of the name.
+
+    An FG prefix the loop cleared (``render_from``) is re-rendered from its parts; a ring or walk prefix
+    ('acetamidobutanedioic acid') takes its recorded locant-free spelling once the same structural licence fires.
+    ``scope_free``: no N-hydroxy prefix, suffix, double or triple bond locant is cited. The acetic arm omits its
+    locant itself, so a ring or walk prefix there is left to it (``acetic``)."""
+    if not scope_free or len(prefixes) != 1:
+        return False, prefixes, ()
+    if render_from is not None:
+        return True, [format_fg_prefix(render_from[0], [], render_from[1])], render_from[2]
+    if acetic or not scope_ok or prefixes[0] not in unlocanted:
+        return False, prefixes, ()
+    from ..assembly.locant_omission import l3_locant_omitted_for_parent_atoms
+    text, loc = unlocanted[prefixes[0]]
+    if l3_locant_omitted_for_parent_atoms(mol, parent_atoms, prefix_locants=[loc], suffix_locants=[],
+                                          parent_cites_locants=False, stereo_text=""):
+        return True, [text], (loc,)
+    return False, prefixes, ()
+
+
+def _l3_descriptor_name(descriptors, locants, name: str, located) -> str:
+    """The descriptor block of a name whose symmetric-parent licence fired: the substituted carbon's one R/S descriptor
+    goes bare with the omitted locant ('(S)-aminobutanedioic acid'); any other block keeps the located spelling
+    (``located()``), which cites every locant."""
+    if len(descriptors) == 1 and descriptors[0][0] in locants and descriptors[0][1] in ('R', 'S', 'r', 's'):
+        return f"({descriptors[0][1]})-{name}"
+    return located()
 
 
 def _merge_bare_duplicate_prefixes(prefixes: List[str]) -> List[str]:

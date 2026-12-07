@@ -41,11 +41,6 @@ from tests.support.pin_tiers import assert_declined_at_default, assert_pin_at_bo
 pytestmark = pytest.mark.opsin_gate
 
 DECLINED_ROWS = [
-    #
-    "CNC(=O)CCc1cc(CC(C)C(N)=O)ccc1C",
-    "CNC(=O)CCc1ccccc1CC(C)C(N)=O",
-    "NC(=O)CCc1ccccc1CCCC(=O)NC",              # the N-methylamide chain is the longer one
-    "NC(=O)CCc1ccc(CCC(=O)NC)cc1",             # equal chains, the N-methylamide has more prefixes
     "NC(=O)CCc1ccc(/C=C/C(=O)NC)cc1",          # the N-methylamide chain has the multiple bond
     # built as the PIN, tests/unit/rules/test_acid_halide_pseudohalide_infix.py
     #
@@ -93,6 +88,23 @@ CONTROL_ROWS = [
 @pytest.mark.parametrize("smiles", DECLINED_ROWS)
 def test_declined_at_the_pin_tier_and_kept_below(smiles):
     assert_declined_at_default(smiles)
+
+
+# the producer builds these on the senior chain, that of the N-methylamide, and the check reads which amide the name
+# is built on: the PIN ships ('3-[5-(3-amino-2-methyl-3-oxopropyl)-2-methylphenyl]-N-methylpropanamide (PIN)')
+SENIOR_AMIDE_CHAIN_PINS = [
+    ("CNC(=O)CCc1cc(CC(C)C(N)=O)ccc1C", "3-[5-(3-amino-2-methyl-3-oxopropyl)-2-methylphenyl]-N-methylpropanamide"),
+    ("CNC(=O)CCc1ccccc1CC(C)C(N)=O", "3-[2-(3-amino-2-methyl-3-oxopropyl)phenyl]-N-methylpropanamide"),
+    # the N-methylamide chain is the longer one
+    ("NC(=O)CCc1ccccc1CCCC(=O)NC", "4-[2-(3-amino-3-oxopropyl)phenyl]-N-methylbutanamide"),
+    # equal chains, the N-methylamide has more prefixes
+    ("NC(=O)CCc1ccc(CCC(=O)NC)cc1", "3-[4-(3-amino-3-oxopropyl)phenyl]-N-methylpropanamide"),
+]
+
+
+@pytest.mark.parametrize("smiles,pin", SENIOR_AMIDE_CHAIN_PINS)
+def test_the_senior_amide_chain_name_is_the_pin(smiles, pin):
+    assert_pin_at_both_tiers(smiles, pin)
 
 
 @pytest.mark.parametrize("smiles,pin", ADDED_HYDROGEN_PINS)

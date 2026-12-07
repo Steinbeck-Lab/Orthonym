@@ -17,13 +17,17 @@ its suffix) and the substituents of the amide nitrogen; the chain with the great
 multiple bonds ("The senior ring, ring system or principal chain has the greater number of
 multiple bonds";: it decides when to do not, so before), then the greater
 number of prefixes, then the lower set of locants ('N' first) is the parent. The name is a failure when the other
-chain wins (the check abstains on every shape it does not model). No naming code, no OPSIN.
+chain wins (the check abstains on every shape it does not model). The name's own parent is read from the 'N' locants
+of its top-level prefixes, one per substituent of the parent amide's nitrogen: when they count the kind of the senior
+amide, the producer took the senior chain and the name passes (the book's '...-N-methylpropanamide (PIN)'). No
+naming code, no OPSIN.
 """
 from __future__ import annotations
 
 from rdkit import Chem
 
 from ..pin_spelling import SpellingFailure, register
+from .models import read_units
 
 _AMIDE = Chem.MolFromSmarts("[CX3;!R](=[OX1])[NX3;!R;!$(N-[!#6;!#1])]")
 #: the order of the kinds in which the producers take the principal group (primary before secondary before tertiary)
@@ -87,6 +91,18 @@ def _chain_key(mol, carbonyl: int, nitrogen: int, oxygen: int):
     return min(keys) if keys else None
 
 
+def _parent_amide_kind(name: str):
+    """The number of substituents on the nitrogen of the name's parent amide: the 'N' locants of its top-level
+    prefixes ('N-methyl' 1, 'N,N-dimethyl' 2). None when the name is not read."""
+    parsed = read_units(name)
+    if parsed is None:
+        return None
+    top = [p for p in parsed[2] if p.unit.encl is None and (p.parent or '').endswith('amide')]
+    if len(top) != 1:
+        return None
+    return sum(1 for pr in top[0].prefixes for loc in pr.locs if loc == 'N')
+
+
 @register('P-45.2')
 def amide_chain_parent_check(mol, name):
     """Two acyclic carboxamide groups of different kinds on two chains, the chain of the first kind not the senior
@@ -114,5 +130,7 @@ def amide_chain_parent_check(mol, name):
     k_first, k_second = _chain_key(mol, first[1], first[2], first[3]), _chain_key(mol, second[1], second[2], second[3])
     if k_first is None or k_second is None or k_second >= k_first:
         return None
+    if _parent_amide_kind(name) == second[0]:
+        return None                                  # the name is built on the senior chain, that of the other kind
     return SpellingFailure('P-45.2', "the parent chain carries the amide of the first kind, but the chain of the "
                                      "other amide has the lower locants for the prefixes ('N,3' before '2,3')")

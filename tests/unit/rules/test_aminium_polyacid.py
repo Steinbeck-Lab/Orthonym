@@ -318,9 +318,9 @@ def test_multi_branch_onium_atom_drop_declines_directly():
 # "2-[(4-bromophenyl)methyl]pyridine (PIN)".
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smi,expected", [
-    ("[NH3+]CC(CC(=O)[O-])C(=O)[O-]", "2-(azaniumylmethyl)butanedioate"),
-    ("[NH3+]CC(CC(=O)[O-])C(=O)[O-].[Na+]", "sodium 2-(azaniumylmethyl)butanedioate"),
-    ("[NH3+]CCC(CC(=O)[O-])C(=O)[O-]", "2-(2-azaniumylethyl)butanedioate"),
+    ("[NH3+]CC(CC(=O)[O-])C(=O)[O-]", "(azaniumylmethyl)butanedioate"),
+    ("[NH3+]CC(CC(=O)[O-])C(=O)[O-].[Na+]", "sodium (azaniumylmethyl)butanedioate"),
+    ("[NH3+]CCC(CC(=O)[O-])C(=O)[O-]", "(2-azaniumylethyl)butanedioate"),
     ("[NH3+]CC(CC(=O)[O-])CC(=O)[O-]", "3-(azaniumylmethyl)pentanedioate"),
     ("C[N+](C)(C)CC(CC(=O)[O-])C(=O)[O-]", "2-[(N,N-dimethylmethanaminiumyl)methyl]butanedioate"),
     ("C[NH+](C)CC(CC(=O)[O-])C(=O)[O-]", "2-[(dimethylazaniumyl)methyl]butanedioate"),

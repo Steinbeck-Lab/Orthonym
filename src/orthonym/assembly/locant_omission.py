@@ -1602,6 +1602,18 @@ def l3_locant_omitted_for_parent_atoms(
         return False
 
     rw = Chem.RWMol(mol)
+    # The parent compound is the parent with a hydrogen atom in place of the substitution, and the rule counts
+    # kinds of substitutable hydrogen, a property of the constitution: the attachment atom takes its hydrogen back
+    # (a bracket atom such as '[C@@H]' keeps a fixed count, which left a radical '[CH]'), and stereo marks are
+    # cleared, as a descriptor adds no locant (decision 2026-12-07, the Blue Book).
+    for idx in parent_set:
+        a = rw.GetAtomWithIdx(idx)
+        a.SetChiralTag(Chem.ChiralType.CHI_UNSPECIFIED)
+        if any(nb.GetIdx() not in parent_set for nb in a.GetNeighbors()):
+            a.SetNoImplicit(False)
+            a.SetNumExplicitHs(0)
+    for b in rw.GetBonds():
+        b.SetStereo(Chem.BondStereo.STEREONONE)
     for idx in sorted(range(n_atoms), reverse=True):
         if idx not in parent_set:
             rw.RemoveAtom(idx)
