@@ -810,6 +810,8 @@ def component_sort_key(frag_smi: str, n_oxide_first: bool = True) -> tuple:
     if bucket == 0:
         try:
             pg, pg_matches = get_principal_group(frag_mol, detect_functional_groups(frag_mol))
+            from orthonym.rules.seniority import ring_amidine_class
+            pg = ring_amidine_class(frag_mol, pg, pg_matches)     # a ring C=N 'amidine' is an amine or a heterocycle
             if pg is not None and pg in SENIORITY_ORDER:
                 seniority = seniority_index(pg, frag_mol, pg_matches)
                 n_groups = len(pg_matches)

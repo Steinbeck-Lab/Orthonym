@@ -241,8 +241,12 @@ def test_a_junior_naming_that_ran_out_of_a_hang_budget_adds_nothing_to_the_seed(
 #: producer now (the Blue Book: the ring -SO2- is the suffix 'dione' of the lambda heterocycle, senior to
 #: the amine of), a name with no spelling failure, so the offer has no junior naming to make; the
 #: ring ketone keeps the '1,1-dioxo' prefix (a ketone beside the heterone is not a case of it) and the row reaches the
-#: junior namings (1 and 2) as the replaced row did
-OFFERED_ROWS = ["CN(C)CCCNC(=O)OCC1(CCCCC1)COC(=O)NC2CCCCC2", "CCN(CC)CCCC(C)NC1CCS(=O)(=O)C1=O"]
+#: junior namings (1 and 2) as the replaced row did. 2026-12-06 (rte lane): the ring C=O beside the ring sulfone is read
+#: as a ring ketone, so that row is named '3-{[5-(diethylamino)pentan-2-yl]amino}-1λ6-thiolane-1,1,2-trione' (one suffix
+#: for the ring ketone and the heterone, as 'diethyl-1λ6,2λ4-diselane-1,1,2-trione', the Blue Book) and has no
+#: junior naming to make; the guanidine row takes its place (junior naming 1; the carbamate row reaches 1 and 2)
+OFFERED_ROWS = ["CN(C)CCCNC(=O)OCC1(CCCCC1)COC(=O)NC2CCCCC2",
+                "C1CCC(CC1)NC(=NCCNCCCNNC(=NC2CCCCC2)NC3CCCCC3)NC4CCCCC4"]
 
 
 @pytest.mark.parametrize("smiles", OFFERED_ROWS)

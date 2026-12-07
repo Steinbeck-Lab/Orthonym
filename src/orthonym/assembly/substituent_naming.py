@@ -5964,7 +5964,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
             "polyhydroxy", "locants borrowed from the capped molecule's numbering")
 
     # ---- Multi-FG ketone: -dione, -trione ----
-    m_dione = re.search(r'[,-](\d+(?:,\d+)*)-([dt]i|tri|tetra)one$', name)
+    m_dione = re.search(r'[,-](\d+[a-z]?(?:,\d+[a-z]?)*(?:\([^)]*\))?)-([dt]i|tri|tetra)one$', name)  # '-2,4(1H,3H)-dione'
     if m_dione:
         return _decline_unjustifiable(
             "polyoxo", "locants borrowed from the capped molecule's numbering")
@@ -6005,7 +6005,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
     # already-correct sibling "Locanted alcohol" pattern two blocks up
     # (`r'-(\d+)-ol$'`, documented there to match saturated/unsaturated/bare
     # forms alike).
-    m_one = re.search(r'-(\d+)-one$', name)
+    m_one = re.search(r'-(\d+[a-z]?(?:\([^)]*\))?)-one$', name)    # added hydrogen ('-2(5H)-one', the Blue Book)
     if m_one:
         return _decline_unjustifiable(
             "oxo", "locant borrowed from the capped molecule's numbering")
