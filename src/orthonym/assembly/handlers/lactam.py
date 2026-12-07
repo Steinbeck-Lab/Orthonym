@@ -73,7 +73,8 @@ def name_lactam(
     # Coverage guard (same as lactone): macrocycles bypass; so does a lactam with a C-acyl group on its nitrogen and no
     # other C=O or heterone (the lactam ring is then the parent, ``_holds_the_only_carbonyls``).
     if not (ring_size > 8 or total_heavy <= ring_size + 8
-            or _holds_the_only_carbonyls(features.mol, lactam_info)):
+            or _holds_the_only_carbonyls(features.mol, lactam_info)
+            or _the_ring_is_the_only_parent(features.mol, lactam_info)):
         return None
 
     lactam_name = name_monocyclic_lactam(features.mol)
@@ -114,6 +115,82 @@ def _holds_the_only_carbonyls(mol: Any, info: dict) -> bool:
     own = {info["carbonyl_idx"], *acyl}
     return bool(acyl) and not any((is_carbonyl_carbon(a) and a.GetIdx() not in own) or is_heterone_atom(a)
                                   for a in mol.GetAtoms())
+
+
+#: groups that rank below the ketones and are cited only as prefixes beside a lactam (hydroxy compounds, amines, ethers and
+#: sulfides, halogens, C=C and C#C): the lactam ring, the one holder of a C=O, is then the parent ("cyclic amides are
+#: named as pseudoketones", heading "PSEUDOKETONES", the Blue Book; "The senior parent structure has the maximum
+#: number of substituents corresponding to the principal characteristic group", the Blue Book). A closed list: a
+#: group not on it (an ester of an inorganic acid such as a nitrite or a thiocyanate, an acid, a nitrile, an imide, a
+#: nitro group) leaves the size guard as it was.
+_JUNIOR_PREFIX_GROUPS = frozenset({
+    "alcohol", "primary_alcohol", "secondary_alcohol", "tertiary_alcohol", "phenol", "thiol",
+    "primary_amine", "secondary_amine", "tertiary_amine", "aromatic_amine",
+    "ether", "aromatic_ether", "vinyl_ether", "thioether",
+    "fluoro", "chloro", "bromo", "iodo", "alkene", "alkyne"})
+
+#: atoms whose acids, esters, halides and amides the perceived groups do not all cover (an arsinite, a stibinite, a
+#: borinic acid, a phosphorus acid halide): a lactam beside one of them keeps the size guard
+_UNCOVERED_ACID_ATOMS = frozenset({"B", "P", "As", "Sb", "Bi"})
+_HALOGENS = frozenset({"F", "Cl", "Br", "I"})
+_CHALCOGENS = frozenset({"O", "S", "Se", "Te"})
+
+
+def _the_ring_is_the_only_parent(mol: Any, info: dict) -> bool:
+    """True when a lactam of any size is the parent. All of these hold:
+
+    - the molecule the caller asked about (``outermost_name_input``) is one neutral part without radicals and has as many
+      heavy atoms as ``mol`` (an ion or a salt reaches the handler as its neutral parent and keeps its own route);
+    - the lactam C=O is the only carbonyl and no heterone atom is present;
+    - no B, P, As, Sb or Bi atom, and no halogen bonded to a chalcogen (a thiohypochlorite, a hypochlorite);
+    - every other perceived group is on :data:`_JUNIOR_PREFIX_GROUPS`, or is a reading of the lactam (it holds its C=O);
+    - no ring of the same size with the same heteroatoms is bonded to the lactam ring (a ring assembly is the parent);
+    - no acyclic part holds four or more heteroatoms (a chain that may take 'a' nomenclature)."""
+    from ...perception.functional_groups import detect_functional_groups
+    from ...rules.lactams import is_carbonyl_carbon, is_heterone_atom
+    from ..fragment_naming import outermost_name_input
+    outer = outermost_name_input()
+    outer_mol = Chem.MolFromSmiles(outer) if outer else mol
+    if (outer_mol is None or '.' in (outer or '') or outer_mol.GetNumHeavyAtoms() != mol.GetNumHeavyAtoms()
+            or any(a.GetFormalCharge() or a.GetNumRadicalElectrons() for a in outer_mol.GetAtoms())):
+        return False
+    c = info["carbonyl_idx"]
+    for a in mol.GetAtoms():
+        if ((is_carbonyl_carbon(a) and a.GetIdx() != c) or is_heterone_atom(a) or a.GetSymbol() in _UNCOVERED_ACID_ATOMS
+                or (a.GetSymbol() in _HALOGENS and any(n.GetSymbol() in _CHALCOGENS for n in a.GetNeighbors()))):
+            return False
+    for key, matches in detect_functional_groups(mol).items():
+        if matches and key not in _JUNIOR_PREFIX_GROUPS and not all(c in m for m in matches):
+            return False
+    ring = set(info["ring_atoms"])
+    def _kind(atoms):
+        return len(atoms), sorted(mol.GetAtomWithIdx(i).GetSymbol() for i in atoms if mol.GetAtomWithIdx(i).GetSymbol() != 'C')
+    own = _kind(ring)
+    for other in mol.GetRingInfo().AtomRings():
+        if not ring & set(other) and _kind(other) == own and any(
+                mol.GetBondBetweenAtoms(i, j) is not None for i in ring for j in other):
+            return False
+    return _most_heteroatoms_in_an_acyclic_part(mol) < 4
+
+
+def _most_heteroatoms_in_an_acyclic_part(mol: Any) -> int:
+    """The largest number of chain heteroatoms (no C, no halogen, two or more neighbours) in one connected set of atoms
+    outside rings: four of them may make an 'a' chain ("2,5,8,11-tetraoxatridecane"), however branched."""
+    seen, best = set(), 0
+    for start in (a.GetIdx() for a in mol.GetAtoms() if not a.IsInRing()):
+        if start in seen:
+            continue
+        seen.add(start)
+        stack, count = [start], 0
+        while stack:
+            atom = mol.GetAtomWithIdx(stack.pop())
+            count += atom.GetSymbol() not in ('C', *_HALOGENS) and atom.GetDegree() >= 2
+            for nb in atom.GetNeighbors():
+                if nb.GetIdx() not in seen and not nb.IsInRing():
+                    seen.add(nb.GetIdx())
+                    stack.append(nb.GetIdx())
+        best = max(best, count)
+    return best
 
 
 __all__ = ["name_lactam", "_is_lactam"]

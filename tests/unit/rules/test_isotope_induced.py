@@ -128,7 +128,7 @@ def test_the_marks_of_a_prefix_that_gains_a_group_step_up():
 #: (smiles, name, rule); the production gate is on, as ``name`` reads in a run
 CASES = [
     ("[H][C@]1([C@@](C(=O)N1C2=CC=CC=C2)(C)C=C)[2H]",
-     "(3R,4R)-3-ethenyl-3-methyl-2-oxo-1-phenyl(4-2H1)azetidine",
+     "(3R,4R)-3-ethenyl-3-methyl-1-phenyl(4-2H1)azetidin-2-one",
      "P-82.4: the descriptor of the CHD joins the group of the centre the molecule has"),
     ("[2H]C[C@@H](C)OS(=O)(=O)C1=CC=C(C=C1)Br",
      "(2R)-(1-2H1)propan-2-yl 4-bromobenzene-1-sulfonate",
