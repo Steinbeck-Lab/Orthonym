@@ -48,6 +48,15 @@ DEFAULT_TIER_DECLINES = frozenset({
     # the Blue Book '(N,N-dimethylmethanaminiumyl)acetate (PIN)')
     "C[NH+](C)CC(CC(=O)[O-])C(=O)[O-]",
     "NC(N)=[NH+]CC(CC(=O)[O-])C(=O)[O-]",
+    # a monosubstituted butanedioate has two readings: the symmetric-parent rule omits the locant (the Blue Book),
+    # the book's 'diacetic 2-methylbutanedioic dianhydride (PIN)' keeps it; no spelling is the PIN
+    # (tests/unit/validation/test_symmetric_diacid_locant.py)
+    "[NH3+]C(CC(=O)[O-])C(=O)[O-]",
+    "C[N+](C)(C)C(CC(=O)[O-])C(=O)[O-]",
+    "[NH3+]CC(CC(=O)[O-])C(=O)[O-]",
+    "[NH3+]CC(CC(=O)[O-])C(=O)[O-].[Na+]",
+    "[NH3+]CCC(CC(=O)[O-])C(=O)[O-]",
+    "C[N+](C)(C)CC(CC(=O)[O-])C(=O)[O-]",
 })
 # ... whose best-effort name is another one (it reads back exactly)
 # Leads item 29: 'NC(N)=[NH+]CC(CC(=O)[O-])C(=O)[O-]' and '[NH2+]=C(N)NCC(CC(=O)[O-])C(=O)[O-]' are
@@ -60,7 +69,11 @@ DEFAULT_TIER_DECLINES = frozenset({
 # (neither is the PIN: the default tier declines both, 'azaniumyl' is the unmarked prefix): the choice of
 # the form whose canonical SMILES comes first is a determinism choice (one species, one name whatever
 # the drawing), not a nomenclature one, and the structure is right either way.
-BEST_EFFORT_NAMES_IT_OTHERWISE = frozenset({"NC(N)=[NH+]CC(CC(=O)[O-])C(=O)[O-]"})
+# The two quaternary rows of the two-reading butanedioates: best-effort cites the cation as '(trimethylazaniumyl)', as it
+# did before they left the PIN tier.
+BEST_EFFORT_NAMES_IT_OTHERWISE = frozenset({"NC(N)=[NH+]CC(CC(=O)[O-])C(=O)[O-]",
+                                            "C[N+](C)(C)C(CC(=O)[O-])C(=O)[O-]",
+                                            "C[N+](C)(C)CC(CC(=O)[O-])C(=O)[O-]"})
 
 
 def _declined_pin_row(smiles):

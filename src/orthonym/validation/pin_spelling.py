@@ -97,6 +97,7 @@ BUILTIN_CHECK_MODULES = (
     "orthonym.validation.spelling.checks_ring_n_pseudoester",
     "orthonym.validation.spelling.checks_carbamate_ester",
     "orthonym.validation.spelling.checks_boron_phosphorus_ester",
+    "orthonym.validation.spelling.checks_symmetric_diacid",
     "orthonym.validation.spelling.checks_amine_beside_amide",
     "orthonym.validation.spelling.checks_suffix_class_prefix",
     "orthonym.validation.spelling.checks_amide_class_prefix",

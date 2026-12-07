@@ -2098,9 +2098,13 @@ def _l3_prefix_locant_omitted(features: Any, fragments: List["NameFragment"]) ->
     # group(s) -- for `chloropropanedioic acid` the three chain carbons and BOTH
     # -COOH. Everything else is the one substitution, and
     # `l3_locant_omitted_for_parent_atoms` proves structurally that it is exactly one.
+    # A chain parent with a ring substituent ('phenylbutanedioic acid') still carries that ring as
+    # `principal_ring`: the ring is the substitution then, not part of the parent compound.
     parent_atoms = set()
-    for seq in (getattr(features, "principal_chain", None) or (),
-                getattr(features, "principal_ring", None) or ()):
+    seqs = [getattr(features, "principal_chain", None) or ()]
+    if not getattr(features, "chain_is_parent", False):
+        seqs.append(getattr(features, "principal_ring", None) or ())
+    for seq in seqs:
         for idx in seq:
             parent_atoms.add(int(idx))
     for match in (getattr(features, "principal_group_atoms", None) or ()):

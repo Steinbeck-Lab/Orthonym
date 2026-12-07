@@ -50,10 +50,20 @@ def test_amide_chain_does_not_apply(smiles):
 
 
 @pytest.mark.opsin_gate
-def test_n_acyl_aspartic_acid_keeps_the_pin():
-    row = tier_row("CC(=O)NCC(=O)NCC(=O)NCC(=O)NC(CC(=O)O)C(=O)O", "pin")
-    assert (row["name"], row["tier"]) == ("2-{2-[2-(2-acetamidoacetamido)acetamido]acetamido}butanedioic acid",
+def test_n_acyl_glutamic_acid_keeps_the_pin():
+    row = tier_row("CC(=O)NCC(=O)NCC(=O)NCC(=O)NC(CCC(=O)O)C(=O)O", "pin")
+    assert (row["name"], row["tier"]) == ("2-{2-[2-(2-acetamidoacetamido)acetamido]acetamido}pentanedioic acid",
                                           "pin_verified"), row
+
+
+@pytest.mark.opsin_gate
+def test_n_acyl_aspartic_acid_locanted_name_is_below_the_pin():
+    """The 'a' chain does not apply; the locant on the one substitution of butanedioic acid does: the PIN cites none
+    (the Blue Book, 'chlorobutanedioic acid (PIN)'), so the locanted name ships below the PIN."""
+    assert tier_row("CC(=O)NCC(=O)NCC(=O)NCC(=O)NC(CC(=O)O)C(=O)O", "pin")["tier"] == "abstain"
+    row = tier_row("CC(=O)NCC(=O)NCC(=O)NCC(=O)NC(CC(=O)O)C(=O)O", "best-effort")
+    assert (row["name"], row["tier"]) == ("2-{2-[2-(2-acetamidoacetamido)acetamido]acetamido}butanedioic acid",
+                                          "systematic_verified"), row
 
 
 @pytest.mark.opsin_gate
