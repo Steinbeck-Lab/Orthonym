@@ -25,7 +25,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from rdkit import Chem
 from rdkit.Chem import BondType
 
-from ..perception.molcache import bonds_of  # audit 2026-09-03 (S2): per-call atom/bond tuples
+from ..perception.molcache import bonds_of, canon_smiles  # audit 2026-09-03 (S2): per-call atom/bond tuples
 from ..perception.rings import find_ring_bridgeheads, get_spiro_atoms
 from .locants import compare_locant_sets, compound_aware_multibond_set
 
@@ -403,7 +403,7 @@ def name_bicyclo_system(mol) -> Optional[str]:
     from ..data.bicyclo_systems import get_retained_bicyclo_name
 
     # Check for retained name first
-    canonical = Chem.CanonSmiles(Chem.MolToSmiles(mol))
+    canonical = canon_smiles(Chem.MolToSmiles(mol))
     retained = get_retained_bicyclo_name(canonical)
     if retained:
         return retained
@@ -1137,7 +1137,7 @@ def get_complete_bicyclo_data(mol, suffix_ring_atoms: Optional[Set[int]] = None)
 
     # Check for retained name
     from ..data.bicyclo_systems import get_retained_bicyclo_name
-    canonical = Chem.CanonSmiles(Chem.MolToSmiles(mol))
+    canonical = canon_smiles(Chem.MolToSmiles(mol))
     retained = get_retained_bicyclo_name(canonical)
 
     # Build base name: use total ring atoms for parent (includes heteroatoms)

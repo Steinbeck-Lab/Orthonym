@@ -52,6 +52,7 @@ from dataclasses import dataclass, field
 from typing import Optional, Set
 
 from rdkit import Chem
+from ..perception.molcache import parse_smiles
 
 from orthonym.jvm_flags import JVM_HYGIENE_FLAGS
 
@@ -361,7 +362,7 @@ def validate_atom_coverage(
         read_with_r = radical_floor_stereo_active() and any(a.GetNumRadicalElectrons() for a in mol.GetAtoms())
         parsed_smiles = _parse_name_with_opsin(name, opsin_jar, allow_radicals=read_with_r)
         if parsed_smiles is not None:
-            parsed_mol = Chem.MolFromSmiles(parsed_smiles)
+            parsed_mol = parse_smiles(parsed_smiles)
             if parsed_mol is not None:
                 parsed_heavy = parsed_mol.GetNumHeavyAtoms()
 

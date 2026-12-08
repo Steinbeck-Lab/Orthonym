@@ -25,6 +25,7 @@ import functools
 from typing import Callable, NamedTuple, Optional, Tuple
 
 from rdkit import Chem
+from ..perception.molcache import parse_smiles
 
 from .. import input_mol as _input_mol
 from ..errors import OrthonymLimitError, is_failure_name
@@ -259,7 +260,7 @@ def _metal_spelling_and_order(smiles, kind):
         # is silent. InChI warns on every metal drawing, "Metal was disconnected": the comparison
         # of the keys below is what they are for, so those warnings are not logged either)
         with rdBase.BlockLogs():
-            mol = Chem.MolFromSmiles(smiles)
+            mol = parse_smiles(smiles)
             if mol is None:
                 return None
             sites = kind.find_sites(mol)

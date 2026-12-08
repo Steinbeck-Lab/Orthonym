@@ -38,6 +38,7 @@ from functools import lru_cache
 from typing import Dict, List, Optional, Tuple
 
 from rdkit import Chem
+from .molcache import parse_smiles
 
 from . import centres_bridge
 
@@ -249,7 +250,7 @@ def standard_reading_mol(smiles: Optional[str]):
     reading (see the module docstring); None when RDKit cannot read ``smiles``."""
     if not smiles:
         return None
-    mol = Chem.MolFromSmiles(smiles)
+    mol = parse_smiles(smiles)
     if mol is None or '@' not in smiles:
         return mol
     if not lone_pair_centres(mol):

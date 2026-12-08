@@ -27,6 +27,7 @@ import re
 from typing import Optional
 
 from rdkit import Chem
+from ..perception.molcache import canon_smiles
 
 logger = logging.getLogger(__name__)
 
@@ -48,7 +49,7 @@ def _build_catalog() -> dict:
             if not name:
                 continue
             try:
-                cs = Chem.CanonSmiles(smi)
+                cs = canon_smiles(smi)
             except Exception:
                 continue
             cat.setdefault(cs, name)
@@ -61,7 +62,7 @@ def _build_catalog() -> dict:
             if not cs_raw:
                 continue
             try:
-                cs = Chem.CanonSmiles(cs_raw)
+                cs = canon_smiles(cs_raw)
             except Exception:
                 continue
             cat.setdefault(cs, name)
@@ -165,7 +166,7 @@ def name_fusion_parent(mol, cage_atoms) -> Optional[str]:
 
     # (1) exact catalog match — 0-wrong by construction, no OPSIN needed.
     try:
-        cs = Chem.CanonSmiles(target)
+        cs = canon_smiles(target)
         cat = _build_catalog()
         hit = cat.get(cs)
         if hit:

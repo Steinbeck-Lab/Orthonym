@@ -2778,7 +2778,7 @@ def _apply_guard3_reorder(mol, sites):
 
 
 import threading as _threading
-from ..perception.molcache import inchikey_of
+from ..perception.molcache import canon_smiles, inchikey_of
 
 _route_reentry = _threading.local()
 # Legitimate route_charged nesting (a zwitterion -> its anion parent -> the
@@ -3196,7 +3196,7 @@ def _quaternary_rt_ok(name: str, mol) -> bool:
         # OPSIN ran and DEFINITIVELY rejected the name -> fail CLOSED.
         return False
     try:
-        opsin_canon = Chem.CanonSmiles(opsin_smi)
+        opsin_canon = canon_smiles(opsin_smi)
         mol_canon = Chem.MolToSmiles(mol, canonical=True)
         return opsin_canon == mol_canon
     except Exception:

@@ -436,7 +436,11 @@ _PROCESS_MISSES = [0]
 
 
 def clear_process_cache() -> None:
-    """Drop every process-wide entry (tests; a worker that changes engine flags)."""
+    """Drop every process-wide entry (tests; a worker that changes engine flags), the spelling-check memo too."""
+    from ..perception.molcache import clear_inchikey_memo
+    from ..validation import spelling_memo
+    spelling_memo.clear()
+    clear_inchikey_memo()
     _process_cache.clear()
     _process_gate.clear()
     _PROCESS_HITS[0] = _PROCESS_MISSES[0] = 0
@@ -559,3 +563,6 @@ def note_nacyl_gate() -> None:
 def nacyl_gate_mark() -> int:
     """The gate count of this thread: a computation reached the gate when the count moved across it."""
     return getattr(_gate, "count", 0)
+
+
+from ..validation import spelling_memo as _spelling_memo  # noqa: E402,F401 - installs the spelling-check memo

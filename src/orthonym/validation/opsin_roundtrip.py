@@ -354,7 +354,8 @@ def opsin_roundtrip_check(
     # 1. Parse name with OPSIN (in the radical offer, a structure with radical electrons is read with -r:
     #    validation/read_back_policy.py)
     from rdkit import Chem
-    input_mol = Chem.MolFromSmiles(smiles)
+    from ..perception.molcache import parse_smiles
+    input_mol = parse_smiles(smiles)
     radical_reading = input_mol is not None and _reads_radicals(input_mol)
     if radical_reading:
         opsin_smiles = opsin_parse(name, jar_version=jar_version, allow_radicals=True)
@@ -369,17 +370,18 @@ def opsin_roundtrip_check(
     # 2. Convert both SMILES to InChI using RDKit
     try:
         from rdkit import Chem
+        from ..perception.molcache import parse_smiles
         from rdkit.Chem.inchi import MolToInchi
 
         # Original SMILES -> InChI
-        mol_orig = Chem.MolFromSmiles(smiles)
+        mol_orig = parse_smiles(smiles)
         if mol_orig is None:
             result["error"] = "invalid_original_smiles"
             return result
         inchi_orig = MolToInchi(mol_orig)
 
         # OPSIN SMILES -> InChI
-        mol_opsin = Chem.MolFromSmiles(opsin_smiles)
+        mol_opsin = parse_smiles(opsin_smiles)
         if mol_opsin is None:
             result["error"] = "invalid_opsin_smiles"
             return result

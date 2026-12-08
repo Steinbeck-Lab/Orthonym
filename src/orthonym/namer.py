@@ -3178,7 +3178,7 @@ def _np_exact_list_name(smiles: Optional[str]) -> Optional[str]:
             NAME_EXACT_NP_PARENTS,
             NATURAL_PRODUCT_DERIVATIVES,
         )
-        mol = Chem.MolFromSmiles(smiles)
+        mol = parse_smiles(smiles)
         if mol is None:
             return None
         canonical = Chem.MolToSmiles(mol, canonical=True)
@@ -3563,7 +3563,7 @@ def compute_features(mol, smiles: Optional[str] = None) -> MolecularFeatures:
     """
     if smiles is None:
         smiles = Chem.MolToSmiles(mol)
-    canonical_smiles = Chem.CanonSmiles(smiles)
+    canonical_smiles = canon_smiles(smiles)
     return Orthonym()._perceive(mol, smiles, canonical_smiles)
 
 
@@ -3974,7 +3974,7 @@ from .perception.charge_shift import (
     has_mobile_cation as _has_mobile_cation,
     kept_stereo as _kept_stereo,
 )
-from .perception.molcache import atoms_of, bonds_of, inchikey_of
+from .perception.molcache import atoms_of, bonds_of, canon_smiles, inchikey_of, parse_smiles
 from .perception.smarts_cache import compiled as _compiled_smarts
 
 #: The SMILES string given to the outermost ``name()`` of this thread (set and cleared
@@ -4942,7 +4942,7 @@ class Orthonym:
         # before the producer try below, whose catch-all (Phase1 B5) turned _name_impl's own "Invalid SMILES" into
         # 'unknown' and let the CLI's --dump-tree exit 0 on garbage. Top level only: a recursive fragment call keeps its
         # fail-soft return; '' parses to an empty molecule. halogen_drawing_scope names a hypervalent Cl or Br first.
-        if smiles and is_top_level_naming() and Chem.MolFromSmiles(smiles) is None:
+        if smiles and is_top_level_naming() and parse_smiles(smiles) is None:
             raise ValueError(f"Invalid SMILES: {smiles}")
         start_naming_session()
         # (ContextVar, Token) pairs THIS frame publishes below; every exit resets
@@ -5116,7 +5116,7 @@ class Orthonym:
             # pass-through when the mol carries no isotope (has_isotopes gate) —
             # zero cost + byte-identical on the entire unlabeled corpus.
             if is_top_level_naming():
-                _iso_probe = Chem.MolFromSmiles(smiles)
+                _iso_probe = parse_smiles(smiles)
                 if _iso_probe is not None:
                     from .rules.isotopes import decorate_isotopic_name, has_isotopes, labels_in_named_hydrogens
                     if has_isotopes(_iso_probe) and not labels_in_named_hydrogens(_iso_probe):
@@ -5188,7 +5188,7 @@ class Orthonym:
             # negative, and skips the extra RDKit parse on the common
             # (non-wildcard) path.
             if '*' in smiles or '#0' in smiles or len(smiles) >= 60:
-                _probe = Chem.MolFromSmiles(smiles)
+                _probe = parse_smiles(smiles)
                 if _probe is not None:
                     _scope = classify_scope_limit(_probe)
                     if _scope is not None:
@@ -5279,7 +5279,7 @@ class Orthonym:
             # Only apply at top level -- decomposition fragments handle stereo
             # through their own naming paths.
             if is_top_level_naming():
-                mol = Chem.MolFromSmiles(smiles)
+                mol = parse_smiles(smiles)
                 if mol is not None:
                     from .assembly.coverage_scoring import retrieve_confidence
                     _conf = retrieve_confidence()
@@ -5388,7 +5388,7 @@ class Orthonym:
                     and not self._disable_opsin_validity_gate
                     and is_top_level_naming() and _is_one_atom_ion_salt(smiles)):
                 from .data import get_general_retained_name, get_unverified_retained_name
-                _canon_salt = Chem.MolToSmiles(Chem.MolFromSmiles(smiles), canonical=True)
+                _canon_salt = Chem.MolToSmiles(parse_smiles(smiles), canonical=True)
                 _salt_word = ((get_general_retained_name(_canon_salt)
                                if self._trivial_fallback else None)
                               or get_unverified_retained_name(_canon_salt))
@@ -5449,7 +5449,7 @@ class Orthonym:
             # input is suppressed right back to the failure sentinel.
             if (is_top_level_naming() and is_failure_name(result)
                     and not self._disable_opsin_validity_gate):
-                _dprobe = Chem.MolFromSmiles(smiles)
+                _dprobe = parse_smiles(smiles)
                 if _dprobe is not None:
                     from .decomposition import try_decompose
                     _dname = _noted("decomposition", _rescues.run(try_decompose, _dprobe, style=self.style), _dprobe)
@@ -5552,7 +5552,7 @@ class Orthonym:
             # name, map the failure to a named code. Keyed off an actual failure
             # so it can never fire on a successfully-named compound.
             if raise_on_limit and is_top_level_naming() and is_failure_name(result):
-                _probe = Chem.MolFromSmiles(smiles)
+                _probe = parse_smiles(smiles)
                 if _probe is not None:
                     raise classify_failure_limit(_probe, smiles=smiles)
             # the MAIN exit. Everything that can rewrite the producer's
@@ -6614,7 +6614,7 @@ class Orthonym:
         floor standing in for a rung candidate that failed its round trip
         (``t4_coverage.last_t4_was_floor_substitute``), so the caller can let a clean-context
         recovery offer the engine's own name first (``_prefer_clean_over_floor_substitute``)."""
-        if is_fullerene(Chem.MolFromSmiles(smiles)):
+        if is_fullerene(parse_smiles(smiles)):
             return None   # the engine names no cage (it declines one in seconds): a fullerene has the primary path only
         from .assembly.budget_rescue import recover_beyond_ring_ceiling
         origin: dict = {}
@@ -6827,13 +6827,13 @@ class Orthonym:
         # falls through to the valid von-Baeyer name below -- no regression,
         # 0-wrong. Best-effort only, so PIN/default output is unchanged.
         if self._general_fallback_unverified:
-            _mol_up = Chem.MolFromSmiles(smiles)
+            _mol_up = parse_smiles(smiles)
             if _mol_up is not None:
                 _fused_up = self._try_retained_fused_upgrade(_mol_up, smiles)
                 if _fused_up is not None:
                     return _fused_up
         try:
-            mol = Chem.MolFromSmiles(smiles)
+            mol = parse_smiles(smiles)
             if mol is None:
                 return None
             from .assembly.general_engine import name_general
@@ -7009,8 +7009,8 @@ class Orthonym:
                                 _r_ok = False
                                 if _r_smi is not None:
                                     try:
-                                        _r_ok = (Chem.CanonSmiles(_r_smi)
-                                                 == Chem.CanonSmiles(smiles))
+                                        _r_ok = (canon_smiles(_r_smi)
+                                                 == canon_smiles(smiles))
                                     except Exception:
                                         _r_ok = False
                                 if _r_ok:
@@ -7672,7 +7672,7 @@ class Orthonym:
             if _audit_mode != "off":
                 from .assembly.fragment_naming import is_top_level_naming as _cov_is_top_level
                 if _cov_is_top_level() and not is_failure_name(name):
-                    _cov_mol = Chem.MolFromSmiles(smiles) if smiles else None
+                    _cov_mol = parse_smiles(smiles) if smiles else None
                     if _cov_mol is not None:
                         from .assembly.coverage_audit import audit_coverage
                         _ger = getattr(self, "_last_ger_result", None)
@@ -7827,7 +7827,7 @@ class Orthonym:
                     # full-RT-passes, or fall back to the UNCHANGED sentinel
                     # otherwise -- WITHOUT the meaningless `audit_coverage`
                     # call on the sentinel string.
-                    _cov_mol = Chem.MolFromSmiles(smiles) if smiles else None
+                    _cov_mol = parse_smiles(smiles) if smiles else None
                     if _cov_mol is not None:
                         self._offers = []
                         self._maybe_append_floor_offers(
@@ -9234,7 +9234,7 @@ class Orthonym:
         count_naming_pass()
 
         # Parse SMILES
-        mol = Chem.MolFromSmiles(smiles)
+        mol = parse_smiles(smiles)
         if mol is None:
             raise ValueError(f"Invalid SMILES: {smiles}")
 
@@ -10748,7 +10748,7 @@ def _descriptive_fallback(smiles: str) -> str:
     if _coord is not None:
         return _coord
     try:
-        mol = Chem.MolFromSmiles(smiles)
+        mol = parse_smiles(smiles)
     except Exception:
         return "unknown"
     return classify_failure_limit(mol, smiles=smiles).message

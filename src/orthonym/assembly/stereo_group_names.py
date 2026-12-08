@@ -42,6 +42,7 @@ import threading
 from typing import Callable, Optional, Tuple
 
 from rdkit import Chem
+from ..perception.molcache import canon_smiles
 
 _ACTIVE = threading.local()
 
@@ -307,7 +308,7 @@ def _partial_forms(smiles: str):
             if order is None or len(order) != out.GetNumAtoms():
                 return None
             forms.append((written, {k for k, old in enumerate(order) if old in members}))
-        if Chem.CanonSmiles(forms[0][0]) == Chem.CanonSmiles(forms[1][0]):
+        if canon_smiles(forms[0][0]) == canon_smiles(forms[1][0]):
             return None                       # inverting the group gives the same compound
         if not _outside_labels_unchanged(mol, members):
             return None

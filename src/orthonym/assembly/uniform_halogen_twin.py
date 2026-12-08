@@ -25,6 +25,7 @@ import contextvars
 from typing import Optional, Tuple
 
 from rdkit import Chem
+from ..perception.molcache import parse_smiles
 
 #: Set while an adduct component is named as a fresh outermost naming (``fragment_naming.name_in_fresh_frame``): the
 #: component is not the caller's input, so its name is not changed here.
@@ -53,7 +54,7 @@ def uniform_halogen_name(name, smiles: str):
     if INSIDE_METAL_REWRITE.get():
         return name
     try:
-        mol = Chem.MolFromSmiles(smiles)
+        mol = parse_smiles(smiles)
         # one halogen, else any one kind of group ('2,3,5,6-tetramethylpyrazine' -> 'tetramethylpyrazine'), else one
         # kind of suffix group ('benzene-1,2,3,4,5,6-hexacarboxylic acid' -> 'benzenehexacarboxylic acid'); a ring of
         # sulfonyl halides is in the last two, and the producer's name decides which spelling applies
@@ -70,7 +71,7 @@ def uniform_halogen_name(name, smiles: str):
             return name
         from ..namer import _caller_input
         caller = _caller_input()
-        caller_mol = Chem.MolFromSmiles(caller) if caller else None
+        caller_mol = parse_smiles(caller) if caller else None
         if caller_mol is None or Chem.MolToSmiles(mol) != Chem.MolToSmiles(caller_mol):
             return name
         twin = next((t for t in (locant_free_spelling(name, f, ion_word=ion_word) for f in found) if t), None)

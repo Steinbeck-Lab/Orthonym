@@ -25,6 +25,7 @@ import re
 from typing import Optional
 
 from rdkit import Chem
+from ..perception.molcache import parse_smiles
 
 from ..data.locant_text import render_locants
 
@@ -61,7 +62,7 @@ def _cp_ring(frag):
 def _surrogate(smiles: str):
     """``(ocene stem, [(cyclopentyl drawing, ring atoms, its SMILES, groups)])`` for an input in scope, one entry per
     substituted ring, else None."""
-    mol = Chem.MolFromSmiles(smiles)
+    mol = parse_smiles(smiles)
     if mol is None:
         return None
     frags = Chem.GetMolFrags(mol, asMols=True)

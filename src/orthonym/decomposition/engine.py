@@ -17,6 +17,7 @@ from collections import deque
 from typing import Dict, List, Optional
 
 from rdkit import Chem
+from ..perception.molcache import parse_smiles
 
 from .amine_suffix import with_ring_heterone_group
 
@@ -2088,7 +2089,7 @@ def _try_single_bond_decompose(mol, bond: Dict, style: str = "pin") -> Optional[
     # Size guard -- each fragment must be strictly smaller than parent
     parent_heavy = mol.GetNumHeavyAtoms()
     for frag in fragments:
-        frag_mol = Chem.MolFromSmiles(frag["smiles"])
+        frag_mol = parse_smiles(frag["smiles"])
         if frag_mol and frag_mol.GetNumHeavyAtoms() >= parent_heavy:
             return None  # Fragment not smaller -- abort
 
@@ -2096,7 +2097,7 @@ def _try_single_bond_decompose(mol, bond: Dict, style: str = "pin") -> Optional[
     # fragments populate the runtime cache before larger ones that may
     # contain similar structural motifs (IUPAC reuse principle).
     def _frag_sort_key(frag):
-        frag_mol = Chem.MolFromSmiles(frag["smiles"])
+        frag_mol = parse_smiles(frag["smiles"])
         return frag_mol.GetNumHeavyAtoms() if frag_mol else 999
     fragments.sort(key=_frag_sort_key)
 
@@ -2186,7 +2187,7 @@ def _try_single_bond_decompose(mol, bond: Dict, style: str = "pin") -> Optional[
                 if (not acid_is_more_senior(acid_frag["smiles"], amine_frag["smiles"])
                         and not _split_parent_amide_is_junior(mol, bond, fragment_names, True)
                         and not _split_parent_is_junior(
-                            mol, _molecule_principal_group(Chem.MolFromSmiles(amine_frag["smiles"])),
+                            mol, _molecule_principal_group(parse_smiles(amine_frag["smiles"])),
                             {bond.get("acid_atom")})):
                     # Amine is more senior -> substitutive naming
                     from ..assembly.naming_utils import (
@@ -2235,7 +2236,7 @@ def _try_single_bond_decompose(mol, bond: Dict, style: str = "pin") -> Optional[
         from .fragment_assembly import _amine_to_prefix
         if not _amine_to_prefix(fragment_names.get("amine") or ""):
             _amine_frag = next((f for f in fragments if f["side"] == "amine"), None)
-            _expressed = (_molecule_principal_group(Chem.MolFromSmiles(_amine_frag["smiles"]))
+            _expressed = (_molecule_principal_group(parse_smiles(_amine_frag["smiles"]))
                           if _amine_frag else None)
     if _split_parent_is_junior(mol, _expressed, {bond.get("acid_atom")}) or _split_parent_amide_is_junior(mol, bond, fragment_names):
         return None
@@ -2407,13 +2408,13 @@ def _try_multi_bond_decompose(
     # Size guard: every fragment must be strictly smaller than parent
     parent_heavy = mol.GetNumHeavyAtoms()
     for frag in fragments:
-        frag_mol = Chem.MolFromSmiles(frag["smiles"])
+        frag_mol = parse_smiles(frag["smiles"])
         if frag_mol and frag_mol.GetNumHeavyAtoms() >= parent_heavy:
             return None
 
     # Sort fragments smallest-first for cache warming
     def _frag_sort_key(frag):
-        frag_mol = Chem.MolFromSmiles(frag["smiles"])
+        frag_mol = parse_smiles(frag["smiles"])
         return frag_mol.GetNumHeavyAtoms() if frag_mol else 999
     fragments.sort(key=_frag_sort_key)
 
@@ -2447,7 +2448,7 @@ def _try_multi_bond_decompose(
         # Bypass for retained core names (adenine, purine, etc.) which correctly
         # identify the key structural feature even when the fragment includes
         # additional atoms (e.g., adenosine-phosphate fragment named "adenine").
-        frag_mol = Chem.MolFromSmiles(frag["smiles"])
+        frag_mol = parse_smiles(frag["smiles"])
         if frag_mol:
             frag_ha = frag_mol.GetNumHeavyAtoms()
             is_retained_core = frag_name.lower() in _RETAINED_CORE_NAMES

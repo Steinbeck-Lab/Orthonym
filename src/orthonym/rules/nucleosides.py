@@ -29,6 +29,7 @@ import contextvars
 from typing import Dict, List, Optional, Tuple
 
 from rdkit import Chem
+from ..perception.molcache import canon_smiles
 from rdkit.Chem import RWMol
 
 from ..data.locant_text import render_locants
@@ -287,7 +288,7 @@ def _sugar_is_plain(mol: Chem.Mol, core: _Core) -> bool:
 
 def _canon(smi: str) -> Optional[str]:
     try:
-        return Chem.CanonSmiles(smi)
+        return canon_smiles(smi)
     except Exception:
         return None
 

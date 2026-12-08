@@ -68,8 +68,10 @@ def round_trips_memoised(candidate_name: str, original_mol: Chem.Mol, stereo_bli
 
 
 #: the context variables a skeleton naming writes and no naming reads back as an input: the memo caches, the
-#: provenance (replayed by ``nested_memo.cached_nested_call``), the scoped tie flag and the last floor flags
-_SKELETON_KEY_OUTPUT_VARS = ("orthonym_memo_", "orthonym_prov_", "orthonym_p45_tie", "t4_last_", "inner_dispatch_stats")
+#: provenance (replayed by ``nested_memo.cached_nested_call``), the scoped tie flag, the last floor flags and
+#: the list of skeleton names a pass noted (appended after each naming, read only after the pass, ``rules/isotopes.py``)
+_SKELETON_KEY_OUTPUT_VARS = ("orthonym_memo_", "orthonym_prov_", "orthonym_p45_tie", "t4_last_", "inner_dispatch_stats",
+                             "noted_isotope_skeletons")
 
 
 def skeleton_naming_key(naming, smiles: str) -> tuple:

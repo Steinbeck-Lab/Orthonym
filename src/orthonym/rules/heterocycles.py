@@ -48,7 +48,7 @@ from ..perception.rings import (
     is_saturated_ring,
 )
 from ..perception.smarts_cache import compiled as _compiled_smarts
-from ..perception.molcache import bonds_of
+from ..perception.molcache import bonds_of, parse_smiles
 
 # Simple multiplicative prefixes for HW naming
 SIMPLE_MULTIPLIERS = multiplier_table(10)
@@ -882,7 +882,7 @@ def get_ring_canonical_smiles(mol, ring_atoms) -> str:
     ring_smiles = Chem.MolFragmentToSmiles(mol, atomsToUse=list(ring_atoms))
 
     # Canonicalize the SMILES
-    ring_mol = Chem.MolFromSmiles(ring_smiles)
+    ring_mol = parse_smiles(ring_smiles)
     if ring_mol:
         return Chem.MolToSmiles(ring_mol, canonical=True)
 
@@ -3002,7 +3002,7 @@ def _mancude_retained_stem(mol, ring_atoms) -> Optional[str]:
                 raw = Chem.MolToSmiles(rw.GetMol())
             except RuntimeError:          # an RDKit invariant on the unsanitized placement
                 continue
-            parsed = Chem.MolFromSmiles(raw)
+            parsed = parse_smiles(raw)
             if parsed is None:            # the placement does not sanitize: no such tautomer
                 continue
             smi = Chem.MolToSmiles(parsed)

@@ -15,6 +15,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from ..data.chain_names import get_chain_prefix as _get_chain_prefix
 from ..data.chain_names import multiplying_prefix
 from ..data.multipliers import multiplier_table
+from ..perception.molcache import canon_smiles
 from .hydro_azine_attachment import hydro_azine_bonded_at_nitrogen
 from .ring_cluster import is_one_ring_cluster
 from .ring_ketone_forms import decorated_ketone_fused_name, ketone_core_numbering
@@ -2986,7 +2987,7 @@ def _compound_ring_on_chain_substituent(
                            if a.GetIdx() not in frag_set]
             _unit_b = Chem.MolFragmentToSmiles(mol, atomsToUse=_complement)
             if (not _unit_a or not _unit_b
-                    or Chem.CanonSmiles(_unit_a) == Chem.CanonSmiles(_unit_b)):
+                    or canon_smiles(_unit_a) == canon_smiles(_unit_b)):
                 return None
         except Exception:
             return None
