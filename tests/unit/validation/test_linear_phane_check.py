@@ -133,7 +133,7 @@ PREFIX_LOWERED = [
     ("Nc1nc(Nc2ccc(Oc3ccc(Oc4ccc(Oc5ccccc5)cc4)cc3)cc2)ccn1",
      "N4-{4-[4-(4-phenoxyphenoxy)phenoxy]phenyl}pyrimidine-2,4-diamine"),
     ("OC(=O)CC(C(=O)O)c1ccc(Oc2ccc(Oc3ccc(Oc4ccc(C(=O)O)cc4)cc3)cc2)cc1",
-     "2-(4-{4-[4-(4-carboxyphenoxy)phenoxy]phenoxy}phenyl)butanedioic acid"),
+     "(4-{4-[4-(4-carboxyphenoxy)phenoxy]phenoxy}phenyl)butanedioic acid"),
 ]
 PREFIX_LOWERED_IDS = ["acetic_acid", "carbamate", "urea", "ethanone", "ethanethione",
                       "ethaneselone", "pyrimidine_diamine", "butanedioic_acid"]

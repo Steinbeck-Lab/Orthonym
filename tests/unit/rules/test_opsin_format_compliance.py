@@ -432,7 +432,7 @@ CANARY_KNOWN_DEFECTS = {
         "DK-NOTEXACT", (202, 316, 338),
     ),
     "N[C@@H](Cc1ccccc1)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](CC(=O)O)C(=O)O": (
-        "(2S)-2-(phenylalanylglutamylamino)butanedioic acid",
+        "(S)-(phenylalanylglutamylamino)butanedioic acid",
         "DK-PEP", (277,),
     ),
     "CCCCCCCC/C=C\\CCCCCCCC(=O)O[C@@H](CO)COC(=O)CCC": (
@@ -597,7 +597,7 @@ CANARY_KNOWN_DEFECTS = {
         "DK-GLYM2", (649,),
     ),
     "N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](CC(=O)O)C(=O)O": (
-        "(2S)-2-(tryptophylglutamylamino)butanedioic acid",
+        "(S)-(tryptophylglutamylamino)butanedioic acid",
         "DK-PEP", (654,),
     ),
     "CC(C)[C@H](N)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](CCC(=O)O)C(=O)O": (

@@ -24,8 +24,10 @@ class TestDicarboxylicAminoAcidBailout:
         'D' or 'L'" -- and the Blue Book itself writes 'L-glutamic acid' inside a
         name."""
         # E-AA (2026-10-31): the retained name is no PIN; INTRODUCTION (the Blue Book): 'Preferred IUPAC names (PINs) are not identified for the compounds in this Chapter'; 'Systematic substitutive names' and Table 10.4 give the systematic name, which the engine now builds first (E-AA).
+        # a stereodescriptor adds no locant (user decision 2026-12-07): descriptors take a locant "when such locants are
+        # present" (the Blue Book), and the one substitution of a symmetric butanedioic acid cites none
         result = name_compound("N[C@@H](CC(=O)O)C(=O)O")
-        assert result == "(2S)-2-aminobutanedioic acid", f"got: {result}"
+        assert result == "(S)-aminobutanedioic acid", f"got: {result}"
 
     def test_glutamic_acid_stereo(self):
         """-07 (a phase): a stereo-tagged free glutamic acid resolves to the
@@ -60,7 +62,7 @@ def test_n_carboxymethyl_aspartic_counts_only_on_chain_acids():
     'butanetrioic' (three -oic on a two-acid parent) and suppressed as unparseable.
     """
     assert name_compound("OC(=O)CNC(CC(=O)O)C(=O)O") == \
-        "2-[(carboxymethyl)amino]butanedioic acid"
+        "[(carboxymethyl)amino]butanedioic acid"
     # a GENUINE tricarboxylic acid (all three C on/attached to the chain) is
     # unaffected -- still the carboxylic-acid suffix form, not a broken 'trioic'.
     assert name_compound("OC(=O)C(CC(=O)O)CC(=O)O") == \

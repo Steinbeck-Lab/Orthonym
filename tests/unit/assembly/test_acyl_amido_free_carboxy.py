@@ -27,8 +27,10 @@ ASP_GLU = "N[C@@H](CC(=O)O)C(=O)N[C@@H](CCC(=O)O)C(=O)O"
 # the engine), the old answer being the retained peptide name or a decline.
 ROWS = [
     (ASP_GLU, "(2S)-2-[(2S)-2-amino-3-carboxypropanamido]pentanedioic acid"),
+    # the one substitution of a symmetric butanedioic acid and its descriptor cite no locant (user
+    # decision 2026-12-07); the carboxy inside the prefix is part of the substitution
     ("N[C@@H](CCC(=O)O)C(=O)N[C@@H](CC(=O)O)C(=O)O",
-     "(2S)-2-[(2S)-2-amino-4-carboxybutanamido]butanedioic acid"),
+     "(S)-[(2S)-2-amino-4-carboxybutanamido]butanedioic acid"),
     ("CC[C@H](C)[C@H](NC(=O)[C@@H](N)CC(=O)O)C(=O)N[C@@H](CCC(N)=O)C(=O)O",
      "(2S)-5-amino-2-{(2S,3S)-2-[(2S)-2-amino-3-carboxypropanamido]-3-methylpentanamido}-5-oxopentanoic acid"),
     # the descriptors come from the original molecule: D-Asp and D-Glu keep their own letters

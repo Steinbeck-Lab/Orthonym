@@ -251,7 +251,8 @@ def test_defect_c_polyfunctional_prefix_locant_omitted(namer, smiles, expected):
         # E-AA (2026-10-31): the systematic names come first, INTRODUCTION (the Blue Book) identifies no PIN for the retained name; 'Systematic substitutive names', Table 10.4; the
         # glycine locant is omitted like 'difluoroacetic acid (PIN)'
         ("NCC(=O)O", "aminoacetic acid"),
-        ("OC(=O)[C@@H](N)CC(=O)O", "(2S)-2-aminobutanedioic acid"),
+        # a stereodescriptor adds no locant (user decision 2026-12-07; the Blue Book)
+        ("OC(=O)[C@@H](N)CC(=O)O", "(S)-aminobutanedioic acid"),
         ("OC(=O)C(N)CC(=O)O", "aminobutanedioic acid"),
     ],
 )

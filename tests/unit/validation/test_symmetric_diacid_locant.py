@@ -58,19 +58,28 @@ PASS = {
 }
 
 
-# a stereocentre at C-2 or a C-2 ylidene's E/Z: both spellings left to the open ruling (the book prints both forms on
-# the acetic parent, and; an exo double bond takes its chain locant); the butanedioate anion keeps
-# its two-reading verdict
-STEREO_OPEN = {
-    "O[C@@H](CC(=O)O)C(=O)O": ["(2S)-2-hydroxybutanedioic acid", "(S)-hydroxybutanedioic acid"],
-    "O=C(O)C/C(=C\\c1ccccc1)C(=O)O": ["(2E)-2-benzylidenebutanedioic acid"],
+# a stereocentre at C-2 adds no locant: a descriptor takes one "when such locants are present" (user decision
+# 2026-12-07), so the bare spelling is the PIN and the locanted one is not; a C-2 ylidene's E/Z takes its chain locant
+# (an exo double bond); the butanedioate anion keeps its two-reading verdict
+STEREO_PIN = {
+    "O[C@@H](CC(=O)O)C(=O)O": "(S)-hydroxybutanedioic acid",
+    "N[C@@H](CC(=O)O)C(=O)O": "(S)-aminobutanedioic acid",
+    "O=C(O)C/C(=C\\c1ccccc1)C(=O)O": "(2E)-2-benzylidenebutanedioic acid",
+}
+STEREO_LOCANTED = {
+    "O[C@@H](CC(=O)O)C(=O)O": "(2S)-2-hydroxybutanedioic acid",
+    "N[C@@H](CC(=O)O)C(=O)O": "(2S)-2-aminobutanedioic acid",
 }
 
 
-@pytest.mark.parametrize("smiles, names", STEREO_OPEN.items())
-def test_a_stereo_acid_or_propanedioate_is_left_open(smiles, names):
-    for name in names:
-        assert check(Chem.MolFromSmiles(smiles), name) is None, name
+@pytest.mark.parametrize("smiles, name", STEREO_PIN.items())
+def test_the_bare_descriptor_spelling_passes(smiles, name):
+    assert check(Chem.MolFromSmiles(smiles), name) is None, name
+
+
+@pytest.mark.parametrize("smiles, name", STEREO_LOCANTED.items())
+def test_a_locanted_chiral_acid_fails(smiles, name):
+    assert check(Chem.MolFromSmiles(smiles), name) is not None, name
 
 
 @pytest.mark.parametrize("smiles, name", [
@@ -176,5 +185,66 @@ def test_the_locant_free_ring_prefix_keeps_the_nesting_order(name, expected):
     ("OC(=O)Cc1ccc2ncc(C(F)(F)F)cc2c1", "[3-(trifluoromethyl)quinolin-6-yl]acetic acid"),
 ])
 def test_an_acetic_acid_with_a_nested_ring_prefix_keeps_its_pin(opsin_gate, smiles, name):
+    row = _tiered_namer("pin", "pin").name_tiered(smiles)
+    assert (row["name"], row["tier"]) == (name, "pin_verified")
+
+
+# the producer writes the bare descriptor with the omitted locant, on both routes (polyfunctional: amino, hydroxy,
+# acetamido; general chain: phenyl, benzyl, a peptide prefix with its own stereocentre)
+CHIRAL_PINS = {
+    "N[C@@H](CC(=O)O)C(=O)O": "(S)-aminobutanedioic acid",
+    "O[C@@H](CC(=O)O)C(=O)O": "(S)-hydroxybutanedioic acid",
+    "CC(=O)N[C@@H](CC(=O)O)C(=O)O": "(S)-acetamidobutanedioic acid",
+    "OC(=O)C[C@@H](c1ccccc1)C(=O)O": "(S)-phenylbutanedioic acid",
+    "OC(=O)C[C@@H](Cc1ccccc1)C(=O)O": "(R)-benzylbutanedioic acid",
+    "NCCCC[C@H](N)C(=O)N[C@@H](CC(=O)O)C(=O)O": "(S)-[(2S)-2,6-diaminohexanamido]butanedioic acid",
+    # the same producers for a prefix the walk renders outside the functional-group loop
+    "CC(=O)NC(CC(=O)O)C(=O)O": "acetamidobutanedioic acid",
+    "O=C(O)CC(N1C(=O)c2ccccc2C1=O)C(=O)O": "(1,3-dioxo-1,3-dihydro-2H-isoindol-2-yl)butanedioic acid",
+    # a carboxy or a C=C inside the substitution belongs to it, not to the parent compound
+    "C(CNC(CC(=O)O)C(=O)O)C(=O)O": "[(2-carboxyethyl)amino]butanedioic acid",
+    "O=C(O)C[C@H](NC(=O)/C=C/c1ccc(O)cc1)C(=O)O": "(S)-[(2E)-3-(4-hydroxyphenyl)prop-2-enamido]butanedioic acid",
+    # the locant-free spelling keeps the enclosing marks of the locanted one
+    "C1CCC(CC1)C(=O)N[C@@H](CC(=O)O)C(=O)O": "(S)-(cyclohexanecarboxamido)butanedioic acid",
+}
+# not this change: the acetic arm omits its own locant; the book keeps the locant on the dianhydride; a
+# labelled molecule is left to the labelled-name rules; a C-2 ylidene's E/Z. (A chiral monosubstituted oxirane,
+# '(2R)-2-methyloxirane', keeps a locant its stereo-free twin 'methyloxirane' omits: the same ruling makes it a false
+# PIN of the ring route, left to a later change, so it is not pinned here.)
+UNCHANGED = {
+    "C1CCC(CC1)C(=O)NCC(=O)O": "(cyclohexanecarboxamido)acetic acid",
+    "CC(=O)OC(=O)C[C@H](C)C(=O)OC(C)=O": "diacetic (2S)-2-methylbutanedioic dianhydride",
+    "N[C@@H](CC(=O)O)[13C](=O)O": "(2S)-2-amino(1-13C)butanedioic acid",
+    "O=C(O)C/C(=C\\c1ccccc1)C(=O)O": "(2E)-2-benzylidenebutanedioic acid",
+}
+
+
+@pytest.mark.opsin_gate
+@pytest.mark.parametrize("smiles, name", UNCHANGED.items())
+def test_names_outside_the_change_keep_their_spelling(opsin_gate, smiles, name):
+    row = _tiered_namer("pin", "pin").name_tiered(smiles)
+    assert (row["name"], row["tier"]) == (name, "pin_verified")
+
+
+@pytest.mark.opsin_gate
+@pytest.mark.parametrize("smiles, name", CHIRAL_PINS.items())
+def test_a_chiral_or_amido_symmetric_diacid_has_its_pin(opsin_gate, smiles, name):
+    row = _tiered_namer("pin", "pin").name_tiered(smiles)
+    assert (row["name"], row["tier"]) == (name, "pin_verified")
+
+
+# the parent compound of the licence takes the attachment atom's hydrogen back, so a bracket atom of the parent hydride
+# ('[SiH]') is no radical any more: a monosubstituted homogeneous ring of one kind of substitutable hydrogen cites no
+# locant ('chlorodisiloxane'); a ring with two kinds of atom keeps it
+SILICON = {
+    "C[SiH]1[SiH2][SiH2][SiH2][SiH2][SiH2]1": "methylhexasilinane",
+    "C[SiH]1[SiH2][SiH2][SiH2]1": "methyltetrasiletane",
+    "C[SiH]1CCCCC1": "1-methylsilinane",
+}
+
+
+@pytest.mark.opsin_gate
+@pytest.mark.parametrize("smiles, name", SILICON.items())
+def test_a_monosubstituted_silicon_ring_hydride(opsin_gate, smiles, name):
     row = _tiered_namer("pin", "pin").name_tiered(smiles)
     assert (row["name"], row["tier"]) == (name, "pin_verified")

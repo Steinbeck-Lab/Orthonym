@@ -218,9 +218,9 @@ def name_general_acyclic(
     # composition site for this class -- never saw, so the two renderers disagreed
     # on `chloropropanedioic acid` and `_serializer_flip_or_name` silently kept the
     # legacy string. See `_prefix_fragments_without_locants`.
-    from ._handler_shared import _l3_prefix_locant_omitted
+    from ._handler_shared import _l3_prefix_locant_omitted, _l3_fragments_without_locants
     if _l3_prefix_locant_omitted(features, fragments):
-        fragments = _prefix_fragments_without_locants(fragments)
+        fragments = _l3_fragments_without_locants(fragments)
 
     # (the Blue Book) at PARENT scope -- `diphenylethanedione` (the Blue Book,
     # verbatim (PIN)) and `di(naphthalen-2-yl)ethanedione` (the Blue Book). Decided HERE

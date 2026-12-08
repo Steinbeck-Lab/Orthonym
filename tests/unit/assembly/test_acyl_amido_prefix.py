@@ -109,7 +109,8 @@ class TestAmidoEndToEnd:
         ("CC(=O)NCCC(=O)O", "3-acetamidopropanoic acid"),
         ("CCC(=O)NCCCC(=O)O", "4-propanamidobutanoic acid"),
         ("CCCCC(=O)NC(CCC(=O)O)C(=O)O", "2-pentanamidopentanedioic acid"),
-        ("CC(=O)NC(CC(=O)O)C(=O)O", "2-acetamidobutanedioic acid"),
+        # the one substitution of a symmetric butanedioic acid cites no locant ('chlorobutanedioic acid (PIN)')
+        ("CC(=O)NC(CC(=O)O)C(=O)O", "acetamidobutanedioic acid"),
         # ring acyl on a chain parent (fragment path).
         #
         # Expectations corrected (were `2-...ethanoic acid`). `acetic acid` is a

@@ -91,3 +91,24 @@ def test_added_hydrogen_check_leaves_the_ium_site_alone(name, flagged):
 ])
 def test_unsubstituted_word_with_locants_takes_di(name, simple):
     assert is_unsubstituted_locanted_word(name) is simple
+
+
+# (the Blue Book) example (5) at: '3-[5-(3-amino-2-methyl-3-oxopropyl)-2-methylphenyl]-N-
+# methylpropanamide (PIN) [not 2-methyl-3-{4-methyl-3-[3-(methylamino)-3-oxopropyl]phenyl}propanamide; the locant set
+# 'N,3' in the PIN is lower than '2,3']': the check reads the name's parent amide from its top-level 'N' locants
+_BB_45_2_2 = "CNC(=O)CCc1cc(CC(C)C(N)=O)ccc1C"
+
+
+def test_amide_chain_check_passes_the_name_built_on_the_senior_chain():
+    assert amide_chain_parent_check(
+        _mol(_BB_45_2_2), "3-[5-(3-amino-2-methyl-3-oxopropyl)-2-methylphenyl]-N-methylpropanamide") is None
+    assert amide_chain_parent_check(
+        _mol(_BB_45_2_2), "2-methyl-3-{4-methyl-3-[3-(methylamino)-3-oxopropyl]phenyl}propanamide") is not None
+
+
+@pytest.mark.opsin_gate
+def test_the_book_pin_of_the_two_amide_chains_ships(opsin_gate):
+    from orthonym.cli import _tiered_namer
+    row = _tiered_namer("pin", "pin").name_tiered(_BB_45_2_2)
+    assert (row["name"], row["tier"]) == (
+        "3-[5-(3-amino-2-methyl-3-oxopropyl)-2-methylphenyl]-N-methylpropanamide", "pin_verified")

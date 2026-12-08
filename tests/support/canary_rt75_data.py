@@ -354,7 +354,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)[C@H](N)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](CC(=O)O)C(=O)O",
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-methylbutanamido]-3-(4-hydroxyphenyl)propanamido}butanedioic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-valyl-L-tyrosyl-L-aspartic acid'
+        "(S)-{(2S)-2-[(2S)-2-amino-3-methylbutanamido]-3-(4-hydroxyphenyl)propanamido}butanedioic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-valyl-L-tyrosyl-L-aspartic acid'
     ),
     (
         "C=C[C@@H](O)CCCCC",
@@ -1346,7 +1346,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](Cc1cnc[nH]1)C(=O)N[C@@H](CO)C(=O)N[C@@H](CC(=O)O)C(=O)O",
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]-3-hydroxypropanamido}butanedioic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-histidyl-L-seryl-L-aspartic acid'
+        "(S)-{(2S)-2-[(2S)-2-amino-3-(1H-imidazol-5-yl)propanamido]-3-hydroxypropanamido}butanedioic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-histidyl-L-seryl-L-aspartic acid'
     ),
     (
         "CC(C)[C@H](NC(=O)[C@@H](N)CCC(=O)O)C(=O)N[C@@H](Cc1ccccc1)C(=O)O",
@@ -1410,7 +1410,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@@H](O)[C@H](N)C(=O)N[C@@H](CCC(N)=O)C(=O)N[C@@H](CC(=O)O)C(=O)O",
-        "(2S)-2-{(2S)-5-amino-2-[(2S,3R)-2-amino-3-hydroxybutanamido]-5-oxopentanamido}butanedioic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-threonyl-L-glutaminyl-L-aspartic acid' (known-defect name 'threonylglutaminylaspartic acid')
+        "(S)-{(2S)-5-amino-2-[(2S,3R)-2-amino-3-hydroxybutanamido]-5-oxopentanamido}butanedioic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-threonyl-L-glutaminyl-L-aspartic acid' (known-defect name 'threonylglutaminylaspartic acid')
     ),
     (
         "CCC/C=C/C/C=C/C/C=C/CCCCC(=O)O",
@@ -1629,7 +1629,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)C[C@H](NC(=O)[C@@H](N)CC(=O)O)C(=O)N[C@@H](CC(=O)O)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-{(2S)-2-[(2S)-2-amino-3-carboxypropanamido]-4-methylpentanamido}butanedioic acid",  # PB-S S3 (method (1) "Method (1) generates preferred IUPAC names"; carboxy form; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-aspartyl-L-leucyl-L-aspartic acid' (known-defect name 'aspartylleucylaspartic acid')
+        "(S)-{(2S)-2-[(2S)-2-amino-3-carboxypropanamido]-4-methylpentanamido}butanedioic acid",  # PB-S S3 (method (1) "Method (1) generates preferred IUPAC names"; carboxy form; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-aspartyl-L-leucyl-L-aspartic acid' (known-defect name 'aspartylleucylaspartic acid')
     ),
     (
         "CC(C)C[C@H](NC(=O)CNC(=O)[C@@H](N)Cc1c[nH]c2ccccc12)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,medium
@@ -1944,7 +1944,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC(C)[C@H](N)C(=O)N[C@@H](CC(N)=O)C(=O)N[C@@H](CC(=O)O)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-{(2S)-4-amino-2-[(2S)-2-amino-3-methylbutanamido]-4-oxobutanamido}butanedioic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-valyl-L-asparaginyl-L-aspartic acid' (known-defect name 'valylasparaginylaspartic acid')
+        "(S)-{(2S)-4-amino-2-[(2S)-2-amino-3-methylbutanamido]-4-oxobutanamido}butanedioic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-valyl-L-asparaginyl-L-aspartic acid' (known-defect name 'valylasparaginylaspartic acid')
     ),
     (
         "CCCCCCCC(=O)OCC(=O)[C@@]1(O)CC[C@H]2[C@@H]3CCC4=CC(=O)CC[C@]4(C)[C@H]3[C@@H](O)C[C@@]21C",  # fused-ring,polyfunctional,large,steroid
@@ -2070,7 +2070,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NCCCC[C@H](NC(=O)[C@@H]1CCCN1)C(=O)N[C@@H](CC(=O)O)C(=O)O",  # heterocycle,polyfunctional,medium
-        "(2S)-2-{(2S)-6-amino-2-[(2S)-pyrrolidine-2-carboxamido]hexanamido}butanedioic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-prolyl-L-lysyl-L-aspartic acid'
+        "(S)-{(2S)-6-amino-2-[(2S)-pyrrolidine-2-carboxamido]hexanamido}butanedioic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-prolyl-L-lysyl-L-aspartic acid'
     ),
     (
         "NC(=O)CC[C@H](N)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)O",  # aromatic,polyfunctional,medium
@@ -2410,7 +2410,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](Cc1c[nH]c2ccccc12)C(=O)NCC(=O)N[C@@H](CC(=O)O)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,medium
-        "(2S)-2-{2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]acetamido}butanedioic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tryptophylglycyl-L-aspartic acid'
+        "(S)-{2-[(2S)-2-amino-3-(1H-indol-3-yl)propanamido]acetamido}butanedioic acid",  # j7 RB-PEPSUBST (method (1); controller ruling, peptides are not PINs); was 'L-tryptophylglycyl-L-aspartic acid'
     ),
     (
         "NCCCC[C@H](NC(=O)[C@@H](N)Cc1ccccc1)C(=O)O",  # aromatic,polyfunctional,medium
@@ -2776,7 +2776,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "C[C@@H](O)[C@H](NC(=O)[C@@H](NC(=O)[C@@H](N)CCCNC(=N)N)[C@@H](C)O)C(=O)N[C@@H](CC(=O)O)C(=O)O",  # acyclic,polyfunctional,large
-        "(2S)-2-[(2S,3R)-2-{(2S,3R)-2-[(2S)-2-amino-5-(carbamimidoylamino)pentanamido]-3-hydroxybutanamido}-3-hydroxybutanamido]butanedioic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-arginyl-L-threonyl-L-threonyl-L-aspartic acid' (known-defect name 'arginylthreonylthreonylaspartic acid')
+        "(S)-[(2S,3R)-2-{(2S,3R)-2-[(2S)-2-amino-5-(carbamimidoylamino)pentanamido]-3-hydroxybutanamido}-3-hydroxybutanamido]butanedioic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-arginyl-L-threonyl-L-threonyl-L-aspartic acid' (known-defect name 'arginylthreonylthreonylaspartic acid')
     ),
     (
         "CCCCC/C=C\\C/C=C\\C/C=C\\C/C=C\\CCCCCC(=O)OC[C@H](O)COC(=O)CCC/C=C\\C/C=C\\C/C=C\\CCCCCCCC",  # acyclic,large
@@ -2852,7 +2852,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "CC[C@H](C)[C@H](NC(=O)[C@@H](N)CS)C(=O)N[C@@H](CC(=O)O)C(=O)O",  # acyclic,polyfunctional,medium
-        "(2S)-2-{(2S,3S)-2-[(2R)-2-amino-3-sulfanylpropanamido]-3-methylpentanamido}butanedioic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-cysteinyl-L-isoleucyl-L-aspartic acid' (known-defect name 'cysteinylisoleucylaspartic acid')
+        "(S)-{(2S,3S)-2-[(2R)-2-amino-3-sulfanylpropanamido]-3-methylpentanamido}butanedioic acid",  # PB-S S1 (method (1), "Method (1) generates preferred IUPAC names"; controller ruling, peptides are not PINs; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-cysteinyl-L-isoleucyl-L-aspartic acid' (known-defect name 'cysteinylisoleucylaspartic acid')
     ),
     (
         "CC[C@H](C)[C@H](NC(=O)CN)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)O",  # aromatic,polyfunctional,medium
