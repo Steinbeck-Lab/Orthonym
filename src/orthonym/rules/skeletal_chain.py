@@ -873,7 +873,7 @@ def _name_acyl_a_chain(mol: Optional[Chem.Mol]) -> Optional[str]:
 
 
 _FREE_VALENCE = re.compile(r"-(\d+)-yl$")
-_CITED = re.compile(r"^\(((?:\d+[RS],)*\d+[RS])\)-")
+_CITED = re.compile(r"^\(((?:\d*[RS],)*\d*[RS])\)-")   # bare too: '(R)-oxiranecarbonyl' (no locant to cite)
 
 
 def _pendant_with_stereo(mol, root, members, name, stereo, covered) -> Optional[str]:

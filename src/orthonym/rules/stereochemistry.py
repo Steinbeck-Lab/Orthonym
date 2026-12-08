@@ -884,8 +884,29 @@ def count_expressed_stereo_descriptors(name: str) -> int:
     total = 0
     for m in _STEREO_EMBEDDED_RE.finditer(name):
         inner = m.group(0).strip('()-')
-        total += len([t for t in inner.split(',') if t])
+        total += len([t for t in inner.split(',') if t]) * _multiplied_by(name, m.start())
     return total
+
+
+_MULTIPLIER_BEFORE_MARK = re.compile(r"(?:^|[\d,'\-\]\)}])(di|tri|tetra|penta|hexa|bis|tris|tetrakis|pentakis|hexakis)$")
+_MULTIPLIER_VALUE = {"di": 2, "bis": 2, "tri": 3, "tris": 3, "tetra": 4, "tetrakis": 4, "penta": 5, "pentakis": 5,
+                     "hexa": 6, "hexakis": 6}
+
+
+def _multiplied_by(name: str, pos: int) -> int:
+    """How many times the descriptor block at ``pos`` is cited: the product of the multipliers in front of the
+    enclosing marks that hold it ('5,7-bis[(2E)-3,7-dimethylocta-2,6-dien-1-yl]' cites its '(2E)' twice)."""
+    stack = []
+    for i, c in enumerate(name[:pos]):
+        if c in "([{":
+            mult = _MULTIPLIER_BEFORE_MARK.search(name[:i])
+            stack.append(_MULTIPLIER_VALUE[mult.group(1)] if mult else 1)
+        elif c in ")]}" and stack:
+            stack.pop()
+    product = 1
+    for factor in stack:
+        product *= factor
+    return product
 
 
 def general_engine_stereo_complete(mol, name: str) -> bool:
@@ -1208,6 +1229,9 @@ def inject_stereo_reanchored_rt_gated(
         rmap = opsin_atom_locant_map(base_name, mol)
     except Exception:
         rmap = None
+    if rmap and builder_map and any(a not in builder_map and mol.GetAtomWithIdx(a).GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED
+                                    for a in rmap):   # a substituent's R/S centre on OPSIN's map: '(2R)-3-oxiranyl-1H-indole'
+        rmap = {a: loc for a, loc in rmap.items() if a in builder_map}
     if rmap:
         candidate_b = inject_stereo_from_locant_map(
             base_name, mol, rmap,
