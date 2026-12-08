@@ -52,3 +52,37 @@ def one_kind_of_substitutable_position(parent) -> bool:
     ."""
     ranks = list(Chem.CanonicalRankAtoms(parent, breakTies=False, includeChirality=False))
     return len({ranks[a.GetIdx()] for a in parent.GetAtoms() if a.GetTotalNumHs() > 0}) == 1
+
+
+def unlocanted_ring_yl(mol, ring_atoms, attachment_point):
+    """The locant-free 'yl' prefix of a lone heteromonocycle of one kind of position whose name cites no locant
+    ('thiiranyl', 'oxiranyl', 'dioxiranyl'), else None.
+
+    (the Blue Book) "The locant is omitted in monosubstituted symmetrical parent hydrides or parent
+    compounds where there is only one kind of substitutable hydrogen" -- 'oxiranyl' (
+    'tert-butyldi(methyl)(oxiranylmethoxy)silane (PIN)'). Thiirane has one kind of position as oxirane has
+    ('phenylthiirane'), so its prefix is 'thiiranyl', not 'thiiran-2-yl'. A ring whose name cites heteroatom locants
+    ('1,3,5-trioxane') or indicated hydrogen is left to the caller, which cites every locant. Left to
+    the caller too: a name that opens with a multiplying syllable ('dioxirane', 'dithiirane': the alphanumerical
+    order would read the bare prefix 'dioxiranyl' as 'di' + 'oxiranyl'), and any isotopically modified scope, where
+    "all locants must be specified and none are omitted", read before the label-free skeleton
+    reaches this test."""
+    try:
+        from ..assembly.locant_omission import scope_has_isotopic_modification
+        if scope_has_isotopic_modification():
+            return None
+        ri = mol.GetRingInfo()
+        ring = list(ring_atoms)
+        if (attachment_point not in ring or not 3 <= len(ring) <= 10
+                or any(ri.NumAtomRings(a) != 1 for a in ring)
+                or all(mol.GetAtomWithIdx(a).GetSymbol() == "C" for a in ring)
+                or not one_kind_of_ring_position(mol, ring)):
+            return None
+        from .monocycle_forms import monocycle_form
+        form = monocycle_form(mol, ring, attachment_point)
+        if (form is None or form.kind != "heteromonocycle" or not form.parent.isalpha()
+                or form.parent.startswith(("di", "tri", "tetra"))):
+            return None
+        return (form.parent[:-1] if form.parent.endswith("e") else form.parent) + "yl"
+    except Exception:  # noqa: BLE001 -- not derivable: the caller keeps its form
+        return None

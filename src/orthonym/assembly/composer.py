@@ -169,6 +169,7 @@ def _integrate_universal_prefixes(
     allow_mancude=None,
     prefix_texts_out=None,
     fail_closed=False,
+    lone_centre_out=None,
 ):
     """Discover and format all substituents on a parent structure.
 
@@ -299,8 +300,11 @@ def _integrate_universal_prefixes(
     # licence is computed on the graph (``l6_chain_parent_one_substitutable_atom``).
     if parent_type == "chain":
         from .locant_omission import l6_chain_parent_one_substitutable_atom
+        _l6_chain = list(principal_chain or parent_set)   # a caller's list takes the chain's one R/S centre, cited bare
         if l6_chain_parent_one_substitutable_atom(
-                mol, principal_chain or parent_set, exclude_atoms or ()):
+                mol, _l6_chain, exclude_atoms or (), lone_centre_ok=lone_centre_out is not None):
+            if lone_centre_out is not None:
+                lone_centre_out.extend(a for a in _l6_chain if mol.GetAtomWithIdx(a).GetChiralTag())
             from .composition_primitives import unlocanted_prefix_block
             _texts = []
             for _pname in sorted(prefix_groups.keys(), key=alpha_sort_key_rs):

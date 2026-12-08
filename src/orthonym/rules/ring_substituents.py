@@ -364,7 +364,7 @@ _PIN_HETEROARYL_STEMS: Dict[str, str] = {
 # eliminated for the numbering consumer. A unit test pins the equality.
 from .locants import ELEMENT_NUMBERING_SENIORITY as _ELEMENT_NUMBERING_SENIORITY
 from ..perception.smarts_cache import compiled as _compiled_smarts
-from .ring_position_kinds import one_kind_of_ring_position
+from .ring_position_kinds import one_kind_of_ring_position, unlocanted_ring_yl
 
 _HETEROATOM_SENIORITY: Dict[str, int] = {
     sym: rank
@@ -3438,14 +3438,13 @@ def get_ring_substituent_name(
     ring_name = identify_ring_system(mol, ring_atoms)
 
     if ring_name is None:
-        # a RING ASSEMBLY (identical rings joined by single bonds —
-        # biphenyl, terphenyl, bipyridine) takes the primed free-valence
-        # substituent form '[1,1'-biphenyl]-4-yl'. Try it BEFORE the retained /
-        # polycyclic producers: those decline an assembly and the generic
-        # enumerator fallback then ships the yl-less parent hydride
-        # '1,1'-biphenyl' (OPSIN-unparseable as a substituent). Fail closed
-        # (falls through) on anything not a numberable identical-ring assembly.
-        _asm = _ring_assembly_substituent_prefix(mol, ring_atoms, attachment_point)
+        # a RING ASSEMBLY (biphenyl, bipyridine) takes the primed form '[1,1'-biphenyl]-4-yl'.
+        # Try it BEFORE the retained / polycyclic producers: those decline an assembly and the generic
+        # enumerator fallback then ships the yl-less parent hydride '1,1'-biphenyl' (OPSIN-unparseable
+        # as a substituent). Fail closed on anything not a numberable identical-ring assembly. A lone
+        # ring of one kind of position cites no locant before the retained table's 'thiiran-2-yl'.
+        _asm = (_ring_assembly_substituent_prefix(mol, ring_atoms, attachment_point)
+                or unlocanted_ring_yl(mol, ring_atoms, attachment_point))
         if _asm is not None:
             return _asm
         # Multi-ring system (fused polycyclic): check retained names

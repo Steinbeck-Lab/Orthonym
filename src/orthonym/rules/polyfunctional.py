@@ -1705,8 +1705,11 @@ def _single_substitutable_atom_parent(mol, features, principal_chain, all_prefix
             return False
         if double_locants or triple_locants or chain_ez:
             return False
-        if getattr(features, 'stereocenters', None) or getattr(
-                features, 'double_bond_stereo', None):
+        # an E/Z unit on the chain blocks it; one inside a substituent is cited in its prefix, and one R/S centre on the
+        # holder atom is let through below and cited bare
+        _chain = {int(a) for a in principal_chain}
+        if any(not isinstance(db, dict) or _chain & {int(i) for i in db.get('atoms', ())}
+               for db in (getattr(features, 'double_bond_stereo', None) or ())):
             return False
         if (getattr(features, 'is_cyclic', False)
                 and not getattr(features, 'chain_is_parent', False)):
@@ -1724,9 +1727,16 @@ def _single_substitutable_atom_parent(mol, features, principal_chain, all_prefix
             parent_compound_group_atoms,
         )
         return l6_chain_parent_one_substitutable_atom(
-            mol, principal_chain, parent_compound_group_atoms(mol, principal_chain, groups))
+            mol, principal_chain, parent_compound_group_atoms(mol, principal_chain, groups), lone_centre_ok=True)
     except Exception:  # noqa: BLE001 -- deny by default
         return False
+
+
+def _chain_centre_locants(mol, principal_chain, atom_to_locant) -> tuple:
+    """The locants of the chain's R/S centres: the one on the atom that holds every substitutable hydrogen, which
+    :func:`_single_substitutable_atom_parent` lets through, so :func:`_l3_descriptor_name` cites it bare."""
+    return tuple(atom_to_locant.get(a) for a in (principal_chain or ())
+                 if mol.GetAtomWithIdx(a).GetChiralTag() and atom_to_locant and a in atom_to_locant)
 
 
 def _retained_acetaldehyde(mol, atom_to_locant, all_prefixes, features):
@@ -2983,13 +2993,11 @@ def name_polyfunctional(features: Any) -> Optional[str]:
         # 'amino(oxo)ethaneperoxoic acid (PIN)'; the first prefix bare,
         # each subsequent one enclosed ('bromo(chloro)acetic acid',
         #).
-        from ..assembly.composition_primitives import (
-            _join_prefix_to_name as _jpn,
-            unlocanted_prefix_block,
-        )
-        name = _jpn(unlocanted_prefix_block(
-            all_prefixes, enclose_subsequent=len(all_prefixes) > 1),
-            _systematic_assembly([]))
+        from ..assembly.composition_primitives import _join_prefix_to_name as _jpn, unlocanted_prefix_block
+        name = _jpn(unlocanted_prefix_block(all_prefixes, enclose_subsequent=len(all_prefixes) > 1),
+                    _systematic_assembly([]))
+        # the one R/S centre on the atom holding every substitutable hydrogen goes bare, as under the L3 licence
+        _l3_applied, _l3_render_locants = True, _chain_centre_locants(mol, principal_chain, atom_to_locant)
     else:
         name = sys_name
 
@@ -4014,8 +4022,9 @@ def _l3_parent_compound(features: Any, principal_chain) -> Tuple[set, bool]:
     """``(parent compound atoms, the licence is blocked)`` for the symmetric-parent licence of
     :func:`name_polyfunctional`.
 
-    A C=C or C#C bond, or an E/Z unit, that touches the parent compound blocks it (a C-2 ylidene's E/Z takes its chain
-    locant, the Blue Book); one inside the substitution does not. A stereodescriptor adds no locant (user
+    A C=C or C#C bond inside the parent compound, or an E/Z unit that touches it, blocks it (a C-2 ylidene's E/Z takes
+    its chain locant, the Blue Book); a stereo-free ylidene bond ('[(2E)-3-(3-nitrophenyl)prop-2-en-1-ylidene]
+    propanedinitrile') or a bond inside the substitution does not. A stereodescriptor adds no locant (user
     decision 2026-12-07): descriptors are "preceded by a numerical or letter locant ... when such locants are present"
     , so a stereocentre on an interior chain carbon of the parent compound, or one inside the substitution,
     leaves the licence alone, and the parent's descriptor is written bare ('(S)-aminobutanedioic acid',
@@ -4026,7 +4035,7 @@ def _l3_parent_compound(features: Any, principal_chain) -> Tuple[set, bool]:
     blocks = any(int(sc.get('idx', -1)) in atoms and int(sc.get('idx', -1)) not in interior
                  for sc in (features.stereocenters or ()))
     bonds = list(features.double_bonds or ()) + list(getattr(features, 'triple_bonds', None) or ())
-    blocks = blocks or any(int(i) in atoms for b in bonds for i in b[:2])
+    blocks = blocks or any(all(int(i) in atoms for i in b[:2]) for b in bonds)
     blocks = blocks or any(int(i) in atoms for db in (getattr(features, 'double_bond_stereo', None) or ())
                            for i in (db.get('atoms', ()) if isinstance(db, dict) else ()))
     return atoms, blocks

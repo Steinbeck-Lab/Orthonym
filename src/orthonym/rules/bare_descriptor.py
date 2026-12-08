@@ -27,3 +27,18 @@ def ring_stereo_prefix(stereo_descriptors, licence_fired: bool) -> str:
     if licence_fired and len(stereo_descriptors) == 1:
         return f"({stereo_descriptors[0][1]})-"
     return format_stereodescriptor_string(stereo_descriptors)
+
+
+def bare_lone_centre_block(name: str, mol, centres):
+    """``name`` with its front block written bare ('(2R)-' -> '(R)-') when a parent compound whose substitutable
+    hydrogens all sit on one atom omitted its locants (``centres``: that atom, the one R/S centre of the chain). The
+    block must hold exactly that centre's CIP label; else None, and the caller declines: a body that cites no locant
+    cannot carry a located descriptor."""
+    import re
+    m = re.match(r"\((\d+)([RSrs])\)-", name or "")
+    if len(centres) != 1 or m is None:
+        return None
+    atom = mol.GetAtomWithIdx(int(centres[0]))
+    if not atom.HasProp('_CIPCode') or atom.GetProp('_CIPCode') != m.group(2):
+        return None
+    return f"({m.group(2)})-{name[m.end():]}"

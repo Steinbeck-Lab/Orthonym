@@ -2565,7 +2565,10 @@ def _l6_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
     stereos = [f for f in fragments if f.fragment_type == "stereo"]
     if not prefixes or len(parents) != 1 or len(suffixes) > 1:
         return False
-    if stereos and str(stereos[0].text or "").strip():
+    # one R/S centre on the atom that holds every substitutable hydrogen adds no locant (user decision 2026-12-07,
+    #): its descriptor goes bare ('(R)-chloro(fluoro)ethanethioic S-acid', `_l6_fragments_without_locants`)
+    lone = bool(stereos and str(stereos[0].text or "").strip())
+    if lone and (len(stereos) != 1 or not re.fullmatch(r"\(\d+[RSrs]\)-", str(stereos[0].text).strip())):
         return False
     if not (parents[0].text or "").isalpha():
         return False
@@ -2585,7 +2588,18 @@ def _l6_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -
     for match in (getattr(features, "principal_group_atoms", None) or ()):
         groups.update(int(i) for i in match)
     from ..locant_omission import l6_chain_parent_one_substitutable_atom, parent_compound_group_atoms
-    return l6_chain_parent_one_substitutable_atom(mol, chain, parent_compound_group_atoms(mol, chain, groups))
+    return l6_chain_parent_one_substitutable_atom(mol, chain, parent_compound_group_atoms(mol, chain, groups),
+                                                  lone_centre_ok=lone)
+
+
+def _l6_fragments_without_locants(fragments: List["NameFragment"]) -> List["NameFragment"]:
+    """The fragments of a parent compound whose substitutable hydrogens all sit on one atom: the prefixes without
+    locants (:func:`_prefix_fragments_without_locants`) and that atom's one descriptor bare ('(2R)-' -> '(R)-'),
+    which :func:`_l6_prefix_locants_omitted` let through."""
+    import dataclasses as _dc
+    out = _prefix_fragments_without_locants(fragments)
+    return [_dc.replace(f, text=re.sub(r"^\((\d+)([RSrs])\)-$", r"(\2)-", str(f.text).strip()))
+            if f.fragment_type == "stereo" and str(f.text or "").strip() else f for f in out]
 
 
 def _l5_prefix_locants_omitted(features: Any, fragments: List["NameFragment"]) -> bool:

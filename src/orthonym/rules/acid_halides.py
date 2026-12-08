@@ -681,7 +681,7 @@ def name_acid_halide(features, scope_out: Optional[dict] = None) -> Optional[str
         mol, set(_sub_chain) if _sub_chain else set(),
         parent_type="chain",
         principal_chain=_sub_chain,
-        exclude_atoms=consumed_atoms,
+        exclude_atoms=consumed_atoms, lone_centre_out=(scope_out if scope_out is not None else {}).setdefault('bare_centre', []),
     )
 
     if _chain_sized_from_principal_chain:

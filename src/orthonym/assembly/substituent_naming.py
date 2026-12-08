@@ -7470,13 +7470,13 @@ def ring_yl_attachment_descriptor(mol, frag_atoms, attach_idx, ring_name=None):
                          or b.GetStereo() != Chem.BondStereo.STEREONONE)):
                 return None
         locant = 1
-        if not carbocycle:
-            from ..rules.monocycle_forms import monocycle_form
-            form = monocycle_form(mol, sorted(ring), attach_idx) if ring_name else None
-            if (form is None or form.kind != 'heteromonocycle'
-                    or form.prefix(attach_idx) != ring_name):
+        if not carbocycle:   # 'oxiranyl', 'thiiranyl' cite no locant, nor does their descriptor
+            from ..rules import monocycle_forms as _mf, ring_position_kinds as _rpk
+            bare = bool(ring_name) and ring_name == _rpk.unlocanted_ring_yl(mol, sorted(ring), attach_idx)
+            form = None if bare or not ring_name else _mf.monocycle_form(mol, sorted(ring), attach_idx)
+            if not bare and (form is None or form.kind != 'heteromonocycle' or form.prefix(attach_idx) != ring_name):
                 return None
-            locant = form.numbering[attach_idx]
+            locant = '' if bare else form.numbering[attach_idx]
         from .book_prefixes import book_forms_enabled, note_book_form
         if not book_forms_enabled():
             return None  # the retry of a row no round trip confirmed: the bare '(R)' OPSIN reads in every context
