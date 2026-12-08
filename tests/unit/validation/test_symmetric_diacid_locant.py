@@ -208,9 +208,8 @@ CHIRAL_PINS = {
     "C1CCC(CC1)C(=O)N[C@@H](CC(=O)O)C(=O)O": "(S)-(cyclohexanecarboxamido)butanedioic acid",
 }
 # not this change: the acetic arm omits its own locant; the book keeps the locant on the dianhydride; a
-# labelled molecule is left to the labelled-name rules; a C-2 ylidene's E/Z. (A chiral monosubstituted oxirane,
-# '(2R)-2-methyloxirane', keeps a locant its stereo-free twin 'methyloxirane' omits: the same ruling makes it a false
-# PIN of the ring route, left to a later change, so it is not pinned here.)
+# labelled molecule is left to the labelled-name rules; a C-2 ylidene's E/Z. (A chiral monosubstituted oxirane takes
+# the bare descriptor through the ring route: tests/unit/rules/test_chiral_ring_descriptor.py.)
 UNCHANGED = {
     "C1CCC(CC1)C(=O)NCC(=O)O": "(cyclohexanecarboxamido)acetic acid",
     "CC(=O)OC(=O)C[C@H](C)C(=O)OC(C)=O": "diacetic (2S)-2-methylbutanedioic dianhydride",

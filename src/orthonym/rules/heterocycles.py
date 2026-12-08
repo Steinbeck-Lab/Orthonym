@@ -26,6 +26,7 @@ import re
 from collections import deque
 from typing import Dict, List, Optional, Set, Tuple
 
+from .bare_descriptor import bare_ring_descriptor_ok, ring_stereo_prefix
 from ..assembly.acyl_prefix import demoted_n_carbamoyl
 from ..data.locant_text import render_locants
 from .azole_numbering import indicated_locants, numbering_starts, pyrrole_type_atoms
@@ -5079,10 +5080,10 @@ def name_substituted_heterocycle(
     # mutually-covering preconditions in a stack, not dead code, and they state
     # the rule's *"then all locants must be cited"* for the halves of the scope this
     # branch is not allowed to inspect.
-    _l3_omit_prefix_locant = False
+    _l3_omit_prefix_locant = _l3_omit_suffix_locant = False
     if (not _has_n_substituent and len(c_groups) == 1 and not suffix_fg
             and parent_name and parent_name.isalpha()
-            and not stereo_descriptors):
+            and bare_ring_descriptor_ok(stereo_descriptors, next(iter(c_groups.values()), ()))):
         _only_locants = next(iter(c_groups.values()))
         # The THIRD scope check (the fragment-boundary observation): this licence
         # empties the whole name of locants, so it may only fire when the scope's
@@ -5256,7 +5257,6 @@ def name_substituted_heterocycle(
         # 'pyrazinecarboxylic acid (PIN)' -> 'N-methylpyrazine
         # carboximidamide' (a performance pass, RF3-7)
         #   * no stereodescriptors
-        _l3_omit_suffix_locant = False
         # the suffix-nitrogen tokens are cited in the prefix series (a performance pass) but
         # are not ring prefixes
         _ring_prefix_count = len(prefix_parts) - len(_suffix_n_tokens)
@@ -5265,7 +5265,7 @@ def name_substituted_heterocycle(
                 and parent_name and parent_name.isalpha()
                 and not _het_loc_prefix
                 and not (amine_n_by_locant and len(suffix_fg.get(chosen_suffix, [])) > 1)
-                and not stereo_descriptors):
+                and bare_ring_descriptor_ok(stereo_descriptors, chosen_locants)):
             from ..assembly.locant_omission import (
                 l3_locant_omitted_for_parent_atoms,
             )
@@ -5363,9 +5363,9 @@ def name_substituted_heterocycle(
         # (``c_groups``) above, so they are alphabetized with the ring prefixes and
         # joined to the parent with the rest of the prefix string.
 
-    # Assemble with stereo prefix if present
+    # Assemble with stereo prefix if present; bare when the symmetric-parent licence omitted the locant
     if stereo_descriptors:
-        stereo_prefix = format_stereodescriptor_string(stereo_descriptors)
+        stereo_prefix = ring_stereo_prefix(stereo_descriptors, _l3_omit_prefix_locant or _l3_omit_suffix_locant)
         return f"{stereo_prefix}{combined}"
 
     return combined
