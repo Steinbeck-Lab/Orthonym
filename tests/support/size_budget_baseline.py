@@ -36,7 +36,7 @@ FUNCTIONS = {
     "src/orthonym/assembly/handlers/_handler_shared.py::_l5_prefix_locants_omitted#1": 375,
     "src/orthonym/assembly/handlers/ester_family.py::name_ester_family#1": 231,
     "src/orthonym/assembly/handlers/general_acyclic.py::name_general_acyclic#1": 267,
-    "src/orthonym/assembly/handlers/tier_a_ring.py::name_tier_a_ring#1": 511,
+    "src/orthonym/assembly/handlers/tier_a_ring.py::name_tier_a_ring#1": 509,
     "src/orthonym/assembly/naming_utils.py::_alpha_sort_key_core#1": 220,
     "src/orthonym/assembly/naming_utils.py::needs_brackets#1": 237,
     "src/orthonym/assembly/substituent_enumerator.py::_name_amino_branch#1": 306,
@@ -143,18 +143,18 @@ FUNCTIONS = {
 }
 
 FILES = {
-    "src/orthonym/assembly/composer.py": 12657,
+    "src/orthonym/assembly/composer.py": 12583,
     "src/orthonym/assembly/substituent_enumerator.py": 6527,
-    "src/orthonym/assembly/substituent_naming.py": 9407,
+    "src/orthonym/assembly/substituent_naming.py": 9372,
     "src/orthonym/data/opsin_imports/aryl_groups.py": 7782,
     "src/orthonym/data/opsin_imports/carboxylic_acids_opsin.py": 5346,
     "src/orthonym/data/opsin_imports/simple_groups.py": 8895,
     "src/orthonym/data/opsin_imports/substituent_names_opsin.py": 8496,
     # ION3: +2 lines, the import and the call of the last charged rescue (rules/charged_fallback.py).
-    "src/orthonym/namer.py": 10809,
-    "src/orthonym/rules/benzene.py": 5997,
-    "src/orthonym/rules/fused_rings.py": 5620,
-    "src/orthonym/rules/heterocycles.py": 5753,
+    "src/orthonym/namer.py": 10791,
+    "src/orthonym/rules/benzene.py": 5928,
+    "src/orthonym/rules/fused_rings.py": 5603,
+    "src/orthonym/rules/heterocycles.py": 5720,
     "src/orthonym/rules/ions.py": 7647,
     "src/orthonym/rules/multiplicative.py": 5197,
     "src/orthonym/rules/spiro.py": 6982,

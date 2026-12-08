@@ -66,6 +66,7 @@ from typing import Dict, FrozenSet, List, NamedTuple, Optional, Set, Tuple
 from rdkit import Chem
 
 from ..data.chain_names import multiplying_prefix
+from ..perception.graph_utils import uf_find
 from .fusion_numbering import (
     _assign_from_start,
     _peripheral_cycle,
@@ -190,20 +191,14 @@ def _fused_components(rings: List[Tuple[int, ...]]) -> List[List[int]]:
     """Indices of the rings of each fused ring system (rings that share at least two atoms)."""
     parent = list(range(len(rings)))
 
-    def find(i: int) -> int:
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]
-            i = parent[i]
-        return i
-
     sets = [set(r) for r in rings]
     for i in range(len(rings)):
         for j in range(i + 1, len(rings)):
             if len(sets[i] & sets[j]) >= 2:
-                parent[find(j)] = find(i)
+                parent[uf_find(parent, j)] = uf_find(parent, i)
     groups: Dict[int, List[int]] = {}
     for i in range(len(rings)):
-        groups.setdefault(find(i), []).append(i)
+        groups.setdefault(uf_find(parent, i), []).append(i)
     return [groups[k] for k in sorted(groups)]
 
 

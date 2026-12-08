@@ -200,15 +200,19 @@ def _is_promotable(smiles: str, name: str) -> bool:
     Source: 150-internal notes +.
     Source: internal notes section 4.1.
     """
-    name_lower = name.lower().strip()
-    if name_lower in _PIN_DENY:
+    if name.lower().strip() in _PIN_DENY:
         return False
-    s1 = _is_complete_name(name)
-    s2 = name_lower in _PIN_ALLOW
+    return _passes_promotion_signals(smiles, name)
+
+
+def _passes_promotion_signals(smiles: str, name: str) -> bool:
+    """The promotion rule of :func:`_is_promotable` without its deny: (S1 OR S2) AND S3, or
+    (S1 OR S2) in provisional mode."""
+    if not (_is_complete_name(name) or name.lower().strip() in _PIN_ALLOW):
+        return False
     if _PROVISIONAL_MODE:
-        return s1 or s2
-    s3 = smiles in _ROUNDTRIP_PASS
-    return (s1 or s2) and s3
+        return True
+    return smiles in _ROUNDTRIP_PASS
 
 
 # a phase: _OPSIN_NON_PIN_EXCLUSIONS DERIVED from JSON allow-list
@@ -401,15 +405,7 @@ def _opsin_blocked_solely_by_deny(smiles: str, name: str) -> bool:
     (S1 OR S2) in provisional mode) AND be explicitly denied. This excludes
     candidates that fail promotion for any reason other than the deny.
     """
-    name_lower = name.lower().strip()
-    if name_lower not in _PIN_DENY:
-        return False
-    s1 = _is_complete_name(name)
-    s2 = name_lower in _PIN_ALLOW
-    if _PROVISIONAL_MODE:
-        return s1 or s2
-    s3 = smiles in _ROUNDTRIP_PASS
-    return (s1 or s2) and s3
+    return name.lower().strip() in _PIN_DENY and _passes_promotion_signals(smiles, name)
 
 
 _GENERAL_OPSIN: Dict[str, str] = {

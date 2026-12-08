@@ -52,6 +52,7 @@ from ..assembly.strict_ring_prefix import acid_is_principal as _below_acid, chal
 from .locants import compare_locant_sets as _compare_locant_sets  #
 from .n_branch import acyclic_branch_on_nitrogen, amine_promotion, is_saturated_chain_carbon
 from .ring_nitrogen_yl import large_substituent_in_scope, n_in_substituent_ring
+from ..perception.graph_utils import bfs_substituent as _bfs_substituent_atoms, oriented_ring as _build_oriented_ring
 from ..perception.molcache import atoms_of, inchikey_of
 from ..perception.smarts_cache import compiled as _compiled_smarts
 from ..data.locant_text import render_locants
@@ -619,38 +620,6 @@ def get_benzene_substituents(mol, ring_atoms: Tuple[int, ...],
                 })
 
     return dict(substituents)
-
-
-def _bfs_substituent_atoms(mol, start_idx: int, ring_atoms: Set[int]) -> List[int]:
-    """
-    BFS to collect all atom indices in a substituent starting from start_idx.
-
-    Does not constrain to pure alkyl -- collects all atoms outside ring_atoms.
-
-    Args:
-        mol: RDKit Mol object
-        start_idx: Index of the first atom in the substituent
-        ring_atoms: Set of ring atom indices to exclude
-
-    Returns:
-        List of all atom indices in the substituent (including start_idx)
-    """
-    visited = {start_idx}
-    queue = deque([start_idx])
-    all_atoms = []
-
-    while queue:
-        current_idx = queue.popleft()
-        all_atoms.append(current_idx)
-
-        current_atom = mol.GetAtomWithIdx(current_idx)
-        for neighbor in current_atom.GetNeighbors():
-            nbr_idx = neighbor.GetIdx()
-            if nbr_idx not in visited and nbr_idx not in ring_atoms:
-                visited.add(nbr_idx)
-                queue.append(nbr_idx)
-
-    return all_atoms
 
 
 def _identify_suffix_fg_on_benzene(
@@ -3935,32 +3904,6 @@ def _rotate_list(lst: List, start: int) -> List:
     return lst[start:] + lst[:start]
 
 
-def _build_oriented_ring(
-    ring_list: List[int],
-    start_pos: int,
-    direction: int
-) -> List[int]:
-    """
-    Build an oriented version of the ring.
-
-    Args:
-        ring_list: Original list of ring atom indices
-        start_pos: Index to start from
-        direction: 1 for clockwise, -1 for counterclockwise
-
-    Returns:
-        Reordered list with start_pos first, going in specified direction
-    """
-    n = len(ring_list)
-    oriented = []
-
-    for i in range(n):
-        idx = (start_pos + i * direction) % n
-        oriented.append(ring_list[idx])
-
-    return oriented
-
-
 def _calculate_locants(
     oriented_ring: List[int],
     substituents: Dict[int, List[Dict]]
@@ -5764,6 +5707,26 @@ def _join_benzene_prefixes(prefixes: List[str]) -> str:
     return result
 
 
+def _ring_carbon_linked(mol, ring: Tuple[int, ...]) -> bool:
+    """A ring atom has a non-ring carbon neighbour."""
+    ring_set = set(ring)
+    for a in ring:
+        for nbr in mol.GetAtomWithIdx(a).GetNeighbors():
+            if nbr.GetIdx() not in ring_set and nbr.GetSymbol() == 'C':
+                return True
+    return False
+
+
+def _ring_substituent_count(mol, ring: Tuple[int, ...]) -> int:
+    """The number of bonds from the ring's atoms to non-ring heavy atoms."""
+    ring_set = set(ring)
+    return sum(
+        1 for a in ring
+        for nbr in mol.GetAtomWithIdx(a).GetNeighbors()
+        if nbr.GetIdx() not in ring_set and nbr.GetAtomicNum() > 1
+    )
+
+
 def _select_benzene_parent_ring(mol, principal_group_atoms=None,
                                 principal_group=None) -> Optional[Tuple[int, ...]]:
     """Deterministically select the benzene ring to use as the parent.
@@ -5791,22 +5754,6 @@ def _select_benzene_parent_ring(mol, principal_group_atoms=None,
 
     ranks = list(Chem.CanonicalRankAtoms(mol, breakTies=True))
 
-    def _carbon_linked(ring: Tuple[int, ...]) -> bool:
-        ring_set = set(ring)
-        for a in ring:
-            for nbr in mol.GetAtomWithIdx(a).GetNeighbors():
-                if nbr.GetIdx() not in ring_set and nbr.GetSymbol() == 'C':
-                    return True
-        return False
-
-    def _substituent_count(ring: Tuple[int, ...]) -> int:
-        ring_set = set(ring)
-        return sum(
-            1 for a in ring
-            for nbr in mol.GetAtomWithIdx(a).GetNeighbors()
-            if nbr.GetIdx() not in ring_set and nbr.GetAtomicNum() > 1
-        )
-
     def _pcg_count(ring: Tuple[int, ...]) -> int:
         # (the Blue Book): "The senior parent structure has the
         # maximum number of substituents corresponding to the principal
@@ -5832,8 +5779,8 @@ def _select_benzene_parent_ring(mol, principal_group_atoms=None,
         # canonical-rank tuple (a structure-derived, spelling-independent total
         # order).
         return (-_pcg_count(ring),
-                0 if _carbon_linked(ring) else 1,
-                -_substituent_count(ring),
+                0 if _ring_carbon_linked(mol, ring) else 1,
+                -_ring_substituent_count(mol, ring),
                 tuple(sorted(ranks[a] for a in ring)))
 
     return min(benzene_rings, key=_key)
@@ -5860,24 +5807,8 @@ def _benzene_parent_candidates(mol) -> List[Tuple[int, ...]]:
 
     ranks = list(Chem.CanonicalRankAtoms(mol, breakTies=True))
 
-    def _carbon_linked(ring: Tuple[int, ...]) -> bool:
-        ring_set = set(ring)
-        for a in ring:
-            for nbr in mol.GetAtomWithIdx(a).GetNeighbors():
-                if nbr.GetIdx() not in ring_set and nbr.GetSymbol() == 'C':
-                    return True
-        return False
-
-    def _substituent_count(ring: Tuple[int, ...]) -> int:
-        ring_set = set(ring)
-        return sum(
-            1 for a in ring
-            for nbr in mol.GetAtomWithIdx(a).GetNeighbors()
-            if nbr.GetIdx() not in ring_set and nbr.GetAtomicNum() > 1
-        )
-
     def _tier(ring: Tuple[int, ...]):
-        return (0 if _carbon_linked(ring) else 1, -_substituent_count(ring))
+        return (0 if _ring_carbon_linked(mol, ring) else 1, -_ring_substituent_count(mol, ring))
 
     best_tier = min(_tier(r) for r in benzene_rings)
     tied = [r for r in benzene_rings if _tier(r) == best_tier]

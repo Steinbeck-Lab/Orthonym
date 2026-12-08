@@ -29,13 +29,13 @@ offers it only to a molecule those leave without a verified name: a named row ke
 """
 from __future__ import annotations
 
-import contextlib
 from contextvars import ContextVar
 from dataclasses import dataclass
-from typing import Dict, FrozenSet, Iterator, List, Optional, Tuple
+from typing import Dict, FrozenSet, List, Optional, Tuple
 
 from rdkit import Chem
 
+from ..var_scope import var_scope
 from ..rules.stereochemistry import (
     collect_stereodescriptors,
     format_stereodescriptor_string,
@@ -51,14 +51,9 @@ BRANCH = "branch"
 _SUSPENDED: ContextVar[bool] = ContextVar("ring_ylidene_suspended", default=False)
 
 
-@contextlib.contextmanager
-def ring_ylidene_suspended() -> Iterator[None]:
+def ring_ylidene_suspended():
     """Run the floor as it was before the ring=ring rung existed."""
-    token = _SUSPENDED.set(True)
-    try:
-        yield
-    finally:
-        _SUSPENDED.reset(token)
+    return var_scope(_SUSPENDED, True)
 
 
 def is_suspended() -> bool:

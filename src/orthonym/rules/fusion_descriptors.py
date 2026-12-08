@@ -858,6 +858,37 @@ def build_multi_component_name(
     return f"{multiplier}{prefix}{descriptor}{parent_name}"
 
 
+def _ring_neighbors(mol, ring_atoms) -> Dict[int, List[int]]:
+    """Each atom of ``ring_atoms`` with its neighbours inside the ring, in RDKit neighbour order."""
+    ring_set = set(ring_atoms)
+    ring_neighbors = {}
+    for idx in ring_atoms:
+        atom = mol.GetAtomWithIdx(idx)
+        nbrs = []
+        for nbr in atom.GetNeighbors():
+            nbr_idx = nbr.GetIdx()
+            if nbr_idx in ring_set and nbr_idx != idx:
+                nbrs.append(nbr_idx)
+        ring_neighbors[idx] = nbrs
+    return ring_neighbors
+
+
+def _walk_ring(ring_neighbors, start, first_step) -> List[int]:
+    """The ring atoms in walk order from ``start`` through ``first_step`` (cut short at a dead end)."""
+    result = [start]
+    prev = start
+    curr = first_step
+    while curr != start:
+        result.append(curr)
+        nbrs = ring_neighbors[curr]
+        next_atoms = [n for n in nbrs if n != prev]
+        if not next_atoms:
+            break
+        prev = curr
+        curr = next_atoms[0]
+    return result
+
+
 def _get_iupac_ring_order_for_fusion(
     mol,
     ring_atoms: List[int],
@@ -883,8 +914,6 @@ def _get_iupac_ring_order_for_fusion(
     Returns:
         List of atom indices in IUPAC numbering order
     """
-    ring_set = set(ring_atoms)
-
     # Collect heteroatoms with priority
     # Hantzsch-Widman O > S > Se > Te > N (Se/Te inserted for the
     # Wave-2 selenazolo class -- same order as _PCF_HET_NUM_SENIORITY).
@@ -904,37 +933,14 @@ def _get_iupac_ring_order_for_fusion(
     hetero_info.sort()
     start_atom = hetero_info[0][1]
 
-    # Build adjacency within ring
-    ring_neighbors = {}
-    for idx in ring_atoms:
-        atom = mol.GetAtomWithIdx(idx)
-        nbrs = []
-        for nbr in atom.GetNeighbors():
-            nbr_idx = nbr.GetIdx()
-            if nbr_idx in ring_set and nbr_idx != idx:
-                nbrs.append(nbr_idx)
-        ring_neighbors[idx] = nbrs
-
-    def walk_ring(start, first_step):
-        result = [start]
-        prev = start
-        curr = first_step
-        while curr != start:
-            result.append(curr)
-            nbrs = ring_neighbors[curr]
-            next_atoms = [n for n in nbrs if n != prev]
-            if not next_atoms:
-                break
-            prev = curr
-            curr = next_atoms[0]
-        return result
+    ring_neighbors = _ring_neighbors(mol, ring_atoms)
 
     start_nbrs = ring_neighbors.get(start_atom, [])
     if len(start_nbrs) < 2:
         return list(ring_atoms)
 
-    order_a = walk_ring(start_atom, start_nbrs[0])
-    order_b = walk_ring(start_atom, start_nbrs[1])
+    order_a = _walk_ring(ring_neighbors, start_atom, start_nbrs[0])
+    order_b = _walk_ring(ring_neighbors, start_atom, start_nbrs[1])
 
     # First tiebreaker: remaining heteroatom locants
     remaining_hetero_indices = [idx for _, idx in hetero_info[1:]]
@@ -1003,32 +1009,7 @@ def _orient_carbocyclic_for_fusion(
     Returns:
         Reordered list of atom indices
     """
-    ring_set = set(ring_atoms)
-
-    # Build adjacency within ring
-    ring_neighbors = {}
-    for idx in ring_atoms:
-        atom = mol.GetAtomWithIdx(idx)
-        nbrs = []
-        for nbr in atom.GetNeighbors():
-            nbr_idx = nbr.GetIdx()
-            if nbr_idx in ring_set and nbr_idx != idx:
-                nbrs.append(nbr_idx)
-        ring_neighbors[idx] = nbrs
-
-    def walk_ring(start, first_step):
-        result = [start]
-        prev = start
-        curr = first_step
-        while curr != start:
-            result.append(curr)
-            nbrs = ring_neighbors[curr]
-            next_atoms = [n for n in nbrs if n != prev]
-            if not next_atoms:
-                break
-            prev = curr
-            curr = next_atoms[0]
-        return result
+    ring_neighbors = _ring_neighbors(mol, ring_atoms)
 
     # Try every atom as starting point and both directions
     best_order = None
@@ -1039,7 +1020,7 @@ def _orient_carbocyclic_for_fusion(
         if len(start_nbrs) < 2:
             continue
         for first_nbr in start_nbrs:
-            order = walk_ring(start_atom, first_nbr)
+            order = _walk_ring(ring_neighbors, start_atom, first_nbr)
             locs = sorted(order.index(s) + 1 for s in shared_atoms if s in order)
             if best_shared_locs is None or locs < best_shared_locs:
                 best_shared_locs = locs

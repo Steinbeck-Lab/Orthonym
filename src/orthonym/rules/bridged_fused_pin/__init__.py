@@ -325,22 +325,7 @@ def principal_suffix(mol, system: Set[int]):
     if not on_ring:
         return None
     # the substituent fragments that carry the same group
-    frag_of: Dict[int, int] = {}
-    seen: Set[int] = set(system)
-    for a in mol.GetAtoms():
-        start = a.GetIdx()
-        if start in seen:
-            continue
-        stack, comp = [start], set()
-        while stack:
-            c = stack.pop()
-            if c in seen:
-                continue
-            seen.add(c)
-            comp.add(c)
-            stack.extend(nb.GetIdx() for nb in mol.GetAtomWithIdx(c).GetNeighbors())
-        for c in comp:
-            frag_of[c] = start
+    frag_of = heterone._fragment_roots(mol, system)
     counts: Dict[int, int] = {}
     for h in off_ring_hosts:
         if h in frag_of:

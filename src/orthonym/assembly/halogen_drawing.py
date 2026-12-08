@@ -37,8 +37,6 @@ from rdkit import Chem
 #: the halogens drawn with iodine, and the stem written for 'iod' in the iodine drawing's name
 _STEMS = {'Cl': 'chlor', 'Br': 'brom'}
 
-_RELAXED = Chem.SanitizeFlags.SANITIZE_ALL ^ Chem.SanitizeFlags.SANITIZE_PROPERTIES
-
 _MULTIPLIER = r'(?:di|tri|tetra|penta|hexa|hepta|octa|nona|deca|bis|tris|tetrakis)'
 #: the iodine stem as (the start of) a substituent prefix: 'iodyl', 'iodosyl', 'iodonio', 'λ3-iodanyl', '...ylidene'
 _SUBSTITUENT_FORM = re.compile(r'iod(?:yl|osyl|onio|an(?:uid|id)?yl)')
@@ -59,16 +57,11 @@ class HalogenDrawing(NamedTuple):
 
 
 def relaxed_mol(smiles: str) -> Optional[Chem.Mol]:
-    """``smiles`` read without RDKit's valence check (every other sanitization step runs), or None."""
-    mol = Chem.MolFromSmiles(smiles, sanitize=False)
-    if mol is None:
-        return None
-    try:
-        mol.UpdatePropertyCache(strict=False)
-        Chem.SanitizeMol(mol, _RELAXED)
-    except Exception:  # noqa: BLE001 -- a SMILES that fails another step is not this module's input
-        return None
-    return mol
+    """``smiles`` read without RDKit's valence check (every other sanitization step runs), or None
+    (``validation.depiction_match._relaxed``; a function-local import keeps ``orthonym.validation`` out of
+    this module's import)."""
+    from ..validation.depiction_match import _relaxed
+    return _relaxed(smiles)
 
 
 def halogen_drawing(smiles) -> Optional[HalogenDrawing]:

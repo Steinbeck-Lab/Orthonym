@@ -5523,42 +5523,6 @@ def hydrazonoyl_amido_prefix_from_branch(mol, n_idx: int, imino_c: int,
         return None
 
 
-def _pure_linear_alkyl_len_local(mol, start_idx, exclude) -> Optional[int]:
-    """Length of a pure, unbranched, acyclic, saturated all-carbon chain
-    (local copy of composer._pure_linear_alkyl_len to avoid an import cycle).
-    Returns None for branched/cyclic/unsaturated/hetero-decorated fragments."""
-    from collections import deque
-    ri = mol.GetRingInfo()
-    frag = set()
-    queue = deque([start_idx])
-    while queue:
-        a = queue.popleft()
-        if a in frag or a in exclude:
-            continue
-        at = mol.GetAtomWithIdx(a)
-        if at.GetSymbol() != 'C' or ri.NumAtomRings(a) > 0:
-            return None
-        frag.add(a)
-        for nb in at.GetNeighbors():
-            ni = nb.GetIdx()
-            if ni in exclude:
-                continue
-            bond = mol.GetBondBetweenAtoms(a, ni)
-            if nb.GetSymbol() == 'C':
-                if bond.GetBondTypeAsDouble() != 1.0:
-                    return None
-                queue.append(ni)
-            else:
-                return None
-    # unbranched: no in-fragment carbon has > 2 fragment-carbon neighbours
-    for a in frag:
-        c_nbrs = sum(1 for nb in mol.GetAtomWithIdx(a).GetNeighbors()
-                     if nb.GetIdx() in frag)
-        if c_nbrs > 2:
-            return None
-    return len(frag) if frag else None
-
-
 def _isolated_benzene_wholly_in(mol, c_idx, sub_set) -> bool:
     """True when ``c_idx`` is in an isolated (non-fused) all-carbon aromatic
     6-ring wholly contained in ``sub_set``."""
@@ -5633,7 +5597,8 @@ def sulfino_hydrazonoyl_amido_prefix_from_branch(mol, n_idx: int, s_idx: int,
     if _isolated_benzene_wholly_in(mol, r_root, sub_set):
         stem = "benzene"
     else:
-        n_len = _pure_linear_alkyl_len_local(mol, r_root, {s_idx})
+        from .composer import _pure_linear_alkyl_len
+        n_len = _pure_linear_alkyl_len(mol, r_root, {s_idx})
         if n_len is None or n_len < 1:
             return None
         from ..data.chain_names import get_chain_prefix

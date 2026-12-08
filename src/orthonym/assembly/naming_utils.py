@@ -4191,8 +4191,9 @@ def _italic_prefixes(name: str) -> tuple:
     return tuple(_ITALIC_PREFIX_RE.findall(name.lower())) if name else ()
 
 
-import contextlib as _contextlib
 import contextvars as _contextvars
+
+from ..var_scope import var_scope  # noqa: E402
 
 #: While set, a prefix that begins with 'amino' is ordered as the 'azaniumyl' it will be cited as (see
 #: :func:`amino_cited_as_azaniumyl`): the name of the neutral molecule is numbered and ordered for the ion.
@@ -4200,7 +4201,6 @@ _AMINO_AS_AZANIUMYL = _contextvars.ContextVar("orthonym_amino_as_azaniumyl", def
 _LEADING_AMINO_RE = re.compile(r"^([\d,'\-\s(\[{]*)amino")
 
 
-@_contextlib.contextmanager
 def amino_cited_as_azaniumyl():
     """Within the block ``alpha_sort_key`` orders a prefix that begins with 'amino' as 'azaniumyl'.
 
@@ -4210,11 +4210,7 @@ def amino_cited_as_azaniumyl():
     after the change, and the lowest-locant tie of would be decided for the wrong prefix. The neutral
     name is built inside this block: the order and the numbering are those of the ion's name, and only the word is
     changed afterwards."""
-    token = _AMINO_AS_AZANIUMYL.set(True)
-    try:
-        yield
-    finally:
-        _AMINO_AS_AZANIUMYL.reset(token)
+    return var_scope(_AMINO_AS_AZANIUMYL, True)
 
 
 def alpha_sort_key(substituent_name: str) -> str:

@@ -672,10 +672,8 @@ def name_tier_a_ring(
             # `1,2-dimethyl-6,7-dimethyl-1,2,3,5,8,8a-hexahydronaphthalene` and
             # `1,2-dimethyl-2,3-dimethyl-perhydronaphthalene`, i.e. every ring
             # methyl cited TWICE, on two different numberings.
-            from ..composer import (
-                _try_partially_saturated_carbocycle_with_locants,
-            )
-            produced = _try_partially_saturated_carbocycle_with_locants(features.mol)
+            from ...rules.polycyclics import name_partially_saturated_carbocycle_with_locants
+            produced = name_partially_saturated_carbocycle_with_locants(features.mol)
             if produced:
                 partial_sat_name = _enrich_handler_name(
                     features, produced.name, "partial_sat",

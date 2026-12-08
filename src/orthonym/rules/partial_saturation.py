@@ -31,6 +31,7 @@ from rdkit import Chem
 
 from ..perception.molcache import atoms_of, bonds_of  # audit 2026-09-03 (S2): per-call atom/bond tuples
 from ..perception.smarts_cache import compiled as _compiled_smarts
+from ..perception.graph_utils import uf_find
 from ..data.locant_text import render_locants
 
 # Saturation prefix mapping based on number of added hydrogens
@@ -1490,20 +1491,14 @@ def _fused_ring_system_atoms(rings, seed_atoms) -> Set[int]:
     ring_sets = [set(r) for r in rings]
     parent = list(range(len(rings)))
 
-    def _find(i):
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]
-            i = parent[i]
-        return i
-
     for i in range(len(rings)):
         for j in range(i + 1, len(rings)):
             if len(ring_sets[i] & ring_sets[j]) >= 2:  # shared edge = fused
-                parent[_find(i)] = _find(j)
+                parent[uf_find(parent, i)] = uf_find(parent, j)
 
     systems: Dict[int, Set[int]] = {}
     for i in range(len(rings)):
-        systems.setdefault(_find(i), set()).update(ring_sets[i])
+        systems.setdefault(uf_find(parent, i), set()).update(ring_sets[i])
     for atoms in systems.values():
         if atoms & seed_atoms:
             return atoms

@@ -31,6 +31,8 @@ from typing import Callable, Optional
 
 from rdkit import Chem
 
+from ..perception.graph_utils import uf_find
+
 #: the attributes of the first run that ``Orthonym._tier_row_and_pin_form`` reads after the run
 _STATE = ("_last_dispatch_class", "_last_selected_offer", "_prefix_order_fallback_name", "_offers")
 
@@ -161,11 +163,6 @@ def _carotenoid_like(mol) -> bool:
     # group the double bonds into conjugated runs: two double bonds are conjugated when a single bond joins them
     parent = {b.GetIdx(): b.GetIdx() for b in double}
 
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
     by_atom = {}
     for b in double:
         for a in (b.GetBeginAtomIdx(), b.GetEndAtomIdx()):
@@ -175,10 +172,10 @@ def _carotenoid_like(mol) -> bool:
             continue
         i, j = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
         if i in by_atom and j in by_atom:
-            parent[find(by_atom[i])] = find(by_atom[j])
+            parent[uf_find(parent, by_atom[i])] = uf_find(parent, by_atom[j])
     runs = {}
     for b in double:
-        runs.setdefault(find(b.GetIdx()), []).append(b)
+        runs.setdefault(uf_find(parent, b.GetIdx()), []).append(b)
     for run in runs.values():
         if len(run) < 4:
             continue

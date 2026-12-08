@@ -87,22 +87,6 @@ CYCLO_PREFIXES = {
     20: "icosacyclo",
 }
 
-_ALKANE_NAMES = {
-    1: "methane", 2: "ethane", 3: "propane", 4: "butane",
-    5: "pentane", 6: "hexane", 7: "heptane", 8: "octane",
-    9: "nonane", 10: "decane", 11: "undecane", 12: "dodecane",
-    13: "tridecane", 14: "tetradecane", 15: "pentadecane",
-    16: "hexadecane", 17: "heptadecane", 18: "octadecane",
-    19: "nonadecane", 20: "icosane", 21: "henicosane",
-    22: "docosane", 23: "tricosane", 24: "tetracosane",
-    25: "pentacosane", 26: "hexacosane", 27: "heptacosane",
-    28: "octacosane", 29: "nonacosane", 30: "triacontane",
-    31: "hentriacontane", 32: "dotriacontane", 33: "tritriacontane",
-    34: "tetratriacontane", 35: "pentatriacontane", 36: "hexatriacontane",
-    37: "heptatriacontane", 38: "octatriacontane", 39: "nonatriacontane",
-    40: "tetracontane",
-}
-
 
 def fusion_nomenclature_applies(mol, ring_atoms) -> bool:
     """True when the ring system ``ring_atoms`` holds an ortho-fused cluster with at
@@ -386,9 +370,6 @@ def cyclo_ring_count_word(ring_count: int) -> Optional[str]:
 
 def _get_alkane_name(carbon_count: int) -> str:
     """Get the alkane parent name for a given carbon count."""
-    if carbon_count in _ALKANE_NAMES:
-        return _ALKANE_NAMES[carbon_count]
-    # Delegate to centralized chain names for any size
     from ..data.chain_names import get_chain_name
     return get_chain_name(carbon_count)
 

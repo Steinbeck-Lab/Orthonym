@@ -25,6 +25,7 @@ from ..assembly.naming_utils import (
 )
 from ..data.locant_text import render_locants
 from ..errors import is_refusal_sentinel
+from ..perception.graph_utils import bfs_substituent_outside as _bfs_substituent
 
 # Pattern matching a leading positional locant (digit(s)) in a substituent
 # name.  Used to detect compound N-substituent names that need
@@ -109,6 +110,27 @@ def _n_oxy_substituent(mol, o_idx: int, n_idx: int) -> Optional[Dict]:
             "carbon_count": sum(1 for i in atoms if mol.GetAtomWithIdx(i).GetSymbol() == 'C')}
 
 
+def _amide_n_and_carbonyl(mol, amide_atoms) -> tuple:
+    """``(nitrogen_idx, carbonyl_carbon_idx)`` of an amide match, each None when absent; the last
+    nitrogen and the last chalcogen-double-bonded carbon of ``amide_atoms`` win."""
+    nitrogen_idx = None
+    carbonyl_carbon_idx = None
+    for idx in amide_atoms:
+        atom = mol.GetAtomWithIdx(idx)
+        if atom.GetSymbol() == 'N':
+            nitrogen_idx = idx
+        elif atom.GetSymbol() == 'C':
+            # Find the chalcogen-double-bonded carbon (=O for regular amides,
+            # =S/=Se/=Te for a phase chalcogen amides).
+            for neighbor in atom.GetNeighbors():
+                if neighbor.GetSymbol() in _AMIDE_CHALCOGEN_ELEMENTS:
+                    bond = mol.GetBondBetweenAtoms(idx, neighbor.GetIdx())
+                    if bond and bond.GetBondType() == Chem.BondType.DOUBLE:
+                        carbonyl_carbon_idx = idx
+                        break
+    return nitrogen_idx, carbonyl_carbon_idx
+
+
 def get_n_substituents(mol, amide_atoms: tuple) -> List[Dict]:
     """
     Get substituents attached to the amide nitrogen.
@@ -126,22 +148,7 @@ def get_n_substituents(mol, amide_atoms: tuple) -> List[Dict]:
     substituents = []
 
     # Find the nitrogen and carbonyl carbon
-    nitrogen_idx = None
-    carbonyl_carbon_idx = None
-
-    for idx in amide_atoms:
-        atom = mol.GetAtomWithIdx(idx)
-        if atom.GetSymbol() == 'N':
-            nitrogen_idx = idx
-        elif atom.GetSymbol() == 'C':
-            # Find the chalcogen-double-bonded carbon (=O for regular amides,
-            # =S/=Se/=Te for a phase chalcogen amides).
-            for neighbor in atom.GetNeighbors():
-                if neighbor.GetSymbol() in _AMIDE_CHALCOGEN_ELEMENTS:
-                    bond = mol.GetBondBetweenAtoms(idx, neighbor.GetIdx())
-                    if bond and bond.GetBondType() == Chem.BondType.DOUBLE:
-                        carbonyl_carbon_idx = idx
-                        break
+    nitrogen_idx, carbonyl_carbon_idx = _amide_n_and_carbonyl(mol, amide_atoms)
 
     if nitrogen_idx is None:
         return substituents
@@ -459,30 +466,6 @@ def _orient_ring_from_attachment(mol, ring_atoms: set, attach_atom: int) -> List
     return dir2
 
 
-def _bfs_substituent(mol, start_idx: int, exclude: set) -> List[int]:
-    """BFS to find all atoms in a substituent."""
-    from collections import deque
-
-    visited = set()
-    queue = deque([start_idx])
-    atoms = []
-
-    while queue:
-        atom_idx = queue.popleft()
-        if atom_idx in visited or atom_idx in exclude:
-            continue
-        visited.add(atom_idx)
-        atoms.append(atom_idx)
-
-        atom = mol.GetAtomWithIdx(atom_idx)
-        for neighbor in atom.GetNeighbors():
-            nbr_idx = neighbor.GetIdx()
-            if nbr_idx not in visited and nbr_idx not in exclude:
-                queue.append(nbr_idx)
-
-    return atoms
-
-
 def format_n_substitution(substituents: List[Dict]) -> Optional[str]:
     """
     Format N-substituents as IUPAC prefix.
@@ -631,20 +614,7 @@ def get_amide_chain_length(mol, amide_atoms: tuple) -> int:
     """
     # Find the carbonyl carbon (the C with a double bond to any chalcogen
     # O / S / Se / Te) and the nitrogen.
-    carbonyl_carbon_idx = None
-    nitrogen_idx = None
-
-    for idx in amide_atoms:
-        atom = mol.GetAtomWithIdx(idx)
-        if atom.GetSymbol() == 'N':
-            nitrogen_idx = idx
-        elif atom.GetSymbol() == 'C':
-            for neighbor in atom.GetNeighbors():
-                if neighbor.GetSymbol() in _AMIDE_CHALCOGEN_ELEMENTS:
-                    bond = mol.GetBondBetweenAtoms(idx, neighbor.GetIdx())
-                    if bond and bond.GetBondType() == Chem.BondType.DOUBLE:
-                        carbonyl_carbon_idx = idx
-                        break
+    nitrogen_idx, carbonyl_carbon_idx = _amide_n_and_carbonyl(mol, amide_atoms)
 
     if carbonyl_carbon_idx is None:
         return 1

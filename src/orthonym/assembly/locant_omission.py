@@ -50,6 +50,7 @@ from typing import Dict, FrozenSet, Iterable, List, Mapping, Optional, Tuple
 from rdkit import Chem, rdBase
 
 from ..perception.substructure import same_graph_matches
+from ..var_scope import var_scope
 
 __all__ = [
     "CHALCOGENS",
@@ -764,16 +765,11 @@ _SUFFIX_NITROGEN_CAPS: "contextvars.ContextVar[tuple]" = (
     contextvars.ContextVar("orthonym_suffix_nitrogen_caps", default=()))
 
 
-@contextlib.contextmanager
 def suffix_nitrogen_hydrogens_are_caps(movable=(True,)):
     """Declare that hydrogens of the suffix nitrogen in this naming are caps for
     substituents the caller adds back; ``movable`` holds one flag per cap (see the
     comment above)."""
-    token = _SUFFIX_NITROGEN_CAPS.set(tuple(bool(m) for m in movable))
-    try:
-        yield
-    finally:
-        _SUFFIX_NITROGEN_CAPS.reset(token)
+    return var_scope(_SUFFIX_NITROGEN_CAPS, tuple(bool(m) for m in movable))
 
 
 @contextlib.contextmanager
@@ -1006,7 +1002,6 @@ _FORCED_LOCANT_REASON: "contextvars.ContextVar[Optional[str]]" = contextvars.Con
 )
 
 
-@contextlib.contextmanager
 def forced_locant_scope(reason: str):
     """Declare that this naming scope contains an essential locant.
 
@@ -1014,11 +1009,7 @@ def forced_locant_scope(reason: str):
     this is active. ``reason`` is free text for debugging (e.g. ``"isotope"``); it is
     never parsed.
     """
-    token = _FORCED_LOCANT_REASON.set(reason)
-    try:
-        yield
-    finally:
-        _FORCED_LOCANT_REASON.reset(token)
+    return var_scope(_FORCED_LOCANT_REASON, reason)
 
 
 def locants_are_forced() -> bool:
@@ -1079,7 +1070,6 @@ def isotopic_scope_reason() -> Optional[str]:
     return _ISOTOPIC_NAMING_SCOPE.get()
 
 
-@contextlib.contextmanager
 def isotopic_naming_scope(reason: str = "isotope"):
     """Declare that an isotopic descriptor will be spliced into this naming scope.
 
@@ -1087,11 +1077,7 @@ def isotopic_naming_scope(reason: str = "isotope"):
     because the labels are stripped before naming and are therefore invisible to
     every structural test further down.
     """
-    token = _ISOTOPIC_NAMING_SCOPE.set(reason)
-    try:
-        yield
-    finally:
-        _ISOTOPIC_NAMING_SCOPE.reset(token)
+    return var_scope(_ISOTOPIC_NAMING_SCOPE, reason)
 
 
 #: The reason of the isotopic scope that a decorator re-runs a skeleton under when no descriptor reads back on
@@ -1172,7 +1158,6 @@ _ISOTOPE_PARENT_POSITIONAL: "contextvars.ContextVar[Optional[str]]" = (
     contextvars.ContextVar("orthonym_isotope_parent_positional", default=None))
 
 
-@contextlib.contextmanager
 def isotope_parent_positional_scope(reason: str = "isotope"):
     """Declare that the PARENT skeleton being named carries a positional isotope
     label. Entered by ``rules/isotopes.py`` alongside
@@ -1180,11 +1165,7 @@ def isotope_parent_positional_scope(reason: str = "isotope"):
     hydride itself, so a licence that restores the parent's OWN
     substituent-position locant can decline without over-citing the cases where the
     label sits in a substituent (see the module comment above)."""
-    token = _ISOTOPE_PARENT_POSITIONAL.set(reason)
-    try:
-        yield
-    finally:
-        _ISOTOPE_PARENT_POSITIONAL.reset(token)
+    return var_scope(_ISOTOPE_PARENT_POSITIONAL, reason)
 
 
 def parent_scope_has_positional_isotope() -> bool:
@@ -1212,15 +1193,10 @@ _ISOTOPE_LABELLED_ORIGINAL: "contextvars.ContextVar[Optional[Chem.Mol]]" = (
     contextvars.ContextVar("orthonym_isotope_labelled_original", default=None))
 
 
-@contextlib.contextmanager
 def isotope_labelled_original_scope(original):
     """Declare the labelled molecule whose isotope-stripped skeleton is being named
     (entered by ``rules/isotopes.py`` with :func:`isotope_parent_positional_scope`)."""
-    token = _ISOTOPE_LABELLED_ORIGINAL.set(original)
-    try:
-        yield
-    finally:
-        _ISOTOPE_LABELLED_ORIGINAL.reset(token)
+    return var_scope(_ISOTOPE_LABELLED_ORIGINAL, original)
 
 
 def _heavy_with_label_counts(original):
@@ -1303,17 +1279,12 @@ _ISOTOPE_RETAINED_C2_LABEL: "contextvars.ContextVar[Optional[str]]" = (
     contextvars.ContextVar("orthonym_isotope_retained_c2_label", default=None))
 
 
-@contextlib.contextmanager
 def isotope_retained_c2_unit_scope(reason: str = "isotope"):
     """Declare that an isotope label sits on a two-carbon unit that a retained parent names
     ('acetic acid', 'acetonitrile', 'acetaldehyde', 'acetate'), so its omitted substituent locants
     are restored. Entered by ``rules/isotopes.py`` with
     :func:`forced_locant_scope`."""
-    token = _ISOTOPE_RETAINED_C2_LABEL.set(reason)
-    try:
-        yield
-    finally:
-        _ISOTOPE_RETAINED_C2_LABEL.reset(token)
+    return var_scope(_ISOTOPE_RETAINED_C2_LABEL, reason)
 
 
 def retained_c2_unit_has_isotope_label() -> bool:
@@ -1730,15 +1701,10 @@ _SYSTEMATIC_FOR_UNNUMBERED: "contextvars.ContextVar[bool]" = (
     contextvars.ContextVar("orthonym_systematic_for_unnumbered", default=False))
 
 
-@contextlib.contextmanager
 def systematic_names_for_unnumbered_labels():
     """Name the isotope-stripped skeleton of the labelled molecule (:func:`isotopic_skeleton_scope`) with the
     systematic spelling wherever a retained name does not number the position of a label."""
-    token = _SYSTEMATIC_FOR_UNNUMBERED.set(True)
-    try:
-        yield
-    finally:
-        _SYSTEMATIC_FOR_UNNUMBERED.reset(token)
+    return var_scope(_SYSTEMATIC_FOR_UNNUMBERED, True)
 
 
 def unnumbered_label_scope_active() -> bool:

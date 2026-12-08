@@ -18,6 +18,7 @@ import re
 from typing import Any, Dict, Iterable, List, Sequence, Set, Tuple
 
 from ..errors import is_failure_name
+from ..perception.graph_utils import uf_find
 
 __all__ = [
     "ring_systems",
@@ -50,20 +51,14 @@ def ring_systems(mol) -> List[Set[int]]:
     rings = [set(r) for r in mol.GetRingInfo().AtomRings()]
     parent = list(range(len(rings)))
 
-    def find(x: int) -> int:
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
     for i in range(len(rings)):
         for j in range(i + 1, len(rings)):
             if rings[i] & rings[j]:
-                parent[find(i)] = find(j)
+                parent[uf_find(parent, i)] = uf_find(parent, j)
 
     groups: Dict[int, Set[int]] = {}
     for i, ring in enumerate(rings):
-        groups.setdefault(find(i), set()).update(ring)
+        groups.setdefault(uf_find(parent, i), set()).update(ring)
     return list(groups.values())
 
 

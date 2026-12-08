@@ -10,10 +10,11 @@ changes, and the default tier keeps its decline:
 ``assembly.halogen_drawing.halogen_drawing_scope`` (the decorator of the three public naming methods) calls
 :func:`has_fallback` and :func:`fallback_row`.
 """
-import contextlib
 import contextvars
 import logging
 from typing import Optional, Tuple
+
+from ..var_scope import var_scope
 
 #: True while a caller's input is named as drawn: a call inside that naming (``name_tiered`` calls ``name``, and names
 #: the standard spelling of a lone-pair centre RDKit misreads) names its string as drawn and does not come back here,
@@ -28,14 +29,9 @@ _TIERS = ("pin_verified", "pin_unverified", "systematic_verified", "best_effort"
 _NOT_RETRIED = frozenset({"TIME_LIMIT"})
 
 
-@contextlib.contextmanager
 def as_drawn():
     """While this block runs, :func:`has_fallback` is False."""
-    token = _AS_DRAWN.set(True)
-    try:
-        yield
-    finally:
-        _AS_DRAWN.reset(token)
+    return var_scope(_AS_DRAWN, True)
 
 
 def has_fallback(smiles) -> bool:

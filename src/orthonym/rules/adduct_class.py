@@ -17,26 +17,13 @@ from typing import List, Set
 
 from rdkit import Chem
 
+from ..perception.graph_utils import atom_sharing_ring_systems as _ring_systems
+
 #: the skeletal atoms of classes 21 to 38 of, in the order of the classes
 _HETERO_ORDER = ("N", "P", "As", "Sb", "Bi", "Si", "Ge", "Sn", "Pb", "B", "Al", "Ga", "In", "Tl", "O", "S", "Se", "Te")
 _CLASS = {sym: 21 + i for i, sym in enumerate(_HETERO_ORDER)}
 _CARBON, _ETHER, _PEROXIDE, _NONE = 40, 41, 42, 99
 _CHALCOGENS = ("O", "S", "Se", "Te")
-
-
-def _ring_systems(mol) -> List[Set[int]]:
-    """The ring systems of ``mol`` as atom sets: rings that share an atom are one system."""
-    systems: List[Set[int]] = []
-    for ring in mol.GetRingInfo().AtomRings():
-        merged = set(ring)
-        rest = []
-        for system in systems:
-            if system & merged:
-                merged |= system
-            else:
-                rest.append(system)
-        systems = rest + [merged]
-    return systems
 
 
 def _acyclic_parent_classes(mol, ring_atoms: Set[int]) -> List[int]:

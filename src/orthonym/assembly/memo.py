@@ -30,6 +30,7 @@ import threading
 from collections import OrderedDict
 
 from ..metrics.provenance import wider_tier_ctx
+from ..var_scope import var_scope
 from ..rules.isotope_alternative import alternative_skeleton_active
 from .locant_omission import isotopic_scope_reason, retained_c2_unit_has_isotope_label, unnumbered_label_scope_active
 
@@ -328,15 +329,10 @@ def scope_entries(scopes) -> dict:
     return out
 
 
-@contextlib.contextmanager
 def seeded_scopes(entries):
     """Every top-level memo scope opened in the body starts with a copy of ``entries``
     (:func:`shareable_entries`)."""
-    token = _seed_var.set(entries)
-    try:
-        yield
-    finally:
-        _seed_var.reset(token)
+    return var_scope(_seed_var, entries)
 
 
 def push_sandbox(shared=None):

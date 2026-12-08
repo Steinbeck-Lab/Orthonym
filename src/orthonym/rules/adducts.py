@@ -36,6 +36,7 @@ from rdkit import Chem
 
 from ..data.multipliers import multiplier_table
 from ..errors import is_failure_name
+from ..perception.graph_utils import atom_sharing_ring_systems as _ring_systems, uf_find
 from .adduct_class import component_class_key
 # The names of the atom, the ions and the isotopes of a metal are the producer of
 # ``rules/metal_atoms.py`` (one home); the adduct components read them from there.
@@ -229,23 +230,18 @@ def _ortho_fused_ring_bonds(mol) -> set:
     rings = [set(r) for r in mol.GetRingInfo().BondRings()]
     parent = list(range(len(rings)))
 
-    def root(i):
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]
-            i = parent[i]
-        return i
     bridged = set()
     for i in range(len(rings)):
         for j in range(i + 1, len(rings)):
             shared = rings[i] & rings[j]
             if shared:
-                parent[root(i)] = root(j)
+                parent[uf_find(parent, i)] = uf_find(parent, j)
                 if len(shared) > 1:
                     bridged.add(i)
                     bridged.add(j)
     systems: Dict[int, List[int]] = {}
     for i in range(len(rings)):
-        systems.setdefault(root(i), []).append(i)
+        systems.setdefault(uf_find(parent, i), []).append(i)
     fused = set()
     for members in systems.values():
         if len(members) > 1 and not any(i in bridged for i in members):
@@ -723,21 +719,6 @@ def _component_bucket(frag_mol, frag_smi: str) -> int:
     if any(a.GetAtomicNum() == 6 for a in frag_mol.GetAtoms()):
         return 0  # "organic compounds precede inorganic compounds"
     return 1
-
-
-def _ring_systems(mol) -> List[set]:
-    """The ring systems of ``mol`` as atom sets: rings that share an atom are one system."""
-    systems: List[set] = []
-    for ring in mol.GetRingInfo().AtomRings():
-        merged = set(ring)
-        rest = []
-        for system in systems:
-            if system & merged:
-                merged |= system
-            else:
-                rest.append(system)
-        systems = rest + [merged]
-    return systems
 
 
 def _principal_group_parent_key(frag_mol, pg_matches) -> tuple:

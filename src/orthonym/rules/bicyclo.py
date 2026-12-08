@@ -25,6 +25,7 @@ from typing import Dict, List, Optional, Set, Tuple
 from rdkit import Chem
 from rdkit.Chem import BondType
 
+from ..perception.graph_utils import bfs_substituent_outside as _trace_substituent
 from ..perception.molcache import bonds_of, canon_smiles  # audit 2026-09-03 (S2): per-call atom/bond tuples
 from ..perception.rings import find_ring_bridgeheads, get_spiro_atoms
 from .locants import compare_locant_sets, compound_aware_multibond_set
@@ -33,29 +34,11 @@ logger = logging.getLogger(__name__)
 
 
 # ============================================================================
-# Alkane Parent Names (shared with naming_utils but kept local for clarity)
+# Alkane Parent Names
 # ============================================================================
-
-_ALKANE_NAMES = {
-    1: "methane",
-    2: "ethane",
-    3: "propane",
-    4: "butane",
-    5: "pentane",
-    6: "hexane",
-    7: "heptane",
-    8: "octane",
-    9: "nonane",
-    10: "decane",
-    11: "undecane",
-    12: "dodecane",
-}
-
 
 def _get_alkane_name(carbon_count: int) -> str:
     """Get the alkane parent name for a carbon count."""
-    if carbon_count in _ALKANE_NAMES:
-        return _ALKANE_NAMES[carbon_count]
     from ..data.chain_names import get_chain_name
     return get_chain_name(carbon_count)
 
@@ -973,40 +956,6 @@ def get_bicyclo_substituents(mol, ring_atoms: Set[int]) -> Dict[int, List[Dict]]
             substituents[ring_idx] = subs_for_atom
 
     return substituents
-
-
-def _trace_substituent(mol, start_idx: int, ring_atoms: Set[int]) -> List[int]:
-    """
-    Trace all atoms in a substituent using BFS.
-
-    Args:
-        mol: RDKit Mol object
-        start_idx: Starting atom index (first atom of substituent)
-        ring_atoms: Set of ring atom indices to exclude
-
-    Returns:
-        List of atom indices in the substituent
-    """
-    visited = set()
-    queue = deque([start_idx])
-    result = []
-
-    while queue:
-        atom_idx = queue.popleft()
-
-        if atom_idx in visited or atom_idx in ring_atoms:
-            continue
-
-        visited.add(atom_idx)
-        result.append(atom_idx)
-
-        atom = mol.GetAtomWithIdx(atom_idx)
-        for neighbor in atom.GetNeighbors():
-            nbr_idx = neighbor.GetIdx()
-            if nbr_idx not in visited and nbr_idx not in ring_atoms:
-                queue.append(nbr_idx)
-
-    return result
 
 
 # ============================================================================

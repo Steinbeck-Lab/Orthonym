@@ -43,6 +43,7 @@ from typing import Dict, FrozenSet, Iterator, List, Optional, Tuple
 from rdkit import Chem
 
 from ..data.multipliers import multiplier_table
+from ..perception.graph_utils import uf_find
 from .naming_utils import apply_enclosing_marks
 
 #: the multiplying prefixes of a compound for the number of units
@@ -108,15 +109,10 @@ def _blocks(mol) -> List[int]:
     """The block of every atom: the atoms joined by ring bonds are one block, every other atom its own."""
     block = list(range(mol.GetNumAtoms()))
 
-    def find(i):
-        while block[i] != i:
-            block[i] = block[block[i]]
-            i = block[i]
-        return i
     for bond in mol.GetBonds():
         if bond.IsInRing():
-            block[find(bond.GetBeginAtomIdx())] = find(bond.GetEndAtomIdx())
-    return [find(i) for i in range(mol.GetNumAtoms())]
+            block[uf_find(block, bond.GetBeginAtomIdx())] = uf_find(block, bond.GetEndAtomIdx())
+    return [uf_find(block, i) for i in range(mol.GetNumAtoms())]
 
 
 def _side(mol, start: int, blocked: int) -> FrozenSet[int]:

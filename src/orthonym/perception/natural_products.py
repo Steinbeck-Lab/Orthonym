@@ -20,10 +20,12 @@ Provides:
 """
 
 import logging
-from collections import OrderedDict, deque
+from collections import OrderedDict
 from typing import Dict, List, Optional, Set
 
 from rdkit import Chem
+
+from .graph_utils import bfs_substituent as _bfs_substituent
 
 logger = logging.getLogger(__name__)
 
@@ -103,36 +105,6 @@ def _get_flexible_patterns() -> Dict[str, Chem.Mol]:
     if not _PATTERNS_INITIALIZED:
         _init_flexible_patterns()
     return _FLEXIBLE_PATTERNS
-
-
-# ---------------------------------------------------------------------------
-# BFS helper for substituent collection
-# ---------------------------------------------------------------------------
-
-def _bfs_substituent(mol, start_idx: int, exclude_set: set) -> list:
-    """BFS from start_idx collecting connected non-scaffold atoms.
-
-    Args:
-        mol: RDKit Mol object.
-        start_idx: Starting atom index (first atom of substituent).
-        exclude_set: Set of atom indices to exclude (scaffold atoms).
-
-    Returns:
-        List of atom indices in the substituent fragment.
-    """
-    visited = {start_idx}
-    queue = deque([start_idx])
-    result = [start_idx]
-    while queue:
-        current = queue.popleft()
-        atom = mol.GetAtomWithIdx(current)
-        for neighbor in atom.GetNeighbors():
-            nbr_idx = neighbor.GetIdx()
-            if nbr_idx not in visited and nbr_idx not in exclude_set:
-                visited.add(nbr_idx)
-                queue.append(nbr_idx)
-                result.append(nbr_idx)
-    return result
 
 
 # ---------------------------------------------------------------------------

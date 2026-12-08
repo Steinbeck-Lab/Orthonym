@@ -45,11 +45,12 @@ the engine's own reading (``input_mol.smiles_for``), and one it refuses is refus
 Kept out of ``namer.py`` so that file stays within its size budget."""
 from __future__ import annotations
 
-import contextlib
 import contextvars
 from typing import Optional
 
 from rdkit import Chem
+
+from ..var_scope import var_scope
 
 #: the hydrogen halides (as the halogen) and the halide ions
 _HALOGENS = frozenset({'F', 'Cl', 'Br', 'I'})
@@ -74,14 +75,9 @@ _INDEFINITE_N = tuple(Chem.MolFromSmarts(s) for s in (
 _OPEN: "contextvars.ContextVar[bool]" = contextvars.ContextVar("orthonym_hx_salt_open", default=False)
 
 
-@contextlib.contextmanager
 def caller_call():
     """While this block runs, :func:`hx_salt_row` names nothing."""
-    token = _OPEN.set(True)
-    try:
-        yield
-    finally:
-        _OPEN.reset(token)
+    return var_scope(_OPEN, True)
 
 
 def is_open() -> bool:

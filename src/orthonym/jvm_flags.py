@@ -46,6 +46,8 @@ batch parse must ALSO fail closed on a line-count mismatch, the way
 """
 from __future__ import annotations
 
+import subprocess
+from functools import lru_cache
 from typing import List, Optional, Sequence
 
 #: Flags applied to every JVM this project launches.
@@ -97,6 +99,37 @@ def java_cmd(*args: str, heap: Optional[str] = None) -> List[str]:
         cmd.append(f"-Xmx{heap}")
     cmd.extend(args)
     return cmd
+
+
+@lru_cache(maxsize=1)
+def java_available() -> bool:
+    """Check if a Java runtime is available (``java -version``, 5 s timeout).
+
+    ⚠ **CACHED, and the cache is the point.** Measured 2026-07-30 by counting
+    ``subprocess`` invocations whose argv contains ``java``: this probe was spawning a
+    JVM **twice per molecule** — 30 of 65 total spawns across a 15-molecule batch, i.e.
+    **46% of all JVM launches during naming** — purely to re-answer "is Java
+    installed?". At ~130 ms of JVM startup each that was ~260 ms per molecule of pure
+    process launch, against a 2.11 mol/s whole-pipeline rate.
+
+    Caching is safe because a Java runtime cannot appear or disappear inside one
+    process, so this is **provably output-neutral**: no name can change. That matters
+    here — session a project rule records four occasions where a change that looked like a
+    pure cleanup altered what got emitted, so a performance fix has to be one that
+    *cannot*.
+
+    ``maxsize=1`` matches the established idiom in ``validation/name_morphemes.py``.
+    ``validation.opsin_roundtrip`` and ``perception.centres_bridge`` bind it as their
+    ``_java_available``, which tests patch there.
+    """
+    try:
+        proc = subprocess.run(
+            ["java", *JVM_HYGIENE_FLAGS, "-version"],
+            capture_output=True, text=True, timeout=5,
+        )
+        return proc.returncode == 0
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        return False
 
 
 def aligned_batch_lines(stdout: str, expected: int,
