@@ -10085,6 +10085,7 @@ def _render_prefix_without_locants(name: str, count: int) -> str:
         _has_stereo_prefix,
         _is_fully_enclosed,
         apply_enclosing_marks,
+        enclosed_as_compound,
         get_multiplier_prefix,
     )
     _mult = get_multiplier_prefix(count, name) if count > 1 else ""
@@ -10116,8 +10117,8 @@ def _render_prefix_without_locants(name: str, count: int) -> str:
     # digit and are already caught), and ``apply_enclosing_marks(depth=-1)`` ignores
     # non-nesting brackets so the escalation is correct. The LOCANTED
     # and NESTED citation paths enclose elsewhere, so this only newly fires here.
-    if (is_complex_substituent(name) or _has_stereo_prefix(name)
-            or any(_m in name for _m in '([{')):
+    if (is_complex_substituent(name) or _has_stereo_prefix(name) or any(_m in name for _m in '([{')
+            or enclosed_as_compound(name)):   # the predicate of format_substituent_prefix: '(oxomethylidene)'
         return _mult + apply_enclosing_marks(name, depth=-1)
     return _mult + name
 
@@ -11421,6 +11422,9 @@ def _name_heteroatom_substituent(mol, sub_atoms: List[int], principal_chain: Lis
 
     if attach_atom is None:
         return None
+    from .ylidene_branch import SINGLE, double_bonded_branch_name   # '(aminomethylidene)', not '(aminomethyl)'
+    if (_ylidene := double_bonded_branch_name(mol, sub_atoms, chain_set, attach_atom)) is not SINGLE:
+        return _ylidene
 
     atom = mol.GetAtomWithIdx(attach_atom)
     symbol = atom.GetSymbol()

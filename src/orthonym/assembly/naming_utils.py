@@ -3517,6 +3517,13 @@ def locant_sort_key(locant) -> Tuple[int, int, str]:
     return (0, 0, text)
 
 
+def enclosed_as_compound(name: str) -> bool:
+    """The compound-prefix arms of :func:`format_substituent_prefix` that ``is_complex_substituent`` misses: a
+    FG-fused or substituted substituent without a locant ('(carboxymethyl)', '(cyanoamino)', '(oxomethylidene)',
+    '(ethoxycarbonyl)'), the contracted amide prefixes ('acetamido') excepted (the Blue Book)."""
+    return needs_brackets(name) or (not name.lower().endswith('amido') and is_substituted_substituent(name))
+
+
 def format_substituent_prefix(name: str, locants: List[int], count: int) -> str:
     """Format a substituent with locants and multiplier prefix.
 

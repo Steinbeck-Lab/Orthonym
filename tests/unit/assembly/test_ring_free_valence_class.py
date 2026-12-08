@@ -108,18 +108,24 @@ RING_FAMILY_YLIDENES = [
 # Both abstain correctly in production (with a JVM); they escape
 # only on a Java-less host, which is what the no_jvm parameter reproduces.
 OUT_OF_CLASS_LEAKS = [
-    ("imine-double-count", "CC=NCC(=O)O", "C=N claimed twice"),
     # 'imine-double-count-long' (CC=NCCCC(=O)O) left this list in PB lane S: the reconciliation of
     # prefix atom claims (assembly/handlers/prefix_claims.py) spells the C=N once, and the row ships
     # '4-(ethylideneamino)butanoic acid' (pin_verified, OPSIN full InChIKey); see the test below.
+    # 'imine-double-count' (CC=NCC(=O)O) left it in lane fmy: its locant-free prefix lost its enclosing marks
+    # ('ethylideneaminoacetic acid', which reads 'ethylidene' + 'aminoacetic acid'); a compound prefix keeps them now
+    # (the Blue Book): '(ethylideneamino)acetic acid'.
 ]
 
 
-def test_imine_double_count_long_is_named_once():
+@pytest.mark.parametrize("smiles, name", [
+    ("CC=NCCCC(=O)O", "4-(ethylideneamino)butanoic acid"),
+    ("CC=NCC(=O)O", "(ethylideneamino)acetic acid"),
+])
+def test_imine_double_count_is_named_once(smiles, name):
     from orthonym import Orthonym
-    row = Orthonym().name_tiered("CC=NCCCC(=O)O")
+    row = Orthonym().name_tiered(smiles)
     # the name only: this module runs with the OPSIN gate off, so the label is not the production one
-    assert row["name"] == "4-(ethylideneamino)butanoic acid", row
+    assert row["name"] == name, row
 
 
 def _canonical(smiles):

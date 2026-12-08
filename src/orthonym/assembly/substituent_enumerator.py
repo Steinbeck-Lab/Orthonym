@@ -810,7 +810,8 @@ def _ylidene_from_substituent_name(mol, frag_atoms, attach_idx, free_valence):
     if not (estimate.confident and estimate.free_valences == 1):
         return None
     # The '-yl' the oracle just confirmed is the token's own ending.
-    return f"{base[:-2]}{suffix}"
+    from .ylidene_branch import checked_ylidene_token
+    return checked_ylidene_token(mol, frag_atoms, attach_idx, f"{base[:-2]}{suffix}", free_valence)
 
 
 def carbon_free_valence_prefix(mol, frag_atoms, attach_idx) -> FreeValencePrefix:
