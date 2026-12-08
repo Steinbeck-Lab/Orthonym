@@ -201,9 +201,9 @@ def name_general_acyclic(
     # second and subsequent simple prefixes are enclosed exactly as on a mononuclear
     # parent -- 'bromo(chloro)acetic acid (PIN)' (the Blue Book). Applied by
     # rebuilding the prefix fragments, like the licences around it.
-    from ._handler_shared import _l6_prefix_locants_omitted
+    from ._handler_shared import _l6_fragments_without_locants, _l6_prefix_locants_omitted
     if _l6_prefix_locants_omitted(features, fragments):
-        fragments = _prefix_fragments_without_locants(fragments)
+        fragments = _l6_fragments_without_locants(fragments)
         is_mononuclear_parent = True
     # (the Blue Book) is decided HERE for the same reason as the mononuclear
     # rule above: the licence needs the STRUCTURE (the parent compound's

@@ -14,13 +14,15 @@ pytestmark = pytest.mark.unit
 
 
 @pytest.mark.opsin_gate
-@pytest.mark.parametrize("smiles", [
-    "c1ccc2c([C@@H]3CO3)c[nH]c2c1",
-    "C1[C@@H](O1)COC2=CC=CC3=C2C=CC=N3",
+@pytest.mark.parametrize("smiles, name", [
+    # the hoisted '(2R)-3-oxiranyl-1H-indole' never ships as a PIN; the ring-yl writer cites the descriptor inside its
+    # own prefix (the Blue Book, 'oxiranyl' without a locant:)
+    ("c1ccc2c([C@@H]3CO3)c[nH]c2c1", "3-[(R)-oxiranyl]-1H-indole"),
+    ("C1[C@@H](O1)COC2=CC=CC3=C2C=CC=N3", "5-{[(R)-oxiranyl]methoxy}quinoline"),
 ])
-def test_no_pin_label_for_a_front_descriptor_of_a_substituent(opsin_gate, smiles):
+def test_a_substituent_descriptor_is_not_cited_at_the_front(opsin_gate, smiles, name):
     row = _tiered_namer("pin", "pin").name_tiered(smiles)
-    assert row["tier"] != "pin_verified", row
+    assert (row["name"], row["tier"]) == (name, "pin_verified")
 
 
 @pytest.mark.opsin_gate

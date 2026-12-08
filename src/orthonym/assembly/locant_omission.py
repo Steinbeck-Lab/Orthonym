@@ -676,7 +676,7 @@ def parent_compound_group_atoms(mol, chain_atoms: Iterable[int], group_atoms: It
 
 
 def l6_chain_parent_one_substitutable_atom(
-    mol, chain_atoms: Iterable[int], group_atoms: Iterable[int] = ()
+    mol, chain_atoms: Iterable[int], group_atoms: Iterable[int] = (), lone_centre_ok: bool = False
 ) -> bool:
     """() for an ACYCLIC parent compound named by a producer
     from its chain and the atoms of the characteristic groups its name expresses
@@ -696,7 +696,10 @@ def l6_chain_parent_one_substitutable_atom(
 
     Deny-by-default: False under :func:`locants_are_forced`, in
     an isotopically modified scope, with an isotope or a stereodescriptor on the
-    chain, for a ring atom on the chain, or on any error.
+    chain, for a ring atom on the chain, or on any error. ``lone_centre_ok``: one R/S
+    centre on the one atom that holds the substitutable hydrogens does not block it --
+    a stereodescriptor adds no locant (user decision 2026-12-07), so the caller
+    cites it bare ('(R)-amino(phenyl)acetyl chloride').
     """
     try:
         if mol is None or locants_are_forced() or scope_has_isotopic_modification():
@@ -717,16 +720,19 @@ def l6_chain_parent_one_substitutable_atom(
             atom = mol.GetAtomWithIdx(g)
             if atom.GetAtomicNum() not in (1, 6) and atom.GetSymbol() not in CHALCOGENS:
                 shell.add(g)
+        chiral = []
         for a in chain:
             atom = mol.GetAtomWithIdx(a)
             if atom.IsInRing() or atom.GetIsotope():
                 return False
             if atom.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED:
-                return False
+                if not lone_centre_ok:
+                    return False
+                chiral.append(a)
             for b in atom.GetBonds():
                 if b.GetStereo() != Chem.BondStereo.STEREONONE:
                     return False
-        holders = 0
+        holders = []
         for a in shell:
             atom = mol.GetAtomWithIdx(a)
             if atom.GetSymbol() in CHALCOGENS:
@@ -741,8 +747,8 @@ def l6_chain_parent_one_substitutable_atom(
                 continue
             outside = sum(1 for n in atom.GetNeighbors() if n.GetIdx() not in known)
             if atom.GetTotalNumHs() + _hydron_on(atom) + outside > 0:
-                holders += 1
-        return holders == 1
+                holders.append(a)
+        return len(holders) == 1 and chiral in ([], holders)
     except Exception:  # noqa: BLE001 -- deny by default
         return False
 

@@ -71,6 +71,12 @@ def name_acid_halide(
         features, pool.best().name, atom_to_locant=None,
         parent_scope=_scope_out.get('parent_scope'),
     )
+    if _scope_out.get('bare_centre'):
+        # the one centre of a parent whose hydrogens all sit on one atom: '(R)-amino(phenyl)acetyl chloride'
+        from ...rules.bare_descriptor import bare_lone_centre_block
+        final_name = bare_lone_centre_block(final_name, features.mol, _scope_out['bare_centre'])
+        if final_name is None:
+            return None
     return NamingResult(
         name=final_name,
         tree=NameTreeNode(parent_stem=final_name, class_id="acid_halide", iupac_section_cite="P-65.5", fragment_legacy=final_name),
