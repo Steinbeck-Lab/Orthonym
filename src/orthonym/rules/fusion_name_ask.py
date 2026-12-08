@@ -11,11 +11,16 @@ PIN is then taken; asking more often than needed costs time, never a name."""
 
 
 def takes_a_fusion_name(sub) -> bool:
-    """True for a ring system with an aromatic ring and two rings of five or more members that share a bond."""
+    """True for a ring system with two rings of five or more members that share a bond, when a ring is aromatic or the
+    two share exactly one bond (ortho-fused): saturated too, 'octahydro-1H-4,7-methanoinden-5-yl' for the von Baeyer
+    'tricyclo[5.2.1.0^2,6]decan-8-yl' ("Fused ring systems and mancude ring assemblies composed of fused ring
+    systems", the Blue Book: "Preferred IUPAC names for the partially saturated and fully saturated compounds are
+    formed by using 'hydro' prefixes"; 'decahydronaphthalene (PIN) bicyclo[4.4.0]decane'). Rings that
+    share two bonds or more (adamantane, norbornane) are bridged, not ortho-fused, and do not ask."""
     rings = [set(r) for r in sub.GetRingInfo().BondRings() if len(r) >= 5]
-    if len(rings) < 2 or not any(a.GetIsAromatic() for a in sub.GetAtoms()):
-        return False
-    return any(rings[i] & rings[j] for i in range(len(rings)) for j in range(i + 1, len(rings)))
+    aromatic = any(a.GetIsAromatic() for a in sub.GetAtoms())
+    return any((aromatic and rings[i] & rings[j]) or len(rings[i] & rings[j]) == 1
+               for i in range(len(rings)) for j in range(i + 1, len(rings)))
 
 
 def asked_for_a_fusion_name(name: str, sub) -> str:

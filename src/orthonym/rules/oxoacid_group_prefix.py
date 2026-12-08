@@ -449,13 +449,13 @@ def _ligand(ctx: _Ctx, x_idx: int, lig_idx: int, depth: int) -> Optional[_Lig]:
         ctx.used |= sub
         if mol.GetAtomWithIdx(x_idx).GetSymbol() == "P":
             ctx.preferred = False
-        stereo_free = not any(
-            mol.GetAtomWithIdx(i).GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED
-            or any(b.GetStereo() != Chem.BondStereo.STEREONONE
-                   for b in mol.GetAtomWithIdx(i).GetBonds())
-            for i in sub)
-        return _lig_of(yl)._replace(carbon=lig_idx if stereo_free else None)
+        return _lig_of(yl)._replace(carbon=lig_idx)
     return None
+
+
+def _descriptors(name: str) -> List[str]:
+    """The stereodescriptors of ``name`` ('2R', 'E', 'r'), sorted."""
+    return sorted(re.findall(r"(?<=[\d(,])\d*[RSEZrs](?=[,)])", name))
 
 
 def _oxy(acyl: str) -> str:
@@ -583,7 +583,9 @@ def _acyl(ctx: _Ctx, x_idx: int, from_idx: Optional[int], depth: int) -> Optiona
                 stem = _acid_stem_oxide_prefix(mol, lig.carbon, x_idx, acid)
             except Exception:                                  # noqa: BLE001
                 stem = None
-            if stem and stem.endswith(acid):
+            # a stereo group keeps the acid stem when its descriptors are those of the R group named in this
+            # molecule ('4-[(2R)-butan-2-yl]benzene-1-sulfonyl'): the acid is named alone, where a CIP rank may differ
+            if stem and stem.endswith(acid) and _descriptors(stem) == _descriptors(lig.token):
                 from ..assembly.naming_utils import is_substituted_substituent
                 from ..assembly.prefix_derivation import built
                 # a stem whose R group is substituted ('4-methylbenzene-1-sulfonyl') is a

@@ -22,7 +22,11 @@ def test_best_effort_takes_the_pin_tiers_fusion_name():
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    ("C1CC2CCC1C2", False),                       # norbornane: no aromatic ring
+    ("C1CC2CCC1C2", False),                       # norbornane: its two rings share two bonds (bridged)
+    ("C1CC2C(C1)C1CC2CC1", True),                 # tricyclo[5.2.1.0^2,6]decane: ortho-fused, '4,7-methanoindene'
+    ("C1CCC2CCCCC2C1", True),                     # decalin: 'decahydronaphthalene' (the Blue Book)
+    ("C1C2CC3CC1CC(C2)C3", False),                # adamantane: no two rings share exactly one bond
+    ("C1CCC2CCC2C1", False),                      # bicyclo[4.2.0]octane: one ring of five or more
     ("c1ccc2c(c1)CCc1ccccc1C2", True),            # dibenzo[a,d][7]annulene, two benzo rings fused to the 7-ring
     ("c1ccccc1C1CC1", False),                     # no fused pair of rings of five or more
 ])
