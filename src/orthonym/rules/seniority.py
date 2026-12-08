@@ -1809,6 +1809,6 @@ def compare_seniority(fg1: str, fg2: str) -> int:
 
     if idx1 < idx2:
         return -1  # fg1 is higher (lower index = higher priority)
-    elif idx1 > idx2:
+    if idx1 > idx2:
         return 1   # fg2 is higher
     return 0       # Equal

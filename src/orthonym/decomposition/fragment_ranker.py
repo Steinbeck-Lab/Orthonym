@@ -19,7 +19,7 @@ from typing import Dict, List, Optional, Tuple
 from rdkit import Chem
 
 from ..perception.functional_groups import detect_functional_groups
-from ..rules.seniority import SENIORITY_ORDER, get_principal_group, seniority_index
+from ..rules.seniority import get_principal_group, seniority_index
 from ..perception.molcache import atoms_of
 
 # Sentinel rank for fragments with no detectable principal group

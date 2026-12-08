@@ -84,8 +84,7 @@ def name_sulfide(mol, sulfur_idx: int) -> Optional[str]:
     if sub_names[0] == sub_names[1]:
         from ..assembly.naming_utils import enclose_if_compound, multiplied_component
         return f"{multiplied_component(2, sub_names[0], enclose_if_compound(sub_names[0]))} sulfide"
-    else:
-        return f"{sub_names[0]} {sub_names[1]} sulfide"
+    return f"{sub_names[0]} {sub_names[1]} sulfide"
 
 
 def name_sulfoxide(mol, sulfoxide_atoms: Tuple[int, ...]) -> Optional[str]:
@@ -150,8 +149,7 @@ def name_sulfoxide(mol, sulfoxide_atoms: Tuple[int, ...]) -> Optional[str]:
     if sub_names[0] == sub_names[1]:
         from ..assembly.naming_utils import enclose_if_compound, multiplied_component
         return f"{multiplied_component(2, sub_names[0], enclose_if_compound(sub_names[0]))} {class_word}"
-    else:
-        return f"{sub_names[0]} {sub_names[1]} {class_word}"
+    return f"{sub_names[0]} {sub_names[1]} {class_word}"
 
 
 def name_sulfone(mol, sulfone_atoms: Tuple[int, ...]) -> Optional[str]:
@@ -215,8 +213,7 @@ def name_sulfone(mol, sulfone_atoms: Tuple[int, ...]) -> Optional[str]:
     if sub_names[0] == sub_names[1]:
         from ..assembly.naming_utils import enclose_if_compound, multiplied_component
         return f"{multiplied_component(2, sub_names[0], enclose_if_compound(sub_names[0]))} {class_word}"
-    else:
-        return f"{sub_names[0]} {sub_names[1]} {class_word}"
+    return f"{sub_names[0]} {sub_names[1]} {class_word}"
 
 
 def _enclose_acyl(acyl: str) -> Optional[str]:
@@ -810,7 +807,7 @@ def _characterize_sulfur_substituent(mol, start_idx: int, exclude: set):
         ar_count = len(aromatic_atoms)
         if ar_count == 6:
             return ("phenyl", 6)
-        elif ar_count == 10:
+        if ar_count == 10:
             return ("naphthyl", 10)
         return (None, 0)
 

@@ -321,8 +321,7 @@ def name_carbonic_monoester_acyl_halide(
     if carbono_word is None:
         return None
 
-    o_double = o_single = ester_o = halide = carbon_nbr = None
-    n_double = n_single = 0
+    o_double = ester_o = halide = carbon_nbr = None
     for nb in c_atom.GetNeighbors():
         bt = mol.GetBondBetweenAtoms(carbonyl_c, nb.GetIdx()).GetBondTypeAsDouble()
         sym = nb.GetSymbol()
@@ -696,7 +695,6 @@ def _detect_ring_parent(mol, ring_atom_idx: int) -> Optional[str]:
     ring_info = mol.GetRingInfo()
     for ring in ring_info.AtomRings():
         if ring_atom_idx in ring:
-            ring_set = set(ring)
             # Check if all ring atoms are aromatic carbons (benzene)
             all_aromatic_c = all(
                 mol.GetAtomWithIdx(idx).GetIsAromatic() and

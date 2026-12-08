@@ -838,9 +838,7 @@ def _has_extended_oligo(mol) -> bool:
                 return True
     # branched: a unit accepts >1 glycosyl (via a directed, non-central link)
     chain_links = [l for l in links if len(by_o[l[3]]) == 1]
-    if any(v > 1 for v in Counter(l[1] for l in chain_links).values()):
-        return True
-    return False
+    return any(v > 1 for v in Counter(l[1] for l in chain_links).values())
 
 
 #: the most heavy atoms of a glycoside cap (cites it as one word, 'methyl' in 'methyl alpha-D-

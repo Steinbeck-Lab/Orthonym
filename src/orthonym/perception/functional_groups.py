@@ -1399,7 +1399,7 @@ def _detect_by_structure(mol):
     if _FG_MODE == "off" or isinstance(mol, Chem.RWMol):
         return _detect_functional_groups_impl(mol)
     try:
-        from ..assembly.memo import cache_or_compute, pure_cache_or_compute, _cache_var
+        from ..assembly.memo import pure_cache_or_compute, _cache_var
         if _cache_var.get() is None:
             return _detect_functional_groups_impl(mol)
         smi = Chem.MolToSmiles(mol)

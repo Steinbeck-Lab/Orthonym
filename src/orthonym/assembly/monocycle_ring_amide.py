@@ -8,7 +8,7 @@ the one alphanumerical order of the detachable prefixes ("Prefixes ... are arran
 nowhere and refused ('partition incomplete'), so a heteromonocycle with an N-substituted carboxamide was named on a
 ring without the amide suffix ('1-acetyl-2-(methylcarbamoyl)pyrrolidine') or on another ring of the molecule.
 """
-from typing import List, Optional, Tuple, Union
+from typing import List, Optional, Tuple
 
 from ..rules.amide_parent import is_lone_ring
 

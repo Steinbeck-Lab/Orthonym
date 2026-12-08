@@ -949,10 +949,7 @@ def should_omit_locant_one(
 
     # Rule 6: Mono-cycloalkene bond locant
     # Single double bond in a ring: locant omitted (cyclohexene, not cyclohex-1-ene)
-    if context == "bond" and is_ring and is_monosubstituted:
-        return True
-
-    return False
+    return bool(context == "bond" and is_ring and is_monosubstituted)
 
 
 def is_only_one_substitutable_position(parent_mol) -> bool:
@@ -1964,10 +1961,7 @@ def is_complex_substituent(name: str) -> bool:
     # stay simple; 'trimethylsilyl'/'triethylsilyl' are already caught by the
     # alkyl-multiplier regex above. (These prefixed silyl names are all new in
     # a phase, so this rule adds no regression to pre-existing substituents.)
-    if (name_lower.endswith(('silyl', 'germyl'))
-            and name_lower not in ('silyl', 'germyl')):
-        return True
-    return False
+    return bool(name_lower.endswith(('silyl', 'germyl')) and name_lower not in ('silyl', 'germyl'))
 
 
 # ===========================================================================
@@ -2499,10 +2493,7 @@ def _is_bare_hydride_yl(token: str, require_known_stem: bool = False) -> bool:
         # SUBSTITUTED polyene prefix must take `bis`, not `di`, per
         # the UNSUBSTITUTED form stays `di` via the loose/_is_single_simple_unit
         # path and). Additive by construction.
-        if (stem.endswith('a') and stem[:-1] in _CHAIN_STEM_ROOTS
-                and _MULTIPLIED_UNSAT_MARKER_RE.search(token)):
-            return True
-        return False
+        return bool(stem.endswith('a') and stem[:-1] in _CHAIN_STEM_ROOTS and _MULTIPLIED_UNSAT_MARKER_RE.search(token))
     return not _stem_splits_into_prefix_plus_stem(stem)
 
 

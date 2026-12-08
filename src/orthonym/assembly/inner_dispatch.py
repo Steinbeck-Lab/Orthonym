@@ -82,9 +82,8 @@ class InnerDispatchEntry:
                               tuples raise ValueError in _register_inner.
 
     Per internal notes + -15: ``side_effect_inventory == ()`` is the
-    HARD invariant; the integrity test
-    ``test_side_effect_inventory_is_empty`` (Plan-04) asserts emptiness for
-    every entry. -26 explicitly bans any predicate that mutates
+    HARD invariant; tests assert it per entry
+    (``test_organometallic_handler.py````test_nitrate_ester.py``). -26 explicitly bans any predicate that mutates
     ``MolecularFeatures``, ``mol``, module-global state, or thread-local
     state. Handler invocations MAY call ``pool.add()`` (the SOLE accepted
     shared-state interaction per a phase contract); recursive
@@ -499,7 +498,7 @@ def reset_inner_dispatch_stats() -> None:
     """a phase: clear the per-handler dispatch counters.
 
     Called by tests + Plan-04 benchmarks to isolate counter state across
-    runs. Mirrors a phase ``reset_dispatch_counter()`` per -13.
+    runs.
 
     a phase Plan-04-02: clears the current ``ContextVar``
     context's dict only; other concurrent contexts keep their counters.

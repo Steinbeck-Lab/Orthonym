@@ -572,10 +572,9 @@ def _large_ring_replacement_name(mol: Chem.Mol, ring_info) -> Optional[str]:
     # replacement whatever its size: '1,2,5,6-tetrasilacyclooct-3-en-7-yne
     # (PIN)' and '1,2,5,6-tetrasilacycloocta-3,7-diyne (PIN)' (
     #).
-    if len(ring_info.AtomRings()) == 1:
-        if (len(ring_info.AtomRings()[0]) <= 10
-                and not _ring_triple_bonds(mol, ring_info.AtomRings()[0])):
-            return None
+    if len(ring_info.AtomRings()) == 1 and (len(ring_info.AtomRings()[0]) <= 10
+            and not _ring_triple_bonds(mol, ring_info.AtomRings()[0])):
+        return None
     # For large heterocyclic rings (>= 11, or unsaturated/multi-heteroatom
     # 7-10-rings), try cyclic replacement naming per IUPAC.
     # Keep the "no priority FGs" gate.
@@ -1103,10 +1102,7 @@ def _dichalcogen_bond_set(mol: Chem.Mol) -> set:
             return False
         # All bonds on a peroxide/disulfide-type chalcogen are single bonds
         # (excludes sulfinyl/sulfonyl/carbonyl-adjacent higher-valent S/Se).
-        for b in atom.GetBonds():
-            if b.GetBondType() != Chem.BondType.SINGLE:
-                return False
-        return True
+        return all(b.GetBondType() == Chem.BondType.SINGLE for b in atom.GetBonds())
 
     def _chalcogen_neighbour_count(atom) -> int:
         return sum(
@@ -1192,9 +1188,8 @@ def _cyclic_skeleton_spellable(mol: Chem.Mol, ring_atoms: List[int]) -> bool:
             continue
         if atom.GetNumRadicalElectrons():
             return False
-        if atom.GetSymbol() == 'C':
-            if atom.GetTotalValence() != 4:
-                return False
+        if atom.GetSymbol() == 'C' and atom.GetTotalValence() != 4:
+            return False
     ring = set(ring_atoms)
     n_double = sum(1 for bond in mol.GetBonds()
                    if bond.GetBondType() == Chem.BondType.DOUBLE

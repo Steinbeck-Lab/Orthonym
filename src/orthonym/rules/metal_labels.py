@@ -90,11 +90,7 @@ def is_bonded_metal_name_without_pin(smiles: str, name: Optional[str]) -> bool:
         return False
     try:
         mol = Chem.MolFromSmiles(smiles)
-        if mol is None or not any(
-                has_mechanism(a.GetSymbol(), BONDED_NAMES) and (a.GetDegree() > 0 or a.GetTotalNumHs() > 0)
-                for a in mol.GetAtoms()):
-            return False
-        return True
+        return not (mol is None or not any(has_mechanism(a.GetSymbol(), BONDED_NAMES) and (a.GetDegree() > 0 or a.GetTotalNumHs() > 0) for a in mol.GetAtoms()))
     except Exception:
         return False
 

@@ -33,9 +33,7 @@ def _is_simple_molecule(features: Any) -> bool:
     """
     if getattr(features, 'principal_chain', None):
         return False
-    if getattr(features, 'ring_systems', None):
-        return False
-    return True
+    return not getattr(features, 'ring_systems', None)
 
 
 def name_simple_molecule(

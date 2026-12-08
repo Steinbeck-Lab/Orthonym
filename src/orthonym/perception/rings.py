@@ -217,10 +217,7 @@ def is_heterocyclic(mol, ring_atoms) -> bool:
     Returns:
         True if ring contains non-carbon atoms
     """
-    for idx in ring_atoms:
-        if mol.GetAtomWithIdx(idx).GetSymbol() != 'C':
-            return True
-    return False
+    return any(mol.GetAtomWithIdx(idx).GetSymbol() != 'C' for idx in ring_atoms)
 
 
 def get_spiro_atoms(mol) -> Set[int]:

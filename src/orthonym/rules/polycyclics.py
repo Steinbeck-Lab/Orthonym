@@ -189,7 +189,6 @@ def _identify_polycyclic_impl(mol) -> Optional[str]:
 
             # Count how many atoms in the molecule are in the core
             # vs how many are substituents
-            total_atoms = mol.GetNumAtoms()
             core_atoms = len(match_atoms)
 
             # If the core matches and we have substituents, this is the PAH
@@ -1225,9 +1224,6 @@ def _identify_pah_nitrogen_group(mol, n_idx: int, core_atoms: Set[int]) -> Optio
             from ..assembly.naming_utils import (
                 enclose_if_compound as _enc,
             )
-            from ..assembly.naming_utils import (
-                get_multiplier_prefix as _gmp,
-            )
             _names, _atoms = _detected
             from ..assembly.naming_utils import multiplied_component as _mc
             _parts = [_mc(_ct, _nm, _enc(_nm))
@@ -1750,9 +1746,6 @@ def name_substituted_polycyclic(
 
         from ..assembly.naming_utils import (
             _wrap_n_substituent as _wrap_n,
-        )
-        from ..assembly.naming_utils import (
-            get_multiplier_prefix as _gmp,
         )
         _n_parts = []
         for _nm, _ct in sorted(_Counter(amine_n_substituents).items(),

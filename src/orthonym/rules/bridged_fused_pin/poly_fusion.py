@@ -63,7 +63,7 @@ cannot read back to the same skeleton (the caller, ``parents._parent_for_key``).
 """
 import re
 from itertools import product
-from typing import Dict, FrozenSet, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 from rdkit import Chem
 

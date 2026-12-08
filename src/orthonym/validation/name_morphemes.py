@@ -1523,7 +1523,7 @@ def lexicon_entries() -> Dict[str, Tuple[int, str, bool]]:
             for key, morph in _lexicon().items()}
 
 
-#: Pinned by ``test_lexicon_sources_are_pinned``: see ``lexicon_sources``.
+#: Pinned by ``test_a_new_derivation_source_cannot_arrive_unswept``: see ``lexicon_sources``.
 _LEXICON_SOURCES: Tuple[str, ...] = (
     "_STRUCTURAL_AFFIXES",
     "_add_suffix_morphemes",

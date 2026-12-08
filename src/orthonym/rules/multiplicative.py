@@ -29,7 +29,7 @@ from ..perception.molcache import (  # audit 2026-09-03 (S2): per-call atom/bond
     atoms_of,
     bonds_of,
 )
-from ..perception.molcache import atoms_of, canon_smiles
+from ..perception.molcache import canon_smiles
 from .bridge_arms import arm_sizes_differ
 from .linked_phosphonic_surrogate import linked_phosphonic_acids_name as _linked_phosphonic_acids_name
 from .multiplicative_general import name_general_multiplicative
@@ -185,8 +185,7 @@ def _is_pure_single_bond_assembly(mol) -> bool:
     bonds; bridge atoms are not in rings, so atom-bridged cases never
     produce inter-system bonds there).
 
-    Cross-handler regression test:
-    tests/integration/test_assembly_vs_multiplicative_dispatch.py.
+    Cross-handler regression test: tests/unit/rules/test_multiplicative.py (TestTopologyGuard).
 
     Source: 154-internal notes; ring_assemblies.py:_find_inter_system_bonds:77.
     Source: internal notes
@@ -3299,7 +3298,7 @@ def name_multiplicative(mol) -> Optional[str]:
     # If every inter-fragment connection is a single bond between two ring
     # atoms with NO bridge atom, return None and let the cascade fall
     # through to detect_ring_assembly (a phase's path). Cross-handler
-    # regression test: tests/integration/test_assembly_vs_multiplicative_dispatch.py.
+    # regression test: tests/unit/rules/test_multiplicative.py (TestTopologyGuard).
     #
     # Source: 154-internal notes; ring_assemblies.py:_find_inter_system_bonds:77.
     if _is_pure_single_bond_assembly(mol):  # an assembly in the linker only (multiplicative_general._assembled_rings)
@@ -4275,10 +4274,7 @@ def _no_fragment_group_senior_to_pnictogen_oxoacid(
     except Exception:
         return False
     frag_mols = Chem.GetMolFrags(emol.GetMol(), asMols=True, sanitizeFrags=True)
-    for frag in frag_mols:
-        if _fragment_carries_senior_acid(frag):
-            return False
-    return True
+    return all(not _fragment_carries_senior_acid(frag) for frag in frag_mols)
 
 
 def _ethene_diyl_bridge_name(mol, atom1, atom2) -> str:

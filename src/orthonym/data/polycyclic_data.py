@@ -27,7 +27,7 @@ Partially saturated PAHs:
 - 1,2-dihydronaphthalene
 """
 
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, Optional, Set, Tuple
 from ..perception.smarts_cache import compiled as _compiled_smarts
 
 # Polycyclic aromatic hydrocarbon data
@@ -642,7 +642,6 @@ def match_polycyclic_core(mol) -> Optional[Tuple[str, Dict[int, int]]]:
         'naphthalene'
     """
     # Lazy import to avoid circular dependency
-    from rdkit import Chem
 
     # Sort PAHs by size (largest first) to find best match
     pah_by_size = sorted(
@@ -695,7 +694,6 @@ def get_pah_core_atoms(mol, pah_name: str) -> Optional[Set[int]]:
         >>> len(core)  # 10 atoms in naphthalene core
         10
     """
-    from rdkit import Chem
 
     if pah_name not in POLYCYCLIC_DATA:
         return None

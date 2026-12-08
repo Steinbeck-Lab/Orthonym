@@ -386,10 +386,7 @@ def _cation_is_skeletal_to_anion_parent(mol, cation_idx: int, anion_idx: int) ->
     # the cation is skeletal to the anion's parent ring system.
     an = mol.GetAtomWithIdx(anion_idx)
     anchor_atoms = [n.GetIdx() for n in an.GetNeighbors() if n.GetSymbol() != 'H']
-    for ar in ri.AtomRings():
-        if cation_idx in ar and any(a in ar for a in anchor_atoms):
-            return True
-    return False
+    return any(cation_idx in ar and any(a in ar for a in anchor_atoms) for ar in ri.AtomRings())
 
 
 def _sever_cation_build_anion_parent(mol, cation_idx: int,
@@ -3126,8 +3123,7 @@ def _aminium_or_azaniumyl(neutral_name: str, sites, mol) -> str:
     if (n_cation_sites == 1 and low.endswith('imidamide')
             and _is_amidine_nitrogen(mol.GetAtomWithIdx(sites['cations'][0]['atom_idx']))):
         return name_aminium_cation(neutral_name)
-    is_principal = (low == 'ammonia' or low.endswith('amine')
-                    or low.endswith('amin') or low.endswith('ane'))
+    is_principal = (low == 'ammonia' or low.endswith(('amine', 'amin', 'ane')))
     if (not is_principal) and n_cation_sites == 1:
         # the PIN: the cation is the principal group; also when the neutral name is a retained name with
         # no 'amino' prefix ('glycine' -> '1-carboxymethanaminium', not the 'glycinium', no PIN)

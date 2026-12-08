@@ -230,10 +230,7 @@ def name_lactam_ring(ring_size: int) -> Optional[str]:
             return None
 
         # Apply vowel elision: remove terminal 'e' before '-one'
-        if parent_name.endswith("e"):
-            stem = parent_name[:-1]
-        else:
-            stem = parent_name
+        stem = parent_name[:-1] if parent_name.endswith("e") else parent_name
 
         return f"{stem}-2-one"
 
@@ -564,7 +561,7 @@ def ring_n_acyl_prefix(mol, frag_atoms, attach_idx: int, nitrogen_idx: int):
 
 def _format_n_prefix(name: str, count: int) -> str:
     """Format an N-substituent prefix for a lactam."""
-    from ..assembly.naming_utils import _wrap_n_substituent, get_multiplier_prefix
+    from ..assembly.naming_utils import _wrap_n_substituent
 
     wrapped = _wrap_n_substituent(name)
     if count == 1:

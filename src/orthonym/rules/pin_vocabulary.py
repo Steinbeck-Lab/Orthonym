@@ -1748,9 +1748,7 @@ def promote_at_pin_tier(produce: Callable[[], Optional[str]]) -> Optional[str]:
         ok = False
     if ok:
         prov = _pv.get_provenance()
-        if prov.get("general_ring_prefix") and not snap.get("general_ring_prefix"):
-            ok = False
-        elif any(f in name for f in (prov.get("non_pin_fragments") or ())):
+        if prov.get("general_ring_prefix") and not snap.get("general_ring_prefix") or any(f in name for f in (prov.get("non_pin_fragments") or ())):
             ok = False
     if not ok:
         _pv.restore_provenance(snap)

@@ -720,10 +720,7 @@ def _dichalcogane_identical_substituents_unequal_lambda(
             locants_are_forced,
             scope_has_isotopic_modification,
         )
-        if (locants_are_forced() or scope_has_isotopic_modification()
-                or locant_scope_is_a_name_component()):
-            return False
-        return True
+        return not (locants_are_forced() or scope_has_isotopic_modification() or locant_scope_is_a_name_component())
     except Exception:                          # noqa: BLE001 -- deny-by-default
         return False
 

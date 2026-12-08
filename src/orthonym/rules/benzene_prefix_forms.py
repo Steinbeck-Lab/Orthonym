@@ -25,7 +25,7 @@ def pnictogen_oxoacid_prefix(mol, sub_atoms, start_idx: int) -> Optional[str]:
     oxoacids (the Blue Book): '–As(O)(OH)2 arsono (preselected prefix)' and '–Sb(O)(OH)2
     stibono (preselected prefix)', as '–P(O)(OH)2 phosphono (preselected prefix)'
     ; the acids themselves, arsonic acid HAs(O)(OH)2 and stibonic acid HSb(O)(OH)2, are
-    preselected names. ``seniority.FG_PREFIXES`` holds the prefixes. ``None``
+    preselected names. ``seniority.PREFIX_FORMS`` holds the prefixes. ``None``
     for any other shape (an organyl or a hydrogen on the central atom, an ester oxygen, a charge)."""
     centre = mol.GetAtomWithIdx(start_idx)
     prefix = {'As': 'arsono', 'Sb': 'stibono'}.get(centre.GetSymbol())

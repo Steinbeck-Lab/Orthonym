@@ -144,10 +144,7 @@ def acid_fragment_has_ring(mol, acid_atoms: List[int]) -> bool:
     Returns:
         True if any acid atom is in a ring
     """
-    for idx in acid_atoms:
-        if mol.GetAtomWithIdx(idx).IsInRing():
-            return True
-    return False
+    return any(mol.GetAtomWithIdx(idx).IsInRing() for idx in acid_atoms)
 
 
 def acid_is_ring_acid(mol, acid_atoms: List[int]) -> bool:
@@ -578,7 +575,7 @@ def _name_acid_fragment_with_unsaturation(mol, acid_atoms: List[int]) -> Optiona
         stem = stem[:-5].strip()
 
     # Validate: stem should end in "-oic" or "-ic" for acid conversion to work
-    if stem.endswith("oic") or stem.endswith("ic"):
+    if stem.endswith(("oic", "ic")):
         return stem
 
     return None
@@ -980,11 +977,7 @@ def is_lactone(mol, ester_match: tuple) -> bool:
 
     # Check if carbonyl_c and alkyl_c are in the same ring
     ring_info = mol.GetRingInfo()
-    for ring in ring_info.AtomRings():
-        if carbonyl_c in ring and alkyl_c in ring:
-            return True
-
-    return False
+    return any(carbonyl_c in ring and alkyl_c in ring for ring in ring_info.AtomRings())
 
 
 def _find_acid_principal_chain(mol, acid_atoms: List[int], carbonyl_c: Optional[int] = None) -> Optional[List[int]]:
@@ -1011,7 +1004,6 @@ def _find_acid_principal_chain(mol, acid_atoms: List[int], carbonyl_c: Optional[
     # Find the carbonyl carbon (C with =O bond in acid set)
     anchor = carbonyl_c
     carbonyl_c = None
-    carbonyl_o = None
     for idx in acid_atoms:
         atom = mol.GetAtomWithIdx(idx)
         if atom.GetSymbol() != 'C' or (anchor is not None and idx != anchor):
@@ -1022,7 +1014,6 @@ def _find_acid_principal_chain(mol, acid_atoms: List[int], carbonyl_c: Optional[
                     and bond.GetBondTypeAsDouble() == 2.0
                     and nbr.GetIdx() in acid_set):
                 carbonyl_c = idx
-                carbonyl_o = nbr.GetIdx()
                 break
         if carbonyl_c is not None:
             break
@@ -2680,7 +2671,6 @@ def name_ester_as_prefix(mol, ester_match: tuple) -> Optional[str]:
 
             if has_carbon_branch:
                 chain_set = set(acid_principal_chain)
-                acid_set = set(acid_atoms)
                 chain_length = len(acid_principal_chain)
                 acid_stem = get_acid_stem(chain_length)
 
@@ -3242,7 +3232,7 @@ def name_independent_esters(mol, ester_matches: list) -> Optional[str]:
         acyloxy_prefixes.append(acyloxy)
 
     # Sort acyloxy prefixes alphabetically per IUPAC
-    from ..assembly.naming_utils import alpha_sort_key, get_multiplier_prefix
+    from ..assembly.naming_utils import alpha_sort_key
     if not acyloxy_prefixes:
         return None
 
@@ -3449,10 +3439,7 @@ def _both_ester_carbonyls_on_ring(mol, ester_matches) -> bool:
                     components[j] = set()
                     changed = True
         components = [c for c in components if c]
-    for comp in components:
-        if all(a in comp for a in ring_neighbors):
-            return True
-    return False
+    return any(all(a in comp for a in ring_neighbors) for comp in components)
 
 
 def _acid_name_to_ate(acid_name: str) -> Optional[str]:
@@ -4189,8 +4176,7 @@ def name_polyacid_polyester(mol) -> Optional[str]:
             return None
         acid_name = assemble_name(feats, style="pin")
         mult = multiplier_table(4)[len(matches)]
-        if not acid_name or not (acid_name.endswith(f"{mult}oic acid")
-                                 or acid_name.endswith(f"{mult}carboxylic acid")):
+        if not acid_name or not (acid_name.endswith((f"{mult}oic acid", f"{mult}carboxylic acid"))):
             return None
         ate = _acid_name_to_ate(acid_name)
         if ate is None:

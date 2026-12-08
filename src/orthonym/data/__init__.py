@@ -10,7 +10,6 @@ import os
 from typing import Dict, Optional
 
 from .retained_names import RETAINED_NAMES as _HAND_CURATED_NAMES
-from .retained_names import get_retained_name as _hand_curated_get
 
 logger = logging.getLogger(__name__)
 
@@ -34,7 +33,7 @@ _COMPLETE_NAME_ENDINGS = (
     "ane", "ene", "yne", "ylene", "adiene", "atriene",
     # Heterocycles and rings (complete forms)
     "ole", "ine", "oline", "azine", "azole",
-    "idine", "idine",
+    "idine",
     "furan", "pyran", "thiophene", "pyrrole", "pyridine",
     "oxetane", "azetidine", "thiirane", "oxirane", "aziridine",
     # Saturated heterocycles (complete -an forms that are NOT stems)

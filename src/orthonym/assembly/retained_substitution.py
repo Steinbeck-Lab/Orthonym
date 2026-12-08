@@ -13,8 +13,7 @@ Implements /02/03 via a pure functional transform ``NameTreeNode -> NameTreeNode
     re-emitted: ``_alphabetize_prefixes`` (NOT a sibling-reorder at the swapped node's
     own level — the leaves-first walk re-alphabetizes a parent when the parent is visited).
   - runtime OPSIN-RT cache (memoized per ``(post_swap_subtree_str,
-    pre_swap_canon)`` in a plain dict). On RT mismatch: silently keep systematic form +
-    emit ``ControllerEvent(kind='swap_reject_rt_unsafe')``.
+    pre_swap_canon)`` in a plain dict). On RT mismatch: silently keep the systematic form.
 
 CRITICAL serializer invariant (#2 fix, reviews iter 1): the Pass-2 serializer short-circuits
 on a non-None ``fragment_legacy`` (name_tree_to_string.py:96) and IGNORES ``node.prefixes``. So
@@ -34,9 +33,8 @@ reverse-OPSIN (Path C), then bail (Path D).
 Recovery reach is bounded (#4, reviews iter 1): ``match_token_atoms_in_mol`` cannot map a
 specific IR node to a specific physical duplicate fragment; for duplicate substituents it picks
 a deterministic-but-arbitrary match. The recovered fragment SMILES is correct for true
-duplicates (same canonical SMILES), but recovery can MISS for nested substituents — so
-``controller_fired_count`` may trail ``controller_reach_count`` even for seed members. Plan-04
-reports BOTH counts (internal notes) and never claims reach the recovery cannot deliver.
+duplicates (same canonical SMILES), but recovery can MISS for nested substituents, even for
+seed members.
 
 Thread-safety (#6 REJECTED, reviews iter 1): the OPSIN-RT cache is a plain per-instance dict.
 The benchmark (benchmark_multi_corpus.py) is single-threaded over rows (max_workers=1 timeout
@@ -747,7 +745,7 @@ def _recover_canonical_smiles(
 
     #4 reach-limit: Path B picks a deterministic-but-arbitrary match for duplicate fragments; it
     cannot map a specific IR node to a specific physical duplicate. Recovery can MISS for nested
-    substituents, so controller_fired_count may trail controller_reach_count.
+    substituents.
     """
     # Path B: token-match the parent_stem against atoms in the mol.
     try:

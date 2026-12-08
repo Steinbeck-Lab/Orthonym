@@ -496,9 +496,8 @@ def _build_ring_chain(
 
         if len(spiro_order) == len(spiro_atoms):
             segments = _compute_spiro_segments(mol, chain, spiro_order)
-            if segments:
-                if best_result is None or segments < best_result[2]:
-                    best_result = (chain, spiro_order, segments)
+            if segments and (best_result is None or segments < best_result[2]):
+                best_result = (chain, spiro_order, segments)
 
     if best_result is None:
         return None, None
@@ -1657,8 +1656,7 @@ def get_rings_from_spiro_center(
 
     if len(ring1) <= len(ring2):
         return (ring1, ring2)
-    else:
-        return (ring2, ring1)
+    return (ring2, ring1)
 
 
 # ============================================================================
@@ -1785,9 +1783,7 @@ def is_mixed_spiro_fused(mol, allow_vonbaeyer: bool = False,
     # molecules whose fused part is uncategorized (e.g., 12-ring fused
     # natural-product backbones) and produces partial names.
     fused_named = _name_fused_component(mol, fused_rings, allow_vonbaeyer=allow_vonbaeyer)
-    if fused_named is None:
-        return False
-    return True
+    return fused_named is not None
 
 
 def get_spiro_iupac_locants(mol) -> Optional[Dict[int, _Locant]]:
@@ -3466,7 +3462,6 @@ def _name_linear_polyspiro_fused(
     comps = _fused_components_atoms(mol)
     if restrict_atoms is not None:
         comps = [c for c in comps if c <= restrict_atoms]
-    ncomp = len(comps)
     # spiro-component graph: each spiro atom joins the 2 components it lies in.
     edges: List[Tuple[int, int, int]] = []  # (comp_i, comp_j, spiro_atom)
     for s in spiro_atoms:
@@ -4756,10 +4751,7 @@ def _ortho_fused_five_plus(mol, comp_atoms: Set[int]) -> bool:
         for j in range(i + 1, len(rings)):
             if len(rings[i] & rings[j]) > 2:
                 return False
-    for a in comp_atoms:
-        if sum(1 for r in rings if a in r) > 2:
-            return False
-    return True
+    return all(sum(1 for r in rings if a in r) <= 2 for a in comp_atoms)
 
 
 def _monospiro_component_state(mol, comp_atoms: Set[int], spiro_center: int,
@@ -5368,7 +5360,6 @@ def _name_dispiroter_core(mol):
         (d_loc, d_sa, d_tn) = term_locs[order[1]]
         u_mid = mid_locant_of[u_sa]
         d_mid = mid_locant_of[d_sa]
-        locset = (u_loc, u_mid, d_mid, d_loc)
         key = (min(u_loc, d_loc), u_loc, u_mid, d_mid, d_loc)
         if best is None or key < best[0]:
             best = (key, u_loc, u_mid, d_mid, d_loc, order)
@@ -5481,10 +5472,7 @@ def is_branched_polyspiro(mol) -> bool:
     ri = mol.GetRingInfo()
     if ri.NumRings() == len(spiro_atoms) + 1:
         return False
-    for _atoms, spiros in _fused_ring_components(mol):
-        if len(spiros) >= 3:
-            return True
-    return False
+    return any(len(spiros) >= 3 for _atoms, spiros in _fused_ring_components(mol))
 
 
 def _number_central_monocycle_branch(
@@ -6327,10 +6315,7 @@ def _name_hw_monocycle_component(
             retained = get_retained_name(Chem.MolToSmiles(frag))
         except Exception:
             retained = None
-        if retained:
-            name = retained
-        else:
-            name = _hw_bracket_name(numbered_het, ring_size)
+        name = retained or _hw_bracket_name(numbered_het, ring_size)
     if not name:
         return None
     a2l = {frag_to_orig[fi]: pos[fi] for fi in ring if fi in frag_to_orig}

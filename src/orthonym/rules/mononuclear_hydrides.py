@@ -2016,9 +2016,7 @@ def name_sulfine(mol) -> Optional[str]:
         if other.GetSymbol() == 'O' and other.GetDegree() == 1:
             # Terminal oxide: hypervalent (=O, O charge 0) or dipole (-O-, O charge -1).
             oc = other.GetFormalCharge()
-            if bt == Chem.BondType.DOUBLE and oc == 0:
-                oxo = other
-            elif bt == Chem.BondType.SINGLE and oc == -1:
+            if bt == Chem.BondType.DOUBLE and oc == 0 or bt == Chem.BondType.SINGLE and oc == -1:
                 oxo = other
             else:
                 return None

@@ -295,10 +295,7 @@ def _name_carboxy_alkyl_radical(mol, radical_idx: int) -> Optional[str]:
     stem = _get_chain_prefix(len(chain))
     # A single-carbon stem carries no locant ambiguity: 'carboxymethyl'
     # (not '1-carboxymethyl').
-    if len(chain) == 1:
-        candidate = f"carboxy{stem}yl"
-    else:
-        candidate = f"{acid_locant}-carboxy{stem}yl"
+    candidate = f"carboxy{stem}yl" if len(chain) == 1 else f"{acid_locant}-carboxy{stem}yl"
     # The shape walk ignores isotopes and hydrogen counts ([13CH2]CC(=O)O would
     # be '2-carboxyethyl', a different isotopologue): ship only what the strict
     # radical round trip confirms.
@@ -575,11 +572,9 @@ def _aminoxyl_prefix_string(prefixes: List[str]) -> str:
     every prefix after the first so that 'methyl(phenyl)' cannot be read as
     one prefix."""
     from collections import Counter
-    from ..assembly.naming_utils import (alpha_sort_key, enclose_if_compound,
-                                         multiplier_needs_hyphen)
+    from ..assembly.naming_utils import (alpha_sort_key, enclose_if_compound)
     counts = Counter(prefixes)
     simple = multiplier_table(4)
-    compound_mult = multiplier_table(4, kind='complex')
     out = []
     for i, p in enumerate(sorted(counts, key=alpha_sort_key)):
         compound = enclose_if_compound(p) != p
@@ -2343,9 +2338,8 @@ def name_radical(mol, style: str = 'pin') -> str:
     canonical = Chem.MolToSmiles(mol, canonical=True)
 
     # Check retained names first (unless systematic requested)
-    if style != 'systematic':
-        if canonical in RETAINED_RADICALS:
-            return RETAINED_RADICALS[canonical]
+    if style != 'systematic' and canonical in RETAINED_RADICALS:
+        return RETAINED_RADICALS[canonical]
 
     # Get radical sites
     sites = get_radical_sites(mol)
@@ -2380,9 +2374,9 @@ def name_radical(mol, style: str = 'pin') -> str:
         # scope).
         if subtype == 'oxyl':
             return name_oxyl_radical(mol, site)
-        elif subtype == 'acyl':
+        if subtype == 'acyl':
             return name_acyl_radical(mol, site)
-        elif subtype == 'aryl':
+        if subtype == 'aryl':
             return name_aryl_radical(mol, site)
 
         # cls 1: the free valence is the MOST senior class,

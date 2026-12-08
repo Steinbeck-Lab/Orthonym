@@ -127,7 +127,6 @@ def recover_beyond_ring_ceiling(namer, smiles: str, origin: dict) -> Optional[st
     rec = namer._try_general_engine_recovery_impl(smiles, origin)
     if rec is not None or not namer._general_fallback_unverified:
         return rec
-    from rdkit import Chem
     from ..perception.molcache import parse_smiles
 
     from ..rules.vonbaeyer_universal import lifted_ring_ceiling_scope, ring_system_beyond_ceiling

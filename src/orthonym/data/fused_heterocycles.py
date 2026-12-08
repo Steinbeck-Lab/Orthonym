@@ -3319,15 +3319,14 @@ def _build_core_result(
             stacklevel=2,
         )
         return None
-    else:
-        # Use pre-computed IUPAC locants
-        # match_atoms[pattern_idx] = mol_atom_idx
-        # iupac_locants[pattern_idx] = iupac_locant
-        atom_mapping = {}
-        for pattern_idx, mol_atom_idx in enumerate(match_atoms):
-            iupac_locant = iupac_locants.get(pattern_idx)
-            if iupac_locant is not None:
-                atom_mapping[mol_atom_idx] = iupac_locant
+    # Use pre-computed IUPAC locants
+    # match_atoms[pattern_idx] = mol_atom_idx
+    # iupac_locants[pattern_idx] = iupac_locant
+    atom_mapping = {}
+    for pattern_idx, mol_atom_idx in enumerate(match_atoms):
+        iupac_locant = iupac_locants.get(pattern_idx)
+        if iupac_locant is not None:
+            atom_mapping[mol_atom_idx] = iupac_locant
 
     return (name, atom_mapping, core_smiles)
 

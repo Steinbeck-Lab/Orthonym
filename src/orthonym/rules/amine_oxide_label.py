@@ -55,9 +55,7 @@ def record_neutral_method_two_prefix(mol, prefix: Optional[str]) -> Optional[str
         return prefix
     ionic, drawn_as_zwitterion = False, False
     for atom in mol.GetAtoms():
-        if atom.GetNumRadicalElectrons():
-            ionic = True
-        elif atom.GetFormalCharge() and not _is_oxide_atom(atom):
+        if atom.GetNumRadicalElectrons() or atom.GetFormalCharge() and not _is_oxide_atom(atom):
             ionic = True
         elif atom.GetFormalCharge():
             drawn_as_zwitterion = True

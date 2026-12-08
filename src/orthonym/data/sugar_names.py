@@ -1029,8 +1029,7 @@ def sugar_to_glycosyloxy_prefix(
     # Build prefix with descriptors
     if anomer and config:
         return f"{anomer}-{config}-{glycosyloxy}"
-    else:
-        return glycosyloxy
+    return glycosyloxy
 
 
 def glycosyl_substituent_prefix(mol, frag_atoms, attach_idx) -> Optional[str]:
@@ -2148,7 +2147,7 @@ def _classify_sugar_positions(mol, ring, ring_oxygen, anomeric_idx):
                     found["n_acyl"].append((loc, amido_word))
                     continue
                 return None  # N-alkyl / charged N -> still out of scope
-            elif sym == "C":
+            if sym == "C":
                 # exocyclic carbon: CH2OH (clean) / CH3 (deoxy) / COOH (uronic) /
                 # CH2-O-sulfo / CH2-O-phospho (Engine-2, the C6 tail).
                 o_neighbors = [
@@ -2657,10 +2656,7 @@ def name_monosaccharide_systematic(mol, for_glycosidic_unit: bool = False) -> Op
             descriptor = f"{config}-"
         else:
             descriptor = ""
-        if prefix_str:
-            candidate = f"{prefix_str}-{descriptor}{base}"
-        else:
-            candidate = f"{descriptor}{base}"
+        candidate = f"{prefix_str}-{descriptor}{base}" if prefix_str else f"{descriptor}{base}"
 
     # RT backstop (defense-in-depth): before shipping the systematic name,
     # verify it OPSIN-round-trips to the input structure (fail-OPEN when Java/JAR
@@ -4168,10 +4164,7 @@ def sugar_to_glycosyl_prefix(anomer: str, config: str, base_name: str) -> str:
     """Convert sugar info to a C-glycosyl substituent prefix (``-ose`` -> ``-osyl``,
     NO ``oxy``): ``sugar_to_glycosyl_prefix("beta","D","glucopyranose")`` ->
     ``'β-D-glucopyranosyl'``."""
-    if base_name.endswith("ose"):
-        stem = base_name[:-1] + "yl"
-    else:
-        stem = base_name + "yl"
+    stem = base_name[:-1] + "yl" if base_name.endswith("ose") else base_name + "yl"
     if anomer and config:
         return f"{anomer}-{config}-{stem}"
     return stem
@@ -4638,9 +4631,7 @@ def _has_anomeric_hetero_sugar(mol) -> bool:
         if heavy == 1 and n.GetFormalCharge() == 0 and n.GetTotalNumHs() >= 2:
             return True
     halide = _locate_anomeric_hetero(mol, ring, ring_o, set(_HALIDE_WORD))
-    if halide is not None and mol.GetAtomWithIdx(halide[1]).GetDegree() == 1:
-        return True
-    return False
+    return bool(halide is not None and mol.GetAtomWithIdx(halide[1]).GetDegree() == 1)
 
 
 def name_glycosyl_halide(mol, canonical_smiles: str) -> Optional[str]:

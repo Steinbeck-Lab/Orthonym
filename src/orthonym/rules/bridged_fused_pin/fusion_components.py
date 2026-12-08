@@ -450,7 +450,7 @@ def retained_component(km, atoms: FrozenSet[int]):
     """(name, numberings) of the one-component table name of the sub-skeleton on ``atoms``,
     or None. Only skeletons a table names are looked up, so ``parents._parent_for_key``
     never reaches a producer from here."""
-    from .parents import _IH, _key_of, _mancude, _skeleton, _table_index, fused_parent, is_pin_parent_name
+    from .parents import _IH, _mancude, _skeleton, _table_index, fused_parent, is_pin_parent_name
     sk, _ = _skeleton(km, atoms)
     key = Chem.MolToSmiles(sk)
     names = {e[0] for e in _table_index().get(key, ())}

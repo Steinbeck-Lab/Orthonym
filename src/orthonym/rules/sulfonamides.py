@@ -320,10 +320,7 @@ def _parent_hydride_is_unsubstituted(mol: Any, s_idx: int) -> bool:
         # ring bears no substituent other than the sulfonyl. A heteroatom INSIDE
         # the ring is part of the parent hydride's own name (pyridine...), not a
         # prefix, so it is not excluded here.
-        for ring in ring_info.AtomRings():
-            if r_atoms == set(ring):
-                return True
-        return False
+        return any(r_atoms == set(ring) for ring in ring_info.AtomRings())
 
     # R is acyclic. (a) all-carbon: any heteroatom becomes a detachable prefix.
     if any(mol.GetAtomWithIdx(i).GetAtomicNum() != 6 for i in r_atoms):

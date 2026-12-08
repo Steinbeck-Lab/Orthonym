@@ -43,7 +43,6 @@ Two validation approaches:
      (ratio 0.0, incomplete) -- fail-closed by design.
 """
 
-import glob as glob_mod
 import os
 import subprocess
 import tempfile

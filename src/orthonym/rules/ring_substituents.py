@@ -2248,7 +2248,6 @@ def _phthalimido_substituent_name(mol, frag_set: Set[int],
     (the BB preferred prefix). Matched by SUBGRAPH (attach N carries the
     two flanking carbonyls of a benzo-fused 5-ring imide) with EXACT
     fragment coverage. Returns None for anything else (fail-closed)."""
-    from rdkit import Chem
     if attach_idx not in frag_set:
         attach_idx = next(
             (n.GetIdx() for n in mol.GetAtomWithIdx(attach_idx).GetNeighbors()
@@ -4041,7 +4040,6 @@ def get_ring_attachment_locant(
     Raises:
         ValueError: If no connection found between ring and chain
     """
-    ring_set = set(ring_atoms)
     chain_set = set(chain_atoms)
 
     # Find the bond connecting ring to chain

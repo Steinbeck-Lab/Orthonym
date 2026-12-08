@@ -39,9 +39,7 @@ def _is_ring_nitrile(features: Any) -> bool:
         return False
     if not getattr(features, 'is_cyclic', False):
         return False
-    if getattr(features, 'chain_is_parent', False):
-        return False
-    return True
+    return not getattr(features, 'chain_is_parent', False)
 
 
 def name_ring_nitrile(

@@ -30,9 +30,7 @@ def _is_ring_assembly(features: Any) -> bool:
     assembly_info = getattr(features, 'ring_assembly_info', None)
     if not assembly_info:
         return False
-    if getattr(features, 'chain_is_parent', False):
-        return False
-    return True
+    return not getattr(features, 'chain_is_parent', False)
 
 
 def name_ring_assembly(

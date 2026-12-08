@@ -128,9 +128,7 @@ def is_higher_polycyclo(mol) -> bool:
     if detect_natural_product(mol) is not None:
         return False
     cls = classify_bridged_system(mol)
-    if cls in ("bicyclo", "tricyclo"):
-        return False
-    return True
+    return cls not in ("bicyclo", "tricyclo")
 
 
 # ============================================================================

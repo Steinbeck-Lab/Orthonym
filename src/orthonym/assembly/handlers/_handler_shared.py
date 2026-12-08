@@ -90,7 +90,6 @@ from ..composition_primitives import (
 )
 from ..naming_utils import (
     BRANCH_HANDLED_FGS,
-    SIMPLE_MULTIPLIERS,
     alpha_sort_key,
     chain_has_multiple_bond,
     cip_descriptor_rank_key,
@@ -524,9 +523,7 @@ def _ring_amine_carries_only_n_substituents(mol, ring_set, features,
     # Nothing moved out of `mol` by perception (same re-check as the bare case).
     _canon = getattr(features, 'canonical_smiles', None)
     _input = _Chem.MolFromSmiles(_canon) if _canon else None
-    if _input is None or _input.GetNumHeavyAtoms() != mol.GetNumHeavyAtoms():
-        return False
-    return True
+    return not (_input is None or _input.GetNumHeavyAtoms() != mol.GetNumHeavyAtoms())
 
 
 def _special_ring_suffix_licence(features, mol, ring_set, suffix_ring_atoms):
@@ -736,7 +733,7 @@ def _ring_suffix_locant_is_trivial(features, oriented_ring, ring_idx_to_locant,
     nbrs = [n.GetIdx() for n in sub.GetNeighbors()]
     if len(nbrs) != 1 or nbrs[0] not in ring_set:
         return False
-    if suffix_ring_atoms and nbrs[0] not in set(suffix_ring_atoms):
+    if suffix_ring_atoms and nbrs[0] not in set(suffix_ring_atoms):  # noqa: SIM103 - kept as written (see the note at _ring_suffix_locant_is_trivial)
         return False
 
     return True
@@ -852,7 +849,7 @@ def _sulfur_oxoacid_ring_suffix_locant_is_trivial(
                 anchors.add(nbr.GetIdx())
     if len(anchors) != 1:
         return False
-    if suffix_ring_atoms and anchors != set(suffix_ring_atoms):
+    if suffix_ring_atoms and anchors != set(suffix_ring_atoms):  # noqa: SIM103 - kept as written (see the note at _ring_suffix_locant_is_trivial)
         return False
 
     return True
@@ -1822,9 +1819,7 @@ def _is_unsubstituted_monocyclic_cycloalkene(mol) -> bool:
     double_bonds = [b for b in mol.GetBonds() if b.GetBondTypeAsDouble() == 2.0]
     if len(double_bonds) != 1 or not double_bonds[0].IsInRing():
         return False
-    if any(b.GetBondTypeAsDouble() == 3.0 for b in mol.GetBonds()):
-        return False
-    return True
+    return not any(b.GetBondTypeAsDouble() == 3.0 for b in mol.GetBonds())
 
 
 def _generate_stereodescriptors(features: Any, atom_to_locant_override: Optional[Dict[int, int]] = None, caller_selects_parent: bool = True) -> Optional["NameFragment"]:

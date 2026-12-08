@@ -21,7 +21,6 @@ from ..assembly.naming_utils import (
     alpha_sort_key_rs,
     alpha_sort_key_total,
     enclose_if_compound,
-    get_multiplier_prefix,
     is_complex_substituent,
 )
 from ..data.locant_text import render_locants
@@ -88,10 +87,9 @@ def get_amide_type(mol, amide_atoms: tuple) -> str:
 
     if num_h >= 2:
         return "primary"
-    elif num_h == 1:
+    if num_h == 1:
         return "secondary"
-    else:
-        return "tertiary"
+    return "tertiary"
 
 
 def _n_oxy_substituent(mol, o_idx: int, n_idx: int) -> Optional[Dict]:
@@ -227,8 +225,7 @@ def _name_n_substituent(mol, sub_atoms: List[int], carbon_count: int, *,
         from ..errors import is_cascade_refusal
         if refusal_as_none and is_cascade_refusal(result):
             return None
-        result = _enrich_ring_n_substituent(mol, result, sub_atoms)
-        return result
+        return _enrich_ring_n_substituent(mol, result, sub_atoms)
 
     return None
 
@@ -454,7 +451,7 @@ def _orient_ring_from_attachment(mol, ring_atoms: set, attach_atom: int) -> List
     for a, b in zip(locs1, locs2):
         if a < b:
             return dir1
-        elif b < a:
+        if b < a:
             return dir2
 
     if len(locs1) <= len(locs2):
@@ -543,10 +540,7 @@ def format_n_substitution(substituents: List[Dict]) -> Optional[str]:
             # a pre-parenthesised one) lets it make that choice correctly; a
             # pre-wrap "(name)" would be mis-read as already-balanced and the
             # escalation would be skipped.
-            if '(' in name:
-                display_name = _wrap_n_substituent(name)
-            else:
-                display_name = f"({name})"
+            display_name = _wrap_n_substituent(name) if '(' in name else f"({name})"
         else:
             # Simple substituent: no enclosing marks, but still allow bracket
             # escalation when a stereo descriptor introduced an inner paren.
@@ -748,11 +742,10 @@ def get_amide_parent_name(
         # Retained PIN names for regular amides
         if chain_length == 1:
             return "formamide"
-        elif chain_length == 2:
+        if chain_length == 2:
             return "acetamide"
-        else:
-            stem = _get_chain_prefix(chain_length)
-            return f"{stem}anamide"
+        stem = _get_chain_prefix(chain_length)
+        return f"{stem}anamide"
 
     # a phase chalcogen amides (-thioamide / -selenoamide / -telluroamide):
     # NO retained "thioformamide" / "thioacetamide" forms — systematic only per

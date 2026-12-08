@@ -281,15 +281,14 @@ def get_double_bond_stereo(mol, within=None) -> List[Dict]:
         bonds = [found[k] for k in sorted(found)]
     stereo_bonds = []
     for bond in bonds:
-        if bond.GetBondType() == Chem.BondType.DOUBLE:
-            if bond.HasProp('_CIPCode'):
-                cip_code = bond.GetProp('_CIPCode')
-                if cip_code in ('E', 'Z'):
-                    stereo_bonds.append({
-                        'idx': bond.GetIdx(),
-                        'stereo': cip_code,
-                        'atoms': (bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()),
-                    })
+        if bond.GetBondType() == Chem.BondType.DOUBLE and bond.HasProp('_CIPCode'):
+            cip_code = bond.GetProp('_CIPCode')
+            if cip_code in ('E', 'Z'):
+                stereo_bonds.append({
+                    'idx': bond.GetIdx(),
+                    'stereo': cip_code,
+                    'atoms': (bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()),
+                })
 
     return stereo_bonds
 
@@ -359,9 +358,8 @@ def get_undefined_stereocenters(mol) -> List[int]:
 
     undefined = []
     for atom in mol.GetAtoms():
-        if atom.HasProp('_ChiralityPossible'):
-            if not atom.HasProp('_CIPCode'):
-                undefined.append(atom.GetIdx())
+        if atom.HasProp('_ChiralityPossible') and not atom.HasProp('_CIPCode'):
+            undefined.append(atom.GetIdx())
 
     return undefined
 
@@ -392,10 +390,7 @@ def input_stereo_undefined(mol, atom_indices: Optional[Iterable[int]] = None) ->
         # rarely hit this, but the contract covers it).
         probe = Chem.Mol(mol)
         Chem.FindPotentialStereoBonds(probe)
-        for bond in probe.GetBonds():
-            if bond.GetStereo() == Chem.BondStereo.STEREOANY:
-                return True
-        return False
+        return any(bond.GetStereo() == Chem.BondStereo.STEREOANY for bond in probe.GetBonds())
     except Exception:
         return True
 

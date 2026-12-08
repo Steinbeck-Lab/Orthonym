@@ -964,9 +964,7 @@ def _check_path_topology(
     # A cycle has N (every node degree 2 — passes the degree check).
     # IUPAC requires a linear path; a cyclic arrangement is a
     # different topology (would be a fused/bridged macrocyclic system).
-    if len(connections) != num_systems - 1:
-        return False
-    return True
+    return len(connections) == num_systems - 1
 
 
 def _order_systems_along_path(
@@ -1080,8 +1078,7 @@ def detect_ring_assembly(
             cases never produce inter-system bonds)
           - name_multiplicative rejects single-bond-only cases via
             _is_pure_single_bond_assembly at the entry point (guard)
-        Cross-handler regression test:
-        tests/integration/test_assembly_vs_multiplicative_dispatch.py.
+        Cross-handler regression test: tests/unit/rules/test_multiplicative.py (TestTopologyGuard).
 
     Source: 154-internal notes; 151-internal notes (path-topology contract).
     """
@@ -3208,7 +3205,7 @@ def _build_mixed_pcg_ring_assembly(
     Returns the PIN, or None to fail CLOSED (out-of-class / un-nameable prefix),
     letting ``name_ring_assembly`` fall through to its veto / prefix-only path.
     """
-    from ..assembly.naming_utils import alpha_sort_key, get_multiplier_prefix
+    from ..assembly.naming_utils import alpha_sort_key
     from .seniority import compare_seniority
 
     # Scope: exactly a 2-component, single-bond, all-carbon single-ring assembly.

@@ -187,7 +187,6 @@ def _name_carbamimidate(mol: Any, match: "tuple[int, ...]",
     from ..naming_utils import (
         alpha_sort_key,
         apply_enclosing_marks,
-        get_multiplier_prefix,
         needs_brackets,
     )
     from ..substituent_enumerator import name_substituent

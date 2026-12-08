@@ -1682,10 +1682,7 @@ def _has_metal(mol) -> bool:
     """True if the molecule contains any metallic/inorganic element -- i.e. any
     atom outside the organic non-metal/metalloid allowlist (_ORGANIC_NONMETALS).
     Complete by construction (catches Tc/U/f-block, unlike the legacy metal list)."""
-    for atom in atoms_of(mol):
-        if atom.GetSymbol() not in _ORGANIC_NONMETALS:
-            return True
-    return False
+    return any(atom.GetSymbol() not in _ORGANIC_NONMETALS for atom in atoms_of(mol))
 
 
 def _try_neutralize_and_name(mol) -> str:
@@ -2526,7 +2523,6 @@ def emit_mono_ionized_polyfunctional(mol, ion_idx: int, kind: str) -> str:
     loc_map = build_atom_to_locant(oriented)
 
     # --- Assemble: prefixes + stem + principal-group locant + ionic ending.
-    from ..assembly.naming_utils import get_multiplier_prefix
     from ..data.chain_names import get_chain_prefix
     try:
         stem = get_chain_prefix(len(oriented))
@@ -2725,10 +2721,7 @@ def emit_parent_hydride_polyvalent_suffixes(mol, centers: List[Tuple[int, int]])
     # terminal 'e' IFF the first alphabetic char of the ending is 'y'
     # (ethan-1-yl-2-ylidene) — but NOT before 'd'/'t' (ethane-1,2-diyl,
     # propane-1,2,3-triyl keep the 'e').
-    if unsat_endings:
-        base = f"{stem}{unsat_endings}e"
-    else:
-        base = f"{stem}ane"
+    base = f"{stem}{unsat_endings}e" if unsat_endings else f"{stem}ane"
     first_alpha = next((ch for ch in ending if ch.isalpha()), '')
     if first_alpha == 'y' and base.endswith('e'):
         base = base[:-1]
@@ -4158,10 +4151,7 @@ def _emit_conjugated_carbocycle_radical_ion(mol, center_idx: int, ring_system,
     loc_str = render_locants(dbl_locs)
     # the linking 'a' precedes a consonant-initial multiplied suffix
     # (…a-2,4-dien…); a single vowel-initial 'ene' takes no 'a' (…-2-en…).
-    if mult:
-        ending = f"a-{loc_str}-{mult}en"
-    else:
-        ending = f"-{loc_str}-en"
+    ending = f"a-{loc_str}-{mult}en" if mult else f"-{loc_str}-en"
     return f"cyclo{stem}{ending}-1-{suffix}"
 
 
@@ -5392,7 +5382,6 @@ def _name_aromatic_carboxylate_with_substituents(mol, carboxyl_carbon_idx: int, 
 
     # Collect substituents: {position: [(name, sort_key), ...]}
     # Position 1 is the carboxyl attachment point
-    substituents_by_position = {}
 
     # Orient ring: carboxyl attachment is position 1
     # Need to find ring order and direction for lowest locants
@@ -6845,7 +6834,6 @@ def _name_arylamine_quaternary_aminium(mol, cation_site: Dict) -> str:
         _walk_amine_n_substituents,
         assemble_name,
         enclose_if_compound,
-        get_multiplier_prefix,
         _wrap_n_substituent,
     )
     from ..errors import is_failure_name
@@ -6978,7 +6966,6 @@ def emit_uronium(mol, sites) -> str:
     """
     from ..assembly.composer import (
         _walk_amine_n_substituents,
-        get_multiplier_prefix,
     )
     from ..assembly.naming_utils import alpha_sort_key, enclose_if_compound
 

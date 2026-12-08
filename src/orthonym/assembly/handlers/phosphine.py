@@ -37,9 +37,7 @@ def _is_phosphine(features: Any) -> bool:
         return False
     is_cyclic = getattr(features, 'is_cyclic', False)
     chain_is_parent = getattr(features, 'chain_is_parent', False)
-    if is_cyclic and not chain_is_parent:
-        return False
-    return True
+    return not (is_cyclic and not chain_is_parent)
 
 
 def name_phosphine(

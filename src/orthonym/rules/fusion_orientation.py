@@ -553,10 +553,7 @@ def score_orientation(
         # rings in the row, central ring center if odd.  ``xs`` are the run's
         # 6*true_x centers, ascending.
         n_row = len(xs)
-        if n_row % 2 == 1:
-            origin_x6 = xs[n_row // 2]
-        else:
-            origin_x6 = (xs[n_row // 2 - 1] + xs[n_row // 2]) // 2
+        origin_x6 = xs[n_row // 2] if n_row % 2 == 1 else (xs[n_row // 2 - 1] + xs[n_row // 2]) // 2
         origin_y6 = row_y
 
         # Count rings by quadrant in quarters/halves.  A ring divided by the

@@ -63,9 +63,7 @@ def _is_polycyclic(features: Any) -> bool:
     if _mancude_ring_system(mol):
         return True
     # shared memoization with partial_sat / ring_ester predicates.
-    if cached_is_complex_ring_system(features):
-        return False
-    return True
+    return not cached_is_complex_ring_system(features)
 
 
 def _mancude_ring_system(mol) -> bool:

@@ -3,9 +3,10 @@ cyclic classification with its ring assembly, PAH, senior ring, heterocyclic and
 parent. Each takes the namer (``self``) and the features it fills in; a phase that ends the classification returns
 True. ``_classify`` calls them in its order."""
 from .rules.lactones import lactone_outranked
-from .namer import (Chem, _build_ring_info_for_parent_selection, _demote_offring_principal_group_matches,
-                    build_atom_to_locant, classify_ring, find_principal_chain, get_ring_info, get_ring_systems,
-                    orient_chain, suffix_heteroatoms)
+from .namer import Chem, _build_ring_info_for_parent_selection, _demote_offring_principal_group_matches, get_ring_systems
+from .perception.chains import find_principal_chain
+from .perception.rings import classify_ring, get_ring_info
+from .rules.locants import build_atom_to_locant, orient_chain, suffix_heteroatoms
 
 
 def _acyl_chain_of_carboxamide(features, chain, ring_atoms):

@@ -842,10 +842,7 @@ def main(args: List[str] = None) -> int:
             if parsed.format == "json":
                 import dataclasses
                 import json
-                if result.tree is not None:
-                    tree_dict = dataclasses.asdict(result.tree)
-                else:
-                    tree_dict = None
+                tree_dict = dataclasses.asdict(result.tree) if result.tree is not None else None
                 payload = {
                     "name": result.name,
                     "tree": tree_dict,

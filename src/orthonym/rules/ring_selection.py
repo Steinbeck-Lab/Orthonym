@@ -341,10 +341,9 @@ def _is_saturated_monocyclic_spiro(mol: Chem.Mol, system_atoms: Set[int]) -> boo
                 return False  # fused component, not monocyclic
     for bond in bonds_of(mol):
         a, b = bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()
-        if a in system_atoms and b in system_atoms:
-            if (bond.GetIsAromatic()
-                    or bond.GetBondType() in (Chem.BondType.DOUBLE, Chem.BondType.TRIPLE)):
-                return False
+        if a in system_atoms and b in system_atoms and (bond.GetIsAromatic()
+                or bond.GetBondType() in (Chem.BondType.DOUBLE, Chem.BondType.TRIPLE)):
+            return False
     return True
 
 
@@ -968,7 +967,7 @@ def _numbered_locants(mol: Chem.Mol, ring_atoms: Set[int], suffix_atoms: List[in
     return best
 
 
-#: 0, or while the OTHER ring of a ring=CH-ring tie is offered as the parent (``Orthonym._try_other_tie_ring_rescue``):
+#: 0, or while the OTHER ring of a ring=CH-ring tie is offered as the parent (``assembly.default_tier_offer.other_tie_ring_row``):
 #: 1 below the PIN (``decided`` False: the tie is not decided by the criteria of the book), 2 as the name that builds
 #: without that record (the label of the tier lowers what it cannot verify in full)
 OFFER_OTHER_TIE_RING: "contextvars.ContextVar[int]" = contextvars.ContextVar("orthonym_offer_other_tie_ring", default=0)

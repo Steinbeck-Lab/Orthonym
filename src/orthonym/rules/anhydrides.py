@@ -1190,7 +1190,6 @@ def _parse_anhydride_core(mol, match: tuple) -> Optional[dict]:
     # - There is exactly 1 bridge oxygen (OX2, single-bonded)
     # - There are 2 carbonyl oxygens (=O)
 
-    match_set = set(match)
     carbons = []
     oxygens = []
 
@@ -1603,7 +1602,7 @@ def _name_saturated_oxa_dione(mol, c1: int, c2: int, bridge_o: int, ring) -> Opt
     if len(o_nbrs) != 2 or set(o_nbrs) != {c1, c2}:
         return None  # carbonyls must flank the bridge O (true for an anhydride)
 
-    from ..assembly.naming_utils import alpha_sort_key, enclose_if_compound, get_multiplier_prefix
+    from ..assembly.naming_utils import alpha_sort_key, enclose_if_compound
     from ..assembly.substituent_enumerator import name_substituent
 
     best = None

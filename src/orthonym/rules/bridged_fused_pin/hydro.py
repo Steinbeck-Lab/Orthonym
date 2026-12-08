@@ -28,7 +28,7 @@ bonds)".
 """
 from dataclasses import dataclass, field
 from itertools import combinations
-from typing import Any, Dict, FrozenSet, List, Optional, Tuple
+from typing import Any, Dict, FrozenSet, Optional, Tuple
 
 from rdkit import Chem
 

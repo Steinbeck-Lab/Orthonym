@@ -69,9 +69,7 @@ def _is_general_acyclic(features: Any) -> bool:
         if pg_count == 1:
             return False
     # Mirror composer.py:919 inline amine branch guard.
-    if pg in ('secondary_amine', 'tertiary_amine'):
-        return False
-    return True
+    return pg not in ('secondary_amine', 'tertiary_amine')
 
 
 def name_general_acyclic(

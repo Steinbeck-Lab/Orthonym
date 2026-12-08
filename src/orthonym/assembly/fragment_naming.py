@@ -25,7 +25,6 @@ import logging
 import threading as _threading
 from typing import Dict, Optional
 
-from rdkit import Chem
 
 logger = logging.getLogger(__name__)
 

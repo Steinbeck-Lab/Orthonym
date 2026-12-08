@@ -84,9 +84,7 @@ def _is_amide(features: Any) -> bool:
     # ('2-amino-N,N-dimethylacetamide'). Claim it here so the correct handler
     # wins; _is_ester_family declines the mirror condition.
     if getattr(features, 'is_polyfunctional', False):
-        if _amide_only_junior_is_amine(features):
-            return True
-        return False
+        return bool(_amide_only_junior_is_amine(features))
     return True
 
 
