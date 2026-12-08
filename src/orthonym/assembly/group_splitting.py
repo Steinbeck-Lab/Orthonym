@@ -43,6 +43,7 @@ from dataclasses import dataclass
 from typing import Any, List, Optional
 
 from rdkit import Chem
+from ..perception.molcache import canon_smiles
 
 logger = logging.getLogger(__name__)
 
@@ -310,7 +311,7 @@ def split_composite_fg(
     # tests may pass oracle=None to exercise the pure decomposition).
     if oracle is not None and not getattr(_IN_SPLIT_PROBE, "active", False):
         try:
-            target_canon = Chem.CanonSmiles(Chem.MolToSmiles(mol))
+            target_canon = canon_smiles(Chem.MolToSmiles(mol))
         except Exception:
             target_canon = None
         candidate = _probe_full_split_name(mol)

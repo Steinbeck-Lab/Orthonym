@@ -36,7 +36,7 @@ from .sulfur_acid_group_prefix import sulfur_acid_group_prefix
 from .chain_carboxamide import is_chain_carboxamide as _is_chain_carboxamide, pin_amide_prefix
 from ..data.chain_names import multiplying_prefix
 from ..data.multipliers import multiplier_table
-from ..perception.molcache import neighbors_of
+from ..perception.molcache import neighbors_of, parse_smiles
 from ..perception.stereo import assign_stereochemistry
 from .acyl_prefix import (
     _free_valence_at_one, acyl_prefix_text, is_acyl_prefix, is_pin_fg_branch,
@@ -4331,7 +4331,7 @@ def _extract_fragment_smiles(
             return None
 
         # Validate: the fragment SMILES must parse back to a valid molecule
-        frag_mol = Chem.MolFromSmiles(frag_smi)
+        frag_mol = parse_smiles(frag_smi)
         if frag_mol is None:
             return None
 

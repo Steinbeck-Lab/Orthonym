@@ -35,6 +35,7 @@ import os
 from typing import Tuple
 
 import functools
+from collections import OrderedDict
 
 from rdkit import Chem
 from rdkit.Chem import inchi as _inchi
@@ -130,12 +131,12 @@ def inchikey_of(mol) -> str:
     :func:`_inchi_sig` fingerprint; a hit is served only when the live fingerprint is equal,
     so an in-place edit of charge, isotope, H count, chirality or bond order/stereo forces a
     recompute. RWMol is never cached. Verify mode recomputes on every hit and raises on a
-    difference."""
+    difference. A miss is looked up by the molecule's content (:func:`_inchikey_by_content`)."""
     if _MODE == "off" or isinstance(mol, Chem.RWMol):
         return _inchi.MolToInchiKey(mol)
     cache = _cache_var.get()
     if cache is None:
-        return _inchi.MolToInchiKey(mol)
+        return _inchikey_by_content(mol)
     key = (_NS_INCHIKEY, id(mol))
     sig = _inchi_sig(mol)
     entry = cache.get(key)
@@ -143,9 +144,85 @@ def inchikey_of(mol) -> str:
         if _MODE == "verify" and _inchi.MolToInchiKey(mol) != entry[1]:
             raise MolCacheMismatchError(_NS_INCHIKEY, id(mol))
         return entry[1]
-    value = _inchi.MolToInchiKey(mol)
+    value = _inchikey_by_content(mol)
     cache[key] = (mol, value, sig)
     return value
+
+
+_INCHIKEY_MAX_ENTRIES = 16384
+_INCHIKEY_MAX_KEY_BYTES = 16384
+_inchikey_memo: "OrderedDict[bytes, str]" = OrderedDict()
+
+
+def _inchikey_by_content(mol) -> str:
+    """``Chem.MolToInchiKey(mol)`` kept process-wide by the molecule's content (perf lane 2026-12-08, lever L2): the
+    key is ``mol.ToBinary`` with no properties (atoms, bonds, charges, isotopes, H counts, stereo, conformers), which
+    holds all the standard InChI reads, so a hit is the value a recomputation gives. Bounded by entries and key size;
+    verify mode recomputes on every hit; :func:`clear_inchikey_memo` empties it."""
+    try:
+        binary = mol.ToBinary(Chem.PropertyPickleOptions.NoProps)
+    except Exception:  # noqa: BLE001 - a molecule that cannot be keyed is computed afresh
+        return _inchi.MolToInchiKey(mol)
+    if len(binary) > _INCHIKEY_MAX_KEY_BYTES:
+        return _inchi.MolToInchiKey(mol)
+    value = _inchikey_memo.get(binary)
+    if value is not None:
+        if _MODE == "verify" and _inchi.MolToInchiKey(mol) != value:
+            raise MolCacheMismatchError(_NS_INCHIKEY, "content")
+        try:
+            _inchikey_memo.move_to_end(binary)
+        except KeyError:
+            pass
+        return value
+    value = _inchi.MolToInchiKey(mol)
+    _inchikey_memo[binary] = value
+    while len(_inchikey_memo) > _INCHIKEY_MAX_ENTRIES:
+        try:
+            _inchikey_memo.popitem(last=False)
+        except KeyError:
+            break
+    return value
+
+
+def clear_inchikey_memo() -> None:
+    _inchikey_memo.clear()
+
+
+class _Unparsed(Exception):
+    """RDKit could not read the SMILES: not cached (``functools.lru_cache`` keeps no raised call)."""
+
+
+_PARSE_MAX_LEN = 500
+
+
+@functools.lru_cache(maxsize=8192)
+def _parsed_binary(smi: str) -> bytes:
+    mol = Chem.MolFromSmiles(smi)
+    if mol is None:
+        raise _Unparsed(smi)
+    return mol.ToBinary(Chem.PropertyPickleOptions.AllProps)
+
+
+def parse_smiles(smi):
+    """``Chem.MolFromSmiles(smi)`` for a plain string (perf lane 2026-12-08, lever L1): the molecule a parse gives,
+    kept process-wide as its binary with every property, and handed out as a fresh ``Chem.Mol`` per call, so a caller
+    may edit it. A molecule rebuilt that way equals a fresh parse (atoms, bonds, valences, H counts, properties, ring
+    info, stereo flags; checked on 7,310 SMILES); bytes, not molecule objects, are kept because many cached molecules
+    slow the garbage collector. A SMILES RDKit cannot read, a CXSMILES (``|``) and a SMILES over 500 characters are not
+    cached (an unreadable one is logged each time). Verify
+    mode parses afresh and raises :class:`MolCacheMismatchError` on any difference; ``off`` always parses."""
+    if _MODE == "off" or not isinstance(smi, str) or len(smi) > _PARSE_MAX_LEN or "|" in smi:
+        return Chem.MolFromSmiles(smi)      # a CXSMILES may carry coordinates, which the binary keeps as 32-bit floats
+    try:
+        mol = Chem.Mol(_parsed_binary(smi))
+    except _Unparsed:
+        return None
+    if _MODE == "verify":
+        fresh = Chem.MolFromSmiles(smi)
+        props = Chem.PropertyPickleOptions.AllProps
+        if fresh is None or fresh.ToBinary(props) != mol.ToBinary(props):
+            raise MolCacheMismatchError("parse_smiles", smi)
+    return mol
 
 
 @functools.lru_cache(maxsize=65536)

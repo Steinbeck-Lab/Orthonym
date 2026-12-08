@@ -128,11 +128,12 @@ def recover_beyond_ring_ceiling(namer, smiles: str, origin: dict) -> Optional[st
     if rec is not None or not namer._general_fallback_unverified:
         return rec
     from rdkit import Chem
+    from ..perception.molcache import parse_smiles
 
     from ..rules.vonbaeyer_universal import lifted_ring_ceiling_scope, ring_system_beyond_ceiling
     from .fragment_naming import PerfBudgetExceeded, first_whole_molecule_offer, own_hang_budgets
     try:
-        mol = Chem.MolFromSmiles(smiles)
+        mol = parse_smiles(smiles)
         if (mol is None or not ring_system_beyond_ceiling(mol)
                 or not first_whole_molecule_offer("lifted_ring_ceiling", smiles)):
             return None

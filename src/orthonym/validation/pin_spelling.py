@@ -152,12 +152,23 @@ def registered_rules() -> tuple:
     return tuple(_REGISTRY)
 
 
+#: an optional memo of :func:`_run` (``memo(mol, name, registry, compute) -> list``), installed from outside this
+#: module (``validation.spelling_memo``) so that the checks keep their import contract; None runs every check
+_run_memo: Optional[Callable] = None
+
+
 def _run(mol, name, strict: bool):
     """``[(rule_id, check_name, verdict, failure)]`` of every registered check on ``(mol, name)``.
 
     A check that raises is a defect of the check, not of the name: it is logged and counts as an
     abstention, so a reader bug can never lower a label by itself. ``strict`` re-raises instead."""
     _ensure_loaded()
+    if _run_memo is not None and not strict:
+        return _run_memo(mol, name, _REGISTRY, lambda: _run_checks(mol, name, strict))
+    return _run_checks(mol, name, strict)
+
+
+def _run_checks(mol, name, strict: bool):
     out = []
     for rule_id, fns in _REGISTRY.items():
         for fn in fns:

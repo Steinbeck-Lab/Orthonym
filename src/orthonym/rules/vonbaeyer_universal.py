@@ -24,6 +24,7 @@ from dataclasses import dataclass
 from typing import Dict, Optional, Tuple
 
 from rdkit import Chem
+from ..perception.molcache import parse_smiles
 from ..perception.molcache import atoms_of, bonds_of
 from .cage_analysis_memo import memoised_cage_analysis
 
@@ -681,7 +682,7 @@ def _canonical_copy_and_match(mol):
     # round-trips cleanly through this).
     mol_for_match = mol
     canon_smiles = Chem.MolToSmiles(mol_for_match, canonical=True)
-    canon = Chem.MolFromSmiles(canon_smiles)
+    canon = parse_smiles(canon_smiles)
     match = _stereo_aware_match(mol_for_match, canon) if canon is not None else ()
 
     if canon is None or len(match) != mol.GetNumAtoms():
@@ -727,7 +728,7 @@ def _canonical_copy_and_match(mol):
             return None
 
         canon_smiles = Chem.MolToSmiles(mol_for_match, canonical=True)
-        canon = Chem.MolFromSmiles(canon_smiles)
+        canon = parse_smiles(canon_smiles)
         if canon is None:
             return None
         match = _stereo_aware_match(mol_for_match, canon)

@@ -43,7 +43,7 @@ from ..data.multipliers import multiplier_table
 from ..metrics.candidate_ledger import Scope as _LedgerScope
 from ..metrics.candidate_ledger import Stage as _LedgerStage
 from ..metrics.candidate_ledger import record_candidate as _ledger_record
-from ..perception.molcache import atoms_of, bonds_of  # audit 2026-09-03 (S2): per-call atom/bond tuples
+from ..perception.molcache import atoms_of, bonds_of, canon_smiles  # audit 2026-09-03 (S2): per-call atom/bond tuples
 from .memo_keys import mol_graph_key as _mol_graph_key
 from ..rules.seniority import get_prefix
 from ..errors import CASCADE_REFUSAL
@@ -3129,7 +3129,7 @@ def _name_substituent_cascade(mol, frag_atoms, attach_idx,
                         )
                         _fs = Chem.MolFragmentToSmiles(
                             mol, list(frag_atoms_set))
-                        _acid = FRAGMENT_NAME_CACHE.get(Chem.CanonSmiles(_fs))
+                        _acid = FRAGMENT_NAME_CACHE.get(canon_smiles(_fs))
                         if _acid:
                             _n_c = sum(
                                 1 for i in frag_atoms_set
@@ -3147,7 +3147,7 @@ def _name_substituent_cascade(mol, frag_atoms, attach_idx,
     try:
         frag_smiles = Chem.MolFragmentToSmiles(mol, list(frag_atoms_set))
         if frag_smiles:
-            canonical = Chem.CanonSmiles(frag_smiles)
+            canonical = canon_smiles(frag_smiles)
             if canonical:
                 cached = FRAGMENT_NAME_CACHE.get(canonical)
                 if cached:

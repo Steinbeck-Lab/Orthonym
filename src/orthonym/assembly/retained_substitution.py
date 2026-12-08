@@ -57,6 +57,7 @@ from dataclasses import dataclass
 from typing import Dict, Optional, Tuple
 
 from rdkit import Chem
+from ..perception.molcache import canon_smiles
 
 from orthonym.jvm_flags import JVM_HYGIENE_FLAGS
 
@@ -187,7 +188,7 @@ class OpsinOracle:
             if not opsin_smiles:
                 self._cache[key] = False
                 return False
-            actual_canon = Chem.CanonSmiles(opsin_smiles)
+            actual_canon = canon_smiles(opsin_smiles)
             ok = (actual_canon == pre_swap_canon)
         except ValueError as exc:
             logger.debug("OpsinOracle T2 RT check failed for %r: %s", post_swap_subtree_str, exc)
@@ -757,7 +758,7 @@ def _recover_canonical_smiles(
             if atoms:
                 frag = Chem.MolFragmentToSmiles(mol, atomsToUse=list(atoms), canonical=True)
                 if frag:
-                    return Chem.CanonSmiles(frag)
+                    return canon_smiles(frag)
     except Exception as exc:
         logger.debug("Path B SMILES recovery failed for %r: %s", node.parent_stem, exc)
 

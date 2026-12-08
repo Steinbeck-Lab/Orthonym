@@ -31,6 +31,7 @@ from collections import deque
 from typing import Dict, List, Optional, Set, Tuple
 
 from rdkit import Chem
+from ..perception.molcache import canon_smiles
 
 from .polycyclic_bridged import (
     classify_bridged_system,
@@ -450,7 +451,7 @@ def name_tricyclo_system(mol) -> Optional[str]:
         'tricyclo[3.3.1.1^3,7]decane'
     """
     # Check for retained name first
-    canonical = Chem.CanonSmiles(Chem.MolToSmiles(mol))
+    canonical = canon_smiles(Chem.MolToSmiles(mol))
     retained = get_retained_tricyclo_name(canonical)
     if retained:
         return retained
@@ -501,13 +502,13 @@ def get_retained_tricyclo_name(canonical_smiles: str) -> Optional[str]:
     if not mol:
         return None
 
-    canonical = Chem.CanonSmiles(Chem.MolToSmiles(mol))
+    canonical = canon_smiles(Chem.MolToSmiles(mol))
 
     # Check each retained name
     for smiles, name in TRICYCLO_RETAINED_NAMES.items():
         ref_mol = Chem.MolFromSmiles(smiles)
         if ref_mol:
-            ref_canonical = Chem.CanonSmiles(Chem.MolToSmiles(ref_mol))
+            ref_canonical = canon_smiles(Chem.MolToSmiles(ref_mol))
             if canonical == ref_canonical:
                 return name
 

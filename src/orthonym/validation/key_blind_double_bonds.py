@@ -24,6 +24,7 @@ verdicts stay apart because their answers to an omission differ.
 from typing import Optional
 
 from rdkit import Chem
+from ..perception.molcache import parse_smiles
 
 
 def _key_blind_bonds(mol) -> list:
@@ -63,8 +64,8 @@ def key_blind_double_bond_verdict(smiles: Optional[str], opsin_smiles: Optional[
     usual one, not the only one."""
     if not smiles or not opsin_smiles:
         return "n/a"
-    mol_in = Chem.MolFromSmiles(smiles)
-    mol_out = Chem.MolFromSmiles(opsin_smiles)
+    mol_in = parse_smiles(smiles)
+    mol_out = parse_smiles(opsin_smiles)
     blind = _key_blind_bonds(mol_in) if mol_in is not None and mol_out is not None else []
     if not blind:
         return "n/a"

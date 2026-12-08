@@ -46,6 +46,7 @@ import logging
 from typing import Dict, List, Optional, Set, Tuple
 
 from rdkit import Chem
+from ..perception.molcache import canon_smiles
 from ..perception.smarts_cache import compiled as _compiled_smarts
 
 logger = logging.getLogger(__name__)
@@ -672,7 +673,7 @@ def _extract_unit_capped(mol, ringset: Set[int],
     try:
         Chem.SanitizeMol(rw)
         clean = Chem.RemoveHs(rw)
-        return Chem.CanonSmiles(Chem.MolToSmiles(clean))
+        return canon_smiles(Chem.MolToSmiles(clean))
     except Exception:
         return None
 
@@ -920,7 +921,7 @@ def _glycoside_cap_name(mol, o_idx: int, cap_c_idx: int) -> Optional[str]:
     try:
         Chem.SanitizeMol(rw)
         cap_mol = Chem.RemoveHs(rw)
-        cap_canon = Chem.CanonSmiles(Chem.MolToSmiles(cap_mol))
+        cap_canon = canon_smiles(Chem.MolToSmiles(cap_mol))
     except Exception:
         return None
     n_carbons = sum(1 for a in cap_mol.GetAtoms() if a.GetAtomicNum() == 6)

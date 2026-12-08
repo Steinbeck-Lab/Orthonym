@@ -44,6 +44,7 @@ from __future__ import annotations
 from typing import Dict, List, Optional, Set, Tuple
 
 from rdkit import Chem
+from ..perception.molcache import parse_smiles
 
 from .fusion_orientation import (
     best_orientations,
@@ -184,7 +185,7 @@ def _try_fixed_numbering(
     anthracene fragment.
     """
     for _name, smi, locant_strs in _FIXED_NUMBERING_SYSTEMS:
-        ref = Chem.MolFromSmiles(smi)
+        ref = parse_smiles(smi)
         if ref is None or ref.GetNumAtoms() != len(ring_atoms):
             continue
         ref_locants = [_parse_locant(s) for s in locant_strs]

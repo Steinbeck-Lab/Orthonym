@@ -54,6 +54,7 @@ from typing import Any, Optional
 from ..complex_ring_group import assemble_complex_ring_by_group, is_complex_ring_system_by_group
 from ..name_tree import NameTreeNode, NamingResult
 from ..naming_utils import bracket_depths, top_level_text
+from ...perception.molcache import canon_smiles
 from ._handler_shared import pool_polycyclic_candidate
 
 logger = logging.getLogger(__name__)
@@ -90,7 +91,7 @@ def _spiro_principal_suffix_preference(features: Any, current_name: str) -> Opti
         if smi is None:
             return None
         from rdkit import Chem
-        if Chem.CanonSmiles(smi) == Chem.CanonSmiles(
+        if canon_smiles(smi) == canon_smiles(
                 Chem.MolToSmiles(features.mol)):
             return eng.name
     except Exception as e:

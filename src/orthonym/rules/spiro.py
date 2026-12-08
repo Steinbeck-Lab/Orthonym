@@ -52,7 +52,7 @@ from ..data.hw_heteroatoms import (
     get_heteroatom_priority,
     sort_heteroatoms_by_priority,
 )
-from ..perception.molcache import atoms_of, bonds_of  # audit 2026-09-03 (S2): per-call atom/bond tuples
+from ..perception.molcache import atoms_of, bonds_of, canon_smiles  # audit 2026-09-03 (S2): per-call atom/bond tuples
 from ..perception.rings import get_spiro_atoms
 from ..rules.ring_cluster import (is_carbon_von_baeyer_name, ring_atom_graph,
                                   ring_cluster_scope_active, spiro_ring_bond_count)
@@ -6014,7 +6014,7 @@ def _build_carbo_pah_templates():
     for name, smi, locants in _CARBO_PAH_TEMPLATE_SPECS:
         tmpl = Chem.MolFromSmiles(smi)
         if tmpl is not None:
-            out.append((name, tmpl, locants, Chem.CanonSmiles(smi)))
+            out.append((name, tmpl, locants, canon_smiles(smi)))
     return out
 
 
@@ -6087,7 +6087,7 @@ def _build_fused_het_spiro_templates():
     for name, smi, locants in _FUSED_HET_SPIRO_TEMPLATE_SPECS:
         tmpl = Chem.MolFromSmiles(smi)
         if tmpl is not None:
-            out.append((name, tmpl, locants, Chem.CanonSmiles(smi)))
+            out.append((name, tmpl, locants, canon_smiles(smi)))
     return out
 
 

@@ -101,6 +101,7 @@ the callers' own charge checks.
 import re
 
 from rdkit import Chem
+from ..perception.molcache import parse_smiles
 from rdkit.Chem import inchi as _inchi
 
 from ..perception import charge_shift
@@ -531,8 +532,8 @@ def _protonation_site_verdict_impl(input_smiles: str, parsed_smiles: str,
     without it rule 2 (c) does not apply. An input or parse RDKit cannot read, or a fixed-H InChI
     that cannot be computed, is ``"n/a"``: the callers' own checks decide
     those."""
-    mi = Chem.MolFromSmiles(input_smiles) if input_smiles else None
-    mo = Chem.MolFromSmiles(parsed_smiles) if parsed_smiles else None
+    mi = parse_smiles(input_smiles) if input_smiles else None
+    mo = parse_smiles(parsed_smiles) if parsed_smiles else None
     if mi is None or mo is None:
         return "n/a"
     if _has_protonated_heavy_atom(mi) and _has_protonated_heavy_atom(mo):
