@@ -413,11 +413,13 @@ def test_c_a_real_budget_trip_still_raises(monkeypatch):
 # ---------------------------------------------------------------------------
 
 @pytest.mark.parametrize("smiles,expected", [
-    # milestone1500 and a minimal analogue: the acid component (a 2-ylidene
-    # butanedioic acid) has no strict-path name, so the mono-ester name stays
+    # milestone1500: the acid component (a 2-ylidene butanedioic acid whose ylidene bond carries an E/Z) has no
+    # strict-path name, so the mono-ester name stays
     ("C/C(=C(/CC(=O)OC)\\C(=O)OC)/NC1CCCCC1",
      "methyl (3E)-4-(cyclohexylamino)-3-(methoxycarbonyl)pent-3-enoate"),
-    ("COC(=O)CC(=C(C)N)C(=O)OC", "methyl 4-amino-3-(methoxycarbonyl)pent-3-enoate"),
+    # its minimal analogue: the acid is named ('(1-aminoethylidene)butanedioic acid'), so the polyester is built
+    # from it; still below the PIN (a monosubstituted symmetric butanedioate has two readings)
+    ("COC(=O)CC(=C(C)N)C(=O)OC", "dimethyl (1-aminoethylidene)butanedioate"),
 ])
 def test_d_a_mono_ester_name_of_a_polyacid_ester_is_not_the_pin(smiles, expected):
     for tier in ("pin", "valid", "best-effort"):

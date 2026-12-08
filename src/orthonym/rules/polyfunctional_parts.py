@@ -385,8 +385,31 @@ def _group_on_chain_parent(chain_set, features, fg_name, matches, mol, ring_fg_g
     return False, matches
 
 
+def _ylidene_branch_sets(features, mol):
+    """The atom sets of the branches joined to the principal chain by a double bond: the '-ylidene' prefix of such a
+    branch names all its groups (``assembly.ylidene_branch``), so none of them is cited again on the chain."""
+    from ..assembly.locant_omission import scope_has_isotopic_modification
+    from ..assembly.ylidene_branch import joined_by_double_bond, whole_branch
+    if scope_has_isotopic_modification():
+        return []    # as the hook: the isotope route's re-render cites every locant
+    chain = {int(a) for a in (getattr(features, 'principal_chain', None) or ())}
+    out = []
+    for sub_list in (getattr(features, 'substituents', None) or {}).values():
+        for sub_atoms in sub_list:
+            sub = {int(a) for a in sub_atoms}
+            # the same predicate as the hook, and only a whole branch (the hook declines a part of one)
+            if any(joined_by_double_bond(mol, a, chain) and whole_branch(mol, a, chain) == sub for a in sub):
+                out.append(sub)
+    return out
+
+
 def _group_in_named_branch(_branch_atoms, features, fg_name, matches, mol, non_principal):
     """A group of a branch that the branch prefix names."""
+    _ylid = _ylidene_branch_sets(features, mol)
+    if _ylid:
+        matches = [m for m in matches if not any(set(_fg_located_atoms(mol, m)) <= b for b in _ylid)]
+        if not matches:
+            return True, matches
     if _branch_atoms and fg_name in BRANCH_HANDLED_FGS:
         filtered_matches = []
         for match in matches:
