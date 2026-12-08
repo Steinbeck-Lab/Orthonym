@@ -16,6 +16,7 @@ import re
 from typing import Dict, Optional, Set, Tuple
 
 from ..perception.molcache import bonds_of
+from ..perception.graph_utils import uf_find
 
 _CLUSTER: "contextvars.ContextVar[Optional[frozenset]]" = contextvars.ContextVar(
     "orthonym_ring_cluster", default=None)
@@ -88,17 +89,11 @@ def is_one_ring_cluster(mol, ring_atoms) -> bool:
         return True
     parent = list(range(len(rings)))
 
-    def find(x: int) -> int:
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
     owner: Dict[int, int] = {}
     for k, ring in enumerate(rings):
         for atom in ring:
             if atom in owner:
-                parent[find(k)] = find(owner[atom])
+                parent[uf_find(parent, k)] = uf_find(parent, owner[atom])
             else:
                 owner[atom] = k
-    return len({find(k) for k in range(len(rings))}) == 1
+    return len({uf_find(parent, k) for k in range(len(rings))}) == 1

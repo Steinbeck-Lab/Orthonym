@@ -42,6 +42,8 @@ from typing import Dict, List, Set, Tuple
 
 from rdkit import Chem
 
+from ..perception.graph_utils import atom_sharing_ring_systems as _ring_systems
+
 _MEMO_MOL = None
 _MEMO: Dict[str, bool] = {}
 
@@ -49,18 +51,6 @@ _MEMO: Dict[str, bool] = {}
 #: halide carbon, cited by a phane name as 'oxo' + a replacement prefix ("other than esters
 #: or acid anhydrides ... except for nitrogen and halogens")
 _ABSORBING = frozenset({7, 8, 16, 34, 52, 9, 17, 35, 53})
-
-
-def _ring_systems(mol) -> List[Set[int]]:
-    systems: List[Set[int]] = []
-    for ring in mol.GetRingInfo().AtomRings():
-        r = set(ring)
-        merged = [s for s in systems if s & r]
-        for s in merged:
-            r |= s
-            systems.remove(s)
-        systems.append(r)
-    return systems
 
 
 def _qualifying_paths(mol) -> List[List[Tuple[str, int]]]:

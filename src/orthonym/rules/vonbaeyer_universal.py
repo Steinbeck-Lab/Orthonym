@@ -1182,10 +1182,7 @@ def analyze_spiro_universal(
     ``audit_spiro_descriptor`` (fail-closed on any structural mismatch).
     """
     from ..perception.rings import get_spiro_atoms
-    from .polycyclic import (  # noqa: F401 (_get_alkane_name = parity import)
-        _get_alkane_name,
-        von_baeyer_ring_count,
-    )
+    from .polycyclic import von_baeyer_ring_count
     from .spiro import (
         _build_hetero_prefix,
         _get_polyspiro_numbering,

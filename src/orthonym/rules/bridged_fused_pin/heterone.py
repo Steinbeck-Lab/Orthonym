@@ -190,8 +190,9 @@ def principal_suffix(mol, system, found):
 _ALDEHYDE_ANALOGUES = frozenset({"thioaldehyde", "selenoaldehyde", "telluroaldehyde"})
 
 
-def _more_outside(mol, system, n: int) -> bool:
-    """True when one fragment outside ``system`` carries more ketone-class =O (on a carbon or a ring atom) than ``n``."""
+def _fragment_roots(mol, system) -> Dict[int, int]:
+    """Each atom outside ``system`` mapped to the lowest-index atom of its fragment (a connected part of ``mol``
+    once ``system`` is removed)."""
     frag_of: Dict[int, int] = {}
     seen: Set[int] = set(system)
     for a in mol.GetAtoms():
@@ -208,6 +209,12 @@ def _more_outside(mol, system, n: int) -> bool:
             stack.extend(nb.GetIdx() for nb in mol.GetAtomWithIdx(c).GetNeighbors())
         for c in comp:
             frag_of[c] = start
+    return frag_of
+
+
+def _more_outside(mol, system, n: int) -> bool:
+    """True when one fragment outside ``system`` carries more ketone-class =O (on a carbon or a ring atom) than ``n``."""
+    frag_of = _fragment_roots(mol, system)
     counts: Counter = Counter()
     for a in mol.GetAtoms():
         i = a.GetIdx()

@@ -126,7 +126,7 @@ def test_m6_kindc_real_witnesses_reach_the_catalog():
     ``match_fused_heterocycle_core`` correctly declines on the WHOLE
     molecule there (the local ring system it touches extends past the bare
     benzoxazine core into the spiro side ring, so the
-    ``_match_covers_ring_systems`` guard legitimately vetoes a partial
+    ``fused_core_covers_ring_systems`` guard legitimately vetoes a partial
     match) -- ``rules.spiro._name_fused_component`` extracts the fused-ring
     fragment FIRST and matches the catalog against that isolated fragment
     instead, which is exercised end-to-end by

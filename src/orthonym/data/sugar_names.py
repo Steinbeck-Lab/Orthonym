@@ -1015,21 +1015,9 @@ def sugar_to_glycosyloxy_prefix(
         >>> sugar_to_glycosyloxy_prefix("", "", "glucopyranose")
         'glucopyranosyloxy'
     """
-    # Convert -ose ending to -osyloxy
-    # "glucopyranose" -> "glucopyranosyl" -> "glucopyranosyloxy"
-    # Works for all sugar names including modified ones like
-    # "2-acetamido-2-deoxy-glucopyranose"
-    if base_name.endswith("ose"):
-        stem = base_name[:-1] + "yl"  # -ose -> -osyl
-    else:
-        stem = base_name + "yl"
-
-    glycosyloxy = stem + "oxy"
-
-    # Build prefix with descriptors
-    if anomer and config:
-        return f"{anomer}-{config}-{glycosyloxy}"
-    return glycosyloxy
+    # "glucopyranose" -> "glucopyranosyl" -> "glucopyranosyloxy"; works for all sugar names
+    # including modified ones like "2-acetamido-2-deoxy-glucopyranose"
+    return sugar_to_glycosyl_prefix(anomer, config, base_name) + "oxy"
 
 
 def glycosyl_substituent_prefix(mol, frag_atoms, attach_idx) -> Optional[str]:

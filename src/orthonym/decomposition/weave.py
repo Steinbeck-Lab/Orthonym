@@ -99,21 +99,6 @@ def try_weave(mol, style: str = "pin") -> Optional[str]:
 # Core selection
 # ---------------------------------------------------------------------------
 
-def _is_ester_carbonyl(a) -> bool:
-    if a.GetSymbol() != 'C':
-        return False
-    has_dbl_o = any(
-        b.GetBondType() == Chem.BondType.DOUBLE
-        and b.GetOtherAtom(a).GetSymbol() == 'O'
-        and b.GetOtherAtom(a).GetDegree() == 1
-        for b in a.GetBonds())
-    has_single_o = any(
-        b.GetBondType() == Chem.BondType.SINGLE
-        and b.GetOtherAtom(a).GetSymbol() == 'O'
-        for b in a.GetBonds())
-    return has_dbl_o and has_single_o
-
-
 def _select_core_candidates(mol) -> List[Set[int]]:
     """Carbon-only connected components with >= 2 external heavy-atom
     attachments (candidate structural hubs of the star), ordered by
@@ -126,6 +111,7 @@ def _select_core_candidates(mol) -> List[Set[int]]:
     tries each candidate in turn and keeps the first that fully classifies
     and assembles, so a wrong first guess costs a cheap retry, never a wrong
     emission (Part C also gates the final result)."""
+    from ..rules.polyol_polyester import _is_ester_carbonyl
     carbons = [a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == 'C']
     if not carbons:
         return []
@@ -177,28 +163,6 @@ def _select_core_candidates(mol) -> List[Set[int]]:
     hubs = [comp for comp in components if _attachments(comp) >= 2]
     hubs.sort(key=lambda s: (-_attachments(s), len(s), min(s)))
     return hubs
-
-
-def _longest_path(adj: Dict[int, List[int]], nodes: Set[int]) -> Optional[List[int]]:
-    """Longest simple path within *nodes* (the core must be a plain chain,
-    not a branched or cyclic carbon skeleton -- v1 scope)."""
-    sub_adj = {n: [m for m in adj[n] if m in nodes] for n in nodes}
-    ends = [n for n in nodes if len(sub_adj[n]) <= 1]
-    if not ends:
-        return None
-    best: List[int] = []
-    for start in ends:
-        stack = [(start, [start], {start})]
-        while stack:
-            node, path, visited = stack.pop()
-            extended = False
-            for nb in sub_adj[node]:
-                if nb not in visited:
-                    extended = True
-                    stack.append((nb, path + [nb], visited | {nb}))
-            if not extended and len(path) > len(best):
-                best = path
-    return best or None
 
 
 # ---------------------------------------------------------------------------
@@ -707,6 +671,7 @@ def _try_weave_impl(mol, style: str) -> Optional[str]:
     candidates = _select_core_candidates(mol)
     if not candidates:
         return None
+    from ..rules.polyol_polyester import _is_ester_carbonyl
     acyl_carbons = {a.GetIdx() for a in mol.GetAtoms() if _is_ester_carbonyl(a)}
 
     for core_set in candidates:
@@ -729,6 +694,7 @@ def _build_from_core(mol, core_set: Set[int], acyl_carbons: Set[int]) -> Optiona
                 if bond is None or bond.GetBondType() != Chem.BondType.SINGLE:
                     return None  # unsaturated core -- out of v1 scope
                 adj[c].append(ni)
+    from ..rules.polyol_polyester import _longest_path
     core_order = _longest_path(adj, core_set)
     if core_order is None or len(core_order) != len(core_set):
         return None  # branched core -- out of v1 scope

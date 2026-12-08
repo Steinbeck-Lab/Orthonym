@@ -1,25 +1,20 @@
 """a phase partial_sat handler — Tier B shim (gate 0.40).
 
-Verbatim move of composer.py:1116-1131 dispatch logic. Wraps the inline
-``_try_partially_saturated_carbocycle_with_locants(features.mol)`` check +
-enrichment + pool.add gate.
-
-Per internal notes incremental migration: the underlying
-``_try_partially_saturated_carbocycle_with_locants`` body STAYS in composer.py during
-Plan-02 and moves to this module in Plan-03 commit 03-10.
+Wraps the ``name_partially_saturated_carbocycle_with_locants(features.mol)`` check
+(``rules.polycyclics``) + enrichment + pool.add gate, moved here from composer's inline
+partial_sat branch.
 
 Byte-identical contract: same mutex as polycyclic — the inline gate is
 nested under ``if not _complex_ring_accepted and not chain_is_parent`` so
 the predicate here uses ``not _is_complex_ring_system`` for the fast-path.
-The fallback for complex-ring-rejection cases lives in the inline
-partial_sat block at composer.py:1112+ (unchanged in Plan-02).
+The fallback for complex-ring-rejection cases is the second partial_sat site in
+``handlers/tier_a_ring.py`` (its polycyclic + partial_sat post-rejection fallback).
 
 IUPAC cite: (partially saturated carbocycles; tetrahydronaphthalene).
 
 References:
-- composer.py:1116-1131 (inline partial_sat branch; TRIMMED at this commit).
-- composer.py:_try_partially_saturated_carbocycle_with_locants (STAYS until 03-10).
-- composer.py:_enrich_handler_name (STAYS until 03-10).
+- rules/polycyclics.py:name_partially_saturated_carbocycle_with_locants (the producer).
+- composer.py:_enrich_handler_name.
 - internal notes-DECOMP.md row 'partial_sat' + purity proof.
 """
 from __future__ import annotations
@@ -101,12 +96,10 @@ def name_partial_sat(
 ) -> Optional[NamingResult]:
     """Tier-B partial_sat handler."""
     from ..candidate_pool import get_current_pool
-    from ..composer import (
-        _enrich_handler_name,
-        _try_partially_saturated_carbocycle_with_locants,
-    )
+    from ..composer import _enrich_handler_name
+    from ...rules.polycyclics import name_partially_saturated_carbocycle_with_locants
 
-    produced = _try_partially_saturated_carbocycle_with_locants(features.mol)
+    produced = name_partially_saturated_carbocycle_with_locants(features.mol)
     if not produced:
         return None
     partial_sat_name = produced.name

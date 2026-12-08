@@ -45,24 +45,14 @@ screen could not tell (fail closed).
 """
 from __future__ import annotations
 
-from typing import Dict, List, Set
+from typing import Dict, List
 
 from rdkit import Chem
 
+from ..perception.graph_utils import atom_sharing_ring_systems as _ring_systems, uf_find
+
 _MEMO_MOL = None
 _MEMO: Dict[str, bool] = {}
-
-
-def _ring_systems(mol) -> List[Set[int]]:
-    """Rings that share an atom (fused, bridged, spiro) merged into one ring system."""
-    systems: List[Set[int]] = []
-    for ring in mol.GetRingInfo().AtomRings():
-        r = set(ring)
-        for s in [s for s in systems if s & r]:
-            r |= s
-            systems.remove(s)
-        systems.append(r)
-    return systems
 
 
 def ring_system_key(mol, atoms) -> str:
@@ -128,12 +118,6 @@ def _assemblies(mol):
     keys: Dict[int, str] = {}
     parent = list(range(len(systems)))
 
-    def find(k):
-        while parent[k] != k:
-            parent[k] = parent[parent[k]]
-            k = parent[k]
-        return k
-
     for b in mol.GetBonds():
         ki, kj = owner.get(b.GetBeginAtomIdx()), owner.get(b.GetEndAtomIdx())
         if ki is None or kj is None or ki == kj:
@@ -142,10 +126,10 @@ def _assemblies(mol):
             if k not in keys:
                 keys[k] = ring_system_key(mol, systems[k])
         if keys[ki] == keys[kj]:
-            parent[find(ki)] = find(kj)
+            parent[uf_find(parent, ki)] = uf_find(parent, kj)
     assemblies: Dict[int, List[int]] = {}
     for k in range(len(systems)):
-        assemblies.setdefault(find(k), []).append(k)
+        assemblies.setdefault(uf_find(parent, k), []).append(k)
     groups = [members for members in assemblies.values()
               if len(members) > 1 and not _benzene_cyclohexane_pair(mol, systems, members)]
     return systems, owner, groups

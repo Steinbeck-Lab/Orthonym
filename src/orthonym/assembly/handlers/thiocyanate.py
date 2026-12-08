@@ -25,6 +25,7 @@ from __future__ import annotations
 from typing import Any, Optional
 
 from ..name_tree import NameTreeNode, NamingResult
+from .imidate import _collect_subgraph
 
 
 def _is_thiocyanate(features: Any) -> bool:
@@ -121,22 +122,6 @@ def name_thiocyanate(
         ),
         atom_to_locant_hint=None,
     )
-
-
-def _collect_subgraph(mol: Any, anchor_idx: int, exclude: "set[int]") -> "tuple[int, ...]":
-    """BFS subgraph from anchor, excluding given atom indices (pure, read-only)."""
-    visited: "set[int]" = set()
-    stack = [anchor_idx]
-    while stack:
-        idx = stack.pop()
-        if idx in visited or idx in exclude:
-            continue
-        visited.add(idx)
-        for bond in mol.GetAtomWithIdx(idx).GetBonds():
-            other_idx = bond.GetOtherAtomIdx(idx)
-            if other_idx not in visited and other_idx not in exclude:
-                stack.append(other_idx)
-    return tuple(sorted(visited))
 
 
 __all__ = ["name_thiocyanate", "_is_thiocyanate"]

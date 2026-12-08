@@ -30,6 +30,7 @@ from typing import Any, Optional
 from rdkit import Chem
 
 from ..name_tree import NameTreeNode, NamingResult
+from .imidate import _collect_subgraph, _find_longest_carbon_chain
 
 # Map principal-group FG name -> ("X" prefix token, suffix token).
 _CHALCOGEN_ESTER_TOKENS = {
@@ -248,24 +249,6 @@ def _name_bis_chalcogen_diester(features: Any, mol: Any, matches: list,
     return f"{x_prefix},{x_prefix}-{organyl} {stem}anebis({x_suffix})"
 
 
-def _collect_subgraph(
-    mol: Any, anchor_idx: int, exclude: "set[int]",
-) -> "tuple[int, ...]":
-    """BFS-walk a fragment from anchor, halting at excluded atoms. Pure."""
-    visited: "set[int]" = set()
-    stack = [anchor_idx]
-    while stack:
-        idx = stack.pop()
-        if idx in visited or idx in exclude:
-            continue
-        visited.add(idx)
-        for bond in mol.GetAtomWithIdx(idx).GetBonds():
-            other_idx = bond.GetOtherAtomIdx(idx)
-            if other_idx not in visited and other_idx not in exclude:
-                stack.append(other_idx)
-    return tuple(sorted(visited))
-
-
 def _name_alkyl_side(
     mol: Any, atoms: "tuple[int, ...]", anchor: int,
 ) -> Optional[str]:
@@ -414,34 +397,6 @@ def _ring_carbo_stem(
     if loc is None or loc == form.fv_hydro_locant:
         return None
     return f"{form.parent}-{loc}-carbo{x_suffix}"
-
-
-def _find_longest_carbon_chain(
-    mol: Any, start: int, frag_atoms: "set[int]",
-) -> list:
-    """DFS longest simple carbon path from `start` within `frag_atoms`. Pure."""
-    carbon_set = {
-        i for i in frag_atoms
-        if mol.GetAtomWithIdx(i).GetAtomicNum() == 6
-    }
-    best_path = [start]
-
-    def dfs(current: int, visited: "set[int]", path: list) -> None:
-        nonlocal best_path
-        if len(path) > len(best_path):
-            best_path = list(path)
-        for nbr in mol.GetAtomWithIdx(current).GetNeighbors():
-            nidx = nbr.GetIdx()
-            if nidx in visited or nidx not in carbon_set:
-                continue
-            visited.add(nidx)
-            path.append(nidx)
-            dfs(nidx, visited, path)
-            path.pop()
-            visited.discard(nidx)
-
-    dfs(start, {start}, [start])
-    return best_path
 
 
 __all__ = ["name_chalcogen_ester", "_is_chalcogen_ester"]

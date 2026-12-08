@@ -20,6 +20,8 @@ from collections import Counter
 
 from rdkit import Chem
 
+from ..perception.graph_utils import atom_sharing_ring_systems as _ring_systems
+
 _SUFFIXABLE = Chem.MolFromSmarts('[$([#6]=[O,S,Se,Te]),$([#6;!R]=[#7]),$([OX2H1]),$([SX2H1]),$([NX3;H1,H2;!R]),$([#6]#[NX1])]')
 _NITRO = Chem.MolFromSmarts('[N+](=O)[O-]')
 #: an amine of any degree (a characteristic group cited as a suffix), an amide-type N-sulfonyl or N-phosphoryl
@@ -30,18 +32,6 @@ _DECIDED_EARLIER = [Chem.MolFromSmarts(q) for q in (
 #: -(f) occupy the first 6 places of the ring-system score tuple; criterion (g) is not read (the score
 #: counts N first, the book's sequence for (g) puts N after Te)
 _GENERAL_CRITERIA = 6
-
-
-def _ring_systems(mol):
-    systems = []
-    for ring in mol.GetRingInfo().AtomRings():
-        merged = set(ring)
-        rest = [s for s in systems if not (s & merged)]
-        for s in systems:
-            if s & merged:
-                merged |= s
-        systems = rest + [merged]
-    return systems
 
 
 def _signature(mol, atoms):

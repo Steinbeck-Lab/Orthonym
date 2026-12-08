@@ -27,6 +27,8 @@ from typing import Dict, FrozenSet, List, NamedTuple, Optional, Set, Tuple
 
 from rdkit import Chem
 
+from ..perception.graph_utils import uf_find
+
 
 class SpiroCore(NamedTuple):
     """The ring-only molecule of a spiro system and the molecule atom of each of its atoms."""
@@ -129,19 +131,13 @@ def assembly_units(mol, groups: List[FrozenSet[int]]) -> List[FrozenSet[int]]:
     signature = [_group_signature(mol, g) for g in groups]
     root = list(range(len(groups)))
 
-    def find(i):
-        while root[i] != i:
-            root[i] = root[root[i]]
-            i = root[i]
-        return i
-
     for bond in mol.GetBonds():
         i, j = owner.get(bond.GetBeginAtomIdx()), owner.get(bond.GetEndAtomIdx())
         if i is not None and j is not None and i != j and not bond.IsInRing() and signature[i] == signature[j]:
-            root[find(i)] = find(j)
+            root[uf_find(root, i)] = uf_find(root, j)
     units: Dict[int, Set[int]] = {}
     for i, g in enumerate(groups):
-        units.setdefault(find(i), set()).update(g)
+        units.setdefault(uf_find(root, i), set()).update(g)
     return [frozenset(u) for u in units.values()]
 
 

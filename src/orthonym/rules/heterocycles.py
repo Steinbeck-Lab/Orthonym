@@ -23,7 +23,6 @@ Reference: IUPAC 2013 Blue Book, Section (Heterocycles)
 
 import logging
 import re
-from collections import deque
 from typing import Dict, List, Optional, Set, Tuple
 
 from .bare_descriptor import bare_ring_descriptor_ok, ring_stereo_prefix
@@ -47,6 +46,7 @@ from ..perception.rings import (
     is_aromatic_ring,
     is_saturated_ring,
 )
+from ..perception.graph_utils import bfs_substituent_outside as _bfs_substituent
 from ..perception.smarts_cache import compiled as _compiled_smarts
 from ..perception.molcache import bonds_of, parse_smiles
 
@@ -4471,39 +4471,6 @@ def _identify_hetero_substituent(mol, sub_atoms, ring_set) -> Optional[str]:
 
     from .phosphorus import bare_oxophosphanyl_oxy_prefix
     return bare_oxophosphanyl_oxy_prefix(mol, sub_atoms, ring_set)
-
-
-def _bfs_substituent(mol, start_idx: int, excluded: Set[int]) -> List[int]:
-    """
-    BFS to find all atoms in a substituent.
-
-    Args:
-        mol: RDKit Mol object
-        start_idx: Starting atom index (first atom of substituent)
-        excluded: Set of atom indices to exclude (ring atoms)
-
-    Returns:
-        List of atom indices in the substituent
-    """
-    visited = set()
-    queue = deque([start_idx])
-    result = []
-
-    while queue:
-        atom_idx = queue.popleft()
-        if atom_idx in visited or atom_idx in excluded:
-            continue
-
-        visited.add(atom_idx)
-        result.append(atom_idx)
-
-        atom = mol.GetAtomWithIdx(atom_idx)
-        for neighbor in atom.GetNeighbors():
-            nbr_idx = neighbor.GetIdx()
-            if nbr_idx not in visited and nbr_idx not in excluded:
-                queue.append(nbr_idx)
-
-    return result
 
 
 # (heteroatom-locant citation for retained Hantzsch-Widman-derived

@@ -42,6 +42,8 @@ import contextlib
 import contextvars
 from typing import Iterable, Optional, Sequence
 
+from ..var_scope import var_scope
+
 __all__ = [
     "A_CHAIN_ENDS",
     "CHALCOGEN_HEAD",
@@ -141,16 +143,11 @@ def mechanical_forms(keep_forms=()):
         _BOOK_FORMS.reset(token)
 
 
-@contextlib.contextmanager
 def book_forms_minus(drop_forms):
     """Inside the block every writer gives its book spelling EXCEPT the kinds named in
     ``drop_forms`` ('chain', 'ps', ...), which give their mechanical one (``forms_enabled``):
     the rung that returns the spelling before one lane's kind while every other kind stays."""
-    token = _DROPPED.set(frozenset(drop_forms))
-    try:
-        yield
-    finally:
-        _DROPPED.reset(token)
+    return var_scope(_DROPPED, frozenset(drop_forms))
 
 
 @contextlib.contextmanager

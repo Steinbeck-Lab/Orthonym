@@ -73,6 +73,39 @@ def get_ring_systems(mol, include_spiro: bool = False) -> List[Set[int]]:
     return systems
 
 
+def fused_core_covers_ring_systems(mol, atom_mapping) -> bool:
+    """G0 fail-closed safety (DD7 S1): does the matched fused-ring core cover
+    every atom of the fused ring system(s) it sits in?
+
+    A catalog core can match as a SUBSTRUCTURE of a larger fused system: a
+    2-component core (e.g. ``furo[3,2-b]pyridine``) inside a polycomponent one
+    (e.g. difuropyridine), whose leftover FUSED ring atoms are then handed to
+    substituent discovery and mis-named as an acyclic prefix (the phantom
+    ``7-ethoxy``); or a SMALLER catalog pattern inside a LARGER fused ring
+    system (the 4-ring tetracene pattern inside 5-ring pentacene, chrysene inside
+    picene), a structure-loss hallucination that yields a wrong parent name
+    (13B(a)). Returning False lets the caller refuse that match.
+
+    ``atom_mapping`` int keys are the named core atoms. A pendant ring joined
+    by a single (non-ring) bond is a SEPARATE fused ring system, so a legitimate
+    cyclic substituent (e.g. 2-phenylquinoline's phenyl) does NOT trip this:
+    only fused ring atoms left OUT of the matched core do. When ``atom_mapping``
+    is empty (the exact-match catalog path, which fully names the system) the
+    check is a no-op (no core atoms -> nothing uncovered)."""
+    # contract: keys for NAMED ring atoms in the mapping are always int
+    # (RDKit atom indices); name_fused_heterocycle never emits non-int atom keys.
+    # The isinstance filter is defensive — if that contract ever breaks, the
+    # coverage check would under-count and miss a refusal, so keep it int-keyed.
+    core_atoms = {k for k in (atom_mapping or {}) if isinstance(k, int)}
+    if not core_atoms:
+        return True
+    for rs in get_ring_systems(mol):
+        rs = set(rs)
+        if (core_atoms & rs) and not rs.issubset(core_atoms):
+            return False
+    return True
+
+
 def get_complete_ring_atom_set(mol) -> frozenset:
     """Return ALL atoms in ALL ring systems (fused, bridged, spiro merged).
 

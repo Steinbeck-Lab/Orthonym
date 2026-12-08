@@ -9977,8 +9977,8 @@ class Orthonym:
                 break
 
         # Detect multiple bonds
-        features.double_bonds = self._find_double_bonds(mol)
-        features.triple_bonds = self._find_triple_bonds(mol)
+        features.double_bonds = self._find_cc_bonds(mol, Chem.BondType.DOUBLE)
+        features.triple_bonds = self._find_cc_bonds(mol, Chem.BondType.TRIPLE)
 
         # Assign CIP stereochemistry labels BEFORE extracting stereo info.
         # -03 (Pitfall 2): route the SECOND CIP chokepoint through the
@@ -10134,35 +10134,17 @@ class Orthonym:
                 features.is_cyclic,
             )
 
-    def _find_double_bonds(self, mol) -> List[tuple]:
-        """Find all C=C double bonds."""
-        double_bonds = []
+    def _find_cc_bonds(self, mol, bond_type) -> List[tuple]:
+        """Find all carbon-carbon bonds of ``bond_type`` (C=C or C≡C), as (begin, end) atom indices."""
+        cc_bonds = []
         for bond in bonds_of(mol):
-            if bond.GetBondType() == Chem.BondType.DOUBLE:
+            if bond.GetBondType() == bond_type:
                 begin = bond.GetBeginAtom()
                 end = bond.GetEndAtom()
-                # Only C=C double bonds (not C=O, etc.)
+                # Only C=C / C≡C bonds (not C=O, C≡N, etc.)
                 if begin.GetSymbol() == 'C' and end.GetSymbol() == 'C':
-                    double_bonds.append((
-                        bond.GetBeginAtomIdx(),
-                        bond.GetEndAtomIdx()
-                    ))
-        return double_bonds
-
-    def _find_triple_bonds(self, mol) -> List[tuple]:
-        """Find all C≡C triple bonds."""
-        triple_bonds = []
-        for bond in bonds_of(mol):
-            if bond.GetBondType() == Chem.BondType.TRIPLE:
-                begin = bond.GetBeginAtom()
-                end = bond.GetEndAtom()
-                # Only C≡C triple bonds (not C≡N)
-                if begin.GetSymbol() == 'C' and end.GetSymbol() == 'C':
-                    triple_bonds.append((
-                        bond.GetBeginAtomIdx(),
-                        bond.GetEndAtomIdx()
-                    ))
-        return triple_bonds
+                    cc_bonds.append((bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()))
+        return cc_bonds
 
     def _find_substituents(self, mol, chain: List[int]) -> Dict[int, List[List[int]]]:
         """Find substituents attached to the principal chain (keyed by position)."""

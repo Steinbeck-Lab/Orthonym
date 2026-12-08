@@ -41,7 +41,7 @@ from ..data.xanthine_derivatives import (
     get_xanthine_name,
 )
 from ..perception.rings import (
-    get_ring_systems,
+    fused_core_covers_ring_systems,
     is_aromatic_ring,
     is_heterocyclic,
 )
@@ -2530,23 +2530,6 @@ def _name_naphtho_fused_generate_and_test(mol) -> Optional[str]:
     return named
 
 
-def _core_covers_ring_system(mol, atom_mapping) -> bool:
-    """Does the matched fused-ring core cover every atom of the fused ring
-    system(s) it sits in? Mirrors composer._fused_core_covers_ring_system (kept
-    local to avoid the composer->fused_rings circular import). int keys in
-    atom_mapping are the named core atoms; a pendant ring joined by a single
-    (non-ring) bond is a SEPARATE ring system so a legit cyclic substituent does
-    not trip this. Empty mapping (exact-match path) -> True (no-op)."""
-    core_atoms = {k for k in (atom_mapping or {}) if isinstance(k, int)}
-    if not core_atoms:
-        return True
-    for rs in get_ring_systems(mol):
-        rs = set(rs)
-        if (core_atoms & rs) and not rs.issubset(core_atoms):
-            return False
-    return True
-
-
 def _build_algorithmic_locant_map(
     mol,
     parent_ring: List[int],
@@ -2914,7 +2897,7 @@ def name_fused_heterocycle(mol):
     # as a phantom acyclic substituent (the G0 '7-ethoxyfuro[3,2-b]pyridine' defect). When the matched core
     # does NOT cover the whole fused ring system, try the polycomponent constructor first; None -> the
     # downstream G0 coverage veto still fails closed on the phantom name.
-    if not _core_covers_ring_system(mol, atom_mapping):
+    if not fused_core_covers_ring_systems(mol, atom_mapping):
         poly = _try_polycomponent_fusion_name(mol)
         if poly:
             return (poly, ring_atoms, {}, True)

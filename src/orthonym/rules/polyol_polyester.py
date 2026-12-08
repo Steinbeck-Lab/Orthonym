@@ -38,6 +38,22 @@ from ..perception.smarts_cache import compiled as _compiled_smarts
 from ..data.locant_text import render_locants
 
 
+def _is_ester_carbonyl(a) -> bool:
+    """An ester carbonyl carbon: a C with a terminal =O and a single-bonded O (-C(=O)-O-)."""
+    if a.GetSymbol() != 'C':
+        return False
+    has_dbl_o = any(
+        b.GetBondType() == Chem.BondType.DOUBLE
+        and b.GetOtherAtom(a).GetSymbol() == 'O'
+        and b.GetOtherAtom(a).GetDegree() == 1
+        for b in a.GetBonds())
+    has_single_o = any(
+        b.GetBondType() == Chem.BondType.SINGLE
+        and b.GetOtherAtom(a).GetSymbol() == 'O'
+        for b in a.GetBonds())
+    return has_dbl_o and has_single_o
+
+
 def name_acyclic_polyol_polyester(mol) -> Optional[str]:
     """Return the polyol-polyester name for ``mol`` or ``None`` (fail closed)."""
     if mol is None or mol.GetNumAtoms() == 0:
@@ -63,19 +79,6 @@ def name_acyclic_polyol_polyester(mol) -> Optional[str]:
     # Any oxygen that does not fit exactly one role -> decline.
     # --- Ester carbonyl carbons (-C(=O)-O-): excluded from the parent carbon
     #     skeleton so an arm's ester O separates the arm from the core cleanly. ---
-    def _is_ester_carbonyl(a) -> bool:
-        if a.GetSymbol() != 'C':
-            return False
-        has_dbl_o = any(
-            b.GetBondType() == Chem.BondType.DOUBLE
-            and b.GetOtherAtom(a).GetSymbol() == 'O'
-            and b.GetOtherAtom(a).GetDegree() == 1
-            for b in a.GetBonds())
-        has_single_o = any(
-            b.GetBondType() == Chem.BondType.SINGLE
-            and b.GetOtherAtom(a).GetSymbol() == 'O'
-            for b in a.GetBonds())
-        return has_dbl_o and has_single_o
     acyl_carbons: Set[int] = {a.GetIdx() for a in mol.GetAtoms()
                               if _is_ester_carbonyl(a)}
 

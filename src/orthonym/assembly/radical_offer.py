@@ -33,23 +33,19 @@ input carries the row's ``stereo_unexpressed`` flag, as the name of any other pr
 The offer is made once, for the molecule the caller asked about: not inside the naming of the stereo-free structure
 of the stereo-composed offer (:func:`suspended`), where the structure would be named twice.
 """
-import contextlib
 import contextvars
 from typing import Dict, Optional
+
+from ..var_scope import var_scope
 
 #: True while the stereo-free structure of the stereo-composed offer is named: the radical offer is made for the
 #: input, after that offer, and not for its stereo-free structure
 _SUSPENDED: contextvars.ContextVar = contextvars.ContextVar("orthonym_radical_offer_suspended", default=False)
 
 
-@contextlib.contextmanager
 def suspended():
     """The block names a structure on its way to another offer: the radical offer makes no offer in it."""
-    token = _SUSPENDED.set(True)
-    try:
-        yield
-    finally:
-        _SUSPENDED.reset(token)
+    return var_scope(_SUSPENDED, True)
 
 
 def radical_last_resort_row(namer, smiles) -> Optional[Dict]:

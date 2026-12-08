@@ -14,7 +14,7 @@ IUPAC 2013 Rules:
 - Substituent locants: use first-point-of-difference rule
 """
 
-from collections import defaultdict, deque
+from collections import defaultdict
 from typing import Dict, List, Optional, Set, Tuple
 
 from rdkit import Chem
@@ -22,6 +22,7 @@ from rdkit import Chem
 from ..assembly.naming_utils import alpha_sort_key
 from ..assembly.naming_utils import get_alkyl_name as _canonical_get_alkyl_name
 from .locants import compare_locant_sets as _compare_locant_sets  #
+from ..perception.graph_utils import bfs_substituent as _bfs_substituent, oriented_ring as _build_oriented_ring
 
 
 def get_ring_double_bonds(mol, ring_atoms: Tuple[int, ...]) -> List[Tuple[int, int]]:
@@ -125,36 +126,6 @@ def get_ring_substituents(mol, ring_atoms: Tuple[int, ...]) -> Dict[int, List[Li
             substituents[ring_idx].append(sub_atoms)
 
     return dict(substituents)
-
-
-def _bfs_substituent(mol, start_idx: int, exclude_atoms: Set[int]) -> List[int]:
-    """
-    BFS to find all atoms in a substituent.
-
-    Args:
-        mol: RDKit Mol object
-        start_idx: Starting atom index
-        exclude_atoms: Atoms to exclude (e.g., ring atoms)
-
-    Returns:
-        List of atom indices in the substituent
-    """
-    visited = {start_idx}
-    queue = deque([start_idx])
-    atoms = []
-
-    while queue:
-        current_idx = queue.popleft()
-        atoms.append(current_idx)
-
-        current_atom = mol.GetAtomWithIdx(current_idx)
-        for neighbor in current_atom.GetNeighbors():
-            nbr_idx = neighbor.GetIdx()
-            if nbr_idx not in visited and nbr_idx not in exclude_atoms:
-                visited.add(nbr_idx)
-                queue.append(nbr_idx)
-
-    return atoms
 
 
 def orient_cycloalkane(
@@ -840,32 +811,6 @@ def orient_cycloalkene(
 def _rotate_list(lst: List, start: int) -> List:
     """Rotate list so element at index start becomes first."""
     return lst[start:] + lst[:start]
-
-
-def _build_oriented_ring(
-    ring_list: List[int],
-    start_pos: int,
-    direction: int
-) -> List[int]:
-    """
-    Build an oriented version of the ring.
-
-    Args:
-        ring_list: Original list of ring atom indices
-        start_pos: Index to start from
-        direction: 1 for clockwise, -1 for counterclockwise
-
-    Returns:
-        Reordered list with start_pos first, going in specified direction
-    """
-    n = len(ring_list)
-    oriented = []
-
-    for i in range(n):
-        idx = (start_pos + i * direction) % n
-        oriented.append(ring_list[idx])
-
-    return oriented
 
 
 def _get_alkyl_name(carbon_count: int) -> Optional[str]:

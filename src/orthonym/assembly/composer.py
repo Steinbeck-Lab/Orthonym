@@ -146,6 +146,7 @@ from .ring_branch import ring_branch_atoms as _ring_branch
 from .fused_het_inner_subs import detect_fused_het_inner_subs
 from .substituent_naming import _name_aryl_methyl_ether, name_substituent_fragment, retained_benzyl
 from ..perception.smarts_cache import compiled as _compiled_smarts
+from ..perception.graph_utils import uf_find
 
 # _coverage_gate_threshold() removed in a phase: replaced by
 # graduated confidence scoring in coverage_scoring.py
@@ -3841,33 +3842,6 @@ def _assemble_polycyclic_name(features: Any, style: str) -> str:
     )
 
 
-def _try_partially_saturated_carbocycle_with_locants(mol):
-    """Name a partially saturated carbocycle and return
-    ``(name, atom_to_locant)`` — the name together with the numbering it was
-    spelled from.
-
-    A caller that places its own substituent locants must inherit this map
-    instead of re-deriving one from ``features``: the re-derived numbering is
-    not the numbering the parent name was spelled from, which is how a
-    2-substituted tetralin came out as ``1-methyl-1,2,3,4-tetrahydro-
-    naphthalene`` (a different molecule, suppressed by, correct name
-    lost).
-
-    Returns:
-        ``(name, atom_to_locant)`` or ``None``.
-
-    Examples:
-        >>> mol = Chem.MolFromSmiles('c1ccc2c(c1)CCCC2')
-        >>> _try_partially_saturated_carbocycle_with_locants(mol)[0]
-        '1,2,3,4-tetrahydronaphthalene'
-    """
-    from ..rules.polycyclics import (
-        name_partially_saturated_carbocycle_with_locants,
-    )
-
-    return name_partially_saturated_carbocycle_with_locants(mol)
-
-
 def _is_complex_ring_system(mol) -> bool:
     """
     Check if a molecule contains a complex ring system (bicyclo, spiro, fused, or polycyclic).
@@ -4184,35 +4158,9 @@ def _classify_complex_ring(mol) -> str:
 
 
 def _fused_core_covers_ring_system(mol, atom_to_locant) -> bool:
-    """G0 fail-closed safety (DD7 S1): does the matched fused-ring core cover
-    every atom of the fused ring system(s) it sits in?
-
-    ``name_fused_heterocycle`` can match a 2-component catalog core (e.g.
-    ``furo[3,2-b]pyridine``) as a SUBSTRUCTURE of a larger polycomponent fused
-    system (e.g. difuropyridine). The leftover FUSED ring atoms are then handed
-    to substituent discovery and mis-named as an acyclic prefix (the phantom
-    ``7-ethoxy``). Returning False here lets the caller refuse rather than emit
-    that structurally-wrong name.
-
-    ``atom_to_locant`` int keys are the named core atoms. A pendant ring joined
-    by a single (non-ring) bond is a SEPARATE fused ring system, so a legitimate
-    cyclic substituent (e.g. 2-phenylquinoline's phenyl) does NOT trip this:
-    only fused ring atoms left OUT of the matched core do. When ``atom_to_locant``
-    is empty (the exact-match catalog path, which fully names the system) the
-    check is a no-op (no core atoms -> nothing uncovered)."""
-    # contract: keys for NAMED ring atoms in atom_to_locant are always int
-    # (RDKit atom indices); name_fused_heterocycle never emits non-int atom keys.
-    # The isinstance filter is defensive — if that contract ever breaks, the
-    # coverage check would under-count and miss a refusal, so keep it int-keyed.
-    core_atoms = {k for k in (atom_to_locant or {}) if isinstance(k, int)}
-    if not core_atoms:
-        return True
-    from ..perception.rings import get_ring_systems
-    for rs in get_ring_systems(mol):
-        rs = set(rs)
-        if (core_atoms & rs) and not rs.issubset(core_atoms):
-            return False
-    return True
+    """``perception.rings.fused_core_covers_ring_systems``: the G0 coverage check of a matched fused core."""
+    from ..perception.rings import fused_core_covers_ring_systems
+    return fused_core_covers_ring_systems(mol, atom_to_locant)
 
 
 def _preselected_cage_first(assemble):
@@ -8927,14 +8875,8 @@ def _merge_connected_ring_groups(
     # Union-find
     parent = list(range(n))
 
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
     def union(x, y):
-        px, py = find(x), find(y)
+        px, py = uf_find(parent, x), uf_find(parent, y)
         if px != py:
             parent[px] = py
 
@@ -8967,7 +8909,7 @@ def _merge_connected_ring_groups(
     # Group by root
     groups_by_root: dict = {}
     for i in range(n):
-        root = find(i)
+        root = uf_find(parent, i)
         if root not in groups_by_root:
             groups_by_root[root] = []
         groups_by_root[root].append(i)
@@ -10815,23 +10757,6 @@ def _assemble_decorated_amino_prefix(branch_entries, enclose: bool = True,
                  substituted=bool(branch_entries), enclosed=bool(branch_entries) or None)
 
 
-def _anilino_prefix_from_n_branch(mol, n_idx: int, sub_atoms) -> Optional[str]:
-    """(the Blue Book) preferred prefix for an N-attached benzene branch.
-
-    Thin wrapper over ``rules.ring_substituents.anilino_prefix_from_n_branch`` so the
-    two composer sites that emitted the bare literal ``"anilino"`` share ONE
-    implementation with ``rules/benzene.py``, ``rules/polyfunctional.py``,
-    ``rules/fused_rings.py`` and ``assembly/substituent_enumerator.py``. The import
-    is lazy: ``rules.ring_substituents`` imports ``assembly.naming_utils``, so a
-    module-level import here would close a cycle.
-
-    Returns None (fail closed) unless the branch is exactly a nitrogen plus one
-    isolated benzene ring plus that ring's own nameable decoration.
-    """
-    from ..rules.ring_substituents import anilino_prefix_from_n_branch
-    return anilino_prefix_from_n_branch(mol, n_idx, sub_atoms)
-
-
 def _check_for_acylamino(mol, sub_atoms: List[int], principal_chain: List[int]) -> Optional[str]:
     """
     Check if a substituent is an acylamino group: -NH-C(=O)-R or -N(R)-C(=O)-R.
@@ -10955,19 +10880,19 @@ def _check_for_acylamino(mol, sub_atoms: List[int], principal_chain: List[int]) 
                                 if non_core_c_a == 0:
                                     return f"(({fh_prefix_a})amino)"
                 # --- End a phase-02 fused het in acylamino ---
-                # (the Blue Book): -NH-C6H5 and its RING-SUBSTITUTED
-                # analogues take the retained preferred prefix 'anilino', with
-                # full substitution allowed ('4-chloroanilino (preferred prefix)',
-                # the Blue Book). This used to be an unconditional `return "anilino"`
-                # guarded only by `all(r in sub_set for r in ring)` — which proves
-                # the six RING atoms are inside the substituent and says nothing
-                # about the ring's own substituents, which are also inside
-                # sub_set and were never examined. Every ring substituent was
-                # silently dropped ('3-anilinopropanenitrile' for
-                # N#CCCNc1ccc(Cl)cc1 — a different molecule; abstained).
-                # The shared primitive proves atom coverage via expected_atoms and
-                # fails closed instead, so this site can no longer drop an atom.
-                _anilino = _anilino_prefix_from_n_branch(mol, idx, sub_atoms)
+                # (the Blue Book): -NH-C6H5 and its RING-SUBSTITUTED analogues take the
+                # retained preferred prefix 'anilino', with full substitution allowed
+                # ('4-chloroanilino (preferred prefix)', the Blue Book). This used to be an unconditional
+                # `return "anilino"` guarded only by `all(r in sub_set for r in ring)` — which proves
+                # the six RING atoms are inside the substituent and says nothing about the ring's
+                # own substituents, which are also inside sub_set and were never examined. Every
+                # ring substituent was silently dropped ('3-anilinopropanenitrile' for
+                # N#CCCNc1ccc(Cl)cc1 — a different molecule; abstained). The shared
+                # primitive proves atom coverage via expected_atoms and fails closed instead, so
+                # this site can no longer drop an atom. The import is lazy: rules.ring_substituents
+                # imports assembly.naming_utils, so a module-level import would close a cycle.
+                from ..rules.ring_substituents import anilino_prefix_from_n_branch
+                _anilino = anilino_prefix_from_n_branch(mol, idx, sub_atoms)
                 if _anilino is not None:
                     return _anilino
                 continue  # Skip non-phenyl ring substituents
@@ -11535,7 +11460,8 @@ def _name_n_attached_substituent_fallback(
         # an unsubstituted ring still yields the bare 'anilino' byte-identically
         # (asserted by tests/unit/assembly/
         # test_name_heteroatom_substituent_split.py).
-        _anilino = _anilino_prefix_from_n_branch(mol, attach_atom, sub_atoms)
+        from ..rules.ring_substituents import anilino_prefix_from_n_branch
+        _anilino = anilino_prefix_from_n_branch(mol, attach_atom, sub_atoms)
         if _anilino is not None:
             return _anilino
 

@@ -85,49 +85,24 @@ def _is_benzylic_sp3_carbon(mol, c_idx: int) -> bool:
 
 
 def _is_skeletal_ether(mol, o_idx: int) -> bool:
-    """Check if an ether oxygen is part of a skeletal replacement chain.
+    """Check if an ether oxygen or thioether sulfur is part of a skeletal replacement chain.
 
-    Returns True if either neighbor of the oxygen has another non-ring
-    heteroatom (O, N, S) neighbor (excluding the oxygen itself), indicating
-    a polyether or oxa-chain that should use skeletal replacement naming
-    rather than ether bond cleavage.
+    Returns True if either neighbor of the atom has another non-ring
+    heteroatom (O, N, S) neighbor (excluding the atom itself), indicating
+    a polyether / polythioether or oxa- / thia-chain that should use skeletal
+    replacement naming rather than (thio)ether bond cleavage.
 
     Args:
         mol: RDKit Mol object.
-        o_idx: Atom index of the ether oxygen.
+        o_idx: Atom index of the ether oxygen or thioether sulfur.
 
     Returns:
-        True if the oxygen is part of a skeletal replacement chain.
+        True if the atom is part of a skeletal replacement chain.
     """
     o_atom = mol.GetAtomWithIdx(o_idx)
     for nbr in o_atom.GetNeighbors():
         for nbr2 in nbr.GetNeighbors():
             if (nbr2.GetIdx() != o_idx
-                    and nbr2.GetSymbol() in ('O', 'N', 'S')
-                    and not nbr2.IsInRing()):
-                return True
-    return False
-
-
-def _is_skeletal_thioether(mol, s_idx: int) -> bool:
-    """Check if a thioether sulfur is part of a skeletal replacement chain.
-
-    Returns True if either neighbor of the sulfur has another non-ring
-    heteroatom (O, N, S) neighbor (excluding the sulfur itself), indicating
-    a polythioether or thia-chain that should use skeletal replacement naming
-    rather than thioether bond cleavage.
-
-    Args:
-        mol: RDKit Mol object.
-        s_idx: Atom index of the thioether sulfur.
-
-    Returns:
-        True if the sulfur is part of a skeletal replacement chain.
-    """
-    s_atom = mol.GetAtomWithIdx(s_idx)
-    for nbr in s_atom.GetNeighbors():
-        for nbr2 in nbr.GetNeighbors():
-            if (nbr2.GetIdx() != s_idx
                     and nbr2.GetSymbol() in ('O', 'N', 'S')
                     and not nbr2.IsInRing()):
                 return True
@@ -655,7 +630,7 @@ def find_cleavable_bonds(mol) -> List[Dict]:
 
             # Skeletal replacement guard: skip if the sulfur is part of a
             # chain with multiple heteroatoms (thia-naming applies instead)
-            if _is_skeletal_thioether(mol, sulfur):
+            if _is_skeletal_ether(mol, sulfur):
                 continue
 
             # Use BFS to count heavy atoms on each side (excluding sulfur)

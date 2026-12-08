@@ -79,6 +79,7 @@ from typing import Dict, FrozenSet, List, Optional, Sequence, Set, Tuple
 from rdkit import Chem
 
 from ..data.locant_text import render_locants
+from ..perception.graph_utils import atom_sharing_ring_systems
 
 logger = logging.getLogger(__name__)
 
@@ -133,15 +134,7 @@ _MAX_SUBSETS = 64
 # ---------------------------------------------------------------------------
 
 def _ring_systems(mol) -> List[FrozenSet[int]]:
-    systems: List[Set[int]] = []
-    for r in mol.GetRingInfo().AtomRings():
-        r = set(r)
-        merged = [s for s in systems if s & r]
-        for s in merged:
-            systems.remove(s)
-            r |= s
-        systems.append(r)
-    return [frozenset(s) for s in systems]
+    return [frozenset(s) for s in atom_sharing_ring_systems(mol)]
 
 
 def _n_rings_in(mol, atoms) -> int:

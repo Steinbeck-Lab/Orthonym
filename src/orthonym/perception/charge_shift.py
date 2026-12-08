@@ -47,6 +47,8 @@ from typing import Dict, List, Mapping, Optional, Tuple
 
 from rdkit import Chem
 
+from .graph_utils import uf_find
+
 #: pi atoms of the largest pi system up to which RDKit's enumeration with ``UNCONSTRAINED_CATIONS`` is asked. RDKit
 #: builds every bond-order arrangement of a conjugated group, about x3 to x8 per linked ring.
 RDKIT_RESONANCE_MAX_CONJUGATED = 32
@@ -111,22 +113,16 @@ def _pi_components(mol) -> List[List[int]]:
     capable = [pi_capable(atom) for atom in mol.GetAtoms()]
     parent = list(range(count))
 
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
     for bond in mol.GetBonds():
         i, j = bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()
         if capable[i] and capable[j]:
-            ri, rj = find(i), find(j)
+            ri, rj = uf_find(parent, i), uf_find(parent, j)
             if ri != rj:
                 parent[max(ri, rj)] = min(ri, rj)
     groups: Dict[int, List[int]] = {}
     for i in range(count):
         if capable[i]:
-            groups.setdefault(find(i), []).append(i)
+            groups.setdefault(uf_find(parent, i), []).append(i)
     return [group for _root, group in sorted(groups.items()) if len(group) > 1]
 
 

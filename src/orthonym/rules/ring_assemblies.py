@@ -26,6 +26,7 @@ from rdkit import Chem
 from rdkit.Chem import rdchem
 from ..data.multipliers import multiplier_table
 from ..perception.molcache import bonds_of
+from ..perception.graph_utils import uf_find
 from ..data.locant_text import render_locants
 
 
@@ -909,21 +910,15 @@ def _check_all_connected(
 
     parent = list(range(num_systems))
 
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
     def union(x, y):
-        px, py = find(x), find(y)
+        px, py = uf_find(parent, x), uf_find(parent, y)
         if px != py:
             parent[px] = py
 
     for _, _, s1, s2 in connections:
         union(s1, s2)
 
-    roots = set(find(i) for i in range(num_systems))
+    roots = set(uf_find(parent, i) for i in range(num_systems))
     return len(roots) == 1
 
 
