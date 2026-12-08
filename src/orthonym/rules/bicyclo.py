@@ -490,9 +490,8 @@ def get_bicyclo_ring_atoms(mol) -> Optional[Set[int]]:
 
     # Filter to largest connected ring component
     from .polycyclic import _get_largest_connected_ring_component
-    ring_atoms = _get_largest_connected_ring_component(mol, ring_atoms)
+    return _get_largest_connected_ring_component(mol, ring_atoms)
 
-    return ring_atoms
 
 
 # ============================================================================

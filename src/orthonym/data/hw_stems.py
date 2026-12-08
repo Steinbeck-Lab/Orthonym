@@ -223,8 +223,7 @@ def get_hw_stem(ring_size: int, is_saturated: bool, heteroatom: str = 'O',
         # 6-membered rings have different suffixes based on heteroatom
         if heteroatom in HETEROATOMS_USE_ANE:
             return stems.get('saturated_os')
-        else:
-            return stems.get('saturated_n')
+        return stems.get('saturated_n')
 
     # For 3, 4, 5-membered saturated rings with nitrogen
     # Check if N-specific variant exists and is requested

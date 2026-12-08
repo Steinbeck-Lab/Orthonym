@@ -19,7 +19,7 @@ producers that follow, as before.
 """
 from __future__ import annotations
 
-from typing import Any, List, Optional, Tuple
+from typing import Any, List, Tuple
 
 from rdkit import Chem
 

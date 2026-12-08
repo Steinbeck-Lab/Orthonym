@@ -91,7 +91,6 @@ from .assembly.offer_pool import (
     SYSTEMATIC_VERIFIED,
 )
 from .assembly.uniform_halogen_twin import uniform_halogen_name  # locant-free twin
-from .perception.chains import find_principal_chain
 from .perception.functional_groups import detect_functional_groups
 from .perception.ions import detect_species_type, get_ion_sites, get_radical_sites
 from .perception.lone_pair_reading import (
@@ -105,9 +104,7 @@ from .perception.lone_pair_reading import (
     standard_reading_mol, compare_reading_mol,
 )
 from .perception.rings import (
-    classify_ring,
     get_complete_ring_atom_set,
-    get_ring_info,
     get_ring_systems,
     is_aromatic_ring,
 )
@@ -126,7 +123,6 @@ from .perception.stereo import (
 # `orthonym.rules.*` and `orthonym.namer.Orthonym` per
 # PATTERNS + namer.py:853 lazy-import precedent.
 from .routing.dispatch_table import ClassDispatchResult, StoutClass
-from .rules.locants import build_atom_to_locant, orient_chain, suffix_heteroatoms
 from .rules.seniority import get_principal_group
 
 # ---------------------------------------------------------------------------
@@ -598,10 +594,7 @@ def _stereo_is_implied_by_name(name: str) -> bool:
     # aliphatic amino alcohol HAVING THE DESCRIBED ABSOLUTE CONFIGURATION ...
     # is preferred to the systematic name (2S,3R)-2-aminooctadecane-1,3-diol*",
     # and `(4E)-sphing-4-enine`.
-    if _SPHINGOID_RETAINED_RE.search(_low):
-        return True
-
-    return False
+    return bool(_SPHINGOID_RETAINED_RE.search(_low))
 
 
 # ---------------------------------------------------------------------------
@@ -1068,7 +1061,6 @@ def _self_consistency_skeleton(smiles: str) -> Optional[str]:
         mol = Chem.MolFromSmiles(smiles)
         if mol is None:
             return None
-        from rdkit.Chem import inchi
         ik = inchikey_of(mol)
         return ik.split("-")[0] if ik else None
     except Exception:
@@ -1104,7 +1096,6 @@ def _self_consistency_full_key_impl(smiles: str) -> Optional[str]:
         mol = standard_reading_mol(smiles)
         if mol is None:
             return None
-        from rdkit.Chem import inchi
         return inchikey_of(mol) or None
     except Exception:
         return None
@@ -3261,9 +3252,7 @@ def _default_tier_emits(row: dict, pin_form: bool, smiles: Optional[str],
     # unverified, as the reduced mode documents; any other name is declined
     if gate == _pv.GATE_OUTCOME_UNAVAILABLE and pin_form:
         return True
-    if trivial_fallback and row.get("source") == "trivial_retained":
-        return True
-    return False
+    return bool(trivial_fallback and row.get("source") == "trivial_retained")
 
 
 def _default_tier_declined_row(smiles: str, spelling_failures=()):
@@ -3339,9 +3328,7 @@ def _has_sugar_ring_pattern(mol) -> bool:
     pyranose, furanose, ring_oh = _get_sugar_smarts()
 
     has_sugar_ring = False
-    if pyranose is not None and mol.HasSubstructMatch(pyranose):
-        has_sugar_ring = True
-    elif furanose is not None and mol.HasSubstructMatch(furanose):
+    if pyranose is not None and mol.HasSubstructMatch(pyranose) or furanose is not None and mol.HasSubstructMatch(furanose):
         has_sugar_ring = True
 
     if not has_sugar_ring:
@@ -4558,9 +4545,7 @@ class Orthonym:
         # module-global. Pre-seed all seven buckets so callers see a
         # complete histogram even before any name() invocation.
         from .validation.opsin_grammar import OpsinGrammar
-        self._grammar_stats: Dict[str, int] = {
-            k: 0 for k in OpsinGrammar.STAT_KEYS
-        }
+        self._grammar_stats: Dict[str, int] = dict.fromkeys(OpsinGrammar.STAT_KEYS, 0)
         if _disable_grammar_validation:
             self._grammar = None
         else:
@@ -8393,7 +8378,7 @@ class Orthonym:
         can return the mechanical, verified one. Deriving the label of every first run
         here would cost each molecule the row computation of ``name_tiered``."""
         from .assembly.book_prefixes import (
-            mechanical_forms, retry_rungs, retry_spelling, watch_book_forms)
+            retry_rungs, retry_spelling, watch_book_forms)
         from .assembly.fragment_naming import hang_budget_trips
         owned = _BOOK_RETRY_OWNED.set(True)
         try:
@@ -9775,9 +9760,7 @@ class Orthonym:
             #     emitted name changes) because it has nothing sound to gate
             #     on -- an abstention, not a pass. Making it fail CLOSED here
             #     would be a suppression change and needs measuring first.
-            if (conf_score is not None
-                    and conf_handler != 'unknown'
-                    and conf_handler != 'retained_name'):
+            if (conf_score is not None and conf_handler not in {'unknown', 'retained_name'}):
                 _factors = conf_data.get('factors') or {}
                 atom_cov = _factors.get('atom_coverage')
                 if atom_cov is None:

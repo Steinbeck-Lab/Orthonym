@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 from ..assembly.composition_primitives import RETAINED_C2_ACYL_BY_SUFFIX, RETAINED_C2_PARENT_BY_SUFFIX
 from ..assembly.identical_prefixes import group_identical_prefixes
 from ..assembly.naming_utils import (
-    BRANCH_HANDLED_FGS,
+    BRANCH_HANDLED_FGS,  # noqa: F401 - imported from here
     format_suffix_with_locants,
     get_alkyl_name,
     get_multiplier_prefix,
@@ -988,7 +988,6 @@ def _name_ring_as_parent_polyfunctional(features: Any) -> Optional[str]:
         ring_atoms = list(max(all_rings, key=len))
 
     ring_set = set(ring_atoms)
-    ring_size = len(ring_atoms)
 
     # --- Step 2: Build ring parent name ---
     ring_parent_name = _get_ring_parent_name(mol, ring_atoms)
@@ -1357,7 +1356,6 @@ def _get_ring_parent_name(mol, ring_atoms: list) -> Optional[str]:
         Ring parent stem (e.g., ``"cyclohexan"``, ``"benzene"``),
         or None if not determinable.
     """
-    ring_set = set(ring_atoms)
     ring_size = len(ring_atoms)
 
     # Check if ring is all-carbon aromatic (benzene)

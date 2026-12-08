@@ -1294,7 +1294,7 @@ def get_phosphoryl_prefix(
     Returns:
         ``"bis(sulfanyl)phosphoryl"`` etc., or None (fail-closed).
     """
-    from .naming_utils import apply_enclosing_marks, get_multiplier_prefix
+    from .naming_utils import apply_enclosing_marks
 
     p_atom = mol.GetAtomWithIdx(p_idx)
     if p_atom.GetSymbol() != "P":
@@ -1730,7 +1730,6 @@ def _carbamoyl_with_distal_substituents(
     """
     from collections import Counter
 
-    from .naming_utils import get_multiplier_prefix
 
     ext = [nbr.GetIdx() for nbr in mol.GetAtomWithIdx(distal_n).GetNeighbors()
            if nbr.GetIdx() not in urea_set and nbr.GetAtomicNum() > 1]
@@ -2264,7 +2263,6 @@ def _ensure_patterns_cached() -> None:
     with _PREFIX_FORM_CACHE_LOCK:
         if _PREFIX_FORM_PATTERNS:
             return  # Second check (inside lock; ensures one-time init)
-        from rdkit import Chem
 
         from ..perception.functional_groups import FUNCTIONAL_GROUP_SMARTS
 

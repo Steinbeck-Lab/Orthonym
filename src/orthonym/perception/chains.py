@@ -827,8 +827,8 @@ def find_principal_chain(
         # without the carbonyl carbon bears ZERO ketones, so it loses at
         # before chain length is ever consulted.
         #
-        # This is the same correction ``_pg_is_on_ring`` already applies to
-        # RINGS via SKELETAL_SUFFIX_PGS (parent_selection.py:265, "the
+        # This is the same correction ``is_principal_group_on_ring`` already applies to
+        # RINGS via SKELETAL_SUFFIX_PGS (rules/parent_selection.py, "the
         # bonded-to-ring relaxation is invalid and mis-parented every aryl
         # ketone"). The chain selector never received it. Both the primitive
         # and the membership set are reused, not reinvented.
@@ -943,7 +943,7 @@ def find_principal_chain(
             bond = mol.GetBondBetweenAtoms(chain[i], chain[i + 1])
             if bond:
                 bt = bond.GetBondType()
-                if bt == Chem.BondType.DOUBLE or bt == Chem.BondType.TRIPLE:
+                if bt in (Chem.BondType.DOUBLE, Chem.BondType.TRIPLE):
                     positions.append(i)
         if not positions:
             return (0,)

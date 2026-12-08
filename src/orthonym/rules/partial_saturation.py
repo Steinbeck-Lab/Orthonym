@@ -133,10 +133,7 @@ def detect_partial_saturation(
     is_perhydro = sp3_count >= parent_aromatic_count
 
     # Get prefix
-    if is_perhydro:
-        prefix = 'perhydro'
-    else:
-        prefix = get_saturation_prefix(hydrogen_count)
+    prefix = 'perhydro' if is_perhydro else get_saturation_prefix(hydrogen_count)
 
     if prefix is None:
         return None
@@ -224,7 +221,7 @@ def _sort_locants(locants: List[Union[int, str]]) -> List[Union[int, str]]:
         """Sort key: (numeric_part, alpha_suffix)."""
         if isinstance(loc, int):
             return (loc, '')
-        elif isinstance(loc, str):
+        if isinstance(loc, str):
             # Parse '3a' -> (3, 'a'), '7a' -> (7, 'a')
             if loc and loc[-1].isalpha():
                 try:
@@ -877,10 +874,7 @@ def detect_carbocyclic_partial_saturation(
     hydrogen_count = sp3_count
     is_perhydro = (sp3_count == total_ring_atoms)
 
-    if is_perhydro:
-        prefix = 'perhydro'
-    else:
-        prefix = get_saturation_prefix(hydrogen_count)
+    prefix = 'perhydro' if is_perhydro else get_saturation_prefix(hydrogen_count)
 
     if prefix is None:
         return None
@@ -2572,7 +2566,7 @@ def name_cyclic_oxo_compound(mol: Chem.Mol,
     # 'N-methyl-5,8-dihydronaphthalen-1(2H)-imine'.
     if nsub_imine_mode and nsub_by_carbon:
         from ..assembly.substituent_enumerator import name_substituent
-        from ..assembly.naming_utils import get_multiplier_prefix, alpha_sort_key
+        from ..assembly.naming_utils import alpha_sort_key
         from collections import defaultdict
         # the N-locant carries a number only to distinguish among
         # several imine nitrogens (N1,N4-dimethyl...); a single imine N is cited

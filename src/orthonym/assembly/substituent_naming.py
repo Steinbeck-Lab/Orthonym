@@ -33,7 +33,7 @@ from rdkit import Chem
 from .pseudohalide_prefix import pseudohalide_prefix
 from .acyl_halide_prefix import carbono_acyl_prefix
 from .sulfur_acid_group_prefix import sulfur_acid_group_prefix
-from .chain_carboxamide import is_chain_carboxamide as _is_chain_carboxamide, pin_amide_prefix
+from .chain_carboxamide import is_chain_carboxamide as _is_chain_carboxamide, pin_amide_prefix  # noqa: F401 - a test imports it from here
 from ..data.chain_names import multiplying_prefix
 from ..data.multipliers import multiplier_table
 from ..perception.molcache import neighbors_of, parse_smiles
@@ -54,7 +54,7 @@ from .chain_decoration_prefixes import (alkoxy_decoration_tokens_are_real, consu
 from .n_unit_prefix import composed_group, n_unit_prefix, principal_group_in, read_n_group
 from .prefix_derivation import retained_benzyl
 from .fragment_naming import name_fragment_recursively
-from .naming_utils import SIMPLE_MULTIPLIERS, alpha_sort_key, alpha_sort_key_rs, get_alkyl_name, has_structural_hyphen, multiplied_component, simple_multiplier_word
+from .naming_utils import alpha_sort_key, alpha_sort_key_rs, get_alkyl_name, has_structural_hyphen, multiplied_component, simple_multiplier_word
 from ..perception.smarts_cache import compiled as _compiled_smarts
 from ..data.locant_text import render_locants
 
@@ -347,7 +347,6 @@ def _ring_system_atoms(mol, seed, exclude):
     system (fused partners), plus non-ring decorations reachable without
     crossing the chain — so a substituted aryl arm is named whole."""
     from collections import deque as _dq
-    ri = mol.GetRingInfo()
     atoms = set()
     q = _dq([seed])
     while q:
@@ -2629,12 +2628,11 @@ def _name_polyfunctional_acyclic_substituent_impl(
                             and _dbl_o[0].GetFormalCharge() == 0
                             and _extra_n == 0 and _extra_o_single == 0):
                         is_carbonyl = True
-                        _oxo_idx = _dbl_o[0].GetIdx()
                 if is_carbonyl:
                     if host is not None:
                         host = None  # >1 carbonyl neighbour -> not a simple amide N
                         break
-                    host, oxo_idx = nb, _oxo_idx
+                    host = nb
                 else:
                     branch_seeds.append(nb)
             if host is None or host in consumed:
@@ -5903,7 +5901,6 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
             return ""
         # Carboxy goes on the terminal carbon (chain_length for original chain)
         # The stem is shortened by one carbon (the COOH carbon becomes "carboxy")
-        carboxy_locant = chain_length
         # Build: {locant}-carboxy{shortened_stem}yl
         # For butanoic acid (4C): carboxy at C4, stem = prop (3C), result = 3-carboxypropyl
         # Actually: butanoic acid -> carboxy replaces the acid, chain becomes 3C (propyl)
@@ -5929,14 +5926,7 @@ def parent_to_prefix(parent_name: str, chain_length: int, *, attach_locant) -> s
     # e.g., "3-methylbut-2-en-1-ol" -> "1-hydroxy-3-methylbut-2-en-1-yl"
     m_ol = re.search(r'-(\d+)-ol$', name)
     if m_ol:
-        locant = m_ol.group(1)
-        # Get the stem (everything before "-N-ol")
-        stem = name[:m_ol.start()]
-        # Convert saturated suffix to yl: -an -> -yl (propan -> propyl)
-        # Keep unsaturation: -en stays as -en, -yn stays as -yn
-        if stem.endswith('an'):
-            stem = stem[:-2]  # propan -> prop
-        # `locant` here is the HYDROXY position in the capped
+        # the '-N-ol' locant is the HYDROXY position in the capped
         # molecule's numbering, which was chosen to give the OH the lowest
         # locant -- the opposite of what a substituent group requires. It
         # produced '1-hydroxypropyl' for -CH2CH2CH2OH (wrong end) and
@@ -7768,7 +7758,7 @@ def _lambda5_azanyl_prefix(mol, sub_atoms, attach_idx):
     from rdkit import Chem
 
     from ..rules.lambda_convention import LAMBDA
-    from .naming_utils import get_alkyl_name, get_multiplier_prefix
+    from .naming_utils import get_alkyl_name
     hit = _find_amine_oxide_n(mol, sub_atoms)
     if hit is None:
         return None

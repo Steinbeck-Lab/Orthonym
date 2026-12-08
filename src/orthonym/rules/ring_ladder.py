@@ -16,7 +16,6 @@ declines, the ladder goes on here instead of ending in ``ring_system_unnameable`
 Each name is still read back by OPSIN before it ships (the engine's own check), so a rung that names the
 wrong structure is dropped like any other candidate.
 """
-from rdkit import Chem
 
 
 def fusion_name_not_allowed(mol) -> bool:

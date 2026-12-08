@@ -154,9 +154,8 @@ def detect_bridged_fused(mol) -> bool:
     # Find atoms that could be bridge atoms (in rings but not in fused core,
     # or in additional small rings bridging across)
     # Build adjacency for analysis
-    bridging_found = _find_bridging_connections(mol, fused_ring_atoms, atom_rings)
+    return _find_bridging_connections(mol, fused_ring_atoms, atom_rings)
 
-    return bridging_found
 
 
 def _find_bridging_connections(

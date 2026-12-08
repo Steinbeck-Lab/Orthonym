@@ -9,7 +9,6 @@ indicated in the name by the appropriate locants (unprimed first) placed at the 
 separable form ``spiro[A-a,b'-B]`` the callers keep for that case does not build either.
 """
 import re
-from typing import Optional
 
 _INDICATED_HYDROGEN = re.compile(r"^\d+[A-Za-z]*H-")
 

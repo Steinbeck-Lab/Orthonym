@@ -31,7 +31,7 @@ isomeric SMILES in the tests, not by the key.
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 from rdkit import Chem
 

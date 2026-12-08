@@ -630,9 +630,7 @@ def _name_covers_molecule(name: str, mol) -> bool:
             # Task Z3: everything above is a CHARACTER COUNT, so it selects
             # WHICH names to measure -- it does not get to be the verdict.
             # The measurement decides.
-            if _name_is_proven_complete(name, mol):
-                return True
-            return False
+            return bool(_name_is_proven_complete(name, mol))
 
         return True
 
@@ -1015,9 +1013,7 @@ def _name_quality_is_acceptable(name: str, mol) -> bool:
         # `icosanoic acid`. A retained or systematic name for a big skeleton is
         # SHORT by design, which is exactly what this line punishes. So it is
         # demoted to a pre-filter and the measurement decides.
-        if _name_is_proven_complete(name, mol):
-            return True
-        return False
+        return bool(_name_is_proven_complete(name, mol))
 
     # chars/HA check for medium molecules (15-30 HA).
     #
@@ -1086,9 +1082,7 @@ def _name_quality_is_acceptable(name: str, mol) -> bool:
             # The guard's own stated target -- `benzene` naming a 25-atom
             # ester -- is untouched, because such a name can never be proven
             # complete.
-            if _name_is_proven_complete(name, mol):
-                return True
-            return False
+            return bool(_name_is_proven_complete(name, mol))
 
     # Multi-amide under-naming detection
     # If molecule has multiple DISTINCT amide carbonyls but the name only
@@ -1246,9 +1240,7 @@ def _name_quality_is_acceptable(name: str, mol) -> bool:
                             # verbose name covering ONE ring passes it, a terse
                             # name covering BOTH fails -- so it must not be the
                             # verdict on its own.
-                            if _name_is_proven_complete(name, mol):
-                                return True
-                            return False
+                            return bool(_name_is_proven_complete(name, mol))
     except Exception:
         pass  # Guard: never let ring detection crash the quality gate
 
@@ -1334,10 +1326,7 @@ def _name_quality_is_acceptable(name: str, mol) -> bool:
     # Name-size coverage heuristic (a phase-04): reject names that
     # describe less than ~55% of molecule heavy atoms when cleavable bonds
     # exist and decomposition hasn't been attempted yet.
-    if not _name_covers_molecule(name, mol):
-        return False
-
-    return True
+    return _name_covers_molecule(name, mol)
 
 
 def _decomposition_is_worse(decomp_name: str, existing_name: str, mol) -> bool:
@@ -2003,7 +1992,7 @@ def _split_met_refused_float(refused_before: Optional[int]) -> bool:
     """True when the refusal scope withheld a float during a split (the count of
     ``_nacyl_refusal_count`` grew since ``refused_before``). Inside the scope (the peptide attempt)
     a fragment name that needs a float onto a non-suffix nitrogen is withheld
-    (``_nacyl_float_gate``), and the split is left unnamed. It is not unnamable: outside the scope
+    (``gate_nonsuffix_nacyl_float``), and the split is left unnamed. It is not unnamable: outside the scope
     the float names it (demoted). It is unproven in the sense of ``_note_unproven_split``: the
     search that follows it (every other bond, each remainder named in full) is the one the
     scope's caller (``routing.dispatch_table._handle_peptide``) pays for and then discards for the
@@ -2569,7 +2558,6 @@ def _try_iterative_mixed_decompose(
         frag['parent_bond_type'] = best_bond['type']
         all_fragments.append(frag)
 
-    parent_heavy = mol.GetNumHeavyAtoms()
 
     # Iterative decomposition across levels (a phase: conditional levels)
     max_levels = _get_max_decomp_levels(mol)

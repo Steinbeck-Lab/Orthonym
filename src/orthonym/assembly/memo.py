@@ -543,7 +543,7 @@ def cache_or_compute(namespace, key, compute_fn, compared=None):
 _ABSTENTION_KEY = "__abstention__"
 _NO_RECORD = object()
 
-#: The N-acyl float gate (``decomposition.engine._nacyl_float_gate``) behaves differently inside the peptide handler's
+#: The N-acyl float gate (``decomposition.engine.gate_nonsuffix_nacyl_float``) behaves differently inside the peptide handler's
 #: refusal scope (``engine._NACYL_FLOAT_REFUSALS``) and outside it, so a value whose computation reached the gate
 #: depends on the scope, and one that did not, does not. The gate counts every decision it makes
 #: (:func:`note_nacyl_gate`); a memo entry whose computation moved the count is marked (``(_GATE_KEY, ck)``), and a hit

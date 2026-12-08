@@ -356,13 +356,6 @@ def orient_heterocycle_with_substituents(
         - oriented_ring: List of atom indices in IUPAC numbering order
         - atom_to_locant: Dict mapping atom_idx to locant (1-indexed)
 
-    Examples:
-        >>> mol = Chem.MolFromSmiles('Cc1ccccn1')  # 2-methylpyridine
-        >>> ring = mol.GetRingInfo().AtomRings()[0]
-        >>> # Find which ring atom has the methyl substituent
-        >>> sub_positions = {idx for idx in ring if _has_substituent(mol, idx, ring)}
-        >>> oriented, mapping = orient_heterocycle_with_substituents(mol, ring, sub_positions)
-        >>> # Should give methyl the lowest possible locant (2, not 6)
     """
     ring_list = list(ring_atoms)
     ring_set = set(ring_list)
@@ -1200,10 +1193,7 @@ def _mancude_bond_eligible(mol, oriented: List[int]) -> List[bool]:
     out: List[bool] = []
     for i in oriented:
         lam = nonstandard_bonding_number(mol, i)
-        if lam is None:
-            ok = mol.GetAtomWithIdx(i).GetSymbol() not in _DIVALENT
-        else:
-            ok = lam >= 3
+        ok = mol.GetAtomWithIdx(i).GetSymbol() not in _DIVALENT if lam is None else lam >= 3
         out.append(ok and _has_room_for_ring_double_bond(mol, i, ring, lam))
     return out
 
@@ -3234,10 +3224,7 @@ def _build_replacement_name(
         return f"{replacement_prefix}cyclo{chain_prefix}{infix}e"
 
     # Legacy fallback (double bonds could not be enumerated): keep prior behaviour.
-    if is_saturated:
-        parent = f"cyclo{chain_prefix}ane"
-    else:
-        parent = f"cyclo{chain_prefix}ene"
+    parent = f"cyclo{chain_prefix}ane" if is_saturated else f"cyclo{chain_prefix}ene"
 
     return f"{replacement_prefix}{parent}"
 
@@ -4689,7 +4676,6 @@ def name_substituted_heterocycle(
     """
     from ..assembly.naming_utils import (
         _join_multiplied_suffix,  # /multiplier-'a' elision (tetraol->tetrol)
-        alpha_sort_key,
         prefix_citation_sort_key,
         # a phase: the italic-N substituent of a ring-amine /
         # ring-carboxamide suffix is enclosed iff it is a COMPOUND or COMPLEX
@@ -4705,7 +4691,6 @@ def name_substituted_heterocycle(
         # wrongly give '(dimethyl)', but 'dimethyl' is never passed here.
         enclose_if_compound,
         get_alkyl_name,
-        get_multiplier_prefix,
         get_suffix_multiplier_prefix,
     )
     from ..perception.stereo import assign_stereochemistry
@@ -5164,9 +5149,7 @@ def name_substituted_heterocycle(
         else:
             # Add hyphen between prefixes if needed
             last_ch = prefix_str[-1]
-            if (last_ch.isalpha() or last_ch in _CLOSING_MARKS) and prefix[0].isdigit():
-                prefix_str += "-"
-            elif (last_ch.isalpha() or last_ch in _CLOSING_MARKS) and prefix[0] == 'N':
+            if (last_ch.isalpha() or last_ch in _CLOSING_MARKS) and prefix[0].isdigit() or (last_ch.isalpha() or last_ch in _CLOSING_MARKS) and prefix[0] == 'N':
                 prefix_str += "-"
             prefix_str += prefix
 

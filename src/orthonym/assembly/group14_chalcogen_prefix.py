@@ -13,7 +13,6 @@ hydrogen, names that molecule and cuts a ``yl`` from it. For -O-Si(CH3)3 the cap
 different group. The OPSIN read-back refused every such name, so every molecule with a silyl ether on a chain
 that carries a principal characteristic group (``OCCO[Si](C)(C)C``) had no preferred name.
 """
-from typing import Optional
 
 from rdkit import Chem
 

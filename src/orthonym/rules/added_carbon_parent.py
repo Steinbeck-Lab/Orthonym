@@ -264,7 +264,6 @@ def name_added_carbon_parent(features: Any, style: str = "pin") -> Optional[str]
 
     from ..assembly.naming_utils import (
         alpha_sort_key,
-        get_multiplier_prefix,
     )
 
     # Name every substituent (fail closed if any is un-nameable OR mis-named) BEFORE

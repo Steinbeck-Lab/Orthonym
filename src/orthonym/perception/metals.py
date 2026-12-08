@@ -12,10 +12,8 @@ All functions are PREDICATE-PURE per internal notes + a phase + a phase hard inv
 - NO exception swallowing (RDKit exceptions propagate; ValueError raised
   by compute_hapticity is caught at the handler layer per internal notes).
 
-The integrity test ``test_side_effect_inventory_is_empty`` parametrized
-over ``list(StoutClass)`` at ``tests/unit/routing/test_dispatch_table.py``
-will auto-extend to ORGANOMETALLIC after Plan-02 ships and assert ``()``
-for the new entry.
+The dispatch entry's empty ``side_effect_inventory`` is checked by
+``tests/unit/assembly/handlers/test_organometallic_handler.py``.
 
 a phase (first scope-expansion phase per -07).
 """

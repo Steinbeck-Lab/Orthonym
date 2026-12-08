@@ -607,7 +607,7 @@ def _nitrogen_ylidene_prefix(mol, frag_atoms, attach_idx, free_valence):
     # The attached N's neighbours INSIDE the fragment (the parent is outside it).
     inner = [nb.GetIdx() for nb in na.GetNeighbors() if nb.GetIdx() in frag]
 
-    from .naming_utils import alpha_sort_key, enclose_if_compound, get_multiplier_prefix
+    from .naming_utils import alpha_sort_key, enclose_if_compound
 
     def _name_branch(root, banned):
         """The recursive substituent name for the branch rooted at ``root``."""
@@ -2815,7 +2815,6 @@ def _name_substituent_cascade(mol, frag_atoms, attach_idx,
         try:
             _ri = mol.GetRingInfo()
             if any(_ri.NumAtomRings(a) > 0 for a in frag_atoms_set):
-                from ..rules.ring_substituents import name_ring_system_substituent
                 # `_carrier_pos` is filled by the ring-on-chain producer with the
                 # CARRIER chain numbering its own name cites (free valence = 1,
                 #). A carrier atom can itself be a stereocentre -- e.g. the
@@ -4830,7 +4829,6 @@ def extract_chain_substituents(mol, principal_chain, substituents_dict):
     if not substituents_dict:
         return []
 
-    chain_set = set(principal_chain)
     results = []
 
     for position, sub_atom_lists in substituents_dict.items():
@@ -6476,7 +6474,6 @@ def _find_attach_atom_in_frag(mol, frag_atoms, parent_atoms):
     Returns:
         Atom index of the attachment atom, or None.
     """
-    frag_set = set(frag_atoms)
     for idx in frag_atoms:
         atom = mol.GetAtomWithIdx(idx)
         for nbr in atom.GetNeighbors():

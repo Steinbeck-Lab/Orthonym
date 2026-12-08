@@ -783,9 +783,7 @@ def apply_mononuclear_enclosing(prefix_texts: List[str], is_mononuclear: bool) -
         if (re.match(r'^\d', t) or '(' in t or '[' in t
                 or ('-' in t and not _ital_bare)):
             return False
-        if any(t.startswith(mp) for mp in _MULTIPLIER_PREFIXES):
-            return False
-        return True
+        return not any(t.startswith(mp) for mp in _MULTIPLIER_PREFIXES)
 
     if all(_is_simple_prefix(t) for t in prefix_texts):
         # FIRST cited bare; SECOND AND FURTHER each enclosed.

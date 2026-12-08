@@ -1184,10 +1184,7 @@ def assemble_organometallic_name(metal_complex: Any, mol: Any,
         co_prefix = _multiplicative_prefix(n_co)
 
         # Determine ligand_class for Stock lookup (neutral vs anionic)
-        if metal_charge == 0:
-            ligand_class = f'CO{n_co}'
-        else:
-            ligand_class = f'CO{n_co}_anion'
+        ligand_class = f'CO{n_co}' if metal_charge == 0 else f'CO{n_co}_anion'
 
         hints = METAL_OXIDATION_STATE_HINTS.get((metal_symbol, ligand_class))
         if hints is None:
@@ -1507,7 +1504,7 @@ def assemble_organometallic_name(metal_complex: Any, mol: Any,
             _distinct = set(organic_names)
             # The `-` leg of the old char-set test was a SIXTH copy of the compound
             # predicate and it re-opened, in this same file, the exact defect the
-            # sibling `_compound_ligand` above was fixed for: 'tert-butyl' matched
+            # earlier compound-ligand copy was fixed for: 'tert-butyl' matched
             # `-`, so two IDENTICAL SIMPLE ligands were routed away from the
             # multiplied form and came back as '(tert-butyl)(tert-butyl)zinc'
             # instead of /'s 'di-tert-butylzinc'. `_is_cx` already carries

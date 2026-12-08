@@ -15,7 +15,6 @@ import os
 import subprocess
 import tempfile
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Dict, List, Optional
 
 from rdkit import Chem

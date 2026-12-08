@@ -360,11 +360,7 @@ def is_principal_group_on_ring(
     # the single one that survived normalisation. The N itself is deliberately
     # NOT accepted by membership: a ring-skeletal nitrogen is a ring heteroatom,
     # not an amine suffix on that ring.
-    if any(bridging_group_reaches(mol, principal_group, pg_atoms, ring_atoms_set)
-           for pg_atoms in principal_group_atoms):
-        return True
-
-    return False
+    return any(bridging_group_reaches(mol, principal_group, pg_atoms, ring_atoms_set) for pg_atoms in principal_group_atoms)
 
 
 def single_carbon_hosts_suffix(mol, principal_group, principal_group_atoms, single, ring_atoms) -> bool:
@@ -1043,7 +1039,4 @@ def _select_best_ring_system(
 
 def _ring_system_has_nitrogen(mol, ring_atoms: Set[int]) -> bool:
     """Check if any atom in the ring system is nitrogen."""
-    for idx in ring_atoms:
-        if mol.GetAtomWithIdx(idx).GetAtomicNum() == 7:
-            return True
-    return False
+    return any(mol.GetAtomWithIdx(idx).GetAtomicNum() == 7 for idx in ring_atoms)

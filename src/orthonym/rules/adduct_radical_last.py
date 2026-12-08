@@ -30,9 +30,7 @@ def _radical_indices(ordered: List[Tuple[str, int]], frag_mols: Dict[str, Chem.M
     out = []
     for i, (smi, _count) in enumerate(ordered):
         fm = frag_mols.get(smi)
-        if smi == "[HH]":
-            out.append(i)
-        elif fm is not None and any(a.GetNumRadicalElectrons() for a in fm.GetAtoms()) and not (
+        if smi == "[HH]" or fm is not None and any(a.GetNumRadicalElectrons() for a in fm.GetAtoms()) and not (
                 _is_metal_atom_fragment(fm) and fm.GetAtomWithIdx(0).GetTotalNumHs() == 0):
             out.append(i)
     return out

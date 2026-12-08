@@ -69,9 +69,7 @@ def _is_ester_multiword(words: list) -> bool:
         return False
     last = words[-1]
     # Standard ester: "methyl propanoate" -- last word ends in -ate
-    if re.search(r'at[e]\b', last) or last.endswith("ate"):
-        return True
-    return False
+    return bool(re.search(r'at[e]\b', last) or last.endswith("ate"))
 
 
 def _is_anhydride_multiword(words: list) -> bool:
@@ -79,9 +77,7 @@ def _is_anhydride_multiword(words: list) -> bool:
     if len(words) < 2:
         return False
     last = words[-1].lower()
-    if last == "anhydride":
-        return True
-    return False
+    return last == "anhydride"
 
 
 def _is_oxide_multiword(words: list) -> bool:
@@ -89,9 +85,7 @@ def _is_oxide_multiword(words: list) -> bool:
     if len(words) < 2:
         return False
     last = words[-1].lower()
-    if last in _CHALCOGENIDES:
-        return True
-    return False
+    return last in _CHALCOGENIDES
 
 
 def _is_acid_halide_multiword(words: list) -> bool:
@@ -101,16 +95,13 @@ def _is_acid_halide_multiword(words: list) -> bool:
     last = words[-1].lower()
     # Check if any earlier word ends with "acid" and last is a halide term
     has_acid = any(w.lower().endswith("acid") for w in words[:-1])
-    if has_acid and last in _ACID_HALIDE_TERMS:
-        return True
-    return False
+    return bool(has_acid and last in _ACID_HALIDE_TERMS)
 
 
 def _is_salt_multiword(words: list) -> bool:
     """Check if multi-word name matches salt pattern: <cation> <anion>."""
     if len(words) < 2:
         return False
-    last = words[-1].lower()
     # Common salt patterns: "sodium chloride", "potassium acetate"
     # Cation names typically end in -ium or are element names
     first = words[0].lower()
@@ -119,9 +110,7 @@ def _is_salt_multiword(words: list) -> bool:
         "barium", "aluminium", "aluminum", "iron", "copper", "zinc",
         "silver", "ammonium", "hydronium",
     ]
-    if first in cation_patterns or first.endswith("ium"):
-        return True
-    return False
+    return bool(first in cation_patterns or first.endswith("ium"))
 
 
 def _is_carbonyl_derivative_multiword(words: list) -> bool:
@@ -129,9 +118,7 @@ def _is_carbonyl_derivative_multiword(words: list) -> bool:
     if len(words) < 2:
         return False
     last = words[-1].lower()
-    if last in _CARBONYL_REPLACEMENT:
-        return True
-    return False
+    return last in _CARBONYL_REPLACEMENT
 
 
 def _is_acetal_multiword(words: list) -> bool:
@@ -142,9 +129,7 @@ def _is_acetal_multiword(words: list) -> bool:
     if last in _ACETAL_LIKE:
         return True
     # "dimethyl acetal" pattern
-    if len(words) >= 3 and words[-1].lower() == "acetal":
-        return True
-    return False
+    return bool(len(words) >= 3 and words[-1].lower() == "acetal")
 
 
 def _is_amide_functional_group(words: list) -> bool:
@@ -153,9 +138,7 @@ def _is_amide_functional_group(words: list) -> bool:
         return False
     last = words[-1].lower()
     # Matches words ending in 'amide' or 'amid' (possibly with brackets)
-    if re.search(r'amid[e]?[\]\)\}]*$', last):
-        return True
-    return False
+    return bool(re.search(r'amid[e]?[\]\)\}]*$', last))
 
 
 def _is_ester_functional_class(words: list) -> bool:
@@ -163,10 +146,7 @@ def _is_ester_functional_class(words: list) -> bool:
     if len(words) < 3:
         return False
     # Look for 'ester' as one of the words
-    for w in words[1:]:
-        if w.lower() == "ester":
-            return True
-    return False
+    return any(w.lower() == "ester" for w in words[1:])
 
 
 def _is_glycol_multiword(words: list) -> bool:
@@ -174,9 +154,7 @@ def _is_glycol_multiword(words: list) -> bool:
     if len(words) < 2:
         return False
     last = words[-1].lower()
-    if last in {"glycol", "halohydrin", "chlorohydrin", "bromohydrin"}:
-        return True
-    return False
+    return last in {"glycol", "halohydrin", "chlorohydrin", "bromohydrin"}
 
 
 def _is_polymer_multiword(words: list) -> bool:
@@ -184,9 +162,7 @@ def _is_polymer_multiword(words: list) -> bool:
     if len(words) < 2:
         return False
     first = words[0].lower()
-    if first in {"poly", "oligo"}:
-        return True
-    return False
+    return first in {"poly", "oligo"}
 
 
 def _is_acid_name(words: list) -> bool:
@@ -198,9 +174,7 @@ def _is_acid_name(words: list) -> bool:
     """
     if len(words) < 2:
         return False
-    if words[-1].lower() == "acid":
-        return True
-    return False
+    return words[-1].lower() == "acid"
 
 
 def _matches_known_multiword_pattern(words: list) -> bool:
@@ -219,10 +193,7 @@ def _matches_known_multiword_pattern(words: list) -> bool:
         _is_glycol_multiword,
         _is_polymer_multiword,
     ]
-    for check in checks:
-        if check(words):
-            return True
-    return False
+    return any(check(words) for check in checks)
 
 
 def _check_bracket_nesting(name: str) -> Tuple[bool, str]:

@@ -64,10 +64,7 @@ _SEC_AMINE_SMARTS = Chem.MolFromSmarts(
 def _atoms_in_same_ring(mol, atom1: int, atom2: int) -> bool:
     """Check if two atoms share a ring membership."""
     ring_info = mol.GetRingInfo()
-    for ring in ring_info.AtomRings():
-        if atom1 in ring and atom2 in ring:
-            return True
-    return False
+    return any(atom1 in ring and atom2 in ring for ring in ring_info.AtomRings())
 
 
 def _is_benzylic_sp3_carbon(mol, c_idx: int) -> bool:
@@ -564,7 +561,6 @@ def find_cleavable_bonds(mol) -> List[Dict]:
     if _GLYCOSIDIC_SMARTS is not None:
         for match in mol.GetSubstructMatches(_GLYCOSIDIC_SMARTS):
             anomeric_c = match[0]
-            ring_o = match[1]
             glycosidic_o = match[2]
             aglycone_c = match[3]
 

@@ -47,7 +47,6 @@ FAILURE MODES (RESEARCH -- all return 0.5 no-decision):
     - candidate.parent_atom_indices is None (handler didn't report)
 """
 
-import glob
 import logging
 import re
 import subprocess

@@ -2470,7 +2470,6 @@ def _carbocycle_parent_name(mol, oriented, atom_to_locant) -> Optional[str]:
     (unsaturated). None -> fail closed (aromatic non-6, unnameable stem)."""
     from ..data.chain_names import get_chain_prefix
     n = len(oriented)
-    ring_set = set(oriented)
     if all(mol.GetAtomWithIdx(i).GetIsAromatic() for i in oriented):
         return 'benzene' if n == 6 else None
     base = get_chain_prefix(n)
@@ -2538,7 +2537,6 @@ def name_general_monocycle(
         return None
 
     from ..rules.heterocycles import orient_heterocycle_with_substituents
-    from ..rules.ring_selection import select_principal_ring_system
     from ..rules.seniority import get_suffix
     from .halogen_ring_ions import ring_ion_parent_name
     from . import monocycle_ring_amide as mono

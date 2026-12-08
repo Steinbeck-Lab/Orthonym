@@ -429,7 +429,6 @@ def name_silicate_ester(mol) -> Optional[str]:
 
     from ..assembly.naming_utils import (
         alpha_sort_key,
-        get_multiplier_prefix,
         is_complex_substituent,
     )
     counts = Counter(r_names)
@@ -1874,7 +1873,6 @@ def name_carbonic_frn_family(mol):
         for i, cidx in enumerate(carbon_order):
             pc = 2 * i + 1
             acyl_kind = acid_cs[cidx][0]
-            is_terminal = deg[cidx] == 1
             tkinds = [k for (k, _) in terminals[cidx]]
             if acyl_kind in ("S", "Se", "Te"):
                 _add(_CARB_CHALC_PREFIX[acyl_kind], pc)

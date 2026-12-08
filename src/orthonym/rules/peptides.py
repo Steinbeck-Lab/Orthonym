@@ -315,10 +315,7 @@ def _is_valid_peptide(mol) -> bool:
         return False
 
     aa_core = _compiled_smarts(_ALPHA_AA_CORE_SMARTS)
-    if not aa_core or not mol.HasSubstructMatch(aa_core):
-        return False
-
-    return True
+    return bool(aa_core) and mol.HasSubstructMatch(aa_core)
 
 
 def _bears_carboxyl_carbon(atom, exclude_idx: int) -> bool:
@@ -757,13 +754,13 @@ def _get_stereo_prefix(mol: Chem.Mol, aa_name: str) -> str:
     if aa_name.lower() in _CIP_INVERTED_AMINO_ACIDS:
         if cip == 'R':
             return "L-"
-        elif cip == 'S':
+        if cip == 'S':
             return "D-"
     else:
         # Standard amino acids: L = S, D = R
         if cip == 'S':
             return "L-"
-        elif cip == 'R':
+        if cip == 'R':
             return "D-"
     return ""
 
@@ -824,10 +821,7 @@ def _assemble_peptide_name(named_residues: List[Dict[str, str]]) -> str:
     for i, res in enumerate(named_residues):
         is_c_terminal = (i == len(named_residues) - 1)
 
-        if is_c_terminal:
-            base = res['name']
-        else:
-            base = res['acyl']
+        base = res['name'] if is_c_terminal else res['acyl']
 
         # suppress the 'L-' descriptor for display only when the whole
         # peptide is composed of Table 10.4 amino acids; keep 'D-' (and the achiral
@@ -1794,10 +1788,7 @@ def _try_backbone_substitutive(mol) -> Optional[str]:
             acyl, _amido, next_is_open = forms
             if acyl is None:
                 return None
-            if _cites_leading_descriptor(name):
-                name = f"{acyl}-{name}"
-            else:
-                name = f"{acyl}{name}"
+            name = f"{acyl}-{name}" if _cites_leading_descriptor(name) else f"{acyl}{name}"
             is_open = next_is_open
 
     return name

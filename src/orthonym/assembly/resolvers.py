@@ -558,9 +558,7 @@ def _check_complex_ring_system(mol: Any) -> bool:
     fused_type = classify_fused_system(mol)
     if fused_type in ('ortho-fused', 'ortho-peri-fused'):
         return True
-    if is_spiro_system(mol):
-        return True
-    return False
+    return bool(is_spiro_system(mol))
 
 
 def _is_named_fused_heterocycle(mol: Any) -> bool:

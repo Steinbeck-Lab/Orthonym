@@ -23,7 +23,6 @@ import re
 from collections import Counter
 from typing import Any, Dict, List
 
-import re
 
 from rdkit import Chem
 

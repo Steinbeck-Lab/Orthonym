@@ -59,7 +59,7 @@ from ..perception.smarts_cache import compiled as _compiled_smarts
 from .fused_interior import interior_pin_name as _interior_pin_name
 from .peri_fusion import peri_fusion_name, senior_component_ring_count
 from .fused_name_decoration import decorate_fused_name
-from .lambda_convention import HETERONE_RING_ATOMS, fused_lambda_name_and_prefix
+from .lambda_convention import HETERONE_RING_ATOMS, fused_lambda_name_and_prefix  # noqa: F401 - imported from here
 from ..data.locant_text import render_locants
 
 # Simple multiplicative prefixes for substituent naming
@@ -602,10 +602,7 @@ def _perfect_matching(nodes: frozenset, adj) -> bool:
     if not nodes:
         return True
     v = min(nodes)
-    for w in adj[v]:
-        if w in nodes and _perfect_matching(nodes - {v, w}, adj):
-            return True
-    return False
+    return any(w in nodes and _perfect_matching(nodes - {v, w}, adj) for w in adj[v])
 
 
 def _saturation_indicated_h_sets(sat_atoms, adj):
@@ -2037,7 +2034,7 @@ def _name_ortho_fused_generate_and_test(mol) -> Optional[str]:
         return None
 
     from ..validation.opsin_roundtrip import opsin_parse
-    from .fusion_descriptors import _identify_ring_name, get_fusion_prefix
+    from .fusion_descriptors import _identify_ring_name
 
     # (the Blue Book): "Locants that describe structural
     # features of components, such as positions of heteroatoms, are kept with
@@ -5167,9 +5164,7 @@ def _join_fused_prefixes(prefixes: List[str]) -> str:
             # '}'. Testing only ')' glued the next locant on:
             # '7-[(1R,...)-...-9-yl]3-(...)-1H-indole'.
             closes_enclosure = last_char in ')]}'
-            if (last_char.isalpha() or closes_enclosure) and first_char.isdigit():
-                result += "-"
-            elif (last_char.isalpha() or closes_enclosure) and first_char == 'N':
+            if (last_char.isalpha() or closes_enclosure) and first_char.isdigit() or (last_char.isalpha() or closes_enclosure) and first_char == 'N':
                 result += "-"
         result += p
 
@@ -5352,10 +5347,7 @@ def _name_saturated_fused_carbocyclic(mol) -> Optional[str]:
     # name is such a modification, so "octahydro-1H-indene", not the bare
     # "octahydroindene".
     _intrinsic_ih = _FUSED_CARBOCYCLIC_INTRINSIC_IH.get(parent)
-    if _intrinsic_ih:
-        base = f"{prefix}hydro-{_intrinsic_ih}"
-    else:
-        base = f"{prefix}hydro{parent}"
+    base = f"{prefix}hydro-{_intrinsic_ih}" if _intrinsic_ih else f"{prefix}hydro{parent}"
 
     # ring-junction (bridgehead) stereodescriptors. The junction
     # carbons of a symmetric saturated fused parent hydride are PSEUDOASYMMETRIC

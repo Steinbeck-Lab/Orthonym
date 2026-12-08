@@ -796,7 +796,7 @@ def name_cyclic_polyester(mol) -> Optional[str]:
     core = f"{stem}-{loc_str}-{suffix}"
 
     # Substituents (fail-closed) — mirror rules.anhydrides._name_saturated_oxa_dione.
-    from ..assembly.naming_utils import alpha_sort_key, get_multiplier_prefix
+    from ..assembly.naming_utils import alpha_sort_key
     from ..assembly.substituent_enumerator import name_substituent
     subs = []  # (locant, name)
     for a in sub_atoms:

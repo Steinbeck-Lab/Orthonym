@@ -339,10 +339,7 @@ def _format_substituted_polyazane(n: int, dbpos: int,
 
     ene, _sub_locs, loc, _tie = min((fwd, rev), key=_key)
 
-    if dbpos < 0:
-        parent = _saturated_parent(n)
-    else:
-        parent = _ene_parent(n, ene)
+    parent = _saturated_parent(n) if dbpos < 0 else _ene_parent(n, ene)
     if parent is None:
         return None
 
@@ -569,8 +566,7 @@ def name_formazan(mol) -> Optional[str]:
         # locant+multiplier+marks block is an ordinary substituent prefix block
         # and belongs to the canonical builder rather than to a local copy.
         # `format_substituent_prefix` is documented as THE one correct
-        # substituent-prefix + enclosing-mark reference; the sibling
-        # `_name_diazene_oxide` 100 lines up already does it this way.
+        # substituent-prefix + enclosing-mark reference.
         from ..assembly.naming_utils import format_substituent_prefix, prefix_citation_sort_key
         from ..assembly.substituent_naming import _joined_prefix_parts
         by_name: Dict[str, List[int]] = {}

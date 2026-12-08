@@ -1,6 +1,6 @@
 """Whether the name of an amine fragment cites its nitrogen as the suffix 'amine' or as the prefix 'amino'.
 
-The acyl-prefix branch of ``fragment_assembly.assemble_amide`` writes ``N-<acyl>-<amine name>``: the locant N
+The acyl-prefix branch of ``fragment_assembly._assemble_amide`` writes ``N-<acyl>-<amine name>``: the locant N
 names the nitrogen of the amine, which is the suffix of the name ('N-acetyl-N-methylcyclohexanamine'). When a ring
 heterone stands in the amine fragment, the heterone is the suffix (the Blue Book; the ketone class is
 senior to the amines) and the amine is cited as the prefix 'amino': 'N-(acetylcarbamoyl)-3-amino-1λ6-

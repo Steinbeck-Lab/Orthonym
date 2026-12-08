@@ -684,7 +684,7 @@ def _name_component_once(frag_smi: str, style: str, *,
     # In production the per-instance validity gate already rejects
     # OPSIN-unparseable names (returns 'unknown...' above); but the unit
     # suite disables that gate module-wide (conftest
-    # _disable_opsin_validity_gate_for_tests), which would otherwise let a
+    # _opsin_validity_gate_state), which would otherwise let a
     # semantically-wrong-but-nonempty component name (e.g. the HEAD name
     # '2-amino-1-anilinoethanamide' for NCC(=O)Nc1ccc(OCC)cc1, which OPSIN
     # cannot parse) propagate into an adduct name. Re-assert parseability

@@ -54,10 +54,7 @@ def _init_flexible_patterns() -> None:
         return
 
     try:
-        from orthonym.data.natural_products import (
-            NATURAL_PRODUCT_SCAFFOLDS,
-            get_scaffold_patterns,
-        )
+        from orthonym.data.natural_products import get_scaffold_patterns
     except ImportError:
         logger.warning("Natural product data module not available")
         _PATTERNS_INITIALIZED = True

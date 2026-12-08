@@ -13,7 +13,7 @@ from aryl_groups, simple_groups, cyclic_groups, and natural_products.
 Individual module exports available for specialized use.
 """
 
-from typing import Dict, List, Optional
+from typing import Dict
 
 from .amino_acids_opsin import OPSIN_AMINO_ACIDS
 

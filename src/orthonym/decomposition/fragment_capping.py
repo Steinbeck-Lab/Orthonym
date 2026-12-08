@@ -73,7 +73,6 @@ def cleave_and_cap(mol, bond_infos: List[Dict], acid_side_oh: bool = True) -> Li
     for bidx in bond_indices:
         rdkit_bond = mol.GetBondWithIdx(bidx)
         begin_atom = rdkit_bond.GetBeginAtomIdx()
-        end_atom = rdkit_bond.GetEndAtomIdx()
 
         binfo = bond_side_map[bidx]
         acid_atom_idx = binfo["acid_atom"]

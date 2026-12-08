@@ -22,7 +22,6 @@ that breaks a rule), nor is any molecule whose parent is not a chain parent of a
 from __future__ import annotations
 
 import contextvars
-from typing import Optional
 
 #: canonical SMILES of the molecule whose top-level naming added a chain-parent candidate of a secondary
 #: or tertiary amine to the pool (:func:`note_amine_chain_parent`); another molecule's flag never matches

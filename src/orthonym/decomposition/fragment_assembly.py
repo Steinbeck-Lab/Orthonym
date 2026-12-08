@@ -2293,9 +2293,7 @@ def _assemble_multi_glycoside(
     # sugar lookup succeeding on the SMILES.
     sugar_indices = set()
     for i, (frag, name) in enumerate(named_fragments):
-        if name.endswith("oxy"):
-            sugar_indices.add(i)
-        elif lookup_sugar(frag["smiles"]):
+        if name.endswith("oxy") or lookup_sugar(frag["smiles"]):
             sugar_indices.add(i)
 
     # Per,: identify core by role first, then by non-sugar seniority
@@ -2380,10 +2378,7 @@ def _assemble_multi_glycoside(
         # All identical sugars
         prefix, count = list(prefix_counts.items())[0]
         mult = multiplying_prefix(count, "complex", table=_MULT_PREFIX)
-        if mult:
-            assembled_prefix = f"{mult}({prefix})"
-        else:
-            assembled_prefix = f"({prefix})"
+        assembled_prefix = f"{mult}({prefix})" if mult else f"({prefix})"
     else:
         # Different sugars: wrap each in parens
         assembled_parts = []
@@ -2669,9 +2664,7 @@ def _looks_like_convertible_name(name: str) -> bool:
     if n.endswith("ate") and " acid" not in n:
         return True
     # N-substituted amide (e.g., "N-methylbenzamide")
-    if "amide" in n:
-        return True
-    return False
+    return "amide" in n
 
 
 # ============================================================================
@@ -2717,10 +2710,7 @@ def _acid_to_ate(acid_name: str) -> Optional[str]:
         return name[:-len("carboxylic acid")] + "carboxylate"
 
     # Strip " acid" suffix to get the stem for lookup
-    if name.endswith(" acid"):
-        stem = name[:-5].strip()
-    else:
-        stem = name
+    stem = name[:-5].strip() if name.endswith(" acid") else name
 
     # Try trivial acid lookup via existing module
     if stem.lower() in TRIVIAL_ACID_TO_ACYLATE:
@@ -2789,10 +2779,7 @@ def _acid_to_amide(acid_name: str) -> Optional[str]:
         return name[:-len("carboxylic acid")] + "carboxamide"
 
     # Strip " acid" suffix
-    if name.endswith(" acid"):
-        stem = name[:-5].strip()
-    else:
-        stem = name
+    stem = name[:-5].strip() if name.endswith(" acid") else name
 
     # Systematic: "-oic" -> "-amide"
     # "propanoic" -> "propanamide" (drop "oic", add "amide")
@@ -2932,10 +2919,7 @@ def _acid_to_acyl_impl(acid_name: str) -> Optional[str]:
         return name[:-len("carboxylic acid")] + "carbonyl"
 
     # Strip " acid" suffix
-    if name.endswith(" acid"):
-        stem = name[:-5].strip()
-    else:
-        stem = name
+    stem = name[:-5].strip() if name.endswith(" acid") else name
 
     # Systematic: "-oic" -> "-oyl"
     if stem.endswith("oic"):
@@ -2995,10 +2979,7 @@ def _acid_to_thioate(acid_name: str) -> Optional[str]:
         return None  # Per: not an acid -- don't fabricate
 
     # Strip " acid" suffix
-    if name.endswith(" acid"):
-        stem = name[:-5].strip()
-    else:
-        stem = name
+    stem = name[:-5].strip() if name.endswith(" acid") else name
 
     # Systematic: "propanoic" -> "propanethioate" (replace "-oic" with "ethioate")
     if stem.endswith("oic"):

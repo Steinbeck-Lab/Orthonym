@@ -128,9 +128,7 @@ def _is_tier_a_ring(features: Any) -> bool:
     """
     if not getattr(features, 'is_cyclic', False):
         return False
-    if getattr(features, 'chain_is_parent', False):
-        return False
-    return True
+    return not getattr(features, 'chain_is_parent', False)
 
 
 def _benzene_is_phenol(features: Any) -> bool:
@@ -390,12 +388,10 @@ def name_tier_a_ring(
     from ..candidate_pool import get_current_pool
     from ..composer import (
         _assemble_benzene_name,
-        _assemble_complex_ring_name,
         _assemble_heterocycle_name,
         _complex_ring_parent_atom_indices,
         _enrich_complex_ring_with_subs,
         _enrich_handler_name,
-        _is_complex_ring_system,
         _ring_handler_parent_atom_indices,
         _ring_is_whole_molecule_for_complex,
     )

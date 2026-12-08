@@ -58,9 +58,7 @@ def _is_ring_ester(features: Any) -> bool:
     if not exocyclic:
         return False
     # shared memoization with partial_sat / polycyclic predicates.
-    if cached_is_complex_ring_system(features):
-        return False
-    return True
+    return not cached_is_complex_ring_system(features)
 
 
 def _alcohol_is_ring(mol: Any) -> Optional[str]:

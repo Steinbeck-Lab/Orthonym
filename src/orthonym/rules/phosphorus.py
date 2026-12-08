@@ -76,7 +76,7 @@ def _characterize_substituent(mol, start_idx: int, exclude: set) -> Optional[Tup
             # Fallback: if we found 6 aromatic carbons but no matching ring
             return ("aryl", "phenyl")
 
-        elif atom_count == 10:
+        if atom_count == 10:
             # Naphthalene system (two fused 6-membered aromatic rings): its prefix cites
             # the locant of the free valence (the Blue Book)
             from .ring_substituents import naphthalenyl_prefix
@@ -1346,10 +1346,7 @@ def _has_stereo(mol) -> bool:
     for a in mol.GetAtoms():
         if a.GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED:
             return True
-    for b in mol.GetBonds():
-        if b.GetStereo() != Chem.BondStereo.STEREONONE:
-            return True
-    return False
+    return any(b.GetStereo() != Chem.BondStereo.STEREONONE for b in mol.GetBonds())
 
 
 def phosphate_ester_offered(mol, matches) -> bool:
@@ -2062,7 +2059,6 @@ def name_phosphoxane_oxy_substituent(
     backbone_o = set()
     # backbone O = o_idx (attach) + every O bridging two chain P's
     backbone_o.add(o_idx)
-    p_set = set(p_list)
     for i in range(len(p_list) - 1):
         pa, pb = p_list[i], p_list[i + 1]
         for nb in mol.GetAtomWithIdx(pa).GetNeighbors():
@@ -2114,7 +2110,6 @@ def name_phosphoxane_oxy_substituent(
     parent = f"{_PHOSPHOXANE_MULT.get(n, '')}phosphoxane"
     if not _PHOSPHOXANE_MULT.get(n):
         return None
-    from ..assembly.naming_utils import get_multiplier_prefix
 
     def _locant_prefix(locants, word):
         if not locants:

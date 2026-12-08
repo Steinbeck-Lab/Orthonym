@@ -108,9 +108,7 @@ def _is_lactone(features: Any) -> bool:
     lactone_info = is_monocyclic_lactone(mol)
     if lactone_info is None:
         return False
-    if _has_separate_senior_group(mol, lactone_info):
-        return False
-    return True
+    return not _has_separate_senior_group(mol, lactone_info)
 
 
 def name_lactone(

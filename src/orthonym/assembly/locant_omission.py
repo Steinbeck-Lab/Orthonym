@@ -802,9 +802,7 @@ def _movable_to_parent_carbon(mol, n_idx: int, sub_idx: int) -> bool:
     atom = mol.GetAtomWithIdx(sub_idx)
     if atom.GetFormalCharge() != 0 or atom.GetAtomicNum() == 1:
         return False
-    if atom.GetAtomicNum() == 6 and not atom.IsInRing():
-        return False
-    return True
+    return not (atom.GetAtomicNum() == 6 and not atom.IsInRing())
 
 
 def _group_atoms_reached_from(mol, start_atoms, groups) -> set:
@@ -1365,9 +1363,7 @@ def scope_forces_locants(
         return True
     if str(stereo_text).strip():
         return True
-    if _has_letter_locant(prefix_locants) or _has_letter_locant(suffix_locants):
-        return True
-    return False
+    return bool(_has_letter_locant(prefix_locants) or _has_letter_locant(suffix_locants))
 
 
 def l3_monosubstituted_locant_omitted(

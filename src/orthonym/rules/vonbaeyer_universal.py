@@ -1113,9 +1113,7 @@ def audit_spiro_descriptor(
         if not m:
             return False
         segs.append(int(m.group(1)))
-    if sum(segs) + len(spiro_set) != n:
-        return False
-    return True
+    return sum(segs) + len(spiro_set) == n
 
 
 def _extract_spiro_submol(mol, cage_set):

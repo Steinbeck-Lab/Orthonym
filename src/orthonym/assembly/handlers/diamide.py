@@ -97,10 +97,7 @@ def _is_chain_diamide(features: Any) -> bool:
             return False
         seen.add(locant)
     # Both amides must be at DISTINCT chain ends.
-    if seen != end_locants:
-        return False
-
-    return True
+    return seen == end_locants
 
 
 def name_chain_diamide_handler(

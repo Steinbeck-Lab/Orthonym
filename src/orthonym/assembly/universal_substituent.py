@@ -47,7 +47,8 @@ free-valence centre that the lambda convention does not describe and that no one
 parent carries (radical ions); a SINGLE monovalent/divalent/trivalent centre is IN SCOPE
 for ``_build_ctx`` (A2, C2) so ``name_universal_substituent_prefix`` can cite it as a
 ``-yl``/``-ylidene``/``-ylidyne`` substituent prefix -- see that function's
-docstring and ``t4_coverage._radical_rung``, the only wired caller.
+docstring and its callers (``rules.group_prefixes``, ``rules.hetero_group_anions``,
+``rules.iminide_one_carbon``, ``rules.charged_router``).
 ``name_universal_substitutive`` (the whole-molecule entry
 point) has NO suffix logic for a free valence and will name the
 constitution as if it were fully saturated -- harmless (the caller's OPSIN

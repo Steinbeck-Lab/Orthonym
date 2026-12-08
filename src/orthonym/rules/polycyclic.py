@@ -1959,7 +1959,6 @@ class VonBaeyerAnalyzer:
                     seen.add(key)
                     candidates.append((opt, (start, partner)))
 
-        main_bridge_len = len(main_bridge.atoms) if main_bridge else 0
 
         best_key = None
         best_ring = main_ring
@@ -3389,10 +3388,7 @@ def is_polycyclic_system(mol) -> bool:
     # connect rings via paths (bridges) of atoms.
     # A simple test: if any bridgehead pair is connected by 3+ distinct paths
     # through ring atoms, it's bridged.
-    if _is_purely_fused(mol, ring_atoms, bridgeheads):
-        return False
-
-    return True
+    return not _is_purely_fused(mol, ring_atoms, bridgeheads)
 
 
 # ============================================================================
@@ -3403,7 +3399,6 @@ def is_polycyclic_system(mol) -> bool:
 # ``rules/ring_replacement.py`` (the single source of truth, so extending the
 # element table is a data-only change in one place). Re-exported here because the
 # name ``polycyclic.HETEROATOM_PREFIXES`` is part of this module's surface.
-from ..perception.molcache import bonds_of  # audit 2026-09-03 (S2): per-call atom/bond tuples
 from .ring_replacement import (  # noqa: E402,F401  (re-export)
     HETEROATOM_PREFIXES,
 )
@@ -3642,10 +3637,7 @@ def name_polycyclic_with_heteroatoms(mol) -> Optional[str]:
 
         # Apply vowel elision: drop 'e' before '-one'
         # heptane -> heptan-, octane -> octan-
-        if parent_name.endswith('e'):
-            parent_stem = parent_name[:-1]
-        else:
-            parent_stem = parent_name
+        parent_stem = parent_name[:-1] if parent_name.endswith('e') else parent_name
 
         suffix = f"-{carbonyl_locant}-one"
         parent_name = parent_stem
@@ -4844,8 +4836,7 @@ def _build_parent_with_unsaturation(
         if suffix_locants:
             locant_str = render_locants(suffix_locants)
             return f"{parent_base}-{locant_str}-{full_suffix}"
-        else:
-            return f"{parent_base}-{full_suffix}"
+        return f"{parent_base}-{full_suffix}"
 
     # For 'inline' type (one, ol, amine), replace the terminal 'e' or 'ane'
     # Examples: decane -> decan-2-one, decane -> decan-1-ol

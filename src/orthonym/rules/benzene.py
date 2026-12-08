@@ -161,7 +161,7 @@ _SUFFIX_TO_PREFIX = {
     'dithioperoxol': 'disulfanyl', 'diselenoperoxol': 'diselanyl', 'ditelluroperoxol': 'ditellanyl',
     'carboxylic acid': 'carboxy',
     'sulfonic acid': 'sulfo',
-    # D-FOLLOWON item 5 (prefix forms; seniority.py FG_PREFIXES already has these).
+    # D-FOLLOWON item 5 (prefix forms; seniority.PREFIX_FORMS already has these).
     'sulfinic acid': 'sulfino',
     'phosphonic acid': 'phosphono',
     'selenonic acid': 'selenono',
@@ -2462,7 +2462,7 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
 
     # W3-P15: ring-attached hydroxylamine -NH-OH -> the
     # 'hydroxyamino' preselected prefix (the Blue Book '4-(hydroxyamino)phenol').
-    # The prefix generator already exists (substituent_prefix_forms.get_prefix
+    # The prefix generator already exists (substituent_prefix_forms.get_substituent_prefix_form
     # returns 'hydroxyamino' for an unsubstituted -NH-OH); wire it here so the
     # co-perceived hydroxylamine FG is demoted to its prefix when a senior PCG
     # (phenol / -ol / acid) owns the ring, instead of falling to the generic
@@ -3091,7 +3091,6 @@ def _identify_generic_carbon_substituent(
     Returns:
         Dict with 'name' and 'atoms', or None
     """
-    start_atom = mol.GetAtomWithIdx(start_idx)
 
     # Count halogens and carbons
     halogen_counts = {'F': 0, 'Cl': 0, 'Br': 0, 'I': 0}
@@ -3110,7 +3109,6 @@ def _identify_generic_carbon_substituent(
 
     # Pure haloalkyl: only C and halogens (no other heteroatoms)
     if other_count == 0 and any(halogen_counts.values()):
-        total_halogens = sum(halogen_counts.values())
 
         if carbon_count == 1:
             # Single C with halogens: trifluoromethyl, dichloromethyl, etc.
@@ -3466,7 +3464,6 @@ def _detect_chain_functional_group(mol, chain_atoms: List[int]) -> Optional[str]
     Returns:
         Functional group name ('carboxylic_acid', 'alcohol', 'aldehyde') or None
     """
-    chain_set = set(chain_atoms)
 
     # Check for carboxylic acid pattern: C(=O)O with O having H
     for idx in chain_atoms:
@@ -4901,7 +4898,6 @@ def _name_substituted_benzenediamine(
     """
     from ..assembly.naming_utils import _join_multiplied_suffix
 
-    amine_set = set(amine_locants)
 
     def renumber(start_pos: int, direction: int, old: int) -> int:
         # old current locant (1..6) -> new locant under this symmetry op.
@@ -5639,9 +5635,8 @@ def _build_prefix_string_with_locants(
         prefix_str = format_substituent_prefix(name, locants, count)
         prefixes.append(prefix_str)
 
-    result = _join_benzene_prefixes(prefixes)
+    return _join_benzene_prefixes(prefixes)
 
-    return result
 
 
 def _name_substituted_benzonitrile(

@@ -46,7 +46,4 @@ def is_lambda_hydride_phosphorus(mol, atom_idx: int) -> bool:
     heavy_nbrs = [n for n in atom.GetNeighbors() if n.GetAtomicNum() > 1]
     if len(heavy_nbrs) > 1:
         return False
-    for bond in atom.GetBonds():
-        if bond.GetBondType() != Chem.BondType.SINGLE:
-            return False
-    return True
+    return all(bond.GetBondType() == Chem.BondType.SINGLE for bond in atom.GetBonds())

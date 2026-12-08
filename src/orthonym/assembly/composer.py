@@ -65,7 +65,6 @@ from ..rules.n_substituted_acids import N_PREFIX_GROUPS, ring_anchored_atoms as 
 from ..rules.bridged_fused import detect_bridged_fused, name_bridged_fused_system
 from ..rules.fused_rings import (
     classify_fused_system,
-    name_fused_heterocycle,
     name_ortho_fused_bicyclic,
 )
 from ..rules.fused_pin_offer import name_fused_parent, name_fused_with_pin_offer
@@ -1526,8 +1525,6 @@ def _name_oxime_or_hydrazone(features: Any, fg_type: str) -> Optional[str]:
 
     # Remove all bonds from N
     # Get neighbors of N (beyond C and tail)
-    n_atom = rw.GetAtomWithIdx(n_idx)
-    n_neighbors = [nbr.GetIdx() for nbr in n_atom.GetNeighbors()]
 
     # For hydrazone, tail N might have H atoms only (implicit), so just
     # removing the N and tail atoms plus adding O should work.
@@ -1640,7 +1637,6 @@ def _try_name_n_oxide(features: Any) -> Optional[str]:
     if not is_top_level_naming():
         return None
 
-    from rdkit import Chem
 
     mol = features.mol
 
@@ -2493,7 +2489,6 @@ def _try_name_semicarbazone(features: Any) -> Optional[str]:
     bridge N must be UNSUBSTITUTED (the SMARTS [NX3H2]/[NX3H1] enforces
     this — N-methyl variants need N-locant machinery not built here); the
     ylidene fragment must name via the substituent pipeline as an '-ylidene'."""
-    from rdkit import Chem
     mol = features.mol
     patt = _compiled_smarts("[CX3](=[NX2][NX3H1][CX3](=[OX1])[NX3H2])")
     matches = mol.GetSubstructMatches(patt)
@@ -2569,7 +2564,6 @@ def _try_name_hydrazone_substitutive(features: Any) -> Optional[str]:
     the 1,1-/1,2-disubstituted-hydrazine class, N-locant machinery not built
     here); the ylidene fragment must name via the substituent pipeline as an
     '-ylidene'; and it must account for every non-core atom."""
-    from rdkit import Chem
     mol = features.mol
     patt = _compiled_smarts("[CX3]=[NX2][NX3H2]")
     matches = mol.GetSubstructMatches(patt)
@@ -3966,10 +3960,7 @@ def _is_complex_ring_system(mol) -> bool:
 
     # Check fused rings (ortho-fused or ortho-peri-fused)
     fused_type = classify_fused_system(mol)
-    if fused_type in ('ortho-fused', 'ortho-peri-fused'):
-        return True
-
-    return False
+    return fused_type in ('ortho-fused', 'ortho-peri-fused')
 
 
 def _classify_complex_ring(mol) -> str:
@@ -4669,7 +4660,6 @@ def _enrich_complex_ring_with_subs(mol, ring_name, ring_atoms, atom_to_locant):
     """
     from collections import defaultdict
 
-    from .naming_utils import alpha_sort_key, get_multiplier_prefix
     from .substituent_enumerator import discover_substituents, name_substituent
 
     if not atom_to_locant:
@@ -4908,7 +4898,6 @@ def _assemble_ring_with_ester_prefixes(features, exocyclic_esters) -> Optional[s
             return None
 
         ring_size = len(ring)
-        ring_set = set(ring)
 
         # Check if it's an aromatic 6-membered all-carbon ring (benzene)
         is_aromatic_6 = (
@@ -4957,7 +4946,6 @@ def _assemble_ring_with_ester_prefixes(features, exocyclic_esters) -> Optional[s
         ester_prefix_groups[prefix].append(ester_info['ring_attach_atom_idx'])
 
     # Determine total number of ester substituents on the ring
-    total_esters = sum(len(v) for v in ester_prefix_groups.values())
 
     # IUPAC all substituents on the parent ring receive coordinated
     # locants from a single unified numbering system.  Always find the ring
@@ -6000,7 +5988,6 @@ def _amide_acyl_parent_locants(mol, amide_atoms) -> Optional[Dict[int, int]]:
     # chalcogen (=O/=S/=Se/=Te) and the amide nitrogen.
     carbonyl_c = None
     nitrogen = None
-    amide_set = set(amide_atoms)
     for idx in amide_atoms:
         atom = mol.GetAtomWithIdx(idx)
         if atom.GetSymbol() != 'C':
@@ -6158,7 +6145,6 @@ def _assemble_hydrazide_name(features: Any, style: str):
     """
     from ..rules.benzene import _collect_pure_alkyl
     mol = features.mol
-    pg = features.principal_group
     pg_atoms = features.principal_group_atoms
     if not pg_atoms:
         return None
@@ -6297,7 +6283,7 @@ def _format_hydrazide_nn_prefix(inner_subs, term_subs):
     ("N,N'-dimethyl...", BB 'N1,N'4-dimethylnaphthalene-1,4-dicarbohydrazide'
     style), distinct substituents are cited alphabetically
     ("N'-acetyl-N'-ethyl-N-methylbutanehydrazide")."""
-    from .naming_utils import _wrap_n_substituent, alpha_sort_key, get_multiplier_prefix
+    from .naming_utils import _wrap_n_substituent, alpha_sort_key
     by_name: Dict[str, List[str]] = {}
     for locant, subs in (("N", inner_subs), ("N'", term_subs)):
         for nm in subs or []:
@@ -6649,7 +6635,6 @@ def _assemble_geminal_dicarboximidamide_name(features: Any, style: str):
 
     from ..assembly.naming_utils import (
         _wrap_n_substituent,
-        get_multiplier_prefix,
     )
     from ..rules.benzene import _detect_amidine_n_substituents
 
@@ -7741,7 +7726,6 @@ def _walk_amine_n_substituents(
                 # recursive naming for correct IUPAC 2013 names
                 # (e.g., propan-2-yl not propyl for isopropyl).
                 is_branched = False
-                frag_set = set(frag) | {n_idx}  # include parent N
                 for fi in frag:
                     fatom = mol.GetAtomWithIdx(fi)
                     if fatom.GetSymbol() == 'C':
@@ -9261,7 +9245,6 @@ def _generate_ring_substituent_prefixes(features: Any) -> List[NameFragment]:
             all_frag_atoms.update(set(rg))
 
         # Build a combined tuple of all fragment atoms for locant lookup
-        combined_tuple = tuple(sorted(all_frag_atoms))
 
         for ra in all_frag_atoms:
             atom = features.mol.GetAtomWithIdx(ra)
@@ -10768,7 +10751,7 @@ def _assemble_decorated_amino_prefix(branch_entries, enclose: bool = True,
     """
     from collections import Counter
 
-    from .naming_utils import _is_fully_enclosed, alpha_sort_key, apply_enclosing_marks
+    from .naming_utils import _is_fully_enclosed, apply_enclosing_marks
     from .substituent_enumerator import (
         cite_organyl_in_composed_prefix,
         composed_prefix_multiplier,
@@ -11306,7 +11289,6 @@ def _check_for_acyloxy(mol, sub_atoms: List[int], principal_chain: List[int]) ->
                 continue
             # Check if this C has another double-bonded O
             has_carbonyl = False
-            carbonyl_o = None
             for nbr2 in nbr.GetNeighbors():
                 if nbr2.GetIdx() == idx:
                     continue
@@ -11314,7 +11296,6 @@ def _check_for_acyloxy(mol, sub_atoms: List[int], principal_chain: List[int]) ->
                     bond = mol.GetBondBetweenAtoms(nbr_idx, nbr2.GetIdx())
                     if bond and bond.GetBondTypeAsDouble() == 2.0:
                         has_carbonyl = True
-                        carbonyl_o = nbr2.GetIdx()
                         break
 
             if has_carbonyl:
