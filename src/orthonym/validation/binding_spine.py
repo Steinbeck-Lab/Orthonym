@@ -103,7 +103,6 @@ from typing import (
     Iterable,
     Iterator,
     List,
-    Literal,
     NamedTuple,
     Optional,
     Sequence,
@@ -347,9 +346,6 @@ class BindingSpine:
         return cls(roots=tuple(roots),
                    legacy_role_coerced=tuple(coerced),
                    stereo_atom_to_locant=dict(stereo_atom_to_locant or {}))
-
-
-Severity = Literal["error", "warn", "info"]
 
 
 @dataclass(frozen=True)

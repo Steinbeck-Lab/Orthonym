@@ -1,7 +1,7 @@
 """Tests for ester orientation guard.
 
 : When both carbonyl C and ester O are on the principal chain,
-_get_alkoxycarbonyl_prefix should return None (ester is backbone, not substituent).
+get_alkoxycarbonyl_prefix should return None (ester is backbone, not substituent).
 """
 
 import pytest
@@ -28,7 +28,7 @@ class TestEsterOrientationGuard:
         ester_atoms = (1, 0, 2, 3)  -- (carbonyl_C, carbonyl_O, ester_O, alkyl_C)
         principal_chain includes both C(1) and O(2).
         """
-        from orthonym.rules.polyfunctional import _get_alkoxycarbonyl_prefix
+        from orthonym.assembly.substituent_prefix_forms import get_alkoxycarbonyl_prefix
 
         mol = Chem.MolFromSmiles("O=COCCCC")
         assert mol is not None
@@ -36,7 +36,7 @@ class TestEsterOrientationGuard:
         ester_atoms = (1, 0, 2, 3)
         # Both carbonyl C(1) and ester O(2) on principal chain
         principal_chain = [1, 2, 3, 4, 5]
-        result = _get_alkoxycarbonyl_prefix(mol, ester_atoms, principal_chain)
+        result = get_alkoxycarbonyl_prefix(mol, ester_atoms, principal_chain)
         assert result is None, f"Expected None when both ends on chain, got: {result}"
 
     def test_normal_ester_c_on_chain_o_off(self):
@@ -46,7 +46,7 @@ class TestEsterOrientationGuard:
         The carbonyl C is on the principal chain but the ester O is not.
         This is the standard alkoxycarbonyl case.
         """
-        from orthonym.rules.polyfunctional import _get_alkoxycarbonyl_prefix
+        from orthonym.assembly.substituent_prefix_forms import get_alkoxycarbonyl_prefix
 
         mol = Chem.MolFromSmiles("CCC(=O)OCC")
         assert mol is not None
@@ -58,7 +58,7 @@ class TestEsterOrientationGuard:
         # Principal chain includes the carbonyl carbon but NOT the ester O
         carbonyl_c = ester_atoms[0]
         principal_chain = [0, 1, carbonyl_c]  # chain through C-C-C(=O)
-        result = _get_alkoxycarbonyl_prefix(mol, ester_atoms, principal_chain)
+        result = get_alkoxycarbonyl_prefix(mol, ester_atoms, principal_chain)
         # W2F-P2 (method (1)): a CHAIN-MEMBER ester carbonyl is
         # never R-oxycarbonyl; it decomposes to oxo + alkoxy. This test was
         # previously assertion-free; it now pins the None contract.

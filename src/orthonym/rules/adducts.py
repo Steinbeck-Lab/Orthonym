@@ -899,19 +899,12 @@ def isotopes_only_in_hydrogen_components(mol) -> bool:
         f.GetNumHeavyAtoms() == 0 and Chem.MolToSmiles(f) in HYDROGEN_ION_AND_ISOTOPE_NAMES for f in labelled)
 
 
-def _zero_metal_name(ordered, named, frag_mols) -> Optional[str]:
-    """The adduct name with each neutral metal atom cited with the oxidation number zero ('iridium(0)'),
-    or None when the assembly has no charged component or no neutral metal atom. A reader balances the
-    charges of the components itself: OPSIN reads 'zinc—benzenide (1/2)' as zinc(2+) and 'zinc(0)—benzenide
-    (1/2)' as the neutral atom that is drawn. Tried only after the name without it fails to reproduce the
-    drawing, so a name that ships today keeps its spelling. Only the metals that ``data/metal_scope.py``
-    admits to ``ZERO_VALENT``."""
-    zeroed = _zero_metal_named(ordered, named, frag_mols)
-    return _assemble_adduct_name(zeroed) if zeroed is not None else None
-
-
 def _zero_metal_named(ordered, named, frag_mols) -> Optional[List[Tuple[str, int]]]:
-    """The components of :func:`_zero_metal_name`, or None when no metal atom takes the zero."""
+    """The components of the adduct name with each neutral metal atom cited with the oxidation number zero
+    ('iridium(0)'), or None when the assembly has no charged component or no neutral metal atom. A reader balances
+    the charges of the components itself: OPSIN reads 'zinc—benzenide (1/2)' as zinc(2+) and 'zinc(0)—benzenide
+    (1/2)' as the neutral atom that is drawn. Only the metals that ``data/metal_scope.py`` admits to
+    ``ZERO_VALENT``."""
     if not any(Chem.GetFormalCharge(fm) != 0 for fm in frag_mols.values()):
         return None
     from ..data.metal_scope import ZERO_VALENT, has_mechanism
@@ -926,7 +919,9 @@ def _zero_metal_named(ordered, named, frag_mols) -> Optional[List[Tuple[str, int
 
 
 def _zero_metal_drawn_name(ordered, named, frag_mols, mol, style: str, flags: Optional[dict]) -> Optional[str]:
-    """:func:`_zero_metal_name` when OPSIN reads it as drawn (``_parse_reproduces_depiction``); else, at the tiers
+    """The adduct name of :func:`_zero_metal_named` when OPSIN reads it as drawn (``_parse_reproduces_depiction``);
+    tried only after the name without the zero fails to reproduce the drawing, so a name that ships today keeps its
+    spelling. Else, at the tiers
     that respell components (``flags``), the same components with the spellings OPSIN reads beside the zero metal
     (``_readable_spellings``): OPSIN neutralises an acid anion beside a bare metal ('acetate—cobalt(0) (2/1)' reads
     as acetic acid) and reads the oxido form as drawn ('1-oxido-1-oxoethane—cobalt(0) (2/1)'); None otherwise."""

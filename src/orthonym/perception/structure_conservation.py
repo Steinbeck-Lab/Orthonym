@@ -125,15 +125,6 @@ def net_formal_charge(mol: Chem.Mol) -> int:
 # had not (V36-a trace-B3's chlorite witness: verified live before this fix).
 _IONIC_SUFFIX_RE = re.compile(r'(?:ate|ite|ide|ium)\)?$', re.IGNORECASE)
 
-# Charge-centre elements whose charged routing Orthonym does not fully cover.
-# Group 13 (B, Al, Ga, In, Tl), Group 14 minus C (Si, Ge, Sn, Pb), Group 15
-# minus N (P, As, Sb, Bi). C/N/O/S/Se/Te and simple (degree<=1) halide anions
-# are EXCLUDED -- see the block comment above.
-_MAIN_GROUP_CHARGE_CENTRES = frozenset({
-    5, 13, 31, 49, 81,   # B, Al, Ga, In, Tl
-    14, 32, 50, 82,      # Si, Ge, Sn, Pb
-    15, 33, 51, 83,      # P, As, Sb, Bi
-})
 _HALOGENS = frozenset({9, 17, 35, 53, 85})  # F, Cl, Br, I, At
 
 
@@ -177,8 +168,7 @@ def _has_main_group_charge_centre(mol: Chem.Mol) -> bool:
     the same skeleton, not a wrong-connectivity drop. Including those groups
     over-vetoed those correct names (3 regressions on the full rules HEAD-A/B).
     They are excluded here; any residual main-group charge-drop stays a
-    gated-safe no-Java residual (precision-over-recall). ``_MAIN_GROUP_CHARGE_
-    CENTRES`` is retained for documentation only.
+    gated-safe no-Java residual (precision-over-recall).
     """
     for atom in mol.GetAtoms():
         if atom.GetFormalCharge() == 0:
@@ -447,9 +437,6 @@ def _oxo_locants(name: str) -> set:
     for block in _OXO_PREFIX_RE.findall(name) + _ONE_SUFFIX_RE.findall(name):
         out.update(int(t) for t in re.findall(r'\d+', block))
     return out
-
-
-_CLOSE = {'(': ')', '[': ']', '{': '}'}
 
 
 def _match_close(s: str, i: int) -> int:

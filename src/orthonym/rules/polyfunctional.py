@@ -27,21 +27,11 @@ from ..assembly.naming_utils import (
     get_suffix_multiplier_prefix,
     prefix_citation_sort_key,
 )
-from ..assembly.substituent_prefix_forms import (
-    get_alkoxycarbonyl_prefix as _ASSEMBLY_get_alkoxycarbonyl_prefix,
-)
-
 # a phase internal notes: lift the 5 prefix-form generators + dispatcher to
 # assembly/substituent_prefix_forms.py. The functions below remain as thin
 # re-exports preserving the existing polyfunctional.py public API.
 from ..assembly.substituent_prefix_forms import (
     get_substituent_prefix_form as _ASSEMBLY_get_substituent_prefix_form,
-)
-from ..assembly.substituent_prefix_forms import (
-    get_sulfinyl_prefix as _ASSEMBLY_get_sulfinyl_prefix,
-)
-from ..assembly.substituent_prefix_forms import (
-    get_sulfonyl_prefix as _ASSEMBLY_get_sulfonyl_prefix,
 )
 from ..data.chain_names import multiplying_prefix
 from ..errors import is_refusal_sentinel
@@ -113,21 +103,6 @@ NO_SENIORITY_GROUPS = {
     "alkene",  # Handled separately via unsaturation
     "alkyne",  # Handled separately via unsaturation
 }
-
-# Chain prefixes for ether alkoxy naming (match ALKYL_NAMES pattern)
-ALKOXY_NAMES = {
-    1: "methoxy",
-    2: "ethoxy",
-    3: "propoxy",
-    4: "butoxy",
-    5: "pentyloxy",
-    6: "hexyloxy",
-    7: "heptyloxy",
-    8: "octyloxy",
-    9: "nonyloxy",
-    10: "decyloxy",
-}
-
 
 # /: Normalize FG subtypes to parent class for polyfunctional counting.
 # IUPAC treats primary/secondary/tertiary alcohol as the same FG class.
@@ -281,93 +256,6 @@ def _group_bearing_prefix(fg_name: str, mol, matches, principal_chain) -> Option
     if not form or form == get_prefix(fg_name):
         return None
     return form
-
-
-def _get_alkoxycarbonyl_prefix(
-    mol,
-    ester_atoms: tuple,
-    principal_chain: List[int],
-) -> Optional[str]:
-    """Thin re-export — see assembly/substituent_prefix_forms.get_alkoxycarbonyl_prefix.
-
-    a phase internal notes: chemistry rule lifted to
-    assembly/substituent_prefix_forms.py. This shim preserves the
-    polyfunctional.py public API for existing callers.
-    """
-    return _ASSEMBLY_get_alkoxycarbonyl_prefix(mol, ester_atoms, principal_chain)
-
-
-def _get_sulfinyl_prefix(
-    mol,
-    sulfoxide_atoms: tuple,
-    principal_chain: List[int]
-) -> Optional[str]:
-    """Thin re-export — see assembly/substituent_prefix_forms.get_sulfinyl_prefix.
-
-    a phase internal notes: chemistry rule lifted to
-    assembly/substituent_prefix_forms.py. This shim preserves the
-    polyfunctional.py public API for existing callers.
-    """
-    return _ASSEMBLY_get_sulfinyl_prefix(mol, sulfoxide_atoms, principal_chain)
-
-
-def _get_sulfonyl_prefix(
-    mol,
-    sulfone_atoms: tuple,
-    principal_chain: List[int]
-) -> Optional[str]:
-    """Thin re-export — see assembly/substituent_prefix_forms.get_sulfonyl_prefix.
-
-    a phase internal notes: chemistry rule lifted to
-    assembly/substituent_prefix_forms.py. This shim preserves the
-    polyfunctional.py public API for existing callers.
-    """
-    return _ASSEMBLY_get_sulfonyl_prefix(mol, sulfone_atoms, principal_chain)
-
-
-def _count_fragment_atoms(
-    mol,
-    start_atom: int,
-    exclude: Set[int],
-    carbons_only: bool = False
-) -> int:
-    """
-    Count atoms in a fragment via BFS.
-
-    Args:
-        mol: RDKit Mol object
-        start_atom: Starting atom index
-        exclude: Atoms to not cross (boundary)
-        carbons_only: If True, only count carbon atoms
-
-    Returns:
-        Number of atoms (or carbons if carbons_only=True)
-    """
-    from collections import deque
-
-    visited = set()
-    queue = deque([start_atom])
-    count = 0
-
-    while queue:
-        atom_idx = queue.popleft()
-        if atom_idx in visited or atom_idx in exclude:
-            continue
-        visited.add(atom_idx)
-
-        atom = mol.GetAtomWithIdx(atom_idx)
-        if carbons_only:
-            if atom.GetSymbol() == 'C':
-                count += 1
-        else:
-            count += 1
-
-        for neighbor in atom.GetNeighbors():
-            nbr_idx = neighbor.GetIdx()
-            if nbr_idx not in visited and nbr_idx not in exclude:
-                queue.append(nbr_idx)
-
-    return count
 
 
 def format_fg_prefix(prefix_form: str, locants: List[int], count: int) -> str:

@@ -12,7 +12,6 @@ from rdkit import Chem
 
 from orthonym.data.fused_heterocycles import (
     FUSED_HETEROCYCLE_DATA,
-    _validate_all_entries,
 )
 
 
@@ -85,10 +84,6 @@ class TestEntryIntegrity:
                 assert 0 <= idx < n_atoms, (
                     f"Entry {data['name']}: atom index {idx} out of range [0, {n_atoms})"
                 )
-
-    def test_validate_all_entries_passes(self):
-        """The built-in _validate_all_entries() check must pass."""
-        assert _validate_all_entries(), "Some entries have incomplete iupac_locants"
 
     def test_parent_atoms_matches_smiles(self):
         """parent_atoms must match the actual atom count in the SMILES."""

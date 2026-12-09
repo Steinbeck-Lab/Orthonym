@@ -14,13 +14,10 @@ cyanide (PIN)', 'benzeneseleninyl cyanide (PIN)').
 """
 from __future__ import annotations
 
-import logging
 from typing import Any, Optional
 
 from ...data.oxoacid_cyanides import OXOACID_CYANIDE_GROUPS
 from ..name_tree import NameTreeNode, NamingResult
-
-logger = logging.getLogger(__name__)
 
 
 def _is_sulfonyl_halide(features: Any) -> bool:

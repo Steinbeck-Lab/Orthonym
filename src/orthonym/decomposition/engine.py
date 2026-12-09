@@ -306,27 +306,6 @@ _RETAINED_CORE_NAMES = frozenset({
 
 
 # ---------------------------------------------------------------------------
-# Ring-system token detection for quality gate
-# ---------------------------------------------------------------------------
-
-# Recognized ring-system name tokens. Names containing any of these tokens
-# are considered structurally informative even without digits/hyphens.
-# Used to bypass the no-digits/no-hyphens rejection in _name_quality_is_acceptable().
-_RING_SYSTEM_TOKENS = frozenset({
-    'pyridine', 'pyrimidine', 'pyrazine', 'pyridazine',
-    'benzene', 'toluene', 'naphthalene', 'anthracene', 'phenanthrene',
-    'morpholine', 'piperidine', 'piperazine', 'pyrrolidine',
-    'indole', 'quinoline', 'isoquinoline', 'quinoxaline', 'quinazoline',
-    'thiophene', 'furan', 'pyrrole', 'oxazole', 'thiazole', 'isoxazole',
-    'imidazole', 'triazole', 'tetrazole',
-    'carbazole', 'acridine', 'phenothiazine', 'phenoxazine',
-    'flavone', 'chromone', 'coumarin', 'xanthene',
-    'purine', 'pteridine', 'phenazine',
-    'dibenzofuran', 'dibenzothiophene',
-})
-
-
-# ---------------------------------------------------------------------------
 # Bond-type token matching for quality gate (a phase -)
 # ---------------------------------------------------------------------------
 

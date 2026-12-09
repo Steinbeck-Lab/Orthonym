@@ -48,7 +48,7 @@ from __future__ import annotations
 
 import subprocess
 from functools import lru_cache
-from typing import List, Optional, Sequence
+from typing import List, Optional
 
 #: Flags applied to every JVM this project launches.
 #:
@@ -161,25 +161,3 @@ def aligned_batch_lines(stdout: str, expected: int,
             "row onto the previous input's result)", where, len(lines), expected)
         return None
     return [ln.strip() for ln in lines]
-
-
-def strip_jvm_noise(lines: Sequence[str]) -> List[str]:
-    """Drop lines a JVM prints that are not payload.
-
-    A last-resort helper for callers that cannot fail closed. Prefer
-    :func:`aligned_batch_lines` -- dropping lines can only ever guess, whereas a
-    count mismatch is proof something is wrong.
-    """
-    out = []
-    for ln in lines:
-        s = ln.strip()
-        if (s.startswith("[") and "]" in s
-                and any(t in s for t in ("[warning]", "[info]", "[error]",
-                                         "[debug]", "[trace]"))):
-            continue
-        if s.startswith("Picked up JAVA_TOOL_OPTIONS") or s.startswith("Picked up _JAVA_OPTIONS"):
-            continue
-        if s.startswith("Run the jar using the -h flag"):
-            continue
-        out.append(ln)
-    return out

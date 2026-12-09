@@ -25,18 +25,11 @@ _MONOVALENT_GROUPS = {
     "peroxide", "superoxide",
 }
 
-_DIVALENT_GROUPS = {
-    "ether", "sulfide", "selenide", "telluride",
-    "peroxide", "disulfide",
-}
-
 _CHALCOGENIDES = {
     "oxide", "sulfide", "selenide", "telluride",
     "dioxide", "trioxide", "tetroxide",
     "disulfide", "trisulfide",
 }
-
-_ANHYDRIDE_TERMS = {"anhydride"}
 
 _CARBONYL_REPLACEMENT = {
     "hydrazone", "oxime", "semicarbazone",
@@ -51,16 +44,6 @@ _ACETAL_LIKE = {
 
 # Acid halide/pseudo-halide terms (standalone functional terms)
 _ACID_HALIDE_TERMS = _MONOVALENT_GROUPS
-
-# Ester term
-_ESTER_TERM = {"ester"}
-
-# Functional class terms
-_FUNCTIONAL_CLASS_TERMS = (
-    _MONOVALENT_GROUPS | _DIVALENT_GROUPS | _CHALCOGENIDES
-    | _ANHYDRIDE_TERMS | _CARBONYL_REPLACEMENT | _ACETAL_LIKE
-    | _ESTER_TERM
-)
 
 
 def _is_ester_multiword(words: list) -> bool:

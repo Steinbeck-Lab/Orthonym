@@ -422,7 +422,7 @@ def get_alkoxycarbonyl_prefix(
         -COOC2H5  -> ethoxycarbonyl
         -COOPh    -> phenoxycarbonyl
 
-    Lifted from rules/polyfunctional._get_alkoxycarbonyl_prefix verbatim with a
+    Lifted verbatim from a former rules/polyfunctional helper with a
     NEW None-guard at function entry per a phase RESEARCH: when
     ``principal_chain`` is None (Tier-0.5 sub-fragment caller), ``chain_set``
     becomes empty and the orientation guard auto-fails to the SMARTS-based
@@ -799,7 +799,7 @@ def get_sulfinyl_prefix(
 
     SMARTS ``[SX3](=[OX1])([#6])[#6]`` matches (S, O, C1, C2).
 
-    Lifted from rules/polyfunctional._get_sulfinyl_prefix verbatim with a NEW
+    Lifted verbatim from a former rules/polyfunctional helper with a NEW
     None-guard at function entry per a phase RESEARCH
 
     Args:
@@ -882,7 +882,7 @@ def get_sulfonyl_prefix(
 
     SMARTS ``[SX4](=[OX1])(=[OX1])([#6])[#6]`` matches (S, O1, O2, C1, C2).
 
-    Lifted from rules/polyfunctional._get_sulfonyl_prefix verbatim with a NEW
+    Lifted verbatim from a former rules/polyfunctional helper with a NEW
     None-guard at function entry per a phase RESEARCH
 
     Args:

@@ -1910,55 +1910,6 @@ def _join_pah_prefixes(prefixes: List[str]) -> str:
     return result
 
 
-def name_polycyclic(mol) -> Optional[str]:
-    """
-    Generate IUPAC name for a polycyclic aromatic hydrocarbon.
-
-    Main entry point for PAH naming. Handles:
-    1. Fully aromatic PAHs (naphthalene, anthracene, etc.)
-    2. Substituted PAHs (2-methylnaphthalene)
-    3. Partially saturated PAHs (tetrahydronaphthalene)
-
-    The routing order is:
-    1. Check for partially saturated carbocycles (tetrahydronaphthalene, etc.)
-    2. Check for fully aromatic PAHs
-    3. Return None if not a recognized PAH
-
-    Args:
-        mol: RDKit Mol object
-
-    Returns:
-        IUPAC name string if PAH identified, None otherwise
-
-    Examples:
-        >>> from rdkit import Chem
-        >>> mol = Chem.MolFromSmiles('c1ccc2ccccc2c1')
-        >>> name_polycyclic(mol)
-        'naphthalene'
-        >>> mol = Chem.MolFromSmiles('Cc1ccc2ccccc2c1')
-        >>> name_polycyclic(mol)
-        '2-methylnaphthalene'
-        >>> mol = Chem.MolFromSmiles('c1cc2ccc3cccc4ccc(c1)c2c34')  # pyrene
-        >>> name_polycyclic(mol)
-        'pyrene'
-        >>> mol = Chem.MolFromSmiles('c1ccc2c(c1)CCCC2')  # tetrahydronaphthalene
-        >>> name_polycyclic(mol)
-        '1,2,3,4-tetrahydronaphthalene'
-    """
-    # Check for partially saturated carbocycles FIRST
-    partial_sat_name = name_partially_saturated_carbocycle(mol)
-    if partial_sat_name:
-        return partial_sat_name
-
-    # Then check fully aromatic PAHs
-    pah_name = identify_polycyclic(mol)
-    if not pah_name:
-        return None
-
-    substituents = get_polycyclic_substituents(mol, pah_name)
-    return name_substituted_polycyclic(mol, pah_name, substituents)
-
-
 def name_partially_saturated_carbocycle(mol) -> Optional[str]:
     """
     Generate IUPAC name for a partially saturated carbocyclic fused system.

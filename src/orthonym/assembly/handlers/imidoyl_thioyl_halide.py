@@ -11,12 +11,9 @@ IUPAC cite: (the Blue Book 'cyclohexanecarboximidoyl chloride (PIN)',
 """
 from __future__ import annotations
 
-import logging
 from typing import Any, Optional
 
 from ..name_tree import NameTreeNode, NamingResult
-
-logger = logging.getLogger(__name__)
 
 
 def _is_imidoyl_thioyl_halide(features: Any) -> bool:

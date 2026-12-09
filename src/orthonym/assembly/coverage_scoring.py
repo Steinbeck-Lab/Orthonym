@@ -42,9 +42,9 @@ molecules, 20 of them over 25 heavy atoms:
     the 40 molecules** -- the hottest of the nine sites that carried this
     formula, and it feeds BOTH ``factors['ratio']`` and, in production,
     ``factors['atom_coverage']``.
-  * ``composer._confidence_gate`` -- the function whose docstring defines the
-    accept/reject rule -- recorded **0 calls**; it is off the execution path
-    entirely. ``candidate_pool.py`` Tier B (``policy.tier == 'ring_b'``) also
+  * ``composer._confidence_gate`` -- the function whose docstring defined the
+    accept/reject rule, since removed as dead code -- recorded **0 calls**; it
+    was off the execution path entirely. ``candidate_pool.py`` Tier B (``policy.tier == 'ring_b'``) also
     recorded **0**. Both re-confirmed by Task Z3 (48 molecules, 0 and 0).
 
 ⚠ CORRECTION (Task Z3, 2026-08-02) -- THIS RATIO **DOES** GATE A LIVE DECISION.

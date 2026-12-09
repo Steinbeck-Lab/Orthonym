@@ -1,11 +1,10 @@
 """
 Tests for: Ring locant comparison uses actual IUPAC ring numbering.
 
-The three parent selection comparison functions (_compare_pg_locants,
-_compare_multiple_bond_locants, _compare_substituent_locants) must use
-IUPAC ring numbering (from iupac_locants data) for heterocycles, instead
-of sorted atom index positional proxy which produces incorrect locants
-when IUPAC numbering depends on heteroatom orientation.
+Ring locant comparison (``_build_ring_pos``) must use IUPAC ring numbering
+(from iupac_locants data) for heterocycles, instead of sorted atom index
+positional proxy which produces incorrect locants when IUPAC numbering
+depends on heteroatom orientation.
 """
 
 

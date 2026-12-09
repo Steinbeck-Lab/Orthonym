@@ -1540,16 +1540,6 @@ def _front_hyphen_candidate(skel: str, desc: str) -> Optional[Tuple[int, str]]:
     return p, skel[:p] + desc + "-" + skel[p:]
 
 
-def _distinct_hydroxyl_o_classes(original: Chem.Mol) -> int:
-    """Number of DISTINGUISHABLE hydroxyl oxygens in ``original``'s parent skeleton -- the
-    "possibility of isomers" quantity for an ``O-H -> O-D`` hydroxyl label (``ethane-1,2-diol`` -> 1,
-    ``propane-1,2-diol`` -> 2, a mono-ol or an ``-OD`` carboxylic acid -> 1; 0 when there is no hydroxyl
-    oxygen). ``rules.isotope_letters.distinct_classes`` counts the symmetry classes of the hydroxyl oxygens
-    of the structure without its isotopes and hydrogen atoms."""
-    from .isotope_letters import distinct_classes
-    return distinct_classes(original, "O")
-
-
 #: A parent that cites SEVERAL nitrogens of its own suffix groups: a multiplied
 #: amine / imine / amide-type suffix ('propane-1,2-diamine', 'benzene-1,3-
 #: dicarboxamide'), or a name that already carries a numbered nitrogen locant

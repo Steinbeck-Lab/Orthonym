@@ -3304,23 +3304,3 @@ def _build_core_result(
             atom_mapping[mol_atom_idx] = iupac_locant
 
     return (name, atom_mapping, core_smiles)
-
-
-def _validate_all_entries() -> bool:
-    """Verify all FUSED_HETEROCYCLE_DATA entries have complete iupac_locants.
-
-    This is intended to be called from tests, not at import time, to avoid
-    import overhead. Returns True if all entries are valid.
-    """
-    missing = []
-    for smiles, data in FUSED_HETEROCYCLE_DATA.items():
-        locants = data.get('iupac_locants')
-        if locants is None or (isinstance(locants, dict) and len(locants) == 0):
-            missing.append(data.get('name', smiles))
-    if missing:
-        import warnings
-        warnings.warn(
-            f"FUSED_HETEROCYCLE_DATA entries missing iupac_locants: {missing}",
-            stacklevel=2,
-        )
-    return len(missing) == 0

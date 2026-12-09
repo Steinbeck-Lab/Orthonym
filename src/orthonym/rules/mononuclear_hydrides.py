@@ -100,7 +100,7 @@ _HUB_STEMS = {
     'Pb': 'plumbane',
     # Wave-3 (/ /): Group-13 B/Ga/In/Tl parent
     # hydrides ([BH3] -> borane, C[Ga](C)C -> trimethylgallane). Stems mirror
-    # ions.py::_GROUP13_UIDE_STEMS. B standard bonding number is 3, so BH3 ->
+    # ions.py::_UIDE_STEMS. B standard bonding number is 3, so BH3 ->
     # borane (no lambda). Al is named on 'alumane' as Ga on 'gallane' (
     # the Blue Book; 'trimethylalumane'). B is kept OUT of _ORGANYL_HUBS so a boron oxoacid
     # (methylboronic acid, boronic acid) is never claimed here — it fails the
@@ -199,11 +199,6 @@ def _find_unique_hub(mol):
             # on phosphorus or chalcogen atoms make acid halides or esters of inorganic acids)
             return core[0]
     return hubs[0] if len(hubs) == 1 else None
-
-
-# class seniority for the senior-atom parent choice (N>P>As>...>Si>C).
-_GROUP15_CLASS_RANK = {'N': 0, 'P': 1, 'As': 2, 'Sb': 3, 'Bi': 4,
-                       'Si': 5, 'Ge': 6, 'Sn': 7, 'Pb': 8, 'C': 20}
 
 
 def _find_senior_phosphane_silyl_hub(mol):

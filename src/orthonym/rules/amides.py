@@ -10,7 +10,6 @@ Amide naming follows these patterns:
 Based on IUPAC 2013 Blue Book.
 """
 
-import re
 from collections import defaultdict
 from typing import Dict, List, Optional
 
@@ -27,31 +26,9 @@ from ..data.locant_text import render_locants
 from ..errors import is_refusal_sentinel
 from ..perception.graph_utils import bfs_substituent_outside as _bfs_substituent
 
-# Pattern matching a leading positional locant (digit(s)) in a substituent
-# name.  Used to detect compound N-substituent names that need
-# parenthesization per IUPAC.
-_POSITIONAL_LOCANT_RE = re.compile(r'(?:^|\b)\d')
-
-
-def _has_positional_locants(name: str) -> bool:
-    """Whether an N-substituent needs enclosing marks (parentheses).
-
-    a phase assembly/parenthesisation fix (consolidation): this is no longer a divergent
-    digit-only test. The audit (06) found that the parenthesization decision
-    here disagreed with the bis/tris multiplier decision (get_multiplier_prefix ->
-    is_complex_substituent) for digit-less complex substituents like 'chloroethyl'
-    -> 'N,N-bischloroethyl' (malformed; PIN 'N,N-bis(2-chloroethyl)'). The fix is
-    to unify both decisions onto the ONE correct predicate is_complex_substituent
-    (/). This delegate is retained so the consolidation tripwire
-    (tests/unit/assembly/test_needs_parens_consolidation.py) sees the two views agree.
-    """
-    return is_complex_substituent(name)
-
 
 # Standard stems - delegated to centralized chain_names module
 from ..data.chain_names import get_chain_prefix as _get_chain_prefix
-
-STEM_PREFIXES = {i: _get_chain_prefix(i) for i in range(1, 21)}
 
 
 def get_amide_type(mol, amide_atoms: tuple) -> str:

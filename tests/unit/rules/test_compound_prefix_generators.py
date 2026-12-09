@@ -37,7 +37,7 @@ def _get_fg_prefix(smiles, fg_name, chain_indices=None):
 # ============================================================================
 
 class TestSulfinylPrefixGenerator:
-    """Tests for _get_sulfinyl_prefix (sulfoxide as non-principal group)."""
+    """Tests for the sulfinyl prefix (sulfoxide as non-principal group)."""
 
     @pytest.mark.unit
     def test_methylsulfinyl_on_acid(self):
@@ -56,17 +56,12 @@ class TestSulfinylPrefixGenerator:
 
     @pytest.mark.unit
     def test_sulfinyl_on_aromatic(self):
-        """Methyl sulfoxide on benzoic acid -> prefix contains sulfinyl."""
-        _get_fg_prefix('OC(=O)c1ccc(S(=O)C)cc1', 'sulfoxide')
-        # May be None for ring-attached FGs (handled by benzene.py)
-        # but the generator itself should produce a valid result if called directly
+        """Methyl sulfoxide on benzoic acid -> the generator gives a sulfinyl prefix."""
         mol = Chem.MolFromSmiles('OC(=O)c1ccc(S(=O)C)cc1')
-        fgs = detect_functional_groups(mol)
-        so_atoms = fgs.get('sulfoxide', [])
+        so_atoms = detect_functional_groups(mol).get('sulfoxide', [])
         if so_atoms:
-            from orthonym.rules.polyfunctional import _get_sulfinyl_prefix
-            # Use a chain that includes ring atoms
-            result = _get_sulfinyl_prefix(mol, so_atoms[0], list(range(mol.GetNumAtoms())))
+            from orthonym.assembly.substituent_prefix_forms import get_sulfinyl_prefix
+            result = get_sulfinyl_prefix(mol, so_atoms[0], list(range(mol.GetNumAtoms())))
             assert result is not None, "sulfinyl prefix should work for aromatic case"
             assert 'sulfinyl' in result
 
@@ -76,7 +71,7 @@ class TestSulfinylPrefixGenerator:
 # ============================================================================
 
 class TestSulfonylPrefixGenerator:
-    """Tests for _get_sulfonyl_prefix (sulfone as non-principal group)."""
+    """Tests for the sulfonyl prefix (sulfone as non-principal group)."""
 
     @pytest.mark.unit
     def test_methylsulfonyl_on_acid(self):
@@ -95,13 +90,12 @@ class TestSulfonylPrefixGenerator:
 
     @pytest.mark.unit
     def test_sulfonyl_on_aromatic(self):
-        """Methyl sulfone on benzoic acid -> prefix contains sulfonyl."""
+        """Methyl sulfone on benzoic acid -> the generator gives a sulfonyl prefix."""
         mol = Chem.MolFromSmiles('OC(=O)c1ccc(S(=O)(=O)C)cc1')
-        fgs = detect_functional_groups(mol)
-        so2_atoms = fgs.get('sulfone', [])
+        so2_atoms = detect_functional_groups(mol).get('sulfone', [])
         if so2_atoms:
-            from orthonym.rules.polyfunctional import _get_sulfonyl_prefix
-            result = _get_sulfonyl_prefix(mol, so2_atoms[0], list(range(mol.GetNumAtoms())))
+            from orthonym.assembly.substituent_prefix_forms import get_sulfonyl_prefix
+            result = get_sulfonyl_prefix(mol, so2_atoms[0], list(range(mol.GetNumAtoms())))
             assert result is not None
             assert 'sulfonyl' in result
 

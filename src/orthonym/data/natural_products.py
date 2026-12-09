@@ -259,9 +259,6 @@ NATURAL_PRODUCT_DERIVATIVES = {
     # Dihydrocodeine (OPSIN)
     "COc1ccc2c3c1O[C@H]1[C@@H](O)CC[C@H]4[C@@H](C2)N(C)CC[C@@]341":
         "dihydrocodeine",
-    # Heroin / diacetylmorphine (OPSIN -- alternate entry to diamorphine)
-    "CC(=O)Oc1ccc2c3c1O[C@H]1[C@@H](OC(C)=O)C=C[C@H]4[C@@H](C2)N(C)CC[C@@]341":
-        "diamorphine",
     # Dihydroheroin (OPSIN)
     "CC(=O)Oc1ccc2c3c1O[C@H]1[C@@H](OC(C)=O)CC[C@H]4[C@@H](C2)N(C)CC[C@@]341":
         "dihydroheroin",

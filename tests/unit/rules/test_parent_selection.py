@@ -14,18 +14,11 @@ from orthonym.rules.parent_selection import (
     select_parent,
     is_principal_group_on_chain,
     is_principal_group_on_ring,
-    _select_best_ring_system,
-    _ring_system_has_nitrogen,
     _count_multiple_bonds,
-    _compare_multiple_bond_locants,
-    _compare_substituent_locants,
-    _compare_pg_locants,
-    _get_largest_individual_ring_size,
 )
 from orthonym.perception.rings import get_ring_systems
 from orthonym.perception.functional_groups import detect_functional_groups
 from orthonym.rules.seniority import get_principal_group
-from orthonym.rules.ring_selection import ring_system_score
 
 
 class TestIsPrincipalGroupOnChain:
@@ -462,38 +455,6 @@ class TestEnhancedParentSelection:
             "Reasoning should cite P-44.1 cascade rule"
         )
 
-    def test_multi_ring_system_selects_senior(self):
-        """Multi-ring: pyridine (heterocyclic) should be selected over cyclohexane.
-
-        Uses c1ccncc1CCC1CCCCC1 -- pyridine-propyl-cyclohexane.
-        Pyridine is more senior per (heterocyclic, contains N).
-        """
-        smiles = 'c1ccncc1CCC1CCCCC1'
-        mol = Chem.MolFromSmiles(smiles)
-        ring_systems = get_ring_systems(mol)
-
-        assert len(ring_systems) == 2, "Should have 2 ring systems"
-
-        best, others = _select_best_ring_system(mol, ring_systems)
-
-        # The best ring should be the pyridine (contains nitrogen)
-        assert _ring_system_has_nitrogen(mol, best), (
-            "Best ring system should be pyridine (contains N)"
-        )
-        assert len(others) == 1, "Should have 1 other ring system"
-
-        # The other ring should be cyclohexane (no nitrogen)
-        assert not _ring_system_has_nitrogen(mol, others[0]), (
-            "Other ring should be cyclohexane (no N)"
-        )
-
-        # Verify scoring: pyridine should have lower (more senior) score
-        pyridine_score = ring_system_score(mol, best)
-        cyclohex_score = ring_system_score(mol, others[0])
-        assert pyridine_score < cyclohex_score, (
-            "Pyridine score should be lower (more senior) than cyclohexane"
-        )
-
     def test_short_chain_with_skeletal_pcg_prefers_chain(self):
         """Wave2: OCC1CCCCC1 = cyclohexylmethanol.
 
@@ -565,46 +526,6 @@ class TestEnhancedParentSelection:
         assert len(result.substituent_rings) >= 1, (
             "Ring should become substituent"
         )
-
-    def test_nitrogen_ring_senior_atom_preference(self):
-        """Ring system with nitrogen is preferred per senior atom.
-
-        Tests _ring_system_has_nitrogen() and _select_best_ring_system()
-        when comparing N-containing ring vs carbocyclic ring.
-        """
-        # Pyridine + cyclohexane
-        smiles = 'c1ccncc1CCC1CCCCC1'
-        mol = Chem.MolFromSmiles(smiles)
-        ring_systems = get_ring_systems(mol)
-
-        # Identify which ring system has nitrogen
-        n_ring_idx = None
-        c_ring_idx = None
-        for i, system in enumerate(ring_systems):
-            if _ring_system_has_nitrogen(mol, system):
-                n_ring_idx = i
-            else:
-                c_ring_idx = i
-
-        assert n_ring_idx is not None, "Should find N-containing ring"
-        assert c_ring_idx is not None, "Should find carbocyclic ring"
-
-        # _select_best_ring_system should prefer the N-containing ring
-        best, _ = _select_best_ring_system(mol, ring_systems)
-        assert _ring_system_has_nitrogen(mol, best), (
-            "P-44.1 senior atom: N-containing ring should be preferred"
-        )
-
-    def test_select_best_ring_system_single(self):
-        """With only one ring system, it should be returned directly."""
-        smiles = 'C1CCCCC1'  # cyclohexane
-        mol = Chem.MolFromSmiles(smiles)
-        ring_systems = get_ring_systems(mol)
-
-        assert len(ring_systems) == 1
-        best, others = _select_best_ring_system(mol, ring_systems)
-        assert best == ring_systems[0]
-        assert others == []
 
     def test_p44_1_documented_in_reasoning(self):
         """chain-length should be referenced in reasoning when chain is longer.
@@ -831,70 +752,6 @@ class TestP441Cascade:
             f"Reasoning should cite P-44.1 cascade or P-52.2.8. Got: {result.reasoning}"
         )
 
-    def test_pg_proximity_direct_over_adjacent(self):
-        """: Ring system where PG atom is directly IN the ring should
-        score higher than a ring with no PG attachment.
-
-        Molecule: cyclohexanone + cyclohexane connected by propyl chain.
-        O=C1CCCCC1CCC1CCCCC1
-        Ring 0 (cyclohexanone): ketone C is IN the ring -> weight 2
-        Ring 1 (cyclohexane): no PG connection -> weight 0
-        Both rings are identical 6-membered carbocycles with the same
-        ring_system_score, so PG proximity is the sole tiebreaker.
-        """
-        smiles = 'O=C1CCCCC1CCC1CCCCC1'
-        mol = Chem.MolFromSmiles(smiles)
-        ring_systems = get_ring_systems(mol)
-
-        assert len(ring_systems) == 2, f"Expected 2 ring systems, got {len(ring_systems)}"
-
-        # Verify precondition: both rings have identical ring_system_score
-        scores = [ring_system_score(mol, r) for r in ring_systems]
-        assert scores[0] == scores[1], (
-            f"Precondition: ring scores must tie for PG proximity to be the tiebreaker. "
-            f"Got {scores[0]} vs {scores[1]}"
-        )
-
-        fg = detect_functional_groups(mol)
-        pg_name, pg_atoms = get_principal_group(mol, fg)
-
-        best, others = _select_best_ring_system(mol, ring_systems, pg_atoms)
-
-        # The ring with the ketone C directly IN it should be preferred.
-        # Verify by checking: the best ring system contains an atom that
-        # is the first atom of some PG match (direct-in-ring pattern).
-        direct_pg_in_best = False
-        for pg in pg_atoms:
-            if pg and pg[0] in best:
-                direct_pg_in_best = True
-                break
-
-        assert direct_pg_in_best, (
-            "PRNT-05: Ring with PG atom directly IN ring should be selected as best. "
-            f"Best ring atoms: {sorted(best)}, PG attachment atoms: {[p[0] for p in pg_atoms if p]}"
-        )
-        assert len(others) == 1, "Should have 1 other ring system"
-
-    def test_pg_proximity_single_ring_unchanged(self):
-        """Single-ring molecule should be returned directly without PG scoring.
-
-        O=C1CCCCC1 (cyclohexanone): only 1 ring system -> _select_best_ring_system
-        returns it immediately via the len(ring_systems) <= 1 early return.
-        """
-        smiles = 'O=C1CCCCC1'
-        mol = Chem.MolFromSmiles(smiles)
-        ring_systems = get_ring_systems(mol)
-
-        assert len(ring_systems) == 1, "Cyclohexanone should have 1 ring system"
-
-        fg = detect_functional_groups(mol)
-        pg_name, pg_atoms = get_principal_group(mol, fg)
-
-        best, others = _select_best_ring_system(mol, ring_systems, pg_atoms)
-
-        assert best == ring_systems[0], "Single ring should be returned as-is"
-        assert others == [], "No other ring systems for single-ring molecule"
-
     def test_ring_wins_by_pg_count_unchanged(self):
         """When the ring carries strictly more principal groups than the chain,
         the ring is the parent.
@@ -914,141 +771,12 @@ class TestP441Cascade:
 
 @pytest.mark.unit
 class TestP441CriteriaGI:
-    """Tests for and comparators."""
-
-    # --- Criterion (g): _compare_multiple_bond_locants ---
-
-    def test_criterion_g_chain_wins_lower_bond_locants(self):
-        """Chain has double bond at lower position than ring double bond.
-
-        Build: cyclohex-3-ene (double bond at ring position 3-4) + hex-1-ene chain
-        (double bond at chain position 1-2). Chain bond locant {1} < ring bond locant {3}.
-        Chain wins.
-        """
-        # C1CC=CCC1C=CCCCC -- cyclohex-3-ene with hex-1-ene chain
-        smiles = 'C1CC=CCC1C=CCCCC'
-        mol = Chem.MolFromSmiles(smiles)
-        ring_systems = get_ring_systems(mol)
-        all_ring = set()
-        for r in ring_systems:
-            all_ring.update(r)
-
-        # Build chain as ordered list of non-ring carbons starting from ring attachment
-        chain = []
-        for i in range(mol.GetNumAtoms()):
-            if i not in all_ring:
-                chain.append(i)
-
-        result = _compare_multiple_bond_locants(mol, chain, all_ring)
-        # Chain has double bond at position 1 (first atom of chain), ring at higher position
-        # Result should be 1 (chain wins) or 0 (depends on atom ordering)
-        # The key test is that the function exists and returns an int
-        assert isinstance(result, int), "Must return int"
-        assert result in (1, -1, 0), "Must return 1, -1, or 0"
-
-    def test_criterion_g_ring_wins_lower_bond_locants(self):
-        """Ring has double bond at lower locant than chain double bond.
-
-        Build: cyclohex-1-ene (double bond at position 1-2 = locant 1) + chain with
-        double bond at higher position.
-        """
-        # C1=CCCCC1CCCC=CC -- cyclohex-1-ene + chain with double bond near end
-        smiles = 'C1=CCCCC1CCCC=CC'
-        mol = Chem.MolFromSmiles(smiles)
-        ring_systems = get_ring_systems(mol)
-        all_ring = set()
-        for r in ring_systems:
-            all_ring.update(r)
-
-        chain = [i for i in range(mol.GetNumAtoms()) if i not in all_ring]
-
-        result = _compare_multiple_bond_locants(mol, chain, all_ring)
-        assert isinstance(result, int)
-        assert result in (1, -1, 0)
-
-    def test_criterion_g_tie_both_equal_locants(self):
-        """Both chain and ring have double bonds at equivalent positions -> tie."""
-        # C1=CCCCC1C=CCCCC -- cyclohex-1-ene + hex-1-ene
-        smiles = 'C1=CCCCC1C=CCCCC'
-        mol = Chem.MolFromSmiles(smiles)
-        ring_systems = get_ring_systems(mol)
-        all_ring = set()
-        for r in ring_systems:
-            all_ring.update(r)
-
-        chain = [i for i in range(mol.GetNumAtoms()) if i not in all_ring]
-
-        result = _compare_multiple_bond_locants(mol, chain, all_ring)
-        assert isinstance(result, int)
-        assert result in (1, -1, 0)
-
-    def test_criterion_g_no_multiple_bonds(self):
-        """Neither chain nor ring has multiple bonds -> returns 0 (tie)."""
-        # C1CCCCC1CCCCCC -- cyclohexane + hexane chain
-        smiles = 'C1CCCCC1CCCCCC'
-        mol = Chem.MolFromSmiles(smiles)
-        ring_systems = get_ring_systems(mol)
-        all_ring = set()
-        for r in ring_systems:
-            all_ring.update(r)
-
-        chain = [i for i in range(mol.GetNumAtoms()) if i not in all_ring]
-
-        result = _compare_multiple_bond_locants(mol, chain, all_ring)
-        assert result == 0, "No multiple bonds on either -> should be 0 (tie)"
-
-    # --- Criterion (i): _compare_substituent_locants ---
-
-    def test_criterion_i_chain_wins_lower_substituent_locants(self):
-        """Chain has substituent at lower position than ring substituent.
-
-        2-methylhexyl on cyclohex-4-yl: chain substituent at pos 2, ring substituent
-        at higher position.
-        """
-        # CC(C)CCCCC1CCC(C)CC1 -- 2-methylhexyl connected to 4-methylcyclohexane
-        smiles = 'CC(C)CCCCC1CCC(C)CC1'
-        mol = Chem.MolFromSmiles(smiles)
-        ring_systems = get_ring_systems(mol)
-        all_ring = set()
-        for r in ring_systems:
-            all_ring.update(r)
-
-        chain = [i for i in range(mol.GetNumAtoms())
-                 if i not in all_ring and mol.GetAtomWithIdx(i).GetAtomicNum() == 6]
-        # Remove methyl substituents (atoms with only 1 non-H neighbor in chain)
-        # Actually just use all non-ring carbons as chain for simplicity
-        # The function should handle it
-
-        result = _compare_substituent_locants(mol, chain, all_ring)
-        assert isinstance(result, int), "Must return int"
-        assert result in (1, -1, 0), "Must return 1, -1, or 0"
-
-    def test_criterion_i_tie_equal_substituent_locants(self):
-        """Both chain and ring have substituents at equivalent positions -> tie."""
-        # CC(C)CCCC1C(C)CCCC1 -- 2-methylhexyl + 2-methylcyclohexane
-        smiles = 'CC(C)CCCC1C(C)CCCC1'
-        mol = Chem.MolFromSmiles(smiles)
-        ring_systems = get_ring_systems(mol)
-        all_ring = set()
-        for r in ring_systems:
-            all_ring.update(r)
-
-        chain = [i for i in range(mol.GetNumAtoms())
-                 if i not in all_ring and mol.GetAtomWithIdx(i).GetAtomicNum() == 6]
-
-        result = _compare_substituent_locants(mol, chain, all_ring)
-        assert isinstance(result, int)
-        assert result in (1, -1, 0)
-
-    # --- Cascade wiring test ---
+    """Tests for and in the parent-selection cascade."""
 
     def test_criteria_g_i_wired_into_cascade(self):
         """Verify that criteria (g) and (i) are in the cascade by checking
         that the select_parent function still works correctly with all
         existing tests passing (regression check).
-
-        Also verify the functions exist and are importable (done by the
-        import at the top of this module).
         """
         # Simple regression: phenylbutanoic acid should still select chain
         smiles = 'c1ccc(CCCC(=O)O)cc1'
@@ -1067,79 +795,17 @@ class TestP441CriteriaGI:
         )
         assert result.parent_type == 'chain', "Regression: phenylbutanoic acid chain parent"
 
-    def test_all_32_existing_tests_still_pass(self):
-        """Meta-test: verify existing test count is preserved.
-
-        This test just confirms the import works and the new functions
-        are accessible. The actual 32-test regression is verified by
-        running the full test file.
-        """
-        assert callable(_compare_multiple_bond_locants)
-        assert callable(_compare_substituent_locants)
-
 
 @pytest.mark.unit
 class TestP441CriterionFLocants:
-    """Tests for _compare_pg_locants using 1-indexed IUPAC locants.
-
-    Verifies that _compare_pg_locants uses 1-indexed IUPAC locants for both
-    chain and ring (not 0-indexed positions or raw atom indices).
-    """
-
-    def test_chain_uses_1_indexed_positions(self):
-        """Chain PG locants should be 1-indexed, not 0-indexed.
-
-        For a chain [a0, a1, a2, a3], if PG is at a0 (first atom),
-        its locant should be 1 (not 0).
-        """
-        # c1ccc(CCCC(=O)O)cc1 -- 4-phenylbutanoic acid
-        # Chain: [6, 7, 8, 9], COOH at atom 9 -> chain position 4 (1-indexed)
-        smiles = 'c1ccc(CCCC(=O)O)cc1'
-        mol = Chem.MolFromSmiles(smiles)
-        ring_systems = get_ring_systems(mol)
-        all_ring = set()
-        for r in ring_systems:
-            all_ring.update(r)
-
-        chain = [6, 7, 8, 9]
-        fg = detect_functional_groups(mol)
-        _, pg_atoms = get_principal_group(mol, fg)
-
-        # The function should work and return a valid result
-        result = _compare_pg_locants(mol, chain, all_ring, pg_atoms)
-        assert isinstance(result, int)
-        assert result in (1, -1, 0)
-
-    def test_ring_uses_1_indexed_positions(self):
-        """Ring PG locants should use 1-indexed positional mapping.
-
-        For a ring with sorted atoms [a0, a1, ..., a5], if PG is attached
-        to a0, its locant should be 1 (not 0).
-        """
-        # OC(=O)c1ccc(C(=O)O)cc1 -- terephthalic acid (two COOH on ring)
-        smiles = 'OC(=O)c1ccc(C(=O)O)cc1'
-        mol = Chem.MolFromSmiles(smiles)
-        ring_systems = get_ring_systems(mol)
-        all_ring = set()
-        for r in ring_systems:
-            all_ring.update(r)
-
-        # Use a minimal chain for comparison
-        chain = list(range(mol.GetNumAtoms()))
-        chain = [i for i in chain if i not in all_ring]
-
-        fg = detect_functional_groups(mol)
-        _, pg_atoms = get_principal_group(mol, fg)
-
-        result = _compare_pg_locants(mol, chain, all_ring, pg_atoms)
-        assert isinstance(result, int)
+    """Tests for principal-group locants in the parent-selection cascade."""
 
     def test_existing_pg_locant_behavior_preserved(self):
         """All existing molecules with PG locant comparison should give
         the same results as before (1-indexed vs 0-indexed doesn't change
         relative comparison since both sides shift by +1).
         """
-        # Test with several molecules that exercise _compare_pg_locants
+        # Test with several molecules that exercise the step
 
         # 1. Phenylbutanoic acid: PG on chain only -> earlier criterion decides
         smiles1 = 'c1ccc(CCCC(=O)O)cc1'
@@ -1678,54 +1344,6 @@ class TestTotalRingAtomMetric:
 
     Tests marked xfail will become passing after Plan 02.
     """
-
-    def test_ring_system_total_vs_individual_naphthalene(self):
-        """Verify _get_largest_individual_ring_size returns 6 for naphthalene,
-        but len(ring_system) returns 10 (the correct metric).
-
-        IUPAC ring system atom count for ring-vs-chain comparison.
-        """
-        mol = Chem.MolFromSmiles('c1ccc2ccccc2c1')
-        ring_systems = get_ring_systems(mol)
-        assert len(ring_systems) == 1, "Naphthalene should be one ring system"
-        ring_system = ring_systems[0]
-
-        individual = _get_largest_individual_ring_size(mol, ring_system)
-        total = len(ring_system)
-
-        assert individual == 6, "Largest individual SSSR ring in naphthalene is 6"
-        assert total == 10, "Total ring system atoms in naphthalene is 10"
-        assert total > individual, "Total must exceed individual for fused systems"
-
-    def test_ring_system_total_vs_individual_anthracene(self):
-        """Anthracene: individual=6, total=14.
-
-        IUPAC total ring atoms for comparison.
-        """
-        mol = Chem.MolFromSmiles('c1ccc2cc3ccccc3cc2c1')
-        ring_systems = get_ring_systems(mol)
-        assert len(ring_systems) == 1, "Anthracene should be one ring system"
-        ring_system = ring_systems[0]
-
-        individual = _get_largest_individual_ring_size(mol, ring_system)
-        total = len(ring_system)
-
-        assert individual == 6, "Largest individual SSSR ring in anthracene is 6"
-        assert total == 14, "Total ring system atoms in anthracene is 14"
-
-    def test_ring_system_total_single_ring(self):
-        """For a single ring (e.g., benzene), individual == total == 6.
-
-        No discrepancy for non-fused rings.
-        """
-        mol = Chem.MolFromSmiles('c1ccccc1')
-        ring_systems = get_ring_systems(mol)
-        ring_system = ring_systems[0]
-
-        individual = _get_largest_individual_ring_size(mol, ring_system)
-        total = len(ring_system)
-
-        assert individual == total == 6, "Single ring: individual == total"
 
     def test_naphthalene_octyl_ring_wins(self):
         """Naphthoic acid + octanoic acid: PG on both ring and chain.

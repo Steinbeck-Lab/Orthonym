@@ -1357,35 +1357,6 @@ def _apply_skeletal_replacement(
 
 
 # ---------------------------------------------------------------------------
-# Task 8.11 -- multi-different-amplificant seniority numbering (DESIGN
-# CONTRACT -- unwired; `build_phane_pin` fail-closes on any molecule with
-# differing amplificants, Task 8.7's `attach_sets` uniqueness check above /
-# the parent-name-uniqueness check. Pure comparator reusing the existing
-# ring_system_score, unit-tested against the BB worked-example order.)
-# ---------------------------------------------------------------------------
-
-
-def _phane_amplificant_seniority_key(
-    ring_score: tuple,
-    attachment_locants: Tuple[int, ...],
-) -> Tuple[tuple, Tuple[int, ...]]:
-    """() +: when >=2 DIFFERENT
-    amplificants compete for the lower superatom locant, the MOST SENIOR
-    ring (lower ``ring_system_score`` = more senior -- see
-    ``rules.ring_selection.ring_system_score``) gets the lower locant;
-    residual ties broken by the lower attachment-locant set.
-
-    Sorting a list of ``(ring_score, attachment_locants)`` ascending and
-    assigning superatom locants in that order reproduces the BB worked
-    example `1(8,5)-quinolina-4(1,4)-phenanthrena-7(1,4)-naphthalena-
-    cyclononaphane`: quinoline is N-heterocyclic (senior to any
-    carbocycle on /(b)) -> locant 1; phenanthrene (3 rings) is
-    senior to naphthalene (2 rings) on -> locant 4 vs 7.
-    """
-    return (ring_score, attachment_locants)
-
-
-# ---------------------------------------------------------------------------
 # name_cyclophane (top-level handler)
 # ---------------------------------------------------------------------------
 

@@ -997,27 +997,3 @@ PARENT_RING_EDGES: Dict[str, Dict[int, str]] = {
         4: 'e',
     },
 }
-
-
-# Extended fusion prefixes (additions to existing FUSION_PREFIXES)
-EXTENDED_FUSION_PREFIXES: Dict[str, str] = {
-    # Additional prefixes not in main fusion_descriptors.py
-    'phenanthro': 'phenanthro',  # explicit form
-    'acenaphtho': 'acenaphtho',
-    'acenaphtheno': 'acenaphtheno',  # for acenaphthene
-    'fluoreno': 'fluoreno',
-    'chryseno': 'chryseno',
-    'triphenyleno': 'triphenyleno',
-    'peryleno': 'peryleno',
-    'coroneno': 'coroneno',
-    'pyrazolo': 'pyrazolo',
-    'isoxazolo': 'isoxazolo',
-    'isothiazolo': 'isothiazolo',
-    'oxazolo': 'oxazolo',
-    'thiazolo': 'thiazolo',
-    'triazolo': 'triazolo',
-    'tetrazolo': 'tetrazolo',
-    'pyrazino': 'pyrazino',
-    'pyridazino': 'pyridazino',
-    'triazino': 'triazino',
-}

@@ -202,7 +202,7 @@ def test_plan_holds_out_the_anionic_oxygen():
 # --------------------------------------------------------------------------
 # The SKELETAL -ide / -uide branch (BOTH centres in the parent hydride)
 #
-# Code review finding: ``_ZWIT_SKELETAL_ANION_BASES`` shipped exercised by ZERO
+# Code review finding: ``_skeletal_anion_base`` shipped exercised by ZERO
 # tests -- the "presence in a lookup table is not evidence the table is reached"
 # pattern (the contributor guide #10, 8-for-8). It IS reached: entry point
 # ``name_general_ring`` -> ``_emit_ring_from_analysis``. Each row below was

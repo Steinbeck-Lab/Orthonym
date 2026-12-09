@@ -633,20 +633,6 @@ def _orient_chain_for_ionic_centres(mol, chain, atom_to_locant):
 _ZWIT_CATION_BASES = {
     'aminium': 'ium', 'onium': 'ium', 'quaternary': 'ium', 'ylium': 'ylium',
 }
-# / SKELETAL anionic suffix bases, keyed by ``classify_anion``.
-# This is the branch (BOTH ionic centres skeletal to the parent hydride)
-# and it is REACHED -- not a lookup table nobody visits (the contributor guide #10). Entry
-# point: ``name_general_ring``/``name_general_spiro`` -> ``_emit_ring_from_analysis``.
-# Five cage zwitterions exercise it, every emitted name OPSIN-round-tripped to the
-# input InChIKey; they are the parametrised cases in
-# ``tests/unit/assembly/test_general_engine_zwitterion.py::SKELETAL_ZWITTERIONS``.
-# NB ``classify_anion`` returns 'aminide' for a ring N(-), which is deliberately
-# NOT in this table -- the Blue Book's own aminide zwitterion (
-# ``N,1,4-triphenyl-1H-1,2,4-triazol-4-ium-3-aminide``) needs an N-substituted
-# aminide the cage producer cannot build, so it fails closed instead.
-_ZWIT_SKELETAL_ANION_BASES = {
-    'carbanion': 'ide', 'heteroatom_hydride_anion': 'ide', 'uide_anion': 'uide',
-}
 # ``-ol`` -> ``-olate``: an anionic oxygen hanging off ONE parent atom.
 _ZWIT_OLATE_ANION_CLASSES = frozenset({'alkoxide', 'phenolate'})
 
@@ -741,8 +727,7 @@ def _zwitterion_suffix_plan(mol, atom_to_locant, allow_fg_anion: bool = True):
     if anion_idx in atom_to_locant:
         # Shared skeletal -ide/-uide base (a ring-N azolide/azinide reads 'ide'
         # here too, via _skeletal_anion_base, so the both-skeletal zwitterion and
-        # the single-sign charge suffix never disagree). _ZWIT_SKELETAL_ANION_BASES
-        # stays the cage-path reference for the carbanion/hydride cases it lists.
+        # the single-sign charge suffix never disagree).
         anion_base = _skeletal_anion_base(mol, classify_anion(mol, anion), anion_idx)
         if anion_base is None:
             return None

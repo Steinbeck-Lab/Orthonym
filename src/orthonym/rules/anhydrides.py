@@ -40,10 +40,6 @@ _SULFONIC_ANHYDRIDE_SMARTS = "[SX4](=O)(=O)[OX2][SX4](=O)(=O)"       #
 _CHALCOGEN_ANHYDRIDE_SMARTS = "[CX3](=O)[SX2,SeX2,TeX2][CX3](=O)"    #
 _PEROXY_ANHYDRIDE_SMARTS = "[CX3](=O)[OX2][OX2][CX3](=O)"           #
 
-# Two-word functional-class halide words, alphabetical order bromide<chloride<
-# fluoride<iodide (/).
-_HALIDE_WORD = {"F": "fluoride", "Cl": "chloride", "Br": "bromide", "I": "iodide"}
-
 # W8-P4 (mixed organic/inorganic anhydride; cyanic acid):
 # acyl-O-C#N / acyl-S-C#N core -> the retained inorganic-acid word paired with
 # the acyl side's acid name (the Blue Book 'NC-OH cyanic acid (PIN)'; the Blue Book

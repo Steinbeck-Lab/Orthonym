@@ -11,15 +11,10 @@ and OPSIN JAR file(s) in the project root.
 
 import re
 import subprocess
-from pathlib import Path
 from typing import Dict, Optional, Tuple, Union
 
 from orthonym.jvm_flags import JVM_HYGIENE_FLAGS, java_available as _java_available  # noqa: F401 - imported and patched here
 from ..jvm_bridge import REJECTED, opsin_extended_smiles  # Lever A: module-level so tests can monkeypatch
-
-# Project root: 4 levels up from this file
-# (src/orthonym/validation/opsin_roundtrip.py -> project root)
-PROJECT_ROOT = Path(__file__).parent.parent.parent.parent
 
 
 def _find_opsin_jar(version: Optional[str] = None) -> Optional[str]:
