@@ -24,8 +24,8 @@ Security posture (threat model T-177-01/02/03):
     interpretation.
   * The temp file uses ``tempfile.NamedTemporaryFile`` (OS-randomised path) and
     is ``os.unlink``-ed in a ``finally`` on EVERY path (incl. timeout / error).
-  * The jar is a vendored, unmodified,.0 artifact resolved from
-    PROJECT_ROOT (not from user input); provenance recorded in NOTICE.
+  * The jar is a vendored, unmodified,.0 artifact resolved by
+    ``orthonym.jars`` (not from user input); provenance recorded in NOTICE.
 
 This engine is OPT-IN. Callers gate on ``ORTHONYM_USE_CENTRES_CIP`` and MUST
 treat a ``None`` return (jar/Java absent) as "fall back to RDKit" -- a missing
@@ -38,7 +38,6 @@ import subprocess
 import tempfile
 import threading
 from collections import OrderedDict
-from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 from rdkit import Chem
@@ -60,12 +59,6 @@ logger = logging.getLogger(__name__)
 # DEFINITIVE per-SMILES results are cached (an achiral empty map included); the
 # 'engine unavailable' (None) outcome is never cached.
 _CENTRES_LABEL_CACHE: Dict[str, Dict[int, str]] = {}
-
-
-# Project root: 4 levels up from this file
-# (src/orthonym/perception/centres_bridge.py -> project root)
-# Same depth / parent chain as src/orthonym/validation/opsin_roundtrip.py.
-PROJECT_ROOT = Path(__file__).parent.parent.parent.parent
 
 
 def _find_centres_jar(version: Optional[str] = None) -> Optional[str]:

@@ -36,8 +36,6 @@ from typing import Dict, List, Optional, Tuple
 
 from rdkit import Chem
 
-#: the rule id of the read-back outcome
-PHANE_READ_BACK_RULE = "phane_build"
 
 def _numeral_words() -> Dict[str, int]:
     """The multiplying affixes of / read as numbers: 'tetra' 4 ... 'nona' 9, 'deca' 10,

@@ -28,7 +28,6 @@ from rdkit import Chem
 from .greek_stereo_descriptors import ALPHA, BETA
 
 _SIGN = {1: BETA, -1: ALPHA}
-BRIDGEHEADS = {8, 9, 10, 13, 14}
 
 _TETRAHEDRAL = (Chem.ChiralType.CHI_TETRAHEDRAL_CW, Chem.ChiralType.CHI_TETRAHEDRAL_CCW)
 

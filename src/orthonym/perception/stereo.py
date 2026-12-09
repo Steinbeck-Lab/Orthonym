@@ -329,19 +329,6 @@ def get_stereodescriptor_string(
     return format_stereodescriptor_string(descriptors)
 
 
-def count_stereocenters(mol) -> int:
-    """
-    Count the number of stereocenters in a molecule.
-    
-    Args:
-        mol: RDKit Mol object
-        
-    Returns:
-        Number of defined stereocenters
-    """
-    return len(get_stereocenters(mol))
-
-
 def get_undefined_stereocenters(mol) -> List[int]:
     """
     Find potential stereocenters without defined stereochemistry.

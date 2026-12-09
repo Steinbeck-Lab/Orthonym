@@ -1948,42 +1948,6 @@ def _identify_nitrile_group(mol, c_idx: int, ring_atoms: Set[int]) -> Optional[D
     return None
 
 
-def _detect_benzene_nitrile(mol, ring_atoms: Tuple[int, ...]) -> Dict:
-    """
-    Detect if benzene ring has a nitrile substituent.
-
-    Args:
-        mol: RDKit Mol object
-        ring_atoms: Tuple of atom indices in the benzene ring
-
-    Returns:
-        Dict with 'is_nitrile': bool, 'nitrile_positions': list of ring atom indices
-        that have nitrile attached
-    """
-    ring_set = set(ring_atoms)
-    nitrile_positions = []
-
-    for ring_idx in ring_atoms:
-        ring_atom = mol.GetAtomWithIdx(ring_idx)
-
-        for neighbor in ring_atom.GetNeighbors():
-            nbr_idx = neighbor.GetIdx()
-            if nbr_idx in ring_set:
-                continue
-
-            # Check if this neighbor is a nitrile carbon
-            if neighbor.GetSymbol() == 'C':
-                result = _identify_nitrile_group(mol, nbr_idx, ring_set)
-                if result and result.get('name') == 'nitrile':
-                    nitrile_positions.append(ring_idx)
-                    break  # Only count once per ring position
-
-    return {
-        'is_nitrile': len(nitrile_positions) > 0,
-        'nitrile_positions': nitrile_positions
-    }
-
-
 def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[Dict]:
     """Identify nitrogen-based substituent (amino, nitro, N-alkylamino, etc.)."""
     n_atom = mol.GetAtomWithIdx(n_idx)

@@ -97,29 +97,6 @@ _UIDE_STEMS = {
 # Standard bonding number for the -uide valence gate (degree + H == std + 1); lambda hydrides: uide_lambda.py
 _UIDE_STD_VALENCE = UIDE_STD_VALENCE
 
-# Backward-compat alias (Group-13 subset was the original name).
-_GROUP13_UIDE_STEMS = {k: _UIDE_STEMS[k] for k in ('B', 'Al', 'Ga', 'In', 'Tl')}
-
-
-# === SUFFIX MAPPINGS ===
-
-ANION_SUFFIXES = {
-    'carboxylate': 'ate',       # -COOH -> -COO-
-    'alkoxide': 'olate',        # -OH -> -O-
-    'phenolate': 'olate',       # PhOH -> PhO-
-    'aminide': 'aminide',       # -NH2 -> -NH-
-    'carbanion': 'ide',         # C-H -> C-
-    'thiolate': 'thiolate',     # -SH -> -S-
-}
-
-CATION_SUFFIXES = {
-    'aminium': 'aminium',       # -NH2 + H+ -> -NH3+
-    'ylium': 'ylium',           # CH4 - H- -> CH3+
-    'ium': 'ium',               # add H+
-    'onium': 'onium',           # O/S/P cations
-    'diazonium': 'diazonium',   # -N2+
-}
-
 
 # === ANION CLASSIFICATION ===
 
@@ -1654,20 +1631,11 @@ def _validate_cation_name(mol, result: str) -> str:
 
 # === NEUTRALIZATION HELPER ===
 
-# Metallic elements that are out of scope for organic naming
-_INORGANIC_ELEMENTS = frozenset({
-    'Li', 'Be', 'Na', 'Mg', 'Al', 'K', 'Ca', 'Sc', 'Ti', 'V', 'Cr', 'Mn',
-    'Fe', 'Co', 'Ni', 'Cu', 'Zn', 'Ga', 'Rb', 'Sr', 'Y', 'Zr', 'Nb', 'Mo',
-    'Ru', 'Rh', 'Pd', 'Ag', 'Cd', 'In', 'Sn', 'Cs', 'Ba', 'La', 'Hf', 'Ta',
-    'W', 'Re', 'Os', 'Ir', 'Pt', 'Au', 'Hg', 'Tl', 'Pb', 'Bi',
-})
-
-
 # Allowlist of elements Orthonym names inside an organic parent: the core
 # non-metals + the metalloids handled by skeletal-replacement ('a') nomenclature
 # (sila/germa/arsa/stiba/sela/tellura/bora). Anything OUTSIDE this set is
 # inorganic/metallic and out of scope for charged-species naming. Defined as an
-# ALLOWLIST so it is COMPLETE -- the legacy _INORGANIC_ELEMENTS frozenset (a
+# ALLOWLIST so it is COMPLETE -- the legacy frozenset it replaced (a
 # hardcoded 46-metal include-list) silently OMITTED Tc, U and the entire f-block,
 # which let a lone [99Tc] radical reach route_charged and infinite-loop. This
 # allowlist preserves the exact prior boundary (Sn/Pb/Tl/Al/Ga/In/Bi remain

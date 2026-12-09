@@ -96,22 +96,6 @@ def _join_components(left: str, right: str) -> str:
 
 
 # ============================================================================
-# Ring parent -> substituent prefix conversion (IUPAC)
-# ============================================================================
-
-# When a fragment name is used as a substituent prefix (e.g., wrapped in
-# parentheses), ring parent names must be converted to their substituent
-# forms: "benzene" -> "phenyl", "naphthalene" -> "naphthyl", etc.
-_RING_PARENT_TO_SUBSTITUENT = {
-    "benzene": "phenyl",
-    "naphthalene": "naphthyl",
-    "anthracene": "anthryl",
-    "phenanthrene": "phenanthryl",
-    "toluene": "tolyl",
-}
-
-
-# ============================================================================
 # Trivial acid conversions that don't follow simple suffix rules
 # ============================================================================
 

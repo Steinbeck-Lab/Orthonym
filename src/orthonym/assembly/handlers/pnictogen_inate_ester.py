@@ -15,12 +15,9 @@ References:
 """
 from __future__ import annotations
 
-import logging
 from typing import Any, Optional
 
 from ..name_tree import NameTreeNode, NamingResult
-
-logger = logging.getLogger(__name__)
 
 # principal_group key -> central-atom symbol
 _INATE_ESTER_GROUPS = {

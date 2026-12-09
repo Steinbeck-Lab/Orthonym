@@ -20,8 +20,6 @@ Test classes / functions map 1:1 onto the plan's tasks:
 - Task 8.8  test_composite_locant_sort_key (design-contract, pure, BB tuple)
 - Task 8.9  test_apply_skeletal_replacement (design-contract, pure, BB trithia)
             + test_simplify_rejects_heteroatom_bridge (safety-net veto)
-- Task 8.11 test_phane_amplificant_seniority_key_matches_bb_order (design-
-            contract, pure, reuses ring_selection.ring_system_score)
 - Task 8.12 test_phane_formula_veto / test_dispatch_emits_phane_pin
 """
 from __future__ import annotations
@@ -38,7 +36,6 @@ from orthonym.rules.phane import (
     _composite_locant_sort_key,
     _multiplied_amplificant,
     _number_skeleton,
-    _phane_amplificant_seniority_key,
     _phane_formula_veto,
     _simplified_skeletal_name,
     _simplify,
@@ -307,38 +304,6 @@ def test_apply_skeletal_replacement_orders_mixed_elements_by_bb_seniority():
     base_name = "1,4(1,4)-dibenzenacyclohexaphane"
     result = _apply_skeletal_replacement({2: "S", 6: "N"}, base_name)
     assert result == "2-thia-6-aza-1,4(1,4)-dibenzenacyclohexaphane"
-
-
-# ---------------------------------------------------------------------------
-# Task 8.11 -- multi-different-amplificant seniority (design contract, pure)
-# ---------------------------------------------------------------------------
-
-
-@pytest.mark.unit
-def test_phane_amplificant_seniority_key_matches_bb_worked_example_order():
-    """BB worked example:
-    `1(8,5)-quinolina-4(1,4)-phenanthrena-7(1,4)-naphthalenacyclononaphane`
-    -- quinoline (N-heterocycle) is senior to phenanthrene (3 all-carbon
-    rings), senior to naphthalene (2 all-carbon rings) on the most
-    senior amplificant gets the LOWEST superatom locant. Reuses the existing
-    `ring_system_score` (no reimplementation) to derive each
-    amplificant's seniority rank, then verifies `_phane_amplificant_seniority_key`
-    sorts them into exactly the BB citation order."""
-    from orthonym.rules.ring_selection import ring_system_score
-
-    rings = {
-        "quinolina": ("c1ccc2ncccc2c1", (8, 5)),
-        "phenanthrena": ("c1ccc2c(c1)ccc1ccccc12", (1, 4)),
-        "naphthalena": ("c1ccc2ccccc2c1", (1, 4)),
-    }
-    entries = []
-    for label, (smi, attach) in rings.items():
-        mol = Chem.MolFromSmiles(smi)
-        score = ring_system_score(mol, set(range(mol.GetNumAtoms())))
-        entries.append((label, _phane_amplificant_seniority_key(score, attach)))
-
-    ordered = [label for label, _ in sorted(entries, key=lambda e: e[1])]
-    assert ordered == ["quinolina", "phenanthrena", "naphthalena"]
 
 
 # ---------------------------------------------------------------------------

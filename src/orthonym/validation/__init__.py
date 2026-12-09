@@ -28,11 +28,3 @@ __all__ = [
     "opsin_grammar_validate",
     "opsin_grammar_suggest_fix",
 ]
-
-# Conditionally import atom_coverage if it exists (added by plan 45-01)
-try:
-    from .atom_coverage import CoverageResult, validate_atom_coverage
-
-    __all__.extend(["CoverageResult", "validate_atom_coverage"])
-except ImportError:
-    pass

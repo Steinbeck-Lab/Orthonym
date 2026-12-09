@@ -3413,11 +3413,6 @@ _ALKALOID_KEYWORDS = frozenset([
     "morphinone",
 ])
 
-# Flavonoid / other
-_FLAVONOID_KEYWORDS = frozenset([
-    "flavone", "flavanone", "isoflavone", "chromanone", "chromone",
-])
-
 
 def _infer_class_from_derivative_name(name: str) -> Optional[str]:
     """Infer compound class from a derivative's trivial name.

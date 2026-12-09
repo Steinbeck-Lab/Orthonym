@@ -150,7 +150,7 @@ class TestPINDenyOverrides:
     See https://iupac.qmul.ac.uk/BlueBook/P2.html.
     Per internal notes: explicit DENY in PIN list overrides Signal 1 even
     when _is_complete_name returns True. Per internal notes:
-    _OPSIN_NON_PIN_EXCLUSIONS is now derived from _PIN_DENY (single
+    _PIN_DENY replaced the hard-coded _OPSIN_NON_PIN_EXCLUSIONS (single
     source of truth).
     """
 

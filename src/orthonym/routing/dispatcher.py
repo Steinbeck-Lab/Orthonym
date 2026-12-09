@@ -51,7 +51,6 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 
 ORTHONYM_DISPATCH_AUDIT_ENV_VAR: str = "ORTHONYM_DISPATCH_AUDIT"
-_DISPATCH_P99_BUDGET_MS: float = 1.0  # hard gate (informational; benchmark in Plan-03)
 
 
 # ---------------------------------------------------------------------------

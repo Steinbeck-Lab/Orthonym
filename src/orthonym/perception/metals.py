@@ -308,11 +308,6 @@ def detect_metal_complex(mol: "Chem.Mol") -> Optional[MetalComplex]:
     return None
 
 
-_HALIDE_SMARTS_KEYS: FrozenSet[str] = frozenset({
-    '[Cl-]', '[Br-]', '[F-]', '[I-]',
-})
-
-
 #: the metalloids: a bond to one of them counts toward a metal's oxidation number although the table may hold an
 #: entry for it (germanium and antimony joined ``ZERO_VALENT`` on 2026-11-25 for their neutral atoms; the Ge=M of a
 #: germylidene complex, 'dichlorido(dimethylgermylidene)hafnium', is a ligand bond like the Si=M of a silylidene)
@@ -349,8 +344,8 @@ def _build_sigma_ligand_groups(mol: "Chem.Mol",
     Each component becomes a LigandGroup with hapticity_n=1.
 
     For halide leaf-atoms (Cl/Br/F/I directly bonded to metal), produce a
-    single-atom LigandGroup with ligand_smarts_key set per
-    _HALIDE_SMARTS_KEYS so the rules layer can dispatch Grignard vs alkyl.
+    single-atom LigandGroup with ligand_smarts_key set to its "[X-]" key
+    so the rules layer can dispatch Grignard vs alkyl.
 
     A metal admitted to ``BONDED_NAMES`` (``data/metal_scope.py``) also takes a terminal atom joined
     by a double bond (the =O of ``O=[Zn]``) as a ligand of its own, and a metal that carries

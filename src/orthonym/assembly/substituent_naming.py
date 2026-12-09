@@ -5540,35 +5540,6 @@ def sulfino_hydrazonoyl_amido_prefix_from_branch(mol, n_idx: int, s_idx: int,
     return f"{stem}{word}hydrazonamido"
 
 
-def _elide_parent_hydride_ending(base: str):
-    """Elide a parent hydride's ending so ``-yl`` can be appended.
-
-    "GENERAL METHODOLOGY FOR NAMING SUBSTITUENT GROUPS" (the Blue Book):
-    *"Systematic names are formed by using the suffixes 'yl', 'ylidene' and
-    'ylidyne', **with elision of the final letter 'e' of parent hydrides, when
-    present**, according to two methods"* — method (1) (the Blue Book): *"The
-    suffixes 'yl', 'ylidene', and 'ylidyne' **replace the ending 'ane'** of the
-    parent hydride name."*
-
-    The callers previously elided only ``an``/``a`` and left ``ane`` intact,
-    which is how ``ethane`` + ``yl`` became ``ethaneyl`` (BB occurrences of
-    that string: zero).
-
-    Returns the elided stem, or ``None`` when ``base`` carries no elidable
-    parent-hydride ending — in which case the caller keeps its previous
-    behaviour rather than guessing.
-    """
-    if base.endswith('ane'):
-        return base[:-3]          # method (1): 'yl' replaces 'ane'
-    if base.endswith('an'):
-        return base[:-2]
-    if base.endswith('ene') or base.endswith('yne'):
-        return base[:-1]          # method (2): elide only the final 'e'
-    if base.endswith('a'):
-        return base[:-1]
-    return None
-
-
 # --- Functional parents that have NO '-yl' form ------------------------------
 # (the Blue Book, heading "GENERAL METHODOLOGY FOR NAMING SUBSTITUENT
 # GROUPS") licenses the 'yl'/'ylidene'/'ylidyne' suffixes only for a PARENT

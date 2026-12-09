@@ -772,16 +772,9 @@ def _component_result(mol: Chem.Mol, atoms: FrozenSet[int], systems: Sequence[_R
                                criterion=criterion), [])
 
 
-def _component_verdict(mol: Chem.Mol, atoms: FrozenSet[int], systems: Sequence[_RingSystem],
-                       chains: Sequence[Tuple[Node, ...]],
-                       occurrences: Sequence[_Occurrence]) -> Optional[LinearPhaneVerdict]:
-    got = _component_result(mol, atoms, systems, chains, occurrences)
-    return None if got is None else got[0]
-
-
 def principal_groups(mol: Chem.Mol) -> Tuple[Optional[str], Tuple[_Occurrence, ...]]:
     """The senior suffix class of ``mol`` and the occurrences of that class (the principal
-    characteristic groups), read as ``_component_verdict`` reads them; ``(None, ())`` when ``mol`` has no
+    characteristic groups), read as ``_component_result`` reads them; ``(None, ())`` when ``mol`` has no
     group of a suffix class. One occurrence is ``(seniority, class, key, centre, where, attach)``."""
     occurrences = _occurrences(mol)
     if not occurrences:

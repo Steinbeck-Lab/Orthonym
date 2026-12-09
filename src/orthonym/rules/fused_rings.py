@@ -1390,29 +1390,11 @@ def _try_algorithmic_fusion_name(mol, require_certified: bool = False) -> Option
     ri = mol.GetRingInfo()
     atom_rings = ri.AtomRings()
 
-    # Gate: must have at least 2 rings in SSSR (broadening — was != 2)
-    if len(atom_rings) < 2:
-        return None
-
-    # a phase: route base decision through select_base_component
-    # for any N>=2. The naming engine remains 2-ring-only.
-    #
-    # Source: https://iupac.qmul.ac.uk/fusedring/FR23.html
-    # Source: 149-internal notes.
-    from .fused_ring_selection import _enumerate_components, select_base_component
-    components = _enumerate_components(mol)
-    base_atoms, _others = select_base_component(mol, components)
-
+    # Gate: exactly 2 rings in SSSR. The naming engine is 2-ring-only; a system of
+    # 3+ components returns None here (namer's base-component lookup also covers
+    # 2-component systems only), and systematic-name assembly for it is deferred.
     if len(atom_rings) != 2:
-        # 3+ component case (trade-off): emit decision-only.
-        # base_atoms is consumed by namer.Branch 6.5 (Task 02-03) via
-        # features.parent_selection_result; full systematic-name assembly
-        # deferred to 149.x or a phase.
-        logger.debug(
-            "FR-2.3 base decision for 3+ component system %s: %s",
-            Chem.MolToSmiles(mol), base_atoms,
-        )
-        return None  # Decision-only; full name assembly deferred
+        return None
 
     ring1, ring2 = atom_rings[0], atom_rings[1]
     shared = get_shared_atoms(mol, ring1, ring2)

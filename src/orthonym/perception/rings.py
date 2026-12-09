@@ -165,30 +165,6 @@ def is_aromatic_ring(mol, ring_atoms) -> bool:
     return all(mol.GetAtomWithIdx(i).GetIsAromatic() for i in ring_atoms)
 
 
-def get_ring_heteroatoms(mol, ring_atoms) -> List[Tuple[int, str]]:
-    """
-    Get heteroatoms (non-carbon) in a ring.
-    
-    Args:
-        mol: RDKit Mol object
-        ring_atoms: Iterable of atom indices
-        
-    Returns:
-        List of (position_in_ring, element_symbol) tuples
-        Position is 0-indexed within the ring
-    """
-    heteroatoms = []
-    ring_list = list(ring_atoms)
-
-    for pos, idx in enumerate(ring_list):
-        atom = mol.GetAtomWithIdx(idx)
-        symbol = atom.GetSymbol()
-        if symbol != 'C':
-            heteroatoms.append((pos, symbol))
-
-    return heteroatoms
-
-
 def count_ring_double_bonds(mol, ring_atoms) -> int:
     """
     Count double bonds within a ring.
@@ -301,34 +277,6 @@ def _get_spiro_atoms_impl(mol) -> Set[int]:
     return spiro_atoms
 
 
-def get_bridgehead_atoms(mol) -> Set[int]:
-    """
-    Find bridgehead atoms in bridged ring systems.
-
-    Args:
-        mol: RDKit Mol object
-
-    Returns:
-        Set of atom indices that are bridgeheads
-    """
-    ri = mol.GetRingInfo()
-    atom_ring_count = {}
-
-    for ring in ri.AtomRings():
-        for atom_idx in ring:
-            atom_ring_count[atom_idx] = atom_ring_count.get(atom_idx, 0) + 1
-
-    # Bridgehead atoms are in 2+ rings (but not spiro centers)
-    spiro = get_spiro_atoms(mol)
-    bridgeheads = set()
-
-    for atom_idx, count in atom_ring_count.items():
-        if count >= 2 and atom_idx not in spiro:
-            bridgeheads.add(atom_idx)
-
-    return bridgeheads
-
-
 def find_ring_bridgeheads(mol, ring_atoms: Set[int] = None) -> Set[int]:
     """Find von-Baeyer bridgehead atoms: ring-skeletal atoms bonded to >=3
     other ring-skeletal atoms.
@@ -337,9 +285,8 @@ def find_ring_bridgeheads(mol, ring_atoms: Set[int] = None) -> Set[int]:
     VonBaeyerAnalyzer._find_all_bridgeheads, polycyclic.py:425-433). Counts
     only ring-member neighbours, so an exocyclic substituent (camphor's
     gem-dimethyl bridgehead) does NOT disqualify a bridgehead — exactly the
-    fix. This is distinct from get_bridgehead_atoms() (count>=2 ring
-    membership, too loose) which is left unchanged because it is widely
-    imported.
+    fix. This is distinct from a count>=2 ring-membership test, which
+    is too loose.
 
     IUPAC a bridgehead is a skeletal atom bonded to three or more
     other skeletal atoms (excluding H); bridgeheads MAY be quaternary/

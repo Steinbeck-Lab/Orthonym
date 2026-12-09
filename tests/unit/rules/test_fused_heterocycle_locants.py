@@ -15,7 +15,6 @@ from rdkit import Chem
 
 from orthonym.data.fused_heterocycles import (
     FUSED_HETEROCYCLE_DATA,
-    _validate_all_entries,
     match_fused_heterocycle_core,
 )
 from orthonym.namer import name_compound
@@ -37,10 +36,6 @@ class TestDataCompleteness:
             assert locants is not None and len(locants) > 0, (
                 f"Entry '{data.get('name', smiles)}' has empty/missing iupac_locants"
             )
-
-    def test_validate_all_entries_function(self):
-        """The _validate_all_entries() helper must return True."""
-        assert _validate_all_entries() is True
 
     def test_minimum_entry_count(self):
         """There should be at least 70 fused heterocycle entries."""

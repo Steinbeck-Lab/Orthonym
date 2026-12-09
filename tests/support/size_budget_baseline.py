@@ -87,7 +87,6 @@ FUNCTIONS = {
     "src/orthonym/rules/fused_rings.py::_identify_functionalized_substituent#1": 326,
     "src/orthonym/rules/fused_rings.py::_identify_fused_substituent#1": 469,
     "src/orthonym/rules/fused_rings.py::_name_ortho_fused_generate_and_test#1": 373,
-    "src/orthonym/rules/fused_rings.py::_try_algorithmic_fusion_name#1": 210,
     "src/orthonym/rules/fused_rings.py::_try_partial_saturation_name#1": 241,
     "src/orthonym/rules/fused_rings.py::name_fused_heterocycle#1": 246,
     "src/orthonym/rules/heterocycles.py::_mancude_hydro_select#1": 267,
@@ -141,19 +140,19 @@ FUNCTIONS = {
 }
 
 FILES = {
-    "src/orthonym/assembly/composer.py": 12533,
-    "src/orthonym/assembly/substituent_enumerator.py": 6527,
-    "src/orthonym/assembly/substituent_naming.py": 9305,
+    "src/orthonym/assembly/composer.py": 12503,
+    "src/orthonym/assembly/substituent_enumerator.py": 6446,
+    "src/orthonym/assembly/substituent_naming.py": 9276,
     "src/orthonym/data/opsin_imports/aryl_groups.py": 7782,
     "src/orthonym/data/opsin_imports/carboxylic_acids_opsin.py": 5346,
     "src/orthonym/data/opsin_imports/simple_groups.py": 8895,
     "src/orthonym/data/opsin_imports/substituent_names_opsin.py": 8496,
     # ION3: +2 lines, the import and the call of the last charged rescue (rules/charged_fallback.py).
-    "src/orthonym/namer.py": 10759,
-    "src/orthonym/rules/benzene.py": 5928,
-    "src/orthonym/rules/fused_rings.py": 5591,
+    "src/orthonym/namer.py": 10754,
+    "src/orthonym/rules/benzene.py": 5892,
+    "src/orthonym/rules/fused_rings.py": 5573,
     "src/orthonym/rules/heterocycles.py": 5712,
-    "src/orthonym/rules/ions.py": 7647,
+    "src/orthonym/rules/ions.py": 7615,
     "src/orthonym/rules/multiplicative.py": 5197,
     "src/orthonym/rules/spiro.py": 6982,
 }

@@ -91,18 +91,6 @@ BICYCLO_RETAINED_NAMES: Dict[str, str] = {
 }
 
 
-# Mapping from descriptor to retained name (for systems named by descriptor)
-# These are NOT true retained names but are commonly used
-BICYCLO_DESCRIPTOR_NAMES: Dict[str, str] = {
-    "bicyclo[2.2.1]": "bicyclo[2.2.1]",
-    "bicyclo[2.2.2]": "bicyclo[2.2.2]",
-    "bicyclo[3.2.1]": "bicyclo[3.2.1]",
-    "bicyclo[1.1.0]": "bicyclo[1.1.0]",
-    "bicyclo[1.1.1]": "bicyclo[1.1.1]",
-    "bicyclo[2.1.0]": "bicyclo[2.1.0]",
-}
-
-
 # ============================================================================
 # Lookup Functions
 # ============================================================================

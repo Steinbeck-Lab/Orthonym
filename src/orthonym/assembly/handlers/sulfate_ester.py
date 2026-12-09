@@ -13,12 +13,9 @@ References:
 """
 from __future__ import annotations
 
-import logging
 from typing import Any, Optional
 
 from ..name_tree import NameTreeNode, NamingResult
-
-logger = logging.getLogger(__name__)
 
 _SULFATE_ESTER_GROUPS = ("sulfate_diester", "sulfate_monoester")
 

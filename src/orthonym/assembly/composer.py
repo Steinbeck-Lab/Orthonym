@@ -467,36 +467,6 @@ def _enrich_handler_name(features, base_name, handler_id="unknown",
     return enriched_name
 
 
-def _confidence_gate(name: str, handler_id: str, features) -> bool:
-    """Check if a Tier B handler name meets the confidence threshold.
-
-    Computes confidence score for the handler's output and returns True
-    if the name is acceptable (confidence >= CONFIDENCE_GATE_THRESHOLD),
-    False if the handler should fall through to the next handler.
-
-    This gates Tier B handlers to prevent low-quality names from being
-    returned when the handler only covers a small fraction of the molecule.
-
-    Args:
-        name: The handler's output name (after enrichment).
-        handler_id: Handler identifier (e.g., 'boronic_acid', 'urea').
-        features: MolecularFeatures object.
-
-    Returns:
-        True if name should be accepted, False if handler should fall through.
-    """
-    from .coverage_scoring import CONFIDENCE_GATE_THRESHOLD, compute_confidence
-
-    cand = compute_confidence(name, handler_id, features)
-    if cand.confidence < CONFIDENCE_GATE_THRESHOLD:
-        logger.debug(
-            "CONFIDENCE_GATE: %s rejected (%.2f < %.2f) name=%s",
-            handler_id, cand.confidence, CONFIDENCE_GATE_THRESHOLD, name[:60],
-        )
-        return False
-    return True
-
-
 def _find_attach_idx_in_frag(mol, sub_info, parent_atoms):
     """Find the attachment atom index within a substituent fragment.
 

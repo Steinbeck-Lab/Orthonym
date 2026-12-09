@@ -135,7 +135,7 @@ def test_non_int_non_tuple_values_filtered_triggering_fallback():
 def test_min_safe_after_coercion():
     """Regression guard for parent_selection.py:416 min() hazard.
 
-    _compare_multiple_bond_locants does min(ring_pos[a], ring_pos[b]).
+    A caller that does min(ring_pos[a], ring_pos[b]) needs one value type.
     Mixed int + tuple would raise TypeError on Python 3. After a phase
     homogeneity coercion inside _build_ring_pos, every value is the
     same type, so min() is safe.

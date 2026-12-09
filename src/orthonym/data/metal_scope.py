@@ -128,7 +128,7 @@ Mechanisms (each is a constant below; a task that builds a mechanism adds its co
     'zinc—chloride (1/2)' balances the charges itself and reads zinc(2+), 'zinc(0)—chloride (1/2)'
     reads the neutral atom drawn. User decision 2026-10-30: such literal names are wanted for PubChem's
     neutral-metal drawings (it replaces decision 2 of 2026-10-13, no producer for a neutral atom beside
-    anions). The producer is ``rules.adducts._zero_metal_name``, tried only when the name without the zero
+    anions). The producer is ``rules.adducts._zero_metal_drawn_name``, tried only when the name without the zero
     does not read back to the drawing; the name is never a PIN (the Blue Book). The metals
     admitted are the ones the panel of the lane measured (`internal notes`).
 

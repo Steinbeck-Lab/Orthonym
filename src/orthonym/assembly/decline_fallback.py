@@ -21,8 +21,6 @@ from ..var_scope import var_scope
 #: so only the caller's own call takes a fallback and its row says so
 _AS_DRAWN: "contextvars.ContextVar[bool]" = contextvars.ContextVar("orthonym_decline_fallback_as_drawn", default=False)
 
-#: the ``source`` of a fallback row
-SOURCES = frozenset({"sulfoxide_drawing", "aziridine_nitrogen"})
 #: the tiers a name can have, best first: a fallback row never carries a better one than the row it was built on
 _TIERS = ("pin_verified", "pin_unverified", "systematic_verified", "best_effort")
 #: declines a fallback does not retry: the call ran out of its time

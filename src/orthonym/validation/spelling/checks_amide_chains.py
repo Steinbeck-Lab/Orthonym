@@ -30,8 +30,6 @@ from ..pin_spelling import SpellingFailure, register
 from .models import read_units
 
 _AMIDE = Chem.MolFromSmarts("[CX3;!R](=[OX1])[NX3;!R;!$(N-[!#6;!#1])]")
-#: the order of the kinds in which the producers take the principal group (primary before secondary before tertiary)
-_KIND_ORDER = {0: 0, 1: 1, 2: 2}
 
 
 def _longest_paths(mol, start: int):

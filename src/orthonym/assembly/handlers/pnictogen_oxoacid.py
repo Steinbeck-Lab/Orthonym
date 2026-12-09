@@ -22,12 +22,9 @@ cascade-continuation) for a substituent the simple namer cannot prove.
 """
 from __future__ import annotations
 
-import logging
 from typing import Any, Callable, Optional, Tuple
 
 from ..name_tree import NameTreeNode, NamingResult
-
-logger = logging.getLogger(__name__)
 
 # functional-group key -> (rules.phosphorus function name, IUPAC cite)
 # a phase adds the six TRIVALENT -ous organo-oxoacids (P, As, Sb) — the same

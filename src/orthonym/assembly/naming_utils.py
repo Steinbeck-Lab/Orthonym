@@ -2311,9 +2311,6 @@ _BIS_SUFFIX_EXCEPTION_TOKENS: frozenset = frozenset({
     'dithioperoxol', 'diselenoperoxol', 'ditelluroperoxol',
 })
 
-# Backwards-compatible alias: several sibling modules and tests import this name.
-_BIS_SUFFIX_EXCEPTIONS = tuple(sorted(_BIS_SUFFIX_EXCEPTION_TOKENS))
-
 # `### ` spells the same suffixes with an ITALIC
 # CHALCOGEN LOCANT (`thioic O-acid`, `dithioic S-acid`, `selenoic Se-acid`) and
 # notes the locants are "normally ... omitted".  Keying the exception on the
@@ -3534,12 +3531,11 @@ def format_substituent_prefix(name: str, locants: List[int], count: int) -> str:
     * it claimed the predicates "DISAGREE today ... on 'trifluoromethyl'/
       'tert-butyl': is_complex_substituent True but _has_positional_locants
       False". `is_complex_substituent('tert-butyl')` is **False**;
-    * it claimed they are independent. `_has_positional_locants` now DELEGATES
-      (`rules/amides.py`: `return is_complex_substituent(name)`), so the two
-      cannot disagree at all;
-    * it called the consolidation test an "xfail-strict tripwire". That marker is
-      gone — `tests/unit/assembly/test_needs_parens_consolidation.py` now plainly
-      asserts the equality and PASSES.
+    * it claimed they are independent. `_has_positional_locants` came to
+      DELEGATE (`return is_complex_substituent(name)`), so the two could not
+      disagree at all; the delegate, which nothing but a test called, is gone;
+    * it called the consolidation test an "xfail-strict tripwire". That marker
+      went, and the test went with the delegate.
 
     Line numbers are deliberately omitted above: the previous ones (525, 461, 32)
     had all drifted, which is what made the inventory unfollowable. The

@@ -5,8 +5,7 @@ Verifies that:
 1. HANDLER_PRIORITY dict contains entries for all handler types (33+ entries)
 2. CONFIDENCE_GATE_THRESHOLD is set at 0.40
 3. Tier B handlers use confidence gating before returning
-4. _confidence_gate function correctly rejects low-confidence names
-5. High-confidence handler names still pass through correctly
+4. High-confidence handler names still pass through correctly
 """
 
 import pytest
@@ -74,48 +73,7 @@ def test_confidence_gate_threshold():
 
 
 # ---------------------------------------------------------------------------
-# 2. _confidence_gate function tests
-# ---------------------------------------------------------------------------
-
-@pytest.mark.unit
-def test_confidence_gate_exists():
-    """_confidence_gate function is importable from composer."""
-    from orthonym.assembly.composer import _confidence_gate
-    assert callable(_confidence_gate)
-
-
-@pytest.mark.unit
-def test_confidence_gate_accepts_high_confidence():
-    """_confidence_gate returns True for high-confidence names."""
-    from orthonym.assembly.composer import _confidence_gate
-    features = _make_features("OB(O)c1ccccc1")  # phenylboronic acid
-    # A name that covers the molecule well should pass
-    result = _confidence_gate("phenylboronic acid", "boronic_acid", features)
-    assert result is True, "High-confidence name should pass gate"
-
-
-@pytest.mark.unit
-def test_confidence_gate_rejects_low_confidence():
-    """_confidence_gate returns False for low-confidence names."""
-    from orthonym.assembly.composer import _confidence_gate
-    # A large molecule with a tiny, non-retained name -> low confidence
-    features = _make_features(
-        "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",  # triacontane (30 carbons)
-        functional_groups={'alcohol': [(1,)]},
-        principal_group='alcohol',
-        principal_group_atoms=[(1,)],
-        substituents={0: [[2, 3]]},
-        ring_substituents={},
-        heterocycle_substituents={},
-        benzene_substituents={},
-    )
-    # A very short name for a 30-atom molecule: should be rejected
-    result = _confidence_gate("ol", "thioether", features)
-    assert result is False, "Low-confidence name should be rejected"
-
-
-# ---------------------------------------------------------------------------
-# 3. End-to-end tests: Tier B handlers with confidence gating
+# 2. End-to-end tests: Tier B handlers with confidence gating
 # ---------------------------------------------------------------------------
 
 @pytest.mark.unit
@@ -133,7 +91,7 @@ def test_tier_b_high_confidence_passes(smiles, expected_fragment, handler_desc):
 
 
 # ---------------------------------------------------------------------------
-# 4. compute_confidence integration with Tier B handler IDs
+# 3. compute_confidence integration with Tier B handler IDs
 # ---------------------------------------------------------------------------
 
 @pytest.mark.unit

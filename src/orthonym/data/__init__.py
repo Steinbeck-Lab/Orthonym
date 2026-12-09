@@ -140,7 +140,6 @@ def _is_complete_name(name: str) -> bool:
 import json
 from pathlib import Path
 
-_PIN_LIST_PATH = Path(__file__).parent / "iupac_2013_pin_list.json"
 # a phase REVIEW: standardise on a broad except clause for both
 # JSON loaders. Previously the PIN list loader caught only
 # FileNotFoundError, while the round-trip cache loader caught
@@ -213,12 +212,6 @@ def _passes_promotion_signals(smiles: str, name: str) -> bool:
     if _PROVISIONAL_MODE:
         return True
     return smiles in _ROUNDTRIP_PASS
-
-
-# a phase: _OPSIN_NON_PIN_EXCLUSIONS DERIVED from JSON allow-list
-# (single source of truth). Preserved as frozenset alias for backward-compat
-# with downstream readers.
-_OPSIN_NON_PIN_EXCLUSIONS = _PIN_DENY
 
 
 # --- PA1 R5: governing the SECOND retained-name surface -----------------------

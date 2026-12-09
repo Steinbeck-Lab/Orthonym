@@ -438,35 +438,6 @@ class TestNitrileDetection:
     """Test nitrile detection helper functions."""
 
     @pytest.mark.unit
-    def test_detect_benzene_nitrile_true(self):
-        """_detect_benzene_nitrile returns True for benzonitrile."""
-        from orthonym.rules.benzene import _detect_benzene_nitrile, get_benzene_ring
-        mol = Chem.MolFromSmiles('c1ccccc1C#N')
-        ring = get_benzene_ring(mol)
-        result = _detect_benzene_nitrile(mol, ring)
-        assert result['is_nitrile'] is True
-        assert len(result['nitrile_positions']) == 1
-
-    @pytest.mark.unit
-    def test_detect_benzene_nitrile_false_for_plain_benzene(self):
-        """_detect_benzene_nitrile returns False for plain benzene."""
-        from orthonym.rules.benzene import _detect_benzene_nitrile, get_benzene_ring
-        mol = Chem.MolFromSmiles('c1ccccc1')
-        ring = get_benzene_ring(mol)
-        result = _detect_benzene_nitrile(mol, ring)
-        assert result['is_nitrile'] is False
-        assert len(result['nitrile_positions']) == 0
-
-    @pytest.mark.unit
-    def test_detect_benzene_nitrile_false_for_toluene(self):
-        """_detect_benzene_nitrile returns False for toluene."""
-        from orthonym.rules.benzene import _detect_benzene_nitrile, get_benzene_ring
-        mol = Chem.MolFromSmiles('Cc1ccccc1')
-        ring = get_benzene_ring(mol)
-        result = _detect_benzene_nitrile(mol, ring)
-        assert result['is_nitrile'] is False
-
-    @pytest.mark.unit
     def test_identify_nitrile_substituent(self):
         """_identify_substituent detects nitrile as a substituent."""
         from orthonym.rules.benzene import get_benzene_ring, get_benzene_substituents

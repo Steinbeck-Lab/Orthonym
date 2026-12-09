@@ -27,7 +27,6 @@ import pytest
 from orthonym.assembly.substituent_naming import (
     ATTACH_LOCANT_UNKNOWN,
     _add_substituent_stereo,
-    _elide_parent_hydride_ending,
     parent_to_prefix,
 )
 
@@ -133,23 +132,16 @@ def test_caller_propagates_none_rather_than_emitting_a_word():
 # 3. (the Blue Book) elision of the final 'e' -- no `...aneyl`
 # --------------------------------------------------------------------------
 
-# residue Task A: the multi-FG branches that used to drive these cases now
+# residue Task A: the multi-FG branches that used to elide these stems now
 # decline -- every locant in 'ethane-1,2-diol' belongs to the CAPPED molecule's
 # numbering (the Blue Book), and the count/name pair is not injective over
-# fragments. The ELISION rule itself is unchanged and still live, so the cases
-# are re-pointed at `_elide_parent_hydride_ending`, which performs it.
+# fragments. The stems stay probes of test_no_probe_produces_an_invented_token.
 ELISION_CASES = [
     ("ethane", "eth"),
     ("propane", "prop"),
     ("hexane", "hex"),
     ("cyclohexane", "cyclohex"),
 ]
-
-
-@pytest.mark.parametrize("stem,expected", ELISION_CASES)
-def test_final_e_is_elided_before_yl(stem, expected):
-    """method (1) (the Blue Book): 'yl' REPLACES the ending 'ane'."""
-    assert _elide_parent_hydride_ending(stem) == expected
 
 
 def test_no_output_ends_in_aneyl():

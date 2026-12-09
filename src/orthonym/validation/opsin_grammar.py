@@ -116,11 +116,6 @@ _HY3_MISSING_HYPHEN_RE = re.compile(
 _HY3_REPAIR_RE = re.compile(
     r"(?P<digits>\d+[a-z]?(?:,\d+[a-z]?)*,\d+)(?P<letter>[a-z]{2})")
 
-# The regexTokens.xml resource inside the OPSIN jar is byte-identical to the
-# submodule copy. Reading it from the bundled jar removes the dependency on the
-# OPSIN source tree, so a source install without the submodule still works.
-_REGEX_TOKENS_JAR_ENTRY = "uk/ac/cam/ch/wwmm/opsin/resources/regexTokens.xml"
-
 
 _VENDORED_REGEX_TOKENS = Path(__file__).resolve().parent.parent / "data" / "opsin_imports" / "regex_tokens_xml.json"
 

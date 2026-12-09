@@ -1525,23 +1525,6 @@ def _get_heteroatom_pairs(
     return sorted(pairs)
 
 
-def _get_heteroatom_locants(backbone: List[int], mol: Chem.Mol) -> List[int]:
-    """Get sorted positional locants of embedded heteroatoms in a backbone.
-
-    Retained as the positional-only primitive (kind-agnostic); the
-    element-aware ``_get_heteroatom_pairs`` is preferred for numbering
-    decisions.
-
-    Args:
-        backbone: List of atom indices.
-        mol: RDKit molecule object.
-
-    Returns:
-        Sorted list of 1-based locants for embedded heteroatoms.
-    """
-    return [loc for loc, _ in _get_heteroatom_pairs(backbone, mol)]
-
-
 def _build_replacement_name(
     chain_length: int,
     heteroatom_positions: List[Tuple[int, str]],

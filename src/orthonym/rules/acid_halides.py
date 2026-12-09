@@ -50,13 +50,6 @@ HALIDE_WORDS = {
     "acyl_isothiocyanate": "isothiocyanate",   # 'oxalyl diisothiocyanate (PIN)'
 }
 
-# Halogen prefix names (for substituent halogens that are NOT part of acid halide)
-HALOGEN_PREFIX = {
-    "Cl": "chloro",
-    "Br": "bromo",
-    "F": "fluoro",
-}
-
 # W3-P06: halide functional-class word keyed by element symbol, cited in
 # ALPHABETICAL order bromide < chloride < fluoride < iodide (/).
 _HALIDE_WORD = {"F": "fluoride", "Cl": "chloride", "Br": "bromide", "I": "iodide"}
