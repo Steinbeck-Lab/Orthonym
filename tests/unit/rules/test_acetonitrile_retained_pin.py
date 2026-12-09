@@ -51,7 +51,6 @@ TARGETS = [
     ("N#CC(c1ccc(Cl)cc1)c1ccccc1", "(4-chlorophenyl)(phenyl)acetonitrile"),
     ("N#CC(Br)(Cl)c1ccccc1", "bromo(chloro)(phenyl)acetonitrile"),
     ("N#C[C@H](O)c1ccccc1", "(R)-hydroxy(phenyl)acetonitrile"),   # bare alpha descriptor
-    ("N#CC(=NO)c1ccccc1", "(hydroxyimino)(phenyl)acetonitrile"),
     ("N#CC=C1CCCCC1", "cyclohexylideneacetonitrile"),
     ("CCN(C)CC#N", "[ethyl(methyl)amino]acetonitrile"),
     ("N#CCOC", "methoxyacetonitrile"),
@@ -96,6 +95,19 @@ def best_effort_engine():
 def test_retained_parent_table_is_the_acid_and_the_nitrile():
     """One table drives the acid and nitrile arms of both producers."""
     assert RETAINED_C2_PARENT_BY_SUFFIX == {"oic acid": "acetic acid", "nitrile": "acetonitrile"}
+
+
+# Changed asserted value (lane imp, 2026-12-09): '(hydroxyimino)(phenyl)acetonitrile' was a PIN row. The C(=N-OH)-CN
+# carbon is an N-hydroxy imidoyl cyanide, an acid pseudohalide (class 10, above nitriles, the Blue Book) on the
+# reading of the acyl pseudohalide rule (the Blue Book) with the preferred prefix
+# 'N-hydroxybenzenecarboximidoyl' (the Blue Book); the book prints no example of the arm and one printed name
+# points the other way (the Blue Book), so the reading is contested and the name ships below the PIN label.
+# UNVERIFIED by a printed example: it rests on the rule text and the contested-goes-below rule. OPSIN reads
+# 'N-hydroxybenzenecarboximidoyl cyanide' back to this structure. With the imidoyl check unregistered this test fails.
+def test_hydroxyimino_acetonitrile_keeps_its_name_below_the_pin(default_engine, best_effort_engine):
+    assert default_engine.name_tiered("N#CC(=NO)c1ccccc1")["tier"] != "pin_verified"
+    row = best_effort_engine.name_tiered("N#CC(=NO)c1ccccc1")
+    assert (row["name"], row["tier"]) == ("(hydroxyimino)(phenyl)acetonitrile", "systematic_verified"), row
 
 
 @pytest.mark.parametrize("smiles,expected", TARGETS)
