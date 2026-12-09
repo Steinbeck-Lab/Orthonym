@@ -2137,8 +2137,8 @@ def _is_inorganic_acid(mol, smiles, canonical_smiles, features=None, **kwargs) -
     """; priority 40 (before ORGANOMETALLIC@50 so silicic acid is
     not claimed as a Si organometallic).
 
-    PURE: exact full-molecule canonical-SMILES match only (zero false positives;
-    charged conjugate bases / esters / derivatives never match). No mutation.
+    Table arms: exact full-molecule canonical-SMILES match (charged conjugate bases never match); the ester arms
+    (silicates, P-halide esters, boron and phosphorus(III) esters) name the caller's molecule by its structure.
     """
     if mol is None:
         return False

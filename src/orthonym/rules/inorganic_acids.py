@@ -2479,8 +2479,9 @@ def name_inorganic_acid(mol) -> Optional[str]:
     derivative (acid halide / amide / carbonic-FRN acid), the tetraalkyl silicate
     ester, else ``None``.
 
-    Pure: no mol mutation, no global state. Recomputes the RDKit canonical
-    SMILES so the key matches regardless of how the input was written.
+    No mol mutation by the table lookups; the boron and phosphorus(III) ester arm reads the caller's input (a
+    thread-local) and assigns CIP labels with the canonical labeller. Recomputes the RDKit canonical SMILES so the
+    key matches regardless of how the input was written.
     """
     if mol is None:
         return None
@@ -2542,6 +2543,12 @@ def name_inorganic_acid(mol) -> Optional[str]:
     p_frn_ester = name_p_frn_ester(mol)
     if p_frn_ester is not None:
         return p_frn_ester
+    # Esters of the boron acids and of the phosphorus(III) acids with carbon groups on the centre ('phenyl
+    # dimethylborinate', 'methyl diphenylphosphinite'); the producer declines any molecule with a senior class.
+    from .boron_phosphorus_esters import name_boron_phosphorus_ester
+    bp_ester = name_boron_phosphorus_ester(mol)
+    if bp_ester is not None:
+        return bp_ester
     # W3-P10: chalcogen-prefix FRN on silicic acid (thiosilicic).
     si_frn = name_silicic_acid_frn(mol)
     if si_frn is not None:
