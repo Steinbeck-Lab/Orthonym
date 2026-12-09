@@ -116,14 +116,21 @@ def test_a_name_outside_the_class_passes(smiles, name):
     assert check(Chem.MolFromSmiles(smiles), name) is None
 
 
-BELOW_THE_PIN = ["B(OCCN)(OCCN)OCCN", "CCB(CC)OCc1ccccc1", "C1=CC=C(C=C1)P(C2=CC=CC=C2)OCC3=CN=CC=C3"]
+# Changed asserted value (lane bpe2, 2026-12-09): these rows used to assert only that no PIN label ships, because no
+# producer wrote the ester name and the borane or phosphane name is no PIN. The ester producer now writes the name this
+# file lists as correct, and that is the PIN: "Esters of mononuclear noncarbon acids are named in the same way as esters
+# of organic acids" (the Blue Book), 'phenyl dimethylborinate (PIN)' (the Blue Book), 'methyl
+# diphenylphosphinite (PIN)' (the Blue Book), the boron acid names being the basis of ester PINs
+# (the Blue Book). Each name reads back to the full InChIKey with OPSIN; with the ester producer switched off
+# these rows fail.
+NOW_THE_ESTER_PIN = ["B(OCCN)(OCCN)OCCN", "CCB(CC)OCc1ccccc1", "C1=CC=C(C=C1)P(C2=CC=CC=C2)OCC3=CN=CC=C3"]
 
 
 @pytest.mark.opsin_gate
-@pytest.mark.parametrize("smiles", BELOW_THE_PIN)
-def test_no_pin_label_for_the_borane_or_phosphane_name(opsin_gate, smiles):
+@pytest.mark.parametrize("smiles", NOW_THE_ESTER_PIN)
+def test_the_ester_name_is_the_pin_not_the_borane_or_phosphane_name(opsin_gate, smiles):
     row = _tiered_namer("pin", "pin").name_tiered(smiles)
-    assert row["tier"] != "pin_verified", (row["name"], row["tier"])
+    assert (row["name"], row["tier"]) == (ESTER_NAMES[smiles], "pin_verified"), (row["name"], row["tier"])
 
 
 # A charge that cancels inside its group (nitro, azide, diazo, isocyanide) makes no ion, and an N-OH of an oxime, a
@@ -203,8 +210,10 @@ def test_both_drawings_of_an_azide_or_diazo_group_get_one_verdict(pair):
     assert len(verdicts) == 1
 
 
+# Changed asserted value (lane bpe2, 2026-12-09), the same evidence as NOW_THE_ESTER_PIN: a nitro group is no ion,
+# so the ester stays the senior class and its name is the PIN.
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles", ["CCB(CC)OCc1ccc([N+](=O)[O-])cc1", "CCP(CC)OCc1ccc([N+](=O)[O-])cc1"])
-def test_no_pin_label_for_the_nitro_rows(opsin_gate, smiles):
+def test_the_nitro_rows_get_the_ester_pin(opsin_gate, smiles):
     row = _tiered_namer("pin", "pin").name_tiered(smiles)
-    assert row["tier"] != "pin_verified", (row["name"], row["tier"])
+    assert (row["name"], row["tier"]) == (CHARGE_PAIR_OR_N_OH_ESTERS[smiles], "pin_verified"), (row["name"], row["tier"])
