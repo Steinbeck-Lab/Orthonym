@@ -100,6 +100,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from rdkit import Chem
 
+from ..perception.graph_utils import bfs_substituent_outside
+
 logger = logging.getLogger(__name__)
 
 # The sulfonamide S-N unit, proved structurally: a four-connected sulfur
@@ -192,21 +194,7 @@ def _branch_atoms(mol: Any, start: int, blocked: int) -> List[int]:
     the branch. The attachment atom is first, which is the ordering
     ``_name_n_substituent`` requires.
     """
-    from collections import deque
-
-    seen = {blocked}
-    order: List[int] = []
-    queue = deque([start])
-    while queue:
-        idx = queue.popleft()
-        if idx in seen:
-            continue
-        seen.add(idx)
-        order.append(idx)
-        for nb in mol.GetAtomWithIdx(idx).GetNeighbors():
-            if nb.GetIdx() not in seen:
-                queue.append(nb.GetIdx())
-    return order
+    return bfs_substituent_outside(mol, start, {blocked})
 
 
 def _collect_n_substituents(

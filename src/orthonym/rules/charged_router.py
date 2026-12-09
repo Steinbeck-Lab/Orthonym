@@ -3154,21 +3154,10 @@ def _aminium_or_azaniumyl(neutral_name: str, sites, mol) -> str:
     return name_aminium_cation(neutral_name) or ''
 
 
-def _quaternary_rt_ok(name: str, mol) -> bool:
-    """Mono-cation OPSIN round-trip backstop for the quaternary-aminium name.
-
-    a phase.1 (183 precedent): parse the generated ``name`` back
-    through OPSIN and confirm it reconstructs the SAME structure as ``mol`` (strict
-    RDKit-canonical identity). A malformed quaternary name therefore fails CLOSED
-    (the caller returns '') rather than shipping a structurally-wrong name.
-
-    Fails OPEN (returns True) when the OPSIN jar is absent / the subprocess could
-    NOT run (timeout / OSError), mirroring the existing fail-open-on-jar-missing
-    convention so CI without OPSIN does not block. Uses the shared 10s-timeout
-    ``OpsinOracle._invoke_opsin`` (NO ``-r`` flag — that radical-allowing change is
-    Plan 04, not this gate). This is the targeted backstop for the rare
-    quaternary class, NOT a new gate for all rows.
-    """
+def _opsin_read_back(name: str):
+    """OPSIN's SMILES for ``name`` (the read-back shared by the two round-trip backstops below), or the
+    verdict itself: False for an empty name or a definitive OPSIN rejection (fail CLOSED); True when OPSIN
+    cannot run (fail OPEN, so CI without OPSIN does not block)."""
     if not name:
         return False
     try:
@@ -3191,6 +3180,27 @@ def _quaternary_rt_ok(name: str, mol) -> bool:
     if not opsin_smi:
         # OPSIN ran and DEFINITIVELY rejected the name -> fail CLOSED.
         return False
+    return opsin_smi
+
+
+def _quaternary_rt_ok(name: str, mol) -> bool:
+    """Mono-cation OPSIN round-trip backstop for the quaternary-aminium name.
+
+    a phase.1 (183 precedent): parse the generated ``name`` back
+    through OPSIN and confirm it reconstructs the SAME structure as ``mol`` (strict
+    RDKit-canonical identity). A malformed quaternary name therefore fails CLOSED
+    (the caller returns '') rather than shipping a structurally-wrong name.
+
+    Fails OPEN (returns True) when the OPSIN jar is absent / the subprocess could
+    NOT run (timeout / OSError), mirroring the existing fail-open-on-jar-missing
+    convention so CI without OPSIN does not block. Uses the shared 10s-timeout
+    ``OpsinOracle._invoke_opsin`` (NO ``-r`` flag — that radical-allowing change is
+    Plan 04, not this gate). This is the targeted backstop for the rare
+    quaternary class, NOT a new gate for all rows.
+    """
+    opsin_smi = _opsin_read_back(name)
+    if isinstance(opsin_smi, bool):
+        return opsin_smi
     try:
         opsin_canon = canon_smiles(opsin_smi)
         mol_canon = Chem.MolToSmiles(mol, canonical=True)
@@ -3215,22 +3225,9 @@ def _uronium_rt_ok(name: str, mol) -> bool:
     mirroring ``_quaternary_rt_ok`` so CI without OPSIN does not block; fails CLOSED
     (False) on a definitive OPSIN rejection or an InChIKey mismatch.
     """
-    if not name:
-        return False
-    try:
-        from ..assembly.retained_substitution import OpsinOracle
-        from ..validation.opsin_roundtrip import _find_opsin_jar
-        _jar = _find_opsin_jar()
-        oracle = OpsinOracle(opsin_jar=_jar)
-        if oracle._jar is None:
-            return True  # jar missing -> fail OPEN
-        opsin_smi, ran = oracle._invoke_opsin(name)
-    except Exception:
-        return True
-    if not ran:
-        return True
-    if not opsin_smi:
-        return False
+    opsin_smi = _opsin_read_back(name)
+    if isinstance(opsin_smi, bool):
+        return opsin_smi
     try:
         from rdkit.Chem import inchi
         op_mol = Chem.MolFromSmiles(opsin_smi)

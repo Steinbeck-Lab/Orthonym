@@ -9,16 +9,7 @@ sulfonic esters (program 11); an acyl group without a ring is left to the later 
 """
 from typing import Dict
 
-
-def _acid_side(mol, carbonyl_c: int, ester_o: int) -> set:
-    side, stack = set(), [carbonyl_c]
-    while stack:
-        x = stack.pop()
-        if x in side or x == ester_o:
-            continue
-        side.add(x)
-        stack.extend(nb.GetIdx() for nb in mol.GetAtomWithIdx(x).GetNeighbors())
-    return side
+from .ylidene_branch import whole_branch
 
 
 def consume_ring_acyloxy(mol, sub_set, consumed, add_prefix) -> bool:
@@ -42,7 +33,7 @@ def consume_ring_acyloxy(mol, sub_set, consumed, add_prefix) -> bool:
         hosts = [n.GetIdx() for n in o.GetNeighbors() if n.GetSymbol() == "C" and n.GetIdx() not in acyl_idx]
         if len(acyl) != 1 or len(hosts) != 1 or hosts[0] in consumed or mol.GetAtomWithIdx(hosts[0]).IsInRing():
             continue
-        side = _acid_side(mol, acyl[0].GetIdx(), idx)
+        side = whole_branch(mol, acyl[0].GetIdx(), (idx,))
         if (not side <= set(sub_set) or hosts[0] in side or side & consumed
                 or not any(mol.GetAtomWithIdx(a).IsInRing() for a in side)):
             continue

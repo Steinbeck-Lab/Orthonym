@@ -10,6 +10,8 @@ appended '-carboxylic acid', '-carbaldehyde', '-carbonitrile', '-carboxamide' of
 """
 from typing import List, Optional, Set, Tuple
 
+from .ylidene_branch import whole_branch
+
 _INLINE = {'ol': 'O', 'amine': 'N', 'thiol': 'S'}
 _APPENDED = ('carboxylic acid', 'carbaldehyde', 'carbonitrile', 'carboxamide')
 
@@ -39,7 +41,7 @@ def fused_suffix_plan(mol, features, ring_set) -> Optional[Tuple[str, List[int],
         if not _touches_ring(mol, heads_on, ring_set):
             # a group on a side chain: a prefix of this parent while no branch holds more such groups than the ring
             # does (most principal groups, then a ring before a chain)
-            comp = frozenset(_branch_of(mol, off[0], ring_set)) if off else frozenset()   # (the O of -CH2OH is off the ring)
+            comp = frozenset(whole_branch(mol, off[0], ring_set)) if off else frozenset()   # (the O of -CH2OH is off the ring)
             branch_counts[comp] = branch_counts.get(comp, 0) + 1
             continue
         if core in _INLINE:
@@ -72,15 +74,3 @@ def fused_suffix_plan(mol, features, ring_set) -> Optional[Tuple[str, List[int],
 def _touches_ring(mol, atoms, ring_set) -> bool:
     """True when one of ``atoms`` is bonded to the ring system."""
     return any(nb.GetIdx() in ring_set for i in atoms for nb in mol.GetAtomWithIdx(i).GetNeighbors())
-
-
-def _branch_of(mol, start: int, ring_set) -> Set[int]:
-    """The atoms outside the ring system reached from ``start``."""
-    seen, stack = set(), [start]
-    while stack:
-        i = stack.pop()
-        if i in seen or i in ring_set:
-            continue
-        seen.add(i)
-        stack.extend(nb.GetIdx() for nb in mol.GetAtomWithIdx(i).GetNeighbors())
-    return seen

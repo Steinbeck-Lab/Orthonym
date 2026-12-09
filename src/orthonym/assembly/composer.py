@@ -1664,6 +1664,35 @@ def _try_name_n_oxide(features: Any) -> Optional[str]:
         return _name_imine_n_oxide(mol, imine_matches)
 
 
+def _named_without_oxide(mol, n_idx: int, o_idx: int):
+    """``(base molecule, its name)`` for an N-oxide: the O- removed (bond first, then atom: the one removal
+    shifts only the indices above it) and the N+ neutralised, the base named recursively; None when the base
+    does not sanitise or its naming raises. The name may be empty (the callers decline)."""
+    from rdkit import Chem
+    from rdkit.Chem import RWMol
+
+    rw = RWMol(mol)
+    rw.GetAtomWithIdx(n_idx).SetFormalCharge(0)
+    rw.RemoveBond(n_idx, o_idx)
+    rw.RemoveAtom(o_idx)
+
+    try:
+        modified_mol = rw.GetMol()
+        Chem.SanitizeMol(modified_mol)
+        modified_smiles = Chem.MolToSmiles(modified_mol, canonical=True)
+    except Exception:
+        return None
+
+    from .fragment_naming import name_fragment_recursively
+    from ..rules.ring_pnictogen_heterone import heterone_as_prefix
+    try:
+        with heterone_as_prefix():          # an amine oxide outranks a heterone: it stays 'oxo'
+            base_name = name_fragment_recursively(modified_smiles)
+    except Exception:
+        return None
+    return modified_mol, base_name
+
+
 def _name_aromatic_n_oxide(mol, matches, features: Any = None) -> Optional[str]:
     """Name aromatic N-oxide: e.g., 'pyridine 1-oxide'.
 
@@ -1690,9 +1719,6 @@ def _name_aromatic_n_oxide(mol, matches, features: Any = None) -> Optional[str]:
     (unreduced) molecule before being emitted; if none verifies, decline
     (return None) rather than guess a digit.
     """
-    from rdkit import Chem
-    from rdkit.Chem import RWMol
-
     # Void-if-ambiguous: more than one ring N simultaneously bears an oxide
     # (a bis-N-oxide). There is no multiplied ("dioxide") suffix construction
     # in this handler -- decline rather than silently name only matches[0].
@@ -1700,38 +1726,10 @@ def _name_aromatic_n_oxide(mol, matches, features: Any = None) -> Optional[str]:
         return None
 
     n_idx, o_idx = matches[0]  # [n+] index, [O-] index
-
-    # Build modified molecule: remove O-, neutralize N+
-    rw = RWMol(mol)
-
-    # Set N formal charge to 0
-    rw.GetAtomWithIdx(n_idx).SetFormalCharge(0)
-
-    # Remove O- atom (remove bond first, then atom)
-    rw.RemoveBond(n_idx, o_idx)
-
-    # Need to remove the O atom. But removing an atom shifts indices of atoms
-    # with higher indices. Since we only remove one atom, just remove it.
-    rw.RemoveAtom(o_idx)
-
-    try:
-        modified_mol = rw.GetMol()
-        Chem.SanitizeMol(modified_mol)
-        modified_smiles = Chem.MolToSmiles(modified_mol, canonical=True)
-    except Exception:
+    named = _named_without_oxide(mol, n_idx, o_idx)
+    if named is None or not named[1]:
         return None
-
-    # Name the base compound recursively
-    from .fragment_naming import name_fragment_recursively
-    from ..rules.ring_pnictogen_heterone import heterone_as_prefix
-    try:
-        with heterone_as_prefix():          # an amine oxide outranks a heterone: it stays 'oxo'
-            base_name = name_fragment_recursively(modified_smiles)
-    except Exception:
-        return None
-
-    if not base_name:
-        return None
+    base_name = named[1]
 
     # The oxidised nitrogen's REAL ring locant, checked by an OPSIN round-trip against the input (n_oxide_locant;
     # the heterocycle locant map's own value first). Without OPSIN: '1', right for the monoazine and symmetric
@@ -1752,40 +1750,14 @@ def _name_aliphatic_n_oxide(mol, matches) -> Optional[str]:
     ('1-methylpiperidine 1-oxide', n_oxide_locant).
     """
     from rdkit import Chem
-    from rdkit.Chem import RWMol
 
     # Match is (N, C, C, C, O) from SMARTS [NX4+]([#6])([#6])([#6])[O-]
     n_idx = matches[0][0]
     o_idx = matches[0][4]  # The O- atom
-
-    # Build modified molecule
-    rw = RWMol(mol)
-
-    # Neutralize N
-    rw.GetAtomWithIdx(n_idx).SetFormalCharge(0)
-
-    # Remove O- bond and atom
-    rw.RemoveBond(n_idx, o_idx)
-    rw.RemoveAtom(o_idx)
-
-    try:
-        modified_mol = rw.GetMol()
-        Chem.SanitizeMol(modified_mol)
-        modified_smiles = Chem.MolToSmiles(modified_mol, canonical=True)
-    except Exception:
+    named = _named_without_oxide(mol, n_idx, o_idx)
+    if named is None or not named[1]:
         return None
-
-    # Name the base amine recursively
-    from .fragment_naming import name_fragment_recursively
-    from ..rules.ring_pnictogen_heterone import heterone_as_prefix
-    try:
-        with heterone_as_prefix():          # an amine oxide outranks a heterone: it stays 'oxo'
-            base_name = name_fragment_recursively(modified_smiles)
-    except Exception:
-        return None
-
-    if not base_name:
-        return None
+    modified_mol, base_name = named
     if len(matches) == 1 and mol.GetAtomWithIdx(n_idx).IsInRing():
         # a ring nitrogen takes its ring number ('1-methylpiperidine 1-oxide'), as in the aromatic and imine paths; a
         # ring N is no amine suffix, so the ring N-oxide spelling checks judge the name instead of the amine label,
@@ -1813,35 +1785,13 @@ def _name_imine_n_oxide(mol, matches) -> Optional[str]:
 
     A single RING nitrogen takes its ring number instead ('2H-pyrrole 1-oxide', n_oxide_locant). Fail-closed
     (returns None) on any decline; the caller falls through."""
-    from rdkit import Chem
-    from rdkit.Chem import RWMol
-
     # SMARTS [NX2,NX3;+](=[#6])[OX1-]: (N+ index, C index, O- index).
     n_idx = matches[0][0]
     o_idx = matches[0][2]
-
-    rw = RWMol(mol)
-    rw.GetAtomWithIdx(n_idx).SetFormalCharge(0)
-    rw.RemoveBond(n_idx, o_idx)
-    rw.RemoveAtom(o_idx)
-
-    try:
-        modified_mol = rw.GetMol()
-        Chem.SanitizeMol(modified_mol)
-        modified_smiles = Chem.MolToSmiles(modified_mol, canonical=True)
-    except Exception:
+    named = _named_without_oxide(mol, n_idx, o_idx)
+    if named is None or not named[1] or 'unknown' in named[1].lower():
         return None
-
-    from .fragment_naming import name_fragment_recursively
-    from ..rules.ring_pnictogen_heterone import heterone_as_prefix
-    try:
-        with heterone_as_prefix():          # an amine oxide outranks a heterone: it stays 'oxo'
-            base_name = name_fragment_recursively(modified_smiles)
-    except Exception:
-        return None
-
-    if not base_name or 'unknown' in base_name.lower():
-        return None
+    base_name = named[1]
     if len(matches) == 1 and mol.GetAtomWithIdx(n_idx).IsInRing():
         # a ring nitrogen takes its ring number ('2H-pyrrole 1-oxide'), as in the aromatic path; when no
         # number verifies, the italic form names the right structure and the check keeps it off the PIN

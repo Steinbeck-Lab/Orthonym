@@ -5393,19 +5393,11 @@ def _fully_enclosed(n: str) -> bool:
     name — '(pyridin-2-yl)' -> True; '(naphthalen-2-yl)methyl' -> False
     (the paren closes before 'methyl', so enclosure is NOT complete).
 
-    Used by both _format_n_substituent and _format_c_substituent.
+    Used by both _format_n_substituent and _format_c_substituent. Round
+    brackets only: '[' and '{' are not counted.
     """
-    if not (n.startswith('(') and n.endswith(')')):
-        return False
-    depth = 0
-    for i, ch in enumerate(n):
-        if ch == '(':
-            depth += 1
-        elif ch == ')':
-            depth -= 1
-            if depth == 0:
-                return i == len(n) - 1
-    return False
+    from ..assembly.naming_utils import is_fully_enclosed
+    return is_fully_enclosed(n, '(')
 
 
 def _starts_with_locant(text: str) -> bool:

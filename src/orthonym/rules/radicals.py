@@ -26,6 +26,10 @@ from rdkit import Chem
 
 from ..data.multipliers import multiplier_table
 from ..perception.ions import get_radical_sites
+# The atoms of an R group from ``start_idx``, in BFS order, never crossing into an atom of ``exclude``: an
+# R-O. oxyl radical excludes only the radical oxygen, while an R-O-O. peroxyl radical must exclude BOTH oxygens of
+# the bridge so the peroxide bridge itself is never swept into the R group.
+from ..perception.graph_utils import bfs_substituent_outside as _collect_fragment_excluding
 from .lambda_convention import ionic_lambda, lambda_ion_name
 
 # === SUFFIX MAPPINGS ===
@@ -386,31 +390,6 @@ def name_acyl_radical(mol, radical_site: Dict[str, Any]) -> str:
     # (O=[C]C(=O)O would be 'acetyl'; any aryl would be 'benzoyl'): ship only
     # what the strict radical round trip confirms.
     return candidate if _radical_identity_round_trips(mol, candidate) else ''
-
-
-def _collect_fragment_excluding(mol, start_idx: int, exclude: set) -> List[int]:
-    """BFS the atoms of an R group starting at ``start_idx``, never crossing
-    into any atom index in ``exclude``. General shape shared by every
-    R-substituent-fragment walk in this module (mirrors the R-fragment
-    collection already used for the ester-alkyl side elsewhere in this
-    codebase, e.g. ``acid_halides.py``'s ``r_atoms``/``r_root`` walk); an
-    R-O. oxyl radical excludes only the radical oxygen, while an
-    R-O-O. peroxyl radical must exclude BOTH oxygens of the bridge so the
-    peroxide bridge itself is never swept into the R group."""
-    from collections import deque
-    seen = set(exclude)
-    frag: List[int] = []
-    queue = deque([start_idx])
-    while queue:
-        cur = queue.popleft()
-        if cur in seen:
-            continue
-        seen.add(cur)
-        frag.append(cur)
-        for nbr in mol.GetAtomWithIdx(cur).GetNeighbors():
-            if nbr.GetIdx() not in seen:
-                queue.append(nbr.GetIdx())
-    return frag
 
 
 def _collect_oxyl_parent_fragment(mol, radical_idx: int, attach_idx: int) -> List[int]:

@@ -23,18 +23,13 @@ from rdkit import Chem
 _SULFATE_WORD = {1: "hydrogen sulfate", 0: "sulfate"}
 
 
-def name_sulfate_ester_anion(mol, sulfur_idx: int) -> Optional[str]:
-    """Name the anion of a sulfate acid-ester ``R-O-S(=O)(=O)-[O-]`` -> ``{R}yl sulfate``.
+def _sulfate_centre(mol, sulfur_idx: int, ester_owner_ok):
+    """``(accounted atoms, ester O, number of terminal -OH)`` of the S centre of a sulfate ester anion, or None.
 
-    Requires: neutral non-ring S; exactly two ``=O``; exactly one ``-O-C`` ester
-    owner; exactly one terminal acidic O with at least one ``[O-]``; NO S-C bond
-    (that is a sulfonate — a different, already-handled class); the molecule's
-    only charges are the terminal ``[O-]``; complete atom coverage. Otherwise
-    ``None`` (honest fail).
+    Requires a neutral non-ring S with exactly two ``=O``, exactly one single-bonded ester ``-O-`` whose
+    single other neighbour passes ``ester_owner_ok(ester_o, owner)``, at least one terminal ``[O-]`` and
+    otherwise terminal neutral ``-OH`` only, in a molecule whose only charges are those terminal ``[O-]``.
     """
-    from .phosphorus import _p_ester_owner_group
-    if mol is None:
-        return None
     s = mol.GetAtomWithIdx(sulfur_idx)
     if s.GetSymbol() != 'S' or s.GetFormalCharge() != 0 or s.IsInRing():
         return None
@@ -65,12 +60,11 @@ def name_sulfate_ester_anion(mol, sulfur_idx: int) -> Optional[str]:
         elif not others and nb.GetTotalNumHs() >= 1 and nb.GetFormalCharge() == 0:
             oh_count += 1
             accounted.add(nb.GetIdx())
-        elif len(others) == 1 and others[0].GetSymbol() == 'C' \
-                and nb.GetFormalCharge() == 0:
+        elif len(others) == 1 and ester_owner_ok(nb, others[0]):
             ester_oxygens.append(nb.GetIdx())
             accounted.add(nb.GetIdx())
         else:
-            return None                         # S-O-S bridge / charged owner O -> defer
+            return None                         # S-O-S bridge / other or charged owner -> defer
 
     if dbl_oxo != 2 or len(ester_oxygens) != 1 or anion_count < 1:
         return None
@@ -80,8 +74,28 @@ def name_sulfate_ester_anion(mol, sulfur_idx: int) -> Optional[str]:
     for a in mol.GetAtoms():
         if a.GetFormalCharge() != 0 and a.GetIdx() not in anion_oxygens:
             return None
+    return accounted, ester_oxygens[0], oh_count
 
-    got = _p_ester_owner_group(mol, ester_oxygens[0], sulfur_idx)
+
+def name_sulfate_ester_anion(mol, sulfur_idx: int) -> Optional[str]:
+    """Name the anion of a sulfate acid-ester ``R-O-S(=O)(=O)-[O-]`` -> ``{R}yl sulfate``.
+
+    Requires: neutral non-ring S; exactly two ``=O``; exactly one ``-O-C`` ester
+    owner; exactly one terminal acidic O with at least one ``[O-]``; NO S-C bond
+    (that is a sulfonate — a different, already-handled class); the molecule's
+    only charges are the terminal ``[O-]``; complete atom coverage. Otherwise
+    ``None`` (honest fail).
+    """
+    from .phosphorus import _p_ester_owner_group
+    if mol is None:
+        return None
+    # the ester O neutral, on a carbon owner
+    centre = _sulfate_centre(mol, sulfur_idx, lambda o, owner: owner.GetSymbol() == 'C' and o.GetFormalCharge() == 0)
+    if centre is None:
+        return None
+    accounted, ester_o, oh_count = centre
+
+    got = _p_ester_owner_group(mol, ester_o, sulfur_idx)
     if got is None:
         return None
     owner, frag = got
@@ -102,11 +116,11 @@ def name_oxime_o_sulfate_anion(mol, sulfur_idx: int) -> Optional[str]:
     ester-oxygen-to-carbon owner ``name_sulfate_ester_anion`` handles).
 
     a trace (a project rule): confirmed ``name_sulfate_ester_anion`` declines this
-    shape at its OWN oxygen-classification loop (``acid_ester_anion.py``
-    lines ~60-73) -- the ester oxygen's non-sulfur neighbour is an ``N``, not
-    a ``C``/``S``, so it falls straight to that loop's ``else: return None``
-    catch-all before ever reaching ``_p_ester_owner_group``. This sibling
-    mirrors that same S-atom bond-classification shape (two ``=O``, one
+    shape at the oxygen-classification loop of ``_sulfate_centre`` -- the ester
+    oxygen's non-sulfur neighbour is an ``N``, not a ``C``/``S``, so it falls
+    straight to that loop's ``else: return None`` catch-all before ever
+    reaching ``_p_ester_owner_group``. This sibling shares that S-atom
+    bond-classification (two ``=O``, one
     terminal ``[O-]``/``-OH``, one single-bonded ester ``-O-``) but requires
     the ester oxygen's owner to be a PLAIN oxime nitrogen (degree 2: the
     ester O plus one ``C=N`` double bond, no third N-substituent -- an
@@ -138,53 +152,11 @@ def name_oxime_o_sulfate_anion(mol, sulfur_idx: int) -> Optional[str]:
     from ..assembly.naming_utils import enclose_if_compound
     if mol is None:
         return None
-    s = mol.GetAtomWithIdx(sulfur_idx)
-    if s.GetSymbol() != 'S' or s.GetFormalCharge() != 0 or s.IsInRing():
+    # the ester O on a neutral nitrogen owner
+    centre = _sulfate_centre(mol, sulfur_idx, lambda o, owner: owner.GetSymbol() == 'N' and owner.GetFormalCharge() == 0)
+    if centre is None:
         return None
-
-    accounted = {sulfur_idx}
-    anion_oxygens: Set[int] = set()
-    ester_oxygens: List[int] = []
-    oh_count = 0
-    anion_count = 0
-    dbl_oxo = 0
-    for b in s.GetBonds():
-        nb = b.GetOtherAtom(s)
-        bt = b.GetBondType()
-        sym = nb.GetSymbol()
-        if bt == Chem.BondType.DOUBLE and sym == 'O':
-            dbl_oxo += 1
-            accounted.add(nb.GetIdx())
-            continue
-        if bt != Chem.BondType.SINGLE:
-            return None                         # S=C / S=S / thio -> defer
-        if sym != 'O':
-            return None                         # S-C (sulfonate) / S-N -> defer
-        others = [x for x in nb.GetNeighbors() if x.GetIdx() != sulfur_idx]
-        if not others and nb.GetFormalCharge() < 0:
-            anion_count += 1
-            anion_oxygens.add(nb.GetIdx())
-            accounted.add(nb.GetIdx())
-        elif not others and nb.GetTotalNumHs() >= 1 and nb.GetFormalCharge() == 0:
-            oh_count += 1
-            accounted.add(nb.GetIdx())
-        elif (len(others) == 1 and others[0].GetSymbol() == 'N'
-                and others[0].GetFormalCharge() == 0):
-            ester_oxygens.append(nb.GetIdx())
-            accounted.add(nb.GetIdx())
-        else:
-            return None                         # S-O-S bridge / owner-C / charged -> defer
-
-    if dbl_oxo != 2 or len(ester_oxygens) != 1 or anion_count < 1:
-        return None
-    # 0-wrong: ONLY the counted terminal [O-] may carry charge (mirrors
-    # name_sulfate_ester_anion's per-atom scan -- a net-sum check would pass a
-    # charge-separated zwitterion whose remote +/- cancel).
-    for a in mol.GetAtoms():
-        if a.GetFormalCharge() != 0 and a.GetIdx() not in anion_oxygens:
-            return None
-
-    o_idx = ester_oxygens[0]
+    accounted, o_idx, oh_count = centre
     n_atom = next(nb for nb in mol.GetAtomWithIdx(o_idx).GetNeighbors()
                   if nb.GetIdx() != sulfur_idx)
     if n_atom.GetFormalCharge() != 0 or n_atom.IsInRing() or n_atom.GetIsotope():

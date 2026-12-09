@@ -1975,6 +1975,48 @@ def _name_base_subcore(mol, pair_atoms: Set[int]) -> Optional[str]:
     return res[0]
 
 
+def _bare_cata_fused_hetero_core(mol, n_rings: int):
+    """``(atom_rings, ring_sets, ring_atom_set, target_inchi)`` when the whole molecule is the bare
+    hetero core of ``n_rings`` SSSR rings that the two generate-and-test fusion namers below take,
+    otherwise None."""
+    from collections import Counter as _Counter
+
+    from rdkit.Chem.inchi import MolToInchi
+
+    ri = mol.GetRingInfo()
+    atom_rings = ri.AtomRings()
+    if len(atom_rings) != n_rings:
+        return None
+    ring_sets: List[Set[int]] = [set(r) for r in atom_rings]
+    ring_atom_set: Set[int] = set().union(*ring_sets)
+    # whole molecule must BE this ring system (bare core, no exocyclic heavy atoms)
+    for a in mol.GetAtoms():
+        if a.GetAtomicNum() != 1 and a.GetIdx() not in ring_atom_set:
+            return None
+    # neutral, fully aromatic, no radicals; and >=1 ring heteroatom (all-carbon PAHs
+    # -- naphthacene/chrysene -- are retained-catalog / von-Baeyer territory and reach
+    # here only if unnamed -> leave them)
+    has_hetero = False
+    for idx in ring_atom_set:
+        a = mol.GetAtomWithIdx(idx)
+        if (not a.GetIsAromatic() or a.GetFormalCharge() != 0
+                or a.GetNumRadicalElectrons() != 0):
+            return None
+        if a.GetAtomicNum() != 6:
+            has_hetero = True
+    if not has_hetero:
+        return None
+    # cata-fused only (no interior/peri atom shared by >=3 rings)
+    membership = _Counter(idx for r in atom_rings for idx in r)
+    if any(c >= 3 for c in membership.values()):
+        return None
+
+    target_inchi = MolToInchi(mol)
+    if not target_inchi:
+        return None
+    return atom_rings, ring_sets, ring_atom_set, target_inchi
+
+
 def _name_ortho_fused_generate_and_test(mol) -> Optional[str]:
     """Bounded 3-component ortho/ortho-peri-fused MANCUDE fusion namer,
     0-wrong by construction (every candidate is OPSIN-round-trip-gated to the FULL
@@ -2002,36 +2044,10 @@ def _name_ortho_fused_generate_and_test(mol) -> Optional[str]:
 
     from rdkit.Chem.inchi import MolToInchi
 
-    ri = mol.GetRingInfo()
-    atom_rings = ri.AtomRings()
-    if len(atom_rings) != 3:
+    core = _bare_cata_fused_hetero_core(mol, 3)
+    if core is None:
         return None
-    ring_sets = [set(r) for r in atom_rings]
-    ring_atom_set: Set[int] = set().union(*ring_sets)
-    # whole molecule must BE this ring system (bare core, no exocyclic heavy atoms)
-    for a in mol.GetAtoms():
-        if a.GetAtomicNum() != 1 and a.GetIdx() not in ring_atom_set:
-            return None
-    # neutral, fully aromatic, no radicals; and >=1 ring heteroatom (carbo-PAHs
-    # are retained-catalog territory and reach here only if unnamed -> leave them)
-    has_hetero = False
-    for idx in ring_atom_set:
-        a = mol.GetAtomWithIdx(idx)
-        if (not a.GetIsAromatic() or a.GetFormalCharge() != 0
-                or a.GetNumRadicalElectrons() != 0):
-            return None
-        if a.GetAtomicNum() != 6:
-            has_hetero = True
-    if not has_hetero:
-        return None
-    # cata-fused only (no interior/peri atom in >=3 rings)
-    membership = _Counter(idx for r in atom_rings for idx in r)
-    if any(c >= 3 for c in membership.values()):
-        return None
-
-    target_inchi = MolToInchi(mol)
-    if not target_inchi:
-        return None
+    atom_rings, ring_sets, ring_atom_set, target_inchi = core
 
     from ..validation.opsin_roundtrip import opsin_parse
     from .fusion_descriptors import _identify_ring_name
@@ -2445,41 +2461,13 @@ def _name_naphtho_fused_generate_and_test(mol) -> Optional[str]:
     Source: IUPAC 2013 Blue Book.3.
     """
     import itertools
-    from collections import Counter as _Counter
 
     from rdkit.Chem.inchi import MolToInchi
 
-    ri = mol.GetRingInfo()
-    atom_rings_t = ri.AtomRings()
-    if len(atom_rings_t) != 4:
+    core = _bare_cata_fused_hetero_core(mol, 4)
+    if core is None:
         return None
-    ring_sets: List[Set[int]] = [set(r) for r in atom_rings_t]
-    ring_atom_set: Set[int] = set().union(*ring_sets)
-
-    # Whole molecule must BE this ring system (bare core, no exocyclic heavy).
-    for a in mol.GetAtoms():
-        if a.GetAtomicNum() != 1 and a.GetIdx() not in ring_atom_set:
-            return None
-    # Neutral, fully aromatic, no radicals; >=1 ring heteroatom (all-carbon PAHs
-    # -- naphthacene/chrysene -- are retained/von-Baeyer territory, not this).
-    has_hetero = False
-    for idx in ring_atom_set:
-        a = mol.GetAtomWithIdx(idx)
-        if (not a.GetIsAromatic() or a.GetFormalCharge() != 0
-                or a.GetNumRadicalElectrons() != 0):
-            return None
-        if a.GetAtomicNum() != 6:
-            has_hetero = True
-    if not has_hetero:
-        return None
-    # Cata-fused only (no interior/peri atom shared by >=3 rings).
-    membership = _Counter(idx for r in atom_rings_t for idx in r)
-    if any(c >= 3 for c in membership.values()):
-        return None
-
-    target_inchi = MolToInchi(mol)
-    if not target_inchi:
-        return None
+    _atom_rings, ring_sets, _ring_atom_set, target_inchi = core
 
     from ..validation.opsin_roundtrip import opsin_parse
 
