@@ -339,14 +339,20 @@ PIN_ROWS_H = [
     ("NC(Br)Cl", "1-bromo-1-chloromethanamine"),
     ("NC(F)(F)F", "1,1,1-trifluoromethanamine"),               # partial:
     ("NC(c1ccccc1)c1ccccc1", "1,1-diphenylmethanamine"),
-    ("N=CCl", "1-chloromethanimine"),
     ("NC(N)Cl", "1-chloromethanediamine"),
     ("NC[Si](C)(C)C", "1-(trimethylsilyl)methanamine"),
     ("NC(SC)SC", "1,1-bis(methylsulfanyl)methanamine"),
 ]
 CONTROL_ROWS_H = [("OCN", "aminomethanol"), ("NCS", "aminomethanethiol"),
                   ("OCc1ccccc1", "phenylmethanol"), ("ClC(Cl)(Cl)Cl", "tetrachloromethane")]
-NOT_PIN_ROWS_H = [("NCNN", "hydrazinylmethanamine"), ("NCc1ccccc1", "phenylmethanamine")]
+NOT_PIN_ROWS_H = [("NCNN", "hydrazinylmethanamine"), ("NCc1ccccc1", "phenylmethanamine"),
+                  # moved from PIN_ROWS_H (lane imp 2026-12-09, changed asserted value): HC(=NH)Cl is an imidoyl
+                  # chloride, an acid halide (class 10, the Blue Book), named by the acyl group and the class word
+                  # (the Blue Book; 'cyclohexanecarboximidoyl chloride (PIN)') with the preferred prefix
+                  # 'methanimidoyl': 'methanimidoyl chloride', which OPSIN reads back to HC(=NH)Cl. The
+                  # substitutive '1-chloromethanimine' is valid, not the PIN. With the imidoyl check unregistered this
+                  # row fails.
+                  ("N=CCl", "1-chloromethanimine")]
 
 
 @pytest.mark.parametrize("smiles,pin", PIN_ROWS_H + CONTROL_ROWS_H)
