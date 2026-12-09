@@ -36,6 +36,10 @@ def name_imidoyl_thioyl_halide(
 
     halide_name = _name_imidoyl_thioyl_halide(features)
     if not halide_name:
+        # any other acyl group, an N-substituent, a hydrazonoyl group (rules.imidoyl_halide_class)
+        from ...rules.imidoyl_halide_class import name_imidoyl_halide_class
+        halide_name = name_imidoyl_halide_class(features)
+    if not halide_name:
         return None
 
     pool = get_current_pool()

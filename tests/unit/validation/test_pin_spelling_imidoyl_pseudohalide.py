@@ -121,8 +121,24 @@ LOWERED = {
     "CC(=N)C#N": "2-iminopropanenitrile",
     "N#CC(=NO)c1ccccc1": "(hydroxyimino)(phenyl)acetonitrile",
     "N#CC(=NO)C(N)=O": "2-cyano-2-(hydroxyimino)acetamide",
-    "CC(Cl)=NNc1ccccc1": "1-chloro-1-(phenylhydrazinylidene)ethane",
 }
+
+# Changed asserted value (lane imp phase 2, 2026-12-09): the hydrazonoyl chloride used to ship its lower-class name
+# '1-chloro-1-(phenylhydrazinylidene)ethane' below the PIN. The halide arm of the class is forced (an acid halide is
+# named "by citing the name of the acyl group ... followed by the name(s) of the specific class(es)",
+# the Blue Book; 'ethanehydrazonoyl (preferred prefix)', the Blue Book), the substituent on the terminal
+# nitrogen takes the plain locant N (the book's figures letter only the substitutable nitrogens, the Blue Book;
+# decision 2026-12-09), and the class name now ships as the PIN. OPSIN reads it back to the full InChIKey; with the
+# phase-2 producer switched off this row fails.
+CLASS_NAME_PINS = {"CC(Cl)=NNc1ccccc1": "N-phenylethanehydrazonoyl chloride"}
+
+
+@pytest.mark.opsin_gate
+@pytest.mark.parametrize("smiles,name", sorted(CLASS_NAME_PINS.items()))
+def test_the_halide_arm_ships_its_class_name_as_the_pin(opsin_gate, smiles, name):
+    for tier in ("pin", "best-effort"):
+        row = _tiered_namer("pin", tier).name_tiered(smiles)
+        assert (row.get("name"), row.get("tier")) == (name, "pin_verified"), row
 
 
 @pytest.mark.opsin_gate
