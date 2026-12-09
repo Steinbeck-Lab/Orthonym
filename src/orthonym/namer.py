@@ -10152,43 +10152,11 @@ class Orthonym:
         return get_substituents(mol, chain)
 
     def _find_substituents_by_atom(self, mol, chain: List[int]) -> Dict[int, List[List[int]]]:
-        """
-        Find substituents attached to the principal chain, keyed by atom index.
-
-        This is used for orient_chain() which expects substituent_positions
-        keyed by atom indices on the chain, not by position numbers.
-
-        Args:
-            mol: RDKit Mol object
-            chain: List of atom indices in the principal chain
-
-        Returns:
-            Dict mapping chain atom index to list of substituent atom lists
-        """
-        from .perception.chains import _bfs_substituent
-
-        chain_set = set(chain)
-        substituents = {}
-
-        for chain_idx in chain:
-            chain_atom = mol.GetAtomWithIdx(chain_idx)
-            position_subs = []
-
-            for neighbor in chain_atom.GetNeighbors():
-                nbr_idx = neighbor.GetIdx()
-
-                # Skip atoms that are part of the main chain
-                if nbr_idx in chain_set:
-                    continue
-
-                # BFS to find full substituent
-                sub_atoms = _bfs_substituent(mol, nbr_idx, chain_set)
-                position_subs.append(sub_atoms)
-
-            if position_subs:
-                substituents[chain_idx] = position_subs
-
-        return substituents
+        """The substituents of :meth:`_find_substituents`, keyed by the chain atom index instead of
+        the position number, as ``orient_chain()`` expects."""
+        from .perception.chains import get_substituents
+        subs = get_substituents(mol, chain)
+        return {chain_idx: subs[pos] for pos, chain_idx in enumerate(chain, 1) if pos in subs}
 
 
 def _filter_consumed_fg_atoms(functional_groups: dict) -> dict:

@@ -36,6 +36,13 @@ from ..data.locant_text import render_locants
 from ..data.multipliers import multiplier_table
 from ..perception.molcache import atoms_of  # audit 2026-09-03 (S2): per-call atom/bond tuples
 from .substituent_purity import organyl_prefix_name
+# True iff a name cites a digit at PARENT scope, outside any substituent enclosing marks:
+# "Citation of locants"** (the Blue Book) scopes locants per enclosing-mark
+# unit, so a digit inside ``(...)``/``[...]``/``{...}`` (e.g. the ``2`` of ``naphthalen-2-yl``)
+# belongs to that substituent, not to the parent, and does not make the parent's
+# stereodescriptor locant essential. Used by ``_ez_stereo_prefix`` to apply the
+# name-dependent test.
+from ..assembly.capped_name import carries_capped_locants as _parent_scope_has_numeral
 
 # Saturated homogeneous N-chain PINs (/). n=2 is the
 # retained "hydrazine"; n>=3 is "<numerical prefix>azane".
@@ -659,26 +666,6 @@ def _name_azane_carboxylic_acid(mol) -> Optional[str]:
     if parent is None:
         return None
     return f"{parent}-1-carboxylic acid"
-
-
-def _parent_scope_has_numeral(name: str) -> bool:
-    """True iff ``name`` cites a digit at PARENT scope — outside any substituent
-    enclosing marks.
-
-    "Citation of locants"** (the Blue Book) scopes locants
-    per enclosing-mark unit, so a digit inside ``(...)``/``[...]``/``{...}`` (e.g.
-    the ``2`` of ``naphthalen-2-yl``) belongs to that substituent, not to the
-    parent, and does not make the parent's stereodescriptor locant essential.
-    Used by ``_ez_stereo_prefix`` to apply the name-dependent test."""
-    depth = 0
-    for ch in name:
-        if ch in '([{':
-            depth += 1
-        elif ch in ')]}':
-            depth = max(0, depth - 1)
-        elif depth == 0 and ch.isdigit():
-            return True
-    return False
 
 
 def _ez_stereo_prefix(mol, chain: List[int], dbpos: int,

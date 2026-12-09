@@ -204,6 +204,21 @@ def _structural_aryloxy_prefix(mol, aryl_atoms, attach_carbon: int) -> Optional[
     return alkoxy_prefix_from_substituent(token)
 
 
+def _substituent_side(mol, x_idx: int, c1: int, c2: int, chain_set) -> int:
+    """Which of ``c1``/``c2``, the two carbons on the heteroatom ``x_idx``, is the substituent: the one
+    off the principal chain, or, when both or neither are on it, the smaller fragment (``c1`` on a tie)."""
+    c1_on_chain = c1 in chain_set
+    c2_on_chain = c2 in chain_set
+    if c1_on_chain and not c2_on_chain:
+        return c2
+    if c2_on_chain and not c1_on_chain:
+        return c1
+    # Neither or both on chain -- use smaller fragment
+    frag1 = _count_fragment_atoms(mol, c1, {x_idx})
+    frag2 = _count_fragment_atoms(mol, c2, {x_idx})
+    return c1 if frag1 <= frag2 else c2
+
+
 def get_alkoxy_prefix(
     mol,
     ether_atoms: tuple,
@@ -238,26 +253,7 @@ def get_alkoxy_prefix(
         return None  # Defensive guard: let caller skip this ether
 
     oxygen_idx = ether_atoms[0]
-    carbon1_idx = ether_atoms[1]
-    carbon2_idx = ether_atoms[2]
-
-    # Determine which carbon is the substituent (not in principal chain)
-    # or the smaller fragment if both/neither in chain
-    carbon1_in_chain = carbon1_idx in chain_set
-    carbon2_in_chain = carbon2_idx in chain_set
-
-    if carbon1_in_chain and not carbon2_in_chain:
-        # carbon2 is the substituent
-        sub_carbon = carbon2_idx
-    elif carbon2_in_chain and not carbon1_in_chain:
-        # carbon1 is the substituent
-        sub_carbon = carbon1_idx
-    else:
-        # Neither or both in chain - use smaller fragment
-        # Count atoms on each side via BFS
-        frag1_size = _count_fragment_atoms(mol, carbon1_idx, {oxygen_idx})
-        frag2_size = _count_fragment_atoms(mol, carbon2_idx, {oxygen_idx})
-        sub_carbon = carbon1_idx if frag1_size <= frag2_size else carbon2_idx
+    sub_carbon = _substituent_side(mol, oxygen_idx, ether_atoms[1], ether_atoms[2], chain_set)
 
     # Check if the substituent is aromatic (phenoxy, benzyloxy)
     sub_atom = mol.GetAtomWithIdx(sub_carbon)
@@ -828,19 +824,7 @@ def get_sulfinyl_prefix(
         return None
 
     # Determine which C is on the chain vs substituent
-    c1, c2 = c_neighbors[0].GetIdx(), c_neighbors[1].GetIdx()
-    c1_on_chain = c1 in chain_set
-    c2_on_chain = c2 in chain_set
-
-    if c1_on_chain and not c2_on_chain:
-        sub_carbon = c2
-    elif c2_on_chain and not c1_on_chain:
-        sub_carbon = c1
-    else:
-        # Neither or both on chain -- use smaller fragment
-        frag1 = _count_fragment_atoms(mol, c1, {sulfur_idx})
-        frag2 = _count_fragment_atoms(mol, c2, {sulfur_idx})
-        sub_carbon = c1 if frag1 <= frag2 else c2
+    sub_carbon = _substituent_side(mol, sulfur_idx, c_neighbors[0].GetIdx(), c_neighbors[1].GetIdx(), chain_set)
 
     # Wave2: the PIN prefix is the ACID-STEM form built on the
     # parent hydride ('methanesulfinyl', the Blue Book-verbatim family;
@@ -909,37 +893,9 @@ def get_sulfonyl_prefix(
     Returns:
         Compound prefix string (e.g., ``"methylsulfonyl"``), or None on failure.
     """
-    chain_set: Set[int] = set(principal_chain) if principal_chain else set()
-
-    if len(sulfone_atoms) < 3:
-        return None
-
-    sulfur_idx = sulfone_atoms[0]
-
-    # Find the two C neighbors of S (skip O neighbors)
-    sulfur = mol.GetAtomWithIdx(sulfur_idx)
-    c_neighbors = [n for n in sulfur.GetNeighbors() if n.GetSymbol() == "C"]
-    if len(c_neighbors) < 2:
-        return None
-
-    # Determine which C is on the chain vs substituent
-    c1, c2 = c_neighbors[0].GetIdx(), c_neighbors[1].GetIdx()
-    c1_on_chain = c1 in chain_set
-    c2_on_chain = c2 in chain_set
-
-    if c1_on_chain and not c2_on_chain:
-        sub_carbon = c2
-    elif c2_on_chain and not c1_on_chain:
-        sub_carbon = c1
-    else:
-        # Neither or both on chain -- use smaller fragment
-        frag1 = _count_fragment_atoms(mol, c1, {sulfur_idx})
-        frag2 = _count_fragment_atoms(mol, c2, {sulfur_idx})
-        sub_carbon = c1 if frag1 <= frag2 else c2
-
-    # Wave2: ACID-STEM PIN form + constitution guard — see
-    # get_sulfinyl_prefix ('2-(methanesulfonyl)ethan-1-ol', the Blue Book verbatim).
-    return _acid_stem_oxide_prefix(mol, sub_carbon, sulfur_idx, suffix)
+    # The same steps as get_sulfinyl_prefix, the oxide kind being the suffix: ACID-STEM PIN form +
+    # constitution guard ('2-(methanesulfonyl)ethan-1-ol', the Blue Book verbatim).
+    return get_sulfinyl_prefix(mol, sulfone_atoms, principal_chain, suffix)
 
 
 def _acyl_on_chalcogen_name(mol, acyl_c: int, chalcogen_idx: int) -> Optional[str]:
@@ -1107,19 +1063,7 @@ def get_sulfanyl_prefix(
         return None
 
     # Determine which C is on the chain vs substituent
-    c1, c2 = c_neighbors[0].GetIdx(), c_neighbors[1].GetIdx()
-    c1_on_chain = c1 in chain_set
-    c2_on_chain = c2 in chain_set
-
-    if c1_on_chain and not c2_on_chain:
-        sub_carbon = c2
-    elif c2_on_chain and not c1_on_chain:
-        sub_carbon = c1
-    else:
-        # Neither or both on chain -- use smaller fragment
-        frag1 = _count_fragment_atoms(mol, c1, {sulfur_idx})
-        frag2 = _count_fragment_atoms(mol, c2, {sulfur_idx})
-        sub_carbon = c1 if frag1 <= frag2 else c2
+    sub_carbon = _substituent_side(mol, sulfur_idx, c_neighbors[0].GetIdx(), c_neighbors[1].GetIdx(), chain_set)
 
     # W2F-P2 (the Blue Book): acyl-on-chalcogen. When the substituent-side
     # carbon bears a =O/=S it is an ACYL group (thioester S-side); the alkyl

@@ -46,15 +46,8 @@ def carries_capped_locants(name: str) -> bool:
     multiple bonds and never numbers the free valence, so a name that cites a locant of its chain
     cannot be turned into a prefix by editing its ending: the free-valence locant is absent, and
     the locants that are present may run from the other end of the chain."""
-    depth = 0
-    for ch in name:
-        if ch in '([{':
-            depth += 1
-        elif ch in ')]}':
-            depth = max(0, depth - 1)
-        elif depth == 0 and ch.isdigit():
-            return True
-    return False
+    from .naming_utils import top_level_text
+    return any(ch.isdigit() for ch in top_level_text(name, clamp=True))
 
 
 def terminal_yl_prefix(capped_name: str, candidate: str) -> Optional[str]:

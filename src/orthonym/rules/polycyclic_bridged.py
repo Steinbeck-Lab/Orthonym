@@ -165,35 +165,9 @@ def is_tricyclo_system(mol) -> bool:
 # ============================================================================
 
 def find_all_bridgeheads(mol) -> Set[int]:
-    """
-    Find all bridgehead atoms in a polycyclic system.
-    
-    A bridgehead atom is:
-    1. In 2 or more rings
-    2. Has 3+ neighbors all within the ring system
-    
-    This extends the bicyclo bridgehead detection to handle
-    systems with more than 2 bridgeheads.
-    
-    Args:
-        mol: RDKit Mol object
-        
-    Returns:
-        Set of atom indices that are bridgeheads
-        
-    Examples:
-        >>> mol = Chem.MolFromSmiles('C1CC2CCC1C2')  # norbornane
-        >>> len(find_all_bridgeheads(mol))
-        2
-        >>> mol = Chem.MolFromSmiles('C1C2CC3CC1CC(C2)C3')  # adamantane
-        >>> len(find_all_bridgeheads(mol))  
-        4
-    """
-    # /: delegate to the SINGLE consolidated predicate. The former
-    # body's extra filters (atom_ring_count>=2, total-neighbours>=3) are
-    # redundant given ring_neighbours>=3 (an atom with >=3 ring neighbours is
-    # necessarily in >=2 rings and has >=3 total neighbours), so this is a
-    # provable no-op verified byte-identically against the canary.
+    """The bridgehead atoms of a polycyclic system (two in norbornane, four in adamantane):
+    ``perception.rings.find_ring_bridgeheads``, the SINGLE consolidated predicate (/),
+    imported on call."""
     from ..perception.rings import find_ring_bridgeheads
     return find_ring_bridgeheads(mol)
 

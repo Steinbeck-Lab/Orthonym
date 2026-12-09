@@ -37,6 +37,8 @@ from rdkit import Chem
 from ..assembly.fragment_naming import _fragment_guard  # Lever N: budget replay on a memo hit
 from ..assembly.memo import cache_or_compute  # R2(a): structure-keyed main-ring memo
 from ..perception.molcache import atoms_of, bonds_of, cached_by_key
+# the atoms of a substituent branch, in BFS order, never entering the ring atoms
+from ..perception.graph_utils import bfs_substituent_outside as _trace_substituent_branch
 from ..data.chain_names import multiplying_prefix
 from .locants import compound_aware_multibond_set  # /(2), shared w/ bicyclo.py
 from . import main_ring_paths  # the bounded main-ring path search (its LEVEL_* knobs are read live)
@@ -3845,42 +3847,6 @@ def get_polycyclic_substituents(
             })
 
     return substituents
-
-
-def _trace_substituent_branch(mol, start_idx: int, ring_atoms: Set[int]) -> List[int]:
-    """
-    Trace all atoms in a substituent branch using BFS.
-
-    Args:
-        mol: RDKit Mol object
-        start_idx: Starting atom index (first atom of substituent)
-        ring_atoms: Set of ring atom indices to exclude
-
-    Returns:
-        List of atom indices in the substituent branch
-    """
-    from collections import deque
-
-    visited = set()
-    queue = deque([start_idx])
-    result = []
-
-    while queue:
-        atom_idx = queue.popleft()
-
-        if atom_idx in visited or atom_idx in ring_atoms:
-            continue
-
-        visited.add(atom_idx)
-        result.append(atom_idx)
-
-        atom = mol.GetAtomWithIdx(atom_idx)
-        for neighbor in atom.GetNeighbors():
-            nbr_idx = neighbor.GetIdx()
-            if nbr_idx not in visited and nbr_idx not in ring_atoms:
-                queue.append(nbr_idx)
-
-    return result
 
 
 # ============================================================================

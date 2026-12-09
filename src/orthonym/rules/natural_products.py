@@ -119,13 +119,11 @@ def detect_np_modifications(
                 continue
 
             methyl_target_idx = locant_to_target[methyl_locant]
-            junction_target_idx = locant_to_target[junction_locant]
 
             # The methyl carbon should be bonded to the junction carbon.
             # Check if the methyl atom in the molecule is actually a terminal
             # methyl (CH3) or if it's been removed/replaced.
             methyl_atom = mol.GetAtomWithIdx(methyl_target_idx)
-            junction_atom = mol.GetAtomWithIdx(junction_target_idx)
 
             # Check if the methyl atom has the expected connectivity:
             # a terminal methyl bonded to the junction should have exactly
@@ -423,22 +421,22 @@ def name_natural_product(mol) -> Optional[str]:
                 scaffold_aromatic_atoms=scaffold_arom,
                 scaffold_class=scaffold_info.get("scaffold_name"),
             )
+
+            def _assemble_bare(sp, rab):
+                return _assemble_np_name(
+                    scaffold_info["scaffold_stem"],
+                    scaffold_info["scaffold_name"],
+                    hydroxyls=[],
+                    ketones=[],
+                    unsaturation=unsaturation,
+                    stereo_prefix=sp,
+                    modification_prefix=modification_prefix,
+                    ring_ab=rab,
+                )
+
             if unsaturation["ene"] or unsaturation["yne"]:
                 stereo_prefix, ring_ab = _collect_np_stereo(mol, numbering, scaffold_info)
-
-                def _assemble_unsat(sp, rab):
-                    return _assemble_np_name(
-                        scaffold_info["scaffold_stem"],
-                        scaffold_info["scaffold_name"],
-                        hydroxyls=[],
-                        ketones=[],
-                        unsaturation=unsaturation,
-                        stereo_prefix=sp,
-                        modification_prefix=modification_prefix,
-                        ring_ab=rab,
-                    )
-
-                name_ab = _assemble_unsat(stereo_prefix, ring_ab)
+                name_ab = _assemble_bare(stereo_prefix, ring_ab)
                 # a phase: ship α/β only if it OPSIN-round-trips, else whole-graph R/S --
                 # but ONLY if THAT round-trips too (a review BLOCKER, 2026-08-12): an unverified
                 # whole-graph fallback can OVER-specify an undefined centre (tolerates
@@ -447,7 +445,7 @@ def name_natural_product(mol) -> Optional[str]:
                 # instead of shipping a bare/unsaturated name that misrepresents the ene/yne
                 # position or an unverified stereoisomer.
                 if ring_ab and not _alpha_beta_rt_ok(mol, name_ab):
-                    wg_name = _assemble_unsat(_whole_graph_rs_prefix(mol, numbering, scaffold_info), {})
+                    wg_name = _assemble_bare(_whole_graph_rs_prefix(mol, numbering, scaffold_info), {})
                     if _alpha_beta_rt_ok(mol, wg_name):
                         return wg_name
                     return None  # Fall through to systematic naming
@@ -469,19 +467,7 @@ def name_natural_product(mol) -> Optional[str]:
                 # reference-aware signal that a citation is actually owed.
                 stereo_prefix, ring_ab = _collect_np_stereo(mol, numbering, scaffold_info)
                 if ring_ab:
-                    def _assemble_sat(sp, rab):
-                        return _assemble_np_name(
-                            scaffold_info["scaffold_stem"],
-                            scaffold_info["scaffold_name"],
-                            hydroxyls=[],
-                            ketones=[],
-                            unsaturation=unsaturation,
-                            stereo_prefix=sp,
-                            modification_prefix=modification_prefix,
-                            ring_ab=rab,
-                        )
-
-                    name_ab = _assemble_sat(stereo_prefix, ring_ab)
+                    name_ab = _assemble_bare(stereo_prefix, ring_ab)
                     if _alpha_beta_rt_ok(mol, name_ab):
                         return name_ab
                     # α/β did not round-trip -> try the whole-graph R/S fallback, but ONLY ship
@@ -493,7 +479,7 @@ def name_natural_product(mol) -> Optional[str]:
                     # wrong '(5S,8S,9S,10S,13R,14S)-pregnane' pre-fix). Neither candidate
                     # round-tripping -> fall through to the bare-name path below
                     # catches the resulting stereo omission downstream (never a wrong molecule).
-                    wg_name = _assemble_sat(_whole_graph_rs_prefix(mol, numbering, scaffold_info), {})
+                    wg_name = _assemble_bare(_whole_graph_rs_prefix(mol, numbering, scaffold_info), {})
                     if _alpha_beta_rt_ok(mol, wg_name):
                         return wg_name
                 # no stereo to emit, or no stereo candidate round-tripped -> fall through to the
@@ -1680,6 +1666,56 @@ def _saturated_parent_e(stem: str, scaffold_name: str, next_word: str) -> str:
     return _np_parent_e(next_word)
 
 
+def _np_unsaturation_suffix(stem: str, unsaturation) -> Tuple[List[int], List[int], str, str]:
+    """``(ene locants, yne locants, stem, unsaturation suffix)`` of a natural-product parent:
+    '-5-en', '-5,7-dien', '-1,3,5(10)-trien', '-17-yn', or 'an' when saturated.
+
+    IUPAC When the total number of unsaturation locants is >= 2, a terminal 'a' is
+    added to the stem for euphony (e.g., cholesta-5,7-dien, estra-1,3,5(10)-trien, not
+    cholest-5,7-dien). For a single locant (cholest-5-en) and the saturated 'an' path the stem
+    stays bare.
+    """
+    ene_locs = unsaturation.get("ene", [])
+    yne_locs = unsaturation.get("yne", [])
+    # a phase + -05: indicated-H locant map for ring-junction
+    # double bonds per IUPAC (e.g., {5: 10} renders as "5(10)").
+    ene_indicated_h = unsaturation.get("ene_indicated_h", {})
+    effective_stem = stem + "a" if (len(ene_locs) + len(yne_locs)) >= 2 else stem
+
+    def _fmt_ene_locant(loc: int) -> str:
+        """Render an ene locant with optional indicated-H marker.
+
+        Per IUPAC ring-junction double bonds emit the
+        parenthetical indicated-H locant (e.g., '5(10)'). Plain integer
+        for non-junction locants.
+        """
+        h = ene_indicated_h.get(loc)
+        if h is None:
+            return str(loc)
+        return f"{loc}({h})"
+
+    if not (ene_locs or yne_locs):
+        return ene_locs, yne_locs, effective_stem, "an"   # Fully saturated -> "an" infix
+    parts = []
+    if ene_locs:
+        ene_locant_str = render_locants(_fmt_ene_locant(loc) for loc in ene_locs)
+        ene_count = len(ene_locs)
+        if ene_count == 1:
+            parts.append(f"-{ene_locant_str}-en")
+        else:
+            ene_multi = multiplying_prefix(ene_count)
+            parts.append(f"-{ene_locant_str}-{ene_multi}en")
+    if yne_locs:
+        yne_locant_str = render_locants(yne_locs)
+        yne_count = len(yne_locs)
+        if yne_count == 1:
+            parts.append(f"-{yne_locant_str}-yn")
+        else:
+            yne_multi = multiplying_prefix(yne_count)
+            parts.append(f"-{yne_locant_str}-{yne_multi}yn")
+    return ene_locs, yne_locs, effective_stem, "".join(parts)
+
+
 def _assemble_np_name(
     stem: str,
     scaffold_name: str,
@@ -1848,56 +1884,7 @@ def _assemble_np_name(
     prefix = "-".join(entry[1] for entry in prefix_entries)
 
     # --- Build unsaturation suffix ---
-    # IUPAC When the total number of unsaturation locants is >= 2,
-    # a terminal 'a' is added to the stem for euphony (e.g., cholesta-5,7-dien,
-    # not cholest-5,7-dien). For a single locant, no 'a' (cholest-5-en).
-    ene_locs = unsaturation.get("ene", [])
-    yne_locs = unsaturation.get("yne", [])
-    # a phase + -05: indicated-H locant map for ring-junction
-    # double bonds per IUPAC (e.g., {5: 10} renders as "5(10)").
-    ene_indicated_h = unsaturation.get("ene_indicated_h", {})
-    total_unsat_locants = len(ene_locs) + len(yne_locs)
-
-    # Add terminal 'a' to stem when multiple unsaturation locants (IUPAC)
-    effective_stem = stem
-    if total_unsat_locants >= 2:
-        effective_stem = stem + "a"
-
-    def _fmt_ene_locant(loc: int) -> str:
-        """Render an ene locant with optional indicated-H marker.
-
-        Per IUPAC ring-junction double bonds emit the
-        parenthetical indicated-H locant (e.g., '5(10)'). Plain integer
-        for non-junction locants.
-        """
-        h = ene_indicated_h.get(loc)
-        if h is None:
-            return str(loc)
-        return f"{loc}({h})"
-
-    unsat_suffix = ""
-    if ene_locs or yne_locs:
-        parts = []
-        if ene_locs:
-            ene_locant_str = render_locants(_fmt_ene_locant(loc) for loc in ene_locs)
-            ene_count = len(ene_locs)
-            if ene_count == 1:
-                parts.append(f"-{ene_locant_str}-en")
-            else:
-                ene_multi = multiplying_prefix(ene_count)
-                parts.append(f"-{ene_locant_str}-{ene_multi}en")
-        if yne_locs:
-            yne_locant_str = render_locants(yne_locs)
-            yne_count = len(yne_locs)
-            if yne_count == 1:
-                parts.append(f"-{yne_locant_str}-yn")
-            else:
-                yne_multi = multiplying_prefix(yne_count)
-                parts.append(f"-{yne_locant_str}-{yne_multi}yn")
-        unsat_suffix = "".join(parts)
-    else:
-        # Fully saturated -> "an" infix
-        unsat_suffix = "an"
+    ene_locs, yne_locs, effective_stem, unsat_suffix = _np_unsaturation_suffix(stem, unsaturation)
 
     # --- Build ketone suffix ---
     ketone_suffix = ""
@@ -2484,53 +2471,9 @@ def _assemble_np_ester_name(
             return f"{pre}-{stereo}{body}"
         return f"{pre}{stereo}{body}"
 
-    # --- Build unsaturation suffix ---
-    ene_locs = unsaturation.get("ene", [])
-    yne_locs = unsaturation.get("yne", [])
-    # a phase + -05: indicated-H locant map for ring-junction
-    # double bonds per IUPAC (e.g., {5: 10} renders as "5(10)").
-    ene_indicated_h = unsaturation.get("ene_indicated_h", {})
-
-    # -C3: euphonic terminal 'a' on the stem when >= 2 unsaturation locants
-    # (IUPAC) -- 'estra-1,3,5(10)-trien', not 'estr-1,3,5(10)-trien'.
-    # This mirrors the identical rule in the non-ester assembler
-    # `_assemble_np_name` (see `effective_stem` there); the ester path used to
-    # concatenate the bare `stem` with the multiplied `-trien` suffix and dropped
-    # the 'a'. A single locant (cholest-5-en-...) and the saturated 'an' path
-    # keep the bare stem, exactly as in the non-ester assembler.
-    effective_stem = stem + "a" if (len(ene_locs) + len(yne_locs)) >= 2 else stem
-
-    def _fmt_ene_locant_ester(loc: int) -> str:
-        """Render an ene locant with optional indicated-H marker (ester path)."""
-        h = ene_indicated_h.get(loc)
-        if h is None:
-            return str(loc)
-        return f"{loc}({h})"
-
-    unsat_suffix = ""
-    if ene_locs or yne_locs:
-        parts = []
-        if ene_locs:
-            ene_locant_str = render_locants(
-                _fmt_ene_locant_ester(loc) for loc in ene_locs
-            )
-            ene_count = len(ene_locs)
-            if ene_count == 1:
-                parts.append(f"-{ene_locant_str}-en")
-            else:
-                ene_multi = multiplying_prefix(ene_count)
-                parts.append(f"-{ene_locant_str}-{ene_multi}en")
-        if yne_locs:
-            yne_locant_str = ",".join(str(loc) for loc in yne_locs)
-            yne_count = len(yne_locs)
-            if yne_count == 1:
-                parts.append(f"-{yne_locant_str}-yn")
-            else:
-                yne_multi = multiplying_prefix(yne_count)
-                parts.append(f"-{yne_locant_str}-{yne_multi}yn")
-        unsat_suffix = "".join(parts)
-    else:
-        unsat_suffix = "an"
+    # --- Build unsaturation suffix --- (the same as in `_assemble_np_name`; -C3: the ester path
+    # used to concatenate the bare `stem` with the multiplied `-trien` suffix and dropped the 'a')
+    _ene, _yne, effective_stem, unsat_suffix = _np_unsaturation_suffix(stem, unsaturation)
 
     # --- Build yl suffix and acylate word ---
     # a phase (-03): conjugate dicts carry a `word` key (e.g. "sulfate",

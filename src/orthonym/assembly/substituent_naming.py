@@ -159,6 +159,22 @@ def _attach_is_chain_terminus(mol, sub_atoms: List[int], attach_idx) -> bool:
 # ============================================================================
 
 
+def _trace_path(mol, start: int, members, length: int) -> Optional[List[int]]:
+    """The atoms of ``members`` in path order from ``start``: each step takes the first neighbour (in
+    ``GetNeighbors()`` order) of the last atom that is in ``members`` and not yet taken. None unless the
+    walk takes exactly ``length`` atoms (a branched or disconnected set stops short)."""
+    ordered = [start]
+    seen = {start}
+    while len(ordered) < length:
+        nxt = next((nb.GetIdx() for nb in mol.GetAtomWithIdx(ordered[-1]).GetNeighbors()
+                    if nb.GetIdx() in members and nb.GetIdx() not in seen), None)
+        if nxt is None:
+            break
+        ordered.append(nxt)
+        seen.add(nxt)
+    return ordered if len(ordered) == length else None
+
+
 def _name_aryl_vinyl_substituent(
     mol,
     sub_atoms: List[int],
@@ -250,19 +266,8 @@ def _name_aryl_vinyl_substituent(
             break
     if terminal is None:
         return None
-    ordered = [terminal]
-    seen = {terminal}
-    while len(ordered) < len(chain_atoms):
-        nxt = None
-        for nb in mol.GetAtomWithIdx(ordered[-1]).GetNeighbors():
-            if nb.GetIdx() in chain_atoms and nb.GetIdx() not in seen:
-                nxt = nb.GetIdx()
-                break
-        if nxt is None:
-            break
-        ordered.append(nxt)
-        seen.add(nxt)
-    if len(ordered) != len(chain_atoms):
+    ordered = _trace_path(mol, terminal, chain_atoms, len(chain_atoms))
+    if ordered is None:
         return None
     n = len(ordered)
 
@@ -990,16 +995,8 @@ def _name_unsaturated_oxo_substituent(mol, sub_atoms, attach_idx, parent_set):
                         if n.GetIdx() in bset) == 1), None)
     if term is None:
         return None
-    ordered, seen, cur = [term], {term}, term
-    while len(ordered) < len(backbone):
-        nxt = next((n.GetIdx() for n in mol.GetAtomWithIdx(cur).GetNeighbors()
-                    if n.GetIdx() in bset and n.GetIdx() not in seen), None)
-        if nxt is None:
-            break
-        ordered.append(nxt)
-        seen.add(nxt)
-        cur = nxt
-    if len(ordered) != len(backbone):
+    ordered = _trace_path(mol, term, bset, len(backbone))
+    if ordered is None:
         return None
     n = len(backbone)
     best = None                         # (key, name)
@@ -1408,22 +1405,8 @@ def _name_saturated_substituted_chain(
         return None              # secondary/internal attachment -> fall through
 
     # Trace the backbone from the attachment terminal (attach = locant 1).
-    ordered = [attach_idx]
-    visited = {attach_idx}
-    current = attach_idx
-    while len(ordered) < len(backbone):
-        nxt = None
-        for n in mol.GetAtomWithIdx(current).GetNeighbors():
-            ni = n.GetIdx()
-            if ni in backbone_set and ni not in visited:
-                nxt = ni
-                break
-        if nxt is None:
-            break
-        ordered.append(nxt)
-        visited.add(nxt)
-        current = nxt
-    if len(ordered) != len(backbone):
+    ordered = _trace_path(mol, attach_idx, backbone_set, len(backbone))
+    if ordered is None:
         return None              # disconnected backbone -> fall through
 
     pos = {idx: i + 1 for i, idx in enumerate(ordered)}   # attach = 1
@@ -1543,22 +1526,8 @@ def _name_carbamoylamino_chain_substituent(
     if not chain or any(mol.GetAtomWithIdx(i).GetAtomicNum() != 6 for i in chain):
         return None
     # Linear chain: trace from attach (free valence = locant 1) to bridge_n.
-    ordered = [attach_idx]
-    visited = {attach_idx}
-    cur = attach_idx
-    while len(ordered) < len(chain):
-        nxt = None
-        for nb in mol.GetAtomWithIdx(cur).GetNeighbors():
-            ni = nb.GetIdx()
-            if ni in chain and ni not in visited:
-                nxt = ni
-                break
-        if nxt is None:
-            return None
-        ordered.append(nxt)
-        visited.add(nxt)
-        cur = nxt
-    if len(ordered) != len(chain):
+    ordered = _trace_path(mol, attach_idx, chain, len(chain))
+    if ordered is None:
         return None
     # The last chain carbon must bear the bridge N (urea at the far end).
     if bridge_n not in [n.GetIdx() for n in
@@ -3311,22 +3280,8 @@ def _name_polyfunctional_acyclic_substituent_impl(
             mol, backbone_set, attach_idx, prefix_on, pos_out)
 
     # Trace the chain from the attachment terminus (attach = locant 1).
-    ordered = [attach_idx]
-    visited = {attach_idx}
-    current = attach_idx
-    while len(ordered) < len(backbone):
-        nxt = None
-        for n in mol.GetAtomWithIdx(current).GetNeighbors():
-            ni = n.GetIdx()
-            if ni in backbone_set and ni not in visited:
-                nxt = ni
-                break
-        if nxt is None:
-            break
-        ordered.append(nxt)
-        visited.add(nxt)
-        current = nxt
-    if len(ordered) != len(backbone):
+    ordered = _trace_path(mol, attach_idx, backbone_set, len(backbone))
+    if ordered is None:
         return None  # disconnected backbone -> decline
 
     pos = {idx: i + 1 for i, idx in enumerate(ordered)}  # attach = 1
@@ -5385,6 +5340,21 @@ def imidoyl_amido_prefix_from_branch(mol, n_idx: int, imino_c: int,
     == n_idx (reject guanidine's second amino N); the attachment N connects to the
     branch ONLY through this carbon; full-branch coverage (no dropped atoms)."""
     sub_set = set(sub_atoms)
+    imino_n = _amidine_branch_imino_n(mol, n_idx, imino_c, sub_set)
+    if imino_n is None:
+        return None
+    # imino N must bear only H/C (reject amidrazone -C(=N-NH2)-)
+    for nb in imino_n.GetNeighbors():
+        if nb.GetIdx() != imino_c and nb.GetSymbol() not in ('C',):
+            return None
+    return _amidine_branch_prefix(mol, n_idx, imino_c, sub_set, imidamide_name_to_imidamido_prefix)
+
+
+def _amidine_branch_imino_n(mol, n_idx: int, imino_c: int, sub_set):
+    """The imino N of an N-attached amidine-type branch ``-N-C(=N...)-`` (the guards shared by
+    :func:`imidoyl_amido_prefix_from_branch` and :func:`hydrazonoyl_amido_prefix_from_branch`), or
+    None: both atoms in the branch, the attachment N neutral and joined to the branch only through
+    ``imino_c``, ``imino_c`` neutral with exactly one =N and exactly one single-bonded N (== n_idx)."""
     if n_idx not in sub_set or imino_c not in sub_set:
         return None
     n_atom = mol.GetAtomWithIdx(n_idx)
@@ -5395,7 +5365,7 @@ def imidoyl_amido_prefix_from_branch(mol, n_idx: int, imino_c: int,
     c_atom = mol.GetAtomWithIdx(imino_c)
     if c_atom.GetFormalCharge() != 0:
         return None
-    # exactly one imino =N (H/C only) + exactly one single-bonded N (== n_idx)
+    # exactly one imino =N + exactly one single-bonded N (== n_idx)
     imino_n = None
     single_ns = []
     for nb in c_atom.GetNeighbors():
@@ -5409,10 +5379,13 @@ def imidoyl_amido_prefix_from_branch(mol, n_idx: int, imino_c: int,
                 single_ns.append(nb.GetIdx())
     if imino_n is None or single_ns != [n_idx]:
         return None
-    # imino N must bear only H/C (reject amidrazone -C(=N-NH2)-)
-    for nb in imino_n.GetNeighbors():
-        if nb.GetIdx() != imino_c and nb.GetSymbol() not in ('C',):
-            return None
+    return imino_n
+
+
+def _amidine_branch_prefix(mol, n_idx: int, imino_c: int, sub_set, to_prefix) -> Optional[str]:
+    """``to_prefix`` of the name of the parent R-C(=N...)-NH2 rebuilt from the branch (the attachment
+    N replaced by an NH2 on ``imino_c``), or None when an atom of the branch other than ``n_idx`` has
+    a neighbour outside it (full-branch coverage), the parent has no name, or a step raises."""
     # closed fragment: every acyl-side atom's neighbours stay in the branch
     for a_idx in sub_set - {n_idx}:
         for nb in mol.GetAtomWithIdx(a_idx).GetNeighbors():
@@ -5430,7 +5403,7 @@ def imidoyl_amido_prefix_from_branch(mol, n_idx: int, imino_c: int,
         parent = name_fragment_recursively(frag_smi)
         if not parent:
             return None
-        return imidamide_name_to_imidamido_prefix(parent)
+        return to_prefix(parent)
     except Exception:
         return None
 
@@ -5468,29 +5441,8 @@ def hydrazonoyl_amido_prefix_from_branch(mol, n_idx: int, imino_c: int,
     N == n_idx (rejects hydrazidine/guanidine); the attachment N connects to the
     branch ONLY through this carbon; zero formal charges; full-branch coverage."""
     sub_set = set(sub_atoms)
-    if n_idx not in sub_set or imino_c not in sub_set:
-        return None
-    n_atom = mol.GetAtomWithIdx(n_idx)
-    if n_atom.GetFormalCharge() != 0:
-        return None
-    if {nb.GetIdx() for nb in n_atom.GetNeighbors()
-            if nb.GetIdx() in sub_set} != {imino_c}:
-        return None
-    c_atom = mol.GetAtomWithIdx(imino_c)
-    if c_atom.GetFormalCharge() != 0:
-        return None
-    imino_n = None
-    single_ns = []
-    for nb in c_atom.GetNeighbors():
-        b = mol.GetBondBetweenAtoms(imino_c, nb.GetIdx())
-        if nb.GetSymbol() == 'N':
-            if b.GetBondTypeAsDouble() == 2.0:
-                if imino_n is not None:
-                    return None
-                imino_n = nb
-            elif b.GetBondTypeAsDouble() == 1.0:
-                single_ns.append(nb.GetIdx())
-    if imino_n is None or single_ns != [n_idx]:
+    imino_n = _amidine_branch_imino_n(mol, n_idx, imino_c, sub_set)
+    if imino_n is None:
         return None
     # hydrazono discriminant: the imino =N's sole non-imino_c neighbour is a
     # single terminal degree-1 neutral NH2 (rejects plain amidine =NH / =N-C).
@@ -5501,26 +5453,7 @@ def hydrazonoyl_amido_prefix_from_branch(mol, n_idx: int, imino_c: int,
             or imino_n_heavy[0].GetDegree() != 1
             or imino_n_heavy[0].GetFormalCharge() != 0):
         return None
-    # closed fragment: every acyl-side atom's neighbours stay in the branch
-    for a_idx in sub_set - {n_idx}:
-        for nb in mol.GetAtomWithIdx(a_idx).GetNeighbors():
-            if nb.GetIdx() not in sub_set:
-                return None
-    try:
-        rw = Chem.RWMol(mol)
-        nh2 = rw.AddAtom(Chem.Atom(7))
-        rw.AddBond(imino_c, nh2, Chem.BondType.SINGLE)
-        frag_atoms = sorted((sub_set - {n_idx}) | {nh2})
-        frag_smi = Chem.MolFragmentToSmiles(rw, frag_atoms, canonical=True)
-        if not frag_smi:
-            return None
-        from .fragment_naming import name_fragment_recursively
-        parent = name_fragment_recursively(frag_smi)
-        if not parent:
-            return None
-        return hydrazonamide_name_to_hydrazonamido_prefix(parent)
-    except Exception:
-        return None
+    return _amidine_branch_prefix(mol, n_idx, imino_c, sub_set, hydrazonamide_name_to_hydrazonamido_prefix)
 
 
 def _isolated_benzene_wholly_in(mol, c_idx, sub_set) -> bool:

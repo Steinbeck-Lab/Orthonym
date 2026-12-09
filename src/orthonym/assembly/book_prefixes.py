@@ -43,6 +43,7 @@ import contextvars
 from typing import Iterable, Optional, Sequence
 
 from ..var_scope import var_scope
+from .ylidene_branch import whole_branch
 
 __all__ = [
     "A_CHAIN_ENDS",
@@ -358,14 +359,7 @@ def positions_alike_prefix(mol, spine_atoms: Iterable[int],
 def acyl_side_atoms(mol, carbonyl_c: int, exclude: int) -> set:
     """The atoms of the acyl group R-CO- that hold ``carbonyl_c``: everything reachable from
     it without passing through ``exclude`` (the atom the group is attached to)."""
-    seen, stack = set(), [carbonyl_c]
-    while stack:
-        a = stack.pop()
-        if a in seen or a == exclude:
-            continue
-        seen.add(a)
-        stack.extend(nb.GetIdx() for nb in mol.GetAtomWithIdx(a).GetNeighbors())
-    return seen
+    return whole_branch(mol, carbonyl_c, (exclude,))
 
 
 def acyl_derivation(mol, carbonyl_c: int, acyl_atoms):

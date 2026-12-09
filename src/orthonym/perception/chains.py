@@ -936,15 +936,19 @@ def find_principal_chain(
         rev_score = (1,) + tuple(-p for p in rev)
         return max(fwd_score, rev_score)
 
-    def _compute_bond_locant_score(chain: List[int]) -> tuple:
-        """Criterion 7: Lowest locants for multiple bonds."""
+    _double_only = (Chem.BondType.DOUBLE,)
+
+    def _compute_bond_locant_score(chain: List[int],
+                                   bond_types=(Chem.BondType.DOUBLE, Chem.BondType.TRIPLE)) -> tuple:
+        """Criterion 7: Lowest locants for multiple bonds. With ``bond_types=_double_only``
+        criterion 7.5: lowest locants for double bonds only -- when two chains have the
+        same combined multiple-bond locant set, the chain with lower double-bond-only locants is
+        preferred, which breaks ties between en-yne orientations."""
         positions = []
         for i in range(len(chain) - 1):
             bond = mol.GetBondBetweenAtoms(chain[i], chain[i + 1])
-            if bond:
-                bt = bond.GetBondType()
-                if bt in (Chem.BondType.DOUBLE, Chem.BondType.TRIPLE):
-                    positions.append(i)
+            if bond and bond.GetBondType() in bond_types:
+                positions.append(i)
         if not positions:
             return (0,)
         # Try both orientations
@@ -1008,23 +1012,16 @@ def find_principal_chain(
         def _fg(ch):
             return sorted(i + 1 for i, a in enumerate(ch) if a in fg_atoms)
 
-        def _mb(ch):
+        def _mb(ch, bond_types=(Chem.BondType.DOUBLE, Chem.BondType.TRIPLE)):
             out = []
             for i in range(len(ch) - 1):
                 b = mol.GetBondBetweenAtoms(ch[i], ch[i + 1])
-                if b and b.GetBondType() in (
-                    Chem.BondType.DOUBLE, Chem.BondType.TRIPLE
-                ):
+                if b and b.GetBondType() in bond_types:
                     out.append(i + 1)
             return sorted(out)
 
         def _db(ch):
-            out = []
-            for i in range(len(ch) - 1):
-                b = mol.GetBondBetweenAtoms(ch[i], ch[i + 1])
-                if b and b.GetBondType() == Chem.BondType.DOUBLE:
-                    out.append(i + 1)
-            return sorted(out)
+            return _mb(ch, _double_only)
 
         def _sub(ch):
             out = []
@@ -1073,26 +1070,6 @@ def find_principal_chain(
         if not positions:
             return ()
         return tuple(-p for p in sorted(positions))
-
-    def _compute_double_bond_locant_score(chain: List[int]) -> tuple:
-        """Criterion 7.5: Lowest locants for double bonds only.
-
-        When two chains have the same combined multiple-bond locant set,
-        the chain with lower double-bond-only locants is preferred.
-        This breaks ties between en-yne orientations.
-        """
-        positions = []
-        for i in range(len(chain) - 1):
-            bond = mol.GetBondBetweenAtoms(chain[i], chain[i + 1])
-            if bond and bond.GetBondType() == Chem.BondType.DOUBLE:
-                positions.append(i)
-        if not positions:
-            return (0,)
-        fwd = sorted(positions)
-        rev = sorted(len(chain) - 2 - p for p in positions)
-        fwd_score = (1,) + tuple(-p for p in fwd)
-        rev_score = (1,) + tuple(-p for p in rev)
-        return max(fwd_score, rev_score)
 
     def chain_score(chain: List[int]) -> tuple:
         """
@@ -1145,7 +1122,7 @@ def find_principal_chain(
         # Criterion 7.5: Lowest locants for double bonds only.
         # Breaks ties when combined bond locants are equal but double bond
         # positions differ (e.g., en-yne orientation).
-        double_bond_locants_score = _compute_double_bond_locant_score(chain)
+        double_bond_locants_score = _compute_bond_locant_score(chain, _double_only)
 
         # Criterion 8: Maximum substituents
         sub_count = _count_substituents(chain)
@@ -1288,7 +1265,7 @@ def find_principal_chain(
     # staged (``_staged_p44_top``): the same `top`, in the same order, as the max of `chain_score`.
     top = _staged_p44_top(chains, (
         lambda c: _p44_count_terms(c, fg_atoms, fg_bearing_carbons, count_bonds_in_chain),
-        lambda c: (_compute_fg_locant_score(c), _compute_bond_locant_score(c), _compute_double_bond_locant_score(c)),
+        lambda c: (_compute_fg_locant_score(c), _compute_bond_locant_score(c), _compute_bond_locant_score(c, _double_only)),
         lambda c: (_count_substituents(c),),
         lambda c: (_compute_sub_locant_score(c),)))
     if _os.environ.get("ORTHONYM_P2_VERIFY") == "1":
