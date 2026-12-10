@@ -64,9 +64,16 @@ def test_the_prefixes_of_a_one_carbon_substituent_after_the_first_are_enclosed(s
     ("OC([C@@H]1CCCO1)" + PYRROLIDINONE,
      "5-{hydroxy[(2S)-oxolan-2-yl]methyl}-5-methylpyrrolidin-2-one"),
     # the one-carbon group has a descriptor of its own: it stands inside the marks of the group,
-    # and the group holds a '[...]', so its marks are braces, not '[' directly inside '['
+    # and the group holds a '[...]', so its marks are braces, not '[' directly inside '['.
+    # CHANGED ASSERTED VALUE (lane bdl, 2026-12-09; was '{(1S)-hydroxy[...]methyl}'): the descriptor is
+    # bare, as 'hydroxy[...]methyl' cites no numeric locant of its own. the Blue Book "When no
+    # locant is required in the name of the chiral compound, no locant is necessary before the
+    # stereodescriptor"; printed '3-[(S)-(cyclopenta-1,4-dien-1-yl)(hydroxy)methyl]cyclopenta-2,4-
+    # dien-1-ide (PIN)'. USER decision 2026-12-09 ("bare if no numbers"). Independent check:
+    # assert_full_rt below (OPSIN full key). Mutation: reverting the descriptor block of
+    # ``_add_substituent_stereo_text`` to the locanted form fails this row.
     ("O[C@H]([C@@H]1CCCO1)" + PYRROLIDINONE,
-     "5-{(1S)-hydroxy[(2S)-oxolan-2-yl]methyl}-5-methylpyrrolidin-2-one"),
+     "5-{(S)-hydroxy[(2S)-oxolan-2-yl]methyl}-5-methylpyrrolidin-2-one"),
     ("OC(c1ccc(C(F)(F)F)cc1)" + PYRROLIDINONE,
      "5-{hydroxy[4-(trifluoromethyl)phenyl]methyl}-5-methylpyrrolidin-2-one"),
 ])
@@ -81,8 +88,14 @@ def test_the_substituent_of_an_omuralide_type_ring_cites_the_second_prefix_in_pa
     # (cyclohexenyl)(hydroxy)methyl group); the group has a stereocentre of its own and a ring
     # prefix with one
     smiles = "CCCCCC[C@H]1C(=O)N[C@](C(=O)O)([C@@H](O)[C@@H]2C=CCCC2)[C@@]1(C)O"
+    # CHANGED ASSERTED VALUE (lane bdl, 2026-12-09; was '{(1S)-[(1S)-cyclohex-2-en-1-yl](hydroxy)methyl}'):
+    # the one-carbon group cites no numeric locant of its own, so its descriptor is bare: the Blue Book
+    # "When no locant is required in the name of the chiral compound, no locant is necessary before the
+    # stereodescriptor"; printed '3-[(S)-(cyclopenta-1,4-dien-1-yl)(hydroxy)methyl]...' (PIN).
+    # USER decision 2026-12-09 ("bare if no numbers"). Independent check: assert_full_rt (OPSIN full key).
+    # Mutation: reverting the descriptor block of ``_add_substituent_stereo_text`` fails this test.
     name = _best_effort(smiles)
-    assert "{(1S)-[(1S)-cyclohex-2-en-1-yl](hydroxy)methyl}" in name, name
+    assert "{(S)-[(1S)-cyclohex-2-en-1-yl](hydroxy)methyl}" in name, name
     assert_full_rt(name, smiles)
 
 

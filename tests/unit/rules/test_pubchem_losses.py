@@ -212,7 +212,12 @@ def test_clean_engine_name_outranks_a_floor_stand_in():
     # the parent, its acid group the suffix, and the thiazole ring a '(2-amino-1,3-thiazol-4-yl)' prefix. Independent
     # check: ``assert_full_rt`` reads the name back with OPSIN to the input's full InChIKey. Mutation: the test fails
     # at the lane start, which names the thiazole parent. The test still pins the floor stand-in out.
-    assert name == ("(2S)-2-amino-6-({[(1S,2S)-1-({[(1Z)-(2-amino-1,3-thiazol-4-yl){[(1-hydroxy-2-methyl-1-oxopropan-2-yl)"
+    # CHANGED ASSERTED VALUE (lane bdl, 2026-12-09; was '[(1Z)-(2-amino-1,3-thiazol-4-yl){...}methyl]'): the one-carbon
+    # prefix cites no numeric locant, so the descriptor of its exocyclic C=N is bare. the Blue Book "No locant is
+    # required before the stereodescriptor when none is present in a name"; USER decision 2026-12-09 ("bare if no
+    # numbers"). Independent check: assert_full_rt above. Mutation: the descriptor block of
+    # ``terminal_fragment._terminal_fragment_name_impl`` reverted to the locanted form fails this assertion.
+    assert name == ("(2S)-2-amino-6-({[(1S,2S)-1-({[(Z)-(2-amino-1,3-thiazol-4-yl){[(1-hydroxy-2-methyl-1-oxopropan-2-yl)"
                     "oxy]imino}methyl](oxo)methyl}amino)-2-(sulfoamino)propyl](oxo)methyl}amino)hexanoic acid"), name
     assert "azacyclopenta" not in name, name
     # the string keeps non-PIN spellings ('(oxo)methyl}amino', '1-hydroxy-2-methyl-1-oxopropan-2-yl'): not a PIN

@@ -92,8 +92,15 @@ STEREO_ROWS = [
     # the descriptor opens the name; C=N: the OH on N against the OH or SH on C
     ("O/N=C(/S)Cc1c[nH]c2ccccc12", "(1E)-N-hydroxy-2-(1H-indol-3-yl)ethanimidothioic acid"),
     ("O/N=C(\\O)Cc1c[nH]c2ccccc12", "(1Z)-N-hydroxy-2-(1H-indol-3-yl)ethanimidic acid"),
-    ("C/C(O)=N/O", "(1Z)-N-hydroxyethanimidic acid"),
-    ("C/C(O)=N\\O", "(1E)-N-hydroxyethanimidic acid"),
+    # CHANGED ASSERTED VALUES (lane bdl, 2026-12-09; were '(1Z)-'/'(1E)-'): the parent name cites no numeric
+    # locant, so the descriptor of its C=N is bare. the Blue Book (heading "Descriptors 'E' and 'Z' to denote
+    # double bonds linked to heteroatoms"): "No locant is required before the stereodescriptor when none is present
+    # in a name"; "... when such locants are present"; '(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine
+    # (PIN)'. USER decision 2026-12-09 ("bare if no numbers"). Independent check: OPSIN's isomeric reading
+    # of the name (``_isomeric_read_back``; the full key cannot see this C=N). Mutation: without the bare form the
+    # parent's stereo fragment offers (``rules.descriptor_locant.bare_parent_descriptor``) these rows fail.
+    ("C/C(O)=N/O", "(Z)-N-hydroxyethanimidic acid"),
+    ("C/C(O)=N\\O", "(E)-N-hydroxyethanimidic acid"),
     ("O/N=C(/S)CCc1ccccc1", "(1E)-N-hydroxy-3-phenylpropanimidothioic acid"),
     ("C/C=C/C(=NO)O", "(2E)-N-hydroxybut-2-enimidic acid"),
     ("C/C=C\\C(=NO)S", "(2Z)-N-hydroxybut-2-enimidothioic acid"),
@@ -550,28 +557,31 @@ def test_a_flipped_cn_descriptor_does_not_ship(monkeypatch):
     """Mutation: the producer's descriptor is flipped; the key is blind to it, the ship-time verdict is not."""
     import dataclasses
     from orthonym.assembly.handlers import _handler_shared as hs
-    smiles, right = "C/C(S)=N\\O", "(1E)-N-hydroxyethanimidothioic acid"
+    # CHANGED ASSERTED VALUES (lane bdl, 2026-12-09; were '(1E)-'/'(1Z)-'): the bare form, as in STEREO_ROWS
+    smiles, right = "C/C(S)=N\\O", "(E)-N-hydroxyethanimidothioic acid"
     assert name_default(smiles)["name"] == right
     original = hs._generate_stereodescriptors
 
     def flipped(features, *args, **kwargs):
+        # the fragment carries the descriptor twice, '(1E)-' and its bare form '(E)-': flip both
         fragment = original(features, *args, **kwargs)
         if fragment is not None:
-            fragment = dataclasses.replace(
-                fragment, text=fragment.text.translate(str.maketrans("EZ", "ZE")))
+            swap = str.maketrans("EZ", "ZE")
+            fragment = dataclasses.replace(fragment, text=fragment.text.translate(swap), text_without_locants=(
+                fragment.text_without_locants.translate(swap) if fragment.text_without_locants else None))
         return fragment
 
     monkeypatch.setattr(hs, "_generate_stereodescriptors", flipped)
     from orthonym import Orthonym
     res = Orthonym().name_tiered(smiles)
-    assert res.get("name") != "(1Z)-N-hydroxyethanimidothioic acid", res
+    assert res.get("name") != "(Z)-N-hydroxyethanimidothioic acid", res
     # and without the verdict the flipped name ships: the key sees nothing (the test can fail)
     import orthonym.rules.hydroximic_acids as hx
     monkeypatch.setattr(hx, "cn_configuration_verdict", lambda *args, **kwargs: "ok")
     # the key-blind double-bond check reads the same C=N (validation/key_blind_double_bonds.py): off too
     import orthonym.validation.key_blind_double_bonds as kb
     monkeypatch.setattr(kb, "key_blind_double_bond_verdict", lambda *args, **kwargs: "n/a")
-    assert Orthonym().name_tiered(smiles).get("name") == "(1Z)-N-hydroxyethanimidothioic acid"
+    assert Orthonym().name_tiered(smiles).get("name") == "(Z)-N-hydroxyethanimidothioic acid"
 
 
 def test_the_dedicated_handler_is_gone():

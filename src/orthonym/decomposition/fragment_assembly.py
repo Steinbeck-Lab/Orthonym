@@ -830,12 +830,9 @@ def _alcohol_structural_group(
     return word
 
 
-#: A CIP descriptor block with no locant inside a group word: '(S)', '(R,S)'.
-_UNLOCANTED_CIP_RE = _re.compile(r'\((?:[RS])(?:,[RS])*\)')
-
-
 def _has_unlocanted_cip_descriptor(word: str) -> bool:
-    """True when ``word`` cites an R/S descriptor without its locant ('(S)-6-hydroxy-...-8-yl').
+    """True when ``word`` cites an R/S descriptor without its locant where the locant is required
+    ('(S)-6-hydroxy-...-8-yl'), or several descriptors without locants ('(R,S)').
 
     "Naming of stereoisomers" (the Blue Book, the paragraph after the heading):
     descriptors "are preceded by a numerical or letter locant to describe the position of the
@@ -843,8 +840,11 @@ def _has_unlocanted_cip_descriptor(word: str) -> bool:
     substituent namer drops the locant for the stereocentre of some hydro-fused ring groups, and a
     name that carries such a group is not offered: OPSIN still reads it, but a later spelling
     gate refuses it and the molecule then loses the name the general pipeline would have built.
-    The candidate is declined here so that the caller falls through to that pipeline."""
-    return bool(_UNLOCANTED_CIP_RE.search(word))
+    The candidate is declined here so that the caller falls through to that pipeline. A lone
+    descriptor on a unit that cites no numeric locant is bare by the same rule and is kept
+    ('{(S)-hydroxy[...]methyl}'``rules.descriptor_locant``)."""
+    from ..rules.descriptor_locant import misplaced_bare_descriptor
+    return misplaced_bare_descriptor(word)
 
 
 def _name_round_trips(smiles: str, name: str) -> bool:

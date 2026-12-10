@@ -48,6 +48,7 @@ from ..assembly.book_prefixes import (
 )
 from ..assembly.naming_utils import alpha_sort_key, enclose_if_compound, get_alkyl_name, multiplied_component
 from .ring_replacement import build_replacement_prefix
+from .descriptor_locant import descriptor_block, lone_descriptor
 from ..data.locant_text import render_locants
 
 # Monovalent halogens (F/Cl/Br/I/At) are NEVER skeletal replacement-chain atoms
@@ -889,7 +890,9 @@ def _ylidene_part_name(mol, part) -> Optional[str]:
         ez = bond.GetProp('_CIPCode') if bond.HasProp('_CIPCode') else None
         if ez not in ('E', 'Z'):
             return None
-        name = f"(1{ez})-{name}"
+        # bare on the number-free 'methylidene' (the Blue Book, "No locant is required before the
+        # stereodescriptor when none is present in a name"; ``rules.descriptor_locant``)
+        name = lone_descriptor(1, ez, name) + name
     return name
 
 
@@ -900,7 +903,9 @@ def _book_group_fragment(mol, frag: Set[int], attach_idx: int, late: bool = Fals
     composed from its parts (roadmap item 12a; the Blue Book
     ), not spelled as the 'a' chain '2-phenyl-1,2-diazaeth-1-en-1-yl'
     that does not allow. The N=N geometry of a diazenyl group is cited
-    at the front, '(1E)-'; ``None`` for any other shape."""
+    at the front, bare, as 'diazenyl' cites no numeric locant ('(E)-phenyldiazenyl';
+    "No locant is required before the stereodescriptor when none is present in a name";
+    ``rules.descriptor_locant``); ``None`` for any other shape."""
     from ..assembly.hetero_group_prefixes import LATE_KINDS, compose_group, group_shape
     if not forms_enabled("chain"):
         return None
@@ -931,7 +936,7 @@ def _book_group_fragment(mol, frag: Set[int], attach_idx: int, late: bool = Fals
             if ez not in ('E', 'Z'):
                 return None
             from ..assembly.prefix_derivation import carried
-            token = carried(f"(1{ez})-{token}", like=token)
+            token = carried(lone_descriptor(1, ez, token) + token, like=token)
     from ..assembly.book_prefixes import note_book_form
     note_book_form("chain")
     return TerminalFragmentName(name=token, numbering={attach_idx: 1}, basis="hetero",
@@ -1338,7 +1343,7 @@ def _terminal_fragment_name_impl(
     # branch's own recursion (which routes back through this function); anything
     # that can be placed on NEITHER fails closed. 's isomeric round-trip
     # verifies the emitted descriptor, so a wrong CIP/locant abstains, never ships.
-    descriptor = ""
+    descriptor = []  # (locant, letter) pairs; the block is written in front of the complete name below
     _stereo_bonds = [
         b for b in mol.GetBonds()
         if b.GetStereo() != Chem.BondStereo.STEREONONE
@@ -1390,9 +1395,9 @@ def _terminal_fragment_name_impl(
                 _bits.append((numbering[_bb_end], b.GetProp('_CIPCode')))
             else:
                 return None  # off-backbone geometry we cannot place -> refuse
-        if _bits:
-            _bits.sort()
-            descriptor = "(" + ",".join(f"{lc}{c}" for lc, c in _bits) + ")-"
+        # one descriptor on a unit without numeric locants goes bare (the Blue Book, "No locant is required
+        # before the stereodescriptor when none is present in a name"): '[(E)-(...hydrazinylidene)methyl]'
+        descriptor = sorted(_bits)
 
     rp = build_replacement_prefix(mol, numbering, set(backbone))
     if rp.unexpressed or rp.preselected_only:
@@ -1489,7 +1494,7 @@ def _terminal_fragment_name_impl(
         name = book if book is not None else _join_prefix_block(
             _assemble_prefixes(prefix_tokens), name)
 
-    result = TerminalFragmentName(name=descriptor + name, numbering=numbering,
+    result = TerminalFragmentName(name=descriptor_block(descriptor, name) + name, numbering=numbering,
                                   basis="chain", atoms=frozenset(accounted))
     if result.atoms != frozenset(frag):
         logger.debug("terminal_fragment: completeness invariant violated "

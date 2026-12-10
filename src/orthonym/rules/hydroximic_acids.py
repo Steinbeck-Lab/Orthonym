@@ -88,8 +88,10 @@ def with_n_group_fragments(features: Any, fragments: list) -> Optional[list]:
     the suffix of 'cyclohexanecarboximidic acid' is not an atom of the ring and has none, so the descriptor is
     bare, as for the one-carbon parent of '(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)':
     '(E)-N-hydroxycyclohexanecarboximidic acid'. (A chain parent numbers the carbon: ``_generate_stereodescriptors``
-    cites '(1E)-'.) Another descriptor at the front would need one block with a bare member, which the book does
-    not print: the name is not built. Unchanged for every other group."""
+    cites '(1E)-' when the chain name cites numeric locants, '(1E)-N-hydroxy-3-phenylpropanimidothioic acid', and
+    the bare '(E)-N-hydroxyethanimidic acid' when it cites none``rules.descriptor_locant``.) Another
+    descriptor at the front would need one block with a bare member, which the book does not print: the name is not
+    built. Unchanged for every other group."""
     from ..assembly.composer import NameFragment
     from .n_substituted_acids import N_PREFIX_GROUPS
     if features.principal_group not in N_PREFIX_GROUPS:

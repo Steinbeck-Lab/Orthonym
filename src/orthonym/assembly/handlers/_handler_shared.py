@@ -1974,7 +1974,14 @@ def _generate_stereodescriptors(features: Any, atom_to_locant_override: Optional
     # Format as "(2R,3S)-" etc
     text = format_stereodescriptor_string(descriptors)
 
-    return NameFragment(text=text, fragment_type="stereo")
+    # The C=N of the principal characteristic group on a chain parent: the fragment also offers the bare form
+    # '(E)-', which the writer of the complete name takes when that name cites no numeric locant
+    # (the Blue Book, "No locant is required before the stereodescriptor when none is present in a name";
+    # ``rules.descriptor_locant``): '(E)-N-butylethanimine', but '(1E)-N-hydroxypropan-1-imine'.
+    from ...rules.descriptor_locant import bare_parent_descriptor
+    bare = (bare_parent_descriptor(features, atom_to_locant, descriptors)
+            if caller_selects_parent and not atom_to_locant_override else None)
+    return NameFragment(text=text, fragment_type="stereo", text_without_locants=bare)
 
 
 def _l3_prefix_locant_omitted(features: Any, fragments: List["NameFragment"]) -> bool:

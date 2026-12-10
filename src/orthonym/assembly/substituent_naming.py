@@ -7546,10 +7546,10 @@ def _add_substituent_stereo_text(mol, sub_atoms, name, attach_idx=None, located=
     if _loc is not None:
         pin_form, _k, pos = _loc
         own_stereo = [(idx, cip) for idx, cip in stereo_atoms if idx in pos]
-        if own_stereo:
-            from ..rules.stereochemistry import format_stereodescriptor_string
+        if own_stereo:  # one centre of a number-free unit goes bare: '{(S)-hydroxy[...]methyl}' (the Blue Book)
+            from ..rules.descriptor_locant import descriptor_block
             descr = sorted((pos[idx], cip) for idx, cip in own_stereo)
-            block = format_stereodescriptor_string(descr)
+            block = descriptor_block(descr, pin_form)
             if block:
                 return f"{block}{pin_form}"
 
@@ -7960,12 +7960,11 @@ def name_substituent_fragment(
 
 
 def _diazenyl_prefix(mol, sub_atoms, attach_idx, parent_chain) -> Optional[str]:
-    """'(1E)-(phenyl)diazenyl'-style prefix of a fragment rooted at an -N=N- unit attached to its
-    parent by a single bond, composed from the names of its parts; None for any other fragment
-    (and when a part has no name, which fails the whole prefix closed). The N=N geometry, when
-    defined, is cited at the front as '(1E)-' (the Blue Book: descriptors relating
-    to a substituent group are cited at the front of its prefix), as ``rules.terminal_fragment``
-    cites it for the same group."""
+    """'(E)-phenyldiazenyl'-style prefix of a fragment rooted at an -N=N- unit attached to its parent by a single
+    bond, composed from the names of its parts; None for any other fragment (and when a part has no name, which fails
+    the whole prefix closed). The N=N geometry, when defined, is cited at the front of the prefix (the Blue Book),
+    bare as the prefix cites no numeric locant: "No locant is required before the stereodescriptor when none is present
+    in a name" ('(Z)-diphenyldiazene (PIN)'``rules.descriptor_locant````rules.terminal_fragment``)."""
     read = read_n_group(mol, sub_atoms, attach_idx)
     if read is None or read[2].kind != 'diazenyl':
         return None
@@ -8005,7 +8004,8 @@ def _diazenyl_prefix(mol, sub_atoms, attach_idx, parent_chain) -> Optional[str]:
             if ez not in ('E', 'Z'):
                 return None
             from .prefix_derivation import carried
-            token = carried(f"(1{ez})-{token}", like=token)
+            from ..rules.descriptor_locant import lone_descriptor
+            token = carried(lone_descriptor(1, ez, token) + token, like=token)
     return token
 
 

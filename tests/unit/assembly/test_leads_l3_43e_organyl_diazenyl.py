@@ -68,14 +68,26 @@ def test_the_books_hydroxynaphthyl_row_is_the_name_the_book_prints():
 
 def test_the_n_n_geometry_is_cited_at_the_front_of_the_diazenyl_prefix():
     """(E)-azobenzene-4-carboxylic acid: the descriptor of the N=N bond belongs to the prefix
-    (the Blue Book 'When they relate to substituent groups, they are cited at the
-    front of the corresponding prefix'), locant 1 of diazenyl."""
+    (the Blue Book 'When they relate to substituent groups, they are cited at the front of the
+    corresponding prefix'), bare, as 'phenyldiazenyl' cites no numeric locant.
+
+    CHANGED ASSERTED VALUE (lane bdl, 2026-12-09): was '4-[(1E)-phenyldiazenyl]benzoic acid' and
+    '4-[(1Z)-...]'. Book: heading "NAMING OF STEREOISOMERS", descriptors "are preceded by a
+    numerical or letter locant ... when such locants are present"; heading "Descriptors 'E' and
+    'Z' to denote double bonds linked to heteroatoms", "No locant is required before the
+    stereodescriptor when none is present in a name"; '(Z)-diphenyldiazene (PIN)'. The book
+    prints no descriptor on a diazenyl prefix: the value rests on those rule lines and the USER decision
+    of 2026-12-09 ("bare if no numbers": a lone descriptor on a unit without numeric locants is bare).
+    Independent check: the full-key OPSIN read-back below. Mutation: reverting
+    ``_diazenyl_prefix`` to the literal '(1E)-' fails this test."""
     smiles = "OC(=O)c1ccc(cc1)/N=N/c1ccccc1"
-    pin = "4-[(1E)-phenyldiazenyl]benzoic acid"
+    pin = "4-[(E)-phenyldiazenyl]benzoic acid"
     assert name_is_rt_exact(pin, smiles), pin
     assert_pin_at_both_tiers(smiles, pin)
     z = "OC(=O)c1ccc(cc1)/N=N\\c1ccccc1"
-    assert name_default(z)["name"] == "4-[(1Z)-phenyldiazenyl]benzoic acid"
+    z_pin = "4-[(Z)-phenyldiazenyl]benzoic acid"
+    assert name_is_rt_exact(z_pin, z), z_pin
+    assert name_default(z)["name"] == z_pin
 
 
 def test_the_fragment_namer_composes_the_prefix_from_its_parts():

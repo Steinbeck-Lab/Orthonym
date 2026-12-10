@@ -149,12 +149,19 @@ N_IMIDIC_ROWS = [
 ]
 
 STEREO_ROWS = [
-    ("C/C(O)=N/C", "(1Z)-N-methylethanimidic acid"),
-    ("C/C(O)=N\\C", "(1E)-N-methylethanimidic acid"),
-    ("C/C(S)=N/C", "(1Z)-N-methylethanimidothioic acid"),
-    ("C/C(S)=N\\C", "(1E)-N-methylethanimidothioic acid"),
-    ("CC/C(S)=N\\C", "(1E)-N-methylpropanimidothioic acid"),
-    ("C/C([SeH])=N/C", "(1Z)-N-methylethanimidoselenoic acid"),
+    # CHANGED ASSERTED VALUES (lane bdl, 2026-12-09; were '(1Z)-'/'(1E)-'): the parent name cites no numeric
+    # locant, so the descriptor of its C=N is bare. the Blue Book (heading "Descriptors 'E' and 'Z' to denote
+    # double bonds linked to heteroatoms"): "No locant is required before the stereodescriptor when none is present
+    # in a name"; "... when such locants are present"; '(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine
+    # (PIN)'. USER decision 2026-12-09 ("bare if no numbers"). Independent check: OPSIN's isomeric reading
+    # of the name (``_isomeric_read_back``; the full key cannot see this C=N). Mutation: without the bare form the
+    # parent's stereo fragment offers (``rules.descriptor_locant.bare_parent_descriptor``) these rows fail.
+    ("C/C(O)=N/C", "(Z)-N-methylethanimidic acid"),
+    ("C/C(O)=N\\C", "(E)-N-methylethanimidic acid"),
+    ("C/C(S)=N/C", "(Z)-N-methylethanimidothioic acid"),
+    ("C/C(S)=N\\C", "(E)-N-methylethanimidothioic acid"),
+    ("CC/C(S)=N\\C", "(E)-N-methylpropanimidothioic acid"),
+    ("C/C([SeH])=N/C", "(Z)-N-methylethanimidoselenoic acid"),
     # a ring or benzene parent has no locant for the carbon of the group: the descriptor is bare
     ("c1ccccc1/C(O)=N/C", "(Z)-N-methylbenzenecarboximidic acid"),
     ("c1ccccc1/C(O)=N\\C", "(E)-N-methylbenzenecarboximidic acid"),
@@ -344,20 +351,24 @@ def test_a_flipped_cn_descriptor_does_not_ship(monkeypatch):
     real = hs._generate_stereodescriptors
 
     def flipped(features, *args, **kwargs):
+        # the fragment carries the descriptor twice, '(1Z)-' and its bare form '(Z)-': flip both
         frag = real(features, *args, **kwargs)
         if frag is not None and "(1Z)" in frag.text:
             frag.text = frag.text.replace("(1Z)", "(1E)")
+            if frag.text_without_locants:
+                frag.text_without_locants = frag.text_without_locants.replace("(Z)", "(E)")
         return frag
 
     monkeypatch.setattr(hs, "_generate_stereodescriptors", flipped)
     res = Orthonym().name_tiered(smiles)
-    assert res.get("name") != "(1E)-N-methylethanimidothioic acid", res
+    # CHANGED ASSERTED VALUE (lane bdl, 2026-12-09; was '(1E)-...'): the bare form, as in STEREO_ROWS
+    assert res.get("name") != "(E)-N-methylethanimidothioic acid", res
     import orthonym.rules.hydroximic_acids as hx
     monkeypatch.setattr(hx, "cn_configuration_verdict", lambda *args, **kwargs: "ok")
     # the key-blind double-bond check reads the same C=N (validation/key_blind_double_bonds.py): off too
     import orthonym.validation.key_blind_double_bonds as kb
     monkeypatch.setattr(kb, "key_blind_double_bond_verdict", lambda *args, **kwargs: "n/a")
-    assert Orthonym().name_tiered(smiles).get("name") == "(1E)-N-methylethanimidothioic acid"
+    assert Orthonym().name_tiered(smiles).get("name") == "(E)-N-methylethanimidothioic acid"
 
 
 def test_the_two_names_of_a_spelling_are_one_name():
