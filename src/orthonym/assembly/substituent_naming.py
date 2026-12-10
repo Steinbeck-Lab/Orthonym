@@ -7997,15 +7997,13 @@ def _diazenyl_prefix(mol, sub_atoms, attach_idx, parent_chain) -> Optional[str]:
     if not token:
         return None
     if shape.stereo_bond is not None:
-        bond = mol.GetBondBetweenAtoms(*shape.stereo_bond)
-        if bond.GetStereo() != Chem.BondStereo.STEREONONE:
-            assign_stereochemistry(mol)
-            ez = bond.GetProp('_CIPCode') if bond.HasProp('_CIPCode') else None
-            if ez not in ('E', 'Z'):
-                return None
+        from ..rules.descriptor_locant import bond_descriptor_block
+        block = bond_descriptor_block(mol, mol.GetBondBetweenAtoms(*shape.stereo_bond), token)
+        if block is None:
+            return None
+        if block:
             from .prefix_derivation import carried
-            from ..rules.descriptor_locant import lone_descriptor
-            token = carried(lone_descriptor(1, ez, token) + token, like=token)
+            token = carried(block + token, like=token)
     return token
 
 

@@ -27,10 +27,12 @@ per internal notes.
 """
 from __future__ import annotations
 
+import functools
 import logging
 from typing import Any, Optional
 
 from ..name_tree import NamingResult
+from ...rules.descriptor_locant import with_unit_descriptor
 
 logger = logging.getLogger(__name__)
 
@@ -234,9 +236,9 @@ def name_general_acyclic(
     if _l4_locants_omitted(features, fragments):
         fragments = _fragments_without_locants(fragments, is_mononuclear_parent)
     # after the licences: the parent's lone C=N descriptor is bare when the complete name cites no numeric locant
-    _render = lambda frs: _assemble_fragments(frs, style, is_mononuclear_parent=is_mononuclear_parent)  # noqa: E731
-    from ...rules.descriptor_locant import with_unit_descriptor
-    assembled = _render(fragments := with_unit_descriptor(fragments, _render))
+    render = functools.partial(_assemble_fragments, style=style, is_mononuclear_parent=is_mononuclear_parent)
+    fragments = with_unit_descriptor(fragments, render)
+    assembled = render(fragments)
 
     # Observational coverage logging for fallback chain/ring path
     if logger.isEnabledFor(logging.DEBUG):

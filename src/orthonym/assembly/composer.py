@@ -93,7 +93,7 @@ from .composition_primitives import (
     _build_unsaturation_infix,  # noqa: F401  re-exported: rules/polyfunctional.py:3020 and tests import it FROM composer
     _estimate_parent_size_from_name,  # noqa: F401  re-exported: rules/polyfunctional.py:3020 and tests import it FROM composer
     _join_prefix_to_name,
-    _join_prefixes,
+    _join_prefixes, prefixes_after_front_stereo,
 )
 from .coverage_scoring import (
     clear_confidence,
@@ -6457,7 +6457,7 @@ def _assemble_amidine_name(features: Any, style: str):
     if not n_prefix:
         return None
     from ..rules.amidine_stereo import amidine_cn_descriptor
-    return f"{amidine_cn_descriptor(mol, c_idx, n_prefix + base_name)}{n_prefix}{base_name}"
+    return f"{amidine_cn_descriptor(mol, c_idx, (unit := n_prefix + base_name))}{unit}"
 
 
 def _assemble_geminal_dicarboximidamide_name(features: Any, style: str):
@@ -7755,12 +7755,12 @@ def _assemble_imine_name(features: Any, style: str) -> Optional[str]:
             out += text
         else:
             out += f"-{text}"
-    # (the Blue Book): the parent's stereodescriptors stand at the front of the complete
-    # name, not after the prefixes ('(2E)-N-cyclohexylbut-2-en-1-imine')
     from ..decomposition.fragment_assembly import split_front_stereo
-    from ..rules.descriptor_locant import prefixes_after_unit_descriptor  # C=N descriptor bare on a number-free name
-    joiner = "-" if split_front_stereo(base_name)[1][:1].isdigit() else ""
-    return prefixes_after_unit_descriptor(f"{out}{joiner}", base_name, fragments)
+    from ..rules.descriptor_locant import with_unit_descriptor  # C=N descriptor bare on a number-free name
+    joiner = "-" if split_front_stereo(base_name)[1][:1].isdigit() else ""  # descriptors in front
+    bare = with_unit_descriptor(fragments, lambda frs: f"{out}{joiner}{_assemble_fragments(frs, style) or ''}")
+    base_name = base_name if bare is fragments else _assemble_fragments(bare, style)
+    return prefixes_after_front_stereo(f"{out}{joiner}", base_name)  # ('(2E)-N-cyclohexylbut-2-en-1-imine')
 
 
 def _assemble_amine_name(features: Any, style: str) -> Optional[str]:
