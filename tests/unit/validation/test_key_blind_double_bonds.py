@@ -49,7 +49,12 @@ def test_a_salt_whose_name_omits_the_configuration_keeps_its_name():
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,name,plain_name", [
     ("C/N=C(/N)c1ccc(C(=O)O)cc1", "4-[(E)-N'-methylcarbamimidoyl]benzoic acid", "4-(N'-methylcarbamimidoyl)benzoic acid"),
-    ("C/C(N)=N/C", "(1Z)-N'-methylethanimidamide", "N'-methylethanimidamide"),
+    # CHANGED ASSERTED VALUE (lane bdl, 2026-12-09; was "(1Z)-N'-methylethanimidamide"): bare, as the name cites no
+    # numeric locant. the Blue Book: "No locant is required before the stereodescriptor when none is present in
+    # a name"; USER decision 2026-12-09 ("bare if no numbers"). Independent check: OPSIN's isomeric reading of the name
+    # (tests/unit/rules/test_amidine_cn_descriptor.py, same molecule). Mutation: the literal '(1{code})-' of
+    # ``amidine_cn_descriptor`` fails this row.
+    ("C/C(N)=N/C", "(Z)-N'-methylethanimidamide", "N'-methylethanimidamide"),
 ])
 def test_the_key_blind_configuration_is_cited_in_the_pin(smiles, name, plain_name):
     """Stereodescriptors used in substitutive nomenclature (the Blue Book): "In preferred IUPAC

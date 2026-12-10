@@ -42,6 +42,7 @@ from .seniority import (
     get_principal_group,
 )
 from .hydroximic_acids import chain_end_prefixes, ring_acyl_prefixes, ring_stereodescriptors
+from .descriptor_locant import descriptor_block
 from .n_substituted_acids import group_nitrogens, n_prefix_strings
 
 
@@ -2899,8 +2900,8 @@ def name_polyfunctional(features: Any) -> Optional[str]:
             if _l3_applied and not _acetic_context:
                 name = _l3_descriptor_name(descriptors, _l3_render_locants, name,
                                            lambda: f"{stereo_prefix}{_systematic_assembly(_located_prefixes)}")
-            elif not _acetic_context:
-                name = f"{stereo_prefix}{name}"
+            elif not _acetic_context:  # one R/S centre of a number-free unit goes bare (the Blue Book)
+                name = f"{descriptor_block(descriptors, name) if descriptors[0][1] in ('R', 'S', 'r', 's') else stereo_prefix}{name}"
             elif (len(descriptors) == 1 and descriptors[0][0] == 2
                     and descriptors[0][1] in ('R', 'S', 'r', 's')):
                 # the alpha carbon: bare descriptor (see _acetic_context)

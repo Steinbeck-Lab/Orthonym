@@ -101,8 +101,14 @@ _FUSED_RING_BRANCH_CASES = [
     ("CC(C)[Si]1(O[C@@H]2[C@H]([C@@H]([C@@H]([C@@H]([C@H]2O[Si](O1)(C(C)C)C(C)C)O)OC3(CCOCC3)OC)O)O)C(C)C",
      "(5aR,6S,7S,8S,9S,9aR)-8-[(4-methoxyoxan-4-yl)oxy]-2,2,4,4-tetra(propan-2-yl)hexahydro-2H,4H-1,3,5,2,4-"
      "benzotrioxadisilepine-6,7,9-triol"),
+    # CHANGED ASSERTED VALUE (lane bdl, 2026-12-09; was '9-{(1R)-hydroxy[...]methyl}'): the one-carbon prefix cites no
+    # numeric locant of its own, so its descriptor is bare. the Blue Book "When no locant is required in the name
+    # of the chiral compound, no locant is necessary before the stereodescriptor"; printed '3-[(S)-(cyclopenta-1,4-dien-
+    # 1-yl)(hydroxy)methyl]...' (PIN). USER decision 2026-12-09 ("bare if no numbers"). Independent check:
+    # assert_full_rt (OPSIN full key). Mutation: the descriptor block of ``_add_substituent_stereo_text`` reverted to
+    # the locanted form fails this row.
     ("CCCCCC[C@H](O)[C@@H]1/C(C(=O)O)=C(/C(=O)O)C[C@H]([C@@H](O)[C@H]2CC=CC(=O)C2)CC2=C(C(=O)OC2=O)[C@H]1O",
-     "(4S,5S,6Z,9S)-4-hydroxy-5-[(1S)-1-hydroxyheptyl]-9-{(1R)-hydroxy[(1S)-5-oxocyclohex-3-en-1-yl]methyl}-1,3-dioxo-"
+     "(4S,5S,6Z,9S)-4-hydroxy-5-[(1S)-1-hydroxyheptyl]-9-{(R)-hydroxy[(1S)-5-oxocyclohex-3-en-1-yl]methyl}-1,3-dioxo-"
      "3,4,5,8,9,10-hexahydro-1H-cyclonona[c]furan-6,7-dicarboxylic acid"),
 ]
 

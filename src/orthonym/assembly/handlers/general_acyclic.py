@@ -227,16 +227,16 @@ def name_general_acyclic(
     # and `_assemble_fragments` receives only name fragments. `_l4_locants_omitted`
     # delegates the rule itself to `assembly.locant_omission`; deny-by-default.
     #
-    # Applied by REBUILDING the fragments so every renderer downstream agrees, like
-    # the two above. Unlike L3/L5, L4 empties the WHOLE scope, so the SUFFIX locants
-    # are cleared too (`ethane-1,2-dione` -> `ethanedione`); the helper's
-    # fail-closed check keeps a half-stripped name from shipping.
+    # Applied by REBUILDING the fragments so every renderer downstream agrees, like the two above. Unlike L3/L5,
+    # L4 empties the WHOLE scope, so the SUFFIX locants are cleared too (`ethane-1,2-dione` -> `ethanedione`);
+    # the helper's fail-closed check keeps a half-stripped name from shipping.
     from ._handler_shared import _l4_locants_omitted, _fragments_without_locants
     if _l4_locants_omitted(features, fragments):
         fragments = _fragments_without_locants(fragments, is_mononuclear_parent)
-    assembled = _assemble_fragments(
-        fragments, style, is_mononuclear_parent=is_mononuclear_parent,
-    )
+    # after the licences: the parent's lone C=N descriptor is bare when the complete name cites no numeric locant
+    _render = lambda frs: _assemble_fragments(frs, style, is_mononuclear_parent=is_mononuclear_parent)  # noqa: E731
+    from ...rules.descriptor_locant import with_unit_descriptor
+    assembled = _render(fragments := with_unit_descriptor(fragments, _render))
 
     # Observational coverage logging for fallback chain/ring path
     if logger.isEnabledFor(logging.DEBUG):
