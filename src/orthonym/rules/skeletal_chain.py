@@ -814,8 +814,15 @@ def _name_acyl_a_chain(mol: Optional[Chem.Mol]) -> Optional[str]:
     allowed = {a.GetIdx() for a in mol.GetAtoms() if a.GetIdx() not in acid_atoms and not a.IsInRing()
                and (a.GetSymbol() == "C" or (a.GetSymbol() in _E and _skeletal(mol, a.GetIdx())))}
     chain_ends = [i for i in allowed if mol.GetAtomWithIdx(i).GetSymbol() == "C"]
+    # The rank of a chain (then) depends on its atoms alone, so every chain is ranked first and the
+    # prefixes are read only for the chains of the top rank: reading them for every pair of chain ends cost a long
+    # peptide (45 residues) about 120,000 prefix reads and 50 s, for one or two chains that compete. And only a chain
+    # that holds every acid group can rank first (the check after the loop declines the rest): an acid carbon has one
+    # neighbour among the allowed atoms, so it ends any chain that holds it, and the chains from the acid carbons are
+    # all the candidates (one path between two atoms: the allowed atoms are acyclic).
+    starts = sorted(i for i in ends if i in allowed)
     scored = []
-    for k, start in enumerate(chain_ends):
+    for start in starts:
         parent: Dict[int, int] = {}
         order = [start]
         for idx in order:
@@ -824,52 +831,63 @@ def _name_acyl_a_chain(mol: Optional[Chem.Mol]) -> Optional[str]:
                 if j in allowed and j != start and j not in parent:
                     parent[j] = idx
                     order.append(j)
-        for stop in chain_ends[k + 1:]:
-            if stop not in parent:
-                continue
+        for stop in chain_ends:
+            if stop not in parent or (stop in starts and stop < start):
+                continue                        # unreached, or the pair of acid carbons seen from the other end
             chain = _path(parent, start, stop)
             if not _chain_atoms_ok(mol, chain):
                 continue
-            members = set(chain)
-            pendants, known, covered = [], True, set(members)
-            for a, b in zip(chain, chain[1:]):
-                kind = mol.GetBondBetweenAtoms(a, b).GetBondType()
-                # a double bond in the chain is cited by an 'ene' ending; this writer reads one kind, the
-                # N=C bond of a guanidine drawn -N=C(NH2)2 at the end of a chain through an Arg side chain
-                if kind != _SINGLE and not (kind == _DOUBLE and (_guanidine_carbon(mol, a) or _guanidine_carbon(mol, b))):
-                    known = False
-            for idx in chain:
-                if idx in ends:
-                    continue
-                for nb in mol.GetAtomWithIdx(idx).GetNeighbors():
-                    if nb.GetIdx() in members:
-                        continue
-                    name = _acyl_pendant(mol, idx, nb.GetIdx(), members, acid_atoms)
-                    if name is not None:
-                        name = _pendant_with_stereo(mol, nb.GetIdx(), members, name, stereo, covered)
-                    if name is None:
-                        known = False
-                        break
-                    pendants.append((idx, name))
-                if not known:
-                    break
-            if any(i not in covered for i in stereo):
-                known = False                   # a stereocentre in an ester part or a prefix not read here
             hetero = [mol.GetAtomWithIdx(i).GetSymbol() for i in chain if mol.GetAtomWithIdx(i).GetSymbol() in _E]
             groups = sum(1 for i in chain if i in ends)
             rank = (groups, len(hetero), len(chain)) + tuple(hetero.count(el) for el in _E_ORDER)
-            scored.append((rank, known, tuple(chain), tuple(pendants)))
+            scored.append((rank, tuple(chain)))
     if not scored:
         return None
-    top = max(rank for rank, *_ in scored)
-    best = [s for s in scored if s[0] == top]
+    top = max(rank for rank, _ in scored)
     # then the chain holds every acid group and four heterounits; a tie with a chain outside the
     # vocabulary declines
-    if top[0] != len(ends) or top[1] < _MIN_HETEROATOMS or not all(known for _, known, _, _ in best):
+    if top[0] != len(ends) or top[1] < _MIN_HETEROATOMS:
         return None
+    best = []
+    for rank, chain in scored:
+        if rank != top:
+            continue
+        pendants = _chain_pendants(mol, chain, ends, acid_atoms, stereo)
+        if pendants is None:
+            return None
+        best.append((chain, pendants))
     names = {_acyl_numbered_name(mol, chain, pendants, ends, ester, {i: stereo[i] for i in chain if i in stereo})
-             for _, _, chain, pendants in best}
+             for chain, pendants in best}
     return names.pop() if len(names) == 1 and None not in names else None
+
+
+def _chain_pendants(mol, chain, ends, acid_atoms, stereo) -> Optional[tuple]:
+    """``((chain atom, prefix name), ...)`` for every part that hangs from ``chain`` in acid mode, each with the CIP
+    descriptor of its stereocentre; None when a part, a bond of the chain or a stereocentre is outside the vocabulary
+    of this writer."""
+    members = set(chain)
+    for a, b in zip(chain, chain[1:]):
+        kind = mol.GetBondBetweenAtoms(a, b).GetBondType()
+        # a double bond in the chain is cited by an 'ene' ending; this writer reads one kind, the
+        # N=C bond of a guanidine drawn -N=C(NH2)2 at the end of a chain through an Arg side chain
+        if kind != _SINGLE and not (kind == _DOUBLE and (_guanidine_carbon(mol, a) or _guanidine_carbon(mol, b))):
+            return None
+    pendants, covered = [], set(members)
+    for idx in chain:
+        if idx in ends:
+            continue
+        for nb in mol.GetAtomWithIdx(idx).GetNeighbors():
+            if nb.GetIdx() in members:
+                continue
+            name = _acyl_pendant(mol, idx, nb.GetIdx(), members, acid_atoms)
+            if name is not None:
+                name = _pendant_with_stereo(mol, nb.GetIdx(), members, name, stereo, covered)
+            if name is None:
+                return None
+            pendants.append((idx, name))
+    if any(i not in covered for i in stereo):
+        return None                             # a stereocentre in an ester part or a prefix not read here
+    return tuple(pendants)
 
 
 _FREE_VALENCE = re.compile(r"-(\d+)-yl$")

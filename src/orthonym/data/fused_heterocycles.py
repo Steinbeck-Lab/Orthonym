@@ -3065,6 +3065,12 @@ def _loc_to_float(coerced) -> float:
     return float(coerced)
 
 
+def _cheap_tiers(tiers: dict) -> dict:
+    """``tiers`` without the tiers of :func:`rules.fused_match_ties.match_tiers` ((g), (i), (j)), which are read
+    only for numberings that tie on the rest (``_select_lowest_locant_match``)."""
+    return {k: v for k, v in tiers.items() if k not in ('alpha', 'isotopes', 'cip')}
+
+
 def _select_lowest_locant_match(mol, matches, iupac_locants):
     """Pick the automorphic substructure match giving the substituent-bearing
     core atoms the lowest locants (/ /).
@@ -3141,10 +3147,24 @@ def _select_lowest_locant_match(mol, matches, iupac_locants):
         # 4-bromo-6-methyldibenzofuran rather than the input-order-dependent
         # 6-bromo-4-methyl).
         from ..rules.fused_match_ties import match_tiers
-        cand = {'substituents': locs, **match_tiers(mol, m, core_atoms, sub_atoms, iupac_locants)}
+        cand = {'substituents': locs}
         if ih_tier is not None:
             cand['indicated_h'] = ih_tier[_mi]
-        if best is None or compare_numbering(cand, best_cand) < 0:
+        if best is None:
+            best, best_cand = m, cand
+            continue
+        # (g), (i) and (j) read the complete prefix names, and naming a prefix can cost a full naming (a peptide on a
+        # Trp or His ring: the rest of the peptide, about 8 s each): they are read only for two numberings that tie on
+        # the tiers before them. compare_numbering takes the tiers in order, so the choice is the same; the first
+        # compare leaves the lazy tiers out on both sides (one side may hold them already: compare_numbering ranks a
+        # side without 'alpha' last, which would skip a later numbering that ties).
+        verdict = compare_numbering(_cheap_tiers(cand), _cheap_tiers(best_cand))
+        if verdict == 0:
+            for tiers, numbering in ((best_cand, best), (cand, m)):
+                if 'alpha' not in tiers:
+                    tiers.update(match_tiers(mol, numbering, core_atoms, sub_atoms, iupac_locants))
+            verdict = compare_numbering(cand, best_cand)
+        if verdict < 0:
             best, best_cand = m, cand
     # If every match was unscorable, fall back to the first (byte-identical to
     # the legacy first-match rather than crashing).
