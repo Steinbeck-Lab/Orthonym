@@ -48,7 +48,7 @@ from ..assembly.book_prefixes import (
 )
 from ..assembly.naming_utils import alpha_sort_key, enclose_if_compound, get_alkyl_name, multiplied_component
 from .ring_replacement import build_replacement_prefix
-from .descriptor_locant import descriptor_block, lone_descriptor
+from .descriptor_locant import bond_descriptor_block, descriptor_block
 from ..data.locant_text import render_locants
 
 # Monovalent halogens (F/Cl/Br/I/At) are NEVER skeletal replacement-chain atoms
@@ -883,17 +883,10 @@ def _ylidene_part_name(mol, part) -> Optional[str]:
     name = methyl_group_name(branch_names, 2) if branch_names else "methylidene"
     if name is None:
         return None
-    bond = mol.GetBondBetweenAtoms(part.host, c)
-    if bond.GetStereo() != Chem.BondStereo.STEREONONE:
-        from ..perception.stereo import assign_stereochemistry
-        assign_stereochemistry(mol)
-        ez = bond.GetProp('_CIPCode') if bond.HasProp('_CIPCode') else None
-        if ez not in ('E', 'Z'):
-            return None
-        # bare on the number-free 'methylidene' (the Blue Book, "No locant is required before the
-        # stereodescriptor when none is present in a name"; ``rules.descriptor_locant``)
-        name = lone_descriptor(1, ez, name) + name
-    return name
+    # bare on the number-free 'methylidene' (the Blue Book, "No locant is required before the
+    # stereodescriptor when none is present in a name"; ``rules.descriptor_locant``)
+    block = bond_descriptor_block(mol, mol.GetBondBetweenAtoms(part.host, c), name)
+    return None if block is None else block + name
 
 
 def _book_group_fragment(mol, frag: Set[int], attach_idx: int, late: bool = False
@@ -928,15 +921,12 @@ def _book_group_fragment(mol, frag: Set[int], attach_idx: int, late: bool = Fals
     if not token:
         return None
     if shape.stereo_bond is not None:
-        bond = mol.GetBondBetweenAtoms(*shape.stereo_bond)
-        if bond.GetStereo() != Chem.BondStereo.STEREONONE:
-            from ..perception.stereo import assign_stereochemistry
-            assign_stereochemistry(mol)
-            ez = bond.GetProp('_CIPCode') if bond.HasProp('_CIPCode') else None
-            if ez not in ('E', 'Z'):
-                return None
+        block = bond_descriptor_block(mol, mol.GetBondBetweenAtoms(*shape.stereo_bond), token)
+        if block is None:
+            return None
+        if block:
             from ..assembly.prefix_derivation import carried
-            token = carried(lone_descriptor(1, ez, token) + token, like=token)
+            token = carried(block + token, like=token)
     from ..assembly.book_prefixes import note_book_form
     note_book_form("chain")
     return TerminalFragmentName(name=token, numbering={attach_idx: 1}, basis="hetero",

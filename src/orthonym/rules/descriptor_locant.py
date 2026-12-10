@@ -28,8 +28,11 @@ compound; this module decides from the name of the unit.)
 import re
 from typing import Any, Callable, Iterable, List, Optional, Sequence, Tuple
 
+from ..assembly.naming_utils import enclosing_closer, top_level_text, top_level_tokens
+from .lambda_convention import LAMBDA
+
 #: a bonding number ('1λ5'): the number after the lambda is not a locant
-_BONDING_NUMBER = re.compile(r"λ\d+")
+_BONDING_NUMBER = re.compile(rf"{LAMBDA}\d+")
 
 #: an isotopic descriptor ('(2-13C)', '(2,2,2-2H3)', '(1-15N)', '(13C)'): its locants, before each '-', are locants of
 #: the unit it stands in; its mass numbers are not
@@ -43,29 +46,16 @@ def own_level(unit: str) -> str:
     """``unit`` without its enclosed parts: every character inside parentheses, square brackets or braces, at any
     depth, is dropped ('hydroxy[(2S)-piperidin-2-yl]methyl' -> 'hydroxymethyl'), except the locants of an isotopic
     descriptor of the unit itself, which are locants of the unit ('phenyl(1-15N)diazenyl' -> 'phenyl1diazenyl')."""
-    unit = unit or ""
-    depth, out, i = 0, [], 0
-    while i < len(unit):
-        ch = unit[i]
-        m = _ISOTOPE_DESCRIPTOR.match(unit, i) if depth == 0 and ch == "(" else None
-        if m:
-            out.extend(_ISOTOPE_LOCANTS.findall(m.group(0)))
-            i = m.end()
-            continue
-        if ch in "([{":
-            depth += 1
-        elif ch in ")]}":
-            depth = max(depth - 1, 0)
-        elif depth == 0:
-            out.append(ch)
-        i += 1
-    return "".join(out)
+    with_locants = _ISOTOPE_DESCRIPTOR.sub(lambda m: "".join(_ISOTOPE_LOCANTS.findall(m.group(0))), unit or "")
+    return top_level_text(with_locants, clamp=True)
 
 
 def unit_cites_numeric_locant(unit: str) -> bool:
     """Does the stereo-free name ``unit`` cite a numeric locant at its own level? 'prop-1-en-1-yl', '1-chloropropyl'
     and 'propan-1-imine' do; 'phenyldiazenyl', '(4-nitrophenyl)diazenyl', 'hydroxy[(2S)-piperidin-2-yl]methyl' and
     "N'-methylethanimidamide" do not (a number of an enclosed substituent belongs to that substituent)."""
+    if not any(ch.isdigit() for ch in unit or ""):
+        return False
     return any(ch.isdigit() for ch in _BONDING_NUMBER.sub("", own_level(unit)))
 
 
@@ -98,18 +88,8 @@ _BARE_RS_BLOCK = re.compile(r"\((?:[RS])(?:,[RS])*\)")
 
 def _unit_after(name: str, end: int) -> str:
     """The name unit that the block ending at ``end`` stands in front of: the rest of its enclosing level."""
-    depth, out = 0, []
-    for ch in name[end:]:
-        if ch in "([{":
-            depth += 1
-        elif ch in ")]}":
-            if depth == 0:
-                break
-            depth -= 1
-        elif ch == " " and depth == 0:
-            break
-        out.append(ch)
-    return "".join(out)
+    close = enclosing_closer(name, end)
+    return top_level_tokens(name[end:close], " ")[0]
 
 
 def misplaced_bare_descriptor(name: str) -> bool:
@@ -126,6 +106,8 @@ def misplaced_bare_descriptor(name: str) -> bool:
 def descriptor_block(descriptors: Sequence[Tuple[Any, str]], unit: str) -> str:
     """The block of ``descriptors`` ((locant, code) pairs in locant order) in front of ``unit``: one descriptor as
     :func:`lone_descriptor`, several with their locants ('(1S,2R)-'), none as ''."""
+    if not descriptors:
+        return ""
     if len(descriptors) == 1:
         return lone_descriptor(descriptors[0][0], descriptors[0][1], unit)
     from .stereochemistry import format_stereodescriptor_string
@@ -142,7 +124,7 @@ def bare_parent_descriptor(features: Any, atom_to_locant: dict, descriptors: Lis
     acid', 'ethanehydrazonic acid'. None for anything else: an R/S centre, a C=C of the chain, a double bond to an
     atom of a prefix ('(methoxyimino)', an '-ylidene'). Whether the bare form is written depends on the complete name
     of the parent, which the caller has not built yet: the stereo fragment carries it as its ``text_without_locants``
-    and the writer of the complete name chooses (:func:`with_unit_descriptor`, :func:`prefixes_after_unit_descriptor`)."""
+    and the writer of the complete name chooses (:func:`with_unit_descriptor`)."""
     if len(descriptors) != 1 or descriptors[0][0] != 1 or descriptors[0][1] not in ("E", "Z") or _isotopic_scope():
         return None
     chain = set(getattr(features, "principal_chain", None) or ())
@@ -186,14 +168,14 @@ def with_unit_descriptor(fragments: List[Any], render: Callable[[List[Any]], Opt
     return [dataclasses.replace(f, text=bare) if f is stereo else f for f in fragments]
 
 
-def prefixes_after_unit_descriptor(prefix_str: str, name: str, fragments: Iterable[Any]) -> str:
-    """``prefix_str + name`` with the stereodescriptor block that opens ``name`` kept at the front
-    (``composition_primitives.prefixes_after_front_stereo``), written in the bare form the stereo fragment of
-    ``fragments`` offers when the complete unit cites no numeric locant: '(E)-' + 'N-butyl' + 'ethanimine'."""
-    from ..assembly.composition_primitives import prefixes_after_front_stereo
-    from ..decomposition.fragment_assembly import split_front_stereo
-    stereo, bare = _offered(fragments)
-    front, rest = split_front_stereo(name or "")
-    if bare and front == stereo.text and not unit_cites_numeric_locant(f"{prefix_str}{rest}"):
-        return f"{bare}{prefix_str}{rest}"
-    return prefixes_after_front_stereo(prefix_str, name)
+def bond_descriptor_block(mol: Any, bond: Any, unit: str) -> Optional[str]:
+    """The lone E/Z block of the double bond ``bond`` in front of ``unit`` (:func:`lone_descriptor` at locant 1): ''
+    when the bond carries no configuration, None when it carries one the labeller gives no E/Z ('(E)-' in
+    '(E)-phenyldiazenyl', '(E)-' in '(E)-(...)methylidene')."""
+    from rdkit import Chem
+    if bond.GetStereo() == Chem.BondStereo.STEREONONE:
+        return ""
+    from ..perception.stereo import assign_stereochemistry
+    assign_stereochemistry(mol)
+    ez = bond.GetProp("_CIPCode") if bond.HasProp("_CIPCode") else None
+    return lone_descriptor(1, ez, unit) if ez in ("E", "Z") else None
