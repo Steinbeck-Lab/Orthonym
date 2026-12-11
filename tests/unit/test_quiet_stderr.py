@@ -78,10 +78,14 @@ def test_internal_telemetry_is_logged_at_debug_not_warning(smiles, message, capl
 
 def test_a_terminal_fragment_refusal_is_debug_not_error(caplog):
     # a best-effort row (pc7) whose composite fragment name failed the completeness check:
-    # the producer refuses, the engine names the structure another way
+    # the producer refuses, the engine names the structure another way. The fused tie-break
+    # used to pass that fragment (both groups on C-2: atoms 0-3 and 5-10, attached at 5) while
+    # it read sort keys; it reads them only on a tie now, so the refusal is called directly.
+    from orthonym.rules.terminal_fragment import terminal_fragment_name
     smiles = ("COC(=O)[C@]1([C@@H]2CCC(=O)O2)CC(=O)c2c(O)cc(C)c(-c3c(C)cc(O)c4c3O[C@@]"
               "(C(=O)OC)([C@@H]3CCC(=O)O3)CC4=O)c2O1")
     with caplog.at_level(logging.DEBUG):
+        assert terminal_fragment_name(Chem.MolFromSmiles(smiles), {0, 1, 2, 3, 5, 6, 7, 8, 9, 10}, 5) is None
         name_compound(smiles, **_emit_tier_flags("best-effort"))
     said = [r for r in _engine_records(caplog)
             if r.getMessage().startswith("terminal_fragment: composite completeness violated")]
