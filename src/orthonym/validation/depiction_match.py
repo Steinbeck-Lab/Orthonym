@@ -68,12 +68,57 @@ def depiction_key(mol: Chem.Mol, halogens_only: bool = False) -> Optional[str]:
         return None
 
 
+def _without_key_drawing_choices(mol: Chem.Mol) -> Optional[Chem.Mol]:
+    """``mol`` without the two drawing choices the standard InChIKey already compares, so that the halogen comparison
+    sees the halogens alone: a component made of hydrogen atoms only (RDKit reads ``[HH]`` as one atom, OPSIN writes
+    dihydrogen ``[H][H]``) is dropped, and every bond of a metal (``perception.metals.METAL_ELEMENT_SYMBOLS``) to a
+    nonmetal is broken heterolytically, its order moved to the two charges (a metal halide drawn with its bonds and its
+    ionic name, 'chloride—neodymium(3+)', are one drawing). Applied alike to both sides; None on any
+    RDKit error."""
+    try:
+        work = Chem.RWMol(mol)
+        h_only = [frag for frag in Chem.GetMolFrags(work) if all(work.GetAtomWithIdx(i).GetAtomicNum() == 1 for i in frag)]
+        for idx in sorted((i for frag in h_only for i in frag), reverse=True):
+            work.RemoveAtom(idx)
+        from ..perception.metals import METAL_ELEMENT_SYMBOLS
+        for bond in list(work.GetBonds()):
+            a, b = bond.GetBeginAtom(), bond.GetEndAtom()
+            metal_a, metal_b = a.GetSymbol() in METAL_ELEMENT_SYMBOLS, b.GetSymbol() in METAL_ELEMENT_SYMBOLS
+            if metal_a == metal_b:
+                continue
+            metal, other = (a, b) if metal_a else (b, a)
+            order = int(bond.GetBondTypeAsDouble())
+            kept_h = _hydrogens(other)           # the break moves charge, never a hydrogen
+            work.RemoveBond(a.GetIdx(), b.GetIdx())
+            metal.SetFormalCharge(metal.GetFormalCharge() + order)
+            other.SetFormalCharge(other.GetFormalCharge() - order)
+            other.SetNumExplicitHs(kept_h)
+            other.SetNoImplicit(True)
+        out = work.GetMol()
+        for atom in out.GetAtoms():
+            if atom.GetSymbol() in METAL_ELEMENT_SYMBOLS:
+                atom.SetNumRadicalElectrons(0)
+                atom.SetNoImplicit(True)
+        out.UpdatePropertyCache(strict=False)
+        return out
+    except Exception:  # noqa: BLE001 -- no comparable drawing: no match
+        return None
+
+
 def depiction_matches(input_mol: Chem.Mol, read_smiles: str, halogens_only: bool = False) -> bool:
     """True when ``read_smiles`` (a name's read-back) is the drawing ``input_mol`` atom by atom: one graph with the same
     element, isotope, formal charge and hydrogen count on every atom (both read without RDKit's valence check); with
     ``halogens_only``, the same graph and the same hydrogen count and charge on every halogen (:func:`depiction_key`)."""
     read = _relaxed(read_smiles) if read_smiles else None
-    if read is None or input_mol is None or read.GetNumAtoms() != input_mol.GetNumAtoms():
+    if read is None or input_mol is None:
+        return False
+    if halogens_only:
+        # the caller has the full standard InChIKey, which already holds the dihydrogen and the metal: compare what it
+        # does not see on both drawings written alike (``_without_key_drawing_choices``)
+        read, input_mol = _without_key_drawing_choices(read), _without_key_drawing_choices(input_mol)
+        if read is None or input_mol is None:
+            return False
+    if read.GetNumAtoms() != input_mol.GetNumAtoms():
         return False
     left, right = depiction_key(input_mol, halogens_only), depiction_key(read, halogens_only)
     return left is not None and left == right

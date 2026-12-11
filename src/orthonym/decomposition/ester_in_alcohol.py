@@ -28,6 +28,46 @@ def _key(mol, match, ring_n: bool):
     return (_ring_component(mol, n), _alcohol_component(mol, r, o))
 
 
+def _acid_key(mol) -> str:
+    """The constitution of an acid, compared as the substructure search compared it (stereo ignored)."""
+    return Chem.MolToSmiles(mol, isomericSmiles=False)
+
+
+def _esters_with_acid_half(mol, acid, ring_n) -> set:
+    """The carbonyl carbons of the esters of ``mol`` whose acid half, read as the free acid, is ``acid``.
+
+    Each ester is cut at its ester oxygen-organyl bond and the acid side compared with ``acid``. A search of the whole
+    acid as a substructure of ``mol`` enumerates every automorphism of the acid before ``uniquify`` sorts them; for an
+    acid of many identical branches it never returns, and inside native code the per-molecule alarm cannot stop it
+    (PubChem 2026-12-10 run: CIDs 165054387, 160175999, 161995050, 159303947)."""
+    want = _acid_key(acid)
+    out = set()
+    candidates = [(m[1], m[3], m[4]) for m in mol.GetSubstructMatches(_CARBOXYLIC_ESTER)]
+    candidates += [(m[1], m[3], m[4]) for m in ring_n]
+    for c, o, r in candidates:
+        bond = mol.GetBondBetweenAtoms(o, r)
+        if c in out or bond is None:
+            continue
+        pieces = Chem.FragmentOnBonds(mol, [bond.GetIdx()], addDummies=True)
+        mapping = []
+        frags = Chem.GetMolFrags(pieces, asMols=True, sanitizeFrags=False, fragsMolAtomMapping=mapping)
+        k = next((i for i, f in enumerate(mapping) if c in f), None)
+        if k is None or r in mapping[k]:         # the ester bond lies on a ring path: no free acid half
+            continue
+        half = Chem.RWMol(frags[k])
+        for atom in half.GetAtoms():
+            if atom.GetAtomicNum() == 0:         # the ester oxygen gets its hydrogen back: the free acid
+                atom.SetAtomicNum(1)
+                atom.SetIsotope(0)
+        try:
+            free_acid = Chem.RemoveHs(half.GetMol())
+        except Exception:  # noqa: BLE001 - not readable: no claim for this ester
+            continue
+        if _acid_key(free_acid) == want:
+            out.add(c)
+    return out
+
+
 def senior_ring_n_ester_outranks(parent_smiles: Optional[str], acid_smiles: Optional[str]) -> bool:
     """True when ``parent_smiles`` has a ring-nitrogen ester that outranks every ester whose acid half is the acid
     fragment ``acid_smiles`` of the name (the ester the name is built on)."""
@@ -38,8 +78,7 @@ def senior_ring_n_ester_outranks(parent_smiles: Optional[str], acid_smiles: Opti
     ring_n = list(mol.GetSubstructMatches(_RING_N_ESTER))
     if not ring_n:
         return False
-    acid_c = {m[0] for m in acid.GetSubstructMatches(_ACID)}
-    built_on = {hit[c] for hit in mol.GetSubstructMatches(acid) for c in acid_c}
+    built_on = _esters_with_acid_half(mol, acid, ring_n)
     named = [m for m in mol.GetSubstructMatches(_CARBOXYLIC_ESTER) if m[1] in built_on]
     named += [m for m in ring_n if m[1] in built_on]
     if not named or any(m[1] in built_on for m in ring_n):
