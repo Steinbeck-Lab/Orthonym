@@ -5,6 +5,13 @@ All notable changes to Orthonym are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.1](https://github.com/Steinbeck-Lab/Orthonym/compare/v1.2.0...v1.2.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* nomenclature correctness updates ([#454](https://github.com/Steinbeck-Lab/Orthonym/issues/454)) ([7920fc3](https://github.com/Steinbeck-Lab/Orthonym/commit/7920fc35060ddc6b7e73f8c0a883a7746d860a36))
+
 ## [1.2.0](https://github.com/Steinbeck-Lab/Orthonym/compare/v1.1.0...v1.2.0) (2026-12-11)
 
 
