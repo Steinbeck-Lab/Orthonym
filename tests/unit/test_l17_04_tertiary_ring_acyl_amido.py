@@ -192,9 +192,11 @@ _RENAMED_AT_BEST_EFFORT = [
     # is a valid name below the PIN
     ("CCCCCCCCCCCCCCCCCCN(C(CC(=O)O)C(=O)O)C(=O)C(CC(=O)N)S(=O)(=O)O",
      "2-[(4-amino-4-oxo-2-sulfobutanoyl)(octadecyl)amino]butanedioic acid", "systematic_verified"),
-    # an N-acylglutamine: the amido prefix on the pentanoic acid parent, not the 'pentanoyl]amino' acylamino form
+    # an N-acylglutamine: the amido prefix on the pentanoic acid parent, not the 'pentanoyl]amino' acylamino form; the two
+    # two-carbon bridges of the tricycle tie up to the prefixes together (the Blue Book, (f)), so 'hydroxy', cited
+    # first, takes the lower locant ((g)): '9-hydroxy-...-12-methylidene' (both read back to the input)
     ("C=C1CC23C=CC(=O)C(C)(CCCC(C)C(=O)NC(CCC(N)=O)C(=O)O)C2CC1C(O)C3",
-     "5-amino-2-[5-(12-hydroxy-5-methyl-9-methylidene-4-oxotricyclo[6.2.2.0^1,6]dodec-2-en-5-yl)-2-methylpentan"
+     "5-amino-2-[5-(9-hydroxy-5-methyl-12-methylidene-4-oxotricyclo[6.2.2.0^1,6]dodec-2-en-5-yl)-2-methylpentan"
      "amido]-5-oxopentanoic acid", "systematic_verified"),
 ]
 

@@ -30,16 +30,25 @@ from rdkit import Chem
 
 def core_automorphisms(mol, core, attach_idx) -> List[Dict[int, int]]:
     """The automorphisms of the ring core that fix the attach atom and keep each atom's element, charge,
-    hydrogen count, aromaticity and number of exocyclic double bonds (an automorphism then keeps every
-    locant set of the core name: indicated hydrogen, hydro, ene, oxo positions)."""
+    aromaticity and hydrogen state (an automorphism then keeps every locant set of the core name: indicated
+    hydrogen, added hydrogen, hydro, ene). The hydrogen state of an aromatic atom is its hydrogen count and its
+    number of exocyclic double bonds (an [nH] is the indicated hydrogen of the drawn tautomer). The hydrogen state of
+    a non-aromatic atom is its hydrogen count in the parent ring, the hydrogens it carries plus the bond orders of its
+    exocyclic bonds: an exocyclic '=O' or a branch replaces hydrogens of the parent, and the prefixes they make are
+    numbered by the later criteria. the Blue Book ("(e) saturation/unsaturation ... low locants are given to hydro ... prefixes",
+    then "(f) detachable alphabetized prefixes, all considered together", then "(g) lowest locants for the substituent
+    cited first as a prefix in the name"): an 'oxo' and a '(1-methyl-1H-indol-3-yl)' on the two CH2 positions of
+    '1,3-dihydro-2H-isoindol-2-yl' tie up to (f), and (g) gives the indolyl the locant 1."""
     core = set(core)
     colour = {}
     for a in core:
         atom = mol.GetAtomWithIdx(a)
-        exo = sum(1 for b in atom.GetBonds()
-                  if b.GetOtherAtomIdx(a) not in core and b.GetBondTypeAsDouble() >= 2.0)
-        colour[a] = (atom.GetAtomicNum(), atom.GetFormalCharge(), atom.GetTotalNumHs(),
-                     atom.GetIsAromatic(), exo, a == attach_idx)
+        exo_bonds = [b for b in atom.GetBonds() if b.GetOtherAtomIdx(a) not in core]
+        if atom.GetIsAromatic():
+            state = (atom.GetTotalNumHs(), sum(1 for b in exo_bonds if b.GetBondTypeAsDouble() >= 2.0))
+        else:
+            state = (atom.GetTotalNumHs() + int(sum(b.GetBondTypeAsDouble() for b in exo_bonds)), 0)
+        colour[a] = (atom.GetAtomicNum(), atom.GetFormalCharge(), state, atom.GetIsAromatic(), a == attach_idx)
     ids = {c: i + 1 for i, c in enumerate(sorted(set(colour.values())))}
     rw = Chem.RWMol(mol)
     for a in sorted(set(range(mol.GetNumAtoms())) - core, reverse=True):
@@ -138,8 +147,12 @@ def g_key(numbering, named):
 
 
 def g_winners(mol, core, attach_idx, pos, named) -> List[Dict[int, int]]:
-    """The numberings that tie with ``pos`` on (a)-(f) and have the lowest (g) key."""
+    """The numberings that tie with ``pos`` on (a)-(f) and have the lowest (g) key. (f) is read on the prefixes with
+    their multiplicity: an automorphism that maps the carrier atoms onto themselves can still move two prefixes of one
+    atom onto an atom that held one ('2,2-dimethyl...-6-{...}' against '2-{...}-6,6-dimethyl'), which is no tie."""
     tied = tied_numberings(mol, core, attach_idx, pos, [ra for ra, _ in named])
+    f_set = sorted(pos[ra] for ra, _ in named)
+    tied = [numbering for numbering in tied if sorted(numbering[ra] for ra, _ in named) == f_set]
     if len(tied) <= 1:
         return [pos]
     keys = [g_key(numbering, named) for numbering in tied]

@@ -449,6 +449,11 @@ def terminal_fragment_name(
     if in_pin_promotion():
         return None
     try:
+        # this writer counts the chain from the free valence: at the default tier it declines a free valence inside
+        # the principal chain (``assembly.free_valence_chain``), which the functional-chain namer then builds
+        from ..assembly.free_valence_chain import pin_tier_inside_chain
+        if pin_tier_inside_chain(mol, frag_atoms, attach_idx):
+            return None
         return _same_reach_name(mol, frag_atoms, attach_idx)
     except Exception:                                   # noqa: BLE001
         # 17 call sites: degrade, never crash. Logged so a bug is visible in the
