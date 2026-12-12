@@ -302,6 +302,25 @@ def _ring_count(mol, ring_atoms: Set[int]) -> int:
     return bonds - len(ring_atoms) + components
 
 
+def _ring_bond_degree(atom, ring_degree: int, lam: int, valences) -> int:
+    """The degree the lambda of an 'a'-prefix atom is read against: its ring bonds. The book cites every nonstandard
+    bonding number the ring bonds do not force (an atom of an acyclic 'a' chain has none, the Blue Book;
+    an exocyclic '=O' or branch is no skeletal bond); OPSIN reads some of those names only without the lambda
+    ('2-oxo-2-phenyl-3-oxa-2lambda6-thiaprop-2-en-1-yl'), so where the total degree would force the bonding number the
+    spelling is a book form of the kind 'lambda' (``assembly.book_prefixes``): a wider tier names the molecule again with
+    it dropped, reading the lambda against the total degree, when the book spelling leaves it without a name. It is
+    noted only where the two spellings differ."""
+    from ..assembly.book_prefixes import dropped, note_book_form
+    total = atom.GetDegree()
+    if (min((v for v in valences if v >= total), default=None) != lam
+            or min((v for v in valences if v >= ring_degree), default=None) == lam):
+        return ring_degree    # both spellings cite the lambda, or neither does
+    if dropped("lambda"):
+        return total
+    note_book_form("lambda")
+    return ring_degree
+
+
 def vb_lambda_for_atom(mol, atom_idx: int, ring_bonds_only: bool = True) -> Optional[int]:
     """λ bonding number (/ placement per-topology
     / / /) for a ring 'a'-prefix atom, or None.
@@ -358,6 +377,8 @@ def vb_lambda_for_atom(mol, atom_idx: int, ring_bonds_only: bool = True) -> Opti
     # the Blue Book). ``ring_bonds_only=False`` keeps the total degree: the bicyclo numbering tie-break reads it,
     # so this change cites more λ without moving any locant (the order of λ against the suffix is an open ruling).
     degree = (sum(1 for b in atom.GetBonds() if b.IsInRing()) if ring_bonds_only else atom.GetDegree())
+    if ring_bonds_only:
+        degree = _ring_bond_degree(atom, degree, lam, valences)
     forced = min((v for v in valences if v >= degree), default=None)
     if forced is not None and lam == forced:
         return None  # connectivity-forced valence; inferred (no spurious λ)

@@ -5586,16 +5586,16 @@ class Orthonym:
         tw = getattr(self, "_pin_twin", None)
         if tw is None:
             tw = self._pin_twin = default_tier_engine(self)       # also the engine of assembly/default_tier_offer.py
-        # The twin is the default tier's own run, promotion re-run included (PB lane R): a name every
-        # piece of which a strict producer built is certified there and keeps pin_verified at a wider
-        # tier. It runs WITH the default tier's emission rule: a string the default tier labels as not
-        # a verified PIN (a re-run name that kept a breadth piece) comes back as the NO_VERIFIED_PIN
-        # label, never equal to the name, so it does not certify a wider tier's label.
+        # The twin is the default tier's own run, promotion re-run included (PB lane R): a name every piece of which a
+        # strict producer built is certified there and keeps pin_verified at a wider tier. It runs WITH the default
+        # tier's emission rule (a string it labels as no verified PIN comes back as the NO_VERIFIED_PIN label, never
+        # equal to the name) and the book's spelling of the drop-only kinds, in a drop rung too.
+        from .assembly.book_prefixes import book_spelled_drop_kinds
         from .assembly.metal_offer import METAL_OFFER_OWNED
         _owned = METAL_OFFER_OWNED.set(True)      # the twin names the string it is given: no metal offer
         try:
             # Read as a string below, so it gets the label, not the caller's blank + warning.
-            with _suspended():
+            with _suspended(), book_spelled_drop_kinds():
                 return tw.name(smiles, on_failure="label")
         except Exception:
             # A twin failure must never break tier reporting; treat as "strict
@@ -5773,7 +5773,7 @@ class Orthonym:
         label is strictly higher. The wider tiers only, and not after a hang guard
         fired, as in ``name`` (``_book_retry_applies``)."""
         from .assembly.book_prefixes import (
-            book_retry_row_wanted, mechanical_forms, retry_rungs, retry_spelling, watch_book_forms)
+            book_retry_row_wanted, ladder_rungs, retry_spelling, watch_book_forms)
         from .assembly.fragment_naming import hang_budget_trips
         owned = _BOOK_RETRY_OWNED.set(True)
         try:
@@ -5782,23 +5782,20 @@ class Orthonym:
                 row = self._name_tiered_scoped(smiles)
             if (fired[0] and hang_budget_trips() == trips and self._book_retry_applies()
                     and book_retry_row_wanted(row)):
-                # Ladder order: book -> the keep-forms rungs (``RETRY_KEEP_ORDER``: ring-only,
-                # then the other lanes' kinds) -> mechanical. One chain or acyl spelling that
-                # no round trip confirmed must not take every ring name of the molecule
-                # with it. The row returned is never lower than the first run's, nor than
-                # the best of the rungs run; a verified label ends the ladder.
+                # Ladder order (``book_prefixes.ladder_rungs``): book -> the drop rungs -> the keep-forms
+                # rungs (``RETRY_KEEP_ORDER``: ring-only, then the other lanes' kinds) -> mechanical ->
+                # mechanical with the drop-only kinds dropped. One chain or acyl spelling that no round
+                # trip confirmed must not take every ring name of the molecule with it. The row returned
+                # is never lower than the first run's, nor than the best of the rungs run; a verified
+                # label ends the ladder.
                 best = row
-                for rung in retry_rungs(fired[1]):
+                for rung in ladder_rungs(fired[1]):
                     with retry_spelling(rung):
                         alt = self._name_tiered_scoped(smiles)
                     if _LABEL_RANK.get(alt.get("tier"), 0) > _LABEL_RANK.get(best.get("tier"), 0):
                         best = alt
                     if _LABEL_RANK.get(best.get("tier"), 0) >= _LABEL_RANK[SYSTEMATIC_VERIFIED]:
                         return best
-                with mechanical_forms():
-                    alt = self._name_tiered_scoped(smiles)
-                if _LABEL_RANK.get(alt.get("tier"), 0) > _LABEL_RANK.get(best.get("tier"), 0):
-                    best = alt
                 return best
             return row
         finally:
@@ -8373,7 +8370,7 @@ class Orthonym:
         can return the mechanical, verified one. Deriving the label of every first run
         here would cost each molecule the row computation of ``name_tiered``."""
         from .assembly.book_prefixes import (
-            retry_rungs, retry_spelling, watch_book_forms)
+            ladder_rungs, retry_spelling, watch_book_forms)
         from .assembly.fragment_naming import hang_budget_trips
         owned = _BOOK_RETRY_OWNED.set(True)
         try:
@@ -8385,7 +8382,7 @@ class Orthonym:
                     out, limit_error = None, e
             if (fired[0] and hang_budget_trips() == trips and self._book_retry_applies()
                     and (limit_error is not None or is_failure_name(out))):
-                for rung in [*retry_rungs(fired[1]), ("keep", ())]:
+                for rung in ladder_rungs(fired[1]):
                     with retry_spelling(rung):
                         try:
                             alt = run()

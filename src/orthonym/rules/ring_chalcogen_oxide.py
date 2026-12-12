@@ -347,6 +347,20 @@ def _fused_ring_heterone(mol) -> Optional[str]:
     return name
 
 
+def _fused_heterone_book_form(mol) -> Optional[str]:
+    """:func:`_fused_heterone_by_the_ketone_builder` as a book form of the kind 'heterone' (``assembly.book_prefixes``):
+    OPSIN reads some of its names only in another spelling ('6,6-dimethyl-4a,5,6,7-tetrahydro-9lambda6-pyrrolo[1,2-b]
+    thieno[3,2-e][1,2]thiazine-9,9(4H)-dione'), so a wider tier that it leaves without a name names the molecule again
+    with it dropped, and the producers after it spell the heterone ('heterone' drop rung)."""
+    from ..assembly.book_prefixes import dropped, note_book_form
+    if dropped("heterone"):
+        return None
+    name = _fused_heterone_by_the_ketone_builder(mol)
+    if name is not None:
+        note_book_form("heterone")
+    return name
+
+
 def name_ring_chalcogen_oxide(mol) -> Optional[str]:
     """Return the additive ring-chalcogen oxide name, else ``None``."""
     if mol is None:
@@ -357,7 +371,7 @@ def name_ring_chalcogen_oxide(mol) -> Optional[str]:
     from .catalogue_heterones import catalogue_heterone_name
     from .ring_pnictogen_heterone import name_ring_pnictogen_heterone
     heterone = (_name_ring_heterone(mol) or name_ring_pnictogen_heterone(mol) or _mancude_thiophene_heterone(mol)
-                or _fused_heterone_by_the_ketone_builder(mol) or _fused_ring_heterone(mol) or catalogue_heterone_name(mol))
+                or _fused_heterone_book_form(mol) or _fused_ring_heterone(mol) or catalogue_heterone_name(mol))
     if heterone is not None:
         return heterone
 

@@ -29,7 +29,9 @@ from typing import List, Optional
 #: ('(2-hydroxyeth-1-yn-1-yl)(phenyl)iodanium', the ion outranks the hydroxy group) is a name the route
 #: turns into a prefix it cannot spell for an ion parent, and that diverted the best-effort naming of the
 #: whole cation to the general engine (the same string at a lower label). A capped probe names the ligands
-#: a carbon-count namer named before this module: a chain ligand with an atom that is no carbon declines.
+#: a carbon-count namer named before this module: a chain ligand with an atom that is no carbon declines. Its name
+#: becomes a prefix, so a functional-class N-oxide name (' 3-oxide', no prefix form) is not offered there either
+#: (``assembly.composer._try_name_n_oxide``).
 capped_probe_ctx = contextvars.ContextVar("orthonym_capped_probe", default=False)
 
 #: prefix of a terminal halogen (the namer of a substituent group is not asked for a single atom)
