@@ -1224,7 +1224,11 @@ def inject_stereo_reanchored_rt_gated(
             return candidate_a  # already correct -> unchanged (byte-identical)
     except Exception:
         return candidate_a  # RT unavailable -> fail-OPEN to current behaviour
-    # Candidate A does not full-round-trip: re-anchor to OPSIN's own numbering.
+    # Candidate A does not full-round-trip: re-anchor to OPSIN's own numbering. A molecule without stereo has nothing to
+    # re-anchor (and the map's search over a symmetric mixture never returned: PubChem 161693683).
+    from ..perception.stereo import _carries_no_stereo
+    if _carries_no_stereo(mol):
+        return base_name        # the flat name, as when no re-anchor round-trips (below)
     try:
         rmap = opsin_atom_locant_map(base_name, mol)
     except Exception:

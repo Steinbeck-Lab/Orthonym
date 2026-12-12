@@ -65,6 +65,9 @@ ALLOWED_PRODUCERS = {
     "rules/esters.py::name_polyacid_polyester":
         "names the acid that the polyester is derived from, not the molecule; the handler returns "
         "its own name",
+    "rules/isotopes.py::decorate_isotopic_name":
+        "the decorator runs itself once more inside isotope_respelled_skeleton's block (another spelling of the "
+        "skeleton); that name is the outer call's return, which the namer's 'isotope' seam notes",
     "rules/ions.py::_name_arylamine_quaternary_aminium":
         "names the parent amine, a part of the molecule; the handler returns the aminium name",
 }

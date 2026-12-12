@@ -216,10 +216,11 @@ def charge_dropped(mol: Chem.Mol, name: str) -> bool:
 
 def _name_reads_back_to_constitution(mol: Chem.Mol, name: str) -> bool:
     """True when OPSIN's structure for ``name`` has the constitution of ``mol`` (the stereo-free
-    first block of the InChIKey). False when there is no read-back at all."""
+    first block of the InChIKey). False when there is no read-back at all. A molecule with radical electrons is read
+    with OPSIN's ``-r``, as every read-back of a name for such a structure is (``validation/read_back_policy.py``)."""
     try:
         from ..validation.opsin_roundtrip import opsin_parse
-        smiles = opsin_parse(name)
+        smiles = opsin_parse(name, allow_radicals=any(a.GetNumRadicalElectrons() for a in mol.GetAtoms()))
         read = Chem.MolFromSmiles(smiles) if smiles else None
         return (read is not None
                 and Chem.MolToInchiKey(read)[:14] == Chem.MolToInchiKey(mol)[:14])

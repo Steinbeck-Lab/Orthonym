@@ -8639,7 +8639,7 @@ class Orthonym:
                     # pin_unverified, is_pin False (``name_carries_non_pin_part``), unless evidence on every part
                     # certifies it (``assembly.pin_rerun.rerun_name_certified``, DT3 step C).
                     if not rerun_name_certified(_mol_mc, second):
-                        _pv.record_pin_promotion_rerun()
+                        _pv.record_pin_promotion_rerun(Chem.MolToSmiles(_mol_mc))   # strict_ring_prefix.molecule_key
                     return second
                 logger.info("PIN promotion re-run name %r is not a verified PIN form; "
                             "first result kept", second)

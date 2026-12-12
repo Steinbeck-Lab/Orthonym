@@ -82,3 +82,14 @@ def test_the_hydroxy_aminotetralin_is_named(namer):
     row = namer.name_tiered(smiles)
     assert row["name"] == "6-amino-5,6,7,8-tetrahydronaphthalen-2-ol" and row["tier"] == "pin_verified", row
     assert same_key(smiles, row["name"])
+
+
+def test_a_radical_name_is_read_with_radicals(monkeypatch):
+    # PubChem 87793738: the tetralin producer refuses, the radical producer builds the 1.1.0 name, and the veto read
+    # that name without OPSIN's '-r' (no structure at all), so it suppressed a name that reads back to the molecule.
+    # A molecule with radical electrons is read with '-r', as every read-back of a name for it is.
+    import orthonym.rules.polycyclics as pc
+    monkeypatch.setattr(pc, "name_partially_saturated_carbocycle_with_locants", lambda mol: None)
+    mol = Chem.MolFromSmiles("CCC[As][C@H]1CCC2=C(C1)C=CC=C2O")
+    name = "[(2S)-5-hydroxy-1,2,3,4-tetrahydronaphthalen-2-yl](propyl)arsanyl"
+    assert sc.partial_sat_sp3_substituent_drop(mol, name) is False

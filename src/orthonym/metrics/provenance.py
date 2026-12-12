@@ -318,6 +318,21 @@ _SPLIT_VERIFIED_NAMES = contextvars.ContextVar(
 # itself if it read these.
 _BREADTH_PROMOTED_NAMES = contextvars.ContextVar(
     "orthonym_prov_breadth_promoted_names", default=())
+# The names the strict producer of ``assembly.strict_ring_prefix`` built while the promotion re-run ran, each with
+# the molecule it named (``(molecule key, name)``, ``record_strict_promotion``). A breadth piece is read by its text,
+# so a piece a nested naming of ANOTHER molecule kept (the split piece of a decomposition route the re-run then left)
+# matched the same text the strict producer built for the molecule being named, and the strict name was labelled as
+# breadth-built. ``record_pin_promotion_rerun`` does not count a breadth piece the strict producer built, letter for
+# letter, for the molecule it labels. Name-scoped and replayed like the breadth pieces; the key keeps a record made
+# for another molecule (a nested naming, a replayed entry) from certifying anything.
+_STRICT_PROMOTED_NAMES = contextvars.ContextVar(
+    "orthonym_prov_strict_promoted_names", default=())
+# The molecule each breadth piece was built for (``(molecule key or None, name)``, ``record_breadth_promotion``): the
+# strict producer decides per site, so a breadth copy built for the molecule being named (the producer declined one of
+# its sites) is never cancelled by a strict build of the same text at another site, and a copy whose molecule is not
+# known (a producer that does not pass it) is not cancelled either. Kept and replayed like the breadth pieces.
+_BREADTH_PIECE_SOURCES = contextvars.ContextVar(
+    "orthonym_prov_breadth_piece_sources", default=())
 # Branch review fixes (2026-09-28): the shipped name was built by the PIN tier's
 # promotion re-run (``Orthonym._name_with_pin_promotion``), i.e. with a best-effort
 # composition producer admitted under the PIN-vocabulary guard. Such a name is not
@@ -427,7 +442,7 @@ def clear_provenance() -> None:
            "gate_outcome_name", "general_ring_prefix", "suffix_free_prefix_name",
            "non_pin_fragments", "pin_promotion_rerun", "non_pin_labels",
            "non_pin_label_rules", "uncertified_pin_names", "split_verified_names",
-           "breadth_promoted_names")
+           "breadth_promoted_names", "strict_promoted_names", "breadth_piece_sources")
     _SOURCE.set(None)
     _OPSIN.set(None)
     _STEREO_UNEXPRESSED.set(False)
@@ -448,6 +463,8 @@ def clear_provenance() -> None:
     _UNCERTIFIED_PIN_NAMES.set(())
     _SPLIT_VERIFIED_NAMES.set(())
     _BREADTH_PROMOTED_NAMES.set(())
+    _STRICT_PROMOTED_NAMES.set(())
+    _BREADTH_PIECE_SOURCES.set(())
 
 
 def append_missing(base: tuple, extra: tuple) -> tuple:
@@ -507,11 +524,15 @@ def restore_provenance(snapshot: dict) -> None:
         tuple(snapshot.get("split_verified_names") or ()), _SPLIT_VERIFIED_NAMES.get()))
     _BREADTH_PROMOTED_NAMES.set(append_missing(
         tuple(snapshot.get("breadth_promoted_names") or ()), _BREADTH_PROMOTED_NAMES.get()))
+    _STRICT_PROMOTED_NAMES.set(append_missing(
+        tuple(snapshot.get("strict_promoted_names") or ()), _STRICT_PROMOTED_NAMES.get()))
+    _BREADTH_PIECE_SOURCES.set(append_missing(
+        tuple(snapshot.get("breadth_piece_sources") or ()), _BREADTH_PIECE_SOURCES.get()))
     _touch("source", "opsin", "stereo_unexpressed", "gate_outcome",
            "gate_outcome_name", "general_ring_prefix", "suffix_free_prefix_name",
            "non_pin_fragments", "pin_promotion_rerun", "non_pin_labels",
            "non_pin_label_rules", "uncertified_pin_names", "split_verified_names",
-           "breadth_promoted_names")
+           "breadth_promoted_names", "strict_promoted_names", "breadth_piece_sources")
 
 
 class isolated_provenance:
@@ -536,7 +557,9 @@ class isolated_provenance:
              _PIN_PROMOTION_RERUN, _NON_PIN_LABELS, _UNCERTIFIED_PIN_NAMES, _SPLIT_VERIFIED_NAMES)
     # not ``_BREADTH_PROMOTED_NAMES``: ``assembly.memo`` replays no provenance, so a breadth piece built
     # in the body and served from the memo later would ship unrecorded; a record that outlives the body
-    # only ever adds a piece ``record_pin_promotion_rerun`` looks for in the final name
+    # only ever adds a piece ``record_pin_promotion_rerun`` looks for in the final name. Nor
+    # ``_STRICT_PROMOTED_NAMES``, for the same reason: a strict name the body built and the memo serves later
+    # would lose its record, and the record holds only what the strict producer built for that molecule
 
     def __enter__(self):
         self._values = [(var, var.get()) for var in self._VARS]
@@ -714,30 +737,58 @@ def record_general_ring_prefix() -> None:
     _touch("general_ring_prefix")
 
 
-def record_pin_promotion_rerun() -> None:
+def record_pin_promotion_rerun(molecule_key: Optional[str] = None) -> None:
     """Mark the name about to ship as built by the PIN tier's promotion re-run
     (see ``_PIN_PROMOTION_RERUN``): labelled pin_unverified, never pin_verified. Only when a breadth
     piece the re-run kept (``record_breadth_promotion``) is part of the name: a name whose every piece
     a strict producer built (``assembly.strict_ring_prefix``) is the strict path's own name. A piece
     kept in a route the re-run then left does not count (the label would depend on the input atom
-    order); with no name to read the whole call is flagged."""
+    order); with no name to read the whole call is flagged. Nor does a breadth piece whose text the
+    strict producer built for the molecule named (``molecule_key``, ``record_strict_promotion``) when
+    every breadth copy of it was built for another molecule (the split piece of a route the re-run
+    left): a copy built for the molecule named, or for a molecule not known, keeps the flag
+    (``_BREADTH_PIECE_SOURCES``: the strict producer decides per site, and it may have declined the
+    site the copy names)."""
     pieces = _BREADTH_PROMOTED_NAMES.get()
     name = _GATE_OUTCOME_NAME.get()
+    if pieces and molecule_key:
+        strict = {piece for key, piece in _STRICT_PROMOTED_NAMES.get() if key == molecule_key}
+        sources: dict = {}
+        for key, piece in _BREADTH_PIECE_SOURCES.get():
+            sources.setdefault(piece, set()).add(key)
+        pieces = tuple(piece for piece in pieces
+                       if piece not in strict or not sources.get(piece)
+                       or None in sources[piece] or molecule_key in sources[piece])
     if not pieces or (name and not any(piece in name for piece in pieces)):
         return
     _PIN_PROMOTION_RERUN.set(True)
     _touch("pin_promotion_rerun")
 
 
-def record_breadth_promotion(name: str) -> None:
+def record_strict_promotion(molecule_key: Optional[str], name: str) -> None:
+    """Record a name the strict producer of ``assembly.strict_ring_prefix`` built in the promotion re-run for the
+    molecule ``molecule_key`` (see ``_STRICT_PROMOTED_NAMES``)."""
+    if not name or not molecule_key:
+        return
+    cur = _STRICT_PROMOTED_NAMES.get()
+    if (molecule_key, name) not in cur:
+        _STRICT_PROMOTED_NAMES.set(cur + ((molecule_key, name),))
+    _touch("strict_promoted_names")
+
+
+def record_breadth_promotion(name: str, molecule_key: Optional[str] = None) -> None:
     """Record a name ``promote_at_pin_tier`` kept: a piece a best-effort producer built (see
-    ``_BREADTH_PROMOTED_NAMES``)."""
+    ``_BREADTH_PROMOTED_NAMES``), and the molecule it was built for when the producer knows it (None
+    otherwise, ``_BREADTH_PIECE_SOURCES``)."""
     if not name:
         return
     cur = _BREADTH_PROMOTED_NAMES.get()
     if name not in cur:
         _BREADTH_PROMOTED_NAMES.set(cur + (name,))
-    _touch("breadth_promoted_names")
+    held = _BREADTH_PIECE_SOURCES.get()
+    if (molecule_key, name) not in held:
+        _BREADTH_PIECE_SOURCES.set(held + ((molecule_key, name),))
+    _touch("breadth_promoted_names", "breadth_piece_sources")
 
 
 def record_non_pin_fragment(fragment: str) -> None:
@@ -1041,6 +1092,8 @@ def get_provenance() -> dict:
         "uncertified_pin_names": _UNCERTIFIED_PIN_NAMES.get(),
         "split_verified_names": _SPLIT_VERIFIED_NAMES.get(),
         "breadth_promoted_names": _BREADTH_PROMOTED_NAMES.get(),
+        "strict_promoted_names": _STRICT_PROMOTED_NAMES.get(),
+        "breadth_piece_sources": _BREADTH_PIECE_SOURCES.get(),
     }
 
 

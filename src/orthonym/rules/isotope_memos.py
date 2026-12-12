@@ -109,7 +109,11 @@ def skeleton_naming_memoised(naming, smiles: str) -> str:
     a tautomer reading, a scope composer, then the phane and hydro retries) name one skeleton up to a dozen times
     in one state (a labelled mixture of 2026-11-11: 12 namings, 4 states, 150 s of 238 s in the repeats). A hit
     returns the stored name and replays the provenance the naming recorded (``nested_memo.cached_nested_call``);
-    a trip is never stored; ``ORTHONYM_MEMO=verify`` names again and compares."""
+    a trip is never stored; ``ORTHONYM_MEMO=verify`` names again and compares. Inside the block of
+    ``isotope_respelled_skeleton.decorate_on_other_spellings`` the skeleton takes the spelling that block gives it."""
+    from .isotope_respelled_skeleton import skeleton_spelling
+    if (given := skeleton_spelling(smiles)) is not None:
+        return given
     from ..assembly.nested_memo import cached_nested_call
     try:
         key = skeleton_naming_key(naming, smiles)

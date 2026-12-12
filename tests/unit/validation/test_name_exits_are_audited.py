@@ -205,8 +205,10 @@ def test_isotope_refusal_exit_is_routed_through_finish():
                            side_effect=Orthonym._finish) as spy:
         out = namer.name("[2H]C([2H])([2H])O", on_failure="label")
     assert is_failure_name(out), out
-    assert spy.call_count == 1, "the isotope refusal exit bypassed _finish"
-    assert spy.call_args.args[1] == out
+    # the refusal exit is the first call; the last offers of the best-effort tier are namings of their own
+    # (``default_tier_offer._offer_scope_body``: the isotope respelling names the molecule once more) and finish theirs
+    assert spy.call_count >= 1, "the isotope refusal exit bypassed _finish"
+    assert spy.call_args_list[0].args[1] == out
 
 
 @pytest.mark.parametrize("smi", ISOTOPE_PROBES)

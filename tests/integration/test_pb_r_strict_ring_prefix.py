@@ -493,3 +493,47 @@ def test_fix1_the_acyl_prefix_of_a_sulfonic_acid_cites_its_locant(smiles, expect
     assert row["name"] == expected, row
     assert row["tier"] == "pin_verified", row
     assert_full_rt(row["name"], smiles)
+
+
+# ---------------------------------------------------------------------------------------------
+# a breadth copy of a strict name: the strict producer and a breadth producer spell one piece alike
+# ---------------------------------------------------------------------------------------------
+
+# PubChem lost-panel row (1.2.1): the re-run names the split piece CNCC(=O)N1CCCC1... of a decomposition route,
+# where the strict producer declines the pyrrolidinyl branch and a breadth producer keeps it; the shipped name holds
+# the same text, built by the strict producer for the whole molecule. The benzimidazole is numbered from its drawn
+# N-H: indicated hydrogen before free valences (the Blue Book "(b) indicated hydrogen", before "(c)
+# principal characteristic groups and free valences"), so the free valence is at 6 and the phenoxy at 5.
+_BREADTH_COPY = "CN(CC(=O)N1CCCC1C2=CC3=C(C=C2OC4=CC=C(C=C4)S(=O)(=O)C)N=C(N3)C5=CC=CC=N5)C(=O)O"
+_BREADTH_COPY_PIN = ("[2-(2-{5-[4-(methanesulfonyl)phenoxy]-2-(pyridin-2-yl)-1H-1,3-benzimidazol-6-yl}pyrrolidin-1-yl)"
+                     "-2-oxoethyl](methyl)carbamic acid")
+_SPLIT_PIECE = "CNCC(=O)N1CCCC1c1cc2[nH]c(-c3ccccn3)nc2cc1Oc1ccc(S(C)(=O)=O)cc1"
+
+
+def test_a_breadth_copy_of_the_strict_piece_keeps_the_pin_at_both_tiers():
+    from tests.support.pin_tiers import assert_pin_at_both_tiers
+    from tests.support.rt_assert import _canon, _independent_parse
+    assert_pin_at_both_tiers(_BREADTH_COPY, _BREADTH_COPY_PIN)
+    # the standard InChIKey does not see the tautomer: the read-back is the drawing, N-H included
+    assert _canon(_independent_parse(_BREADTH_COPY_PIN, _BREADTH_COPY)) == _canon(_BREADTH_COPY)
+
+
+def test_a_breadth_copy_label_does_not_depend_on_the_input_atom_order():
+    for seed in (1, 2, 3):
+        row = _row(_shuffled(_BREADTH_COPY, seed))
+        assert (row["name"], row["tier"]) == (_BREADTH_COPY_PIN, "pin_verified"), (seed, row)
+
+
+@pytest.mark.parametrize("smiles", [_SPLIT_PIECE, _BREADTH_COPY + "." + _SPLIT_PIECE], ids=["piece", "two-part"])
+def test_a_strict_name_of_another_molecule_certifies_nothing(smiles):
+    # the split piece alone: its breadth piece stays breadth-built; the two-part input: the first part's strict
+    # name is a record for that part, not for the input
+    from tests.support.pin_tiers import assert_declined_at_default
+    assert_declined_at_default(smiles)
+
+
+def test_a_breadth_copy_mutation_without_the_strict_record_the_row_is_declined(monkeypatch):
+    from orthonym.metrics import provenance
+    monkeypatch.setattr(provenance, "record_strict_promotion", lambda key, name: None)
+    row = _row(_BREADTH_COPY)
+    assert row["tier"] == "abstain" and row["limit_code"] == "NO_VERIFIED_PIN", row

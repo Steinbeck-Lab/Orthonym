@@ -1376,6 +1376,11 @@ def _handle_multi_component_neutral(mol, smiles, canonical_smiles, features=None
     # and the em-dash form wrongly asserts an adduct relation excludes for
     # identical entities and shipped labelled PIN, so it was reverted.)
     joined = ' '.join([frag_name] * len(frags))
+    from orthonym.rules.adduct_drawn_respelling import repeated_copies_respelling   # the copies OPSIN reads together
+    joined = repeated_copies_respelling(frags[0], frag_name, len(frags), canonical_smiles, style, dict(
+        general_fallback=kwargs.get("general_fallback", False), allow_aromatic_general=kwargs.get(
+            "allow_aromatic_general", False), general_fallback_unverified=kwargs.get(
+            "general_fallback_unverified", False))) or joined
     # The Blue Book has no construction that repeats a name for identical
     # components (the Blue Book, defines adducts of SEPARATE
     # molecular entities), so the space-join is a correct systematic name that is

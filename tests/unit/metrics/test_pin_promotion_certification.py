@@ -108,3 +108,99 @@ def test_an_isolated_body_does_not_drop_a_breadth_piece():
     with pv.isolated_provenance():
         pv.record_breadth_promotion("cyclohex-3-en-1-yl")
     assert pv.get_provenance()["breadth_promoted_names"] == ("cyclohex-3-en-1-yl",)
+
+
+# -- a breadth piece the strict producer also built ----------------------------------------------------------------------
+
+_PIECE = "2-{5-[4-(methanesulfonyl)phenoxy]-2-(pyridin-2-yl)-1H-1,3-benzimidazol-6-yl}pyrrolidin-1-yl"
+_NAME = "[2-(" + _PIECE + ")-2-oxoethyl](methyl)carbamic acid"
+
+
+def test_a_breadth_piece_the_strict_producer_built_for_the_molecule_does_not_flag_it():
+    # a nested naming of a split piece kept the breadth copy; the strict producer built the same text for the
+    # molecule the name labels
+    pv.record_breadth_promotion(_PIECE, "SPLIT PIECE")
+    pv.record_strict_promotion("KEY", _PIECE)
+    pv._GATE_OUTCOME_NAME.set(_NAME)
+    pv.record_pin_promotion_rerun("KEY")
+    assert pv.get_provenance()["pin_promotion_rerun"] is False
+
+
+def test_a_strict_record_of_another_molecule_does_not_cancel_the_flag():
+    pv.record_breadth_promotion(_PIECE)
+    pv.record_strict_promotion("OTHER", _PIECE)
+    pv._GATE_OUTCOME_NAME.set(_NAME)
+    pv.record_pin_promotion_rerun("KEY")
+    assert pv.get_provenance()["pin_promotion_rerun"] is True
+
+
+def test_without_a_molecule_key_the_strict_record_is_not_read():
+    pv.record_breadth_promotion(_PIECE)
+    pv.record_strict_promotion("KEY", _PIECE)
+    pv._GATE_OUTCOME_NAME.set(_NAME)
+    pv.record_pin_promotion_rerun()
+    assert pv.get_provenance()["pin_promotion_rerun"] is True
+
+
+def test_a_strict_record_cancels_only_its_own_text():
+    # another breadth piece of the name still flags it
+    pv.record_breadth_promotion(_PIECE)
+    pv.record_breadth_promotion("cyclohex-3-en-1-yl")
+    pv.record_strict_promotion("KEY", _PIECE)
+    pv._GATE_OUTCOME_NAME.set("3-(cyclohex-3-en-1-yl)-" + _NAME)
+    pv.record_pin_promotion_rerun("KEY")
+    assert pv.get_provenance()["pin_promotion_rerun"] is True
+
+
+def test_the_strict_record_is_replayed_and_survives_like_the_breadth_record():
+    assert "strict_promoted_names" in nested_memo._ACCUMULATORS
+    assert set(nested_memo._VARS) == set(pv.get_provenance())
+    snap = pv.get_provenance()
+    pv.record_strict_promotion("KEY", _PIECE)
+    pv.restore_provenance(snap)
+    assert pv.get_provenance()["strict_promoted_names"] == (("KEY", _PIECE),)
+    with pv.isolated_provenance():
+        pv.record_strict_promotion("KEY", "cyclohex-3-en-1-yl")
+    assert ("KEY", "cyclohex-3-en-1-yl") in pv.get_provenance()["strict_promoted_names"]
+    pv.clear_provenance()
+    assert pv.get_provenance()["strict_promoted_names"] == ()
+
+
+def test_pin_tier_ring_prefix_records_the_strict_name_with_its_molecule(monkeypatch, in_rerun):
+    from rdkit import Chem
+    from orthonym.assembly import strict_ring_prefix as srp
+    monkeypatch.setattr(srp, "_cached_strict_name", lambda mol, frag, attach: "cyclohex-3-en-1-yl")
+    monkeypatch.setattr("orthonym.rules.pin_vocabulary.at_pin_tier", lambda: True)
+    mol = Chem.MolFromSmiles("OC(=O)CC1CC=CCC1")
+    assert srp.pin_tier_ring_prefix(mol, [4, 5, 6, 7, 8, 9], 4, lambda: None) == "cyclohex-3-en-1-yl"
+    assert pv.get_provenance()["strict_promoted_names"] == ((srp.molecule_key(mol), "cyclohex-3-en-1-yl"),)
+    assert srp.molecule_key(mol) == Chem.MolToSmiles(Chem.MolFromSmiles("C1=CCC(CC(=O)O)CC1"))
+
+
+def test_a_breadth_copy_built_for_the_molecule_itself_keeps_the_flag():
+    # the strict producer decides per site: it built the text at one site and declined another site of the same
+    # molecule, where the breadth producer built the same text (the review of 654e80d741)
+    pv.record_breadth_promotion(_PIECE, "SPLIT PIECE")
+    pv.record_breadth_promotion(_PIECE, "KEY")
+    pv.record_strict_promotion("KEY", _PIECE)
+    pv._GATE_OUTCOME_NAME.set(_NAME)
+    pv.record_pin_promotion_rerun("KEY")
+    assert pv.get_provenance()["pin_promotion_rerun"] is True
+
+
+def test_a_breadth_copy_of_an_unknown_molecule_keeps_the_flag():
+    pv.record_breadth_promotion(_PIECE)
+    pv.record_strict_promotion("KEY", _PIECE)
+    pv._GATE_OUTCOME_NAME.set(_NAME)
+    pv.record_pin_promotion_rerun("KEY")
+    assert pv.get_provenance()["pin_promotion_rerun"] is True
+
+
+def test_pin_tier_ring_prefix_records_the_molecule_of_a_breadth_copy(monkeypatch, in_rerun):
+    from rdkit import Chem
+    from orthonym.assembly import strict_ring_prefix as srp
+    monkeypatch.setattr(srp, "_cached_strict_name", lambda mol, frag, attach: None)
+    monkeypatch.setattr("orthonym.rules.pin_vocabulary.at_pin_tier", lambda: True)
+    mol = Chem.MolFromSmiles("OC(=O)CC1CC=CCC1")
+    assert srp.pin_tier_ring_prefix(mol, [4, 5, 6, 7, 8, 9], 4, lambda: "cyclohex-3-en-1-yl") == "cyclohex-3-en-1-yl"
+    assert pv.get_provenance()["breadth_piece_sources"] == ((srp.molecule_key(mol), "cyclohex-3-en-1-yl"),)

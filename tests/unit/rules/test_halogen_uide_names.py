@@ -296,16 +296,18 @@ def test_a_stand_in_cap_is_no_ligand_of_an_ion_centre():
 
 def test_a_wider_tier_falls_back_to_the_default_tiers_ligand_name():
     """No ligand namer is right for every ligand, so a wider tier takes the first of the two tiers' ligand names
-    that reads back: the best-effort namer's '(methylamino)amino' for -N=N-CH3 does not, the default tier's
-    'methyldiazenyl' does; the default tier's '4-decylphenyl' for 4-(adamantan-1-yl)phenyl does not, the
-    best-effort ring namer's prefix does (rows of the onium panel were lost when the default tier's names were
-    taken first)."""
+    that reads back: the default tier's '4-decylphenyl' for 4-(adamantan-1-yl)phenyl does not, the best-effort ring
+    namer's prefix does (rows of the onium panel were lost when the default tier's names were taken first). The
+    best-effort namer used to spell -N=N-CH3 '(methylamino)amino', the prefix of -NH-NH-CH3 (OPSIN reads
+    '[(methylamino)amino]acetic acid' as C3H8N2O2, the drawn group gives C3H6N2O2); since its nitrogen prefix spells the
+    bond of a double-bonded branch it gives 'methyldiazenyl' at both tiers ('(methyldiazenyl)acetic acid (PIN)',
+    "Substitution of diazene", the Blue Book)."""
     from orthonym.rules.centre_ligands import centre_ligand_prefixes, centre_name
     mol = Chem.MolFromSmiles("C[I-]N=NC")
     centre = next(a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "I")
     assert centre_ligand_prefixes(mol, centre) == ["methyl", "methyldiazenyl"]
     with _breadth_contexts():
-        assert centre_ligand_prefixes(mol, centre) == ["methyl", "(methylamino)amino"]
+        assert centre_ligand_prefixes(mol, centre) == ["methyl", "methyldiazenyl"]
         assert centre_name(mol, centre, "iodanuide", "iodanuide") == "methyl(methyldiazenyl)iodanuide"
     assert centre_name(mol, centre, "iodanuide", "iodanuide") == "methyl(methyldiazenyl)iodanuide"
 

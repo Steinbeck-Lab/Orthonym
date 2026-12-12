@@ -303,6 +303,9 @@ def default_tier_row_for(namer, smiles) -> Optional[Dict]:
     if row is None:
         from .radical_offer import radical_last_resort_row
         row = radical_last_resort_row(namer, smiles)
+    if row is None:   # a labelled molecule: the decorator on another spelling of its skeleton
+        from ..rules.isotope_respelled_skeleton import isotope_skeleton_row
+        row = isotope_skeleton_row(namer, smiles)
     return row
 
 
