@@ -4283,10 +4283,9 @@ def _recursive_chain_fragment_substituent_name(mol, frag_atoms, attach_idx,
     CHAIN-rooted multi-functional substituent as ``{decorations}{alkyl}-yl`` by
     demoting every characteristic group to a detachable prefix.
 
-    C4 (keystone). Reached from ``name_substituent`` ONLY under the
-    general-fallback context (``allow_mancude=True``) after every narrow tier,
-    the ring composer, the descriptive fallback and ``terminal_fragment_name``
-    have declined, so the PIN default path is byte-identical. The gap this fills:
+    C4 (keystone). Reached from ``name_substituent`` under the general-fallback context (``allow_mancude=True``,
+    the PIN tier's re-run included) after every narrow tier, the ring composer, the descriptive fallback and
+    ``terminal_fragment_name`` have declined. The gap this fills:
     a fragment whose principal characteristic group would be a SUFFIX standalone
     (``…-amide``/``…-amine``/``…-oic acid``) has no suffix as a substituent, so
     the group must become a prefix (``carbamoyl``/``amino``/``carboxy``) and the
@@ -4317,8 +4316,9 @@ def _recursive_chain_fragment_substituent_name(mol, frag_atoms, attach_idx,
     if not frag_set or attach_idx is None or attach_idx not in frag_set:
         return None
     a = mol.GetAtomWithIdx(attach_idx)
-    if a.GetAtomicNum() != 6 or a.IsInRing():
-        return None  # ring / heteroatom attach -> not this composer's job
+    from .free_valence_chain import pin_tier_inside_chain
+    if a.GetAtomicNum() != 6 or a.IsInRing() or pin_tier_inside_chain(mol, frag_set, attach_idx):
+        return None  # ring / heteroatom attach, or a free valence inside the principal chain at the default tier
 
     chain = _senior_longest_carbon_path_from(mol, frag_set, attach_idx)
     if chain is None or len(chain) < 2:
