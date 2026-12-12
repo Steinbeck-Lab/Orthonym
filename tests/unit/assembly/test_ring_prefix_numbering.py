@@ -127,3 +127,43 @@ def test_the_stereogenic_fusion_atoms_of_a_fused_core_take_their_lettered_locant
     assert {loc for a, loc in cited.items() if a not in pos} == letters
     assert all(cited[a] == loc for a, loc in pos.items())      # the numbered atoms keep theirs
     assert with_fusion_locants(mol, core, attach, [], cited) is cited   # nothing is missing a second time
+
+
+# An 'oxo' and another prefix on the two CH2 positions of '1,3-dihydro-2H-isoindol-2-yl' tie on every criterion up
+# to (f) ((e) gives the hydro prefixes 1,3 either way round), so (g) decides: '(1-methyl-1H-indol-3-yl)' is cited
+# before 'oxo' and takes the locant 1. The tie search kept the hydrogen count of the ring carbon, so the carbon of the
+# '=O' (no hydrogen) could not change places with the CH of the indolyl, and 'oxo' kept the locant 1 under a PIN
+# label (PubChem 3630238).
+_ISOINDOLONE = "CC1=C(C=C(C=C1)NC(=O)C(C)N2C(C3=CC=CC=C3C2=O)C4=CN(C5=CC=CC=C54)C)Cl"
+
+
+def test_oxo_and_a_prefix_on_the_two_hydro_positions_follow_g():
+    from orthonym import Orthonym
+    row = Orthonym().name_tiered(_ISOINDOLONE)
+    expected = ("N-(3-chloro-4-methylphenyl)-2-[1-(1-methyl-1H-indol-3-yl)-3-oxo-1,3-dihydro-2H-isoindol-2-yl]"
+                "propanamide")
+    assert (row["name"], row["tier"]) == (expected, "pin_verified"), row
+    assert name_is_rt_exact(expected, _ISOINDOLONE)
+
+
+def test_the_core_automorphism_keeps_an_aromatic_nh_apart():
+    # the indicated hydrogen of the drawn tautomer: an aromatic [nH] and an aromatic n are never swapped
+    from orthonym.assembly.ring_prefix_numbering import core_automorphisms
+    mol = Chem.MolFromSmiles("Cc1nc2ccccc2[nH]1")
+    core = [a.GetIdx() for a in mol.GetAtoms() if a.IsInRing()]
+    nh = next(a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "N" and a.GetTotalNumHs())
+    n = next(a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "N" and not a.GetTotalNumHs())
+    attach = next(a.GetIdx() for a in mol.GetAtoms() if a.IsInRing() and a.GetSymbol() == "C"
+                  and any(nb.GetSymbol() == "C" and not nb.IsInRing() for nb in a.GetNeighbors()))
+    assert all(aut[nh] == nh and aut[n] == n for aut in core_automorphisms(mol, core, attach))
+
+
+def test_a_tie_keeps_the_prefix_locants_with_their_multiplicity():
+    # the gem-dimethyl carbon (two prefixes) and the CH of the aryloxy (one) are both CH2 positions of the parent ring;
+    # the reflection that swaps them maps the carriers onto themselves but gives '2,3,5,6,6' against '2,2,3,5,6' for
+    # the prefixes together, so it is no tie under (f) and the oxan-4-yl keeps its numbering
+    from orthonym import Orthonym
+    smiles = "COc1cc(C(=O)Nc2c(O)c3ccc(OC4OC(C)(C)C(OC)C(OC(=O)c5ccc(C)[nH]5)C4O)cc3oc2=O)ccc1O"
+    row = Orthonym().name_tiered(smiles)
+    assert row["tier"] == "pin_verified", row
+    assert "-3-methoxy-2,2-dimethyloxan-4-yl 5-methyl-1H-pyrrole-2-carboxylate" in row["name"], row
