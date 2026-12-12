@@ -1710,7 +1710,7 @@ def pin_promotion_active() -> bool:
         return False
 
 
-def promote_at_pin_tier(produce: Callable[[], Optional[str]]) -> Optional[str]:
+def promote_at_pin_tier(produce: Callable[[], Optional[str]], molecule_key: Optional[str] = None) -> Optional[str]:
     """Run a best-effort-gated substituent producer at the PIN tier, keeping only
     a name whose vocabulary is all PIN vocabulary.
 
@@ -1732,6 +1732,9 @@ def promote_at_pin_tier(produce: Callable[[], Optional[str]]) -> Optional[str]:
     molecule the PIN tier names today keeps its name byte for byte, and a route
     that becomes reachable only through a promoted prefix can never pre-empt the
     route that named it.
+
+    ``molecule_key`` (``assembly.strict_ring_prefix.molecule_key``) is the molecule the piece is built for, when the
+    caller knows it: a kept piece is recorded with it (``metrics.provenance.record_breadth_promotion``).
     """
     from ..assembly.memo import pin_promotion_var
     if not pin_promotion_var.get():
@@ -1753,5 +1756,5 @@ def promote_at_pin_tier(produce: Callable[[], Optional[str]]) -> Optional[str]:
     if not ok:
         _pv.restore_provenance(snap)
         return None
-    _pv.record_breadth_promotion(name)
+    _pv.record_breadth_promotion(name, molecule_key)
     return name

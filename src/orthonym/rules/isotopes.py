@@ -4204,7 +4204,11 @@ def decorate_isotopic_name(smiles: str, style: str, namer) -> Optional[str]:
     name = name or _decorate_by_locant_map(original, _name_skeleton(namer, Chem.MolToSmiles(stripped)))  # lane I
     if name and "—" in name:    # the components without a label keep their unmodified names
         return _slots.unlabelled_components_kept(name, _name_skeleton(namer, Chem.MolToSmiles(stripped)), original)
-    return name or _slots.parts_last(original, style, namer)    # a labelled salt: each part named alone
+    name = name or _slots.parts_last(original, style, namer)    # a labelled salt: each part named alone
+    if name is None:    # last: the whole decorator on another spelling of the skeleton (``isotope_respelled_skeleton``)
+        from .isotope_respelled_skeleton import decorate_on_other_spellings
+        name = decorate_on_other_spellings(stripped, namer, lambda: decorate_isotopic_name(smiles, style, namer))
+    return name
 
 
 #: A lone stereodescriptor without its locant at the front of a chain prefix ('[(E)-6-phenylhexa-1,5-dien-3-yl]').

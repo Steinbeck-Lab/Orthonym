@@ -16,6 +16,7 @@ from ..data.chain_names import get_chain_prefix as _get_chain_prefix
 from ..data.chain_names import multiplying_prefix
 from ..data.multipliers import multiplier_table
 from ..perception.molcache import canon_smiles
+from .drawn_indicated_hydrogen import misplaced_indicated_hydrogen
 from .hydro_azine_attachment import hydro_azine_bonded_at_nitrogen
 from .ring_cluster import is_one_ring_cluster
 from .ring_ketone_forms import decorated_ketone_fused_name, ketone_core_numbering
@@ -1208,7 +1209,7 @@ def _decorated_fused_substituent_name(
             for ra, nm in sorted(decorations,
                                  key=lambda t: _fused_locant_num(cand[t[0]]))
         )
-        key = (fv, deco_locs, deco_named)
+        key = (misplaced_indicated_hydrogen(mol, retained, cand), fv, deco_locs, deco_named)
         if best_key is None or key < best_key:
             best_key = key
             best_pos = cand
@@ -2138,7 +2139,7 @@ def _fused_heterocycle_core_numbering(mol, ring_atoms, attach, deco_carriers):
         # peripheral locant (fusion atoms carry no substituent -> never here).
         if any(a not in pos for a in needed):
             continue
-        key = (pos[attach], tuple(sorted(pos[a] for a in deco_carriers)))
+        key = (misplaced_indicated_hydrogen(mol, name, pos), pos[attach], tuple(sorted(pos[a] for a in deco_carriers)))
         if best_key is None or key < best_key:
             best_key = key
             best_pos = pos
@@ -3755,18 +3756,14 @@ def _get_polycyclic_attachment_locant(
             ref = Chem.MolFromSmiles(frag_smi) if iupac_locants else None
             if ref is not None:
                 ring_atom_set = set(ring_atoms)
-                best_het_locant = None
+                best_het_locant = best_key = None
                 for match in mol.GetSubstructMatches(ref, uniquify=False):
-                    if set(match) != ring_atom_set:
+                    if set(match) != ring_atom_set or attachment_atom not in ring_atom_set:
                         continue
-                    for ref_idx, mol_idx in enumerate(match):
-                        if mol_idx != attachment_atom:
-                            continue
-                        loc = iupac_locants.get(ref_idx)
-                        if isinstance(loc, int) and (
-                                best_het_locant is None
-                                or loc < best_het_locant):
-                            best_het_locant = loc
+                    loc = iupac_locants.get(match.index(attachment_atom))
+                    key = (misplaced_indicated_hydrogen(mol, entry.get('name') or '', {m: iupac_locants.get(r) for r, m in enumerate(match)}), loc)  # noqa: E501 -- the drawn tautomer first
+                    if isinstance(loc, int) and (best_key is None or key < best_key):
+                        best_key, best_het_locant = key, loc
                 if best_het_locant is not None:
                     return best_het_locant
     except ImportError:

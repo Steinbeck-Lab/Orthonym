@@ -400,6 +400,23 @@ def _parts_reproduce_depiction(name: str, mol) -> bool:
         return False
 
 
+def _whole_name_ships(name: str, mol) -> bool:
+    """False when the exit gate of a general tier would refuse ``name`` for the drawn ``mol``: its whole-name round trip
+    (``namer._shipped_name_round_trip``: the full key, the radical graph, the protonation sites, the double bonds the key
+    does not see) fails and no reader of the general tier verifies it (``twin_spellings.general_tier_twin_round_trip``:
+    the hydrogen-word reader, the component-order twin, ...). A part read back by its key alone
+    (``_parts_reproduce_depiction``) can carry its charge on another atom ('methylcarbamothioate' is read as the O-anion
+    of an S-anion drawing). Unavailable OPSIN is no failure here."""
+    from orthonym.namer import _shipped_name_round_trip
+    from orthonym.validation.twin_spellings import general_tier_twin_round_trip
+    try:
+        smiles = Chem.MolToSmiles(mol)
+        return (_shipped_name_round_trip(name, smiles) != "failed"
+                or general_tier_twin_round_trip(name, smiles) is not None)
+    except Exception:  # noqa: BLE001 -- no verdict: the gate decides, as before
+        return True
+
+
 def split_components(mol) -> Optional[List[Tuple[str, int]]]:
     """Split a multi-fragment mol into deduped (canonical_smiles, count).
 
@@ -1751,6 +1768,10 @@ def _component_adduct_words_and_name(components: List[Tuple[str, int]], frag_mol
         if name is None:   # last: a radical component cited last, the only order OPSIN reads
             from .adduct_radical_last import radical_last_for_refused
             name = radical_last_for_refused(ordered, named, frag_mols, mol)
+        if name is None and _best_effort_request():   # then other spellings of its components
+            from .adduct_drawn_respelling import drawn_respelling
+            name = drawn_respelling(ordered, named, mol, style, dict(
+                general_fallback=True, allow_aromatic_general=True, general_fallback_unverified=True))
         if name is None:
             return None
     from orthonym.metrics.provenance import record_non_pin_label
@@ -1889,13 +1910,21 @@ def _name_adduct_body(mol, canonical_smiles: Optional[str] = None,
                 general_fallback=general_fallback, allow_aromatic_general=allow_aromatic_general,
                 general_fallback_unverified=general_fallback_unverified)
                 if general_fallback or general_fallback_unverified else None)
+            parts_only = None   # a name read back part by part: the whole-name checks of the exit gate still apply
             if _name is None and _parts_reproduce_depiction(_assemble_adduct_name(named), mol):
-                _name = _assemble_adduct_name(named)
+                _name = parts_only = _assemble_adduct_name(named)
             if _best_effort_request() and (_name is None or not _protons_where_drawn(_name, mol)):
                 _name = _zwitterion_drawn_name(ordered, named, mol, style) or _name   # today's name stays first
             if _name is None:   # last: a radical component cited last, the only order OPSIN reads
                 from .adduct_radical_last import radical_last_for_refused
                 _name = radical_last_for_refused(ordered, named, frag_mols, mol)
+            # then other spellings of the components (``adduct_drawn_respelling``), in a best-effort request
+            if _best_effort_request() and (
+                    _name is None or _name == parts_only and not _whole_name_ships(_name, mol)):
+                from .adduct_drawn_respelling import drawn_respelling
+                _name = drawn_respelling(ordered, named, mol, style, dict(
+                    general_fallback=general_fallback, allow_aromatic_general=allow_aromatic_general,
+                    general_fallback_unverified=general_fallback_unverified)) or _name
             if _name is None:
                 return None
         _label_mixed_adduct(_name, ordered)

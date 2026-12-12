@@ -83,8 +83,19 @@ def pin_tier_ring_prefix(mol, frag_atoms, attach_idx, breadth):
         return promote_at_pin_tier(breadth)
     name = _cached_strict_name(mol, frag_atoms, attach_idx)
     if name is not None:
+        from ..metrics.provenance import record_strict_promotion
+        record_strict_promotion(molecule_key(mol), name)
         return name
-    return promote_at_pin_tier(breadth)
+    return promote_at_pin_tier(breadth, molecule_key(mol))
+
+
+def molecule_key(mol) -> Optional[str]:
+    """The key of the molecule a strict name was built for (``metrics.provenance.record_strict_promotion``): RDKit's
+    canonical SMILES, which keeps the drawn tautomer and the stereo. None when it cannot be written."""
+    try:
+        return Chem.MolToSmiles(mol) if mol is not None else None
+    except Exception:  # noqa: BLE001 -- no key is no record
+        return None
 
 
 def general_tier_ring_prefix(mol, frag_atoms, attach_idx, wider):

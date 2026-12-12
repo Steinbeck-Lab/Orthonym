@@ -7133,7 +7133,9 @@ def _located_fg_hetero_root(mol, sub_atoms, attach_idx):
         subs = []
         for h in heavy:
             r = _name_r(h)
-            if not r:
+            # a C/N branch on a double bond is an ylidene ('methylideneamino'), not 'methylamino' (-N=CH2, 23540343)
+            if not r or (mol.GetBondBetweenAtoms(attach_idx, h).GetBondType() == Chem.BondType.DOUBLE
+                         and mol.GetAtomWithIdx(h).GetSymbol() in 'CN' and not r.rstrip(')]}').endswith('idene')):
                 return None
             subs.append(r)
         if not subs:

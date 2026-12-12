@@ -3102,6 +3102,16 @@ def carries_hydro_prefix(name: Optional[str]) -> bool:
     return bool(name) and _HYDRO_PREFIX_RE.search(name) is not None
 
 
+def _kis_unreadable_at_wider_tier(count: int) -> bool:
+    """A wider tier writes the count word OPSIN reads: no OPSIN reads a derived multiplier above
+    ``opsin_capabilities.MAX_READABLE_KIS_COUNT`` ('hentriacontakis(sulfanylidene)'), and the simple one of a catenation
+    prefix ('hentriacontasulfanylidene') reads as the groups it counts (the read-back checks it). The book form stays
+    at the PIN tier (user decision 2026-10-22, "Best-effort ships readable"; PubChem 158106941)."""
+    from ..metrics.provenance import wider_tier_ctx
+    from ..opsin_capabilities import MAX_READABLE_KIS_COUNT
+    return count > MAX_READABLE_KIS_COUNT and bool(wider_tier_ctx.get())
+
+
 def get_multiplier_prefix(count: int, substituent_name: str) -> str:
     """Get the appropriate multiplier prefix for a count of substituents.
 
@@ -3210,6 +3220,8 @@ def get_multiplier_prefix(count: int, substituent_name: str) -> str:
     # 'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN)', and it has no 'di(' before such a
     # prefix. Indicated hydrogen alone keeps 'di': 'di(1H-imidazol-1-yl)methanethione (PIN)'.
     # The fifth leg is a component that opens with an attached fusion component (``fusion_front``).
+    if substituent_name in CATENATION_AMBIGUOUS_PREFIXES and _kis_unreadable_at_wider_tier(count):
+        return simple_multiplier_word(count)   # the readable count word of a wider tier, below the PIN
     if is_substituted_substituent(substituent_name) \
             or substituent_name in CATENATION_AMBIGUOUS_PREFIXES \
             or opens_with_replacement_prefix(substituent_name) or opens_with_fusion_component(substituent_name) \

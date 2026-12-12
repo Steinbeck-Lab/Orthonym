@@ -1531,10 +1531,16 @@ def _acyclic_ester_offered(mol, matches) -> bool:
         return False
 
     def build():
+        from ..assembly.fragment_naming import PerfBudgetExceeded, own_hang_budgets
         from .esters import name_ester
         token = _ESTER_OFFER_ACTIVE.set(_ESTER_OFFER_ACTIVE.get() | {atom_order_smiles})
         try:
-            return any(name_ester(mol, m) for m in matches)
+            # the probe is named with hang budgets of its own; one that cannot finish there takes the step-aside the
+            # lactone took before the probe existed (a budget trip used to unwind the naming that asked: PubChem 16143247)
+            with own_hang_budgets():
+                return any(name_ester(mol, m) for m in matches)
+        except PerfBudgetExceeded:
+            return True
         except Exception:  # noqa: BLE001 - an offer that cannot be built is not made
             return False
         finally:

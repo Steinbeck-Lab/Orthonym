@@ -24,6 +24,9 @@ from . import jars
 #: OPSIN 2.9.0 has a numerical term up to 50 ('pentaconta') and none above: a name with a larger count word has no
 #: reading (``rules.hydrocarbon_series``, ``rules.replacement_chain_prefix``, ``validation.long_count_read_back``)
 MAX_READABLE_COUNT = 50
+#: OPSIN (2.9.0 and main) reads a derived multiplier up to 30 ('triacontakis') and none above ('hentriacontakis(sulfanylidene)'
+#: has no reading, '...-hentriacontasulfanylidene...' has; measured on '2,...,32-X(sulfanylidene)dotriacontanoic acid')
+MAX_READABLE_KIS_COUNT = 30
 
 #: capability -> (a name only newer OPSIN reads, its structure as SMILES, read with OPSIN's radical setting)
 #: "radical_adduct": an adduct name with a radical component ("Organic adducts", the Blue Book), which
