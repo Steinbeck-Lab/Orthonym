@@ -336,13 +336,13 @@ def _name_aryl_vinyl_substituent(
             ez.append((loc, sb['stereo']))
     if ez:
         ez.sort()
-        # Every descriptor carries its locant. (the Blue Book): descriptors "are preceded by a
-        # numerical or letter locant to describe the position of the stereogenic unit when such locants are
-        # present". The preferred names of the book cite '[(1E)-1-chloroprop-1-en-1-yl]' and '[(1E)-prop-1-en-1-yl]',
-        # and on a two-carbon chain '(1Z)-1,2-dibromo-1-chloro-2-iodoethene' and '(1E)-1-[...]methanimine', the
-        # latter beside the bare '(E)-1-[...]' form it does not prefer; two bare 'ethen-1-yl' examples among its
-        # ring-and-chain compounds are outweighed by the rule and these.
-        name = "(" + ",".join(f"{l}{s}" for l, s in ez) + ")-" + name
+        # Every descriptor carries its locant. (the Blue Book): descriptors "are preceded by a numerical or
+        # letter locant to describe the position of the stereogenic unit when such locants are present". The preferred
+        # names of the book cite '[(1E)-1-chloroprop-1-en-1-yl]' and '[(1E)-prop-1-en-1-yl]', and on a two-carbon chain
+        # '(1Z)-1,2-dibromo-1-chloro-2-iodoethene' and '(1E)-1-[...]methanimine', beside the bare '(E)-1-[...]' form it
+        # does not prefer; a lone one is a book form (``book_prefixes.ez_descriptor_block``).
+        from .book_prefixes import ez_descriptor_block
+        name = ez_descriptor_block(ez) + name
     return name
 
 

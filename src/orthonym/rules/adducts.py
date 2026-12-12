@@ -1286,8 +1286,10 @@ def _readable_spellings_once(ordered: List[Tuple[str, int]],
                             trial = list(chosen[:k + 1])
                             for i, sp in zip(positions, picks):
                                 trial[i] = sp
+                            # the whole join first: a trial almost always fails there, and one read then
+                            # settles it where the prefixes from the re-spelled component on would each cost one
                             ok = True
-                            for j in range(max(min(positions), 1), k + 1):
+                            for j in [k] + list(range(max(min(positions), 1), k)):
                                 r = reads_back(trial[:j + 1])
                                 if r is None:
                                     return None

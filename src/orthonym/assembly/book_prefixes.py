@@ -93,6 +93,26 @@ def forms_enabled(kind: str) -> bool:
     return (_BOOK_FORMS.get() or kind in _KEPT.get()) and kind not in _DROPPED.get()
 
 
+#: The kinds whose book spelling every naming gave before they became book forms: the lambda of an 'a'-prefix atom
+#: (``rules.ring_replacement``), the fused heterones of the ketone builder (``rules.ring_chalcogen_oxide``) and the
+#: locant of a lone E/Z descriptor (:func:`ez_descriptor_block`). Only their shared drop rung (:func:`retry_rungs`)
+#: and the last rung (:func:`ladder_rungs`) drop them (:func:`dropped`); the keep and mechanical rungs spell them as
+#: before, and the strict twin, which decides the PIN label, always spells them as the book does
+#: (:func:`book_spelled_drop_kinds`), so a name in a dropped spelling is never certified as a PIN.
+DROP_ONLY_KINDS = frozenset({"lambda", "heterone", "ez_locant"})
+
+
+def dropped(kind: str) -> bool:
+    """A writer of a kind of ``DROP_ONLY_KINDS`` gives its other spelling: inside the drop rung naming the kind."""
+    return kind in _DROPPED.get()
+
+
+def book_spelled_drop_kinds():
+    """Inside the block the kinds of ``DROP_ONLY_KINDS`` take the book's spelling, in a drop rung too: the scope of the
+    strict twin (``namer.Orthonym._strict_pin_twin_name``)."""
+    return var_scope(_DROPPED, _DROPPED.get() - DROP_ONLY_KINDS)
+
+
 def ring_forms_enabled() -> bool:
     """The writers of single rings spell the book's form (``forms_enabled('ring')``)."""
     return forms_enabled("ring")
@@ -153,9 +173,14 @@ def book_forms_minus(drop_forms):
 
 @contextlib.contextmanager
 def retry_spelling(rung):
-    """The spelling of one rung of ``retry_rungs``: ``('keep', kinds)`` is
+    """The spelling of one rung of ``ladder_rungs``: ``('mechanical_drop', kinds)`` is ``mechanical_forms()`` with
+    ``kinds`` dropped too, ``('keep', kinds)`` is
     ``mechanical_forms(keep_forms=kinds)``, ``('drop', kinds)`` is ``book_forms_minus(kinds)``."""
     how, kinds = rung
+    if how == "mechanical_drop":            # the mechanical spelling with these drop-only kinds dropped too
+        with mechanical_forms(), book_forms_minus(kinds):
+            yield
+        return
     with (book_forms_minus(kinds) if how == "drop" else mechanical_forms(keep_forms=kinds)):
         yield
 
@@ -170,7 +195,8 @@ RETRY_KEEP_ORDER = (frozenset({"ring"}), frozenset({"chain"}))
 
 #: The drop rungs of the retry ladder, in order: after the keep rungs and before the mechanical
 #: one, "every book spelling except this kind". One kind per rung; a lane adds its kind here
-#: ('chain': item 12a; 'ps': the P and S oxoacid groups, item 12b).
+#: ('chain': item 12a; 'ps': the P and S oxoacid groups, item 12b). The kinds of ``DROP_ONLY_KINDS`` given in a run
+#: share one drop rung after these (:func:`retry_rungs`): each rung is a whole naming again.
 RETRY_DROP_ORDER = (frozenset({"chain"}), frozenset({"ps"}))
 
 
@@ -188,13 +214,28 @@ def book_retry_row_wanted(row) -> bool:
 def retry_rungs(fired_kinds):
     """The rungs between the book run and the mechanical one, in order, as ``(how, kinds)``:
     first ``('drop', kinds)`` for every kind of ``RETRY_DROP_ORDER`` that was given together with
-    another kind (a drop of the only kind given is the mechanical rung): "every book spelling
-    except this kind" is the spelling before that lane's forms, so a name a lane's forms cost is
-    never worse than it was; then the keep rungs of ``retry_keeps`` (``('keep', kinds)``). Run
-    each under ``retry_spelling(rung)``."""
+    another kind (a drop of the only kind given is the mechanical rung), then one ``('drop', kinds)`` for the kinds
+    of ``DROP_ONLY_KINDS`` given, alone too (the mechanical rung keeps their book spelling): "every book
+    spelling except this kind" is the spelling before that lane's forms, so a name a lane's forms
+    cost is never worse than it was; then the keep rungs of ``retry_keeps`` (``('keep', kinds)``).
+    Run each under ``retry_spelling(rung)``."""
     fired = set(fired_kinds)
+    drop_only = frozenset(fired & DROP_ONLY_KINDS)
     return ([("drop", d) for d in RETRY_DROP_ORDER if d <= fired and fired - d]
+            + ([("drop", drop_only)] if drop_only else [])
             + [("keep", k) for k in retry_keeps(fired)])
+
+
+def ladder_rungs(fired_kinds):
+    """Every rung of the retry ladder after the book run, in order: ``retry_rungs``, the mechanical rung
+    (``('keep', ())``), and, when a kind of ``DROP_ONLY_KINDS`` was given, the mechanical rung with those kinds dropped
+    too (``('mechanical_drop', kinds)``): the spelling every writer gave before those kinds were book forms. The
+    mechanical rung keeps them, so a name it gives does not change; the last rung runs only after it."""
+    fired = set(fired_kinds)
+    rungs = [*retry_rungs(fired), ("keep", frozenset())]
+    if fired & DROP_ONLY_KINDS:
+        rungs.append(("mechanical_drop", frozenset(fired & DROP_ONLY_KINDS)))
+    return rungs
 
 
 def retry_keeps(fired_kinds):
@@ -812,3 +853,17 @@ def hetero_roots_composable(mol, path, group_leaves: bool = True,
         if not ammonium and atom.GetTotalValence() != HETERO_ROOT_VALENCE[sym]:
             return False
     return True
+
+
+def ez_descriptor_block(ez) -> str:
+    """The E/Z descriptor block ``(1E)-`` of a prefix for the ``(locant, descriptor)`` pairs ``ez``. Every descriptor
+    carries its locant; a lone locanted descriptor is a book form of the kind 'ez_locant': OPSIN cannot place it inside
+    a multiplied prefix ('bis{4-[(1E)-2-cyclohexylethen-1-yl]cyclohexyl}'), so a wider tier it leaves without a name
+    names the molecule again with the bare '(E)-' (the 'ez_locant' drop rung). Two or more descriptors keep their
+    locants: the bare form would not say which bond each one describes."""
+    if len(ez) == 1 and dropped("ez_locant"):
+        return f"({ez[0][1]})-"
+    if len(ez) == 1:
+        note_book_form("ez_locant")
+    from ..data.locant_text import render_locants
+    return "(" + render_locants(f"{loc}{desc}" for loc, desc in ez) + ")-"

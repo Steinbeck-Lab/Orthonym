@@ -1602,12 +1602,12 @@ def _try_name_n_oxide(features: Any) -> Optional[str]:
     Returns:
         Functional class name, or None if not an N-oxide.
     """
-    # Only apply N-oxide functional class naming at top level.
-    # During fragment naming, N-oxides are named as prefixes instead.
+    # Only apply N-oxide functional class naming at top level. During fragment naming, N-oxides are named as prefixes
+    # instead, and so in a capped probe, whose name becomes a prefix ('3-oxido-...-3-ium-4-yl'; ' 3-oxide' has none).
     from .fragment_naming import is_top_level_naming
-    if not is_top_level_naming():
+    from ..rules.centre_ligands import capped_probe_ctx
+    if not is_top_level_naming() or capped_probe_ctx.get():
         return None
-
 
     mol = features.mol
 
