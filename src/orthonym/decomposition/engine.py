@@ -762,8 +762,8 @@ def _round_trips_to(smiles: str, name: str) -> bool:
 
 
 def nacyl_float_as_acylamino(amine_smiles: Optional[str], amine_name: Optional[str],
-                             acid_name: Optional[str], parent_smiles: Optional[str]
-                             ) -> Optional[str]:
+                             acid_name: Optional[str], parent_smiles: Optional[str],
+                             no_worse_than: Optional[str] = None) -> Optional[str]:
     """The name of ``parent_smiles`` with its acylated nitrogen cited as the method-(1) acylamino
     PREFIX of the amine parent ('(2R)-2-acetamido-...propanoic acid'), in place of the bare
     'N-<acyl>' float onto a nitrogen that is not a suffix nitrogen.
@@ -784,7 +784,11 @@ def nacyl_float_as_acylamino(amine_smiles: Optional[str], amine_name: Optional[s
     one doing so. Declines (None, the float keeps its place) when the nitrogen is not the one
     primary, acyclic, uncharged nitrogen of the amine fragment, when the amine parent's principal
     class is not senior to the amide, when the acid has no simple amide name, when no or several
-    candidates pass, and when OPSIN cannot be run."""
+    candidates pass, and when OPSIN cannot be run.
+
+    ``no_worse_than`` is the float that ships when no candidate passes: a candidate is then also offered when every rule
+    its spelling checks find broken is one the float breaks too (a ring parent that neither spelling can mend, the
+    cyclic phane of), so a proven candidate is not dropped for a float that breaks more rules."""
     if not (amine_smiles and amine_name and acid_name and parent_smiles):
         return None
     try:
@@ -814,6 +818,7 @@ def nacyl_float_as_acylamino(amine_smiles: Optional[str], amine_name: Optional[s
         if parent is None:
             return None
         from ..validation.pin_spelling import check_pin_spelling
+        floats_rules = {f.rule for f in check_pin_spelling(parent, no_worse_than)} if no_worse_than else set()
         proven = []
         for hit in _AMINO_PREFIX_RE.finditer(amine_name):
             candidate = amine_name[:hit.start()] + prefix + amine_name[hit.end():]
@@ -822,8 +827,8 @@ def nacyl_float_as_acylamino(amine_smiles: Optional[str], amine_name: Optional[s
             # the name, so a prefix that now sorts out of its alphanumerical place, or a
             # parent whose principal class is junior to the amide that the prefix expresses
             # (the amide is the suffix there, 'N-[...]acetamide'), is not a conversion
-            if _round_trips_to(parent_smiles, candidate) and not check_pin_spelling(
-                    parent, candidate):
+            if _round_trips_to(parent_smiles, candidate) and not (
+                    {f.rule for f in check_pin_spelling(parent, candidate)} - floats_rules):
                 proven.append(candidate)
         return proven[0] if len(proven) == 1 else None
     except Exception:
@@ -902,6 +907,11 @@ def gate_nonsuffix_nacyl_float(amine_smiles: Optional[str],
         # ester of the amine fragment as an oxo-alkane): it cites the nitrogen inside a substituent, so a bare locant N
         # in front of it designates no nitrogen of its parent ("Position of locants"; the Blue Book)
         return None
+    # the float would ship: a proven acylamino name that breaks no rule the float does not break is no worse than it
+    acylamino = nacyl_float_as_acylamino(amine_smiles, amine_name, acid_name, parent_smiles, no_worse_than=float_name)
+    if acylamino:
+        record_non_pin_fragment(acylamino)
+        return acylamino
     record_non_pin_fragment(float_name)
     return float_name
 
