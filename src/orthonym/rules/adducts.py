@@ -1303,14 +1303,15 @@ def _readable_spellings_once(ordered: List[Tuple[str, int]],
     chosen = [n for n, _c in named]
     for k in range(1, len(ordered)):
         r = reads_back(chosen[:k + 1])
-        if r is None:
+        fixed = None if r is None or r else repair(chosen, k)
+        if r is None or (not r and fixed is None):
+            # no repair: at best-effort the start is held for the tier's last offer, the complete tier's search
+            # (``assembly.spent_adduct_offer``); the caller's gates decide as before
+            from orthonym.assembly.spent_adduct_offer import hold_spent_adduct
+            hold_spent_adduct(ordered, named, style, flags, expected)
             return named
-        if r:
-            continue
-        fixed = repair(chosen, k)
-        if fixed is None:
-            return named
-        chosen = fixed + chosen[k + 1:]
+        if fixed is not None:
+            chosen = fixed + chosen[k + 1:]
     # Labels: a spelling from the engine recovery or the floor is a general-engine
     # name, never a PIN (``name_tiered`` labels the adduct systematic_verified,
     # as for any general-engine name, and a PIN-path adduct carrying it below PIN).

@@ -107,7 +107,9 @@ def clear_held() -> None:
     _TIE_RING_SEEN.set(False)
     _DEFERRED_HANDLERS.set(())
     from .later_rung_offer import clear_later_rung
+    from .spent_adduct_offer import clear_spent_adduct
     clear_later_rung()
+    clear_spent_adduct()
 
 
 #: The handlers of the dispatch table that declined the molecule being named when asked the default tier's way and
@@ -294,7 +296,8 @@ def default_tier_row_for(namer, smiles) -> Optional[Dict]:
         return None
     held = held_names()
     from .later_rung_offer import held_later_rung, later_rung_row
-    later = held_later_rung()           # read now: the passes of the offers below clear it
+    from .spent_adduct_offer import held_spent_adduct, spent_adduct_row
+    later, spent = held_later_rung(), held_spent_adduct()   # read now: the passes of the offers below clear them
     row = (stereo_layer_row(namer, smiles, held) or twin_last_resort_row(namer, smiles, held)) if held else None
     row = (row or relaxed_adduct_row(namer, smiles) or other_tie_ring_row(namer, smiles)
            or deferred_handler_row(namer, smiles))
@@ -312,6 +315,8 @@ def default_tier_row_for(namer, smiles) -> Optional[Dict]:
         row = isotope_skeleton_row(namer, smiles)
     if row is None:   # last: a later rung of the best-effort ladder, held when the first rung's name was unread
         row = later_rung_row(namer, smiles, later)
+    if row is None:   # and the complete tier's re-spelling search of an adduct whose own search found no repair
+        row = spent_adduct_row(namer, smiles, spent)
     return row
 
 
