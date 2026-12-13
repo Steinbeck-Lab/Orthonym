@@ -51,6 +51,9 @@ class _Candidate:
     # True when the candidate is the final rung's universal floor itself: every
     # engine rung above it declined.
     final_floor: bool = False
+    # True when ``_prefer_verified_floor`` returned the rung's own candidate because
+    # neither it nor any alternative read back (``_verified_later_rung``).
+    unverified: bool = False
 
 
 #: Whether the last whole-molecule ``name_t4_complete`` call returned the universal
@@ -331,7 +334,35 @@ def _prefer_verified_floor(mol, candidate: "_Candidate", features=None) -> "_Can
         spiro = _spiro_alternative_candidate(mol, features)
         if spiro is not None and verify_or_none(spiro.name, smi) is not None:
             return spiro
-    return candidate
+    return _dc_replace(candidate, unverified=True)
+
+
+def _verified_later_rung(mol, chosen: "_Candidate", features, rungs) -> "_Candidate":
+    """``chosen``, the answer of ``_prefer_verified_floor`` for one rung, unchanged. When it is that rung's own
+    candidate which nothing read back, the candidate of the first LATER rung of ``rungs`` (feature overrides, in the
+    order of ``_CASCADE``) that reads back to the input's full InChIKey is held for the tier's last offer
+    (``later_rung_offer``): another path often ships the first rung's name later with its stereo composed again, so
+    the later rung's name is offered only to a molecule that every other path left without a name (OPSIN reads no
+    stereodescriptor inside a prefix multiplied twice: the ring-parent rung's name of a porphyrin with two
+    2,6-bis[(2S)-2-methoxypropanamido]phenyl groups is unread, and the chain-parent rung's name is the one the
+    complete tier ships). Each later rung costs one engine run and one read, and only for such a rung."""
+    from .later_rung_offer import hold_later_rung, later_rung_wanted
+    if not chosen.unverified or features is None or not later_rung_wanted(mol):
+        return chosen
+    from rdkit import Chem
+
+    from ..validation.reconstruct import verify_or_none
+    smi = Chem.MolToSmiles(mol)
+    for overrides in rungs:
+        alt_features = _clone_features_with(features, **overrides)
+        later = _run_general_e1(mol, alt_features) if alt_features is not None else None
+        try:
+            if later is not None and verify_or_none(later.name, smi) is not None:
+                hold_later_rung(later.name)
+                break
+        except Exception:
+            continue  # an unverifiable later rung is no answer
+    return chosen
 
 
 def _composed_rung_name(mol, smi: str, name: str) -> Optional[str]:
@@ -597,6 +628,25 @@ def _leaf_checked_floor(mol, uni):
     return alt if alt is not None and alt.name else uni
 
 
+#: The feature-override rungs of ``_best_effort_candidate``. Each suppresses the principal group so every FG becomes
+#: a detachable prefix; ordered most-specific first.
+_CASCADE = (
+    # rung 1: ring-first -- demote chain_is_parent so a ring parent is
+    # chosen and the acyl-oxy is cited as an ...oyloxy/acetyloxy prefix.
+    dict(principal_group=None, principal_group_atoms=[],
+         chain_is_parent=False),
+    # rung 2: keep the perceived parent, PG suppressed (ring-less /
+    # chain-preferred esters+amides). NOT redundant with rung 1: measured
+    # (final review, a temp dir/probe_rung2_wide.py, 400-molecule
+    # pubchem_2000 sample) rung 2 is the SOLE producer for 5/400 molecules
+    # where rung 1's chain_is_parent=False forces a ring parent the engine
+    # cannot host -- e.g. cid 266765 CC(C)(CC(=O)NC1CCCCC1)CBr ->
+    # 4-bromo-1-(cyclohexylamino)-3,3-dimethyl-1-oxobutane. Locked by
+    # test_cascade_rung2_is_a_unique_producer.
+    dict(principal_group=None, principal_group_atoms=[]),
+)
+
+
 def _best_effort_candidate(mol, features) -> Optional[_Candidate]:
     """Senior parent + every other atom as a COMPLETE recursive substituent,
     with a bounded route-around-declines cascade (Task 5).
@@ -709,8 +759,8 @@ def _best_effort_candidate(mol, features) -> Optional[_Candidate]:
     """
     # Rung 0: the full engine with the perceived principal group (Task 3).
     candidate = _run_general_e1(mol, features)
-    if candidate is not None:
-        return _prefer_verified_floor(mol, candidate, features)  # verify-before-commit
+    if candidate is not None:  # verify-before-commit; a later rung when nothing reads back
+        return _verified_later_rung(mol, _prefer_verified_floor(mol, candidate, features), features, _CASCADE)
 
     # Rung 0.5 (tail #21): the acyclic polyol / polyether / POLYESTER class.
     # name_general is a ring/von-Baeyer engine and returns None for an acyclic
@@ -730,31 +780,15 @@ def _best_effort_candidate(mol, features) -> Optional[_Candidate]:
     except Exception as exc:  # fail-closed: a producer bug keeps the abstention
         logger.info("t4 polyol-polyester producer raised: %s", exc)
 
-    # Cascade: route around the decline. Each rung suppresses the principal
-    # group so every FG becomes a detachable prefix; ordered most-specific
-    # first. A fixed, bounded list -- no unbounded recursion.
-    cascade = (
-        # rung 1: ring-first -- demote chain_is_parent so a ring parent is
-        # chosen and the acyl-oxy is cited as an ...oyloxy/acetyloxy prefix.
-        dict(principal_group=None, principal_group_atoms=[],
-             chain_is_parent=False),
-        # rung 2: keep the perceived parent, PG suppressed (ring-less /
-        # chain-preferred esters+amides). NOT redundant with rung 1: measured
-        # (final review, a temp dir/probe_rung2_wide.py, 400-molecule
-        # pubchem_2000 sample) rung 2 is the SOLE producer for 5/400 molecules
-        # where rung 1's chain_is_parent=False forces a ring parent the engine
-        # cannot host -- e.g. cid 266765 CC(C)(CC(=O)NC1CCCCC1)CBr ->
-        # 4-bromo-1-(cyclohexylamino)-3,3-dimethyl-1-oxobutane. Locked by
-        # test_cascade_rung2_is_a_unique_producer.
-        dict(principal_group=None, principal_group_atoms=[]),
-    )
-    for overrides in cascade:
+    # Cascade (``_CASCADE``): route around the decline, a fixed bounded list -- no unbounded recursion.
+    for i, overrides in enumerate(_CASCADE):
         alt_features = _clone_features_with(features, **overrides)
         if alt_features is None:
             continue
         candidate = _run_general_e1(mol, alt_features)
-        if candidate is not None:
-            return _prefer_verified_floor(mol, candidate, features)  # verify-before-commit
+        if candidate is not None:  # verify-before-commit; a later rung when nothing reads back
+            return _verified_later_rung(mol, _prefer_verified_floor(mol, candidate, features), features,
+                                        _CASCADE[i + 1:])
 
     # Final rung (Phase B4): the UNCONDITIONAL recursive substitutive namer.
     # Every feature-override rung above declined -- the remaining abstentions

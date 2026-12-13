@@ -106,6 +106,8 @@ def clear_held() -> None:
     _RELAXED_SEEN.set(False)
     _TIE_RING_SEEN.set(False)
     _DEFERRED_HANDLERS.set(())
+    from .later_rung_offer import clear_later_rung
+    clear_later_rung()
 
 
 #: The handlers of the dispatch table that declined the molecule being named when asked the default tier's way and
@@ -291,6 +293,8 @@ def default_tier_row_for(namer, smiles) -> Optional[Dict]:
     if getattr(namer, "style", None) != "pin":
         return None
     held = held_names()
+    from .later_rung_offer import held_later_rung, later_rung_row
+    later = held_later_rung()           # read now: the passes of the offers below clear it
     row = (stereo_layer_row(namer, smiles, held) or twin_last_resort_row(namer, smiles, held)) if held else None
     row = (row or relaxed_adduct_row(namer, smiles) or other_tie_ring_row(namer, smiles)
            or deferred_handler_row(namer, smiles))
@@ -306,6 +310,8 @@ def default_tier_row_for(namer, smiles) -> Optional[Dict]:
     if row is None:   # a labelled molecule: the decorator on another spelling of its skeleton
         from ..rules.isotope_respelled_skeleton import isotope_skeleton_row
         row = isotope_skeleton_row(namer, smiles)
+    if row is None:   # last: a later rung of the best-effort ladder, held when the first rung's name was unread
+        row = later_rung_row(namer, smiles, later)
     return row
 
 

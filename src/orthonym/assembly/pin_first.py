@@ -20,6 +20,7 @@ own string read back (``opsin`` ``verified``). A PIN that only a twin spelling v
 The PIN tier's naming runs in a copy of the context, so nothing it records reaches the wider naming's state.
 """
 import contextvars
+import functools
 from typing import Callable, Optional
 
 #: The watch of the outermost entry point: a one-item list (True once a producer asked for the PIN tier), else None
@@ -28,10 +29,79 @@ _WATCH: contextvars.ContextVar = contextvars.ContextVar("orthonym_pin_tier_watch
 
 def note_pin_tier_asked() -> None:
     """A producer of a wider tier named the whole molecule in a lower class than the PIN tier may (see the module
-    docstring): the outermost entry point asks the PIN tier for its name."""
+    docstring): the outermost entry point asks the PIN tier for its name. Only an ask from a naming of the molecule
+    itself or of one of its parts counts (:func:`_names_the_molecule`)."""
     watch = _WATCH.get()
-    if watch is not None:
+    if watch is not None and _names_the_molecule():
         watch[0] = True
+
+
+def _names_the_molecule() -> bool:
+    """Whether the innermost running ``name()`` names the molecule the outermost one was given or one of its parts, as
+    drawn or without its isotope labels (the isotope path names the unlabelled skeleton and labels its name): a name
+    the wider tier can ship. The ask of a nested naming of any other structure does not count: a substituent, a
+    structure a producer derives to probe a choice (an ester's acid, a ring without one of its groups), and also the
+    neutral parent of an ion, whose name the ion's name is built from ('potassium 4-[(1Z)-2-formamidoethen-1-yl]-
+    phenoxide' from its phenol).
+
+    Measured (census of simp_ab, the reach set and the lost-name panel at best-effort, valid and complete, and a
+    two-arm run of every row whose asks were all of such namings): every molecule whose PIN the PIN tier gave asked
+    from a naming of the molecule or of a part ('CCO.O=CN/C=C\\c1ccc(O)cc1' from its part); of 21 molecules whose
+    wider name the PIN tier's naming ran out of time on, 12 had asked only from other namings (among them the neutral
+    parents of sulfonate salts), and with 300 s the PIN tier gives none of the 12 a PIN. The phenoxide and
+    the thiolate salt of the formamide above ship the same row with the PIN tier asked or not. True outside any
+    ``name()`` and when an input cannot be read."""
+    from .fragment_naming import innermost_name_input, outermost_name_input
+    inner, outer = innermost_name_input(), outermost_name_input()
+    if inner is None or outer is None or inner is outer or inner == outer:
+        return True
+    for unlabelled in (False, True):
+        whole, part = _canonical(outer, unlabelled), _canonical(inner, unlabelled)
+        if whole is None or part is None:
+            return True
+        # each part re-read: RDKit writes some SMILES differently on a second read ('C1=NN=C...' as 'c1nnc...'), and
+        # a nested input is a string RDKit wrote already
+        if part == whole or part in {_canonical(p, unlabelled) for p in whole.split(".")}:
+            return True
+    return False
+
+
+def _canonical(smiles, unlabelled: bool) -> Optional[str]:
+    """The canonical SMILES of ``smiles`` (a SMILES string or an RDKit molecule), without isotope labels when
+    ``unlabelled``, written until a further read writes it the same (at most three reads); None when RDKit cannot
+    read it."""
+    if isinstance(smiles, str):
+        text = _canonical_text(smiles, unlabelled)
+        for _ in range(2):
+            again = _canonical_text(text, unlabelled) if text is not None else None
+            if again is None or again == text:
+                break
+            text = again
+        return text
+    try:
+        return _canonical_mol(smiles, unlabelled)
+    except Exception:  # noqa: BLE001 - an input RDKit cannot write is no evidence: the ask stands
+        return None
+
+
+@functools.lru_cache(maxsize=4096)
+def _canonical_text(smiles: str, unlabelled: bool) -> Optional[str]:
+    from rdkit import Chem
+    try:
+        mol = Chem.MolFromSmiles(smiles)
+        return None if mol is None else _canonical_mol(mol, unlabelled)
+    except Exception:  # noqa: BLE001 - see _canonical
+        return None
+
+
+def _canonical_mol(mol, unlabelled: bool) -> str:
+    from rdkit import Chem
+    if unlabelled:
+        mol = Chem.Mol(mol)
+        for atom in mol.GetAtoms():
+            atom.SetIsotope(0)
+        mol = Chem.RemoveHs(mol)
+    return Chem.MolToSmiles(mol)
 
 
 def note_final_floor_name(final_floor: bool, smiles: str) -> None:
