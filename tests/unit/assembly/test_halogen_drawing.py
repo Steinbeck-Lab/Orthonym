@@ -133,3 +133,18 @@ def test_the_benzo_elision_before_iod_is_respelled():
     with jvm_slots(1, purpose="test-halogen-drawing"):
         row = Orthonym(**_BEST_EFFORT).name_tiered("O=C1OCl(O)c2ccccc21")
         assert (row["name"], row["tier"]) == ("1-hydroxy-1λ3,2-benzochloroxol-3(1H)-one", "systematic_verified"), row
+
+
+@pytest.mark.opsin_gate
+@pytest.mark.parametrize("smiles,expected", [
+    ("C1=CC(=CC=C1Cl)[Cl-]S(=O)(=O)N", "(4-chlorophenyl)(sulfamoyl)-λ3-chloranide"),
+    ("CC1=NOC(=N1)C2CCC(CC2)C[Cl-]N", "amino{[4-(3-methyl-1,2,4-oxadiazol-5-yl)cyclohexyl]methyl}-λ3-chloranide"),
+])
+def test_a_twin_verified_iodine_name_gives_way_to_the_complete_tiers(smiles, expected):
+    """Best-effort names the iodine drawing '...iodanuide', which only its twin spelling verifies (OPSIN reads no
+    '-uide' halogen), so its chlorine name '...chloranuide' does not read back; the complete tier's name of the drawing
+    ('...-λ3-iodanide') gives the chlorine name the complete tier ships."""
+    with jvm_slots(1, purpose="test-halogen-drawing"):
+        row = Orthonym(**_BEST_EFFORT).name_tiered(smiles)
+    assert (row["name"], row["tier"], row["is_pin"]) == (expected, "systematic_verified", False)
+    assert _reads_back(expected, smiles)

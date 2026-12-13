@@ -254,26 +254,47 @@ def iodine_drawing_row(namer, smiles) -> Optional[dict]:
 
     The row is the iodine drawing's row with the chlorine or bromine name, read back by OPSIN to the input's full
     standard InChIKey, labelled systematic_verified, with the iodine drawing's name under ``iodine_name``; or a
-    decline (:func:`_declined`)."""
+    decline (:func:`_declined`).
+
+    The chlorine or bromine name is read back by OPSIN itself, so a best-effort name of the iodine drawing that only a
+    twin spelling verifies ('(4-chlorophenyl)(sulfamoyl)iodanuide', OPSIN reads no '-uide' halogen) gives none
+    ('...chloranuide'); the iodine drawing is then named again at the complete tier, whose names OPSIN reads
+    ('(4-chlorophenyl)(sulfamoyl)-λ3-iodanide' -> '...-λ3-chloranide', the name the complete tier ships). Only a
+    drawing best-effort names, and with no respelling read back, is named again: one it leaves without a name the
+    complete tier, which names less, does not name either (three PubChem mixtures paid 15 s for nothing)."""
     drawing = halogen_drawing(smiles)
     if drawing is None:
         return None
     if namer._default_tier_policy_applies():
         return _declined(namer, smiles)
-    row = namer.name_tiered(drawing.iodine_smiles)
+    first = namer.name_tiered(drawing.iodine_smiles)
+    found = _respelled_row(first, drawing)
+    if (found is None and getattr(namer, "_general_fallback_unverified", False)
+            and first.get('tier') != 'abstain' and first.get('name')):
+        from ..tiers import emit_tier_flags
+        from .default_tier_offer import _engine_like
+        found = _respelled_row(_engine_like(namer, **emit_tier_flags("complete")).name_tiered(drawing.iodine_smiles),
+                               drawing)
+    if found is None:
+        return _declined(namer, smiles)
+    row, name, iodine_name = found
+    from rdkit.Chem import rdMolDescriptors
+    return {**row, 'name': name, 'tier': 'systematic_verified', 'is_pin': False, 'source': 'iodine_drawing',
+            'iodine_name': iodine_name, 'formula': rdMolDescriptors.CalcMolFormula(relaxed_mol(smiles)),
+            'verified': 'opsin', 'spelling_failures': []}
+
+
+def _respelled_row(row: dict, drawing: HalogenDrawing):
+    """``(row, name, iodine name)``: the iodine drawing's ``row`` and the first chlorine or bromine respelling of its
+    name that reads back (:func:`_reads_back`); None when the row declines or no respelling reads back."""
     iodine_name = row.get('name')
     # 'benzo' elides its 'o' before the vowel of 'iod' ('benziodoxole') and keeps it before 'chlor'/'brom'
     # (the Blue Book: "the terminal letter 'o' of 'benzo' in names of 'benzoheterocycles' formed by
     # fusion of a benzene ring to a heteromonocycle whose name begins with a vowel"): that elision is spelled here
     if row.get('tier') == 'abstain' or not iodine_name:
-        return _declined(namer, smiles)
+        return None
     name = next((n for n in _candidate_names(iodine_name, drawing) if _reads_back(n, drawing)), None)
-    if name is None:
-        return _declined(namer, smiles)
-    from rdkit.Chem import rdMolDescriptors
-    return {**row, 'name': name, 'tier': 'systematic_verified', 'is_pin': False, 'source': 'iodine_drawing',
-            'iodine_name': iodine_name, 'formula': rdMolDescriptors.CalcMolFormula(relaxed_mol(smiles)),
-            'verified': 'opsin', 'spelling_failures': []}
+    return None if name is None else (row, name, iodine_name)
 
 
 def _reads_back(name: str, drawing: HalogenDrawing) -> bool:
