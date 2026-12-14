@@ -1947,5 +1947,13 @@ def _name_adduct_body(mol, canonical_smiles: Optional[str] = None,
             if word is not None:
                 return word
     _name = _assemble_adduct_name(named)
+    from orthonym.assembly.drawn_adduct_offer import drawn_adduct_active
+    if drawn_adduct_active() and not _parse_reproduces_depiction(_name, mol):
+        # the pass of the last offer for a molecule the exit gate left without a name (``drawn_adduct_offer``): the
+        # parts' other spellings, as in a mixture that must reproduce its drawing
+        from .adduct_drawn_respelling import drawn_respelling
+        _name = drawn_respelling(ordered, named, mol, style, dict(
+            general_fallback=general_fallback, allow_aromatic_general=allow_aromatic_general,
+            general_fallback_unverified=general_fallback_unverified)) or _name
     _label_mixed_adduct(_name, ordered)
     return _name
