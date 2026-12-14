@@ -6475,7 +6475,7 @@ class Orthonym:
         from .rules.adducts import EM_DASH
         if stereo_flagged or "." not in input_smiles or EM_DASH not in name:
             return False
-        from .assembly.default_tier_offer import note_relaxed_adduct, relaxed_adduct_active
+        from .assembly.default_tier_offer import adduct_full_key_verified, note_relaxed_adduct, relaxed_adduct_active
         from .assembly.fragment_naming import outermost_name_input
         try:
             outer = Chem.MolToSmiles(Chem.MolFromSmiles(outermost_name_input() or ""))
@@ -6483,7 +6483,7 @@ class Orthonym:
                 return False                # a part of the molecule: the exact comparison decides
         except Exception:
             return False
-        if _shipped_name_round_trip(name, input_smiles) != "verified":
+        if not adduct_full_key_verified(name, input_smiles):   # a refusal is offered the drawn re-spelling last
             return False
         if relaxed_adduct_active():
             return True

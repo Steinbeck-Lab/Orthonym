@@ -77,6 +77,7 @@ radical centre cited in it (``assembly/radical_offer.py``).
 import contextvars
 import functools
 from typing import Dict, Optional, Tuple
+from .drawn_adduct_offer import adduct_full_key_verified  # noqa: F401 - the exit gate's adduct round trip, re-exported for namer
 
 #: The names a general-tier gate withdrew for the molecule being named, in the order withdrawn: the names with a
 #: stereo layer (every general tier holds them, the best-effort tier offers them) and the neutral thioperoxol names
@@ -108,8 +109,10 @@ def clear_held() -> None:
     _DEFERRED_HANDLERS.set(())
     from .later_rung_offer import clear_later_rung
     from .spent_adduct_offer import clear_spent_adduct
+    from .drawn_adduct_offer import clear_drawn_adduct
     clear_later_rung()
     clear_spent_adduct()
+    clear_drawn_adduct()
 
 
 #: The handlers of the dispatch table that declined the molecule being named when asked the default tier's way and
@@ -297,7 +300,8 @@ def default_tier_row_for(namer, smiles) -> Optional[Dict]:
     held = held_names()
     from .later_rung_offer import held_later_rung, later_rung_row
     from .spent_adduct_offer import held_spent_adduct, spent_adduct_row
-    later, spent = held_later_rung(), held_spent_adduct()   # read now: the passes of the offers below clear them
+    from .drawn_adduct_offer import drawn_adduct_seen
+    later, spent, drawn = held_later_rung(), held_spent_adduct(), drawn_adduct_seen()   # read now: the passes below clear them
     row = (stereo_layer_row(namer, smiles, held) or twin_last_resort_row(namer, smiles, held)) if held else None
     row = (row or relaxed_adduct_row(namer, smiles) or other_tie_ring_row(namer, smiles)
            or deferred_handler_row(namer, smiles))
@@ -317,6 +321,9 @@ def default_tier_row_for(namer, smiles) -> Optional[Dict]:
         row = later_rung_row(namer, smiles, later)
     if row is None:   # and the complete tier's re-spelling search of an adduct whose own search found no repair
         row = spent_adduct_row(namer, smiles, spent)
+    if row is None:   # and the drawn re-spelling of an adduct the exit gate refused
+        from .drawn_adduct_offer import drawn_adduct_row
+        row = drawn_adduct_row(namer, smiles, drawn)
     return row
 
 
