@@ -315,7 +315,7 @@ def _smiles_output_order(mol) -> Optional[List[int]]:
     return order or None
 
 
-#: ``centres_mancude.non_mancude_ring_atoms`` costs about a millisecond and ``centres_label_mol``
+#: ``centres_mancude.non_mancude_ring_atoms`` costs up to a few milliseconds and ``centres_label_mol``
 #: runs up to some tens of times per molecule, so the held atoms are kept, as positions of
 #: RDKit's canonical SMILES, in a bounded LRU keyed by that string. The answer depends on the
 #: structure only (the same for every atom order, tested), so a hit is exact for any spelling.

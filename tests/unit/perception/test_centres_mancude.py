@@ -44,6 +44,13 @@ def _held(smiles):
     # the =N and =CH- atoms that fixing them leaves with no neighbour in a part
     ("C[C@@H]1N=C2C=CC=CC2=CN1C", (2, 3, 8, 9)),
     ("C[C@@H]2N=C3C=CC=CC3=CN2c1ccccc1", (2, 3, 8, 9)),
+    # 3H-pyrrolo[3,2-b]pyridin-3-ylidene: the part's double bonds are a maximum matching of its atoms, but ring
+    # atom 1 has its double bond to the exocyclic CH2 in every Kekule structure, so it is no possible position of its
+    # neighbours' double bonds (the Blue Book) and is held out of their mean
+    # (``_forced_out_atoms``). CHANGED ASSERTED VALUE (2026-12-13, was in the list of parts left alone): independent
+    # check, the literal-rule ranker of the C9 study (L121/c9/rank.py) gives the neighbours that duplicate; mutation:
+    # ``_forced_out_atoms`` returning nothing gives () again.
+    ("C=C1C=Nc2cccnc12", (1,)),
 ])
 def test_atoms_of_a_non_mancude_part_are_held(smiles, held):
     assert _held(smiles) == held
@@ -63,10 +70,6 @@ def test_atoms_of_a_non_mancude_part_are_held(smiles, held):
     "O=c1c2ccccc2[nH]c2ccccc12",                 # acridone
     "O=C1CCCCC1",                                # cyclohexanone
     "N=C1C=CNC=C1",                              # 4-imino-1,4-dihydropyridine
-    # a part whose double bonds are a maximum matching of its atoms keeps the mean, as
-    # before: 3H-pyrrolo[3,2-b]pyridin-3-ylidene has the four ring double bonds that nine
-    # atoms allow
-    "C=C1C=Nc2cccnc12",
     # the ring with two ylidene groups is carbon only and so is its exocyclic partner:
     # averaging changes no atomic number, and the pyridine beside it is mancude
     "C=C1C=CC(=C)C=C1.c1ccncc1",
@@ -95,10 +98,20 @@ def test_ambiguous_kekule_structure_is_not_judged():
     """A part with an atom whose double bond leaves it, and an aromatic atom whose own
     double bond could lie inside the part or outside it in different Kekulé structures
     (a benzodithiophene with ylidene groups, fused to a thiadiazole), is not judged: how
-    many double bonds the part holds would depend on the Kekulé structure chosen."""
+    many double bonds the part holds would depend on the Kekulé structure chosen. Only the
+    thiadiazole's two ring carbons are held (with the two N they leave alone): their double
+    bonds go to N in every Kekulé structure, one position, so the duplicate is that N
+    ('Mancude rings and ring systems', the Blue Book: the mean is of what
+    the atom "would have if the double bonds were located at each of the possible
+    positions").
+
+    CHANGED ASSERTED VALUE (2026-12-13, was ``()``): independent check, rdCIPLabeler labels
+    the exocyclic C=C (bond 29) E, as centres now does with the hold (it gave Z with the
+    duplicate averaged to C); mutation: ``_forced_out_atoms`` returning an empty set gives
+    ``()`` again and fails this test."""
     smiles = ("CCCCCCCCCCCC[C@@H]1CC(CC(C1)/C=C2/C3=CC(=C)SC3=C4C2=C/C(=C5/C6=NC(=C(N=C6C(=C)"
               "C7=NSN=C57)C)C)/S4)CCCCCCCCCCCC")
-    assert _held(smiles) == ()
+    assert _held(smiles) == (30, 37, 39, 40, 42, 43)
 
 
 # ---------------------------------------------------------------------------
@@ -227,7 +240,7 @@ def test_a_part_that_cannot_be_judged_is_counted():
     smiles = ("CCCCCCCCCCCC[C@@H]1CC(CC(C1)/C=C2/C3=CC(=C)SC3=C4C2=C/C(=C5/C6=NC(=C(N=C6C(=C)"
               "C7=NSN=C57)C)C)/S4)CCCCCCCCCCCC")
     STATS.clear()
-    assert non_mancude_ring_atoms(Chem.MolFromSmiles(smiles)) == ()
+    assert non_mancude_ring_atoms(Chem.MolFromSmiles(smiles)) == (30, 37, 39, 40, 42, 43)   # the forced bonds only
     assert STATS["parts_not_judged"] >= 1
     STATS.clear()
     assert _held("C/C=C\\1/C(=NC=NC1=C)C") == (2, 7)
