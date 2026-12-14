@@ -23,7 +23,6 @@ References:
 
 import logging
 import re
-import threading
 from collections import deque, namedtuple
 from dataclasses import dataclass
 from typing import List, Optional
@@ -709,19 +708,11 @@ def _nitrogen_ylidene_prefix(mol, frag_atoms, attach_idx, free_valence):
 #                       different molecule too.
 
 
-#: Re-entrancy flag for the gate.
-#:
-#: ``_ylidene_from_substituent_name`` below asks the ordinary fragment namer for
-#: the fragment's SINGLE-valence reading, and that namer's first act is to
-#: consult this gate -- which would ask again, forever. The flag says "the gate
-#: is already being applied by an outer frame; give me the plain -yl name". It
-#: is thread-local because naming runs per-thread in the corpus harnesses.
-_GATE_REENTRY = threading.local()
-
-
-def _gate_is_reentrant() -> bool:
-    """True while the gate is asking a namer for a fragment's ``-yl`` reading."""
-    return getattr(_GATE_REENTRY, "active", False)
+#: Re-entrancy marks of the gate: ``_ylidene_from_substituent_name`` below asks the fragment namer for the
+#: fragment's SINGLE-valence reading, and the namer must not consult the gate for that fragment again (it would ask
+#: again, forever). The mark names the fragment, so a group nested in it keeps the gate (``free_valence_reentry``).
+from .free_valence_reentry import (_GATE_REENTRY, _gate_is_reentrant, gate_active_for, marks_exhausted,  # noqa: E402,F401
+                                   reading_as_yl)
 
 
 @dataclass(frozen=True)
@@ -791,20 +782,17 @@ def _ylidene_from_substituent_name(mol, frag_atoms, attach_idx, free_valence):
     suffix = _FREE_VALENCE_SUFFIX.get(free_valence)
     if suffix is None or free_valence == 1:
         return None
-    # An outer frame is already inside the gate; recursing would not terminate.
-    if _gate_is_reentrant():
+    # An outer frame is already reading this fragment as '-yl'; recursing would not terminate.
+    if gate_active_for(mol, frag_atoms, attach_idx) or marks_exhausted():
         return None
 
     from ..validation.name_morphemes import free_valence_morphology
 
-    _GATE_REENTRY.active = True
     try:
-        base = name_substituent_fragment(
-            mol, sorted(frag_atoms), attach_idx, [])
+        with reading_as_yl(mol, frag_atoms, attach_idx):
+            base = name_substituent_fragment(mol, sorted(frag_atoms), attach_idx, [])
     except Exception:  # noqa: BLE001 - a namer failure is an abstention
         return None
-    finally:
-        _GATE_REENTRY.active = False
 
     estimate = free_valence_morphology(base)
     if not (estimate.confident and estimate.free_valences == 1):

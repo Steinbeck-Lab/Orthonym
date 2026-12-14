@@ -53,7 +53,7 @@ from .sulfur_acid_ester_prefixes import consume_sulfur_acid_oxy
 from .chain_decoration_prefixes import (alkoxy_decoration_tokens_are_real, consume_azido, consume_nitrooxy,
                                        consume_substituted_imino,
                                         hand_on_numbering, unsaturated_chain_plan)
-from .n_unit_prefix import composed_group, n_unit_prefix, principal_group_in, read_n_group
+from .n_unit_prefix import composed_group, hydrazinyl_from_branches, n_unit_prefix, principal_group_in, read_n_group
 from .prefix_derivation import retained_benzyl
 from .fragment_naming import name_fragment_recursively
 from .naming_utils import alpha_sort_key, alpha_sort_key_rs, get_alkyl_name, has_structural_hyphen, multiplied_component, simple_multiplier_word
@@ -7033,10 +7033,8 @@ def _is_amide_acyl_carbon(mol, c_idx: int, n_idx: int) -> bool:
 
 
 def _located_fg_hetero_root(mol, sub_atoms, attach_idx):
-    """: FG-capable substituent rooted at a HETERO atom -- ``-O-R`` -> R-oxy,
-    ``-S-R`` -> (R)sulfanyl, ``-N(<)`` -> (R)amino -- with R recursed through the
-    central substituent entry (so a nested FG chain reaches Tier FG). Returns the
-    prefix string or None (fail-closed)."""
+    """: FG-capable substituent rooted at a HETERO atom -- ``-O-R`` -> R-oxy``-S-R`` -> (R)sulfanyl``-N(<)`` ->
+    (R)amino, an N-N unit 'hydrazinyl' -- with R recursed through the central substituent entry; None fails closed."""
     sub_set = set(sub_atoms)
     a = mol.GetAtomWithIdx(attach_idx)
     if a.GetFormalCharge() != 0 or a.GetNumRadicalElectrons() != 0:
@@ -7133,6 +7131,8 @@ def _located_fg_hetero_root(mol, sub_atoms, attach_idx):
             return None
         return f"{_fg_enclose(r)}sulfanyl"
     if sym == 'N':
+        if _hz := hydrazinyl_from_branches(mol, sub_atoms, attach_idx, lambda at, host: _name_r(at, block=host)):
+            return _hz          # an N-N unit is '2-R-hydrazin-1-yl', not '(R-amino)amino'
         subs = []
         for h in heavy:
             if not (r := ylidene_branch_name(mol, attach_idx, h, sub_set, _name_r(h))):  # '-N=C<': '(R-ylidene)amino'
@@ -8104,12 +8104,12 @@ def _name_substituent_fragment_uncached(
     # (so every existing name stays byte-identical), the constructed prefix for
     # a double/triple carbon attachment, and fail closed rather than hand back
     # a -yl token that names something else.
-    from .substituent_enumerator import _gate_is_reentrant, carbon_free_valence_prefix
+    from .substituent_enumerator import carbon_free_valence_prefix, gate_active_for
 
-    # When the gate itself is the caller it wants this function's ordinary
-    # single-valence reading, which it will then give the right morpheme.
-    # Consulting the gate again here is what would not terminate.
-    if not _gate_is_reentrant():
+    # When the gate is reading THIS fragment it wants this function's ordinary
+    # single-valence reading, which it will then give the right morpheme; a group
+    # nested in it keeps the gate. Consulting it again here would not terminate.
+    if not gate_active_for(mol, sub_atoms, attach_idx):
         _fv = carbon_free_valence_prefix(mol, sub_atoms, attach_idx)
         if _fv.prefix is not None:
             return _fv.prefix
