@@ -42,6 +42,9 @@ class TestP351Multiplier:
             "diazenyl", "diazanyl", "disilanyl", "digermanyl", "distannanyl",
             "diplumbanyl", "diboranyl", "diphosphanyl", "diarsanyl", "distibanyl",
             "dibismuthanyl", "dioxidanyl",
+            # the Group 13 hydride groups by method (2) of (the Blue Book): 'dialumanyl' is the group
+            # of dialumane, so two alumanyl groups are 'bis(alumanyl)', as two sulfanyl groups are 'bis(sulfanyl)'
+            "boranyl", "alumanyl", "gallanyl", "indiganyl", "thallanyl",
         })
 
     def test_unambiguous_simple_prefix_keeps_di(self):
