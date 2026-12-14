@@ -2114,7 +2114,11 @@ _AMINO_ACID_ACYLS: frozenset = frozenset({
 # via (`bis(sulfanyl) (preferred prefix)` "*whereas
 # disulfanyl defines the –SSH group*"), which is the separate ambiguity leg.
 _HYDRIDE_YL_CARRIERS: frozenset = frozenset({
-    'silyl', 'germyl', 'stannyl', 'plumbyl', 'boryl', 'alumanyl',
+    'silyl', 'germyl', 'stannyl', 'plumbyl', 'boryl', 'alumanyl', 'plumbylidene',     #
+    # preselected prefixes of the Group 13 hydrides (method (2) of the Blue Book): 'boranylidene',
+    # 'alumanylidene', 'gallanyl', 'indiganyl', 'thallanyl'
+    'boranyl', 'boranylidene', 'alumanylidene', 'gallanyl', 'gallanylidene', 'indiganyl', 'indiganylidene',
+    'thallanyl', 'thallanylidene',
     'oxidanyl', 'sulfanyl', 'selanyl', 'tellanyl', 'polonanyl',
     'azanyl', 'phosphanyl', 'arsanyl', 'stibanyl', 'bismuthanyl',
     'azanylidene', 'sulfanylidene', 'selanylidene', 'tellanylidene',
@@ -3004,6 +3008,7 @@ CATENATION_AMBIGUOUS_PREFIXES = frozenset({
     "stibanyl",   # distibanyl (distibane)
     "azanyl",     # diazanyl = hydrazinyl -NH-NH2
     "oxidanyl",   # dioxidanyl -OOH
+    "boranyl", "alumanyl", "gallanyl", "indiganyl", "thallanyl",   # 'dialumanyl' is the group of dialumane
     # the ylidene forms collide the same way ('disulfanylidene' reads as =S-SH, from disulfane): the book multiplies
     # them with 'bis', '5,7-bis(sulfanylidene)-...-dione (PIN)' (the Blue Book), '3,5-bis(sulfanylidene)-...
     # pentathianonan-9-oic acid (PIN)'; 'disulfanylidene' occurs nowhere in the book

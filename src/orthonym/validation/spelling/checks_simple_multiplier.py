@@ -70,7 +70,7 @@ def simple_prefix_derived_multiplier_check(mol, name):
 #: the mononuclear subsets of polynuclear acyclic structures and the names that begin with 'di' (clauses a and e);
 #: the same set as ``assembly.naming_utils.CATENATION_AMBIGUOUS_PREFIXES``, longest first
 _CATENATION = tuple(sorted((
-    'arsanyl', 'azanyl', 'diarsanyl', 'diazanyl', 'diazenyl', 'dibismuthanyl', 'diboranyl', 'digermanyl', 'dioxidanyl',
+    'alumanyl', 'arsanyl', 'azanyl', 'boranyl', 'gallanyl', 'indiganyl', 'thallanyl', 'diarsanyl', 'diazanyl', 'diazenyl', 'dibismuthanyl', 'diboranyl', 'digermanyl', 'dioxidanyl',
     'diphosphanyl', 'diplumbanyl', 'diselanyl', 'disilanyl', 'distannanyl', 'distibanyl', 'disulfanyl', 'ditellanyl',
     'oxidanyl', 'phosphanyl', 'selanyl', 'selanylidene', 'stibanyl', 'sulfanyl', 'sulfanylidene', 'tellanyl',
     'tellanylidene', 'triselanyl', 'trisulfanyl', 'tritellanyl'), key=len, reverse=True))

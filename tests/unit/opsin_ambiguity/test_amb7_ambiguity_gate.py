@@ -342,10 +342,14 @@ def test_the_acyl_group_of_a_ring_is_not_the_acyl_chain_of_a_pseudoketone(smiles
     assert name_acyl_hetero_pseudoketone(mol) is None
 
 
+# CHANGED ASSERTED VALUE (2026-12-14, was '[(methylperoxysulfanyl)(oxo)methyl]...'): 'methylperoxy' is a compound
+# prefix and is enclosed inside 'sulfanyl' ("Parentheses are used around compound ... prefixes",
+# the Blue Book; '(methylperoxy)ethane (PIN)'). Independent check: the OPSIN round trip below; mutation:
+# substituent_naming._fg_enclose without its needs_brackets test gives the old value back.
 @pytest.mark.parametrize("smiles,name", [
-    ("c1ccccc1C(=O)SOOC", "[(methylperoxysulfanyl)(oxo)methyl]benzene"),
-    ("C1CCCCC1C(=O)SOOC", "[(methylperoxysulfanyl)(oxo)methyl]cyclohexane"),
-    ("O=C(SOOC)C1CC1", "[(methylperoxysulfanyl)(oxo)methyl]cyclopropane"),
+    ("c1ccccc1C(=O)SOOC", "{[(methylperoxy)sulfanyl](oxo)methyl}benzene"),
+    ("C1CCCCC1C(=O)SOOC", "{[(methylperoxy)sulfanyl](oxo)methyl}cyclohexane"),
+    ("O=C(SOOC)C1CC1", "{[(methylperoxy)sulfanyl](oxo)methyl}cyclopropane"),
 ])
 def test_the_pseudoester_of_a_ring_acyl_group_keeps_its_verified_best_effort_name(smiles, name):
     # (the Blue Book): the acyl group of a ring is not a chain, so the

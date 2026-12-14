@@ -4264,9 +4264,8 @@ def _extract_fragment_smiles(
 ) -> Optional[str]:
     """Extract a valid SMILES for a substituent fragment.
 
-    Uses RDKit's MolFragmentToSmiles to extract the substituent as a
-    standalone molecule. The attachment point atom gets its valence
-    satisfied implicitly (MolFragmentToSmiles caps the cut bond with H).
+    Uses RDKit's MolFragmentToSmiles to extract the substituent as a standalone molecule; a cut bond on an atom
+    RDKit cannot mark gets its hydrogen from :func:`fragment_cap.capped_fragment_smiles`.
 
     Args:
         mol: RDKit Mol object.
@@ -4281,7 +4280,8 @@ def _extract_fragment_smiles(
         return None
 
     try:
-        frag_smi = Chem.MolFragmentToSmiles(mol, atomsToUse=sub_atoms)
+        from .fragment_cap import capped_fragment_smiles
+        frag_smi = capped_fragment_smiles(mol, sub_atoms) or Chem.MolFragmentToSmiles(mol, atomsToUse=sub_atoms)
         if not frag_smi:
             return None
 
@@ -6946,8 +6946,8 @@ def _located_fg_assemble(mol, sub_atoms, attach_idx, carbon_set, ring_info, with
 
 
 def _fg_enclose(tok: str) -> str:
-    """Enclose a composed substituent token when it carries a locant or its own
-    marks; a simple one-word token stays bare.
+    """Enclose a composed substituent token when it carries a locant or its own marks
+    , or is a compound prefix ('trimethylsilyl': ``needs_brackets``); a simple one stays bare.
 
     Only a token that is ALREADY one fully enclosed group ('(2-hydroxyethyl)')
     passes through unchanged. A token that merely STARTS with a mark is a
@@ -6959,7 +6959,7 @@ def _fg_enclose(tok: str) -> str:
     no marks of its own."""
     if not tok:
         return tok
-    from .naming_utils import _is_fully_enclosed, italicized_prefix_is_bare
+    from .naming_utils import _is_fully_enclosed, italicized_prefix_is_bare, needs_brackets
     if _is_fully_enclosed(tok):
         return tok
     # Lane L2: the writer's record decides the marks when it has decided them
@@ -6974,7 +6974,7 @@ def _fg_enclose(tok: str) -> str:
     if italicized_prefix_is_bare(tok):
         return tok
     if (any(ch.isdigit() for ch in tok) or '-' in tok or ' ' in tok
-            or any(ch in '([{' for ch in tok)):
+            or any(ch in '([{' for ch in tok) or needs_brackets(tok)):
         # (the Blue Book): the mark escalates past the token's own
         # marks -- '[2-(methoxycarbonyl)benzene-1-sulfonyl]', not '(2-(...)...)'.
         from .naming_utils import apply_enclosing_marks
