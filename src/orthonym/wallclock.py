@@ -311,7 +311,7 @@ _IDLE_THREAD_LOCALS: Tuple[Tuple[str, str, Dict[str, object]], ...] = (
     ("orthonym.namer", "_LP_INPUT", {"open": False, "rewrite": None}),
     ("orthonym.namer", "_CALLER_INPUT", {"smiles": None}),
     ("orthonym.namer", "_ALT_PARENT_RESCUE", {"active": False}),
-    ("orthonym.assembly.substituent_enumerator", "_GATE_REENTRY", {"active": False}),
+    ("orthonym.assembly.free_valence_reentry", "_GATE_REENTRY", {"active": ()}),
     ("orthonym.assembly.group_splitting", "_IN_SPLIT_PROBE", {"active": False}),
     ("orthonym.rules.charged_router", "_route_reentry", {"depth": 0}),
 )

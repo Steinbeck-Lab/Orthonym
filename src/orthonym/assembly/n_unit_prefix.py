@@ -80,6 +80,37 @@ def read_n_group(mol, sub_atoms, attach_idx, unstereo_iminyl: bool = False):
     return None if shape is None else (group, parents[0], shape)
 
 
+def _plain_hydrazinyl(mol, shape) -> bool:
+    """True for a hydrazinyl unit with substituents on single bonds and no third nitrogen atom in a chain: a
+    chain of three nitrogen atoms is a polyazane, 'triazan-1-yl', 'tetraazan-1-yl' (
+    the Blue Book), which precedes a hydrazine in class 21; a nitro or nitroso group is no
+    chain, '2-nitrohydrazin-1-yl (preselected prefix)'."""
+    if not shape.parts or any(part.order == 2 for part in shape.parts):
+        return False
+    return not any(x.GetSymbol() == 'N' and x.GetIdx() != part.host
+                   for part in shape.parts if mol.GetAtomWithIdx(part.attach).GetSymbol() == 'N'
+                   for x in mol.GetAtomWithIdx(part.attach).GetNeighbors())
+
+
+def hydrazinyl_from_branches(mol, sub_atoms, attach_idx, name_part) -> Optional[str]:
+    """'2-R-hydrazin-1-yl' for the hydrazinyl unit rooted at ``attach_idx`` and joined to a carbon, with each part
+    named by ``name_part(part.attach, part.host)``, for a namer that has already chosen to cite the group as a
+    prefix (``substituent_naming._located_fg_hetero_root``, which reaches a unit ``n_unit_prefix`` leaves when the
+    principal group lies in it): an N-N unit is 'hydrazinyl', '2-methylhydrazin-1-yl' (the module
+    docstring), never '(methylamino)amino'. ``None`` for any other group and when a part has no name."""
+    read = read_n_group(mol, sub_atoms, attach_idx, unstereo_iminyl=True)
+    if read is None or read[2].kind != 'hydrazinyl' or mol.GetAtomWithIdx(read[1]).GetSymbol() != 'C':
+        return None
+    shape = read[2]
+    if not _plain_hydrazinyl(mol, shape):
+        return None
+    names = [name_part(part.attach, part.host) for part in shape.parts]
+    if not all(names) or 'substituent' in names:
+        return None
+    from .hetero_group_prefixes import compose_group
+    return compose_group(shape, names) or None
+
+
 def principal_group_in(mol, group) -> bool:
     """True when a principal characteristic group of the molecule has an atom in ``group`` (an
     amidine, a hydrazide or an imine that is the senior class is named as the parent or by its
@@ -120,14 +151,7 @@ def n_unit_prefix(mol, sub_atoms, attach_idx, parent_chain) -> Optional[str]:
         return None
     group, _parent, shape = read
     if shape.kind == 'hydrazinyl':
-        if not shape.parts or any(part.order == 2 for part in shape.parts):
-            return None
-        # a chain of three nitrogen atoms is a polyazane, 'triazan-1-yl', 'tetraazan-1-yl'
-        # (the Blue Book), which precedes a hydrazine in class 21;
-        # a nitro or nitroso group is no chain, '2-nitrohydrazin-1-yl (preselected prefix)'
-        if any(x.GetSymbol() == 'N' and x.GetIdx() != part.host
-               for part in shape.parts if mol.GetAtomWithIdx(part.attach).GetSymbol() == 'N'
-               for x in mol.GetAtomWithIdx(part.attach).GetNeighbors()):
+        if not _plain_hydrazinyl(mol, shape):
             return None
     elif shape.kind == 'iminyl':
         part = shape.parts[0]
