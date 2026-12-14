@@ -52,7 +52,12 @@ class TestHeterocyclicSubstituentLocants:
             "C=C[C@](C)(O)CCC=C(C)CCC1OC(C)(C)OC1(C)C",
             ring_filter, attach_filter,
         )
-        assert name is not None and "dioxolan-5-yl" in name
+        # CHANGED ASSERTED VALUE (2026-12-14, was 'dioxolan-5-yl'): the ring O atoms are 1 and 3 either way, and the
+        # free valence then takes the lowest locant, 4 ("NUMBERING", criterion (c) "principal characteristic groups and
+        # free valences (suffixes)", the Blue Book, before detachable prefixes). Independent check: either O can
+        # be position 1, so the attached carbon is 4 in one direction and 5 in the other; mutation: the old locant
+        # helper (first senior heteroatom in list order only) gives 5 back.
+        assert name is not None and "dioxolan-4-yl" in name
         # Must NOT be dioxolan-1-yl (position 1 is oxygen)
         assert "dioxolan-1-yl" not in name
 

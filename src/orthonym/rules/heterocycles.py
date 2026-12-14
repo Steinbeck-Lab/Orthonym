@@ -2542,11 +2542,9 @@ def _name_lambda_heteromonocycle(mol, oriented, heteroatom_locants, info) -> Opt
 
 def name_heterocycle(mol, ring_atoms, principal_group_atoms=None, substituent_holds_h=False,
                      cite_lambda_on_table=False) -> Optional[str]:
-    """
-    Generate IUPAC name for a heterocyclic ring.
+    """Generate IUPAC name for a heterocyclic ring (its atoms put in bond order: ``ring_path.ring_path``).
 
-    Returns ``None`` when a ring heteroatom has no replacement prefix in the
-    governing table, so no name can express it (see ``build_hw_name``).
+    Returns ``None`` when a ring heteroatom has no replacement prefix in the governing table (``build_hw_name``).
 
     Naming priority:
     1. Check retained names FIRST (pyridine, furan, morpholine, etc.)
@@ -2570,6 +2568,8 @@ def name_heterocycle(mol, ring_atoms, principal_group_atoms=None, substituent_ho
         >>> name_heterocycle(mol2, ring2)
         'oxirane'
     """
+    from .ring_path import ring_path
+    ring_atoms = ring_path(mol, ring_atoms)
     ring_smiles = get_ring_canonical_smiles(mol, ring_atoms)
 
     from . import ring_hydrogen  # retained names FIRST (cited with a lambda on request: rules/lambda_table_ring.py)
