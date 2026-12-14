@@ -4546,16 +4546,11 @@ def _assemble_benzene_with_suffix(
     # (-> 'benzene-1,4-dicarboximidamide') falls through to the general assembler.
     if chosen_suffix == 'carboximidamide' and chosen_count == 1:
         n_subs = n_substituents_map.get('carboximidamide', [])
-        n_prefix = _build_amidine_n_prefix(n_subs)
         if not remaining_prefix_groups:
-            return f"{n_prefix}benzenecarboximidamide"
-        renumbered_groups = _renumber_relative_to(
-            remaining_prefix_groups, chosen_locants[0]
-        )
-        prefix_part = _build_prefix_string_with_locants(
-            renumbered_groups, mono_needs_locant=True
-        )
-        return f"{prefix_part}{n_prefix}benzene-1-carboximidamide"
+            return f"{_build_amidine_n_prefix(n_subs)}benzenecarboximidamide"
+        from .ring_amidine_prefixes import amidine_and_ring_prefixes   # one alphanumerical series
+        prefix_part = amidine_and_ring_prefixes(_renumber_relative_to(remaining_prefix_groups, chosen_locants[0]), n_subs)
+        return f"{prefix_part}benzene-1-carboximidamide"
 
     # Single carbaldehyde: delegate to benzaldehyde retained name path
     # "benzaldehyde" is an IUPAC retained name

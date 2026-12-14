@@ -32,6 +32,8 @@ from rdkit import Chem
 
 from .pseudohalide_prefix import pseudohalide_prefix
 from .acyl_halide_prefix import carbono_acyl_prefix
+from .acyl_second_acid import acid_name_is_at_the_carbonyl
+from .ylidene_amino_geometry import ylidene_branch_name
 from .sulfur_acid_group_prefix import sulfur_acid_group_prefix
 from .chain_carboxamide import is_chain_carboxamide as _is_chain_carboxamide, pin_amide_prefix  # noqa: F401 - a test imports it from here
 from ..data.chain_names import multiplying_prefix
@@ -4719,7 +4721,8 @@ def acyl_prefix_from_branch(mol, carbonyl_c: int, attach_idx: int,
             if sys_name:
                 acyl = acid_name_to_acyl_prefix(sys_name)
                 acid_name = sys_name
-        if not acyl or not fragment_acid_name_verified(acid_name, frag_smi):
+        if not acyl or not fragment_acid_name_verified(acid_name, frag_smi) or not acid_name_is_at_the_carbonyl(
+                mol, carbonyl_c, acyl_set, acid_name):
             return None
         record_prefix_from_acid_status(acid_name, acyl, frag_smi)
         # Lane L2: the acyl group's multiplier and marks, from its atoms
@@ -7132,10 +7135,7 @@ def _located_fg_hetero_root(mol, sub_atoms, attach_idx):
     if sym == 'N':
         subs = []
         for h in heavy:
-            r = _name_r(h)
-            # a C/N branch on a double bond is an ylidene ('methylideneamino'), not 'methylamino' (-N=CH2, 23540343)
-            if not r or (mol.GetBondBetweenAtoms(attach_idx, h).GetBondType() == Chem.BondType.DOUBLE
-                         and mol.GetAtomWithIdx(h).GetSymbol() in 'CN' and not r.rstrip(')]}').endswith('idene')):
+            if not (r := ylidene_branch_name(mol, attach_idx, h, sub_set, _name_r(h))):  # '-N=C<': '(R-ylidene)amino'
                 return None
             subs.append(r)
         if not subs:
