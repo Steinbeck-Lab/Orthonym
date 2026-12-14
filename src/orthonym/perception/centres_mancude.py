@@ -213,8 +213,71 @@ def _fixed_atoms(mol, kek, part: List[int], members: Set[int]):
     return leaving
 
 
+def _pi_graph(mol, kek) -> Dict[int, List[int]]:
+    """``{atom that holds a double bond in the Kekulé copy: its neighbours over the bonds that are double or aromatic
+    in mol}``: the graph whose perfect matchings are the Kekulé structures (:func:`_forced_out_atoms`)."""
+    double, aromatic = Chem.BondType.DOUBLE, Chem.BondType.AROMATIC
+    pi = {a.GetIdx() for a in kek.GetAtoms() if any(b.GetBondType() == double for b in a.GetBonds())}
+    cand: Dict[int, List[int]] = {i: [] for i in pi}
+    for b in mol.GetBonds():
+        i, j = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
+        if b.GetBondType() in (double, aromatic) and i in pi and j in pi:
+            cand[i].append(j)
+            cand[j].append(i)
+    return cand
+
+
+def _forced_out_atoms(mol, part: List[int], members: Set[int], cand: Dict[int, List[int]]) -> Set[int]:
+    """The atoms of ``part`` whose double bond goes to one and the same atom outside the part in every Kekulé
+    structure.
+
+    (the Blue Book) gives a duplicate atom the mean of what it would have "if the double bonds were
+    located at each of the possible positions"; a double bond that no Kekulé structure moves into the ring has one
+    position, so its duplicate is the atom at the other end: the O of a ring carbonyl that the part's matching
+    otherwise admits (an indenone C=O), or the N of a ring carbon whose bond to N is aromatic in RDKit but double in
+    every Kekulé structure (2,1,3-benzothiadiazole), which ``_fixed_atoms`` reads only from explicit double bonds.
+    ``centres`` 1.2.1 gives such a duplicate the mean of the atom's neighbours in the part, and counts the atom in the
+    means of its neighbours although no Kekulé structure pairs it with them, so the atom is held even where the mean it
+    gets equals its partner's atomic number (thieno[3,4-c]pyridine). The Kekulé structures are the perfect matchings of
+    ``cand`` (:func:`_pi_graph`); the atom pairs inside the part in one of them exactly when the graph without the
+    atom and that neighbour still has a perfect matching."""
+    elements = {mol.GetAtomWithIdx(a).GetAtomicNum() for a in part}
+    out: Set[int] = set()
+    for a in part:
+        if a not in cand:
+            continue
+        outside = [o for o in cand[a] if o not in members]
+        if len(outside) != 1:
+            continue
+        comp, stack = {a}, [a]
+        while stack:
+            x = stack.pop()
+            for y in cand[x]:
+                if y not in comp:
+                    comp.add(y)
+                    stack.append(y)
+        if any(2 * max_matching_size(comp - {a, o}, cand) == len(comp) - 2 for o in cand[a] if o in members):
+            continue
+        out.add(a)
+    if out and len(elements | {mol.GetAtomWithIdx(o).GetAtomicNum() for a in out for o in cand[a]
+                               if o not in members}) < 2:
+        return set()      # one element throughout: every mean is that element's number, nothing changes
+    return out
+
+
 def _non_mancude_part_atoms(mol, kek, part: List[int], types: Dict[int, str],
-                            ring_nbrs: List[List[int]]) -> List[int]:
+                            ring_nbrs: List[List[int]], cand: Dict[int, List[int]]) -> List[int]:
+    """The atoms of ``part`` to fix in place: those whose double bond goes outside the part in every
+    Kekulé structure (:func:`_forced_out_atoms`), and, when the part is not mancude, those whose double bond leaves
+    it (:func:`_mancude_part_leaving`)."""
+    if any(types[a] in _ANIONIC for a in part):
+        return []
+    forced = _forced_out_atoms(mol, part, set(part), cand)
+    return sorted(forced | set(_mancude_part_leaving(mol, kek, part, types, ring_nbrs)))
+
+
+def _mancude_part_leaving(mol, kek, part: List[int], types: Dict[int, str],
+                          ring_nbrs: List[List[int]]) -> List[int]:
     """The atoms to fix in place when ``part`` is not mancude: those whose
     double bond leaves it. Empty when the part is mancude, when its mean would change no
     atomic number (every atom of the part and every atom at the far end of a leaving
@@ -249,9 +312,13 @@ def _may_leave_a_part(mol) -> bool:
     """A cheap screen before the Kekulé copy: some ring atom has a double bond (the only
     bond that can leave a part, see ``_fixed_atoms``) and two neighbours that can take
     part in a ring double-bond system (aromatic, or with a double bond of their own); a
-    ring atom with fewer is pruned and no part holds it."""
+    ring atom with fewer is pruned and no part holds it. Or an aromatic ring holds an atom
+    other than carbon: an aromatic bond to it can be the double bond of a ring carbon in every
+    Kekulé structure (:func:`_forced_out_atoms`, 2,1,3-benzothiadiazole)."""
     info = mol.GetRingInfo()
     double = Chem.BondType.DOUBLE
+    if any(atom.GetIsAromatic() and atom.GetAtomicNum() != 6 for atom in mol.GetAtoms()):
+        return True
     for atom in mol.GetAtoms():
         if not info.NumAtomRings(atom.GetIdx()):
             continue
@@ -291,6 +358,7 @@ def _non_mancude_ring_atoms(mol) -> Tuple[int, ...]:
             i, j = b.GetBeginAtomIdx(), b.GetEndAtomIdx()
             ring_nbrs[i].append(j)
             ring_nbrs[j].append(i)
+    cand = _pi_graph(mol, kek)
     fixed: Set[int] = set()
     alone: Set[int] = set()
     first = True
@@ -311,7 +379,7 @@ def _non_mancude_ring_atoms(mol) -> Tuple[int, ...]:
                 if part[0] not in alone and types[part[0]] not in _ANIONIC:
                     new.add(part[0])
             else:
-                new.update(_non_mancude_part_atoms(mol, kek, part, types, ring_nbrs))
+                new.update(_non_mancude_part_atoms(mol, kek, part, types, ring_nbrs, cand))
         new -= fixed
         if not new:
             return tuple(sorted(fixed))
