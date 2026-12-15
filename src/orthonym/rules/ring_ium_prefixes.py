@@ -37,7 +37,55 @@ def ring_ium_with_prefixes(mol, ring_mol, ring_system, center_idx: int) -> str:
     stem, front = ring_stereo_front(mol, _p74_bare_ring_stem(mol, ring_system, center_idx), locants)
     if not stem or re.match(r'^\d+[Hh]-', stem):
         return ''
-    return f"{front}{_join_prefix_stem(prefix, _elide_terminal_e(stem))}-{locants[center_idx]}-ium"
+    name = f"{front}{_join_prefix_stem(prefix, _elide_terminal_e(stem))}-{locants[center_idx]}-ium"
+    if not _stem_agrees(mol, ring_system, locants, stem) and _reads_back(name, mol, center_idx) is False:
+        return ''
+    return name
+
+
+def _stem_agrees(mol, ring_system, locants, stem: str) -> bool:
+    """True unless the stem's 'hydro' and indicated-hydrogen locants name other ring positions than the atoms with no
+    ring double bond in ``locants``, the numbering the prefixes are cited in. The stem is numbered on the bare ring
+    (``ions._p74_bare_ring_stem``) and the prefixes on the substituted one; where the two run in opposite directions
+    the name puts a group on the wrong atom: OCCC1=[NH+]CCC1 came out '2-(2-hydroxyethyl)-3,4-dihydro-2H-pyrrol-1-ium'
+    (the group on the saturated C2, not on C5 next to N), which the read-back refused, and it took the place of the
+    right name of the routes after it ('[5-(2-hydroxyethyl)-3,4-dihydro-2H-pyrrol-1-ium-1-yl]azanide' for the ylide).
+    A stem with neither (a mancude or a fully saturated ring) holds no position to disagree with; a ring O, S, Se or
+    Te is never a hydro position. A disagreement is only a lead: the two numberings may differ by a symmetry of the
+    ring ('4-carboxy-1,2,3,6-tetrahydropyridin-1-ium'), so the caller reads the name back (:func:`_reads_back`)."""
+    from rdkit import Chem
+    cited = set()
+    for group in re.findall(r'(\d+(?:,\d+)*)-(?:di|tri|tetra|penta|hexa|hepta|octa|nona|deca)?hydro', stem):
+        cited |= {int(x) for x in group.split(',')}
+    cited |= {int(x) for x in re.findall(r'(?:^|[-(\[])(\d+)H-', stem)}
+    if not cited:
+        return True
+    ring = set(ring_system)
+    unsaturated = (Chem.BondType.DOUBLE, Chem.BondType.AROMATIC, Chem.BondType.TRIPLE)
+    saturated = {locants[a] for a in ring if a in locants and isinstance(locants[a], int)
+                 and mol.GetAtomWithIdx(a).GetSymbol() not in ('O', 'S', 'Se', 'Te') and not any(
+        b.GetBondType() in unsaturated and b.GetOtherAtomIdx(a) in ring for b in mol.GetAtomWithIdx(a).GetBonds())}
+    return cited == saturated
+
+
+def _reads_back(name: str, mol, center_idx: int):
+    """True when OPSIN reads ``name`` to the full InChIKey of the cation of ``mol`` that holds ``center_idx``, False
+    when it reads another structure or none, None without OPSIN (the name is then kept, as before)."""
+    from rdkit import Chem
+    from ..jvm_bridge import opsin_available
+    if not opsin_available():
+        return None
+    from ..validation.opsin_roundtrip import opsin_parse
+    from ..validation.twin_spellings import opsin_spelling
+    part = next(f for f in Chem.GetMolFrags(mol, asMols=False, sanitizeFrags=False) if center_idx in f)
+    try:
+        cation = Chem.MolFromSmiles(Chem.MolFragmentToSmiles(mol, atomsToUse=list(part)))
+        parsed = opsin_parse(opsin_spelling(name))
+        read = Chem.MolFromSmiles(parsed) if parsed else None
+        return bool(read is not None and cation is not None
+                    and Chem.MolToInchiKey(read) == Chem.MolToInchiKey(cation))
+    except Exception:  # noqa: BLE001 -- a read-back that fails proves nothing: the name is withheld
+        return False
 
 
 def _tautomer_competes(mol, ring_system, center_idx: int) -> bool:
