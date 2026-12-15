@@ -3798,73 +3798,12 @@ def _get_polycyclic_attachment_locant(
             het_indices.append(idx)
 
     if het_indices and len(ring_atoms) <= 8:
-        # Monocyclic heterocycle: build a ring traversal path and number
-        # according to IUPAC Hantzsch-Widman rules (heteroatom gets pos 1,
-        # direction chosen to give lowest locant set for other heteroatoms).
-
-        # Build adjacency within ring
-        ring_adj: dict = {idx: [] for idx in ring_atoms}
-        for idx in ring_atoms:
-            atom = mol.GetAtomWithIdx(idx)
-            for nbr in atom.GetNeighbors():
-                nidx = nbr.GetIdx()
-                if nidx in ring_set:
-                    ring_adj[idx].append(nidx)
-
-        # Heteroatom priority: O > S > N (Hantzsch-Widman)
-        _het_priority = {'O': 0, 'S': 1, 'Se': 2, 'N': 3}
-        het_indices_sorted = sorted(
-            het_indices,
-            key=lambda i: _het_priority.get(mol.GetAtomWithIdx(i).GetSymbol(), 99)
-        )
-        start_atom = het_indices_sorted[0]  # Highest priority heteroatom = position 1
-
-        # Try both directions around the ring from start_atom
-        def _traverse_ring(start, first_next, adj, ring_size):
-            """Walk around ring from start via first_next, return ordered path."""
-            path = [start, first_next]
-            while len(path) < ring_size:
-                prev = path[-2]
-                curr = path[-1]
-                nexts = [n for n in adj[curr] if n != prev and n in ring_set]
-                if not nexts:
-                    break
-                path.append(nexts[0])
-            return path
-
-        neighbors_of_start = ring_adj[start_atom]
-        best_het_locants = None
-        best_attach_locant = None
-
-        for next_atom in neighbors_of_start:
-            path = _traverse_ring(start_atom, next_atom, ring_adj, len(ring_atoms))
-            if len(path) != len(ring_atoms):
-                continue
-            # Compute heteroatom locant set (excluding position 1 which is always a het)
-            het_locs = tuple(sorted(
-                path.index(hi) + 1 for hi in het_indices if hi != start_atom
-            ))
-            if attachment_atom not in path:
-                continue
-            attach_locant = path.index(attachment_atom) + 1  # 1-indexed
-            # Lowest heteroatom locants fix the ring numbering; among numberings
-            # TIED on that (a symmetric ring has two equivalent directions), the
-            # free valence takes the LOWEST locant it can (free-
-            # valence lowest-locant rule). Previously the first tied direction
-            # won, yielding a non-lowest locant for symmetric heteroarenes
-            # (1,3,4-oxadiazol-5-yl instead of -2-yl). Because all tied
-            # numberings describe the SAME atom equivalences, choosing the lower
-            # attachment locant can never change the constitution — it only
-            # lowers a locant, never mis-places the free valence.
-            if (best_het_locants is None
-                    or het_locs < best_het_locants
-                    or (het_locs == best_het_locants
-                        and attach_locant < best_attach_locant)):
-                best_het_locants = het_locs
-                best_attach_locant = attach_locant
-
-        if best_attach_locant is not None:
-            return best_attach_locant
+        # Monocyclic heterocycle: every atom of the senior element may be position 1, in both directions
+        # (``monocycle_attachment``); the first one in list order alone gave '1,4-diazepan-7-yl' for '-5-yl'.
+        from .monocycle_attachment import hetero_monocycle_attachment_locant
+        _mono = hetero_monocycle_attachment_locant(mol, ring_atoms, attachment_atom)
+        if _mono is not None:
+            return _mono
 
     # Fallback: canonical atom order within the ring system. ONLY valid for
     # monocyclic fragments (any rotation is a legal numbering start there up
