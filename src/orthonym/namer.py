@@ -2232,8 +2232,8 @@ def _self_consistency_verdict(input_smiles: str, opsin_smiles: str,
     Constitution = InChIKey skeleton block (formula + connectivity + mobile-H;
     stereo- and charge-insensitive) PLUS net formal charge PLUS the protonation
     flag of the full key (the input's charge form, for every input). On the stereo-strict
-    primary path this ALSO fails a stereo CONFLICT (same amount of specified stereo,
-    different RegistrationHash canonical layer). ``ignore_stereo=True`` (the OPSIN-validity
+    primary path this ALSO fails a stereo CONFLICT (same amount of specified stereo, another
+    configuration by an atom-mapped compare, or another full key for another exact constitution). ``ignore_stereo=True`` (the OPSIN-validity
     stereo carve-out, which judges a stereo-STRIPPED OPSIN parse) compares constitution
     only — a stereo-strict compare there would suppress every stereo-bearing input by
     construction (see the OPSIN-validity stereo carve-out block below)."""
@@ -2364,14 +2364,13 @@ def _self_consistency_verdict(input_smiles: str, opsin_smiles: str,
     Chem.RemoveStereochemistry(_mo2)
     if Chem.MolToSmiles(_mi2) == Chem.MolToSmiles(_mo2):
         return "ok" if mi.HasSubstructMatch(mo, useChirality=True) else "mismatch"
-    # Different EXACT constitution but the InChIKey skeleton already matched => a
-    # tautomer / mobile-H difference. Stay tautomer-tolerant: fall back to the
-    # TAUTOMER_HASH stereo layer (it normalizes the tautomer, leaving only a genuine
-    # tetrahedral stereo difference to catch on this rare same-count path).
-    sa = _registration_stereo_layer(input_smiles)
-    sb = _registration_stereo_layer(opsin_smiles)
-    if sa is None or sb is None or sa == sb:
-        return "ok"
+    # Another exact constitution with the same skeleton block, and the full keys differ (the
+    # shortcut above): the standard InChI puts the configuration on other atoms. A tautomer that
+    # keeps its configuration has the input's full key and left above; what reaches here is a
+    # Kekule form of an eight-membered mancude ring with the E/Z on another bond ('methyl
+    # (6Z)-azocine-4-carboxylate' for COC(=O)C1=C/C=C\C=NC=C1, which OPSIN builds in its own Kekule
+    # form, Z on C5=C6) or a tautomer with a flipped E/Z. The RegistrationHash tautomer layer this
+    # used to compare is blind to E/Z in conjugated systems and called both "ok".
     return "mismatch"
 
 
