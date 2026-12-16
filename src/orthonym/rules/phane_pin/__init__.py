@@ -63,9 +63,14 @@ def general_phane_name(mol: Optional[Chem.Mol]) -> Optional[str]:
         return None
     if _MEMO_MOL is not mol:
         _MEMO_MOL, _MEMO = mol, {}
-    if "v" not in _MEMO:
-        _MEMO["v"] = _build(mol)
-    return _MEMO["v"]
+    if "v" in _MEMO:
+        return _MEMO["v"]
+    from ...metrics.provenance import built_without_record, sort_key_promotions
+    promotions = sort_key_promotions()
+    value = _build(mol)
+    if not built_without_record(promotions):    # not a sort key's piece without its record (provenance._SORT_KEY)
+        _MEMO["v"] = value
+    return value
 
 
 def _build_linear(mol: Chem.Mol) -> Optional[str]:
@@ -105,9 +110,14 @@ def linear_phane_name(mol: Optional[Chem.Mol]) -> Optional[str]:
         return None
     if _LINEAR_MEMO_MOL is not mol:
         _LINEAR_MEMO_MOL, _LINEAR_MEMO = mol, {}
-    if "v" not in _LINEAR_MEMO:
-        _LINEAR_MEMO["v"] = _build_linear(mol)
-    return _LINEAR_MEMO["v"]
+    if "v" in _LINEAR_MEMO:
+        return _LINEAR_MEMO["v"]
+    from ...metrics.provenance import built_without_record, sort_key_promotions
+    promotions = sort_key_promotions()
+    value = _build_linear(mol)
+    if not built_without_record(promotions):    # not a sort key's piece without its record (provenance._SORT_KEY)
+        _LINEAR_MEMO["v"] = value
+    return value
 
 
 def _has_stereo(mol: Chem.Mol) -> bool:

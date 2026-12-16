@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import contextvars
 import re
+import threading
 from typing import Optional
 
 # ---------------------------------------------------------------------------
@@ -333,6 +334,36 @@ _STRICT_PROMOTED_NAMES = contextvars.ContextVar(
 # known (a producer that does not pass it) is not cancelled either. Kept and replayed like the breadth pieces.
 _BREADTH_PIECE_SOURCES = contextvars.ContextVar(
     "orthonym_prov_breadth_piece_sources", default=())
+# The three records above decide only the label (``record_pin_promotion_rerun``). A chain tie-break sort key
+# named in the promotion re-run (``assembly.sort_key_isolation``) names a fragment only to order it, so its pieces are
+# no part of the name: inside it the record calls write nothing and count one SORT-KEY PROMOTION instead. A value built
+# there holds a piece whose record was not written, so a store keeps it only marked (``memo.cache_or_compute``: the
+# naming outside the sort key computes it again, which writes the records) or not at all (every other store); a hit on
+# a marked value inside a sort key counts one as well, so whatever is built from it is marked too.
+_SORT_KEY = contextvars.ContextVar("orthonym_prov_sort_key", default=False)
+_sort_key_promotions = threading.local()
+
+
+def in_sort_key() -> bool:
+    """True inside a sort key of the promotion re-run (see ``_SORT_KEY``)."""
+    return _SORT_KEY.get()
+
+
+def sort_key_promotions() -> int:
+    """The sort-key promotions of this thread so far (see ``_SORT_KEY``): a value built inside a sort key holds a piece
+    without its record when the count moved across its computation."""
+    return getattr(_sort_key_promotions, "count", 0)
+
+
+def note_sort_key_promotion() -> None:
+    """Count one sort-key promotion (a record call inside a sort key, or a hit there on a marked value)."""
+    _sort_key_promotions.count = sort_key_promotions() + 1
+
+
+def built_without_record(mark: int) -> bool:
+    """True when a value computed since ``sort_key_promotions()`` was ``mark`` holds a piece whose record a sort key did
+    not write: a store keeps it marked or not at all."""
+    return _SORT_KEY.get() and sort_key_promotions() != mark
 # Branch review fixes (2026-09-28): the shipped name was built by the PIN tier's
 # promotion re-run (``Orthonym._name_with_pin_promotion``), i.e. with a best-effort
 # composition producer admitted under the PIN-vocabulary guard. Such a name is not
@@ -770,6 +801,9 @@ def record_strict_promotion(molecule_key: Optional[str], name: str) -> None:
     molecule ``molecule_key`` (see ``_STRICT_PROMOTED_NAMES``)."""
     if not name or not molecule_key:
         return
+    if _SORT_KEY.get():
+        note_sort_key_promotion()       # a sort key's piece is no part of the name (``_SORT_KEY``)
+        return
     cur = _STRICT_PROMOTED_NAMES.get()
     if (molecule_key, name) not in cur:
         _STRICT_PROMOTED_NAMES.set(cur + ((molecule_key, name),))
@@ -781,6 +815,9 @@ def record_breadth_promotion(name: str, molecule_key: Optional[str] = None) -> N
     ``_BREADTH_PROMOTED_NAMES``), and the molecule it was built for when the producer knows it (None
     otherwise, ``_BREADTH_PIECE_SOURCES``)."""
     if not name:
+        return
+    if _SORT_KEY.get():
+        note_sort_key_promotion()       # a sort key's piece is no part of the name (``_SORT_KEY``)
         return
     cur = _BREADTH_PROMOTED_NAMES.get()
     if name not in cur:

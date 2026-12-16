@@ -99,6 +99,7 @@ def memoised_cage_analysis(analyze):
                     memo.note_nacyl_gate()
                 return copy.deepcopy(result)
         before = _budgets()
+        promotions = pv.sort_key_promotions()
         gate_mark = memo.nacyl_gate_mark()
         abstention = peek_abstention()
         pv.push_touched_log()
@@ -111,8 +112,9 @@ def memoised_cage_analysis(analyze):
         after = _budgets()
         records = pv.compact_non_pin_log(log)
         if (records is None or not touched <= _REPLAYABLE or before[2] != after[2]
-                or before[0] is None or before[1] is None):
-            return result               # (no budget armed: the units a hit must charge are unknown)
+                or before[0] is None or before[1] is None or pv.built_without_record(promotions)):
+            return result               # (no budget armed: the units a hit must charge are unknown; a sort key's
+                                        # piece whose record was not written, metrics.provenance._SORT_KEY)
         stored = (copy.deepcopy(result), records, _spent(before[0], after[0]), _spent(before[1], after[1]))
         prev = cache.get(ck)
         if memo._MODE == "verify" and prev is not None and (prev[0], prev[1]) != (stored[0], stored[1]):

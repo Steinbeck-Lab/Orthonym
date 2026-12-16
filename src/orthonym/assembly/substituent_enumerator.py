@@ -1143,6 +1143,7 @@ def _name_substituent_for_ordering_uncached(mol, frag_atoms, attach_idx, allow_m
     from . import substituent_naming as _sn
     from .fragment_naming import speculative_fragment_naming
     from .memo import pop_sandbox, push_sandbox
+    from .sort_key_isolation import sort_key_scope
     saved_props = {}
     for prop in ('_smilesAtomOutputOrder', '_smilesBondOutputOrder'):
         saved_props[prop] = mol.GetProp(prop) if mol.HasProp(prop) else None
@@ -1151,7 +1152,7 @@ def _name_substituent_for_ordering_uncached(mol, frag_atoms, attach_idx, allow_m
         _sn._POLYFUNC_MEMO_CACHE = dict(saved_poly[1])
     token = push_sandbox()
     try:
-        with speculative_fragment_naming():
+        with speculative_fragment_naming(), sort_key_scope():          # a sort key writes no piece record
             name = name_substituent(mol, frag_atoms, attach_idx, allow_mancude=allow_mancude)
     except Exception:  # noqa: BLE001 -- a sort key never fails the naming
         name = None

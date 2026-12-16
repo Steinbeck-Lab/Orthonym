@@ -2132,11 +2132,11 @@ def _name_polyfunctional_acyclic_substituent(
     if cached is not _POLYFUNC_MEMO_MISS:
         result, pos = cached
     else:
-        pos = {}
-        result = _name_polyfunctional_acyclic_substituent_impl(
-            mol, sub_atoms, attach_idx, parent_set, pos_out=pos
-        )
-        _POLYFUNC_MEMO_CACHE[key] = (result, pos)
+        from ..metrics import provenance as _pv
+        pos, promotions = {}, _pv.sort_key_promotions()
+        result = _name_polyfunctional_acyclic_substituent_impl(mol, sub_atoms, attach_idx, parent_set, pos_out=pos)
+        if not _pv.built_without_record(promotions):  # not a sort key's piece (provenance._SORT_KEY)
+            _POLYFUNC_MEMO_CACHE[key] = (result, pos)
     if pos_out is not None and result is not None:
         pos_out.update(pos)
     if result is not None and 'oxo' in result and not is_acyl_prefix(result):
@@ -7935,7 +7935,7 @@ def name_substituent_fragment(
             if (_memo._GATE_KEY, ck) in cache:
                 _memo.note_nacyl_gate()     # the naming this hit stands for reached the N-acyl float gate
             return hit[1]
-    before = _nsf_budget_state()
+    before = _nsf_budget_state(), _pv.sort_key_promotions()
     gate_mark = _memo.nacyl_gate_mark()
     _pv.push_touched_log()
     _pv.push_non_pin_log()
@@ -7944,8 +7944,8 @@ def name_substituent_fragment(
     finally:
         records = _pv.pop_non_pin_log()
         touched = _pv.pop_touched_log()
-    stored = (_pv.compact_non_pin_log(records)
-              if touched <= _NSF_REPLAYABLE and _nsf_budget_state() == before else None)
+    stored = (_pv.compact_non_pin_log(records) if touched <= _NSF_REPLAYABLE and _nsf_budget_state() == before[0]
+              and not _pv.built_without_record(before[1]) else None)     # nor a sort key's piece without its record
     if stored is not None:
         prev = cache.get(ck)
         if (_memo._MODE == "verify" and prev is not None and prev[0] is mol

@@ -200,8 +200,13 @@ def phane_prefix(mol: Optional[Chem.Mol], frag_atoms, attach_idx: int) -> Option
     frag = frozenset(frag_atoms)
     if len(frag) < 20:
         return None                     # four rings, three atoms each, and three chain atoms
+    from ...metrics.provenance import built_without_record, sort_key_promotions
     memo = _memo_of(mol)
     key = (frag, attach_idx)
-    if key not in memo:
-        memo[key] = _prefix(mol, frag, attach_idx)
-    return memo[key]
+    if key in memo:
+        return memo[key]
+    promotions = sort_key_promotions()
+    prefix = _prefix(mol, frag, attach_idx)
+    if not built_without_record(promotions):   # not a sort key's piece without its record (provenance._SORT_KEY)
+        memo[key] = prefix
+    return prefix

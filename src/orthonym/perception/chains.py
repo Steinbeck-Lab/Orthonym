@@ -1148,10 +1148,9 @@ def find_principal_chain(
         shared namer; the multiplier-free base name is the alpha sort key.
         """
         from ..assembly.naming_utils import alpha_sort_key
-        from ..assembly.substituent_enumerator import (
-            name_substituent,
-            name_substituent_for_ordering,
-        )
+        from ..assembly.sort_key_isolation import p45_sort_key_name as name_substituent
+        from ..assembly.substituent_enumerator import name_substituent_for_ordering
+        # ``name_substituent`` here leaves no piece record in the PIN promotion re-run (assembly.sort_key_isolation)
 
         # `oriented` is the chain read via the SAME full cascade `_compute_sub_locant_score` uses
         # (PCG -> multiple-bonds -> double-bonds -> substituents), not just the PCG, so the citation-order
