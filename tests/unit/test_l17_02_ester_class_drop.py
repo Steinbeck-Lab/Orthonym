@@ -296,7 +296,7 @@ def test_the_probe_runs_opsin_only_for_a_name_the_quality_gate_took(monkeypatch)
     def run(accepted):
         calls = []
         monkeypatch.setattr(probe, "names_another_molecule", lambda name, m: calls.append(name) or real(name, m))
-        monkeypatch.setattr(engine, "_name_quality_is_acceptable", lambda name, m: accepted)
+        monkeypatch.setattr(engine, "_name_quality_is_acceptable", lambda name, m, **_: accepted)
         token = wider_tier_ctx.set(True)
         try:
             engine.try_decompose(mol)
