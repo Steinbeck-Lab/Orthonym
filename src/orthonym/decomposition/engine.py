@@ -936,7 +936,35 @@ def _amide_reference_tokens(name: str = "") -> str:
     return tokens + ("|anilino" if at_pin_tier() else "")
 
 
-def _name_quality_is_acceptable(name: str, mol) -> bool:
+def _wordless_amide_carbonyls(mol, amide_bonds) -> int:
+    """The amide carbonyls a right name cites with no amide word: (1) the 'hidden' amides of
+    (the Blue Book, "An N-acyl group attached to a nitrogen atom of a heterocyclic system ... considered as
+    pseudoketones"), an acyl whose one nitrogen is a ring atom, cited as an oxo prefix on a ring-1-yl group
+    ('2-oxo-2-(pyrrolidin-1-yl)ethyl'); (2) the own carbonyl of a carbamate or carbamothioate ester (N, and an O or S
+    single-bonded to carbon), cited by the ester's class word ('dimethylcarbamothioate'). A urea carbonyl (two
+    nitrogen atoms) is neither."""
+    count = 0
+    for c in {b["acid_atom"] for b in amide_bonds}:
+        atom = mol.GetAtomWithIdx(c)
+        nitrogens = [n for n in atom.GetNeighbors() if n.GetSymbol() == 'N']
+        ester = [n for n in atom.GetNeighbors() if n.GetSymbol() in ('O', 'S') and n.GetDegree() == 2
+                 and mol.GetBondBetweenAtoms(c, n.GetIdx()).GetBondType() == Chem.BondType.SINGLE]
+        if len(nitrogens) == 1 and ((nitrogens[0].IsInRing() and not atom.IsInRing()) or ester):
+            count += 1
+    return count
+
+
+def _multi_amide_rescue(name: str, mol, amide_bonds, amide_refs: int, visited) -> bool:
+    """The multi-amide check's rescue of the pipeline's own top-level name (``_name_quality_is_acceptable``): the amide
+    carbonyls its name cites without an amide word (:func:`_wordless_amide_carbonyls`) make up the shortfall, and the
+    read-back proves the name whole. Never inside a decomposition (``visited``): a fragment taken there sent a long
+    peptide down the slower compare path (26 s -> 57 s)."""
+    carbonyls = len({b["acid_atom"] for b in amide_bonds})
+    return (not visited and amide_refs + _wordless_amide_carbonyls(mol, amide_bonds) >= carbonyls
+            and bool(_name_is_proven_complete(name, mol)))
+
+
+def _name_quality_is_acceptable(name: str, mol, rescue_multi_amide: bool = False) -> bool:
     """Check if an existing name is good enough (no decomposition needed).
 
     Returns True if the name looks acceptable, False if decomposition
@@ -1112,10 +1140,10 @@ def _name_quality_is_acceptable(name: str, mol) -> bool:
             ):
                 prefix = m.group(1)
                 amide_refs += _MULT_MAP.get(prefix.lower(), 1) if prefix else 1
-            # If the name captures fewer amide references than distinct
-            # amide carbonyls, the name is partial -- reject it
+            # Fewer amide references than carbonyls: partial, unless hidden amides make up the shortfall and the read-back
+            # proves the pipeline's own top-level name whole (``rescue_multi_amide``, ``_multi_amide_rescue``)
             if amide_refs < distinct_amide_carbonyls:
-                return False
+                return rescue_multi_amide and _multi_amide_rescue(name, mol, amide_bonds, amide_refs, visited)
 
     except Exception:
         pass  # If bond detection fails, don't block on it
@@ -2782,7 +2810,7 @@ def try_decompose(mol, style: str = "pin") -> Optional[str]:
     existing_name = probe_name(existing_smiles, style)      # an ester as a prefix is no name here
 
     # Step 3: Quality gate -- only decompose if existing name is poor
-    quality_ok = existing_name and _name_quality_is_acceptable(existing_name, mol)
+    quality_ok = existing_name and _name_quality_is_acceptable(existing_name, mol, rescue_multi_amide=True)
     if quality_ok and names_another_molecule(existing_name, mol):
         existing_name, quality_ok = '', False       # asked of OPSIN only for a name the gate took: no name of this ester
 
