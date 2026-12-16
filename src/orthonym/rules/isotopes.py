@@ -4200,7 +4200,7 @@ def decorate_isotopic_name(smiles: str, style: str, namer) -> Optional[str]:
             pop_sandbox(_fresh)
     if name is None:
         from .isotope_hydro_locants import decorate_with_hydro_locants
-        name = decorate_with_hydro_locants(stripped, _passes)
+        name = decorate_with_hydro_locants(stripped, _passes, original, label_map)
     name = name or _decorate_by_locant_map(original, _name_skeleton(namer, Chem.MolToSmiles(stripped)))  # lane I
     if name and "—" in name:    # the components without a label keep their unmodified names
         return _slots.unlabelled_components_kept(name, _name_skeleton(namer, Chem.MolToSmiles(stripped)), original)

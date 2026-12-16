@@ -31,29 +31,46 @@ def stereo_scope_reason() -> str:
     return ISOTOPIC_STEREO_HYDRO_LOCANTS if _ACTIVE.get() else ISOTOPIC_STEREO_LOCANTS
 
 
-def _has_saturated_fused_rings(mol) -> bool:
-    """True when ``mol`` has a ring atom of two rings and an sp3 ring atom (a skeleton a hydro prefix can name)."""
-    ri = mol.GetRingInfo()
-    return (any(ri.NumAtomRings(a.GetIdx()) >= 2 for a in mol.GetAtoms())
-            and any(a.IsInRing() and a.GetHybridization() == Chem.HybridizationType.SP3 for a in mol.GetAtoms()))
+def _labelled_hydro_fused_position(original, label_map) -> bool:
+    """True when a labelled position of ``original`` (a labelled atom, or the atom a labelled hydrogen sits on;
+    ``label_map`` from ``isotopes.strip_isotopes`` indexes ``original``) lies in a fully saturated fused ring system:
+    two or more rings fused by a shared bond, every ring bond of the system single. That system alone takes the count
+    form of the hydro prefix with no locants, where OPSIN reads no descriptor; a spiro union, a partly hydrogenated
+    system (its hydro prefixes cite locants) and a label anywhere else leave the name to the other tries."""
+    ri = original.GetRingInfo()
+    systems = []                                    # [bond set, atom set, number of rings]
+    for bonds in map(set, ri.BondRings()):
+        atoms = {a for b in bonds for a in (original.GetBondWithIdx(b).GetBeginAtomIdx(),
+                                            original.GetBondWithIdx(b).GetEndAtomIdx())}
+        joined = [s for s in systems if s[0] & bonds]
+        merged = [set(bonds), atoms, 1 + sum(s[2] for s in joined)]
+        for s in joined:
+            systems.remove(s)
+            merged[0].update(s[0])
+            merged[1].update(s[1])
+        systems.append(merged)
+    saturated = [atoms for bonds, atoms, n in systems if n >= 2 and all(
+        original.GetBondWithIdx(b).GetBondType() == Chem.BondType.SINGLE for b in bonds)]
+    for idx in label_map:
+        atom = original.GetAtomWithIdx(idx)
+        sites = [nb.GetIdx() for nb in atom.GetNeighbors()] if atom.GetAtomicNum() == 1 else [idx]
+        if any(site in atoms for atoms in saturated for site in sites):
+            return True
+    return False
 
 
-def _book_retry_to_come() -> bool:
-    """True while a run that gave a book spelling is still to be run again with the mechanical spellings
-    (``namer._name_with_book_retry``): a name that run finds is the one of the molecule before this try existed, so
-    this try stands back for it and runs in the last rung, or in a run that gave no book spelling."""
-    from ..assembly import book_prefixes as bp
-    box = bp._FIRED.get()
-    return bool(box and box[0] and bp.book_forms_enabled())
-
-
-def decorate_with_hydro_locants(stripped, passes):
-    """``passes()`` (the decorator's passes on the skeleton) run with the hydro locants cited, or None."""
+def decorate_with_hydro_locants(stripped, passes, original, label_map):
+    """``passes()`` (the decorator's passes on the skeleton) run with the hydro locants cited, or None; only when a label
+    sits in a fully saturated fused ring system (:func:`_labelled_hydro_fused_position`)."""
     from ..assembly.memo import fresh_scope, pop_sandbox
     from ..metrics.provenance import record_non_pin_label
     from ..opsin_capabilities import phane_names_withheld
-    if not _has_saturated_fused_rings(stripped) or _book_retry_to_come():
-        return None
+    # The try runs wherever it is reached. It used to stand back while a book-spelling retry was to come, for the
+    # mechanical rung's name; but that rung spells the ring system von Baeyer (the fused name is a book form there),
+    # and a fully saturated fused system takes the fused name with hydro prefixes (the Blue Book).
+    from ..validation.twin_spellings import pin_spellings_on
+    if pin_spellings_on() or not _labelled_hydro_fused_position(original, label_map):
+        return None     # the PIN tier: the name of this try is recorded below the PIN, so it never ships there
     token = _ACTIVE.set(True)
     _fresh = fresh_scope()      # the caches of the first tries hold names made without the locants
     try:

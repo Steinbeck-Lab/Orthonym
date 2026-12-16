@@ -202,8 +202,12 @@ def test_several_suffix_nitrogens_keep_numbered_locants():
 
 
 def test_ring_nitrogen_takes_its_ring_numeral():
-    """A D on the one (ring) nitrogen of a von Baeyer parent: the ring numeral of
-    that skeletal atom, never the italic letter locant of a suffix nitrogen."""
+    """A D on the one (ring) nitrogen of a ring parent: the ring numeral of that skeletal
+    atom, never the italic letter locant of a suffix nitrogen. The parent is the fused one of the
+    unlabelled PIN 'octahydro-1H-isoindole' ("The name of an isotopically substituted compound is
+    formed by adding or inserting the nuclide symbol(s) ... before the part of the compound that is
+    isotopically substituted", the Blue Book), its hydro locants cited because the label needs
+    a locant."""
     smi = "[2H]N1CC2CCCCC2C1"
     name = assert_full_rt(name_best_effort(smi).get("name"), smi)
-    assert name == "(8-2H)-8-azabicyclo[4.3.0]nonane", name
+    assert name == "2,3,3a,4,5,6,7,7a-octahydro(2-2H)-1H-isoindole", name
