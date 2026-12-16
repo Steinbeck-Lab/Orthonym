@@ -1008,12 +1008,17 @@ def is_top_level_naming() -> bool:
 
 
 def _remember_fragment_name(runtime_cache: dict, cache_key: str, value, met: frozenset, gated: bool = False,
-                            shared_key: Optional[str] = None) -> None:
+                            shared_key: Optional[str] = None, promotions: Optional[int] = None) -> None:
     """Keep ``value`` for ``cache_key``: under the bare key when the naming met no cycle, else with the SMILES it met
     (:func:`_cycle_hits_since`) under :data:`_CTX_KEY`. A naming that reached the N-acyl float gate (``gated``) is
     marked (``memo._GATE_KEY``); one made inside the refusal scope that did not is kept for the scope outside it too
-    (``shared_key``), where the same naming makes the same name."""
+    (``shared_key``), where the same naming makes the same name. A name built inside a sort key from a piece whose
+    record was not written (``promotions``, the count when the naming began: ``metrics.provenance._SORT_KEY``) is not
+    kept."""
+    from ..metrics.provenance import built_without_record
     from .memo import _GATE_KEY
+    if promotions is not None and built_without_record(promotions):
+        return
     if met:
         runtime_cache[(_CTX_KEY, cache_key)] = (met, value)
     else:
@@ -1102,6 +1107,7 @@ def name_fragment_recursively(smiles: str, style: str = 'pin',
     runtime_key = cache_key + "\x00hydro-locants" if scope_cites_hydro_locants() else cache_key
     runtime_key = runtime_key + "\x00phane-withheld" if _PHANE_WITHHELD.get() else runtime_key
     from ..decomposition.engine import nacyl_float_refusing
+    from ..metrics.provenance import sort_key_promotions
     from .memo import _GATE_KEY, nacyl_gate_mark, note_nacyl_gate
     shared_key = runtime_key
     refusing = nacyl_float_refusing()
@@ -1167,7 +1173,7 @@ def name_fragment_recursively(smiles: str, style: str = 'pin',
         # default 'pin' request; for a 'systematic' request skip it (returning a
         # pin fallback would answer the wrong question) and fall through to the
         # abstention below. Cache under the style-aware key. (a review review NIT 9.)
-        gate_mark = nacyl_gate_mark()
+        gate_mark, promotions = nacyl_gate_mark(), sort_key_promotions()
         fallback_name = (name_pipeline_only(canonical) if style == 'pin'
                          else None)
         # the answer of the depth net, a name or none, is a function of the whole visited set (its size, and what the
@@ -1177,7 +1183,7 @@ def name_fragment_recursively(smiles: str, style: str = 'pin',
         if fallback_name is not None and not is_refusal_sentinel(fallback_name):
             if runtime_cache is not None:
                 _remember_fragment_name(runtime_cache, runtime_key, fallback_name, visited_now,
-                                        nacyl_gate_mark() != gate_mark, shared_key)
+                                        nacyl_gate_mark() != gate_mark, shared_key, promotions)
             return fallback_name
         # Task 0.1: fragment could not be named (depth safety net).
         from ..metrics.abstention import AbstentionCode, record_abstention
@@ -1191,7 +1197,7 @@ def name_fragment_recursively(smiles: str, style: str = 'pin',
     try:
         from ..errors import is_refusal_sentinel
         from ..namer import name_compound
-        gate_mark = nacyl_gate_mark()
+        gate_mark, promotions = nacyl_gate_mark(), sort_key_promotions()
         result = name_compound(canonical, style=style)
         gated = nacyl_gate_mark() != gate_mark
         met = _cycle_hits_since(hit_mark, canonical)
@@ -1214,12 +1220,12 @@ def name_fragment_recursively(smiles: str, style: str = 'pin',
             # never re-descends this dead end (giant-molecule hang fix).
             if runtime_cache is not None:
                 _remember_fragment_name(runtime_cache, runtime_key, (_NEG_CACHE, _refusal_vocabulary()), met, gated,
-                                        shared_key)
+                                        shared_key, promotions)
             return None
         if result:
             # Populate runtime cache with successful result
             if runtime_cache is not None:
-                _remember_fragment_name(runtime_cache, runtime_key, result, met, gated, shared_key)
+                _remember_fragment_name(runtime_cache, runtime_key, result, met, gated, shared_key, promotions)
             return result
         # Task 0.1: fragment could not be named (empty result).
         # NOT negative-cached: an empty result can be depth-INDUCED (name_compound's

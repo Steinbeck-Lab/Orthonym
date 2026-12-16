@@ -29,6 +29,10 @@ import os
 import threading
 from collections import OrderedDict
 
+from ..metrics.provenance import built_without_record as _pv_built_without_record
+from ..metrics.provenance import in_sort_key as _pv_in_sort_key
+from ..metrics.provenance import note_sort_key_promotion as _pv_note
+from ..metrics.provenance import sort_key_promotions as _pv_promotions
 from ..metrics.provenance import wider_tier_ctx
 from ..var_scope import var_scope
 from ..rules.isotope_alternative import alternative_skeleton_active
@@ -307,11 +311,15 @@ def shareable_entries(scopes, into=None) -> dict:
     for scope in scopes:
         for key, value in scope.items():
             if isinstance(key, tuple) and key and key[0] in _SHAREABLE_NAMESPACES:
+                if (_MARK_KEY, key) in scope:
+                    continue            # built inside a sort key without its records (``cache_or_compute``)
                 out[key] = value
             elif (isinstance(key, tuple) and len(key) == 2 and key[0] == _ABSTENTION_KEY
-                  and isinstance(key[1], tuple) and key[1] and key[1][0] in _SHAREABLE_NAMESPACES):
+                  and isinstance(key[1], tuple) and key[1] and key[1][0] in _SHAREABLE_NAMESPACES
+                  and (_MARK_KEY, key[1]) not in scope):
                 out[key] = value        # the abstention record a hit on that entry replays
-        side.update({k: v for k, v in scope.get(_SIDE_KEY, {}).items() if k[0] in _SHAREABLE_NAMESPACES})
+        side.update({k: v for k, v in scope.get(_SIDE_KEY, {}).items()
+                     if k[0] in _SHAREABLE_NAMESPACES and (_MARK_KEY, k) not in scope})
     return out
 
 
@@ -466,8 +474,11 @@ def pure_cache_or_compute(namespace, key, compute_fn):
             note_nacyl_gate()
         return val
     mark = nacyl_gate_mark()
+    promotions = _pv_promotions()
     val = cache_or_compute(namespace, key, compute_fn)
     _PROCESS_MISSES[0] += 1
+    if _pv_built_without_record(promotions):
+        return val                      # a sort key's value is kept only in its scope, marked (``cache_or_compute``)
     try:
         _process_cache[ck] = val
         if nacyl_gate_mark() != mark:
@@ -513,6 +524,14 @@ def cache_or_compute(namespace, key, compute_fn, compared=None):
         cache[ck] = val
         return val
     # mode == "on"
+    if _MARK_ANY in cache and (_MARK_KEY, ck) in cache:
+        # built inside a sort key, where the records of its pieces were not written (``metrics.provenance._SORT_KEY``):
+        # served there (counted, so what is built from it is marked too), computed again anywhere else
+        if _pv_in_sort_key():
+            _pv_note()
+        else:
+            for stale in (ck, (_MARK_KEY, ck), (_GATE_KEY, ck), (_ABSTENTION_KEY, ck)):
+                cache.pop(stale, None)
     if ck in cache:
         # a value whose computation recorded an abstention replays that one record, so a decline served from the
         # memo reports the reason its computation found (one record per key: bounded)
@@ -526,8 +545,11 @@ def cache_or_compute(namespace, key, compute_fn, compared=None):
     from ..metrics.abstention import peek_abstention
     before = peek_abstention()
     mark = nacyl_gate_mark()
+    promotions = _pv_promotions()
     val = compute_fn()
     cache[ck] = val
+    if _pv_built_without_record(promotions):
+        cache[(_MARK_KEY, ck)] = cache[_MARK_ANY] = True
     if nacyl_gate_mark() != mark:
         cache[(_GATE_KEY, ck)] = True
     after = peek_abstention()
@@ -538,6 +560,10 @@ def cache_or_compute(namespace, key, compute_fn, compared=None):
 
 _ABSTENTION_KEY = "__abstention__"
 _NO_RECORD = object()
+#: a value built inside a sort key of the promotion re-run whose pieces' records were not written
+#: (``metrics.provenance._SORT_KEY``) is marked ``(_MARK_KEY, ck)``; ``_MARK_ANY`` says the scope holds one
+_MARK_KEY = "__sort_key_value__"
+_MARK_ANY = "__sort_key_values__"
 
 #: The N-acyl float gate (``decomposition.engine.gate_nonsuffix_nacyl_float``) behaves differently inside the peptide handler's
 #: refusal scope (``engine._NACYL_FLOAT_REFUSALS``) and outside it, so a value whose computation reached the gate

@@ -56,23 +56,21 @@ _ESTER = "CC(CCCC(=O)CCC1C2CCC(C2(CCC1=O)C)OC(=O)C)OC(=O)C"
 _ESTER_NAME = "4-[7-(acetyloxy)-3-oxooctyl]-7a-methyl-5-oxooctahydro-1H-inden-1-yl acetate"
 
 
-@pytest.mark.parametrize("tier", _WIDER)
+@pytest.mark.parametrize("tier", ["pin"] + _WIDER)
 def test_the_amide_is_the_suffix(tier):
     """The amide is the parent, the other amide a prefix of the acid side. The two amides tie as parents (
     each cites two prefixes, 'N,2'), and the lower locant set in the order of citation decides (the Blue Book,
     "CRITERIA RELATED TO NUMBER AND LOCATION OF SUBSTITUENT GROUPS"): the amide that has the N-methyl group cites
-    'methyl' before 'methylcyclohexyl...' at 'N,2', the other cites its other amide first, at '2,N' (: 'N' is
-    lower than a numeral). The name is the first of them, with its N-block first as the order of citation puts it. It is
-    not labelled the PIN (the nested prefix of the acid side is not certified), and the PIN tier gives no name."""
+    'methyl' before 'methylcyclohexyl...' at 'N,2', the other cites its other amide first, at '2,N' (:
+    "Italic capital and lower-case letter locants are lower than Greek letter locants, which, in turn, are lower than
+    numerals"). The name is the first of them, with its N-block first as the order of citation puts it, and it is the PIN at
+    every tier. The strict producers build it: with the tie decided by a stub that names nothing, the code before this lane
+    gives the same name pin_verified. The label was lost only because the tie-break named the prefixes to sort them and that
+    throwaway naming left a breadth piece record ('(2-{[(1S,2R)-2-methylcyclohexyl]amino}-2-oxoethyl)amino')."""
     row = tier_row(_AMIDE, tier)
     assert row["name"] == _AMIDE_NAME, row
-    assert not row["is_pin"], row
+    assert row["tier"] == "pin_verified" and row["is_pin"], row
     assert_full_rt(row["name"], _AMIDE)
-
-
-def test_the_pin_tier_gives_no_name_for_the_amide_with_a_substituted_ring():
-    row = tier_row(_AMIDE, "pin")
-    assert row["tier"] == "abstain" and not row["is_pin"], row
 
 
 @pytest.mark.parametrize("tier", ["pin"] + _WIDER)

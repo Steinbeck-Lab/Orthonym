@@ -48,6 +48,8 @@ _ACCUMULATORS = frozenset({"non_pin_fragments", "non_pin_labels",
                            "split_verified_names", "breadth_promoted_names",
                            "strict_promoted_names", "breadth_piece_sources"})
 _BUDGETS = ("perf_budget", "analysis_budget", "work_budget")
+#: the piece records a sort key does not write (``metrics.provenance._SORT_KEY``)
+_PROMOTION_RECORDS = frozenset({"breadth_promoted_names", "strict_promoted_names", "breadth_piece_sources"})
 
 
 def _budgets() -> Tuple[Any, ...]:
@@ -75,6 +77,10 @@ def _apply(replay: dict, units: tuple, replay_budgets: bool = True) -> None:
     """Reproduce a fresh call's provenance (+ budget, unless ``replay_budgets`` is
     False) side effects on a memo hit."""
     for k, v in replay.items():
+        if k in _PROMOTION_RECORDS and _pv.in_sort_key():
+            if v:
+                _pv.note_sort_key_promotion()   # a sort key writes no piece record (``metrics.provenance._SORT_KEY``)
+            continue
         if k in _ACCUMULATORS:
             cur = _VARS[k].get()
             _VARS[k].set(_pv.append_missing(cur, tuple(v or ())))

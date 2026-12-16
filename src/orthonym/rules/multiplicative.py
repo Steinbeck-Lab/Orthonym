@@ -1333,16 +1333,16 @@ def _try_linked_phosphonic_acids(mol) -> Optional[str]:
     if key in _LINKED_PHOSPHONIC_CACHE:
         result = _LINKED_PHOSPHONIC_CACHE[key]
     else:
-        _LINKED_PHOSPHONIC_CACHE[key] = None   # re-entry for the same molecule declines
+        from ..metrics.provenance import built_without_record, sort_key_promotions
+        _LINKED_PHOSPHONIC_CACHE[key], promotions = None, sort_key_promotions()   # re-entry for the molecule declines
         try:
             result = _linked_phosphonic_acids_name(mol, matches)
-        except BaseException:
-            # A time-out (WallClockTimeout is a BaseException) or an error leaves no result: the
-            # placeholder must not stay, or the molecule is named without its multiplicative name for
-            # the rest of the process ('(2-phosphonoethyl)phosphonic acid', pin_verified).
+        finally:
+            # A time-out (WallClockTimeout is a BaseException) or an error leaves no result: the placeholder must not
+            # stay, or the molecule loses its multiplicative name for the process ('(2-phosphonoethyl)phosphonic acid').
             _LINKED_PHOSPHONIC_CACHE.pop(key, None)
-            raise
-        _LINKED_PHOSPHONIC_CACHE[key] = result
+        if not built_without_record(promotions):    # no sort key's piece without its record (provenance._SORT_KEY)
+            _LINKED_PHOSPHONIC_CACHE[key] = result
     if result is None:
         # No verified multiplicative name: a name another producer builds with
         # the rejected suffix style ('methanediphosphonic acid', and its anion

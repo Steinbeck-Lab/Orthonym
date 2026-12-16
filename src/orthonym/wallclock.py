@@ -297,6 +297,7 @@ _IDLE_CONTEXTVARS: Tuple[Tuple[str, str, object], ...] = (
     ("orthonym.assembly.memo", "_cache_var", None),
     ("orthonym.assembly.memo", "pin_promotion_var", False),
     ("orthonym.assembly.memo", "prefixes_apart_var", False),
+    ("orthonym.metrics.provenance", "_SORT_KEY", False),
     ("orthonym.rules.vonbaeyer_universal", "_PIN_CEILINGS_ONLY", False),
     ("orthonym.assembly.default_tier_offer", "_RELAXED_ON", False),
     ("orthonym.assembly.ocene_drawing", "_ROW_OPEN", False),
