@@ -127,10 +127,12 @@ def test_the_builder_name_replaces_a_retained_non_pin_name(smiles, pin):
 
 
 # isotopically labelled inputs with a hetero ring system: the label is stripped before naming and
-# spliced back in (``rules/isotopes``), and OPSIN 2.9.0 cannot read '(2-2H)' on the nitrogen of an
-# indicated-hydrogen fusion name, so the builder leaves such a molecule to the von Baeyer path
+# spliced back in (``rules/isotopes``). OPSIN 2.9.0 cannot read '(2-2H)' on the nitrogen of the
+# locant-free count form 'octahydro-1H-isoindole'; with the hydro locants cited (the hydro-locants
+# try``rules/isotope_hydro_locants``; the Blue Book) it reads the fused name, which is the
+# parent of the unlabelled PIN, so the von Baeyer name is no longer offered
 @pytest.mark.parametrize("smiles,expected", [
-    ("[2H]N1CC2CCCCC2C1", "(8-2H)-8-azabicyclo[4.3.0]nonane"),
+    ("[2H]N1CC2CCCCC2C1", "2,3,3a,4,5,6,7,7a-octahydro(2-2H)-1H-isoindole"),
     ("[2H][C@@]12[C@@H](O1)CCC3=CC=CC=C23", "(2R,4S)-(2-2H)-3-oxatricyclo[5.4.0.0^2,4]undeca-1(11),7,9-triene"),
     ("OC(=O)CC1CCc2ccc([2H])cc2O1", "[3,4-dihydro(7-2H)-2H-1-benzopyran-2-yl]acetic acid"),
     ("CN1CCc2cc([2H])ccc21", "1-methyl-2,3-dihydro(5-2H)-1H-indole"),
