@@ -31,7 +31,11 @@ RELATED TO ALPHANUMERICAL ORDER OF NAMES"):
    the name", then the order of the descriptors R and S.
 
 Only the splits that tie are named and compared; a name is taken from the split that the order
-puts first, and every other criterion of ``_select_best_bond`` stays as it was. What this does not
+puts first, and every other criterion of ``_select_best_bond`` stays as it was. Criteria 1 and 2 need no name, so
+the splits are ranked by them first and only the senior rank is named (the next rank only when none of it gives an
+adequate name). At most ``MAX_TIED_SPLITS`` splits are named, rank by rank; a rank named in part (that cap, or the
+exploration budget) has not compared every split, and its name is recorded as an uncertified PIN-form name (a name the
+order may not put first is not certified as the preferred one). What this does not
 model: the heteroatoms of an acid chain, the multiple bonds of the chain,
 and the seniority of two different ring skeletons.
 """
@@ -132,7 +136,7 @@ def tied_ester_splits(mol, bonds: List[Dict], best: Dict, balance) -> List[Dict]
              and not engine._ester_peers_by_parent_substituents(mol, bonds, b)]
     if len(peers) < 2 or not any(b["bond_idx"] == best["bond_idx"] for b in peers):
         return [best]
-    return _symmetry_classes(mol, peers)[:MAX_TIED_SPLITS]
+    return _symmetry_classes(mol, peers)
 
 
 def choose_split(mol, group: List[Dict], best: Dict, style: str, name_split, adequate, exhausted
@@ -141,18 +145,38 @@ def choose_split(mol, group: List[Dict], best: Dict, style: str, name_split, ade
     first; ``(best, its name)`` when none of them gives an adequate name.
 
     ``name_split(mol, bond, style)`` names the molecule from a split, ``adequate(name, mol, bond)``
-    is the engine's coverage gate and ``exhausted()`` its exploration budget."""
-    named = {}
+    is the engine's coverage gate and ``exhausted()`` its exploration budget. The splits are taken rank by rank
+    (criteria 1 and 2, ``ester_split_rank``); the first rank with an adequate name decides by the name order. When
+    that rank was not named in full (the cap, or the budget ended the naming), the name is recorded as an
+    uncertified PIN-form name, and so is ``best``'s when no split was adequate and some were never named."""
+    ranks: Dict[tuple, List[Dict]] = {}
     for bond in group:
-        if named and exhausted():
+        ranks.setdefault(ester_split_rank(mol, bond), []).append(bond)
+    named: Dict[int, Optional[str]] = {}
+    for rank in sorted(ranks):
+        members = ranks[rank]
+        left = MAX_TIED_SPLITS - len(named)      # the cap bounds the whole comparison, taken rank by rank
+        complete = len(members) <= left
+        for bond in members[:max(left, 0)]:
+            if named and exhausted():
+                complete = False
+                break
+            named[bond["bond_idx"]] = name_split(mol, bond, style)
+        scored = [(name_order_key(named[b["bond_idx"]]), b) for b in members
+                  if named.get(b["bond_idx"]) and adequate(named[b["bond_idx"]], mol, b)]
+        if scored:
+            _, winner = min(scored, key=lambda s: s[0])
+            name = named[winner["bond_idx"]]
+            if not complete:
+                from ..metrics.provenance import record_uncertified_pin_name
+                record_uncertified_pin_name(name)
+            return winner, name
+        if len(named) >= MAX_TIED_SPLITS or (named and exhausted()):
             break
-        named[bond["bond_idx"]] = name_split(mol, bond, style)
-    scored = [((*ester_split_rank(mol, b), name_order_key(named[b["bond_idx"]])), b)
-              for b in group
-              if named.get(b["bond_idx"]) and adequate(named[b["bond_idx"]], mol, b)]
-    if not scored:
-        if best["bond_idx"] not in named:
-            named[best["bond_idx"]] = name_split(mol, best, style)
-        return best, named[best["bond_idx"]]
-    _, winner = min(scored, key=lambda s: s[0])
-    return winner, named[winner["bond_idx"]]
+    unnamed = any(b["bond_idx"] not in named for b in group)     # the comparison stopped before every split
+    if best["bond_idx"] not in named:
+        named[best["bond_idx"]] = name_split(mol, best, style)
+    if unnamed and named[best["bond_idx"]]:
+        from ..metrics.provenance import record_uncertified_pin_name
+        record_uncertified_pin_name(named[best["bond_idx"]])
+    return best, named[best["bond_idx"]]
