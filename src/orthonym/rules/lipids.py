@@ -503,7 +503,7 @@ def _assemble_glyceride(mol, match, style) -> Optional[str]:
             _locs = sorted(_groups[_aname])
             _loc_str = render_locants(_locs)
             _word = _multiplied_acylate(_aname, len(_locs), substituted_by_loc[_locs[0]])
-            if len(_locs) == 1 and (_aname.startswith("(") or _aname[:1].isdigit()):
+            if len(_locs) == 1 and (_aname.startswith("(") or any(_c.isdigit() for _c in _aname)):
                 # A single anion that carries its own stereodescriptor is enclosed
                 # after its locant, the mark escalating past the descriptor's
                 # parentheses: 'propane-1,2,3-triyl 2-acetate 1-hexadecanoate
@@ -513,7 +513,8 @@ def _assemble_glyceride(mol, match, style) -> Optional[str]:
                 # "Parentheses are used around simple substituent prefixes [...] to separate
                 # locants of the same type referring to different structural elements"; the
                 # attachment locant and the first locant of '18-methylnonadecanoate' are such
-                # locants ('2-(18-methylnonadecanoate)', not '2-18-methylnonadecanoate').
+                # locants ('2-(18-methylnonadecanoate)', not '2-18-methylnonadecanoate'), and so is one with a locant
+                # inside it ('3-(but-2-ynoate)', not '3-but-2-ynoate': the same two kinds of locant side by side).
                 _word = apply_enclosing_marks(_aname, -1)
             _parts.append(f"{_loc_str}-{_word}")
         suffix = " ".join(_parts)

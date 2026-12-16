@@ -7,8 +7,11 @@ group ... an ester group is indicated by prefixes as 'acyloxy' for the group R-C
 , 'potassium hydrogen 2-(2-ethoxy-2-oxoethyl)-2-hydroxybutanedioate (PIN)', and for an S-ester whose R is an
 acyl group 'acetic 1-[3-(acetylsulfanyl)-3-oxopropyl]naphthalene-2-carboxylic anhydride (PIN)'.
 
-The branch is taken on a ring only, as the 'alkoxycarbonyl' branch is (``acyl_prefix.is_alkoxycarbonyl_branch``): on a
-chain the decomposition and chain-end routes own the ester.
+The branch is taken on a ring, as the 'alkoxycarbonyl' branch is (``acyl_prefix.is_alkoxycarbonyl_branch``), or as the
+alcohol component of an ester ('2-methoxy-2-oxoethyl' above, on the alkoxy oxygen of the butanedioate): on a chain the
+decomposition and chain-end routes own the ester. An unbranched chain may hold double or triple bonds: its principal
+chain is then the whole chain and its numbering starts at the free valence, so the located namer
+(``chain_unsaturation.chain_multiple_bonds``, ``pin_chain``) leaves no choice to make: '4-methoxy-4-oxobut-2-yn-1-yl'.
 """
 from rdkit import Chem
 
@@ -30,16 +33,27 @@ def acyl_oxo_on_link(mol, link, carbonyl_idx: int):
     return oxo.GetIdx() if oxo is not None else None
 
 
+def _ester_alkoxy_oxygen(mol, atom, sub_set) -> bool:
+    """True when ``atom``, outside the fragment, is the alkoxy oxygen of an ester whose carbonyl carbon is outside it too:
+    the fragment is that ester's alcohol component."""
+    if atom.GetSymbol() != 'O' or atom.GetDegree() != 2 or atom.IsInRing():
+        return False
+    return any(nb.GetIdx() not in sub_set and nb.GetSymbol() == 'C' and _terminal_oxo(mol, nb) is not None
+               for nb in atom.GetNeighbors())
+
+
 def is_alkoxy_oxo_chain_branch(mol, sub_atoms, attach_idx) -> bool:
-    """True for a branch attached at an acyclic sp3 carbon to a ring atom, made of a saturated acyclic carbon chain whose
-    one heteroatom group is an ester -CO-O-R or -CO-S-R on a chain carbon other than the attachment, R carbon atoms only,
-    or an acyl group R'-CO- of carbon atoms only. No charge, radical or isotope."""
+    """True for a branch attached at an acyclic carbon to a ring atom or to the alkoxy oxygen of an ester, made of an
+    acyclic carbon chain, saturated or unbranched, whose one heteroatom group is an ester -CO-O-R or -CO-S-R on a chain
+    carbon other than the attachment, R carbon atoms only, or an acyl group R'-CO- of carbon atoms only. No charge,
+    radical or isotope."""
     try:
         sub_set = set(sub_atoms)
         head = mol.GetAtomWithIdx(attach_idx)
         if attach_idx not in sub_set or head.GetSymbol() != 'C' or head.IsInRing() or _terminal_oxo(mol, head):
             return False
-        if not any(nb.IsInRing() for nb in head.GetNeighbors() if nb.GetIdx() not in sub_set):
+        if not any(nb.IsInRing() or _ester_alkoxy_oxygen(mol, nb, sub_set)
+                   for nb in head.GetNeighbors() if nb.GetIdx() not in sub_set):
             return False
         if any(mol.GetAtomWithIdx(i).GetFormalCharge() or mol.GetAtomWithIdx(i).GetNumRadicalElectrons()
                or mol.GetAtomWithIdx(i).GetIsotope() for i in sub_set):
@@ -67,13 +81,21 @@ def is_alkoxy_oxo_chain_branch(mol, sub_atoms, attach_idx) -> bool:
             return False
         oxo = _terminal_oxo(mol, ester_c[0]).GetIdx()
         chain.discard(oxo)
+        multiple = branched = False
         for a in chain:
             atom = mol.GetAtomWithIdx(a)
             if atom.GetSymbol() != 'C' or atom.IsInRing() or atom.GetIsAromatic():
                 return False
-            if any(b.GetBondType() != Chem.BondType.SINGLE for b in atom.GetBonds()
-                   if b.GetOtherAtom(atom).GetIdx() != oxo):
-                return False
+            for b in atom.GetBonds():
+                if b.GetOtherAtom(atom).GetIdx() == oxo or b.GetBondType() == Chem.BondType.SINGLE:
+                    continue
+                if b.GetBondType() not in (Chem.BondType.DOUBLE, Chem.BondType.TRIPLE) \
+                        or b.GetOtherAtom(atom).GetIdx() not in chain:
+                    return False
+                multiple = True
+            branched = branched or sum(1 for nb in atom.GetNeighbors() if nb.GetIdx() in chain) > 2
+        if multiple and branched:
+            return False
         r_side = sub_set - chain - {oxo, x.GetIdx()}
         acyl_oxo = [i for i in r_side if mol.GetAtomWithIdx(i).GetSymbol() == 'O']
         if any(mol.GetAtomWithIdx(i).GetSymbol() not in ('C', 'O') for i in r_side):

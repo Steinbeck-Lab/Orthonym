@@ -373,10 +373,13 @@ def get_acid_fragment_name(mol, acid_atoms: List[int]) -> str:
     elif carbon_count == 2:
         return "acetic"  # Trivial name preferred
 
-    # Detect C=C double bonds and rings in the acid fragment
+    # Detect C=C double and C#C triple bonds and rings in the acid fragment. A triple bond counted as
+    # nothing named COC(=O)C#CC 'methyl butanoate', another molecule stopped only by the read-back, and the
+    # route that names 'methyl but-2-ynoate' never ran.
     acid_atoms_set = set(acid_atoms)
     has_ring = any(mol.GetAtomWithIdx(idx).IsInRing() for idx in acid_atoms)
-    cc_double_bond_count = 0
+    cc_multiple_bond_count = 0
+    has_cc_triple_bond = False
     if not has_ring:
         seen_bonds = set()
         for idx in acid_atoms:
@@ -387,11 +390,12 @@ def get_acid_fragment_name(mol, acid_atoms: List[int]) -> str:
                 nbr = bond.GetOtherAtom(atom)
                 if (nbr.GetIdx() in acid_atoms_set
                         and nbr.GetSymbol() == 'C'
-                        and bond.GetBondTypeAsDouble() == 2.0
+                        and bond.GetBondTypeAsDouble() in (2.0, 3.0)
                         and bond.GetIdx() not in seen_bonds):
                     seen_bonds.add(bond.GetIdx())
-                    cc_double_bond_count += 1
-    has_cc_double_bond = cc_double_bond_count > 0
+                    cc_multiple_bond_count += 1
+                    has_cc_triple_bond = has_cc_triple_bond or bond.GetBondTypeAsDouble() == 3.0
+    has_cc_multiple_bond = cc_multiple_bond_count > 0
 
     # Fatty acid trivial names by (carbon_count, double_bond_count).
     #
@@ -456,10 +460,12 @@ def get_acid_fragment_name(mol, acid_atoms: List[int]) -> str:
     # fragment and name it via the naming pipeline to get the full systematic
     # name including double bond positions (e.g., "octadeca-9,12-dienoic").
     # This prevents unsaturated acids from being named with saturated stems.
-    if has_cc_double_bond and not has_ring:
+    if has_cc_multiple_bond and not has_ring:
         acid_name = _name_acid_fragment_with_unsaturation(mol, acid_atoms)
         if acid_name:
             return acid_name
+        if has_cc_triple_bond:
+            return ""   # the stem below spells no triple bond: 'yne' endings, "General methodology" the Blue Book
 
     # Systematic for others - use centralized chain naming
     return get_acid_stem(carbon_count)
@@ -538,21 +544,20 @@ def _name_acid_fragment_with_unsaturation(mol, acid_atoms: List[int]) -> Optiona
     """
     acid_atoms_set = set(acid_atoms)
 
-    # Find the carbonyl carbon: the C with a double-bond to O
+    # Find the carbonyl carbon: the C with a double-bond to O, and of those the one bonded to the ester oxygen (outside
+    # the fragment): an acid that carries an acyloxy group holds a second C=O ('3-[(2-methylprop-2-enoyl)oxy]propanoic'),
+    # and capping that one named another acid, so the fragment got no name
     carbonyl_c = None
     for idx in acid_atoms:
         atom = mol.GetAtomWithIdx(idx)
         if atom.GetSymbol() != 'C':
             continue
-        for bond in atom.GetBonds():
-            nbr = bond.GetOtherAtom(atom)
-            if (nbr.GetSymbol() == 'O'
-                    and bond.GetBondTypeAsDouble() == 2.0
-                    and nbr.GetIdx() in acid_atoms_set):
-                carbonyl_c = idx
-                break
-        if carbonyl_c is not None:
-            break
+        if not any(bond.GetOtherAtom(atom).GetSymbol() == 'O' and bond.GetBondTypeAsDouble() == 2.0
+                   and bond.GetOtherAtomIdx(idx) in acid_atoms_set for bond in atom.GetBonds()):
+            continue
+        if carbonyl_c is None or any(nbr.GetSymbol() == 'O' and nbr.GetIdx() not in acid_atoms_set
+                                     for nbr in atom.GetNeighbors()):
+            carbonyl_c = idx
 
     if carbonyl_c is None:
         return None
@@ -2577,7 +2582,13 @@ def get_acyloxy_prefix(acid_name: str) -> str:
     # Works for both "-oic" (propanoic -> propanoyloxy) and "-ic" (generic)
     # Preserves original case (important for stereodescriptors like (11Z,14Z)-)
     if name_lower.endswith("ic"):
-        return name[:-2] + "yloxy"
+        acyl = name[:-2] + "yl"
+        # An acyl group with locants or a stereodescriptor is enclosed before 'oxy' ("[(4-methoxy-4-
+        # oxobutanoyl)oxy]", the Blue Book): 'prop-2-enoyloxy' cites two locant sets side by side.
+        if any(ch.isdigit() for ch in acyl) or acyl.startswith("("):
+            from ..assembly.naming_utils import apply_enclosing_marks
+            return apply_enclosing_marks(acyl, -1) + "oxy"
+        return acyl + "oxy"
 
     # Fallback: just append "yloxy"
     return name + "yloxy"
@@ -4809,6 +4820,12 @@ def name_polyol_polyester(mol, ester_matches: list) -> Optional[str]:
         if locant is None:
             return None
         ester_info.append((locant, acyloxy))
+    # Different acids: "## When anions are different, two methods are used" (the Blue Book),
+    # (1) the anion names after the polyol group or (2) one principal anion with the other ester groups as prefixes of
+    # its organyl group ('(formyloxy)methyl acetate'); the bare alkane with every ester as a prefix is neither, so this
+    # fallback declines and the method (2) name of the other routes stands ('2-[(but-2-ynoyl)oxy]ethyl benzoate').
+    if len({acyloxy for _locant, acyloxy in ester_info}) > 1:
+        return None
 
     # Group by acyloxy prefix
     from collections import defaultdict

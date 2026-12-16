@@ -266,8 +266,11 @@ _CONTROLS = [
     ("CC(=O)OCC(OC(C)=O)COC(C)=O", "propane-1,2,3-triyl triacetate", "propane-1,2,3-triyl triacetate"),
     # different anions: the PIN is method (1) of, 'butane-1,4-diyl acetate propanoate', which
     # OPSIN 2.9.0 cannot read (the read-back is how a name ships), so the acyloxy form of method (2), which the book
-    # accepts in general nomenclature, is the name and no tier labels it a PIN
-    ("CCC(=O)OCCCCOC(C)=O", "", "1-(acetyloxy)-4-(propanoyloxy)butane"),
+    # accepts in general nomenclature, is the name and no tier labels it a PIN. change-asserted-value (2026-12-15, lane
+    # lro): was '1-(acetyloxy)-4-(propanoyloxy)butane', which is neither method; method (2) cites the senior anion
+    # ('(formyloxy)methyl acetate', '2,3-bis(acetyloxy)propyl propanoate'); independent check: OPSIN reads it to
+    # the input; mutation: rules.esters.name_polyol_polyester naming different anions gives the old string again.
+    ("CCC(=O)OCCCCOC(C)=O", "", "4-(acetyloxy)butyl propanoate"),
 ]
 
 

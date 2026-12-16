@@ -24,29 +24,63 @@ greater number of skeletal atoms; (f) has the greater number of heteroatoms of a
 heteroatoms occurring earlier in the sequence", then the criteria of that decide between rings
 (``rules.ring_selection.ring_system_score``); rings that tie on it go by their substituents:
 '6-[4-(acetyloxy)phenyl]pyridin-3-yl acetate (PIN) (not 4-[5-(acetyloxy)pyridin-2-yl]phenyl acetate; the nitrogenous ring is
-senior to the carbocyclic ring)'. What this does not model: the heteroatoms of a chain and its unsaturation.
+senior to the carbocyclic ring)'. Two chains of one length go by their unsaturation before their substituents:
+"SENIORITY CRITERIA APPLICABLE TO RINGS, RING SYSTEMS, OR ACYCLIC CHAINS", "the senior ... principal chain:
+(a) has the greater number of multiple bonds; (b) has the greater number of double bonds", which come before the number of
+substituents: '3-methoxy-3-oxopropyl prop-2-enoate', not 'methyl 3-[(prop-2-enoyl)oxy]propanoate'. Before all
+of these the acid component has the greater number of acid groups: "The senior parent structure has the
+maximum number of substituents corresponding to the principal characteristic group (suffix)", the first criterion of the
+through the ester rule cites; the book shows the count deciding before ring over chain: 'bis[3-(methoxycarbonyl)
+phenyl] butanedioate (PIN) (not dimethyl 3,3'-[butanedioylbis(oxy)]dibenzoate; a dicarboxylic acid is senior to two
+monocarboxylic acids)', '3-(methoxycarbonyl)phenyl 2-methoxy-2-oxoethyl butanedioate (PIN)'. So a diacid
+fully esterified on both ends is the parent before a ring, longer or more unsaturated monoacid; a ring-nitrogen
+carboxy group is one of the ring's acid groups ('pyrrolidine-1-carboxylic acid (PIN)'). What this does not model: the
+heteroatoms of a chain.
 """
 from __future__ import annotations
 
 from typing import Optional, Sequence, Set, Tuple
 
-#: (skeletal atoms, sum of the heavy-atom degrees of those atoms) of an acyclic carbon chain: longer, then more branches
-_Arm = Tuple[int, int]
+#: (acid groups, skeletal atoms, multiple bonds, double bonds, sum of the heavy-atom degrees of those atoms) of an
+#: acyclic carbon chain: more acid groups (an acid component only; 0 for the alcohol side), then longer, then more
+#: multiple bonds, then more double bonds, then more branches
+_Arm = Tuple[int, int, int, int, int]
 
 
 def _heavy_degree(atom) -> int:
     return sum(1 for nb in atom.GetNeighbors() if nb.GetAtomicNum() > 1)
 
 
-def _arm(mol, idx: int, parent: int) -> _Arm:
-    """The best acyclic carbon chain that starts at ``idx`` and runs away from ``parent``. The acyclic carbon atoms of
-    a molecule form a forest, so a walk away from its start cannot meet itself."""
+def _is_carboxyl(mol, atom) -> bool:
+    """A carbon of a carboxylic acid group, its ester or its anion: an =O and a singly bonded O."""
+    double_o = single_o = False
+    for bond in atom.GetBonds():
+        other = bond.GetOtherAtom(atom)
+        if other.GetAtomicNum() == 8:
+            order = bond.GetBondTypeAsDouble()
+            double_o = double_o or order == 2.0
+            single_o = single_o or order == 1.0
+    return double_o and single_o
+
+
+def _bonded_arm(mol, idx: int, nb: int, groups: bool = False) -> _Arm:
+    """The best chain that starts at ``nb`` away from ``idx``, with the bond ``idx``-``nb`` counted in its unsaturation."""
+    acids, length, multiple, double, degrees = _arm(mol, nb, idx, groups)
+    order = mol.GetBondBetweenAtoms(idx, nb).GetBondTypeAsDouble()
+    return (acids, length, multiple + (order in (2.0, 3.0)), double + (order == 2.0), degrees)
+
+
+def _arm(mol, idx: int, parent: int, groups: bool = False) -> _Arm:
+    """The best acyclic carbon chain that starts at ``idx`` and runs away from ``parent``; with ``groups`` its carboxyl
+    carbons are counted first. The acyclic carbon atoms of a molecule form a forest, so a walk away from its start
+    cannot meet itself."""
     atom = mol.GetAtomWithIdx(idx)
-    best: _Arm = (0, 0)
+    best: _Arm = (0, 0, 0, 0, 0)
     for nb in atom.GetNeighbors():
         if nb.GetIdx() != parent and nb.GetAtomicNum() == 6 and not nb.IsInRing():
-            best = max(best, _arm(mol, nb.GetIdx(), idx))
-    return (1 + best[0], _heavy_degree(atom) + best[1])
+            best = max(best, _bonded_arm(mol, idx, nb.GetIdx(), groups))
+    own = int(groups and _is_carboxyl(mol, atom))
+    return (own + best[0], 1 + best[1], best[2], best[3], _heavy_degree(atom) + best[4])
 
 
 def _ring_system(mol, idx: int) -> Set[int]:
@@ -82,21 +116,28 @@ def _ring_component(mol, ring_atom: int) -> tuple:
     return (0, ring_system_score(mol, system), -(outside - 1))
 
 
-def _chain_component(length: int, degrees: int, own_atoms: int) -> tuple:
-    """``(1, -skeletal atoms, -substituents)``: each bond of the chain takes two of the degrees, the ``own_atoms`` heavy
-    atoms bonded to the chain are those of the ester group itself, and every other neighbour is a substituent."""
-    return (1, -length, -(degrees - 2 * (length - 1) - own_atoms))
+def _chain_component(arm: _Arm, own_atoms: int) -> tuple:
+    """``(1, -skeletal atoms, -multiple bonds, -double bonds, -substituents)``: each bond of the chain takes two of the
+    degrees, the ``own_atoms`` heavy atoms bonded to the chain are those of the ester group itself, and every other
+    neighbour is a substituent."""
+    _acids, length, multiple, double, degrees = arm
+    return (1, -length, -multiple, -double, -(degrees - 2 * (length - 1) - own_atoms))
 
 
 def _acid_component(mol, acyl_c: int, ester_o: int) -> tuple:
-    """The acid half: a ring acid when the acyl carbon is bonded to a ring carbon, else the acyl chain, whose first
-    skeletal atom is the acyl carbon (its =O and the ester oxygen are the ester group)."""
+    """The acid half: ``(-acid groups,) + component``, the component a ring acid when the acyl carbon is bonded to a ring
+    carbon, else the acyl chain, whose first skeletal atom is the acyl carbon (its =O and the ester oxygen are the ester
+    group). The acid groups are the carboxyl carbons of the acyl chain, or the acyl carbon (a lactone's is a ring atom) and
+    the carboxyl carbons bonded to the ring system."""
     acyl = mol.GetAtomWithIdx(acyl_c)
     ring_nb = next((nb.GetIdx() for nb in acyl.GetNeighbors() if nb.GetAtomicNum() == 6 and nb.IsInRing()), None)
     if ring_nb is not None:
-        return _ring_component(mol, ring_nb)
-    length, degrees = _arm(mol, acyl_c, ester_o)
-    return _chain_component(length, degrees, 2)
+        system = _ring_system(mol, ring_nb)
+        acids = {acyl_c} | {nb.GetIdx() for i in system for nb in mol.GetAtomWithIdx(i).GetNeighbors()
+                            if nb.GetIdx() not in system and nb.GetAtomicNum() == 6 and _is_carboxyl(mol, nb)}
+        return (-len(acids),) + _ring_component(mol, ring_nb)
+    arm = _arm(mol, acyl_c, ester_o, groups=True)
+    return (-arm[0],) + _chain_component(arm, 2)
 
 
 def _alcohol_component(mol, alkyl_c: int, ester_o: int) -> tuple:
@@ -105,11 +146,11 @@ def _alcohol_component(mol, alkyl_c: int, ester_o: int) -> tuple:
     attach = mol.GetAtomWithIdx(alkyl_c)
     if attach.IsInRing():
         return _ring_component(mol, alkyl_c)
-    arms = sorted((_arm(mol, nb.GetIdx(), alkyl_c) for nb in attach.GetNeighbors()
+    arms = sorted((_bonded_arm(mol, alkyl_c, nb.GetIdx()) for nb in attach.GetNeighbors()
                    if nb.GetIdx() != ester_o and nb.GetAtomicNum() == 6 and not nb.IsInRing()), reverse=True)[:2]
-    length = 1 + sum(a[0] for a in arms)
-    degrees = _heavy_degree(attach) + sum(a[1] for a in arms)
-    return _chain_component(length, degrees, 1)
+    chain = (0, 1 + sum(a[1] for a in arms), sum(a[2] for a in arms), sum(a[3] for a in arms),
+             _heavy_degree(attach) + sum(a[4] for a in arms))
+    return _chain_component(chain, 1)
 
 
 def ester_seniority_key(mol, ester_match: Sequence[int]) -> tuple:

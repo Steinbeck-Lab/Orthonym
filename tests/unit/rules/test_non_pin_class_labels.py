@@ -139,7 +139,10 @@ _DEMOTED = [
      "(2R)-2-{[(9Z,12Z)-octadeca-9,12-dienoyl]oxy}-1-(octadecyloxy)-3-"
      "(tetracosanoyloxy)propane"),
     ("CCOCC(COC(C)=O)OC(C)=O", "1,2-bis(acetyloxy)-3-ethoxypropane"),
-    ("CC(=O)OCC(C)OC(=O)CC", "1-(acetyloxy)-2-(propanoyloxy)propane"),
+    # a diol with two different acids takes method (2) of "When anions are different, two methods are used"
+    # (the Blue Book, example '2,3-bis(acetyloxy)propyl propanoate'): the senior (longer) acid is the
+    # anion, the other ester a prefix of the organyl group; acceptable, not the PIN ('propane-1,2-diyl acetate propanoate')
+    ("CC(=O)OCC(C)OC(=O)CC", "1-(acetyloxy)propan-2-yl propanoate"),
     # catalog names with no Blue Book standing (the three saturated parents left this list in LO3:
     # the builder's PIN is offered in place of the catalogue name, see _CONTROLS below)
     ("OCC1CCCN2CCCCC12", "(quinolizidin-1-yl)methanol"),

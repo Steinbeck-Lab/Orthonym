@@ -25,7 +25,7 @@ def _key(mol, match, ring_n: bool):
     if not ring_n:
         return ester_seniority_key(mol, match[1:])
     n, c, _o_dbl, o, r = match
-    return (_ring_component(mol, n), _alcohol_component(mol, r, o))
+    return ((-1,) + _ring_component(mol, n), _alcohol_component(mol, r, o))   # one acid group, as ester_seniority_key counts
 
 
 def _acid_key(mol) -> str:

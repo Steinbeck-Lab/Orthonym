@@ -1162,3 +1162,23 @@ def _route_amide_prefixes(_AMIDE_PRINCIPAL_FGS, all_prefixes, features, mol, pri
                                 f"N,N-{_mc(_arc, _arn, _wrap_n_substituent(_arn))}"
                             )
     return _GO_ON
+
+
+def demoted_ester_prefixes(mol, ester_matches, principal_chain, atom_to_locant):
+    """``(acyloxy prefixes with their locants, atoms of those esters)`` of the legacy ester demotion of
+    ``name_polyfunctional``, or None when an ester's acid side holds an atom of the principal chain. An acyloxy prefix
+    cites its acyl group inside the substituent, so such an ester is no acyloxy prefix of that chain (its word would
+    repeat the parent), and this path has no other form for it (no organyl word): it declines, and the functional class
+    producers name the esters. Its acid side can be almost the whole molecule, so no word is built first."""
+    from .esters import name_ester_as_prefix, parse_ester_fragments
+    parent, prefixes, atoms = set(principal_chain or ()), [], set()
+    for match in ester_matches:
+        if parent & set(parse_ester_fragments(mol, match)[0]):
+            return None
+        acyloxy = name_ester_as_prefix(mol, match)
+        if acyloxy:
+            atoms.update(match)
+            # the alkyl carbon (last in match) on the principal chain
+            alkyl_c = match[-1] if len(match) >= 4 else match[3] if len(match) > 3 else None
+            prefixes.append((acyloxy, atom_to_locant.get(alkyl_c) if alkyl_c is not None else None))
+    return prefixes, atoms
