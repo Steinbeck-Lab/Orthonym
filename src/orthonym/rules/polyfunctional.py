@@ -1722,7 +1722,7 @@ def name_polyfunctional(features: Any) -> Optional[str]:
         Complete IUPAC name string, or None if not polyfunctional
     """
     from .polyfunctional_parts import (  # noqa: F401
-        _GO_ON, _group_acyl_halide, _group_amidine, _group_chain_end_acid_derivative, _group_hydrazonamide, _group_hydrazonic_acid, _group_imidohydrazide, _group_in_named_branch, _group_on_chain_parent, _group_peroxy_acid, _group_primary_amide, _group_primary_amine, _group_secondary_amide, _group_substituted_amine, _group_sulfonamide_n, _group_tertiary_amide, _group_thioamide, _group_without_prefix_form, _route_amide_prefixes, _route_amide_principal, _route_amine_on_one_nitrogen, _route_ester_first, _route_ester_second, _route_without_chain,
+        _GO_ON, _group_acyl_halide, _group_amidine, _group_chain_end_acid_derivative, _group_hydrazonamide, _group_hydrazonic_acid, _group_imidohydrazide, _group_in_named_branch, _group_on_chain_parent, _group_peroxy_acid, _group_primary_amide, _group_primary_amine, _group_secondary_amide, _group_substituted_amine, _group_sulfonamide_n, _group_tertiary_amide, _group_thioamide, _group_without_prefix_form, _route_amide_prefixes, _route_amide_principal, _route_amine_on_one_nitrogen, _route_ester_first, _route_ester_second, _route_without_chain, demoted_ester_prefixes,
     )
     # Check if this is a polyfunctional compound
     if not getattr(features, 'is_polyfunctional', False):
@@ -1800,16 +1800,10 @@ def name_polyfunctional(features: Any) -> Optional[str]:
     # treat those branches as named (see ``_fg_prefix_atoms``).
     _demoted_ester_atoms: Set[int] = set()
     if principal_group == "ester":
-        from ..rules.esters import name_ester_as_prefix
-        ester_matches = features.functional_groups.get("ester", [])
-        for match in ester_matches:
-            acyloxy = name_ester_as_prefix(mol, match)
-            if acyloxy:
-                _demoted_ester_atoms.update(match)
-                # Find the alkyl carbon (last in match) on the principal chain
-                alkyl_c = match[-1] if len(match) >= 4 else match[3] if len(match) > 3 else None
-                locant = atom_to_locant.get(alkyl_c) if alkyl_c is not None else None
-                ester_acyloxy_prefixes.append((acyloxy, locant))
+        found = demoted_ester_prefixes(mol, features.functional_groups.get("ester", []), principal_chain, atom_to_locant)
+        if found is None:
+            return None     # an ester whose acid side holds the parent chain: the functional class producers name it
+        ester_acyloxy_prefixes, _demoted_ester_atoms = found
 
         if ester_acyloxy_prefixes:
             _esters_demoted = True

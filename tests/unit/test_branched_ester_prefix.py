@@ -106,10 +106,15 @@ class TestUnsaturatedAcidAcyloxyAtomOrderInvariance:
         # the C=C-dropped '(2-methylpropanoyl)oxy'.
         a = self._prefix("CC(=C)C(=O)OC")
         b = self._prefix("COC(=O)C(=C)C")
-        assert a == b == "2-methylprop-2-enoyloxy", (a, b)
+        # change-asserted-value (2026-12-15, lane lro): was '2-methylprop-2-enoyloxy'. An acyl group with locants is
+        # enclosed before 'oxy': '[(4-methoxy-4-oxobutanoyl)oxy]' (the Blue Book) and "Parentheses are
+        # used around simple substituent prefixes ... to separate locants of the same type referring to different
+        # structural elements"; independent check: OPSIN reads both spellings to the same structure, so only the
+        # book decides the marks; mutation: get_acyloxy_prefix without the enclosure gives the old string and fails here.
+        assert a == b == "(2-methylprop-2-enoyl)oxy", (a, b)
 
     def test_acrylate_keeps_double_bond(self):
-        assert self._prefix("C=CC(=O)OC") == "prop-2-enoyloxy"
+        assert self._prefix("C=CC(=O)OC") == "(prop-2-enoyl)oxy"     # enclosed: see the test above
 
     def test_saturated_isobutyrate_unchanged(self):
         # The saturated sibling must still take the branched-count path.

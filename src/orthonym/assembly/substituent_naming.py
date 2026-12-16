@@ -6510,7 +6510,7 @@ def _check_retained_substituent(
 
 
 def _located_acyclic_alkyl_name(mol, sub_atoms, attach_idx, with_pos=False,
-                                allow_functional=False):
+                                allow_functional=False, pin_chain=False):
     """Name an acyclic, all-carbon, saturated substituent by its OWN principal
     chain, numbered from the free valence (/ /).
 
@@ -6593,7 +6593,7 @@ def _located_acyclic_alkyl_name(mol, sub_atoms, attach_idx, with_pos=False,
         if attach_idx not in carbon_set:
             return None
         return _located_fg_assemble(mol, sub_atoms, attach_idx, carbon_set,
-                                    ring_info, with_pos)
+                                    ring_info, with_pos, pin_chain)
     for idx in sub_set:
         atom = mol.GetAtomWithIdx(idx)
         if atom.GetFormalCharge() != 0:
@@ -6758,7 +6758,7 @@ def _located_acyclic_alkyl_name(mol, sub_atoms, attach_idx, with_pos=False,
     return _ret(built(f"{prefix}{stem}an-{k}-yl", substituted=bool(branch_groups)), k)
 
 
-def _located_fg_assemble(mol, sub_atoms, attach_idx, carbon_set, ring_info, with_pos):
+def _located_fg_assemble(mol, sub_atoms, attach_idx, carbon_set, ring_info, with_pos, pin_chain=False):
     """ FG-capable located substituent assembly (see ``_located_acyclic_alkyl_name``
     ``allow_functional``). The parent is the longest ACYCLIC carbon chain through the
     free valence (numbered from the free valence); every off-chain
@@ -6862,7 +6862,7 @@ def _located_fg_assemble(mol, sub_atoms, attach_idx, carbon_set, ring_info, with
     chain, branch_groups = picked
     k = chain.index(attach_idx) + 1
     chain_pos = {a: i + 1 for i, a in enumerate(chain)}
-    multiple = chain_multiple_bonds(mol, chain, carbon_set, k)
+    multiple = chain_multiple_bonds(mol, chain, carbon_set, k, pin_chain)
     if multiple is None:
         return None
 
@@ -8837,7 +8837,7 @@ def _name_substituent_fragment_uncached(
                 # recomputation silently replacing a correct name.
                 _r = _located_acyclic_alkyl_name(
                     mol, list(sub_atoms), attach_idx, allow_functional=True,
-                    with_pos=True)
+                    with_pos=True, pin_chain=_fg_pin)
                 _fg_name = _r[0] if _r is not None else None
                 _fg_located = _r if _r is not None else None
         except Exception as _exc:  # noqa: BLE001

@@ -36,7 +36,7 @@ def located_organyl_words(mol, organyls: List[str], ate: str, sort_key: Callable
     m = _LOCANTS.search(ate)
     locants = m.group(1).split(",") if m else (["1", str(chain_length)] if chain_length > 1 and ate.endswith("dioate")
                                                  else [])
-    if len(locants) != len(organyls) or not 2 <= len(organyls) <= 4 or _has_unlocanted_prefix(ate):
+    if len(locants) != len(organyls) or not 2 <= len(organyls) <= 4 or _has_unlocanted_prefix(ate, chain_length):
         return None
     target = Chem.MolToSmiles(mol, isomericSmiles=False)
     names = set()
@@ -61,13 +61,27 @@ def located_organyl_words(mol, organyls: List[str], ate: str, sort_key: Callable
     return found[0] if len(found) == 1 else None
 
 
-def _has_unlocanted_prefix(ate: str) -> bool:
+def _has_unlocanted_prefix(ate: str, chain_length: int = 0) -> bool:
     """True when a prefix of the anion has no locant, or the anion cannot be read: the acid dropped it because its
     two acid positions were alike ('chlorobutanedioic acid (PIN)', the Blue Book); the
     organyl locants tell those positions apart, so the prefix needs its locant again ('4-ethyl 1-methyl
-    2-methylbutanedioate'), which this does not build."""
+    2-methylbutanedioate'), which this does not build. A prefix the reader does not know stays in the text of the
+    chain '-dioate' ('carbonochloridoylbutanedioate'), so in the main unit the text that ends in the anion must start
+    with the chain stem or follow a locant ('2-carbonochloridoylpentanedioate'); else its missing locant would go
+    unseen."""
     from ..validation.spelling.models import read_units
     parsed = read_units(ate)
     if parsed is None:
         return True
+    if chain_length > 1 and ate.endswith("dioate"):
+        from ..data.chain_names import get_chain_prefix
+        stem = get_chain_prefix(chain_length)
+        for p in parsed[2]:
+            if p.unit.encl is not None:
+                continue
+            toks = p.unit.toks
+            last = max((i for i, t in enumerate(toks) if t.kind == 'TXT'), default=None)
+            if last is None or (not toks[last].text.startswith(stem)
+                                and (last == 0 or toks[last - 1].kind != 'LOC')):
+                return True
     return any(not x.locs for p in parsed[2] for x in p.prefixes)

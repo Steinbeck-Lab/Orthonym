@@ -754,15 +754,19 @@ class TestAcylPrefixUsesPinAcidStem:
     # unsaturation branch runs first and returns the full systematic stem, which
     # is verbatim the Blue Book PIN -- e.g. oleic acid is
     # '(9Z)-octadec-9-enoic acid (PIN)' at.
+    # change-asserted-value (2026-12-15, lane lro): the stems are unchanged; the acyl group with its stereodescriptor and
+    # locants is now enclosed before 'oxy' ('(9Z)-octadec-9-enoyloxy' -> '[(9Z)-octadec-9-enoyl]oxy'):
+    # '[(4-methoxy-4-oxobutanoyl)oxy]' (the Blue Book); independent check: OPSIN reads both to
+    # one structure; mutation: rules.esters.get_acyloxy_prefix without the enclosure fails these rows.
     UNSATURATED = [
         (r"CCCCCCCC/C=C\CCCCCCCC(=O)OCC(=O)O",
-         "(9Z)-octadec-9-enoyloxy", "oleoyloxy"),
+         "[(9Z)-octadec-9-enoyl]oxy", "oleoyloxy"),
         (r"CCCCC/C=C\C/C=C\CCCCCCCC(=O)OCC(=O)O",
-         "(9Z,12Z)-octadeca-9,12-dienoyloxy", "linoleoyloxy"),
+         "[(9Z,12Z)-octadeca-9,12-dienoyl]oxy", "linoleoyloxy"),
         (r"CC/C=C\C/C=C\C/C=C\CCCCCCCC(=O)OCC(=O)O",
-         "(9Z,12Z,15Z)-octadeca-9,12,15-trienoyloxy", "linolenoyloxy"),
+         "[(9Z,12Z,15Z)-octadeca-9,12,15-trienoyl]oxy", "linolenoyloxy"),
         (r"CCCCC/C=C\C/C=C\C/C=C\C/C=C\CCCC(=O)OCC(=O)O",
-         "(5Z,8Z,11Z,14Z)-icosa-5,8,11,14-tetraenoyloxy", "arachidonoyloxy"),
+         "[(5Z,8Z,11Z,14Z)-icosa-5,8,11,14-tetraenoyl]oxy", "arachidonoyloxy"),
     ]
 
     @pytest.mark.parametrize("smiles,expected,withdrawn", SATURATED + UNSATURATED)
