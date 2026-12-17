@@ -148,7 +148,26 @@ def choose_split(mol, group: List[Dict], best: Dict, style: str, name_split, ade
     is the engine's coverage gate and ``exhausted()`` its exploration budget. The splits are taken rank by rank
     (criteria 1 and 2, ``ester_split_rank``); the first rank with an adequate name decides by the name order. When
     that rank was not named in full (the cap, or the budget ended the naming), the name is recorded as an
-    uncertified PIN-form name, and so is ``best``'s when no split was adequate and some were never named."""
+    uncertified PIN-form name, and so is ``best``'s when no split was adequate and some were never named.
+
+    A split that is not chosen leaves no producer record (the whole-call source and OPSIN verdict its naming wrote,
+    ``metrics.provenance.producer_record``): each split is named from the record the comparison started with, and the
+    record of the split returned is kept. The name-scoped records (non-PIN fragments and labels) stay, as everywhere:
+    they only label a name that carries them."""
+    from ..metrics.provenance import producer_record, restore_producer_record
+    start = producer_record()
+    records: Dict[int, tuple] = {}
+
+    def _name(bond: Dict) -> Optional[str]:
+        restore_producer_record(start)
+        try:
+            name = name_split(mol, bond, style)
+        except BaseException:
+            restore_producer_record(start)
+            raise
+        records[bond["bond_idx"]] = producer_record()
+        return name
+
     ranks: Dict[tuple, List[Dict]] = {}
     for bond in group:
         ranks.setdefault(ester_split_rank(mol, bond), []).append(bond)
@@ -161,12 +180,13 @@ def choose_split(mol, group: List[Dict], best: Dict, style: str, name_split, ade
             if named and exhausted():
                 complete = False
                 break
-            named[bond["bond_idx"]] = name_split(mol, bond, style)
+            named[bond["bond_idx"]] = _name(bond)
         scored = [(name_order_key(named[b["bond_idx"]]), b) for b in members
                   if named.get(b["bond_idx"]) and adequate(named[b["bond_idx"]], mol, b)]
         if scored:
             _, winner = min(scored, key=lambda s: s[0])
             name = named[winner["bond_idx"]]
+            restore_producer_record(records[winner["bond_idx"]])
             if not complete:
                 from ..metrics.provenance import record_uncertified_pin_name
                 record_uncertified_pin_name(name)
@@ -175,7 +195,8 @@ def choose_split(mol, group: List[Dict], best: Dict, style: str, name_split, ade
             break
     unnamed = any(b["bond_idx"] not in named for b in group)     # the comparison stopped before every split
     if best["bond_idx"] not in named:
-        named[best["bond_idx"]] = name_split(mol, best, style)
+        named[best["bond_idx"]] = _name(best)
+    restore_producer_record(records[best["bond_idx"]])
     if unnamed and named[best["bond_idx"]]:
         from ..metrics.provenance import record_uncertified_pin_name
         record_uncertified_pin_name(named[best["bond_idx"]])

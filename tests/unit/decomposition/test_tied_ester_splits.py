@@ -291,3 +291,48 @@ def test_the_engine_choice_after_a_cut_comparison_is_uncertified(monkeypatch):
         return bond, name, tuple(get_provenance().get("uncertified_pin_names") or ())
     bond, name, uncertified = contextvars.Context().run(run)
     assert bond is best and uncertified == (name,)
+
+
+def test_a_split_not_chosen_leaves_no_producer_record(monkeypatch):
+    """Two splits of one rank: the one the name order puts first is named first and wins, and the loser, named after
+    it, writes another whole-call source. The comparison keeps the winner's record, so a discarded candidate's source
+    cannot label the name returned."""
+    import contextvars
+    from orthonym.decomposition import tied_splits
+    from orthonym.metrics.provenance import producer_record, record_source
+    monkeypatch.setattr(tied_splits, "ester_split_rank", lambda mol, bond: ((1, -2), ()))
+    mol = Chem.MolFromSmiles(DIESTER)
+    bonds = _ester_bonds(mol)
+
+    def name_split(m, b, style):
+        first = b is bonds[0]
+        record_source("winner_source" if first else "loser_source")
+        return "aaa name" if first else "zzz name"
+
+    def run():
+        record_source("before")
+        bond, name = tied_splits.choose_split(mol, bonds, bonds[0], "pin", name_split,
+                                              lambda n, m, b: True, lambda: False)
+        return bond, name, producer_record()[0]
+    bond, name, source = contextvars.Context().run(run)
+    assert (bond is bonds[0], name, source) == (True, "aaa name", "winner_source")
+
+
+def test_a_comparison_that_raises_leaves_the_record_it_started_with(monkeypatch):
+    import contextvars
+    from orthonym.decomposition import tied_splits
+    from orthonym.metrics.provenance import producer_record, record_source
+    monkeypatch.setattr(tied_splits, "ester_split_rank", lambda mol, bond: ((1, -2), ()))
+    mol = Chem.MolFromSmiles(DIESTER)
+    bonds = _ester_bonds(mol)
+
+    def name_split(m, b, style):
+        record_source("half_done")
+        raise KeyboardInterrupt
+
+    def run():
+        record_source("before")
+        with pytest.raises(KeyboardInterrupt):
+            tied_splits.choose_split(mol, bonds, bonds[0], "pin", name_split, lambda n, m, b: True, lambda: False)
+        return producer_record()[0]
+    assert contextvars.Context().run(run) == "before"
