@@ -57,7 +57,14 @@ THREE = [
 #: user decision 2026-10-31): the default tier declines it, and best-effort offers it labelled best_effort
 #: (``default_tier_offer._withheld_chapter_p10_row``); the other five keep the stereo-layer class
 TROPINE = SIX[2]
-STEREO_LAYER = [s for s in SIX if s != TROPINE]
+#: the glycoside of myo-inositol is a carbohydrate derivative: its name carries no PIN label either, so the default tier
+#: declines it (rules/carbohydrate_class; decision 2026-12-17)
+#: CHANGED ASSERTED VALUE (2026-12-17, lane sugar): a carbohydrate derivative carries no PIN label (
+#: INTRODUCTION; internal notes independent check:
+#: no sugar ring with a hydroxy group and no alditol/aldonic chain of four or more carbons among the book's PIN
+#: examples; mutation: the old value holds without rules/carbohydrate_class in the namer)
+GLYCOSIDE = SIX[5]
+STEREO_LAYER = [s for s in SIX if s not in (TROPINE, GLYCOSIDE)]
 
 #: the fields of a row the offer must hand over as the default tier gives them
 ROW_FIELDS = ("name", "tier", "is_pin", "source", "opsin", "gates_passed", "gate_outcome", "verified",
@@ -554,3 +561,13 @@ def test_the_default_tier_keeps_the_pin_spelling_and_is_not_offered_anything():
     assert default["name"] == NEUTRAL_PIN and default["tier"] == "pin_verified", default
     assert default["verified"] == "opsin_twin", default
     assert default_tier_offer.default_tier_row_for(Orthonym(style="pin"), "CSO") is None
+
+
+@pytest.mark.opsin_gate
+def test_the_glycoside_is_named_at_best_effort_below_the_pin():
+    assert default_tier_row(GLYCOSIDE)["tier"] == "abstain"
+    row = name_best_effort(GLYCOSIDE)
+    # the name of the default tier before 2026-12-17; the stereo layer is unread (best_effort, not systematic_verified)
+    assert (row["name"], row["tier"]) == (
+        "N-[(2R,3R,4R,5S,6R)-4,5-dihydroxy-6-(hydroxymethyl)-2-{[(1S,2R,3R,4S,5S,6R)-2,3,4,5,6-"
+        "pentahydroxycyclohexyl]oxy}oxan-3-yl]acetamide", "best_effort"), row

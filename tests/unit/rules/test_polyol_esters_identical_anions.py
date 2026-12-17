@@ -30,6 +30,17 @@ from orthonym.validation.opsin_roundtrip import opsin_roundtrip_check
     ("ClCC(=O)OCC(OC(=O)CCl)C(OC(=O)CCl)COC(=O)CCl", "butane-1,2,3,4-tetrayl tetrakis(chloroacetate)"),
 ])
 def test_identical_anions_of_a_polyol_are_cited_once_with_the_multiplicative_prefix(smiles, expected):
+    from orthonym.rules.carbohydrate_class import no_pin_carbohydrate
+    if no_pin_carbohydrate(smiles):     # an ester of a tetritol, pentitol or hexitol: below the PIN
+        # CHANGED ASSERTED VALUE (2026-12-17, lane sugar): a carbohydrate derivative carries no PIN label (
+        # INTRODUCTION; internal notes independent check:
+        # no sugar ring with a hydroxy group and no alditol/aldonic chain of four or more carbons among the book's PIN
+        # examples; mutation: the old value holds without rules/carbohydrate_class in the namer)
+        assert _tiered_namer("pin", "pin").name_tiered(smiles)["tier"] == "abstain"
+        row = _tiered_namer("pin", "best-effort").name_tiered(smiles)
+        assert row["name"] == expected and row["tier"] == "systematic_verified", row
+        assert opsin_roundtrip_check(smiles, row["name"])["passed"], row["name"]
+        return
     row = _tiered_namer("pin", "pin").name_tiered(smiles)
     assert row["name"] == expected and row["tier"] == "pin_verified"
     assert opsin_roundtrip_check(smiles, row["name"])["passed"], row["name"]
@@ -40,8 +51,9 @@ def test_identical_anions_of_a_polyol_are_cited_once_with_the_multiplicative_pre
 def test_the_lipid_path_keeps_glycerol_and_does_not_claim_the_tetraol():
     glycerol = _tiered_namer("pin", "pin").name_tiered("CC(=O)OCC(OC(C)=O)COC(C)=O")
     assert glycerol["name"] == "propane-1,2,3-triyl triacetate" and glycerol["producer"] == "outer:lipid"
-    tetraol = _tiered_namer("pin", "pin").name_tiered("CC(=O)OCC(OC(C)=O)C(OC(C)=O)COC(C)=O")
-    assert tetraol["producer"] == "inner:ester_family"
+    # the tetritol ester is a carbohydrate derivative (no PIN label, 2026-12-17): its producer is read at best-effort
+    tetraol = _tiered_namer("pin", "best-effort").name_tiered("CC(=O)OCC(OC(C)=O)C(OC(C)=O)COC(C)=O")
+    assert tetraol["producer"] == "inner:ester_family", tetraol
 
 
 @pytest.mark.unit

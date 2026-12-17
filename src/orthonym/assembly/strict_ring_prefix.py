@@ -324,8 +324,8 @@ def _sugar_rings(mol, within=None):
 
 
 def carbohydrate_core(mol, core) -> bool:
-    """True when the core holds a pyranose / furanose pattern. "Carbohydrates"
-    (the Blue Book): carbohydrate names are the PINs, the systematic oxane name is not."""
+    """True when the core holds a pyranose / furanose pattern. "Carbohydrates" (the Blue Book)
+    identifies no PIN for carbohydrates, systematic names included (rules/carbohydrate_class, 2026-12-17)."""
     return next(_sugar_rings(mol, set(core)), None) is not None
 
 

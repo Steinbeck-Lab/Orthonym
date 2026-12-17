@@ -47,6 +47,17 @@ ROWS = [
 
 @pytest.mark.parametrize("smiles,expected", ROWS)
 def test_name_and_readback(namer, smiles, expected):
+    from orthonym.rules.carbohydrate_class import no_pin_carbohydrate
+    if no_pin_carbohydrate(smiles):     # a 6-sulfo sugar: the name below the PIN
+        # CHANGED ASSERTED VALUE (2026-12-17, lane sugar): a carbohydrate derivative carries no PIN label (
+        # INTRODUCTION; internal notes independent check:
+        # no sugar ring with a hydroxy group and no alditol/aldonic chain of four or more carbons among the book's PIN
+        # examples; mutation: the old value holds without rules/carbohydrate_class in the namer)
+        from tests.support.default_tier import declined_pin_row
+        row = declined_pin_row(smiles)
+        assert row["name"] == expected and row["tier"] == "systematic_verified", row
+        assert same_key(smiles, expected), expected
+        return
     row = namer.name_tiered(smiles)
     assert row["name"] == expected and row["tier"] == "pin_verified", row["name"]
     assert same_key(smiles, expected), expected

@@ -19,6 +19,7 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 
 from rdkit import Chem
 
+from .rules.carbohydrate_class import no_pin_carbohydrate as _no_pin_sugar  # the no-PIN-status demotions
 from . import failure_mode as _failure_mode
 from . import input_mol as _input_mol
 from .data import (
@@ -6146,10 +6147,9 @@ class Orthonym:
                 and _is_metal_adduct_without_pin(smiles, name)):
             tier = SYSTEMATIC_VERIFIED if opsin in _pv.VERIFIED_OPSIN_LABELS else BEST_EFFORT
             is_pin = False
-        # A carbon-free compound ('sodium chloride', 'sulfuric acid', 'chloranyl') has a
-        # preselected name at most, never a PIN (the quotes are in
-        # ``_is_carbon_free_compound``; user decision 2026-11-02). Same demotion.
-        if tier in (PIN_VERIFIED, PIN_UNVERIFIED) and _is_carbon_free_compound(smiles):
+        # A carbon-free compound has a preselected name at most, never a PIN (user decision 2026-11-02),
+        # nor has a carbohydrate (rules/carbohydrate_class, decision 2026-12-17). Same demotion.
+        if tier in (PIN_VERIFIED, PIN_UNVERIFIED) and (_is_carbon_free_compound(smiles) or _no_pin_sugar(smiles)):
             tier = SYSTEMATIC_VERIFIED if opsin in _pv.VERIFIED_OPSIN_LABELS else BEST_EFFORT
             is_pin = False
         # Review fixes (a performance pass): a salt of element ions with a metal cation and a

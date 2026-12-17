@@ -164,6 +164,11 @@ def test_a_tie_keeps_the_prefix_locants_with_their_multiplicity():
     # the prefixes together, so it is no tie under (f) and the oxan-4-yl keeps its numbering
     from orthonym import Orthonym
     smiles = "COc1cc(C(=O)Nc2c(O)c3ccc(OC4OC(C)(C)C(OC)C(OC(=O)c5ccc(C)[nH]5)C4O)cc3oc2=O)ccc1O"
-    row = Orthonym().name_tiered(smiles)
-    assert row["tier"] == "pin_verified", row
+    # CHANGED ASSERTED VALUE (2026-12-17, lane sugar): a carbohydrate derivative carries no PIN label (
+    # INTRODUCTION; internal notes independent check:
+    # no sugar ring with a hydroxy group and no alditol/aldonic chain of four or more carbons among the book's PIN
+    # examples; mutation: the old value holds without rules/carbohydrate_class in the namer)
+    from tests.support.default_tier import declined_pin_row
+    row = declined_pin_row(smiles)          # a noviose glycoside
+    assert row["tier"] == "systematic_verified", row
     assert "-3-methoxy-2,2-dimethyloxan-4-yl 5-methyl-1H-pyrrole-2-carboxylate" in row["name"], row

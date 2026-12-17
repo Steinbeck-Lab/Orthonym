@@ -37,7 +37,8 @@ def _dt_name(smiles):
 
 def _dt_row(smiles):
     from orthonym import Orthonym
-    if smiles in DEFAULT_TIER_DECLINES and default_tier_rule_applies():
+    from orthonym.rules.carbohydrate_class import no_pin_carbohydrate
+    if (smiles in DEFAULT_TIER_DECLINES or no_pin_carbohydrate(smiles)) and default_tier_rule_applies():
         return declined_pin_row(smiles)
     return Orthonym(style="pin").name_tiered(smiles)
 
@@ -62,9 +63,14 @@ PHOSPHONATOOXY_NAMES = [
 @pytest.mark.parametrize("smiles,expected", PHOSPHONATOOXY_NAMES,
                          ids=[e for _, e in PHOSPHONATOOXY_NAMES])
 def test_phosphonatooxy_junior_anion(smiles, expected):
+    from orthonym.rules.carbohydrate_class import no_pin_carbohydrate
     r = _dt_row(smiles)
     assert r["name"] == expected
-    assert r["tier"] == "pin_verified"
+    # CHANGED ASSERTED VALUE (2026-12-17, lane sugar): a carbohydrate derivative carries no PIN label (
+    # INTRODUCTION; internal notes independent check:
+    # no sugar ring with a hydroxy group and no alditol/aldonic chain of four or more carbons among the book's PIN
+    # examples; mutation: the old value holds without rules/carbohydrate_class in the namer)
+    assert r["tier"] == ("systematic_verified" if no_pin_carbohydrate(smiles) else "pin_verified")
     assert name_is_rt_exact(expected, smiles)
 
 

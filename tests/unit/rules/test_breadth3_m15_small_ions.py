@@ -28,6 +28,7 @@ import pytest
 from rdkit import Chem
 
 from orthonym import Orthonym
+from orthonym.rules.carbohydrate_class import no_pin_carbohydrate
 from tests.support.rt_assert import _independent_parse
 from tests.support.default_tier import (  # noqa: E402
     declined_pin_row,
@@ -62,12 +63,19 @@ def _pin_row(smiles):
     # 2026-11-02; PREFERRED IUPAC NAMES, the Blue Book: the label 'PIN' goes to names of compounds
     # "that also contain at least one carbon atom in their structure"; "... the label 'preselected name'
     # is added to appropriate names"): the strict path's row is asserted, and best-effort gives the same name
-    if (smiles in DEFAULT_TIER_DECLINES or _carbon_free(smiles)) and default_tier_rule_applies():
+    if (smiles in DEFAULT_TIER_DECLINES or _carbon_free(smiles) or no_pin_carbohydrate(smiles)) \
+            and default_tier_rule_applies():
         return declined_pin_row(smiles)
     return Orthonym().name_tiered(smiles)
 
 
 def _assert_named(smiles, expected, tiers):
+    # CHANGED ASSERTED VALUE (2026-12-17, lane sugar): a carbohydrate derivative carries no PIN label (
+    # INTRODUCTION; internal notes independent check:
+    # no sugar ring with a hydroxy group and no alditol/aldonic chain of four or more carbons among the book's PIN
+    # examples; mutation: the old value holds without rules/carbohydrate_class in the namer)
+    if no_pin_carbohydrate(smiles):
+        tiers = {"systematic_verified"}
     row = _pin_row(smiles)
     assert row["name"] == expected, row
     assert row["tier"] in tiers, row

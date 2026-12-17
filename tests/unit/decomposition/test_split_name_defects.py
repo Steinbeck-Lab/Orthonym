@@ -49,16 +49,20 @@ def test_an_acid_named_without_a_producer_record_is_no_non_pin_fragment(clean_pr
 
 
 @pytest.mark.opsin_gate
-@pytest.mark.parametrize("smiles, name", [
+@pytest.mark.parametrize("smiles, name, tier", [
+    # CHANGED ASSERTED VALUE (2026-12-17, lane sugar): a carbohydrate derivative carries no PIN label (
+    # INTRODUCTION; internal notes independent check:
+    # no sugar ring with a hydroxy group and no alditol/aldonic chain of four or more carbons among the book's PIN
+    # examples; mutation: the old value holds without rules/carbohydrate_class in the namer)
     ("CO[C@@H]1O[C@H](CO)[C@@H](O[C@@H]2O[C@H](CO)[C@H](O)[C@H](O)[C@H]2O)[C@H](O[C@@H]2O[C@@H](C)[C@H](O)"
      "[C@@H](O)[C@H]2O)[C@H]1NC(C)=O",
      "N-[(2R,3R,4R,5S,6R)-6-(hydroxymethyl)-2-methoxy-5-{[(2S,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]"
-     "oxy}-4-{[(2S,3R,4R,5R,6S)-3,4,5-trihydroxy-6-methyloxan-2-yl]oxy}oxan-3-yl]acetamide"),
+     "oxy}-4-{[(2S,3R,4R,5R,6S)-3,4,5-trihydroxy-6-methyloxan-2-yl]oxy}oxan-3-yl]acetamide", "systematic_verified"),
     ("CC(=O)OCCC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3C[C@H](OC(C)=O)[C@@H]4C[C@H](OC(C)=O)CC[C@]4(C)[C@H]3CC[C@]12C",
      "(3R,5R,6S,8S,9S,10R,13R,14S,17R)-6-(acetyloxy)-17-[(2R)-5-(acetyloxy)pentan-2-yl]-10,13-dimethylhexadecahydro-"
-     "1H-cyclopenta[a]phenanthren-3-yl acetate"),
+     "1H-cyclopenta[a]phenanthren-3-yl acetate", "pin_verified"),
 ])
-def test_the_best_effort_tier_names_them_with_a_pin(smiles, name):
+def test_the_best_effort_tier_names_them_with_a_pin(smiles, name, tier):
     from tests.support.pin_tiers import tier_row
     row = tier_row(smiles, "best-effort")
-    assert (row["name"], row["tier"]) == (name, "pin_verified")
+    assert (row["name"], row["tier"]) == (name, tier)

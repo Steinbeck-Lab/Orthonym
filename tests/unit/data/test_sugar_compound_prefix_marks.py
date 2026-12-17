@@ -30,13 +30,18 @@ def test_sugar_compound_prefix_marks(smiles, name):
 
 
 @pytest.mark.parametrize("smiles,name", [
-    # one compound acylate word: the systematic ester name is the PIN (the functional-class sugar name declines)
+    # one compound acylate word: the systematic ester name (the functional-class sugar name declines)
     ("CC(O)c1cccc2nc3c(C(=O)O[C@H]4[C@H](O)[C@@H](O)[C@H](C)O[C@@H]4O)cccc3nc12",
      "(2S,3S,4R,5R,6S)-2,4,5-trihydroxy-6-methyloxan-3-yl 6-(1-hydroxyethyl)phenazine-1-carboxylate"),
     ("O=C(OC[C@H]1O[C@@H](O)[C@H](O)[C@@H](O)[C@@H]1O)c1cc(O)c(O)c(O)c1",
      "[(2R,3S,4S,5R,6R)-3,4,5,6-tetrahydroxyoxan-2-yl]methyl 3,4,5-trihydroxybenzoate"),
 ])
 def test_one_compound_acylate_word_keeps_the_systematic_pin(smiles, name):
-    row = tier_row(smiles, "pin")
-    assert (row["name"], row["tier"]) == (name, "pin_verified"), row
+    # CHANGED ASSERTED VALUE (2026-12-17, lane sugar): a carbohydrate derivative carries no PIN label (
+    # INTRODUCTION; internal notes independent check:
+    # no sugar ring with a hydroxy group and no alditol/aldonic chain of four or more carbons among the book's PIN
+    # examples; mutation: the old value holds without rules/carbohydrate_class in the namer)
+    assert tier_row(smiles, "pin")["tier"] == "abstain"
+    row = tier_row(smiles, "best-effort")
+    assert (row["name"], row["tier"]) == (name, "systematic_verified"), row
     assert_full_rt(row["name"], smiles)
