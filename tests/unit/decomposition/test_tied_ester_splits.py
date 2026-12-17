@@ -160,3 +160,134 @@ def test_symmetric_esters_are_one_split():
     mol = Chem.MolFromSmiles(DIESTER)
     bonds = _ester_bonds(mol)
     assert len(tied_ester_splits(mol, bonds, bonds[0], _split_balance)) == 2
+
+
+# ---- the ranks first, and a comparison that did not name every split of its rank certifies no PIN ----
+
+OCTITOL_OCTAACETATE = ("CC(=O)OC[C@H](OC(C)=O)[C@@H](OC(C)=O)[C@H](OC(C)=O)[C@H](OC(C)=O)[C@@H](OC(C)=O)"
+                       "[C@H](OC(C)=O)COC(C)=O")
+
+
+def test_only_the_senior_rank_is_named():
+    """Criteria 1 and 2 of the module docstring need no name: the split of the junior rank is not named
+    when the senior one gives an adequate name."""
+    from orthonym.decomposition.tied_splits import choose_split
+    mol = Chem.MolFromSmiles(DIESTER)
+    bonds = _ester_bonds(mol)
+    longer = next(b for b in bonds if _chain_atoms(mol, b) == 4)
+    asked = []
+
+    def name_split(m, b, style):
+        asked.append(b["bond_idx"])
+        return "zzz name" if b is longer else "aaa name"
+    for group in (bonds, bonds[::-1]):
+        asked.clear()
+        bond, name = choose_split(mol, group, group[0], "pin", name_split, lambda n, m, b: True, lambda: False)
+        assert (bond["bond_idx"], name, asked) == (longer["bond_idx"], "zzz name", [longer["bond_idx"]])
+
+
+def _one_rank_choice(n_bonds, monkeypatch):
+    """choose_split over the first ``n_bonds`` acetates of an octitol octaacetate, all of one rank; returns the
+    names asked, the winner's name and the uncertified PIN-form names recorded."""
+    import contextvars
+    from orthonym.decomposition import tied_splits
+    from orthonym.decomposition.bond_cleavage import find_cleavable_bonds
+    from orthonym.metrics.provenance import get_provenance
+    monkeypatch.setattr(tied_splits, "ester_split_rank", lambda mol, bond: ((1, -2), ()))
+    mol = Chem.MolFromSmiles(OCTITOL_OCTAACETATE)
+    bonds = [b for b in find_cleavable_bonds(mol) if b["type"] == "ester"][:n_bonds]
+    assert len(bonds) == n_bonds
+    asked = []
+
+    def name_split(m, b, style):
+        asked.append(b["bond_idx"])
+        return f"name {b['bond_idx']:03d}"
+
+    def run():
+        _bond, name = tied_splits.choose_split(mol, bonds, bonds[0], "pin", name_split,
+                                               lambda n, m, b: True, lambda: False)
+        return name, tuple(get_provenance().get("uncertified_pin_names") or ())
+    name, uncertified = contextvars.Context().run(run)
+    return asked, name, uncertified
+
+
+def test_a_rank_above_the_cap_records_its_name_as_uncertified(monkeypatch):
+    """Eight splits of one rank: six are named, so the comparison did not see them all, and the name it gives is
+    not certified as the preferred one."""
+    from orthonym.decomposition.tied_splits import MAX_TIED_SPLITS
+    asked, name, uncertified = _one_rank_choice(MAX_TIED_SPLITS + 2, monkeypatch)
+    assert len(asked) == MAX_TIED_SPLITS
+    assert uncertified == (name,)
+
+
+def test_a_rank_named_in_full_records_nothing(monkeypatch):
+    from orthonym.decomposition.tied_splits import MAX_TIED_SPLITS
+    asked, name, uncertified = _one_rank_choice(MAX_TIED_SPLITS, monkeypatch)
+    assert len(asked) == MAX_TIED_SPLITS
+    assert uncertified == ()
+
+
+SUCROSE_OCTAACETATE = ("CC(=O)OC[C@H]1O[C@@](COC(C)=O)(O[C@H]2O[C@H](COC(C)=O)[C@@H](OC(C)=O)[C@H](OC(C)=O)"
+                       "[C@H]2OC(C)=O)[C@@H](OC(C)=O)[C@@H]1OC(C)=O")
+
+
+@pytest.mark.opsin_gate
+def test_sucrose_octaacetate_takes_the_name_of_the_full_comparison():
+    """Eight acetate classes tie; three are of the senior rank (the ring acetates of the glucopyranose). Cut to the
+    first six in atom order, the comparison missed the one the order puts first ('...-6-[(acetyloxy)methyl]-2-(...)'
+    was shipped); the senior rank is named in full and gives the name the whole comparison gives."""
+    name = ("(2R,3R,4S,5R,6R)-4,5-bis(acetyloxy)-2-[(acetyloxy)methyl]-6-({(2S,3S,4R,5R)-3,4-bis(acetyloxy)-2,5-"
+            "bis[(acetyloxy)methyl]oxolan-2-yl}oxy)oxan-3-yl acetate")
+    got = {s: name_best_effort(s).get("name") for s in _spellings(SUCROSE_OCTAACETATE, n=3)}
+    assert set(got.values()) == {name}, got
+    assert name_is_rt_exact(name, SUCROSE_OCTAACETATE)
+
+
+def test_the_cap_bounds_the_whole_comparison(monkeypatch):
+    """Three splits of the senior rank give no adequate name: the junior rank is named with what the cap leaves (no
+    more splits are named than before the ranks were taken apart), and its name, from a rank named in part, is
+    recorded as uncertified."""
+    import contextvars
+    from orthonym.decomposition import tied_splits
+    from orthonym.decomposition.bond_cleavage import find_cleavable_bonds
+    from orthonym.metrics.provenance import get_provenance
+    mol = Chem.MolFromSmiles(OCTITOL_OCTAACETATE)
+    bonds = [b for b in find_cleavable_bonds(mol) if b["type"] == "ester"]
+    assert len(bonds) == 8
+    senior = {b["bond_idx"] for b in bonds[:3]}
+    monkeypatch.setattr(tied_splits, "ester_split_rank",
+                        lambda m, bond: ((1, -2), (0,) if bond["bond_idx"] in senior else (1,)))
+    asked = []
+
+    def name_split(m, b, style):
+        asked.append(b["bond_idx"])
+        return f"name {b['bond_idx']:03d}"
+
+    def run():
+        bond, name = tied_splits.choose_split(mol, bonds, bonds[0], "pin", name_split,
+                                              lambda n, m, b: b["bond_idx"] not in senior, lambda: False)
+        return bond, name, tuple(get_provenance().get("uncertified_pin_names") or ())
+    bond, name, uncertified = contextvars.Context().run(run)
+    assert len(asked) == tied_splits.MAX_TIED_SPLITS
+    assert set(asked[:3]) == senior and bond["bond_idx"] not in senior
+    assert uncertified == (name,)
+
+
+def test_the_engine_choice_after_a_cut_comparison_is_uncertified(monkeypatch):
+    """Eight splits of one rank, the six named give no adequate name: the engine's own choice (a split never named)
+    is returned, and as the comparison did not see every split its name is recorded as uncertified."""
+    import contextvars
+    from orthonym.decomposition import tied_splits
+    from orthonym.decomposition.bond_cleavage import find_cleavable_bonds
+    from orthonym.metrics.provenance import get_provenance
+    monkeypatch.setattr(tied_splits, "ester_split_rank", lambda mol, bond: ((1, -2), ()))
+    mol = Chem.MolFromSmiles(OCTITOL_OCTAACETATE)
+    bonds = [b for b in find_cleavable_bonds(mol) if b["type"] == "ester"]
+    best = bonds[-1]
+
+    def run():
+        bond, name = tied_splits.choose_split(mol, bonds, best, "pin", lambda m, b, style: f"name {b['bond_idx']:03d}",
+                                              lambda n, m, b: False, lambda: False)
+        return bond, name, tuple(get_provenance().get("uncertified_pin_names") or ())
+    bond, name, uncertified = contextvars.Context().run(run)
+    assert bond is best and uncertified == (name,)
