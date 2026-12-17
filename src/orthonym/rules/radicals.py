@@ -563,7 +563,9 @@ def _aminoxyl_prefix_string(prefixes: List[str]) -> str:
                 return ''
             from ..assembly.naming_utils import multiplied_component as _mc
             out.append(_mc(n, p, enclose_if_compound(p)))
-        elif compound or i:
+        elif compound:
+            out.append(enclose_if_compound(p))   # escalating marks: '[4-(acetyloxy)cyclohexyl]'
+        elif i:
             out.append(f"({p})")
         else:
             out.append(p)
@@ -583,7 +585,18 @@ def _n_substituent_prefix(mol, frag: List[int], attach_idx: int, general: bool):
     from .ring_substituents import name_ring_system_substituent
 
     def _one(allow_mancude):
-        if mol.GetAtomWithIdx(attach_idx).IsInRing():
+        if mol.GetAtomWithIdx(attach_idx).IsInRing() and not allow_mancude:
+            # the order of the substituent namer (Step 1c, ``strict_ring_prefix.ring_prefix_after_chokepoint``): the
+            # ring chokepoint, then the strict ring-yl producer, which writes the book's indicated hydrogen
+            # ('1,1,3,3-tetramethyl-2,3-dihydro-1H-isoindol-2-yl'; "Table 3.2" the Blue Book
+            # '2,3-dihydro-1H-isoindol-2-yl (preferred prefix)', ""); the chokepoint's enumerator
+            # fallback ('...-1,3-dihydro-2H-isoindol-2-yl') only for a ring the strict producer declines
+            from ..assembly.strict_ring_prefix import strict_ring_substituent_name
+            got = (name_ring_system_substituent(mol, sorted(frag), attach_idx, allow_mancude=False,
+                                                allow_enumerator_fallback=False)
+                   or strict_ring_substituent_name(mol, sorted(frag), attach_idx)
+                   or name_ring_system_substituent(mol, sorted(frag), attach_idx, allow_mancude=False))
+        elif mol.GetAtomWithIdx(attach_idx).IsInRing():
             got = name_ring_system_substituent(mol, sorted(frag), attach_idx,
                                                allow_mancude=allow_mancude)
         else:
@@ -609,9 +622,10 @@ def _fragment_parent_name(mol, frag: List[int], attach_idx: int) -> str:
     try:
         a = work.GetAtomWithIdx(attach_idx)
         lost = sum(1 for n in a.GetNeighbors() if n.GetIdx() not in keep)
+        hydrogens = a.GetTotalNumHs()        # read before SetNoImplicit, which hides the implicit ones
         a.SetNumRadicalElectrons(0)
         a.SetNoImplicit(True)
-        a.SetNumExplicitHs(a.GetTotalNumHs() + lost)
+        a.SetNumExplicitHs(hydrogens + lost)
         for i in sorted((i for i in range(work.GetNumAtoms()) if i not in keep), reverse=True):
             work.RemoveAtom(i)
         parent = work.GetMol()
@@ -626,9 +640,13 @@ def _indicated_h_kept(mol, frag: List[int], attach_idx: int, prefix: str) -> boo
     hydrogen cites it -- '(1H-indol-1-yl)acetic acid (PIN)' (the Blue Book).
     The shared prefix namer can drop it ('pyrrol-1-yl' for 1H-pyrrol-1-yl), so a
     prefix whose parent's own name carries indicated hydrogen must carry one
-    too; otherwise it is not a PIN-route prefix."""
+    too; otherwise it is not a PIN-route prefix. The parent's name is read for
+    this check only and is no part of the name, so its naming runs in a copy of
+    the context: nothing it records (the general engine's source, a non-PIN
+    record of a route it tried) reaches the naming of the radical."""
+    import contextvars
     import re
-    parent = _fragment_parent_name(mol, frag, attach_idx)
+    parent = contextvars.copy_context().run(_fragment_parent_name, mol, frag, attach_idx)
     return not (re.search(r"\d+H-", parent) and not re.search(r"\d+H", prefix))
 
 
