@@ -167,14 +167,32 @@ def test_spiro_fragment_fails_closed():
 # ---------------------------------------------------------------------------
 
 def test_name_substituent_default_declines_cage():
-    """PIN default (``allow_mancude=False``): the cage substituent is NOT named
-    by the new path — ``name_substituent`` returns the 'substituent' sentinel
-    (whole molecule then fails closed), exactly as before P1."""
-    mol, frag, attach = _ring_frag("C12C(C3CC(CC(C1)C3)C2)CCO")  # adamantan-2-yl
+    """PIN default (``allow_mancude=False``): a cage without a retained prefix the
+    PIN route builds is NOT named by the new path — ``name_substituent`` returns
+    the 'substituent' sentinel (whole molecule then fails closed), exactly as
+    before P1.
+
+    lane lamd (2026-12-17): the cage was adamantane; the PIN default names
+    'adamantan-2-yl' now (``ring_substituents._retained_cage_substituent_name``;
+    'adamantan-2-yl (preferred prefix)', the Blue Book), so the declined
+    cage is cubane, which lane lamd leaves out (its locant omission
+    , is not built)."""
+    mol, frag, attach = _ring_frag("OCCC12C3C4C1C5C2C3C45")  # cuban-1-yl
     # attach in full-mol indices is a ring atom bonded to the chain; name the
     # ring fragment as a substituent.
     result = name_substituent(mol, frag, attach)
     assert result == "substituent"
+
+
+def test_name_substituent_default_names_the_retained_adamantyl_prefix():
+    """lane lamd (2026-12-17, change-asserted-value): the PIN default names the
+    adamantyl prefix, 'adamantan-2-yl (preferred prefix)' (the Blue Book),
+    on the retained parent of. OPSIN 2.9.0 reads
+    '2-(adamantan-2-yl)ethan-1-ol' back to the full InChIKey (fresh java run
+    outside the engine). Making ``_retained_cage_substituent_name`` return None
+    gives the sentinel again."""
+    mol, frag, attach = _ring_frag("C12C(C3CC(CC(C1)C3)C2)CCO")
+    assert name_substituent(mol, frag, attach) == "adamantan-2-yl"
 
 
 def test_name_substituent_complete_names_cage():
@@ -200,10 +218,12 @@ def test_name_ring_system_substituent_threads_flag():
     BAEYER PARENT HYDRIDES"** (the Blue Book, Table 2.6 at
     ). See ``test_adamantane_cage_substituent`` for the evidence.
     """
-    mol, frag, attach = _ring_frag("C12C(C3CC(CC(C1)C3)C2)CCO")
+    # lane lamd (2026-12-17): the PIN default names adamantyl now, so the flag is
+    # shown on cubane, which only the wider tiers name ('cuban-1-yl').
+    mol, frag, attach = _ring_frag("OCCC12C3C4C1C5C2C3C45")
     assert name_ring_system_substituent(
         mol, sorted(frag), attach, allow_enumerator_fallback=False,
         allow_mancude=False) is None
     assert name_ring_system_substituent(
         mol, sorted(frag), attach, allow_enumerator_fallback=False,
-        allow_mancude=True) == "adamantan-2-yl"
+        allow_mancude=True) == "cuban-1-yl"

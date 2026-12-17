@@ -203,6 +203,11 @@ class TestNoBarePhenylamino:
 # carboxyalkyl amide N, or a reversed amide beside the chain amide) now give their substitutive PIN (gives the peptide names no PIN;
 # ``assembly.decorated_n_branch``), each OPSIN 2.9.0 full-InChIKey exact.
 
+# Lane lamd (2026-12-17, change-asserted-value): canary call 344 (DK-ADAM, the class is gone with it) now gives
+# 'adamantane-1,4-diol', the retained parent of "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES" (the Blue Book,
+# Table 2.6, the von Baeyer numbering kept), OPSIN 2.9.0 full-InChIKey exact (fresh java run outside the engine);
+# it moved to the fixture (tests/support/canary_rt75_data.py, tag 'lamd').
+
 # Class -> reason (Task 11, 2026-09-26). The reasons, the Blue Book lines and the best-effort
 # evidence per row are in internal notes (disposition 'known-defect').
 _CANARY_DEFECT_REASONS = {
@@ -210,10 +215,6 @@ _CANARY_DEFECT_REASONS = {
         "a carboxylic acid written as 'hydroxy' + 'oxo'/'-one' on the stereoparent's "
         "terminal carbon; the acid is the principal characteristic group ('-oic acid'; "
         "P-41 Table 4.1, acids > esters > ketones > alcohols; P-63.1.4 :27257)"
-    ),
-    "DK-ADAM": (
-        "tricyclo[3.3.1.1^3,7]decane for adamantane; P-23.7 :9881 retains adamantane as "
-        "the PIN (large-polycycle Task 12)"
     ),
     "DK-BRIDGEDFUSED": (
         # re-baselined 2026-10-09 (change-asserted-value): these four rows (canary calls 39, 385,
@@ -442,10 +443,6 @@ CANARY_KNOWN_DEFECTS = {
     "CCCCCCCCCCCCCCCCCCCCCC(=O)OC[C@@H](O)COC(=O)CCCCCCCCC": (
         "(2S)-2-hydroxypropane-1,3-diyl 1-decanoate 3-docosanoate",
         "DK-GLYM2", (284,),
-    ),
-    "OC1C2CC3CC1CC(O)(C3)C2": (
-        "tricyclo[3.3.1.1^3,7]decane-1,4-diol",
-        "DK-ADAM", (344,),
     ),
     "C[C@@H]1CC[C@@H]2C=C(C(=O)O)[C@H]3C[C@](C)(C(=O)O)C[C@]132": (
         "(1R,3S,5S,8R,11R)-3,11-dimethyltricyclo[6.3.0.0^1,5]undec-6-ene-3,6-dicarboxylic acid",

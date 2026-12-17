@@ -111,9 +111,10 @@ _DEMOTED = [
     ("CC12CCC(=O)C=C1C=CC1[C@@H]2CCC2(C)[C@H]1CCC21CCC(=O)O1",
      "(1'S,11'S)-2',15'-dimethyl-5,5'-dioxospiro[oxolane-2,14'-tetracyclo[8.7.0.0^2,7."
      "0^11,15]heptadeca-6,8-diene]"),
-    # von Baeyer names of adamantane / cubane (canary DK-ADAM)
-    ("OC1C2CC3CC1CC(O)(C3)C2", "tricyclo[3.3.1.1^3,7]decane-1,4-diol"),
-    ("NC12CC3CC(CC(C3)C1)C2", "tricyclo[3.3.1.1^3,7]decan-1-amine"),
+    # von Baeyer name of cubane (canary DK-ADAM). The two adamantane rows left this list in lane lamd (2026-12-17,
+    # change-asserted-value): 'adamantane-1,4-diol' and 'adamantan-1-amine' ship pin_verified (the
+    # retained parent; tests/unit/rules/test_retained_adamantane.py); cubane stays here, its locant omission
+    # is not built.
     ("OC(=O)C12C3C4C1C5C2C3C45", "pentacyclo[4.2.0.0^2,5.0^3,8.0^4,7]octane-1-carboxylic acid"),
     # retained peptide names, also inside an acyl prefix (canary DK-PEP)
     # (Pro-Ala-Ala left this list in j7: the tripeptide substitutive PIN is built,

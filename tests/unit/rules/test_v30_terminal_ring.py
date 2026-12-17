@@ -320,7 +320,11 @@ def test_pin_default_is_untouched(smiles):
         'C1CCOCC1': 'oxan-4-yl', 'C1CNCCN1': 'piperazin-2-yl', 'c1ccccc1': 'phenyl',
         'C1CCCCC1': 'cyclohexyl', 'C1CSCCC1': 'thian-3-yl', 'C1=NC=NC1': None,
         'C1COCCOCCOCCOCCO1': None, 'C1=CCOC1': None, 'C1CC[Hg]CC1': None,
-        'C1C2CC3CC1CC(C2)C3': None,
+        # lane lamd (2026-12-17, change-asserted-value): was None. The PIN default names the adamantyl
+        # prefix through ``ring_substituents._retained_cage_substituent_name`` (not ``terminal_ring_name``):
+        # 'adamantan-2-yl (preferred prefix)' (the Blue Book), on the retained parent of.
+        # OPSIN 2.9.0 reads '2-(adamantan-2-yl)ethan-1-ol' back to the full InChIKey (fresh java run).
+        'C1C2CC3CC1CC(C2)C3': 'adamantan-2-yl',
     }
     mol, ring = _ring(smiles)
     attach = _first_h_ring_atom(mol, ring)
@@ -378,13 +382,16 @@ def test_general_ring_prefix_emission_is_not_labelled_a_pin():
     assert pin_route['tier'] == 'pin_verified', pin_route
 
 
-@pytest.mark.parametrize('smiles,expected', [
-    # adamantane cage as a substituent
-    ('OC(=O)CC12CC3CC(CC(C3)C1)C2', 'adamantan-1-yl'),
-    # cubane cage as a substituent
-    ('OC(=O)CC12C3C4C1C1C4C3C21', 'cuban-1-yl'),
+@pytest.mark.parametrize('smiles,expected,pin_default', [
+    # adamantane cage as a substituent. lane lamd (2026-12-17, change-asserted-value): the PIN default was the
+    # fail-closed sentinel; it names 'adamantan-1-yl' now ('adamantan-2-yl (preferred prefix)', 'also 1-isomer',
+    # the Blue Book``ring_substituents._retained_cage_substituent_name``). OPSIN 2.9.0 reads
+    # '(adamantan-1-yl)acetic acid' back to the full InChIKey (fresh java run outside the engine).
+    ('OC(=O)CC12CC3CC(CC(C3)C1)C2', 'adamantan-1-yl', 'adamantan-1-yl'),
+    # cubane cage as a substituent (left out of lane lamd: its locant omission, is not built)
+    ('OC(=O)CC12C3C4C1C1C4C3C21', 'cuban-1-yl', 'substituent'),
 ])
-def test_retained_pin_stem_beats_the_von_baeyer_descriptor(smiles, expected):
+def test_retained_pin_stem_beats_the_von_baeyer_descriptor(smiles, expected, pin_default):
     """a cage with a RETAINED PIN name must use it, not the descriptor.
 
     "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"**
@@ -409,9 +416,9 @@ def test_retained_pin_stem_beats_the_von_baeyer_descriptor(smiles, expected):
                          for n in mol.GetAtomWithIdx(i).GetNeighbors()))
     got = name_substituent(mol, ring, attach, allow_mancude=True)
     assert got == expected, got
-    # PIN default unchanged: still the fail-closed sentinel.
+    # PIN default: the retained adamantyl prefix, or the fail-closed sentinel for cubane.
     assert name_substituent(mol, ring, attach,
-                            allow_mancude=False) == 'substituent'
+                            allow_mancude=False) == pin_default
 
 
 def test_retained_stem_is_refused_for_a_hetero_or_unsaturated_cage():

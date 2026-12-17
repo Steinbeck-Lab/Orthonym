@@ -302,11 +302,35 @@ def test_t4_the_name_does_not_depend_on_the_input_atom_order(rid, smiles, expect
 
 @pytest.mark.parametrize("rid,smiles,expected", [T4_ROWS[0], T4_ROWS[3]], ids=["d190", "adamantane"])
 def test_t4_mutation_without_the_cage_branch_the_row_is_declined(monkeypatch, rid, smiles, expected):
-    # the assertions above depend on the cage branch of the policy
+    # the assertions above depend on the cage branch of the policy. Since lane lamd (2026-12-17) the PIN route also
+    # writes the retained adamantyl prefix ('adamantan-2-yl (preferred prefix)', the Blue Book) through
+    # ``ring_substituents._retained_cage_substituent_name``, so the adamantane row needs both writers off.
+    from orthonym.assembly import memo
+    from orthonym.rules import ring_substituents
     monkeypatch.setattr(strict_ring_prefix, "cage_core_ok", lambda mol, core: False)
-    row = _row(smiles)
+    if rid == "adamantane":
+        monkeypatch.setattr(ring_substituents, "_retained_cage_substituent_name", lambda *a, **k: None)
+    memo.clear_process_cache()
+    try:
+        row = _row(smiles)
+    finally:
+        memo.clear_process_cache()
     assert row["tier"] == "abstain" and row["limit_code"] == "NO_VERIFIED_PIN", row
     assert not row["is_pin"], row
+
+
+def test_t4_the_adamantane_row_keeps_its_pin_through_either_writer(monkeypatch):
+    # lane lamd: with the cage branch of the policy off, the retained adamantyl writer alone still gives the PIN
+    from orthonym.assembly import memo
+    rid, smiles, expected = T4_ROWS[3]
+    assert rid == "adamantane"
+    monkeypatch.setattr(strict_ring_prefix, "cage_core_ok", lambda mol, core: False)
+    memo.clear_process_cache()
+    try:
+        row = _row(smiles)
+    finally:
+        memo.clear_process_cache()
+    assert (row["name"], row["tier"]) == (expected, "pin_verified"), row
 
 
 @pytest.mark.parametrize("label,smiles", [

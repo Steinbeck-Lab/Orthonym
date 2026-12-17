@@ -291,10 +291,13 @@ def test_general_substituent_never_returns_sentinel_when_decomposable():
                   if any((not mol.GetAtomWithIdx(n.GetIdx()).IsInRing())
                          for n in mol.GetAtomWithIdx(i).GetNeighbors()))
 
-    # PIN default (allow_mancude=False) MUST keep the exact pre-existing
-    # sentinel behavior -> byte-identity guard.
+    # PIN default (allow_mancude=False). lane lamd (2026-12-17, change-asserted-value): was the
+    # sentinel 'substituent'; the PIN default names the retained adamantyl prefix now,
+    # 'adamantan-2-yl (preferred prefix)', 'also 1-isomer' (the Blue Book),
+    # through ``ring_substituents._retained_cage_substituent_name``. OPSIN 2.9.0 reads
+    # '(adamantan-1-yl)acetic acid' back to the full InChIKey (fresh java run outside the engine).
     pin_name = name_substituent(mol, ring_atoms, attach, allow_mancude=False)
-    assert pin_name == "substituent"
+    assert pin_name == "adamantan-1-yl"
 
     # General path: a real name or a clean None -- NEVER the sentinel, NEVER
     # a space-bearing token.

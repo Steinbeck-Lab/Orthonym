@@ -63,9 +63,7 @@ from tests.support.default_tier import (  # noqa: E402
 # as not the PIN is declined at the default tier with NO_VERIFIED_PIN; for the
 # molecules below the test asserts that decline, the strict path's name and label,
 # and the same name at the best-effort tier (tests/support/default_tier.py).
-DEFAULT_TIER_DECLINES = frozenset({
-    "C=C1C2CC3CC1CC(C2)C3",
-})
+DEFAULT_TIER_DECLINES = frozenset()
 
 
 # One representative per ring family. Every one is a ring carbon carrying an
@@ -76,8 +74,14 @@ RING_FAMILY_YLIDENES = [
     ("monocycle-carbocycle", "C=C1CCCCC1", "methylidenecyclohexane"),
     ("monocycle-heterocycle", "C=C1CCNCC1", "4-methylidenepiperidine"),
     ("bicyclo-bridged", "C=C1CC2CCC1C2", "2-methylidenebicyclo[2.2.1]heptane"),
+    # lane lamd (2026-12-17, change-asserted-value): "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"
+    # (the Blue Book) "The retained names adamantane and cubane are used in general nomenclature and as preferred
+    # IUPAC names"; Table 2.6 'adamantane (PIN) tricyclo[3.3.1.1^3,7]decane', the same numbering, so every locant
+    # stays; the Blue Book's own '(1S,3R,5R,7R)-3-amino-5-bromoadamantan-1-ol (PIN)'. OPSIN 2.9.0 reads each new
+    # name back to the input's full InChIKey (fresh java run outside the engine); making polycyclic.retained_cage_parent
+    # return None restores the old von Baeyer name.
     ("polycyclic-von-baeyer", "C=C1C2CC3CC1CC(C2)C3",
-     "2-methylidenetricyclo[3.3.1.1^3,7]decane"),
+     "2-methylideneadamantane"),
     ("spiro", "C=C1CCC2(CC1)CCCC2", "8-methylidenespiro[4.5]decane"),
     ("ortho-fused", "C=C1Cc2ccccc2C1", None),
     ("ring-assembly", "C=C1CCC(C2CCCCC2)CC1", None),

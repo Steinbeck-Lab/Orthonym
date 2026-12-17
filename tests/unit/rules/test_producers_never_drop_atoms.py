@@ -226,16 +226,22 @@ def test_cage_producer_declines_a_branch_it_cannot_spell(smiles):
 
 
 @pytest.mark.parametrize("smiles,expected", [
-    ("CCOC12CC3CC(CC(C3)C1)C2", "1-ethoxytricyclo[3.3.1.1^3,7]decane"),
-    ("NC12CC3CC(CC(C3)C1)C2", "tricyclo[3.3.1.1^3,7]decan-1-amine"),
-    ("C=CC12CC3CC(CC(C3)C1)C2", "1-ethenyltricyclo[3.3.1.1^3,7]decane"),
+    # lane lamd (2026-12-17, change-asserted-value): "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"
+    # (the Blue Book) "The retained names adamantane and cubane are used in general nomenclature and as preferred
+    # IUPAC names"; Table 2.6 'adamantane (PIN) tricyclo[3.3.1.1^3,7]decane', the same numbering, so every locant
+    # stays; the Blue Book's own '(1S,3R,5R,7R)-3-amino-5-bromoadamantan-1-ol (PIN)'. OPSIN 2.9.0 reads each new
+    # name back to the input's full InChIKey (fresh java run outside the engine); making polycyclic.retained_cage_parent
+    # return None restores the old von Baeyer name.
+    ("CCOC12CC3CC(CC(C3)C1)C2", "1-ethoxyadamantane"),
+    ("NC12CC3CC(CC(C3)C1)C2", "adamantan-1-amine"),
+    ("C=CC12CC3CC(CC(C3)C1)C2", "1-ethenyladamantane"),
     # chloro and nitro vanished once and were declined; the cage collector now names a
     # heteroatom-bearing branch through the shared cascade (the Blue Book, section
     # "HALOGEN COMPOUNDS": "named in two ways: (1) by substitutive nomenclature, using the
     # prefixes 'bromo', 'chloro', 'fluoro', and 'iodo'"; section "NITRO AND
     # NITROSO COMPOUNDS": "named by means of the prefixes 'nitro' and 'nitroso'")
-    ("ClC12CC3CC(CC(C3)C1)C2", "1-chlorotricyclo[3.3.1.1^3,7]decane"),
-    ("O=[N+]([O-])C12CC3CC(CC(C3)C1)C2", "1-nitrotricyclo[3.3.1.1^3,7]decane"),
+    ("ClC12CC3CC(CC(C3)C1)C2", "1-chloroadamantane"),
+    ("O=[N+]([O-])C12CC3CC(CC(C3)C1)C2", "1-nitroadamantane"),
 ])
 def test_cage_producer_keeps_naming_the_branches_it_can_spell(smiles, expected):
     from orthonym.rules.polycyclic import name_polycyclic_complete
