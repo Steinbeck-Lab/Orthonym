@@ -33,6 +33,16 @@ from orthonym.validation.spelling.checks_multiplier_elision import parent_e_elis
      "...octaazacyclotetracosin-1,4,7,10,13,16,19,22-octone"),
 ])
 def test_a_vowel_initial_multiplier_elides_the_parent_e(opsin_gate, smiles, name):
+    from orthonym.rules.carbohydrate_class import no_pin_carbohydrate
+    if no_pin_carbohydrate(smiles):     # an octitol or an 8-C-ethenyl octitol: the name is kept at best-effort, below the PIN
+        # CHANGED ASSERTED VALUE (2026-12-17, lane sugar): a carbohydrate derivative carries no PIN label (
+        # INTRODUCTION; internal notes independent check:
+        # no sugar ring with a hydroxy group and no alditol/aldonic chain of four or more carbons among the book's PIN
+        # examples; mutation: the old value holds without rules/carbohydrate_class in the namer)
+        assert _tiered_namer("pin", "pin").name_tiered(smiles)["tier"] == "abstain"
+        row = _tiered_namer("pin", "best-effort").name_tiered(smiles)
+        assert (row["name"], row["tier"]) == (name, "systematic_verified"), row
+        return
     for tier in ("pin", "best-effort"):
         row = _tiered_namer("pin", tier).name_tiered(smiles)
         whole = row["name"].endswith(name[3:]) if name.startswith("...") else row["name"] == name

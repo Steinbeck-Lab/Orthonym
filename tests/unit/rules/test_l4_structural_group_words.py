@@ -138,9 +138,14 @@ def test_a_thiocarbamate_ester_with_a_sugar_in_an_aryl_is_named_as_the_ester():
     from tests.support.default_tier import default_tier_row
     from tests.support.rt_assert import assert_full_rt
 
-    row = default_tier_row(THIOCARBAMATE_WITH_SUGAR)
+    from tests.support.default_tier import declined_pin_row
+    # CHANGED ASSERTED VALUE (2026-12-17, lane sugar): a carbohydrate derivative carries no PIN label (
+    # INTRODUCTION; internal notes independent check:
+    # no sugar ring with a hydroxy group and no alditol/aldonic chain of four or more carbons among the book's PIN
+    # examples; mutation: the old value holds without rules/carbohydrate_class in the namer)
+    row = declined_pin_row(THIOCARBAMATE_WITH_SUGAR)        # a rhamnoside: the name below the PIN
     expected = "O-methyl ({4-[(3,4,5-trihydroxy-6-methyloxan-2-yl)oxy]phenyl}methyl)carbamothioate"
-    assert (row["name"], row["tier"], row["is_pin"]) == (expected, "pin_verified", True), row
+    assert (row["name"], row["tier"], row["is_pin"]) == (expected, "systematic_verified", False), row
     assert_full_rt(expected, THIOCARBAMATE_WITH_SUGAR)
 
 

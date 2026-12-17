@@ -77,6 +77,16 @@ def _row(smiles, **flags):
 
 @pytest.mark.parametrize("cause, smiles, pin_name", CASES, ids=[f"{c}-{i}" for i, (c, _, _) in enumerate(CASES)])
 def test_the_default_tier_gives_the_name_and_label_of_the_pin_only_tier(cause, smiles, pin_name):
+    from orthonym.rules.carbohydrate_class import no_pin_carbohydrate
+    if no_pin_carbohydrate(smiles):     # the lincomycin-type thioglycoside: both tiers give the name below the PIN
+        # CHANGED ASSERTED VALUE (2026-12-17, lane sugar): a carbohydrate derivative carries no PIN label (
+        # INTRODUCTION; internal notes independent check:
+        # no sugar ring with a hydroxy group and no alditol/aldonic chain of four or more carbons among the book's PIN
+        # examples; mutation: the old value holds without rules/carbohydrate_class in the namer)
+        assert _row(smiles)["tier"] == "abstain"
+        default_row = _row(smiles, **_emit_tier_flags("best-effort"))
+        assert (default_row["name"], default_row["tier"]) == (pin_name, "systematic_verified"), default_row
+        return
     pin_row = _row(smiles)
     assert (pin_row["name"], pin_row["tier"]) == (pin_name, "pin_verified")
     default_row = _row(smiles, **_emit_tier_flags("best-effort"))

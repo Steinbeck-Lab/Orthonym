@@ -116,5 +116,14 @@ def test_the_pin_rows_the_stub_feeds_to_the_decomposition_fallback_keep_their_na
     """Why the stub stays a truthy string: a falsy decline loses these two pin rows (the first
     version of this fix did)."""
     assert name_is_rt_exact(pin, smiles), pin
+    # CHANGED ASSERTED VALUE (2026-12-17, lane sugar): a carbohydrate derivative carries no PIN label (
+    # INTRODUCTION; internal notes independent check:
+    # no sugar ring with a hydroxy group and no alditol/aldonic chain of four or more carbons among the book's PIN
+    # examples; mutation: the old value holds without rules/carbohydrate_class in the namer)
+    from orthonym.rules.carbohydrate_class import no_pin_carbohydrate
+    if no_pin_carbohydrate(smiles):      # the lincomycin-type thioglycoside: named at best-effort, below the PIN
+        d = name_best_effort(smiles)
+        assert (d["name"], d["tier"]) == (pin, "systematic_verified"), d
+        return
     d = Orthonym(style="pin").name_tiered(smiles)
     assert (d["name"], d["tier"]) == (pin, "pin_verified"), d

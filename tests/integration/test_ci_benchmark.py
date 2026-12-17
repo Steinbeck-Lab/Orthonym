@@ -875,9 +875,15 @@ CI_BENCHMARK = [
         "c(O)c1CC=C(C)C",
         # fix-all merge: the PIN path now builds and verifies this name (no stereo in the
         # input, so no carbohydrate name); OPSIN 2.9.0 full InChIKey exact.
-        _ships("3,4,5-trihydroxy-6-[3-hydroxy-2-(7-hydroxy-4-oxo-3,4-dihydro-2H-1-"
-               "benzopyran-2-yl)-5-methoxy-4-(3-methylbut-2-en-1-yl)phenoxy]oxane-2-"
-               "carboxylic acid"),
+        # CHANGED ASSERTED VALUE (2026-12-17, lane sugar): a glucuronide is a carbohydrate derivative and carries no
+        # PIN label (INTRODUCTION; "by oxidation of one or more terminal groups to
+        # carboxylic acids"; internal notes independent check: no sugar ring
+        # with a hydroxy group among the book's PIN examples; mutation: the old value holds without
+        # rules/carbohydrate_class in the namer): the default tier declines, the strict path and best-effort keep
+        # the name.
+        _declined_at_default("3,4,5-trihydroxy-6-[3-hydroxy-2-(7-hydroxy-4-oxo-3,4-dihydro-2H-1-"
+                             "benzopyran-2-yl)-5-methoxy-4-(3-methylbut-2-en-1-yl)phenoxy]oxane-2-"
+                             "carboxylic acid"),
         marks=_GATE,
     ),
     # L4 (TRIAGE ester-glue): the old text is unparseable. The ester producer glued

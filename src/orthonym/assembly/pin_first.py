@@ -146,16 +146,27 @@ def _applies(namer) -> bool:
 
 
 def _pin_tier_row(namer, smiles) -> Optional[dict]:
-    """The PIN tier's row of ``smiles`` when it is a PIN read back directly; else None."""
+    """The PIN tier's row of ``smiles`` when it is a PIN read back directly; else None.
+
+    A carbohydrate's name has no PIN label (``rules.carbohydrate_class``, decision 2026-12-17), a step that changes
+    the label only: the PIN tier names the molecule without that step, and a PIN it builds is taken with the label of
+    the step (``systematic_verified``), so the step changes no name the wider tier gives."""
+    from ..rules.carbohydrate_class import label_step_off, no_pin_carbohydrate
     from .default_tier_offer import default_tier_engine
     tw = getattr(namer, "_pin_twin", None)
     if tw is None:
         tw = namer._pin_twin = default_tier_engine(namer)
+
+    def _run():
+        with label_step_off():
+            return tw.name_tiered(smiles)
     try:
-        row = contextvars.copy_context().run(tw.name_tiered, smiles)
+        row = contextvars.copy_context().run(_run)
     except Exception:  # noqa: BLE001 - the PIN tier's failure is no row: the wider tier's name stands
         return None
     if row.get("tier") == "pin_verified" and row.get("opsin") == "verified":
+        if no_pin_carbohydrate(smiles):
+            return dict(row, tier="systematic_verified", is_pin=False)
         return row
     return None
 
@@ -185,8 +196,11 @@ def pin_tier_checked(namer, smiles, run: Callable, pick: Callable):
 
 def pin_tier_confidence(namer, smiles: str, row: dict) -> dict:
     """The record of ``name_with_confidence`` for the PIN tier's row ``row``: the PIN tier's own record, with the row's
-    label (None, the wider tier's record stands, when the record names the molecule otherwise)."""
-    metadata = namer._pin_twin.name_with_confidence(smiles)
+    label (None, the wider tier's record stands, when the record names the molecule otherwise). Without the carbohydrate
+    label step, as :func:`_pin_tier_row` named it."""
+    from ..rules.carbohydrate_class import label_step_off
+    with label_step_off():
+        metadata = namer._pin_twin.name_with_confidence(smiles)
     if not isinstance(metadata, dict) or metadata.get('name') != row.get("name"):
         return None
     metadata['tier'] = row.get("tier")
