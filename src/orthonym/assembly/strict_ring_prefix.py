@@ -174,7 +174,7 @@ def strict_ring_substituent_name(mol, frag_atoms, attach_idx) -> Optional[str]:
     from ..rules.ring_assembly_screen import joins_identical_ring_systems
     if joins_identical_ring_systems(mol):
         return None
-    pg, pg_matches = principal_group(mol)
+    pg, pg_matches = principal_class(mol)
     if principal_group_in_fragment(pg_matches, fset, attach_idx):
         return None
     if pg is None:
@@ -208,7 +208,7 @@ def strict_acyl_branch_name(mol, fset, attach_idx) -> Optional[str]:
     attachment."""
     if not single_attachment(mol, fset, attach_idx) or charged_core(mol, fset):
         return None
-    pg, pg_matches = principal_group(mol)
+    pg, pg_matches = principal_class(mol)
     if principal_group_in_fragment(pg_matches, fset, attach_idx):
         return None
     from .acyl_prefix import ring_acyl_branch_prefix
@@ -275,7 +275,7 @@ def ketone_or_book_acyl_group(mol, start_idx, ring_atoms):
         return found
     atoms = set(_bfs_substituent_atoms(mol, start_idx, ring_atoms))
     if acyl_branch_head(mol, atoms, start_idx) is None or principal_group_in_fragment(
-            principal_group(mol)[1], atoms, start_idx):
+            principal_class(mol)[1], atoms, start_idx):
         return None
     name = ring_acyl_branch_prefix(mol, atoms, start_idx)
     return {'name': name, 'atoms': sorted(atoms)} if name else None
@@ -350,6 +350,19 @@ def principal_group(mol):
     except Exception:  # noqa: BLE001
         return None, ()
     return pg, tuple(matches or ())
+
+
+def principal_class(mol):
+    """``principal_group`` with a radical centre ranked first. "SENIORITY ORDER FOR CLASSES", Table 4.1
+    (the Blue Book) lists '1 Radicals', '2 Radical anions', '3 Radical cations' before '4 Anions', '7 Acids',
+    '9 Esters' and '11 Amides': in a radical the principal class is the radical, its instances are the radical atoms,
+    and a fragment that holds none is never the parent, so an ester or an amide in it is a prefix
+    ('[4-(acetyloxy)-2,2,6,6-tetramethylpiperidin-1-yl]oxyl'). The guards that choose a parent among the rings of a
+    molecule without a principal group, or of an amine (``pg is None``, ``amine_parent_ok``, ``tied_amine_parent``),
+    do not apply to a radical either: the parent is the unit that carries the radical centre
+    ('(4,4-dimethyl-1,3-oxazolidin-3-yl)oxyl', 'dicyclohexylaminoxyl')."""
+    radicals = tuple((a.GetIdx(),) for a in mol.GetAtoms() if a.GetNumRadicalElectrons())
+    return ("radical", radicals) if radicals else principal_group(mol)
 
 
 def principal_group_in_fragment(pg_matches, frag_set: Set[int], attach_idx: int) -> bool:
