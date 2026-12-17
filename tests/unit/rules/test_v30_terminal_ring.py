@@ -360,7 +360,10 @@ def test_general_ring_prefix_emission_is_not_labelled_a_pin():
     # witness is a ring prefix only the breadth producers build (a benzimidazole sulfoxide)
     # (PB merge) the sulfinylbenzimidazole used before is named by the strict first run since lane P ('methanesulfinyl'); a dihydropyridazinyl prefix stands in;
     # (lane rdc) on a methylene since the aminoethanol is certified ('amino' units count as covered)
-    demoted = namer.name_tiered('CN(CCO)CC1=CNNC=C1')
+    # (lane lsox) the strict linked writer builds that piece now: with the writer off it is a breadth piece by construction
+    from tests.support.linked_writer import linked_writer_off
+    with linked_writer_off():
+        demoted = namer.name_tiered('CN(CCO)CC1=CNNC=C1')
     assert demoted['name'], demoted
     assert demoted['is_pin'] is False, demoted
     # Tier labels, paper semantics (namer.py "Tier labels" block): a name in PIN form

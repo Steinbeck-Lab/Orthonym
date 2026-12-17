@@ -64,8 +64,10 @@ _OXO_ATOMS = ("O", "S", "Se", "Te", "N")
 
 
 # ---------------------------------------------------------------------------
-# entry point (called from substituent_enumerator.name_substituent and from
-# substituent_naming._name_substituent_fragment_uncached)
+# entry point (called from substituent_enumerator.name_substituent, from
+# substituent_naming._name_substituent_fragment_uncached and from the ring-bearing tail of
+# rules.fused_rings._identify_fused_substituent: '(6-iodo-2H-1,3-benzodioxol-5-yl)sulfanyl' on an adenine is
+# the PIN by construction, strict_linked_branch_name)
 # ---------------------------------------------------------------------------
 
 def pin_tier_ring_prefix(mol, frag_atoms, attach_idx, breadth):
@@ -161,7 +163,11 @@ def strict_ring_substituent_name(mol, frag_atoms, attach_idx) -> Optional[str]:
     fset = set(frag_atoms)
     ring_info = mol.GetRingInfo()
     if attach_idx in fset and ring_info.NumAtomRings(attach_idx) == 0:
-        return strict_acyl_branch_name(mol, fset, attach_idx)
+        # the linked writer at the PIN tier only (its promotion re-run): at a wider tier Step 1c of the substituent
+        # namer would name such a branch before the chokepoint's other sites and reroute shipped names
+        from ..rules.pin_vocabulary import at_pin_tier
+        return (strict_acyl_branch_name(mol, fset, attach_idx)
+                or (strict_linked_branch_name(mol, fset, attach_idx) if at_pin_tier() else None))
     if attach_idx not in fset or ring_info.NumAtomRings(attach_idx) == 0:
         return None
     if not single_attachment(mol, fset, attach_idx):
@@ -217,6 +223,105 @@ def strict_acyl_branch_name(mol, fset, attach_idx) -> Optional[str]:
         return None
     from ..rules.pin_vocabulary import non_pin_vocabulary
     return None if non_pin_vocabulary(name, label_forms=False) is not None else name
+
+
+#: atomic numbers of the atom that joins a linked branch to its parent: an acyclic N, or a divalent S, Se, Te. Not O:
+#: the strict cascade names an -O-R group with a ring R in the first run already (its alkoxy writer recurses into R),
+#: and its contraction of a phenyl to 'phenoxy' would hide a breadth-built R from the label step, which finds a
+#: breadth piece by its text in the name (``metrics.provenance.record_pin_promotion_rerun``)
+_LINK_ATOMS: FrozenSet[int] = frozenset({7, 16, 34, 52})
+
+
+def strict_linked_branch_name(mol, fset, attach_idx) -> Optional[str]:
+    """The prefix of a ring-bearing branch joined to its parent through an acyclic nitrogen or a divalent S, Se or Te
+    ('benzylamino', '(pyridin-4-yl)sulfanyl', '(6-iodo-2,3-dihydro-1-benzofuran-5-yl)sulfanyl',
+    '4-(4-methylpiperazin-1-yl)anilino'), composed by the writers the strict cascade uses for that atom:
+    "Names of chalcogen analogues of ethers" (the Blue Book) method (1), the prefix R'-sulfanyl,
+    R'-selanyl, R'-tellanyl ('4-(phenylsulfanyl)piperidine (PIN)'; ``composed_chalcogen_group_prefix``);
+    the prefix 'amino' ('(R)amino'``_name_amino_ring_branch``), and for a benzene ring on the
+    nitrogen the retained 'anilino', "the preferred prefix for C6H5-NH- with full substitution allowed" (
+    ; '3-(N-methylanilino)phenol (PIN)'``anilino_nitrogen.anilino_for_branches``): a benzene ring on the
+    nitrogen that writer does not name gives no name here, never '(phenyl)amino'. R is named by the strict namer, at
+    the PIN tier through this module's producer, so a part a breadth producer had to build is still recorded and
+    labels the name; none of these writers contracts R, so the part stays in the name as recorded.
+
+    None when the branch is charged or has another attachment, when an atom of it, the joining atom included, is an
+    instance of the principal characteristic group (the branch then belongs to the parent: two amino groups on a
+    purine are the suffixes of a diamine, not an amine and an 'anilino' prefix), and, in a molecule with no
+    principal group, unless a ring system outside the branch is strictly senior to the branch's (ring before chain,
+    identical rings joined by a chalcogen take a multiplicative name, method (3),
+    '1,1'-sulfanediyldibenzene (PIN)'). The principal group is the one of ``mol``, the structure the caller names: the
+    amide route names the acid it derives to build a prefix, where an amide in the branch is no principal group, and the
+    choice of the parent amide is that route's (``rules.amide_parent``)."""
+    root = mol.GetAtomWithIdx(attach_idx)
+    if (root.GetAtomicNum() not in _LINK_ATOMS or root.GetIsAromatic()
+            or any(b.GetBondType() != Chem.BondType.SINGLE for b in root.GetBonds())):
+        return None
+    if not single_attachment(mol, fset, attach_idx) or charged_core(mol, fset) or unspecified_carbohydrate(mol):
+        return None
+    if not any(mol.GetAtomWithIdx(a).IsInRing() for a in fset):
+        return None
+    pg, pg_matches = principal_class(mol)
+    if any(set(m) & fset for m in pg_matches):
+        return None
+    if pg is None:
+        classes = functional_group_classes(mol)
+        if (classes is None or not parent_ring_outside(mol, fset)
+                or (classes & _PARENT_NAMING and classes <= _SUBSTITUENT_ONLY | _PARENT_NAMING)):
+            return None
+    if not amine_parent_ok(mol, fset, attach_idx, pg, pg_matches) or tied_amine_parent(mol, pg, pg_matches):
+        return None
+    from . import substituent_enumerator as se
+    parent = {n.GetIdx() for n in root.GetNeighbors() if n.GetIdx() not in fset}
+    if root.GetAtomicNum() == 7:
+        name = _strict_amino_prefix(mol, fset, attach_idx, parent)
+    else:
+        name = se.composed_chalcogen_group_prefix(mol, sorted(fset), attach_idx, parent)
+    if not name or ' ' in name:
+        return None
+    from ..errors import is_refusal_sentinel
+    from ..rules.pin_vocabulary import non_pin_vocabulary
+    if is_refusal_sentinel(name) or non_pin_vocabulary(name, label_forms=False) is not None:
+        return None
+    return name
+
+
+def _strict_amino_prefix(mol, fset, n_idx, parent) -> Optional[str]:
+    """The amino prefix of the linked branch on the nitrogen ``n_idx`` (``strict_linked_branch_name``): 'anilino' for a
+    benzene ring on the nitrogen (``anilino_for_branches``, None when it has no name), else '(R)amino' /
+    'R1(R2)amino' with every R named by the strict namer (``_name_amino_ring_branch``)."""
+    from ..rules.anilino_nitrogen import anilino_for_branches
+    from . import substituent_enumerator as se
+    branches = []
+    for start in (nb.GetIdx() for nb in mol.GetAtomWithIdx(n_idx).GetNeighbors() if nb.GetIdx() in fset):
+        atoms, stack = set(), [start]
+        while stack:
+            a = stack.pop()
+            if a in atoms or a == n_idx or a not in fset:
+                continue
+            atoms.add(a)
+            stack.extend(nb.GetIdx() for nb in mol.GetAtomWithIdx(a).GetNeighbors())
+        branches.append((start, atoms))
+    if any(_benzene_ring_atom(mol, start) for start, _atoms in branches):
+        # every group is named: with two groups the anilino writer cites the other one as the N-substituent
+        # ('N-cyclohexylanilino', 'N-phenylanilino')
+        named = [(sorted(atoms), se.name_substituent(mol, sorted(atoms), start)) for start, atoms in branches]
+        if any(not name or name == 'substituent' or ' ' in name for _atoms, name in named):
+            return None
+        return anilino_for_branches(mol, n_idx, named)
+    return se._name_amino_ring_branch(mol, fset, n_idx, parent, strict=True)
+
+
+def _benzene_ring_atom(mol, idx) -> bool:
+    """True when ``idx`` is an atom of an isolated, uncharged, all-carbon aromatic six-membered ring (a benzene ring)."""
+    ring_info = mol.GetRingInfo()
+    for ring in ring_info.AtomRings():
+        if idx in ring and len(ring) == 6 and all(
+                ring_info.NumAtomRings(i) == 1 and mol.GetAtomWithIdx(i).GetIsAromatic()
+                and mol.GetAtomWithIdx(i).GetAtomicNum() == 6 and not mol.GetAtomWithIdx(i).GetFormalCharge()
+                for i in ring):
+            return True
+    return False
 
 
 def acyl_branch_head(mol, frag_atoms, attach_idx) -> Optional[int]:

@@ -5475,7 +5475,7 @@ def _name_alkoxy_branch(mol, frag_atoms, attach_idx, parent_atoms):
     return None
 
 
-def _name_amino_ring_branch(mol, frag_set, root_idx, parent_set):
+def _name_amino_ring_branch(mol, frag_set, root_idx, parent_set, strict=False):
     """Best-effort: a MONO- or DI-substituted N carrying a RING-bearing R ->
     '(R-yl)amino' / 'R1(R2)amino' (cyclohexylamino, benzylamino,
     [(4-fluorophenyl)methyl]amino, (4-hydroxycyclohexyl)amino; and disubstituted:
@@ -5487,8 +5487,10 @@ def _name_amino_ring_branch(mol, frag_set, root_idx, parent_set):
     already recurses ring R -> ``cyclohexyloxy``) by recursing ``name_substituent`` on
     R and wrapping the connective 'amino'.
 
-    Reached only under the best-effort tier (the caller gates on ``allow_mancude``), so
-    the PIN default is byte-identical. v1 scope: exactly ONE fragment-side branch on a
+    Reached under the best-effort tier (the caller gates on ``allow_mancude``), so
+    the PIN default is byte-identical. ``strict`` names R with the strict namer (its
+    composition switch off): the PIN tier's strict producer of a linked branch
+    (``strict_ring_prefix.strict_linked_branch_name``). v1 scope: exactly ONE fragment-side branch on a
     neutral, single-bonded N; the branch CONTAINS a ring and is nameable by the
     recursion; the whole fragment is covered by N + the branch. Fail closed (None) on a
     disubstituted N, an acyl branch (owned by ``_name_amino_branch``), a charged/
@@ -5558,7 +5560,7 @@ def _name_amino_ring_branch(mol, frag_set, root_idx, parent_set):
                     b, nb.GetIdx()).GetBondTypeAsDouble() == 2.0
                 for nb in battach.GetNeighbors()):
             return None
-        ryl = name_substituent(mol, sorted(batoms), b, allow_mancude=True)
+        ryl = name_substituent(mol, sorted(batoms), b, allow_mancude=not strict)
         if (not ryl or ryl == 'substituent' or ' ' in ryl
                 or 'unknown' in ryl.lower()):
             return None
