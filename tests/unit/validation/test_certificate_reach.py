@@ -94,6 +94,13 @@ def test_one_atom_units_are_covered(name, full):
     ("C1CCC(CC1)CCNCCC(=O)N", "3-[(2-cyclohexylethyl)amino]propanamide"),
     ("CCCCCCOC1=CC=C(C=C1)C(=O)NCC(C2=CC=C(C=C2)OC)N3CCCCC3",
      "4-(hexyloxy)-N-[2-(4-methoxyphenyl)-2-(piperidin-1-yl)ethyl]benzamide"),
+    # (lane lsox, from test_names_that_stay_uncertified) the strict linked writer builds the amino piece in the
+    # re-run; the parent amide is the longer chain, "The principal chain has the greater number of skeletal
+    # atoms" (the Blue Book), and an amide on a chain prefix is 'amino' + 'oxo', method (1) "preferred for
+    # chains" ('N-methyl-3-{4-methyl-3-[3-oxo-3-(propylamino)propyl]phenyl}
+    # propanamide (PIN)')
+    ("CC1=CC(=CC=C1)NC(=O)[C@@H](C)N(C)CC(=O)NC2CC2",
+     "(2R)-2-{[2-(cyclopropylamino)-2-oxoethyl](methyl)amino}-N-(3-methylphenyl)propanamide"),
 ])
 def test_certified_re_run_names(smiles, name):
     from orthonym import Orthonym
@@ -105,7 +112,10 @@ def test_certified_re_run_names(smiles, name):
 @pytest.mark.parametrize("smiles", [
     "C[C@H](CN(C[C@@H]1CCC=CC1)C[C@@H](C)O)O",           # multiplicative PIN on the N centre
     "C[C@@H](O)CN(CCC1CCCCC1)C[C@H](C)O",                # the same with unlike descriptors
-    "CC1=CC(=CC=C1)NC(=O)[C@@H](C)N(C)CC(=O)NC2CC2",     # parent choice across the N link not read
+    # (lane lsox) the ring-bearing amide is the senior one (the longer chain), so a prefix holding it would name
+    # the junior amide as the parent: the linked writer must not certify it (the parent choice is rules.amide_parent's)
+    "CN(CC(=O)NC1CC1)CC(=O)NCC",
+    "NC(=O)CN(C)CCC(=O)NC1CC1",
     "C/C(=C(/CC(=O)OC)\\C(=O)OC)/NC1CCCCC1",            # the parent carries both ester groups
 ])
 def test_names_that_stay_uncertified(smiles):

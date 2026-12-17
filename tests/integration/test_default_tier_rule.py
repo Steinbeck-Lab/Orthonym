@@ -104,11 +104,15 @@ def test_a_name_only_a_breadth_producer_built_is_declined():
     # (PB merge) the sulfinylbenzimidazole used before is named by the strict first run since lane P ('methanesulfinyl');
     # (lane rdc) 'CN(CCO)C1=CNNC=C1' left this test: an 'amino' unit counts as covered now and its re-run name
     # '2-[(1,2-dihydropyridazin-4-yl)(methyl)amino]ethan-1-ol' is certified, a PIN (the Blue Book:
-    # hydro after the free valence for lowest locants); the dihydropyridazinylmethyl prefix below is still a breadth piece
+    # hydro after the free valence for lowest locants); (lane lsox) the dihydropyridazinylmethyl prefix below is built by
+    # the strict linked writer now (pin_verified, tests/unit/assembly/test_strict_linked_branch.py): with that writer off
+    # it is a breadth piece by construction (tests/support/linked_writer.py)
+    from tests.support.linked_writer import linked_writer_off
     smi = "CN(CCO)CC1=CNNC=C1"
-    assert_default_tier_declines(smi)
-    assert strict_path_row(smi)["tier"] == "pin_unverified"
-    assert_best_effort_gives(smi, "2-{[(1,2-dihydropyridazin-4-yl)methyl](methyl)amino}ethan-1-ol")
+    with linked_writer_off():
+        assert_default_tier_declines(smi)
+        assert strict_path_row(smi)["tier"] == "pin_unverified"
+        assert_best_effort_gives(smi, "2-{[(1,2-dihydropyridazin-4-yl)methyl](methyl)amino}ethan-1-ol")
 
 
 def test_an_inositol_is_declined_at_the_default_tier_and_ships_at_best_effort():

@@ -3636,9 +3636,9 @@ def _identify_fused_substituent(
                 )
             if _be_ring_sub:
                 _tail_name = _be_tail()
-            else:
-                from .pin_vocabulary import promote_at_pin_tier
-                _tail_name = promote_at_pin_tier(_be_tail)
+            else:   # the hook name_substituent uses: the strict producer first in the PIN tier's promotion re-run
+                from ..assembly.strict_ring_prefix import pin_tier_ring_prefix
+                _tail_name = pin_tier_ring_prefix(mol, sorted(_frag2), start_idx, _be_tail)
             if (_tail_name and _tail_name != 'substituent'
                     and ' ' not in _tail_name):
                 return {

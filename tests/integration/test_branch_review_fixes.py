@@ -37,7 +37,8 @@ DEFAULT_TIER_DECLINES = frozenset({
     # "Method (1) generates preferred IUPAC names"; 'benzylidene' unsubstituted is a
     # preferred prefix.
     "COc1cccc2c1C(=O)/C(=C(\\CO)[C@@H]1OC(=O)C[C@@H]1C)O2",
-    "C[C@@H](CN(C[C@@H]1CCC=CC1)C)O",
+    # (lane lsox) 'C[C@@H](CN(C[C@@H]1CCC=CC1)C)O' left this set: the strict linked writer builds its
+    # '{[(1R)-cyclohex-3-en-1-yl]methyl}(methyl)amino' piece in the promotion re-run, so it ships pin_verified (MEMO_ROWS)
     "C[C@H](CN(C[C@@H]1CCC=CC1)C[C@@H](C)O)O",
     # (PB lane R, T5) the four uracil-yl rows 'N[C@@H](Cn1ccc(=O)[nH]c1=O)C(=O)O',
     # 'OC(=O)Cc1c[nH]c(=O)[nH]c1=O', 'OC(=O)Cn1cc(C)c(=O)[nH]c1=O' and 'OC(=O)Cn1ccc(=O)[nH]c1=O' left this
@@ -65,7 +66,6 @@ BEST_EFFORT_NAMES_IT_OTHERWISE = frozenset({
     "C/C(=C(/CC(=O)OC)\\C(=O)OC)/NC1CCCCC1",
     "C/C(=C\\Cc1c(O)cc(O)c2c1O[C@H](c1ccc(O)c(O)c1)CC2=O)CO",
     "COC(=O)CC(=C(C)N)C(=O)OC",
-    "C[C@@H](CN(C[C@@H]1CCC=CC1)C)O",
     "O=S(=O)(O)OC/C=C/c1ccc(O)cc1",
 })
 
@@ -214,19 +214,22 @@ def test_a_a_first_run_name_keeps_pin_verified():
 # ---------------------------------------------------------------------------
 
 MEMO_ROWS = [
-    # minimal analogue of the milestone1500 row below
+    # minimal analogue of the milestone1500 row below; (lane lsox) pin_verified: the strict linked writer builds the
+    # amino piece in the promotion re-run (an alcohol is the principal group, so the chain that carries it is the
+    # parent, 'cyclohex-3-en-1-yl (preferred prefix)'; 'c' before 'm')
     ("C[C@@H](CN(C[C@@H]1CCC=CC1)C)O",
-     "(2S)-1-({[(1R)-cyclohex-3-en-1-yl]methyl}(methyl)amino)propan-2-ol"),
-    # milestone1500
+     "(2S)-1-({[(1R)-cyclohex-3-en-1-yl]methyl}(methyl)amino)propan-2-ol", "pin_verified"),
+    # milestone1500: the piece holds the second hydroxy group, an instance of the principal group, so the writer
+    # refuses it (the multiplicative PIN on the N centre, test_certificate_reach)
     ("C[C@H](CN(C[C@@H]1CCC=CC1)C[C@@H](C)O)O",
      "(2R)-1-({[(1R)-cyclohex-3-en-1-yl]methyl}[(2R)-2-hydroxypropyl]amino)"
-     "propan-2-ol"),
+     "propan-2-ol", "pin_unverified"),
 ]
 
 
-@pytest.mark.parametrize("smiles,expected", MEMO_ROWS)
+@pytest.mark.parametrize("smiles,expected,label", MEMO_ROWS)
 def test_b_pin_tier_result_is_the_same_with_the_memo_on_and_off(monkeypatch, smiles,
-                                                                  expected):
+                                                                  expected, label):
     from orthonym.assembly import memo
     seen = {}
     for mode in ("on", "off", "verify"):
@@ -237,8 +240,8 @@ def test_b_pin_tier_result_is_the_same_with_the_memo_on_and_off(monkeypatch, smi
     assert len(set(seen.values())) == 1, seen
     name, tier, is_pin = seen["on"]
     assert name == expected, seen
-    # the promotion re-run built it: labelled below the PIN (section A)
-    assert tier == "pin_unverified" and not is_pin, seen
+    # the promotion re-run built it: labelled below the PIN when it kept a breadth piece (section A)
+    assert tier == label and is_pin == (label == "pin_verified"), seen
     assert_full_rt(name, smiles)
 
 
