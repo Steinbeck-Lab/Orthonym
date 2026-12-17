@@ -115,3 +115,81 @@ def test_a_mancude_conflict_ships_the_name_of_record(smiles, name, differ):
     match = read.GetSubstructMatch(given, useChirality=False)
     mine, opsin = labels(Chem.Mol(given)), labels(Chem.Mol(read))
     assert {i: (mine[i], opsin[match[i]]) for i in mine if mine[i] != opsin.get(match[i])} == differ
+
+
+# ---- anionic rings (USER decision 2026-12-17, lane c9; C9-REVIEW.md) ----
+
+_BE = dict(general_fallback=True, general_fallback_unverified=True, allow_aromatic_general=True)
+PYRROLIDE = "O[C@H](C1=C[N-]C=C1)(C1=CC=CC=C1)"
+PYRROLIDE_NAME = "[(1R)-(3-azacyclopenta-1,4-dien-3-id-1-yl)(hydroxy)methyl]benzene"
+
+
+def test_the_book_example_takes_the_book_letter():
+    """(the Blue Book): '3-[(S)-(cyclopenta-1,4-dien-1-yl)(hydroxy)methyl]cyclopenta-2,4-dien-1-ide
+    (PIN)', the anion averaged over its five Kekule structures ("24/5 = 4.8")."""
+    mol = _record("C1(=CCC=C1)[C@H](C1=C[CH-]C=C1)O")
+    assert mol.GetAtomWithIdx(5).GetProp("_CIPCode") == "S"
+
+
+@pytest.mark.parametrize("smiles", [PYRROLIDE, "C1=CC(=CN1)[C@@H](O)C1=CC=CC=C1".replace("N1", "[N-]1")])
+def test_a_pyrrolide_ships_the_letter_of_record(smiles):
+    """The unit is decided by one five-membered anion ring of four carbons and an N-: the judge ships centres' letter
+    without rdCIPLabeler, whose letter there depends on the atom order (two spellings, one name)."""
+    row = Orthonym(**_BE).name_tiered(smiles)
+    assert (row["name"], row["tier"], row["verified"]) == (PYRROLIDE_NAME, "systematic_verified", "opsin_cip_dialect")
+
+
+@pytest.mark.parametrize("smiles, letter", [
+    ("O[C@H](C1=CC(=O)[N-]C1=O)(C1=CC=CC=C1)", "(1S)"),               # maleimide anion
+    ("O[C@H](C1=CC=C[N-]C1=O)(C1=CC=CC=C1)", "(1S)"),                 # 2-oxopyridin-1-ide (was (1R))
+    ("O[C@H](C1=CC2=C(C=C1)C(=O)[N-]C2=O)(C1=CC=CC=C1)", "(S)"),     # phthalimide anion (was (1R))
+])
+def test_an_imide_or_lactam_anion_takes_the_letter_of_its_nh_form(smiles, letter):
+    """The carbonyl carbons are held (perception.centres_mancude), so the letter is the one of the NH compound
+    ('3-[(S)-hydroxy(phenyl)methyl]pyridin-2(1H)-one', pin_verified), and OPSIN reads the name back itself."""
+    row = Orthonym(**_BE).name_tiered(smiles)
+    assert letter in row["name"] and row["tier"] == "systematic_verified" and row["verified"] != "opsin_cip_dialect"
+
+
+@pytest.mark.parametrize("smiles", [
+    "O[C@H](C1=C[N-]C2=CC=CC=C12)(C1=CC=CC=C1)",                      # indolide: fused anion
+    "O[C@H](C1=CC2=C(C=C1)[N-]C1=CC=CC=C12)(C1=CC=CC=C1)",            # carbazolide (shipped (1R) before)
+    "O[C@H](C1=C[N-]C=N1)(C1=CC=CN1)",                                # imidazolide: a second nitrogen
+])
+def test_another_anionic_ring_is_not_judged(smiles):
+    """No witness holds the letter of record there (the book's mean is given for the five-carbon anion; rdCIPLabeler's
+    letter on an anionic ring depends on the atom order): the judge declines."""
+    row = Orthonym(**_BE).name_tiered(smiles)
+    assert row["verified"] != "opsin_cip_dialect"
+
+
+
+# ---- review of lane c9 (a review, 2026-12-17): the cases the shared mean of centres gets wrong are not judged ----
+
+@pytest.mark.parametrize("smiles", [
+    # the book's mean at a pyrrolide C2 is 5.2, at C3/C4/N 4.8; centres gives one value, and boron (5) lies between
+    "O[C@H](C1=CC=C[N-]1)C(N)(C)B",
+    "O[C@H](C1=CC=C[N-]1)C(N)(C)B(O)O",
+    "O[C@H](C1=C(N(C)C)C=C[CH-]1)C1=C(C)[N-]C=C1",          # two anionic rings in one component
+    "O[C@H](C1=C[N-]C2=C1CCCC2)c1ccccc1",                    # a pyrrolide with a ring fused to it
+    "O[C@H](C1=C[N-]C(=O)[N-]C1=O)c1ccccc1",                 # a part with two anions (not judged)
+])
+def test_an_anion_the_book_mean_does_not_cover_is_not_judged(smiles):
+    row = Orthonym(**_BE).name_tiered(smiles)
+    assert row["verified"] != "opsin_cip_dialect"
+
+
+def test_an_anionic_counter_ion_does_not_withdraw_a_neutral_component():
+    """The judge reads each component apart: a neutral component keeps rdCIPLabeler as its witness beside a
+    cyclopentadienide or a pyrrolide counter-ion."""
+    flat = Orthonym(**_BE).name_tiered("CC(C)C1=NC2=C(CNCC2)C(=N1)/C(=C/N)/C=N")
+    for ion in ("[CH-]1C=CC=C1", "C1=C[N-]C=C1"):
+        row = Orthonym(**_BE).name_tiered("CC(C)C1=NC2=C(CNCC2)C(=N1)/C(=C/N)/C=N." + ion)
+        assert row["tier"] == flat["tier"] == "systematic_verified"
+
+
+def test_a_carbanion_with_an_exocyclic_double_bond_is_held():
+    """An all-carbon anion ring with an exocyclic C=C is not mancude either (the electron pair adds a zero to the
+    mean, so 'one element, nothing changes' does not hold): the carbon bearing it is held."""
+    from orthonym.perception.centres_mancude import non_mancude_ring_atoms
+    assert non_mancude_ring_atoms(Chem.MolFromSmiles("O[C@H](C1=CC(=C)C=C[CH-]1)C(C)(C)C")) != ()
