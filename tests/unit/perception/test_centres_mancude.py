@@ -56,6 +56,28 @@ def test_atoms_of_a_non_mancude_part_are_held(smiles, held):
     assert _held(smiles) == held
 
 
+# Anionic parts (USER decision 2026-12-17, C9 lane): an anion's part is judged like a neutral one, the anionic atom
+# taking no double bond. An imide or lactam anion has its carbonyl double bonds leaving the ring, so it is not mancude
+# (the Blue Book) and its carbonyl carbons are held as in the neutral imide; before, every anionic part
+# was averaged, and a wrong letter came out ('(1R)' where the NH form and the held reading give S; a review review C9-REVIEW.md).
+@pytest.mark.parametrize("smiles, held", [
+    ("C1=CC(=O)[N-]C1=O", (2, 5)),                 # 2,5-dioxo-2,5-dihydropyrrol-1-ide (maleimide anion)
+    ("O=C1C=CC=C[N-]1", (1,)),                     # 2-oxopyridin-1-ide
+    ("O=C1[N-]C(=O)c2ccccc12", (1, 3)),            # phthalimide anion
+    ("O=C1N=C[N-]C=C1", (1,)),                     # 4-oxopyrimidin-3-ide
+])
+def test_carbonyl_carbons_of_an_anionic_part_are_held(smiles, held):
+    assert _held(smiles) == held
+
+
+@pytest.mark.parametrize("smiles", [
+    "[n-]1cccc1",                                  # pyrrolide: no double bond leaves the ring
+    "c1ccc2c(c1)[n-]c1ccccc12",                    # carbazolide
+])
+def test_an_anionic_part_without_a_leaving_double_bond_keeps_the_mean(smiles):
+    assert _held(smiles) == ()
+
+
 # Mancude parts, parts without an atom whose double bond leaves them, parts that are
 # not judged, and molecules with no ring atom that could be averaged.
 @pytest.mark.parametrize("smiles", [

@@ -71,7 +71,8 @@ _ORDER_WEIGHT = {Chem.BondType.SINGLE: 1, Chem.BondType.DOUBLE: 256,
 _OTHER_ORDER_WEIGHT = 16777216
 
 #: The anionic seed types (``Cv3D3Minus``, ``Nv2D2Minus``): ``centres`` averages their
-#: parts over the lone pair, a case this module leaves to it.
+#: parts over the lone pair; an anion's own atom is never fixed (its charge is its own),
+#: and its part is judged like a neutral one (``_mancude_part_leaving``).
 _ANIONIC = frozenset(('C-', 'N-'))
 
 
@@ -271,7 +272,7 @@ def _non_mancude_part_atoms(mol, kek, part: List[int], types: Dict[int, str],
     Kekulé structure (:func:`_forced_out_atoms`), and, when the part is not mancude, those whose double bond leaves
     it (:func:`_mancude_part_leaving`)."""
     if any(types[a] in _ANIONIC for a in part):
-        return []
+        return _mancude_part_leaving(mol, kek, part, types, ring_nbrs)
     forced = _forced_out_atoms(mol, part, set(part), cand)
     return sorted(forced | set(_mancude_part_leaving(mol, kek, part, types, ring_nbrs)))
 
@@ -281,8 +282,15 @@ def _mancude_part_leaving(mol, kek, part: List[int], types: Dict[int, str],
     """The atoms to fix in place when ``part`` is not mancude: those whose
     double bond leaves it. Empty when the part is mancude, when its mean would change no
     atomic number (every atom of the part and every atom at the far end of a leaving
-    double bond is one element), or when it cannot be judged."""
-    if any(types[a] in _ANIONIC for a in part):
+    double bond is one element), or when it cannot be judged.
+
+    A part with one anionic atom (``C-``, ``N-``: its electron pair, not a double bond) is judged the same way, the
+    anion taking no double bond of its own: the cyclopentadienide of the book's example and a pyrrolide have no
+    double bond leaving the part and keep the mean; an imide or lactam anion ('2,5-dioxo-2,5-dihydropyrrol-1-ide', its
+    double bonds to the oxygens leaving the ring) is not mancude, and its carbonyl carbons are fixed as in the neutral
+    imide. A part with two anionic atoms is not judged."""
+    anions = sum(1 for a in part if types[a] in _ANIONIC)
+    if anions > 1:
         return []
     members = set(part)
     leaving = _fixed_atoms(mol, kek, part, members)
@@ -293,15 +301,15 @@ def _mancude_part_leaving(mol, kek, part: List[int], types: Dict[int, str],
         return []
     if not leaving:
         return []
-    if (len(part) - len(leaving)) % 2:
+    if (len(part) - len(leaving) - anions) % 2:
         STATS['parts_odd'] += 1
         logger.debug("centres_mancude: a part of %d atoms with %d leaving is not judged "
                      "(odd)", len(part), len(leaving))
         return []
     elements = {mol.GetAtomWithIdx(a).GetAtomicNum() for a in part}
-    if len(elements | set(leaving.values())) < 2:
-        return []
-    held = (len(part) - len(leaving)) // 2
+    if not anions and len(elements | set(leaving.values())) < 2:
+        return []       # one element: every mean is that number (an anion's electron pair adds a zero, so not there)
+    held = (len(part) - len(leaving) - anions) // 2
     adjacent = {a: [o for o in ring_nbrs[a] if o in members] for a in part}
     if max_matching_size(part, adjacent) > held:
         return sorted(leaving)
