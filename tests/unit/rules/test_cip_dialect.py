@@ -121,7 +121,9 @@ def test_a_mancude_conflict_ships_the_name_of_record(smiles, name, differ):
 
 _BE = dict(general_fallback=True, general_fallback_unverified=True, allow_aromatic_general=True)
 PYRROLIDE = "O[C@H](C1=C[N-]C=C1)(C1=CC=CC=C1)"
-PYRROLIDE_NAME = "[(1R)-(3-azacyclopenta-1,4-dien-3-id-1-yl)(hydroxy)methyl]benzene"
+# the part "(...)(hydroxy)methyl" cites no number locant, so the descriptor has none (USER ruling 2026-12-07; the book
+# PIN of the same shape: '3-[(S)-(cyclopenta-1,4-dien-1-yl)(hydroxy)methyl]cyclopenta-2,4-dien-1-ide', the Blue Book)
+PYRROLIDE_NAME = "[(R)-(3-azacyclopenta-1,4-dien-3-id-1-yl)(hydroxy)methyl]benzene"
 
 
 def test_the_book_example_takes_the_book_letter():

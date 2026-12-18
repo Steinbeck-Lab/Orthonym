@@ -1247,9 +1247,11 @@ def inject_stereo_reanchored_rt_gated(
                     logger.debug(
                         "stereo re-anchor: %r -> %r (RT-gated)",
                         candidate_a[:60], candidate_b[:60])
-                    return candidate_b
+                    return _scoped_or_marked(candidate_b, base_name, mol, rmap, builder_map,
+                                             include_near_parent_ez, input_smiles)
             except Exception:
-                pass
+                # the read-back or the scope placement raised: the flat name below (no stereo), never B unchecked
+                logger.debug("stereo re-anchor: check of %r raised", candidate_b[:60], exc_info=True)
     # Wave E — 0-wrong hardening. Re-anchor FAILED (no OPSIN locant map, or
     # candidate B still does not full-round-trip): the stereo descriptor cannot be
     # placed on a numbering OPSIN reads back correctly. Returning candidate A here
@@ -1273,6 +1275,33 @@ def inject_stereo_reanchored_rt_gated(
             and _unread_stereo_layer_verified(candidate_a, input_smiles)):
         return candidate_a
     return strip_stereo(base_name)
+
+
+def _scoped_or_marked(candidate_b: str, base_name: str, mol, rmap, builder_map, include_near_parent_ez: bool,
+                      smiles: str) -> str:
+    """``candidate_b`` of the re-anchor, unless it cites a stereo unit that is not the builder's. OPSIN's map numbers
+    the atoms of every substituent too, so a descriptor of a substituent lands in the parent's block ('(3Z,6R,7S)-7-[3-
+    ...-3-(methoxyimino)-2-oxopropyl]-...-carboxylic acid', '(1R,2S,4S)-N-(bicyclo[2.2.1]heptan-2-yl)-9-methyl-9H-purin-
+    6-amine'), and OPSIN, which tries a front descriptor on every group, reads it back. "NAMING OF STEREOISOMERS"
+    (the Blue Book): "They are placed at the front of the complete name when related to the parent structure ...
+    When they relate to substituent groups, they are cited at the front of the corresponding prefix." Such a name is
+    replaced by the scope placement of the stereo-free name (``rules.prefix_stereo``: each unit at the front of the
+    smallest part OPSIN reads it on, checked by an exact read-back); without one it is still a valid name and ships
+    below the PIN (its block and the text after it are recorded as a non-PIN part). With no builder's map no unit is
+    known to be the parent's, so the placement decides."""
+    own = {a: loc for a, loc in rmap.items() if builder_map and a in builder_map}
+    if own and inject_stereo_from_locant_map(base_name, mol, own,
+                                              include_near_parent_ez=include_near_parent_ez) == candidate_b:
+        return candidate_b
+    from .prefix_stereo import scope_placement
+    from .ylidene_nitrogen_stereo import ylidene_nitrogen_name  # an '-ylidene' on a parent nitrogen: below the PIN
+    placed = scope_placement(base_name, smiles)
+    if placed:
+        return ylidene_nitrogen_name(placed, smiles)
+    at = next((i for i, (x, y) in enumerate(zip(candidate_b, base_name)) if x != y), len(base_name))
+    from ..metrics.provenance import record_non_pin_fragment
+    record_non_pin_fragment(candidate_b[at:at + len(candidate_b) - len(base_name) + 30])
+    return candidate_b
 
 
 def _unread_stereo_layer_verified(name: str, smiles: str) -> bool:

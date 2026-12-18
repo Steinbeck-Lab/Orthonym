@@ -90,9 +90,11 @@ def test_a_closed_shell_structure_is_still_read_without_the_radical_flag():
 
 NESTED_STEREO_ROWS = [
     # three stereocentres in three nested substituents: the composition at the front of the name cites '(1S,2R,1R)'
-    # with repeated locants (declined), and each descriptor belongs in the bracket of its own group
+    # with repeated locants (declined), and each descriptor belongs in the bracket of its own group; 'hydroxy{...}methyl'
+    # cites no number locant, so its descriptor has none (USER ruling 2026-12-07; the book PIN of the shape:
+    # '3-[(S)-(cyclopenta-1,4-dien-1-yl)(hydroxy)methyl]cyclopenta-2,4-dien-1-ide', the Blue Book)
     ("C[C@H](C1=CC=CC=C1)N2C[C@@H]2[C@H]([C]3[CH][CH][CH][CH]3)O",
-     "1-[(1S)-hydroxy{(2R)-1-[(1R)-1-phenylethyl]aziridin-2-yl}methyl]cyclopentane-1,2,3,4,5-pentayl"),
+     "1-[(S)-hydroxy{(2R)-1-[(1R)-1-phenylethyl]aziridin-2-yl}methyl]cyclopentane-1,2,3,4,5-pentayl"),
 ]
 
 
