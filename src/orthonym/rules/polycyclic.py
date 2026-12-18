@@ -222,6 +222,53 @@ def retained_von_baeyer_parent(mol, ring_atoms) -> Optional[str]:
     return cached_by_key(mol, "vb_retained_parent", ring_atoms, _fresh)
 
 
+def retained_cage_parent(mol, ring_atoms, desc, hetero_prefix, unsaturation) -> Optional[str]:
+    """'adamantane' when the substituted cage ``ring_atoms`` takes the retained parent hydride name in place of its von
+    Baeyer descriptor and alkane stem, else None (the von Baeyer name stays, recorded as not a PIN).
+
+    (the Blue Book) "The retained names adamantane and cubane are used in general nomenclature and as
+    preferred IUPAC names", with the von Baeyer locants: '(1S,3R,5R,7R)-3-amino-5-bromoadamantan-1-ol (PIN)' beside
+    '(1S,3R,5R,7R)-3-amino-5-bromotricyclo[3.3.1.1^3,7]decan-1-ol'. Table 2.6 names the saturated hydrocarbon
+    ; the heteroadamantane names the Blue Book also uses and a ring multiple bond are not built
+    here, so those cages keep the von Baeyer name, as does a numbering the analysis did not certify. Cubane is left out:
+    every position of it is of one kind, so a monosubstituted cubane omits its locant, which this
+    producer does not write; a cage with no hydrogen left omits every locant when its positions are substituted in the
+    same way, so it is left out too. The cage must be the senior ring system of the molecule by
+    itself (``_cage_outranks_other_rings``): the old non-PIN record of the von Baeyer name also covered a wrong choice
+    of parent between ring systems."""
+    if hetero_prefix or unsaturation.get('double_bonds') or unsaturation.get('triple_bonds'):
+        return None
+    if not getattr(desc, "numbering_certified", True) or retained_von_baeyer_parent(mol, ring_atoms) != "adamantane":
+        return None
+    if all(mol.GetAtomWithIdx(i).GetTotalNumHs() == 0 for i in ring_atoms):
+        return None
+    return "adamantane" if _cage_outranks_other_rings(mol, ring_atoms) else None
+
+
+def _cage_outranks_other_rings(mol, ring_atoms) -> bool:
+    """True when every other ring system of ``mol`` is a carbocycle of fewer rings than the cage, so the cage is the
+    senior ring system whatever else decides: "... The senior ring or ring system: (a) is a heterocycle; ...
+    (d) has more rings" (the Blue Book). Deny by default: a heterocycle, a ring system of as many rings or
+    more (equal rings go on to ring atoms and then to the kind of system, where a bridged fused
+    system outranks the nonfused bridged cage), or a ring that shares atoms with the cage without being part of it.
+    Rings are counted as bonds - atoms + 1 of each ring system: the ring list of RDKit holds four rings for adamantane."""
+    cage = set(ring_atoms)
+    systems = []
+    for ring in map(set, mol.GetRingInfo().AtomRings()):
+        if ring <= cage:
+            continue
+        if ring & cage:
+            return False
+        joined = [s for s in systems if s & ring]
+        systems = [s for s in systems if not s & ring] + [ring.union(*joined)]
+
+    def rings(atoms):
+        bonds = sum(1 for b in mol.GetBonds() if b.GetBeginAtomIdx() in atoms and b.GetEndAtomIdx() in atoms)
+        return bonds - len(atoms) + 1
+    cage_rings = rings(cage)
+    return all(rings(s) < cage_rings and all(mol.GetAtomWithIdx(i).GetAtomicNum() == 6 for i in s) for s in systems)
+
+
 def _record_if_fusion_nameable(mol, ring_atoms, result) -> None:
     """Mark a legal von Baeyer descriptor as a non-PIN fragment when the ring system has
     a preferred name of another kind: a fusion name (``fusion_nomenclature_applies``) or
@@ -4513,9 +4560,9 @@ def name_polycyclic_complete(mol, features=None):
 
     # 7. Build parent name with unsaturation and FG suffix
     fg_suffix_info = fg_info.get('suffix', None)
-    parent_name = _build_parent_with_unsaturation(
-        total_ring_atoms, unsaturation, fg_suffix=fg_suffix_info
-    )
+    _retained = retained_cage_parent(mol, ring_atoms, desc, hetero_prefix, unsaturation)   # 'adamantane'
+    parent_name = _build_parent_with_unsaturation(total_ring_atoms, unsaturation, fg_suffix=fg_suffix_info,
+                                                  parent_hydride=_retained)
 
     # 8. Assemble final name
     # Order: (stereo)-substituents-heteroprefix-cycloprefix[descriptor]parent-suffix
@@ -4538,8 +4585,8 @@ def name_polycyclic_complete(mol, features=None):
     if hetero_prefix:
         name_parts.append(hetero_prefix)
 
-    # Add descriptor and parent
-    name_parts.append(desc.descriptor_string)
+    # Add descriptor and parent (a retained parent hydride carries no descriptor)
+    name_parts.append('' if _retained else desc.descriptor_string)
     name_parts.append(parent_name)
 
     # Join the constitution (stereo-free) name. The substituent prefix's trailing
@@ -4673,7 +4720,8 @@ def _needs_connective_a(double_bonds: List, triple_bonds: List) -> bool:
 def _build_parent_with_unsaturation(
     total_atoms: int,
     unsaturation: Dict,
-    fg_suffix: Optional[Dict] = None
+    fg_suffix: Optional[Dict] = None,
+    parent_hydride: Optional[str] = None,
 ) -> str:
     """
     Build the parent name with unsaturation suffixes, vowel elision,
@@ -4689,9 +4737,9 @@ def _build_parent_with_unsaturation(
 
     Returns:
         Parent name like "heptane", "hept-2-ene", "decan-2-one",
-        "decane-1-carboxylic acid"
+        "decane-1-carboxylic acid"; ``parent_hydride`` a retained name in place of the alkane ('adamantane')
     """
-    base_name = _get_alkane_name(total_atoms)
+    base_name = parent_hydride or _get_alkane_name(total_atoms)
 
     # Multipliers for unsaturation and functional group counts
     from ..assembly.naming_utils import SIMPLE_MULTIPLIERS

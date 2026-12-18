@@ -534,7 +534,13 @@ class TestVonBaeyerReplacementPrefixNoStrayHyphen:
 
     @pytest.mark.unit
     @pytest.mark.parametrize("smiles,pin", [
-        ("CC12CC3CC(C1)CC(C2)C3", "1-methyltricyclo[3.3.1.1^3,7]decane"),
+        # lane lamd (2026-12-17, change-asserted-value): "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"
+        # (the Blue Book) "The retained names adamantane and cubane are used in general nomenclature and as preferred
+        # IUPAC names"; Table 2.6 'adamantane (PIN) tricyclo[3.3.1.1^3,7]decane', the same numbering, so every locant
+        # stays; the Blue Book's own '(1S,3R,5R,7R)-3-amino-5-bromoadamantan-1-ol (PIN)'. OPSIN 2.9.0 reads each new
+        # name back to the input's full InChIKey (fresh java run outside the engine); making polycyclic.retained_cage_parent
+        # return None restores the old von Baeyer name.
+        ("CC12CC3CC(C1)CC(C2)C3", "1-methyladamantane"),
         # (the Blue Book): superscripts {2,3,4,7} before {3,4,6,7}
         ("CC1C2CC3C1C1C2C31", "6-methyltetracyclo[3.3.0.0^2,4.0^3,7]octane"),
     ])

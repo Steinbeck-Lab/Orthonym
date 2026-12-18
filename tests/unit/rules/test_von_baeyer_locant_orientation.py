@@ -46,7 +46,13 @@ def test_memantine_amine_takes_locant_one(namer):
     orientation choice; forces the suffix onto the lowest of them.
     """
     name = namer.name("CC12CC3CC(C)(C1)CC([NH3+])(C3)C2")
-    assert name == "3,5-dimethyltricyclo[3.3.1.1^3,7]decan-1-aminium", name
+    # lane lamd (2026-12-17, change-asserted-value): "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"
+    # (the Blue Book) "The retained names adamantane and cubane are used in general nomenclature and as preferred
+    # IUPAC names"; Table 2.6 'adamantane (PIN) tricyclo[3.3.1.1^3,7]decane', the same numbering, so every locant
+    # stays; the Blue Book's own '(1S,3R,5R,7R)-3-amino-5-bromoadamantan-1-ol (PIN)'. OPSIN 2.9.0 reads each new
+    # name back to the input's full InChIKey (fresh java run outside the engine); making polycyclic.retained_cage_parent
+    # return None restores the old von Baeyer name.
+    assert name == "3,5-dimethyladamantan-1-aminium", name
 
 
 def test_amino_dimethyl_adamantanol_suffix_takes_locant_one(namer):
@@ -56,7 +62,8 @@ def test_amino_dimethyl_adamantanol_suffix_takes_locant_one(namer):
     first alphabetically ('amino' < 'methyl').
     """
     name = namer.name("CC12CC3(C)CC(N)(C1)CC(O)(C2)C3")
-    assert name == "3-amino-5,7-dimethyltricyclo[3.3.1.1^3,7]decan-1-ol", name
+    # lane lamd (2026-12-17, change-asserted-value): the retained parent, see the note above
+    assert name == "3-amino-5,7-dimethyladamantan-1-ol", name
 
 
 # --------------------------------------------------------------------------

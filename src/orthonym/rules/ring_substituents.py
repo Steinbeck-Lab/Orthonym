@@ -1668,6 +1668,18 @@ def _retained_pin_cage_stem(cage, stem: str) -> Optional[str]:
     return retained
 
 
+def _retained_cage_substituent_name(sub, attach_sub) -> Optional[str]:
+    """'adamantan-1-yl' / 'adamantan-2-yl' for the saturated all-carbon adamantane cage on the PIN route: the universal
+    cage writer runs behind the breadth switch only, and its branch is the preferred prefix ('adamantan-2-yl
+    (preferred prefix)', the Blue Book; Table 2.6). Its von Baeyer form is not taken here. Cubane is left out:
+    a group of the cage whose positions are all of one kind may omit its locant, not decided here."""
+    from .polycyclic import retained_von_baeyer_parent
+    if retained_von_baeyer_parent(sub, [a.GetIdx() for a in sub.GetAtoms() if a.IsInRing()]) != 'adamantane':
+        return None
+    name = _universal_cage_substituent_name(sub, attach_sub, allow_mancude=False)
+    return name if name and name.startswith('adamantan-') else None
+
+
 def _lowest_locant_cage_numbering(sub, cage, cage_atoms, attach_sub,
                                   deco_carriers_sub=(), preserve_kekule=False):
     """Re-map ``cage.atom_to_locant`` through the cage's own AUTOMORPHISMS to give
@@ -1882,6 +1894,7 @@ def _polycyclic_substituent_name(
     for namer in (_series_substituent_name,
                   _bridged_fused_substituent_name,
                   _vonbaeyer_substituent_name,
+                  _retained_cage_substituent_name,
                   _spiro_substituent_name,
                   spirobi_substituent_name,
                   _fused_hydro_substituent_name,

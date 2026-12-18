@@ -311,17 +311,19 @@ class TestPolycyclicFunctionalGroups:
         assert 'oxa' in result.lower(), f"Expected oxa prefix, got: {result}"
         assert 'on' in result.lower(), f"Expected -one suffix (as 'on' in name), got: {result}"
 
+    # lane lamd (2026-12-17, change-asserted-value): the tricyclo[3.3.1.1^3,7]decane cage is adamantane, the retained
+    # parent of "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES" (the Blue Book; Table 2.6, the same
+    # numbering). OPSIN 2.9.0 reads 'adamantan-2-one' and 'adamantan-2-ol' back to the full InChIKey (fresh java run
+    # outside the engine). Was: 'tricyclo' in the name.
     def test_tricyclo_ketone(self):
         """Tricyclo ketone (adamantanone): -one suffix on ring C=O."""
         result = name_compound('O=C1C2CC3CC1CC(C2)C3')
-        assert 'on' in result.lower(), f"Expected -one suffix, got: {result}"
-        assert 'tricyclo' in result.lower(), f"Expected tricyclo descriptor, got: {result}"
+        assert result == 'adamantan-2-one', f"Expected the retained parent, got: {result}"
 
     def test_tricyclo_alcohol(self):
-        """Tricyclo alcohol (1-adamantanol): -ol suffix on ring -OH."""
+        """Tricyclo alcohol (adamantan-2-ol): -ol suffix on ring -OH."""
         result = name_compound('OC1C2CC3CC1CC(C2)C3')
-        assert 'ol' in result.lower(), f"Expected -ol suffix, got: {result}"
-        assert 'tricyclo' in result.lower(), f"Expected tricyclo descriptor, got: {result}"
+        assert result == 'adamantan-2-ol', f"Expected the retained parent, got: {result}"
 
 
 class TestOPSINCompatibleVBFormat:

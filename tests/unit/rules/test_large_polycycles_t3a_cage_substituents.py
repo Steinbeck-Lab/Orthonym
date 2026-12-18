@@ -10,16 +10,15 @@ nomenclature, using the prefixes 'bromo', 'chloro', 'fluoro', and 'iodo' ...". "
 nitroso compounds" (the Blue Book): "Compounds containing the -NO2 or -NO group are
 named by means of the prefixes 'nitro' and 'nitroso' ...".
 
-The adamantane rows are named at the strict path and declined by the default tier, because
-adamantane is a retained parent ("RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES",
-the Blue Book: "The retained names adamantane and cubane are used in general nomenclature
-and as preferred IUPAC names."): their von Baeyer names are not PINs (Task 12 builds the retained
-names). The nortricyclene rows have no retained name and no fusion reading, so the von Baeyer
-name with its prefix is their PIN.
+The adamantane rows get the retained parent name at the default tier ("RETAINED NAMES FOR
+VON BAEYER PARENT HYDRIDES", the Blue Book: "The retained names adamantane and cubane are used
+in general nomenclature and as preferred IUPAC names."; lane lamd builds them,
+``polycyclic.retained_cage_parent``). The nortricyclene rows have no retained name and no fusion
+reading, so the von Baeyer name with its prefix is their PIN.
 """
 import pytest
 
-from tests.support.default_tier import assert_default_tier_declines, strict_path_row
+from tests.support.default_tier import default_tier_row, strict_path_row
 from tests.support.large_polycycles import be, ladder, pin
 from tests.support.rt_assert import assert_full_rt
 
@@ -40,10 +39,30 @@ def test_every_branch_is_named_and_the_strict_name_reads_back(label):
     assert_full_rt(row["name"], L[label])
 
 
+# lane lamd (2026-12-17, change-asserted-value): "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"
+# (the Blue Book) "The retained names adamantane and cubane are used in general nomenclature and as preferred
+# IUPAC names"; Table 2.6 'adamantane (PIN) tricyclo[3.3.1.1^3,7]decane', the same numbering, so every locant
+# stays (the strict path's von Baeyer name of each row, with 'adamantane' for the descriptor); the Blue Book's own '(1S,3R,5R,7R)-3-amino-5-bromoadamantan-1-ol (PIN)'. OPSIN 2.9.0 reads each new
+# name back to the input's full InChIKey (fresh java run outside the engine); making polycyclic.retained_cage_parent
+# return None restores the old von Baeyer name.
+# Was: the default tier declined each row (NO_VERIFIED_PIN), the von Baeyer name being no PIN.
+RETAINED_PINS = {
+    "V01_1bromoadamantane_F6": "1-bromoadamantane",
+    "V02_1fluoroadamantane_F6": "1-fluoroadamantane",
+    "V03_1nitroadamantane_F6": "1-nitroadamantane",
+    "V04_1bromomethyladamantane_F6": "1-(bromomethyl)adamantane",
+    "V05_BB48753_constitution_F6": "3-amino-5-bromoadamantan-1-ol",
+    "A07_1bromo3chloroadamantane": "1-bromo-3-chloroadamantane",
+    "V08_1methylsulfanyladamantane_F6": "1-(methylsulfanyl)adamantane",
+}
+
+
 @pytest.mark.unit
 @pytest.mark.parametrize("label", ADAMANTANES)
-def test_default_tier_declines_a_name_of_a_retained_parent(label):
-    assert_default_tier_declines(L[label])
+def test_default_tier_gives_the_retained_parent_pin(label):
+    row = default_tier_row(L[label])
+    assert (row["name"], row["tier"], row["is_pin"]) == (RETAINED_PINS[label], "pin_verified", True), row
+    assert_full_rt(row["name"], L[label])
 
 
 @pytest.mark.unit
@@ -117,8 +136,9 @@ def test_a_branch_with_a_heteroatom_outside_the_prefix_only_set_is_declined():
 @pytest.mark.unit
 @pytest.mark.parametrize("smiles,expected", [
     ("BrC1CC2CCC1C2", "2-bromobicyclo[2.2.1]heptane"),           # the bicyclo path was correct
-    ("CC12CC3CC(CC(C3)C1)C2", "1-methyltricyclo[3.3.1.1^3,7]decane"),
-    ("OC12CC3CC(CC(C3)C1)C2", "tricyclo[3.3.1.1^3,7]decan-1-ol"),
+    # lane lamd (2026-12-17, change-asserted-value): the retained parent, see RETAINED_PINS above
+    ("CC12CC3CC(CC(C3)C1)C2", "1-methyladamantane"),
+    ("OC12CC3CC(CC(C3)C1)C2", "adamantan-1-ol"),
 ])
 def test_controls_unchanged(smiles, expected):
     assert strict_path_row(smiles)["name"] == expected

@@ -21,9 +21,7 @@ from tests.support.default_tier import (  # noqa: E402
 # as not the PIN is declined at the default tier with NO_VERIFIED_PIN; for the
 # molecules below the test asserts that decline, the strict path's name and label,
 # and the same name at the best-effort tier (tests/support/default_tier.py).
-DEFAULT_TIER_DECLINES = frozenset({
-    "O=C(O)C12CC3CC(CC(C3)C1)C2",
-})
+DEFAULT_TIER_DECLINES = frozenset()
 
 
 def _dt_name(smiles):
@@ -47,7 +45,13 @@ def test_spiro_principal_group_is_suffix_not_prefix(opsin_gate, smiles, expected
 @pytest.mark.parametrize("smiles,expected", [
     # PG-free spiro and von-Baeyer parents must be byte-identical (fix is scoped).
     ("C1CCC2(CCCCC2)CC1",              "spiro[5.5]undecane"),
-    ("OC(=O)C12CC3CC(CC(C3)C1)C2",     "tricyclo[3.3.1.1^3,7]decane-1-carboxylic acid"),
+    # lane lamd (2026-12-17, change-asserted-value): "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"
+    # (the Blue Book) "The retained names adamantane and cubane are used in general nomenclature and as preferred
+    # IUPAC names"; Table 2.6 'adamantane (PIN) tricyclo[3.3.1.1^3,7]decane', the same numbering, so every locant
+    # stays; the Blue Book's own '(1S,3R,5R,7R)-3-amino-5-bromoadamantan-1-ol (PIN)'. OPSIN 2.9.0 reads each new
+    # name back to the input's full InChIKey (fresh java run outside the engine); making polycyclic.retained_cage_parent
+    # return None restores the old von Baeyer name.
+    ("OC(=O)C12CC3CC(CC(C3)C1)C2",     "adamantane-1-carboxylic acid"),
     ("OC(=O)C1CC2CCC1C2",              "bicyclo[2.2.1]heptane-2-carboxylic acid"),
 ])
 def test_scope_unchanged(opsin_gate, smiles, expected):

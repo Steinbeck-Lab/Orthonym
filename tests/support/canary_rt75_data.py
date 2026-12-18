@@ -1524,7 +1524,7 @@ CANARY_COMPOUNDS = [
     # + 380 from a phase (integration testing canary expansion)
     (
         "OC1C2CC3CC1CC(O)(C3)C2",  # fused-ring,small
-        "tricyclo[3.3.1.1(3,7)]decan-2,7-diol",
+        "adamantane-1,4-diol",  # lamd (the Blue Book retained parent, Table 2.6 von Baeyer numbering; OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'tricyclo[3.3.1.1(3,7)]decan-2,7-diol' (known-defect name 'tricyclo[3.3.1.1^3,7]decane-1,4-diol')
     ),
     (
         "CC(C)C[C@H](NC(=O)[C@H](Cc1ccc(O)cc1)NC(=O)[C@@H](N)CS)C(=O)O",  # aromatic,polyfunctional,medium

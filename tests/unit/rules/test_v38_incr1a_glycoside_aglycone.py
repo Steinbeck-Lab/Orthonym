@@ -44,10 +44,13 @@ DEFAULT_TIER_DECLINES = frozenset({
 # none; the glycoside class name carries no PIN label either (Names, examples without '(PIN)').
 # OPSIN 2.9.0 reads the new name back to the full InChIKey; undoing decomposition.engine._pin_part_lost restores the
 # old name.
-BEST_EFFORT_OWN = {
-    "OC[C@H]1O[C@@H](OC23CC4CC(CC(C4)C2)C3)[C@H](O)[C@@H](O)[C@@H]1O":
-        "(2S,3R,4S,5S,6R)-2-[(adamantan-1-yl)oxy]-6-(hydroxymethyl)oxane-3,4,5-triol",
-}
+# lane lamd (2026-12-17, change-asserted-value): the aglycone is 'adamantan-1-yl' now, the retained parent of
+# (the Blue Book), so the split name has no part that is never a PIN and gives the best-effort name again:
+# 'adamantan-1-yl β-D-glucopyranoside', systematic_verified (no PIN label), the same name as
+# the strict path's. OPSIN 2.9.0 reads it back to the full InChIKey (fresh java run outside the engine); making
+# polycyclic.retained_cage_parent and ring_substituents._retained_cage_substituent_name return None restores the
+# von Baeyer aglycone and the oxane name.
+BEST_EFFORT_OWN = {}
 
 
 def _dt_name_compound(smiles):
@@ -208,8 +211,9 @@ class TestGlycosideByteIdentityControls:
         # its locant). OPSIN 2.9.0 full-InChIKey exact for both.
         "OC[C@H]1O[C@@H](OC2CCCC3CCCCC23)[C@H](O)[C@@H](O)[C@@H]1O":
             "decahydronaphthalen-1-yl β-D-glucopyranoside",
+        # lane lamd (2026-12-17, change-asserted-value): the retained aglycone, see BEST_EFFORT_OWN
         "OC[C@H]1O[C@@H](OC23CC4CC(CC(C4)C2)C3)[C@H](O)[C@@H](O)[C@@H]1O":
-            "tricyclo[3.3.1.1^3,7]decan-1-yl β-D-glucopyranoside",
+            "adamantan-1-yl β-D-glucopyranoside",
         "OC[C@H]1O[C@@H](OC2CCC3(CCCO3)CC2)[C@H](O)[C@@H](O)[C@@H]1O":
             "1-oxaspiro[4.5]decan-8-yl β-D-glucopyranoside",
         "CCO": "ethanol",

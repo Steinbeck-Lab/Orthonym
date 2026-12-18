@@ -184,7 +184,13 @@ def test_legality_gate_is_not_a_blanket_refusal():
     mol = Chem.MolFromSmiles("CC12CC3CC(C1)CC(C3)C2")   # 1-methyladamantane
     result = name_polycyclic_complete(mol)
     assert result is not None
-    assert result[0] == "1-methyltricyclo[3.3.1.1^3,7]decane"
+    # lane lamd (2026-12-17, change-asserted-value): "RETAINED NAMES FOR VON BAEYER PARENT HYDRIDES"
+    # (the Blue Book) "The retained names adamantane and cubane are used in general nomenclature and as preferred
+    # IUPAC names"; Table 2.6 'adamantane (PIN) tricyclo[3.3.1.1^3,7]decane', the same numbering, so every locant
+    # stays; the Blue Book's own '(1S,3R,5R,7R)-3-amino-5-bromoadamantan-1-ol (PIN)'. OPSIN 2.9.0 reads each new
+    # name back to the input's full InChIKey (fresh java run outside the engine); making polycyclic.retained_cage_parent
+    # return None restores the old von Baeyer name.
+    assert result[0] == "1-methyladamantane"
 
 
 # --------------------------------------------------------------------------
