@@ -5767,11 +5767,10 @@ def find_monospiro_separation_atom(
     is not exactly one such clean two-way split (polyspiro / fused / bridged)."""
     ring_atoms, adj = _ring_atom_graph(mol)
     candidates: List[Tuple[int, List[Set[int]]]] = []
-    for atom in ring_atoms:
-        if not spiro_ring_bond_count(len(adj[atom])):
-            continue
-        comps = _ring_components_excluding(adj, atom)
-        if len(comps) == 2 and all(adj[atom] & c for c in comps):
+    for atom in ring_atoms:  # ring bonds only: a bond that joins two ring systems is no spiro bond
+        ring_nbrs = {n for n in adj[atom] if mol.GetBondBetweenAtoms(atom, n).IsInRing()}
+        comps = _ring_components_excluding(adj, atom) if spiro_ring_bond_count(len(ring_nbrs)) else []
+        if len(comps) == 2 and all(ring_nbrs & c for c in comps):
             candidates.append((atom, comps))
     if len(candidates) != 1:
         return None
