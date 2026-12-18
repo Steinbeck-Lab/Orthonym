@@ -1634,10 +1634,10 @@ def _try_name_n_oxide(features: Any) -> Optional[str]:
         return _name_imine_n_oxide(mol, imine_matches)
 
 
-def _named_without_oxide(mol, n_idx: int, o_idx: int):
-    """``(base molecule, its name)`` for an N-oxide: the O- removed (bond first, then atom: the one removal
-    shifts only the indices above it) and the N+ neutralised, the base named recursively; None when the base
-    does not sanitise or its naming raises. The name may be empty (the callers decline)."""
+def _named_without_oxide(mol, n_idx: int, o_idx: int, matches=None):
+    """``(base molecule, its name)`` for an N-oxide: the O- removed (bond first, then atom: the one removal shifts
+    only the indices above it) and the N+ neutralised, the base named by ``n_oxide_base.name_n_oxide_base``; None
+    when the base does not sanitise or its naming raises. The name may be empty (the callers decline)."""
     from rdkit import Chem
     from rdkit.Chem import RWMol
 
@@ -1653,11 +1653,11 @@ def _named_without_oxide(mol, n_idx: int, o_idx: int):
     except Exception:
         return None
 
-    from .fragment_naming import name_fragment_recursively
+    from .n_oxide_base import name_n_oxide_base
     from ..rules.ring_pnictogen_heterone import heterone_as_prefix
     try:
         with heterone_as_prefix():          # an amine oxide outranks a heterone: it stays 'oxo'
-            base_name = name_fragment_recursively(modified_smiles)
+            base_name = name_n_oxide_base(modified_smiles, modified_mol, mol, n_idx, matches)
     except Exception:
         return None
     return modified_mol, base_name
@@ -1724,7 +1724,7 @@ def _name_aliphatic_n_oxide(mol, matches) -> Optional[str]:
     # Match is (N, C, C, C, O) from SMARTS [NX4+]([#6])([#6])([#6])[O-]
     n_idx = matches[0][0]
     o_idx = matches[0][4]  # The O- atom
-    named = _named_without_oxide(mol, n_idx, o_idx)
+    named = _named_without_oxide(mol, n_idx, o_idx, matches)
     if named is None or not named[1]:
         return None
     modified_mol, base_name = named
@@ -1758,7 +1758,7 @@ def _name_imine_n_oxide(mol, matches) -> Optional[str]:
     # SMARTS [NX2,NX3;+](=[#6])[OX1-]: (N+ index, C index, O- index).
     n_idx = matches[0][0]
     o_idx = matches[0][2]
-    named = _named_without_oxide(mol, n_idx, o_idx)
+    named = _named_without_oxide(mol, n_idx, o_idx, matches)
     if named is None or not named[1] or 'unknown' in named[1].lower():
         return None
     base_name = named[1]

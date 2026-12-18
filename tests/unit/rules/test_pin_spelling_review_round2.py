@@ -245,7 +245,7 @@ LABEL_ON_ONE_MEMBER_ROWS = [
      # unmodified substituent") and a complete phenyl cites no locants
      #
      "6-(2H5)phenyl-N,N-diphenyl-9-[4-(2-phenylpropan-2-yl)phenyl]-"
-     "9H-carbazol-3-amine", "pin_unverified"),
+     "9H-carbazol-3-amine", "pin_verified"),   # 1.2.1 lane lsmr: the strict namer builds '2-phenylpropan-2-yl'
     ("[2H]C1=C(C(=C(C(=C1[2H])[2H])NC(=O)C2=C(N(C(=C2C3=CC=CC=C3)C4=CC=C(C=C4)F)"
      "CCC5CC(OC(O5)(C)C)CC(=O)OC(C)(C)C)C(C)C)[2H])[2H]",
      # the ester is the parent ("All preferred IUPAC names for esters are named by functional
@@ -258,7 +258,7 @@ LABEL_ON_ONE_MEMBER_ROWS = [
     # 2-yl)-9H-fluoren-3-amine'), so the name keeps no part the label guard records as
     # not the PIN. (PB lane R, + T6) The fused ring-yl prefixes are built by
     # ``assembly.strict_ring_prefix``, the strict twin builds the name: pin_verified (the last
-    # two rows; the first two carry a breadth piece and stay pin_unverified).
+    # two rows; the first row is built by the strict namer too since 1.2.1 lane lsmr).
     # It was '...-9-[8-(cyclohexa-1,3,5-trien-1-yl)-8-azatricyclo[7.4.0.0^2,7]trideca-
     # 1(13),2,4,6,9,11-hexaen-5-yl]-...', systematic_verified.
     ("[2H]C1=C(C(=C(C(=C1[2H])[2H])C2(C3=C(C=C(C=C3)N(C4=CC=CC=C4)C5=CC=CC=C5)"

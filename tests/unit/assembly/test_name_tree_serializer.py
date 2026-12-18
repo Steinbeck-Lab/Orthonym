@@ -119,10 +119,9 @@ class TestMononuclearEnclosingGap3:
         assert name_tree_to_string(n) == "bromo(chloro)(fluoro)methane"
 
     def test_bromodichlorofluoromethane_protect(self):
-        # C(Br)(Cl)(Cl)F -> bromodichlorofluoromethane. A multiplied prefix
-        # ('dichloro') disables enclosing for ALL (the common-PIN carve-out).
+        # USER ruling 2026-12-18 (lane lenc, changed asserted value; was 'bromodichlorofluoromethane'): encloses the second and further prefixes with the multiplier outside; OPSIN reads 'bromodi(chloro)(fluoro)methane' to the input
         n = _ga(parent_stem="meth", prefixes=(_prefix("bromo"), _prefix("dichloro"), _prefix("fluoro")))
-        assert name_tree_to_string(n) == "bromodichlorofluoromethane"
+        assert name_tree_to_string(n) == "bromodi(chloro)(fluoro)methane"
 
 
 class TestStereoPrependGap8:

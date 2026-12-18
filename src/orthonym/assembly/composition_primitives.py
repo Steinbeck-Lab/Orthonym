@@ -709,15 +709,20 @@ def unlocanted_prefix_block(prefix_texts: List[str],
             m = re.match(r'^(\d+[a-z]?(?:,\d+[a-z]?)*)-', t)
             return len(m.group(1).split(',')) if m else 1
 
-        def _enclose_after_first(t: str, n: int) -> str:
+        def _enclose_after_first(t: str, n: int, located: bool) -> str:
             if _is_fully_enclosed(t) or _mult_self_enclosed(t):
                 return t
+            # a text that came without its locants ('difluoro' on the nitrile path) reads its multiplier only before
+            # a stem of the closed list (``_simple_multiplied``): 'chlorodi(fluoro)acetonitrile'
+            split = None if located else _simple_multiplied(t)
+            if split:
+                return f"{split[0]}({split[1]})"
             _mp = _count_mult.get(n)
             if _mp and t.startswith(_mp) and len(t) > len(_mp):
                 return f"{_mp}{apply_enclosing_marks(t[len(_mp):], -1)}"
             return apply_enclosing_marks(t, -1)
         unlocanted = [unlocanted[0]] + [
-            _enclose_after_first(t, _locant_count(orig))
+            _enclose_after_first(t, _locant_count(orig), bool(re.match(r'^\d', orig)))
             for t, orig in zip(unlocanted[1:], prefix_texts[1:])]
     return _join_prefixes(unlocanted)
 
@@ -743,15 +748,33 @@ _MULTIPLIER_PREFIXES = (
 )
 
 
+#: simple stems whose multiplied form ('dichloro', 'trimethyl') is read as multiplier + stem on a one-atom parent; a
+#: closed list, because 'hexadecyl', 'tetradecyl', 'diazenyl' and 'disulfanyl' are single groups (USER ruling 2026-12-18)
+_SAFE_MULTIPLIED_STEMS = frozenset({"fluoro", "chloro", "bromo", "iodo", "methyl", "ethyl", "propyl", "phenyl",
+                                    "methoxy", "ethoxy", "cyano", "nitro", "hydroxy"})
+
+
+def _simple_multiplied(t: str):
+    """('di', 'chloro') for 'dichloro', or None when ``t`` is not a multiplier before a stem of the closed list."""
+    for mp in ("tetra", "tri", "di"):
+        if t.startswith(mp) and t[len(mp):] in _SAFE_MULTIPLIED_STEMS:
+            return mp, t[len(mp):]
+    return None
+
+
 def apply_mononuclear_enclosing(prefix_texts: List[str], is_mononuclear: bool) -> List[str]:
     """Apply the mononuclear enclosing rule (the Blue Book).
 
     For a mononuclear parent hydride with >= 2 substituents: the FIRST cited
     substituent is bare; the SECOND AND FURTHER are EACH enclosed in
-    parentheses (``bromo(chloro)(fluoro)methane``). Carve-out: when ANY simple
-    prefix carries a multiplicative prefix (``dichloro``/``trifluoro``/...) ALL
-    prefixes are left bare/unenclosed — the common-PIN form
-    ``bromodichlorofluoromethane`` (the PROTECT case ``C(Br)(Cl)(Cl)F``).
+    parentheses (``bromo(chloro)(fluoro)methane``). A multiplied simple prefix keeps its
+    multiplier outside the marks: "the multiplicative prefixes are not included in the
+    parentheses" -- 'bromodi(chloro)(fluoro)methane', 'trichloro(fluoro)methane'
+    (USER ruling 2026-12-18; 'ethyldi(methyl)phosphane (PIN)', 'chlorodi(methyl)borane
+    (PIN)'; a multiplied first prefix stays bare, 'trichloro(iodomethyl)silane (PIN)'
+    ). The multiplier is split off only before a stem of ``_SAFE_MULTIPLIED_STEMS``
+    ('hexadecyl' and 'diazenyl' are one group each); any other multiplied text keeps the old
+    all-bare form.
 
     THE single implementation of this rule: ``_handler_shared._assemble_fragments``
     used to carry a second, near-identical inline copy (differing only in two
@@ -789,10 +812,19 @@ def apply_mononuclear_enclosing(prefix_texts: List[str], is_mononuclear: bool) -
         # FIRST cited bare; SECOND AND FURTHER each enclosed.
         return [prefix_texts[0]] + [f"({t})" for t in prefix_texts[1:]]
     # "the first cited substituent never has enclosing marks unless it includes a
-    # locant"; the second and further are enclosed all the same. A multiplied prefix keeps the
-    # all-bare form of the carve-out above.
-    if any(any(t.startswith(mp) for mp in _MULTIPLIER_PREFIXES) for t in prefix_texts):
-        return prefix_texts
+    # locant"; the second and further are enclosed all the same, a multiplier outside the marks
+    # ('bromodi(chloro)(fluoro)methane'). A multiplied text that is not a known simple stem keeps the
+    # all-bare form (no new spelling where the split is not certain).
+    multiplied = [t for t in prefix_texts if any(t.startswith(mp) for mp in _MULTIPLIER_PREFIXES)]
+    if multiplied:
+        if not all(_simple_multiplied(t) for t in multiplied) or not all(
+                _simple_multiplied(t) or _is_simple_prefix(t) for t in prefix_texts):
+            return prefix_texts
+        out = [prefix_texts[0]]
+        for t in prefix_texts[1:]:
+            split = _simple_multiplied(t)
+            out.append(f"{split[0]}({split[1]})" if split else f"({t})")
+        return out
     return [prefix_texts[0]] + [f"({t})" if _is_simple_prefix(t) else t
                                 for t in prefix_texts[1:]]
 

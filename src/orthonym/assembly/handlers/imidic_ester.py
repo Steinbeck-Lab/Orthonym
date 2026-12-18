@@ -259,12 +259,15 @@ def imidic_ester_parent_expected(features: Any) -> bool:
     """True when the PIN of the molecule is the ester of an imidic or hydrazonic acid: one acyclic
     ``R-C(=N-X)-Y-R'`` group and no group senior to it (the Blue Book, class 9; the
     amides, nitriles, aldehydes, ketones, alcohols, amines and imines are junior to it). A name of such a molecule that cites the group as an imine ('1-(methylsulfanyl)-1-
-    (pyridin-4-yl)methanimine') is correct and is not the PIN."""
+    (pyridin-4-yl)methanimine') is correct and is not the PIN. One group is one acid
+    carbon: the two ester bonds of an imido diester of carbonic acid ('carbonimidic acid (PIN)') are one
+    group, so 'dimethoxy-N-methylmethanimine' is not the PIN either."""
     from ...rules.seniority import SENIORITY_ORDER
 
     mol = getattr(features, "mol", None)
     pg = getattr(features, "principal_group", None)
-    if mol is None or Chem.GetFormalCharge(mol) != 0 or len(mol.GetSubstructMatches(_IMIDIC_ESTER)) != 1:
+    if mol is None or Chem.GetFormalCharge(mol) != 0 or len(
+            {m[0] for m in mol.GetSubstructMatches(_IMIDIC_ESTER)}) != 1:
         return False
     # the cascade has no class for the S-ester, so a group junior to the esters (amide, nitrile, aldehyde,
     # ketone, alcohol, ...) is what it reports for the molecule: the group senior to it is the ester. The esters

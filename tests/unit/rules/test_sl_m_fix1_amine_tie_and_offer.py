@@ -244,9 +244,10 @@ def test_the_multiplier_of_a_second_simple_prefix_stays_outside_the_marks(part, 
 
 
 @pytest.mark.parametrize("smiles, expected", [
-    ("CN(C)C(c1ccccc1)c1ccccc1", "N,N-dimethyldi(phenyl)methanamine"),
-    ("CN(C)C(c1ccccc1)(c1ccccc1)c1ccccc1", "N,N-dimethyltri(phenyl)methanamine"),
-    ("CN(C)Cc1ccccc1", "N,N-dimethyl(phenyl)methanamine"),
+    # USER ruling 2026-12-18 (lane lnsb, the Blue Book): the carbon locant '1' is cited on a methanamine-type name; changed asserted value (OPSIN reads the new name back)
+    ("CN(C)C(c1ccccc1)c1ccccc1", "N,N-dimethyl-1,1-diphenylmethanamine"),
+    ("CN(C)C(c1ccccc1)(c1ccccc1)c1ccccc1", "N,N-dimethyl-1,1,1-triphenylmethanamine"),
+    ("CN(C)Cc1ccccc1", "N,N-dimethyl-1-phenylmethanamine"),
     ("CN(C)C(C)(c1ccccc1)c1ccccc1", "N,N-dimethyl-1,1-diphenylethan-1-amine"),   # two positions: locants cited
 ])
 def test_the_amine_producer_spells_the_second_multiplied_prefix_by_the_book(smiles, expected):

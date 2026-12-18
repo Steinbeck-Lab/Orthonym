@@ -19,7 +19,16 @@ whose nitrogen holds the hydron, cites the locant: '1-methoxy-N,N-dimethylmethan
 named by re-entering the neutral amine, whose licence read the nitrogen without the hydron
 (rules.charged_router._reenter, locant_omission.suffix_nitrogen_gains_hydron).
 
-Changed asserted values, none: the new rows are new. Machine-confirmed: OPSIN 2.9.0 reads every name
+USER ruling 2026-12-18 (changed asserted values, lane lnsb): a methanamine-type name always cites the carbon
+locant '1', also when the nitrogen is fully substituted -- (the Blue Book) "Numerical locants,
+including '1' in the case of amines derived from mononuclear parent hydrides, are used to denote substitution on atoms
+of the parent hydride"; '1,1-dimethyl-N-phenylsilanimine (PIN)'. The two book examples above that omit it
+are overruled. Moved: 'methoxy-N,N-dimethylmethanamine' -> '1-methoxy-N,N-dimethylmethanamine', 'methoxy-N,N,N-
+trimethylmethanaminium' -> '1-methoxy-N,N,N-trimethylmethanaminium', the best-effort ring row and the spelling-check
+table (an omitted '1' now fails the check); OPSIN 2.9.0 reads each new name to its input; with the rule taken out of
+``mononuclear_parent_locant_required`` and the check the old values come back.
+
+Earlier changed asserted values, none: the new rows were new. Machine-confirmed: OPSIN 2.9.0 reads every name
 below back to the full InChIKey of its structure; the tests fail on the tree before the change
 (an A/B check). Unverified by the book: no example prints a protonated tertiary amine with a group on the
 carbon; the rule is the one the Blue Book's own examples fix for the neutral amines.
@@ -57,22 +66,20 @@ def test_locant_one_is_cited_when_a_group_can_move_to_the_nitrogen(smiles, expec
 
 
 @pytest.mark.parametrize("smiles, expected", [
-    # no hydrogen on the nitrogen and no group of it that could stand on the carbon: omits
-    # ('cyano-N,N-dimethylmethanamine N-oxide (PIN)'). These rows were named in the brief of this
-    # lane as missing '1-'; the Blue Book's own PIN of the same position structure has none.
-    ("COCN(C)C", "methoxy-N,N-dimethylmethanamine"),
-    ("COC[N+](C)(C)C", "methoxy-N,N,N-trimethylmethanaminium"),
+    # no hydrogen on the nitrogen: the locant is cited all the same (USER ruling 2026-12-18)
+    ("COCN(C)C", "1-methoxy-N,N-dimethylmethanamine"),
+    ("COC[N+](C)(C)C", "1-methoxy-N,N,N-trimethylmethanaminium"),
 ])
-def test_locant_one_stays_omitted_when_no_isomer_exists(smiles, expected):
+def test_locant_one_is_cited_on_a_fully_substituted_nitrogen(smiles, expected):
     assert _name(smiles) == expected
 
 
-def test_locant_one_stays_omitted_on_the_best_effort_quaternary_ring_row():
+def test_locant_one_is_cited_on_the_best_effort_quaternary_ring_row():
     """The PB final evals' pin_unverified row (best-effort tier only): a quaternary nitrogen."""
     best_effort = Orthonym(general_fallback=True, general_fallback_unverified=True,
                            allow_aromatic_general=True)
     assert best_effort.name("CC1=CC(CC1=O)C[N+](C)(C)C") == \
-        "N,N,N-trimethyl(3-methyl-4-oxocyclopent-2-en-1-yl)methanaminium"
+        "N,N,N-trimethyl-1-(3-methyl-4-oxocyclopent-2-en-1-yl)methanaminium"
 
 
 def test_the_hydron_scope_reads_the_nitrogen_with_one_hydrogen_more():
@@ -92,9 +99,9 @@ def test_the_hydron_scope_reads_the_nitrogen_with_one_hydrogen_more():
 
 def test_the_scope_does_not_leak_into_the_next_naming():
     """The neutral amine, its cation and the neutral amine again, in one process."""
-    assert _name("COCN(C)C") == "methoxy-N,N-dimethylmethanamine"
+    assert _name("COCN(C)C") == "1-methoxy-N,N-dimethylmethanamine"
     assert _name("COC[NH+](C)C") == "1-methoxy-N,N-dimethylmethanaminium"
-    assert _name("COCN(C)C") == "methoxy-N,N-dimethylmethanamine"
+    assert _name("COCN(C)C") == "1-methoxy-N,N-dimethylmethanamine"
 
 
 @pytest.mark.parametrize("smiles, name, fails", [
@@ -104,16 +111,22 @@ def test_the_scope_does_not_leak_into_the_next_naming():
     ("c1ccccc1C=Nc1ccc(Cl)cc1", "N-(4-chlorophenyl)(phenyl)methanimine", True),
     ("CC1=CC=C(C=C1)CN2C=CC=C2C[NH+](CC3=CC=CC=C3)CC4=CC=CC=C4",
      "N,N-dibenzyl{1-[(4-methylphenyl)methyl]-1H-pyrrol-2-yl}methanaminium", True),
+    # omitted on a fully substituted nitrogen: overruled (USER ruling 2026-12-18)
+    ("COCN(C)C", "methoxy-N,N-dimethylmethanamine", True),
+    ("COC[N+](C)(C)C", "methoxy-N,N,N-trimethylmethanaminium", True),
+    ("O/N=C(/c1ccccc1)c1ccc(Cl)cc1", "(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine", True),
+    ("CN=Cc1ccccc1", "N-methyl(phenyl)methanimine", True),
     # the names the rule accepts
     ("COC[NH+](C)C", "1-methoxy-N,N-dimethylmethanaminium", False),
-    ("COCN(C)C", "methoxy-N,N-dimethylmethanamine", False),
-    ("COC[N+](C)(C)C", "methoxy-N,N,N-trimethylmethanaminium", False),
+    ("COCN(C)C", "1-methoxy-N,N-dimethylmethanamine", False),
+    ("COC[N+](C)(C)C", "1-methoxy-N,N,N-trimethylmethanaminium", False),
+    ("O/N=C(/c1ccccc1)c1ccc(Cl)cc1", "(1Z)-1-(4-chlorophenyl)-N-hydroxy-1-phenylmethanimine", False),
+    ("CN=Cc1ccccc1", "N-methyl-1-phenylmethanimine", False),
     ("ClCNC", "1-chloro-N-methylmethanamine", False),
+    # the check abstains on the separate word 'N-oxide' (the N-oxide writer cites the '1' itself)
     ("C[N+](C)([O-])CC#N", "cyano-N,N-dimethylmethanamine N-oxide", False),
-    ("O/N=C(/c1ccccc1)c1ccc(Cl)cc1", "(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine", False),
     ("Clc1ccc(C=Nc2ccc(Cl)cc2)cc1", "N,1-bis(4-chlorophenyl)methanimine", False),
     ("NCNN", "1-hydrazinylmethanamine", False),
-    ("CN=Cc1ccccc1", "N-methyl(phenyl)methanimine", False),
 ])
 def test_spelling_check_of_the_locant_on_a_one_carbon_amine_parent(smiles, name, fails):
     rules = [f.rule for f in check_pin_spelling(Chem.MolFromSmiles(smiles), name, strict=True)]

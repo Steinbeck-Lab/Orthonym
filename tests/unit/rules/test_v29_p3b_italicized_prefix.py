@@ -172,10 +172,9 @@ def test_mononuclear_multiplied_italicized_prefix_is_not_malformed(ungated_namer
             == "di-tert-butyl(methyl)silane")
 
 
-def test_the_multiplied_simple_prefix_carve_out_still_holds(ungated_namer):
-    """PROTECT: the documented conservative branch of the mononuclear rule (when
-    ANY prefix is multiplied, all are left bare) must not move."""
-    assert ungated_namer.name("C(Br)(Cl)(Cl)F") == "bromodichlorofluoromethane"
+def test_a_multiplied_simple_prefix_keeps_its_multiplier_outside_the_marks(ungated_namer):
+    """USER ruling 2026-12-18 (lane lenc, changed asserted value; was 'bromodichlorofluoromethane'): encloses the second and further prefixes with the multiplier outside; OPSIN reads 'bromodi(chloro)(fluoro)methane' to the input."""
+    assert ungated_namer.name("C(Br)(Cl)(Cl)F") == "bromodi(chloro)(fluoro)methane"
 
 
 def test_apply_mononuclear_enclosing_is_the_one_implementation():
