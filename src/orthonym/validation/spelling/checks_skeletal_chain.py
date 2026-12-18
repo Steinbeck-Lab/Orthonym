@@ -40,7 +40,8 @@ from .units import STEM_RE
 
 RULE = "P-51.4.1.1"
 
-#: the cap on the molecule the reading handles (heavy atoms)
+#: the cap on a molecule without a group senior to amides (heavy atoms): every pair of chain ends is then a path to
+#: read (a polyamine of 300 atoms took 3 s). With such a group a chain end must hold it, which bounds the pairs.
 _MAX_HEAVY_ATOMS = 120
 #: elements of a plain heteroatom of a chain, and the ones that may end it
 _HETERO = frozenset({"B", "N", "O", "Si", "P", "S", "Ge", "Se", "Te"})
@@ -162,7 +163,73 @@ def _alkoxy_on_silicon(mol, host, comp) -> bool:
 #: a carboxylic acid, its noncyclic ester, acid halide or anhydride: a group senior to an amide (
 #:), so no amide group is the principal characteristic group; a lactone or cyclic anhydride is a pseudoketone,
 #: below the amides (class 9 "lactones and other cyclic esters are named as heterocycles; see 16 below")
-_SENIOR_TO_AMIDE = Chem.MolFromSmarts("[CX3;!R;$(C[#6])](=O)!@[OX2,F,Cl,Br,I]")
+_ACYL_CARBON = Chem.MolFromSmarts("[CX3;!R](=O)!@[OX2,F,Cl,Br,I]")
+
+
+def _senior_carbons(mol) -> frozenset:
+    """The acyclic C(=O)-O/halogen carbons bonded to a carbon (an acid, anhydride, ester or acyl halide carbon). The
+    carbon neighbour is tested here, not in a recursive SMARTS, whose inner matches RDKit bounds: on a peptide of 800
+    atoms the acid was found or not by the order of the atoms."""
+    return frozenset(m[0] for m in mol.GetSubstructMatches(_ACYL_CARBON, maxMatches=1000000)
+                     if any(n.GetSymbol() == "C" for n in mol.GetAtomWithIdx(m[0]).GetNeighbors()))
+
+
+#: (the Blue Book), classes 7 to 10: acids, anhydrides, esters, acid halides (F before Cl, Br, I)
+_HALIDE_CLASS = {"F": 3, "Cl": 4, "Br": 5, "I": 6}
+
+
+def _senior_class(mol, carbon: int) -> int:
+    """0 an acid (a peroxy acid too), 1 an anhydride, 2 an ester, 3-6 an acyl fluoride to iodide."""
+    for nb in mol.GetAtomWithIdx(carbon).GetNeighbors():
+        if nb.GetSymbol() == "C" or mol.GetBondBetweenAtoms(carbon, nb.GetIdx()).GetBondType() != _SINGLE:
+            continue
+        if nb.GetSymbol() in _HALIDE_CLASS:
+            return _HALIDE_CLASS[nb.GetSymbol()]
+        other = [x for x in nb.GetNeighbors() if x.GetIdx() != carbon]
+        if not other:
+            return 0
+        if other[0].GetSymbol() == "O":
+            return 0 if other[0].GetTotalNumHs() else 2
+        if other[0].GetSymbol() == "C" and any(b.GetBondType() == _DOUBLE and b.GetOtherAtom(other[0]).GetSymbol() == "O"
+                                               for b in other[0].GetBonds()):
+            return 1
+        return 2
+    return 9
+
+
+def _principal_carbons(mol, senior) -> frozenset:
+    """The carbons of the most senior class among ``senior``: (the Blue Book) puts the principal
+    characteristic group on the parent; a group of a lower class (an ester beside an acid) is a prefix
+    ('3-chloro-3-oxopropanoic acid (PIN)')."""
+    if not senior:
+        return frozenset()
+    rank = {c: _senior_class(mol, c) for c in senior}
+    top = min(rank.values())
+    return frozenset(c for c, k in rank.items() if k == top)
+
+
+def _ion_or_radical(mol) -> bool:
+    """A radical, or a charged atom that is no part of a charge-separated neutral group: its charge is not paired on
+    a neighbour of the opposite charge that is an oxygen or sulfur (nitro, N-oxide, sulfoxide) or bonded to it by a
+    double or triple bond (azide, diazo, isocyanide). An aminimide or an ylide (single bond, N or C partner) is an
+    ion pair, named '-ium-ide'."""
+    for atom in mol.GetAtoms():
+        if atom.GetNumRadicalElectrons():
+            return True
+        charge = atom.GetFormalCharge()
+        if not charge:
+            continue
+        paired = False
+        for bond in atom.GetBonds():
+            other = bond.GetOtherAtom(atom)
+            if other.GetFormalCharge() * charge < 0 and (
+                    {atom.GetSymbol(), other.GetSymbol()} & {"O", "S"}
+                    or bond.GetBondType() in (_DOUBLE, _TRIPLE)):
+                paired = True
+                break
+        if not paired:
+            return True
+    return False
 
 
 def _amide_nitrogen(atom) -> bool:
@@ -242,6 +309,94 @@ def _paths(mol, allowed, ends):
                     path.append(at)
                     at = parent[at]
                 yield path
+
+
+def _anchored_paths(mol, allowed, ends, principal):
+    """The paths of :func:`_paths` whose two ends hold the ``principal`` carbons as :func:`_senior_groups_at_ends`
+    reads them (each on an end or in an acyl group hanging from it, one at most per end), every path once: only an end
+    that holds one starts a path, so a long peptide gives some hundred paths, not every pair of its carbons."""
+    memo = {"hops": {c: _hops(mol, c) for c in principal}}
+
+    def held(end, nxt):
+        return _held(mol, end, nxt, principal, memo)
+    starts = [e for e in ends if any(held(e, n.GetIdx()) for n in mol.GetAtomWithIdx(e).GetNeighbors()
+                                     if n.GetIdx() in allowed)]
+    starting = set(starts)
+    for start in starts:
+        parent = {start: None}
+        stack = [start]
+        while stack:
+            here = stack.pop()
+            for nb in mol.GetAtomWithIdx(here).GetNeighbors():
+                j = nb.GetIdx()
+                if j in allowed and j not in parent:
+                    parent[j] = here
+                    stack.append(j)
+        for end in ends:
+            if end == start or end not in parent or (end in starting and end < start):
+                continue
+            path, at = [], end
+            while at is not None:
+                path.append(at)
+                at = parent[at]
+            first, last = held(path[0], path[1]), held(path[-1], path[-2])
+            if first is not None and last is not None and len(first) <= 1 and len(last) <= 1 \
+                    and (first | last) == principal:
+                yield path
+
+
+def _hops(mol, carbon):
+    """For each atom, its neighbour on the way to ``carbon`` (a breadth-first tree): the bonds of an acyclic atom are
+    bridges, so every route from it leaves through that neighbour."""
+    parent, queue = {carbon: None}, [carbon]
+    for at in queue:
+        for nb in mol.GetAtomWithIdx(at).GetNeighbors():
+            if nb.GetIdx() not in parent:
+                parent[nb.GetIdx()] = at
+                queue.append(nb.GetIdx())
+    return parent
+
+
+def _held(mol, end, nxt, principal, memo):
+    """The principal carbons the path end ``end`` holds when the path goes on to ``nxt``: the end itself, or in a
+    branch off it that is an acyclic acyl group; None when a branch holds one and is no such group."""
+    key = (end, nxt)
+    if key not in memo:
+        held = set()
+        for carbon in principal:
+            if carbon == end:
+                held.add(carbon)
+                continue
+            nb = memo["hops"][carbon].get(end)
+            if nb is None or nb == nxt:
+                continue
+            if not _acyl_branch(mol, end, nb, memo):
+                held = None
+                break
+            held.add(carbon)
+        memo[key] = None if held is None else frozenset(held)
+    return memo[key]
+
+
+def _acyl_branch(mol, end, root, memo) -> bool:
+    """:func:`_acyl_group` of the branch off ``end`` through ``root``, with no ring atom; the walk stops at the first
+    atom such a group cannot hold (a ring atom, another element, a second C=O)."""
+    key = ("acyl", end, root)
+    if key not in memo:
+        seen, stack, oxo, ok = {root}, [root], 0, True
+        while stack and ok:
+            atom = mol.GetAtomWithIdx(stack.pop())
+            if atom.IsInRing() or not _clean(atom) or atom.GetSymbol() not in ({"C", "N", "O"} | _HALOGEN):
+                ok = False
+            elif atom.GetSymbol() == "C" and _oxo_like(atom):
+                oxo += 1
+                ok = oxo == 1
+            for nb in atom.GetNeighbors():
+                if ok and nb.GetIdx() != end and nb.GetIdx() not in seen:
+                    seen.add(nb.GetIdx())
+                    stack.append(nb.GetIdx())
+        memo[key] = ok and _acyl_group(mol, seen)
+    return memo[key]
 
 
 def _component(mol, root, path_set):
@@ -365,7 +520,7 @@ def _kind(mol, path, host, root, amides_skeletal: bool = False):
         return "ether"
     if amides_skeletal:
         # any other branch of a chain whose amide nitrogens are skeletal (a side chain of a peptide, a ring): it
-        # holds no group senior to an amide (``_senior_groups_at_ends``), so it is a prefix of the chain, and a
+        # holds no group of the principal class (``_senior_groups_at_ends``), so it is a prefix of the chain, and a
         # ring as a prefix leaves the 'a' PIN of the chain ('4-cyclohexyl-8-methyl-4-oxo-3,5-dioxa-8-thia-
         # 4λ5-phosphatetradecan-8-ium iodide (PIN)', the Blue Book)
         return "other"
@@ -440,17 +595,18 @@ def _is_a_chain(mol, path, amides_skeletal: bool = False, senior=frozenset(), ki
 
 def a_chain_applies(mol) -> bool:
     """True when gives the acyclic structure ``mol`` a skeletal replacement ('a') PIN, as far as the
-    reading above can tell: a single fragment without a ring, of at most 120 heavy atoms, in which some chain of
-    four or more heterounits carries nothing the reading does not know, and whose heteroatoms are no part of
-    the principal characteristic group."""
-    if mol is None or mol.GetNumHeavyAtoms() > _MAX_HEAVY_ATOMS:
-        return False
-    if len(Chem.GetMolFrags(mol)) != 1:
+    reading above can tell: a single fragment without a ring, in which some chain of four or more heterounits
+    carries nothing the reading does not know, and whose heteroatoms are no part of the principal characteristic
+    group; of at most 120 heavy atoms (``_MAX_HEAVY_ATOMS``) unless a chain of four or more amide nitrogens stands
+    under a principal class (a long peptide). Only the groups of the principal class must stand at the chain ends
+    : a peptide acid with ester side chains is read too; beside an ion or a radical every group
+    senior to amides must."""
+    if mol is None or len(Chem.GetMolFrags(mol)) != 1:
         return False
     # with a group senior to amides present, an amide nitrogen of the chain is a skeletal atom
     # and its C=O an 'oxo' prefix: 'methyl 7,14,21,28-tetraacetamido-2,9,16,23-tetraoxo-3,10,17,24-
     # tetraazatriacontan-30-oate (PIN; an ester is senior to an amide or a ketone)'
-    senior = frozenset(m[0] for m in mol.GetSubstructMatches(_SENIOR_TO_AMIDE))
+    senior = _senior_carbons(mol)
     amides_skeletal = bool(senior)
     cyclic = mol.GetNumBonds() != mol.GetNumAtoms() - 1
     if cyclic and not amides_skeletal:
@@ -459,13 +615,26 @@ def a_chain_applies(mol) -> bool:
              and (_plain(a) or (amides_skeletal and (_amide_nitrogen(a) or _guanidine_nitrogen(a))))}
     if len(plain) < 4 or (cyclic and not any(_amide_nitrogen(mol.GetAtomWithIdx(i)) for i in plain)):
         return False
+    # an ion or a radical is senior to the acid class (the Blue Book, classes 1 to 6): there every group
+    # senior to amides stands at the chain ends, as before the principal-class reading (ruling pending)
+    ionic = _ion_or_radical(mol)
+    principal = senior if ionic else _principal_carbons(mol, senior)
+    if len(principal) > 2:
+        return False            # one at most per end (_senior_groups_at_ends): no chain holds them all
+    # the bound is lifted only for the class of the 2026-11-22 ruling, a chain of amide nitrogens under a principal
+    # class: over it, another molecule is not read, as before (a long alkyl acid with a hetero chain costs n^3)
+    long_peptide = (bool(principal) and not ionic
+                    and sum(1 for i in plain if _amide_nitrogen(mol.GetAtomWithIdx(i))) >= 4)
+    if not long_peptide and mol.GetNumHeavyAtoms() > _MAX_HEAVY_ATOMS:
+        return False
     carbons = {a.GetIdx() for a in mol.GetAtoms()
                if a.GetSymbol() == "C" and a.GetFormalCharge() == 0 and not a.IsInRing()}
     allowed = carbons | plain
     ends = sorted(i for i in allowed
                   if i in carbons or mol.GetAtomWithIdx(i).GetSymbol() in _END_HETERO)
     kinds = {}
-    return any(_is_a_chain(mol, path, amides_skeletal, senior, kinds) for path in _paths(mol, allowed, ends))
+    paths = _anchored_paths(mol, allowed, ends, principal) if principal else _paths(mol, allowed, ends)
+    return any(_is_a_chain(mol, path, amides_skeletal, principal, kinds) for path in paths)
 
 
 def _hanging_path(mol, ring_atoms, root):
@@ -561,7 +730,7 @@ def a_chain_name_check(mol, name) -> Optional[SpellingFailure]:
     parent, so an 'a' block on a prefix leaves the chain of the structure unnamed as the 'a' parent."""
     if not name or not a_chain_applies(mol):
         return None
-    if mol.HasSubstructMatch(_SENIOR_TO_AMIDE):
+    if _senior_carbons(mol):
         if names_an_a_acid_parent(name):
             return None
     elif names_an_a_chain(name):
