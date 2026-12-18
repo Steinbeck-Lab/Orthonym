@@ -96,16 +96,138 @@ def _word_front(name: str, place: int) -> int:
     return front
 
 
-def _texts(mol, unit, locants: Dict[int, object]) -> List[str]:
+def _texts(mol, unit, locants: Dict[int, object], bare: bool = False) -> List[str]:
     """The descriptors tried for ``unit``: with the locant of its atom (of a double bond, the lower locant first:
-    the Blue Book, "Only the lower locant for a multiple bond is cited"); bare only when no
-    atom of the unit has a locant (: a locant "when such locants are present")."""
+    the Blue Book, "Only the lower locant for a multiple bond is cited"), then the same locant
+    without its primes (a copy of a multiplied prefix carries primes in OPSIN's numbering of the whole name, its own
+    locant inside the prefix has none); bare when no atom of the unit has a locant, or, for a centre, when ``bare``
+    (the part cites no number locant:, a locant "when such locants are present")."""
     from .stereochemistry import _render_locant_token
     kind, idx, code = unit
+    if bare and kind == "a":
+        return [code]
     atoms = [idx] if kind == "a" else [mol.GetBondWithIdx(idx).GetBeginAtomIdx(),
                                        mol.GetBondWithIdx(idx).GetEndAtomIdx()]
-    tokens = sorted({_render_locant_token(locants[a]) for a in atoms if a in locants}, key=_descriptor_key)
-    return [f"{t}{code}" for t in tokens] if tokens else [code]
+    tokens = sorted({_render_locant_token(locants[a]) for a in atoms if a in locants}, key=_locant_key)
+    texts = [f"{t}{code}" for t in tokens]
+    texts += [f"{t.replace(chr(39), '')}{code}" for t in tokens if "'" in t
+              and f"{t.replace(chr(39), '')}{code}" not in texts]
+    return texts if texts else [code]
+
+
+#: a number locant of a part's own level (the enclosed sub-parts are taken out first): not an indicated hydrogen
+#: ('9H-'), a superscript, a von Baeyer or spiro descriptor, a lambda or isotope number
+_NUMBER_LOCANT = re.compile(r"(?<![\w^λ.'])\d+[a-z]?'*(?=[,-])")
+
+
+def _part_end(name: str, place: int) -> int:
+    """The end of the part that opens at ``place``: the close of its enclosing mark, else of its top-level word."""
+    if place > 0 and name[place - 1] in _OPEN:
+        level = 1
+        for j in range(place, len(name)):
+            level += name[j] in _OPEN
+            level -= name[j] in ")]}"
+            if level == 0:
+                return j
+        return len(name)
+    depth = 0
+    for j in range(place, len(name)):
+        depth += name[j] in _OPEN
+        depth -= name[j] in ")]}"
+        if name[j] == " " and depth == 0:
+            return j
+    return len(name)
+
+
+def _own_level(text: str) -> str:
+    """``text`` without its enclosed sub-parts."""
+    out, depth = [], 0
+    for ch in text:
+        if ch in _OPEN:
+            depth += 1
+        elif ch in ")]}":
+            depth -= 1
+        elif depth == 0:
+            out.append(ch)
+    return "".join(out)
+
+
+def _part_cites_number_locant(name: str, place: int) -> bool:
+    """Whether the part that opens at ``place`` cites a number locant at its own level. USER ruling 2026-12-07: a
+    stereodescriptor carries a locant exactly when the stereo-free name does ('(S)-aminobutanedioic acid',
+    '(R)-chloro(fluoro)acetic acid'; the Blue Book). A letter locant ('N-') is no number locant
+    ('(Z)-N-methylethanimidic acid', ruling 2026-12-09)."""
+    return bool(_NUMBER_LOCANT.search(_own_level(name[place:_part_end(name, place)])))
+
+
+_MULTIPLIER = re.compile(r"(?:di|tri|tetra|penta|hexa|hepta|octa|nona|deca|bis|tris|tetrakis|pentakis|hexakis|heptakis"
+                         r"|octakis|nonakis|decakis)$")
+
+
+def _in_multiplied_prefix(name: str, place: int) -> bool:
+    """Whether ``place`` lies inside a multiplied substituent prefix ('2,6-bis[(...)oxy]-9-methyl...', 'N,N-di(...)-',
+    'oxybis[...]}di...'), and in no multiplied part that ends its word: the multiplied parent of a multiplicative name
+    ('4,4'-oxydi(...carboxylic acid)', '...bis(2-methylpiperidine)') or an alcohol component ('di(propan-2-yl) '),
+    whose units the book cites at the front ('(2S,2′S)-2,2′-{oxybis[(1E)-ethene-2,1-diyl-4,1-phenylene]}dipropanoic acid
+    (PIN)', the Blue Book)."""
+    opens = []
+    for i, ch in enumerate(name[:place]):
+        if ch in _OPEN:
+            opens.append(i)
+        elif ch in ")]}" and opens:
+            opens.pop()
+    substituent = False
+    for o in opens:
+        if not _MULTIPLIER.search(name[:o]):
+            continue
+        end = _part_end(name, o + 1)
+        j = end + 1
+        while j < len(name) and name[j] in ")]}":
+            j += 1
+        if j >= len(name) or name[j] == " ":
+            return False
+        substituent = True
+    return substituent
+
+
+def _units_smiles(mol, chosen_units) -> str:
+    """``mol`` with the stereo of ``chosen_units`` only."""
+    keep = {(u[0], u[1]) for u in chosen_units}
+    m = Chem.Mol(mol)
+    for a in m.GetAtoms():
+        if ("a", a.GetIdx()) not in keep:
+            a.SetChiralTag(Chem.ChiralType.CHI_UNSPECIFIED)
+    for b in m.GetBonds():
+        if ("b", b.GetIdx()) not in keep and b.GetStereo() != Chem.BondStereo.STEREONONE:
+            b.SetStereo(Chem.BondStereo.STEREONONE)
+    return Chem.MolToSmiles(m)
+
+
+def _read_units(mol, units, read: str):
+    """The units of ``mol`` whose atom or bond the OPSIN reading ``read`` labels, matched by canonical rank
+    (constitution only, so the same for every atom order of the input), or None when the reading is another
+    constitution. The caller compares the reading with the input's stereo on these units, so a unit taken by symmetry
+    or a labelled atom of no unit fails that comparison and places nothing."""
+    rm = Chem.MolFromSmiles(read)
+    if rm is None or rm.GetNumAtoms() != mol.GetNumAtoms():
+        return None
+    rank_in = list(Chem.CanonicalRankAtoms(mol, breakTies=False, includeChirality=False))
+    rank_rd = list(Chem.CanonicalRankAtoms(rm, breakTies=False, includeChirality=False))
+    if sorted(rank_in) != sorted(rank_rd):
+        return None
+    atoms = {rank_rd[a.GetIdx()] for a in rm.GetAtoms() if a.GetChiralTag() in _TETRAHEDRAL}
+    bonds = {tuple(sorted((rank_rd[b.GetBeginAtomIdx()], rank_rd[b.GetEndAtomIdx()]))) for b in rm.GetBonds()
+             if b.GetStereo() != Chem.BondStereo.STEREONONE}
+    found = []
+    for u in units:
+        if u[0] == "a":
+            hit = rank_in[u[1]] in atoms
+        else:
+            b = mol.GetBondWithIdx(u[1])
+            hit = tuple(sorted((rank_in[b.GetBeginAtomIdx()], rank_in[b.GetEndAtomIdx()]))) in bonds
+        if hit:
+            found.append(u)
+    return found
 
 
 def _attachment_texts(name: str, place: int, code: str) -> Tuple[int, List[str], str]:
@@ -166,11 +288,18 @@ def _with_block(name: str, place: int, block: str) -> str:
     return renest_group_and_ancestors(out, place - 1) if place > 0 else out
 
 
+def scope_placement(flat_name: str, smiles: str) -> Optional[str]:
+    """``flat_name`` with the stereo of ``smiles`` placed unit by unit (see the module docstring), or None; nothing is
+    recorded: the caller labels the name (``rules.stereochemistry._scoped_or_marked`` keeps a PIN's label)."""
+    from ..assembly.memo import cache_or_compute
+    name = cache_or_compute("prefix_stereo", (flat_name, smiles), lambda: _placed(flat_name, smiles))
+    return name if isinstance(name, str) else None
+
+
 def place_stereo_by_scope(flat_name: str, smiles: str) -> Optional[str]:
     """``flat_name`` with the stereo of ``smiles`` placed unit by unit (see the module docstring), or None. The
     name is recorded as a non-PIN fragment."""
-    from ..assembly.memo import cache_or_compute
-    name = cache_or_compute("prefix_stereo", (flat_name, smiles), lambda: _placed(flat_name, smiles))
+    name = scope_placement(flat_name, smiles)
     if name:
         from ..metrics.provenance import record_non_pin_fragment
         record_non_pin_fragment(name)
@@ -262,24 +391,49 @@ def _placed(flat_name: str, smiles: str, labelled=None, swapped: frozenset = fro
     chosen: Dict[int, List[str]] = {}
     record: Dict[int, List[str]] = {}       # the same places with the record's letters (``swapped``)
     readings = 0
+    done = set()
     for unit in units:
+        if (unit[0], unit[1]) in done:
+            continue                        # placed with its copies
         target = _self_consistency_full_key(_single_unit_smiles(mol, unit))
         if not target:
             return None
-        hit = None
+        hit, group, inside = None, [unit], False
         for place in places:
-            for text in _texts(mol, unit, locants):
+            multiplied = _in_multiplied_prefix(flat_name, place)
+            for text in _texts(mol, unit, locants, bare=not _part_cites_number_locant(flat_name, place)):
                 readings += 1
                 if readings > _MAX_READINGS:
                     return None
                 read = _validity_gate_name_to_opsin_smiles(_with_block(flat_name, place, text))
-                if read and _self_consistency_full_key(read) == target:
+                if not read:
+                    continue
+                key = _self_consistency_full_key(read)
+                if key == target:
                     hit = (place, text)
                     break
+                if not multiplied:
+                    continue
+                # one block in a multiplied substituent prefix reaches every copy: the copies are placed together
+                # ('3,5-bis[(1S)-1-chloroethyl]', the Blue Book); copies that differ have no multiplied form
+                # ('bis[(1r,4r)-4-methylcyclohexyl][(1s,4s)-4-methylcyclohexyl]phosphane')
+                copies = _read_units(mol, units, read)
+                if copies and unit in copies and len(copies) > 1:
+                    inside = True
+                    if (not any((u[0], u[1]) in done for u in copies)
+                            and key == _self_consistency_full_key(_units_smiles(mol, copies))):
+                        hit, group = (place, text), copies
+                        break
             if hit:
                 break
         if hit is None:
             return None
+        if inside and len(group) == 1 and _word_front(flat_name, hit[0]) == hit[0]:
+            return None                     # a copy of a multiplied prefix is not cited at the front of a word
+        in_swapped = [(u[0], u[1]) in swapped for u in group]
+        if any(in_swapped) and not all(in_swapped):
+            return None                     # the record's letters differ between the copies
+        done.update((u[0], u[1]) for u in group)
         if unit[0] == "b" and hit[0] != 0:
             # the double bond that joins a '-ylidene' or '-imino' prefix to the part that holds it:
             # (1)(a) (the Blue Book) gives the PIN form, the descriptor at the front of that part with the
@@ -364,11 +518,24 @@ def _ylidene_carbon_on_host_nitrogen(mol, bond_idx: int, locants: Dict[int, obje
     return own[0].GetSymbol() == "C" and other.GetSymbol() == "N"
 
 
+def _locant_key(token: str):
+    """ "Lowest set of locants" (the Blue Book): "Primed locants are placed immediately after the
+    corresponding unprimed locants in a set arranged in ascending order" ('(1(1′)E,3E,3′E)-3,3′-diethylidene-1,1′-
+    bi(cyclobutylidene)'). The stereo module's key, so 1 < 1' < 1'' < 1a < 2; no locant stands first, a
+    letter locant ('N') after the numbers."""
+    if not token:
+        return (-1, "")
+    if not token[0].isdigit():
+        return (float("inf"), token)
+    from .stereochemistry import _composite_locant_sort_key
+    return _composite_locant_sort_key((token, ""))
+
+
 def _descriptor_key(text: str):
     """(the Blue Book): "Multiple stereodescriptors are cited in the increasing order of their
-    respective locants" (a bare descriptor has none and stands first)."""
-    digits = "".join(ch for ch in text if ch.isdigit())
-    return (int(digits) if digits else -1, text)
+    respective locants": the key of the locant, the text before its one-letter descriptor (a bare descriptor has
+    none and stands first)."""
+    return _locant_key(text[:-1])
 
 
 def composed_reads_back(composed: str, smiles: str, in_key: str) -> bool:
