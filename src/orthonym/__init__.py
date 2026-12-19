@@ -36,8 +36,10 @@ from .assembly.name_tree import NameTreeNode, NamingResult
 from .errors import OrthonymLimitError
 from .namer import Orthonym, classify_limit, name_compound, name_with_tree
 from .assembly.stereo_group_names import install as _install_stereo_group_names
+from .assembly.label_check_line import install as _install_label_check_line
 
 _install_stereo_group_names(Orthonym)  # 'rel-'/'rac-' names of a whole-molecule stereo group
+_install_label_check_line(Orthonym)  # the work line of the PIN-label checks, outermost (assembly.label_check_line)
 
 __all__ = [
     "name_compound",
