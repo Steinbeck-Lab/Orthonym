@@ -186,6 +186,9 @@ def pin_tier_checked(namer, smiles, run: Callable, pick: Callable):
         _WATCH.reset(token)
     if not watch[0]:
         return result
+    from .label_check_line import label_checks_skipped
+    if label_checks_skipped():
+        return result       # a heavy naming: the PIN tier's re-naming is skipped, the wider row stands (label_check_line)
     from ..input_mol import handles, smiles_for
     if not isinstance(smiles, str) and handles(smiles):
         smiles = smiles_for(smiles)

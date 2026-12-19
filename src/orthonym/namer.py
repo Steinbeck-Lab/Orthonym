@@ -81,7 +81,7 @@ _name_with_tree_capture: "contextvars.ContextVar[Optional[Dict[str, Any]]]" = (
 from .assembly.composer import assemble_name
 from .assembly.spelling_offer import name_tiered_with_offer as _name_tiered_with_offer
 from .assembly.mark_levels import renested_name as _renested_name  # the caller's name, in its marks
-from .assembly.pin_first import note_final_floor_name as _note_final_floor
+from .assembly.pin_first import note_final_floor_name as _note_final_floor; from .assembly.label_check_line import label_checks_skipped as _label_checks_skipped  # noqa: E702
 from .tiers import is_wider, tier_label_of
 from .assembly.default_tier_offer import confidence_scope, default_tier_engine, default_tier_name_scope, is_offered, list_name_yields
 from .assembly.offer_pool import (
@@ -5834,7 +5834,7 @@ class Orthonym:
         the constitution-only stereo branch). The default tier's emission rule
         reads the second value (:func:`_default_tier_emits`)."""
         from .metrics import provenance as _pv
-        source = prov["source"] or "pin_path"
+        source, _skip_twin = prov["source"] or "pin_path", _label_checks_skipped()   # decided at the first label check
         # T1: what the gate DID for THIS name, not whether a jar exists.
         # The old `gate_active = (not disabled and jar_present())` stamped
         # `opsin="verified"` / `` on every PIN-path emission on a
@@ -6243,7 +6243,7 @@ class Orthonym:
         if (tier == PIN_VERIFIED
                 and (self._general_fallback or self._general_fallback_unverified
                      or self._allow_aromatic_general or self._full_coverage)):
-            _strict_name = self._strict_pin_twin_name(smiles)
+            _strict_name = None if _skip_twin else self._strict_pin_twin_name(smiles)   # skipped = not confirmed
             if _strict_name != name:
                 from .validation.zwitterion_drawing import named_as_neutral
                 tier = SYSTEMATIC_VERIFIED if named_as_neutral(smiles, name) else PIN_UNVERIFIED
