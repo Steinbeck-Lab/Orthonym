@@ -209,27 +209,26 @@ def _principal_carbons(mol, senior) -> frozenset:
 
 
 def _ion_or_radical(mol) -> bool:
-    """A radical, or a charged atom that is no part of a charge-separated neutral group: its charge is not paired on
-    a neighbour of the opposite charge that is an oxygen or sulfur (nitro, N-oxide, sulfoxide) or bonded to it by a
-    double or triple bond (azide, diazo, isocyanide). An aminimide or an ylide (single bond, N or C partner) is an
-    ion pair, named '-ium-ide'."""
-    for atom in mol.GetAtoms():
-        if atom.GetNumRadicalElectrons():
-            return True
-        charge = atom.GetFormalCharge()
-        if not charge:
-            continue
-        paired = False
-        for bond in atom.GetBonds():
-            other = bond.GetOtherAtom(atom)
-            if other.GetFormalCharge() * charge < 0 and (
-                    {atom.GetSymbol(), other.GetSymbol()} & {"O", "S"}
-                    or bond.GetBondType() in (_DOUBLE, _TRIPLE)):
-                paired = True
-                break
-        if not paired:
-            return True
-    return False
+    """A radical, or a charged atom whose charge is not paired (:func:`_unpaired_charges`)."""
+    return any(a.GetNumRadicalElectrons() for a in mol.GetAtoms()) or bool(_unpaired_charges(mol))
+
+
+def _unpaired_charges(mol) -> frozenset:
+    """The signs (+1, -1) of the charged atoms that are no part of a charge-separated neutral group (no
+    :func:`_charge_partners`). A sulfonium ylide drawn S+ C- reads as paired (its S), a nitronate as neutral."""
+    return frozenset(1 if atom.GetFormalCharge() > 0 else -1 for atom in mol.GetAtoms()
+                     if atom.GetFormalCharge() and not _charge_partners(atom))
+
+
+def _charge_partners(atom) -> list:
+    """The neighbours whose opposite charge pairs the charge of ``atom`` into a neutral group: an oxygen or sulfur on
+    either side (nitro, N-oxide, sulfoxide), or a double or triple bond (azide, diazo, isocyanide). An aminimide (single
+    bond, N partner) is an ion pair, named '-ium-ide'."""
+    charge = atom.GetFormalCharge()
+    return [bond.GetOtherAtom(atom) for bond in atom.GetBonds()
+            if bond.GetOtherAtom(atom).GetFormalCharge() * charge < 0
+            and ({atom.GetSymbol(), bond.GetOtherAtom(atom).GetSymbol()} & {"O", "S"}
+                 or bond.GetBondType() in (_DOUBLE, _TRIPLE))]
 
 
 def _amide_nitrogen(atom) -> bool:
@@ -616,7 +615,8 @@ def a_chain_applies(mol) -> bool:
     if len(plain) < 4 or (cyclic and not any(_amide_nitrogen(mol.GetAtomWithIdx(i)) for i in plain)):
         return False
     # an ion or a radical is senior to the acid class (the Blue Book, classes 1 to 6): there every group
-    # senior to amides stands at the chain ends, as before the principal-class reading (ruling pending)
+    # senior to amides stands at the chain ends, as before the principal-class reading (a cation
+    # alone makes no amide nitrogen a unit: USER ruling 2026-12-18)
     ionic = _ion_or_radical(mol)
     principal = senior if ionic else _principal_carbons(mol, senior)
     if len(principal) > 2:
@@ -741,6 +741,20 @@ def a_chain_name_check(mol, name) -> Optional[SpellingFailure]:
               "block on an acyclic stem")
 
 
+@register('P-41')
+def a_chain_cation_parent_check(mol, name) -> Optional[SpellingFailure]:
+    """A failure when ``name`` gives an 'a' block the acid or ester suffix (:func:`names_an_a_acid_parent`) of a cation:
+    one fragment with a group senior to amides, an unpaired positive charge and no unpaired negative one. Cations are
+    senior to acids (classes 6 and 7), so the cation is the parent and the acid or ester a
+    prefix ('3-ethoxy-N,N,N-trimethyl-3-oxopropan-1-aminium bromide (PIN)', under "Esters cited
+    as prefixes"; '4-carboxy-1-methylpyridin-1-ium chloride (PIN)', the 'carboxy' prefix of)."""
+    if (not name or mol is None or len(Chem.GetMolFrags(mol)) != 1 or not names_an_a_acid_parent(name)
+            or Chem.GetFormalCharge(mol) <= 0 or not _senior_carbons(mol) or _unpaired_charges(mol) != {1}):
+        return None
+    return SpellingFailure('P-41', "beside a cation the acid or ester is a prefix: an 'a' name with the acid or ester "
+                                   "as its parent is not the PIN")
+
+
 def _principal_amine_with_a_branch(mol) -> bool:
     """A neutral acyclic amine whose one nitrogen (single bonds to carbons only, no OH or SH in the molecule) carries
     a branch that is an 'a' chain: four or more separate O or S atoms on a carbon path from the nitrogen's carbon."""
@@ -785,7 +799,6 @@ def a_chain_amine_parent_check(mol, name) -> Optional[SpellingFailure]:
 
 #: an onium centre that counts as one skeletal heteroatom: element -> its number of carbon neighbours
 _ONIUM_CENTRES = {"S": 3, "Se": 3, "Te": 3, "P": 4, "As": 4}
-_ONIUM_ATOMS = frozenset({"C", "O", "S", "Se", "Te", "P", "As", "Si", "Ge", "B"})
 
 
 def _onium_centre(atom) -> bool:
@@ -793,45 +806,100 @@ def _onium_centre(atom) -> bool:
             and all(n.GetSymbol() == "C" for n in atom.GetNeighbors()))
 
 
+#: the chain ends of ("terminated by C or one of the following heteroatoms: P, As, Sb, Bi, Si, Ge,
+#: Sn, Pb, B, ...") that this reading knows
+_ONIUM_ENDS = frozenset({"C", "As"}) | _END_HETERO
+#: the onium centres in the seniority order of classes ((c), "N > P > As > ... > O > S > Se > Te")
+_CENTRE_ORDER = ("P", "As", "S", "Se", "Te")
+#: the cations this reading reads (base value: a larger one costs a path search per candidate name)
+_ONIUM_MAX_HEAVY_ATOMS = 60
+
+
 def onium_a_chain_applies(mol) -> bool:
-    """True when the cation of ``mol`` (the whole molecule, or the one carbon part of a salt whose other parts are
-    carbon-free anions) has an 'a' PIN by method (1) (``### SKELETAL REPLACEMENT ('a') NOMENCLATURE
-    FOR CATIONS``, the Blue Book): an acyclic cation without nitrogen (an aminium nitrogen is the principal
-    group), every atom of this reading, single bonds at the heteroatoms, and a path between two chain ends
-    (carbon, or B, Si, P, Ge) with four heteroatoms, no two adjacent, an onium centre among them
-    ('3,12-dimethyl-6,9-dioxa-3,12-dithiatetradecane-3,12-diium (PIN)')."""
+    """True when the cation of ``mol`` (the whole molecule, or the one cationic part of a salt whose other parts are
+    anions) has an 'a' PIN by method (1) (``### SKELETAL REPLACEMENT ('a') NOMENCLATURE FOR
+    CATIONS``, the Blue Book): no radical, no charged atom but onium centres and the charge-separated neutral
+    groups off them (nitro, N-oxide: :func:`_charge_partners`; an aminium nitrogen is the principal group), and
+    an 'a' path (:func:`_onium_a_path`) that is the parent ('3,12-dimethyl-6,9-dioxa-3,12-dithiatetradecane-3,12-diium
+    (PIN)'). The parent is chosen by ``## CHOICE OF A PARENT STRUCTURE`` "in order": (a)
+    the most cationic centres, then (c) the most senior centres, "N > P > As > ... > O > S > Se > Te" ('[6-(dimethyl-
+    sulfaniumyl)hexyl]tri(methyl)phosphanium (PIN) ... P > S'), then (d) the general criteria, where the 'a'
+    chain beats a lone centre (the longer chain) and a ring beats the chain (:func:`_onium_rank`). What lies off the
+    path is a prefix, a ring too ('4-cyclohexyl-8-methyl-4-oxo-3,5-dioxa-8-thia-4λ5-phosphatetradecan-8-ium iodide
+    (PIN)'); beside the cation an acid is one ('carboxy')."""
     if mol is None:
         return False
     parts = Chem.GetMolFrags(mol, asMols=True)
-    organic = [p for p in parts if any(a.GetSymbol() == "C" for a in p.GetAtoms())]
-    if len(organic) != 1 or any(Chem.GetFormalCharge(p) >= 0 for p in parts if p is not organic[0]):
+    cations = [p for p in parts if Chem.GetFormalCharge(p) > 0]
+    if len(cations) != 1 or any(Chem.GetFormalCharge(p) >= 0 for p in parts if p is not cations[0]):
         return False
-    cation = organic[0]
-    if cation.GetNumHeavyAtoms() > 60 or cation.GetNumBonds() != cation.GetNumAtoms() - 1:
+    cation = cations[0]
+    if cation.GetNumHeavyAtoms() > _ONIUM_MAX_HEAVY_ATOMS:
         return False
-    centres = [a for a in cation.GetAtoms() if _onium_centre(a)]
-    if not centres or any(
-            (a.GetFormalCharge() and not _onium_centre(a)) or a.GetSymbol() not in _ONIUM_ATOMS
-            or a.GetNumRadicalElectrons() or (a.GetSymbol() != "C" and any(b.GetBondType() != _SINGLE
-                                                                              for b in a.GetBonds()))
+    centres = {a.GetIdx() for a in cation.GetAtoms() if _onium_centre(a)}
+    if not centres or any(a.GetNumRadicalElectrons() or (a.GetFormalCharge() and a.GetIdx() not in centres and not (
+            _charge_partners(a) and all(p.GetIdx() not in centres for p in _charge_partners(a))))
             for a in cation.GetAtoms()):
         return False
-    ends = [a.GetIdx() for a in cation.GetAtoms() if a.GetSymbol() in {"C"} | _END_HETERO]
-    for i, start in enumerate(ends):
-        for end in ends[i + 1:]:
-            path = Chem.GetShortestPath(cation, start, end)
-            hetero = [k for k, idx in enumerate(path) if cation.GetAtomWithIdx(idx).GetSymbol() != "C"]
-            if (len(hetero) >= 4 and all(b - a > 1 for a, b in zip(hetero, hetero[1:]))
-                    and any(_onium_centre(cation.GetAtomWithIdx(path[k])) for k in hetero)):
-                return True
-    return False
+    ends = [a.GetIdx() for a in cation.GetAtoms() if a.GetSymbol() in _ONIUM_ENDS and not a.IsInRing()]
+    paths = [Chem.GetShortestPath(cation, start, end) for i, start in enumerate(ends) for end in ends[i + 1:]]
+    paths = [path for path in paths if _onium_a_path(cation, path, centres)]
+    if not paths:
+        return False
+    best = max(_onium_rank(cation, centres & set(path)) for path in paths)
+    lone = [_onium_rank(cation, {i}) for i in centres if not cation.GetAtomWithIdx(i).IsInRing()]
+    rings = [_onium_rank(cation, held) for held in _ring_system_centres(cation, centres)]
+    return all(best >= other for other in lone) and all(best > other for other in rings)
+
+
+def _onium_rank(cation, held) -> tuple:
+    """The rank of a parent that holds the onium centres ``held``: (a) their number, then (c) their
+    number per element in the order of classes."""
+    symbols = [cation.GetAtomWithIdx(i).GetSymbol() for i in held]
+    return (len(symbols),) + tuple(symbols.count(e) for e in _CENTRE_ORDER)
+
+
+def _ring_system_centres(cation, centres) -> list:
+    """The onium centres of each ring system (rings joined by a shared atom) that holds any."""
+    systems = []
+    for ring in cation.GetRingInfo().AtomRings():
+        system = set(ring)
+        for other in [s for s in systems if s & system]:
+            systems.remove(other)
+            system |= other
+        systems.append(system)
+    return [centres & system for system in systems if centres & system]
+
+
+def _onium_a_path(cation, path, centres) -> bool:
+    """A path of acyclic atoms (an acyclic path between two atoms is the only one) with four or more units, no two
+    adjacent; a unit is an onium centre, a plain skeletal heteroatom (:func:`_plain`, an amine nitrogen too) or a
+    neutral As with single bonds ('arsa'). An amide nitrogen or an ester oxygen is no unit beside a cation (USER ruling
+    2026-12-18); an -O-P-O- run (three units by) is not read here."""
+    atoms = [cation.GetAtomWithIdx(i) for i in path]
+    if any(a.IsInRing() for a in atoms):
+        return False
+    hetero = [k for k, a in enumerate(atoms) if a.GetSymbol() != "C"]
+    if any(atoms[k].GetIdx() not in centres and not _plain(atoms[k]) and not _neutral_arsenic(atoms[k])
+           for k in hetero):
+        return False
+    return len(hetero) >= 4 and all(b - a > 1 for a, b in zip(hetero, hetero[1:]))
+
+
+def _neutral_arsenic(atom) -> bool:
+    return (atom.GetSymbol() == "As" and not atom.GetFormalCharge() and not atom.GetIsAromatic()
+            and not atom.GetNumRadicalElectrons() and all(b.GetBondType() == _SINGLE for b in atom.GetBonds()))
 
 
 @register("P-73.4")
 def onium_a_chain_name_check(mol, name) -> Optional[SpellingFailure]:
     """A failure when the cation of ``mol`` has an 'a' PIN (:func:`onium_a_chain_applies`) and ``name`` has no 'a'
     block: the substitutive '{2-[2-(2-methoxyethoxy)ethoxy]ethyl}di(methyl)sulfanium iodide' is not the PIN."""
-    if not name or names_an_a_chain(name) or not onium_a_chain_applies(mol):
+    if not name:
+        return None
+    # the 'a' block must stand in the cation word: an anion word ('... 3,6,9,12-tetraoxatridecanoate') carries its own
+    cation_words = " ".join(word for word in name.split() if "ium" in word) or name
+    if names_an_a_chain(cation_words) or not onium_a_chain_applies(mol):
         return None
     return SpellingFailure(
         "P-73.4", "skeletal replacement 'a' name required: the cation has four heteroatoms on a chain with an onium "
