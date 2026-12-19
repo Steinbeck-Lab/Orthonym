@@ -103,11 +103,15 @@ def test_book_pins_pass(smiles, name):
     assert spelling_rules(smiles, name) == []
 
 
-def test_a_run_of_terminal_prefixes_on_a_mononuclear_parent_is_not_read():
-    # wants the second and further substituents enclosed, but the book also
-    # prints '(R)-bromo(chloro)fluoromethane (PIN)'; the gate protects
-    # 'bromodichlorofluoromethane' (gold_pins.json STEREO-06): the check abstains on such a run
-    assert spelling_rules("C(Br)(Cl)(Cl)F", "bromodichlorofluoromethane") == []
+def test_a_run_of_terminal_prefixes_on_a_mononuclear_parent_fails():
+    # wants the second and further substituents enclosed, the multiplier outside the
+    # marks; USER ruling 2026-12-18 over the book's own '(R)-bromo(chloro)fluoromethane (PIN)'
+    # (changed asserted value: the check used to abstain on such a run)
+    assert spelling_rules("C(Br)(Cl)(Cl)F", "bromodichlorofluoromethane") == ["P-16.5.1.1"]
+    assert spelling_rules("ClC(Cl)(Cl)F", "trichlorofluoromethane") == ["P-16.5.1.1"]
+    assert spelling_rules("C(Br)(Cl)(Cl)F", "bromodi(chloro)(fluoro)methane") == []
+    assert spelling_rules("ClC(Cl)(Cl)F", "trichloro(fluoro)methane") == []
+    assert spelling_rules("ClC(Cl)Cl", "trichloromethane") == []
 
 
 def test_prefixes_differing_only_in_stereodescriptors_are_not_ordered():

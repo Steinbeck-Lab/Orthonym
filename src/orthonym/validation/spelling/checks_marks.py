@@ -333,9 +333,11 @@ def one_position_parent_enclosure_check(mol, name):
     carries the earlier ones ('methyldiselanyl(methylsulfanyl)methane' for the PIN
     '(methyldiselanyl)(methylsulfanyl)methane'): a compound prefix without its
     parentheses or a second substituent without them (
-    '(chloromethyl)(methyl)silane (PIN)', 'chloro(methyl)silane (PIN)'). A run of terminal
-    prefixes ('bromodichlorofluoromethane') is not read: the book prints both
-    'bromo(chloro)fluoromethane (PIN)' and the form."""
+    '(chloromethyl)(methyl)silane (PIN)', 'chloro(methyl)silane (PIN)'). A run of two or more
+    simple prefixes without marks ('bromodichlorofluoromethane', 'trichlorofluoromethane') fails
+    too: the second and further prefixes are enclosed, a multiplier outside the marks
+    ('bromodi(chloro)(fluoro)methane'; USER ruling 2026-12-18 over the book's own
+    'bromo(chloro)fluoromethane (PIN)')."""
     if P10.search(name):
         return None
     res = read_units(name)
@@ -355,6 +357,9 @@ def one_position_parent_enclosure_check(mol, name):
         if len(comps) >= 2 and _CARRIER.search(comps[-1][1]) and first.text != p.parent:
             return SpellingFailure('P-16.5.1.1', f"'{first.text}' on '{p.parent}': a compound or second "
                                                  f"substituent prefix without parentheses")
+        if len(comps) >= 2 and first.text != p.parent:
+            return SpellingFailure('P-16.5.1.1', f"'{first.text}' on '{p.parent}': a second substituent prefix "
+                                                 f"without parentheses")
     return None
 
 

@@ -178,11 +178,35 @@ def is_alkoxycarbonyl_branch(mol, sub_atoms, attach_idx) -> bool:
 
 def is_pin_fg_branch(mol, sub_atoms, attach_idx) -> bool:
     """The branches the PIN-tier functional-group namer of ``substituent_naming`` takes besides a chain carboxamide:
-    'acylsulfanyl', '[(alkoxycarbonyl)amino]', 'alkoxycarbonyl' and 'alkoxy...oxo' (the Blue Book)."""
+    'acylsulfanyl', '[(alkoxycarbonyl)amino]', 'alkoxycarbonyl' and 'alkoxy...oxo' (the Blue Book),
+    and a ring on a branched attachment carbon (``is_ring_on_branched_carbon``)."""
     from .alkoxy_oxo_branch import is_alkoxy_oxo_chain_branch
     return (is_acylsulfanyl(mol, sub_atoms, attach_idx) or is_carbamate_amino_branch(mol, sub_atoms, attach_idx)
             or is_alkoxycarbonyl_branch(mol, sub_atoms, attach_idx)
-            or is_alkoxy_oxo_chain_branch(mol, sub_atoms, attach_idx))
+            or is_alkoxy_oxo_chain_branch(mol, sub_atoms, attach_idx)
+            or is_ring_on_branched_carbon(mol, sub_atoms, attach_idx))
+
+
+def is_ring_on_branched_carbon(mol, sub_atoms, attach_idx) -> bool:
+    """True when the attachment atom is a saturated carbon outside every ring, with no heteroatom on it, that holds two
+    or more carbon branches of the group, one of them a ring atom: 'cyclopropyl(phenyl)methyl',
+    'dicyclopropyl(phenyl)methyl', '2-methyl-1-phenylpropyl'. The book names such a group on the acyclic carbon, the
+    second and further prefixes enclosed: 'cyclopropyl(phenyl)methanol (PIN)' (the Blue Book), 'bromo(4-methyl
+    phenyl)methyl (preferred prefix)', '(4-methylphenyl)di(phenyl)methyl (preferred prefix)'. The
+    namer is asked only after the strict steps before it declined the group."""
+    try:
+        sub_set = set(sub_atoms)
+        head = mol.GetAtomWithIdx(attach_idx)
+        if attach_idx not in sub_set or head.GetSymbol() != 'C' or head.IsInRing() or head.GetFormalCharge():
+            return False
+        inside = [b.GetOtherAtom(head) for b in head.GetBonds() if b.GetOtherAtomIdx(attach_idx) in sub_set]
+        if any(b.GetBondTypeAsDouble() != 1.0 for b in head.GetBonds()):
+            return False
+        if any(x.GetSymbol() != 'C' for x in inside) or len(inside) < 2:
+            return False
+        return any(x.IsInRing() for x in inside)
+    except Exception:  # noqa: BLE001 -- deny by default
+        return False
 
 def is_carboacyl_head(mol, frag_atoms, attach_idx) -> bool:
     """True when the attachment atom is the carbonyl carbon of a chain carboacyl branch R-CO- (R an acyclic carbon):

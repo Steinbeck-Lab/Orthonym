@@ -132,8 +132,21 @@ def name_imidate(
     # path would emit). Detect it by building the acid analog (ester O-alkyl
     # -> OH) and consulting the inorganic-acids exact-SMILES table. Only
     # fires when the whole acid analog is EXACTLY a tabled retained acid.
+    # Heading "Carbonic acid" (the Blue Book): "The nomenclature of chalcogen analogues and
+    # derivatives of carbonic acid is based on functional replacement ... Substitution of formic acid is not
+    # recommended for generation of these names" ('carbonimidic acid (PIN)'; the azido, chlorido, ...
+    # infixes). An acid carbon that carries a heteroatom besides the =N and the ester O is such
+    # a derivative (or a carboximidate on a hetero parent hydride), never a methanimidate with a prefix
+    # ('methyl 1-chloromethanimidate', 'methyl 1-methoxymethanimidate'): only the retained carbamimidic stem
+    # (a nitrogen neighbour) is built here, every other one declines.
+    hetero = [a for a in mol.GetAtomWithIdx(c_carbonyl_idx).GetNeighbors()
+              if a.GetIdx() not in (nh_idx, o_idx) and a.GetAtomicNum() not in (1, 6)]
+    if any(a.GetAtomicNum() != 7 for a in hetero):
+        return None
     stem_word = _retained_imidate_stem(mol, c_carbonyl_idx, nh_idx,
                                        o_idx, c_alkyl_idx)
+    if stem_word is None and hetero:
+        return None
     if stem_word is None:
         # Branch 2: chain stem with -imidate suffix
         # Collect subgraph from C_carbonyl excluding =NH and =O paths
@@ -193,6 +206,14 @@ def _name_carbamimidate(mol: Any, match: "tuple[int, ...]",
 
     central_c, imino_n, amino_n, o_idx, alkyl_c = match
 
+    # A hydrazine on the central carbon is not an N-amino carbamimidate: "Replacement by the -NHNH2 group results in
+    # hydrazinecarboxylic acid and related derivatives" (the Blue Book; 'hydrazinecarboxylic acid
+    # (PIN)'; 'hydrazinecarboximidoyl (preferred prefix)'), a name not built here. A nitroso or nitro
+    # nitrogen is a prefix on the amino N ('N-methyl-N-nitrosourea (PIN)').
+    for nbr in mol.GetAtomWithIdx(amino_n).GetNeighbors():
+        if nbr.GetIdx() != central_c and nbr.GetAtomicNum() == 7 and not _nitroso_or_nitro(mol, nbr):
+            return None
+
     # Leading word: the ester O-alkyl side (R).
     alkyl_atoms = _collect_subgraph(mol, alkyl_c, exclude={o_idx})
     alkyl_word = _name_alkyl_fragment(mol, alkyl_atoms, anchor=alkyl_c)
@@ -233,6 +254,12 @@ def _name_carbamimidate(mol: Any, match: "tuple[int, ...]",
 
     stem = "carbamimidothioate" if thio else "carbamimidate"
     return f"{alkyl_word} {n_prefix}{stem}" if n_prefix else f"{alkyl_word} {stem}"
+
+
+def _nitroso_or_nitro(mol: Any, atom: Any) -> bool:
+    """True for the N of a nitroso (N=O) or nitro (N(+)(=O)O(-)) group."""
+    return any(b.GetOtherAtom(atom).GetAtomicNum() == 8 and b.GetBondTypeAsDouble() == 2.0
+               for b in atom.GetBonds())
 
 
 def _retained_imidate_stem(mol: Any, c_carbonyl_idx: int, nh_idx: int,

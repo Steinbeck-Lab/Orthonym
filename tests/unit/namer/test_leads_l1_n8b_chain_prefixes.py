@@ -164,14 +164,15 @@ def test_the_n_substituent_chain_of_a_secondary_amide_is_no_senior_chain():
     # as prefixes preceded by the locant N", so the CH-CH2 chain of the nitrogen's other substituent is no host of the
     # amide, however many prefixes it bears: the acetyl chain is the parent and the senior chain of the ring-prefix
     # count too (it was the N-substituent's chain, which labelled the name below the PIN, 'systematic_verified').
-    # The label is pin_unverified at the best-effort tier ('PIN form, preferred status not certified': the default tier
-    # builds the substituent as 'ethan-1-yl' first and ships the 'ethyl' of the promotion re-run uncertified); the name
-    # is read back by OPSIN's own StdInChIKey.
+    # The label is pin_verified at the best-effort tier: the N-substituent hangs on an acyclic carbon that carries a ring
+    # and a chain, and the strict namer of the PIN tier builds it ('1.2.1 lane lsmr'; it was pin_unverified while the
+    # default tier built 'ethan-1-yl' and shipped the 'ethyl' of the promotion re-run uncertified); the name is read
+    # back by OPSIN's own StdInChIKey.
     smiles = "COc1cc([C@H](Cc2ccccc2)NC(C)=O)oc(=O)c1"
     amide = "N-[(1S)-1-(4-methoxy-2-oxo-2H-pyran-6-yl)-2-phenylethyl]acetamide"
     assert opsin_key(amide) == rdkit_key(smiles)
     row = tier_row(smiles, "best-effort")
-    assert (row["name"], row["tier"]) == (amide, "pin_unverified"), row
+    assert (row["name"], row["tier"]) == (amide, "pin_verified"), row
     f, default = _features(smiles)
     assert f.principal_group == "secondary_amide"
     assert set(chains.principal_chain_with_ring_prefixes(f)) == set(default)

@@ -71,16 +71,17 @@ def _spellings(smiles: str, n: int = 8, seed: int = 11):
 
 @pytest.mark.parametrize("smiles, expected", [
     # neutral tertiary amine: no hydrogen on N, nothing could move to it: the locant is omitted
-    ("CN(C)Cc1ccccc1", "N,N-dimethyl(phenyl)methanamine"),
+    # USER ruling 2026-12-18 (lane lnsb, the Blue Book): the carbon locant '1' is cited on a methanamine-type name; changed asserted value (OPSIN reads the new name back)
+    ("CN(C)Cc1ccccc1", "N,N-dimethyl-1-phenylmethanamine"),
     # quaternary: the same position structure
-    ("C[N+](C)(C)Cc1ccccc1", "N,N,N-trimethyl(phenyl)methanaminium"),
+    ("C[N+](C)(C)Cc1ccccc1", "N,N,N-trimethyl-1-phenylmethanaminium"),
     # the hydron of the protonated tertiary amine can take the phenyl: the locant is cited (SF-A item 6)
     ("C[NH+](C)Cc1ccccc1", "N,N-dimethyl-1-phenylmethanaminium"),
     # secondary amine: N-H, cited
     ("CNCc1ccccc1", "N-methyl-1-phenylmethanamine"),
     # a ring on the carbon that is not benzene
-    ("CN(C)Cc1ccccn1", "N,N-dimethyl(pyridin-2-yl)methanamine"),
-    ("CN(C)Cc1ccccc1Cl", "(2-chlorophenyl)-N,N-dimethylmethanamine"),
+    ("CN(C)Cc1ccccn1", "N,N-dimethyl-1-(pyridin-2-yl)methanamine"),
+    ("CN(C)Cc1ccccc1Cl", "1-(2-chlorophenyl)-N,N-dimethylmethanamine"),
 ])
 def test_the_one_carbon_parent_is_the_carbon_with_most_prefixes(smiles, expected):
     name, tier = name_and_tier(smiles)

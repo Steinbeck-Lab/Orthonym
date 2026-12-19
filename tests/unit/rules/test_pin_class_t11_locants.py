@@ -365,11 +365,13 @@ def test_mononuclear_parent_locant_not_pin(smiles, non_pin):
     assert_not_pin_labelled(smiles, non_pin)
 
 
-def test_fully_substituted_nitrogen_keeps_the_omission():
-    # 'cyano-N,N-dimethylmethanamine N-oxide (PIN)': no N-H is left, so the
-    # locant question is left as it was (the name of the base, unchanged)
+def test_fully_substituted_nitrogen_cites_the_locant():
+    # USER ruling 2026-12-18 (changed asserted value, was 'chloro-N,N-dimethylmethanamine' after): a
+    # methanamine-type name always cites the carbon locant, also on a fully substituted nitrogen --
+    # "Numerical locants, including '1' in the case of amines derived from mononuclear parent hydrides, are
+    # used"; OPSIN 2.9.0 reads '1-chloro-N,N-dimethylmethanamine' to the input
     from orthonym import Orthonym
-    assert Orthonym().name("CN(C)CCl") == "chloro-N,N-dimethylmethanamine"
+    assert Orthonym().name("CN(C)CCl") == "1-chloro-N,N-dimethylmethanamine"
 
 
 def test_oxime_hydroxy_could_stand_on_the_carbon():
@@ -414,7 +416,7 @@ PIN_ROWS_J = [
     ("CN=CC(C)C", "N,2-dimethylpropan-1-imine"),
     ("N[C@@H](Cl)Br", "(1S)-1-bromo-1-chloromethanamine"),
 ]
-CONTROL_ROWS_J = [("CN(C)CCl", "chloro-N,N-dimethylmethanamine"),     #
+CONTROL_ROWS_J = [("CN(C)CCl", "1-chloro-N,N-dimethylmethanamine"),   # USER ruling 2026-12-18 (was 's omission)
                   ("O[C@H](Cl)Br", "(R)-bromo(chloro)methanol"),
                   ("CCN=CC", "N-ethylethanimine")]
 NOT_PIN_ROWS_J = [("[H]/N=C/c1ccccc1", "(E)-phenylmethanimine"),

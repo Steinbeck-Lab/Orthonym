@@ -99,6 +99,12 @@ def fragment_parent_to_prefix(mol, sub_atoms, attach_idx, parent_name: str, carb
         # ('2-amino-2-oxoethyl'); joined at the amide nitrogen it is an acylamino group
         # ('2-aminoacetamido'), which a later tier names from the structure
         return None
+    if amine_joined_at_nitrogen(parent_name, mol, sub_atoms, attach_idx):
+        # the same for an amine: the converter reads 'methanamine' as a group joined at the carbon ('aminomethyl') and
+        # cannot carry an N-locant ('N-methylmethanamine' -> 'amino-N-methylmethyl'); joined at the nitrogen it is an
+        # amino group ('bis(dimethylamino) (preferred prefix)', the Blue Book), which a later step names from the
+        # structure
+        return None
     from .substituent_naming import ATTACH_LOCANT_UNKNOWN, parent_to_prefix
     return parent_to_prefix(parent_name, chain_length=carbon_count, attach_locant=ATTACH_LOCANT_UNKNOWN)
 
@@ -124,6 +130,17 @@ def amide_joined_at_nitrogen(parent_name: str, mol, sub_atoms, attach_idx) -> bo
     return any(nb.GetIdx() in set(sub_atoms) and nb.GetSymbol() == 'C'
                and any(b.GetBondTypeAsDouble() == 2.0 and b.GetOtherAtom(nb).GetSymbol() == 'O' for b in nb.GetBonds())
                for nb in atom.GetNeighbors())
+
+
+def amine_joined_at_nitrogen(parent_name: str, mol, sub_atoms, attach_idx) -> bool:
+    """True when ``parent_name``, the name of the capped fragment, ends in the suffix 'amine' and the fragment is
+    joined through a nitrogen: ``parent_to_prefix`` sees the name only and writes the prefix of a group joined at a
+    carbon. 'aniline' and 'N-methylaniline' ('anilino', '(N-methylanilino)') do not end in 'amine' and stay."""
+    if not parent_name or not parent_name.strip().endswith('amine'):
+        return False
+    if attach_idx is None or attach_idx not in set(sub_atoms):
+        return False
+    return mol.GetAtomWithIdx(attach_idx).GetSymbol() == 'N'
 
 
 def _is_bare_hydroperoxy(mol, sub_atoms, attach_idx) -> bool:

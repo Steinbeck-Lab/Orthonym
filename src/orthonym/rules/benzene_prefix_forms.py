@@ -74,3 +74,14 @@ def halosulfur_oxide_prefix(mol, s_idx: int, neighbors) -> Optional[Dict]:
         return None     # the sulfur acid halide is itself the principal group: its suffix, never a prefix
     return {'name': _HALO_PREFIX[halo[0].GetSymbol()] + ('sulfonyl' if len(oxo) == 2 else 'sulfinyl'),
             'atoms': [s_idx, halo[0].GetIdx()] + [n.GetIdx() for n in oxo]}
+
+
+def halomethyl_prefix(halogen_parts) -> str:
+    """The enclosed prefix of a methyl group carrying only halogens, from its halogen prefixes in order
+    (``['chloro', 'difluoro']``): the one-atom 'methyl' group takes the enclosing marks of a mononuclear
+    parent, the first prefix bare and the others enclosed with a multiplier outside the marks
+    (the Blue Book, USER ruling 2026-12-18): '[chlorodi(fluoro)methyl]',
+    '(trifluoromethyl)'."""
+    from ..assembly.composition_primitives import apply_mononuclear_enclosing
+    from ..assembly.naming_utils import apply_enclosing_marks
+    return apply_enclosing_marks(''.join(apply_mononuclear_enclosing(list(halogen_parts), True)) + 'methyl', -1)

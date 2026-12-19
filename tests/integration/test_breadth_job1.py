@@ -86,7 +86,10 @@ RERUN_BUILT = frozenset({
     # (rules.parent_selection.single_carbon_hosts_suffix), so the strict first run spells the
     # prefix 'methanesulfinyl' (the Blue Book; '2-(methanesulfonyl)ethan-1-ol
     # (PIN)') and it is pin_verified.
-    "Cc1nnc(C(C)C)n1C1CC2CCC(C1)N2CC[C@H](NC(=O)C1CCC(F)(F)CC1)c1ccc(O)cc1",
+    # (1.2.1 lane lsmr) '4,4-difluoro-N-[(1S)-1-(4-hydroxyphenyl)-3-{...}propyl]cyclohexane-1-carboxamide' left: its
+    # N-substituent hangs on an acyclic carbon that carries a ring and a chain, which the strict first run names
+    # (``acyl_prefix.is_ring_on_branched_carbon``; the substituent is named on the chain that holds the free valence,
+    # '... 2-methylbutan-2-yl ... the first name in parentheses is the preferred prefix name'): pin_verified.
     # (L4, 2026-10-09) '(1R)-2-(cyclopropylamino)-2-oxo-1-phenylethyl 2-cyclopropylquinoline-
     # 4-carboxylate' left this list: the ester producer now names the alcohol group from its
     # structure (``fragment_assembly._alcohol_group_candidates``), so the strict first run builds

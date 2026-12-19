@@ -70,7 +70,8 @@ ROWS = [
     # esters), so the ester is cited as an acyloxy prefix of the methanaminium parent
     # ('N,N,N-trimethylmethanaminium (PIN)', the Blue Book), as main names 'CC(=O)OC[N+](C)(C)C'
     ("CCC(C(CC)C(=O)OC[N+](C)(C)C)C(=O)N",
-     "[(3-carbamoyl-2-ethylpentanoyl)oxy]-N,N,N-trimethylmethanaminium"),
+     # USER ruling 2026-12-18 (lane lnsb, the Blue Book): the carbon locant '1' is cited on a methanamine-type name; changed asserted value (OPSIN reads the new name back)
+     "1-[(3-carbamoyl-2-ethylpentanoyl)oxy]-N,N,N-trimethylmethanaminium"),
     # an alcohol with several hydroxy groups: the linking oxygen is the one that rebuilds the parent
     ("O=C(O[C@H]1Cc2c(O)cc(O)cc2O[C@@H]1c1ccc(O)c(O)c1)c1cc(O)c(O)c(O)c1",
      "(2R,3S)-2-(3,4-dihydroxyphenyl)-5,7-dihydroxy-3,4-dihydro-2H-1-benzopyran-3-yl "

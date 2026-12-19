@@ -37,8 +37,8 @@ from ..assembly.naming_utils import (
     should_omit_locant_one,
     suffix_takes_derived_multiplier,
 )
-from .benzene_prefix_forms import (dichalcoganyl_prefix, halosulfur_oxide_prefix, hydroxy_is_principal,
-                                   pnictogen_oxoacid_prefix)
+from .benzene_prefix_forms import (dichalcoganyl_prefix, halomethyl_prefix, halosulfur_oxide_prefix,
+                                   hydroxy_is_principal, pnictogen_oxoacid_prefix)
 from .benzene_polyamide import name_benzene_polyamide as _name_benzene_polyamide, note_n_substituents as _note_n_substituents
 from .benzene_acid_suffixes import ACID_SUFFIX_FGS, ACID_SUFFIX_SMARTS
 from .benzene_amine_cation import amine_takes_suffix, demote_suffixes_below_amine
@@ -3053,7 +3053,7 @@ def _identify_generic_carbon_substituent(
                     mp = get_multiplier_prefix(count, halogen_prefix_map[hal]) if count > 1 else ''
                     halogen_parts.append(f'{mp}{halogen_prefix_map[hal]}')
 
-            name = '(' + ''.join(halogen_parts) + 'methyl)'
+            name = halomethyl_prefix(halogen_parts)
             return {'name': name, 'atoms': sub_atoms, 'is_complex': True}
 
     return None

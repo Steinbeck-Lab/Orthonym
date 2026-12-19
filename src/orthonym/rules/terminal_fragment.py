@@ -1496,4 +1496,46 @@ def _terminal_fragment_name_impl(
                      "(%d named of %d); refuse",
                      len(result.atoms), len(frag))
         return None
+    return _with_method_two_label(mol, frag, attach_idx, result, _licensed_backbone)
+
+
+def _with_method_two_label(mol, frag: Set[int], attach_idx: int, result, licensed: bool):
+    """``result``, with its name recorded as a non-PIN part when the walk wrote a method (2) name
+    (:func:`_method_two_only`) on a backbone no book step licensed."""
+    if not licensed and _method_two_only(mol, frag, attach_idx):
+        from ..metrics.provenance import record_non_pin_fragment
+        record_non_pin_fragment(result.name)
     return result
+
+
+def _method_two_only(mol, frag: Set[int], attach_idx: int) -> bool:
+    """True when the walk's carbon chain, which starts at the attachment (method (2) of), is not the principal
+    chain of method (1), the method that generates preferred names (the Blue Book, 'propan-2-yl (PIN)
+    1-methylethyl'): the attachment is a carbon outside every ring that holds two or more acyclic carbon
+    branches the chain can take, so the longest chain through it ("applicable to
+    both methods") holds it inside, not at C-1 ('butan-2-yl (preferred prefix) 1-methylpropyl'). A carboxy or
+    cyano carbon is cited as a prefix, never as a chain atom ('(1S)-1-carboxyethyl' in a PIN)."""
+    head = mol.GetAtomWithIdx(attach_idx)
+    if head.GetSymbol() != "C" or head.IsInRing():
+        return False
+    takes = [nb for nb in head.GetNeighbors() if nb.GetIdx() in frag and nb.GetSymbol() == "C"
+             and not nb.IsInRing() and not _prefix_only_carbon(nb)]
+    return len(takes) >= 2
+
+
+def _prefix_only_carbon(atom) -> bool:
+    """A cyano carbon, or a carboxy carbon (C(=O)OH, its anion, or the peroxy acid C(=O)OOH)."""
+    bonds = list(atom.GetBonds())
+    if any(b.GetBondType() == Chem.BondType.TRIPLE and b.GetOtherAtom(atom).GetSymbol() == "N" for b in bonds):
+        return True
+    if not any(b.GetBondType() == Chem.BondType.DOUBLE and b.GetOtherAtom(atom).GetSymbol() == "O" for b in bonds):
+        return False
+    for b in bonds:
+        o = b.GetOtherAtom(atom)
+        if b.GetBondType() != Chem.BondType.SINGLE or o.GetSymbol() != "O":
+            continue
+        if o.GetTotalNumHs() or o.GetFormalCharge() < 0:
+            return True
+        if any(n.GetIdx() != atom.GetIdx() and n.GetSymbol() == "O" and n.GetTotalNumHs() for n in o.GetNeighbors()):
+            return True
+    return False

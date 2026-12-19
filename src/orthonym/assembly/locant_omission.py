@@ -764,6 +764,9 @@ def l6_chain_parent_one_substitutable_atom(
 _SUFFIX_NITROGEN_CAPS: "contextvars.ContextVar[tuple]" = (
     contextvars.ContextVar("orthonym_suffix_nitrogen_caps", default=()))
 
+# the principal groups named with the suffixes 'amine', 'aminium' (reported as an amine) and 'imine'
+_AMINE_OR_IMINE_GROUPS = frozenset({"primary_amine", "secondary_amine", "tertiary_amine", "imine"})
+
 
 def suffix_nitrogen_hydrogens_are_caps(movable=(True,)):
     """Declare that hydrogens of the suffix nitrogen in this naming are caps for
@@ -849,10 +852,13 @@ def mononuclear_parent_locant_required(features) -> bool:
     * an N-prefix could move to the carbon when the carbon holds a hydrogen and the
       prefix keeps the parent (``_movable_to_parent_carbon``) --
       '(1E)-1-[...]-N-[...]methanimine (PIN)', 'N,1-bis(4-chlorophenyl)-
-      methanimine (PIN)'; an acyclic-carbon N-substituent would change the
-      parent, so 'cyano-N,N-dimethylmethanamine N-oxide (PIN)' omits;
-    * with every position substituted nothing can move, and
-      omits ('(Z)-N-hydroxy(4-chlorophenyl)(phenyl)methanimine (PIN)').
+      methanimine (PIN)';
+    * an amine or imine on the carbon always cites it (USER ruling 2026-12-18
+      "Numerical locants, including '1' in the case of amines derived from mononuclear
+      parent hydrides, are used ..."), also when its nitrogen is fully substituted:
+      'N,N-dimethyl-1-phenylmethanamine'; the book examples that omit it ('cyano-N,N-
+      dimethylmethanamine N-oxide (PIN)', '(Z)-N-hydroxy(4-chlorophenyl)(phenyl)
+      methanimine (PIN)') are overruled.
 
     Hydrogens on a chalcogen are not substitutable, so 'chloromethanol'
     keeps its omission. Hydrogens are read with their graph neighbours, so an explicit
@@ -894,6 +900,15 @@ def mononuclear_parent_locant_required(features) -> bool:
             if not direct and idx not in reached:
                 continue
             suffix_ns.append((atom, direct))
+        # USER ruling 2026-12-18: an amine or imine on the one-carbon parent always cites the carbon's locant '1',
+        # also when its nitrogen is fully substituted. (the Blue Book): "Numerical locants,
+        # including '1' in the case of amines derived from mononuclear parent hydrides, are used to denote
+        # substitution on atoms of the parent hydride and 'N' locants for substitution on the nitrogen atom";
+        # '1,1-dimethyl-N-phenylsilanimine (PIN)'. The examples that omit it are
+        # overruled.
+        if (getattr(features, "principal_group", None) in _AMINE_OR_IMINE_GROUPS
+                and any(direct for _atom, direct in suffix_ns)):
+            return True
         for n_atom, direct in suffix_ns:
             n_h = n_atom.GetTotalNumHs(includeNeighbors=True)
             movable = [_movable_to_parent_carbon(mol, n_atom.GetIdx(), nb.GetIdx())

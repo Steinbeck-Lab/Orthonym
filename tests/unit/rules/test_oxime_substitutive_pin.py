@@ -108,10 +108,11 @@ def test_a_parent_the_builder_does_not_cite_stays_below_the_pin(smiles):
 #: writes ('(4-chlorophenyl)-N-methyl(phenyl)methanimine'), and the one ruled on 2026-11-01. A bare prefix after
 #: 'N-hydroxy' takes enclosing marks, so that it is not read as part of it.
 UNLOCANTED = [
-    ("O/N=C(/c1ccccc1)c1ccc(Cl)cc1", "(Z)-(4-chlorophenyl)-N-hydroxy(phenyl)methanimine"),
-    ("ON=C(c1ccccc1)c1ccc(Cl)cc1", "(4-chlorophenyl)-N-hydroxy(phenyl)methanimine"),
-    ("ON=C(c1ccccc1)c1ccccn1", "N-hydroxy(phenyl)(pyridin-2-yl)methanimine"),
-    ("ON=C(C1CCCCC1)c1ccccc1", "cyclohexyl-N-hydroxy(phenyl)methanimine"),
+    # USER ruling 2026-12-18 (lane lnsb, the Blue Book): the carbon locant '1' is cited on a methanamine-type name; changed asserted value (OPSIN reads the new name back)
+    ("O/N=C(/c1ccccc1)c1ccc(Cl)cc1", "(1Z)-1-(4-chlorophenyl)-N-hydroxy-1-phenylmethanimine"),
+    ("ON=C(c1ccccc1)c1ccc(Cl)cc1", "1-(4-chlorophenyl)-N-hydroxy-1-phenylmethanimine"),
+    ("ON=C(c1ccccc1)c1ccccn1", "N-hydroxy-1-phenyl-1-(pyridin-2-yl)methanimine"),
+    ("ON=C(C1CCCCC1)c1ccccc1", "1-cyclohexyl-N-hydroxy-1-phenylmethanimine"),
 ]
 
 

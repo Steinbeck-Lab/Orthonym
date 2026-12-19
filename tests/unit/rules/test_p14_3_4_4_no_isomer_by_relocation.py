@@ -384,11 +384,11 @@ def test_general_acyclic_asymmetric_diaryl_ethanedione_rendering(
     ("O=C(C(=O)c1ccccc1)c1ccccc1", "diphenylethanedione",
      "SYMMETRIC control (BB:28338 PIN): ONE prefix type folded to `diphenyl`, "
      "so the multi-distinct-prefix enclosing never fires — unchanged"),
-    ("C(Br)(Cl)(Cl)F", "bromodichlorofluoromethane",
+    ("C(Br)(Cl)(Cl)F", "bromodi(chloro)(fluoro)methane",
      "MONONUCLEAR control: methane's enclosing is owned by "
-     "`apply_mononuclear_enclosing`, whose 'any multiplied simple prefix => all "
-     "bare' carve-out (BB PROTECT) must survive — the polynuclear rule must NOT "
-     "touch it"),
+     "`apply_mononuclear_enclosing` (USER ruling 2026-12-18: second and further "
+     "prefixes enclosed, multiplier outside; was 'bromodichlorofluoromethane') -- "
+     "the polynuclear rule must NOT touch it"),
     ("O=C(c1ccccc1)c1ccc(Cl)cc1", "(4-chlorophenyl)(phenyl)methanone",
      "MONONUCLEAR control: a diaryl methanone keeps the mononuclear rendering, the second "
      "prefix enclosed (P-16.5.1.3.1, BB:7272; '(4-chlorophenyl)(phenyl)methanone oxime', "
