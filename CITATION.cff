@@ -24,7 +24,7 @@ abstract: >-
   that says whether the engine certifies it as the Preferred IUPAC Name.
   Inorganic and coordination nomenclature (the IUPAC Red Book) is covered only
   in small part.
-version: 1.2.0 # x-release-please-version
+version: 1.2.1 # x-release-please-version
 doi: 10.5281/zenodo.23044199
 license: MIT
 url: "https://github.com/Steinbeck-Lab/Orthonym"
