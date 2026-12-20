@@ -115,9 +115,9 @@ By default Orthonym returns the name of the `best-effort` tier: the Preferred IU
 PIN path builds it and OPSIN reads it back, and otherwise a systematic name that is not the PIN, labelled with
 its tier. `--emit-tier pin` returns only the verified PIN, or no name, as releases up to 1.0.x did by default.
 The other tiers are asked for by name with `--emit-tier` (`name_compound(..., emit_tier=...)` in Python) and
-label every name they return. On 2,000 held-out ChEBI molecules the default names 1,994 (99.70 %) and declines 5,
-and `--emit-tier pin` names 1,254 (62.70 %) and declines 732. A name counts only when OPSIN 2.9.0 reads it back to
-the molecule ([both on three sets](guide/accuracy.md#the-two-tiers)).
+label every name they return. On 2,000 held-out ChEBI molecules the default names 1,994 (99.70 %) and declines 1,
+and `--emit-tier pin` names 1,247 (62.35 %) and declines 743. A name counts only when OPSIN reads it back to the
+molecule (OPSIN `main@4f3553a318a1` for the checks and the read-back; [both on three sets](guide/accuracy.md#the-two-tiers)).
 
 | `--emit-tier` | Returns |
 |:--|:--|
