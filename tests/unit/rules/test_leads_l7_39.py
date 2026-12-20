@@ -1,7 +1,7 @@
 """Leads program L7 / 39 (REFUTED): the strict path's enclosing marks follow.
 
-The two names pinned in tests/integration/test_ci_benchmark.py (ci-046, ci-056) were
-recorded as "enclosing marks do not follow ". They do. This file re-derives the
+The two names pinned in tests/integration/test_ci_benchmark.py (ci-046, ci-056; ci-056 has its PIN since lane lrbc,
+checked here too) were recorded as "enclosing marks do not follow ". They do. This file re-derives the
 marks of a name from its nesting TREE, independently of the engine (naming_utils._mark_levels
 is not used), and checks the two names, the Blue Book's own examples, and that the checker
 rejects a wrong mark.
@@ -80,9 +80,12 @@ STRICT_NAMES = [
     # ci-046
     "O-{[(2R)-2-{[(11Z,14Z)-icosa-11,14-dienoyl]oxy}-3-{[(9Z,12Z,15Z)-octadeca-9,12,15-"
     "trienoyl]oxy}propoxy]hydroxyphosphoryl}-L-serine",
-    # ci-056
+    # ci-056 as the strict path named it before lane lrbc
     "N-(2-(4-amino-4-carboxybutanamido)-3-{[1-(2-hydroxyphenyl)-3-oxopropyl]sulfanyl}"
     "propanoyl)glycine",
+    # ci-056, its PIN since lane lrbc
+    "2-amino-5-[(1-[(carboxymethyl)amino]-3-{[1-(2-hydroxyphenyl)-3-oxopropyl]sulfanyl}-"
+    "1-oxopropan-2-yl)amino]-5-oxopentanoic acid",
 ]
 BLUE_BOOK_NAMES = [
     # 7509ff (with stereochemistry; ring bracket-free)

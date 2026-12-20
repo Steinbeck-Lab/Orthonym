@@ -69,11 +69,17 @@ def rerun_class_guard(mol, name: str) -> Optional[str]:
     """The reason the re-run name ``name`` of ``mol`` is not shipped over a declined first run, or None.
 
     * a pyranose / furanose pattern (``assembly.strict_ring_prefix.carbohydrate_core``):
-      "Carbohydrates" (the Blue Book) names carbohydrates with their own names, and
-      "INTRODUCTION" identifies no PIN for the compounds of Chapter
+      "Carbohydrates" (the Blue Book) names carbohydrates with their own names, and "INTRODUCTION"
+      identifies no PIN for the compounds of Chapter. A molecule whose every carbohydrate unit is a
+      nucleoside unit (``rules.carbohydrate_class.carbohydrate_units``, kind 'N') is not in that class (its
+      systematic name is the PIN, ruling 2026-12-17): the pattern also takes a nucleoside (an oxolane with a ring O, a
+      hydroxy and a nucleobase N), and the guard dropped the re-run PIN of 'butyl (2S,3S,5R)-5-(5-fluoro-2,4-dioxo-
+      3,4-dihydropyrimidin-1(2H)-yl)-3-hydroxyoxolane-2-carboxylate' whenever the first run had named the molecule
+      below the PIN;
     * a natural-product class of the engine's own router (``namer.classify_compound_class``: steroid,
-      alkaloid, terpene, carbohydrate scaffolds): "NOMENCLATURE FOR NATURAL PRODUCTS BASED ON PARENT
-      HYDRIDES, (ALKALOIDS, STEROIDS, TERPENES, ...)" sits under the same sentence of
+      alkaloid, terpene, carbohydrate scaffolds; the carbohydrate scaffold not for a nucleoside as above):
+      "NOMENCLATURE FOR NATURAL PRODUCTS BASED ON PARENT HYDRIDES, (ALKALOIDS, STEROIDS, TERPENES, ...)"
+      sits under the same sentence of
     * a lipid backbone (``perception.lipids.detect_lipid_backbone``: a glyceride, a phospholipid or a
       sphingoid): the same sentence of and a glyceride named by prefixes is the method (2) name
       of "When anions are different, two methods are used", whose PIN is the
@@ -90,12 +96,15 @@ def rerun_class_guard(mol, name: str) -> Optional[str]:
     from ..namer import classify_compound_class
     from ..perception.lipids import detect_lipid_backbone
     from ..validation.pin_spelling import check_pin_spelling
+    from ..rules.carbohydrate_class import carbohydrate_units
     from .strict_ring_prefix import carbohydrate_core
     try:
-        if carbohydrate_core(mol, range(mol.GetNumAtoms())):
+        units = carbohydrate_units(mol)
+        nucleoside_only = bool(units) and all(kind == 'N' for _atoms, kind in units)
+        if not nucleoside_only and carbohydrate_core(mol, range(mol.GetNumAtoms())):
             return "sugar ring (P-102.1.1)"
         natural_product = classify_compound_class(mol, Chem.MolToSmiles(mol))
-        if natural_product is not None:
+        if natural_product is not None and not (nucleoside_only and natural_product == "carbohydrate"):
             return f"natural-product class {natural_product} (P-101)"
         if detect_lipid_backbone(mol) is not None:
             return "lipid backbone (P-100)"

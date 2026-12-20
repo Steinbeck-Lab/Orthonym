@@ -312,6 +312,10 @@ def test_b_a_memo_hit_after_a_rejected_promotion_still_meets_its_record():
 #        raises OrthonymLimitError (it returned the failure label instead).
 # ---------------------------------------------------------------------------
 
+# a first run that abstains and reaches the promotion probe, which finds no site a re-run could change
+_NO_RERUN_WITNESS = "CNC(=S)SCC(=O)O"
+
+
 def _count_reruns(monkeypatch):
     import orthonym.namer as nm
     from orthonym.assembly import memo
@@ -338,10 +342,11 @@ def test_c_a_structural_decline_is_not_named_twice(monkeypatch, smiles):
 
 
 def test_c_a_rerun_that_would_repeat_the_first_run_is_skipped(monkeypatch):
-    # dev2000-derived witness: the first run reaches promotion calls, and none of
+    # pubchem_2000 witness: the first run reaches promotion calls, and none of
     # their promoted producers keeps a name, so the re-run would take the first
-    # run's path to the same abstention
-    smiles = "CC(=O)NC(C)Cc1ccccc1"
+    # run's path to the same abstention (the dev2000 witness 'CC(=O)NC(C)Cc1ccccc1'
+    # has its PIN 'N-(1-phenylpropan-2-yl)acetamide' from the first run since lane lrbc)
+    smiles = _NO_RERUN_WITNESS
     reruns = _count_reruns(monkeypatch)
     assert is_failure_name(_row(smiles, "pin")["name"])
     assert reruns == [], reruns
@@ -386,7 +391,7 @@ def test_c_a_budget_trip_in_the_rerun_keeps_raise_on_limit(monkeypatch):
         return orig(self, smiles, *a, **kw)
     monkeypatch.setattr(nm.Orthonym, "name", tripping)
     monkeypatch.setattr(pv, "promotion_could_change", lambda probe: True)
-    smiles = "CC(=O)NC(C)Cc1ccccc1"
+    smiles = _NO_RERUN_WITNESS
     with pytest.raises(OrthonymLimitError):
         Orthonym().name(smiles, raise_on_limit=True)
     assert is_failure_name(Orthonym().name(smiles))

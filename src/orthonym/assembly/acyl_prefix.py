@@ -179,12 +179,14 @@ def is_alkoxycarbonyl_branch(mol, sub_atoms, attach_idx) -> bool:
 def is_pin_fg_branch(mol, sub_atoms, attach_idx) -> bool:
     """The branches the PIN-tier functional-group namer of ``substituent_naming`` takes besides a chain carboxamide:
     'acylsulfanyl', '[(alkoxycarbonyl)amino]', 'alkoxycarbonyl' and 'alkoxy...oxo' (the Blue Book),
-    and a ring on a branched attachment carbon (``is_ring_on_branched_carbon``)."""
+    a ring on a branched attachment carbon (``is_ring_on_branched_carbon``) and a ring farther along the carbon group
+    of a branched attachment carbon (``is_ring_past_branched_carbon``)."""
     from .alkoxy_oxo_branch import is_alkoxy_oxo_chain_branch
     return (is_acylsulfanyl(mol, sub_atoms, attach_idx) or is_carbamate_amino_branch(mol, sub_atoms, attach_idx)
             or is_alkoxycarbonyl_branch(mol, sub_atoms, attach_idx)
             or is_alkoxy_oxo_chain_branch(mol, sub_atoms, attach_idx)
-            or is_ring_on_branched_carbon(mol, sub_atoms, attach_idx))
+            or is_ring_on_branched_carbon(mol, sub_atoms, attach_idx)
+            or is_ring_past_branched_carbon(mol, sub_atoms, attach_idx))
 
 
 def is_ring_on_branched_carbon(mol, sub_atoms, attach_idx) -> bool:
@@ -194,19 +196,66 @@ def is_ring_on_branched_carbon(mol, sub_atoms, attach_idx) -> bool:
     second and further prefixes enclosed: 'cyclopropyl(phenyl)methanol (PIN)' (the Blue Book), 'bromo(4-methyl
     phenyl)methyl (preferred prefix)', '(4-methylphenyl)di(phenyl)methyl (preferred prefix)'. The
     namer is asked only after the strict steps before it declined the group."""
+    inside = _branched_carbon_head(mol, sub_atoms, attach_idx)
+    return bool(inside) and any(x.IsInRing() for x in inside)
+
+
+def is_ring_past_branched_carbon(mol, sub_atoms, attach_idx) -> bool:
+    """True when the attachment atom is the branched carbon of ``is_ring_on_branched_carbon`` and the group holds a
+    ring that is not bonded to it: '1-phenylpropan-2-yl', '4-phenylbutan-2-yl', '5-cyclohexylhexan-3-yl'. Only the
+    attachment carbon is tested; the rest of the group may hold a chain multiple bond or a heteroatom link, which the
+    located namer cites as prefixes ('7-phenyl-4-propylhept-1-en-4-yl', '1-anilinopropan-2-yl', '1-(benzenesulfonyl)
+    propan-2-yl'), or declines. Such a group is named on its principal substituent chain through the free valence, its
+    ring cited as a prefix ("The principal substituent chain", the Blue Book: (b) "the greater number of
+    skeletal atoms, i.e., the longest chain", (d) "the greater number of multiple bonds", (k) "the greatest number of
+    substituents of any kind", (l) "the lowest locants for substituents"; the free valence of an alkanyl group is
+    cited at a position other than 1). The strict steps of the substituent namer give no name for
+    it (a ring-bearing group they decline is refused), so the PIN tier gave none for '4-(1-phenylpropan-2-yl)phenol'
+    or 'N-(4-phenylbutan-2-yl)acetamide' (an amine-name route of the decomposition engine named a few such groups,
+    'N-(5-phenylhexan-2-yl)acetamide'). The namer is asked only after the strict steps before it declined the
+    group, and never for a group that may hold a chain of four or more heterounits (``_may_need_a_name``)."""
+    inside = _branched_carbon_head(mol, sub_atoms, attach_idx)
+    if not inside or any(x.IsInRing() for x in inside):
+        return False
+    try:
+        return any(mol.GetAtomWithIdx(a).IsInRing() for a in sub_atoms) and not _may_need_a_name(mol, sub_atoms)
+    except Exception:  # noqa: BLE001 -- deny by default
+        return False
+
+
+def _may_need_a_name(mol, sub_atoms) -> bool:
+    """True when the group holds four or more heteroatoms outside every ring that each link two or more atoms. A chain
+    of four or more heterounits in a substituent group takes a skeletal replacement ('a') name (
+    the Blue Book; "since four heteroatoms are also present in the N-substituent group, it must also be named by
+    skeletal replacement ('a') nomenclature"), and the located namer builds none: it named the peptide chain on
+    the amide nitrogen of an asparagine residue as nested '...amino}-1-oxopropan-2-yl' prefixes. Every linking
+    heteroatom counts, on one chain or not, so the test may refuse a group that a finer reading would name."""
+    linking = 0
+    for idx in sub_atoms:
+        atom = mol.GetAtomWithIdx(idx)
+        if atom.GetSymbol() not in ('C', 'H') and not atom.IsInRing() and atom.GetDegree() >= 2:
+            linking += 1
+    return linking >= 4
+
+
+def _branched_carbon_head(mol, sub_atoms, attach_idx):
+    """The atoms of the group bonded to the attachment atom when that atom is a saturated, uncharged carbon outside
+    every ring whose bonds are all single and whose two or more neighbours inside the group are all carbon; else
+    ``None``."""
     try:
         sub_set = set(sub_atoms)
         head = mol.GetAtomWithIdx(attach_idx)
         if attach_idx not in sub_set or head.GetSymbol() != 'C' or head.IsInRing() or head.GetFormalCharge():
-            return False
+            return None
         inside = [b.GetOtherAtom(head) for b in head.GetBonds() if b.GetOtherAtomIdx(attach_idx) in sub_set]
         if any(b.GetBondTypeAsDouble() != 1.0 for b in head.GetBonds()):
-            return False
+            return None
         if any(x.GetSymbol() != 'C' for x in inside) or len(inside) < 2:
-            return False
-        return any(x.IsInRing() for x in inside)
+            return None
+        return inside
     except Exception:  # noqa: BLE001 -- deny by default
-        return False
+        return None
+
 
 def is_carboacyl_head(mol, frag_atoms, attach_idx) -> bool:
     """True when the attachment atom is the carbonyl carbon of a chain carboacyl branch R-CO- (R an acyclic carbon):

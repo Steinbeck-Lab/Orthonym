@@ -362,15 +362,10 @@ def test_m05_ring_on_ring_prefix_keeps_its_decorations():
 # ---------------------------------------------------------------------------
 
 GUARDED = [
-    # '{1-[(adamantan-1-yl)methyl]ethyl}' (the Blue Book 'not
-    # 1-(hydroxymethyl)ethyl'); the PIN prefix is 1-(adamantan-1-yl)propan-2-yl
-    "CC(CC12CC3CC(C1)CC(C3)C2)NCCO",
-    # '1-benzylethyl' (benzyl is phenylmethyl; the prefix chain is propan-2-yl)
-    "CC(Cc1ccccc1)NCCO",
-    # '1-benzylpropyl', which no guard token matches: the chain composer ends its
-    # chain at the free valence, and the longest chain through it is butan-2-yl, so
-    # it declines in the re-run
-    "CCC(Cc1ccccc1)NCCO",
+    # ('CC(CC12CC3CC(C1)CC(C3)C2)NCCO', 'CC(Cc1ccccc1)NCCO' and 'CCC(Cc1ccccc1)NCCO' left
+    # this list: the strict path now names the ring past the branched attachment carbon on
+    # the principal substituent chain, (the Blue Book), and builds the PIN,
+    # test_the_guarded_located_prefix_is_now_the_pin)
     # a ring assembly '3-(...-1H-indol-3-yl)-1H-indole-...' is not the
     # '[3,3'-bi-1H-indole]' PIN
     # ('N#Cc1ccccc1Cc1ccccc1C#N' left this list: the strict path now builds its PIN
@@ -398,6 +393,20 @@ def test_the_guarded_amide_is_now_the_pin():
     assert row["name"] == "N,4-dimethylcyclohexane-1-carboxamide", row
     assert row["tier"] == "pin_verified" and row["is_pin"], row
     assert_full_rt(row["name"], smi)
+
+
+@pytest.mark.parametrize("smiles,expected", [
+    # not '{1-[(adamantan-1-yl)methyl]ethyl}' (the Blue Book 'not 1-(hydroxymethyl)ethyl')
+    ("CC(CC12CC3CC(C1)CC(C3)C2)NCCO", "2-{[1-(adamantan-1-yl)propan-2-yl]amino}ethan-1-ol"),
+    # not '1-benzylethyl' (benzyl is phenylmethyl; the prefix chain is propan-2-yl)
+    ("CC(Cc1ccccc1)NCCO", "2-[(1-phenylpropan-2-yl)amino]ethan-1-ol"),
+    # not '1-benzylpropyl': the longest chain through the free valence is butan-2-yl
+    ("CCC(Cc1ccccc1)NCCO", "2-[(1-phenylbutan-2-yl)amino]ethan-1-ol"),
+])
+def test_the_guarded_located_prefix_is_now_the_pin(smiles, expected):
+    # the group is named on its principal substituent chain through the free valence, the
+    # ring a prefix (the Blue Book (b) the longest chain)
+    _assert_pin(smiles, expected)
 
 
 @pytest.mark.parametrize("smiles", GUARDED)

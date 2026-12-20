@@ -87,15 +87,16 @@ def test_the_chain_parent_is_not_pin_labelled(smiles, non_pin):
     assert_not_pin_labelled(smiles, non_pin)
 
 
-def test_a_chain_that_holds_a_ring_of_its_own_is_named_at_the_default_tier_only_when_the_namer_can():
-    """The default tier names the substituent '1-phenylethyl' ('N-(1-phenylethyl)aniline'); its
-    namer does not build '1-phenylbutan-2-yl', so that row declines there and the breadth tier names it
-    on the ring (a name that is the PIN but is not certified at the default tier)."""
+def test_a_chain_that_holds_a_ring_of_its_own_is_named_at_the_default_tier():
+    """The default tier names the substituent '1-phenylethyl' ('N-(1-phenylethyl)aniline') and, with the ring
+    past the branched attachment carbon, '1-phenylbutan-2-yl' on its principal substituent chain (
+    the Blue Book); it declined that row before, and the breadth tier gave the same name."""
     res = name_default("CC(c1ccccc1)Nc1ccccc1")
     assert (res["name"], res["tier"]) == ("N-(1-phenylethyl)aniline", "pin_verified"), res
     smiles = "CCC(Cc1ccccc1)Nc1ccccc1"
     assert name_is_rt_exact("N-(1-phenylbutan-2-yl)aniline", smiles)
-    assert name_default(smiles)["tier"] == "abstain"
+    res = name_default(smiles)
+    assert (res["name"], res["tier"]) == ("N-(1-phenylbutan-2-yl)aniline", "pin_verified"), res
     assert name_breadth(smiles)["name"] == "N-(1-phenylbutan-2-yl)aniline"
 
 

@@ -553,9 +553,11 @@ CI_BENCHMARK = [
     pytest.param(
         "CCCCCCCC(=O)N[C@H](C(=O)N[C@@H](Cc1ccccc1)C(=O)N[C@@H]"
         "(CCC(=O)O)C(=O)N[C@@H](CC(C)C)C(=O)O)C(C)C",
-        # (the Blue Book) gives the peptide name no PIN; the substitutive name is the PIN ((1S):)
-        _ships("(4S)-5-{[(1S)-1-carboxy-3-methylbutyl]amino}-4-{(2S)-2-[(2S)-3-methyl-2-"
-               "octanamidobutanamido]-3-phenylpropanamido}-5-oxopentanoic acid"),
+        # no parent holds both acids; the senior atom (N over C) and the greater
+        # number of heteroatoms pick the leucine acid's chain of four amide nitrogens, so the PIN is
+        # an 'a' name and this substitutive name is not (ruling 2026-11-22; (1S):)
+        _declined_at_default("(4S)-5-{[(1S)-1-carboxy-3-methylbutyl]amino}-4-{(2S)-2-[(2S)-3-methyl-2-"
+                             "octanamidobutanamido]-3-phenylpropanamido}-5-oxopentanoic acid"),
         marks=_GATE,
     ),
     pytest.param(
@@ -665,19 +667,19 @@ CI_BENCHMARK = [
     ),
     pytest.param(
         "NC(CCC(=O)NC(CSC(CC=O)c1ccccc1O)C(=O)NCC(=O)O)C(=O)O",
-        # Declined at the default tier (NO_VERIFIED_PIN); the strict path's name is pinned (the
-        # best-effort tier names it differently; that name must round-trip). Its enclosing marks
-        # follow (the Blue Book, order): the deepest child of the propanoyl
-        # group is the '{...}' (level 3), so its mark is the level-4 '(' (the first child
-        # '(4-amino-4-carboxybutanamido)' is not adjacent to it, so does not
-        # escalate), and that child keeps its own level as a sibling does in '4-(6-{2-[(3-
-        # methylphenyl)methylidene]hydrazin-1-yl}-2-[2-(pyridin-2-yl)ethoxy]pyrimidin-4-yl)
-        # morpholine (PIN)' ('General methodology'). Re-derived
-        # independently in tests/unit/rules/test_leads_l7_39.py.
-        _declined_at_default(
-            "N-(2-(4-amino-4-carboxybutanamido)-3-{[1-(2-hydroxyphenyl)-3-oxopropyl]sulfanyl}"
-            "propanoyl)glycine",
-            best_effort_same=False,
+        # The PIN (lane lrbc): the cysteine residue on the glutamine-side amide nitrogen is a
+        # group whose ring sits past its branched attachment carbon, named on its principal
+        # substituent chain (the Blue Book); the peptide names get no PIN (
+        #), so the substitutive name of the pentanoic acid is the PIN (OPSIN 2.9.0 full
+        # InChIKey exact, fresh java run outside the engine). Its enclosing marks follow
+        # (order): the deepest child of the propan-2-yl group is the
+        # '{...}' (level 3), so its mark is the level-4 '(' and the next the level-5 '['. The
+        # strict path used to decline it and name it 'N-(2-(4-amino-4-carboxybutanamido)-3-
+        # {[1-(2-hydroxyphenyl)-3-oxopropyl]sulfanyl}propanoyl)glycine', re-derived in
+        # tests/unit/rules/test_leads_l7_39.py.
+        _ships(
+            "2-amino-5-[(1-[(carboxymethyl)amino]-3-{[1-(2-hydroxyphenyl)-3-oxopropyl]sulfanyl}-"
+            "1-oxopropan-2-yl)amino]-5-oxopentanoic acid"
         ),
         marks=_GATE,
     ),
