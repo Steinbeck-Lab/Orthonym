@@ -101,14 +101,15 @@ def expected_accuracy_rows():
     out = []
     for row in data["rows"]:
         n = row["molecules"]
-        parts = [row["named"], row["declined"], row["unreadable"], row["other_layers"]]
+        parts = [row["named"], row["declined"], row["unreadable"], row["not_comparable"], row["other_layers"]]
         if sum(parts) != n:
             raise RuntimeError(f"accuracy row {row['set']!r}: {parts} add up to {sum(parts)}, not {n}")
         if row.get("wrong", 0) != 0:
             raise RuntimeError(f"accuracy row {row['set']!r}: the source reports wrong structures")
         pct = 100 * row["named"] / n
         out.append([row["set"], _fmt(n), f"{_fmt(row['named'])} ({pct:.2f} %)",
-                    _fmt(row["declined"]), _fmt(row["unreadable"]), _fmt(row["other_layers"])])
+                    _fmt(row["declined"]), _fmt(row["unreadable"]), _fmt(row["not_comparable"]),
+                    _fmt(row["other_layers"])])
     return out
 
 
@@ -176,7 +177,7 @@ def check_prose_figures(page, keys, text):
 def check_accuracy_page(app, text):
     """The tables in accuracy.md must equal the recomputed rows, cell for cell.
 
-    The paper's table has six columns, the two-tier table eight; a row is told
+    The one-tier table has seven columns, the two-tier table eight; a row is told
     apart by its cell count (the header and the alignment row are skipped).
     """
     app.env.note_dependency(str(GUIDE / "_data" / "accuracy.json"))
@@ -185,7 +186,7 @@ def check_accuracy_page(app, text):
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if not line.startswith("|") or cells[0] in ("Set",) or cells[0].startswith(":"):
             continue
-        if len(cells) == 6:
+        if len(cells) == 7:
             got.append(cells)
         elif len(cells) == 8:
             got_tiers.append(cells)

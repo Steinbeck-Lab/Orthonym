@@ -1,27 +1,27 @@
 {
-  "source": "Zenodo_Orthonym_data/run_records/RESCORE_SUMMARY.md, rows with generator orthonym (Orthonym 1.0.0, --emit-tier best-effort, scored with OPSIN 2.9.0 and its radical option)",
-  "columns": ["Set", "Molecules", "Named (round-trip exact)", "Declined", "Unreadable name", "Other layers"],
+  "source": "Orthonym 1.2.1 (main aacf0cda12, 2026-12-20) at --emit-tier best-effort, 45 s a molecule, on the sets of the run records deposited with the paper (Zenodo_Orthonym_data/run_records); OPSIN main commit 4f3553a318a1 (--opsin main@4f3553a318a1) both for the engine's own checks and for the read-back, compared by full InChIKey",
+  "columns": ["Set", "Molecules", "Named (round-trip exact)", "Declined", "Unreadable name", "Not comparable", "Other layers"],
   "rows": [
-    {"set": "Held-out ChEBI 2,000", "molecules": 2000, "named": 1991, "declined": 9, "unreadable": 0, "other_layers": 0, "wrong": 0},
-    {"set": "QM9", "molecules": 133885, "named": 133860, "declined": 25, "unreadable": 0, "other_layers": 0, "wrong": 0},
-    {"set": "ChEBI", "molecules": 111843, "named": 107686, "declined": 4118, "unreadable": 39, "other_layers": 0, "wrong": 0},
-    {"set": "PubChem 500,000", "molecules": 500000, "named": 499171, "declined": 829, "unreadable": 0, "other_layers": 0, "wrong": 0},
-    {"set": "ZINC22 500,000", "molecules": 500000, "named": 488407, "declined": 11593, "unreadable": 0, "other_layers": 0, "wrong": 0},
-    {"set": "PubChem 1,000,000", "molecules": 1000000, "named": 957523, "declined": 42468, "unreadable": 1, "other_layers": 8, "wrong": 0}
+    {"set": "Held-out ChEBI 2,000", "molecules": 2000, "named": 1994, "declined": 1, "unreadable": 5, "not_comparable": 0, "other_layers": 0, "wrong": 0},
+    {"set": "QM9", "molecules": 133885, "named": 133875, "declined": 10, "unreadable": 0, "not_comparable": 0, "other_layers": 0, "wrong": 0},
+    {"set": "ChEBI", "molecules": 111843, "named": 109418, "declined": 2047, "unreadable": 316, "not_comparable": 62, "other_layers": 0, "wrong": 0},
+    {"set": "PubChem 500,000", "molecules": 500000, "named": 499965, "declined": 23, "unreadable": 0, "not_comparable": 0, "other_layers": 12, "wrong": 0},
+    {"set": "ZINC22 500,000", "molecules": 500000, "named": 488439, "declined": 6441, "unreadable": 5117, "not_comparable": 0, "other_layers": 3, "wrong": 0},
+    {"set": "PubChem 1,000,000", "molecules": 1000000, "named": 996589, "declined": 3038, "unreadable": 309, "not_comparable": 0, "other_layers": 64, "wrong": 0}
   ],
   "tiers": {
-    "source": "Orthonym main after the merges of 2026-10-31 (held-out ChEBI measured at the natural-products build, the development and drug-like sets after the natural-product names the higher-order and large-ring fusion names; their PIN-only columns on 2026-11-05, after the amide, ester and peptide parent choices; the held-out PIN-only column on 2026-11-06, after the peri-fused ring names; the held-out and drug-like PIN-only columns on 2026-11-07, after the cation parents; the three PIN-only columns on 2026-11-08, after the peptide, ring thiol and labelled amino acid names; the drug-like PIN-only column on 2026-11-09, after the hydrazine and aminium spellings); the evaluation harness at --emit-tier pin (the PIN-only tier) and --emit-tier best-effort (the default), every name read back by OPSIN 2.9.0 and compared by full InChIKey; a declined molecule, a name OPSIN cannot read and a timeout are all misses",
+    "source": "Orthonym 1.2.1 (main aacf0cda12, 2026-12-20); the evaluation harness at --emit-tier pin (the PIN-only tier) and --emit-tier best-effort (the default), 60 s a molecule, with OPSIN main commit 4f3553a318a1 (--opsin main@4f3553a318a1) both for the engine's own checks and for the read-back, compared by full InChIKey; a declined molecule, a name OPSIN cannot read and a timeout are all misses",
     "columns": ["Set", "Molecules", "Named, default", "Named, PIN-only tier", "Declined, default", "Declined, PIN-only tier", "Unreadable, default", "Unreadable, PIN-only tier"],
     "rows": [
       {"set": "Held-out ChEBI 2,000", "molecules": 2000,
-       "pin": {"named": 1254, "declined": 732, "unreadable": 14, "timed_out": 0},
-       "best_effort": {"named": 1994, "declined": 5, "unreadable": 1, "timed_out": 0}, "wrong": 0},
+       "pin": {"named": 1247, "declined": 743, "unreadable": 10, "timed_out": 0},
+       "best_effort": {"named": 1994, "declined": 1, "unreadable": 5, "timed_out": 0}, "wrong": 0},
       {"set": "ChEBI development 2,000", "molecules": 2000,
-       "pin": {"named": 1250, "declined": 733, "unreadable": 17, "timed_out": 0},
-       "best_effort": {"named": 1993, "declined": 4, "unreadable": 3, "timed_out": 0}, "wrong": 0},
+       "pin": {"named": 1259, "declined": 732, "unreadable": 9, "timed_out": 0},
+       "best_effort": {"named": 1993, "declined": 3, "unreadable": 4, "timed_out": 0}, "wrong": 0},
       {"set": "Drug-like PubChem 2,000", "molecules": 2000,
-       "pin": {"named": 1040, "declined": 945, "unreadable": 14, "timed_out": 1},
-       "best_effort": {"named": 1961, "declined": 39, "unreadable": 0, "timed_out": 0}, "wrong": 0}
+       "pin": {"named": 1116, "declined": 874, "unreadable": 8, "timed_out": 2},
+       "best_effort": {"named": 1990, "declined": 8, "unreadable": 2, "timed_out": 0}, "wrong": 0}
     ]
   }
 }
