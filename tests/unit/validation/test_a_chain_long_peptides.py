@@ -116,8 +116,8 @@ def test_beside_an_ion_every_senior_group_stands_at_an_end():
     assert sk.a_chain_applies(Chem.MolFromSmiles(aminium.replace("[N+](C)(C)", "N(C)")))   # the neutral amine
 
 
-def test_more_than_two_principal_groups_stop_the_reading_at_once():
-    # one principal group at most per chain end: H-Glu150-OH has 151 acids
+def test_many_principal_groups_stop_the_reading_at_once():
+    # one principal group at most per chain end, and three to twelve are read for a pair: H-Glu150-OH has 151 acids
     glu = Chem.MolFromSmiles("N" + "C(CCC(=O)O)C(=O)N" * 149 + "C(CCC(=O)O)C(=O)O")
     start = time.process_time()
     assert not sk.a_chain_applies(glu)

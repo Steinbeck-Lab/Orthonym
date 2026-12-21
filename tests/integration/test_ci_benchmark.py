@@ -553,11 +553,14 @@ CI_BENCHMARK = [
     pytest.param(
         "CCCCCCCC(=O)N[C@H](C(=O)N[C@@H](Cc1ccccc1)C(=O)N[C@@H]"
         "(CCC(=O)O)C(=O)N[C@@H](CC(C)C)C(=O)O)C(C)C",
-        # no parent holds both acids; the senior atom (N over C) and the greater
-        # number of heteroatoms pick the leucine acid's chain of four amide nitrogens, so the PIN is
-        # an 'a' name and this substitutive name is not (ruling 2026-11-22; (1S):)
-        _declined_at_default("(4S)-5-{[(1S)-1-carboxy-3-methylbutyl]amino}-4-{(2S)-2-[(2S)-3-methyl-2-"
-                             "octanamidobutanamido]-3-phenylpropanamido}-5-oxopentanoic acid"),
+        # no parent holds both acids; the 'a' chain of the leucine acid (four amide nitrogens)
+        # comes before the carbon chain of the glutamyl acid and has the greater number of heteroatoms (
+        #), so the PIN is its 'a' name (ruling 2026-11-22) with the other acid as
+        # '2-carboxyethyl' (as '2-(2-carboxyethyl)disilane-1-carboxylic acid (PIN)'). UNVERIFIED by a printed
+        # example: the book prints no 'a' acid chain with a carboxy prefix. OPSIN 2.9.0 reads it to the full InChIKey.
+        # Was: the substitutive name '(4S)-5-{[(1S)-1-carboxy-3-methylbutyl]amino}-...-5-oxopentanoic acid' (no PIN).
+        _ships("(2S,5S,8S,11S)-8-benzyl-5-(2-carboxyethyl)-2-(2-methylpropyl)-4,7,10,13-tetraoxo-11-(propan-2-yl)-"
+               "3,6,9,12-tetraazaicosan-1-oic acid"),
         marks=_GATE,
     ),
     pytest.param(

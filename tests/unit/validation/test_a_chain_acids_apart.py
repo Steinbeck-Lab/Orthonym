@@ -55,7 +55,13 @@ def test_a_single_acid_reading_is_unchanged():
 
 
 @pytest.mark.opsin_gate
-def test_the_pin_tier_declines_the_substitutive_name(opsin_gate):
+def test_the_pin_tier_ships_the_a_name(opsin_gate):
+    # the 'a' writer builds the chain of the alanine acid; the glutamyl acid is '2-carboxyethyl' (as
+    # '2-(2-carboxyethyl)disilane-1-carboxylic acid (PIN)'). UNVERIFIED by a printed example: the book prints
+    # no 'a' acid chain with a carboxy prefix. Was: the PIN tier declined the substitutive name (no PIN).
     from orthonym.cli import _tiered_namer
+    from tests.support.rt_assert import assert_full_rt
+    name = "16-(2-carboxyethyl)-19-methyl-14,17-dioxo-2,5,8,11-tetraoxa-15,18-diazaicosan-20-oic acid"
     result = _tiered_namer("pin", "pin").name_tiered(GLU_ALA_PEG)
-    assert result["tier"] != "pin_verified"
+    assert (result["name"], result["tier"]) == (name, "pin_verified"), result
+    assert_full_rt(name, GLU_ALA_PEG)
