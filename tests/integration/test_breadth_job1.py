@@ -169,31 +169,32 @@ def test_m01_best_effort_label_stays_below_the_pin_when_a_breadth_piece_builds_i
     assert_full_rt(row["name"], smi)
 
 
-def test_m01_a_certified_rerun_name_has_the_same_label_at_both_tiers():
-    smi = "NCc1csc(-c2cccs2)n1"
+@pytest.mark.parametrize("smi,expected", [
+    ("NCc1csc(-c2cccs2)n1", "1-[2-(thiophen-2-yl)-1,3-thiazol-4-yl]methanamine"),
+    # the re-run builds this acid with a best-effort ring writer; the certificate keeps its PIN label since
+    # the reader takes the word 'acid' as part of the 'hexanoic acid' parent (validation.spelling.coverage):
+    # 'oxirane (PIN)' (the Blue Book) as a prefix on the chain that carries the acid
+    ("CC/C=C\\CC(O)/C=C/C=C\\C=C\\C=C\\C1OC1CCCCCC(=O)O",
+     "6-{3-[(1E,3E,5Z,7E,11Z)-9-hydroxytetradeca-1,3,5,7,11-pentaen-1-yl]oxiran-2-yl}hexanoic acid"),
+])
+def test_m01_a_certified_rerun_name_has_the_same_label_at_both_tiers(smi, expected):
     for row in (_pin(smi), _be(smi)):
-        assert row["name"] == "1-[2-(thiophen-2-yl)-1,3-thiazol-4-yl]methanamine", row
+        assert row["name"] == expected, row
         assert row["tier"] == "pin_verified" and row["is_pin"], row
     assert_full_rt(_pin(smi)["name"], smi)
 
 
 def test_m01_a_non_pin_rerun_name_is_not_shipped_at_the_pin_tier():
-    # the only name the re-run can build comes from a best-effort ring writer (the
-    # terminal ring namer is never a PIN-tier producer); it carried
-    # '1-oxacyclopropan-2-yl' and, since roadmap N5d, the Hantzsch-Widman 'oxiran-2-yl'
-    # (the Blue Book). The PIN tier stays as it was; best-effort
-    # still names it, labelled below the PIN: pin_unverified now that its spelling
-    # carries no part the code records as not the PIN, never is_pin (the label of a
-    # name a breadth producer built, ``metrics.provenance``). Tier labels -- paper semantics (user decision
-    # 2026-09-30; Methods, "Tiers": "The label systematic_verified means a correct
-    # systematic name that is not the PIN"): the PIN path built the name, a round
-    # trip verified it, and it carries a part the code records as not the PIN, so
-    # it is systematic_verified, is_pin False.
-    smi = "CC/C=C\\CC(O)/C=C/C=C\\C=C\\C=C\\C1OC1CCCCCC(=O)O"
+    # the only name the re-run can build spells the amide of the ring as 'formamide' with a ring prefix;
+    # the amide of a ring takes the suffix 'carboxamide', so the spelling check fails it and the certificate
+    # does not keep the PIN label: the PIN tier declines, best-effort names it below the PIN. The epoxide
+    # acid that stood here is a certified PIN now (test above).
+    smi = "CC(=O)N1CCN(CC1)C(=O)NC"
     assert is_failure_name(_pin(smi)["name"])
     be = _be(smi)
-    assert "oxiran-2-yl" in be["name"], be
-    assert be["tier"] == "pin_unverified" and not be["is_pin"], be
+    # the non-PIN spelling the check fails, labelled below the PIN; once the PIN is built, this row leaves the test
+    assert be["name"] == "1-(4-acetylpiperazin-1-yl)-N-methylformamide", be
+    assert be["tier"] == "systematic_verified" and not be["is_pin"], be
     assert be["opsin"] == "verified", be
     assert_full_rt(be["name"], smi)
 
