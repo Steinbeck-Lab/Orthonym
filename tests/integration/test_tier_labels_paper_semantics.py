@@ -42,11 +42,15 @@ from tests.support.read_back import key_or_empty as _key
 
 pytestmark = [pytest.mark.integration]
 
-# The user's case: a von Baeyer name of an ortho-fused system (not the PIN; the PIN
-# would be a hydro-fusion name), built by the general engine, verified by the gate
-# and read back by OPSIN to the input's full InChIKey.
-CASE = "C1CC2CCC1(CC2)C3CCC4(CCC5(CCCC5C4C3)C)C"
-CASE_NAME = "12-(bicyclo[2.2.2]octan-1-yl)-6,9-dimethyltricyclo[7.4.0.0^2,6]tridecane"
+# A von Baeyer name of an ortho-fused system (not the PIN; the PIN would be a
+# hydro-fusion name), built by the general engine, verified by the gate and
+# read back by OPSIN to the input's full InChIKey. The user's case, the bicyclooctyl
+# dimethyl perhydro-cyclopenta[a]naphthalene, gets its hydro-fusion PIN now (a fused
+# ring system beside a separate von Baeyer system is routed as fused,
+# tests/unit/rules/test_fused_system_beside_von_baeyer.py); this case keeps the label
+# under test.
+CASE = "C1CC[C@H]2[C@H](C1)[C@H]3CCCCC3=CC2=O"
+CASE_NAME = "(1R,2R,7S)-tricyclo[8.4.0.0^2,7]tetradec-9-en-8-one"
 
 
 @pytest.mark.opsin_gate

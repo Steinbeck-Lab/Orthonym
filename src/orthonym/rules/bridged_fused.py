@@ -124,37 +124,31 @@ def detect_bridged_fused(mol) -> bool:
     if len(atom_rings) < 2:
         return False
 
-    # Step 1: Check for fused component (rings sharing edges)
-    has_fused_component = False
-    fused_ring_atoms = set()
-
-    for i, ring1 in enumerate(atom_rings):
-        for j, ring2 in enumerate(atom_rings):
-            if i >= j:
-                continue
-            shared = get_shared_atoms(mol, ring1, ring2)
-            if len(shared) >= 2:
-                # Fused pair found (shared edge)
-                has_fused_component = True
-                fused_ring_atoms.update(ring1)
-                fused_ring_atoms.update(ring2)
-
-    if not has_fused_component:
+    # Step 1: the fused cores, one per fused ring system (rings sharing an edge, merged into connected groups).
+    # Step 2: a bridge joins two atoms of ONE core. A core taken over the whole molecule joined two separate fused
+    # systems into one, and the chain atom between them read as a methano bridge: '4-[(1,3-benzoxazol-2-yl)methyl]-
+    # 2,3-dimethyl-3,4-dihydroquinazoline' was classed bridged-fused, the bridged-fused namer declined it and the PIN
+    # tier gave no name. A bridge across one ring system closes a ring of its own, so its atoms are ring atoms.
+    cores = fused_cores(atom_rings)
+    if not cores:
         return False
+    return any(_find_bridging_connections(mol, core, atom_rings) for core in cores)
 
-    # Step 2: Check for bridges across the fused core
-    # A bridge connects two atoms of the fused core via a path
-    # that goes through atoms NOT in any fused ring
 
-    # Get all ring atoms
-    all_ring_atoms = set()
-    for ring in atom_rings:
-        all_ring_atoms.update(ring)
-
-    # Find atoms that could be bridge atoms (in rings but not in fused core,
-    # or in additional small rings bridging across)
-    # Build adjacency for analysis
-    return _find_bridging_connections(mol, fused_ring_atoms, atom_rings)
+def fused_cores(atom_rings) -> List[Set[int]]:
+    """The atoms of each fused ring system: the rings that share an edge (two or more atoms) with another ring,
+    merged into connected groups (two groups that share an edge are one)."""
+    rings = [set(r) for r in atom_rings]
+    fused = [r for i, r in enumerate(rings)
+             if any(j != i and len(r & other) >= 2 for j, other in enumerate(rings))]
+    cores: List[Set[int]] = []
+    for ring in fused:
+        merged = set(ring)
+        for core in [c for c in cores if len(c & merged) >= 2]:
+            cores.remove(core)
+            merged |= core
+        cores.append(merged)
+    return cores
 
 
 

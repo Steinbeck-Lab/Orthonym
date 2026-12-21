@@ -234,6 +234,40 @@ def classify_ring_system_type(
     return RingSystemType.MONOCYCLIC
 
 
+# The ring-system types beside which a fused ring system keeps its own class (fused_class_by_ring_system).
+_FUSED_BESIDE_VON_BAEYER = frozenset({RingSystemType.FUSED, RingSystemType.VON_BAEYER, RingSystemType.MONOCYCLIC})
+
+
+def fused_class_by_ring_system(mol: Chem.Mol) -> str:
+    """``fused_rings.classify_fused_system`` of ``mol``, asked of its ring systems when the molecule holds several.
+
+    Read on the whole molecule, the two rings of a separate von Baeyer system (norbornane, quinuclidine) share three
+    atoms and make it 'bridged-fused', so a fused ring system beside it is not routed as fused, unlike its monocycle
+    twin ('N-cyclohexyl-9-methyl-9H-purin-6-amine' against 'N-(bicyclo[2.2.1]heptan-2-yl)-9-methyl-9H-purin-6-amine').
+    A von Baeyer system is not a fused ring system: when the whole molecule reads 'bridged-fused', every
+    one of its ring systems is fused, von Baeyer or a monocycle and one is fused, the class is that of the fused
+    system(s), and the von Baeyer system counts like a monocycle. Any other ring system (a spiro system, which
+    ``classify_ring_system_type`` names before it looks for a bridge, as the spiro cage of notoamide) keeps the whole
+    molecule's answer, and so does every other case. The ring systems are typed on
+    copies of ``mol``: ``classify_ring_system_type`` perceives the rings of the molecule it is given again
+    (``phane.is_cyclophane``), and the caller's ring information must stay as it is."""
+    from .fused_rings import classify_fused_system
+    whole = classify_fused_system(mol)
+    if whole != 'bridged-fused':
+        return whole
+    systems = get_ring_systems(mol)
+    if len(systems) < 2:
+        return whole
+    types = [classify_ring_system_type(Chem.Mol(mol), system) for system in systems]
+    if RingSystemType.FUSED not in types or not set(types) <= _FUSED_BESIDE_VON_BAEYER:
+        return whole
+    subs = [_build_submol(mol, system) for system, kind in zip(systems, types) if kind == RingSystemType.FUSED]
+    kinds = {classify_fused_system(sub) for sub in subs if sub is not None}
+    if 'ortho-peri-fused' in kinds:
+        return 'ortho-peri-fused'
+    return 'ortho-fused' if 'ortho-fused' in kinds else whole
+
+
 def _build_submol(mol: Chem.Mol, atom_indices: Set[int]) -> Optional[Chem.Mol]:
     """Build an RWMol sub-molecule from a subset of atoms.
 

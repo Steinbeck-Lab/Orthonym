@@ -3673,7 +3673,7 @@ def _build_ring_info_for_parent_selection(features):
         principal_group_ring_atoms,
     )
     from .rules.bridged_fused import is_bridged_fused
-    from .rules.fused_rings import classify_fused_system
+    from .rules.ring_selection import fused_class_by_ring_system
     from .rules.heterocycles import orient_heterocycle_with_substituents
     from .rules.polycyclics import (
         get_polycyclic_iupac_locants,
@@ -3695,7 +3695,7 @@ def _build_ring_info_for_parent_selection(features):
     # core has no heteroatoms (e.g., pyrene also lives in
     # FUSED_HETEROCYCLES registry incidentally; PAHs must flow to branch 2
     # so their tuple-locant numbering is used per W-1 fix).
-    fused_type = classify_fused_system(mol)
+    fused_type = fused_class_by_ring_system(mol)
     if not _is_mixed_spiro_fused_input and fused_type in ('ortho-fused', 'ortho-peri-fused'):
         het_match = match_fused_heterocycle_core(mol)
         if het_match is not None:
