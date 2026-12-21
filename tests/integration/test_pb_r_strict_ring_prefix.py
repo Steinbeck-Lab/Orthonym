@@ -18,7 +18,7 @@ import pytest
 from rdkit import Chem
 
 from orthonym import Orthonym
-from orthonym.assembly import strict_ring_prefix
+from orthonym.assembly import pin_rerun, strict_ring_prefix
 from tests.support.rt_assert import assert_full_rt
 from tests.support.pin_tiers import tier_row
 
@@ -27,6 +27,13 @@ pytestmark = [pytest.mark.integration, pytest.mark.opsin_gate]
 
 def _row(smiles):
     return Orthonym(style="pin").name_tiered(smiles)
+
+
+def _without_the_rerun_certificate(monkeypatch):
+    # a mutation test shows what a producer builds: where the re-run certificate
+    # (``assembly.pin_rerun.rerun_name_certified``) ships the re-run's breadth name as the PIN without the
+    # producer, it is turned off while the producer is removed
+    monkeypatch.setattr(pin_rerun, "rerun_name_certified", lambda mol, name: False)
 
 
 def _shuffled(smiles, seed):
@@ -95,14 +102,13 @@ def test_t1_the_name_does_not_depend_on_the_input_atom_order(rid, smiles, expect
         assert _row(_shuffled(smiles, seed))["name"] == expected, (seed, _shuffled(smiles, seed))
 
 
-@pytest.mark.parametrize("rid,smiles,expected", [T1_ROWS[1], T1_ROWS[12], T1_ROWS[16]],
-                         ids=["d452", "d1259", "d713"])
+@pytest.mark.parametrize("rid,smiles,expected", [T1_ROWS[1], T1_ROWS[12]], ids=["d452", "d1259"])
 def test_t1_mutation_without_the_producer_the_row_is_declined(monkeypatch, rid, smiles, expected):
     # the assertions above depend on the producer: with it removed the re-run's breadth name is
-    # labelled below the PIN again and the default tier declines (NO_VERIFIED_PIN). d1280 stood here
-    # until the re-run certificate (``assembly.pin_rerun.rerun_name_certified``, 9cabb2aa9) kept the PIN
-    # label of a breadth name whose every part the evidence decides: without the producer, d1280, d1758
-    # and d860 ship the same name as a certified PIN, so they cannot show that the producer is needed
+    # labelled below the PIN again and the default tier declines (NO_VERIFIED_PIN). The re-run
+    # certificate (``assembly.pin_rerun.rerun_name_certified``, 9cabb2aa9) keeps the PIN label of a breadth
+    # name whose every part the evidence decides: without the producer, d1280, d1758, d860 and d713 ship
+    # the same name as a certified PIN (d713: the test below), so they cannot show that the producer is needed
     monkeypatch.setattr(strict_ring_prefix, "_KINDS", frozenset())
     row = _row(smiles)
     assert row["tier"] == "abstain" and row["limit_code"] == "NO_VERIFIED_PIN", row
@@ -383,12 +389,32 @@ def test_t5_the_name_does_not_depend_on_the_input_atom_order(rid, smiles, expect
         assert _row(_shuffled(smiles, seed))["name"] == expected, (seed, _shuffled(smiles, seed))
 
 
-def test_t5_mutation_without_the_azine_kind_the_row_is_declined(monkeypatch):
-    monkeypatch.setattr(strict_ring_prefix, "_KINDS",
-                        strict_ring_prefix._KINDS - {"azine"})
-    row = _row(T5_ROWS[0][1])
+# without its producer the re-run builds the same name, and the certificate keeps its PIN label (the reader takes
+# the word 'acid' as part of the 'propanoic acid' parent): the producer shows only with the certificate off
+CERTIFIED_WITHOUT_THE_PRODUCER = [
+    ("d713", T1_ROWS[16][1], T1_ROWS[16][2], frozenset()),
+    ("d73", T5_ROWS[0][1], T5_ROWS[0][2], strict_ring_prefix._KINDS - {"azine"}),
+]
+
+
+@pytest.mark.parametrize("rid,smiles,expected,kinds", CERTIFIED_WITHOUT_THE_PRODUCER,
+                         ids=[r[0] for r in CERTIFIED_WITHOUT_THE_PRODUCER])
+def test_mutation_without_the_producer_and_the_certificate_the_row_is_declined(monkeypatch, rid, smiles,
+                                                                               expected, kinds):
+    monkeypatch.setattr(strict_ring_prefix, "_KINDS", kinds)
+    _without_the_rerun_certificate(monkeypatch)
+    row = _row(smiles)
     assert row["tier"] == "abstain" and row["limit_code"] == "NO_VERIFIED_PIN", row
     assert not row["is_pin"], row
+
+
+@pytest.mark.parametrize("rid,smiles,expected,kinds", CERTIFIED_WITHOUT_THE_PRODUCER,
+                         ids=[r[0] for r in CERTIFIED_WITHOUT_THE_PRODUCER])
+def test_without_the_producer_the_certificate_ships_the_same_pin(monkeypatch, rid, smiles, expected, kinds):
+    monkeypatch.setattr(strict_ring_prefix, "_KINDS", kinds)
+    row = _row(smiles)
+    assert row["name"] == expected, row
+    assert row["tier"] == "pin_verified" and row["is_pin"], row
 
 
 def test_t5_a_ring_ketone_beside_a_ketone_stays_the_parent():

@@ -196,17 +196,16 @@ class TestFailClosedBoundary:
         out = name_compound("[SeH]CNCCCCCCCC(=O)O", on_failure="label")
         assert out in (UNKNOWN, "8-[(selanylmethyl)amino]octanoic acid")
 
-    def test_arsanyl_branch_stays_refused(self):
-        # refused upstream at dispatch (never reaches the new code) — pins
-        # that name_substituent_fragment's atom-dropping 'propynyl' can
-        # never surface (research D row 3).
-        # Phase B: the fallback label is now 'arsenic compound (not supported)'.
-        # This molecule is a carbon-bearing ORGANOarsenic compound, so the old
-        # 'inorganic' wording was factually wrong; 'As' was the only p-block
-        # metalloid missing from errors._METAL_NAMES. The REFUSAL itself (the
-        # point of this test -- 'propynyl' must never surface) is unchanged.
+    def test_arsanyl_branch_keeps_the_arsenic(self):
+        # pins that name_substituent_fragment's atom-dropping 'propynyl' can
+        # never surface (research D row 3). The molecule was refused while the
+        # re-run certificate could not read the word 'acid'; with that word read
+        # (validation.spelling.coverage) the PIN tier ships the whole name, the
+        # arsenic kept as its preselected prefix ('–AsH2 arsanyl (preselected
+        # prefix)', the Blue Book), as in '4-(dihydroxyarsanyl)benzoic
+        # acid (PIN)' and '4-(dimethylarsanyl)quinoline (PIN)'.
         out = name_compound("[AsH2]C#CCNCCCCCCCC(=O)O", on_failure="label", emit_tier="pin")
-        assert out in (UNKNOWN, "arsenic compound (not supported)")
+        assert out == "8-[(3-arsanylprop-2-yn-1-yl)amino]octanoic acid"
 
 
 @pytest.mark.unit

@@ -51,8 +51,11 @@ def name_coverage(name: Optional[str]) -> Optional[NameCoverage]:
     _s, _encs, units = parsed
     total = decided = 0
     unmodelled = []
+    modelled_words = {}             # word index of a top-level unit -> its acid text, when a reader models it
     for p in units:
         if not p.parent:                # the content of an enclosure with no parent token is text
+            continue
+        if _acid_class_word(p, modelled_words):
             continue
         total += 1
         if _one_atom_unit(p):
@@ -64,9 +67,32 @@ def name_coverage(name: Optional[str]) -> Optional[NameCoverage]:
             model = _model(p, False)
         if model is not None:
             decided += 1
+            if not enclosed:
+                modelled_words[p.unit.word] = p.parent + (p.endings[-1][1] or "" if p.endings else "")
         else:
             unmodelled.append(p.parent)
     return NameCoverage(total, decided, tuple(unmodelled), bool(P10.search(name)))
+
+
+#: the class word of a carboxylic acid ('pentanoic acid', '(2E)-but-2-enoic acid', 'benzene-1,2-dicarboxylic acid',
+#: 'benzoic acid') names no position: it is no unit of its own after a modelled unit that ends in a carboxylic acid
+#: ending (the '-oic acid' and '-carboxylic acid' suffixes, the Blue Book). Not the peroxy and chalcogen
+#: acids ('-peroxoic', '-thioic', '-selenoic', '-telluroic'), the imidic and hydroxamic acids
+#: ('N-hydroxyacetamide (PIN) (not acetohydroxamic acid)', the Blue Book), or the sulfonic and sulfinic acids (no
+#: check reads the choice between '4-sulfobenzoic acid' and '4-carboxybenzene-1-sulfonic acid'); not an 'S-acid' or
+#: 'O-acid' and not a word joined to the next component of an adduct ('acid—hydrogen').
+_CARBOXYLIC_ENDING = re.compile(r"(?:(?<!thi)(?<!pero)(?<!selen)(?<!tellur)oic|carboxylic)$")
+
+
+def _acid_class_word(p, modelled_words) -> bool:
+    """True when ``p`` is the bare word 'acid' right after a top-level unit that a reader models and that ends in a
+    carboxylic acid ending (see above)."""
+    if p.parent != "acid" or p.unit.encl is not None:
+        return False
+    if p.prefixes or p.parent_locs or p.endings or p.hydro or p.ih or p.repl or p.stereo:
+        return False
+    before = modelled_words.get(p.unit.word - 1)
+    return before is not None and bool(_CARBOXYLIC_ENDING.search(before))
 
 
 def _model(p, enclosed: bool):
