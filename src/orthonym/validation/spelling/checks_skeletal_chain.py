@@ -30,6 +30,7 @@ and 19; Polyamines, '3,6,9,12-tetraazatetradecane-1,14-diamine (PIN)').
 """
 from __future__ import annotations
 
+import itertools
 import re
 from typing import Optional
 
@@ -601,7 +602,8 @@ def a_chain_applies(mol) -> bool:
     under a principal class (a long peptide). Only the groups of the principal class must stand at the chain ends
     : a peptide acid with ester side chains is read too; beside an ion or a radical every group
     senior to amides must. Two principal groups that no parent holds together (``_principal_apart``) need one
-    at a chain end, not both."""
+    at a chain end, not both; of three or more, an 'a' chain that holds two at its ends is read when no carbon parent
+    holds more (``_many_principal_read``)."""
     if mol is None or len(Chem.GetMolFrags(mol)) != 1:
         return False
     # with a group senior to amides present, an amide nitrogen of the chain is a skeletal atom
@@ -621,7 +623,8 @@ def a_chain_applies(mol) -> bool:
     # alone makes no amide nitrogen a unit: USER ruling 2026-12-18)
     ionic = _ion_or_radical(mol)
     principal = senior if ionic else _principal_carbons(mol, senior)
-    if len(principal) > 2:
+    many = len(principal) > 2
+    if many and (ionic or not _many_principal_read(mol, principal)):
         return False            # one at most per end (_senior_groups_at_ends): no chain holds them all
     # the bound is lifted only for the class of the 2026-11-22 ruling, a chain of amide nitrogens under a principal
     # class: over it, another molecule is not read, as before (a long alkyl acid with a hetero chain costs n^3)
@@ -638,8 +641,14 @@ def a_chain_applies(mol) -> bool:
     if not principal:
         return any(_is_a_chain(mol, path, amides_skeletal, principal, kinds) for path in _paths(mol, allowed, ends))
     # two principal groups that no parent holds together tie at one: a chain that holds either one competes
-    anchors = [frozenset({c}) for c in sorted(principal)] if not ionic and _principal_apart(mol, principal) \
-        else [principal]
+    if many:
+        # three or more: an 'a' chain holds two at its ends, as many as any carbon parent can here
+        # (``_many_principal_read``), and wins on heteroatoms
+        anchors = [frozenset(pair) for pair in itertools.combinations(sorted(principal), 2)]
+    elif not ionic and _principal_apart(mol, principal):
+        anchors = [frozenset({c}) for c in sorted(principal)]
+    else:
+        anchors = [principal]
     return any(_is_a_chain(mol, path, amides_skeletal, anchor, kinds)
                for anchor in anchors for path in _anchored_paths(mol, allowed, ends, anchor))
 
@@ -663,6 +672,40 @@ def _principal_apart(mol, principal) -> bool:
         return False
     units = _heterounits(mol, path)
     return units is not None and units < 4
+
+
+# three or more principal carbons are read up to this count (66 pairs); a poly-gamma-glutamate of eleven acids is read
+_MAX_MANY_PRINCIPAL = 12
+
+
+def _many_principal_read(mol, principal) -> bool:
+    """True when three or more principal carbons are read for an 'a' chain that holds two of them: no carbon parent
+    holds more than two. (the Blue Book) gives the parent the most principal groups; an 'a' chain holds two
+    at its ends, a ring parent is not read (no principal carbon is bonded to a ring atom, as ``_principal_apart``), and a
+    carbon chain holds no more than the principal carbons of its framework of acyclic carbons (none may touch three: an
+    unbranched chain with three carboxy groups names them all by 'carboxylic acid'). Poly-gamma-
+    glutamates and glutathione oligomers are read here (the 2026-11-22 ruling: four or more amide nitrogens under an acid)."""
+    if len(principal) > _MAX_MANY_PRINCIPAL:
+        return False            # the pairs grow as n squared: over the bound the reading stays as it was (no 'a' name)
+    if any(nb.IsInRing() for c in principal for nb in mol.GetAtomWithIdx(c).GetNeighbors()):
+        return False
+    carbons = {a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "C" and not a.IsInRing()}
+    seen: set = set()
+    for start in carbons:
+        if start in seen:
+            continue
+        part, stack = set(), [start]
+        while stack:
+            here = stack.pop()
+            if here in part:
+                continue
+            part.add(here)
+            stack.extend(n.GetIdx() for n in mol.GetAtomWithIdx(here).GetNeighbors()
+                         if n.GetIdx() in carbons and n.GetIdx() not in part)
+        seen |= part
+        if len(part & set(principal)) >= 3:
+            return False
+    return True
 
 
 def _hanging_path(mol, ring_atoms, root):

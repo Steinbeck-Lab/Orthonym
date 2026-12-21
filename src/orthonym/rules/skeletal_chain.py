@@ -844,6 +844,13 @@ def _name_acyl_a_chain(mol: Optional[Chem.Mol]) -> Optional[str]:
     if not scored:
         return None
     top = max(rank for rank, _ in scored)
+    if top[0] == len(ends) == 2 and top[1] < _MIN_HETEROATOMS and ester == "":
+        apart = _one_acid_chains(mol, ends, scored)
+        if apart is None:
+            return None
+        scored, ends = apart
+        acid_atoms = set().union(*(atoms for _, atoms in ends.values()))
+        top = max(rank for rank, _ in scored)
     # then the chain holds every acid group and four heterounits; a tie with a chain outside the
     # vocabulary declines
     if top[0] != len(ends) or top[1] < _MIN_HETEROATOMS:
@@ -859,6 +866,59 @@ def _name_acyl_a_chain(mol: Optional[Chem.Mol]) -> Optional[str]:
     names = {_acyl_numbered_name(mol, chain, pendants, ends, ester, {i: stereo[i] for i in chain if i in stereo})
              for chain, pendants in best}
     return names.pop() if len(names) == 1 and None not in names else None
+
+
+def _one_acid_chains(mol, ends, scored) -> Optional[tuple]:
+    """``(scored chains, ends)`` of the one acid whose chain is the parent when no parent holds both free acids, or None.
+
+    The chain between the two acids holds a heteroatom and fewer than four heterounits, so neither a carbon chain nor
+    an 'a' chain holds both: every parent holds one (the Blue Book), the 'a' chain of one acid comes
+    before the carbon chain of the other, and between 'a' chains the greater number of heteroatoms, then of skeletal
+    atoms, decides ((b)). The other acid is a prefix ('2-carboxyethyl'; '2-(2-carboxyethyl)
+    disilane-1-carboxylic acid (PIN)'). This is the reading of the spelling check (``a_chain_applies`` with
+    ``_principal_apart``), which must agree. Declines when the other acid's carbon is bonded to the chain (the chain
+    then holds it as a suffix too), when the two acids are alike (a multiplicative name may be the PIN;
+    and, give no order), and when the best chains end in different acids."""
+    from ..validation.spelling.checks_skeletal_chain import _principal_apart, a_chain_applies
+    first, second = sorted(ends)
+    if not _is_the_asked_molecule(mol):
+        return None
+    if not _principal_apart(mol, [first, second]) or not a_chain_applies(mol):
+        return None
+    ranks = list(Chem.CanonicalRankAtoms(mol, breakTies=False))
+    if ranks[first] == ranks[second]:
+        return None
+    one = [(rank, chain) for rank, chain in scored if rank[0] == 1 and rank[1] >= _MIN_HETEROATOMS]
+    if not one:
+        return None
+    top = max(rank for rank, _ in one)
+    best = [chain for rank, chain in one if rank == top]
+    kept = {next(i for i in chain if i in ends) for chain in best}
+    if len(kept) != 1:
+        return None
+    kept_end = kept.pop()
+    other = second if kept_end == first else first
+    if any(mol.GetBondBetweenAtoms(other, i) is not None for chain in best for i in chain):
+        return None
+    return [(rank, chain) for rank, chain in one if rank == top], {kept_end: ends[kept_end]}
+
+
+def _is_the_asked_molecule(mol) -> bool:
+    """True when ``mol`` is the molecule the caller asked about (``fragment_naming.outermost_name_input``), or one of
+    its disconnected components. Two acids are apart only in the whole molecule: in an acyl group that a prefix route
+    names as an acid (``substituent_naming.acyl_amido_prefix_from_branch`` caps the acyl carbon with OH), one of them is
+    an amide carbon of the input, and the writer could keep the other one as the suffix (as ``systematic_offer`` reads
+    the input only)."""
+    from ..assembly.fragment_naming import outermost_name_input
+    try:
+        outer = outermost_name_input()
+        outer_mol = Chem.MolFromSmiles(outer) if outer else None
+        if outer_mol is None:
+            return False
+        parts = {Chem.MolToSmiles(Chem.RemoveHs(part)) for part in Chem.GetMolFrags(outer_mol, asMols=True)}
+        return Chem.MolToSmiles(Chem.RemoveHs(mol)) in parts
+    except Exception:  # noqa: BLE001
+        return False
 
 
 def _chain_pendants(mol, chain, ends, acid_atoms, stereo) -> Optional[tuple]:
