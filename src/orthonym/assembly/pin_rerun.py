@@ -219,6 +219,8 @@ def rerun_name_certified(mol, name: str) -> bool:
     if "ylidene" in name and _ez_inside_an_ylidene_prefix(name):
         return False
     try:
+        if _twin_acet_parent(mol, name):
+            return False
         if rerun_class_guard(mol, name) is not None:
             return False
         from ..validation.pin_spelling import ABSTAIN, FAIL, pin_spelling_report
@@ -227,6 +229,33 @@ def rerun_name_certified(mol, name: str) -> bool:
                 and report.count(FAIL) == 0 and report.count(ABSTAIN) == 0)
     except Exception:
         return False
+
+
+#: the two-carbon unit of each acet- parent: an acyclic carbon on the acyclic carbon of the class group
+_ACET_UNIT = {
+    "acid": Chem.MolFromSmarts("[CX4;!R][CX3;!R](=O)[OX2H1,OX1-]"),
+    "ester": Chem.MolFromSmarts("[CX4;!R][CX3;!R](=O)[OX2][#6]"),
+    "amide": Chem.MolFromSmarts("[CX4;!R][CX3;!R](=O)[NX3;!R]"),
+    "nitrile": Chem.MolFromSmarts("[CX4;!R][CX2;!R]#[NX1]"),
+}
+_ACET_CLASS = {"acetic": "acid", "acetate": "ester", "acetamide": "amide", "acetonitrile": "nitrile"}
+
+
+def _twin_acet_parent(mol, name: str) -> bool:
+    """True when a top-level parent of ``name`` is an acet- parent ('acetamide', 'acetic acid', an acetate,
+    'acetonitrile') and the structure holds a second two-carbon unit of the same class: which of the two is the
+    parent (the Blue Book and after) is a choice no check reads, so the name is not certified. A unit
+    whose group is a ring atom (a lactam, a lactone) is no such unit."""
+    from ..validation.spelling.models import read_units
+    parsed = read_units(name)
+    if parsed is None:
+        return False
+    classes = {_ACET_CLASS[p.parent] for p in parsed[2] if p.unit.encl is None and p.parent in _ACET_CLASS}
+    for cls in classes:
+        heads = {match[1] for match in mol.GetSubstructMatches(_ACET_UNIT[cls])}
+        if len(heads) > 1:
+            return True
+    return False
 
 
 _LEADING_STEREO = re.compile(r"\((?:\d+[a-z]?'*[EZRS]|[EZ]),?(?:(?:\d+[a-z]?'*[EZRS]),?)*\)-")
