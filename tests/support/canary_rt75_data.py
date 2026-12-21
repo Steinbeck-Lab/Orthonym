@@ -1678,7 +1678,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NC(=O)CC[C@H](NC(=O)[C@@H](N)CCC(=O)O)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O",  # aromatic,heterocycle,polyfunctional,medium
-        "L-glutamyl-L-glutaminyl-L-histidine",
+        "(4S)-4-amino-5-{[(2S)-5-amino-1-{[(1S)-1-carboxy-2-(1H-imidazol-5-yl)ethyl]amino}-1,5-dioxopentan-2-yl]amino}-5-oxopentanoic acid",  # lrbc (a ring past the branched carbon of a residue, peptide names get no PIN, OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutamyl-L-glutaminyl-L-histidine' (known-defect name 'glutamylglutaminylhistidine')
     ),
     (
         "CC(C)C[C@H](NC(=O)[C@@H](N)[C@@H](C)O)C(=O)N[C@H](C(=O)O)C(C)C",  # acyclic,polyfunctional,medium
@@ -1789,7 +1789,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "NC(=O)C[C@H](NC(=O)[C@@H](N)CCC(=O)O)C(=O)N[C@@H](Cc1ccccc1)C(=O)O",  # aromatic,polyfunctional,medium
-        "L-glutamyl-L-asparaginyl-L-phenylalanine",
+        "(4S)-4-amino-5-{[(2S)-4-amino-1-{[(1S)-1-carboxy-2-phenylethyl]amino}-1,4-dioxobutan-2-yl]amino}-5-oxopentanoic acid",  # lrbc (a ring past the branched carbon of a residue, peptide names get no PIN, OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutamyl-L-asparaginyl-L-phenylalanine' (known-defect name 'glutamylasparaginylphenylalanine')
     ),
     (
         "O=C(O)[C@@H](O)C(=O)[C@H](O)[C@@H](O)CO",  # acyclic,polyfunctional,small
@@ -2078,7 +2078,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](CC(=O)O)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O",  # aromatic,heterocycle,polyfunctional,large
-        "L-aspartyl-L-tyrosyl-L-histidine",
+        "(3S)-3-amino-4-{[(2S)-1-{[(1S)-1-carboxy-2-(1H-imidazol-5-yl)ethyl]amino}-3-(4-hydroxyphenyl)-1-oxopropan-2-yl]amino}-4-oxobutanoic acid",  # lrbc (a ring past the branched carbon of a residue, peptide names get no PIN, OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-aspartyl-L-tyrosyl-L-histidine' (known-defect name 'aspartyltyrosylhistidine')
     ),
     (
         "CC(C)CC(=O)OCCCc1ccccc1",  # aromatic,medium
@@ -2180,7 +2180,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](CCC(=O)O)C(=O)N[C@@H](CS)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O",  # aromatic,heterocycle,polyfunctional,medium
-        "L-glutamyl-L-cysteinyl-L-histidine",
+        "(4S)-4-amino-5-{[(2R)-1-{[(1S)-1-carboxy-2-(1H-imidazol-5-yl)ethyl]amino}-1-oxo-3-sulfanylpropan-2-yl]amino}-5-oxopentanoic acid",  # lrbc (a ring past the branched carbon of a residue, peptide names get no PIN, OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutamyl-L-cysteinyl-L-histidine' (known-defect name 'glutamylcysteinylhistidine')
     ),
     (
         "CC(O)C(C)C(N)C(=O)O",  # acyclic,polyfunctional,small
@@ -2652,7 +2652,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](CCC(=O)O)C(=O)N[C@@H](CS)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,medium
-        "L-glutamyl-L-cysteinyl-L-tryptophan",
+        "(4S)-4-amino-5-{[(2R)-1-{[(1S)-1-carboxy-2-(1H-indol-3-yl)ethyl]amino}-1-oxo-3-sulfanylpropan-2-yl]amino}-5-oxopentanoic acid",  # lrbc (a ring past the branched carbon of a residue, peptide names get no PIN, OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-glutamyl-L-cysteinyl-L-tryptophan' (known-defect name 'glutamylcysteinyltryptophan')
     ),
     (
         "C=C1/C=C/C(C)(C)CCC/C(C)=C\\CC1",  # small
@@ -2684,7 +2684,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "N[C@@H](CC(=O)O)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O",  # aromatic,heterocycle,fused-ring,polyfunctional,large
-        "L-aspartyl-L-tryptophyl-L-histidine",
+        "(3S)-3-amino-4-{[(2S)-1-{[(1S)-1-carboxy-2-(1H-imidazol-5-yl)ethyl]amino}-3-(1H-indol-3-yl)-1-oxopropan-2-yl]amino}-4-oxobutanoic acid",  # lrbc (a ring past the branched carbon of a residue, peptide names get no PIN, OPSIN 2.9.0 full InChIKey exact, fresh java run outside the engine); was 'L-aspartyl-L-tryptophyl-L-histidine' (known-defect name 'aspartyltryptophylhistidine')
     ),
     (
         "CC(=O)CCCCCCCCCCCCCCCc1cc(O)cc(O)c1",  # aromatic,medium

@@ -548,7 +548,8 @@ def _senior_groups_at_ends(mol, path, senior) -> bool:
     end: on the end atom itself or in an acyl group hanging from it. A second one at an end, or one elsewhere, makes
     a parent with more principal groups senior (the Blue Book, 'The senior parent structure has the
     maximum number of substituents corresponding to the principal characteristic group (suffix)'): the diacid of an
-    N-acyl aspartic acid, whose junction nitrogen or oxygen is no chain atom."""
+    N-acyl aspartic acid, whose junction nitrogen or oxygen is no chain atom. When no parent
+    holds two of them (``_principal_apart``), ``senior`` holds the one the path is read for."""
     covered = 0
     path_set = set(path)
     for end in {path[0], path[-1]}:
@@ -599,7 +600,8 @@ def a_chain_applies(mol) -> bool:
     group; of at most 120 heavy atoms (``_MAX_HEAVY_ATOMS``) unless a chain of four or more amide nitrogens stands
     under a principal class (a long peptide). Only the groups of the principal class must stand at the chain ends
     : a peptide acid with ester side chains is read too; beside an ion or a radical every group
-    senior to amides must."""
+    senior to amides must. Two principal groups that no parent holds together (``_principal_apart``) need one
+    at a chain end, not both."""
     if mol is None or len(Chem.GetMolFrags(mol)) != 1:
         return False
     # with a group senior to amides present, an amide nitrogen of the chain is a skeletal atom
@@ -633,8 +635,34 @@ def a_chain_applies(mol) -> bool:
     ends = sorted(i for i in allowed
                   if i in carbons or mol.GetAtomWithIdx(i).GetSymbol() in _END_HETERO)
     kinds = {}
-    paths = _anchored_paths(mol, allowed, ends, principal) if principal else _paths(mol, allowed, ends)
-    return any(_is_a_chain(mol, path, amides_skeletal, principal, kinds) for path in paths)
+    if not principal:
+        return any(_is_a_chain(mol, path, amides_skeletal, principal, kinds) for path in _paths(mol, allowed, ends))
+    # two principal groups that no parent holds together tie at one: a chain that holds either one competes
+    anchors = [frozenset({c}) for c in sorted(principal)] if not ionic and _principal_apart(mol, principal) \
+        else [principal]
+    return any(_is_a_chain(mol, path, amides_skeletal, anchor, kinds)
+               for anchor in anchors for path in _anchored_paths(mol, allowed, ends, anchor))
+
+
+def _principal_apart(mol, principal) -> bool:
+    """True when no parent holds both ``principal`` carbons, so (the Blue Book) gives every parent one,
+    the senior atom of (N or O over C) and then the principal chain that "contains the greater number
+    of heteroatoms of any kind" decide: an 'a'
+    chain that holds one of them is senior to the carbon chain of the other ('16-benzyl-14-oxo-2,5,8,11-tetraoxa-15-
+    azaheptadecan-17-oic acid' with a glutamic acid on its amide nitrogen). The path between them runs through
+    acyclic atoms, holds a heteroatom (no carbon chain holds both) and fewer than four heterounits (no 'a' chain holds
+    both); neither carbon is bonded to a ring atom (a ring parent of one of them is not read)."""
+    if len(principal) != 2:
+        return False
+    if any(nb.IsInRing() for c in principal for nb in mol.GetAtomWithIdx(c).GetNeighbors()):
+        return False
+    first, second = sorted(principal)
+    path = list(Chem.GetShortestPath(mol, first, second))
+    atoms = [mol.GetAtomWithIdx(i) for i in path]
+    if any(a.IsInRing() for a in atoms) or all(a.GetSymbol() == "C" for a in atoms):
+        return False
+    units = _heterounits(mol, path)
+    return units is not None and units < 4
 
 
 def _hanging_path(mol, ring_atoms, root):

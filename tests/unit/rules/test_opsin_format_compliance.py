@@ -208,6 +208,12 @@ class TestNoBarePhenylamino:
 # Table 2.6, the von Baeyer numbering kept), OPSIN 2.9.0 full-InChIKey exact (fresh java run outside the engine);
 # it moved to the fixture (tests/support/canary_rt75_data.py, tag 'lamd').
 
+# Lane lrbc (2026-12-20, change-asserted-value): the six peptide rows 379, 406, 476, 501, 616 and 624 (DK-PEP; a
+# residue whose ring sits past the branched alpha carbon, '1-carboxy-2-(1H-imidazol-5-yl)ethyl') now give their
+# substitutive PIN (the Blue Book, gives the peptide names no PIN; the group is named on its principal
+# substituent chain), each OPSIN 2.9.0 full-InChIKey exact (fresh java run outside the engine);
+# they moved to the fixture (tests/support/canary_rt75_data.py, tag 'lrbc').
+
 # Class -> reason (Task 11, 2026-09-26). The reasons, the Blue Book lines and the best-effort
 # evidence per row are in internal notes (disposition 'known-defect').
 _CANARY_DEFECT_REASONS = {
@@ -456,17 +462,9 @@ CANARY_KNOWN_DEFECTS = {
         "(2S)-6-amino-2-(tyrosylaspartylamino)hexanoic acid",
         "DK-PEP", (364,),
     ),
-    "NC(=O)CC[C@H](NC(=O)[C@@H](N)CCC(=O)O)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O": (
-        "glutamylglutaminylhistidine",
-        "DK-PEP", (379,),
-    ),
     "CC1=C2C(=O)C[C@@]2(C)[C@@H]2C[C@@H]3[C@H](O)C[C@@H](C)[C@@]2(CC1)C3(C)C": (
         "(5aR,6R,8R,9S,10aS,10bS)-8-hydroxy-3,6,10b,11,11-pentamethyl-1,4,5,6,7,8,9,10,10a,10b-decahydro-2H-5a,9-methanocyclobuta[a]heptalen-2-one",
         "DK-BRIDGEDFUSED", (385,),
-    ),
-    "NC(=O)C[C@H](NC(=O)[C@@H](N)CCC(=O)O)C(=O)N[C@@H](Cc1ccccc1)C(=O)O": (
-        "glutamylasparaginylphenylalanine",
-        "DK-PEP", (406,),
     ),
     "C[C@@H]1CC[C@H]2C(C=O)=C[C@@H]3CC(C)(C)CC132": (
         "(2R,5R,8S)-2,10,10-trimethyltricyclo[6.3.0.0^1,5]undec-6-ene-6-carbaldehyde",
@@ -504,10 +502,6 @@ CANARY_KNOWN_DEFECTS = {
         "(1R,4R,5S,8R,12S)-12-hydroxy-4,8,12-trimethyl-2,13-dioxatricyclo[7.4.1.0^5,14]tetradec-6-en-3-one",
         "DK-VBFUSED", (472,),
     ),
-    "N[C@@H](CC(=O)O)C(=O)N[C@@H](Cc1ccc(O)cc1)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O": (
-        "aspartyltyrosylhistidine",
-        "DK-PEP", (476,),
-    ),
     "CC1(C)CC23[C@@H]4CC(=O)[C@@H]2COC(=O)[C@@H]3CC[C@H]41": (
         "(2R,5S,9R,12R)-13,13-dimethyl-7-oxatetracyclo[7.5.0.0^1,5.0^2,12]tetradecane-4,8-dione",
         "DK-VBFUSED", (486,),
@@ -515,10 +509,6 @@ CANARY_KNOWN_DEFECTS = {
     "CC1=CCC(=O)CC(=O)[C@@]23C(=O)N[C@@H](CC(C)C)[C@@H]2[C@H](C)C(C)=C[C@@H]3C1": (
         "(3S,3aR,4S,6aS,13aS)-4,5,8-trimethyl-3-(2-methylpropyl)-3,3a,4,6a,7,10-hexahydro-1H-cyclonona[d]isoindole-1,11,13(2H,12H)-trione",
         "DK-LARGERINGFUSED", (500,),
-    ),
-    "N[C@@H](CCC(=O)O)C(=O)N[C@@H](CS)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O": (
-        "glutamylcysteinylhistidine",
-        "DK-PEP", (501,),
     ),
     "C[C@H](CC[C@H](O)C(C)(C)O)[C@H]1CC[C@@]2(C)C3=C(CC[C@]12C)[C@@]1(C)CC[C@H](O)C(C)(C)[C@@H]1CC3": (
         "(3S,6R)-6-[(3S,5R,10S,13R,14R,17R)-3-hydroxy-4,4,10,13,14-pentamethyl-2,3,4,5,6,7,10,11,12,13,14,15,16,17-tetradecahydro-1H-cyclopenta[a]phenanthren-17-yl]-2-methylheptane-2,3-diol",
@@ -572,14 +562,6 @@ CANARY_KNOWN_DEFECTS = {
     "CC1(C)CCC(=O)[C@@]2(C)O[C@]3(O)CC[C@@]12C[C@H]3O": (
         "(2R,3R,4aR,8aS)-2,3-dihydroxy-5,5,8a-trimethyltetrahydro-2H,5H-2,4a-ethano-1-benzopyran-8(8aH)-one",
         "DK-BRIDGEDFUSED", (611,),
-    ),
-    "N[C@@H](CCC(=O)O)C(=O)N[C@@H](CS)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)O": (
-        "glutamylcysteinyltryptophan",
-        "DK-PEP", (616,),
-    ),
-    "N[C@@H](CC(=O)O)C(=O)N[C@@H](Cc1c[nH]c2ccccc12)C(=O)N[C@@H](Cc1cnc[nH]1)C(=O)O": (
-        "aspartyltryptophylhistidine",
-        "DK-PEP", (624,),
     ),
     "CCCCCCCC/C=C\\CCCCCCCC(=O)O[C@H](CO)COC(=O)CCCCCCCCCCCCCCCCC": (
         "(2R)-3-hydroxypropane-1,2-diyl 1-octadecanoate 2-[(9Z)-octadec-9-enoate]",

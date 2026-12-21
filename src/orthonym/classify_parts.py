@@ -528,6 +528,16 @@ def _both_amides(fg: str, principal_group: str) -> bool:
     return fg in _AMIDE_CLASSES and principal_group in _AMIDE_CLASSES
 
 
+def _acylamino_nitrogen(atom, fg: str, principal_group: str) -> bool:
+    """True when ``atom``, outside the ring, is the nitrogen of an amide of the principal group's amide class. The ring
+    atom bonded to it carries an acylamino PREFIX ('acetamido', 'benzamido'), never the suffix: an amide anchors only as
+    a ring carboxamide (CASE A of ``heterocyclic_ring``) or as a lactam carbonyl. Anchoring it made the suffix and the
+    prefix tie on a pyridine (3 and 5) and the next prefix decided: '3-acetamido-N,2-dimethylpyridine-5-carboxamide'
+    for '5-acetamido-N,6-dimethylpyridine-3-carboxamide' (the Blue Book: the principal
+    characteristic group before the prefixes, (f))."""
+    return atom.GetSymbol() == 'N' and _both_amides(fg, principal_group)
+
+
 def heterocyclic_ring(self, features):
     """A heterocyclic principal ring: classify, detect substituents, and orient."""
     from .rules.heterocycles import (
@@ -663,7 +673,8 @@ def heterocyclic_ring(self, features):
                         nbr_idx = nbr.GetIdx()
                         if (nbr_idx not in ring_set
                                 and nbr_idx in match_set
-                                and nbr.GetSymbol() != 'C'):
+                                and nbr.GetSymbol() != 'C'
+                                and not _acylamino_nitrogen(nbr, _fg, features.principal_group)):
                             pg_ring_atoms.add(atom_idx)
                             break
 
