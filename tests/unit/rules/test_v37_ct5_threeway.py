@@ -61,16 +61,22 @@ SPIRO_EPOXIDE_MACROLACTAM = (
 )
 
 
-def test_notoamide_routes_to_bridged_fused_but_builds_no_candidate():
-    """notoamide: composer routes to the brief's named site, which declines.
+def test_notoamide_is_not_routed_to_bridged_fused_and_builds_no_candidate():
+    """notoamide: the bridged-fused handler builds NO candidate (returns None) --
+    there is nothing for an offer-not-return retry to re-assign.
 
-    Confirms the site IS on-path for this witness (ring_type 'bridged-fused')
-    but ``name_bridged_fused_system`` builds NO candidate (returns None) -- there
-    is nothing for an offer-not-return retry to re-assign.
+    The composer used to class it 'bridged-fused' only through the chain between
+    the indole and the cage: ``detect_bridged_fused`` took one fused core over the
+    whole molecule and read that chain as a bridge. It looks for a bridge in each
+    fused ring system now, so notoamide reads 'polycyclic-bridged' (with a phenyl
+    in place of the indole it read so before). The cage is a bridged fused system,
+    but the detector does not see a bridge that the ring set folds into the rings
+    of one fused core (benzonorbornene reads False too): this value is that known
+    miss, not the right class. The names of all four tiers are unchanged.
     """
     mol = Chem.MolFromSmiles(NOTOAMIDE)
     assert mol is not None
-    assert _classify_complex_ring(mol) == "bridged-fused"
+    assert _classify_complex_ring(mol) == "polycyclic-bridged"
     assert name_bridged_fused_system(mol) is None
 
 

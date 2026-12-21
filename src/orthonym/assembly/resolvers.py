@@ -545,8 +545,8 @@ def _check_complex_ring_system(mol: Any) -> bool:
     """
     from ..rules.bicyclo import is_bicyclo_system
     from ..rules.bridged_fused import detect_bridged_fused
-    from ..rules.fused_rings import classify_fused_system
     from ..rules.polycyclic import is_polycyclic_system
+    from ..rules.ring_selection import fused_class_by_ring_system
     from ..rules.spiro import is_spiro_system
 
     if detect_bridged_fused(mol):
@@ -555,7 +555,7 @@ def _check_complex_ring_system(mol: Any) -> bool:
         return True
     if is_polycyclic_system(mol):
         return True
-    fused_type = classify_fused_system(mol)
+    fused_type = fused_class_by_ring_system(mol)
     if fused_type in ('ortho-fused', 'ortho-peri-fused'):
         return True
     return bool(is_spiro_system(mol))

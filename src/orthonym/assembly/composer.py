@@ -63,11 +63,9 @@ from ..rules.amide_parent import spelled_outside_n_substituents
 from ..rules.bicyclo import is_bicyclo_system
 from ..rules.n_substituted_acids import N_PREFIX_GROUPS, ring_anchored_atoms as ring_anchored_n_group_atoms
 from ..rules.bridged_fused import detect_bridged_fused, name_bridged_fused_system
-from ..rules.fused_rings import (
-    classify_fused_system,
-    name_ortho_fused_bicyclic,
-)
+from ..rules.fused_rings import name_ortho_fused_bicyclic
 from ..rules.fused_pin_offer import name_fused_parent, name_fused_with_pin_offer
+from ..rules.ring_selection import fused_class_by_ring_system
 
 # Partial saturation imports for fused heterocycles
 from ..rules.partial_saturation import (
@@ -3853,7 +3851,7 @@ def _is_complex_ring_system(mol) -> bool:
         return True
 
     # Check fused rings (ortho-fused or ortho-peri-fused)
-    fused_type = classify_fused_system(mol)
+    fused_type = fused_class_by_ring_system(mol)
     return fused_type in ('ortho-fused', 'ortho-peri-fused')
 
 
@@ -4012,7 +4010,7 @@ def _classify_complex_ring(mol) -> str:
                     and max_other_rs_size < core_rs_size * 0.6):
                 ring_atom_count = core_rs_size
         if ring_atom_count <= parent_atoms + 2:
-            fused_type = classify_fused_system(mol)
+            fused_type = fused_class_by_ring_system(mol)
             if fused_type in ('ortho-fused', 'ortho-peri-fused'):
                 return fused_type
 
@@ -4070,7 +4068,7 @@ def _classify_complex_ring(mol) -> str:
 
     # Check fused (ortho-fused or ortho-peri-fused)
     # Only reaches here if NOT a bridged polycyclic
-    fused_type = classify_fused_system(mol)
+    fused_type = fused_class_by_ring_system(mol)
     if fused_type in ('ortho-fused', 'ortho-peri-fused'):
         return fused_type
 
