@@ -154,11 +154,15 @@ def test_the_whole_name_keeps_its_pin(connective, expected):
 @pytest.mark.parametrize("smiles,name", [
     # the NH of a diarylamine is the amine suffix (the principal group), not an 'anilino'
     # prefix of a nitrobenzene parent; (the Blue Book) and the aniline
-    # parent of '4-chloro-N-(4-methylphenyl)aniline'. 'isothiocyanato...nitrophenyl' is
-    # also first in the alphanumerical order of
-    ("O=[N+]([O-])c1ccc(Nc2ccc(N=C=S)cc2)cc1", "4-isothiocyanato-N-(4-nitrophenyl)aniline"),
+    # parent of '4-chloro-N-(4-methylphenyl)aniline'. The parent ring: "Lower locant
+    # set for substituent groups in order of citation in the name" ('2,N,4' lower than
+    # '4,N,2'), an italic N lower than a numeral: 'N,4' before '4,N' (the methoxy row
+    # was '4-methoxy-N-(4-nitrophenyl)aniline'; rules/test_amine_parent_tie.py). The
+    # isothiocyanato row left this list: its PIN 'N-(4-isothiocyanatophenyl)-4-nitroaniline'
+    # needs an N-aryl group the ring namer does not build yet (lead L-NARYL), and the old
+    # '4-isothiocyanato-N-(4-nitrophenyl)aniline' was a false PIN
     ("Clc1ccc(Nc2ccc(C)cc2)cc1", "N-(4-chlorophenyl)-4-methylaniline"),
-    ("COc1ccc(Nc2ccc([N+](=O)[O-])cc2)cc1", "4-methoxy-N-(4-nitrophenyl)aniline"),
+    ("COc1ccc(Nc2ccc([N+](=O)[O-])cc2)cc1", "N-(4-methoxyphenyl)-4-nitroaniline"),
 ])
 def test_a_diarylamine_keeps_the_amine_as_its_suffix(smiles, name):
     for tier in ("pin", "best-effort"):

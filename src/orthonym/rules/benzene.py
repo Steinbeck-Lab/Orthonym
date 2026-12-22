@@ -2105,13 +2105,13 @@ def _identify_nitrogen_group(mol, n_idx: int, ring_atoms: Set[int]) -> Optional[
                 # where the ring is an N-substituent and not an anilino prefix.
                 _pref = anilino_preferred_prefix(_dec)
                 from ..assembly.naming_utils import apply_enclosing_marks
+                _n_aryl = apply_enclosing_marks(_dec, -1)     # '[4-(chloromethyl)phenyl]'
                 return {
-                    'name': _pref if _pref is not None
-                            else apply_enclosing_marks(f'({_dec})amino', -1),
+                    'name': _pref if _pref is not None else apply_enclosing_marks(f'{_n_aryl}amino', -1),
                     'atoms': _sub_atoms,
                     'is_complex': True,
                     'amine_candidate': {
-                        'suffix_name': 'amine', 'n_substituents': [f'({_dec})'],
+                        'suffix_name': 'amine', 'n_substituents': [_n_aryl],
                     },
                 }
 
@@ -5795,7 +5795,8 @@ def _alphanumerical_name_key(name: str):
         for ch in block if ch in 'RS'
     )
     core = _STEREO_PAREN_BLOCK_RE.sub('', name)
-    letters = ''.join(ch.lower() for ch in core if ch.isalpha())
+    from .benzene_parent_choice import LETTER_LOCANT_RE      # 'N-', 'N1-', "N'-": a locant, not a letter
+    letters = ''.join(ch.lower() for ch in LETTER_LOCANT_RE.sub('', core) if ch.isalpha())
     locants = tuple(int(m) for m in re.findall(r'\d+', core))
     return (letters, locants, stereo)
 
