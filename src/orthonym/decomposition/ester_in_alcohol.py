@@ -133,8 +133,87 @@ def ring_n_diester_matches(mol) -> Optional[list]:
 
 def label_ester_with_acid_ester_alcohol(name: str, alkyl_prefix: str, fragment_smiles, parent_smiles) -> str:
     """``name``, recorded below the PIN (by its alcohol word ``alkyl_prefix``) when a ring-nitrogen ester outranks the ester
-    the name is built on (:func:`senior_ring_n_ester_outranks`)."""
-    if fragment_smiles and senior_ring_n_ester_outranks(parent_smiles, fragment_smiles.get("acid")):
-        from ..metrics.provenance import record_non_pin_label
+    the name is built on (:func:`senior_ring_n_ester_outranks`), or when an ester of the same acid sits on the parent of
+    its alcoholic component (:func:`same_acid_ester_on_its_parent`)."""
+    if not fragment_smiles:
+        return name
+    from ..metrics.provenance import record_non_pin_label
+    if senior_ring_n_ester_outranks(parent_smiles, fragment_smiles.get("acid")):
         record_non_pin_label(alkyl_prefix, _RULE, _DETAIL)
+    elif same_acid_ester_on_its_parent(parent_smiles, fragment_smiles.get("acid"), fragment_smiles.get("alkyl")):
+        record_non_pin_label(alkyl_prefix, _RULE_ONE_ALCOHOL, _DETAIL_ONE_ALCOHOL)
     return name
+
+
+_RULE_ONE_ALCOHOL = "P-65.6.3.3.3"
+_DETAIL_ONE_ALCOHOL = "an ester of the same alcoholic component is cited as a prefix"
+
+
+def _half(mol, cut_bond: int, keep: int, h_on_dummy: bool = True):
+    """The piece of ``mol`` cut at ``cut_bond`` that holds atom ``keep``, the cut capped with hydrogen; None when the bond
+    lies on a ring path or the piece is not readable."""
+    pieces = Chem.FragmentOnBonds(mol, [cut_bond], addDummies=True)
+    mapping = []
+    frags = Chem.GetMolFrags(pieces, asMols=True, sanitizeFrags=False, fragsMolAtomMapping=mapping)
+    k = next((i for i, f in enumerate(mapping) if keep in f), None)
+    if k is None or len(mapping) < 2:
+        return None
+    half = Chem.RWMol(frags[k])
+    for atom in half.GetAtoms():
+        if atom.GetAtomicNum() == 0:
+            atom.SetAtomicNum(1)
+            atom.SetIsotope(0)
+    try:
+        return Chem.RemoveHs(half.GetMol())
+    except Exception:  # noqa: BLE001 - not readable: no claim
+        return None
+
+
+def _parent_of(mol, atom_idx: int) -> set:
+    """The parent an alcoholic oxygen is bound to through ``atom_idx``: its ring system, or the acyclic carbon chain
+    (every non-ring carbon reached through non-ring carbons)."""
+    atom = mol.GetAtomWithIdx(atom_idx)
+    if atom.IsInRing():
+        from ..perception.rings import get_containing_ring_system
+        return set(get_containing_ring_system(mol, [atom_idx]))
+    seen, stack = {atom_idx}, [atom_idx]
+    while stack:
+        for nb in mol.GetAtomWithIdx(stack.pop()).GetNeighbors():
+            j = nb.GetIdx()
+            if j not in seen and nb.GetAtomicNum() == 6 and not nb.IsInRing():
+                seen.add(j)
+                stack.append(j)
+    return seen
+
+
+def same_acid_ester_on_its_parent(parent_smiles: Optional[str], acid_smiles: Optional[str],
+                                  alcohol_smiles: Optional[str]) -> bool:
+    """True when the ester the name is built on (acid half ``acid_smiles``, alcohol half ``alcohol_smiles``) shares the
+    parent of its alcoholic component -- the same ring system or the same acyclic carbon chain -- with another ester of
+    the same acid. "Polyesters formed from a single 'alcoholic' component": "When anions are identical
+    functional class multiplicative nomenclature is used" ('propane-1,2,3-triyl triacetate (PIN)', the Blue Book);
+    "Esters cited as prefixes" cites an ester as a prefix only "when all ester groups cannot be
+    described by the methods prescribed for naming esters", so '4-(acetyloxy)-...oxolan-3-yl acetate' is no PIN (the book's
+    form: '...-6-[(acetyloxy)methyl]-6-bromooxane-2,3,4,5-tetrayl tetraacetate'). Only the same acid is compared:
+    different acids on one parent can be prefixes in a PIN. Acids are compared by constitution (:func:`_acid_key`): a
+    stereo-only difference fires too, on the safe side. A second ester on another parent ('2-{2-[(acetyloxy)methyl]
+    phenyl}ethyl acetate', a ring and a chain) is no claim."""
+    mol = Chem.MolFromSmiles(parent_smiles) if parent_smiles else None
+    acid = Chem.MolFromSmiles(acid_smiles) if acid_smiles else None
+    alcohol = Chem.MolFromSmiles(alcohol_smiles) if alcohol_smiles else None
+    if mol is None or acid is None or alcohol is None:
+        return False
+    same_acid = _esters_with_acid_half(mol, acid, [])
+    if len(same_acid) < 2:
+        return False
+    want_alcohol = _acid_key(alcohol)
+    ester_o = {m[1]: (m[3], m[4]) for m in mol.GetSubstructMatches(_CARBOXYLIC_ESTER) if m[1] in same_acid}
+    for c, (o, r) in ester_o.items():
+        bond = mol.GetBondBetweenAtoms(c, o)
+        alcohol_half = _half(mol, bond.GetIdx(), o) if bond is not None else None
+        if alcohol_half is None or _acid_key(alcohol_half) != want_alcohol:
+            continue                                   # not the ester the name is built on
+        parent = _parent_of(mol, r)
+        if any(r2 in parent for c2, (_o2, r2) in ester_o.items() if c2 != c):
+            return True
+    return False

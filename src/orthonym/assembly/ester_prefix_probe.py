@@ -67,8 +67,8 @@ def probe_name(smiles: str, style: str):
 
 
 def names_another_molecule(name: str, mol) -> bool:
-    """True at a wider tier when ``mol`` holds an ester and OPSIN reads ``name`` as a structure whose constitution is
-    not that of ``mol``: the pipeline's name drops or invents atoms ('ethyl 4-(cyclohexyloxy)butanoate' for ethyl
+    """True when ``mol`` holds an ester and OPSIN reads ``name`` as a structure whose constitution is not that of
+    ``mol``: the pipeline's name drops or invents atoms ('ethyl 4-(cyclohexyloxy)butanoate' for ethyl
     cyclohexyl butanedioate, an ether). The engine keeps the pipeline's name only when it is good enough, and a name of
     another molecule is no name of this one: the split is made, and the ester is named by functional class
     , not cited as a prefix of a name that no longer holds it. Scoped to esters, the class this module reads
@@ -78,13 +78,29 @@ def names_another_molecule(name: str, mol) -> bool:
 
     Three answers are possible of OPSIN (``decomposition.engine.name_constitution_verdict``); only "another molecule"
     rejects the name. A name OPSIN cannot judge (no JVM, the name not read, the coverage oracle off) stays, as in the
-    engine's own contract: the oracle there only ever rescues a name, it is not a reason to lose one."""
+    engine's own contract: the oracle there only ever rescues a name, it is not a reason to lose one.
+
+    The PIN tier asks it too: there a wrong pipeline name ('(2S)-octyl benzoate' for (2S,5E)-2-hydroxy-7-methoxy-4,7-
+    dioxohept-5-en-1-yl benzoate) used to pass the engine's quality gate, the split never ran, and the read-back then
+    declined the molecule. The verdict is False for a name OPSIN does not read as well, and the PIN tier ships book
+    spellings OPSIN 2.9.0 does not read ('[1,1'-biphenyl]-4,4'-diylbis(methylene) diacetate'): at the PIN tier such a
+    name stands when its twin spelling (``validation.twin_spellings.twin_of``) reads as ``mol``."""
     from ..metrics.provenance import wider_tier_ctx
-    if not name or mol is None or not wider_tier_ctx.get():
+    if not name or mol is None:
         return False
     from ..decomposition.engine import name_constitution_verdict
     from ..namer import _validity_gate_jar_present
     from ..rules.esters import non_carbamate_ester_carbonyl_atoms
     if not _validity_gate_jar_present() or not non_carbamate_ester_carbonyl_atoms(mol):
         return False
-    return name_constitution_verdict(name, mol) is False
+    pin_tier = not wider_tier_ctx.get()
+    from .. import namer as _namer
+    if pin_tier and _namer._DISABLE_VALIDITY_GATE:
+        return False                    # the PIN tier's read-back is off, and this question is part of it
+    if name_constitution_verdict(name, mol) is not False:
+        return False
+    if not pin_tier:
+        return True
+    from ..validation.twin_spellings import twin_of
+    twin = twin_of(name)
+    return not (twin and twin[0] != name and name_constitution_verdict(twin[0], mol) is True)

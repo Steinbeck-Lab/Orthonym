@@ -81,9 +81,9 @@ DEFAULT_TIER_DECLINES = frozenset({
 # (the Blue Book): "All preferred IUPAC names for esters are named by functional class nomenclature"
 # class 9 esters rank above ethers' substituents, so the ester is the parent, as Esters cited as
 # prefixes asks only for "another group ... that has priority for citation as the principal group".
-BEST_EFFORT_NAMES_IT_OTHERWISE = frozenset({
-    "CCCCC/C=C\\C/C=C\\CCCCCCCC(=O)O[C@H](COCCCCCCCCCCCCCCCCCC)COC(=O)CCCCCCCCCCCCCCCCCCCCCCC",
-})
+# (lane lqg) the default tier names it as an ester too now ('...-3-(octadecyloxy)propyl tetracosanoate', _DEMOTED below):
+# its probe name, another molecule, no longer ends the split at the PIN tier, so no row is named otherwise here
+BEST_EFFORT_NAMES_IT_OTHERWISE: frozenset = frozenset()
 
 
 def _declined_pin_row(smiles):
@@ -135,10 +135,15 @@ _DEMOTED = [
     # bare hydride -- the decomposition weave (glycerol diester ether) and the
     # rules.esters.name_polyol_polyester fallback.;
     # "Method (1) generates preferred IUPAC names".
+    # change-asserted-value (lane lqg): was '...-1-(octadecyloxy)-3-(tetracosanoyloxy)propane' (the esters as prefixes of
+    # the ether); the probe name of another molecule no longer ends the split at the PIN tier, so the ester is the
+    # parent as asks. Still no PIN: two different anions on one alcoholic component take method (1)
+    #. Independent check: the best-effort tier gave this same name before the change (the
+    # comment above BEST_EFFORT_NAMES_IT_OTHERWISE) and the row's read-back is asserted below. Mutation: with the probe
+    # rule back at the wider tiers only, the old name returns.
     ("CCCCC/C=C\\C/C=C\\CCCCCCCC(=O)O[C@H](COCCCCCCCCCCCCCCCCCC)COC(=O)"
      "CCCCCCCCCCCCCCCCCCCCCCC",
-     "(2R)-2-{[(9Z,12Z)-octadeca-9,12-dienoyl]oxy}-1-(octadecyloxy)-3-"
-     "(tetracosanoyloxy)propane"),
+     "(2R)-2-{[(9Z,12Z)-octadeca-9,12-dienoyl]oxy}-3-(octadecyloxy)propyl tetracosanoate"),
     ("CCOCC(COC(C)=O)OC(C)=O", "1,2-bis(acetyloxy)-3-ethoxypropane"),
     # a diol with two different acids takes method (2) of "When anions are different, two methods are used"
     # (the Blue Book, example '2,3-bis(acetyloxy)propyl propanoate'): the senior (longer) acid is the

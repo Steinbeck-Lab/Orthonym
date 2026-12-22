@@ -58,11 +58,18 @@ def test_an_acid_named_without_a_producer_record_is_no_non_pin_fragment(clean_pr
      "[C@@H](O)[C@H]2O)[C@H]1NC(C)=O",
      "N-[(2R,3R,4R,5S,6R)-6-(hydroxymethyl)-2-methoxy-5-{[(2S,3R,4S,5R,6R)-3,4,5-trihydroxy-6-(hydroxymethyl)oxan-2-yl]"
      "oxy}-4-{[(2S,3R,4R,5R,6S)-3,4,5-trihydroxy-6-methyloxan-2-yl]oxy}oxan-3-yl]acetamide", "systematic_verified"),
+    # CHANGED ASSERTED VALUE (lane lqg): was pin_verified '(3R,5R,6S,8S,9S,10R,13R,14S,17R)-6-(acetyloxy)-17-[(2R)-5-
+    # (acetyloxy)pentan-2-yl]-10,13-dimethylhexadecahydro-1H-cyclopenta[a]phenanthren-3-yl acetate'. That name cites an
+    # acetate on the ring system of the 3-yl acetate as a prefix: "Polyesters formed from a single
+    # 'alcoholic' component" (the Blue Book) "When anions are identical functional class multiplicative nomenclature
+    # is used", so it is no PIN (``decomposition.ester_in_alcohol.same_acid_ester_on_its_parent``). Independent check: OPSIN
+    # 2.9.0 reads the new name back to the input's InChIKey (the systematic_verified tier needs it); the book form is
+    # 'propane-1,2,3-triyl triacetate (PIN)'. Mutation: without the label the old value returns. The lipid-fragment record this
+    # row was here for is pinned by test_an_acid_named_without_a_producer_record_is_no_non_pin_fragment above.
     ("CC(=O)OCCC[C@@H](C)[C@H]1CC[C@H]2[C@@H]3C[C@H](OC(C)=O)[C@@H]4C[C@H](OC(C)=O)CC[C@]4(C)[C@H]3CC[C@]12C",
-     "(3R,5R,6S,8S,9S,10R,13R,14S,17R)-6-(acetyloxy)-17-[(2R)-5-(acetyloxy)pentan-2-yl]-10,13-dimethylhexadecahydro-"
-     "1H-cyclopenta[a]phenanthren-3-yl acetate", "pin_verified"),
+     "5β-cholane-3α,6α,24-triyl triacetate", "systematic_verified"),
 ])
-def test_the_best_effort_tier_names_them_with_a_pin(smiles, name, tier):
+def test_the_best_effort_tier_names_them(smiles, name, tier):
     from tests.support.pin_tiers import tier_row
     row = tier_row(smiles, "best-effort")
     assert (row["name"], row["tier"]) == (name, tier)

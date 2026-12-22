@@ -241,9 +241,13 @@ def test_the_controls_keep_their_names(smiles, name, tier):
 
 
 def test_the_probe_reads_a_name_of_another_molecule_as_no_name_for_an_ester():
-    """``assembly.ester_prefix_probe.names_another_molecule`` (a wider tier only): True for an ester molecule and a name
-    OPSIN reads as another constitution or does not read; False for a name that holds it, and for a molecule with no
-    ester (an amide keeps its probe)."""
+    """``assembly.ester_prefix_probe.names_another_molecule``: True for an ester molecule and a name OPSIN reads as
+    another constitution or does not read; False for a name that holds it, and for a molecule with no ester (an amide
+    keeps its probe). change-asserted-value (lane lqg): the PIN tier asks it too (it was "no probe rule" there), so a
+    wrong pipeline name no longer ends the split ('(2S)-octyl benzoate', tests/unit/decomposition/
+    test_ester_probe_pin_tier.py); independent check: OPSIN reads 'ethyl 4-(cyclohexyloxy)butanoate' as an ether, not
+    the diester (the wider-tier assertion above); mutation: with the wider-tier-only condition back the PIN-tier assertion
+    fails. At the PIN tier a name OPSIN does not read stands when its twin spelling reads as the molecule."""
     from orthonym.assembly.ester_prefix_probe import names_another_molecule
     from orthonym.metrics.provenance import wider_tier_ctx
     diester = Chem.MolFromSmiles("CCOC(=O)CCC(=O)OC1CCCCC1")
@@ -255,7 +259,7 @@ def test_the_probe_reads_a_name_of_another_molecule_as_no_name_for_an_ester():
         assert not names_another_molecule("N-ethylacetamide", Chem.MolFromSmiles("CC(=O)NC"))
     finally:
         wider_tier_ctx.reset(token)
-    assert not names_another_molecule("ethyl 4-(cyclohexyloxy)butanoate", diester)       # the PIN tier: no probe rule
+    assert names_another_molecule("ethyl 4-(cyclohexyloxy)butanoate", diester)           # the PIN tier reads it too
 
 
 def test_the_verdict_of_the_constitution_oracle_has_three_answers(monkeypatch):
