@@ -24,6 +24,8 @@ from orthonym.validation.spelling.coverage import name_coverage
     "benzene-1,2-dicarboxylic acid",
     "cyclohexanecarboxylic acid",
     "2-(1-carboxyethyl)pentanoic acid",
+    "acetic acid",                                  # the retained 'acetic' read as the ethane chain
+    "phenylacetic acid",
 ])
 def test_a_carboxylic_acid_name_is_fully_covered(name):
     cov = name_coverage(name)
@@ -41,7 +43,8 @@ def test_a_carboxylic_acid_name_is_fully_covered(name):
     "benzenesulfonic acid",
     "4-carboxybenzene-1-sulfonic acid",
     "phenylboronic acid",
-    "acetic acid",                                  # no reader models the retained 'acetic' yet
+    "thioacetic acid",
+    "peroxyacetic acid",
     "propanoic acid—hydrogen chloride (1/1)",
 ])
 def test_other_acids_stay_uncovered(name):

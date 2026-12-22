@@ -88,8 +88,8 @@ def test_the_built_in_checks_give_a_report_with_coverage():
     ("hexan-2-ol", 1, 1, True),
     ("cyclohexane-1,2-diol", 1, 1, True),
     ("4-(2-chlorophenyl)pyridine", 2, 2, True),
-    ("2-(2,2,3-trimethylcyclopent-3-en-1-yl)ethyl acetate", 3, 2, False),         # 'acetate' is no model
-    ("N-[2-(5-methoxy-1H-indol-3-yl)ethyl]acetamide", 3, 1, False),               # indole is no model
+    ("2-(2,2,3-trimethylcyclopent-3-en-1-yl)ethyl acetate", 3, 3, True),          # 'acetate': the ethane chain
+    ("N-[2-(5-methoxy-1H-indol-3-yl)ethyl]acetamide", 3, 2, False),               # indole is no model
     ("methyl beta-D-glucopyranoside", 2, 1, False),                               # a name is never full
 ])
 def test_the_coverage_counts_the_units_a_reader_models(name, units, decided, full):

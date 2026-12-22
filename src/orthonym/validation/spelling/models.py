@@ -74,6 +74,16 @@ _BENZ_FUNC = {'benzoic': 1, 'benzoate': 1, 'benzaldehyde': 1, 'benzonitrile': 1,
               'phenol': 1, 'phenoxy': 1, 'aniline': 1, 'anilino': 1, 'phenyl': 1, 'benzenesulfonic': 1,
               'benzenesulfonamide': 1, 'benzenesulfonyl': 1, 'benzohydrazide': 1, 'benzenethiol': 1,
               'benzamido': 1, 'phenolate': 1, 'benzoyloxy': 1, 'phenylsulfanyl': None}
+#: the retained acet- parents read as the ethane chain with the principal group at C1: 'acetic acid (PIN)', 'acetamide
+#: (PIN)' (the Blue Book), 'acetonitrile (PIN)', their esters; a prefix written with no locant sits at C2, the one
+#: position whose hydrogen a prefix can take ('All locants are omitted for parent compounds when all
+#: substitutable hydrogen atoms have the same locant'). The prefix 'acetamido' is not read: no book row cites one with a
+#: group on C2.
+#: in general nomenclature these prefixes on a retained acid name replace an oxygen atom of the acid group, not a
+#: hydrogen of C2 ('peroxyacetic acid' is 'ethaneperoxoic acid'; the Blue Book)
+_ACID_REPLACEMENT = re.compile(r"(?:di|tri)?(?:peroxy|thio|seleno|telluro)")
+ACET_PARENTS = {'acetic': 'ethanoic', 'acetate': 'ethanoate', 'acetamide': 'ethanamide',
+                'acetonitrile': 'ethanenitrile'}
 UNSAT = re.compile(r"^(?:(?:" + MULT_RE + r")?(?:en|ene|yn|yne))$")
 _UNSAT_SUFFIX = re.compile(r"^((?:" + MULT_RE + r")?(?:en|yn))(e?)(di)?(oic|oate|oyl|oyloxy|al|amide|amido|nitrile|"
                            r"ohydrazide|hydrazide|oyl chloride|imidamide|imidothioate|imidate|hydrazonate|ethioic|oxamide|"
@@ -149,6 +159,9 @@ def ring_or_chain_model(p, is_subst_unit):  # noqa: C901 -- one reading per pare
     prefixes on numbered positions, ``feats['prefix_src']`` the prefixes themselves in the same
     order (a prefix whose locants are all element locants goes to ``feats['letter']``)."""
     par = p.parent
+    acet = par in ACET_PARENTS
+    if acet:
+        par = ACET_PARENTS[par]
     if not par or 'multiplicative' in p.notes or 'isotope_or_other' in p.notes or 'enc_after_parent' in p.notes:
         return None
     feats = {'hetero': {}, 'suffix': [], 'addedH': [], 'unsat_b': [], 'double_b': [], 'hydro': [],
@@ -250,7 +263,11 @@ def ring_or_chain_model(p, is_subst_unit):  # noqa: C901 -- one reading per pare
     feats['letter'] = []
     for pr in p.prefixes:
         if not pr.locs:
-            return None
+            if not acet or _ACID_REPLACEMENT.fullmatch(pr.key or ''):
+                return None
+            feats['prefix'].append((pr.key, [2] * max(1, pr.mult)))
+            feats['prefix_src'].append(pr)
+            continue
         mms = [ELEMENT_LOCANT.fullmatch(loc) for loc in pr.locs]
         if all(mms):
             # N-, O-, S- prefixes sit on the suffix group: they take part in criterion (f) with

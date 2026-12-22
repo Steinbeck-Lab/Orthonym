@@ -108,6 +108,13 @@ def locant_omission_check(mol, name):  # noqa: C901 -- one branch per subrule
                 any(pr.locs for pr in p.prefixes) and not p.stereo and \
                 not any(loc.startswith(('N', 'O')) for pr in p.prefixes for loc in pr.locs):
             return SpellingFailure('P-14.3.4.6', f"locants cited on '{par}' prefixes in '{show(p.unit.text)[:60]}'")
+        # acetamide carries hydrogen on C2 and on N, so does not free it and cites every
+        # locant: '2-(benzylidenehydrazinyl)-2-oxoacetamide (PIN)', 'N-carbamoyl-2-phenylacetamide (PIN)'
+        # frees it only when all five positions are substituted "in the same way"
+        # (one prefix: not 'trichloro-N,N-dimethylacetamide')
+        if par == 'acetamide' and any(not pr.locs for pr in p.prefixes) and \
+                not (len(p.prefixes) == 1 and _subst_count(p) >= 5):
+            return SpellingFailure('P-14.3.3', f"no locant cited on an 'acetamide' prefix in '{show(p.unit.text)[:60]}'")
         mch = re.fullmatch(r"(" + STEM_RE + r")(yl|ane)", par)
         if mch and len(p.prefixes) == 1 and not p.endings and p.prefixes[0].locs:
             n_c = STEMS[mch.group(1)]

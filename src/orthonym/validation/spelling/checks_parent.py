@@ -13,7 +13,7 @@ from rdkit import Chem
 from .polyazane_parent import diazene_is_senior_parent, hydrazine_is_senior_parent
 from ..pin_spelling import SpellingFailure, register
 from .lexer import normalise
-from .models import P10, RINGS, UNSAT, int_locs, read_units, ring_or_chain_model, show
+from .models import ACET_PARENTS, P10, RINGS, UNSAT, int_locs, read_units, ring_or_chain_model, show
 from .units import MULT, MULT_RE, STEM_RE, STEMS
 
 
@@ -433,7 +433,7 @@ _JUNIOR_SUFFIX = {
 def _unit_suffix(p, words):
     """(class, count, junior) of the principal suffix of a top-level unit; ``junior`` is the
     suffix itself when it is junior to the suffix the class prefix expresses, else ''."""
-    cands = [t for _, t, _ in p.endings if t] or [p.parent or '']
+    cands = [t for _, t, _ in p.endings if t] or [ACET_PARENTS.get(p.parent, p.parent or '')]
     last = cands[-1]
     if words and words[-1] == 'acid' and last.endswith(('oic', 'carboxylic')):
         last = last + ' acid'
@@ -507,8 +507,9 @@ def principal_group_count_check(mol, name):
                                            f"'{junior}' suffix")
         return SpellingFailure('P-44.1.1', f"'{pfx}' prefix on the parent that carries the "
                                            f"'{cls}' suffix")
-    top_is_chain = re.fullmatch(r"(?:" + STEM_RE + r")(?:a|an|ane|ene|en)?.*", t.parent or '') is not None \
-        and not t.repl and not re.match(r"cyclo", t.parent or '')
+    # an acet- parent is the ethane chain ('(4-carboxyphenyl)acetic acid', not the PIN '4-(carboxymethyl)benzoic acid')
+    top_is_chain = (re.fullmatch(r"(?:" + STEM_RE + r")(?:a|an|ane|ene|en)?.*", t.parent or '') is not None
+                    or t.parent in ACET_PARENTS) and not t.repl and not re.match(r"cyclo", t.parent or '')
     ring_alt = r"phenyl|cyclo(?:" + STEM_RE + r")yl|(?:" + '|'.join(sorted(RINGS, key=len, reverse=True)) + r")"
     for p in ps:
         if p is t or p.unit.encl is None:

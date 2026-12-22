@@ -75,13 +75,14 @@ def name_coverage(name: Optional[str]) -> Optional[NameCoverage]:
 
 
 #: the class word of a carboxylic acid ('pentanoic acid', '(2E)-but-2-enoic acid', 'benzene-1,2-dicarboxylic acid',
-#: 'benzoic acid') names no position: it is no unit of its own after a modelled unit that ends in a carboxylic acid
-#: ending (the '-oic acid' and '-carboxylic acid' suffixes, the Blue Book). Not the peroxy and chalcogen
-#: acids ('-peroxoic', '-thioic', '-selenoic', '-telluroic'), the imidic and hydroxamic acids
-#: ('N-hydroxyacetamide (PIN) (not acetohydroxamic acid)', the Blue Book), or the sulfonic and sulfinic acids (no
-#: check reads the choice between '4-sulfobenzoic acid' and '4-carboxybenzene-1-sulfonic acid'); not an 'S-acid' or
-#: 'O-acid' and not a word joined to the next component of an adduct ('acid—hydrogen').
-_CARBOXYLIC_ENDING = re.compile(r"(?:(?<!thi)(?<!pero)(?<!selen)(?<!tellur)oic|carboxylic)$")
+#: 'benzoic acid', 'acetic acid': the reader models 'acetic' as the ethane chain, ``models.ACET_PARENTS``) names no
+#: position: it is no unit of its own after a modelled unit that ends in a carboxylic acid ending (the '-oic acid'
+#: and '-carboxylic acid' suffixes, the Blue Book). Not the peroxy and chalcogen acids ('-peroxoic',
+#: '-thioic', '-selenoic', '-telluroic'), the imidic and hydroxamic acids ('N-hydroxyacetamide
+#: (PIN) (not acetohydroxamic acid)', the Blue Book), or the sulfonic and sulfinic acids (no check reads the
+#: choice between '4-sulfobenzoic acid' and '4-carboxybenzene-1-sulfonic acid'); not an 'S-acid' or 'O-acid' and not
+#: a word joined to the next component of an adduct ('acid—hydrogen').
+_CARBOXYLIC_ENDING = re.compile(r"(?:(?<!thi)(?<!pero)(?<!selen)(?<!tellur)oic|carboxylic|^acetic)$")
 
 
 def _acid_class_word(p, modelled_words) -> bool:
