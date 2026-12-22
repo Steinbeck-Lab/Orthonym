@@ -333,7 +333,7 @@ def test_pin_default_is_untouched(smiles):
 
 
 @pytest.mark.opsin_gate
-def test_general_ring_prefix_emission_is_not_labelled_a_pin():
+def test_general_ring_prefix_emission_is_not_labelled_a_pin(monkeypatch):
     """-T1c: the composer stamps every emission ``source='pin_path'`` ->
     ``T1``, ``is_pin=True`` (``namer.py:2728``). A ring substituent prefix only
     the GENERAL tier could build is a valid but NOT preferred form -- the ring PIN
@@ -365,8 +365,12 @@ def test_general_ring_prefix_emission_is_not_labelled_a_pin():
     # (PB merge) the sulfinylbenzimidazole used before is named by the strict first run since lane P ('methanesulfinyl'); a dihydropyridazinyl prefix stands in;
     # (lane rdc) on a methylene since the aminoethanol is certified ('amino' units count as covered)
     # (lane lsox) the strict linked writer builds that piece now: with the writer off it is a breadth piece by construction
+    # (lane lacet) the re-run certificate reads the '[(ring-yl)methyl]' unit and keeps the same PIN without the writer
+    # (tests/unit/assembly/test_strict_linked_branch.py); the demotion shows only with the certificate off
+    from orthonym.assembly import pin_rerun
     from tests.support.linked_writer import linked_writer_off
-    with linked_writer_off():
+    with linked_writer_off(), monkeypatch.context() as m:
+        m.setattr(pin_rerun, "rerun_name_certified", lambda mol, name: False)
         demoted = namer.name_tiered('CN(CCO)CC1=CNNC=C1')
     assert demoted['name'], demoted
     assert demoted['is_pin'] is False, demoted

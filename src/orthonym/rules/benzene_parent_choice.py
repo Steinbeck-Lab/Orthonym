@@ -148,19 +148,21 @@ def legacy(mol, principal_group=None) -> bool:
     if principal_group is None:
         from .benzene import _molecule_principal_group
         principal_group = _molecule_principal_group(mol)
-    if not (principal_group or '').endswith('amine'):
-        return False
-    return any(a.GetSymbol() == 'N' and not a.IsInRing()
-               and sum(1 for nb in a.GetNeighbors() if nb.GetIsAromatic()) >= 2 for a in mol.GetAtoms())
+    return (principal_group or '').endswith('amine') and amine_joins_aromatic_rings(mol)
+
+
+def amine_joins_aromatic_rings(mol) -> bool:
+    """An acyclic nitrogen bonded to two aromatic atoms (a diarylamine): the parent between those rings stays the choice
+    made before these rules (:func:`legacy`, lead L-AMINETIE)."""
+    return any(a.GetSymbol() == 'N' and not a.IsInRing() and sum(1 for nb in a.GetNeighbors() if nb.GetIsAromatic()) >= 2
+               for a in mol.GetAtoms())
 
 
 def keep_main(mol) -> bool:
     """True where the naming must stay as it was before these rules (a labelled molecule, or an amine nitrogen that joins
     two aromatic rings): :func:`legacy` keeps the old choice there, and the wider naming of aryl groups is off too, so
     the old choice sees the names it saw before."""
-    return isotope_scope() or any(
-        a.GetSymbol() == 'N' and not a.IsInRing() and sum(1 for nb in a.GetNeighbors() if nb.GetIsAromatic()) >= 2
-        for a in mol.GetAtoms())
+    return isotope_scope() or amine_joins_aromatic_rings(mol)
 
 
 def carbon_linked(mol, ring) -> bool:

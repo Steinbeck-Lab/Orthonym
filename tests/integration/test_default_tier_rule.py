@@ -95,7 +95,7 @@ def test_a_name_the_code_records_as_not_the_pin_is_declined_everywhere():
     assert be["tier"] == "systematic_verified" and not be["is_pin"], be
 
 
-def test_a_name_only_a_breadth_producer_built_is_declined():
+def test_a_name_only_a_breadth_producer_built_is_declined(monkeypatch):
     # the PIN tier's promotion re-run (pin_unverified: "a name in PIN form that only a
     # breadth producer built"). PB lane R: 'NCc1csc(-c2cccs2)n1' (the Blue Book)
     # left this test: its ring-yl is built by the strict producer now (assembly.strict_ring_prefix,
@@ -106,9 +106,13 @@ def test_a_name_only_a_breadth_producer_built_is_declined():
     # '2-[(1,2-dihydropyridazin-4-yl)(methyl)amino]ethan-1-ol' is certified, a PIN (the Blue Book:
     # hydro after the free valence for lowest locants); (lane lsox) the dihydropyridazinylmethyl prefix below is built by
     # the strict linked writer now (pin_verified, tests/unit/assembly/test_strict_linked_branch.py): with that writer off
-    # it is a breadth piece by construction (tests/support/linked_writer.py)
+    # it is a breadth piece by construction (tests/support/linked_writer.py); (lane lacet) the re-run certificate reads
+    # the '[(ring-yl)methyl]' unit and keeps the same PIN without the writer
+    # (tests/unit/assembly/test_strict_linked_branch.py), so it is off here too
+    from orthonym.assembly import pin_rerun
     from tests.support.linked_writer import linked_writer_off
     smi = "CN(CCO)CC1=CNNC=C1"
+    monkeypatch.setattr(pin_rerun, "rerun_name_certified", lambda mol, name: False)
     with linked_writer_off():
         assert_default_tier_declines(smi)
         assert strict_path_row(smi)["tier"] == "pin_unverified"

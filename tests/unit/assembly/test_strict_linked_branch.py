@@ -77,28 +77,47 @@ def test_a_ring_group_joined_through_sulfur_or_nitrogen_is_a_pin(smiles, name):
         assert (row["name"], row["tier"]) == (name, "pin_verified"), (tier, row)
 
 
-@pytest.mark.opsin_gate
-@pytest.mark.parametrize("smiles, name", [
-    # a substituent prefix begins with the first letter of its complete name, hydro included:
-    # 'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN)'
+# a substituent prefix begins with the first letter of its complete name, hydro included:
+# 'bis(4,5-dihydrothiophen-2-yl)di(methyl)germane (PIN)'. Without the writer the re-run builds the same
+# names, and the re-run certificate keeps their PIN label (``assembly.pin_rerun.rerun_name_certified`` reads a
+# '[(ring-yl)methyl]' unit): the writer shows only with the certificate off
+CERTIFIED_WITHOUT_THE_WRITER = [
     ("CN(CCO)CC1=CNNC=C1", "2-{[(1,2-dihydropyridazin-4-yl)methyl](methyl)amino}ethan-1-ol"),
     ("C[C@@H](CN(C[C@@H]1CCC=CC1)C)O", "(2S)-1-({[(1R)-cyclohex-3-en-1-yl]methyl}(methyl)amino)propan-2-ol"),
+]
+
+
+@pytest.mark.opsin_gate
+@pytest.mark.parametrize("smiles, name", CERTIFIED_WITHOUT_THE_WRITER + [
     # the parent amide is the longer chain; 'amino' + 'oxo' on a chain prefix
     ("CC1=CC(=CC=C1)NC(=O)[C@@H](C)N(C)CC(=O)NC2CC2",
      "(2R)-2-{[2-(cyclopropylamino)-2-oxoethyl](methyl)amino}-N-(3-methylphenyl)propanamide"),
 ])
-def test_an_amino_group_with_a_ring_is_a_pin_through_the_writer(smiles, name):
+def test_an_amino_group_with_a_ring_is_a_pin_through_the_writer(monkeypatch, smiles, name):
     # the same names were pin_unverified before the writer (a breadth piece in the re-run); with the writer off they
     # are again, so the label comes from the writer
     from orthonym import Orthonym
+    from orthonym.assembly import pin_rerun
     from tests.support.linked_writer import linked_writer_off
     best = dict(style="pin", general_fallback=True, general_fallback_unverified=True, allow_aromatic_general=True)
     row = Orthonym().name_tiered(smiles)
     assert (row["name"], row["tier"]) == (name, "pin_verified"), row
+    if (smiles, name) in CERTIFIED_WITHOUT_THE_WRITER:
+        monkeypatch.setattr(pin_rerun, "rerun_name_certified", lambda mol, name: False)
     with linked_writer_off():
         default, breadth = Orthonym().name_tiered(smiles), Orthonym(**best).name_tiered(smiles)
     assert default["tier"] == "abstain", default
     assert (breadth["name"], breadth["tier"]) == (name, "pin_unverified"), breadth
+
+
+@pytest.mark.opsin_gate
+@pytest.mark.parametrize("smiles, name", CERTIFIED_WITHOUT_THE_WRITER)
+def test_without_the_writer_the_certificate_ships_the_same_pin(smiles, name):
+    from orthonym import Orthonym
+    from tests.support.linked_writer import linked_writer_off
+    with linked_writer_off():
+        row = Orthonym().name_tiered(smiles)
+    assert (row["name"], row["tier"]) == (name, "pin_verified"), row
 
 
 @pytest.mark.opsin_gate

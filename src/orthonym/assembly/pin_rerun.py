@@ -225,8 +225,16 @@ def rerun_name_certified(mol, name: str) -> bool:
             return False
         from ..validation.pin_spelling import ABSTAIN, FAIL, pin_spelling_report
         report = pin_spelling_report(mol, name)
-        return (report.coverage is not None and report.coverage.full
-                and report.count(FAIL) == 0 and report.count(ABSTAIN) == 0)
+        if not (report.coverage is not None and report.coverage.full
+                and report.count(FAIL) == 0 and report.count(ABSTAIN) == 0):
+            return False
+        # a substituted methyl/methoxy unit is read only so the parent choice of the name can be certified; where an
+        # amine nitrogen joins two aromatic rings that choice is the one made before the book's tie-break was built
+        # ('4-[...]-N-(4-nitrophenyl)aniline', not 'N-{4-[...]phenyl}-4-nitroaniline'), so no certificate rests on it
+        if report.coverage.methyl_units:
+            from ..rules.benzene_parent_choice import amine_joins_aromatic_rings
+            return not amine_joins_aromatic_rings(mol)
+        return True
     except Exception:
         return False
 
