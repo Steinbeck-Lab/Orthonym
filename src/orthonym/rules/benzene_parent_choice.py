@@ -18,6 +18,14 @@ from __future__ import annotations
 from typing import Callable, Optional, Sequence, Tuple
 
 
+import contextvars
+import re
+
+# the letter of a letter locant ('N-', 'N1-', 'N,N-', "N'-", 'O-', 'S-') is a locant, not a Roman letter of the name
+# (the Blue Book): the alphanumerical key leaves it out; its superscript digit stays among the locants. A
+# letter locant never follows a digit or a prime: the 'S' of a stereo block '(1R,2S,3aS)' stays
+LETTER_LOCANT_RE = re.compile(r"(?<![A-Za-z0-9′'])(?:N|O|S|P|Se|Te)(?=[0-9′']*[,-])")
+
 _LETTER, _NUMBER = 0, 1          # 'Italic capital and lower-case letter locants are lower than ... numerals'
 
 
@@ -140,15 +148,168 @@ def isotope_scope() -> bool:
 
 def legacy(mol, principal_group=None) -> bool:
     """True where these keys do not decide and the choice made before stands (no new label): a labelled molecule
-    (:func:`isotope_scope`), or an amine whose nitrogen joins two aromatic rings ('N-methyl-N-phenylaniline',
-    'N1-(4-aminophenyl)-N4-phenylbenzene-1,4-diamine'): the amine collector ties each N to one ring and leaves the
-    other ring's N-aryl group unnamed, so the rings cannot be compared on their names (lead L-AMINETIE)."""
+    (:func:`isotope_scope`), or an amine whose nitrogen joins two aromatic rings ('N-methyl-N-phenylaniline') where
+    :func:`amine_tie` does not decide."""
     if isotope_scope():
         return True
     if principal_group is None:
         from .benzene import _molecule_principal_group
         principal_group = _molecule_principal_group(mol)
-    return (principal_group or '').endswith('amine') and amine_joins_aromatic_rings(mol)
+    if not ((principal_group or '').endswith('amine') and amine_joins_aromatic_rings(mol)):
+        return False
+    return amine_tie(mol, principal_group)[0] != DECIDED
+
+
+DECIDED, UNDECIDED, ASSEMBLY = 'decided', 'undecided', 'assembly'
+ASSEMBLY_RIVAL = ("P-44.2", "a benzene ring that ties for the parent is in a ring assembly, the senior parent")
+_MAX_NAMED_TIES = 4        # more rings still tied after the positional criteria: the choice made before (cost)
+_MAX_TIED_RINGS = 8        # more rings tied on the number of amine suffixes (an oligo-arylamine): the same
+# ContextVars, so a timeout's restore (``wallclock``) never leaves the flag set
+_TIE_MEMO: contextvars.ContextVar = contextvars.ContextVar("orthonym_amine_tie_memo", default=None)  # (mol, pg, verdict)
+_IN_TIE: contextvars.ContextVar = contextvars.ContextVar("orthonym_amine_tie_running", default=False)
+
+
+def amine_tie(mol, principal_group) -> Tuple[str, Optional[tuple]]:
+    """``(verdict, ring)`` for the benzene rings that an amine nitrogen joins, the one verdict every reader of
+    :func:`legacy` sees for this molecule: DECIDED with the parent ring, ASSEMBLY when a ring that ties on the number of
+    amine suffixes is in a ring assembly (the assembly is the senior parent: the Blue Book; the name
+    built on a single ring is no PIN), or UNDECIDED (the choice made before stands). The suffix positions come from the
+    structure (a ring atom bonded to an amine nitrogen of the principal group), not from the names the collector gives,
+    so a ring whose nitrogen group has no name in the collector still counts its suffix ('N-(4-chlorophenyl)-N,4-
+    dimethylaniline'). Every ring prefix of every tied ring must have a name, else UNDECIDED; the groups on the nitrogen
+    are named only for the rings still tied after the positional criteria (at most ``_MAX_NAMED_TIES``)."""
+    memo = _TIE_MEMO.get()
+    if memo is not None and memo[0] is mol and memo[1] == principal_group:
+        return memo[2]
+    if _IN_TIE.get():
+        return UNDECIDED, None                  # asked again while the verdict is made: the choice made before
+    token = _IN_TIE.set(True)
+    try:
+        verdict = _amine_tie(mol, principal_group)
+    except Exception:  # noqa: BLE001 - no verdict: the choice made before
+        verdict = (UNDECIDED, None)
+    finally:
+        _IN_TIE.reset(token)
+    _TIE_MEMO.set((mol, principal_group, verdict))
+    return verdict
+
+
+def _tied_on_count(mol, rings, principal_group, instances):
+    """The rings with the most principal-group instances, and the count of each ring."""
+    from .parent_selection import is_principal_group_on_ring
+    counts = {tuple(r): sum(1 for m in instances or () if is_principal_group_on_ring(mol, set(r), [m], principal_group))
+              for r in rings}
+    most = max(counts.values()) if counts else 0
+    return [r for r in counts if counts[r] == most], counts
+
+
+def _amine_tie(mol, principal_group):
+    from .benzene import _alphanumerical_name_key, is_benzene_ring, name_substituted_benzene
+    from .ring_assembly_screen import ring_is_in_biphenyl_assembly
+    from .seniority import get_principal_group
+    from ..metrics.provenance import isolated_provenance
+    from ..perception.functional_groups import detect_functional_groups
+    instances = get_principal_group(mol, detect_functional_groups(mol))[1] or []
+    amine_ns = {a for m in instances for a in ([m] if isinstance(m, int) else m)
+                if mol.GetAtomWithIdx(a).GetSymbol() == 'N' and not mol.GetAtomWithIdx(a).IsInRing()}
+    rings = [tuple(r) for r in mol.GetRingInfo().AtomRings() if is_benzene_ring(mol, r)]
+    benzene_atoms = {a for r in rings for a in r}
+    if not amine_ns or any(nb.GetIsAromatic() and nb.GetIdx() not in benzene_atoms
+                           for n in amine_ns for nb in mol.GetAtomWithIdx(n).GetNeighbors()):
+        return UNDECIDED, None                  # a heteroaromatic ring on the nitrogen: not a benzene choice
+    tied, counts = _tied_on_count(mol, rings, principal_group, instances)
+    if len(tied) < 2:
+        return UNDECIDED, None
+    if any(ring_is_in_biphenyl_assembly(mol, r) for r in tied):
+        return ASSEMBLY, None
+    if len(tied) > _MAX_TIED_RINGS:
+        return UNDECIDED, None
+    parts = {}
+    for ring in tied:
+        got = _amine_ring_key(mol, ring, amine_ns, principal_group)
+        if got is None or -got[0][0] != counts[ring]:
+            return UNDECIDED, None
+        parts[ring] = got
+    best = min(got[0] for got in parts.values())
+    still = [ring for ring in tied if parts[ring][0] == best]
+    if len(still) == 1:
+        return DECIDED, still[0]
+    if len(still) > _MAX_NAMED_TIES:
+        return UNDECIDED, None
+    candidates = []
+    for ring in still:                          # on: the groups on the nitrogen need their names
+        named = _nitrogen_group_prefixes(mol, parts[ring][2])
+        if named is None:
+            return UNDECIDED, None
+        prefixes = parts[ring][1] + named
+        candidates.append((ring, (best, tuple(loc for _, loc in sorted(prefixes, key=lambda p: (p[0], p[1]))))))
+
+    def name_of(ring):
+        oriented, subs = parts[ring][3], parts[ring][4]
+        with isolated_provenance():
+            return name_substituted_benzene(mol, ring, oriented, subs, assembly_label=False)
+    pick = choose(candidates, mol, name_of, _alphanumerical_name_key)
+    return (DECIDED, pick) if pick is not None else (UNDECIDED, None)
+
+
+def _amine_ring_key(mol, ring, amine_ns, principal_group):
+    """``(positional key, ring prefixes, nitrogen groups, numbering, substituents)`` of one benzene ring: each ring atom
+    bonded to an amine nitrogen of ``amine_ns`` is a suffix position, every other group on that nitrogen a prefix with
+    the letter locant 'N' (``nitrogen groups``: ``(atoms, first atom)``, named by :func:`_nitrogen_group_prefixes` only
+    where the positional key ties), the collector's groups on the other ring atoms prefixes with their numbers (``ring
+    prefixes``: ``(alpha_sort_key, locant)``). None for a group off the numbering or a ring prefix without a name."""
+    from .benzene import get_benzene_substituents, orient_benzene
+    from ..assembly.naming_utils import alpha_sort_key
+    subs = get_benzene_substituents(mol, ring, principal_group)
+    on_ring = {a: nb.GetIdx() for a in ring for nb in mol.GetAtomWithIdx(a).GetNeighbors() if nb.GetIdx() in amine_ns}
+    oriented = orient_benzene(mol, ring, subs, principal_group_positions=set(on_ring) or None)
+    locant = {atom: i + 1 for i, atom in enumerate(oriented)}
+    groups = []
+    for a, n in on_ring.items():
+        for x in mol.GetAtomWithIdx(n).GetNeighbors():
+            if x.GetIdx() == a or x.GetAtomicNum() == 1:
+                continue
+            comp, stack = {x.GetIdx()}, [x.GetIdx()]
+            while stack:                        # the nitrogen is acyclic: this side never reaches the ring again
+                for nbr in mol.GetAtomWithIdx(stack.pop()).GetNeighbors():
+                    j = nbr.GetIdx()
+                    if j != n and j not in comp:
+                        comp.add(j)
+                        stack.append(j)
+            groups.append((comp, x.GetIdx()))
+    prefixes = []
+    for atom, group in subs.items():
+        if atom in on_ring:
+            continue
+        if atom not in locant:
+            return None
+        for sub in group:
+            name = sub.get('name') or ''
+            if sub.get('unnameable') or not name or name == 'unknown':
+                return None
+            prefixes.append((alpha_sort_key(name), (_NUMBER, locant[atom])))
+    positional = (-len(on_ring), tuple(sorted(locant[a] for a in on_ring)), -(len(prefixes) + len(groups)),
+                  tuple(sorted([loc for _, loc in prefixes] + [(_LETTER, 'N')] * len(groups))))
+    return positional, prefixes, groups, oriented, subs
+
+
+def _nitrogen_group_prefixes(mol, groups):
+    """``[(alpha_sort_key, (letter, 'N'))]`` of the groups on the amine nitrogens of one ring, each named whole by the
+    shared substituent namer (the other ring with its own groups: '(4-amino-3-chlorophenyl)'); None when one has no
+    name."""
+    from ..assembly.naming_utils import alpha_sort_key
+    from ..assembly.substituent_naming import name_substituent_fragment
+    out = []
+    for comp, start in groups:
+        try:
+            name = name_substituent_fragment(mol, sorted(comp), start,
+                                             [i for i in range(mol.GetNumAtoms()) if i not in comp])
+        except Exception:  # noqa: BLE001 - no name: the citation order is undecided
+            name = None
+        if not name:
+            return None
+        out.append((alpha_sort_key(name), (_LETTER, 'N')))
+    return out
 
 
 def amine_joins_aromatic_rings(mol) -> bool:
@@ -202,13 +363,20 @@ def suffix_path_parent(mol, rings, principal_group, principal_group_atoms, alnum
     def pg_count(ring):
         return sum(1 for m in principal_group_atoms or ()
                    if is_principal_group_on_ring(mol, set(ring), [m], principal_group))
-    if legacy(mol, principal_group):
+    if isotope_scope():
         return None, False
+    if (principal_group or '').endswith('amine') and amine_joins_aromatic_rings(mol):
+        verdict, ring = amine_tie(mol, principal_group)
+        return (ring, False) if verdict == DECIDED else (None, verdict == ASSEMBLY)
     counts = {tuple(r): pg_count(r) for r in rings}
     most = max(counts.values()) if counts else 0
     tied = [r for r in counts if counts[r] == most]
     if len(tied) < 2:
         return (tied[0] if tied else None), False
+    from .ring_assembly_screen import ring_is_in_biphenyl_assembly
+    # a tied ring in a ring assembly: the assembly is the senior parent, so no single ring's name is the PIN (a label
+    # only; the choice among the single rings stands)
+    assembly = any(ring_is_in_biphenyl_assembly(mol, r) for r in tied)
     built, candidates = {}, []
     for ring in tied:
         subs = get_benzene_substituents(mol, ring, principal_group)
@@ -222,7 +390,7 @@ def suffix_path_parent(mol, rings, principal_group, principal_group_atoms, alnum
         with isolated_provenance():           # a candidate's records never reach the name that ships
             return name_substituted_benzene(mol, ring, oriented, subs, assembly_label=False)
     pick = choose(candidates, mol, name_of, alnum_key)
-    return pick, (pick is None and unnamed_rival(candidates, None))
+    return pick, assembly or (pick is None and unnamed_rival(candidates, None))
 
 
 def prefer(mol, scored, built, principal_group, alnum_key):
@@ -236,16 +404,35 @@ def prefer(mol, scored, built, principal_group, alnum_key):
         from ..perception.functional_groups import detect_functional_groups
         from .seniority import get_principal_group
         group_atoms = get_principal_group(mol, detect_functional_groups(mol))[1]
+    from ..metrics.provenance import record_non_pin_label
+    joined = (principal_group or '').endswith('amine') and amine_joins_aromatic_rings(mol) and not isotope_scope()
+    verdict, decided = amine_tie(mol, principal_group) if joined else (None, None)
     if legacy(mol, principal_group):
-        return min(scored, key=lambda rn: alnum_key(rn[1]))
-    keys = [(ring, ring_rule_key(o, subs, pos, mol, group_atoms)) for ring, (o, subs, pos) in built]
+        chosen = min(scored, key=lambda rn: alnum_key(rn[1]))
+        if verdict == ASSEMBLY:
+            record_non_pin_label(chosen[1], rule=ASSEMBLY_RIVAL[0], detail=ASSEMBLY_RIVAL[1])
+        return chosen
     names = {tuple(r): nm for r, nm in scored}
-    pick = choose(keys, mol, names.get, alnum_key)
+    if verdict == DECIDED:
+        keys, pick = None, decided
+    else:
+        keys = [(ring, ring_rule_key(o, subs, pos, mol, group_atoms)) for ring, (o, subs, pos) in built]
+        pick = choose(keys, mol, names.get, alnum_key)
     chosen = (pick, names[pick]) if pick in names else min(scored, key=lambda rn: alnum_key(rn[1]))
     if (pick is not None and pick not in names) or (pick is None and unnamed_rival(keys, chosen[0])):
-        from ..metrics.provenance import record_non_pin_label
+        # the preferred ring has no name (another ring's name ships) or a tied ring has none (no comparison)
         record_non_pin_label(chosen[1], rule=UNNAMED_RIVAL[0], detail=UNNAMED_RIVAL[1])
+    elif principal_group is None and _assembly_in(mol):
+        record_non_pin_label(chosen[1], rule=ASSEMBLY_RIVAL[0], detail=ASSEMBLY_RIVAL[1])
     return chosen
+
+
+def _assembly_in(mol) -> bool:
+    """A benzene ring of ``mol`` is in a ring assembly: with no principal group every ring ties on and the
+    assembly, which has more rings, is the senior parent."""
+    from .benzene import is_benzene_ring
+    from .ring_assembly_screen import ring_is_in_biphenyl_assembly
+    return any(ring_is_in_biphenyl_assembly(mol, r) for r in mol.GetRingInfo().AtomRings() if is_benzene_ring(mol, r))
 
 
 def labelled(features, name):
