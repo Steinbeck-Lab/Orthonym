@@ -184,17 +184,21 @@ def test_a_strict_path_pin_verified_by_its_constitution_is_emitted():
 
 
 def test_a_retained_trivial_name_is_emitted_only_with_trivial_fallback():
-    # 'dichlorodiphenyltrichloroethane': no Blue Book hit, and the strict path builds no PIN for it.
-    # This was 'bisphenol a' until PIN class program batch 2 (Task 10) named that one
-    # '4,4'-(propane-2,2-diyl)diphenol' at the default tier (the Blue Book),
-    # 'diethylstilbestrol' until its multiplicative name with the (3E) hex-3-ene-3,4-diyl
-    # group was built, and 'rhapontigenin' until the ring with the most
-    # principal groups became the parent:
-    # '5-[2-(3-hydroxy-4-methoxyphenyl)ethenyl]benzene-1,3-diol'.
-    smi = "Clc1ccc(C(c2ccc(Cl)cc2)C(Cl)(Cl)Cl)cc1"
-    assert_default_tier_declines(smi)
+    # 'isofulminic acid': no Blue Book hit, and the strict path builds no name for it. This was
+    # 'bisphenol a' until PIN class program batch 2 (Task 10) named that one '4,4'-(propane-2,2-diyl)
+    # diphenol' at the default tier (the Blue Book), 'diethylstilbestrol' until its
+    # multiplicative name with the (3E) hex-3-ene-3,4-diyl group was built,
+    # 'rhapontigenin' until the ring with the most principal groups became the parent (
+    #), and 'dichlorodiphenyltrichloroethane' until lane lbt named its
+    # '[2,2,2-trichloro-1-(4-chlorophenyl)ethyl]' group: the pipeline now builds '1-chloro-4-[2,2,2-
+    # trichloro-1-(4-chlorophenyl)ethyl]benzene', below the PIN (two identical rings on one linker
+    # take the multiplicative name), so the fallback for a failed naming no longer fires for it.
+    # Of the 198 PIN-denied retained names, this is the one the pipeline still cannot name.
+    smi = "[C-]#[N+]O"
+    plain = Orthonym().name_tiered(smi)                 # no systematic name: 'UNNAMEABLE', not NO_VERIFIED_PIN
+    assert plain["tier"] == "abstain" and not plain["is_pin"], plain
     row = Orthonym(trivial_fallback=True).name_tiered(smi)
-    assert row["name"] == "dichlorodiphenyltrichloroethane" and row["source"] == "trivial_retained", row
+    assert row["name"] == "isofulminic acid" and row["source"] == "trivial_retained", row
     assert_full_rt(row["name"], smi)
 
 

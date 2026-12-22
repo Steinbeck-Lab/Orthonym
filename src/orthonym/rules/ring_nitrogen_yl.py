@@ -96,8 +96,29 @@ def large_substituent_in_scope(mol, start_idx: int, sub_atoms, ring_atoms) -> bo
     like, a worse name than the ester name another route gives."""
     from .replacement_chain_prefix import replacement_chain_prefix
     return (ring_yl_in_scope(mol, start_idx, sub_atoms) or ring_yl_branch_in_scope(mol, sub_atoms, ring_atoms)
-            or _acyclic_without_carbonyl(mol, sub_atoms)
+            or _acyclic_without_carbonyl(mol, sub_atoms) or _benzene_rings_without_carbonyl(mol, sub_atoms)
             or replacement_chain_prefix(mol, list(sub_atoms), start_idx) is not None)
+
+
+def _benzene_rings_without_carbonyl(mol, sub_atoms) -> bool:
+    """True when every ring atom of ``sub_atoms`` lies in exactly one ring, a benzene ring, and no atom carries a double
+    bond to oxygen: an aryl or aralkyl group ('(4-butylphenyl)methyl'). Two benzene rings that tie for the parent are
+    compared by their names (``benzene_parent_choice``), so each ring must be nameable with the other as a prefix."""
+    from .benzene import is_benzene_ring
+    from .benzene_parent_choice import keep_main
+    if keep_main(mol):
+        return False
+    ring_info = mol.GetRingInfo()
+    rings = [r for r in ring_info.AtomRings() if set(r) <= set(sub_atoms)]
+    for i in sub_atoms:
+        atom = mol.GetAtomWithIdx(i)
+        if any(b.GetBondTypeAsDouble() == 2.0 and b.GetOtherAtom(atom).GetSymbol() == "O" for b in atom.GetBonds()):
+            return False
+        if atom.IsInRing():
+            mine = [r for r in rings if i in r]
+            if ring_info.NumAtomRings(i) != 1 or len(mine) != 1 or not is_benzene_ring(mol, mine[0]):
+                return False
+    return True
 
 
 def _acyclic_without_carbonyl(mol, sub_atoms) -> bool:
