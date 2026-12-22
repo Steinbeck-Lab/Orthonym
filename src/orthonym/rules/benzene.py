@@ -1363,7 +1363,10 @@ def _chalcogen_linked_carbon_substituent(
     sub_atoms = _bfs_substituent_atoms(mol, e_idx, ring_atoms)
     if any(mol.GetAtomWithIdx(a).GetIsAromatic() for a in sub_atoms):
         if not others[0].IsInRing():
-            return None
+            # (lane lbt) an aralkyl R of benzene rings only is named whole ('{[(4-chlorophenyl)methyl]selanyl}'), so
+            # the ring that carries it can be compared with the other ring for the parent (benzene_parent_choice)
+            from .benzene_parent_choice import aralkyl_chalcogen_prefix
+            return aralkyl_chalcogen_prefix(mol, sub_atoms, e_idx, others[0].GetIdx(), set(ring_atoms))
         # An R whose carbon bonded to E is a ring atom is a ring-yl: '(R)oxy',
         # '(R)sulfanyl' ('2-[(pyridin-3-yl)oxy]pyrazine (PIN)',
         # the Blue Book), named whole by the shared namer below, which
@@ -5666,16 +5669,6 @@ def _join_benzene_prefixes(prefixes: List[str]) -> str:
     return result
 
 
-def _ring_carbon_linked(mol, ring: Tuple[int, ...]) -> bool:
-    """A ring atom has a non-ring carbon neighbour."""
-    ring_set = set(ring)
-    for a in ring:
-        for nbr in mol.GetAtomWithIdx(a).GetNeighbors():
-            if nbr.GetIdx() not in ring_set and nbr.GetSymbol() == 'C':
-                return True
-    return False
-
-
 def _ring_substituent_count(mol, ring: Tuple[int, ...]) -> int:
     """The number of bonds from the ring's atoms to non-ring heavy atoms."""
     ring_set = set(ring)
@@ -5737,10 +5730,11 @@ def _select_benzene_parent_ring(mol, principal_group_atoms=None,
         # flipped parent rings with the input SMILES order); then lowest
         # canonical-rank tuple (a structure-derived, spelling-independent total
         # order).
-        return (-_pcg_count(ring),
-                0 if _ring_carbon_linked(mol, ring) else 1,
-                -_ring_substituent_count(mol, ring),
-                tuple(sorted(ranks[a] for a in ring)))
+        # (lane lbt) the 'carbon-linked' tier that stood here has no rule behind it; the name-based choice of
+        # ``benzene_parent_choice`` decides a tie first, this key is its fallback.
+        from .benzene_parent_choice import carbon_linked, legacy
+        return (-_pcg_count(ring), (0 if carbon_linked(mol, ring) else 1) if legacy(mol, principal_group) else 0,
+                -_ring_substituent_count(mol, ring), tuple(sorted(ranks[a] for a in ring)))
 
     return min(benzene_rings, key=_key)
 
@@ -5766,8 +5760,11 @@ def _benzene_parent_candidates(mol) -> List[Tuple[int, ...]]:
 
     ranks = list(Chem.CanonicalRankAtoms(mol, breakTies=True))
 
+    from .benzene_parent_choice import carbon_linked, legacy          # the old pre-filter where it still stands
+    _old = legacy(mol)
+
     def _tier(ring: Tuple[int, ...]):
-        return (0 if _ring_carbon_linked(mol, ring) else 1, -_ring_substituent_count(mol, ring))
+        return ((0 if carbon_linked(mol, ring) else 1) if _old else 0, -_ring_substituent_count(mol, ring))
 
     best_tier = min(_tier(r) for r in benzene_rings)
     tied = [r for r in benzene_rings if _tier(r) == best_tier]
@@ -5821,11 +5818,11 @@ def _preferred_benzene_parent_ring(mol):
     # Computed ONCE for the molecule (it is ring-independent) rather than per
     # candidate ring, so the extra perception cost is paid at most once.
     _pg = _molecule_principal_group(mol)
-    scored = []
+    scored, keys = [], []
     for ring_atoms in candidates:
         substituents = get_benzene_substituents(mol, ring_atoms)
         if not substituents:
-            nm = "benzene"
+            nm, oriented_ring, pcg_positions = "benzene", tuple(ring_atoms), ()
         else:
             # W3-P04: anchor the principal characteristic group to
             # the lowest locant before detachable substituents (mirrors the
@@ -5847,11 +5844,13 @@ def _preferred_benzene_parent_ring(mol):
             )
             nm = name_substituted_benzene(mol, ring_atoms, oriented_ring, substituents,
                                           assembly_label=False)
+        keys.append((tuple(ring_atoms), (oriented_ring, substituents, pcg_positions)))
         if nm:
             scored.append((ring_atoms, nm))
     if not scored:
         return None
-    return _note_tie(mol, scored, min(scored, key=lambda rn: _alphanumerical_name_key(rn[1])), is_benzene_ring,
+    from .benzene_parent_choice import prefer      # -3, a backstop label
+    return _note_tie(mol, scored, prefer(mol, scored, keys, _pg, _alphanumerical_name_key), is_benzene_ring,
                      _alphanumerical_name_key)
 
 

@@ -11,13 +11,9 @@ from orthonym.cli import _tiered_namer
 pytestmark = pytest.mark.opsin_gate
 
 
-@pytest.mark.parametrize("smiles", [
-    "C1=CC=C(C=C1)COC2=CC=CC=C2",                      # (phenoxymethyl)benzene: '(benzyloxy)benzene' is earlier
-    "Fc1cccc(Oc2cccc(C)c2)c1",                         # 1-(3-fluorophenoxy)-3-methylbenzene: 'fluoromethylphenoxy...'
-])
-def test_a_choice_that_loses_the_tie_is_no_pin(smiles):
-    row = _tiered_namer("pin", "best-effort").name_tiered(smiles)
-    assert row["tier"] != "pin_verified" and not row["is_pin"], row
+# (lane lbt) the two rows of the label test left it: the selector compares both rings by the criteria now
+# (rules/benzene_parent_choice.py) and ships the PINs '(benzyloxy)benzene' and '1-fluoro-3-(3-methylphenoxy)benzene'
+# (test_decided_choices_keep_their_name below); the label covers only a tie the selector cannot compare.
 
 
 @pytest.mark.parametrize("smiles", [
@@ -31,6 +27,12 @@ def test_a_choice_the_criteria_confirm_keeps_the_pin(smiles):
 
 @pytest.mark.parametrize("smiles,name", [
     ("Cc1ccc(COc2ccccc2)cc1", "1-methyl-4-(phenoxymethyl)benzene"),   # more prefixes decide
+    # change-asserted-value (lane lbt): was '(phenoxymethyl)benzene' below the PIN; one prefix on each ring, so
+    # decides: 'benzyloxy' is earlier than 'phenoxymethyl' (the gold row V-3 moved with it)
+    ("C1=CC=C(C=C1)COC2=CC=CC=C2", "(benzyloxy)benzene"),
+    # change-asserted-value (lane lbt): was below the PIN as '1-(3-fluorophenoxy)-3-methylbenzene'
+    # 'fluoromethylphenoxy' is earlier than 'fluorophenoxymethyl'
+    ("Fc1cccc(Oc2cccc(C)c2)c1", "1-fluoro-3-(3-methylphenoxy)benzene"),
     ("Clc1ccc(Oc2ccc(Cl)cc2)cc1", "1,1'-oxybis(4-chlorobenzene)"),     # identical rings: multiplicative
 ])
 def test_decided_choices_keep_their_name(smiles, name):

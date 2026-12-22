@@ -3,10 +3,9 @@
 "the maximum number of substituents cited as prefixes" (the Blue Book), then the lower locant
 set, the lower locants in order of citation and the earlier name in alphanumerical
 order ('1-bromo-3-[(3-chlorophenyl)methyl]benzene (PIN) [not 1-[(3-bromophenyl)methyl]-3-chlorobenzene]').
-The candidates of ``_benzene_parent_candidates`` are pre-filtered by a 'carbon-linked' tier, a determinism device with
-no rule behind it: of two rings that tie on the ring on the CH2 of '(phenoxymethyl)benzene' is kept and the
-O-linked ring is never compared, though '(benzyloxy)benzene' is earlier. Here every ring that ties on is named
-the same way and the criteria above are applied to the names; when the shipped choice loses, its name is kept below
+The selector itself applies these criteria (``benzene_parent_choice``); this guard covers a tie the selector leaves
+undecided or a tied ring it never named: every ring that ties on is named the same way and the criteria above
+are applied to the names; when the shipped choice loses, its name is kept below
 the PIN label (the name itself does not change). A tied ring that cannot be named, a name with a suffix, or an
 isotopically modified molecule (decides before) leaves the label as it was.
 """

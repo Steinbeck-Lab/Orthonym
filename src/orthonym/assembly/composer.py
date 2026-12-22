@@ -3693,8 +3693,9 @@ def _assemble_benzene_name(features: Any, style: str) -> str:
 
     # Generate systematic name (detected_fgs hoisted above the orientation call,
     # which now needs it for the shared functional-class promotion guard).
-    _bz_name = name_substituted_benzene(mol, ring_atoms, oriented_ring, substituents, detected_fgs,
-                                        principal_group=_pg)
+    from ..rules.benzene_parent_choice import labelled    # (lane lbt) an unnamed tied ring: below the PIN
+    _bz_name = labelled(features, name_substituted_benzene(mol, ring_atoms, oriented_ring, substituents, detected_fgs,
+                                                           principal_group=_pg))
 
     # ── M3 Task 2 (task-W2 extension): jar-independent whole-graph
     # atom-coverage close, mirroring the heterocycle close at

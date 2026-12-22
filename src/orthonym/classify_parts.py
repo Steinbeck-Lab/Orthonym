@@ -460,9 +460,22 @@ def senior_ring_and_type(self, features, _principal_ring_system, atom_rings):
                 if all(_ibr(features.mol, r) for r in atom_rings):
                     # the ring with more principal-group
                     # instances wins before any substituent count.
-                    _det_ring = _sbpr(features.mol,
-                                      features.principal_group_atoms,
-                                      features.principal_group)
+                    # (lane lbt) then -3 and on the
+                    # names (benzene_parent_choice); the structure-only key is
+                    # the fallback for an undecided tie.
+                    from .rules.benzene import _alphanumerical_name_key
+                    from .rules.benzene_parent_choice import suffix_path_parent
+                    _det_ring, _unnamed = suffix_path_parent(
+                        features.mol, atom_rings, features.principal_group,
+                        features.principal_group_atoms,
+                        _alphanumerical_name_key)
+                    # the composer puts the name below the PIN when a tied
+                    # rival ring cannot be named (nothing to compare it with)
+                    features.benzene_parent_unnamed_rival = _unnamed
+                    if _det_ring is None:
+                        _det_ring = _sbpr(features.mol,
+                                          features.principal_group_atoms,
+                                          features.principal_group)
             features.principal_ring = (
                 _det_ring if _det_ring is not None
                 else atom_rings[0]

@@ -79,15 +79,13 @@ def test_systematic_pin_replaces_the_trivial_name(smiles, pin):
 
 
 @pytest.mark.opsin_gate
-@pytest.mark.parametrize("smiles,trivial", [
-    # 'dichlorodiphenyltrichloroethane' has no Blue Book hit and the systematic pipeline builds no PIN for
-    # it; 'bisphenol a' was this row until batch 2 named it (above), 'diethylstilbestrol' until its
-    # (3E) multiplicative name was built, 'rhapontigenin' until its parent was chosen by (above)
-    ("Clc1ccc(C(c2ccc(Cl)cc2)C(Cl)(Cl)Cl)cc1", "dichlorodiphenyltrichloroethane"),
-])
-def test_trivial_name_is_the_last_resort_labelled_non_pin(smiles, trivial):
-    r = _tiered(smiles)
-    assert r["name"] == trivial, r
+def test_a_systematic_name_replaces_the_last_resort_below_the_pin():
+    # 'dichlorodiphenyltrichloroethane', the trivial last resort ('bisphenol a', 'diethylstilbestrol' and
+    # 'rhapontigenin' were this row before, until a systematic name was built), left it in lane lbt: the benzene
+    # collector names the '[2,2,2-trichloro-1-(4-chlorophenyl)ethyl]' group now. Not the PIN: two identical
+    # 4-chlorophenyl units on one linker take the multiplicative name, which is not built here
+    r = _tiered("Clc1ccc(C(c2ccc(Cl)cc2)C(Cl)(Cl)Cl)cc1")
+    assert r["name"] == "1-chloro-4-[2,2,2-trichloro-1-(4-chlorophenyl)ethyl]benzene", r
     assert r["tier"] != "pin_verified" and not r["is_pin"], r
 
 
