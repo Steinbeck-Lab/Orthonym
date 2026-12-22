@@ -462,11 +462,13 @@ def test_t6_mutation_a_twin_without_the_rerun_leaves_the_best_effort_label_below
     assert row["tier"] == "pin_unverified" and not row["is_pin"], row
 
 
-def test_t6_a_name_with_a_breadth_piece_stays_below_the_pin_at_best_effort():
+def test_t6_a_name_with_a_breadth_piece_stays_below_the_pin_at_best_effort(monkeypatch):
     # (PB merge) the sulfinylbenzimidazole used before is named by the strict first run since lane P ('methanesulfinyl'); the dihydropyridazinyl prefix below is still a breadth piece; (lane rdc) its
     # aminoethanol is certified now (an 'amino' unit counts as covered), so the witness carries a methylene; (lane lsox) the
-    # strict linked writer builds that piece now: with the writer off it is a breadth piece by construction
+    # strict linked writer builds that piece now: with the writer off it is a breadth piece by construction; (lane lacet)
+    # the re-run certificate reads its '[(ring-yl)methyl]' unit and keeps the same PIN without the writer, so it is off
     from tests.support.linked_writer import linked_writer_off
+    _without_the_rerun_certificate(monkeypatch)
     with linked_writer_off():
         row = _best_effort_row("CN(CCO)CC1=CNNC=C1")
     assert row["tier"] == "pin_unverified" and not row["is_pin"], row
