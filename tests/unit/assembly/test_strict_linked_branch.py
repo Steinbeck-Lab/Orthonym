@@ -121,12 +121,16 @@ def test_without_the_writer_the_certificate_ships_the_same_pin(smiles, name):
 
 
 @pytest.mark.opsin_gate
-def test_the_anilino_adenine_stays_below_the_pin():
+@pytest.mark.parametrize("tier", ["pin", "best-effort"])
+def test_the_anilino_adenine_is_the_diamine_pin(tier):
+    # The amine nitrogen at C8 is a principal-group instance: the PIN cites both amines as suffixes, the aryl group
+    # on its nitrogen as an N8-prefix (the Blue Book: 'N1-(4-aminophenyl)-N4-phenylbenzene-1,4-
+    # diamine (PIN)'), never the prefix form '8-(4-chloroanilino)-...purin-6-amine' this test kept below the PIN
+    # (2026-12-17). The fused namer reads the nitrogen with the suffix namer since lane lnbr (2026-12-23).
     from orthonym.cli import _tiered_namer
-    row = _tiered_namer("pin", "pin").name_tiered("Nc1ncnc2c1nc(Nc1ccc(Cl)cc1)n2C")
-    assert row["tier"] != "pin_verified", row
-    row = _tiered_namer("pin", "best-effort").name_tiered("Nc1ncnc2c1nc(Nc1ccc(Cl)cc1)n2C")
-    assert row["tier"] != "pin_verified", row
+    row = _tiered_namer("pin", tier).name_tiered("Nc1ncnc2c1nc(Nc1ccc(Cl)cc1)n2C")
+    assert (row["tier"], row["name"]) == ("pin_verified", "N8-(4-chlorophenyl)-9-methyl-9H-purine-6,8-diamine"), row
+    assert "anilino" not in row["name"]
 
 
 @pytest.mark.parametrize("mapped", [

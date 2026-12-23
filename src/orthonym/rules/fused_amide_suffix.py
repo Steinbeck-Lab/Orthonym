@@ -126,16 +126,17 @@ def fused_heterocycle_n_amide(mol, start_idx: int, excluded: Set[int], chain_ato
 def fused_n_sources(mol, substituents: Dict, atom_mapping: Dict) -> Optional[List]:
     """The italic-N prefix sources ``('n', name, locants)`` of ``rules.fused_rings._assemble_fused_heterocycle_name``:
     a bare 'N' per group, or, for two or more ring carboxamides of which a nitrogen carries a group, the N-locant of
-    each group's own nitrogen (the Blue Book: 'N1-methylbutanediamide (PIN)'). None (decline)
-    when a symmetry of the ring system that keeps every other locant would give the nitrogens lower locants (
-    the producer does not renumber for them)."""
+    each group's own nitrogen (the Blue Book: 'N1-methylbutanediamide (PIN)'); the same for two
+    or more amine suffixes ('N4,2-dimethylpentane-2,4-diamine (PIN)'). When a symmetry of
+    the ring system that keeps every other locant gives the nitrogens lower locants, the N-locants are read
+    on it; None (decline) when a stereodescriptor sits on the ring system as well."""
     counts = substituents.get('n_substituents') or {}
     by_locant = {loc: names for loc, names in (substituents.get('n_by_locant') or {}).items() if names}
     amides = (substituents.get('suffix_groups') or {}).get('carboxamide') or []
-    if len(amides) < 2 or not by_locant:
+    if len(amides or substituents.get('amino_substituents') or ()) < 2 or not by_locant:
         return [('n', name, ['N'] * count) for name, count in counts.items()]
     if sum(len(v) for v in by_locant.values()) != sum(counts.values()):
-        return None                     # an N group of another nitrogen: not one amide's
+        return None                     # an N group of another nitrogen: not one amide's or amine's
     from .benzene_polyamide import _symmetry_images
     from ..assembly.naming_utils import alpha_sort_key
     ring = {a: loc for a, loc in atom_mapping.items() if mol.GetAtomWithIdx(a).IsInRing()}
@@ -159,17 +160,38 @@ def fused_n_sources(mol, substituents: Dict, atom_mapping: Dict) -> Optional[Lis
                       for nm in sorted({n for names in moved.values() for n in names}, key=alpha_sort_key))
         return (all_n, first)
 
-    here = key(dict(ring))
+    best, best_key = None, key(dict(ring))
     for image in _symmetry_images(mol, ring):
         keeps = all(sorted(map(order, (image[atom_of[loc]] for loc in locs))) == sorted(map(order, locs))
                     for locs in fixed)
-        if keeps and key(image) < here:
+        # the atom that takes a locant carries the hydrogen the old holder of that locant did: an image that moves
+        # an indicated hydrogen ('1H' to '3H') or a hydro prefix names another tautomer
+        keeps = keeps and all(mol.GetAtomWithIdx(a).GetTotalNumHs() == mol.GetAtomWithIdx(atom_of[image[a]]).GetTotalNumHs()
+                              for a in ring if image[a] in atom_of)
+        if keeps and key(image) < best_key:
+            best, best_key = image, key(image)
+    if best is not None:
+        # a symmetry that keeps every other locant gives the substituted nitrogens lower locants:
+        # 'N3-methylacridine-3,6-diamine'. Only the N-locants move, so they are read on that numbering; a
+        # stereodescriptor on the ring system, whose locant the image would move, keeps the decline (one in a
+        # substituent is cited inside its prefix: 'N3-[(1S)-1-phenylethyl]acridine-3,6-diamine').
+        if _ring_stereo(mol, ring):
             return None
+        by_locant = {best[atom_of[loc]]: names for loc, names in by_locant.items()}
     sources: Dict[str, List[str]] = {}
     for loc in sorted(by_locant, key=order):
         for name in by_locant[loc]:
             sources.setdefault(name, []).append(f"N{loc}")
     return [('n', name, locs) for name, locs in sources.items()]
+
+
+def _ring_stereo(mol, ring) -> bool:
+    """True when an atom of the ring system ``ring`` is a stereocentre or an atom of a stereogenic double bond."""
+    from rdkit import Chem
+    if any(mol.GetAtomWithIdx(a).GetChiralTag() != Chem.ChiralType.CHI_UNSPECIFIED for a in ring):
+        return True
+    return any(b.GetStereo() != Chem.BondStereo.STEREONONE
+               and (b.GetBeginAtomIdx() in ring or b.GetEndAtomIdx() in ring) for b in mol.GetBonds())
 
 
 def carbamoyl_prefix(n_substituents: List[str]) -> Optional[str]:

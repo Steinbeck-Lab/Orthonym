@@ -96,7 +96,8 @@ def name_substituted_purine(mol) -> Optional[str]:
         if sat is None:
             continue
 
-        subs = get_fused_heterocycle_substituents(mol, atom_mapping)
+        from .fused_amine_branches import amine_is_principal, core_is_the_amine_parent
+        subs = get_fused_heterocycle_substituents(mol, atom_mapping, amines=amine_is_principal(mol))
 
         # ``get_fused_heterocycle_substituents`` silently ``continue``s past any
         # exocyclic branch it cannot identify, so its output can be MISSING a
@@ -137,6 +138,10 @@ def name_substituted_purine(mol) -> Optional[str]:
             continue
 
         parent = f"{sat}H-purine"
+        branches = subs.get('amine_branch_atoms')
+        if branches and not core_is_the_amine_parent(mol, set(atom_mapping), branches,
+                                                     len(subs.get('amino_substituents') or ())):
+            return None   # the amine joins a ring system senior to purine: that ring is the parent amine
         return _assemble_fused_heterocycle_name(mol, parent, subs, atom_mapping)
 
     return None
@@ -193,7 +198,7 @@ def _best_effort_augment_purine_subs(mol, atom_mapping, core_atoms, subs):
     """
     from .fused_rings import _exocyclic_atoms_accounted, _identify_fused_substituent
 
-    if _exocyclic_atoms_accounted(mol, core_atoms):
+    if _exocyclic_atoms_accounted(mol, core_atoms, amines=bool(subs.get('amines_read'))):
         return subs
 
     from ..metrics.provenance import best_effort_ctx

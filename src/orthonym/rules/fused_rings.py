@@ -47,6 +47,7 @@ from ..perception.rings import (
 )
 from ..perception.stereo import assign_stereochemistry
 from .fused_amide_suffix import fused_heterocycle_n_amide, fused_n_sources
+from .fused_amine_branches import amine_branches, amine_is_principal, label_when_another_parent, note_amine as _note_amine, usable_branch_name  # noqa: E501
 from .fused_ring_branch import acyclic_branch_record
 from .stereochemistry import (
     collect_ring_junction_stereo,
@@ -139,7 +140,7 @@ def _compute_general_indicated_h(mol, ring_atom_set: Set[int],
     return sorted(indicated, key=_sort_key)
 
 
-def _exocyclic_atoms_accounted(mol, core_atoms: Set[int]) -> bool:
+def _exocyclic_atoms_accounted(mol, core_atoms: Set[int], amines: bool = False) -> bool:
     """Source-level completeness check for algorithmic-path substituent naming.
 
     ``get_fused_heterocycle_substituents`` silently ``continue``s past any
@@ -151,7 +152,7 @@ def _exocyclic_atoms_accounted(mol, core_atoms: Set[int]) -> bool:
     exactly the set of substituents ``get_fused_heterocycle_substituents`` will
     discover (it re-runs the same ``_identify_fused_substituent`` traversal, which
     is read-only/idempotent). Returns False on any unidentifiable branch or any
-    heavy atom left unaccounted, so the caller returns None.
+    heavy atom left unaccounted, so the caller returns None. ``amines``: an amine N is read by the suffix side.
     """
     exocyclic = {
         a.GetIdx() for a in mol.GetAtoms()
@@ -166,7 +167,8 @@ def _exocyclic_atoms_accounted(mol, core_atoms: Set[int]) -> bool:
             nbr_idx = neighbor.GetIdx()
             if nbr_idx in core_atoms:
                 continue
-            sub_info = _identify_fused_substituent(mol, nbr_idx, core_atoms)
+            got = amines and amine_branches(mol, nbr_idx, set(core_atoms))
+            sub_info = {'atoms': [nbr_idx] + list(got[1])} if got else _identify_fused_substituent(mol, nbr_idx, core_atoms)
             if sub_info is None:
                 return False  # unnameable branch -> fail closed
             accounted.update(
@@ -2892,36 +2894,20 @@ def name_fused_heterocycle(mol):
     # of non-retained fused systems (deferred from a phase).
 
     # Find substituents on the core
-    substituents = get_fused_heterocycle_substituents(mol, atom_mapping)
+    amines = amine_is_principal(mol)
+    substituents = get_fused_heterocycle_substituents(mol, atom_mapping, amines=amines)
 
-    # (fail-closed routing): get_fused_heterocycle_substituents silently
-    # skips any exocyclic branch _identify_fused_substituent cannot name
-    # (``sub_info is None -> continue``), so the assembled name can DROP a whole
-    # substituent and denote a DIFFERENT molecule (a boronate / methanesulfonyl /
-    # silyl group on quinoline collapses to bare 'quinoline'). On the PIN/default
-    # path that group-dropping name is caught only by the downstream OPSIN
-    # gate, which FAILS OPEN when the jar is absent -> the wrong name ships. Under
-    # the general-engine tiers (valid / complete; general_fallback set) fail closed
-    # HERE: decline the catalog match so the namer's late-recovery re-routes the
-    # molecule through name_general (the universal never-None substituent
-    # recursion, +E1 gated) instead of shipping — or being blocked by — a
-    # group-dropping catalog name. ``_exocyclic_atoms_accounted`` re-runs the same
-    # read-only traversal and returns False on any unnameable branch or unaccounted
-    # heavy atom. It used to be gated on ``general_fallback_ctx`` (PIN path
-    # byte-identical).
-    #
-    # 2026-09-25 (pre-existing-failures plan, Task 4, TRIAGE row 88): the PIN
-    # tier now fails closed here too. "SUBSTITUTIVE NOMENCLATURE"
-    # (the Blue Book): the parent's substitutable hydrogen atoms "are
-    # substituted by nomenclaturally significant structural fragments represented
-    # either by prefixes and/or suffixes" -- a branch with no prefix is simply not
-    # in the name. With the gate off the PIN tier shipped
-    # '5-hydroxy-2,3-dihydro-1H-isoindole-1,3-dione' (C8H5NO3) for
-    # 5-hydroxythalidomide (C13H10N2O5): the 2-(2,6-dioxopiperidin-3-yl) branch,
-    # which only the best-effort substituent namer can build, was dropped. With
-    # the gate on the same candidate was voided, so no shipped PIN name changes;
-    # a declined catalog match lets the next producer try instead.
-    if not _exocyclic_atoms_accounted(mol, set(atom_mapping)):
+    # Fail closed (every tier): ``get_fused_heterocycle_substituents`` skips a branch
+    # ``_identify_fused_substituent`` cannot name, so the name could drop a whole
+    # group and denote another molecule (a boronate on quinoline as bare 'quinoline';
+    # 5-hydroxythalidomide as '5-hydroxy-2,3-dihydro-1H-isoindole-1,3-dione', C8H5NO3
+    # for C13H10N2O5). (the Blue Book): the substitutable hydrogen atoms
+    # "are substituted by nomenclaturally significant structural fragments represented
+    # either by prefixes and/or suffixes" -- a branch with no prefix is not in the name.
+    # ``_exocyclic_atoms_accounted`` re-runs the same traversal (an amine nitrogen
+    # read by the suffix side when ``amines``); a declined match lets the next
+    # producer try (name_general at the general-engine tiers).
+    if not _exocyclic_atoms_accounted(mol, set(atom_mapping), amines=amines):
         return None
 
     if not substituents:
@@ -2947,6 +2933,7 @@ def name_fused_heterocycle(mol):
     if numbering_held_by_drawn_alternation(mol, _core_smiles, atom_mapping):
         from ..metrics.provenance import record_non_pin_fragment
         record_non_pin_fragment(name)
+    label_when_another_parent(mol, name, atom_mapping, substituents)
     return (name, ring_atoms, atom_mapping, True)
 
 
@@ -3021,7 +3008,7 @@ def _exocyclic_amine_n_substituents(mol, n_idx: int, core_atoms):
             nm = name_substituent(mol, frag, b_idx)
         except Exception:                                     # noqa: BLE001
             nm = None
-        if not nm:
+        if not usable_branch_name(nm):
             return None
         names.append(nm)
         all_atoms.extend(frag)
@@ -3030,7 +3017,8 @@ def _exocyclic_amine_n_substituents(mol, n_idx: int, core_atoms):
 
 def get_fused_heterocycle_substituents(
     mol,
-    core_match: Dict[int, Any]
+    core_match: Dict[int, Any],
+    amines: bool = False,
 ) -> Dict:
     """
     Find substituents on a fused heterocycle core.
@@ -3042,6 +3030,7 @@ def get_fused_heterocycle_substituents(
     Args:
         mol: RDKit Mol object
         core_match: Dict mapping mol atom indices to IUPAC locants (int or str like '3a')
+        amines: the amine is principal: an amine N is read by the suffix side (``fused_amine_branches``)
 
     Returns:
         Dict with:
@@ -3065,6 +3054,7 @@ def get_fused_heterocycle_substituents(
         'amino_substituents': [], # list of locants for -NH2 (suffix: -amine)
         'suffix_groups': defaultdict(list),   # suffix_name -> list of locants (carboxylic acid, etc.)
         'other': [],  # For halogens, etc.
+        'amines_read': amines,
     }
 
     # Find which core atoms have substituents
@@ -3079,7 +3069,9 @@ def get_fused_heterocycle_substituents(
             if nbr_idx in core_atoms:
                 continue
 
-            # Identify the substituent
+            if amines and (_amine := amine_branches(mol, nbr_idx, core_atoms)):
+                _note_amine(result, locant, _amine)
+                continue
             sub_info = _identify_fused_substituent(mol, nbr_idx, core_atoms)
             if sub_info is None:
                 continue
@@ -3132,9 +3124,7 @@ def get_fused_heterocycle_substituents(
                 # `4-[(4-hydroxyanilino)methyl]phenol (PIN)`), but only on a parent
                 # whose own characteristic group outranks the amine -- there, a
                 # phenol. With no senior group present the amine cannot be demoted.
-                result['amino_substituents'].append(locant)
-                for _nm in _amine[0]:
-                    result['n_substituents'][_nm] += 1
+                _note_amine(result, locant, _amine)
             elif sub_type == 'functional':
                 # Other functional groups (nitro, hydroxy, methylamino, etc.)
                 # These are prefix substituents on the ring
@@ -4328,7 +4318,7 @@ def _renumber_core_for_suffix(mol, core_name, core_smiles, atom_mapping, substit
         return core_name, atom_mapping, substituents
     options = []
     for match, mapping, name in core_numberings(mol, core_smiles, atom_mapping):
-        subs = get_fused_heterocycle_substituents(mol, mapping)
+        subs = get_fused_heterocycle_substituents(mol, mapping, amines=bool(substituents.get('amines_read')))
         key = _key(subs)
         if key is None or len(key) != len(current_key):
             continue

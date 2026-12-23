@@ -88,7 +88,7 @@ FUNCTIONS = {
     "src/orthonym/rules/fused_rings.py::_identify_fused_substituent#1": 469,
     "src/orthonym/rules/fused_rings.py::_name_ortho_fused_generate_and_test#1": 373,
     "src/orthonym/rules/fused_rings.py::_try_partial_saturation_name#1": 241,
-    "src/orthonym/rules/fused_rings.py::name_fused_heterocycle#1": 246,
+    "src/orthonym/rules/fused_rings.py::name_fused_heterocycle#1": 231,
     "src/orthonym/rules/heterocycles.py::_mancude_hydro_select#1": 267,
     "src/orthonym/rules/heterocycles.py::_name_lambda_heteromonocycle#1": 202,
     "src/orthonym/rules/heterocycles.py::build_hw_name#1": 208,
@@ -150,7 +150,7 @@ FILES = {
     # ION3: +2 lines, the import and the call of the last charged rescue (rules/charged_fallback.py).
     "src/orthonym/namer.py": 10751,
     "src/orthonym/rules/benzene.py": 5887,
-    "src/orthonym/rules/fused_rings.py": 5573,
+    "src/orthonym/rules/fused_rings.py": 5563,
     "src/orthonym/rules/heterocycles.py": 5712,
     "src/orthonym/rules/ions.py": 7615,
     "src/orthonym/rules/multiplicative.py": 5197,
