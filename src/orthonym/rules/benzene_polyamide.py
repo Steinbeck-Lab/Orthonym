@@ -85,31 +85,67 @@ def polycyclic_polyamide_prefixes(mol, substituents: Dict[int, List[Dict]], atom
                            if info.get('is_suffix') and info.get('name') == 'carboxamide')
     if len(amide_locants) < 2 or not by_locant:
         return None
-    atom_of = {loc: a for a, loc in atom_to_locant.items()}
-    if not all(isinstance(loc, int) and loc in atom_of for loc in amide_locants):
+    found = _lowest_n_numbering(mol, atom_to_locant, amide_locants, by_locant, ring_groups,
+                                [dict(atom_to_locant)] if fixed else None)
+    if found is None:
         return None
-    images = [dict(atom_to_locant)] if fixed else _symmetry_images(mol, atom_to_locant)
+    return n_locant_prefix_part({k: list(v) for k, v in ring_groups.items()}, found[0])
+
+
+def polycyclic_polyamine_prefixes(mol, atom_to_locant: Dict[int, object], amine_locants: List[int],
+                                  by_locant: Dict[int, List[str]], ring_groups: Dict[str, List[int]],
+                                  fixed: bool) -> Optional[Tuple[str, bool]]:
+    """``(prefix part, undecided)`` of a polycyclic hydrocarbon with two or more amine suffixes of which a nitrogen
+    carries a group: each group with the N-locant of its own nitrogen (the Blue Book;
+    ), 'N1-methylnaphthalene-1,5-diamine', 'N2,9,9-trimethyl-9H-fluorene-2,7-diamine'; the numbering as for the
+    amides above. ``undecided`` when another image that keeps the ring locants as a set but moves a ring prefix gives
+    lower N-locants: the book orders the numerals before the N-locants but gives no case of the N-locants
+    against the prefix cited first, so such a name is no PIN. None with ``fixed`` when another
+    image gives lower N-locants (the stereodescriptors pin the numbering), or when a locant is not the ring's."""
+    found = _lowest_n_numbering(mol, atom_to_locant, amine_locants, by_locant, ring_groups)
+    if found is None:
+        return None
+    if fixed:
+        given = _lowest_n_numbering(mol, atom_to_locant, amine_locants, by_locant, ring_groups, [dict(atom_to_locant)])
+        if given is None or given[1] != found[1]:
+            return None
+        found = given
+    loose = _lowest_n_numbering(mol, atom_to_locant, amine_locants, by_locant,
+                                {'': sorted(loc for locs in ring_groups.values() for loc in locs)})
+    return (n_locant_prefix_part({k: list(v) for k, v in ring_groups.items()}, found[0]),
+            loose is not None and loose[1][0] < found[1][0])
+
+
+def _lowest_n_numbering(mol, atom_to_locant: Dict[int, object], suffix_locants: List[int],
+                        by_locant: Dict[int, List[str]], ring_groups: Dict[str, List[int]], images=None):
+    """``(N groups by locant, key)`` on the symmetry image of the numbering that keeps the suffix locants and the
+    locants of every ring prefix, with the lowest N-locants, then the N group cited first the lowest; None when a
+    locant is not one of the ring. Groups that tie in alphanumerical order are taken R before S and Z before E
+    (the Blue Book), then by name: a total order. (The ring systems here are carbocycles: an sp3 ring carbon, an indicated hydrogen
+    or a hydro position, is told apart by its bonds in the image query, so no image moves it.)"""
+    atom_of = {loc: a for a, loc in atom_to_locant.items()}
+    if not all(isinstance(loc, int) and loc in atom_of for loc in list(suffix_locants) + list(by_locant)) \
+            or any(loc not in atom_of for locs in ring_groups.values() for loc in locs):
+        return None
 
     def moved(image, loc):
         return image[atom_of[loc]]
 
-    from ..assembly.naming_utils import alpha_sort_key
+    from ..assembly.naming_utils import alpha_sort_key_total
     best = None
-    for image in images:
-        if sorted(moved(image, loc) for loc in amide_locants) != amide_locants:
+    for image in images or _symmetry_images(mol, atom_to_locant):
+        if sorted(moved(image, loc) for loc in suffix_locants) != sorted(suffix_locants):
             continue
         if any(sorted(moved(image, loc) for loc in locs) != sorted(locs) for locs in ring_groups.values()):
             continue
         new_map = {moved(image, loc): names for loc, names in by_locant.items()}
         all_n = sorted(loc for loc, names in new_map.items() for _ in names)
         first_cited = tuple(tuple(sorted(loc for loc, names in new_map.items() if nm in names))
-                            for nm in sorted({n for names in new_map.values() for n in names}, key=alpha_sort_key))
+                            for nm in sorted({n for names in new_map.values() for n in names}, key=alpha_sort_key_total))
         key = (all_n, first_cited)
-        if best is None or key < best[0]:
-            best = (key, new_map)
-    if best is None:
-        return None
-    return n_locant_prefix_part({k: list(v) for k, v in ring_groups.items()}, best[1])
+        if best is None or key < best[1]:
+            best = (new_map, key)
+    return best
 
 
 def _symmetry_images(mol, atom_to_locant: Dict[int, object]) -> List[Dict[int, object]]:

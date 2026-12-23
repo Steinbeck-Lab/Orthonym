@@ -310,15 +310,15 @@ _ALCOHOL_CLASS_KEYS = frozenset({'phenol', 'alcohol', 'primary_alcohol', 'second
 
 
 def _promoted_amine_anchor(mol, core_atoms: Set[int], principal_group: Optional[str]) -> Set[int]:
-    """The ring atom of the one N-substituted amine that ``name_substituted_polycyclic`` promotes
+    """The ring atoms of the N-substituted amines that ``name_substituted_polycyclic`` promotes
     to the '-amine' suffix (its second pass``N-methylnaphthalen-2-amine``, not
-    ``2-(methylamino)naphthalene``), or an empty set.
+    ``2-(methylamino)naphthalene``; ``polycyclic_amines.amine_anchor_atoms``), or an empty set.
 
     The numbering is chosen before that promotion, and a principal characteristic group takes
     the lowest locant before any prefix does, so the ring atom must be anchored
     as the suffix's. The conditions are those of the promotion: the principal group is an
-    amine, no substituent is a suffix, and exactly one substituent starts with a nitrogen
-    atom (``amino`` itself is anchored by the caller) and is an amine."""
+    amine, no substituent is a suffix, and the substituents that start with a nitrogen atom and
+    are amines (``amino`` itself is anchored by the caller) are read."""
     if principal_group not in _PAH_AMINE_PRINCIPAL_KEYS:
         return set()
     candidates = []
@@ -334,11 +334,8 @@ def _promoted_amine_anchor(mol, core_atoms: Set[int], principal_group: Optional[
             atoms = sub.get('atoms') or ()
             if sub['name'] != 'amino' and atoms and mol.GetAtomWithIdx(atoms[0]).GetSymbol() == 'N':
                 candidates.append((idx, atoms[0]))
-    if len(candidates) != 1:
-        return set()
-    from .fused_rings import _exocyclic_amine_n_substituents
-    detected = _exocyclic_amine_n_substituents(mol, candidates[0][1], core_atoms)
-    return {candidates[0][0]} if detected and detected[0] else set()
+    from .polycyclic_amines import amine_anchor_atoms
+    return amine_anchor_atoms(mol, core_atoms, candidates)
 
 
 #: The suffix-type substituents of a polycyclic parent, senior first ("Classes", the order
@@ -1587,25 +1584,16 @@ def name_substituted_polycyclic(
                     _amine_candidates.append(
                         (position, sub_info['name'], _atoms[0]))
 
-    # SECOND PASS: an N-substituted amine cited as a prefix
-    # (`anilino`, `methylamino`) becomes the `-amine` SUFFIX with italic-N
-    # prefixes -- `N-phenylnaphthalen-1-amine`, not the suffix-less
-    # `1-anilinonaphthalene`. `4-methoxy-N-phenylaniline (PIN)` is the
-    # shape; `anilino` stays a legitimate prefix only where a SENIOR group holds
-    # the suffix ('s phenol), which is what `not suffix_groups` tests.
-    #
-    # Deliberately a second pass, not a decision inside `_identify_pah_substituent`:
-    # rewriting a prefix to bare `amino` when the promotion then fails to fire
-    # would DROP the N-substituent and name a different molecule. Here both
-    # preconditions are already known, and every step is reversible-by-omission --
-    # if the detector declines, nothing is touched.
-    if (principal_group in _PAH_AMINE_PRINCIPAL_KEYS and not suffix_groups
-            and len(_amine_candidates) == 1):
-        from .fused_rings import _exocyclic_amine_n_substituents
-        _pos, _nm, _nidx = _amine_candidates[0]
-        _detected = _exocyclic_amine_n_substituents(mol, _nidx, core_set)
-        _subs = _detected[0] if _detected else None
-        if _subs:
+    # SECOND PASS: an N-substituted amine cited as a prefix (`anilino`) becomes the `-amine` SUFFIX with
+    # italic-N prefixes -- `N-phenylnaphthalen-1-amine` (`4-methoxy-N-phenylaniline (PIN)`), each group with
+    # its N-locant beside a second amine ('N1-methylnaphthalene-1,5-diamine'); a second pass, so a nitrogen the
+    # reader declines keeps its prefix (rules.polycyclic_amines).
+    _amine_plan = None
+    if principal_group in _PAH_AMINE_PRINCIPAL_KEYS and not suffix_groups and _amine_candidates:
+        from .polycyclic_amines import amine_suffix_plan
+        _amine_plan = amine_suffix_plan(mol, core_set, _amine_candidates, prefix_substituent_groups,
+                                        atom_to_locant, bool(stereo_descriptors))
+        for _pos, _nm, _subs in _amine_plan.promote:
             prefix_substituent_groups[_nm].remove(_pos)
             if not prefix_substituent_groups[_nm]:
                 del prefix_substituent_groups[_nm]
@@ -1710,7 +1698,8 @@ def name_substituted_polycyclic(
     # amine'. (The L3 licence above never fires with an N-substituent present.)
     _merged_n_counts = {}
     from ..assembly.composition_primitives import identical_prefixes_grouped
-    if (amine_n_substituents and cites_n_prefixes(suffix_groups)
+    _n_part = _amine_plan.n_part if _amine_plan is not None else None   # 'N1-methyl' beside a second amine
+    if (amine_n_substituents and cites_n_prefixes(suffix_groups) and _n_part is None
             and identical_prefixes_grouped()):
         from collections import Counter as _MCounter
         for _nm, _ct in _MCounter(amine_n_substituents).items():
@@ -1737,7 +1726,7 @@ def name_substituted_polycyclic(
     # promotion's own record, so an amine left as a prefix by a senior group
     # never reaches here. the amine nitrogen has no numeric locant, so
     # italic N is correct here (unlike a RING nitrogen, which takes its number).
-    if amine_n_substituents and cites_n_prefixes(suffix_groups):
+    if amine_n_substituents and cites_n_prefixes(suffix_groups) and _n_part is None:
         # Aliased on import: a later function-local `from ... import
         # get_multiplier_prefix` in this same function makes the module-level
         # binding a local, so referring to the bare name here raises
@@ -1765,8 +1754,8 @@ def name_substituted_polycyclic(
         prefixes = [p for _k, p in sorted(_n_parts + _keyed_prefixes,
                                           key=lambda kp: kp[0])]
 
-    prefix_part = _polyamide_prefixes(mol, substituents, atom_to_locant, prefix_substituent_groups,  # 'N2,N6-dimethyl'
-                                      bool(stereo_descriptors)) or _join_pah_prefixes(prefixes)
+    prefix_part = _n_part or _polyamide_prefixes(mol, substituents, atom_to_locant, prefix_substituent_groups,
+                                                 bool(stereo_descriptors)) or _join_pah_prefixes(prefixes)
 
     # Handle suffix-type functional groups
     if suffix_groups:
@@ -1859,8 +1848,10 @@ def name_substituted_polycyclic(
         # guard for any digit-initial parent name.
         _sep = '-' if (prefix_part and not prefix_part.endswith('-')
                        and _stem[:1].isdigit()) else ''
-        name = f"{prefix_part}{_sep}{_stem}{suffix_part}"
-        return f"{stereo_prefix}{name}" if stereo_prefix else name
+        name = f"{stereo_prefix or ''}{prefix_part}{_sep}{_stem}{suffix_part}"
+        from .polycyclic_amines import label_polyamine
+        label_polyamine(name, _amine_plan)
+        return name
 
     # Build final name (prefix-only, no suffix FGs)
     _ih = POLYCYCLIC_DATA.get(pah_name, {}).get('indicated_h')
