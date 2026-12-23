@@ -116,7 +116,7 @@ FUNCTIONS = {
     "src/orthonym/rules/polycyclic.py::_detect_ring_functional_groups#1": 279,
     "src/orthonym/rules/polycyclic.py::get_polycyclic_substituents#1": 209,
     "src/orthonym/rules/polycyclic.py::name_polycyclic_complete#1": 223,
-    "src/orthonym/rules/polycyclics.py::name_substituted_polycyclic#1": 380,
+    "src/orthonym/rules/polycyclics.py::name_substituted_polycyclic#1": 374,
     "src/orthonym/rules/polyfunctional.py::_generate_alkyl_prefixes_for_polyfunctional#1": 518,
     "src/orthonym/rules/polyfunctional.py::_name_ring_as_parent_polyfunctional#1": 396,
     "src/orthonym/rules/polyfunctional.py::name_polyfunctional#1": 1243,
