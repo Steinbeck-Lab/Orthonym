@@ -12,6 +12,7 @@ from typing import Dict, List, Set, Tuple
 
 from rdkit import Chem
 from .molcache import atoms_of, bonds_of
+from .hidden_amides import as_pseudoketones
 
 # SMARTS patterns ordered by IUPAC seniority (to)
 # First match = highest priority = principal group
@@ -1212,7 +1213,7 @@ def _detect_functional_groups_impl(mol) -> Dict[str, List[Tuple[int, ...]]]:
 
     _reclassify_classes(mol, results)
 
-    return dict(results)
+    return dict(as_pseudoketones(mol, results))     # an acyl group on a ring nitrogen is a pseudoketone
 
 
 def _reclassify_classes(mol, results) -> None:

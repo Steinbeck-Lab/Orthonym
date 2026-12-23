@@ -81,7 +81,8 @@ DEFAULT_STILL_ABSTAINS = [
     # row 23 left the list 2026-12-03 (lane fri: a fused prefix with substituents gets its tautomer check on its own side of the molecule): the default tier names it
     # '(2S)-2-amino-N-methyl-N-[(3aR,4S,6aS)-2-{[4-(trifluoromethyl)phenyl]methyl}octahydrocyclopenta[c]pyrrol-4-yl]
     # pentanamide' (pin_verified; OPSIN 2.9.0 fixed-H InChI, stereo and key equal), which this fix did not cause
-    "O=C(c1c2ccccc2cc2ccccc12)N1CCN(c2ccc(C(F)(F)F)cn2)CC1",                # row 31
+    # row 31 left the list 2026-12-23 (lane lrna: an acyl group on a ring nitrogen is a hidden amide, named as a
+    # pseudoketone, the Blue Book): the default tier names it, see DEFAULT_NOW_NAMED
     "O=C(Nc1ccc(Cl)c(C(=O)N(Cl)/N=C/CC(F)(F)F)c1)C1C(c2cc(Cl)cc(Cl)c2)C1(Cl)Cl",  # row 121
     "CN=C(NCC1(O)CCSC1)N1CCN(C(C)C(F)(F)F)CC1",                            # row 132
     "CNC(=O)c1cc(COC(=O)NC2CC3(CCN(c4ccc5cc(F)ccc5n4)CC3)C2)[nH]n1",       # row 141
@@ -95,6 +96,12 @@ DEFAULT_NOW_NAMED = [
     ("COc1ccc(C2Oc3cccc(OC(F)F)c3-c3ccc(NC(=O)N(C)C)cc32)cc1OC",            # row 126
      "N'-[1-(difluoromethoxy)-6-(3,4-dimethoxyphenyl)-6H-dibenzo[b,d]pyran-8-yl]"
      "-N,N-dimethylurea"),
+    # lane lrna: (the Blue Book) "Acyclic pseudoketones, including those in which the carbonyl group
+    # is linked to a heteroatom of a heterocycle (hidden amides, for instance), are named substitutively by using the
+    # suffix 'one'", '1-(piperidin-1-yl)propan-1-one (PIN)'; the two groups of 'methanone' in
+    # alphanumerical order, 'a' before 't' (a compound prefix files under its first letter)
+    ("O=C(c1c2ccccc2cc2ccccc12)N1CCN(c2ccc(C(F)(F)F)cn2)CC1",                # row 31
+     "(anthracen-9-yl){4-[5-(trifluoromethyl)pyridin-2-yl]piperazin-1-yl}methanone"),
 ]
 
 # M4-fold nested-branch prefixes (internal notes

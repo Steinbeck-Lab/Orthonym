@@ -208,7 +208,11 @@ class TestEndToEndCodes:
     # PubChem CID 176863056 with a nitrile on the pyridine ring: since program 15 the plain molecule is named under this
     # config as the hidden-amide methanone; the nitrile keeps the acyl ring N a prefix, and the unnameable
     # fused ring branch still exhausts the best-effort ladder
-    _RING_FALLBACK_DETAIL_SMI = "COC1=CN2C(=C(C=N2)C(=O)N3CCC4=C([C@H]3C5=CC6=CC=CC=C6C=N5)N=CN4)C=C1C#N"
+    # Replacement witness 2026-12-23 (lane lrna): the former fixture, a pyrazolopyridine-3-carbonyl on a ring nitrogen,
+    # is a hidden amide now read as a pseudoketone; under this config (the OPSIN gate off) its route reaches a producer
+    # whose unverified name the gate would refuse, so it no longer ends in a failure name. A boron anion ring that
+    # still records the ring-fallback detail on both trees:
+    _RING_FALLBACK_DETAIL_SMI = "C=1[B-]C=C2C1C=CC=C2"
     # A metal coordination compound (the technetium twin of cisplatin, drawn with explicit NH3 ligands; platinum and
     # nickel are admitted to the metal mechanisms since 2026-10-30 and their twins are named): the
     # Java-free organometallic/coordination veto (namer.py, has_metal_coordination_bond;

@@ -46,10 +46,16 @@ SCOPE_CASES = [
     ("C=C\\1C(=CN/C1=C/C=C)CC(=O)O",
      "[(5E)-4-methylidene-5-(prop-2-en-1-ylidene)-1H-pyrrol-3-yl]acetic acid"),
     # the C=C joins the thiazolidine to 'methyl': front of the '[(...ylidene)methyl]' prefix, bare (C-1 of methyl
-    # is not cited) (was '(1Z)-N-[(4-{[3-(4-chlorophenyl)-...ylidene]methyl}-...)acetyl]pyrrolidine')
+    # is not cited) (was '(1Z)-...-2-methoxyphenoxy)-N,N-dimethylacetamide')
+    ("ClC1=CC=C(C=C1)N1C(S\\C(\\C1=O)=C/C1=CC(=C(OCC(=O)N(C)C)C=C1)OC)=S",
+     "2-(4-{(Z)-[3-(4-chlorophenyl)-4-oxo-2-sulfanylidene-1,3-thiazolidin-5-ylidene]methyl}-2-methoxyphenoxy)-"
+     "N,N-dimethylacetamide"),
+    # its pyrrolidine twin: the acyl group on the ring nitrogen is a hidden amide named as a pseudoketone (
+    # the Blue Book), the thiazolidinone is the parent and the C=C is at its C-5: the front of the name, '5Z'
+    # (was 'N-[(4-{(Z)-[...ylidene]methyl}-2-methoxyphenoxy)acetyl]pyrrolidine')
     ("ClC1=CC=C(C=C1)N1C(S\\C(\\C1=O)=C/C1=CC(=C(OCC(=O)N2CCCC2)C=C1)OC)=S",
-     "N-[(4-{(Z)-[3-(4-chlorophenyl)-4-oxo-2-sulfanylidene-1,3-thiazolidin-5-ylidene]methyl}-2-methoxyphenoxy)"
-     "acetyl]pyrrolidine"),
+     "(5Z)-3-(4-chlorophenyl)-5-({3-methoxy-4-[2-oxo-2-(pyrrolidin-1-yl)ethoxy]phenyl}methylidene)-2-sulfanylidene-"
+     "1,3-thiazolidin-4-one"),
     # the exocyclic C=C at C-3 of the indolyl prefix (was '(3Z)-N-(2,5-dimethylphenyl)-2-[2-oxo-3-(...)...]acetamide')
     ("CC1=C(C=C(C=C1)C)NC(CN1C2=CC=CC=C2/C(/C1=O)=C\\1/SC(N(C1=O)CCC)=S)=O",
      "N-(2,5-dimethylphenyl)-2-[(3Z)-2-oxo-3-(4-oxo-3-propyl-2-sulfanylidene-1,3-thiazolidin-5-ylidene)-2,3-"
