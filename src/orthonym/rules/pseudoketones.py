@@ -119,6 +119,18 @@ def is_hidden_amide(mol, amide_match) -> Optional[Tuple[int, int, str]]:
     return None
 
 
+def _ring_n_ketone(mol, match) -> Optional[tuple]:
+    """``(carbonyl carbon, ring nitrogen, chalcogen)`` of a ketone-class match ``(Cα, C, =X, N)`` whose fourth atom is a
+    ring nitrogen (``perception.hidden_amides``), else None."""
+    if len(match) != 4:
+        return None
+    _alpha, carbon, chalcogen, nitrogen = match
+    n_atom = mol.GetAtomWithIdx(nitrogen)
+    if n_atom.GetSymbol() != "N" or not n_atom.IsInRing() or mol.GetAtomWithIdx(carbon).IsInRing():
+        return None
+    return (carbon, nitrogen, mol.GetAtomWithIdx(chalcogen).GetSymbol())
+
+
 def _ring_aldehyde_name(mol, ring_atoms, ring_n: int, chalcogen: str) -> Optional[str]:
     """The name of a -CHX group on the heteroatom ``ring_n`` of a single ring that carries
     nothing else, as the ring parent hydride with the suffix of the group: 'pyrrolidine-1-
@@ -145,12 +157,14 @@ def name_pseudoketone(features: Any, style: str = "pin") -> Optional[str]:
     mol = features.mol
     pg = features.principal_group
     matches = features.principal_group_atoms
-    if pg not in _AMIDE_FGS or not matches:
+    if not matches or len(matches) != 1:
+        return None  # several groups -> not the simple pseudoketone case
+    if pg in ("ketone", "thioketone"):
+        parsed = _ring_n_ketone(mol, matches[0])    # perception reads the hidden amide as a ketone (hidden_amides)
+    elif pg in _AMIDE_FGS:
+        parsed = is_hidden_amide(mol, matches[0])
+    else:
         return None
-    if len(matches) != 1:
-        return None  # multiple amide groups -> not the simple pseudoketone case
-
-    parsed = is_hidden_amide(mol, matches[0])
     if parsed is None:
         return None
     carbonyl_c, ring_n, chalcogen = parsed
@@ -216,8 +230,10 @@ def name_pseudoketone(features: Any, style: str = "pin") -> Optional[str]:
     # Clean-acyl guard: the only non-chain heavy neighbours allowed are the
     # carbonyl chalcogen and the ring N (both on the carbonyl carbon). Any other
     # substituent / heteroatom on an acyl carbon -> fall through (not our scope).
-    for c in chain:
+    for i, c in enumerate(chain):
         catom = mol.GetAtomWithIdx(c)
+        if catom.IsInRing() or (i and mol.GetBondBetweenAtoms(chain[i - 1], c).GetBondTypeAsDouble() != 1.0):
+            return None     # a ring carbon or a multiple bond in the acyl chain: the chain namers spell it
         for nbr in catom.GetNeighbors():
             ni = nbr.GetIdx()
             if ni in chain_set:

@@ -46,9 +46,7 @@ from tests.support.default_tier import (  # noqa: E402
 # as not the PIN is declined at the default tier with NO_VERIFIED_PIN; for the
 # molecules below the test asserts that decline, the strict path's name and label,
 # and the same name at the best-effort tier (tests/support/default_tier.py).
-DEFAULT_TIER_DECLINES = frozenset({
-    "CN1C=C(C2=CC=CC=C21)[C@@H](CC(=O)N3CCCC3)C4=CC(=CC=C4)C(F)(F)F",
-})
+DEFAULT_TIER_DECLINES = frozenset()   # the hidden-amide row names its PIN (perception.hidden_amides)
 
 
 def _dt_obj_name(namer_obj, smiles):
@@ -203,23 +201,17 @@ HIDDEN_AMIDE_SHIPPED = ("N-{(3S)-3-(1-methyl-1H-indol-3-yl)-3-[3-(trifluoromethy
                         "phenyl]propanoyl}pyrrolidine")
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "PIN is the pseudoketone (P-66.1.3, BlueBookV2.md:33127): "
-    "rules/pseudoketones.name_pseudoketone names only an UNSUBSTITUTED acyl chain "
-    "('1-(pyrrolidin-1-yl)propan-1-one'); the substituted-acyl pseudoketone "
-    "producer is not built -- TODO in TRIAGE.md 'Suite fix -- j5-pin-labels-b'"))
 def test_hidden_amide_row_pin(namer):
     assert _dt_obj_name(namer, HIDDEN_AMIDE) == HIDDEN_AMIDE_PIN
 
 
 @pytest.mark.opsin_gate
-def test_hidden_amide_row_ships_below_the_pin_tier(namer):
-    """Production (gate on): the stereo descriptor is resolved, the N-acyl name
-    ships RT-exact with ONE level of enclosing marks, labelled below pin_verified."""
+def test_hidden_amide_row_ships_the_pin(namer):
+    """Production (gate on): the stereo descriptor is resolved and the pseudoketone PIN ships RT-exact (the N-acyl
+    form 'N-{(3S)-...propanoyl}pyrrolidine' it replaced was never the PIN)."""
     from tests.support.rt_assert import name_is_rt_exact
     r = _dt_obj_row(namer, HIDDEN_AMIDE)
-    assert r["name"] == HIDDEN_AMIDE_SHIPPED, r
-    assert r["tier"] != "pin_verified", r
+    assert (r["name"], r["tier"]) == (HIDDEN_AMIDE_PIN, "pin_verified"), r
     assert name_is_rt_exact(r["name"], HIDDEN_AMIDE), r
 
 

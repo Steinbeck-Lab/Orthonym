@@ -579,15 +579,40 @@ def test_a_breadth_copy_label_does_not_depend_on_the_input_atom_order():
         assert (row["name"], row["tier"]) == (_BREADTH_COPY_PIN, "pin_verified"), (seed, row)
 
 
+@pytest.fixture
+def acyl_reading(monkeypatch):
+    """The reading before lane lrna (2026-12-23): the acyl group on the ring nitrogen of the split piece stays an amide
+    (``perception.hidden_amides`` off), so the strict producer declines its pyrrolidinyl branch and a breadth producer
+    keeps it, the case the strict record certifies. Lane lrna reads that group as a pseudoketone (
+    the Blue Book), and no other row of the 8,526 PIN rows of the item-7 panels needs the record (measured with
+    the record off, 2026-12-23), so the record is shown on this reading. The process cache is cleared before and after,
+    so no perception of the other reading is reused."""
+    from orthonym.assembly import memo
+    from orthonym.perception import functional_groups
+    monkeypatch.setattr(functional_groups, "as_pseudoketones", lambda mol, results: results)
+    memo.clear_process_cache()
+    yield
+    memo.clear_process_cache()
+
+
+def test_the_split_piece_is_a_pseudoketone_pin():
+    # an acyl group on a ring nitrogen is a hidden amide named as a pseudoketone (the Blue Book,
+    # '1-(piperidin-1-yl)propan-1-one (PIN)'): the strict producer names the piece; the compound prefix files
+    # under 'methanesulfonyl...', before 'methylamino'
+    from tests.support.pin_tiers import assert_pin_at_both_tiers
+    assert_pin_at_both_tiers(_SPLIT_PIECE, "1-(2-{5-[4-(methanesulfonyl)phenoxy]-2-(pyridin-2-yl)-1H-1,3-benzimidazol-"
+                                           "6-yl}pyrrolidin-1-yl)-2-(methylamino)ethan-1-one")
+
+
 @pytest.mark.parametrize("smiles", [_SPLIT_PIECE, _BREADTH_COPY + "." + _SPLIT_PIECE], ids=["piece", "two-part"])
-def test_a_strict_name_of_another_molecule_certifies_nothing(smiles):
+def test_a_strict_name_of_another_molecule_certifies_nothing(smiles, acyl_reading):
     # the split piece alone: its breadth piece stays breadth-built; the two-part input: the first part's strict
     # name is a record for that part, not for the input
     from tests.support.pin_tiers import assert_declined_at_default
     assert_declined_at_default(smiles)
 
 
-def test_a_breadth_copy_mutation_without_the_strict_record_the_row_is_declined(monkeypatch):
+def test_a_breadth_copy_mutation_without_the_strict_record_the_row_is_declined(monkeypatch, acyl_reading):
     from orthonym.metrics import provenance
     monkeypatch.setattr(provenance, "record_strict_promotion", lambda key, name: None)
     row = _row(_BREADTH_COPY)

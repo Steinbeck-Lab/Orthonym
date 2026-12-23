@@ -166,10 +166,17 @@ def test_an_anilino_group_is_a_pin(smiles, name):
 def test_a_wider_tier_keeps_its_route():
     """The linked writer runs at the PIN tier only: at a wider tier Step 1c of the substituent namer would name the
     '[4-(1-benzothiophen-2-yl)pyrimidin-2-yl]amino' branch before the chokepoint's own site and the valid tier left
-    the decomposition route for the general engine (a review rv12 item 3)."""
+    the decomposition route for the general engine (a review rv12 item 3).
+
+    The aroyl group on the ring nitrogen is a hidden amide, named as a pseudoketone: (the Blue Book)
+    "Acyclic pseudoketones, including those in which the carbonyl group is linked to a heteroatom of a heterocycle
+    (hidden amides, for instance), are named substitutively by using the suffix 'one'", '1-(piperidin-1-yl)propan-1-one
+    (PIN)'. The wider tiers build that name on a strict producer, not on the general engine; the
+    best-effort composer built the same string before."""
     from orthonym.cli import _tiered_namer
     smiles = "O=C(c1ccc(Nc2nccc(-c3cc4ccccc4s3)n2)cc1)N1CCC(N2CCCC2)CC1"
     for tier in ("valid", "complete"):
         row = _tiered_namer("pin", tier).name_tiered(smiles)
-        assert row["name"] == ("N-(4-{[4-(1-benzothiophen-2-yl)pyrimidin-2-yl]amino}benzoyl)-"
-                               "4-(pyrrolidin-1-yl)piperidine"), (tier, row)
+        assert row["name"] == ("(4-{[4-(1-benzothiophen-2-yl)pyrimidin-2-yl]amino}phenyl)"
+                               "[4-(pyrrolidin-1-yl)piperidin-1-yl]methanone"), (tier, row)
+        assert row["source"] != "general_engine", (tier, row)

@@ -497,19 +497,12 @@ class TestTheScopeBoundaryMustBeTheWholeMolecule:
     is therefore NOT authority for the old ``N-...oylpiperidine`` spelling, which is
     not re-asserted here.
 
-    The engine does not yet BUILD the substituted-acyl pseudoketone, so the assertion
-    below pins the PIN as ``xfail(strict=True)`` -- a canary that XPASSes (and so trips
-    the strict marker, flagging its own removal) the moment the pseudoketone build
-    lands.
+    The engine builds the substituted-acyl pseudoketone (``perception.hidden_amides``): the
+    assertion below pins the PIN.
     """
 
     _29619 = ("FC(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(=O)N1CCCCC1")
 
-    @pytest.mark.xfail(strict=True, reason=(
-        "pseudoketone is the PIN per P-66.1.3/P-64.1.2.1; engine emits a correct "
-        "general-nomenclature N-acyl form (0-wrong, RT-valid) but does not yet build "
-        "the substituted-acyl pseudoketone -- canary XPASSes when the pseudoketone "
-        "build lands"))
     def test_the_blue_books_own_negative_for_this_very_rule(self, namer):
         # PIN = the substituted-acyl pseudoketone (/); verified
         # OPSIN-RT-MATCH to the input an InChIKey.

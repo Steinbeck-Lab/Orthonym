@@ -2768,7 +2768,7 @@ CANARY_COMPOUNDS = [
     ),
     (
         "O=C(/C=C/C=C/c1ccc(O)cc1)N1CCCCC1",  # aromatic,heterocycle,medium
-        "N-[(2E,4E)-5-(4-hydroxyphenyl)penta-2,4-dienoyl]piperidine",
+        "(2E,4E)-5-(4-hydroxyphenyl)-1-(piperidin-1-yl)penta-2,4-dien-1-one",   # pseudoketone
     ),
     (
         "O=P([O-])([O-])[O-].[Na+].[Na+].[Na+]",  # acyclic,salt,small
