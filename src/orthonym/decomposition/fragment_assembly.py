@@ -2237,10 +2237,26 @@ def _assemble_multi_ester(
     if len(set(ate_names)) == 1:
         _MULT_PREFIX = multiplier_table(5, one="")
         mult = multiplying_prefix(len(ate_names), table=_MULT_PREFIX)
-        return f"{core_name} {mult}{ate_names[0]}"
+        return _polyol_anion_name(f"{core_name} {mult}{ate_names[0]}")
 
     # Different acids: list each positionally
-    return f"{core_name} {' '.join(ate_names)}"
+    return _polyol_anion_name(f"{core_name} {' '.join(ate_names)}")
+
+
+_POLYOL_ANION_RULE = "P-65.6.3.3.3"
+_POLYOL_ANION_DETAIL = "the polyol named with its anion names; the PIN cites the multivalent group ('-diyl diacetate')"
+
+
+def _polyol_anion_name(name: str) -> str:
+    """``name``, recorded below the PIN: a polyester of one 'alcoholic' component is named by the multivalent group
+    of that component, "Polyesters formed from a single 'alcoholic' component" (the Blue Book):
+    "placing the name of the 'polyhydroxylic' component denoted by a multivalent organyl group ... in front of the
+    name(s) of the acid component" ('ethane-1,2-diyl diacetate (PIN)'). The polyol name with the anion names
+    ('2,3-dimethylbutane-2,3-diol diacetate') is the form the book prints beside the PIN, unmarked ('5α-cholestane-
+    3β,6α-diol diacetate')."""
+    from ..metrics.provenance import record_non_pin_label
+    record_non_pin_label(name, _POLYOL_ANION_RULE, _POLYOL_ANION_DETAIL)
+    return name
 
 
 def _assemble_multi_glycoside(

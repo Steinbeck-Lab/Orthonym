@@ -65,13 +65,15 @@ class TestPerformanceGuard:
             return_value=fake_bonds,
         ), patch(
             "orthonym.namer.name_pipeline_only",
-            return_value="methyl heptadecanoate",
+            return_value="methyl hexadecanoate",
         ):
             # Quality gate will accept this name, so try_decompose returns None
             # (not from perf guard, but from quality gate). That's fine -- the
-            # point is the performance guard did not short-circuit.
+            # point is the performance guard did not short-circuit. (The mock used to be
+            # 'methyl heptadecanoate', a name of another molecule; the molecule is methyl
+            # hexadecanoate.)
             result = try_decompose(mol)
-            # Result is None because quality gate accepts "methyl heptadecanoate"
+            # Result is None because quality gate accepts "methyl hexadecanoate"
             # NOT because of performance guard
             assert result is None
 
