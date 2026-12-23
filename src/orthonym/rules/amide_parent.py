@@ -256,7 +256,7 @@ def is_lone_ring(mol, system) -> bool:
 
 
 def amide_parent_key(mol, carbonyl_c: int, labels: Optional[Dict[int, List[Tuple[int, int]]]] = None,
-                     carbonyls: Optional[Iterable[int]] = None) -> tuple:
+                     carbonyls: Optional[Iterable[int]] = None, ring_n: bool = False) -> tuple:
     """The rank of the amide whose carbonyl carbon is ``carbonyl_c`` as a parent structure: the smaller is the senior.
 
     ``(-groups, 0, score of the ring system, terms)`` for the amide of a ring carboxamide, where ``groups`` is the
@@ -269,6 +269,9 @@ def amide_parent_key(mol, carbonyl_c: int, labels: Optional[Dict[int, List[Tuple
     (:func:`comparable_amide_units`), found from ``mol`` when the caller has not got them."""
     atom = mol.GetAtomWithIdx(carbonyl_c)
     ring_neighbours = [nb.GetIdx() for nb in atom.GetNeighbors() if nb.GetAtomicNum() == 6 and nb.IsInRing()]
+    ring_nitrogen = None if ring_neighbours or not ring_n else ring_n_carboxamide_ring_atom(mol, carbonyl_c)
+    if ring_nitrogen is not None:
+        ring_neighbours = [ring_nitrogen]      # 'piperidine-1-carboxamide': a ring carboxamide
     if ring_neighbours:
         from ..perception.rings import get_ring_systems
         from .ring_selection import ring_system_score
@@ -283,6 +286,49 @@ def amide_parent_key(mol, carbonyl_c: int, labels: Optional[Dict[int, List[Tuple
                    and mol.GetBondBetweenAtoms(carbonyl_c, nb.GetIdx()).GetBondTypeAsDouble() == 2.0), None)
     labels = _label_map(mol) if labels is None else labels
     return (-1, 1) + min(_path_key(mol, p, nitrogen, oxygen, labels) for p in _acyl_paths(mol, carbonyl_c))
+
+
+def ring_n_carboxamide_ring_atom(mol, carbonyl_c: int) -> Optional[int]:
+    """The ring nitrogen of a carboxamide whose carbonyl carbon is bonded to a ring nitrogen ('piperidine-1-carboxamide'),
+    or None. (the Blue Book): "The suffix 'carboxamide' is always used to name amides with the
+    –CO-NH2 group attached to a ring, ring system, or to a heteroacyclic parent", 'piperidine-1-carboxamide (PIN)'
+    ; its acid is a carboxylic acid, 'pyrrolidine-1-carboxylic acid (PIN)', senior to the carbonic acid
+    reading. So the group is a ring carboxamide, not a urea. Only the plain shape: no carbon neighbour, a double
+    bond to a chalcogen, one ring nitrogen and one acyclic amide nitrogen, the latter bonded to no N, O or S and to no
+    carbon with a multiple bond to N, O or S (a semicarbazide, a hydroxamic acid, an imide, a cyanamide is another
+    class)."""
+    atom = mol.GetAtomWithIdx(carbonyl_c)
+    if atom.GetAtomicNum() != 6 or atom.IsInRing() or any(nb.GetAtomicNum() == 6 for nb in atom.GetNeighbors()):
+        return None
+    if not any(b.GetBondTypeAsDouble() == 2.0 and b.GetOtherAtom(atom).GetAtomicNum() in (8, 16, 34, 52)
+               for b in atom.GetBonds()):
+        return None
+    ring = [nb for nb in atom.GetNeighbors() if nb.GetAtomicNum() == 7 and nb.IsInRing()]
+    acyclic = [nb for nb in atom.GetNeighbors() if nb.GetAtomicNum() == 7 and not nb.IsInRing()]
+    if len(ring) != 1 or len(acyclic) != 1 or atom.GetDegree() != 3:
+        return None
+    for nb in acyclic[0].GetNeighbors():
+        if nb.GetIdx() == carbonyl_c:
+            continue
+        if nb.GetAtomicNum() in (7, 8, 16) or (nb.GetAtomicNum() == 6 and any(
+                b.GetBondTypeAsDouble() >= 2.0 and b.GetOtherAtom(nb).GetAtomicNum() in (7, 8, 16)
+                for b in nb.GetBonds())):
+            return None
+    return ring[0].GetIdx()
+
+
+def every_carboxamide_carbonyl(mol, functional_groups: Optional[Dict[str, List[tuple]]] = None) -> set:
+    """The carbonyl carbons of every carboxamide of ``mol`` that may be a parent: the units of :func:`_chain_units`
+    (one chain or one ring may hold several) and the ring-N carboxamides (:func:`ring_n_carboxamide_ring_atom`)."""
+    if functional_groups is None:
+        from ..perception.functional_groups import detect_functional_groups
+        functional_groups = detect_functional_groups(mol)
+    found = {m[0] for ms in _chain_units(mol, functional_groups).values() for m in ms}
+    for cls in CARBOXAMIDE_CLASSES:
+        for m in functional_groups.get(cls) or ():
+            if m and ring_n_carboxamide_ring_atom(mol, m[0]) is not None:
+                found.add(m[0])
+    return found
 
 
 def _is_carboxamide_unit(mol, match) -> bool:

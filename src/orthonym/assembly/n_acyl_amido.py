@@ -164,6 +164,25 @@ def parent_amide_is_senior(mol, acyl_c: int, group_atoms) -> bool:
         principal = carbonyl_carbons(matches)
         if principal & inside:
             return False
+        from ..rules.amide_parent import every_carboxamide_carbonyl, ring_n_carboxamide_ring_atom
+        if any(ring_n_carboxamide_ring_atom(mol, c) is not None for c in principal):
+            # a ring-N carboxamide parent ('piperidine-1-carboxamide', a ring carboxamide) no amide unit compares: it
+            # must be strictly senior to EVERY carboxamide of the molecule, those of the cited group included, by the
+            # count, ring over chain and the ring seniority alone; equal there, the lower suffix
+            # locant and the terms decide, which this key does not read for a ring
+            # nitrogen: no prefix then. Read at the PIN tier only: a wider tier asks the PIN tier for its row
+            # (pin_first) and keeps its own reading, so the producers that cannot spell the method (1) prefix are
+            # not moved there.
+            every = every_carboxamide_carbonyl(mol, fg) | principal | {acyl_c}
+            labels = _label_map(mol)
+            best = min(amide_parent_key(mol, c, labels, every, ring_n=True)[:3] for c in principal)
+            senior = all(best < amide_parent_key(mol, c, labels, every, ring_n=True)[:3] for c in every - principal)
+            from ..rules.pin_vocabulary import at_pin_tier
+            if at_pin_tier():
+                return senior
+            if senior:
+                from .pin_first import note_pin_tier_asked
+                note_pin_tier_asked()
         # the principal amides, and every other amide that can be a parent: the senior of them is the parent
         units = {m[0] for _, m in (comparable_amide_units(mol, fg) or ())}
         candidates = principal | {c for c in units if c not in inside}
