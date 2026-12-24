@@ -26,8 +26,8 @@ _P10_NAME = re.compile(
     r"|(?:adenosin|guanosin|cytidin|uridin|thymidin|inosin|xanthosin)"
     r"|(?:adenylyl|guanylyl|cytidylyl|uridylyl|thymidylyl|inosinylyl|xanthylyl)"     #
     r"|(?:glycin|alanin|valin|leucin|isoleucin|serin|threonin|cystein|methionin|prolin|phenylalanin|tyrosin"
-    r"|histidin|lysin|arginin|asparagin|glutamin)(?:e|ate|amide)\b"
-    r"|\btryptophan(?:ate|amide)?\b|\b(?:aspart|glutam)(?:ic acid|ate|amide)\b"
+    r"|histidin|lysin|arginin|asparagin|glutamin)(?:e|ate|amide|amido)\b"     # 'glycinamido': acyl prefix
+    r"|\btryptophan(?:ate|amide|amido)?\b|\b(?:aspart|glutam)(?:ic acid|ate|amide)\b"
     r"|(?:glycyl|alanyl|valyl|leucyl|seryl|threonyl|cysteinyl|methionyl|prolyl|phenylalanyl|tyrosyl"
     r"|tryptophyl|histidyl|lysyl|arginyl|aspartyl|glutamyl|asparaginyl|glutaminyl)")
 

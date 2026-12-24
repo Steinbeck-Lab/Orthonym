@@ -45,37 +45,17 @@ from rdkit import Chem
 
 from orthonym import name_compound
 from orthonym.errors import is_failure_name
-from tests.support.default_tier import (  # noqa: E402
-    declined_pin_row,
-    default_tier_rule_applies,
-)
 from tests.support.read_back import same_key
 
-# Default tier: the paper, Methods, "Tiers" (L73): "The default configuration emits a
-# name only when the pipeline can build the preferred IUPAC name (PIN); otherwise, it
-# declines." User decision 2026-09-30 ("Ship it in 1.0.2"): a name the code records
-# as not the PIN is declined at the default tier with NO_VERIFIED_PIN; for the
-# molecules below the test asserts that decline, the strict path's name and label,
-# and the same name at the best-effort tier (tests/support/default_tier.py).
-DEFAULT_TIER_DECLINES = frozenset({
-    "C(OC)([C@@H](NC(=O)[C@H](CC(C)C)N)CC(C)C)=O",
-    "CCCC[C@H](NC(=O)[C@H](C)N)C(=O)O",
-    "COC(=O)[C@@H](C)NC(=O)[C@H](C)N",
-    "COC(=O)[C@H](CC(C)C)NC(=O)[C@@H](N)CC(C)C",
-    "N([C@@H](CC(C)C)C(OC)=O)C([C@H](CC(C)C)N)=O",
-    "N[C@H](C(=O)N[C@H](C(=O)OC)CC(C)C)CC(C)C",
-    "N[C@H](C(N[C@H](C(=O)O)CCCC)=O)C",
-    "OC(=O)[C@@H](NC(=O)[C@H](C)N)CCCC",
-    "[C@H](C(O)=O)(NC(=O)[C@@H](N)C)CCCC",
-    "[C@H](C)(C(N[C@@H](CCCC)C(=O)O)=O)N",
-    "[C@H](CC(C)C)(C(OC)=O)NC(=O)[C@H](CC(C)C)N",
-})
+# Default tier: the names below are PINs and ship at the default tier with the PIN label. Each amino acid is
+# substituted on its nitrogen, so it takes the substitutive name at the PIN tier (user decision A, 2026-09-26), and an
+# amide prefix of an N-substituted amide is named by method (1), which "generates preferred IUPAC names" (
+# "Substituents of the types -NH-CO-R and -NH-SO2-R"); a chain with fewer than four skeletal amide N keeps it (user
+# ruling 2026-11-22). They used to be declined: the peptide handler's attempt named them with the peptide module's
+# spliced name, whose record then lowered the same name of the PIN path.
 
 
 def _dt_name_compound(smiles):
-    from orthonym import name_compound
-    if smiles in DEFAULT_TIER_DECLINES and default_tier_rule_applies():
-        return declined_pin_row(smiles)["name"]
     return name_compound(smiles, on_failure="label")
 
 
@@ -137,6 +117,19 @@ class TestSiteA_CIPLocantedSplice:
         assert not is_failure_name(result), result
         assert result == ALA_NORLEUCINE_NAME, result
         assert same_key(ALA_NORLEUCINE, result), result
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize("smi,expected", [
+    (LEU_LEU_OME, LEU_LEU_OME_NAME),
+    ("COC(=O)[C@@H](C)NC(=O)[C@H](C)N", "methyl (2R)-2-[(2S)-2-aminopropanamido]propanoate"),
+    (ALA_NORLEUCINE, ALA_NORLEUCINE_NAME),
+])
+def test_the_default_tier_ships_the_substitutive_pin(smi, expected):
+    """The substitutive name is the PIN (see the note on the default tier above), and it carries the label."""
+    from orthonym import Orthonym
+    row = Orthonym(style="pin").name_tiered(smi)
+    assert (row["name"], row["tier"], row["is_pin"]) == (expected, "pin_verified", True), row
 
 
 @pytest.mark.unit
