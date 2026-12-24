@@ -5,6 +5,26 @@ All notable changes to Orthonym are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.2.2](https://github.com/Steinbeck-Lab/Orthonym/compare/v1.2.1...v1.2.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* nomenclature correctness updates ([#487](https://github.com/Steinbeck-Lab/Orthonym/issues/487)) ([5e17850](https://github.com/Steinbeck-Lab/Orthonym/commit/5e17850d8e705e35647dd2439adac16386a82d7c))
+* nomenclature correctness updates ([#489](https://github.com/Steinbeck-Lab/Orthonym/issues/489)) ([819039d](https://github.com/Steinbeck-Lab/Orthonym/commit/819039dfbfd44d3bcb71b77681ca8a69dfa9c0df))
+* nomenclature correctness updates ([#490](https://github.com/Steinbeck-Lab/Orthonym/issues/490)) ([6747626](https://github.com/Steinbeck-Lab/Orthonym/commit/6747626796cfc2e9a9525d32192f708ff0f182bb))
+* nomenclature correctness updates ([#491](https://github.com/Steinbeck-Lab/Orthonym/issues/491)) ([9d46850](https://github.com/Steinbeck-Lab/Orthonym/commit/9d46850c0883e02ea151c49123aae5e40c12b822))
+* nomenclature correctness updates ([#492](https://github.com/Steinbeck-Lab/Orthonym/issues/492)) ([e5917b6](https://github.com/Steinbeck-Lab/Orthonym/commit/e5917b625d71d03e672d60e9b61b30183e01ca05))
+* nomenclature correctness updates ([#493](https://github.com/Steinbeck-Lab/Orthonym/issues/493)) ([03277e7](https://github.com/Steinbeck-Lab/Orthonym/commit/03277e7ed3c3ac7ab098819ae7c9735517a39bb1))
+* nomenclature correctness updates ([#494](https://github.com/Steinbeck-Lab/Orthonym/issues/494)) ([c9f8109](https://github.com/Steinbeck-Lab/Orthonym/commit/c9f8109c5a08f271770dbb13bbe92688ecab9e8f))
+* nomenclature correctness updates ([#495](https://github.com/Steinbeck-Lab/Orthonym/issues/495)) ([3734f90](https://github.com/Steinbeck-Lab/Orthonym/commit/3734f90457aaad5715d0ae453e8f94cd07309dea))
+* nomenclature correctness updates ([#496](https://github.com/Steinbeck-Lab/Orthonym/issues/496)) ([f5d6392](https://github.com/Steinbeck-Lab/Orthonym/commit/f5d6392b123e165c82441bae30787b175be71df5))
+* nomenclature correctness updates ([#497](https://github.com/Steinbeck-Lab/Orthonym/issues/497)) ([1e67bd5](https://github.com/Steinbeck-Lab/Orthonym/commit/1e67bd50b6afa47c1645cf616bd888c67eaeeff8))
+* nomenclature correctness updates ([#498](https://github.com/Steinbeck-Lab/Orthonym/issues/498)) ([7930682](https://github.com/Steinbeck-Lab/Orthonym/commit/79306821b26496efe3a498b1c0e1a1dd7390a080))
+* nomenclature correctness updates ([#499](https://github.com/Steinbeck-Lab/Orthonym/issues/499)) ([47516f9](https://github.com/Steinbeck-Lab/Orthonym/commit/47516f9d46e1060cce21bf4836895a7afaade574))
+* nomenclature correctness updates ([#500](https://github.com/Steinbeck-Lab/Orthonym/issues/500)) ([047b06c](https://github.com/Steinbeck-Lab/Orthonym/commit/047b06c3af139968180e4ca8640205344f589cd1))
+* nomenclature correctness updates ([#501](https://github.com/Steinbeck-Lab/Orthonym/issues/501)) ([a5d8d1b](https://github.com/Steinbeck-Lab/Orthonym/commit/a5d8d1b193d85e6b0e9a39fe22f51bdbe7e30316))
+
 ## [1.2.1](https://github.com/Steinbeck-Lab/Orthonym/compare/v1.2.0...v1.2.1) (2026-12-20)
 
 
