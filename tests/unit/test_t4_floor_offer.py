@@ -20,20 +20,6 @@ from rdkit import Chem
 from rdkit.Chem import inchi
 
 from orthonym.namer import Orthonym
-from tests.support.default_tier import (  # noqa: E402
-    declined_pin_row,
-    default_tier_rule_applies,
-)
-
-# Default tier: the paper, Methods, "Tiers" (L73): "The default configuration emits a
-# name only when the pipeline can build the preferred IUPAC name (PIN); otherwise, it
-# declines." User decision 2026-09-30 ("Ship it in 1.0.2"): a name the code records
-# as not the PIN is declined at the default tier with NO_VERIFIED_PIN; for the
-# molecules below the test asserts that decline, the strict path's name and label,
-# and the same name at the best-effort tier (tests/support/default_tier.py).
-DEFAULT_TIER_DECLINES = frozenset({
-    "CC(O)C(N)C(=O)NC(CS)C(=O)O",
-})
 
 
 # The L3-1 mechanism (full-InChIKey `_offer_rt_ok` + the floor offer) is
@@ -182,18 +168,9 @@ class TestByteIdentityUnderPin:
         from orthonym.validation.opsin_roundtrip import opsin_parse
         nm_pin = Orthonym()
         smiles = "CC(O)C(N)C(=O)NC(CS)C(=O)O"
-        if smiles in DEFAULT_TIER_DECLINES and default_tier_rule_applies():
-            # the default tier declines it (NO_VERIFIED_PIN); the offer pool is the
-            # strict path's, read with the emission rule switched off
-            declined_pin_row(smiles)
-            import orthonym.namer as _nm
-            _tok = _nm._DEFAULT_TIER_POLICY_OFF.set(True)
-            try:
-                name = nm_pin.name(smiles)
-            finally:
-                _nm._DEFAULT_TIER_POLICY_OFF.reset(_tok)
-        else:
-            name = nm_pin.name(smiles)
+        # the substitutive name is the PIN (an N-acyl amino acid, one amide N; see
+        # tests/unit/rules/test_v38_peptide_substitutive.py), so the default tier ships it
+        name = nm_pin.name(smiles)
         assert name and not name.startswith("unknown"), f"no PIN name: {name!r}"
         assert len(nm_pin._offers) == 1  # floor never appended under PIN-default
         opsin_smi = opsin_parse(name)

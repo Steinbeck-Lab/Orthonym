@@ -779,6 +779,137 @@ def a_substituent_chain_name_check(mol, name) -> Optional[SpellingFailure]:
               "between its carbon ends (P-51.4.1.1, P-51.4.1.4), and the name has no 'a' prefix block on an acyclic stem")
 
 
+#: an amide bond outside every ring: the acyl carbon and the nitrogen of a group that may hang from a ring through its N
+_ACYCLIC_AMIDE = Chem.MolFromSmarts("[CX3;!R](=O)-!@[NX3]")
+#: an amide that can be a principal characteristic group: an acyl on a ring nitrogen is a pseudoketone, a lactam a ring
+#: ketone, and a hydrazide ranks below amides (the Blue Book: "11 Amides", "12 Hydrazides")
+_CHAIN_AMIDE = Chem.MolFromSmarts("[CX3;!R](=O)-[NX3;!R;!$(N-N)]")
+
+
+def _acyl_side(mol, carbon: int, nitrogen: int) -> set:
+    """The atoms reached from ``carbon`` without crossing its bond to ``nitrogen``: the acyl side of that amide."""
+    seen, todo = {carbon}, [carbon]
+    while todo:
+        at = todo.pop()
+        for nb in mol.GetAtomWithIdx(at).GetNeighbors():
+            i = nb.GetIdx()
+            if i in seen or (at == carbon and i == nitrogen):
+                continue
+            seen.add(i)
+            todo.append(i)
+    return seen
+
+
+def _amide_parents(mol, carbons) -> list:
+    """The amide carbons ``carbons`` grouped by the parent that would carry them as suffixes: the acyclic carbons joined
+    by bonds between acyclic carbons ('pentanediamide' of a Gln residue holds two), or the ring system of a ring
+    carboxamide. Each group is (count, on a ring)."""
+    ri = mol.GetRingInfo()
+    systems = []
+    for ring in ri.AtomRings():
+        ring = set(ring)
+        joined = [x for x in systems if x & ring]
+        for x in joined:
+            systems.remove(x)
+            ring |= x
+        systems.append(ring)
+    groups = {}
+    for c in carbons:
+        ring_nb = [n.GetIdx() for n in mol.GetAtomWithIdx(c).GetNeighbors() if n.IsInRing()]   # 'piperidine-1-carboxamide' too
+        if ring_nb:
+            key = ("ring", next(i for i, x in enumerate(systems) if ring_nb[0] in x))
+        else:
+            seen, todo = {c}, [c]
+            while todo:
+                for nb in mol.GetAtomWithIdx(todo.pop()).GetNeighbors():
+                    if nb.GetSymbol() == "C" and not nb.IsInRing() and nb.GetIdx() not in seen:
+                        seen.add(nb.GetIdx())
+                        todo.append(nb.GetIdx())
+            key = ("chain", min(seen))
+        groups[key] = groups.get(key, 0) + 1
+    return [(n, key[0] == "ring") for key, n in groups.items()]
+
+
+def _principal_amide_outside(mol, side: set, amide_carbons: set) -> bool:
+    """With amides as the senior class, True when the principal amide parent lies outside the acyl side ``side``: it
+    holds more amide suffixes than any parent on the side (the maximum number of principal characteristic
+    groups), or as many and is a ring (rings are senior to chains). A tie between chains is not read."""
+    inside = _amide_parents(mol, amide_carbons & side)
+    outside = _amide_parents(mol, amide_carbons - side)
+    if not outside:
+        return False
+    best_in = max((n for n, _ring in inside), default=0)
+    best_out = max(n for n, _ring in outside)
+    return best_out > best_in or (best_out == best_in and any(ring for n, ring in outside if n == best_out)
+                                  and not any(ring for n, ring in inside if n == best_in))
+
+
+def _acyl_acid_on_ring_nitrogen(mol, carbon: int, nitrogen: int):
+    """The acyl side of the amide ``carbon``-``nitrogen`` read as its own acid: the C-N bond cut, an OH put on the acyl
+    carbon, each double bond between two carbons outside a ring read as single (the chain, not its ene or ylidene
+    terms, decides), stereo left out; None when the part does not sanitize."""
+    part = Chem.RWMol(mol)
+    part.RemoveBond(carbon, nitrogen)
+    part.AddBond(carbon, part.AddAtom(Chem.Atom(8)), _SINGLE)
+    for bond in part.GetBonds():
+        if (bond.GetBondType() == _DOUBLE and not bond.IsInRing()
+                and bond.GetBeginAtom().GetSymbol() == "C" == bond.GetEndAtom().GetSymbol()):
+            bond.SetBondType(_SINGLE)
+            bond.SetStereo(Chem.BondStereo.STEREONONE)
+    try:
+        Chem.SanitizeMol(part)
+        held = next(ix for ix in Chem.GetMolFrags(part) if carbon in ix)
+        return Chem.MolFromSmiles(Chem.MolFragmentToSmiles(part, held, isomericSmiles=False))
+    except Exception:  # noqa: BLE001 -- a part the reading cannot build is not read
+        return None
+
+
+def a_acyl_chain_on_ring_applies(mol) -> bool:
+    """True when an acyl group bonded through its amide nitrogen to a ring holds an 'a' chain: the acid of the acyl side
+    (``_acyl_acid_on_ring_nitrogen``) is one that :func:`a_chain_applies` gives an 'a' PIN.
+
+    (the Blue Book) names a substituent group of four heteroatoms by skeletal replacement ("since four
+    heteroatoms are also present in the N-substituent group, it must also be named by skeletal replacement ('a')
+    nomenclature"), and an amide nitrogen of the chain is a unit beside a group senior to amides ('methyl
+    7,14,21,28-tetraacetamido-2,9,16,23-tetraoxo-3,10,17,24-tetraazatriacontan-30-oate'): an acylamino chain on a
+    ring ('...-4,7,10,13-tetraoxo-3,6,9,12-tetraazadocosan-1-amido}benzamido...') is such a group. The whole-molecule
+    reading does not see it (a ring stands between the chain and the principal group), and a chain that carries a
+    double bond between carbons ('2-[2-(decanamido)but-2-enamido]but-2-enamido') is read as the saturated chain.
+    counts the heteroatoms "when none of the heteroatoms constitute all or part of the principal
+    characteristic group of the compound": the chain is read beside a group senior to amides (``_senior_carbons``), or
+    beside an amide outside the acyl side that is the principal group (``_principal_amide_outside``), which leaves the
+    chain an N-substituent ('16-amino-N-(14-amino-3,6,9,12-tetraazatetradecan-1-yl)-2,5,8,11,14-pentaazahexadecanamide',
+    ). When the principal amide may be on the acyl side, one of the chain's own nitrogens may belong to it
+    ('N-[2-oxo-2-({...piperidin-1-yl...}amino)ethyl]benzamide'; a Gln residue's 'pentanediamide'), and the chain is
+    not read."""
+    if mol is None or len(Chem.GetMolFrags(mol)) != 1 or not mol.GetRingInfo().NumRings():
+        return False
+    if sum(1 for a in mol.GetAtoms() if not a.IsInRing() and a.GetSymbol() in _HETERO) < 4:
+        return False
+    senior = bool(_senior_carbons(mol))
+    amide_carbons = {m[0] for m in mol.GetSubstructMatches(_CHAIN_AMIDE)}
+    for carbon, _oxygen, nitrogen in mol.GetSubstructMatches(_ACYCLIC_AMIDE):
+        if not any(n.IsInRing() for n in mol.GetAtomWithIdx(nitrogen).GetNeighbors() if n.GetIdx() != carbon):
+            continue
+        if not senior and not _principal_amide_outside(mol, _acyl_side(mol, carbon, nitrogen), amide_carbons):
+            continue
+        acid = _acyl_acid_on_ring_nitrogen(mol, carbon, nitrogen)
+        if acid is not None and a_chain_applies(acid):
+            return True
+    return False
+
+
+@register(RULE)
+def a_acyl_chain_on_ring_name_check(mol, name) -> Optional[SpellingFailure]:
+    """A failure when an acyl group on a ring nitrogen of ``mol`` holds an 'a' chain and ``name`` has no 'a' block."""
+    if not name or names_an_a_chain(name) or not a_acyl_chain_on_ring_applies(mol):
+        return None
+    return SpellingFailure(
+        RULE, "skeletal replacement 'a' name required: an acyl group bonded to a ring through its amide nitrogen holds "
+              "a chain of four or more heterounits (P-51.4.1.1, P-51.4.1.3), and the name has no 'a' prefix block on "
+              "an acyclic stem")
+
+
 #: the end of the word after an 'a' stem when the 'a' chain is a parent: the suffix of an acid, ester, acyl halide,
 #: anhydride or peroxy acid ('...tetraazatriacontan-30-oate', the Blue Book; '...pentadec-2-enoic
 #: acid'), or the alcohol word of an ester ('3,6,9,12,15,18,21,24,27-nonaoxahentriacontan-1-yl acetate', '...-1,14-diyl

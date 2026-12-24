@@ -217,11 +217,18 @@ def test_a_name_of_the_amino_acid_route_is_read():
 
 
 def test_a_substitutive_name_of_the_peptide_route_is_read():
-    # the PEPTIDE route emits a substitutive name here;: 'hydroxy' sorts before
-    # 'pyrrolidine-2-carboxamido'
+    # 'hydroxy' sorts before 'pyrrolidine-2-carboxamido'. The peptide handler's attempt used to
+    # name the Pro-Thr piece with the peptide module's spliced name, prefixes unsorted, and the check declined the
+    # whole name; the attempt now names the piece itself, and the sorted name is the PIN (three amide N)
     smiles = "CSCCC(NC(=O)C(C)NC(=O)C(NC(=O)C1CCCN1)C(C)O)C(=O)O"
-    declined = assert_default_tier_declines(smiles)
-    assert "P-14.5" in _rules(declined), declined
+    spliced = ("4-(methylsulfanyl)-2-{2-[2-(pyrrolidine-2-carboxamido)-3-hydroxybutanamido]propanamido}"
+               "butanoic acid")
+    rules = [f.rule for f in check_pin_spelling(Chem.MolFromSmiles(smiles), spliced)]
+    assert "P-14.5" in rules, rules
+    row = Orthonym(style="pin").name_tiered(smiles)
+    assert (row["name"], row["tier"]) == (
+        "2-{2-[3-hydroxy-2-(pyrrolidine-2-carboxamido)butanamido]propanamido}-4-(methylsulfanyl)butanoic acid",
+        "pin_verified"), row
 
 
 def test_the_default_tier_reads_the_failures_before_its_grammar_carve_out():

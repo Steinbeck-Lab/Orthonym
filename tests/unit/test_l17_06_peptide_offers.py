@@ -177,7 +177,7 @@ def test_a_retained_residue_prefix_is_no_indicated_hydrogen_failure_of_the_subst
 def test_a_name_that_breaks_a_spelling_rule_is_not_lost_without_a_peptide_name(monkeypatch):
     """A spelling-flawed substitutive name ships when the molecule has no peptide name to prefer: the offer orders names, it
     withdraws none."""
-    monkeypatch.setattr("orthonym.rules.peptides.name_peptide", lambda mol: None)
+    monkeypatch.setattr("orthonym.rules.peptides.name_peptide", lambda mol, backbone=True: None)
     row = strict_path_row(_ILE_TO_LEU_NH2)
     assert row["name"] == _LEU_AMIDO_NAME, row
     assert row["is_pin"] is False, row
@@ -207,7 +207,7 @@ def _handler_record(monkeypatch, smiles):
 def test_a_flawed_name_that_ships_keeps_what_its_attempt_recorded(monkeypatch):
     """The name that ships for want of a peptide name is the one the attempt built: the gate outcome it was cleared by
     and the candidate whose locant map the stereo backstop reads are put back with it."""
-    monkeypatch.setattr("orthonym.rules.peptides.name_peptide", lambda mol: None)
+    monkeypatch.setattr("orthonym.rules.peptides.name_peptide", lambda mol, backbone=True: None)
     name, prov, candidate = _handler_record(monkeypatch, _ILE_TO_LEU_NH2)
     assert name == _LEU_AMIDO_NAME
     assert prov["gate_outcome_name"] == name, prov["gate_outcome_name"]

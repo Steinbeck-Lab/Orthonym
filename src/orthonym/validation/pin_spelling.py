@@ -123,6 +123,7 @@ BUILTIN_CHECK_MODULES = (
     "orthonym.validation.spelling.checks_perhalo_ring_locant",
     "orthonym.validation.spelling.checks_borono_principal",
     "orthonym.validation.spelling.checks_simple_multiplier",
+    "orthonym.validation.spelling.checks_guanidine_tautomer",
 )
 
 _loaded = False

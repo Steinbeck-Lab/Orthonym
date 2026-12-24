@@ -301,8 +301,13 @@ CI_BENCHMARK = [
     pytest.param(
         "CC(C)[C@H](N)C(=O)N[C@@H](CCCN=C(N)N)C(=O)N[C@@H](CCCCN)"
         "C(=O)O",
+        # The arginine is drawn -N=C(NH2)2, whose preferred prefix is '(diaminomethylidene)amino' (
+        # the Blue Book; '4-[(diaminomethylidene)amino]butanoic acid (PIN)'); the name used to spell
+        # 'carbamimidoylamino', the prefix of H2N-C(=NH)-NH-, which reads back (the InChIKey merges the tautomers) but
+        # is not the PIN of the drawing. PB-S S1: method (1),.
         _ships(
-            "(2S)-6-amino-2-{(2S)-2-[(2S)-2-amino-3-methylbutanamido]-5-(carbamimidoylamino)pentanamido}hexanoic acid"),  # PB-S S1: was _declined_at_default("valylarginyllysine"); method (1); OPSIN 2.9.0 full InChIKey exact
+            "(2S)-6-amino-2-{(2S)-2-[(2S)-2-amino-3-methylbutanamido]-5-[(diaminomethylidene)amino]pentanamido}hexanoic"
+            " acid"),
         marks=_GATE,
     ),
     pytest.param(

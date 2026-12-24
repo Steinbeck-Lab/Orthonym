@@ -1682,48 +1682,7 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
                 )
 
         fg_name, matches = ester_oxo_matches(features, fg_name, matches)    # an in-chain ester's oxo
-        prefix_text = get_prefix(fg_name)
-        _raw_prefix = prefix_text
-        # a COMPOUND FG prefix (e.g. the oxime =N-OH prefix 'hydroxyimino') takes enclosing marks.
-        # Simple FG prefixes (hydroxy/oxo/amino/chloro/...) are returned bare by enclose_if_compound, so this is
-        # byte-identical except for the compound prefixes this shared ring/chain path previously emitted UNENCLOSED
-        # ('4-hydroxyimino-...').
-        if prefix_text:
-            prefix_text = enclose_if_compound(prefix_text)
-        if prefix_text and matches:
-            count = len(matches)
-
-            # Compute locants by mapping FG anchor atoms to chain positions
-            fg_locants = _get_fg_locants(features, fg_name, matches)
-
-            # Reconcile multiplier count with actual locants found
-            if fg_locants:
-                from ...rules.locant_validation import reconcile_multiplier_count
-                count = reconcile_multiplier_count(count, fg_locants)
-
-            if count > 1:
-                # Add multiplier
-                # the shared primitive ('bis(hydroxyimino)', 'dihydroxy')
-                from ..naming_utils import multiplied_component as _mc
-                prefix_text = _mc(count, _raw_prefix, prefix_text)
-
-            # defer the locant-1 omission decision to the post-loop block,
-            # which knows the molecule-wide substituent count.
-            # M3 Task 1 (task-W2 extension): carry the atoms this FG prefix
-            # accounts for -- the union of its own (already-filtered) `matches`,
-            # the same perception data used to compute fg_locants above. This
-            # was the "compound prefix fragments -- often None" gap (chloro,
-            # bromo, hydroxy, amino, ...) that kept the coverage close skipped
-            # for almost every halogenated/substituted molecule.
-            _fg_prefix_atoms = frozenset().union(*(set(_m) for _m in matches))
-            fg_prefix_specs.append((prefix_text, fg_locants, _fg_prefix_atoms))
-        elif not prefix_text and matches:
-            # By-design: FGs using functional class naming (ether, sulfoxide, etc.)
-            # don't have prefix forms — handled by specialized naming paths
-            logger.debug(
-                "substituent_no_prefix_form substituent_skip: reason=no_fg_prefix_form fg_name=%s match_count=%d",
-                fg_name, len(matches),
-            )
+        fg_prefix_specs.extend(_fg_prefix_specs(features, fg_name, matches, _get_fg_locants))
 
     # (a phase assembly/parenthesisation fix): emit the collected FG prefixes using a
     # MOLECULE-WIDE substituent count for the locant-1 omission decision. 'prefixes'
@@ -1787,6 +1746,48 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
     prefixes = _merge_duplicate_prefixes(reconcile_prefix_claims(features, prefixes))
 
     return prefixes
+
+
+def _fg_prefix_specs(features: Any, fg_name: str, matches, fg_locants_of) -> list:
+    """(prefix text, locants, atoms) of the prefix of ``fg_name`` for ``matches``: a compound prefix enclosed (
+    'hydroxyimino'), the multiplier of the primitive ('bis(hydroxyimino)', 'dihydroxy'), and the atoms the
+    prefix accounts for (the coverage close reads them); ``fg_locants_of`` maps anchor atoms to the parent's locants.
+    The locant-1 omission is decided by the caller, which knows the molecule-wide substituent count. A plain
+    guanidino group takes the prefix of its drawn tautomer
+    (the Blue Book: 'carbamimidoylamino' for H2N-C(=NH)-NH-, '(diaminomethylidene)amino' for
+    (H2N)2C=N-, '4-[(diaminomethylidene)amino]butanoic acid (PIN)'), so its matches are grouped by that prefix
+    (``substituent_prefix_forms.get_guanidine_prefix``); the table holds one string for both."""
+    groups = [(get_prefix(fg_name), matches)]
+    if fg_name == "guanidine" and matches:
+        # only a group on the parent (one with a locant) is split by its drawing; a group in a branch, which the branch's
+        # own name spells, rides with the first one, as all of them rode with the one table string
+        from ..substituent_prefix_forms import get_guanidine_prefix
+        drawn = {i: get_guanidine_prefix(features.mol, m) or get_prefix(fg_name)
+                 for i, m in enumerate(matches) if fg_locants_of(features, fg_name, [m])}
+        first = next(iter(drawn.values()), get_prefix(fg_name))
+        by_prefix: Dict[str, list] = {}
+        for i, match in enumerate(matches):
+            by_prefix.setdefault(drawn.get(i, first), []).append(match)
+        groups = list(by_prefix.items())
+    specs = []
+    for raw, group in groups:
+        if not group:
+            continue
+        if not raw:
+            # by design: a group named by functional class (ether, sulfoxide, ...) has no prefix form here
+            logger.debug("substituent_no_prefix_form substituent_skip: reason=no_fg_prefix_form fg_name=%s "
+                         "match_count=%d", fg_name, len(group))
+            continue
+        text, count = enclose_if_compound(raw), len(group)
+        fg_locants = fg_locants_of(features, fg_name, group)     # the FG anchor atoms mapped to chain positions
+        if fg_locants:
+            from ...rules.locant_validation import reconcile_multiplier_count
+            count = reconcile_multiplier_count(count, fg_locants)
+        if count > 1:
+            from ..naming_utils import multiplied_component as _mc
+            text = _mc(count, raw, text)
+        specs.append((text, fg_locants, frozenset().union(*(set(m) for m in group))))
+    return specs
 
 
 def _is_unsubstituted_monocyclic_cycloalkene(mol) -> bool:

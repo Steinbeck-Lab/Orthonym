@@ -195,7 +195,7 @@ def retained_residue_name_applies(mol) -> bool:
         return False
 
 
-def name_peptide(mol) -> Optional[str]:
+def name_peptide(mol, backbone: bool = True) -> Optional[str]:
     """
     Name a peptide molecule using the acylamino convention.
 
@@ -204,6 +204,10 @@ def name_peptide(mol) -> Optional[str]:
 
     Args:
         mol: RDKit Mol object
+        backbone: offer the systematic name of ``_try_backbone_substitutive`` as the last resort. False while the
+            PIN path names the molecule (``routing.dispatch_table._handle_peptide``): that name is spliced from the
+            residue names ('2-(glycinamido)propanoic acid'), not built by the PIN path, and a piece named with it
+            enters the PIN path's name.
 
     Returns:
         Peptide name (e.g., "glycyl-L-alanine") or None
@@ -232,7 +236,7 @@ def name_peptide(mol) -> Optional[str]:
             return result
         #.2: the general backbone-substitutive producer -- also
         # self-contained (re-walks via `_extract_residues`), tried last.
-        return _rt_verified(mol, _try_backbone_substitutive(mol))
+        return _rt_verified(mol, _try_backbone_substitutive(mol) if backbone else None)
 
     # Step 2: Extract residue SMILES by walking the peptide chain
     residue_smiles_list = _extract_residues(mol)
@@ -262,7 +266,7 @@ def name_peptide(mol) -> Optional[str]:
         #.2: the general backbone-substitutive producer -- also
         # self-contained, tried last (e.g. a non-standard/undefined-stereo
         # residue that made `_identify_residues` decline here).
-        return _rt_verified(mol, _try_backbone_substitutive(mol))
+        return _rt_verified(mol, _try_backbone_substitutive(mol) if backbone else None)
 
     # Step 4: Assemble the peptide name. RT-gated (a phase Task 2.0): this
     # was the one candidate-emission site in this file NOT verified against
@@ -286,7 +290,7 @@ def name_peptide(mol) -> Optional[str]:
     #.2: last resort when the flat candidate itself failed
     # round-trip (a rare pre-existing bug elsewhere in this file, e.g. a
     # mis-mapped stereo prefix) -- self-contained, re-walks independently.
-    return _rt_verified(mol, _try_backbone_substitutive(mol))
+    return _rt_verified(mol, _try_backbone_substitutive(mol) if backbone else None)
 
 
 def _is_valid_peptide(mol) -> bool:

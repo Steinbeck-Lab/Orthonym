@@ -1684,7 +1684,9 @@ def _keeps_list_parent_name(mol, canonical_smiles: str) -> bool:
             and has_unchecked_parent_numbering(mol))
 
 
-# Re-entrancy flag for _handle_peptide's substitutive sub-namer (see its body).
+# Re-entrancy flag for _handle_peptide's substitutive sub-namer (see its body). While it is set, the peptide module
+# offers no backbone-substitutive name (``rules.peptides.name_peptide(backbone=False)``): the sub-namer is the PIN path,
+# and a piece of it named by the module's splice ('2-(glycinamido)propanoic acid') would enter the PIN path's name.
 _PEPTIDE_SUBST_ACTIVE = False
 
 # True while the second attempt of that sub-namer names a molecule that has a peptide name: the
@@ -1836,7 +1838,7 @@ def _handle_peptide(mol, smiles, canonical_smiles, features=None, *,
                         # name). A molecule that has a peptide name keeps it where the
                         # float would cite N on an amino acid with a systematic name
                         #.
-                        _peptide_name = name_peptide(mol)
+                        _peptide_name = name_peptide(mol, backbone=not _PEPTIDE_SUBST_ACTIVE)
                         _PEPTIDE_NAME_STANDS = bool(
                             _peptide_name and not is_failure_name(_peptide_name))
                         from orthonym.metrics import provenance as _pv
@@ -1932,7 +1934,7 @@ def _handle_peptide(mol, smiles, canonical_smiles, features=None, *,
             _subst = None
             _PEPTIDE_SUBST_ACTIVE = False
             _PEPTIDE_NAME_STANDS = False
-    _retained = name_peptide(mol)
+    _retained = name_peptide(mol, backbone=not _PEPTIDE_SUBST_ACTIVE)
     if _subst and not (_retained and not is_failure_name(_retained)):
         # no peptide name to prefer: the systematic name that breaks a spelling rule still ships (a name is never lost),
         # with what its attempt recorded: its producer, its gate outcome, the candidate of the stereo backstop
