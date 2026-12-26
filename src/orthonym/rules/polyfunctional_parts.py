@@ -454,6 +454,70 @@ def _group_in_named_branch(_branch_atoms, features, fg_name, matches, mol, non_p
     return False, matches
 
 
+def _group_guanidine_in_branch(features, fg_name, matches):
+    """Decision A part 2 (creatine, CN(CC(=O)O)C(=N)N): the guanidine match [N][C](=N)[N] spans the four guanidine atoms
+    only. When the substituent branch that holds it carries MORE atoms (an N-methyl on the chain-side N), the
+    'carbamimidoylamino' FG prefix names four of them and drops the rest, and the substituent walk -- which the
+    branch-subset skip in _generate_alkyl_prefixes_for_polyfunctional lets through because the branch is not a subset of
+    the match -- names the whole branch as well: '(carbamimidoylamino)[(carbamimidoyl)(methyl)amino]acetic acid' named
+    the guanidine twice. Mirror of the guard: the walk owns such a branch; the FG prefix keeps the branch that IS
+    the match (glycocyamine, '(carbamimidoylamino)acetic acid')."""
+    if fg_name == 'guanidine' and features.substituents:
+        _gu_kept = []
+        for _match in matches:
+            _gu_set = set(_match)
+            _owned = any(
+                _gu_set < set(_sub_atoms)
+                for _sub_list in features.substituents.values()
+                for _sub_atoms in _sub_list)
+            if not _owned:
+                _gu_kept.append(_match)
+        if not _gu_kept:
+            return True, matches
+        matches = _gu_kept
+    return False, matches
+
+
+#: the carboxamide principal classes: their name cites the substituents of their nitrogen ('N-methylacetamide'). Not the
+#: thio, seleno and telluro amides: for those this route gives no name and a later producer names the N-substituent
+#: ('N-(2-methoxyethyl)ethanethioamide'), so dropping a group here would let a wrong candidate pre-empt it.
+_N_CITING_AMIDE_PGS = frozenset({'primary_amide', 'secondary_amide', 'tertiary_amide'})
+
+
+def _group_on_amide_nitrogen(features, fg_name, matches, mol, mark, chain_set):
+    """A group in the branch rooted at the nitrogen of a principal carboxamide is part of that amide's N-substituent,
+    which the amide's name cites: "Guanidine and its derivatives", "In the presence of a characteristic group having
+    seniority over guanidine ..., the following prefixes are used" (the Blue Book), 'N-carbamimidoylacetamide
+    (PIN)' (not N-acetylguanidine); likewise 'N-carbamoylbenzamide (PIN)'. Cited here as well, the
+    group was named twice ('N-carbamimidoyl-1-(carbamimidoylamino)acetamide', read back as another molecule).
+
+    Only a carboxamide principal group, and only a branch ROOTED at its nitrogen (the nitrogen of a principal match,
+    bonded to that match's carbonyl carbon on the chain): a branch that merely holds a principal-group atom (the
+    side-chain acid of an aspartate in a peptide acid) is named by its own groups, and an amine principal group leaves
+    its polyamine names to the producers after this route ('N1-(2-methoxyethyl)-N1-methylethane-1,2-diamine'). With a
+    ring beside the chain, ``_group_on_chain_parent`` already moves such a group off the chain.
+
+    Returns (skip the group, the matches kept, ``mark`` with the prefix credit of the kept matches)."""
+    if getattr(features, 'principal_group', None) not in _N_CITING_AMIDE_PGS or not features.substituents:
+        return False, matches, mark
+    # (amide nitrogen, its carbonyl carbon) of each principal match; the match leads with the carbonyl carbon
+    roots = {(a, pm[0]) for pm in (getattr(features, 'principal_group_atoms', None) or ()) for a in pm
+             if mol.GetAtomWithIdx(a).GetSymbol() == 'N' and pm[0] in chain_set}
+    rooted = []
+    for sub_list in features.substituents.values():
+        for sub_atoms in sub_list:
+            branch = set(sub_atoms)
+            if any(n in branch and c not in branch and mol.GetBondBetweenAtoms(n, c) is not None for n, c in roots):
+                rooted.append(branch)
+    kept = [m for m in matches if not any(set(m) <= b for b in rooted)]
+    if len(kept) == len(matches):
+        return False, matches, mark
+    if mark is not None:
+        from .polyfunctional import _credited_fg_atoms
+        mark = (mark[0], _credited_fg_atoms(mol, fg_name, kept, chain_set))
+    return not kept, kept, mark
+
+
 def _group_primary_amine(_N_SUBSTITUTED_AMINE_FGS, features, fg_name, matches, mol):
     """A primary or aromatic amine group."""
     if fg_name in ({'primary_amine', 'aromatic_amine'}

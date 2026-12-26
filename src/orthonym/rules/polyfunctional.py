@@ -1722,7 +1722,7 @@ def name_polyfunctional(features: Any) -> Optional[str]:
         Complete IUPAC name string, or None if not polyfunctional
     """
     from .polyfunctional_parts import (  # noqa: F401
-        _GO_ON, _group_acyl_halide, _group_amidine, _group_chain_end_acid_derivative, _group_hydrazonamide, _group_hydrazonic_acid, _group_imidohydrazide, _group_in_named_branch, _group_on_chain_parent, _group_peroxy_acid, _group_primary_amide, _group_primary_amine, _group_secondary_amide, _group_substituted_amine, _group_sulfonamide_n, _group_tertiary_amide, _group_thioamide, _group_without_prefix_form, _route_amide_prefixes, _route_amide_principal, _route_amine_on_one_nitrogen, _route_ester_first, _route_ester_second, _route_without_chain, demoted_ester_prefixes,
+        _GO_ON, _group_acyl_halide, _group_amidine, _group_chain_end_acid_derivative, _group_hydrazonamide, _group_hydrazonic_acid, _group_guanidine_in_branch, _group_imidohydrazide, _group_in_named_branch, _group_on_amide_nitrogen, _group_on_chain_parent, _group_peroxy_acid, _group_primary_amide, _group_primary_amine, _group_secondary_amide, _group_substituted_amine, _group_sulfonamide_n, _group_tertiary_amide, _group_thioamide, _group_without_prefix_form, _route_amide_prefixes, _route_amide_principal, _route_amine_on_one_nitrogen, _route_ester_first, _route_ester_second, _route_without_chain, demoted_ester_prefixes,
     )
     # Check if this is a polyfunctional compound
     if not getattr(features, 'is_polyfunctional', False):
@@ -2015,6 +2015,12 @@ def name_polyfunctional(features: Any) -> Optional[str]:
         if _cont:
             continue
 
+        # a group in the branch on the nitrogen of a principal carboxamide is that amide's N-substituent
+        _cont, matches, _fg_iter_mark = _group_on_amide_nitrogen(
+            features, fg_name, matches, mol, _fg_iter_mark, chain_set)
+        if _cont:
+            continue
+
         # site#2 double-count guard: a secondary/tertiary amine whose
         # nitrogen sits in a substituent branch is named IN FULL by the
         # substituent-naming path as a single "(...amino)" prefix
@@ -2041,30 +2047,10 @@ def name_polyfunctional(features: Any) -> Optional[str]:
         if _cont:
             continue
 
-        # Decision A part 2 (creatine, CN(CC(=O)O)C(=N)N): the guanidine match
-        # [N][C](=N)[N] spans the four guanidine atoms only. When the substituent
-        # branch that holds it carries MORE atoms (an N-methyl on the chain-side
-        # N), the 'carbamimidoylamino' FG prefix names four of them and drops the
-        # rest, and the substituent walk -- which the branch-subset skip in
-        # _generate_alkyl_prefixes_for_polyfunctional lets through because the
-        # branch is not a subset of the match -- names the whole branch as well:
-        # '(carbamimidoylamino)[(carbamimidoyl)(methyl)amino]acetic acid' named
-        # the guanidine twice. Mirror of the guard above: the walk owns
-        # such a branch; the FG prefix keeps the branch that IS the match
-        # (glycocyamine, '(carbamimidoylamino)acetic acid').
-        if fg_name == 'guanidine' and features.substituents:
-            _gu_kept = []
-            for _match in matches:
-                _gu_set = set(_match)
-                _owned = any(
-                    _gu_set < set(_sub_atoms)
-                    for _sub_list in features.substituents.values()
-                    for _sub_atoms in _sub_list)
-                if not _owned:
-                    _gu_kept.append(_match)
-            if not _gu_kept:
-                continue
-            matches = _gu_kept
+        # Decision A part 2 (creatine): a guanidine inside a larger walked branch (``_group_guanidine_in_branch``)
+        _cont, matches = _group_guanidine_in_branch(features, fg_name, matches)
+        if _cont:
+            continue
 
         # Non-principal acyl halide on a CHAIN parent: the
         # acyl-halide carbon is a chain member, expressed as 'oxo' (=O) +
