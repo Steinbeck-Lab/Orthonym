@@ -119,7 +119,7 @@ FUNCTIONS = {
     "src/orthonym/rules/polycyclics.py::name_substituted_polycyclic#1": 374,
     "src/orthonym/rules/polyfunctional.py::_generate_alkyl_prefixes_for_polyfunctional#1": 518,
     "src/orthonym/rules/polyfunctional.py::_name_ring_as_parent_polyfunctional#1": 396,
-    "src/orthonym/rules/polyfunctional.py::name_polyfunctional#1": 1243,
+    "src/orthonym/rules/polyfunctional.py::name_polyfunctional#1": 1223,
     "src/orthonym/rules/ring_assemblies.py::_compute_per_system_ring_locants#1": 227,
     "src/orthonym/rules/ring_assemblies.py::name_mixed_ring_prefix#1": 203,
     "src/orthonym/rules/ring_assemblies.py::name_ring_assembly#1": 523,
