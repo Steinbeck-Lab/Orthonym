@@ -83,8 +83,13 @@ def name_catenated_hydride(mol) -> Optional[str]:
             return None  # any other element -> not this class
     if organyl_atoms:
         from .catenated_hydride_groups import name_hub_chain_with_groups
-        return name_hub_chain_with_groups(
+        name = name_hub_chain_with_groups(
             mol, hub_atoms, bridge_atoms, _HUB_STEM, _BRIDGE_SUFFIX, _parent_name)
+        if name is None:
+            # groups that start with O or a halogen, ether carbon groups, (silyl)oxy leaves
+            from .siloxane_groups import name_siloxane_tree
+            name = name_siloxane_tree(mol, _parent_name)
+        return name
     if mol.GetRingInfo().NumRings() > 0:
         return None                      # a bare ring of hub and bridge atoms is a cyclosiloxane, not this class
 
