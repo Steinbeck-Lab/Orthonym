@@ -1682,6 +1682,7 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
                 )
 
         fg_name, matches = ester_oxo_matches(features, fg_name, matches)    # an in-chain ester's oxo
+        matches = _outside_n_substituent(features, matches)
         fg_prefix_specs.extend(_fg_prefix_specs(features, fg_name, matches, _get_fg_locants))
 
     # (a phase assembly/parenthesisation fix): emit the collected FG prefixes using a
@@ -1746,6 +1747,21 @@ def _generate_prefixes(features: Any) -> List["NameFragment"]:
     prefixes = _merge_duplicate_prefixes(reconcile_prefix_claims(features, prefixes))
 
     return prefixes
+
+
+def _outside_n_substituent(features: Any, matches) -> list:
+    """``matches`` less those whose atoms all lie in the N-substituent of the principal N-substituted imidic acid: that
+    substituent is cited whole as the acid's N-prefix (``rules.n_substituted_acids.n_plan``), its own groups inside
+    it, so such a group is not cited again as a prefix of the parent ('N-(2-sulfanylethyl)ethanimidic acid', not
+    'sulfanyl-N-(2-sulfanylethyl)ethanimidic acid'). Only the relaxed reading (``assembly.two_readings``) gives an
+    N-substituent a group of its own; every other molecule keeps its matches."""
+    if getattr(features, "principal_group", None) != "n_substituted_imidic_acid" or not matches:
+        return list(matches)
+    from ...rules.n_substituted_acids import n_plan
+    inside = set().union(*(set(atoms) for _name, atoms in (n_plan(features) or [])))
+    if not inside:
+        return list(matches)
+    return [m for m in matches if not set(m) <= inside]
 
 
 def _fg_prefix_specs(features: Any, fg_name: str, matches, fg_locants_of) -> list:

@@ -30,10 +30,12 @@ one place that reads the N of the group; ``hydroximic_acids`` keeps what only th
 configuration of the C=N, the prefixes of the demoted group, the benzene tables).
 
 Not built, and left to the producers that name every structure: more than one group of the molecule that
-has an N-substituent, a substituent on the N that is neither a terminal OH nor a carbon group, a carbon
-group that has a functional group of its own (it would be cited twice: as the substituent and as a group of
-the parent), a group whose acid carbon has a heteroatom beside it (a carbonic acid derivative), and the group
-demoted by a senior one (no prefix for it is printed by the book for a carbon group on the N).
+has an N-substituent, a substituent on the N that is neither a terminal OH nor a carbon group, a group whose
+acid carbon has a heteroatom beside it (a carbonic acid derivative), and the group demoted by a senior one (no
+prefix for it is printed by the book for a carbon group on the N). A carbon group on the N of an imidic acid that
+holds a heteroatom or a functional group of its own is cited whole in the relaxed reading only
+(``assembly.two_readings``, :func:`_relaxed_n_group_ok`): its groups are named inside its prefix, and the parent's
+prefixes leave them out (``handlers._handler_shared._generate_prefixes``), so no group is cited twice.
 """
 from __future__ import annotations
 
@@ -119,22 +121,78 @@ def _has_stereo(mol, atoms: FrozenSet[int]) -> bool:
 
 
 def _carbon_substituent_atoms(mol, idx: int, n_idx: int, centre: int, group: FrozenSet[int],
-                              functional_groups: Optional[Dict]) -> Optional[List[int]]:
-    """The atoms (in the order the substituent is named from, its attachment atom first) of the hydrocarbon group
-    at ``idx`` on the N, or None when it cannot be cited whole: it reaches an atom of the group (a ring through the
-    N, a lactim), has an atom that is not carbon or has a functional group of its own (it would be cited twice, as
-    this substituent and as a group of the parent), or states a configuration. A match of ``functional_groups``
-    that holds an atom of the group is the group's own reading of its atoms (an imine, a thiol), not a group of the
-    substituent. A test of the structure only: perception reads it (:func:`scope_n_substituted_imidic_acids`)."""
+                              functional_groups: Optional[Dict], *, relaxed: bool = False) -> Optional[List[int]]:
+    """The atoms (in the order the substituent is named from, its attachment atom first) of the group at ``idx`` on
+    the N, or None when it cannot be cited whole: it reaches an atom of the group (a ring through the N, a lactim) or
+    states a configuration; and, in the strict reading, it has an atom that is not carbon or a functional group of its
+    own. A match of ``functional_groups`` that holds an atom of the group is the group's own reading of its atoms (an
+    imine, a thiol), not a group of the substituent. ``relaxed`` (the relaxed reading of an N-substituted imidic acid,
+    ``assembly.two_readings``): such a substituent is cited whole too, its own groups inside its prefix, within the
+    limits of :func:`_relaxed_n_group_ok`. A test of the structure only: perception reads it
+    (:func:`scope_n_substituted_imidic_acids`)."""
     from .amides import _bfs_substituent
     atoms = _bfs_substituent(mol, idx, {n_idx, centre})
     atom_set = frozenset(atoms)
-    if atom_set & group or any(mol.GetAtomWithIdx(a).GetSymbol() != "C" for a in atoms) or _has_stereo(mol, atom_set):
+    if atom_set & group or _has_stereo(mol, atom_set):
         return None
-    for found in (functional_groups or {}).values():
-        if any(set(m) & atom_set and not set(m) & group for m in found):
-            return None
-    return atoms
+    if all(mol.GetAtomWithIdx(a).GetSymbol() == "C" for a in atoms) and not any(
+            set(m) & atom_set and not set(m) & group for found in (functional_groups or {}).values() for m in found):
+        return atoms
+    if relaxed and _relaxed_n_group_ok(mol, n_idx, centre, group, atom_set):
+        return atoms
+    return None
+
+
+#: the acid site of an imidic acid of any chalcogen, C(=N)XH (limit 5 of :func:`_relaxed_n_group_ok`)
+_ACID_SITE = None
+
+
+def _relaxed_n_group_ok(mol, n_idx: int, centre: int, group: FrozenSet[int], atoms: FrozenSet[int]) -> bool:
+    """The limits of the relaxed reading (``assembly.two_readings``) for an N-substituent ``atoms`` that holds a
+    heteroatom or a group of its own, on the N ``n_idx`` of the N-substituted imidic acid group ``group`` whose acid
+    carbon is ``centre``:
+
+    * no atom of the N-substituent has a formal charge (a cation is senior to the acid, class 6,
+      the Blue Book, and its name is built from the neutral parent);
+    * the C=N states no configuration (the bare-descriptor form of the polyfunctional route and the read-back of this
+      C=N come first);
+    * the molecule perceived has one neutral C(=N)XH acid site only (a mixture's components are named, and so
+      perceived, one at a time; the order of an O acid and its chalcogen analogue, and the N1/N4 locants of two
+      sites are not built);
+    * the other neighbour of the acid carbon is a carbon of a chain, of a benzene ring or of a carbocyclic monocycle,
+      the parents the producers write the group's suffix on, and no cyano carbon (NC-CO-OH is 'carbonocyanidic acid
+      (PIN)', a carbonic acid derivative)."""
+    from rdkit import Chem
+    global _ACID_SITE
+    if any(mol.GetAtomWithIdx(a).GetFormalCharge() for a in atoms):
+        return False
+    bond = mol.GetBondBetweenAtoms(centre, n_idx)
+    if bond is not None and bond.GetStereo() != Chem.BondStereo.STEREONONE:
+        return False
+    if _ACID_SITE is None:
+        _ACID_SITE = Chem.MolFromSmarts('[CX3](=[NX2])[#8,#16,#34,#52;X2H1]')
+    if len(mol.GetSubstructMatches(_ACID_SITE)) != 1:
+        return False
+    rings = [set(r) for r in mol.GetRingInfo().AtomRings()]
+    for nb in mol.GetAtomWithIdx(centre).GetNeighbors():
+        idx = nb.GetIdx()
+        if idx in group or nb.GetAtomicNum() == 1:
+            continue
+        if nb.GetSymbol() != "C" or any(b.GetBondType() == Chem.BondType.TRIPLE for b in nb.GetBonds()):
+            return False
+        if nb.IsInRing():
+            system = set().union(*[r for r in rings if idx in r])
+            grown = True
+            while grown:
+                grown = False
+                for r in rings:
+                    if len(r & system) >= 2 and not r <= system:
+                        system |= r
+                        grown = True
+            if (sum(1 for r in rings if r <= system) > 1
+                    or any(mol.GetAtomWithIdx(a).GetSymbol() != "C" for a in system)):
+                return False
+    return True
 
 
 def n_substituents(mol, fg_name: str, match, functional_groups: Optional[Dict] = None, *,
@@ -158,6 +216,8 @@ def n_substituents(mol, fg_name: str, match, functional_groups: Optional[Dict] =
     n_idx, centre, group = match[shape[0]], match[0], frozenset(match)
     if not _acid_centre_ok(mol, centre, group):
         return None
+    from ..assembly.two_readings import relaxed_active
+    relaxed = fg_name == "n_substituted_imidic_acid" and relaxed_active()
     subs: List[Tuple[str, FrozenSet[int]]] = []
     for nb in mol.GetAtomWithIdx(n_idx).GetNeighbors():
         idx = nb.GetIdx()
@@ -167,7 +227,7 @@ def n_substituents(mol, fg_name: str, match, functional_groups: Optional[Dict] =
                 and nb.GetFormalCharge() == 0 and (nb.GetSymbol() == "O" or fg_name != "hydroxamic_acid")):
             subs.append((_CHALCOGEN_H_PREFIX[nb.GetSymbol()], frozenset({idx})))
         elif nb.GetSymbol() == "C" and nb.GetFormalCharge() == 0 and fg_name != "hydroxamic_acid":
-            atoms = _carbon_substituent_atoms(mol, idx, n_idx, centre, group, functional_groups)
+            atoms = _carbon_substituent_atoms(mol, idx, n_idx, centre, group, functional_groups, relaxed=relaxed)
             if atoms is None:
                 return None
             name = None

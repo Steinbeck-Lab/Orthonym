@@ -1297,7 +1297,7 @@ def _try_azanediyl_methylene_phosphonic(mol) -> Optional[str]:
 
 #: A neutral phosphonic acid group -P(=O)(OH)2 on a carbon or a ring nitrogen (see the imported pattern).
 from .linked_phosphonic_surrogate import PHOSPHONIC_ACID_SMARTS as _PHOSPHONIC_ACID_SMARTS  # noqa: E402
-_LINKED_PHOSPHONIC_CACHE: Dict[str, Optional[str]] = {}
+_LINKED_PHOSPHONIC_CACHE: Dict[tuple, Optional[str]] = {}   # key: (SMILES, the reading of assembly.two_readings)
 
 
 def _try_linked_phosphonic_acids(mol) -> Optional[str]:
@@ -1329,7 +1329,7 @@ def _try_linked_phosphonic_acids(mol) -> Optional[str]:
         return None
     if any(a.GetFormalCharge() for a in mol.GetAtoms()):
         return None
-    key = Chem.MolToSmiles(mol)
+    from ..assembly.two_readings import relaxed_active; key = (Chem.MolToSmiles(mol), relaxed_active())  # noqa: E702
     if key in _LINKED_PHOSPHONIC_CACHE:
         result = _LINKED_PHOSPHONIC_CACHE[key]
     else:

@@ -238,7 +238,8 @@ def test_the_acid_group_is_perceived_only_where_it_is_the_principal_group():
                     "OC(=NC)CCC(=NC)O"):                         # two of them: not one group
         assert principal(demoted) != "n_substituted_imidic_acid", demoted
         assert "n_substituted_imidic_acid" not in detect_functional_groups(Chem.MolFromSmiles(demoted)), demoted
-    # a group on the N the producers do not build is not read as the acid either
+    # in the strict reading (the default), a group on the N that has a heteroatom, a group of its own or a
+    # configuration is not read as the acid either (the relaxed reading: test_pin_imidic_acid_n_group_readings.py)
     for unbuilt in ("CC(=NCCO)O", "CC(=NCC=C)O", "CC(=N[C@H](C)CC)O"):
         assert "n_substituted_imidic_acid" not in detect_functional_groups(Chem.MolFromSmiles(unbuilt)), unbuilt
 
@@ -282,7 +283,13 @@ def test_a_hydroxamic_acid_under_a_senior_acid_is_hydroxyamino_and_oxo():
 
 @pytest.mark.parametrize("smiles", [
     "ONC(=O)N",                       # a carbonic acid derivative
-    "CC(=NCCO)O",                     # a group on the N that has a group of its own
+    # CHANGED ASSERTED VALUE (lane liminol, 2026-12-27): "CC(=NCCO)O" (a group on the N that has a group of its
+    # own) left this list; it is 'N-(2-hydroxyethyl)ethanimidic acid' (PIN) at both tiers, in the relaxed reading
+    # of ``assembly.two_readings``. Primary source: (the Blue Book) names imidic acids from the
+    # carboxylic acids' PINs, and class 7a puts the imidic acid above the alcohol (class 17),
+    # so the hydroxy is a prefix of the N-substituent. Independent check: OPSIN reads the name back to the input's
+    # isomeric SMILES (test_pin_imidic_acid_n_group_readings.py, ``_isomeric_read_back``). Mutation: without the
+    # step (strict reading only) the row declines at the PIN tier and that test fails.
     "CC(=NOC)O",                      # an alkoxy on the N
     "CS(=O)(=NOC)O",
     "OC(=NC)CCC(=NC)O",               # two N-substituted imidic acids

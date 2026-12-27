@@ -170,6 +170,9 @@ def _ck(namespace, key):
         tag = tag + ("heterone-as-prefix",)  # the parent of an amine oxide keeps a ring P/As heterone as 'oxo'
     if wider_tier_ctx.get():
         tag = tag + ("wider-tier",)       # the PIN spellings are off in a wider-tier call
+    from .two_readings import relaxed_active
+    if relaxed_active():
+        tag = tag + ("relaxed-n-group",)  # an imidic acid's N-substituent read with its own groups (assembly.two_readings)
     from ..rules.adducts import in_component_adduct_scope
     if in_component_adduct_scope():
         tag = tag + ("component-adduct",)  # a tin or lead radical piece takes its radical name in that scope
@@ -458,7 +461,9 @@ def pure_cache_or_compute(namespace, key, compute_fn):
     disables). ``ORTHONYM_MEMO=off``/``verify`` bypass it exactly as they bypass the
     scope cache. The caller guarantees the key determines the value.
     """
-    if _MODE != "on" or _PROCESS_MAX <= 0:
+    from .two_readings import relaxed_active
+    if _MODE != "on" or _PROCESS_MAX <= 0 or relaxed_active():
+        # the relaxed reading (assembly.two_readings) keeps its values in its own naming's scope: none outlives it
         return cache_or_compute(namespace, key, compute_fn)
     ck = _ck(namespace, key)
     try:
