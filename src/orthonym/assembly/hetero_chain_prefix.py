@@ -13,15 +13,25 @@ skeleton is one unbranched chain; otherwise the fragment declines.
 """
 from typing import Optional
 
+#: The alternating chains of ``rules.catenated_hydrides._parent_name`` ('disiloxane', 'disilathiane',
+#: 'diphosphaselenane'). A group of such a chain has the chain's own prefix ('disiloxanyl (preselected prefix)',
+#: the Blue Book; '1-(silylsulfanyl)disiloxanyl ... [not 1-(silyloxy)disilathianyl]'), which the
+#: builder below does not make: its silyl form ('{dimethyl[(trimethylsilyl)oxy]silyl}methyl') is kept below the PIN.
+ALTERNATING_PARENT_HYDRIDE_ENDINGS = tuple(
+    f"{hub}{bridge}" for hub in ('sil', 'germ', 'stann', 'plumb', 'phosph', 'ars', 'stib', 'bism')
+    for bridge in ('oxane', 'athiane', 'aselenane', 'atellurane')
+)
+
 #: Parent hydrides whose skeleton is not carbon: a capped fragment whose molecule name ends
-#: in one of these has the heteroatom as its parent.
+#: in one of these has the heteroatom as its parent. The alternating chains are among them: the '-ane' -> '-yl'
+#: string converter would cut 'trisiloxane' to 'trisiloxyl' whatever atom of the fragment carries the free valence.
 NONCARBON_PARENT_HYDRIDE_STEMS = (
     'silane', 'germane', 'stannane', 'plumbane',
     'oxidane', 'sulfane', 'selane', 'tellane', 'azane',
     'phosphane', 'arsane', 'stibane', 'bismuthane', 'borane',
     'alumane', 'gallane', 'indigane', 'thallane',
     'iodane', 'bromane', 'chlorane', 'fluorane',
-)
+) + ALTERNATING_PARENT_HYDRIDE_ENDINGS
 
 
 def unbranched_hetero_chain_prefix(mol, sub_atoms, attach_idx) -> Optional[str]:
@@ -72,11 +82,13 @@ def fragment_parent_to_prefix(mol, sub_atoms, attach_idx, parent_name: str, carb
     if (attach_idx is not None and mol.GetAtomWithIdx(attach_idx).GetSymbol() == 'C'
             and parent_name.strip().endswith(NONCARBON_PARENT_HYDRIDE_STEMS)):
         prefix = unbranched_hetero_chain_prefix(mol, sub_atoms, attach_idx)
-        if prefix is not None and not _has_principal_group(mol):
+        if prefix is not None and (not _has_principal_group(mol)
+                                   or parent_name.strip().endswith(ALTERNATING_PARENT_HYDRIDE_ENDINGS)):
             # (the Blue Book): with no principal characteristic group the senior atom decides
             # the parent, so a name that cites a hydride of Si, Ge, Sn, ... as a prefix is the PIN only where
             # a principal group governs. The molecules the senior-atom parent producer names are not here;
-            # the name is kept, below the PIN.
+            # the name is kept, below the PIN. A group of an alternating chain is kept below the PIN whatever
+            # the principal group (``ALTERNATING_PARENT_HYDRIDE_ENDINGS``).
             from ..metrics.provenance import record_uncertified_pin_name
             record_uncertified_pin_name(prefix)
         return prefix

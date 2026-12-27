@@ -698,6 +698,20 @@ def _plain_oh(atom) -> bool:
             and not atom.GetIsotope() and not atom.GetNumRadicalElectrons())
 
 
+def _joins_alternating_chain(mol, root_idx: int, frag) -> bool:
+    """True when the root atom of a fragment is bonded, through an O, S, Se or Te atom of the fragment, to another
+    atom of its own element in no ring (Si-O-Si, Ge-S-Ge, P-Se-P, B-O-B): an unbranched a(ba)n chain ("an unbranched
+    chain of alternating atoms", the Blue Book). A partner in a ring is a ring atom, and its '(ring-yl)oxy' group
+    on the silyl root is the prefix ('[(1-methylsilinan-1-yl)oxy]')."""
+    root = mol.GetAtomWithIdx(root_idx)
+    for bridge in root.GetNeighbors():
+        if bridge.GetIdx() in frag and bridge.GetSymbol() in ('O', 'S', 'Se', 'Te') and not bridge.IsInRing():
+            if any(n.GetIdx() != root_idx and n.GetIdx() in frag and n.GetSymbol() == root.GetSymbol()
+                   and not n.IsInRing() for n in bridge.GetNeighbors()):
+                return True
+    return False
+
+
 def _book_hetero_fragment(mol, frag: Set[int], attach_idx: int
                           ) -> Optional[TerminalFragmentName]:
     """A fragment attached through a heteroatom, composed from its parts (roadmap N5c):
@@ -778,6 +792,13 @@ def _book_hetero_fragment(mol, frag: Set[int], attach_idx: int
         from ..assembly.composer import _assemble_decorated_amino_prefix
         token = _assemble_decorated_amino_prefix(
             [(n, False) for n, _ in names], enclose=False, head=MONONUCLEAR_HEAD[sym])
+        if token and _joins_alternating_chain(mol, attach_idx, frag):
+            # the root and another atom of its element joined through O, S, Se or Te are a group of an alternating
+            # chain, whose prefix is the chain's own ('disiloxanyl (preselected prefix)', the Blue Book;
+            # '1-(silylsulfanyl)disiloxanyl ... [not 1-(silyloxy)disilathianyl]'): the silyl form names the
+            # structure and is kept below the PIN
+            from ..metrics.provenance import record_uncertified_pin_name
+            record_uncertified_pin_name(token)
     elif sym == "N":
         token = None
         if len(names) == 1 and names[0][1] and root.GetTotalNumHs() == 1:

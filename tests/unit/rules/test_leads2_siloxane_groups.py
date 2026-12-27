@@ -72,8 +72,7 @@ def test_a_long_chain_is_named_at_once():
     "C[Si](C)(C)[Si](C)(C)C",                         # no bridge atom: hexamethyldisilane
     "C[Si]1(C)O[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O1",   # a ring of hub and bridge atoms
     "C[Si](C)(C)O[Si](C)(C)O[Si](C)(C)O",             # a hydroxy group: a principal group, not read here
-    "CO[Si](C)(C)O[Si](C)(C)C",                       # an alkoxy group on a hub
-    "C[Si](C)(C)O[Si](C)(O[Si](C)(C)C)O[Si](C)(C)C",  # branched
+    # an alkoxy group on a hub and a branched chain are named by rules.siloxane_groups (test_siloxane_groups.py)
     "C[Sn](C)(C)O[Sn](C)(C)C",                        # tin is a metal of data/metal_scope.py
     "C[Si](C)(C)N[Si](C)(C)C",                        # a nitrogen bridge is an amine
     "C[Si](C)(C)O[Si](C)(C)[C@H](C)Cl",               # a stereo element
