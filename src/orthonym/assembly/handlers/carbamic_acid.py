@@ -20,11 +20,14 @@ from ..name_tree import NameTreeNode, NamingResult
 
 def _is_carbamic_acid(features: Any) -> bool:
     """Mirrors composer.py:855 (``features.principal_group == 'carbamic_acid'``); also a principal thio acid on a carbamic
-    nitrogen, 'diethylcarbamodithioic acid' (``assembly.carbamothioic_acid_names``)."""
+    nitrogen, 'diethylcarbamodithioic acid' (``assembly.carbamothioic_acid_names``), and an
+    N-substituted carbamimidic acid, 'N-methylcarbamimidothioic acid' (``assembly.carbamimidic_acid_names``
+    )."""
     if getattr(features, 'principal_group', None) == 'carbamic_acid':
         return True
+    from ..carbamimidic_acid_names import carbamimidic_unit
     from ..carbamothioic_acid_names import carbamothioic_unit
-    return carbamothioic_unit(features) is not None
+    return carbamothioic_unit(features) is not None or carbamimidic_unit(features) is not None
 
 
 def name_carbamic_acid(
@@ -45,9 +48,14 @@ def name_carbamic_acid(
     if getattr(features, 'principal_group', None) == 'carbamic_acid':
         carbamic_name = _name_carbamic_acid(features)
     else:
-        # the thio acid name spells every atom (an unnamed N-substituent declines it): no enrichment may cite one again
+        # the thio acid and the carbamimidic acid names spell every atom (an unnamed N-substituent declines them): no
+        # enrichment may cite one again
+        from ..carbamimidic_acid_names import carbamimidic_acid_name, carbamimidic_unit
         from ..carbamothioic_acid_names import carbamothioic_acid_name
-        carbamic_name = carbamothioic_acid_name(features)
+        if carbamimidic_unit(features) is not None:
+            carbamic_name = carbamimidic_acid_name(features)
+        else:
+            carbamic_name = carbamothioic_acid_name(features)
         spelled = set(range(features.mol.GetNumAtoms()))
     if not carbamic_name:
         return None
