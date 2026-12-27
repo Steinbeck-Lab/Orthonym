@@ -793,14 +793,18 @@ def name_in_fresh_frame(fn):
     slots are restored on exit, as a naming in a new thread would leave them. The hang-budget trips counted inside
     are added to the outer count (:func:`hang_budget_trips` is never reset). What ``fn`` names arms the hang budgets
     of one compound, as a compound named alone does. Used for an adduct component that the nested naming refused only
-    because it is a part of the caller's input (``rules.adducts._name_component``). The one flag the frame keeps is
+    because it is a part of the caller's input (``rules.adducts._name_component``). One flag the frame keeps is
     whether the caller's input is being named in another drawing (``metal_offer.INSIDE_METAL_REWRITE``), a fact of
-    the whole call that the producers of a component read. The frame marks itself as a component's
-    (``uniform_halogen_twin.COMPONENT_FRAME``), so the top-level exit does not take the component for the input."""
+    the whole call that the producers of a component read; so is the reading of an imidic acid's N-substituent
+    (``two_readings.RELAXED_N_GROUP``): a component of a molecule named in the relaxed reading is read in it too. The
+    frame marks itself as a component's (``uniform_halogen_twin.COMPONENT_FRAME``), so the top-level exit does not take
+    the component for the input."""
     import contextvars
     from .metal_offer import INSIDE_METAL_REWRITE
+    from .two_readings import RELAXED_N_GROUP
     from .uniform_halogen_twin import COMPONENT_FRAME
     inside = INSIDE_METAL_REWRITE.get()
+    relaxed = RELAXED_N_GROUP.get()
     slots = _thread_naming_state()
     saved = [dict(vars(slot)) for slot in slots]
     for slot in slots:
@@ -810,6 +814,8 @@ def name_in_fresh_frame(fn):
         fresh.run(COMPONENT_FRAME.set, True)
         if inside:
             fresh.run(INSIDE_METAL_REWRITE.set, True)
+        if relaxed:
+            fresh.run(RELAXED_N_GROUP.set, True)
         return fresh.run(fn)
     finally:
         inner_trips = hang_budget_trips()

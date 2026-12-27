@@ -39,15 +39,17 @@ def emit_azinate(mol) -> str:
         return ''
     from ..metrics.provenance import record_non_pin_fragment
     from .group_prefixes import tier_key
-    name = _azinate_name(Chem.MolToSmiles(mol), tier_key())
+    from ..assembly.two_readings import relaxed_active
+    name = _azinate_name(Chem.MolToSmiles(mol), tier_key(), relaxed_active())
     if name:
         record_non_pin_fragment(name)   # each time the name is handed out: the memo does not record it
     return name
 
 
 @lru_cache(maxsize=128)
-def _azinate_name(smiles: str, tiers: tuple) -> str:
-    """``_build_azinate`` of the molecule of ``smiles`` in the tiers ``tiers`` (the names a group has depend on them;
+def _azinate_name(smiles: str, tiers: tuple, relaxed: bool = False) -> str:
+    """``_build_azinate`` of the molecule of ``smiles`` in the tiers ``tiers`` and the reading
+    ``relaxed`` of an imidic acid's N-substituent (``assembly.two_readings``) (the names a group has depend on them;
     see ``emit_azinate``)."""
     return _build_azinate(Chem.MolFromSmiles(smiles))
 

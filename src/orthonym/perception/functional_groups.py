@@ -1380,6 +1380,9 @@ def detect_functional_groups(mol) -> Dict[str, List[Tuple[int, ...]]]:
         >>> len(groups["carboxylic_acid"])
         1
     """
+    from ..assembly.two_readings import relaxed_active
+    if relaxed_active():                      # the relaxed reading (assembly.two_readings) never shares this cache
+        return {k: list(v) for k, v in _detect_by_structure(mol).items()}
     cached = _FG_CACHE.get(mol)
     if cached is None:
         cached = _detect_by_structure(mol)
@@ -1411,7 +1414,9 @@ def _detect_by_structure(mol):
         # canonical SMILES and one atom order but bonds added in another order list a match's atoms in another order
         # ('secondary_alcohol' (13, 12, 11, 2) and (13, 12, 2, 11)); the value of this process-wide entry then
         # depended on which molecule of the run reached it first.
-        key = (smi, order, tuple(tuple(n.GetIdx() for n in a.GetNeighbors()) for a in mol.GetAtoms()))
+        from ..assembly.two_readings import relaxed_active
+        # the reading of an imidic acid's N-substituent (assembly.two_readings) is part of the key
+        key = (smi, order, tuple(tuple(n.GetIdx() for n in a.GetNeighbors()) for a in mol.GetAtoms()), relaxed_active())
     except Exception:
         return _detect_functional_groups_impl(mol)
     # Perf lever A8: the key is the canonical SMILES + atom output order, so the value is
