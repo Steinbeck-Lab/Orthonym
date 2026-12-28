@@ -44,6 +44,7 @@ from ..metrics.candidate_ledger import Stage as _LedgerStage
 from ..metrics.candidate_ledger import record_candidate as _ledger_record
 from ..perception.molcache import atoms_of, bonds_of, canon_smiles  # audit 2026-09-03 (S2): per-call atom/bond tuples
 from .memo_keys import mol_graph_key as _mol_graph_key
+from ..rules.exocyclic_ring_guard import declines_exocyclic_ring
 from ..rules.seniority import get_prefix
 from ..errors import CASCADE_REFUSAL
 from .engine_prefix_ordering import engine_orders_with_mancude
@@ -3751,7 +3752,8 @@ def _azine_added_hydrogen_core(mol, core, attach_idx, deco_carriers):
                                           _Chem.BondType.DOUBLE)):
             return None
     saturated = [a for a in ring if a not in in_db]
-    if not saturated or len(saturated) % 2:
+    if not saturated or len(saturated) % 2 or not in_db:
+        # no ring double bond left: a saturated ring ('...-3,6-dioxopiperazin-1-yl', rules.monocycle_forms)
         return None
     # ring order
     order = [ring[0]]
@@ -3793,6 +3795,7 @@ def _azine_added_hydrogen_core(mol, core, attach_idx, deco_carriers):
     return pos, f"{head}{stem}-{fv_part}-yl"
 
 
+@declines_exocyclic_ring  # a ring ketone/thione/imine: the book form names it (hydro prefixes)
 def _monocycle_core_tail(mol, core, attach_idx, pos, ring_info):
     """Build the bare monocyclic ring-substituent tail (``phenyl`` /
     ``pyridin-3-yl`` / ``cyclohexyl`` / ``1H-pyrrol-2-yl`` ...) using the PIN
@@ -3872,7 +3875,8 @@ def _book_monocycle_core_tail(mol, core, attach_idx, deco_carriers):
     if not ring_forms_enabled():
         return None
     from ..rules.monocycle_forms import monocycle_form
-    form = monocycle_form(mol, sorted(core), attach_idx, list(deco_carriers), allow_lambda=True)
+    form = monocycle_form(mol, sorted(core), attach_idx, list(deco_carriers), allow_lambda=True,
+                          added_hydrogen=True)
     if form is None:
         return None
     tail = form.prefix(attach_idx, 1)

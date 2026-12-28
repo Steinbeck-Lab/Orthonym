@@ -17,6 +17,7 @@ from ..data.chain_names import multiplying_prefix
 from ..data.multipliers import multiplier_table
 from ..perception.molcache import canon_smiles
 from .drawn_indicated_hydrogen import misplaced_indicated_hydrogen
+from .exocyclic_ring_guard import declines_exocyclic_ring, declines_exocyclic_ring_outside_azines
 from .hydro_azine_attachment import hydro_azine_bonded_at_nitrogen
 from .ring_cluster import is_one_ring_cluster
 from .ring_ketone_forms import decorated_ketone_fused_name, ketone_core_numbering
@@ -750,6 +751,7 @@ def _decorated_biphenylyl_substituent_name(
     return f"{body}[1,1'-biphenyl]-{pos_a[attachment_atom]}-yl"
 
 
+@declines_exocyclic_ring_outside_azines
 def _decorated_heteroaryl_substituent_name(
     mol,
     frag_atoms,
@@ -4328,6 +4330,7 @@ def _ring_atom_simple_substituents(mol, ring_atom_idx: int,
 _HW_STEM_FROM_NUMBERING = object()  # sentinel: stem built after numbering
 
 
+@declines_exocyclic_ring
 def decorated_ring_substituent_name(mol, ring_atoms, attachment_atom: int,
                                     expected_atoms: Optional[Set[int]] = None,
                                     n_prefix: Optional[str] = None
