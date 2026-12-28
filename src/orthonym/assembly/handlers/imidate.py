@@ -195,15 +195,6 @@ def _name_carbamimidate(mol: Any, match: "tuple[int, ...]",
     ``thio=True`` names the S-ester (match[3] is the sulfur): the stem is
     'carbamimidothioate' ('ethyl N,N-dimethylcarbamimidothioate (PIN)').
     """
-    from collections import OrderedDict
-
-    from ..naming_utils import (
-        alpha_sort_key,
-        apply_enclosing_marks,
-        needs_brackets,
-    )
-    from ..substituent_enumerator import name_substituent
-
     central_c, imino_n, amino_n, o_idx, alkyl_c = match
 
     # A hydrazine on the central carbon is not an N-amino carbamimidate: "Replacement by the -NHNH2 group results in
@@ -220,8 +211,34 @@ def _name_carbamimidate(mol: Any, match: "tuple[int, ...]",
     if alkyl_word is None:
         return None
 
-    # Enumerate N (amino, sp3) and N' (imino, =N-) substituents. Each distinct
-    # substituent NAME collects its locant symbols ('N' / "N'").
+    n_prefix = carbamimidic_n_prefix(mol, central_c, imino_n, amino_n)
+    if n_prefix is None:
+        return None
+
+    stem = "carbamimidothioate" if thio else "carbamimidate"
+    return f"{alkyl_word} {n_prefix}{stem}" if n_prefix else f"{alkyl_word} {stem}"
+
+
+def carbamimidic_n_prefix(mol: Any, central_c: int, imino_n: int, amino_n: int) -> Optional[str]:
+    """The N and N' prefixes of a carbamimidic acid or ester on ``central_c``: '' when neither nitrogen carries a
+    substituent, None when one cannot be named.
+
+    (the Blue Book): "In preferred IUPAC names, derivatives of carbamimidic acid are named using the
+    locants N and N′"; N is the amino (sp3) nitrogen, N' the imino (=N-) nitrogen ('ethyl N'-methyl-N,N-
+    diphenylcarbamimidate (PIN)'). Each distinct substituent name collects its locant symbols, and the prefixes
+    are cited alphanumerically by substituent name (methyl < phenyl). Shared by the ester builder
+    (:func:`_name_carbamimidate`) and the acid (``assembly.carbamimidic_acid_names``).
+
+    PURE per: read-only mol queries; no mutation."""
+    from collections import OrderedDict
+
+    from ..naming_utils import (
+        alpha_sort_key,
+        apply_enclosing_marks,
+        needs_brackets,
+    )
+    from ..substituent_enumerator import name_substituent
+
     by_name: "OrderedDict[str, list]" = OrderedDict()
     for n_idx, locant in ((amino_n, 'N'), (imino_n, "N'")):
         for nbr in mol.GetAtomWithIdx(n_idx).GetNeighbors():
@@ -234,7 +251,7 @@ def _name_carbamimidate(mol: Any, match: "tuple[int, ...]",
             # the documented 'substituent' sentinel (or junk like
             # 'boronic acidyl' containing a space) as a last resort rather than
             # None. A genuine single-substituent name never contains a space,
-            # so refuse both -> the whole carbamimidate name is never truncated.
+            # so refuse both -> the whole name is never truncated.
             if (not sub_name or sub_name == "substituent"
                     or " " in sub_name):
                 return None
@@ -250,10 +267,7 @@ def _name_carbamimidate(mol: Any, match: "tuple[int, ...]",
         else:
             from ..naming_utils import multiplied_component as _mc
             prefix_parts.append(f"{loc_str}-{_mc(len(locs), nm, disp)}")
-    n_prefix = '-'.join(prefix_parts)
-
-    stem = "carbamimidothioate" if thio else "carbamimidate"
-    return f"{alkyl_word} {n_prefix}{stem}" if n_prefix else f"{alkyl_word} {stem}"
+    return '-'.join(prefix_parts)
 
 
 def _nitroso_or_nitro(mol: Any, atom: Any) -> bool:
