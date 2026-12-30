@@ -134,7 +134,7 @@ _INDICATED_H = re.compile(r"(?<![A-Za-z\d])(\d+[a-z]?(?:,\d+[a-z]?)*)H-")
 #: the locants of the hydro prefixes ('2,3-dihydro-') and of the 'de'-hydro prefixes of (i)
 _HYDRO_LOCANTS = re.compile(
     r"(?<![A-Za-z\d\[\]^.])((?:\d+[a-z]?|[NOPS]'*)(?:,(?:\d+[a-z]?|[NOPS]'*))*)-"
-    r"(?:di|tri|tetra|penta|hexa|hepta|octa|nona|deca)?(?:de)?hydro(?![a-z])")
+    r"(?:di|tri|tetra|penta|hexa|hepta|octa|nona|deca)?(?:de)?hydro(?!xy|xido|xo(?![a-z])|xamic|ximic|peroxy|peroxid|gen)")
 
 #: the ionic and free-valence endings that carry the locants of "principal characteristic groups
 #: and free valences (suffixes)": 'ium', 'ide', 'ylium', 'ylidene', 'ylidyne', and the 'yl' of a substituent

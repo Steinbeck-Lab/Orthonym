@@ -32,6 +32,7 @@ from ..data.multipliers import multiplier_table
 from ..errors import UnnameableSubstituentError, is_failure_name  # the first: a voided candidate (Task 3)
 from .amino_acids import retained_amino_acid_names_off as _aa_names_off, systematic_or_retained as _aa_offer
 from .ring_centres import _ring_system_of, ylium_as_ring_substituent  # noqa: F401  (tests read ions._ring_system_of)
+from .exocyclic_ring_cation import labels_exocyclic_ring_zwitterion, names_exocyclic_ring_cation
 from .ring_cation_hydron import (  # noqa: F401  (also patched by tests as ions.<name>)
     _hydron_site_candidates, _hydron_sites_in, _other_ring_heteroatom_with_hydrogen, _rdkit_flags0_structures,
 )
@@ -4123,6 +4124,7 @@ def _emit_conjugated_carbocycle_radical_ion(mol, center_idx: int, ring_system,
     return f"cyclo{stem}{ending}-1-{suffix}"
 
 
+@names_exocyclic_ring_cation
 def _emit_ring_cumulative_suffix(mol, center_idx: int, suffix: str,
                                  ium_site: Optional[int] = None) -> str:
     """F- (DD3): name a RING centre bearing a cumulative -ide (ring carbanion,
@@ -4336,21 +4338,16 @@ def _emit_ring_cumulative_suffix(mol, center_idx: int, suffix: str,
            if n.GetIdx() not in ring_system]
     if not exo:
         return ''
-    # Scope: >=1 exocyclic substituent on the charged ring centre. A single
-    # N-substituted aromatic (C[n+]1ccccc1 -> 1-methylpyridin-1-ium), a
-    # QUATERNARY ring N+ carrying >=2 substituents (C[N+]1(C)CCCCC1 ->
-    # 1,1-dimethylpiperidin-1-ium, /C[N+]1(C)CCOCC1 ->
-    # 4,4-dimethylmorpholin-4-ium), AND now (a phase) a ring that ALSO
-    # carries an unrelated substituent elsewhere (C[n+]1ccc(-c2ccccc2)cc1 ->
-    # 1-methyl-4-phenylpyridin-1-ium) are all in scope: reuse the SAME
-    # charged-ring locant/prefix/stem trio `emit_zwitterion_ring_carboxylate`
-    # (ions.py:3058) already ships -- `_charged_ring_locants` +
-    # `_p74_ring_substituent_prefix` + `_p74_bare_ring_stem` -- rather than the
-    # old severed-fragment naming, which failed closed the instant ANY ring
-    # position besides the centre's own carried a substituent
-    # (`_ring_frag_has_substituent`). ONE numbering now covers every ring
-    # substituent (the centre's own AND any other), each cited as an ordinary
-    # ring-substituent prefix at its own locant.
+    # Scope: >=1 exocyclic substituent on the charged ring centre. A single N-substituted aromatic (C[n+]1ccccc1 ->
+    # 1-methylpyridin-1-ium), a QUATERNARY ring N+ carrying >=2 substituents (C[N+]1(C)CCCCC1 ->
+    # 1,1-dimethylpiperidin-1-ium, /C[N+]1(C)CCOCC1 -> 4,4-dimethylmorpholin-4-ium), AND now (
+    # a phase) a ring that ALSO carries an unrelated substituent elsewhere (C[n+]1ccc(-c2ccccc2)cc1 ->
+    # 1-methyl-4-phenylpyridin-1-ium) are all in scope: reuse the SAME charged-ring locant/prefix/stem trio
+    # `emit_zwitterion_ring_carboxylate` (ions.py:3058) already ships -- `_charged_ring_locants` +
+    # `_p74_ring_substituent_prefix` + `_p74_bare_ring_stem` -- rather than the old severed-fragment naming, which
+    # failed closed the instant ANY ring position besides the centre's own carried a substituent
+    # (`_ring_frag_has_substituent`). ONE numbering now covers every ring substituent (the centre's own AND any
+    # other), each cited as an ordinary ring-substituent prefix at its own locant.
     #
     # `_charged_ring_locants` already tolerates a charged, still-substituted
     # `mol` -- proven by `emit_zwitterion_ring_carboxylate` calling it exactly
@@ -4917,6 +4914,7 @@ def _p74_bare_ring_stem(mol, ring_system, cation_idx):
     return name
 
 
+@labels_exocyclic_ring_zwitterion
 def emit_zwitterion_ring_carboxylate(mol, cation_idx: int, anion_idx: int) -> str:
     """F- (DD3): a zwitterion whose cationic centre is a RING atom of
     the same ring that bears a carboxylate anion -> the cumulative
