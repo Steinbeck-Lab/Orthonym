@@ -91,6 +91,10 @@ class MonocycleForm:
     #: ``(free-valence locant, added-hydrogen locant)`` when the free valence sits on a ring nitrogen that the
     #: ring's exocyclic double bonds left without a ring double bond: '1,3-oxazol-3(2H)-yl' (``added_hydrogen``)
     fv_added: Optional[tuple] = None
+    #: the indicated-hydrogen locant the parent cites, and its hydro-prefix locants (a ring cation's caller refuses
+    #: the first and reads an added hydron's position against the second)
+    indicated_hydrogen: Optional[int] = None
+    hydro_locants: tuple = ()
 
     def cites_locant(self, free_valence_locant: Optional[int] = None) -> bool:
         """The parent or its prefix at ``free_valence_locant`` cites a locant (
@@ -480,6 +484,7 @@ def _monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[
     return MonocycleForm(parent=parent, numbering=numbering, kind="heteromonocycle",
                          parent_cites_locant=parent_cites_locant or fv_added is not None,
                          fv_hydro_locant=fv_hydro, fv_added=fv_added,
+                         indicated_hydrogen=ih[0] if ih else None, hydro_locants=tuple(hydro),
                          fv_has_hydrogen=(free_valence_atom is None or
                                           mol.GetAtomWithIdx(free_valence_atom).GetSymbol() == "C"))
 
