@@ -124,6 +124,7 @@ BUILTIN_CHECK_MODULES = (
     "orthonym.validation.spelling.checks_borono_principal",
     "orthonym.validation.spelling.checks_simple_multiplier",
     "orthonym.validation.spelling.checks_guanidine_tautomer",
+    "orthonym.validation.spelling.checks_quinoid_ring",
 )
 
 _loaded = False

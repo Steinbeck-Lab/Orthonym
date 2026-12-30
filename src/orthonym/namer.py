@@ -48,6 +48,7 @@ from .assembly.stereo_unread_offer import unread_stereo_admitted   # stereo OPSI
 from .validation.twin_spellings import (publish_tier_flags, twin_gate_ships, twin_offer_holds,
                                         twin_outcome_holds, wider_tier_ctx)
 from .validation.fullerene_read_back import fullerene_gate_ships
+from .perception.quinoid_view import has_quinoid_ring
 from .validation.uide_twin import uide_twin_outcome
 from .validation.stereo_descriptors import (  # noqa: F401  both names are imported FROM this module (tests, spies); callers resolve them here at call time
     stereo_block_units as _stereo_block_units,
@@ -6248,16 +6249,15 @@ class Orthonym:
                 from .validation.zwitterion_drawing import named_as_neutral
                 tier = SYSTEMATIC_VERIFIED if named_as_neutral(smiles, name) else PIN_UNVERIFIED
                 is_pin = False
+        # A quinoid ring (perception.quinoid_view, lane L-QUINOID): only the strict twin speaks for the label; a symmetric
+        # row's PIN is multiplicative, the others fail closed under the partial view
+        if tier == PIN_UNVERIFIED and not _unavailable_demoted and has_quinoid_ring(smiles):
+            tier = SYSTEMATIC_VERIFIED
         # (a strict-path name lowered only for lack of OPSIN, the opt-in reduced mode, is in PIN form)
         _pin_form = tier == PIN_VERIFIED or (tier == PIN_UNVERIFIED and _unavailable_demoted)
-        # R63 / R68 (claims conformance, 2026-09-27): a tier whose name says
-        # 'verified' is earned only by a full round trip (verified 'opsin') or the
-        # documented identity table. The grammar carve-outs (OPSIN has no grammar
-        # for their class), the constitution-only stereo branch, and a name no
-        # check covers keep shipping where they shipped, one label down:
-        # pin_verified -> pin_unverified (not a certified PIN, as for the other
-        # pin_unverified demotions), systematic_verified -> best_effort. Labels
-        # only: the name and the gate outcome are unchanged.
+        # R63 / R68 (2026-09-27): a 'verified' tier is earned only by a full round trip (verified 'opsin') or the identity
+        # table; the grammar carve-outs, the constitution-only stereo branch and a name no check covers ship one label
+        # down (pin_verified -> pin_unverified, systematic_verified -> best_effort; the name and gate outcome unchanged).
         if tier == PIN_VERIFIED and verified not in _pv.VERIFIED_FIELD_FOR_PIN_TIER:
             tier, is_pin = PIN_UNVERIFIED, False
         elif tier == SYSTEMATIC_VERIFIED and verified not in _pv.VERIFIED_FIELD_FOR_TIER:

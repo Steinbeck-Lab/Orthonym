@@ -68,17 +68,20 @@ def test_the_two_readings_of_the_class_agree():
     positive = {"Cc1nc(C)c(C)nc1C": 4, "CC1(C)C(C)(C)C1(C)C": 6, "CN1C(C)(C)C1(C)C": 5, "CP1P(C)P(C)P(C)P1C": 5,
                 "C[As]1[As](C)[As](C)[As](C)[As]1C": 5, "C[Si]1(C)C(C)(C)C1(C)C": 6, "Oc1c(C)c(C)c(C)c(C)c1C": 5,
                 "OC(=O)c1c(C)c(C)c(C)c(C)c1C": 5, "COc1c(OC)c(OC)c2c(OC)c(OC)c(OC)c(OC)c2c1OC": 8,
-                "Cc1c(C)c(C)c(C)c(C)c1C": 6}
+                "Cc1c(C)c(C)c(C)c(C)c1C": 6,
+                # ylidene groups, each joined by one double bond that takes both hydrogen atoms of its ring carbon
+                # (lane L-QUINOID; the complete-substitution sentence)
+                "C=C1C(=C)C1=C": 3}
     lone = {"Oc1c(C)c(C)c(C)c(C)c1C", "OC(=O)c1c(C)c(C)c(C)c(C)c1C"}
     for smiles, n in positive.items():
         mol = Chem.MolFromSmiles(smiles)
         assert uniformly_substituted_ring(mol) == uniform_substituent_class(mol) == (None, n, smiles in lone), smiles
     rows = [
             # not in the class: partial, two kinds, a halogen (the halogen class), a label, stereo, a ring group, a
-            # suffix group inside a group, an ylidene, a charge, two fragments, groups that could be a suffix
+            # suffix group inside a group, a charge, two fragments, groups that could be a suffix
             "Cc1nc(C)c(C)nc1", "CCc1nc(C)c(C)nc1CC", "Clc1nc(Cl)c(Cl)nc1Cl", "[2H]C([2H])([2H])c1nc(C)c(C)nc1C",
             "C[C@H]1C(C)(C)C1(C)C", "c1ccccc1-c1oc(-c2ccccc2)c(-c2ccccc2)c1-c1ccccc1",
-            "OC(=O)Cc1nc(CC(=O)O)c(CC(=O)O)nc1CC(=O)O", "C=C1C(=C)C1=C", "C[n+]1c(C)c(C)c(C)c(C)c1C",
+            "OC(=O)Cc1nc(CC(=O)O)c(CC(=O)O)nc1CC(=O)O", "C[n+]1c(C)c(C)c(C)c(C)c1C",
             "Cc1nc(C)c(C)nc1C.O", "OCc1c(O)c(CO)c(CO)c(CO)c1CO", "CC(=O)c1nc(C(C)=O)c(C(C)=O)nc1C(C)=O",
             "CNc1nc(NC)c(NC)nc1NC", "N#CCc1nc(CC#N)c(CC#N)nc1CC#N",
             # an N-formyl hydrogen is substitutable (only an aldehyde's is not), in both readings
