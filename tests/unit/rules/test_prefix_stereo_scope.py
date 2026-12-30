@@ -42,9 +42,10 @@ def test_attachment_texts(name, prefix, expected):
 SCOPE_CASES = [
     # the C=C joins C-5 of the pyrrole (a substituent) to the 'prop-2-en-1-ylidene' group: cited at the front of
     # the pyrrolyl prefix with the pyrrole's locant (was '(1E)-[4-methylidene-5-(prop-2-en-1-ylidene)-1H-pyrrol-3-
-    # yl]acetic acid', the locant of the ylidene group's C-1)
+    # yl]acetic acid', the locant of the ylidene group's C-1). C-4 and C-5 hold exocyclic double bonds, so the ring
+    # cites '4,5-dihydro' (the Blue Book; was '...-1H-pyrrol-3-yl', no hydro prefix)
     ("C=C\\1C(=CN/C1=C/C=C)CC(=O)O",
-     "[(5E)-4-methylidene-5-(prop-2-en-1-ylidene)-1H-pyrrol-3-yl]acetic acid"),
+     "[(5E)-4-methylidene-5-(prop-2-en-1-ylidene)-4,5-dihydro-1H-pyrrol-3-yl]acetic acid"),
     # the C=C joins the thiazolidine to 'methyl': front of the '[(...ylidene)methyl]' prefix, bare (C-1 of methyl
     # is not cited) (was '(1Z)-...-2-methoxyphenoxy)-N,N-dimethylacetamide')
     ("ClC1=CC=C(C=C1)N1C(S\\C(\\C1=O)=C/C1=CC(=C(OCC(=O)N(C)C)C=C1)OC)=S",

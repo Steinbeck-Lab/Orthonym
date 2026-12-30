@@ -88,6 +88,9 @@ class MonocycleForm:
     #: ``fv_has_hydrogen`` says the atom is a ring carbon (it keeps a hydrogen to substitute)
     fv_hydro_locant: Optional[int] = None
     fv_has_hydrogen: bool = True
+    #: ``(free-valence locant, added-hydrogen locant)`` when the free valence sits on a ring nitrogen that the
+    #: ring's exocyclic double bonds left without a ring double bond: '1,3-oxazol-3(2H)-yl' (``added_hydrogen``)
+    fv_added: Optional[tuple] = None
 
     def cites_locant(self, free_valence_locant: Optional[int] = None) -> bool:
         """The parent or its prefix at ``free_valence_locant`` cites a locant (
@@ -117,6 +120,11 @@ class MonocycleForm:
                 return None
             return self.parent[:-3] + ("yl" if bond_order == 1 else "ylidene")
         stem = self.parent[:-1] if self.parent.endswith("e") else self.parent
+        if self.fv_added is not None and loc == self.fv_added[0]:
+            # (the Blue Book): "When no hydrogen atoms are present ... it is necessary to use
+            # 'added indicated hydrogen'"; 'pyridin-1(4H)-yl (preferred prefix)', '1-ethyl-2-oxopyridin-
+            # 1-ium-1(2H)-yl (PIN)'. The parent already leaves both positions out of its hydro prefix.
+            return f"{stem}-{loc}({self.fv_added[1]}H)-yl" if bond_order == 1 else None
         out = f"{stem}-{loc}-{'yl' if bond_order == 1 else 'ylidene'}"
         if loc == self.fv_hydro_locant and (bond_order == 2 or not self.fv_has_hydrogen):
             # (the Blue Book): "When no hydrogen atoms are present or when
@@ -218,7 +226,8 @@ def free_valence_carries_indicated_hydrogen(state, free_valence_atom) -> bool:
 
 
 def _numbering(mol, order, hetero, sp3_atoms, free_valence_atom, branch_atoms,
-               ih_atom=None, cationic=(), branch_names=None, free_valences=()) -> Dict[int, int]:
+               ih_atom=None, cationic=(), branch_names=None, free_valences=(),
+               added_atoms=()) -> Dict[int, int]:
     n = len(order)
     ranks = _canonical_ranks(mol)
     senior = min((_RANK[mol.GetAtomWithIdx(a).GetSymbol()] for a in hetero), default=None)
@@ -261,7 +270,13 @@ def _numbering(mol, order, hetero, sp3_atoms, free_valence_atom, branch_atoms,
             g = tuple(tuple(sorted(a2p[a] for a in atoms)) for atoms in by_name.values())
             # heteroatoms, (b) indicated hydrogen, (c) free valence,
             # (e) hydro prefixes, (f) detachable prefixes, (g) the prefix cited first
-            key = (first_ok, het_set, sen, ih, fv, fvs, chg, hydro, br, g, tie)
+            # (the Blue Book): 'added indicated hydrogen' before the hydro prefixes (e); the
+            # added-hydrogen atom is the lowest-locant one of ``added_atoms``, the rest are hydro positions
+            addl = min((a2p[a] for a in added_atoms), default=0)
+            if added_atoms:
+                hydro = tuple(sorted(a2p[a] for a in sp3_atoms
+                                     if a != free_valence_atom and a2p[a] != addl))
+            key = (first_ok, het_set, sen, ih, fv, fvs, chg, addl, hydro, br, g, tie)
             if best_key is None or key < best_key:
                 best_key, best = key, a2p
     return best
@@ -275,11 +290,12 @@ def monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[i
                    allow_cation: bool = False,
                    branch_names: Optional[Sequence[str]] = None,
                    free_valences: Sequence[int] = (),
-                   allow_lambda: bool = False) -> Optional[MonocycleForm]:
+                   allow_lambda: bool = False,
+                   added_hydrogen: bool = False) -> Optional[MonocycleForm]:
     """The book's name and numbering of one ring (``_monocycle_form``), recorded with
     ``assembly.book_prefixes.note_book_form`` when one is given."""
     form = _monocycle_form(mol, ring_atoms, free_valence_atom, branch_atoms, allow_cation,
-                           branch_names, free_valences, allow_lambda)
+                           branch_names, free_valences, allow_lambda, added_hydrogen)
     if form is not None:
         from ..assembly.book_prefixes import note_book_form
         note_book_form("ring")
@@ -295,8 +311,15 @@ def _monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[
                     allow_cation: bool = False,
                     branch_names: Optional[Sequence[str]] = None,
                     free_valences: Sequence[int] = (),
-                    allow_lambda: bool = False) -> Optional[MonocycleForm]:
+                    allow_lambda: bool = False,
+                    added_hydrogen: bool = False) -> Optional[MonocycleForm]:
     """The book's name and numbering of the single ring ``ring_atoms``, or ``None``.
+
+    ``added_hydrogen`` (a caller that spells a '-yl' prefix): a free valence on a ring nitrogen that the ring's
+    exocyclic double bonds left without a ring double bond, in a ring with no indicated hydrogen, is spelled with
+    added hydrogen ('2-oxo-1,3-oxazol-3(2H)-yl', '3,5-dioxo-4,5-dihydro-1,2,4-triazin-2(3H)-yl'
+    the Blue Book "This method is preferred over the use of nondetachable hydro prefixes ... for preferred
+    IUPAC names") instead of hydro prefixes alone.
 
     ``branch_atoms`` lists the ring atoms that carry a substituent prefix, once per prefix
     (lowest locants). ``free_valence_atom`` is the ring atom of the free valence
@@ -362,6 +385,12 @@ def _monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[
                   for i in range(len(order))]
     saturated = (not aromatic) and all(
         b.GetBondType() == Chem.BondType.SINGLE for b in ring_bonds)
+    if exo_multiple and _ring_double_bond_atoms(mol, ring_set) == set():
+        # every ring atom gave its ring double bond to an exocyclic one ('2,4,6-trioxo-1,3,5-triazinan-1-yl',
+        # '3,5-dioxo-1,2,4-triazolidin-1-yl'): the ring is saturated and takes its saturated name, never a
+        # hydro mancude parent ('1,3,5-triazinane-2,4,6-trione (PIN)', the Blue Book
+        # "Hantzsch-Widman names ... are preferred IUPAC names for both the unsaturated and saturated compounds")
+        saturated = True
     if lam and not saturated:
         return None       # a lambda atom in a ring with double bonds takes indicated hydrogen and hydro prefixes (not built)
 
@@ -397,8 +426,10 @@ def _monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[
     if any(a in sp3 for a in cationic):
         return None  # an 'ium' nitrogen with hydro prefixes or indicated hydrogen is not built
     ih_atom = _free_valence_ih_atom(mol, ring, order, sp3, free_valence_atom)
+    added = (_added_hydrogen_atoms(mol, order, sp3, free_valence_atom)
+             if added_hydrogen and exo_multiple and not cationic and not lam else ())
     numbering = _numbering(mol, order, hetero, sp3, free_valence_atom, list(branch_atoms),
-                           ih_atom, cationic, branch_names, valences)
+                           ih_atom, cationic, branch_names, valences, added)
     het = {numbering[a]: mol.GetAtomWithIdx(a).GetSymbol() for a in hetero}
     from .heterocycles import (_apply_retained_stem, _mancude_retained_stem,
                                _saturated_ring_retained_name, build_hw_name)
@@ -423,6 +454,11 @@ def _monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[
         return None
     ih, hydro = _split_hydro((numbering[a] for a in sp3),
                              numbering.get(ih_atom) if ih_atom is not None else None)
+    fv_added = None
+    if added:
+        addl = min(numbering[a] for a in added)
+        fv_added = (numbering[free_valence_atom], addl)
+        hydro = tuple(x for x in hydro if x not in fv_added)
     if hydro and len(hydro) not in _HYDRO_MULT:
         return None
     parent = stem
@@ -439,12 +475,48 @@ def _monocycle_form(mol, ring_atoms: Iterable[int], free_valence_atom: Optional[
     parent_cites_locant = bool(ih) or bool(hydro) or (
         stem not in _RETAINED_HETERO_LOCANTS and len(het) > 1
         and not (len(set(het.values())) == 1 and len(het) >= len(ring) - 1))
-    fv_hydro = (numbering[free_valence_atom] if free_valence_atom in sp3
+    fv_hydro = (numbering[free_valence_atom] if free_valence_atom in sp3 and fv_added is None
                 and numbering[free_valence_atom] not in ih else None)
     return MonocycleForm(parent=parent, numbering=numbering, kind="heteromonocycle",
-                         parent_cites_locant=parent_cites_locant, fv_hydro_locant=fv_hydro,
+                         parent_cites_locant=parent_cites_locant or fv_added is not None,
+                         fv_hydro_locant=fv_hydro, fv_added=fv_added,
                          fv_has_hydrogen=(free_valence_atom is None or
                                           mol.GetAtomWithIdx(free_valence_atom).GetSymbol() == "C"))
+
+
+def _added_hydrogen_atoms(mol, order, sp3, free_valence_atom) -> tuple:
+    """The ring atoms that can take the 'added indicated hydrogen' of a free valence on ``free_valence_atom``, or ().
+
+    Only a ring nitrogen free valence among an even number of saturated ring atoms (no indicated hydrogen). A
+    candidate X is another saturated ring atom such that the ring atoms of bonding number three or more, other
+    than the free-valence atom and X, pair up along ring bonds: the parent with the added hydrogen is then a
+    mancude ring, as (the Blue Book) asks ("the lowest locants consistent with the arrangement of
+    double bonds in the compound"). '3,5-dioxo-2,5-dihydro-1,2,4-triazin-4(3H)-yl', never '...-4(2H)-yl'.
+    The numbering takes the lowest-locant candidate (``_numbering``)."""
+    if (free_valence_atom not in sp3 or len(sp3) % 2
+            or mol.GetAtomWithIdx(free_valence_atom).GetSymbol() != "N"):
+        return ()
+    n = len(order)
+    out = []
+    for x in sp3:
+        if x == free_valence_atom:
+            continue
+        gone = {free_valence_atom, x} | {a for a in order
+                                         if _BONDING.get(mol.GetAtomWithIdx(a).GetSymbol(), 4) < 3}
+        start = next(i for i, a in enumerate(order) if a in gone)
+        run, ok = 0, True
+        for k in range(1, n + 1):
+            a = order[(start + k) % n]
+            if a in gone:
+                if run % 2:
+                    ok = False
+                    break
+                run = 0
+            else:
+                run += 1
+        if ok:
+            out.append(x)
+    return tuple(out)
 
 
 def _free_valence_ih_atom(mol, ring, order, sp3, free_valence_atom):
