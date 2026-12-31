@@ -1907,8 +1907,9 @@ def uniformly_substituted_ring(mol) -> Optional[Tuple[None, int, bool]]:
     ``(None, n, lone_suffix_locant)`` -- the prefix is the producer's to spell -- or None. One halogen atom stays with
     :func:`uniformly_halogenated_ring`. Fails toward retaining: an isotope, a stereo element, a charge, a radical, a
     second fragment or ring system (a ring group: the parent choice is another question), a suffix group off the ring,
-    a group that could be cited as a suffix (``_SUFFIX_ABLE``), two kinds of suffix group or of group, a double bond
-    to the ring outside a suffix group."""
+    a group that could be cited as a suffix (``_SUFFIX_ABLE``), two kinds of suffix group or of group, single and double
+    links together. Groups each bonded by one double bond are one kind too ('trimethylidenecyclopropane', lane
+    L-QUINOID): each takes two hydrogen atoms of its ring atom."""
     if mol is None or len(Chem.GetMolFrags(mol)) != 1 or not _one_ring_system(mol):
         return None
     if any(a.GetFormalCharge() or a.GetIsotope() or a.GetNumRadicalElectrons()
@@ -1932,7 +1933,7 @@ def uniformly_substituted_ring(mol) -> Optional[Tuple[None, int, bool]]:
                 return None
     links = [b for b in mol.GetBonds() if (b.GetBeginAtomIdx() in ring) != (b.GetEndAtomIdx() in ring)
              and not ({b.GetBeginAtomIdx(), b.GetEndAtomIdx()} - ring) <= covered]
-    if len(links) < 2 or any(b.GetBondType() != Chem.BondType.SINGLE for b in links):
+    if len(links) < 2 or {b.GetBondType() for b in links} not in ({Chem.BondType.SINGLE}, {Chem.BondType.DOUBLE}):
         return None
     frag = Chem.FragmentOnBonds(mol, [b.GetIdx() for b in links], addDummies=True)
     kinds, group_atoms = set(), set()
@@ -1972,7 +1973,7 @@ def uniformly_substituted_ring(mol) -> Optional[Tuple[None, int, bool]]:
     counts: Dict[int, int] = {}
     for b in links:
         r = b.GetBeginAtomIdx() if b.GetBeginAtomIdx() in ring else b.GetEndAtomIdx()
-        counts[new_index[r]] = counts.get(new_index[r], 0) + 1
+        counts[new_index[r]] = counts.get(new_index[r], 0) + (2 if b.GetBondType() == Chem.BondType.DOUBLE else 1)
     if any(substitutable_h_count(parent, i) != n for i, n in counts.items()):
         return None
     if not l5_uniform_complete(parent, decoration_of={i: only for i in counts}, counts=counts):

@@ -41,6 +41,7 @@ from rdkit import Chem
 from rdkit.Chem import inchi as _inchi
 
 from ..assembly.memo import _cache_var
+from .quinoid_view import quinoid_kekule_view
 
 _MODE = os.environ.get("ORTHONYM_MOLCACHE", "on").strip().lower()
 if _MODE not in ("on", "off", "verify"):
@@ -197,14 +198,21 @@ _PARSE_MAX_LEN = 500
 
 @functools.lru_cache(maxsize=8192)
 def _parsed_binary(smi: str) -> bytes:
-    mol = Chem.MolFromSmiles(smi)
+    mol = _parse(smi)
     if mol is None:
         raise _Unparsed(smi)
     return mol.ToBinary(Chem.PropertyPickleOptions.AllProps)
 
 
+def _parse(smi):
+    """``Chem.MolFromSmiles(smi)`` with the Kekule view of a quinoid six-membered ring (``perception.quinoid_view``), the
+    one parse of every path of :func:`parse_smiles`, so the cached, uncached and verify paths agree."""
+    return quinoid_kekule_view(Chem.MolFromSmiles(smi))
+
+
 def parse_smiles(smi):
-    """``Chem.MolFromSmiles(smi)`` for a plain string (perf lane 2026-12-08, lever L1): the molecule a parse gives,
+    """``Chem.MolFromSmiles(smi)`` for a plain string, with the Kekule view of a quinoid six-membered ring (``_parse``)
+    (perf lane 2026-12-08, lever L1): the molecule a parse gives,
     kept process-wide as its binary with every property, and handed out as a fresh ``Chem.Mol`` per call, so a caller
     may edit it. A molecule rebuilt that way equals a fresh parse (atoms, bonds, valences, H counts, properties, ring
     info, stereo flags; checked on 7,310 SMILES); bytes, not molecule objects, are kept because many cached molecules
@@ -212,13 +220,13 @@ def parse_smiles(smi):
     cached (an unreadable one is logged each time). Verify
     mode parses afresh and raises :class:`MolCacheMismatchError` on any difference; ``off`` always parses."""
     if _MODE == "off" or not isinstance(smi, str) or len(smi) > _PARSE_MAX_LEN or "|" in smi:
-        return Chem.MolFromSmiles(smi)      # a CXSMILES may carry coordinates, which the binary keeps as 32-bit floats
+        return _parse(smi)      # a CXSMILES may carry coordinates, which the binary keeps as 32-bit floats
     try:
         mol = Chem.Mol(_parsed_binary(smi))
     except _Unparsed:
         return None
     if _MODE == "verify":
-        fresh = Chem.MolFromSmiles(smi)
+        fresh = _parse(smi)
         props = Chem.PropertyPickleOptions.AllProps
         if fresh is None or fresh.ToBinary(props) != mol.ToBinary(props):
             raise MolCacheMismatchError("parse_smiles", smi)

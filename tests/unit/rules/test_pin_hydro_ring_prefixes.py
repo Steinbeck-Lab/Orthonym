@@ -121,9 +121,11 @@ def test_the_hydro_less_spelling_is_no_pin(smiles, hydro_less, right):
     ("CC(=O)Nc1cccoc1=O", "N-(2-oxo-2H-pyran-3-yl)acetamide", "pin_unverified"),
     # a ring with indicated and added hydrogen keeps its hydro spelling below the PIN label (not built)
     ("OC(=O)CN1C(=O)OC(=O)C=C1", "(2,6-dioxo-3,6-dihydro-2H-1,3-oxazin-3-yl)acetic acid", "systematic_verified"),
-    # a carbocycle keeps its 'ene' spelling (the guards take heterocycles only; declining it gave a 'benzene' parent)
+    # a carbocycle with an exocyclic double bond is not declined by these guards (they take heterocycles only); here the
+    # quinoid ring of the group is a cyclohexadienylidene (lane L-QUINOID), so the ketone ring is the parent and the
+    # ketone its suffix, as in 'cyclohexa-2,5-diene-1,4-dione (PIN)'
     ("C1=CC(=C(N)N)C=CC1=C2C=CC(=O)C=C2",
-     "3-[4-(diaminomethylidene)cyclohexa-2,5-dien-1-ylidene]-6-oxocyclohexa-1,4-diene", "best_effort"),
+     "4-[4-(diaminomethylidene)cyclohexa-2,5-dien-1-ylidene]cyclohexa-2,5-dien-1-one", "systematic_verified"),
     # a ring N-oxide in prefix position (no PIN at either tier)
     ("CC(=O)Nc1cc[n+]([O-])c(=O)n1C", "N-(3-methyl-1-oxido-2-oxo-2,3-dihydropyrimidin-1-ium-4-yl)acetamide",
      "pin_unverified"),

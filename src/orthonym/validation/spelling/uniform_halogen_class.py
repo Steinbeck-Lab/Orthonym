@@ -161,7 +161,8 @@ def uniform_substituent_class(mol) -> Optional[Tuple[None, int, bool]]:
     """``(None, count, lone_suffix_locant)`` when ``mol`` is in the class of :func:`uniform_halogen_class` with any one
     kind of acyclic group in place of the halogen atom ('2,3,5,6-tetramethylpyrazine'; the rule names no kind of
     substituent: 'tetramethyldiboroxane (PIN)', the Blue Book); else None. One halogen atom stays with
-    :func:`uniform_halogen_class`. A suffix group sits on the ring; each group is bonded by one single bond."""
+    :func:`uniform_halogen_class`. A suffix group sits on the ring; each group is bonded by one single bond, or each by
+    one double bond (a ylidene group: 'trimethylidenecyclopropane')."""
     if not isinstance(mol, Chem.Mol) or len(Chem.GetMolFrags(mol)) != 1 or not _one_ring_system(mol):
         return None
     if any(a.GetFormalCharge() or a.GetIsotope() or a.GetNumRadicalElectrons()
@@ -183,7 +184,8 @@ def uniform_substituent_class(mol) -> Optional[Tuple[None, int, bool]]:
         return None
     links = [b for b in mol.GetBonds() if (b.GetBeginAtomIdx() in ring) != (b.GetEndAtomIdx() in ring)
              and ({b.GetBeginAtomIdx(), b.GetEndAtomIdx()} - ring).isdisjoint(covered)]
-    if len(links) < 2 or any(b.GetBondType() != Chem.BondType.SINGLE for b in links):
+    # one kind of link: single bonds, or double bonds ('trimethylidenecyclopropane', each takes two hydrogen atoms)
+    if len(links) < 2 or {b.GetBondType() for b in links} not in ({Chem.BondType.SINGLE}, {Chem.BondType.DOUBLE}):
         return None
     pieces = Chem.FragmentOnBonds(mol, [b.GetIdx() for b in links], addDummies=True)
     kinds, taken = set(), set()
@@ -202,7 +204,7 @@ def uniform_substituent_class(mol) -> Optional[Tuple[None, int, bool]]:
     lost = {}
     for b in links:
         r = b.GetBeginAtomIdx() if b.GetBeginAtomIdx() in ring else b.GetEndAtomIdx()
-        lost[r] = lost.get(r, 0) + 1
+        lost[r] = lost.get(r, 0) + (2 if b.GetBondType() == Chem.BondType.DOUBLE else 1)
     rw = Chem.RWMol(mol)
     try:
         Chem.Kekulize(rw, clearAromaticFlags=True)
