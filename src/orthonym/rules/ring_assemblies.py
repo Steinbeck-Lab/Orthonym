@@ -2224,6 +2224,118 @@ def _number_carbocyclic_from_anchor(
     return best_locants
 
 
+def _even_ring(mol, ring) -> bool:
+    """True for a ring that is mancude (the most noncumulative ring double bonds, any saturated position an
+    indicated-hydrogen one: :func:`_is_mancude_indicated_h_state`) or wholly saturated (every ring bond single): the
+    rings numbered by :func:`_ranked_heteromonocycle_map`. A ring between the two carries hydro prefixes in its own
+    name ('2,2'-bi-1,4,5,6-tetrahydropyrimidine') and keeps the older numbering here (lead L-ASSEMBLYHYDRONAME)."""
+    ring_set = set(ring)
+    if all(b.GetBondType() == Chem.BondType.SINGLE for b in mol.GetBonds()
+           if b.GetBeginAtomIdx() in ring_set and b.GetEndAtomIdx() in ring_set):
+        return True
+    # a ring carbon with no hydrogen and no double bond ('3,3-dimethyl-2,3-dihydropyridin-2-yl') makes a hydro ring,
+    # however the mancude test reads it: such a ring keeps the older numbering
+    km = Chem.Mol(mol)
+    try:
+        Chem.Kekulize(km, clearAromaticFlags=True)
+    except Exception:  # noqa: BLE001 -- not kekulizable: the older numbering
+        return False
+    for a in ring:
+        atom = km.GetAtomWithIdx(a)
+        if (atom.GetAtomicNum() == 6 and atom.GetTotalNumHs() == 0
+                and not any(b.GetBondType() == Chem.BondType.DOUBLE for b in atom.GetBonds())):
+            return False
+    return _is_mancude_indicated_h_state(mol, ring_set)
+
+
+def _heteromonocycle_numberings(mol, ring) -> List[Dict[int, int]]:
+    """The numberings ``{atom: locant}`` of a heteromonocycle in its own name: "... The locant '1' is
+    given to a heteroatom that occurs first in the seniority sequence ... The numbering is then chosen to give lowest
+    locants to heteroatoms considered as a set in ascending numerical order" (the Blue Book), then the lowest
+    locants to the senior heteroatoms. ``ring`` is in ring order (an RDKit ring)."""
+    from ..data.hw_heteroatoms import get_heteroatom_priority
+    size = len(ring)
+    hetero = [a for a in ring if mol.GetAtomWithIdx(a).GetAtomicNum() != 6]
+    if not hetero:
+        return []
+    priority = {a: get_heteroatom_priority(mol.GetAtomWithIdx(a).GetSymbol()) for a in hetero}
+    top = min(priority.values())
+    options = []
+    for start in range(size):
+        if ring[start] not in priority or priority[ring[start]] != top:
+            continue
+        for step in (1, -1):
+            options.append({ring[(start + step * i) % size]: i + 1 for i in range(size)})
+
+    def key(numbering):
+        return (sorted(numbering[a] for a in hetero),
+                [numbering[a] for a in sorted(hetero, key=lambda a: (priority[a], numbering[a]))])
+    best = min(key(o) for o in options)
+    return [o for o in options if key(o) == best]
+
+
+def _ranked_ring_map(mol, ring, heteroatoms, ring_systems, anchor_atom, other_atoms, free_valence_atoms) -> Dict[int, int]:
+    """:func:`_ranked_heteromonocycle_map` of a heteromonocyclic component that :func:`_even_ring` admits, else {}."""
+    # the middle ring of a chain of three or more: the direction of the chain is not ranked by its substituents
+    # yet, so the ring keeps the older numbering (lead L-ASSEMBLYCHAIN)
+    if not heteroatoms or len(other_atoms) + (anchor_atom is not None) > 1 or not _even_ring(mol, ring):
+        return {}
+    return _ranked_heteromonocycle_map(mol, ring, set().union(*ring_systems), anchor_atom, other_atoms,
+                                       free_valence_atoms) or {}
+
+
+def _ranked_heteromonocycle_map(mol, ring, assembly_atoms: Set[int], anchor_atom: Optional[int],
+                                other_atoms: Set[int], free_valence_atoms) -> Optional[Dict[int, int]]:
+    """The numbering of a heteromonocyclic component of a ring assembly, wholly mancude or wholly saturated
+    (:func:`_even_ring`), from :func:`_heteromonocycle_numberings` by, in turn: the lowest locants to the junctions
+    ("... Each cyclic system is numbered in the traditional way ... Lowest possible locants must be used to
+    denote the positions of attachment", the Blue Book), the junction to the previous ring first (
+    ), indicated hydrogen (""), the free valence of a prefix (
+    ), then "NUMBERING ... (f) detachable alphabetized prefixes, all considered together"
+    and "(g) lowest locants for the substituent cited first as a prefix in the name". The substituents
+    are the heavy neighbours of the ring outside the assembly (the free-valence atoms left out), so every caller gets
+    one numbering. When (g) still ties, the canonical atom ranks, which do not depend on how the SMILES is written,
+    choose; the isotope and stereo descriptors of such a tie are placed by their own writers downstream. Lane L-ASSEMBLYLOC: the ring used to be numbered from the first senior heteroatom in
+    atom order, and its substituents from a second numbering ('5-methyl-1,4'-bipiperidine', '4,4'-bipiperazine')."""
+    numberings = _heteromonocycle_numberings(mol, list(ring))
+    if not numberings:
+        return None
+    conn = ([anchor_atom] if anchor_atom is not None else []) + sorted(other_atoms)
+    # a saturated ring has no indicated hydrogen (its CH2 positions are no mancude-saturated positions)
+    ih_atoms = _ring_indicated_h_atoms(mol, ring) if _is_mancude_indicated_h_state(mol, set(ring)) else []
+    fv_atoms = [a for a in (free_valence_atoms or []) if a in ring]
+    subs = [(a, n.GetIdx()) for a in ring if a not in fv_atoms
+            for n in mol.GetAtomWithIdx(a).GetNeighbors()
+            if n.GetIdx() not in assembly_atoms and n.GetAtomicNum() > 1]
+
+    def key(numbering):
+        return (sorted(numbering[a] for a in conn),
+                numbering[anchor_atom] if anchor_atom is not None else 0,
+                sorted(numbering[a] for a in ih_atoms),
+                sorted(numbering[a] for a in fv_atoms),
+                sorted(numbering[a] for a, _ in subs))
+    best = min(key(o) for o in numberings)
+    tied = [o for o in numberings if key(o) == best]
+    if len(tied) > 1 and len({tuple(o[a] for a, _ in subs) for o in tied}) > 1:
+        from ..assembly.naming_utils import alpha_sort_key
+        by_name: Dict[Tuple[str, str], List[int]] = {}
+        for a, n in subs:
+            name = _name_substituent(mol, _walk_substituent(mol, n, assembly_atoms), n) or ""
+            # the italic prefix breaks a tie of the alphanumerical order last ('butyl' before 'tert-butyl')
+            by_name.setdefault((alpha_sort_key(name) if name else "", name), []).append(a)
+
+        def first_cited(numbering):
+            # each prefix as one set of locants (a prefix that occurs twice, 'dichloro', is one prefix), in the
+            # order of citation
+            return [sorted(numbering[a] for a in by_name[key]) for key in sorted(by_name)]
+        low = min(first_cited(o) for o in tied)
+        tied = [o for o in tied if first_cited(o) == low]
+    if len(tied) > 1:
+        ranks = list(Chem.CanonicalRankAtoms(mol, breakTies=True))
+        tied.sort(key=lambda o: [ranks[a] for a in sorted(o, key=o.get)])
+    return tied[0]
+
+
 def _compute_per_system_ring_locants(
     mol, assembly_info: Dict, free_valence_atoms: Optional[List[int]] = None,
 ) -> Optional[List[Dict[int, int]]]:
@@ -2334,13 +2446,13 @@ def _compute_per_system_ring_locants(
             except Exception:
                 heteroatoms = []
 
-            if heteroatoms:
+            sys_map = _ranked_ring_map(mol, ring, heteroatoms, ring_systems, anchor_atom, other_atoms, free_valence_atoms)
+            if not sys_map and heteroatoms:
                 sorted_ha = sorted(
                     heteroatoms,
                     key=lambda x: get_heteroatom_priority(x[1]),
                 )
-                start_idx = sorted_ha[0][0]
-                start_pos = ring_list.index(start_idx)
+                start_pos = ring_list.index(sorted_ha[0][0])
                 conn_atoms = (
                     ([anchor_atom] if anchor_atom is not None else [])
                     + sorted(other_atoms)
@@ -2778,6 +2890,54 @@ def _get_substituent_info(
     if numbering is None:
         _reassign_carbocyclic_locants(mol, ring_systems, connections, substituents)
     return substituents
+
+
+def _priming_ih_locants(mol, ring_systems, per_ring_ih_locants, substituted: bool):
+    """The indicated-hydrogen locants of each component for the choice of the unprimed ring: for a monocycle in a mancude
+    state its indicated hydrogen, none for a saturated or hydro ring. A fused component keeps the older rule: its
+    locants only when the assembly carries no substituent (lead L-ASSEMBLYFUSED)."""
+    rings = mol.GetRingInfo().AtomRings()
+    out = []
+    for k, locs in enumerate(per_ring_ih_locants):
+        if len([r for r in rings if set(r) <= ring_systems[k]]) != 1:
+            out.append(locs if not substituted else None)
+        else:
+            out.append(locs if _is_mancude_indicated_h_state(mol, ring_systems[k]) else None)
+    return out
+
+
+def _substituted_pyrrole_nitrogen(mol, ring_systems) -> bool:
+    """True when a component has a pyrrole-type ring nitrogen that carries a substituent outside the assembly
+    ('1-methyl-1H-pyrrol-2-yl'). Such a ring keeps the indicated hydrogen of its parent in its name
+    ("1,1-dibutyl-1H-germole (PIN) (note the indicated hydrogen atom)", the Blue Book), which this writer does
+    not spell for an assembly component; the molecule keeps the substitutive name (lead L-ASSEMBLYNSUBIH)."""
+    asm = set().union(*ring_systems)
+    for system in ring_systems:
+        for a in system:
+            atom = mol.GetAtomWithIdx(a)
+            if (atom.GetAtomicNum() == 7 and atom.GetIsAromatic() and atom.GetFormalCharge() == 0
+                    and atom.GetTotalNumHs() == 0 and atom.GetDegree() == 3
+                    and any(nb.GetIdx() not in asm for nb in atom.GetNeighbors())):
+                return True
+    return False
+
+
+def _read_heteromonocycle_locants(mol, ring_systems, per_system_locants, substituent_list, connections) -> None:
+    """Give each substituent of a heteromonocyclic component numbered by :func:`_ranked_heteromonocycle_map` its locant
+    in that numbering, the one that gives the junction locants (in place). The substituent walk numbered such a ring a
+    second time (``orient_heterocycle``, blind to the junction and to the other groups)."""
+    if not per_system_locants:
+        return
+    rings = mol.GetRingInfo().AtomRings()
+    junctions = Counter(s for _a1, _a2, s1, s2 in connections for s in (s1, s2))
+    for sub in substituent_list:
+        k = sub['system_idx']
+        if k >= len(per_system_locants) or not per_system_locants[k] or junctions[k] > 1:
+            continue
+        inside = [r for r in rings if set(r) <= ring_systems[k]]
+        if (len(inside) == 1 and any(mol.GetAtomWithIdx(a).GetAtomicNum() != 6 for a in inside[0])
+                and _even_ring(mol, inside[0]) and sub['ring_atom'] in per_system_locants[k]):
+            sub['locant'] = per_system_locants[k][sub['ring_atom']]
 
 
 def _walk_substituent(mol, start_idx: int, ring_atoms: Set[int]) -> List[int]:
@@ -3452,8 +3612,8 @@ def name_ring_assembly(
 
     # Get the multiplier prefix
     multiplier = ASSEMBLY_MULTIPLIERS.get(count)
-    if multiplier is None:
-        return None  # Unsupported assembly size
+    if multiplier is None or _substituted_pyrrole_nitrogen(mol, ring_systems):
+        return None  # an unsupported assembly size; a ring nitrogen whose indicated hydrogen is not written
 
     # the parent name of the first system; a mancude tautomer pair takes its mancude component's
     ring_name = _get_ring_parent_name(mol, ring_systems[0])
@@ -3505,6 +3665,8 @@ def name_ring_assembly(
     # Substituents on the assembly, computed once and reused below (the ylidene
     # branch, the citation-order tiebreak, and the prefix builder).
     substituent_list = _get_substituent_info(mol, ring_systems, connections, assembly_info.get('numbering'))
+    _read_heteromonocycle_locants(mol, ring_systems, assembly_info.get('numbering') or per_system_locants,
+                                  substituent_list, connections)
 
     # v52 P4 T3: a fused-component substituent whose locant the fixed-numbering
     # engine could not resolve carries locant None (see _get_substituent_info).
@@ -3575,17 +3737,15 @@ def name_ring_assembly(
                     loc = _lookup_locant(
                         per_system_locants, sys, atom, ring_systems[sys])
                     conn_key.append((loc, eff_sys))
-            # / indicated hydrogen is senior to substituent
-            # prefixes when choosing which ring is unprimed. Only a tiebreak when
-            # the assembly is unsubstituted (all our per-ring iH targets are), so
-            # substituted rows keep their established (conn, subst) priming.
+            # (the Blue Book): indicated hydrogen chooses the unprimed ring before the
+            # substituents: '2'-methyl-2H,4'H-4,4'-bipyran' (``_priming_ih_locants``)
             ih_key = []
-            if not substituent_list:
-                for sys_idx, locs in enumerate(per_ring_ih_locants):
-                    if locs:
-                        for loc in locs:
-                            eff_sys = (1 - sys_idx) if swap else sys_idx
-                            ih_key.append((loc, eff_sys))
+            for sys_idx, locs in enumerate(_priming_ih_locants(mol, ring_systems, per_ring_ih_locants,
+                                                               bool(substituent_list))):
+                if locs:
+                    for loc in locs:
+                        eff_sys = (1 - sys_idx) if swap else sys_idx
+                        ih_key.append((loc, eff_sys))
             sub_key = []
             for s in substituent_list:
                 eff_sys = (1 - s['system_idx']) if swap else s['system_idx']
