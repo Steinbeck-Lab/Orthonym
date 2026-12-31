@@ -82,7 +82,11 @@ ENGINE_IDS = [row[0] for row in ENGINE_SPLIT]
 #: "Substituent prefixes derived from ring assemblies", the Blue Book, example
 #: '[1,1'-biphenyl]-4-yl (preferred prefix)'), so the default tier no longer declines the row but ships the PIN
 RERUN_NAMED = {"assembly-in-a-prefix"}
-DECLINED_SPLIT = [row for row in ENGINE_SPLIT if row[0] not in RERUN_NAMED]
+#: lane L-ASSEMBLYLOC: the assembly writer numbers a pyridine ring of the assembly once (rules/ring_assemblies.py
+#: ``_ranked_heteromonocycle_map``), so the locant of the benzyloxy group agrees with the junction locant, the name
+#: reads back and the writer ships the PIN of this row; the check is still read on it above
+ASSEMBLY_NAMED = {"benzyloxy-bipyridine"}
+DECLINED_SPLIT = [row for row in ENGINE_SPLIT if row[0] not in RERUN_NAMED | ASSEMBLY_NAMED]
 DECLINED_IDS = [row[0] for row in DECLINED_SPLIT]
 
 #: names of the same structures that cite their assembly, or that are no assembly at all
@@ -213,6 +217,25 @@ def test_the_default_tier_ships_the_pin_the_promotion_rerun_builds(namers, _id, 
     assert (row["name"], row["tier"], row["is_pin"]) == (pin, "pin_verified", True), row
     assert not row.get("spelling_failures"), row
     assert row["opsin"] == "verified", row
+    mol = Chem.MolFromSmiles(smiles)
+    assert RULE in [f.rule for f in check_pin_spelling(mol, split)]
+    assert RULE not in [f.rule for f in check_pin_spelling(mol, pin)]
+
+
+@pytest.mark.parametrize("_id,smiles,split,pin,_why", [r for r in ENGINE_SPLIT if r[0] in ASSEMBLY_NAMED],
+                         ids=sorted(ASSEMBLY_NAMED))
+def test_the_assembly_writer_builds_the_pin_at_both_tiers(namers, _id, smiles, split, pin, _why):
+    """Changed asserted value (lane L-ASSEMBLYLOC): the row was declined with the split name and its reason,
+    because the writer of the assembly numbered the substituted pyridine twice and its name did not read back. Rests
+    on the book ('2,2'-bipyridine (PIN)', the heterocyclic assembly is senior to benzene, "
+    ... (a) is a heterocycle"; the benzyloxy locant 5 is fixed by N-1 and the junction at 2), on the check
+    that flags the split name and passes the PIN (it reads the name and the structure only), and on OPSIN reading
+    the PIN back to the input."""
+    for tier in ("pin", "best-effort"):
+        row = namers[tier].name_tiered(smiles)
+        assert (row["name"], row["tier"], row["is_pin"]) == (pin, "pin_verified", True), row
+        assert not row.get("spelling_failures"), row
+    assert_full_rt(pin, smiles)
     mol = Chem.MolFromSmiles(smiles)
     assert RULE in [f.rule for f in check_pin_spelling(mol, split)]
     assert RULE not in [f.rule for f in check_pin_spelling(mol, pin)]
