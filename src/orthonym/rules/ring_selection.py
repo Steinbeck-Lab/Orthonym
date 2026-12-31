@@ -1216,6 +1216,14 @@ def ring_assembly_outranks(mol: Chem.Mol, chosen_system: Set[int]) -> bool:
     return False
 
 
+def _named_on_a_spiro_system(name: str) -> bool:
+    """True when the parent of ``name`` (its top-level unit) is a spiro system ('...-1,5-dioxaspiro[5.5]undecane'); a
+    name that falls back to another ring system cites the spiro system as a prefix only."""
+    from ..validation.spelling.models import read_units
+    parsed = read_units(name)
+    return parsed is not None and any(p.unit.encl is None and p.parent and "spiro" in p.parent for p in parsed[2])
+
+
 def record_junior_ring_parent(features, name: str) -> None:
     """Take the PIN label away from ``name``, a name the ring cascade built on the principal ring system of ``features``,
     when a ring assembly that the name cites as a prefix is senior to that parent.
@@ -1235,7 +1243,19 @@ def record_junior_ring_parent(features, name: str) -> None:
     if not is_top_level_naming() or not count_assembly_texts(name):
         return
     chosen = select_principal_ring_system(features.mol, features.ring_systems)
-    if chosen and ring_assembly_outranks(features.mol, set(chosen)):
+    if not chosen:
+        return
+    # features.ring_systems splits a spiro system into its rings, but a spiro system is one ring system for "...
+    # (d) has the greater number of rings", and on a tie "Polycyclic systems ... (a) spiro ring
+    # system" comes before "(g) ring assembly". A spiro system strictly senior to every ring system and
+    # assembly of the molecule (complex_ring_group.senior_spiro_core) that the name is built on is the right parent, even
+    # where another ring system outranks each of its rings: no assembly is senior to it. Otherwise the parent is the
+    # whole ring group of the chosen atoms.
+    from ..assembly.complex_ring_group import ring_groups, senior_spiro_core
+    if senior_spiro_core(features.mol, features) is not None and _named_on_a_spiro_system(name):
+        return
+    system = set(chosen).union(*(g for g in ring_groups(features.mol) if g & set(chosen)))
+    if ring_assembly_outranks(features.mol, system):
         from ..metrics.provenance import record_non_pin_label
         record_non_pin_label(
             name, rule="P-44.2.2.2.7",

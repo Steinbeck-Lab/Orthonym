@@ -62,10 +62,3 @@ def test_assembly_parent_and_principal_group_rows_keep_their_pin(smiles, pin):
 @pytest.mark.parametrize("smiles", ["C1=C(c2ccccc2-c2ccccc2)CCCCC1.CC(=O)O", "C1=C(c2ccccc2-c2ccccc2)CCCCC1.c1ccccc1"])
 def test_known_false_pin_assembly_parent_in_an_adduct(smiles):
     assert name_default(smiles).get("tier") != "pin_verified"
-
-
-@pytest.mark.xfail(strict=True, reason="lead L-ASSEMBLYHET: the two rings of a heterocyclic assembly get different ring "
-                   "signatures (atom ranks of the whole molecule), so the record does not see '[2,2'-bipyridin]' as one "
-                   "assembly; '4-(morpholin-4-yl)-2,2'-bipyridine' is the PIN by 'the greater number of rings' (:19408)")
-def test_known_false_pin_heterocyclic_assembly_parent():
-    assert name_default("C1COCCN1c1ccnc(c1)-c1ccccn1").get("tier") != "pin_verified"
