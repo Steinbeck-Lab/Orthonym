@@ -277,8 +277,6 @@ def test_strict_name_without_opsin_keeps_its_pin_form_label(tmp_path):
     assert r.stdout.strip().splitlines()[-1] == repr(("pin_unverified", "5,6-dimethylidenecyclohexa-1,3-diene"))
 
 
-@pytest.mark.xfail(strict=True, reason="lead L-ASSEMBLYPARENT: the general acyclic writer does not take the PIN label "
-                   "from a single ring when a ring assembly of the molecule is senior ('the greater number of rings', "
-                   ":19408); the same false PIN exists for the plain analog 'C1=CC(=CCC1)C1CCC(CC1)C1CCCCC1'")
-def test_known_false_pin_ring_assembly_parent():
+def test_ring_assembly_parent_takes_the_pin_label_away():
+    """A ring assembly of the molecule is senior to the cyclohexadiene (lane L-ASSEMBLYPARENT, test_pin_assembly_parent.py)."""
     assert name_default("C=C1C=CC(=C)C(=C1)C1CCC(CC1)C1CCCCC1").get("tier") != "pin_verified"

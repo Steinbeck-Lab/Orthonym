@@ -1242,6 +1242,27 @@ def record_junior_ring_parent(features, name: str) -> None:
             detail="a ring assembly of the molecule is senior to the ring system the name is built on (P-44.2.1.6)")
 
 
+def junior_ring_parent_of_input_is_not_a_pin(handler):
+    """``handler`` (the general handler), with the PIN label taken from a name it builds on a single ring that a ring
+    assembly of the molecule outranks (:func:`record_junior_ring_parent`, the record the tier-A ring handler applies):
+    "... The senior ring or ring system: ... (d) has the greater number of rings" (the Blue Book), and
+    ring assemblies stand in that seniority as ring systems. Lane L-ASSEMBLYPARENT. Only for the
+    molecule asked for (``assembly.universal_halane.names_the_input``: a dispatch test names a derived skeleton, such as
+    a ring without its peroxol, and its name is a substring of the right PIN) and only for a ring parent (a chain parent
+    is not compared with ring systems)."""
+    import functools
+
+    @functools.wraps(handler)
+    def wrapped(features, mol=None, style="pin"):
+        result = handler(features, mol, style)
+        if result is not None and result.name and not getattr(features, "principal_chain", None):
+            from ..assembly.universal_halane import names_the_input
+            if names_the_input(features.mol):
+                record_junior_ring_parent(features, result.name)
+        return result
+    return wrapped
+
+
 def _aromatic_heterocycle(mol, system) -> bool:
     atoms = [mol.GetAtomWithIdx(a) for a in system]
     return all(a.GetIsAromatic() for a in atoms) and any(a.GetAtomicNum() != 6 for a in atoms)

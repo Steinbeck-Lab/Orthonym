@@ -32,6 +32,7 @@ import logging
 from typing import Any, Optional
 
 from ..name_tree import NamingResult
+from ...rules.ring_selection import junior_ring_parent_of_input_is_not_a_pin
 from ...rules.descriptor_locant import with_unit_descriptor
 
 logger = logging.getLogger(__name__)
@@ -74,6 +75,7 @@ def _is_general_acyclic(features: Any) -> bool:
     return pg not in ('secondary_amine', 'tertiary_amine')
 
 
+@junior_ring_parent_of_input_is_not_a_pin
 def name_general_acyclic(
     features: Any, mol: Any = None, style: str = "pin",
 ) -> Optional[NamingResult]:
