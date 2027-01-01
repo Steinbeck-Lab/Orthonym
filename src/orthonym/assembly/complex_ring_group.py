@@ -110,15 +110,26 @@ def _ring_on_chain_branch(mol, group: FrozenSet[int]) -> bool:
 
 
 def _group_signature(mol, group: FrozenSet[int]) -> str:
-    """The canonical SMILES of the ring group, hydrogens and charges left out and the bond types kept: two
-    groups of one skeleton (benzimidazole with a nitrogen bonded onward and with an N-H) give one string,
-    benzene and cyclohexane two."""
-    flat = Chem.RWMol(mol)
-    for atom in flat.GetAtoms():
-        atom.SetNoImplicit(True)
-        atom.SetNumExplicitHs(0)
-        atom.SetFormalCharge(0)
-    return Chem.MolFragmentToSmiles(flat, atomsToUse=sorted(group), isomericSmiles=False)
+    """The canonical SMILES of the ring group written as a molecule of its own (its elements, aromatic flags and bond
+    types; hydrogens, charges, isotopes and the atoms outside it left out): two groups of one skeleton give one string
+    whatever is bonded to them (benzimidazole with a nitrogen bonded onward and with an N-H; the two rings of
+    '4-(morpholin-4-yl)-2,2'-bipyridine', which a string written in the atom ranks of the whole molecule told apart),
+    benzene and cyclohexane two (keeps that pair apart; the other assemblies of one ring in two hydro
+    forms are not merged here either)."""
+    rw = Chem.RWMol()
+    index = {}
+    for a in sorted(group):
+        atom = mol.GetAtomWithIdx(a)
+        twin = Chem.Atom(atom.GetAtomicNum())
+        twin.SetNoImplicit(True)
+        twin.SetIsAromatic(atom.GetIsAromatic())
+        index[a] = rw.AddAtom(twin)
+    for bond in mol.GetBonds():
+        i, j = bond.GetBeginAtomIdx(), bond.GetEndAtomIdx()
+        if i in index and j in index:
+            rw.AddBond(index[i], index[j], bond.GetBondType())
+            rw.GetBondBetweenAtoms(index[i], index[j]).SetIsAromatic(bond.GetIsAromatic())
+    return Chem.MolToSmiles(rw.GetMol(), isomericSmiles=False)
 
 
 def assembly_units(mol, groups: List[FrozenSet[int]]) -> List[FrozenSet[int]]:
