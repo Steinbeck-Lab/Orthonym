@@ -108,6 +108,7 @@ BUILTIN_CHECK_MODULES = (
     "orthonym.validation.spelling.checks_formamide_carbon",
     "orthonym.validation.spelling.checks_multiplicative_required",
     "orthonym.validation.spelling.checks_ring_n_acyl_parent",
+    "orthonym.validation.spelling.checks_multiplied_carbonic",
     "orthonym.validation.spelling.checks_certificate_reach",
     "orthonym.validation.spelling.checks_twin_ring_parent",
     "orthonym.validation.spelling.checks_twin_monocycle_parent",

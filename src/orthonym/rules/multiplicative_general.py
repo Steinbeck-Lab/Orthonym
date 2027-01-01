@@ -2116,6 +2116,45 @@ def _double_bond_labels(mol) -> Optional[Dict[Tuple[int, int], str]]:
     return out
 
 
+def _urea_kernels(mol, units) -> List[_Kernel]:
+    """One kernel per urea, thiourea or selenourea unit: its two nitrogen atoms are the skeleton (a linking group bonds
+    to one of them), the carbon and its chalcogen the group (: the locants N and N′)."""
+    kernels = []
+    for atoms, c in zip(units.instances, units.carbons):
+        ns = [a for a in atoms if mol.GetAtomWithIdx(a).GetAtomicNum() == 7]
+        group = [a for a in atoms if a not in ns]
+        k = _Kernel("urea", ns, ns, pcg=group, anchor=c, pg=units.kind)
+        k.key = _kernel_key(mol, k)
+        kernels.append(k)
+    return kernels
+
+
+def _name_urea_unit(mol, k: _Kernel, attach: int, decos: List[Tuple[Set[int], int, int]]):
+    """(unit name, 'N', numbering, substituted) for a urea, thiourea or selenourea unit joined through ``attach``, or None.
+
+    The linked nitrogen is N, the other N′: the attachment locant as low as possible. The groups on
+    each nitrogen are prefixes of the unit with their N locants ('N,N′-[ethenyl(methyl)silanediyl]
+    bis(N-methylacetamide) (PIN)'): 'N,N″-(ethane-1,2-diyl)bis(N′-methylurea)'. An unsubstituted thiourea or
+    selenourea unit declines: the book prints neither 'dithiourea' nor 'bis(thiourea)'."""
+    from ..assembly.composition_primitives import _join_prefix_to_name, _join_prefixes
+    from ..assembly.naming_utils import format_substituent_prefix, prefix_citation_sort_key
+    other = next(a for a in k.skel if a != attach)
+    loc_of = {attach: "N", other: "N'"}
+    by: Dict[str, List[str]] = {}
+    for comp, a, host in decos:
+        if host not in loc_of or any(mol.GetAtomWithIdx(x).GetFormalCharge() for x in comp):
+            return None
+        p = _decoration_prefix(mol, comp, a, [host])
+        if p is None:
+            return None
+        by.setdefault(p, []).append(loc_of[host])
+    if not by:
+        return (k.pg, "N", dict(loc_of), False) if k.pg == "urea" else None
+    pre = _join_prefixes([format_substituent_prefix(nm, sorted(by[nm], key=len), len(by[nm]))
+                          for nm in sorted(by, key=prefix_citation_sort_key)])
+    return _join_prefix_to_name(pre, k.pg), "N", dict(loc_of), True
+
+
 def _try_unit_set(mol, units: List[_Kernel], rings, same_key) -> Optional[str]:
     dec = _units_and_linker(mol, units, rings, same_key)
     if dec is None:
@@ -2180,7 +2219,10 @@ def _try_unit_set(mol, units: List[_Kernel], rings, same_key) -> Optional[str]:
     loc = None
     substituted = False
     for i, k in enumerate(units):
-        nu = _name_unit(mol, k, attach[i][0], decos[i])
+        if k.kind == "urea":
+            nu = _name_urea_unit(mol, k, attach[i][0], decos[i])
+        else:
+            nu = _name_unit(mol, k, attach[i][0], decos[i])
         if nu is None:
             return None
         nm, lc, num, subd = nu
@@ -2202,7 +2244,9 @@ def _try_unit_set(mol, units: List[_Kernel], rings, same_key) -> Optional[str]:
         gtok = f"({group})"
     else:
         gtok = group
-    loc_block = "" if loc is None else render_locants(f"{loc}{chr(39) * p}" for p in range(count)) + "-"
+    # a unit with two nitrogen atoms has N, N′ unprimed and N″, N‴ in the next unit ((i))
+    step = 2 if units[0].kind == "urea" else 1
+    loc_block = "" if loc is None else render_locants(f"{loc}{chr(39) * (step * p)}" for p in range(count)) + "-"
     utok = _unit_token(unit_name, count, substituted, units[0].kind, len(units[0].order))
     body = f"{loc_block}{gtok}{utok}"
     if units[0].pg == "ester":
@@ -2218,6 +2262,38 @@ def _try_unit_set(mol, units: List[_Kernel], rings, same_key) -> Optional[str]:
 def _kernel_key(mol, k: _Kernel) -> str:
     atoms = set(k.core)
     return _canonical_fragment(mol, atoms, isomeric=False) + f"|{k.kind}|{k.pg}"
+
+
+def ring_is_an_amide_substituent(frag) -> bool:
+    """True when the unit's ring carries no group of its own but the nitrogen of an amide-type group (a urea, a
+    carboxamide, a sulfonamide, a carbamate, a hydrazinecarboxamide): the ring is then a substituent on that nitrogen,
+    and the parent of the unit is the amide, not the ring. A multiplicative name joins identical parent structures
+    through the linking group, with the locants of the parent structure (the Blue Book); the ring
+    locants of '4,4'-methylenebis[N-(2-hydroxyethyl)-N'-phenylurea]' or '4,4'-methylenebis(N-phenylmethanesulfonamide)'
+    are positions of a substituent. The general detector names such molecules through the
+    nitrogen ('N,N″-[methylenedi(4,1-phenylene)]bis[N′-(2-hydroxyethyl)urea]') or declines. Read by
+    ``rules.multiplicative._resolve_unit_and_assemble`` on the unit fragment of a ring bridge."""
+    ring_atoms = set()
+    for r in frag.GetRingInfo().AtomRings():
+        ring_atoms.update(r)
+    amide_n = False
+    for idx in ring_atoms:
+        for nbr in frag.GetAtomWithIdx(idx).GetNeighbors():
+            if nbr.GetIdx() in ring_atoms:
+                continue
+            if nbr.GetSymbol() == "N" and any(
+                    x.GetIdx() != idx and x.GetSymbol() in ("C", "S") and any(
+                        b.GetBondTypeAsDouble() == 2.0 and b.GetOtherAtom(x).GetSymbol() in ("O", "S", "Se")
+                        for b in x.GetBonds())
+                    for x in nbr.GetNeighbors()):
+                amide_n = True
+                continue
+            if nbr.GetSymbol() in ("N", "O", "S"):
+                return False            # an amine, hydroxy or sulfanyl group: the ring is the parent ('aniline')
+            if nbr.GetSymbol() == "C" and any(
+                    b.GetBondTypeAsDouble() == 2.0 and b.GetOtherAtom(nbr).GetSymbol() == "O" for b in nbr.GetBonds()):
+                return False            # a carbonyl group on the ring ('benzoic acid', 'benzamide')
+    return amide_n
 
 
 def name_general_multiplicative(mol) -> Optional[str]:
@@ -2413,6 +2489,21 @@ def _name_general_multiplicative(mol) -> Optional[str]:
     from ..perception.functional_groups import detect_functional_groups
     from .seniority import get_principal_group
     pg, matches = get_principal_group(mol, detect_functional_groups(mol))
+    # Identical urea, thiourea or selenourea units (validation.spelling.carbonic_units): the class table reads no class
+    # for them, or a class they outrank, so they are the units here; with any other
+    # urea or carbamate present the kernels of that junior class are no units ('2,2'-{[3,5-bis(carbamoylamino)phenyl]
+    # azanediyl}di(ethan-1-ol)' cited the ureas as prefixes of an alcohol).
+    from ..assembly.strict_ring_prefix import _JUNIOR_TO_CARBONIC
+    from ..validation.spelling.carbonic_units import has_carbonic_instance, symmetric_carbonic_units
+    if pg is None or pg in _JUNIOR_TO_CARBONIC:
+        units = symmetric_carbonic_units(mol)
+        if units is not None:
+            if units.kind == "carbamate":
+                return None     # the N locants of multiplied carbamates are not settled (PLAN-lmulu, L-MULTCARBAMATE)
+            kernels = _urea_kernels(mol, units)
+            return _try_unit_set(mol, kernels, rings, kernels)
+        if pg is not None and has_carbonic_instance(mol):
+            return None
     if pg is not None and pg not in _HYDRIDE_PG:
         kernels = _pcg_kernels(mol, pg, matches, rings)
         if not kernels or len(kernels) < 2:

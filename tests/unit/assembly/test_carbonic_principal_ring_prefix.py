@@ -148,13 +148,13 @@ def test_the_pin_tier_still_abstains(smiles):
 
 
 # A second instance of the promoted class in the fragment: the producer keeps the class it read and names the fragment as
-# before, so a name built on one of two ureas or carbamates is not lost. Whether such a name is the PIN is not decided
-# here: identical ureas on a symmetric link may take a multiplicative name (the Blue Book;
-# 'N,N'-(hydrazine-1,2-diyl)dibenzamide (PIN)'), lead L-MULTUREA.
+# before, so a name built on one of two ureas or carbamates is not lost. Identical ureas on a symmetric link take the
+# multiplicative name ("Preferred IUPAC multiplicative names", the Blue Book; locants N,N″ by
+# (2)(i)): the general multiplicative detector builds it before the substitutive producers run.
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles, name", [
     ("CCNC(=O)NCCCN1CCN(CC1)CCCNC(=O)NCC",
-     "N-ethyl-N'-[3-(4-{3-[(ethylcarbamoyl)amino]propyl}piperazin-1-yl)propyl]urea"),
+     "N,N''-[piperazine-1,4-diyldi(propane-3,1-diyl)]bis(N'-ethylurea)"),
     ("CC(C)(C)OC(=O)N[C@@H]1CCC[C@H]1NC(=O)OCC2=CC=CC=C2",
      "tert-butyl [(1R,2R)-2-{[(benzyloxy)carbonyl]amino}cyclopentyl]carbamate"),
     ("CCCCC(CC)COC(=O)NCC1(CC(CC(C1)(C)C)NC(=O)OCC(CC)CCCC)C",

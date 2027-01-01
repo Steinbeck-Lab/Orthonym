@@ -88,7 +88,7 @@ def _row(smiles, tier):
     ("NC(=O)NC(O)c1ccccc1", "pin", "[hydroxy(phenyl)methyl]urea"),
     ("CN(C)C(=O)NC(O)c1ccccc1", "pin", "N'-[hydroxy(phenyl)methyl]-N,N-dimethylurea"),
     ("O=C(NC(O)c1ccccc1)Nc1ccccc1", "pin", "N-[hydroxy(phenyl)methyl]-N'-phenylurea"),
-    ("NC(=O)NCNC(N)=O", "pin", "N-[(carbamoylamino)methyl]urea"),
+    ("NC(=O)NCNC(N)=O", "pin", "N,N''-methylenediurea"),   # identical ureas: multiplicative
     # acyl-oxy and acyl-amino positives of the deleted vocabulary test (study-audit G)
     ("OC(=O)CCCCOC(=O)CCl", "best-effort", "5-[(chloroacetyl)oxy]pentanoic acid"),
     # lane TI2: an N-acyl group beside a thioester, the principal group, is the amido prefix, method (1) of
