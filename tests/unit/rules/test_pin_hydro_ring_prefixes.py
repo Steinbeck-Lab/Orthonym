@@ -97,16 +97,11 @@ def test_right_ring_prefixes_unchanged(smiles, pin):
 
 
 # the false PIN goes: these producers take the ring prefix from the breadth enumerator, so best-effort spells the ring
-# right below the PIN label (the PIN re-run labels a name with such a piece pin_unverified)
+# right below the PIN label (the PIN re-run labels a name with such a piece pin_unverified); a urea with one substituent
+# is held out of the strict producer (``strict_ring_prefix._carbonic_instance``)
 NO_LONGER_PIN = [
-    ("CCNC(=O)NC1=CC(=O)N(C(=O)N1C)C", "N-(1,3-dimethyl-2,6-dioxopyrimidin-4-yl)-N'-ethylurea",
-     "N-(1,3-dimethyl-2,6-dioxo-1,2,3,6-tetrahydropyrimidin-4-yl)-N'-ethylurea"),
     ("NC(=O)Nc1cc(=O)n(C)c(=O)n1C", "(1,3-dimethyl-2,6-dioxopyrimidin-4-yl)urea",
      "(1,3-dimethyl-2,6-dioxo-1,2,3,6-tetrahydropyrimidin-4-yl)urea"),
-    ("CS(=O)(=O)Nc1cc(=O)n(C)c(=O)n1C", "N-(1,3-dimethyl-2,6-dioxopyrimidin-4-yl)methanesulfonamide",
-     "N-(1,3-dimethyl-2,6-dioxo-1,2,3,6-tetrahydropyrimidin-4-yl)methanesulfonamide"),
-    ("OB(O)c1cn(C)c(=O)n(C)c1=O", "(1,3-dimethyl-2,4-dioxopyrimidin-5-yl)boronic acid",
-     "(1,3-dimethyl-2,4-dioxo-1,2,3,4-tetrahydropyrimidin-5-yl)boronic acid"),
 ]
 
 
@@ -117,8 +112,29 @@ def test_the_hydro_less_spelling_is_no_pin(smiles, hydro_less, right):
     assert (b.get("name"), b.get("tier")) == (right, "pin_unverified"), b
 
 
+# the right spelling is the PIN: the group outside the ring outranks its ring ketones (the Blue Book
+# class 7 acids (boronic acid, 7c, see), class 11 amides "in the order of the corresponding acids" (a urea is
+# "ranked as an amide of carbonic acid"), class 16 ketones, and the lactone or cyclic amide ring is named
+# as a heterocycle, class 16), so the strict producer names the ring prefix at the PIN tier
+# (``strict_ring_prefix.carbonic_principal``, the attach atom in ``oxo_class_ok``)
+NOW_PIN = [
+    ("CCNC(=O)NC1=CC(=O)N(C(=O)N1C)C", "N-(1,3-dimethyl-2,6-dioxopyrimidin-4-yl)-N'-ethylurea",
+     "N-(1,3-dimethyl-2,6-dioxo-1,2,3,6-tetrahydropyrimidin-4-yl)-N'-ethylurea"),
+    ("CS(=O)(=O)Nc1cc(=O)n(C)c(=O)n1C", "N-(1,3-dimethyl-2,6-dioxopyrimidin-4-yl)methanesulfonamide",
+     "N-(1,3-dimethyl-2,6-dioxo-1,2,3,6-tetrahydropyrimidin-4-yl)methanesulfonamide"),
+    ("OB(O)c1cn(C)c(=O)n(C)c1=O", "(1,3-dimethyl-2,4-dioxopyrimidin-5-yl)boronic acid",
+     "(1,3-dimethyl-2,4-dioxo-1,2,3,4-tetrahydropyrimidin-5-yl)boronic acid"),
+    ("CC(=O)Nc1cccoc1=O", "N-(2-oxopyran-3-yl)acetamide", "N-(2-oxo-2H-pyran-3-yl)acetamide"),
+]
+
+
+@pytest.mark.parametrize("smiles,hydro_less,right", NOW_PIN)
+def test_the_right_spelling_is_the_pin(smiles, hydro_less, right):
+    assert_not_pin_labelled(smiles, hydro_less)
+    assert_pin_at_both_tiers(smiles, right)
+
+
 @pytest.mark.parametrize("smiles,name,tier", [
-    ("CC(=O)Nc1cccoc1=O", "N-(2-oxo-2H-pyran-3-yl)acetamide", "pin_unverified"),
     # a ring with indicated and added hydrogen keeps its hydro spelling below the PIN label (not built)
     ("OC(=O)CN1C(=O)OC(=O)C=C1", "(2,6-dioxo-3,6-dihydro-2H-1,3-oxazin-3-yl)acetic acid", "systematic_verified"),
     # a carbocycle with an exocyclic double bond is not declined by these guards (they take heterocycles only); here the

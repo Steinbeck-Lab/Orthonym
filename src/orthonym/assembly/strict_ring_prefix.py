@@ -39,7 +39,9 @@ here), a fragment whose ring system is the parent ring (no functional parent: ``
 an amine: ``amine_parent_ok``), a ring nitrogen on a urea / carbamate carbon
 (``acylated_ring_nitrogen``: ``piperidine-1-carboxamide (PIN)``), a sugar ring of unspecified
 configuration, an exocyclic =O/=S on the ring unless a group of a class senior to ketones sits outside the
-fragment (Table 4.1: cyclic esters and amides are class 16), a charged core,
+fragment (Table 4.1: cyclic esters and amides are class 16; at the PIN tier a group that
+touches the fragment only at its attach atom sits outside it, and an acyclic carbamate, thiocyanate, urea or
+thiourea is such a group: ``carbonic_principal``), a charged core,
 an attachment that is not a single bond, a ring heteroatom of nonstandard bonding number (S(=O)(=O),
 P(=O): the lambda convention, is not written here), an aromatic ring atom with an exocyclic
 double bond (the stem tables carry no hydro prefixes: ``2-oxo-1H-imidazol-3-yl`` for ``2-oxo-2,3-dihydro-
@@ -182,7 +184,10 @@ def strict_ring_substituent_name(mol, frag_atoms, attach_idx) -> Optional[str]:
         return None
     pg, pg_matches = principal_class(mol)
     if principal_group_in_fragment(pg_matches, fset, attach_idx):
-        return None
+        # a ring ketone of the fragment read as the principal class where an acyclic carbonic group outranks it
+        pg, pg_matches = carbonic_principal(mol, pg, pg_matches)
+        if principal_group_in_fragment(pg_matches, fset, attach_idx):
+            return None
     if pg is None:
         classes = functional_group_classes(mol)
         if (classes is None or (skeleton_twin(mol, fset, attach_idx) and not parent_ring_outside(mol, fset))
@@ -470,6 +475,109 @@ def principal_class(mol):
     return ("radical", radicals) if radicals else principal_group(mol)
 
 
+#: the acyclic esters and amides of carbonic and cyanic acid the class table of ``rules.seniority`` ranks after the
+#: ketones (urea and thiourea are not in it; thiocyanate sits in its prefix-only block).
+#: (the Blue Book) puts them in classes 9 and 11: "Derivatives of urea ... in accordance with the seniority
+#: order of urea that is ranked as an amide of carbonic acid"; 'propan-2-yl thiocyanate (PIN)'
+#: '2-hydroxypropyl (2-aminoethyl)carbamate (PIN)'. In the order of the table: esters
+#: before amides, a carbonic-acid derivative before a cyanic one.
+_CARBONIC = ("carbamate", "thiocyanate", "urea", "thiourea")
+
+#: the classes these outrank (Table 4.1 classes 14-20): nitriles, aldehydes, ketones and their chalcogen
+#: analogues, hydroxy compounds and their chalcogen analogues, hydroperoxides, amines, imines
+_JUNIOR_TO_CARBONIC: FrozenSet[str] = frozenset({
+    "nitrile", "aldehyde", "thioaldehyde", "selenoaldehyde", "telluroaldehyde", "ketone", "thioketone",
+    "selenoketone", "telluroketone", "primary_alcohol", "secondary_alcohol", "tertiary_alcohol", "phenol", "enol",
+    "alcohol", "thiol", "selenol", "tellurol", "hydroperoxide", "so_thioperoxol", "os_thioperoxol", "dithioperoxol",
+    "diselenoperoxol", "ditelluroperoxol", "primary_amine", "secondary_amine", "tertiary_amine", "aromatic_amine",
+    "imine"})
+
+
+def _carbonic_carbon(mol, match):
+    """The carbon of a carbamate, thiocyanate, urea or thiourea instance: the match atom with a double or triple bond to
+    a heteroatom of the match."""
+    for a in match:
+        atom = mol.GetAtomWithIdx(a)
+        if atom.GetSymbol() == 'C' and any(
+                n.GetIdx() in match and n.GetSymbol() != 'C'
+                and mol.GetBondBetweenAtoms(a, n.GetIdx()).GetBondTypeAsDouble() >= 2.0 for n in atom.GetNeighbors()):
+            return atom
+    return None
+
+
+def _carbonic_instance(mol, cls, match) -> Optional[bool]:
+    """True for an instance that ranks in its class, False for one that bars the promotion, None for a ring instance.
+
+    None: the carbon or a heteroatom on it is a ring atom (an imidazolidinone, a thioxo ring, an oxazolidinone, a
+    ring-N urea: class 16 heterocycles, or a ring carboxamide``piperidine-1-carboxamide (PIN)``). False: a
+    nitrogen on the carbon bonded to N or O outside the instance (a semicarbazide or semicarbazone is a
+    hydrazine-1-carboxamide; a hydroxyurea, a carbazate), or a urea / thiourea with one substituent,
+    whose spelling the book gives both ways ('methylurea (PIN)', 'N-carbamimidoylurea (PIN)')."""
+    carbon = _carbonic_carbon(mol, match)
+    if carbon is None or carbon.IsInRing():
+        return None
+    hetero = [n for n in carbon.GetNeighbors() if n.GetSymbol() != 'C']
+    if any(n.IsInRing() for n in hetero):
+        return None
+    nitrogens = [n for n in hetero if n.GetSymbol() == 'N']
+    if any(x.GetIdx() not in match and x.GetSymbol() in ('N', 'O')
+           for n in nitrogens for x in n.GetNeighbors() if x.GetIdx() != carbon.GetIdx()):
+        return False
+    if cls in ('urea', 'thiourea') and sum(
+            1 for n in nitrogens for x in n.GetNeighbors() if x.GetIdx() != carbon.GetIdx()) == 1:
+        return False
+    return True
+
+
+def carbonic_principal(mol, pg, pg_matches):
+    """``(pg, pg_matches)``, or an acyclic carbamate, thiocyanate, urea or thiourea as the principal class when the
+    class read from ``rules.seniority`` is one of ``_JUNIOR_TO_CARBONIC``. Asked by ``strict_ring_substituent_name``
+    only for a fragment that holds an instance of that class (a ring ketone, read as the principal class because the
+    table ranks these groups after the ketones), and only at the PIN tier: the ring ketones of a fragment beside such a
+    group are then ``oxo`` prefixes ('N-(1,3-dimethyl-2,6-dioxo-1,2,3,6-tetrahydropyrimidin-4-yl)-N'-ethylurea'), not
+    the parent; the fragment is still declined when it holds an instance of the promoted class. At a wider tier the
+    strict name would reroute names the wider producers build, as the linked writer would. Ring instances do not count,
+    but a carbonyl group on a ring nitrogen that outranks the class (``_ring_n_acyl_outranks``) keeps ``pg``;
+    one instance that bars the promotion (``_carbonic_instance`` False) keeps ``pg``, and so does any other group
+    outside ``_JUNIOR_TO_CARBONIC`` and the prefix-only classes: the class read from ``rules.seniority`` passes over
+    some esters of class 9 (a phosphate or sulfate ester, a nitrate, a cyanate) that outrank a urea."""
+    from ..rules.pin_vocabulary import at_pin_tier
+    if pg not in _JUNIOR_TO_CARBONIC or not at_pin_tier():
+        return pg, pg_matches
+    from ..perception.functional_groups import detect_functional_groups
+    try:
+        groups = detect_functional_groups(mol)
+    except Exception:  # noqa: BLE001
+        return pg, pg_matches
+    others = {cls for cls, found in groups.items() if found and cls not in _CARBONIC}
+    if not others <= _JUNIOR_TO_CARBONIC | (_SUBSTITUENT_ONLY - {"cyanate"}):
+        return pg, pg_matches
+    for cls in _CARBONIC:
+        verdicts = [(m, _carbonic_instance(mol, cls, m)) for m in groups.get(cls) or ()]
+        if any(v is False for _m, v in verdicts):
+            return pg, pg_matches
+        found = tuple(m for m, v in verdicts if v)
+        if found:
+            return (pg, pg_matches) if _ring_n_acyl_outranks(mol, cls) else (cls, found)
+    return pg, pg_matches
+
+
+def _ring_n_acyl_outranks(mol, cls) -> bool:
+    """``validation.spelling.ring_n_acyl.ring_n_acyl_outranks``: an acyl group on a ring nitrogen that outranks ``cls``."""
+    from ..validation.spelling.ring_n_acyl import ring_n_acyl_outranks
+    return ring_n_acyl_outranks(mol, cls)
+
+
+def _senior_to_ketone(mol, cls, match, carbonic: bool) -> bool:
+    if cls in _CARBONIC:
+        return carbonic and bool(_carbonic_instance(mol, cls, match)) and not _ring_n_acyl_outranks(mol, cls)
+    from ..rules.seniority import compare_seniority
+    try:
+        return compare_seniority('carboxylic_acid' if cls == 'carboxylate' else cls, 'ketone') < 0
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def principal_group_in_fragment(pg_matches, frag_set: Set[int], attach_idx: int) -> bool:
     """True when an instance of the principal group has an atom in the fragment other than the attach
     atom: the fragment could be the parent, not a substituent. An instance that touches the
@@ -676,12 +784,16 @@ def cage_core_ok(mol, core) -> bool:
     return not ring_has_multiple_bond(mol, core) and not ortho_fused_pair(mol, core)
 
 
-def oxo_class_ok(mol, frag_set: Set[int], core) -> bool:
+def oxo_class_ok(mol, frag_set: Set[int], core, attach_idx: Optional[int] = None) -> bool:
     """(the Blue Book; class 9 and class 11 name cyclic esters and amides
     as heterocycles 'see 16', class 16 ketones): a ring-yl with an exocyclic =O/=S/=N on a ring atom
     is a prefix ``oxo`` only when a group of a class senior to class 16 sits outside the fragment (an acyclic
-    acid, carboxylate, ester, amide, nitrile, aldehyde). Otherwise the ring ketone competes for the parent
-    and decides, which this producer does not."""
+    acid, carboxylate, ester, amide, nitrile, aldehyde; an acyclic carbamate, thiocyanate, urea or thiourea,
+    ``_carbonic_instance``). Otherwise the ring ketone competes for the parent and decides, which this
+    producer does not. With ``attach_idx`` (the PIN tier, ``StrictRingPolicy.admit_core``) a group whose match holds
+    the attach atom and nothing else of the fragment sits outside it (the N-substituent carbon of an amide match, the
+    carbon of a boronic acid match), as in ``principal_group_in_fragment``, and the carbonic groups count; without it
+    neither does (a wider tier, see ``carbonic_principal``)."""
     ring_info = mol.GetRingInfo()
     if not any(b.GetBondTypeAsDouble() >= 2.0
                and (b.GetBeginAtomIdx() in core) != (b.GetEndAtomIdx() in core)
@@ -690,16 +802,9 @@ def oxo_class_ok(mol, frag_set: Set[int], core) -> bool:
                for b in mol.GetBonds() if b.GetBeginAtomIdx() in core or b.GetEndAtomIdx() in core):
         return True
     from ..perception.functional_groups import detect_functional_groups
-    from ..rules.seniority import compare_seniority
     for cls, matches in detect_functional_groups(mol).items():
-        cls_rank = 'carboxylic_acid' if cls == 'carboxylate' else cls
-        try:
-            if compare_seniority(cls_rank, 'ketone') >= 0:
-                continue
-        except Exception:  # noqa: BLE001
-            continue
         for m in matches:
-            if set(m) & frag_set:
+            if (set(m) & frag_set) - {attach_idx} or not _senior_to_ketone(mol, cls, m, attach_idx is not None):
                 continue
             carbonyls = [a for a in m if mol.GetAtomWithIdx(a).GetSymbol() == 'C' and any(
                 n.GetIdx() in m and n.GetSymbol() in ('O', 'S', 'N')
@@ -763,7 +868,8 @@ class StrictRingPolicy:
             # is named by the fusion form (indicated hydrogen, hydro prefixes), not by them
             elif branch != 'fform' and aromatic_with_exocyclic_double_bond(mol, core):
                 return False
-        return oxo_class_ok(mol, self.frag_set, core)
+        from ..rules.pin_vocabulary import at_pin_tier
+        return oxo_class_ok(mol, self.frag_set, core, attach_idx if at_pin_tier() else None)
 
     def renumber(self, mol, core, attach_idx, pos, named):
         """``pos`` resolved by (the Blue Book, "lowest locants for the substituent cited
