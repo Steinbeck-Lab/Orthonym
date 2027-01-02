@@ -32,7 +32,7 @@ from ..perception.molcache import (  # audit 2026-09-03 (S2): per-call atom/bond
 from ..perception.molcache import canon_smiles
 from .bridge_arms import arm_sizes_differ
 from .linked_phosphonic_surrogate import linked_phosphonic_acids_name as _linked_phosphonic_acids_name
-from .multiplicative_general import name_general_multiplicative
+from .multiplicative_general import name_general_multiplicative, ring_is_an_amide_substituent
 from .multiplied_class_word_units import ACYL_UNIT_SUFFIXES, multiply_class_word_unit
 from .multiplicative_arms import find_arm_pcg
 from ..data.locant_text import render_locants
@@ -3922,7 +3922,7 @@ def _resolve_unit_and_assemble(
         return None
 
     frag = Chem.MolFromSmiles(canon_unit)
-    if frag is None:
+    if frag is None or ring_is_an_amide_substituent(frag):
         return None
     frag_ring_atoms = set()
     for r in frag.GetRingInfo().AtomRings():

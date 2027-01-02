@@ -34,7 +34,9 @@ def test_pin_and_abstain_rows_are_not_touched(tier):
 
 @pytest.mark.opsin_gate
 @pytest.mark.parametrize("smiles,name", [
-    ("CCC(CC)(CNC(=O)N)CNC(=O)N", "N-{2-[(carbamoylamino)methyl]-2-ethylbutyl}urea"),
+    # (the symmetric diurea of this row before now takes its multiplicative PIN, its unsymmetric
+    # sibling keeps a name below the PIN with three levels of marks)
+    ("CCC(CC)(CNC(=O)N)CNC(=O)NC", "N-(2-ethyl-2-{[(methylcarbamoyl)amino]methyl}butyl)urea"),
     ("CCOC(=O)NCC(CCN(C)C)(c1cccc2ccccc12)C(C)C",
      "ethyl {2-[2-(dimethylamino)ethyl]-3-methyl-2-(naphthalen-1-yl)butyl}carbamate"),
     ("O=CN1CCc2c([nH]c3ccccc23)C1c1cccc2cccnc12",
@@ -71,4 +73,4 @@ def test_the_string_api_agrees_with_name_tiered():
     from orthonym.cli import _tiered_namer
     smiles = "CCC(CC)(CNC(=O)N)CNC(=O)N"
     tiered = _tiered_namer("pin", "best-effort").name_tiered(smiles)["name"]
-    assert name_compound(smiles) == tiered == "N-{2-[(carbamoylamino)methyl]-2-ethylbutyl}urea"
+    assert name_compound(smiles) == tiered == "N,N''-(2,2-diethylpropane-1,3-diyl)diurea"
