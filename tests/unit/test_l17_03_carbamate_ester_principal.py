@@ -76,14 +76,13 @@ def test_a_carbamate_ester_with_a_junior_group_is_named_as_the_ester(smiles, nam
 
 
 # the carbamate is not the parent of the name here (a senior group, or a unit this handler does not build): the names are as
-# they were -- the PIN tier declines the carbazate of a substituted hydrazine, a ring-N carboxylate and a diester (no 'bis'
-# multiplier here), and a senior acid keeps the parent. The carbazates of a substituted hydrazine ('COC(=O)N(C)N',
+# they were -- the PIN tier declines the carbazate of a substituted hydrazine and a ring-N carboxylate, and a senior acid
+# keeps the parent. The carbazates of a substituted hydrazine ('COC(=O)N(C)N',
 # 'OCCOC(=O)NNC') have their PIN since program 14 (tests/unit/assembly/test_substituted_carbazates.py).
 _UNCHANGED = [
     ("OC(=O)CCOC(=O)NN", "PIN abstains"),
     # COC(=O)N1CCCC1 is 'methyl pyrrolidine-1-carboxylate' (PIN) since program 7 (2026-11-06): the ester of the ring-
     # nitrogen acid ('pyrrolidine-1-carboxylic acid (PIN)', the Blue Book), test_ring_n_carboxylate.py
-    ("NC(=O)OCCOC(N)=O", "PIN abstains"),
 ]
 
 
@@ -93,6 +92,16 @@ def test_a_carbamate_the_handler_does_not_build_keeps_its_declined_pin_tier(smil
     row = tier_row(smiles, "best-effort")
     assert row["name"] and row["tier"] != "abstain", row
     assert_full_rt(row["name"], smiles)
+
+
+@pytest.mark.parametrize("tier", _TIERS)
+def test_the_dicarbamate_of_one_diol_takes_the_functional_class_name(tier):
+    """The diester the PIN tier declined is named by the polyol dicarbamate handler (rules/polyol_dicarbamate.py,
+    tests/unit/rules/test_polyol_dicarbamate.py): (the Blue Book) "When anions are identical
+    functional class multiplicative nomenclature is used"; 'ethane-1,2-diyl diacetate (PIN)'."""
+    row = tier_row("NC(=O)OCCOC(N)=O", tier)
+    assert (row["name"], row["tier"]) == ("ethane-1,2-diyl dicarbamate", "pin_verified"), row
+    assert_full_rt(row["name"], "NC(=O)OCCOC(N)=O")
 
 
 @pytest.mark.parametrize("tier", _TIERS)

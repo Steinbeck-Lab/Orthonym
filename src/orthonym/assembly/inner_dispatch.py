@@ -600,6 +600,21 @@ _register_inner(
     side_effect_inventory=(),
 )
 
+# --- L-DICARBAMATE: the carbamate esters of one polyol take the functional class multiplicative name
+# (the Blue Book); 690 sits before the carbamate handler (700), whose predicate needs one
+#     carbamate, so a dicarbamate beside a junior class is reached as well. None defers to the handlers that follow.
+from .handlers.polyol_dicarbamate import _is_polyol_dicarbamate, name_polyol_dicarbamate  # noqa: E402
+
+_register_inner(
+    handler_id="polyol_dicarbamate",
+    priority=690,
+    predicate=_is_polyol_dicarbamate,
+    handler=name_polyol_dicarbamate,
+    iupac_section="P-65.6.3.3.3.1",
+    description="Carbamate esters of one polyol, functional class multiplicative name",
+    side_effect_inventory=(),
+)
+
 # --- Plan-02 commit 02-07: carbamate (Tier-1 LIFT; the audit row +).
 from .handlers.carbamate import _is_carbamate, name_carbamate  # noqa: E402
 
