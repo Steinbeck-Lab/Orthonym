@@ -135,6 +135,19 @@ def has_carbonic_instance(mol) -> bool:
 
 def symmetric_carbonic_units(mol) -> Optional[CarbonicUnits]:
     """The identical carbonic units of ``mol`` (see the module docstring), or None."""
+    units = covered_carbonic_units(mol)
+    if units is None:
+        return None
+    rank = list(Chem.CanonicalRankAtoms(mol, breakTies=False, includeChirality=True, includeIsotopes=True))
+    if len(units.carbons) < 2 or len({rank[c] for c in units.carbons}) != 1:
+        return None
+    return units
+
+
+def covered_carbonic_units(mol) -> Optional[CarbonicUnits]:
+    """The carbonic instances of ``mol`` read as :func:`symmetric_carbonic_units` reads them -- one fragment, one kind,
+    acyclic, sharing no atom, no nitrogen on N, O or an acyl carbon, every other heteroatom in a junior or prefix-only
+    group -- but not required to be equivalent (the carbamates of one polyol, ``rules.polyol_dicarbamate``), or None."""
     if mol is None or len(Chem.GetMolFrags(mol)) != 1:
         return None
     if any(a.GetNumRadicalElectrons() for a in mol.GetAtoms()):
@@ -175,8 +188,4 @@ def symmetric_carbonic_units(mol) -> Optional[CarbonicUnits]:
                 return None         # an acid, ester, amide or amidine carbon outside the units
         elif a.GetAtomicNum() != 1 and not _covered(a, seen):
             return None
-    rank = list(Chem.CanonicalRankAtoms(mol, breakTies=False, includeChirality=True, includeIsotopes=True))
-    carbons = tuple(c for _k, _a, c in found)
-    if len(carbons) < 2 or len({rank[c] for c in carbons}) != 1:
-        return None
-    return CarbonicUnits(kind, tuple(a for _k, a, _c in found), carbons)
+    return CarbonicUnits(kind, tuple(a for _k, a, _c in found), tuple(c for _k, _a, c in found))
